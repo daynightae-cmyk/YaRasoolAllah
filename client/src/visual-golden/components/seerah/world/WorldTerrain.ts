@@ -281,7 +281,23 @@ export function generateWorldTerrain(
         const d = Math.min(Math.hypot(along, across) / (m.width ?? 20), 1);
         if (d < 1) {
           const t = 1 - d;
-          height += m.height * Math.pow(t, m.falloff ?? 2);
+          // Base mountain mass with Gaussian falloff
+          let mountainHeight = m.height * Math.pow(t, m.falloff ?? 2);
+          // Ridgeline noise: irregular peaks along the ridge axis so the
+          // mountain reads as natural rock, not a smooth bump.
+          const ridgeNoise = fbm(
+            along * 0.8 + m.x * 0.3,
+            across * 0.6 + m.z * 0.3,
+            3,
+            1,
+          );
+          const ridgeDetail = ridgeNoise * m.height * 0.18 * t;
+          height += mountainHeight + ridgeDetail;
+          // Slope accentuation: steepen the sides so the mountain reads as
+          // rock rather than a soft mound.
+          if (t > 0.5) {
+            height += Math.pow((t - 0.5) / 0.5, 2) * m.height * 0.15;
+          }
         }
       }
     }
@@ -301,10 +317,18 @@ export function generateWorldTerrain(
     let colorMix = THREE.MathUtils.clamp(height / (biomeCfg.heightScale * 1.5) + slope * 0.3, 0, 1);
     colorMix += biomeBlend * 0.15;
 
+    // Surface material variation: fractal noise breaks up uniform colors so
+    // terrain reads as natural rock and sand rather than flat geometry.
+    const surfaceNoise = fbm(x * 0.15, z * 0.15, 3, 0.5);
+    colorMix += surfaceNoise * 0.12;
+
     const color = baseColor.clone().lerp(rockColor, colorMix * 0.7).lerp(accentColor, biomeBlend * 0.1);
-    colors[i * 3] = color.r;
-    colors[i * 3 + 1] = color.g;
-    colors[i * 3 + 2] = color.b;
+    // Subtle per-vertex color variation prevents repeating patterns.
+    const detailColor = color.clone();
+    detailColor.offsetHSL(0, (surfaceNoise - 0.5) * 0.2, surfaceNoise * 0.05);
+    colors[i * 3] = detailColor.r;
+    colors[i * 3 + 1] = detailColor.g;
+    colors[i * 3 + 2] = detailColor.b;
   }
 
   // Authored sightline corridor: flatten the terrain along the entry forward
@@ -690,22 +714,149 @@ export function generateWorldTerrain(
       roughness: 1,
       metalness: 0,
     });
-    const structureMaterials: THREE.Material[] = [wallMat, roofMat, doorMat];
+    const plasterMat = new THREE.MeshStandardMaterial({
+      color: 0xa89478,
+      roughness: 1,
+      metalness: 0,
+    });
+    const beamMat = new THREE.MeshStandardMaterial({
+      color: 0x5c4a3a,
+      roughness: 1,
+      metalness: 0,
+    });
+    const structureMaterials: THREE.Material[] = [wallMat, plasterMat, roofMat, doorMat, beamMat];
     for (const s of config.structures) {
       const gy = sampleTerrainHeight(ground, s.x, s.z);
       const group = new THREE.Group();
       group.position.set(s.x, gy + s.height / 2, s.z);
       group.rotation.y = s.yaw ?? 0;
 
-      const walls = new THREE.Mesh(
-        new THREE.BoxGeometry(s.width, s.height, s.depth),
+      const isCourtyard = s.courtyard === true;
+      const wallThickness = 0.35;
+      const beamSize = 0.12;
+
+      // ---- Left wall ----
+      const leftWall = new THREE.Mesh(
+        new THREE.BoxGeometry(wallThickness, s.height, s.depth),
         wallMat,
       );
-      walls.castShadow = true;
-      walls.receiveShadow = true;
-      group.add(walls);
-      structureGeometries.push(walls.geometry);
+      leftWall.position.set(-s.width / 2 + wallThickness / 2, 0, 0);
+      leftWall.castShadow = true;
+      leftWall.receiveShadow = true;
+      group.add(leftWall);
+      structureGeometries.push(leftWall.geometry);
 
+      // ---- Right wall ----
+      const rightWall = new THREE.Mesh(
+        new THREE.BoxGeometry(wallThickness, s.height, s.depth),
+        wallMat,
+      );
+      rightWall.position.set(s.width / 2 - wallThickness / 2, 0, 0);
+      rightWall.castShadow = true;
+      rightWall.receiveShadow = true;
+      group.add(rightWall);
+      structureGeometries.push(rightWall.geometry);
+
+      // ---- Back wall ----
+      const backWall = new THREE.Mesh(
+        new THREE.BoxGeometry(s.width, s.height, wallThickness),
+        wallMat,
+      );
+      backWall.position.set(0, 0, -s.depth / 2 + wallThickness / 2);
+      backWall.castShadow = true;
+      backWall.receiveShadow = true;
+      group.add(backWall);
+      structureGeometries.push(backWall.geometry);
+
+      // ---- Front wall (with door opening) ----
+      const doorW = Math.max(0.6, s.width * 0.35);
+      const doorH = Math.max(0.9, s.height * 0.55);
+      const frontWallWidth = s.width - doorW - wallThickness * 2;
+      const frontWallLeft = new THREE.Mesh(
+        new THREE.BoxGeometry(Math.max(0.4, frontWallWidth / 2), s.height, wallThickness),
+        wallMat,
+      );
+      frontWallLeft.position.set(
+        -s.width / 2 + wallThickness / 2 + Math.max(0.4, frontWallWidth / 2) / 2,
+        0,
+        s.depth / 2 - wallThickness / 2,
+      );
+      frontWallLeft.castShadow = true;
+      frontWallLeft.receiveShadow = true;
+      group.add(frontWallLeft);
+      structureGeometries.push(frontWallLeft.geometry);
+
+      const frontWallRight = new THREE.Mesh(
+        new THREE.BoxGeometry(Math.max(0.4, frontWallWidth / 2), s.height, wallThickness),
+        wallMat,
+      );
+      frontWallRight.position.set(
+        s.width / 2 - wallThickness / 2 - Math.max(0.4, frontWallWidth / 2) / 2,
+        0,
+        s.depth / 2 - wallThickness / 2,
+      );
+      frontWallRight.castShadow = true;
+      frontWallRight.receiveShadow = true;
+      group.add(frontWallRight);
+      structureGeometries.push(frontWallRight.geometry);
+
+      // ---- Door ----
+      const door = new THREE.Mesh(
+        new THREE.BoxGeometry(doorW, doorH, 0.06),
+        doorMat,
+      );
+      door.position.set(0, -s.height / 2 + doorH / 2, s.depth / 2 - 0.031);
+      door.castShadow = true;
+      group.add(door);
+      structureGeometries.push(door.geometry);
+
+      // ---- Courtyard opening (center opening for courtyard buildings) ----
+      if (isCourtyard) {
+        const courtW = Math.max(2, s.width * 0.5);
+        const courtH = s.height * 0.7;
+        const courtD = Math.max(2, s.depth * 0.5);
+        // Courtyard floor (ground contact)
+        const courtFloor = new THREE.Mesh(
+          new THREE.BoxGeometry(courtW, 0.05, courtD),
+          wallMat,
+        );
+        courtFloor.position.set(0, -s.height / 2 + 0.025, 0);
+        courtFloor.castShadow = true;
+        courtFloor.receiveShadow = true;
+        group.add(courtFloor);
+        structureGeometries.push(courtFloor.geometry);
+
+        // Courtyard front opening wall (partial)
+        const courtFrontWall = new THREE.Mesh(
+          new THREE.BoxGeometry((courtW - doorW) / 2, courtH, wallThickness),
+          wallMat,
+        );
+        courtFrontWall.position.set(
+          -courtW / 4 - (courtW - doorW) / 4,
+          -s.height / 2 + courtH / 2 + 0.5,
+          s.depth / 2 - wallThickness / 2,
+        );
+        courtFrontWall.castShadow = true;
+        courtFrontWall.receiveShadow = true;
+        group.add(courtFrontWall);
+        structureGeometries.push(courtFrontWall.geometry);
+
+        const courtFrontWallRight = new THREE.Mesh(
+          new THREE.BoxGeometry((courtW - doorW) / 2, courtH, wallThickness),
+          wallMat,
+        );
+        courtFrontWallRight.position.set(
+          courtW / 4 + (courtW - doorW) / 4,
+          -s.height / 2 + courtH / 2 + 0.5,
+          s.depth / 2 - wallThickness / 2,
+        );
+        courtFrontWallRight.castShadow = true;
+        courtFrontWallRight.receiveShadow = true;
+        group.add(courtFrontWallRight);
+        structureGeometries.push(courtFrontWallRight.geometry);
+      }
+
+      // ---- Roof ----
       const roof = new THREE.Mesh(
         new THREE.BoxGeometry(s.width * 1.1, 0.18, s.depth * 1.1),
         roofMat,
@@ -716,24 +867,81 @@ export function generateWorldTerrain(
       group.add(roof);
       structureGeometries.push(roof.geometry);
 
-      const doorW = Math.max(0.6, s.width * 0.35);
-      const doorH = Math.max(0.9, s.height * 0.55);
-      const door = new THREE.Mesh(
-        new THREE.BoxGeometry(doorW, doorH, 0.06),
-        doorMat,
-      );
-      door.position.set(0, -s.height / 2 + doorH / 2, -s.depth / 2 - 0.031);
-      door.castShadow = true;
-      group.add(door);
-      structureGeometries.push(door.geometry);
+      // ---- Wooden corner beams ----
+      const cornerBeams = [
+        new THREE.Vector3(-s.width / 2 + beamSize / 2, 0, -s.depth / 2 + beamSize / 2),
+        new THREE.Vector3(s.width / 2 - beamSize / 2, 0, -s.depth / 2 + beamSize / 2),
+        new THREE.Vector3(-s.width / 2 + beamSize / 2, 0, s.depth / 2 - beamSize / 2),
+        new THREE.Vector3(s.width / 2 - beamSize / 2, 0, s.depth / 2 - beamSize / 2),
+      ];
+      for (const beamPos of cornerBeams) {
+        const beam = new THREE.Mesh(
+          new THREE.BoxGeometry(beamSize, s.height * 0.9, beamSize),
+          beamMat,
+        );
+        beam.position.set(beamPos.x, -s.height / 2 + s.height * 0.9 / 2, beamPos.z);
+        beam.castShadow = true;
+        beam.receiveShadow = true;
+        group.add(beam);
+        structureGeometries.push(beam.geometry);
+      }
+
+      // ---- Small window openings (plaster insets) ----
+      if (s.width > 6) {
+        const windowW = Math.max(0.5, s.width * 0.15);
+        const windowH = Math.max(0.4, s.height * 0.2);
+        const window = new THREE.Mesh(
+          new THREE.BoxGeometry(windowW, windowH, 0.04),
+          plasterMat,
+        );
+        window.position.set(
+          s.width / 2 - wallThickness - windowW / 2 - 0.5,
+          -s.height / 2 + windowH / 2 + 1,
+          -s.depth / 2 - 0.021,
+        );
+        window.castShadow = true;
+        group.add(window);
+        structureGeometries.push(window.geometry);
+      }
 
       structures.push(group);
-      collisionShapes.push({
-        type: "box",
-        center: new THREE.Vector3(s.x, gy + s.height / 2, s.z),
-        size: new THREE.Vector3(s.width, s.height, s.depth),
-        rotation: new THREE.Euler(0, s.yaw ?? 0, 0),
-      });
+
+      // Collision geometry: solid box for non-courtyard, wall-only for courtyard
+      if (isCourtyard) {
+        // Collision boxes for walls only (courtyard is open space)
+        collisionShapes.push({
+          type: "box",
+          center: new THREE.Vector3(s.x - s.width / 2 + wallThickness / 2, gy + s.height / 2, s.z),
+          size: new THREE.Vector3(wallThickness, s.height, s.depth),
+          rotation: new THREE.Euler(0, s.yaw ?? 0, 0),
+        });
+        collisionShapes.push({
+          type: "box",
+          center: new THREE.Vector3(s.x + s.width / 2 - wallThickness / 2, gy + s.height / 2, s.z),
+          size: new THREE.Vector3(wallThickness, s.height, s.depth),
+          rotation: new THREE.Euler(0, s.yaw ?? 0, 0),
+        });
+        collisionShapes.push({
+          type: "box",
+          center: new THREE.Vector3(s.x, gy + s.height / 2, s.z - s.depth / 2 + wallThickness / 2),
+          size: new THREE.Vector3(s.width - wallThickness * 2, s.height, wallThickness),
+          rotation: new THREE.Euler(0, s.yaw ?? 0, 0),
+        });
+        // Door collision
+        collisionShapes.push({
+          type: "box",
+          center: new THREE.Vector3(s.x, gy + doorH / 2, s.z - s.depth / 2 - 0.03),
+          size: new THREE.Vector3(doorW * 0.9, doorH * 0.9, 0.1),
+          rotation: new THREE.Euler(0, s.yaw ?? 0, 0),
+        });
+      } else {
+        collisionShapes.push({
+          type: "box",
+          center: new THREE.Vector3(s.x, gy + s.height / 2, s.z),
+          size: new THREE.Vector3(s.width, s.height, s.depth),
+          rotation: new THREE.Euler(0, s.yaw ?? 0, 0),
+        });
+      }
     }
     disposables.push(() => {
       structureGeometries.forEach((g) => g.dispose());
