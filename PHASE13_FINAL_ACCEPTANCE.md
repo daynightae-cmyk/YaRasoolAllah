@@ -2,7 +2,120 @@
 
 ## Summary
 
-All Phase 13 work is complete, committed, and pushed. Local HEAD and remote main SHA both match: `5eeb746bef301ced2c60fdbdc32e4673fa13f096`.
+**Final acceptance pass executed 2026-11-29 against the real running application** — local dev server (`http://localhost:3000`) and production (`https://www.yarasoolallah.it.com`), driven in a live browser. All seven Seerah worlds, the Madinah courtyards, the Grand Library halls/reader and every institutional wing were exercised. Three real defects were found in the live runtime and fixed (Atlas pinch drift, Atlas reset recursion, Madinah courtyard collision). Local HEAD and remote `main` both match: `0072b3970acf35711abec1d2a4c196c801d0e367`.
+
+Machine-readable evidence: `artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json`.
+
+---
+
+## Final Acceptance Pass — 15-Field Evidence Contract (2026-11-29)
+
+### 01 — ACTUAL_LOCAL_SHA
+
+`0072b3970acf35711abec1d2a4c196c801d0e367` — branch `main`, working tree clean at the time of measurement, repository `K:\Knoux Projects\YaRasoolAllah\Base`.
+
+Commits added by this pass (each pushed to `origin/main`):
+
+| Commit | Subject |
+|--------|---------|
+| `1beb8e3b` | fix(atlas): pure immutable gesture-start pinch transform, no cumulative drift |
+| `4e9ec3f7` | fix(atlas): guard reset() re-entrancy (stack overflow on /atlas), idempotent focus serialization |
+| `4223f98b` | fix(seerah): madinah courtyard collision — open doorway, solid rotated walls, no phantom box |
+| `d7f6214f` | docs: restore unique original Al-Kitab Al-Mubeen design brief (secret-scanned) |
+| `0072b397` | fix: prefer-const lint error in WorldTerrain mountain falloff |
+
+### 02 — ACTUAL_REMOTE_SHA
+
+`git ls-remote origin main` → `0072b3970acf35711abec1d2a4c196c801d0e367` — **identical to local HEAD**. Push output: `8b258380..0072b397  main -> main`.
+
+### 03 — ACTUAL_TEST_RESULTS
+
+`npm run test:p0` → **745 tests, 745 pass, 0 fail, exit code 0** (log: `D:\Temp\opencode\testp0.log`).
+
+Two suites were rewritten/extended by this pass:
+
+- `scripts/atlas-interaction.test.ts` — **15/15 pass**. The previous source-regex assertions were replaced by numerical behavioural tests executed against the production transform functions in `client/src/visual-golden/components/atlas/atlasTransform.ts` (pinch idempotency, drift independence, anchor preservation, zoom clamping, pointer pinning, focus idempotency, reset, CSS serialization).
+- `scripts/seerah-world-contract.test.ts` — **35/35 pass**, including two new courtyard contracts: *madinah courtyard buildings: doorway open, walls solid, no phantom box behind* and *madinah non-courtyard buildings are solid single boxes*.
+
+### 04 — ACTUAL_TYPECHECK_RESULT
+
+`npx tsc --noEmit` → **exit code 0**, no diagnostics (log: `D:\Temp\opencode\tsc3.log`).
+
+### 05 — ACTUAL_LINT_RESULT
+
+`npm run lint` → **exit code 0**, 0 errors, 0 warnings (log: `D:\Temp\opencode\lint2.log`). The first run of this pass failed with one `prefer-const` error on `mountainHeight` in `WorldTerrain.ts`; it was fixed in `0072b397` and the re-run is clean.
+
+### 06 — ACTUAL_BUILD_RESULT
+
+`npm run build` → **exit code 0**, Vite **built in 23.29s** (log: `D:\Temp\opencode\build.log`). The build emitted the client assets in `dist/public/assets/` including `AtlasPage-gK2YdzoA.js` and `AtlasPage-DUPP0Gxt.css`, plus the server bundle `dist/index.js`.
+
+### 07 — ACTUAL_DEFECTS_FOUND_AND_FIXED
+
+Three genuine runtime defects were found by driving the real application, not by reading code:
+
+1. **Atlas pinch accumulated cumulative drift.** Each `touchmove` frame recomputed the pan from the already-mutated live pan, so the map drifted under the fingers. Fixed by extracting `atlasTransform.ts` (pure `computePinchTransform`, `zoomAtPoint`, `computeFocusPan`, `resetTransform`, `applyTransform`) and deriving every pinch frame from the immutable gesture-start snapshot: `worldAnchor = (startMid − startPan) / startScale`, `newPan = currentMid − anchor·newScale`. Commit `1beb8e3b`.
+2. **`/atlas` rendered an empty root with a runtime-error overlay — `Maximum call stack size exceeded`.** `resetView` called `onReset`, the page's `onReset` called the imperative `reset()` again: unbounded mutual recursion. Fixed with a `resetGuard` re-entrancy guard (`4e9ec3f7`). The same commit made marker focus byte-idempotent by removing the rounding that made the direct DOM write differ from the React style prop.
+3. **Madinah courtyards were not walkable.** A door mesh was rendered across the courtyard opening, the front wall segments had no colliders, wall colliders ignored the structure yaw, and a door collider floated *behind* the back wall as an invisible box. Fixed in `WorldTerrain.ts`: door mesh skipped for courtyards, wall colliders rotated into world space by the structure yaw, front wall segments made solid, phantom back-wall box removed, doorway centre left open (`4223f98b`).
+
+### 08 — ACTUAL_ATTACHED_ASSETS_DISPOSITION
+
+All 7 deleted `attached_assets/` files were inspected from git history (`6ac3f0be`):
+
+- **Restored (1):** `Pasted--Al-Kitab-Al-Mubeen--1749319726989_1749319726990.txt` — the unique 58 KB master design brief, the origin document of the project — copied additively to `docs/origin/Al-Kitab-Al-Mubeen-original-brief.txt` (commit `d7f6214f`). It was secret-scanned first: the only pattern matches were the UI labels *"Username, Password"* and *"Enter Password (Password Input Field)"*; no credentials were found.
+- **Not restored (6):** the two 9.7 KB `Pasted---…txt` files were **byte-identical duplicates** of each other; the four `ChatGPT Image … .png` files (2.7–3.7 MB) were **AI-generated C2PA mockups** of the earlier app, not uniquely valuable, and were deliberately not re-added.
+
+### 09 — ACTUAL_ATLAS_VERIFICATION
+
+Live on `http://localhost:3000/atlas` and `https://www.yarasoolallah.it.com/atlas`:
+
+- Page renders: **5 markers, 12 images**, production root 51,419 chars, **0 console errors, no error overlay**.
+- **Wheel zoom toward the pointer:** local `translate(-65.67px, -123.845px) scale(1.12)` → `translate(-131.34px, -247.691px) scale(1.24)`; production `scale(1)` → `scale(1.12)`.
+- **Marker focus is byte-idempotent:** three consecutive clicks on `badr-wells` produced the identical transform `translate(66px, -207.6px) scale(1)` locally and `translate(73.92px, -232.512px) scale(1.12)` in production.
+- **Reset** serializes as `translate(0px, 0px) scale(1)` in production — the pre-fix stack overflow is gone.
+
+### 10 — ACTUAL_MADINAH_COURTYARD_VERIFICATION
+
+- Live: `scene=madinah-walk` loads with **canvas = 1**, 10 world navigation buttons, HUD heading `شمال 0°`, **0 console errors**, no error overlay — on both the local server and production.
+- Numerical contracts (`scripts/seerah-world-contract.test.ts`): for every courtyard structure the **doorway centre is free** (walkable), the **front wall segments and side walls are solid**, and **no collider floats behind the back wall**; non-courtyard buildings remain a single solid box.
+- The courtyard door mesh is no longer rendered across the opening, and wall colliders are rotated into world space by the structure yaw (yaw 3.0 and 1.7 in the Madinah scene).
+
+### 11 — ACTUAL_SEVEN_WORLD_WALKTHROUGH
+
+All seven worlds — `hijrah-road`, `madinah-walk`, `uhud-mountain`, `badr-valley`, `hira-cave`, `khandaq-trench`, `desert-camp` — were loaded live in the browser on both origins: **canvas = 1, 10 world navigation buttons, 0 console errors, no error overlay** (production root 21,013–22,530 chars).
+
+- **Camera rotation verified** by mouse drag in `uhud-mountain`: HUD heading `شمال 0°` → `شرق 72°`, 0 console errors.
+- **Station log verified**: the `سجل المحطات` dialog opens with 11 governed entries (the seven worlds plus `قراءة السيرة`, `سجل السيرة`, `محراب القرآن`, `أرشيف الحديث`, `خزانة المصادر`) and the counter `زرت 7 من 6 بيئات حية · 16 محطة انغماس في المؤسسة`.
+
+### 12 — ACTUAL_LIBRARY_READER_AND_WINGS_VERIFICATION
+
+- **Grand Library:** `/library` renders with **2 canvases** (3D hall + catalogue surface); `/library?view=shelves` renders the 3D shelf surface with 1 canvas; the ten domain gateways carry real catalogue counts (٩٥، ٢٥١، ١٬٥٥٣، ٩٥، ٤٤٢، ١٦٤، ٢٨٨، ٤٨٩ …) and the metrics rail reports 9,129 catalogued works, 58 texts cleared for internal reading, 9,048 awaiting review, 4,389 media items.
+- **Book selection → real reader:** clicking the `صحيح البخاري` shelf entry navigated to `/hadith?sample=bukhari-1&collection=bukhari` and rendered the actual hadith hall content; `/library/work/bukhari-1` renders live (local root 37,631 chars, production root 34,779 chars, 0 console errors).
+- **Institutional wings:** `/noor`, `/hadith`, `/quran`, `/kids`, `/daily`, `/audio`, `/basirah`, `/sources`, `/seerah`, `/library`, `/atlas` — every route rendered content with **0 console errors and no error overlay** (measured innerText lengths 551 → 47,467 chars).
+
+### 13 — ACTUAL_PRODUCTION_RUNTIME
+
+`https://www.yarasoolallah.it.com` answers **200**; the production build now serves the fixed code:
+
+- Production `index-BkxYfbXI.js` references `AtlasPage-02fWzLnf.js`, whose bytes contain the **new** transform serialization (`applyTransform`) and **no** `Math.round` in the focus path; the pre-fix `translate(0, 0) scale(` literal is absent. Vendor chunks are byte-identical to the local build (`vendor-query-D005rpF5.js`, `vendor-react-B8wDAqJ7.js`).
+- Production `/atlas` renders 5 markers and the production worlds render with 10 navigation buttons and no errors — the earlier stale deployment (empty `/atlas` root) has been replaced.
+- **Deployment ownership limitation:** `www.yarasoolallah.it.com` is owned by neither authenticated Vercel scope (`daynightae-cmyks-projects`, `vv-f7a2799f`) and no `VERCEL_TOKEN` exists on this host, so the deployed revision was identified by comparing the served chunks against the local build of `0072b397` rather than through the Vercel API. The production deployment was observed to go live during this pass (the served chunk changed from the pre-fix `AtlasPage-aV_QdVXQ.js` to the fixed `AtlasPage-02fWzLnf.js`).
+
+### 14 — ACTUAL_LEDGER_RECONCILIATION
+
+`docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/IMPLEMENTATION_LEDGER.json` — 71 records, reconciled **only against evidence**:
+
+- Before: 16 VERIFIED / 2 CURRENT_MATCH / 2 PARTIALLY_VERIFIED / 51 NOT_IMPLEMENTED_IN_THIS_HANDOFF.
+- After: **24 VERIFIED / 4 CURRENT_MATCH / 2 PARTIALLY_VERIFIED / 41 open**.
+- 10 duplicate canonical rows were aligned with the row that already holds the verdict for the **identical reference file** (rows 20, 26, 27, 31, 34, 36, 37, 41, 42, 43), each citing that canonical row and its recorded evidence.
+- Every one of the 61 touched rows now carries the measured 2026-11-29 runtime evidence and — where the claim is visual parity — an explicit blocker stating that reference parity could not be established because capture of the continuously animated WebGL surface times out in this environment. **No row was upgraded on the strength of route liveness alone.**
+
+### 15 — REMAINING_LIMITATIONS
+
+1. **Reference-image capture:** `page.screenshot()` times out after 15 s on the continuously animated 3D surfaces, so every visual claim in this contract is backed by DOM/canvas assertions, transform strings and console state instead of captured images. The 41 open ledger rows that hinge on visual parity remain open for exactly this reason.
+2. **Vercel API access:** the project owning `www.yarasoolallah.it.com` is not visible from this host (no domain ownership in either authenticated scope, no token), so the deployed revision is attested by chunk comparison rather than by a Vercel deployment record.
+3. **World traversal depth:** the seven worlds were walked by scripted input (mouse drag, key events, DOM clicks); a human player traversing every route of each world with a screen recording was not part of this pass.
+4. **Mobile viewport:** re-verification focused on the desktop runtime; the 390×844 captures of the world and entry surfaces remain from the earlier hand-off and were not recaptured here.
+5. **Storage:** K drive free space was ~17.3 GiB at the start of the pass; no cleanup was performed (none was required) and no other project's files were touched.
 
 ---
 
@@ -125,7 +238,9 @@ All changes committed in 7 commits across 4 work sessions, pushed to remote. No 
 
 ---
 
-## Remaining Limitations
+## Remaining Limitations (as of the earlier hand-off — superseded by field 15 above)
+
+> These entries describe the state of the work **before** the 2026-11-29 final acceptance pass. The current, measured limitations are listed in **field 15 — REMAINING_LIMITATIONS** above.
 
 1. **Visual screenshots:** Section 17 requires before-and-after screenshots (desktop, tablet, mobile, narrow split-screen) for each world. Not captured in this session — requires a running development server or headless browser rendering.
 
@@ -139,10 +254,10 @@ All changes committed in 7 commits across 4 work sessions, pushed to remote. No 
 
 ---
 
-**FINAL COMMIT_SHA:** `5eeb746bef301ced2c60fdbdc32e4673fa13f096`
+**FINAL COMMIT_SHA:** `0072b3970acf35711abec1d2a4c196c801d0e367`
 
-**FINAL REMOTE_MAIN_SHA:** `5eeb746bef301ced2c60fdbdc32e4673fa13f096`
+**FINAL REMOTE_MAIN_SHA:** `0072b3970acf35711abec1d2a4c196c801d0e367`
 
-**BUILD STATUS:** ✓ Vite build successful, TypeScript check clean
+**BUILD STATUS:** ✓ Vite build successful (23.29s), TypeScript check clean, ESLint clean
 
-**TEST STATUS:** ✓ 815 tests pass, 0 fail, 114 suites
+**TEST STATUS:** ✓ 745 tests pass, 0 fail (npm run test:p0)

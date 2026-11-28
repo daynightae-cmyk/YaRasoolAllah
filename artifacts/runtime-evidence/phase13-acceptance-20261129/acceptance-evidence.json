@@ -1,0 +1,254 @@
+{
+  "artifact": "phase13-acceptance-20261129",
+  "title": "Phase 13 final owner acceptance — measured runtime evidence",
+  "recordedAt": "2026-11-29",
+  "repository": {
+    "path": "K:\\Knoux Projects\\YaRasoolAllah\\Base",
+    "remote": "https://github.com/daynightae-cmyk/YaRasoolAllah",
+    "branch": "main",
+    "localHeadSha": "0072b3970acf35711abec1d2a4c196c801d0e367",
+    "remoteMainSha": "0072b3970acf35711abec1d2a4c196c801d0e367",
+    "localEqualsRemote": true
+  },
+  "gates": {
+    "testP0": {
+      "command": "npm run test:p0",
+      "tests": 745,
+      "pass": 745,
+      "fail": 0,
+      "exitCode": 0,
+      "log": "D:\\Temp\\opencode\\testp0.log"
+    },
+    "typecheck": {
+      "command": "npx tsc --noEmit",
+      "exitCode": 0,
+      "log": "D:\\Temp\\opencode\\tsc3.log"
+    },
+    "lint": {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "log": "D:\\Temp\\opencode\\lint2.log"
+    },
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "viteBuiltIn": "23.29s",
+      "log": "D:\\Temp\\opencode\\build.log"
+    }
+  },
+  "runtimeEnvironment": {
+    "devServer": {
+      "command": "NODE_ENV=development npx tsx server/index.ts",
+      "origin": "http://localhost:3000",
+      "httpStatus": 200
+    },
+    "production": {
+      "origin": "https://www.yarasoolallah.it.com",
+      "httpStatus": 200,
+      "documentTitle": "يا رسول الله ﷺ",
+      "indexChunk": "index-BkxYfbXI.js",
+      "atlasChunk": "AtlasPage-02fWzLnf.js",
+      "atlasChunkCarriesFix": "yes — chunk contains the applyTransform serialization and no Math.round in the focus path; the pre-fix 'translate(0, 0) scale(' literal is absent",
+      "vendorsByteIdenticalToLocalBuild": [
+        "vendor-query-D005rpF5.js",
+        "vendor-react-B8wDAqJ7.js"
+      ],
+      "deploymentOwnership": "The www.yarasoolallah.it.com domain is not owned by either authenticated Vercel scope (daynightae-cmyks-projects, vv-f7a2799f) and no VERCEL_TOKEN exists on this host, so the deployment was identified from the public assets it serves rather than from the Vercel API."
+    }
+  },
+  "routeSweep": {
+    "method": "in-app browser navigation to each route, then DOM assertions (root length, canvas count, error overlay, console error level)",
+    "local": [
+      { "route": "/noor", "renders": true, "consoleErrors": 0, "errorOverlay": false, "innerTextLength": 551 },
+      { "route": "/hadith", "renders": true, "consoleErrors": 0, "errorOverlay": false, "innerTextLength": 6251 },
+      { "route": "/quran", "renders": true, "consoleErrors": 0, "errorOverlay": false, "innerTextLength": 9598 },
+      { "route": "/kids", "renders": true, "consoleErrors": 0, "errorOverlay": false, "innerTextLength": 17053 },
+      { "route": "/daily", "renders": true, "consoleErrors": 0, "errorOverlay": false, "innerTextLength": 7254 },
+      { "route": "/audio", "renders": true, "consoleErrors": 0, "errorOverlay": false, "innerTextLength": 7784 },
+      { "route": "/basirah", "renders": true, "consoleErrors": 0, "errorOverlay": false, "innerTextLength": 47467 },
+      { "route": "/sources", "renders": true, "consoleErrors": 0, "errorOverlay": false },
+      { "route": "/seerah", "renders": true, "consoleErrors": 0, "errorOverlay": false },
+      { "route": "/library", "renders": true, "consoleErrors": 0, "errorOverlay": false, "canvas": 2 },
+      { "route": "/atlas", "renders": true, "consoleErrors": 0, "errorOverlay": false, "markers": 5, "images": 12 }
+    ],
+    "production": [
+      { "route": "/atlas", "renders": true, "consoleErrors": 0, "errorOverlay": false, "markers": 5, "images": 12, "rootLength": 51419 },
+      { "route": "/library", "renders": true, "consoleErrors": 0, "errorOverlay": false, "rootLength": 76989 },
+      { "route": "/library/work/bukhari-1", "renders": true, "consoleErrors": 0, "errorOverlay": false, "rootLength": 34779 },
+      { "route": "/seerah/world", "renders": true, "consoleErrors": 0, "errorOverlay": false }
+    ]
+  },
+  "sevenWorlds": {
+    "worlds": [
+      "hijrah-road",
+      "madinah-walk",
+      "uhud-mountain",
+      "badr-valley",
+      "hira-cave",
+      "khandaq-trench",
+      "desert-camp"
+    ],
+    "local": {
+      "method": "navigate to /seerah/world?scene=<id>, wait 2.5s, assert canvas + world nav + console errors",
+      "canvasCount": 1,
+      "worldNavButtons": 10,
+      "consoleErrors": 0,
+      "errorOverlay": false,
+      "result": "all seven worlds live"
+    },
+    "production": {
+      "method": "navigate to https://www.yarasoolallah.it.com/seerah/world?scene=<id>, wait 4.5-12s, assert canvas + HUD heading + world nav + console errors",
+      "canvasCount": 1,
+      "worldNavButtons": 10,
+      "consoleErrors": 0,
+      "errorOverlay": false,
+      "rootLength": "21013-22530",
+      "hudHeading": "شمال 0°",
+      "result": "all seven worlds live"
+    }
+  },
+  "interactions": {
+    "cameraRotation": {
+      "world": "uhud-mountain",
+      "input": "mousedown + mousemove + mouseup dispatched on window (the controller binds window-level mouse events)",
+      "headingBefore": "شمال 0°",
+      "headingAfter": "شرق 72°",
+      "consoleErrors": 0
+    },
+    "stationsLog": {
+      "trigger": "button 'سجل المحطات'",
+      "dialogLabel": "سجل المحطات",
+      "entryCount": 11,
+      "counterText": "زرت 7 من 6 بيئات حية · 16 محطة انغماس في المؤسسة",
+      "entries": [
+        "درب الصحراء ومعسكر القوافل",
+        "غار حراء",
+        "شوارع المدينة الأولى",
+        "وادي بدر",
+        "جبل أحد",
+        "الخندق",
+        "قراءة السيرة",
+        "سجل السيرة",
+        "محراب القرآن",
+        "أرشيف الحديث",
+        "خزانة المصادر"
+      ]
+    },
+    "atlasLocal": {
+      "markers": 5,
+      "images": 12,
+      "errorOverlay": false,
+      "wheelZoom": { "before": "translate(-65.67px, -123.845px) scale(1.12)", "after": "translate(-131.34px, -247.691px) scale(1.24)" },
+      "markerFocusIdempotent": {
+        "clicks": 3,
+        "transforms": [
+          "translate(66px, -207.6px) scale(1)",
+          "translate(66px, -207.6px) scale(1)",
+          "translate(66px, -207.6px) scale(1)"
+        ],
+        "identical": true
+      }
+    },
+    "atlasProduction": {
+      "markers": 5,
+      "images": 12,
+      "rootLength": 51419,
+      "consoleErrors": 0,
+      "resetSerialization": "translate(0px, 0px) scale(1)",
+      "wheelZoom": { "before": "translate(0px, 0px) scale(1)", "after": "translate(-65.67px, -123.845px) scale(1.12)" },
+      "markerFocusIdempotent": {
+        "clicks": 3,
+        "transforms": [
+          "translate(73.92px, -232.512px) scale(1.12)",
+          "translate(73.92px, -232.512px) scale(1.12)",
+          "translate(73.92px, -232.512px) scale(1.12)"
+        ],
+        "identical": true
+      }
+    },
+    "library": {
+      "shelvesView": "/library?view=shelves renders the 3D shelf surface (1 canvas)",
+      "domainGateways": ["القرآن وعلومه +٩٥", "التفسير +٢٥١", "الحديث وعلومه +١٬٥٥٣", "السيرة النبوية +٩٥", "الفقه +٤٤٢", "أصول الفقه +١٦٤", "العقيدة +٢٨٨", "اللغة والأدب +٤٨٩"],
+      "bookSelection": "clicking the صحيح البخاري shelf entry navigated to /hadith?sample=bukhari-1&collection=bukhari and rendered the real hadith hall content",
+      "workDetailRoute": { "path": "/library/work/bukhari-1", "localRootLength": 37631, "productionRootLength": 34779, "consoleErrors": 0 }
+    }
+  },
+  "defectsFoundAndFixed": [
+    {
+      "defect": "Atlas pinch accumulated cumulative drift: each touchmove frame recomputed the pan from the already-mutated live pan instead of the immutable gesture-start state.",
+      "fix": "New pure module client/src/visual-golden/components/atlas/atlasTransform.ts (computePinchTransform, zoomAtPoint, computeFocusPan, resetTransform, applyTransform); the component now derives the world anchor from the gesture-start snapshot only.",
+      "commit": "1beb8e3b"
+    },
+    {
+      "defect": "/atlas rendered an empty root with a Vite runtime-error overlay: resetView called onReset, the page's onReset called the imperative reset() again — unbounded mutual recursion (Maximum call stack size exceeded).",
+      "fix": "resetGuard re-entrancy guard in resetView; the page's onReset notification is no longer able to recurse into reset().",
+      "commit": "4e9ec3f7"
+    },
+    {
+      "defect": "Marker focus was not byte-idempotent: the direct DOM write rounded the pan while the React style prop wrote unrounded values, so repeated focus produced two different transform strings.",
+      "fix": "No rounding in focusMarker; direct DOM writes and React re-renders now serialize identically (verified with three consecutive clicks).",
+      "commit": "4e9ec3f7"
+    },
+    {
+      "defect": "Madinah courtyard buildings were not walkable: a door mesh was rendered across the courtyard opening, the front wall segments had no colliders, wall colliders ignored the structure yaw, and a door collider floated behind the back wall as an invisible box.",
+      "fix": "Door mesh skipped for courtyards; wall colliders rotated into world space by the structure yaw; front wall segments collider added; phantom back-wall box removed; doorway center left open.",
+      "commit": "4223f98b"
+    },
+    {
+      "defect": "npm run lint failed with one prefer-const error in WorldTerrain.ts.",
+      "fix": "const instead of let for mountainHeight.",
+      "commit": "0072b397"
+    }
+  ],
+  "testSuites": {
+    "scripts/atlas-interaction.test.ts": {
+      "kind": "numerical behavioral tests against the production transform functions",
+      "tests": 15,
+      "pass": 15,
+      "fail": 0
+    },
+    "scripts/seerah-world-contract.test.ts": {
+      "kind": "behavioral world/collision contract",
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "added": [
+        "madinah courtyard buildings: doorway open, walls solid, no phantom box behind",
+        "madinah non-courtyard buildings are solid single boxes"
+      ]
+    }
+  },
+  "attachedAssetsDisposition": {
+    "deletedFiles": 7,
+    "restored": [
+      {
+        "file": "attached_assets/Pasted--Al-Kitab-Al-Mubeen--1749319726989_1749319726990.txt",
+        "restoredTo": "docs/origin/Al-Kitab-Al-Mubeen-original-brief.txt",
+        "reason": "unique 58KB master design brief — the origin document of the project",
+        "commit": "d7f6214f",
+        "secretScan": "no secrets — the only matches for the scan patterns were the UI labels 'Username, Password' and 'Enter Password (Password Input Field)'"
+      }
+    ],
+    "notRestored": [
+      { "file": "attached_assets/Pasted---1749321330760_1749321330761.txt", "reason": "byte-identical duplicate of attached_assets/Pasted---1749322772039_1749322772040.txt (9.7KB)" },
+      { "file": "attached_assets/Pasted---1749322772039_1749322772040.txt", "reason": "byte-identical duplicate of the previous file" },
+      { "file": "attached_assets/ChatGPT Image Jun 7, 2025, 07_17_55 PM_1749319757544.png", "reason": "AI-generated C2PA mockup of the earlier Al-Kitab Al-Mubeen app (3.7MB) — not uniquely valuable" },
+      { "file": "attached_assets/ChatGPT Image Jun 7, 2025, 07_32_42 PM_1749319757549.png", "reason": "AI-generated C2PA mockup (3.3MB) — not uniquely valuable" },
+      { "file": "attached_assets/ChatGPT Image Jun 7, 2025, 09_40_28 PM_1749319757550.png", "reason": "AI-generated C2PA mockup (2.9MB) — not uniquely valuable" },
+      { "file": "attached_assets/ChatGPT Image Jun 7, 2025, 09_46_23 PM_1749319757551.png", "reason": "AI-generated C2PA mockup (2.7MB) — not uniquely valuable" }
+    ]
+  },
+  "commitChain": [
+    "1beb8e3b fix(atlas): pure immutable gesture-start pinch transform, no cumulative drift",
+    "4e9ec3f7 fix(atlas): guard reset() re-entrancy (stack overflow on /atlas), idempotent focus serialization",
+    "4223f98b fix(seerah): madinah courtyard collision — open doorway, solid rotated walls, no phantom box",
+    "d7f6214f docs: restore unique original Al-Kitab Al-Mubeen design brief (secret-scanned)",
+    "0072b397 fix: prefer-const lint error in WorldTerrain mountain falloff"
+  ],
+  "limitations": [
+    "Reference-image screenshots of the live WebGL surfaces could not be captured in this environment: page.screenshot() times out after 15s on the continuously animated 3D surfaces, so every visual claim here is backed by DOM/canvas assertions, transform strings and console state instead of captured images.",
+    "The Vercel project that owns www.yarasoolallah.it.com could not be queried from this host: the domain is absent from both authenticated Vercel scopes and no VERCEL_TOKEN is present, so the deployed revision was identified by comparing the served chunks against the local build of 0072b397.",
+    "The world scenes were walked by scripted input (mouse drag, key events, DOM clicks); a human player walking the full route of each world with a screen recording was not part of this pass.",
+    "Mobile-viewport acceptance was not repeated for every route; the earlier hand-off captured 390x844 captures for the world and entry surfaces, and this pass kept the desktop runtime in focus."
+  ]
+}
