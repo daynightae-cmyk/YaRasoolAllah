@@ -17,6 +17,7 @@ import {
   computePinchTransform,
   MAX_ZOOM,
   MIN_ZOOM,
+  resetTransform,
   zoomAtPoint,
 } from "./atlasTransform";
 
@@ -118,21 +119,26 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
       const focused = computeFocusPan(targetX, targetY, vw, vh, zoom);
       pan.current = { x: focused.panX, y: focused.panY };
       dragStart.current.active = false;
-      const nx = Math.round(pan.current.x);
-      const ny = Math.round(pan.current.y);
-      stage.style.transform = applyTransform({ panX: nx, panY: ny, scale: zoom });
+      // No rounding here: the JSX style below serializes the same pan ref, so
+      // direct DOM writes and React re-renders produce byte-identical strings.
+      stage.style.transform = applyTransform({ panX: focused.panX, panY: focused.panY, scale: zoom });
       onFocus?.(id);
     },
     [markers, zoom, onFocus],
   );
 
+  // Re-entrancy guard: a page may wire onReset back to the imperative reset()
+  // handle; without this guard that wiring recurses until stack overflow.
+  const resetGuard = useRef(false);
   const resetView = useCallback(() => {
+    if (resetGuard.current) return;
+    resetGuard.current = true;
     pan.current = { x: 0, y: 0 };
     setZoom(initialZoom);
     const stage = stageRef.current;
-    if (!stage) return;
-    stage.style.transform = `translate(0, 0) scale(${initialZoom})`;
+    if (stage) stage.style.transform = applyTransform(resetTransform(initialZoom));
     if (onReset) onReset();
+    resetGuard.current = false;
   }, [initialZoom, onReset]);
 
   useImperativeHandle(ref, () => ({
