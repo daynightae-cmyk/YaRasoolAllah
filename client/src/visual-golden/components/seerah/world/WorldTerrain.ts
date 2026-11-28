@@ -282,7 +282,7 @@ export function generateWorldTerrain(
         if (d < 1) {
           const t = 1 - d;
           // Base mountain mass with Gaussian falloff
-          let mountainHeight = m.height * Math.pow(t, m.falloff ?? 2);
+          const mountainHeight = m.height * Math.pow(t, m.falloff ?? 2);
           // Ridgeline noise: irregular peaks along the ridge axis so the
           // mountain reads as natural rock, not a smooth bump.
           const ridgeNoise = fbm(
