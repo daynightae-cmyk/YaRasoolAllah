@@ -136,6 +136,64 @@ function woodTexture() {
   });
 }
 
+function leatherTexture() {
+  return canvasTexture(512, 1024, (ctx) => {
+    const random = seededRandom(77);
+    // Base leather gradient: dark brown to worn tan
+    const gradient = ctx.createLinearGradient(0, 0, 512, 1024);
+    gradient.addColorStop(0, "#3d2a18");
+    gradient.addColorStop(0.4, "#5d4037");
+    gradient.addColorStop(0.7, "#4a3728");
+    gradient.addColorStop(1, "#2a1b0e");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 512, 1024);
+    // Leather grain: fine random scratches and grain variation
+    for (let index = 0; index < 400; index += 1) {
+      const x = random() * 512;
+      const y = random() * 1024;
+      const len = 2 + random() * 12;
+      const alpha = 0.03 + random() * 0.08;
+      ctx.strokeStyle = `rgba(120, 80, 50, ${alpha})`;
+      ctx.lineWidth = 0.4 + random() * 1;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + Math.cos(random() * Math.PI * 2) * len, y + Math.sin(random() * Math.PI * 2) * len);
+      ctx.stroke();
+    }
+    // Scuff marks
+    for (let index = 0; index < 60; index += 1) {
+      const x = random() * 512;
+      const y = random() * 1024;
+      const r = 4 + random() * 20;
+      const alpha = 0.05 + random() * 0.1;
+      ctx.fillStyle = `rgba(100, 70, 40, ${alpha})`;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Edge wear
+    for (let index = 0; index < 30; index += 1) {
+      const x = random() * 512;
+      const y = random() * 1024;
+      const alpha = 0.1 + random() * 0.15;
+      ctx.fillStyle = `rgba(160, 120, 80, ${alpha})`;
+      ctx.fillRect(x, y, 3 + random() * 6, 1 + random() * 3);
+    }
+    // Page edges: cream bands at top and bottom of spine
+    ctx.fillStyle = "rgba(220, 210, 180, 0.85)";
+    ctx.fillRect(0, 0, 512, 14);
+    ctx.fillRect(0, 1024 - 14, 512, 14);
+    // Page edge wear
+    for (let index = 0; index < 20; index += 1) {
+      const x = random() * 512;
+      const alpha = 0.3 + random() * 0.4;
+      ctx.fillStyle = `rgba(200, 180, 140, ${alpha})`;
+      ctx.fillRect(x, 0, 3 + random() * 8, 8);
+      ctx.fillRect(x, 1024 - 8, 3 + random() * 8, 8);
+    }
+  });
+}
+
 function stoneTexture() {
   const texture = canvasTexture(512, 512, (ctx) => {
     const random = seededRandom(29);
@@ -396,7 +454,8 @@ function createLibraryScene(
   const plaster = plasterTexture();
   const carpet = carpetTexture();
   const mashrabiya = mashrabiyaTexture();
-  textures.push(wood, stone, plaster, carpet, mashrabiya);
+  const leather = leatherTexture();
+  textures.push(wood, stone, plaster, carpet, mashrabiya, leather);
 
   const woodMaterial = new THREE.MeshStandardMaterial({
     map: wood,
@@ -441,9 +500,10 @@ function createLibraryScene(
     metalness: 0.01,
   });
   const bookMaterial = new THREE.MeshStandardMaterial({
+    map: leather,
     color: 0xffffff,
-    roughness: 0.61,
-    metalness: 0.07,
+    roughness: 0.75,
+    metalness: 0.05,
   });
 
   // Shell ------------------------------------------------------------------
