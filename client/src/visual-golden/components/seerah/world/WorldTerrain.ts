@@ -800,15 +800,17 @@ export function generateWorldTerrain(
       group.add(frontWallRight);
       structureGeometries.push(frontWallRight.geometry);
 
-      // ---- Door ----
-      const door = new THREE.Mesh(
-        new THREE.BoxGeometry(doorW, doorH, 0.06),
-        doorMat,
-      );
-      door.position.set(0, -s.height / 2 + doorH / 2, s.depth / 2 - 0.031);
-      door.castShadow = true;
-      group.add(door);
-      structureGeometries.push(door.geometry);
+      // ---- Door ---- (courtyard buildings get an open front opening instead)
+      if (!isCourtyard) {
+        const door = new THREE.Mesh(
+          new THREE.BoxGeometry(doorW, doorH, 0.06),
+          doorMat,
+        );
+        door.position.set(0, -s.height / 2 + doorH / 2, s.depth / 2 - 0.031);
+        door.castShadow = true;
+        group.add(door);
+        structureGeometries.push(door.geometry);
+      }
 
       // ---- Courtyard opening (center opening for courtyard buildings) ----
       if (isCourtyard) {
@@ -908,32 +910,35 @@ export function generateWorldTerrain(
 
       // Collision geometry: solid box for non-courtyard, wall-only for courtyard
       if (isCourtyard) {
-        // Collision boxes for walls only (courtyard is open space)
-        collisionShapes.push({
-          type: "box",
-          center: new THREE.Vector3(s.x - s.width / 2 + wallThickness / 2, gy + s.height / 2, s.z),
-          size: new THREE.Vector3(wallThickness, s.height, s.depth),
-          rotation: new THREE.Euler(0, s.yaw ?? 0, 0),
-        });
-        collisionShapes.push({
-          type: "box",
-          center: new THREE.Vector3(s.x + s.width / 2 - wallThickness / 2, gy + s.height / 2, s.z),
-          size: new THREE.Vector3(wallThickness, s.height, s.depth),
-          rotation: new THREE.Euler(0, s.yaw ?? 0, 0),
-        });
-        collisionShapes.push({
-          type: "box",
-          center: new THREE.Vector3(s.x, gy + s.height / 2, s.z - s.depth / 2 + wallThickness / 2),
-          size: new THREE.Vector3(s.width - wallThickness * 2, s.height, wallThickness),
-          rotation: new THREE.Euler(0, s.yaw ?? 0, 0),
-        });
-        // Door collision
-        collisionShapes.push({
-          type: "box",
-          center: new THREE.Vector3(s.x, gy + doorH / 2, s.z - s.depth / 2 - 0.03),
-          size: new THREE.Vector3(doorW * 0.9, doorH * 0.9, 0.1),
-          rotation: new THREE.Euler(0, s.yaw ?? 0, 0),
-        });
+        // Wall-only collision boxes; the front center doorway stays OPEN.
+        // Local offsets are rotated into world space by the structure yaw so
+        // the OBB colliders line up with the rendered walls.
+        const yaw = s.yaw ?? 0;
+        const cos = Math.cos(yaw);
+        const sin = Math.sin(yaw);
+        const rot = new THREE.Euler(0, yaw, 0);
+        const pushWall = (lx: number, lz: number, sx: number, sy: number, sz: number) => {
+          collisionShapes.push({
+            type: "box",
+            center: new THREE.Vector3(
+              s.x + lx * cos + lz * sin,
+              gy + s.height / 2,
+              s.z - lx * sin + lz * cos,
+            ),
+            size: new THREE.Vector3(sx, sy, sz),
+            rotation: rot,
+          });
+        };
+        // Left / right walls
+        pushWall(-s.width / 2 + wallThickness / 2, 0, wallThickness, s.height, s.depth);
+        pushWall(s.width / 2 - wallThickness / 2, 0, wallThickness, s.height, s.depth);
+        // Back wall
+        pushWall(0, -s.depth / 2 + wallThickness / 2, s.width - wallThickness * 2, s.height, wallThickness);
+        // Front wall segments on either side of the doorway opening
+        const segW = Math.max(0.4, (s.width - doorW - wallThickness * 2) / 2);
+        pushWall(-s.width / 2 + wallThickness / 2 + segW / 2, s.depth / 2 - wallThickness / 2, segW, s.height, wallThickness);
+        pushWall(s.width / 2 - wallThickness / 2 - segW / 2, s.depth / 2 - wallThickness / 2, segW, s.height, wallThickness);
+        // No collision box across the doorway: the entrance must be walkable.
       } else {
         collisionShapes.push({
           type: "box",

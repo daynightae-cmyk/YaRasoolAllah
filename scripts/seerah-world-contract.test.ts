@@ -294,6 +294,89 @@ describe("procedural terrain (behavioral)", () => {
     for (const d of a.disposables) d();
     for (const d of b.disposables) d();
   });
+
+  it("madinah courtyard buildings: doorway open, walls solid, no phantom box behind", async () => {
+    const { generateWorldTerrain, sampleTerrainHeight } = await loadTerrain();
+    const { getWorldScene } = await loadRegistry();
+    const scene = getWorldScene("madinah-walk");
+    assert.ok(scene, "madinah-walk scene exists");
+    const courtyards = (scene.structures ?? []).filter((s) => s.courtyard === true);
+    assert.ok(courtyards.length >= 2, "madinah has courtyard buildings");
+
+    const terrain = generateWorldTerrain(scene, "balanced", false);
+    const { collisionShapes } = terrain;
+    const boxes = collisionShapes.filter((s) => s.type === "box") as Array<
+      Extract<(typeof collisionShapes)[number], { type: "box" }>
+    >;
+
+    // Same conservative-AABB conversion the FirstPersonController uses.
+    const toAABB = (b: (typeof boxes)[number]) => {
+      const half = b.size.clone().multiplyScalar(0.5);
+      if (!b.rotation) {
+        return {
+          minX: b.center.x - half.x, maxX: b.center.x + half.x,
+          minZ: b.center.z - half.z, maxZ: b.center.z + half.z,
+          minY: b.center.y - half.y, maxY: b.center.y + half.y,
+        };
+      }
+      const m = new THREE.Matrix4().makeRotationFromEuler(b.rotation);
+      const ext = new THREE.Vector3();
+      const c = new THREE.Vector3();
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+        c.set(sx * half.x, sy * half.y, sz * half.z).applyMatrix4(m);
+        ext.set(Math.max(ext.x, Math.abs(c.x)), Math.max(ext.y, Math.abs(c.y)), Math.max(ext.z, Math.abs(c.z)));
+      }
+      return {
+        minX: b.center.x - ext.x, maxX: b.center.x + ext.x,
+        minZ: b.center.z - ext.z, maxZ: b.center.z + ext.z,
+        minY: b.center.y - ext.y, maxY: b.center.y + ext.y,
+      };
+    };
+    const solids = boxes.map(toAABB);
+    const inside = (x: number, y: number, z: number) =>
+      solids.some((s) => x >= s.minX && x <= s.maxX && y >= s.minY && y <= s.maxY && z >= s.minZ && z <= s.maxZ);
+
+    for (const s of courtyards) {
+      const yaw = s.yaw ?? 0;
+      const cos = Math.cos(yaw), sin = Math.sin(yaw);
+      const gy = sampleTerrainHeight(terrain.ground, s.x, s.z);
+      const toWorld = (lx: number, lz: number) => ({ x: s.x + lx * cos + lz * sin, z: s.z - lx * sin + lz * cos });
+      const doorW = Math.max(0.6, s.width * 0.35);
+      const y = gy + s.height / 2;
+
+      // Doorway center (front opening) must be FREE — walkable entrance.
+      const doorFront = toWorld(0, s.depth / 2 + 0.3);
+      const doorInside = toWorld(0, 0);
+      assert.ok(!inside(doorFront.x, y, doorFront.z), `doorway front must be open at (${doorFront.x.toFixed(1)}, ${doorFront.z.toFixed(1)})`);
+      assert.ok(!inside(doorInside.x, y, doorInside.z), "courtyard interior must be open");
+
+      // Just off-center on the front wall the wall segment must be SOLID.
+      const off = Math.min(doorW / 2 + 0.5, s.width / 2 - 0.5);
+      const wallPt = toWorld(off, s.depth / 2);
+      assert.ok(inside(wallPt.x, y, wallPt.z), `front wall segment at +${off.toFixed(1)} must be solid`);
+
+      // Side wall must be SOLID.
+      const sidePt = toWorld(-s.width / 2 + 0.17, 0);
+      assert.ok(inside(sidePt.x, y, sidePt.z), "left wall must be solid");
+
+      // No collision box may float behind the back wall (old phantom box bug).
+      const behind = toWorld(0, -s.depth / 2 - 0.5);
+      assert.ok(!inside(behind.x, y, behind.z), "no invisible box behind the back wall");
+    }
+  });
+
+  it("madinah non-courtyard buildings are solid single boxes", async () => {
+    const { generateWorldTerrain } = await loadTerrain();
+    const { getWorldScene } = await loadRegistry();
+    const scene = getWorldScene("madinah-walk")!;
+    const plain = (scene.structures ?? []).filter((s) => !s.courtyard);
+    assert.ok(plain.length >= 5);
+    const { collisionShapes } = generateWorldTerrain(scene, "balanced", false);
+    const boxes = collisionShapes.filter((s) => s.type === "box");
+    // 4 boundary walls + 5 courtyard walls each + 1 solid per plain building
+    const courtyardWalls = (scene.structures ?? []).filter((s) => s.courtyard).length * 5;
+    assert.equal(boxes.length, 4 + courtyardWalls + plain.length);
+  });
 });
 
 describe("world atmosphere geometry (behavioral)", () => {
