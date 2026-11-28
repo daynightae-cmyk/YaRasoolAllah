@@ -1,0 +1,18 @@
+{
+    "source_count":  71,
+    "unique_hashes":  54,
+    "aliases":  17,
+    "existing_reused":  11,
+    "new_images":  43,
+    "individual_instructions":  71,
+    "manifest_records":  71,
+    "source_bytes":  206661707,
+    "new_image_bytes":  116291687,
+    "verified_reference_hashes":  71,
+    "errors":  [
+
+               ],
+    "repo_head":  "eab1ac1f20f3d0882e276df7f1f72e332b6f8d26",
+    "status":  "REFERENCE_HANDOFF_VERIFIED_NOT_RUNTIME_IMPLEMENTATION",
+    "originals_preserved":  true
+}

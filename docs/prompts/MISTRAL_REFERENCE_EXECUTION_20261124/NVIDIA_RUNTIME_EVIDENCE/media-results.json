@@ -1,0 +1,33 @@
+[
+  {
+    "name": "cosmos",
+    "http": 404,
+    "content_type": "text/plain; charset=utf-8",
+    "requestId": null,
+    "ms": 308,
+    "reason": "non-JSON response",
+    "pass": false
+  },
+  {
+    "name": "flux3",
+    "http": 200,
+    "content_type": "application/json",
+    "requestId": "18a97d0e-d7f0-49e9-9b08-13c239f09fbb",
+    "ms": 6149,
+    "ext": "jpg",
+    "meshCount": null,
+    "bytes": 137085,
+    "sha256": "a36e430c048e2a405dba17682e66522a9339b6b3fcb9297726ad6a193e0ac036",
+    "pass": true,
+    "example_only": false
+  },
+  {
+    "name": "trellis",
+    "http": 504,
+    "content_type": "",
+    "requestId": "56ac4abc-b491-42bf-9df8-027370cc4e47",
+    "ms": 12367,
+    "reason": "non-JSON response",
+    "pass": false
+  }
+]

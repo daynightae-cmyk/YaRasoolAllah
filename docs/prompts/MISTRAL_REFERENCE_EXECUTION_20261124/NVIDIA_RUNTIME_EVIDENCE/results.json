@@ -1,0 +1,89 @@
+[
+  {
+    "name": "nvidia",
+    "test": "models",
+    "http": 200,
+    "count": 32,
+    "ms": 275,
+    "relevant": [
+      "mistralai/mistral-large-4-1t-a52b",
+      "moonshotai/kimi-k3.1-pro",
+      "nvidia/cosmos-reason2-8b",
+      "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "nvidia/nemotron-3.5-bolt-e4b",
+      "nvidia/nemotron-3.5-content-safety",
+      "nvidia/nemotron-3.5-embed-1b",
+      "nvidia/nemotron-3.5-embed-8b",
+      "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/nv-embedqa-mistral-7b-v2"
+    ]
+  },
+  {
+    "name": "NVIDIA",
+    "test": "cosmos",
+    "error": "SyntaxError"
+  },
+  {
+    "name": "nvidia",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "test": "chat",
+    "error": "TimeoutError"
+  },
+  {
+    "name": "nvidia",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "test": "chat",
+    "http": 200,
+    "ttft_ms": 2399,
+    "first_text_ms": null,
+    "total_ms": 2982,
+    "output": "",
+    "reason_chars": 500,
+    "usage": null,
+    "pass": false
+  },
+  {
+    "name": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "test": "chat",
+    "http": 200,
+    "ttft_ms": 21160,
+    "first_text_ms": 21340,
+    "total_ms": 21340,
+    "output": "READY",
+    "reason_chars": 138,
+    "usage": {
+      "prompt_tokens": 23,
+      "completion_tokens": 34,
+      "total_tokens": 57,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 30
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "test": "chat",
+    "http": 200,
+    "ttft_ms": 2725,
+    "first_text_ms": 3075,
+    "total_ms": 3111,
+    "output": "READY",
+    "reason_chars": 186,
+    "usage": null,
+    "pass": true
+  },
+  {
+    "name": "NVIDIA",
+    "test": "trellis",
+    "error": "SyntaxError"
+  }
+]

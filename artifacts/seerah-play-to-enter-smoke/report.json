@@ -1,0 +1,114 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "steps": {
+    "gate": {
+      "tag": "BUTTON",
+      "text": "ادخل العالم الحيEnter the Seerah"
+    },
+    "entry": {
+      "scene": "desert-camp",
+      "worldScene": "desert-camp",
+      "path": "/seerah"
+    },
+    "flightStart": {
+      "flight": "active",
+      "x": "",
+      "z": "",
+      "yaw": "",
+      "prompt": ""
+    },
+    "flightSamples": [
+      {
+        "flight": "active",
+        "z": 0
+      },
+      {
+        "flight": "active",
+        "z": 95.98
+      },
+      {
+        "flight": "active",
+        "z": 95.98
+      },
+      {
+        "flight": "active",
+        "z": 94.98
+      },
+      {
+        "flight": "active",
+        "z": 92.55
+      },
+      {
+        "flight": "active",
+        "z": 90.52
+      },
+      {
+        "flight": "active",
+        "z": 87.81
+      },
+      {
+        "flight": "active",
+        "z": 80.41
+      },
+      {
+        "flight": "active",
+        "z": 74.74
+      },
+      {
+        "flight": "active",
+        "z": 72.91
+      },
+      {
+        "flight": "active",
+        "z": 71.62
+      },
+      {
+        "flight": "active",
+        "z": 70.3
+      },
+      {
+        "flight": "done",
+        "z": 70
+      }
+    ],
+    "flightFinal": {
+      "flight": "done",
+      "x": "0.00",
+      "z": "70.00",
+      "yaw": "0.000",
+      "prompt": ""
+    },
+    "prompt": "info-camp",
+    "interaction": {
+      "success": true,
+      "action": "navigate",
+      "url": "/seerah?chapter=hijra-to-madinah",
+      "search": "?chapter=hijra-to-madinah"
+    },
+    "returned": {
+      "path": "/seerah"
+    },
+    "hijrah": {
+      "scene": "hijrah-road",
+      "final": {
+        "flight": "done",
+        "x": "0.00",
+        "z": "150.00",
+        "yaw": "0.000",
+        "prompt": ""
+      }
+    },
+    "hijrahExited": true,
+    "mobile": {
+      "final": {
+        "flight": "done",
+        "x": "0.00",
+        "z": "70.00",
+        "yaw": "0.000",
+        "prompt": ""
+      }
+    }
+  },
+  "runtimeErrors": [],
+  "baseOverflow": true
+}

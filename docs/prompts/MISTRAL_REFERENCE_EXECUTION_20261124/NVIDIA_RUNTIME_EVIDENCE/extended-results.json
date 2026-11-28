@@ -1,0 +1,124 @@
+[
+  {
+    "model": "nvidia/nemotron-3.5-bolt-e4b",
+    "test": "chat",
+    "http": 200,
+    "pass": true,
+    "ttft_ms": 2590,
+    "first_text_ms": 2590,
+    "total_ms": 2607,
+    "output": "READY",
+    "tool_calls": [],
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 17,
+      "completion_tokens": 2,
+      "total_tokens": 19,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "reason_chars": 0
+  },
+  {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "test": "chat",
+    "http": 200,
+    "pass": true,
+    "ttft_ms": 2623,
+    "first_text_ms": 3543,
+    "total_ms": 3553,
+    "output": "READY",
+    "tool_calls": [],
+    "finish": "stop",
+    "reason_chars": 753
+  },
+  {
+    "model": "mistralai/mistral-large-4-1t-a52b",
+    "test": "chat",
+    "error": "TimeoutError",
+    "pass": false,
+    "total_ms": 50008
+  },
+  {
+    "model": "nvidia/nemotron-3.5-bolt-e4b",
+    "test": "tool",
+    "http": 200,
+    "pass": true,
+    "ttft_ms": 2997,
+    "first_text_ms": null,
+    "total_ms": 3013,
+    "output": "",
+    "tool_calls": [
+      {
+        "name": "lookup_demo",
+        "arguments": "{\"item\":\"lantern\"}"
+      }
+    ],
+    "finish": "tool_calls",
+    "usage": {
+      "prompt_tokens": 70,
+      "completion_tokens": 15,
+      "total_tokens": 85,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "reason_chars": 0
+  },
+  {
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "test": "tool",
+    "http": 200,
+    "pass": true,
+    "ttft_ms": 2898,
+    "first_text_ms": null,
+    "total_ms": 3137,
+    "output": "",
+    "tool_calls": [
+      {
+        "name": "lookup_demo",
+        "arguments": "{\"item\":\"lantern\"}"
+      }
+    ],
+    "finish": "tool_calls",
+    "reason_chars": 137
+  },
+  {
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "test": "vision",
+    "http": 200,
+    "pass": true,
+    "ttft_ms": 3301,
+    "first_text_ms": 3468,
+    "total_ms": 3469,
+    "output": "Red",
+    "tool_calls": [],
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 289,
+      "completion_tokens": 97,
+      "total_tokens": 386,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 94
+      }
+    },
+    "reason_chars": 341
+  },
+  {
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "test": "vision",
+    "error": "UND_ERR_CONNECT_TIMEOUT",
+    "pass": false,
+    "total_ms": 10196
+  }
+]

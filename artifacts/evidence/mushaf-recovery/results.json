@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1440,
+    "singleMushaf": true,
+    "openingRecords": 7,
+    "first": "2:1",
+    "next": "2:7",
+    "keyboardForwardBack": true,
+    "ayahSelection": true,
+    "touchCornerSingleTurn": "not applicable",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "singleMushaf": true,
+    "openingRecords": 7,
+    "first": "2:1",
+    "next": "2:7",
+    "keyboardForwardBack": true,
+    "ayahSelection": true,
+    "touchCornerSingleTurn": true,
+    "errors": []
+  },
+  {
+    "fullMotion": true,
+    "leafTransform": "matrix3d(0.990319, 0, 0.138812, 0, 0, 1, 0, 0, -0.138812, 0, 0.990319, 0, 0, 0, 1.66574, 1)",
+    "first": "2:1",
+    "afterTurn": "2:7",
+    "afterDrag": "2:12",
+    "pointerDrag": true
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "route": "/",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "title": "يا رسول الله ﷺ",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "route": "/quran",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "title": "القرآن الكريم",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "route": "/seerah",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "title": "السيرة النبوية",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "route": "/hadith",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "title": "أرشيف الحديث الشريف",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "title": "يا رسول الله ﷺ",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "route": "/quran",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "title": "القرآن الكريم",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "route": "/seerah",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "title": "السيرة النبوية",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "route": "/hadith",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "title": "أرشيف الحديث الشريف",
+    "errors": [],
+    "overflow": false
+  }
+]

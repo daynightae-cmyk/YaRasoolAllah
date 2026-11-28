@@ -1,5 +1,5 @@
 {
-  "origin": "http://127.0.0.1:3000",
+  "origin": "https://www.yarasoolallah.it.com",
   "expectedAdultTotal": 3517,
   "adultCandidateCount": 3513,
   "refusedAdultId": "youtube:wyAr0xvt43o",
@@ -58,31 +58,31 @@
     "attempts": [
       {
         "candidateId": "youtube:_-zUiPTdPhg",
-        "frameSrc": "https://www.youtube-nocookie.com/embed/_-zUiPTdPhg?autoplay=0&rel=0&enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A3000",
+        "frameSrc": "https://www.youtube-nocookie.com/embed/_-zUiPTdPhg?autoplay=0&rel=0&enablejsapi=1&origin=https%3A%2F%2Fwww.yarasoolallah.it.com",
         "srcCheck": {
           "host": "www.youtube-nocookie.com",
           "autoplay": "0",
           "rel": "0",
           "enablejsapi": "1",
-          "origin": "http://127.0.0.1:3000"
+          "origin": "https://www.yarasoolallah.it.com"
         },
         "state": "ready",
         "apiAttached": true,
         "samples": [
           {
-            "seconds": 4,
+            "seconds": 1,
             "duration": 2166,
-            "updatedAt": 1795760351568
+            "updatedAt": 1795761936153
           },
           {
-            "seconds": 11,
+            "seconds": 5,
             "duration": 2166,
-            "updatedAt": 1795760359174
+            "updatedAt": 1795761940236
           },
           {
-            "seconds": 19,
+            "seconds": 12,
             "duration": 2166,
-            "updatedAt": 1795760367146
+            "updatedAt": 1795761948235
           }
         ],
         "advancing": true
@@ -90,32 +90,32 @@
     ],
     "played": {
       "candidateId": "youtube:_-zUiPTdPhg",
-      "frameSrc": "https://www.youtube-nocookie.com/embed/_-zUiPTdPhg?autoplay=0&rel=0&enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A3000",
+      "frameSrc": "https://www.youtube-nocookie.com/embed/_-zUiPTdPhg?autoplay=0&rel=0&enablejsapi=1&origin=https%3A%2F%2Fwww.yarasoolallah.it.com",
       "samples": [
         {
-          "seconds": 4,
+          "seconds": 1,
           "duration": 2166,
-          "updatedAt": 1795760351568
+          "updatedAt": 1795761936153
         },
         {
-          "seconds": 11,
+          "seconds": 5,
           "duration": 2166,
-          "updatedAt": 1795760359174
+          "updatedAt": 1795761940236
         },
         {
-          "seconds": 19,
+          "seconds": 12,
           "duration": 2166,
-          "updatedAt": 1795760367146
+          "updatedAt": 1795761948235
         }
       ],
-      "savedSeconds": 19
+      "savedSeconds": 12
     }
   },
   "resume": {
-    "chipSeconds": 27,
+    "chipSeconds": 24,
     "afterResume": {
-      "seconds": 32,
-      "duration": 2167
+      "seconds": 29,
+      "duration": 2166
     }
   },
   "refused": {

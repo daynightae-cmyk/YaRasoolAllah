@@ -1,0 +1,821 @@
+﻿[
+    {
+        "category":  "archive",
+        "sha256":  "6410DE92F2827A72675E092952AF9534D425E64FCE6A0DF0DE6CAB37B9759D57",
+        "reference":  "artifacts/visual-references/approved/02_sources_archive.png",
+        "status":  "REUSED",
+        "bytes":  3341146,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 02_34_59 AM-2.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 03_01_25 AM-2.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_35_32 AM-2.png"
+                    ]
+    },
+    {
+        "category":  "archive",
+        "sha256":  "343C146B72D08434B1CA4E8156DA708618749AC51799D910BB82C773E1407316",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-02-digital-repository-hub.png",
+        "status":  "REUSED",
+        "bytes":  2673034,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\03_ARCHIVE_Repository.png"
+                    ]
+    },
+    {
+        "category":  "archive",
+        "sha256":  "D80A26F601EA4FBC8297B50DF1FEEBF0214278A95ED41ABFD1A99BCF64D0D264",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-11-reference-library-interface.png",
+        "status":  "REUSED",
+        "bytes":  2905887,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Archive Reference Library Interface-4.png"
+                    ]
+    },
+    {
+        "category":  "archive",
+        "sha256":  "EC1D2FD2C7D22A14134D5A01BB13DDC858C6107822D8C8114EBD618B441BCCCC",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-21-source-verification-desk.png",
+        "status":  "REUSED",
+        "bytes":  2732641,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 19, 2026, 10_29_12 PM-9.png"
+                    ]
+    },
+    {
+        "category":  "archive",
+        "sha256":  "7500089DBEB292517A26C2937058D22CA041153067E5CB8B724F466C0F5FF1F4",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-65-digital-heritage-collection.png",
+        "status":  "REUSED",
+        "bytes":  2822119,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Digital Archive_ Islamic Heritage Collection-9 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Digital Archive_ Islamic Heritage Collection-9.png"
+                    ]
+    },
+    {
+        "category":  "archive\\digitisation",
+        "sha256":  "193A63F17911F15AF28430C50C1BBAF7C2C9DD76F94A0E8A402938585E55FF69",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/digitisation/Ornate-Quran-Digitisation-Laboratory-16--1--193A63F179.png",
+        "status":  "IMPORTED",
+        "bytes":  2631187,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Quran Digitisation Laboratory-16 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Quran Digitisation Laboratory-16 (2).png"
+                    ]
+    },
+    {
+        "category":  "archive\\manuscripts",
+        "sha256":  "5C7B21A4A87E32B6A5608EAD4B7BB3CAEDA55A1C56618EF9C089F5A0222FE119",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/manuscripts/grand-manuscript-hall-5C7B21A4A8.png",
+        "status":  "IMPORTED",
+        "bytes":  3460419,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_30_00 AM-8.png"
+                    ]
+    },
+    {
+        "category":  "archive\\manuscripts",
+        "sha256":  "ECDD3784CFAF88BBE10D6807462F550068F7572ECD093024D4AB6C2E6A20542C",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/manuscripts/manuscript-exhibition-ECDD3784CF.png",
+        "status":  "IMPORTED",
+        "bytes":  3517232,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_29_48 AM-4.png"
+                    ]
+    },
+    {
+        "category":  "archive\\research",
+        "sha256":  "CED2AA3D30E0AEAA5E7AEE17AD0F6645409C13EACBB8DBBEF99A558E93CF50BF",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/research/manuscript-research-desk-CED2AA3D30.png",
+        "status":  "IMPORTED",
+        "bytes":  3369953,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_29_34 AM-9.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_30_02 AM-9.png"
+                    ]
+    },
+    {
+        "category":  "archive\\verification",
+        "sha256":  "08F7B83E0733BB14DF8240C3D8CF1F4770F5B2029CBAA44DE7D0E32004B87AF1",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/verification/source-verification-chamber-08F7B83E07.png",
+        "status":  "IMPORTED",
+        "bytes":  3253343,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_29_35 AM-10.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_30_04 AM-10.png"
+                    ]
+    },
+    {
+        "category":  "assets-kids",
+        "sha256":  "BBAB71ABC280DC357FA62762E09F36D6544D3F0517DD00460B66D46664B51460",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-44-camel-mascot.png",
+        "status":  "REUSED",
+        "bytes":  2027593,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 24, 2026, 01_47_26 PM-1.png"
+                    ]
+    },
+    {
+        "category":  "assets-kids",
+        "sha256":  "D239792BDB71846BF746688E075EDB985CE28421526DE427442F1FE92F3F67C7",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-45-fennec-fox-mascot.png",
+        "status":  "REUSED",
+        "bytes":  1907074,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 24, 2026, 01_47_26 PM-2.png"
+                    ]
+    },
+    {
+        "category":  "assets-kids",
+        "sha256":  "57EB2B04C27487F0E47F7BB7B876566DCBB3EF38407020C8D5D3EF4DABBAD421",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-46-golden-lantern.png",
+        "status":  "REUSED",
+        "bytes":  1856140,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 24, 2026, 01_47_28 PM-3.png"
+                    ]
+    },
+    {
+        "category":  "assets-kids",
+        "sha256":  "CE7D626D5954A7289CA99C621CE75513297064B310857310BFEF3D8F40920702",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-47-date-palm.png",
+        "status":  "REUSED",
+        "bytes":  1935087,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 24, 2026, 01_47_31 PM-6.png"
+                    ]
+    },
+    {
+        "category":  "assets-kids",
+        "sha256":  "5AEA9C0524BC2CF06145E6A718177D99A77CBDC7116A289BA28C7D6786D2F096",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-48-stone-water-well.png",
+        "status":  "REUSED",
+        "bytes":  1933944,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 24, 2026, 01_47_32 PM-7.png"
+                    ]
+    },
+    {
+        "category":  "assets-kids",
+        "sha256":  "C0095D76945ED2E4828FCB545016A525B111B1F0DB23A8511EF2BC757795C6BF",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-49-desert-tent.png",
+        "status":  "REUSED",
+        "bytes":  2328638,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 24, 2026, 01_47_33 PM-8.png"
+                    ]
+    },
+    {
+        "category":  "assets-kids",
+        "sha256":  "E4FE7F2AD3397FD6D565686F7B3009C728280705CD5FCA7AB42564177520B723",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-50-clay-jug-bowl.png",
+        "status":  "REUSED",
+        "bytes":  1915662,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 24, 2026, 01_47_34 PM-9.png"
+                    ]
+    },
+    {
+        "category":  "assets-kids",
+        "sha256":  "01FF46B8AD7DC39AAFA051B1B7C379C7DEFD4C7003A2ACAC2BCD26D24C7CDB57",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-51-owl-mascot.png",
+        "status":  "REUSED",
+        "bytes":  1922159,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 24, 2026, 01_47_35 PM-10.png"
+                    ]
+    },
+    {
+        "category":  "assets-rooms",
+        "sha256":  "D73B2D34A7CA2C6896F01FC439B63DEAC46BE6A6C32845DB8C19390FF1D5A47A",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-10-manuscript-restoration-diorama.png",
+        "status":  "REUSED",
+        "bytes":  3028271,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Arabesque Manuscript Restoration Workshop-14 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Arabesque Manuscript Restoration Workshop-14.png"
+                    ]
+    },
+    {
+        "category":  "assets-rooms",
+        "sha256":  "87C8D1220AC8201D21926F93987C536300A0A0959F3F5A15E687B31E9E52AB9A",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-54-digital-quran-learning-studio.png",
+        "status":  "REUSED",
+        "bytes":  2826509,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Luxurious Digital Quran Learning Studio-10 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Luxurious Digital Quran Learning Studio-10.png"
+                    ]
+    },
+    {
+        "category":  "assets-rooms",
+        "sha256":  "D46287266AC684E3F32744D3F8154FC5246383841B3ED68B57DE7C7F11E284EF",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-55-archive-diorama.png",
+        "status":  "REUSED",
+        "bytes":  3000596,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Archive Diorama-8 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Archive Diorama-8.png"
+                    ]
+    },
+    {
+        "category":  "assets-rooms",
+        "sha256":  "BAAEE8C5832AAEEE362C74828A68AD7A4C549010AFCEBEFF057DFA9290C0538F",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-56-archive-office.png",
+        "status":  "REUSED",
+        "bytes":  2963790,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Archive Office-7 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Archive Office-7.png"
+                    ]
+    },
+    {
+        "category":  "assets-rooms",
+        "sha256":  "FC4CE59A7B21C2025DD977264AEF9541DD8D8AAAC37C34383730A65565CC8A2A",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-57-library-sunset-hall.png",
+        "status":  "REUSED",
+        "bytes":  3089467,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Library at Sunset-1 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Library at Sunset-1.png"
+                    ]
+    },
+    {
+        "category":  "assets-rooms",
+        "sha256":  "4BCE07CBD07AA5FCE1D51717E0F4897C28DB00B99D8A1BD8CA36D22B604C6B07",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-58-library-courtyard-diorama.png",
+        "status":  "REUSED",
+        "bytes":  2908213,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Library Diorama-2 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Library Diorama-2.png"
+                    ]
+    },
+    {
+        "category":  "assets-rooms",
+        "sha256":  "C4CF50EB2DAA44DB7D7036A1E9C8A2BE05AADB9BA5F658E7629E4D629565A813",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-59-manuscript-workshop.png",
+        "status":  "REUSED",
+        "bytes":  2772552,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Manuscript Restoration Workshop-13 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Manuscript Restoration Workshop-13.png"
+                    ]
+    },
+    {
+        "category":  "assets-rooms",
+        "sha256":  "D214A2650A7016B254407C7FCB1F26E58F90FB89995BEBC9FCEBA9976D669705",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-60-quran-recording-console.png",
+        "status":  "REUSED",
+        "bytes":  2813063,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Quran Recording Studio-5 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Quran Recording Studio-5.png"
+                    ]
+    },
+    {
+        "category":  "assets-rooms",
+        "sha256":  "7D68C2194E00C77E0E63F882EDC0FEB67DF39753A3C211F1AA356DE0CA10EE41",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-61-quran-research-library.png",
+        "status":  "REUSED",
+        "bytes":  3265358,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Quran Research Library-11 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Quran Research Library-11.png"
+                    ]
+    },
+    {
+        "category":  "assets-rooms",
+        "sha256":  "ACF44129FF6AC72DE69ECC2396455203DC62BD49FEBF035F1CC708A38E4B70EC",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-62-recitation-studio-set.png",
+        "status":  "REUSED",
+        "bytes":  2457639,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Quran Recitation Studio Set-4 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Quran Recitation Studio Set-4.png"
+                    ]
+    },
+    {
+        "category":  "atlas",
+        "sha256":  "39526F27691275B57AC7ABAF8770EA7EAC2233068710BD6F31CE5B5777835039",
+        "reference":  "artifacts/visual-references/approved/08_interactive_atlas.png",
+        "status":  "REUSED",
+        "bytes":  3409016,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\09_ATLAS_Interactive.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 02_35_04 AM-8.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 03_01_36 AM-8.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_35_59 AM-8.png"
+                    ]
+    },
+    {
+        "category":  "atlas",
+        "sha256":  "6E1B1D8031DBC2A93DC326686E617372F250A06B73EEC6FFAF1CCCEFF4FB12B5",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/atlas/REF-16-relief-table-atlas.png",
+        "status":  "REUSED",
+        "bytes":  3130157,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 19, 2026, 10_29_07 PM-5.png"
+                    ]
+    },
+    {
+        "category":  "audio",
+        "sha256":  "D010451B0B74D7393686B5B4EB99E8328544ACBADD6D710AF338B239D6B9C42A",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/audio/REF-71-noble-quran-recitation-studio.png",
+        "status":  "REUSED",
+        "bytes":  2519079,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Noble Qur’an Recitation Studio-3.png"
+                    ]
+    },
+    {
+        "category":  "audio\\recitation-studio",
+        "sha256":  "C0A2C9309316EAD08B2DDBA65EC658A5065404E3FE8AC712B7BF1B1CF61758D5",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/audio/recitation-studio/golden-recitation-room-C0A2C93093.png",
+        "status":  "IMPORTED",
+        "bytes":  3052554,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_29_58 AM-7.png"
+                    ]
+    },
+    {
+        "category":  "audio\\recitation-studio",
+        "sha256":  "A94A5D89FC961BFFB16828DB099B3CCB88BA36C04AA97904485CCF0216191E36",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/audio/recitation-studio/sapphire-recording-studio-A94A5D89FC.png",
+        "status":  "IMPORTED",
+        "bytes":  3011438,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_29_51 AM-6.png"
+                    ]
+    },
+    {
+        "category":  "entrance",
+        "sha256":  "037F00949B05DA7178735BEB63C07593BE90C887AD44368FA1830E85C9F88949",
+        "reference":  "artifacts/visual-references/approved/01_home_living_seerah.png",
+        "status":  "REUSED",
+        "bytes":  3340417,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 02_34_58 AM-1.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 03_01_23 AM-1.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_34_54 AM-1.png"
+                    ]
+    },
+    {
+        "category":  "entrance",
+        "sha256":  "091494AFC07D8C06B43A51F9DD50484C8B05E16C9AD73632CC36C6EBDDAF52C9",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-12-cinematic-door-threshold.png",
+        "status":  "REUSED",
+        "bytes":  2813642,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 19, 2026, 10_29_02 PM-1.png"
+                    ]
+    },
+    {
+        "category":  "entrance",
+        "sha256":  "35191F8B122ABCAFA065DBD6125F6AA3E170005445E9C05B36DD569142FDFABA",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-23-living-seerah-portal-crossroads.png",
+        "status":  "REUSED",
+        "bytes":  3312739,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 19, 2026, 10_29_14 PM-10.png"
+                    ]
+    },
+    {
+        "category":  "entrance",
+        "sha256":  "74D530DB29482BAC31BEC36842816150DAE45802B98FE23E0CE61A82F4A007B3",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-69-living-seerah-home-alternative.png",
+        "status":  "REUSED",
+        "bytes":  2980486,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Living Seerah_ An Immersive Islamic Dashboard-1 - Copy.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Living Seerah_ An Immersive Islamic Dashboard-1.png"
+                    ]
+    },
+    {
+        "category":  "hadith",
+        "sha256":  "7FD019375077420870AA0D4BCD8F575755C77E86EB9725C25EB0E47FABF151A0",
+        "reference":  "artifacts/visual-references/approved/04_hadith_hall.png",
+        "status":  "REUSED",
+        "bytes":  3069595,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\08_HADITH_Wisdom_Hall.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 02_35_00 AM-4.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 03_01_28 AM-4.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_35_39 AM-4.png"
+                    ]
+    },
+    {
+        "category":  "kids",
+        "sha256":  "DB6A92410C285EFE37B1E65E5BA6510EB75E5B084556D4BECE741AF967AD8DC2",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-05-islamic-kids-world.png",
+        "status":  "REUSED",
+        "bytes":  3021639,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\06_KIDS_Learning_World.png"
+                    ]
+    },
+    {
+        "category":  "kids",
+        "sha256":  "0FCBADB059316F7E016CB9D7003ED12B7C8F12F7A3BAA83509C0A4B7DDA11AA2",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-53-childrens-learning-corner.png",
+        "status":  "REUSED",
+        "bytes":  2900170,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Islamic Children’s Learning Corner-6.png"
+                    ]
+    },
+    {
+        "category":  "library",
+        "sha256":  "40ACD5894CE4D44A360E323FE795992A2801384CC91E28342522DFEE183C1D15",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-01-grand-library-hub.png",
+        "status":  "REUSED",
+        "bytes":  2823643,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\02_LIBRARY_Grand_3D.png"
+                    ]
+    },
+    {
+        "category":  "library",
+        "sha256":  "35A58BE0E05567A9F116019DAEE8880341F92138989FD00AB2FF082A0C53FDFF",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png",
+        "status":  "REUSED",
+        "bytes":  2532772,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\05_SCHOLARS_Cards.png"
+                    ]
+    },
+    {
+        "category":  "library",
+        "sha256":  "5E430311427872EEE9B5885E4AB0BA7E9479F0C747BB31629DBF70267C9E4B42",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-52-daily-learning-lounge.png",
+        "status":  "REUSED",
+        "bytes":  2799666,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Daily Learning Lounge Library-5.png"
+                    ]
+    },
+    {
+        "category":  "library",
+        "sha256":  "7013173A4800D7F376656B3659BFF77858386042D7940F23753E4EA3437A1776",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-66-grand-recitation-library-interior.png",
+        "status":  "REUSED",
+        "bytes":  3111141,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Grand Islamic Recitation Library-2.png"
+                    ]
+    },
+    {
+        "category":  "library",
+        "sha256":  "201763FD2F25FE173DF2A0C33F7547AEF92A5E51F927277121684E02EF257DA7",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-67-digital-library-dashboard.png",
+        "status":  "REUSED",
+        "bytes":  2562027,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Islamic Digital Library Dashboard-3 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Islamic Digital Library Dashboard-3.png"
+                    ]
+    },
+    {
+        "category":  "library",
+        "sha256":  "A1AC021127BA144468DEE5C8D3E1B043EF8D79961C5E2F65C5671BA132FF7E76",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-68-living-seerah-library-work-detail.png",
+        "status":  "REUSED",
+        "bytes":  2451596,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Living Seerah Library Interface-12 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Living Seerah Library Interface-12.png"
+                    ]
+    },
+    {
+        "category":  "library\\grand-hall",
+        "sha256":  "606AA609836B5B9D09CB5BA2C255E7803B9E789884A970388FED84512758B16A",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/grand-hall/grand-library-golden-hall-606AA60983.png",
+        "status":  "IMPORTED",
+        "bytes":  3546538,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_29_23 AM-1.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_29_44 AM-1.png"
+                    ]
+    },
+    {
+        "category":  "library\\grand-hall",
+        "sha256":  "0FA02E2A1B7517AA73938999E0C5DB59C729E124ADB459D4826444249847BA5F",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/grand-hall/grand-library-sapphire-dome-0FA02E2A1B.png",
+        "status":  "IMPORTED",
+        "bytes":  3552511,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_29_45 AM-2.png"
+                    ]
+    },
+    {
+        "category":  "library\\reading-rooms",
+        "sha256":  "8E8E32AFBD6A3F8760540A097EE3576ACB91AFF8E7B364D55810A032FFAEBE94",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/reading-rooms/daylight-reading-desk-8E8E32AFBD.png",
+        "status":  "IMPORTED",
+        "bytes":  3463469,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_29_46 AM-3.png"
+                    ]
+    },
+    {
+        "category":  "library\\reading-rooms",
+        "sha256":  "BEC34F60A35D20F99D4015EBA393D996CFB94CE6DCFFCB27659D26B20CD8E081",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/reading-rooms/Ornate-Islamic-Reading-Library-Diorama-17--1--BEC34F60A3.png",
+        "status":  "IMPORTED",
+        "bytes":  3161766,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Reading Library Diorama-17 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Islamic Reading Library Diorama-17 (2).png"
+                    ]
+    },
+    {
+        "category":  "media",
+        "sha256":  "7D4E689417B1E9B63BA5B3A4C220EAEBD980FF5D6A1C5F28194DEE45EE860EF4",
+        "reference":  "artifacts/visual-references/candidates/04_noor_media_theatre.png",
+        "status":  "REUSED",
+        "bytes":  2646446,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\04_NOOR_MEDIA_THEATRE.png"
+                    ]
+    },
+    {
+        "category":  "quran",
+        "sha256":  "8A551F55EF36158A9C8721C3F4E269B70F6F2624F154347C885242C2264F0C20",
+        "reference":  "artifacts/visual-references/approved/03_quran_chamber.png",
+        "status":  "REUSED",
+        "bytes":  3036352,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\07_QURAN_Knowledge_Chamber.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 02_35_00 AM-3.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 03_01_26 AM-3.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_35_36 AM-3.png"
+                    ]
+    },
+    {
+        "category":  "quran",
+        "sha256":  "4BE21D914858AD91662D44D940839037499265FE1050651CB33F7C0550419A3B",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-18-quran-hadith-study-desk.png",
+        "status":  "REUSED",
+        "bytes":  2761602,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 19, 2026, 10_29_10 PM-7.png"
+                    ]
+    },
+    {
+        "category":  "quran",
+        "sha256":  "559A6BDF1C77B55FB0B806F965F0160D85D7CCE1CDB53C2DCBEA1482455EB881",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-63-quran-studio-reader-dashboard.png",
+        "status":  "REUSED",
+        "bytes":  2666278,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Quran Studio Reading Dashboard-6 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Ornate Quran Studio Reading Dashboard-6.png"
+                    ]
+    },
+    {
+        "category":  "quran",
+        "sha256":  "C4FF28A260F9A65871820D623F777F51F2FB2D579859A3B01AEAD34380B93BCE",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-64-surah-fatiha-dashboard.png",
+        "status":  "REUSED",
+        "bytes":  2631404,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\Surah Al-Fātiḥah Quran Dashboard-15 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\Surah Al-Fātiḥah Quran Dashboard-15.png"
+                    ]
+    },
+    {
+        "category":  "quran\\cinematic-studio",
+        "sha256":  "502626D004501C548990860379C209A40804F278645F73F03CE5A076D6BFD3DB",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/cinematic-studio/royal-quran-studio-stage-502626D004.png",
+        "status":  "IMPORTED",
+        "bytes":  3138599,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_29_49 AM-5.png"
+                    ]
+    },
+    {
+        "category":  "seerah",
+        "sha256":  "1CD0DA2F6712723C75535EDA6D4C090F2D50B75CE4CD2035BB4040887211AB5A",
+        "reference":  "artifacts/visual-references/approved/05_seerah_madinah.png",
+        "status":  "REUSED",
+        "bytes":  3346235,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 02_35_01 AM-5.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 03_01_29 AM-5.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_31_22 AM.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_35_46 AM-5.png"
+                    ]
+    },
+    {
+        "category":  "seerah",
+        "sha256":  "38969ABFF5666B958260823412AA4B86CEA7FD1A0AC469C5D41BC27D4FDEC429",
+        "reference":  "artifacts/visual-references/approved/06_seerah_hijrah.png",
+        "status":  "REUSED",
+        "bytes":  3500082,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\10_HIJRAH_Seerah_World.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 02_35_02 AM-6.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 03_01_31 AM-6.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_35_52 AM-6.png"
+                    ]
+    },
+    {
+        "category":  "seerah",
+        "sha256":  "10F58F29B6C2EBB645F170A223EA7EA5314BF677D0765904B3354EEC886967CB",
+        "reference":  "artifacts/visual-references/approved/07_seerah_ghazawat.png",
+        "status":  "REUSED",
+        "bytes":  3259225,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 02_35_03 AM-7.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 03_01_32 AM-7.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_30_52 AM.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_35_54 AM-7.png"
+                    ]
+    },
+    {
+        "category":  "seerah",
+        "sha256":  "04D3DB27A4C5E5A1B71EB0AB2100A76BAD27B3AC5C1BFB15D36940949A250EDD",
+        "reference":  "artifacts/visual-references/approved/09_seerah_timeline.png",
+        "status":  "REUSED",
+        "bytes":  3164680,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 02_35_05 AM-9.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 03_01_37 AM-9.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_31_13 AM.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_36_03 AM-9.png"
+                    ]
+    },
+    {
+        "category":  "seerah",
+        "sha256":  "B0DE5FCBA83FE06C790D101C32AE1FC3C024BB2484AF1257FD2B91161EB4AF0D",
+        "reference":  "artifacts/visual-references/approved/10_seerah_personalities.png",
+        "status":  "REUSED",
+        "bytes":  3341411,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 02_35_06 AM-10.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 23, 2026, 03_01_39 AM-10.png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 25, 2026, 01_36_06 AM-10.png"
+                    ]
+    },
+    {
+        "category":  "seerah",
+        "sha256":  "BE19AC1E316C6C0138F6ECDA27257F1C38DA79D6BC839E1EF92280A76437E74B",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-13-hijrah-landscape-journey.png",
+        "status":  "REUSED",
+        "bytes":  3013926,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 19, 2026, 10_29_04 PM-2.png"
+                    ]
+    },
+    {
+        "category":  "seerah",
+        "sha256":  "3D68CC68F30B208FBF821B9882684DCEBCBD8541797C1B276A0C436CF041B69D",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-14-madinah-courtyard-gate.png",
+        "status":  "REUSED",
+        "bytes":  2937985,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 19, 2026, 10_29_05 PM-3.png"
+                    ]
+    },
+    {
+        "category":  "seerah",
+        "sha256":  "51115C1E8E26F4813EC37159AEF367AA031599407A5270A97F1987F1901FA7D5",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-15-ghazawat-landscape-gate.png",
+        "status":  "REUSED",
+        "bytes":  2799891,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 19, 2026, 10_29_06 PM-4.png"
+                    ]
+    },
+    {
+        "category":  "seerah",
+        "sha256":  "34F274DB33BCF238F76C9C9AB1D416FED68DB6AE948B23F1D916A20074550118",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-17-timeline-walkthrough-gallery.png",
+        "status":  "REUSED",
+        "bytes":  3057324,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 19, 2026, 10_29_09 PM-6.png"
+                    ]
+    },
+    {
+        "category":  "seerah",
+        "sha256":  "DEE38F9AC8FFD63CF71B1575ABBC0AD78A5DD4FACE4233D143B4D285DCAB3F4B",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-19-personality-relations-parchment.png",
+        "status":  "REUSED",
+        "bytes":  3379084,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\ChatGPT Image Nov 19, 2026, 10_29_11 PM-8 - Copy.png"
+                    ]
+    },
+    {
+        "category":  "seerah\\ghazawat",
+        "sha256":  "149BCB56BC925F8F76B236D575CFA056BA91A6B4D9900D640D1A1D7D1715F7EB",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/ghazawat/The-Expedition-of-Badr-Archive-Interface-18--1--149BCB56BC.png",
+        "status":  "IMPORTED",
+        "bytes":  2696792,
+        "sources":  [
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Expedition of Badr Archive Interface-18 (1).png",
+                        "C:\\Users\\day night\\Downloads\\New folder\\The Expedition of Badr Archive Interface-18 (2).png"
+                    ]
+    },
+    {
+        "category":  "seerah\\world-scenes",
+        "sha256":  "3D6E5272CB62C09A05C62E1009250DFAA8121A16F274CC54FB226D5D33C08E55",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/world-scenes/84222_seerah_hijrah_overview-3D6E5272CB.png",
+        "status":  "IMPORTED",
+        "bytes":  334111,
+        "sources":  [
+                        "K:\\Knoux Projects\\YaRasoolAllah\\YRA_ULTIMATE_MULTIPLATFORM_PACK\\YRA_REFERENCE_PACK\\03_IMMERSIVE_SEERAH\\84222_seerah_hijrah_overview.png"
+                    ]
+    },
+    {
+        "category":  "seerah\\world-scenes",
+        "sha256":  "0D8DE9FC6E8039CE5C9527474C66014877385D4144D3E14780BF4657CF476219",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/world-scenes/84223_hijrah_night-0D8DE9FC6E.png",
+        "status":  "IMPORTED",
+        "bytes":  301511,
+        "sources":  [
+                        "K:\\Knoux Projects\\YaRasoolAllah\\YRA_ULTIMATE_MULTIPLATFORM_PACK\\YRA_REFERENCE_PACK\\03_IMMERSIVE_SEERAH\\84223_hijrah_night.png"
+                    ]
+    },
+    {
+        "category":  "seerah\\world-scenes",
+        "sha256":  "99CCB6017ADDF30F6DC77BED32006EF6EA4851B6FC45EDE685B624887C177B16",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/world-scenes/84224_badr_immersive-99CCB6017A.png",
+        "status":  "IMPORTED",
+        "bytes":  312252,
+        "sources":  [
+                        "K:\\Knoux Projects\\YaRasoolAllah\\YRA_ULTIMATE_MULTIPLATFORM_PACK\\YRA_REFERENCE_PACK\\03_IMMERSIVE_SEERAH\\84224_badr_immersive.png"
+                    ]
+    },
+    {
+        "category":  "seerah\\world-scenes",
+        "sha256":  "D1B31370E0DDC9C609C4B55D03A4023FE9ADD781F2ED523EB502C45ABA39DC74",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/world-scenes/84225_fath_makkah-D1B31370E0.png",
+        "status":  "IMPORTED",
+        "bytes":  319416,
+        "sources":  [
+                        "K:\\Knoux Projects\\YaRasoolAllah\\YRA_ULTIMATE_MULTIPLATFORM_PACK\\YRA_REFERENCE_PACK\\03_IMMERSIVE_SEERAH\\84225_fath_makkah.png"
+                    ]
+    },
+    {
+        "category":  "seerah\\world-scenes",
+        "sha256":  "38838D564BF96F0FA159FEC9C9FDF0D264EF768AD91ED7985497D133D946FCE0",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/world-scenes/84226_hijrah_thawr-38838D564B.png",
+        "status":  "IMPORTED",
+        "bytes":  394446,
+        "sources":  [
+                        "K:\\Knoux Projects\\YaRasoolAllah\\YRA_ULTIMATE_MULTIPLATFORM_PACK\\YRA_REFERENCE_PACK\\03_IMMERSIVE_SEERAH\\84226_hijrah_thawr.png"
+                    ]
+    },
+    {
+        "category":  "seerah\\world-scenes",
+        "sha256":  "F01376F53E5068269D933FBE5677282D5C980EE5D96F3D17C9AA5A1A22C4CBC0",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/world-scenes/84227_badr_timeline-F01376F53E.png",
+        "status":  "IMPORTED",
+        "bytes":  354918,
+        "sources":  [
+                        "K:\\Knoux Projects\\YaRasoolAllah\\YRA_ULTIMATE_MULTIPLATFORM_PACK\\YRA_REFERENCE_PACK\\03_IMMERSIVE_SEERAH\\84227_badr_timeline.png"
+                    ]
+    },
+    {
+        "category":  "seerah\\world-scenes",
+        "sha256":  "EA66F5C1A96D527E969D0EC603B012CD58976E24C2D3C38A552302379A38609A",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/world-scenes/84228_madinah_walk-EA66F5C1A9.png",
+        "status":  "IMPORTED",
+        "bytes":  379218,
+        "sources":  [
+                        "K:\\Knoux Projects\\YaRasoolAllah\\YRA_ULTIMATE_MULTIPLATFORM_PACK\\YRA_REFERENCE_PACK\\03_IMMERSIVE_SEERAH\\84228_madinah_walk.png"
+                    ]
+    },
+    {
+        "category":  "seerah\\world-scenes",
+        "sha256":  "79080F04D032FD018459286982B8244C3CBE818A14E49117DBFF26FF5D781253",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/world-scenes/84229_makkah_before_islam-79080F04D0.png",
+        "status":  "IMPORTED",
+        "bytes":  344345,
+        "sources":  [
+                        "K:\\Knoux Projects\\YaRasoolAllah\\YRA_ULTIMATE_MULTIPLATFORM_PACK\\YRA_REFERENCE_PACK\\03_IMMERSIVE_SEERAH\\84229_makkah_before_islam.png"
+                    ]
+    },
+    {
+        "category":  "seerah\\world-scenes",
+        "sha256":  "E5808D63FABF687022F7849ED8A5503534D45913F08404703CD8FFE0CA20BC24",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/world-scenes/84230_hijrah_desert-E5808D63FA.png",
+        "status":  "IMPORTED",
+        "bytes":  321968,
+        "sources":  [
+                        "K:\\Knoux Projects\\YaRasoolAllah\\YRA_ULTIMATE_MULTIPLATFORM_PACK\\YRA_REFERENCE_PACK\\03_IMMERSIVE_SEERAH\\84230_hijrah_desert.png"
+                    ]
+    },
+    {
+        "category":  "seerah\\world-scenes",
+        "sha256":  "BF9D3F549EF3752C43F519A57FD4E3570B19AA9B84B9EF5581FCD0F334C16CFD",
+        "reference":  "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/world-scenes/84231_hira-BF9D3F549E.png",
+        "status":  "IMPORTED",
+        "bytes":  334653,
+        "sources":  [
+                        "K:\\Knoux Projects\\YaRasoolAllah\\YRA_ULTIMATE_MULTIPLATFORM_PACK\\YRA_REFERENCE_PACK\\03_IMMERSIVE_SEERAH\\84231_hira.png"
+                    ]
+    }
+]

@@ -1,5 +1,5 @@
 {
-  "origin": "http://127.0.0.1:5000",
+  "origin": "http://127.0.0.1:3000",
   "composition": {
     "ledger": [
       "8",
@@ -10,10 +10,11 @@
     "services": 4,
     "chapters": 8,
     "allChapters": true,
-    "exploreCards": 7,
+    "exploreCards": 8,
     "exploreHrefs": [
       "/sources",
       "/atlas",
+      "/noor",
       "/seerah/database",
       "/basirah",
       "/audio"
@@ -22,11 +23,11 @@
     "heroPlate": true
   },
   "scrolled": {
-    "scrollY": 11,
-    "top": 661
+    "scrollY": 1478,
+    "top": 52
   },
   "battles": {
-    "search": "?chapter=battles-conquests",
+    "search": "?chapter=battles-conquests&ceremony=0&door=0",
     "title": "الغزوات والمعارك"
   },
   "database": true,
