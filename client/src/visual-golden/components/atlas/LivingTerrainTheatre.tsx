@@ -287,6 +287,24 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
     [],
   );
 
+  const handlePointerCancel = useCallback((event: React.PointerEvent) => {
+    if (dragStart.current.pointerId === event.pointerId) {
+      dragStart.current.active = false;
+      dragStart.current.pointerId = undefined;
+      const stage = stageRef.current;
+      if (stage) {
+        stage.releasePointerCapture(event.pointerId);
+      }
+    }
+  }, []);
+
+  const handleTouchCancel = useCallback((event: React.TouchEvent) => {
+    dragStart.current.active = false;
+    dragStart.current.dist = 0;
+    dragStart.current.pointerId = undefined;
+    pointerCount.current = event.touches.length;
+  }, []);
+
   return (
     <div
       className={styles.viewport}
@@ -298,10 +316,12 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
       onWheel={handleWheel}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchCancel}
     >
       <div
         className={styles.stage}
