@@ -6,13 +6,15 @@
 
 Machine-readable evidence: `artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json`.
 
+**SHA ledger of this pass:** `0072b397` is the **application-code** commit that was measured, built and deployed (all gates and runtime evidence above belong to it). It is followed by the documentation-only reconciliation commit `2405965f` (ledger + evidence artifact + this contract file), which changes **no bundled asset** — `client/` and `server/` are untouched there — so the deployed client bundle remains identical to the `0072b397` build. The contract itself is committed in the commit that carries this line.
+
 ---
 
 ## Final Acceptance Pass — 15-Field Evidence Contract (2026-11-29)
 
 ### 01 — ACTUAL_LOCAL_SHA
 
-`0072b3970acf35711abec1d2a4c196c801d0e367` — branch `main`, working tree clean at the time of measurement, repository `K:\Knoux Projects\YaRasoolAllah\Base`.
+`0072b3970acf35711abec1d2a4c196c801d0e367` — branch `main`, working tree clean at the time of measurement, repository `K:\Knoux Projects\YaRasoolAllah\Base`. **This is the application-code SHA** every gate, build and runtime measurement below belongs to; the follow-up commit `2405965f` is documentation-only (ledger, evidence artifact, this file) and bundles no client or server code.
 
 Commits added by this pass (each pushed to `origin/main`):
 
@@ -26,7 +28,7 @@ Commits added by this pass (each pushed to `origin/main`):
 
 ### 02 — ACTUAL_REMOTE_SHA
 
-`git ls-remote origin main` → `0072b3970acf35711abec1d2a4c196c801d0e367` — **identical to local HEAD**. Push output: `8b258380..0072b397  main -> main`.
+`git ls-remote origin main` → `0072b3970acf35711abec1d2a4c196c801d0e367` — **identical to local HEAD** at measurement time. Push output: `8b258380..0072b397  main -> main`. The documentation-only reconciliation commit `2405965f` was pushed afterwards (`0072b397..2405965f  main -> main`) and carries the same application code, so the deployed client bundle is unchanged by it.
 
 ### 03 — ACTUAL_TEST_RESULTS
 
