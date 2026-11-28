@@ -667,6 +667,12 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { x: -38, z: -2, yaw: -1.4, width: 8, height: 3.5, depth: 10 },
     { x: 14, z: -30, yaw: 0.3, width: 7, height: 3.5, depth: 9 },
     { x: -14, z: -34, yaw: -0.2, width: 7, height: 3.5, depth: 9 },
+    { x: 40, z: 10, yaw: 2.0, width: 6, height: 3, depth: 7 },
+    { x: -42, z: 8, yaw: -1.0, width: 7, height: 3.5, depth: 9 },
+    { x: 8, z: -38, yaw: 0.8, width: 6, height: 3, depth: 8 },
+    { x: -6, z: 36, yaw: -2.5, width: 7, height: 3.5, depth: 9 },
+    { x: 38, z: -22, yaw: 1.2, width: 6, height: 3, depth: 7 },
+    { x: -30, z: -28, yaw: -0.8, width: 7, height: 3.5, depth: 10 },
   ],
   // Earthen streets connecting the mosque yard, market and settlement edges.
   // Paths cut into the terrain so walls keep proper ground contact.
@@ -677,6 +683,11 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     [[0, -5], [14, -30]],            // market to south building
     [[-10, 25], [-24, 18]],          // west building to market path
     [[10, 25], [32, 6]],             // east building to market path
+    [[0, -5], [8, -38]],             // market to south-east building
+    [[-10, 25], [-42, 8]],           // west building to south-west building
+    [[10, 25], [40, 10]],            // east building to north-east building
+    [[-26, 25], [-30, -28]],         // west edge to south-west building
+    [[26, 25], [38, -22]],           // east edge to south-east building
   ],
   entryPosition: new THREE.Vector3(0, 2, 55),
   entryYaw: 0, // face -Z: toward the scene centre from the +Z spawn point
