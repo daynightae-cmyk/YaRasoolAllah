@@ -14,7 +14,7 @@ const page = read("client/src/visual-golden/components/atlas/LivingTerrainTheatr
 
 test("atlas theatre manages its own zoom state internally", () => {
   assert.ok(page.includes("useState(initialZoom)"));
-  assert.ok(page.includes("initialZoom ?? 1"));
+  assert.ok(page.includes("initialZoom = 1"));
 });
 
 test("drag-to-pan updates pan ref and stage transform", () => {
@@ -25,16 +25,16 @@ test("drag-to-pan updates pan ref and stage transform", () => {
 
 test("wheel zoom zooms toward pointer with pan adjustment", () => {
   assert.match(page, /const before = \{ x: cx - pan\.current\.x, y: cy - pan\.current\.y \}/);
-  assert.match(page, /pan\.current = \{ x: cx - before\.x \* \(next \/ zoom\), y: cy - before\.y \* \(next \/ zoom\) \}/);
+  assert.match(page, /pan\.current = \{[\s\S]*?x: cx - before\.x \* \(next \/ zoom\)[\s\S]*?y: cy - before\.y \* \(next \/ zoom\)/);
   assert.match(page, /setZoom\(next\)/);
 });
 
 test("pinch zoom computes from gesture-start transform", () => {
   assert.ok(page.includes("dragStart.current.dist"));
   assert.ok(page.includes("dragStart.current.zoom"));
-  assert.match(page, /ratio = dist \(dragStart\.current\.dist \|\| 1\)/);
+  assert.match(page, /ratio = dist \/ \(dragStart\.current\.dist \|\| 1\)/);
   assert.match(page, /const next = Math\.min\(3, Math\.max\(0\.4, \(dragStart\.current\.zoom \|\| 1\) \* ratio\)\)/);
-  assert.match(page, /pan\.current = \{ x: cx - before\.x \* \(next \(dragStart\.current\.zoom \|\| 1\), y: cy - before\.y \* \(next \(dragStart\.current\.zoom \|\| 1\) \}/);
+  assert.match(page, /pan\.current = \{[\s\S]*?next \/ \(dragStart\.current\.zoom \|\| 1\)[\s\S]*?next \/ \(dragStart\.current\.zoom \|\| 1\)/);
 });
 
 test("reset returns to origin and resets zoom", () => {
