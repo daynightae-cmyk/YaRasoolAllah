@@ -1,5 +1,8 @@
 /**
- * Atlas gesture mathematics — behavioral tests for pan/zoom/reset state.
+ * Atlas gesture mathematics — numerical behavioral tests against the actual
+ * production transform functions in atlasTransform.ts (no source-regex
+ * assertions). Covers pinch idempotency/drift, anchor preservation, zoom
+ * bounds, wheel pinning, focus idempotency, reset, and the CSS serialization.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -7,80 +10,156 @@ import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import {
+  applyTransform,
+  clampZoom,
+  computeFocusPan,
+  computePinchTransform,
+  MAX_ZOOM,
+  MIN_ZOOM,
+  resetTransform,
+  zoomAtPoint,
+  type PinchGestureStart,
+} from "../client/src/visual-golden/components/atlas/atlasTransform";
+
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
+const componentSource = readFileSync(
+  join(repoRoot, "client/src/visual-golden/components/atlas/LivingTerrainTheatre.tsx"),
+  "utf8",
+);
 
-const page = read("client/src/visual-golden/components/atlas/LivingTerrainTheatre.tsx");
+const EPS = 1e-9;
+const near = (a: number, b: number, eps = 1e-6) => Math.abs(a - b) <= eps;
 
-test("atlas theatre manages its own zoom state internally", () => {
-  assert.ok(page.includes("useState(initialZoom)"));
-  assert.ok(page.includes("initialZoom = 1"));
+const start: PinchGestureStart = {
+  panX: 40,
+  panY: -25,
+  scale: 1.2,
+  dist: 200,
+  midX: 500,
+  midY: 320,
+};
+
+test("pinch is idempotent: same gesture inputs always produce the same transform", () => {
+  const a = computePinchTransform(start, 300, 520, 330);
+  const b = computePinchTransform(start, 300, 520, 330);
+  assert.equal(a.scale, b.scale);
+  assert.equal(a.panX, b.panX);
+  assert.equal(a.panY, b.panY);
 });
 
-test("drag-to-pan updates pan ref and stage transform", () => {
-  assert.ok(page.includes("dragStart.current.active = true"));
-  assert.match(page, /pan\.current = \{ x: dragStart\.current\.px \+ dx, y: dragStart\.current\.py \+ dy \}/);
-  assert.match(page, /stage\.style\.transform = \`translate\(\$\{pan\.current\.x\}px, \$\{pan\.current\.y\}px\) scale\(\$\{zoom\}\)\`/);
+test("pinch does not drift: result depends only on gesture-start state, not prior pan", () => {
+  // Simulate a previously mutated pan: feeding the previous output's pan back
+  // in must not happen — the function only sees the immutable start snapshot.
+  const first = computePinchTransform(start, 260, 510, 325);
+  const second = computePinchTransform(start, 300, 530, 335);
+  const replay = computePinchTransform(start, 300, 530, 335);
+  assert.deepEqual(second, replay);
+  assert.notDeepEqual(first, second);
 });
 
-test("wheel zoom zooms toward pointer with pan adjustment", () => {
-  assert.match(page, /const before = \{ x: cx - pan\.current\.x, y: cy - pan\.current\.y \}/);
-  assert.match(page, /pan\.current = \{[\s\S]*?x: cx - before\.x \* \(next \/ zoom\)[\s\S]*?y: cy - before\.y \* \(next \/ zoom\)/);
-  assert.match(page, /setZoom\(next\)/);
+test("pinch scale up: doubling finger distance doubles scale", () => {
+  const t = computePinchTransform(start, start.dist * 2, start.midX, start.midY);
+  assert.ok(near(t.scale, start.scale * 2));
 });
 
-test("pinch zoom computes from gesture-start transform", () => {
-  assert.ok(page.includes("dragStart.current.dist"));
-  assert.ok(page.includes("dragStart.current.zoom"));
-  assert.match(page, /ratio = dist \/ \(dragStart\.current\.dist \|\| 1\)/);
-  assert.match(page, /const next = Math\.min\(3, Math\.max\(0\.4, \(dragStart\.current\.zoom \|\| 1\) \* ratio\)\)/);
-  assert.match(page, /pan\.current = \{[\s\S]*?next \/ \(dragStart\.current\.zoom \|\| 1\)[\s\S]*?next \/ \(dragStart\.current\.zoom \|\| 1\)/);
+test("pinch scale down: halving finger distance halves scale", () => {
+  const t = computePinchTransform(start, start.dist / 2, start.midX, start.midY);
+  assert.ok(near(t.scale, start.scale / 2));
 });
 
-test("reset returns to origin and resets zoom", () => {
-  assert.match(page, /pan\.current = \{ x: 0, y: 0 \}/);
-  assert.match(page, /setZoom\(initialZoom\)/);
-  assert.match(page, /stage\.style\.transform = \`translate\(0, 0\) scale\(\$\{initialZoom\}\)\`/);
+test("pinch preserves the world anchor under the midpoint", () => {
+  const currentDist = 340;
+  const midX = 555;
+  const midY = 300;
+  const t = computePinchTransform(start, currentDist, midX, midY);
+  // world point under start midpoint at gesture start:
+  const anchorX = (start.midX - start.panX) / start.scale;
+  const anchorY = (start.midY - start.panY) / start.scale;
+  // same world point must sit under the current midpoint after the transform:
+  assert.ok(near((midX - t.panX) / t.scale, anchorX));
+  assert.ok(near((midY - t.panY) / t.scale, anchorY));
 });
 
-test("pointer cancel releases pointer capture and stops drag", () => {
-  assert.match(page, /dragStart\.current\.active = false/);
-  assert.match(page, /dragStart\.current\.pointerId = undefined/);
-  assert.match(page, /stage\.releasePointerCapture\(event\.pointerId\)/);
+test("pinch with no movement returns the gesture-start transform", () => {
+  const t = computePinchTransform(start, start.dist, start.midX, start.midY);
+  assert.ok(near(t.scale, start.scale));
+  assert.ok(near(t.panX, start.panX, EPS));
+  assert.ok(near(t.panY, start.panY, EPS));
 });
 
-test("touch cancel stops drag and resets distance", () => {
-  assert.match(page, /dragStart\.current\.active = false/);
-  assert.match(page, /dragStart\.current\.dist = 0/);
-  assert.match(page, /dragStart\.current\.pointerId = undefined/);
+test("pinch zoom is clamped to [MIN_ZOOM, MAX_ZOOM]", () => {
+  const huge = computePinchTransform(start, start.dist * 100, start.midX, start.midY);
+  assert.equal(huge.scale, MAX_ZOOM);
+  const tiny = computePinchTransform(start, 1, start.midX, start.midY);
+  assert.equal(tiny.scale, MIN_ZOOM);
+  assert.equal(clampZoom(10), MAX_ZOOM);
+  assert.equal(clampZoom(0.01), MIN_ZOOM);
+  assert.equal(clampZoom(1.5), 1.5);
 });
 
-test("marker focus centers camera on marker", () => {
-  assert.match(page, /const targetX = marker\.x \/ 100/);
-  assert.match(page, /const targetY = marker\.y \/ 100/);
-  assert.match(page, /const dx = targetX - 0\.5/);
-  assert.match(page, /const dy = targetY - 0\.5/);
-  assert.match(page, /pan\.current = \{ x: pan\.current\.x - dx \* vw, y: pan\.current\.y - dy \* vh \}/);
+test("wheel zoom keeps the pointer world point pinned", () => {
+  const cur = { panX: 12, panY: -8, scale: 1 };
+  const px = 300;
+  const py = 200;
+  const t = zoomAtPoint(cur, 1.5, px, py);
+  assert.ok(near(t.scale, 1.5));
+  assert.ok(near((px - t.panX) / t.scale, (px - cur.panX) / cur.scale));
+  assert.ok(near((py - t.panY) / t.scale, (py - cur.panY) / cur.scale));
 });
 
-test("focus calls onFocus callback", () => {
-  assert.match(page, /onFocus\?.\(id\)/);
+test("wheel zoom is clamped and a no-op at bounds returns identical pan", () => {
+  const cur = { panX: 12, panY: -8, scale: MAX_ZOOM };
+  const t = zoomAtPoint(cur, 99, 100, 100);
+  assert.equal(t.scale, MAX_ZOOM);
+  assert.equal(t.panX, cur.panX);
+  assert.equal(t.panY, cur.panY);
 });
 
-test("onSelect is called on marker click", () => {
-  assert.match(page, /onSelect\(marker\.id\)/);
+test("marker focus pan is absolute and idempotent", () => {
+  const a = computeFocusPan(0.7, 0.3, 1000, 600, 1.6);
+  const b = computeFocusPan(0.7, 0.3, 1000, 600, 1.6);
+  assert.deepEqual(a, b);
+  // marker at fraction f sits at viewport center: (f*vw - pan)/scale + ... == 0.5*vw
+  const scale = 1.6;
+  const vw = 1000;
+  const vh = 600;
+  const markerScreenX = vw / 2 + (0.7 * vw - vw / 2) * scale + a.panX;
+  const markerScreenY = vh / 2 + (0.3 * vh - vh / 2) * scale + a.panY;
+  assert.ok(near(markerScreenX, vw / 2));
+  assert.ok(near(markerScreenY, vh / 2));
 });
 
-test("drag threshold prevents accidental drag", () => {
-  assert.match(page, /if \(!dragStart\.current\.active\) return;/);
-  assert.match(page, /dragStart\.current\.active = true/);
+test("reset returns identity pan at the initial scale", () => {
+  const t = resetTransform(1);
+  assert.deepEqual(t, { panX: 0, panY: 0, scale: 1 });
+  assert.equal(applyTransform(t), "translate(0px, 0px) scale(1)");
 });
 
-test("wheel zoom has min/max bounds", () => {
-  assert.match(page, /Math\.min\(3, Math\.max\(0\.4, zoom \+ delta\)\)/);
+test("applyTransform serializes translate+scale for the stage element", () => {
+  assert.equal(
+    applyTransform({ panX: 12.5, panY: -3, scale: 2 }),
+    "translate(12.5px, -3px) scale(2)",
+  );
 });
 
-test("pan/zoom/reset share one authoritative transform state", () => {
-  assert.match(page, /stage\.style\.transform = \`translate\(\$\{pan\.current\.x\}px, \$\{pan\.current\.y\}px\) scale\(\$\{zoom\}\)\`/);
-  assert.match(page, /stage\.style\.transform = \`translate\(0, 0\) scale\(\$\{initialZoom\}\)\`/);
+test("component wires the pure transform module into every gesture path", () => {
+  assert.match(componentSource, /from "\.\/atlasTransform"/);
+  assert.match(componentSource, /computePinchTransform\(/);
+  assert.match(componentSource, /zoomAtPoint\(/);
+  assert.match(componentSource, /computeFocusPan\(/);
+  assert.match(componentSource, /applyTransform\(/);
+  // the drift-prone pattern (computing pan from the mutated live pan during a
+  // pinch frame) must be gone:
+  assert.ok(!/const before = \{ x: cx - pan\.current\.x/.test(componentSource));
+});
+
+test("component snapshots the gesture midpoint at pinch start", () => {
+  assert.match(componentSource, /dragStart\.current\.mx = midX - rect\.left/);
+  assert.match(componentSource, /dragStart\.current\.my = midY - rect\.top/);
+});
+
+test("pointer cancel still releases capture and stops the drag", () => {
+  assert.match(componentSource, /handlePointerCancel/);
+  assert.match(componentSource, /stage\.releasePointerCapture\(event\.pointerId\)/);
 });

@@ -10,6 +10,15 @@ import {
 import type { AtlasMarker, OverlayPath, Weather } from "@/visual-golden/data/living-atlas";
 import { CERTAINTY_LABEL } from "@/visual-golden/data/living-atlas";
 import styles from "./LivingTerrainTheatre.module.css";
+import {
+  applyTransform,
+  clampZoom,
+  computeFocusPan,
+  computePinchTransform,
+  MAX_ZOOM,
+  MIN_ZOOM,
+  zoomAtPoint,
+} from "./atlasTransform";
 
 interface Props {
   plate: string;
@@ -77,11 +86,13 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
     y: number;
     px: number;
     py: number;
+    mx: number;
+    my: number;
     active: boolean;
     pointerId?: number;
     dist?: number;
     zoom?: number;
-  }>({ x: 0, y: 0, px: 0, py: 0, active: false });
+  }>({ x: 0, y: 0, px: 0, py: 0, mx: 0, my: 0, active: false });
   const pointerCount = useRef(0);
   const center = useRef({ x: 0, y: 0 });
 
@@ -101,14 +112,15 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
       if (!el || !stage) return;
       const vw = el.clientWidth;
       const vh = el.clientHeight;
-      // Place the marker at the center of the viewport.
-      const dx = targetX - 0.5;
-      const dy = targetY - 0.5;
-      pan.current = { x: pan.current.x - dx * vw, y: pan.current.y - dy * vh };
+      // Place the marker at the center of the viewport. The pan is computed
+      // absolutely from the marker position (not accumulated), so focusing the
+      // same marker repeatedly is idempotent.
+      const focused = computeFocusPan(targetX, targetY, vw, vh, zoom);
+      pan.current = { x: focused.panX, y: focused.panY };
       dragStart.current.active = false;
       const nx = Math.round(pan.current.x);
       const ny = Math.round(pan.current.y);
-      stage.style.transform = `translate(${nx}px, ${ny}px) scale(${zoom})`;
+      stage.style.transform = applyTransform({ panX: nx, panY: ny, scale: zoom });
       onFocus?.(id);
     },
     [markers, zoom, onFocus],
@@ -193,16 +205,20 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
       const cx = event.clientX - rect.left;
       const cy = event.clientY - rect.top;
       const delta = -Math.sign(event.deltaY) * 0.12;
-      const next = Math.min(3, Math.max(0.4, zoom + delta));
+      const next = clampZoom(zoom + delta, MIN_ZOOM, MAX_ZOOM);
       if (next === zoom) return;
-      // Zoom toward the pointer, keeping it pinned in place.
-      const before = { x: cx - pan.current.x, y: cy - pan.current.y };
-      pan.current = {
-        x: cx - before.x * (next / zoom),
-        y: cy - before.y * (next / zoom),
-      };
+      // Zoom toward the pointer, keeping it pinned in place (pure transform).
+      const t = zoomAtPoint(
+        { panX: pan.current.x, panY: pan.current.y, scale: zoom },
+        next,
+        cx,
+        cy,
+        MIN_ZOOM,
+        MAX_ZOOM,
+      );
+      pan.current = { x: t.panX, y: t.panY };
       setZoom(next);
-      stage.style.transform = `translate(${pan.current.x}px, ${pan.current.y}px) scale(${next})`;
+      stage.style.transform = applyTransform(t);
     },
     [zoom],
   );
@@ -224,12 +240,19 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
         const [a, b] = Array.from(touches) as [Touch, Touch];
         const dx = a.clientX - b.clientX;
         const dy = a.clientY - b.clientY;
-        center.current = {
-          x: (a.clientX + b.clientX) / 2,
-          y: (a.clientY + b.clientY) / 2,
-        };
+        const midX = (a.clientX + b.clientX) / 2;
+        const midY = (a.clientY + b.clientY) / 2;
+        center.current = { x: midX, y: midY };
+        // Snapshot the immutable gesture-start state: pan, scale and the
+        // gesture midpoint in viewport-relative pixels. Every pinch frame
+        // recomputes the transform from this snapshot, never from the
+        // continuously mutated pan, so drift cannot accumulate.
+        const el = viewportRef.current;
+        const rect = el ? el.getBoundingClientRect() : { left: 0, top: 0 };
         dragStart.current.px = pan.current.x;
         dragStart.current.py = pan.current.y;
+        dragStart.current.mx = midX - rect.left;
+        dragStart.current.my = midY - rect.top;
         dragStart.current.dist = Math.hypot(dx, dy);
         dragStart.current.zoom = zoom;
       }
@@ -262,15 +285,26 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
         const rect = el.getBoundingClientRect();
         const cx = midX - rect.left;
         const cy = midY - rect.top;
-        const ratio = dist / (dragStart.current.dist || 1);
-        const next = Math.min(3, Math.max(0.4, (dragStart.current.zoom || 1) * ratio));
-        const before = { x: cx - pan.current.x, y: cy - pan.current.y };
-        pan.current = {
-          x: cx - before.x * (next / (dragStart.current.zoom || 1)),
-          y: cy - before.y * (next / (dragStart.current.zoom || 1)),
-        };
-        setZoom(next);
-        stage.style.transform = `translate(${pan.current.x}px, ${pan.current.y}px) scale(${next})`;
+        // Pure transform from the immutable gesture-start snapshot: the world
+        // anchor under the start midpoint stays under the current midpoint.
+        const t = computePinchTransform(
+          {
+            panX: dragStart.current.px,
+            panY: dragStart.current.py,
+            scale: dragStart.current.zoom || 1,
+            dist: dragStart.current.dist || 1,
+            midX: dragStart.current.mx,
+            midY: dragStart.current.my,
+          },
+          dist,
+          cx,
+          cy,
+          MIN_ZOOM,
+          MAX_ZOOM,
+        );
+        pan.current = { x: t.panX, y: t.panY };
+        setZoom(t.scale);
+        stage.style.transform = applyTransform(t);
       }
     },
     [zoom],
