@@ -17,13 +17,14 @@ import type { WorldSceneConfig } from "./world-types";
 import { normalizeWorldPaths } from "./world-types";
 
 /** The four vantage points every world offers. */
-export type WorldViewpointId = "entry" | "road" | "landmark" | "landscape";
+export type WorldViewpointId = "entry" | "road" | "landmark" | "landscape" | "courtyard";
 
 export const WORLD_VIEWPOINT_IDS: readonly WorldViewpointId[] = [
   "entry",
   "road",
   "landmark",
   "landscape",
+  "courtyard",
 ] as const;
 
 /** Arabic labels for the viewpoint switcher. */
@@ -32,7 +33,15 @@ export const WORLD_VIEWPOINT_LABELS_AR: Record<WorldViewpointId, string> = {
   road: "الطريق",
   landmark: "المعلم",
   landscape: "المشهد المفتوح",
+  courtyard: "الفناء",
 };
+
+/** Return only viewpoints supported by the actual scene configuration. */
+export function getWorldViewpointIds(scene: WorldSceneConfig): WorldViewpointId[] {
+  return scene.structures?.some((structure) => structure.courtyard)
+    ? [...WORLD_VIEWPOINT_IDS]
+    : WORLD_VIEWPOINT_IDS.filter((id) => id !== "courtyard");
+}
 
 /** A resolved camera pose for a world. */
 export interface WorldViewpoint {
@@ -173,6 +182,42 @@ export function resolveWorldViewpoint(
 
   const path = longestPath(scene);
 
+  if (id === "courtyard") {
+    const courtyard = scene.structures?.find((structure) => structure.courtyard);
+    if (!courtyard) return { ...entryPose, id };
+
+    // Place the visitor on the closest authored route outside the real
+    // doorway, then face into the open court. This remains tied to surveyed
+    // scene configuration while its reconstruction stays explicitly artistic.
+    const yaw = courtyard.yaw ?? 0;
+    // Leave enough breathing room outside the narrow doorway for the whole
+    // opening and the open-to-sky court to read in the camera frame.
+    const entranceDistance = courtyard.depth / 2 + 3.2;
+    const entranceX = courtyard.x + entranceDistance * Math.sin(yaw);
+    const entranceZ = courtyard.z + entranceDistance * Math.cos(yaw);
+    const profiles = normalizeWorldPaths(scene.paths);
+    let approach: { point: PathPoint; distance: number } | null = null;
+    for (const profile of profiles) {
+      const point = nearestOnPaths(profile.points, entranceX, entranceZ);
+      if (!point) continue;
+      const distance = Math.hypot(entranceX - point.x, entranceZ - point.z);
+      if (!approach || distance < approach.distance) approach = { point, distance };
+    }
+
+    const standX = approach
+      ? approach.point.x + ((entranceX - approach.point.x) / (approach.distance || 1)) * Math.min(0.8, approach.distance * 0.25)
+      : entranceX;
+    const standZ = approach
+      ? approach.point.z + ((entranceZ - approach.point.z) / (approach.distance || 1)) * Math.min(0.8, approach.distance * 0.25)
+      : entranceZ;
+    return {
+      id,
+      labelAr: WORLD_VIEWPOINT_LABELS_AR[id],
+      position: new THREE.Vector3(standX, 0, standZ),
+      yaw: yawTowards(courtyard.x - standX, courtyard.z - standZ),
+    };
+  }
+
   if (id === "entry" || !path) return { ...entryPose, id };
 
   if (id === "road") {
@@ -219,6 +264,11 @@ export function resolveWorldViewpoint(
 }
 
 /** Is this string a known viewpoint? */
-export function isWorldViewpointId(value: string | null): value is WorldViewpointId {
-  return value !== null && (WORLD_VIEWPOINT_IDS as readonly string[]).includes(value);
+export function isWorldViewpointId(
+  value: string | null,
+  scene?: WorldSceneConfig,
+): value is WorldViewpointId {
+  if (value === null) return false;
+  const ids = scene ? getWorldViewpointIds(scene) : WORLD_VIEWPOINT_IDS;
+  return (ids as readonly string[]).includes(value);
 }

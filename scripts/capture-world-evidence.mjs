@@ -90,6 +90,20 @@ for (const scene of WORLDS) {
   }
 }
 
+// The Madinah courtyard is a real scene feature and deserves close visual
+// acceptance at every target viewport, not just a data or source assertion.
+for (const vp of VIEWPORTS) {
+  cases.push({
+    name: `world-madinah-walk-courtyard-${vp.name}-dark`,
+    scene: "madinah-walk",
+    view: "courtyard",
+    width: vp.width,
+    height: vp.height,
+    theme: "dark",
+    path: "/seerah/world?scene=madinah-walk&view=courtyard",
+  });
+}
+
 /** Minimal CDP client over a raw WebSocket. */
 class DevToolsSession {
   constructor(url) {
@@ -184,6 +198,38 @@ async function waitForWorldRunning(session, timeoutMs = 40000) {
     await delay(250);
   }
   throw new Error("World did not reach the running state in time");
+}
+
+/** Wait for presentation overlays to leave the captured frame after the WebGL scene is ready. */
+async function waitForWorldPresentation(session, timeoutMs = 12000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const probe = await session.send("Runtime.evaluate", {
+      expression: `(() => {
+        const visible = (selector) => [...document.querySelectorAll(selector)].some((node) => {
+          const style = getComputedStyle(node);
+          const rect = node.getBoundingClientRect();
+          return style.display !== "none" && style.visibility !== "hidden" &&
+            Number(style.opacity) > 0.02 && rect.width > 0 && rect.height > 0;
+        });
+        return {
+          clear: !visible('[data-visual="world-loading"], [data-visual="world-entrance"], [data-visual="world-travel-transition"]'),
+          loading: visible('[data-visual="world-loading"]'),
+          entrance: visible('[data-visual="world-entrance"]'),
+          travel: visible('[data-visual="world-travel-transition"]'),
+        };
+      })()`,
+      returnByValue: true,
+    });
+    const value = probe.result?.value;
+    if (value?.clear) {
+      // Let the newly uncovered canvas paint at least one stable frame.
+      await delay(300);
+      return value;
+    }
+    await delay(100);
+  }
+  throw new Error("World presentation overlays did not clear before screenshot capture");
 }
 
 async function collectDiagnostics(session) {
@@ -281,6 +327,7 @@ async function main() {
       }
 
       const ready = await waitForWorldRunning(session);
+      const presentation = await waitForWorldPresentation(session);
       const diagnostics = await collectDiagnostics(session);
 
       // Runtime errors/warnings observed during this case window.
@@ -321,6 +368,7 @@ async function main() {
         screenshot: screenshotPath.replaceAll("\\", "/"),
         ...(ready ?? {}),
         ...(diagnostics ?? {}),
+        presentation,
         runtimeErrors,
         readyMs: null,
       });

@@ -15,8 +15,8 @@ import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { LivingSeerahWorld } from "@/visual-golden/components/seerah/world/LivingSeerahWorld";
 import { getWorldScene, listWorldSceneIds, DEFAULT_WORLD_SCENE } from "@/visual-golden/components/seerah/world/WorldSceneRegistry";
 import {
-  WORLD_VIEWPOINT_IDS,
   WORLD_VIEWPOINT_LABELS_AR,
+  getWorldViewpointIds,
   isWorldViewpointId,
   resolveWorldViewpoint,
   type WorldViewpointId,
@@ -55,8 +55,10 @@ export function SeerahWorldPage() {
    */
   const requestedView = useMemo<WorldViewpointId>(() => {
     const raw = new URLSearchParams(search).get("view");
-    return isWorldViewpointId(raw) ? raw : "entry";
-  }, [search]);
+    return isWorldViewpointId(raw, scene) ? raw : "entry";
+  }, [search, scene]);
+
+  const availableViewpoints = useMemo(() => getWorldViewpointIds(scene), [scene]);
 
   /** The resolved pose for the requested vantage point. */
   const viewpoint = useMemo(
@@ -194,7 +196,7 @@ export function SeerahWorldPage() {
         </div>
 
         <div className={styles.dockViews} role="group" aria-label="مشاهد العالم الحي">
-          {WORLD_VIEWPOINT_IDS.map((viewId) => (
+          {availableViewpoints.map((viewId) => (
             <button
               key={viewId}
               type="button"

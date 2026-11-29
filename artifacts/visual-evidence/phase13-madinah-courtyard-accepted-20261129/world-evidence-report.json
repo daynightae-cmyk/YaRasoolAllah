@@ -1,0 +1,92 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "outputDir": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\artifacts\\visual-evidence\\phase13-madinah-courtyard-accepted-20261129",
+  "total": 3,
+  "cases": [
+    {
+      "name": "world-madinah-walk-courtyard-1920x1080-dark",
+      "scene": "madinah-walk",
+      "view": "courtyard",
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "path": "/seerah/world?scene=madinah-walk&view=courtyard",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/visual-evidence/phase13-madinah-courtyard-accepted-20261129/world-madinah-walk-courtyard-1920x1080-dark.jpg",
+      "ready": true,
+      "viewpoint": "courtyard",
+      "roadCount": 18,
+      "roadLength": 655,
+      "landmarkCount": 4,
+      "pixelRatio": "1.00",
+      "adaptiveScale": "1.00",
+      "motion": "full",
+      "tier": "balanced",
+      "url": "http://127.0.0.1:3000/seerah/world?scene=madinah-walk&view=courtyard",
+      "presentation": {
+        "clear": true,
+        "loading": false,
+        "entrance": false,
+        "travel": false
+      },
+      "runtimeErrors": [],
+      "readyMs": null
+    },
+    {
+      "name": "world-madinah-walk-courtyard-768x1024-dark",
+      "scene": "madinah-walk",
+      "view": "courtyard",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "path": "/seerah/world?scene=madinah-walk&view=courtyard",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/visual-evidence/phase13-madinah-courtyard-accepted-20261129/world-madinah-walk-courtyard-768x1024-dark.jpg",
+      "ready": true,
+      "viewpoint": "courtyard",
+      "roadCount": 18,
+      "roadLength": 655,
+      "landmarkCount": 4,
+      "pixelRatio": "0.70",
+      "adaptiveScale": "0.70",
+      "motion": "full",
+      "tier": "balanced",
+      "url": "http://127.0.0.1:3000/seerah/world?scene=madinah-walk&view=courtyard",
+      "presentation": {
+        "clear": true,
+        "loading": false,
+        "entrance": false,
+        "travel": false
+      },
+      "runtimeErrors": [],
+      "readyMs": null
+    },
+    {
+      "name": "world-madinah-walk-courtyard-390x844-dark",
+      "scene": "madinah-walk",
+      "view": "courtyard",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "path": "/seerah/world?scene=madinah-walk&view=courtyard",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/visual-evidence/phase13-madinah-courtyard-accepted-20261129/world-madinah-walk-courtyard-390x844-dark.jpg",
+      "ready": true,
+      "viewpoint": "courtyard",
+      "roadCount": 18,
+      "roadLength": 655,
+      "landmarkCount": 4,
+      "pixelRatio": "1.00",
+      "adaptiveScale": "1.00",
+      "motion": "full",
+      "tier": "balanced",
+      "url": "http://127.0.0.1:3000/seerah/world?scene=madinah-walk&view=courtyard",
+      "presentation": {
+        "clear": true,
+        "loading": false,
+        "entrance": false,
+        "travel": false
+      },
+      "runtimeErrors": [],
+      "readyMs": null
+    }
+  ],
+  "generatedAt": "2026-11-29T06:42:10.333Z"
+}

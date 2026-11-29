@@ -761,6 +761,8 @@ export function generateWorldTerrain(
       const skirtDepth = Math.max(...cornerHeights) - gy + 0.8;
 
       const group = new THREE.Group();
+      group.name = s.courtyard === true ? "courtyard-settlement-structure" : "settlement-structure";
+      group.userData.courtyard = s.courtyard === true;
       group.position.set(s.x, gy + s.height / 2, s.z);
       group.rotation.y = s.yaw ?? 0;
 
@@ -938,7 +940,7 @@ export function generateWorldTerrain(
       // ---- Roof ----
       // "flat": a roof deck with a low parapet and projecting beams.
       // "dome": a drum, a hemispherical dome and a wooden finial.
-      if (s.roof === "dome") {
+      if (s.roof === "dome" && !isCourtyard) {
         const domeRadius = Math.min(s.width, s.depth) * 0.42;
         const drumHeight = 0.45;
         const drum = new THREE.Mesh(
@@ -966,6 +968,51 @@ export function generateWorldTerrain(
         finial.castShadow = true;
         group.add(finial);
         structureGeometries.push(finial.geometry);
+      } else if (isCourtyard) {
+        // A courtyard needs real open sky above the central court. Build four
+        // supported roof wings around that opening instead of covering it with
+        // the solid roof slab used by ordinary houses.
+        const courtW = Math.max(2, s.width * 0.5);
+        const courtD = Math.max(2, s.depth * 0.5);
+        const roofY = s.height / 2 + 0.09;
+        const roofOverlap = 0.08;
+        const sideWidth = Math.max(wallThickness, (s.width - courtW) / 2 + roofOverlap);
+        const endDepth = Math.max(wallThickness, (s.depth - courtD) / 2 + roofOverlap);
+        const roofSegments: Array<[string, number, number, number, number]> = [
+          ["west", -courtW / 2 - sideWidth / 2 + roofOverlap, 0, sideWidth, s.depth * 1.08],
+          ["east", courtW / 2 + sideWidth / 2 - roofOverlap, 0, sideWidth, s.depth * 1.08],
+          ["north", 0, -courtD / 2 - endDepth / 2 + roofOverlap, courtW + roofOverlap * 2, endDepth],
+          ["south", 0, courtD / 2 + endDepth / 2 - roofOverlap, courtW + roofOverlap * 2, endDepth],
+        ];
+        for (const [side, x, z, width, depth] of roofSegments) {
+          const roof = new THREE.Mesh(
+            new THREE.BoxGeometry(width, 0.18, depth),
+            roofMat,
+          );
+          roof.name = `courtyard-roof-${side}`;
+          roof.position.set(x, roofY, z);
+          roof.castShadow = true;
+          roof.receiveShadow = true;
+          group.add(roof);
+          structureGeometries.push(roof.geometry);
+        }
+
+        // Exposed timber at the inner edge makes the roof opening read as a
+        // supported courtyard arcade rather than four disconnected slabs.
+        const innerBeams: Array<[number, number, number, number]> = [
+          [courtW, beamSize, 0, -courtD / 2],
+          [courtW, beamSize, 0, courtD / 2],
+          [beamSize, courtD, -courtW / 2, 0],
+          [beamSize, courtD, courtW / 2, 0],
+        ];
+        for (const [width, depth, x, z] of innerBeams) {
+          const beam = new THREE.Mesh(new THREE.BoxGeometry(width, beamSize, depth), beamMat);
+          beam.name = "courtyard-roof-timber";
+          beam.position.set(x, roofY - 0.05, z);
+          beam.castShadow = true;
+          group.add(beam);
+          structureGeometries.push(beam.geometry);
+        }
       } else {
         const roof = new THREE.Mesh(
           new THREE.BoxGeometry(s.width * 1.08, 0.18, s.depth * 1.08),

@@ -167,6 +167,12 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
     (event: React.PointerEvent) => {
       const stage = stageRef.current;
       if (!stage) return;
+      // Touch gestures are handled through Touch Events below; processing the
+      // compatibility Pointer Events as well would apply every pan twice.
+      if (event.pointerType === "touch") return;
+      // Keep marker activation on the marker itself instead of capturing its
+      // pointer sequence on the map surface.
+      if ((event.target as HTMLElement).closest("[data-marker]")) return;
       dragStart.current.active = true;
       dragStart.current.x = event.clientX;
       dragStart.current.y = event.clientY;
@@ -180,6 +186,7 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
 
   const handlePointerMove = useCallback(
     (event: React.PointerEvent) => {
+      if (event.pointerType === "touch") return;
       if (!dragStart.current.active) return;
       const stage = stageRef.current;
       if (!stage) return;
@@ -191,7 +198,8 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
     [zoom],
   );
 
-  const handlePointerUp = useCallback(() => {
+  const handlePointerUp = useCallback((event: React.PointerEvent) => {
+    if (event.pointerType === "touch") return;
     dragStart.current.active = false;
     const stage = stageRef.current;
     if (!stage) return;
@@ -231,6 +239,7 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
 
   const handleTouchStart = useCallback(
     (event: React.TouchEvent) => {
+      if ((event.target as HTMLElement).closest("[data-marker]")) return;
       const touches = event.touches;
       pointerCount.current = touches.length;
       if (touches.length === 1) {
@@ -319,7 +328,17 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
   const handleTouchEnd = useCallback(
     (event: React.TouchEvent) => {
       pointerCount.current = event.touches.length;
-      if (event.touches.length === 0) {
+      if (event.touches.length === 1) {
+        // A pinch becoming a one-finger pan starts a fresh gesture from the
+        // current authoritative transform; it never inherits the old origin.
+        const t = event.touches[0];
+        dragStart.current.active = true;
+        dragStart.current.x = t.clientX;
+        dragStart.current.y = t.clientY;
+        dragStart.current.px = pan.current.x;
+        dragStart.current.py = pan.current.y;
+        dragStart.current.dist = 0;
+      } else if (event.touches.length === 0) {
         dragStart.current.active = false;
         dragStart.current.dist = 0;
       }
@@ -328,6 +347,7 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
   );
 
   const handlePointerCancel = useCallback((event: React.PointerEvent) => {
+    if (event.pointerType === "touch") return;
     if (dragStart.current.pointerId === event.pointerId) {
       dragStart.current.active = false;
       dragStart.current.pointerId = undefined;
@@ -335,6 +355,14 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
       if (stage) {
         stage.releasePointerCapture(event.pointerId);
       }
+    }
+  }, []);
+
+  const handleLostPointerCapture = useCallback((event: React.PointerEvent) => {
+    if (event.pointerType === "touch") return;
+    if (dragStart.current.pointerId === event.pointerId) {
+      dragStart.current.active = false;
+      dragStart.current.pointerId = undefined;
     }
   }, []);
 
@@ -352,11 +380,12 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
       role="region"
       aria-label={plateAlt}
       ref={viewportRef}
-      style={{ touchAction: showMarkers || showOverlays ? "none" : "auto" }}
+      style={{ touchAction: "none" }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerCancel}
+      onLostPointerCapture={handleLostPointerCapture}
       onWheel={handleWheel}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}

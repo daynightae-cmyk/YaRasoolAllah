@@ -119,6 +119,42 @@ describe("world road network (behavioral)", () => {
   });
 });
 
+describe("courtyard architecture (geometry and collision)", () => {
+  it("keeps the courtyard open to the sky while supporting its roof edges", () => {
+    const scene = getWorldScene("madinah-walk")!;
+    const courtyardConfig = scene.structures?.find((structure) => structure.courtyard);
+    assert.ok(courtyardConfig, "Madinah must contain an authored courtyard building");
+
+    const terrain = generateWorldTerrain(scene, "low", false);
+    const courtyard = terrain.structures.find((structure) => structure.userData.courtyard === true);
+    assert.ok(courtyard, "courtyard configuration must generate courtyard geometry");
+    courtyard.updateMatrixWorld(true);
+
+    const courtWidth = Math.max(2, courtyardConfig.width * 0.5);
+    const courtDepth = Math.max(2, courtyardConfig.depth * 0.5);
+    const roofY = courtyardConfig.height / 2 + 0.09;
+    const raycastRoof = (x: number, z: number) => {
+      const origin = courtyard.localToWorld(new THREE.Vector3(x, roofY + 2, z));
+      const raycaster = new THREE.Raycaster(origin, new THREE.Vector3(0, -1, 0));
+      return raycaster.intersectObject(courtyard, true)
+        .some((hit) => hit.object.name.startsWith("courtyard-roof-"));
+    };
+
+    assert.equal(raycastRoof(0, 0), false, "the court center must remain open to the sky");
+    assert.equal(
+      raycastRoof(0, courtDepth / 2 - 0.22),
+      false,
+      "the full court depth must remain open rather than only a central skylight",
+    );
+    assert.equal(
+      raycastRoof(-courtWidth / 2 - 0.22, 0),
+      true,
+      "a roof wing must cover and support the edge beside the courtyard opening",
+    );
+    for (const dispose of terrain.disposables) dispose();
+  });
+});
+
 describe("world landmarks (behavioral)", () => {
   it("places authored landmarks in every world and keeps them solid", () => {
     for (const id of SCENE_IDS) {
