@@ -601,7 +601,7 @@
   gap: 0.75rem;
   min-height: 34px;
 }
-.railHeader > div {
+.railHeader > div:first-child {
   min-width: 0;
   display: grid;
   gap: 0.06rem;
@@ -624,6 +624,58 @@
   line-height: 1.5;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.railLegend {
+  margin: 0.05rem 0 0;
+  color: rgba(245, 237, 216, 0.52);
+  font-size: 0.6rem;
+  line-height: 1.5;
+}
+
+.railHeaderActions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.railPager {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: rgba(245, 237, 216, 0.7);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.6rem;
+  white-space: nowrap;
+}
+
+.railPageButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  color: rgba(245, 237, 216, 0.82);
+  background: transparent;
+  transition: background 180ms var(--ease-smooth), color 180ms var(--ease-smooth);
+}
+.railPageButton:hover:not(:disabled) {
+  color: #fff4cf;
+  background: rgba(232, 197, 71, 0.14);
+}
+.railPageButton:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.railPageButton:focus-visible {
+  outline: 2px solid rgba(232, 197, 71, 0.85);
+  outline-offset: 1px;
 }
 
 .railToggle {
@@ -702,6 +754,15 @@
     inset 0 0 0 1px rgba(232, 197, 71, 0.22),
     0 14px 30px -16px rgba(0, 0, 0, 0.85);
 }
+.bookCardReadable {
+  border-color: rgba(232, 197, 71, 0.26);
+}
+.bookCardCatalog {
+  opacity: 0.84;
+}
+.bookCardCatalog:hover {
+  opacity: 1;
+}
 
 .spine {
   flex: 0 0 7px;
@@ -737,6 +798,27 @@
   line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.readableTag,
+.catalogTag {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.08rem;
+  padding: 0.06rem 0.34rem;
+  border-radius: 999px;
+  font-size: 0.53rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.readableTag {
+  color: #1a1305;
+  background: linear-gradient(135deg, #f2d67c, #d4a017);
+}
+.catalogTag {
+  color: rgba(245, 237, 216, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .emptyRail {

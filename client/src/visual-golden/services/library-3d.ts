@@ -152,10 +152,21 @@ export function hallForCategory(
 
 export interface LibraryHallShelf {
   hall: LibraryHallDefinition;
-  /** Deterministic selection of openable works placed on the 3D shelves. */
+  /** Deterministic selection of openable works placed first on the 3D shelves. */
   works: CatalogWork[];
+  /**
+   * Every titled catalog work in the hall, readable works first and then the
+   * rest in the same stable hash order. These are the books physically shelved
+   * by the walkable Library, so the arcade shows the whole catalog instead of
+   * a readable-only excerpt. A work without an in-app text version is still a
+   * real catalogued book: it is shelved and labelled, never dressed up as
+   * readable and never invented to fill a shelf.
+   */
+  catalogWorks: CatalogWork[];
   /** Every openable work in the hall, not only the ones modelled in 3D. */
   total: number;
+  /** Every titled catalog work in the hall, readable or not. */
+  catalogTotal: number;
 }
 
 /**
@@ -163,33 +174,46 @@ export interface LibraryHallShelf {
  *
  * Selection is deterministic: the same catalog always produces the same
  * shelves, so a reader can return to the same book at the same place. It is
- * also honest: only works whose text the internal reader can open are placed
- * on a shelf. Metadata-only records stay in the catalog and are never dressed
- * up as readable books.
+ * also honest: every shelved volume is a real catalogued work with a title.
+ * Works whose text the internal reader can open are placed first and marked as
+ * readable; the remaining catalogued works are still shelved as catalog
+ * records, never invented and never presented as readable.
  */
 export function buildLibraryHallShelves(
   works: CatalogWork[],
   perHall = 90,
 ): LibraryHallShelf[] {
-  const buckets = new Map<string, CatalogWork[]>();
-  for (const hall of LIBRARY_HALLS) buckets.set(hall.key, []);
-
-  for (const work of works) {
-    if (!canReadTextInside(work)) continue;
-    if (!work.titleAr && !work.titleEn) continue;
-    const hall = hallForCategory(work.category);
-    buckets.get(hall.key)?.push(work);
+  const readableBuckets = new Map<string, CatalogWork[]>();
+  const catalogBuckets = new Map<string, CatalogWork[]>();
+  for (const hall of LIBRARY_HALLS) {
+    readableBuckets.set(hall.key, []);
+    catalogBuckets.set(hall.key, []);
   }
 
+  for (const work of works) {
+    if (!work.titleAr && !work.titleEn) continue;
+    const hall = hallForCategory(work.category);
+    catalogBuckets.get(hall.key)?.push(work);
+    if (canReadTextInside(work)) readableBuckets.get(hall.key)?.push(work);
+  }
+
+  const byHash = (a: CatalogWork, b: CatalogWork) =>
+    hashWorkId(a.id) - hashWorkId(b.id);
+
   return LIBRARY_HALLS.map((hall) => {
-    const bucket = buckets.get(hall.key) ?? [];
-    // Hash ordering is stable across reloads but does not pretend to rank
-    // scholarly importance. The catalog's own metadata remains the authority.
-    bucket.sort((a, b) => hashWorkId(a.id) - hashWorkId(b.id));
+    const readable = (readableBuckets.get(hall.key) ?? []).sort(byHash);
+    const catalog = (catalogBuckets.get(hall.key) ?? []).sort(byHash);
+    const readableIds = new Set(readable.map((work) => work.id));
+    const catalogWorks = [
+      ...readable,
+      ...catalog.filter((work) => !readableIds.has(work.id)),
+    ];
     return {
       hall,
-      works: bucket.slice(0, Math.max(0, perHall)),
-      total: bucket.length,
+      works: readable.slice(0, Math.max(0, perHall)),
+      catalogWorks,
+      total: readable.length,
+      catalogTotal: catalogWorks.length,
     };
   });
 }

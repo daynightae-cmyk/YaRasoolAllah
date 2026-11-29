@@ -1,0 +1,46 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "reducedMotion": true,
+  "cases": [
+    {
+      "name": "library-reader-quran-390-dark-rtl",
+      "path": "/library/work/openiti_work_0001Quran.Mushaf",
+      "route": "/library/work/:workId",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "language": "ar",
+      "clickSequence": [
+        "فتح غرفة القراءة",
+        "قراءة"
+      ],
+      "readySelector": "[data-reader-governed=\"true\"]",
+      "scrollSelector": "[data-visual=\"library-chamber\"]",
+      "scrollOffset": -20,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/visual-evidence/library-reader-final/library-reader-quran-390-dark-rtl.jpg",
+      "url": "http://127.0.0.1:3000/library/work/openiti_work_0001Quran.Mushaf",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "bodyWidth": 390,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    }
+  ]
+}

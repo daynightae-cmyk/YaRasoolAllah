@@ -20,7 +20,7 @@ const catalog = JSON.parse(
 
 const shelves = buildLibraryHallShelves(catalog.works);
 
-describe("the walkable Library only shelves books the reader can open", () => {
+describe("the walkable Library shelves the whole catalog without inventing books", () => {
   it("maps every catalog category to one of the ten halls", () => {
     const categories = new Set(
       catalog.works.map((work) => work.category).filter(Boolean) as string[],
@@ -46,12 +46,54 @@ describe("the walkable Library only shelves books the reader can open", () => {
     assert.equal(hallForCategory(null).key, "openiti");
   });
 
-  it("places only readable, titled works on the shelves", () => {
+  it("keeps the readable shelf to readable, titled works", () => {
     for (const shelf of shelves) {
       for (const work of shelf.works) {
         assert.ok(canReadTextInside(work), `${work.id} is not readable`);
         assert.ok(work.titleAr || work.titleEn, `${work.id} has no title`);
       }
+    }
+  });
+
+  it("shelves every titled catalog work exactly once across the ten halls", () => {
+    const titled = catalog.works.filter((work) => work.titleAr || work.titleEn);
+    const seen = new Set<string>();
+    for (const shelf of shelves) {
+      for (const work of shelf.catalogWorks) {
+        assert.ok(work.titleAr || work.titleEn, `${work.id} has no title`);
+        assert.ok(!seen.has(work.id), `${work.id} shelved more than once`);
+        seen.add(work.id);
+      }
+    }
+    assert.equal(seen.size, titled.length);
+    for (const work of titled) {
+      assert.ok(seen.has(work.id), `${work.id} is missing from the shelves`);
+    }
+  });
+
+  it("puts the readable copies first in each hall and counts them honestly", () => {
+    for (const shelf of shelves) {
+      assert.equal(shelf.catalogTotal, shelf.catalogWorks.length);
+      assert.ok(shelf.catalogTotal >= shelf.total);
+      const readable = shelf.catalogWorks.filter(canReadTextInside);
+      assert.equal(readable.length, shelf.total);
+      for (let index = 0; index < shelf.total; index += 1) {
+        assert.ok(
+          canReadTextInside(shelf.catalogWorks[index]),
+          `${shelf.hall.key} does not lead with its readable copies`,
+        );
+      }
+    }
+  });
+
+  it("shelves the full catalog deterministically", () => {
+    const again = buildLibraryHallShelves(catalog.works);
+    for (let index = 0; index < shelves.length; index += 1) {
+      assert.deepEqual(
+        shelves[index].catalogWorks.map((work) => work.id),
+        again[index].catalogWorks.map((work) => work.id),
+        `${shelves[index].hall.key} catalog order changed between builds`,
+      );
     }
   });
 

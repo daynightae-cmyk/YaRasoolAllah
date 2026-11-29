@@ -321,6 +321,26 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
   const pageSegments = matchedSegments.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   const spokenText = pageSegments.map((segment) => segment.text).join("\n\n");
 
+  useEffect(() => {
+    if (mode !== "text" || reader.state !== "ready") return;
+    const onReaderKey = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable='true']")) return;
+      if (event.key === "ArrowLeft" || event.key === "PageDown") {
+        event.preventDefault();
+        setPage((value) => Math.min(totalPages, value + 1));
+      } else if (event.key === "ArrowRight" || event.key === "PageUp") {
+        event.preventDefault();
+        setPage((value) => Math.max(1, value - 1));
+      }
+    };
+    window.addEventListener("keydown", onReaderKey);
+    return () => window.removeEventListener("keydown", onReaderKey);
+  }, [mode, reader.state, totalPages]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [query]);
+
   // Citation is built only from established record fields — never an invented
   // editor, publisher, or print page number. Digital segment numbering is
   // labeled as such, matching the reader's own honesty notice.
@@ -595,7 +615,7 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
                       {" "}<ExternalLink size={12} aria-hidden="true" />
                     </a>
                   </div>
-                  <article className={styles.paper} dir={textDirection} lang={textLanguage} style={{ fontSize: `calc(1.08rem * ${fontScale})` }}>
+                  <article key={currentPage} className={styles.paper} data-page={currentPage} dir={textDirection} lang={textLanguage} style={{ fontSize: `calc(1.08rem * ${fontScale})` }}>
                     {pageSegments.map((segment) => (
                       segment.kind === "heading"
                         ? <h3 key={segment.index}>{segment.text}</h3>
@@ -603,11 +623,11 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
                     ))}
                   </article>
                   <footer className={styles.pager}>
-                    <button type="button" disabled={currentPage <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))}>
+                    <button type="button" aria-keyshortcuts="ArrowRight PageUp" disabled={currentPage <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))}>
                       <ChevronRight size={15} /> {copy.previous}
                     </button>
                     <span>{copy.page} {currentPage.toLocaleString(lang)} / {totalPages.toLocaleString(lang)}</span>
-                    <button type="button" disabled={currentPage >= totalPages} onClick={() => setPage((value) => Math.min(totalPages, value + 1))}>
+                    <button type="button" aria-keyshortcuts="ArrowLeft PageDown" disabled={currentPage >= totalPages} onClick={() => setPage((value) => Math.min(totalPages, value + 1))}>
                       {copy.next} <ChevronLeft size={15} />
                     </button>
                   </footer>

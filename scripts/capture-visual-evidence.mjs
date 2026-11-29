@@ -28,6 +28,10 @@ export const cases = [
   { name: "library-facade-1440-dark-rtl", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="library-living-shelf"]', scrollSelector: '[data-visual="library-living-shelf"]', scrollOffset: -20 },
   { name: "library-facade-390-dark-rtl", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 390, height: 844, theme: "dark", language: "ar", readySelector: '[data-visual="library-living-shelf"]', scrollSelector: '[data-visual="library-living-shelf"]', scrollOffset: -20 },
   { name: "library-domain-shelves-1440-dark-rtl", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="library-gateways"]', scrollSelector: '[data-visual="library-gateways"]', scrollOffset: -20 },
+  { name: "library-3d-1440-dark-rtl", path: "/library", search: "?ceremony=0&door=0", width: 1440, height: 1000, theme: "dark", language: "ar", clickText: "عرض ثلاثي الأبعاد", readySelector: '[data-visual="library-3d"][data-library-3d-state="ready"]', scrollSelector: '[data-visual="library-3d"]', scrollOffset: -20 },
+  { name: "library-3d-390-dark-rtl", path: "/library", search: "?ceremony=0&door=0", width: 390, height: 844, theme: "dark", language: "ar", clickText: "عرض ثلاثي الأبعاد", readySelector: '[data-visual="library-3d"][data-library-3d-state="ready"]', scrollSelector: '[data-visual="library-3d"]', scrollOffset: -20 },
+  { name: "library-reader-quran-1440-dark-rtl", path: "/library/work/openiti_work_0001Quran.Mushaf", route: "/library/work/:workId", width: 1440, height: 1000, theme: "dark", language: "ar", clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]', scrollSelector: '[data-visual="library-chamber"]', scrollOffset: -20 },
+  { name: "library-reader-quran-390-dark-rtl", path: "/library/work/openiti_work_0001Quran.Mushaf", route: "/library/work/:workId", width: 390, height: 844, theme: "dark", language: "ar", clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]', scrollSelector: '[data-visual="library-chamber"]', scrollOffset: -20 },
   { name: "quran-1440-light-rtl", path: "/quran", width: 1440, height: 1000, theme: "light", language: "ar", readySelector: '[data-visual="quran-sheet"][data-quran-state="ready"]' },
   { name: "quran-360-dark-ltr", path: "/quran", width: 360, height: 900, theme: "dark", language: "en", readySelector: '[data-visual="quran-sheet"][data-quran-state="ready"]' },
   { name: "audio-1440-dark-rtl", path: "/audio", width: 1440, height: 1000, theme: "dark", language: "ar" },
@@ -288,6 +292,24 @@ try {
     await waitForDocument(session, testCase.path === "/home" ? "/" : testCase.path);
     await waitForMainContent(session);
 
+    const clickSequence = testCase.clickSequence ?? (testCase.clickText ? [testCase.clickText] : []);
+    for (const clickText of clickSequence) {
+      const actionResult = await session.send("Runtime.evaluate", {
+        expression: `(() => {
+          const candidates = [...document.querySelectorAll("[role=tab]")]
+            .concat([...document.querySelectorAll("button")]);
+          const target = candidates.find((button) => button.textContent?.includes(${JSON.stringify(clickText)}));
+          if (!target) throw new Error(${JSON.stringify(`Visual evidence action target not found: ${clickText}`)});
+          target.scrollIntoView({ block: "center", inline: "nearest" });
+          target.click();
+        })()`,
+      });
+      if (actionResult.exceptionDetails) {
+        const detail = actionResult.exceptionDetails.exception?.description ?? actionResult.exceptionDetails.text;
+        throw new Error(`Visual action failed for ${testCase.name} (${clickText}): ${detail}`);
+      }
+      await delay(testCase.actionDelayMs ?? 1200);
+    }
     if (testCase.readySelector) {
       // A 10.7 MB catalog cannot be assumed to be on screen when
       // readyState completes. Without this the Library evidence was a
@@ -307,17 +329,6 @@ try {
       }
       if (!found) throw new Error(`Visual evidence never became ready for ${testCase.name}: ${testCase.readySelector}`);
       await delay(300);
-    }
-    if (testCase.clickText) {
-      const actionResult = await session.send("Runtime.evaluate", {
-        expression: `(() => {
-          const target = [...document.querySelectorAll("button")].find((button) => button.textContent?.includes(${JSON.stringify(testCase.clickText)}));
-          if (!target) throw new Error("Visual evidence action target not found");
-          target.click();
-        })()`,
-      });
-      if (actionResult.exceptionDetails) throw new Error(`Visual action failed for ${testCase.name}`);
-      await delay(450);
     }
     if (testCase.scrollSelector) {
       await session.send("Runtime.evaluate", {

@@ -557,16 +557,27 @@
 .paper {
   position: relative;
   min-height: 480px;
-  padding: clamp(1.4rem, 4vw, 3.2rem);
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-lg);
+  padding: clamp(1.6rem, 4vw, 3.4rem) clamp(1.5rem, 5vw, 3.8rem);
+  border: 1px solid color-mix(in srgb, var(--border-gold) 78%, transparent);
+  border-radius: 7px 14px 14px 7px;
   color: var(--text-primary);
   background:
+    linear-gradient(90deg, rgba(80, 48, 20, 0.1), transparent 8%, transparent 94%, rgba(80, 48, 20, 0.08)),
     radial-gradient(circle at 30% 15%, rgba(255, 248, 220, 0.25), transparent 28%),
     var(--bg-card);
-  box-shadow: var(--shadow-card), var(--shadow-gold);
+  box-shadow: inset 12px 0 18px -17px rgba(0, 0, 0, 0.9), 0 2px 0 rgba(255, 255, 255, 0.13), 0 5px 0 rgba(97, 65, 31, 0.2), var(--shadow-card), var(--shadow-gold);
   line-height: 2.1;
   transform-style: preserve-3d;
+  transform-origin: right center;
+  animation: readerPageTurn 420ms cubic-bezier(.2, .72, .22, 1) both;
+}
+.paper[dir="ltr"] {
+  border-radius: 14px 7px 7px 14px;
+  transform-origin: left center;
+}
+@keyframes readerPageTurn {
+  from { opacity: 0.64; transform: perspective(1200px) rotateY(7deg) translateX(-5px); }
+  to { opacity: 1; transform: perspective(1200px) rotateY(0) translateX(0); }
 }
 .paper h3 {
   margin: 1.8rem 0 0.8rem;
@@ -580,6 +591,14 @@
   margin: 0 0 1.1rem;
   white-space: pre-wrap;
   color: var(--text-secondary);
+}
+.paper > p,
+.paper > h3 {
+  max-width: 72ch;
+  margin-inline: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper { animation: none; }
 }
 .pager {
   display: flex;

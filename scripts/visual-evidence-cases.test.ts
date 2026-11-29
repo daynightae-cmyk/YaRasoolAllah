@@ -30,7 +30,7 @@ describe("visual evidence case targets stay wired to the real product", () => {
 
   for (const testCase of cases) {
     it(`${testCase.name} targets a route declared in App.tsx`, () => {
-      const route = testCase.path.split("?")[0];
+      const route = testCase.route ?? testCase.path.split("?")[0];
       assert.ok(
         route === "/" ? app.includes('path="/"') : app.includes(`path="${route}"`),
         `route ${route} is not declared in App.tsx`,
@@ -42,6 +42,15 @@ describe("visual evidence case targets stay wired to the real product", () => {
         assert.ok(
           sources.includes(testCase.clickText as string),
           `click text for ${testCase.name} no longer exists in client sources`,
+        );
+      });
+    }
+
+    for (const clickText of testCase.clickSequence ?? []) {
+      it(`${testCase.name} click sequence target exists in client sources`, () => {
+        assert.ok(
+          sources.includes(clickText),
+          `click text "${clickText}" for ${testCase.name} no longer exists in client sources`,
         );
       });
     }

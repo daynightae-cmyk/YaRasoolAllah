@@ -507,12 +507,14 @@ export function createDustMotes(config: WorldSceneConfig, graphicsTier: WorldGra
       uniform float uPixelRatio;
       varying float vOpacity;
       void main() {
-        // Bounded oscillation around the anchor — motes never drift away.
+        // Bounded wind drift around the anchor — the air moves across the
+        // landscape in soft gusts without letting particles escape the field.
         vec3 p = position;
         float t = uTime * 0.55 + aPhase;
-        p.x += sin(t * 0.7) * 0.6;
-        p.y += sin(t) * 0.45;
-        p.z += cos(t * 0.9) * 0.6;
+        float gust = sin(uTime * 0.18 + aPhase * 0.12);
+        p.x += sin(t * 0.7) * 0.45 + gust * 0.7;
+        p.y += sin(t) * 0.36 + sin(uTime * 0.11 + aPhase) * 0.09;
+        p.z += cos(t * 0.9) * 0.45 + gust * 0.3;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
         gl_PointSize = aSize * uPixelRatio * 220.0 / max(1.0, -mv.z);

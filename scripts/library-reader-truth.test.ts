@@ -294,6 +294,18 @@ describe("the reader tells the truth in the reader's own language", () => {
 });
 
 describe("the reader keeps the reader's place", () => {
+  it("turns Arabic and English reading pages with the matching keyboard controls", () => {
+    assert.match(chamber, /event\.key === "ArrowLeft" \|\| event\.key === "PageDown"/);
+    assert.match(chamber, /event\.key === "ArrowRight" \|\| event\.key === "PageUp"/);
+    assert.match(chamber, /key=\{currentPage\} className=\{styles\.paper\}/);
+    assert.match(chamber, /aria-keyshortcuts="ArrowLeft PageDown"/);
+    assert.match(chamber, /aria-keyshortcuts="ArrowRight PageUp"/);
+    assert.match(
+      read("client/src/visual-golden/components/library/CatalogReadingChamber.module.css"),
+      /@keyframes readerPageTurn/,
+    );
+  });
+
   it("persists and restores a reading position per work", () => {
     assert.match(chamber, /library-reader-position-v1/);
     assert.match(chamber, /function readStoredPage/);

@@ -10,6 +10,8 @@ import {
   ArrowUpRight,
   BookOpen,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   DoorOpen,
   Eye,
@@ -40,6 +42,15 @@ import {
   type LibraryHallDefinition,
   type LibraryHallShelf,
 } from "@/visual-golden/services/library-3d";
+import {
+  layoutStackBands,
+  pickStack,
+  stackBandHeight,
+  stackSlot,
+  STACK_GEOMETRY,
+  type StackBand,
+  type StackHit,
+} from "@/visual-golden/services/library-stacks";
 import styles from "./Library3D.module.css";
 
 interface Library3DProps {
@@ -48,16 +59,6 @@ interface Library3DProps {
   paused?: boolean;
   onOpenWork: (work: CatalogWork) => void;
   onBrowseShelves: (category?: string) => void;
-}
-
-interface SceneBookHit {
-  work: CatalogWork;
-  x: number;
-  y: number;
-  z: number;
-  w: number;
-  h: number;
-  d: number;
 }
 
 interface HoverState {
@@ -77,12 +78,8 @@ interface SceneCallbacks {
   onSelect: (work: CatalogWork | null) => void;
 }
 
-const HALL_Z = [-9.6, -4.8, 0, 4.8, 9.6];
-const HALL_X = 5.02;
-const BOOKCASE_WIDTH = 4.1;
-const BOOKCASE_HEIGHT = 4.0;
-const SHELF_LEVELS = [0.4, 1.1, 1.8, 2.5, 3.2];
-const BOOKS_PER_SHELF = 18;
+const RAIL_PAGE_SIZE = 60;
+const ARCH_RIBS = [-10.4, -5.2, 0, 5.2, 10.4];
 
 /* -------------------------------------------------------------------------- */
 /* Procedural textures                                                         */
@@ -303,6 +300,7 @@ function mashrabiyaTexture() {
 function plaqueTexture(
   hall: LibraryHallDefinition,
   total: number,
+  readable: number,
   lang: "ar" | "en" | "fr" | "ur",
 ) {
   return canvasTexture(1024, 256, (ctx) => {
@@ -342,15 +340,35 @@ function plaqueTexture(
     ctx.direction = "rtl";
     ctx.textAlign = "center";
     ctx.fillStyle = "#f3df9a";
-    ctx.font = '700 82px "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif';
-    ctx.fillText(lang === "ar" ? hall.titleAr : hall.titleEn, 512, 118);
+    ctx.font = '700 72px "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif';
+    ctx.fillText(lang === "ar" ? hall.titleAr : hall.titleEn, 512, 96);
     ctx.fillStyle = "rgba(246, 239, 220, 0.6)";
-    ctx.font = '600 26px "Cairo", "Segoe UI", sans-serif';
-    ctx.fillText(lang === "ar" ? hall.titleEn.toUpperCase() : hall.titleAr, 512, 158);
+    ctx.font = '600 24px "Cairo", "Segoe UI", sans-serif';
+    ctx.fillText(lang === "ar" ? hall.titleEn.toUpperCase() : hall.titleAr, 512, 132);
     ctx.fillStyle = "rgba(232, 197, 71, 0.86)";
-    ctx.font = '700 30px "Cairo", "Segoe UI", sans-serif';
+    ctx.font = '700 28px "Cairo", "Segoe UI", sans-serif';
     const count = new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en-US").format(total);
-    ctx.fillText(lang === "ar" ? `${count} عمل في هذا الجناح` : `${count} works in this wing`, 512, 206);
+    ctx.fillText(
+      lang === "ar"
+        ? `${count} عملاً على هذا الجدار`
+        : `${count} works on this wall`,
+      512,
+      178,
+    );
+    if (readable > 0) {
+      const readableCount = new Intl.NumberFormat(
+        lang === "ar" ? "ar-EG" : "en-US",
+      ).format(readable);
+      ctx.fillStyle = "rgba(246, 239, 220, 0.72)";
+      ctx.font = '600 22px "Cairo", "Segoe UI", sans-serif';
+      ctx.fillText(
+        lang === "ar"
+          ? `${readableCount} منها بنص قابل للقراءة داخل المنصة`
+          : `${readableCount} cleared for in-app reading`,
+        512,
+        218,
+      );
+    }
   });
 }
 
@@ -401,11 +419,11 @@ function createLibraryScene(
   scene.background = new THREE.Color(0x070b08);
   scene.fog = new THREE.FogExp2(0x070b08, 0.017);
 
-  const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 70);
-  camera.position.set(0, 1.86, 6.2);
+  const camera = new THREE.PerspectiveCamera(54, 1, 0.1, 70);
+  camera.position.set(0, 2.42, 7.2);
 
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 1.55, -1.8);
+  controls.target.set(0, 2.05, -2.5);
   controls.enableDamping = !reducedMotion;
   controls.dampingFactor = 0.055;
   controls.enablePan = false;
@@ -602,8 +620,8 @@ function createLibraryScene(
   scene.add(entrancePlaque);
   textures.push(entrancePlaque.material.map as THREE.Texture);
 
-  // Architectural ribs and pilasters ---------------------------------------
-  for (const z of HALL_Z) {
+  // Architectural ribs ------------------------------------------------------
+  for (const z of ARCH_RIBS) {
     const rib = new THREE.Mesh(
       new THREE.TorusGeometry(5.65, 0.1, 8, 40, Math.PI),
       darkWoodMaterial,
@@ -617,21 +635,6 @@ function createLibraryScene(
     );
     trim.position.set(0, 0.1, z);
     scene.add(trim);
-
-    for (const side of [-1, 1]) {
-      const pilaster = new THREE.Mesh(
-        new THREE.BoxGeometry(0.26, 5.8, 0.26),
-        wallMaterial,
-      );
-      pilaster.position.set(side * 5.55, 2.9, z);
-      scene.add(pilaster);
-      const capital = new THREE.Mesh(
-        new THREE.BoxGeometry(0.36, 0.12, 0.36),
-        goldMaterial,
-      );
-      capital.position.set(side * 5.55, 1.25, z);
-      scene.add(capital);
-    }
   }
 
   // Chandeliers -------------------------------------------------------------
@@ -667,32 +670,41 @@ function createLibraryScene(
   }
 
   // Reading table -----------------------------------------------------------
+  // A plain warm walnut rather than the near-black architectural wood, so the
+  // table reads as a lit surface under the lamps instead of a dark void.
+  const tableMaterial = new THREE.MeshStandardMaterial({
+    color: 0x9a6a3c,
+    roughness: 0.44,
+    metalness: 0.06,
+    emissive: 0x241407,
+    emissiveIntensity: 0.32,
+  });
   const tableTop = new THREE.Mesh(
-    new THREE.BoxGeometry(5.4, 0.09, 1.5),
-    woodMaterial,
+    new THREE.BoxGeometry(2.0, 0.065, 0.82),
+    tableMaterial,
   );
-  tableTop.position.set(0, 0.82, -0.8);
+  tableTop.position.set(0, 0.68, -1.55);
   tableTop.castShadow = true;
   tableTop.receiveShadow = true;
   scene.add(tableTop);
 
-  for (const x of [-2.45, 2.45]) {
-    for (const z of [-1.4, -0.2]) {
+  for (const x of [-0.86, 0.86]) {
+    for (const z of [-1.82, -1.28]) {
       const leg = new THREE.Mesh(
-        new THREE.BoxGeometry(0.11, 0.8, 0.11),
+        new THREE.BoxGeometry(0.08, 0.66, 0.08),
         darkWoodMaterial,
       );
-      leg.position.set(x, 0.4, z - 0.4);
+      leg.position.set(x, 0.33, z);
       scene.add(leg);
     }
   }
 
-  for (const x of [-1.75, 1.75]) {
+  for (const x of [-0.52, 0.52]) {
     const stem = new THREE.Mesh(
       new THREE.CylinderGeometry(0.022, 0.05, 0.62, 10),
       brassMaterial,
     );
-    stem.position.set(x, 1.15, -0.8);
+    stem.position.set(x, 1.01, -1.55);
     scene.add(stem);
     const shade = new THREE.Mesh(
       new THREE.ConeGeometry(0.24, 0.2, 20, 1, true),
@@ -705,197 +717,231 @@ function createLibraryScene(
         side: THREE.DoubleSide,
       }),
     );
-    shade.position.set(x, 1.47, -0.8);
+    shade.position.set(x, 1.43, -1.55);
     scene.add(shade);
     const bulb = new THREE.Mesh(
       new THREE.SphereGeometry(0.06, 10, 8),
       new THREE.MeshBasicMaterial({ color: 0xffe4ad, toneMapped: false }),
     );
-    bulb.position.set(x, 1.36, -0.8);
+    bulb.position.set(x, 1.32, -1.55);
     scene.add(bulb);
     const lampLight = new THREE.PointLight(0xffc87a, 9, 5.5, 2);
-    lampLight.position.set(x, 1.38, -0.8);
+    lampLight.position.set(x, 1.34, -1.55);
     scene.add(lampLight);
   }
 
-  // Bookcases ---------------------------------------------------------------
+  // Stack walls -------------------------------------------------------------
+  // Every titled catalog work stands on these shelves. Halls are continuous
+  // runs of shelving sized from their real catalog counts, so the arcade shows
+  // the whole catalog instead of a readable-only excerpt. Readable works come
+  // first in each run and carry a gold spine band; catalog records are shelved
+  // in a muted binding and never pretend to be openable.
+  const bands = layoutStackBands(shelves);
   const bookMeshes: THREE.InstancedMesh[] = [];
-  const plaqueTextures: THREE.Texture[] = [];
-  const hitByMesh = new Map<THREE.InstancedMesh, SceneBookHit[]>();
-  const bookToBandMesh = new Map<THREE.InstancedMesh, THREE.InstancedMesh>();
+  const bandMeshByHall = new Map<number, THREE.InstancedMesh>();
+  const stackGeometry = new THREE.BoxGeometry(1, 1, 1);
+  const stackMatrix = new THREE.Matrix4();
+  const stackPosition = new THREE.Vector3();
+  const stackQuaternion = new THREE.Quaternion();
+  const stackScale = new THREE.Vector3();
 
-  shelves.forEach((shelf, hallIndex) => {
-    const side = hallIndex < 5 ? 1 : -1;
-    const zIndex = hallIndex < 5 ? hallIndex : hallIndex - 5;
-    const z = HALL_Z[zIndex];
-    const group = new THREE.Group();
-    group.position.set(side * HALL_X, 0, z);
-    group.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
-    scene.add(group);
+  for (const band of bands) {
+    const length = band.zEnd - band.zStart;
+    const height = stackBandHeight(band);
+    const shelf = shelves[band.hallIndex];
 
     const back = new THREE.Mesh(
-      new THREE.BoxGeometry(BOOKCASE_WIDTH, BOOKCASE_HEIGHT, 0.09),
+      new THREE.BoxGeometry(0.06, height + 0.18, length + 0.1),
       darkWoodMaterial,
     );
-    back.position.set(0, BOOKCASE_HEIGHT / 2, -0.27);
+    back.position.set(
+      band.side * (STACK_GEOMETRY.wallX - 0.02),
+      STACK_GEOMETRY.baseY + height / 2,
+      band.centerZ,
+    );
     back.receiveShadow = true;
-    group.add(back);
+    scene.add(back);
 
-    for (const x of [-2.05, 2.05]) {
-      const upright = new THREE.Mesh(
-        new THREE.BoxGeometry(0.14, BOOKCASE_HEIGHT, 0.62),
+    for (const z of [band.zStart, band.zEnd]) {
+      const post = new THREE.Mesh(
+        new THREE.BoxGeometry(0.46, height + 0.22, 0.1),
         woodMaterial,
       );
-      upright.position.set(x, BOOKCASE_HEIGHT / 2, 0);
-      upright.castShadow = true;
-      group.add(upright);
+      post.position.set(
+        band.side * (STACK_GEOMETRY.wallX - 0.23),
+        STACK_GEOMETRY.baseY + height / 2,
+        z,
+      );
+      post.castShadow = true;
+      scene.add(post);
     }
 
-    const crown = new THREE.Mesh(
-      new THREE.BoxGeometry(BOOKCASE_WIDTH + 0.22, 0.2, 0.72),
-      darkWoodMaterial,
-    );
-    crown.position.set(0, BOOKCASE_HEIGHT + 0.02, 0.02);
-    crown.castShadow = true;
-    group.add(crown);
-
-    const plinth = new THREE.Mesh(
-      new THREE.BoxGeometry(BOOKCASE_WIDTH + 0.14, 0.34, 0.66),
-      darkWoodMaterial,
-    );
-    plinth.position.set(0, 0.17, 0.01);
-    group.add(plinth);
-
-    for (const shelfY of SHELF_LEVELS) {
+    for (let row = 0; row < band.rows; row += 1) {
+      const shelfY = STACK_GEOMETRY.baseY + row * band.rowPitch;
       const board = new THREE.Mesh(
-        new THREE.BoxGeometry(BOOKCASE_WIDTH - 0.08, 0.06, 0.58),
+        new THREE.BoxGeometry(0.52, 0.035, length + 0.04),
         woodMaterial,
       );
-      board.position.set(0, shelfY - 0.05, 0.02);
+      board.position.set(
+        band.side * (STACK_GEOMETRY.wallX - 0.26),
+        shelfY - 0.028,
+        band.centerZ,
+      );
       board.receiveShadow = true;
-      group.add(board);
+      scene.add(board);
 
       const lip = new THREE.Mesh(
-        new THREE.BoxGeometry(BOOKCASE_WIDTH - 0.1, 0.018, 0.018),
+        new THREE.BoxGeometry(0.02, 0.012, length + 0.02),
         goldMaterial,
       );
-      lip.position.set(0, shelfY - 0.016, 0.31);
-      group.add(lip);
-    }
-
-    for (const x of [-2.06, 2.06]) {
-      const trim = new THREE.Mesh(
-        new THREE.BoxGeometry(0.018, BOOKCASE_HEIGHT - 0.1, 0.02),
-        goldMaterial,
+      lip.position.set(
+        band.side * (STACK_GEOMETRY.wallX - 0.5),
+        shelfY + 0.004,
+        band.centerZ,
       );
-      trim.position.set(x, BOOKCASE_HEIGHT / 2, 0.32);
-      group.add(trim);
+      scene.add(lip);
     }
 
-    // Plaque
-    const plaqueMap = plaqueTexture(shelf.hall, shelf.total, lang);
-    plaqueTextures.push(plaqueMap);
+    const count = band.works.length;
+    const bookMesh = new THREE.InstancedMesh(stackGeometry, bookMaterial, count);
+    bookMesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+    bookMesh.frustumCulled = true;
+    bookMesh.receiveShadow = true;
+    bookMesh.userData.hallIndex = band.hallIndex;
+
+    const readableMesh = new THREE.InstancedMesh(
+      stackGeometry,
+      goldMaterial,
+      Math.max(0, band.readableCount),
+    );
+    readableMesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+    readableMesh.frustumCulled = true;
+
+    for (let index = 0; index < count; index += 1) {
+      const work = band.works[index];
+      const slot = stackSlot(band, index);
+      const seed = hashWorkId(work.id);
+
+      stackPosition.set(slot.x, slot.y, slot.z);
+      stackScale.set(
+        STACK_GEOMETRY.bookDepth,
+        band.bookHeight,
+        band.bookWidth,
+      );
+      stackMatrix.compose(stackPosition, stackQuaternion, stackScale);
+      bookMesh.setMatrixAt(index, stackMatrix);
+
+      const color = new THREE.Color();
+      color.setHSL(
+        (seed % 360) / 360,
+        0.32 + ((seed >>> 5) % 22) / 100,
+        0.2 + ((seed >>> 10) % 14) / 100,
+      );
+      color.offsetHSL(0, -0.14, 0);
+      if (index < band.readableCount) {
+        // The readable copy is the same book, lit by the reading room.
+        color.offsetHSL(0, 0.06, 0.16);
+      }
+      bookMesh.setColorAt(index, color);
+
+      if (index < band.readableCount) {
+        stackPosition.set(
+          slot.x - band.side * (STACK_GEOMETRY.bookDepth / 2 + 0.007),
+          slot.y + band.bookHeight * 0.26,
+          slot.z,
+        );
+        stackScale.set(0.014, 0.024, band.bookWidth * 0.82);
+        stackMatrix.compose(stackPosition, stackQuaternion, stackScale);
+        readableMesh.setMatrixAt(index, stackMatrix);
+      }
+    }
+    if (bookMesh.instanceColor) bookMesh.instanceColor.needsUpdate = true;
+    bookMesh.instanceMatrix.needsUpdate = true;
+    readableMesh.instanceMatrix.needsUpdate = true;
+
+    scene.add(bookMesh);
+    if (band.readableCount > 0) scene.add(readableMesh);
+    bookMeshes.push(bookMesh);
+    bandMeshByHall.set(band.hallIndex, bookMesh);
+
+    // Hall plaque above the run
+    const plaqueMap = plaqueTexture(
+      shelf.hall,
+      shelf.catalogTotal,
+      shelf.total,
+      lang,
+    );
     textures.push(plaqueMap);
+    const plaqueWidth = Math.min(length * 0.78, 3.4);
+    const plaqueHeight = plaqueWidth * 0.22;
+    const plaqueY = Math.min(
+      STACK_GEOMETRY.baseY + height + 0.52,
+      STACK_GEOMETRY.topY - 0.18,
+    );
     const plaqueBack = new THREE.Mesh(
-      new THREE.BoxGeometry(3.55, 0.82, 0.06),
+      new THREE.BoxGeometry(plaqueWidth + 0.12, plaqueHeight + 0.12, 0.06),
       darkWoodMaterial,
     );
-    plaqueBack.position.set(0, 4.5, 0.1);
-    group.add(plaqueBack);
+    plaqueBack.position.set(
+      band.side * (STACK_GEOMETRY.wallX - 0.36),
+      plaqueY,
+      band.centerZ,
+    );
+    plaqueBack.rotation.y = band.side > 0 ? -Math.PI / 2 : Math.PI / 2;
+    scene.add(plaqueBack);
+
     const plaque = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.4, 0.78),
+      new THREE.PlaneGeometry(plaqueWidth, plaqueHeight),
       new THREE.MeshBasicMaterial({ map: plaqueMap, toneMapped: false }),
     );
-    plaque.position.set(0, 4.5, 0.14);
-    group.add(plaque);
+    plaque.position.set(
+      band.side * (STACK_GEOMETRY.wallX - 0.4),
+      plaqueY,
+      band.centerZ,
+    );
+    plaque.rotation.y = band.side > 0 ? -Math.PI / 2 : Math.PI / 2;
+    scene.add(plaque);
 
-    // Books -----------------------------------------------------------------
-    const works = shelf.works.slice(0, BOOKS_PER_SHELF * SHELF_LEVELS.length);
-    const hits: SceneBookHit[] = [];
-    if (works.length > 0) {
-      const bookMesh = new THREE.InstancedMesh(
-        new THREE.BoxGeometry(1, 1, 1),
-        bookMaterial,
-        works.length,
+    // A brass rail and a reading ladder on the tall runs
+    if (band.rows >= 10) {
+      const rail = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.018, 0.018, height, 8),
+        brassMaterial,
       );
-      bookMesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
-      bookMesh.frustumCulled = true;
-      bookMesh.receiveShadow = true;
-
-      const bandMesh = new THREE.InstancedMesh(
-        new THREE.BoxGeometry(1, 1, 1),
-        goldMaterial,
-        works.length * 2,
+      rail.position.set(
+        band.side * (STACK_GEOMETRY.wallX - 0.52),
+        STACK_GEOMETRY.baseY + height / 2,
+        band.centerZ + length / 2 - 0.5,
       );
-      bandMesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
-      bandMesh.frustumCulled = true;
+      scene.add(rail);
 
-      const matrix = new THREE.Matrix4();
-      const position = new THREE.Vector3();
-      const quaternion = new THREE.Quaternion();
-      const scale = new THREE.Vector3();
-      const hash = (work: CatalogWork) => hashWorkId(work.id);
-
-      let workIndex = 0;
-      for (let row = 0; row < SHELF_LEVELS.length && workIndex < works.length; row += 1) {
-        const available = BOOKCASE_WIDTH - 0.34;
-        const slot = available / BOOKS_PER_SHELF;
-        for (let column = 0; column < BOOKS_PER_SHELF && workIndex < works.length; column += 1) {
-          const work = works[workIndex];
-          const seed = hash(work);
-          const width = slot * (0.56 + ((seed >>> 3) % 26) / 100);
-          const height = 0.38 + ((seed >>> 7) % 13) / 100;
-          const depth = 0.27 + ((seed >>> 11) % 8) / 100;
-          const x = -available / 2 + slot * (column + 0.5) + (((seed >>> 15) % 7) - 3) / 100;
-          const y = SHELF_LEVELS[row] + 0.02 + height / 2;
-          const zOffset = 0.02;
-
-          position.set(x, y, zOffset);
-          scale.set(width, height, depth);
-          matrix.compose(position, quaternion, scale);
-          bookMesh.setMatrixAt(workIndex, matrix);
-
-          const color = new THREE.Color(shelf.hall.tone);
-          // Book-spine palette: leather browns, deep reds, blues, greens,
-          // strip-leather golds, worn blacks. Each book gets a distinct,
-          // believable binding colour derived from its work id hash.
-          const hue = (seed % 360) / 360;
-          const saturation = 0.35 + ((seed >>> 5) % 25) / 100;
-          const lightness = 0.25 + ((seed >>> 10) % 20) / 100;
-          color.setHSL(hue, saturation, lightness);
-          // Slightly desaturate for an aged, leather look
-          color.offsetHSL(0, -0.15, 0);
-          bookMesh.setColorAt(workIndex, color);
-
-          const bandPosition = new THREE.Vector3();
-          for (let band = 0; band < 2; band += 1) {
-            bandPosition.set(
-              x,
-              y + (band === 0 ? -1 : 1) * height * 0.27,
-              zOffset + depth / 2 + 0.002,
-            );
-            scale.set(width * 0.94, 0.014, 0.012);
-            matrix.compose(bandPosition, quaternion, scale);
-            bandMesh.setMatrixAt(workIndex * 2 + band, matrix);
-          }
-
-          hits.push({ work, x, y, z: zOffset, w: width, h: height, d: depth });
-          workIndex += 1;
-        }
+      const ladder = new THREE.Group();
+      ladder.position.set(
+        band.side * (STACK_GEOMETRY.wallX - 0.66),
+        0,
+        band.centerZ + length / 2 - 0.5,
+      );
+      ladder.rotation.z = band.side * 0.16;
+      for (const x of [-0.2, 0.2]) {
+        const stile = new THREE.Mesh(
+          new THREE.BoxGeometry(0.05, height * 0.92, 0.05),
+          woodMaterial,
+        );
+        stile.position.set(x, height * 0.46, 0);
+        ladder.add(stile);
       }
-
-      bookMesh.instanceColor!.needsUpdate = true;
-      bandMesh.instanceMatrix.needsUpdate = true;
-      bookMesh.instanceMatrix.needsUpdate = true;
-      bookToBandMesh.set(bookMesh, bandMesh);
-      bookMesh.userData.hits = hits;
-      bookMesh.userData.hallIndex = hallIndex;
-      group.add(bookMesh);
-      group.add(bandMesh);
-      bookMeshes.push(bookMesh);
-      hitByMesh.set(bookMesh, hits);
+      const rungCount = Math.max(3, Math.floor(height * 2.2));
+      for (let rung = 0; rung < rungCount; rung += 1) {
+        const rungMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(0.44, 0.03, 0.04),
+          brassMaterial,
+        );
+        rungMesh.position.set(0, 0.3 + (rung * height * 0.88) / rungCount, 0);
+        ladder.add(rungMesh);
+      }
+      scene.add(ladder);
     }
-  });
+  }
   scene.updateMatrixWorld(true);
   bookMeshes.forEach((mesh) => mesh.computeBoundingSphere());
 
@@ -933,11 +979,11 @@ function createLibraryScene(
   scene.add(dust);
 
   // Lights -----------------------------------------------------------------
-  scene.add(new THREE.AmbientLight(0xfff1d6, 0.42));
-  const hemisphere = new THREE.HemisphereLight(0x6f7d66, 0x171208, 0.75);
+  scene.add(new THREE.AmbientLight(0xfff1d6, 0.72));
+  const hemisphere = new THREE.HemisphereLight(0x6f7d66, 0x171208, 1.0);
   scene.add(hemisphere);
 
-  const key = new THREE.DirectionalLight(0xffe0aa, 2.0);
+  const key = new THREE.DirectionalLight(0xffe0aa, 2.45);
   key.position.set(4.5, 7, 5);
   key.castShadow = context.shadowsEnabled;
   key.shadow.mapSize.set(1024, 1024);
@@ -949,95 +995,86 @@ function createLibraryScene(
   scene.add(key);
 
   // Interaction ------------------------------------------------------------
+  // The stacks are planar grids, so picking is analytic: intersect the ray
+  // with the two spine planes and read the shelf cell. No ray-cast against
+  // thousands of instanced boxes, and the same maths serves mouse and touch.
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   const rect = () => renderer.domElement.getBoundingClientRect();
-  let hovered: THREE.InstancedMesh | null = null;
+  let hovered = false;
   let lastHoverAt = 0;
   let pointerDownX = 0;
   let pointerDownY = 0;
   let pointerDownAt = 0;
 
-  /** The currently pulled-forward book instance, if any. */
-  let selectedInstance: {
+  const pickAt = (clientX: number, clientY: number): StackHit | null => {
+    const bounds = rect();
+    pointer.x = ((clientX - bounds.left) / bounds.width) * 2 - 1;
+    pointer.y = -((clientY - bounds.top) / bounds.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    return pickStack(bands, raycaster.ray.origin, raycaster.ray.direction);
+  };
+
+  /** The currently pulled-forward book, if any. */
+  let selectedBook: {
+    band: StackBand;
     mesh: THREE.InstancedMesh;
-    instanceId: number;
+    index: number;
     baseMatrix: THREE.Matrix4;
-    bandMesh: THREE.InstancedMesh;
-    bandInstanceId: number;
-    bandBaseMatrix: THREE.Matrix4;
-    targetZ: number;
-    currentZ: number;
+    targetOffset: number;
+    currentOffset: number;
   } | null = null;
 
   const pullMatrix = new THREE.Matrix4();
 
   /** Pull the selected book gently forward from its shelf (or restore it). */
   const pullBookForward = (work: CatalogWork | null) => {
-    if (selectedInstance) {
-      selectedInstance.mesh.setMatrixAt(
-        selectedInstance.instanceId,
-        selectedInstance.baseMatrix,
-      );
-      selectedInstance.mesh.instanceMatrix.needsUpdate = true;
-      selectedInstance.bandMesh.setMatrixAt(
-        selectedInstance.bandInstanceId,
-        selectedInstance.bandBaseMatrix,
-      );
-      selectedInstance.bandMesh.instanceMatrix.needsUpdate = true;
-      selectedInstance = null;
+    if (selectedBook) {
+      selectedBook.mesh.setMatrixAt(selectedBook.index, selectedBook.baseMatrix);
+      selectedBook.mesh.instanceMatrix.needsUpdate = true;
+      selectedBook = null;
     }
     if (!work) return;
-    for (let mi = 0; mi < bookMeshes.length; mi += 1) {
-      const mesh = bookMeshes[mi];
-      const hits = hitByMesh.get(mesh);
-      if (!hits) continue;
-      const index = hits.findIndex((hit) => hit.work.id === work.id);
-      if (index >= 0) {
-        const base = new THREE.Matrix4();
-        mesh.getMatrixAt(index, base);
-        const bandMesh = bookToBandMesh.get(mesh);
-        if (!bandMesh) continue;
-        selectedInstance = {
-          mesh,
-          instanceId: index,
-          baseMatrix: base,
-          bandMesh,
-          bandInstanceId: index * 2,
-          bandBaseMatrix: new THREE.Matrix4(),
-          targetZ: 0.3,
-          currentZ: 0,
-        };
-        selectedInstance.bandMesh.getMatrixAt(
-          selectedInstance.bandInstanceId,
-          selectedInstance.bandBaseMatrix,
-        );
-        break;
-      }
-    }
+    const band = bands.find((candidate) =>
+      candidate.works.some((item) => item.id === work.id),
+    );
+    if (!band) return;
+    const mesh = bandMeshByHall.get(band.hallIndex);
+    if (!mesh) return;
+    const index = band.works.findIndex((item) => item.id === work.id);
+    if (index < 0) return;
+    const base = new THREE.Matrix4();
+    mesh.getMatrixAt(index, base);
+    selectedBook = {
+      band,
+      mesh,
+      index,
+      baseMatrix: base,
+      targetOffset: -band.side * 0.17,
+      currentOffset: 0,
+    };
   };
 
   const clearHover = () => {
     if (!hovered) return;
-    hovered = null;
+    hovered = false;
     outline.visible = false;
     renderer.domElement.style.cursor = "grab";
     callbacks.onHover(null, 0, 0);
   };
 
-  const setOutlineFor = (mesh: THREE.InstancedMesh, hit: SceneBookHit, instanceId: number) => {
-    const instanceMatrix = new THREE.Matrix4();
-    mesh.getMatrixAt(instanceId, instanceMatrix);
-    const world = new THREE.Matrix4().multiplyMatrices(mesh.matrixWorld, instanceMatrix);
-    const position = new THREE.Vector3();
-    const quaternion = new THREE.Quaternion();
-    const scale = new THREE.Vector3();
-    world.decompose(position, quaternion, scale);
-    outline.position.copy(position);
-    outline.quaternion.copy(quaternion);
-    outline.scale.set(scale.x + 0.014, scale.y + 0.014, scale.z + 0.014);
+  const setOutlineFor = (hit: StackHit) => {
+    outline.position.set(
+      hit.band.side * STACK_GEOMETRY.spineX,
+      hit.slot.y,
+      hit.slot.z,
+    );
+    outline.scale.set(
+      0.02,
+      hit.band.bookHeight + 0.012,
+      hit.band.bookWidth + 0.008,
+    );
     outline.visible = true;
-    void hit;
   };
 
   const onPointerMove = (event: PointerEvent) => {
@@ -1048,32 +1085,17 @@ function createLibraryScene(
     const now = performance.now();
     if (now - lastHoverAt < 55) return;
     lastHoverAt = now;
+    const hit = pickAt(event.clientX, event.clientY);
+    if (!hit) {
+      clearHover();
+      return;
+    }
     const bounds = rect();
-    pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
-    pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
-    raycaster.setFromCamera(pointer, camera);
-    const intersections = raycaster.intersectObjects(bookMeshes, false);
-    const hit = intersections.find(
-      (intersection) =>
-        typeof intersection.instanceId === "number" &&
-        intersection.object instanceof THREE.InstancedMesh,
-    );
-    if (!hit || typeof hit.instanceId !== "number" || !(hit.object instanceof THREE.InstancedMesh)) {
-      clearHover();
-      return;
-    }
-    const mesh = hit.object as THREE.InstancedMesh;
-    const hits = hitByMesh.get(mesh);
-    const book = hits?.[hit.instanceId];
-    if (!book) {
-      clearHover();
-      return;
-    }
-    hovered = mesh;
-    setOutlineFor(mesh, book, hit.instanceId);
+    hovered = true;
+    setOutlineFor(hit);
     renderer.domElement.style.cursor = "pointer";
     callbacks.onHover(
-      book.work,
+      hit.band.works[hit.index],
       event.clientX - bounds.left,
       event.clientY - bounds.top,
     );
@@ -1091,23 +1113,8 @@ function createLibraryScene(
     if (event.pointerType === "mouse" && event.button !== 0) return;
     const moved = Math.hypot(event.clientX - pointerDownX, event.clientY - pointerDownY);
     if (moved > 7 || performance.now() - pointerDownAt > 700) return;
-    const bounds = rect();
-    pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
-    pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
-    raycaster.setFromCamera(pointer, camera);
-    const intersections = raycaster.intersectObjects(bookMeshes, false);
-    const hit = intersections.find(
-      (intersection) =>
-        typeof intersection.instanceId === "number" &&
-        intersection.object instanceof THREE.InstancedMesh,
-    );
-    if (!hit || typeof hit.instanceId !== "number" || !(hit.object instanceof THREE.InstancedMesh)) {
-      callbacks.onSelect(null);
-      return;
-    }
-    const hits = hitByMesh.get(hit.object as THREE.InstancedMesh);
-    const book = hits?.[hit.instanceId];
-    if (book) callbacks.onSelect(book.work);
+    const hit = pickAt(event.clientX, event.clientY);
+    callbacks.onSelect(hit ? hit.band.works[hit.index] : null);
   };
 
   const canvas = renderer.domElement;
@@ -1126,8 +1133,8 @@ function createLibraryScene(
   };
 
   // Camera focus animation ---------------------------------------------------
-  const overviewPosition = new THREE.Vector3(0, 1.86, 6.2);
-  const overviewTarget = new THREE.Vector3(0, 1.55, -1.8);
+  const overviewPosition = new THREE.Vector3(0, 2.42, 7.2);
+  const overviewTarget = new THREE.Vector3(0, 2.05, -2.5);
   let focusAnimation:
     | {
         fromPosition: THREE.Vector3;
@@ -1158,11 +1165,18 @@ function createLibraryScene(
   };
 
   const focusHall = (index: number) => {
-    const side = index < 5 ? 1 : -1;
-    const z = HALL_Z[index < 5 ? index : index - 5];
+    const band = bands.find((candidate) => candidate.hallIndex === index);
+    if (!band) {
+      resetView();
+      return;
+    }
+    const eyeY = Math.min(
+      2.6,
+      Math.max(1.55, STACK_GEOMETRY.baseY + stackBandHeight(band) * 0.42),
+    );
     animateCamera(
-      new THREE.Vector3(side * 1.15, 1.74, z + 1.55),
-      new THREE.Vector3(side * 4.85, 1.92, z),
+      new THREE.Vector3(band.side * 2.05, eyeY, band.centerZ + 1.9),
+      new THREE.Vector3(band.side * STACK_GEOMETRY.spineX, eyeY, band.centerZ),
     );
   };
 
@@ -1189,35 +1203,24 @@ function createLibraryScene(
       if (progress >= 1) focusAnimation = null;
     }
 
-    if (selectedInstance) {
+    if (selectedBook) {
       const next = THREE.MathUtils.lerp(
-        selectedInstance.currentZ,
-        selectedInstance.targetZ,
-        0.14,
+        selectedBook.currentOffset,
+        selectedBook.targetOffset,
+        0.16,
       );
-      selectedInstance.currentZ = next;
-      pullMatrix.copy(selectedInstance.baseMatrix);
-      pullMatrix.elements[14] += next;
-      selectedInstance.mesh.setMatrixAt(
-        selectedInstance.instanceId,
-        pullMatrix,
-      );
-      selectedInstance.mesh.instanceMatrix.needsUpdate = true;
-      // Move both binding bands with the book
-      pullMatrix.copy(selectedInstance.bandBaseMatrix);
-      pullMatrix.elements[14] += next;
-      selectedInstance.bandMesh.setMatrixAt(
-        selectedInstance.bandInstanceId,
-        pullMatrix,
-      );
-      selectedInstance.bandMesh.instanceMatrix.needsUpdate = true;
+      selectedBook.currentOffset = next;
+      pullMatrix.copy(selectedBook.baseMatrix);
+      pullMatrix.elements[12] += next;
+      selectedBook.mesh.setMatrixAt(selectedBook.index, pullMatrix);
+      selectedBook.mesh.instanceMatrix.needsUpdate = true;
     }
 
     controls.update();
     // Keep the visitor inside the architectural shell.
     camera.position.x = THREE.MathUtils.clamp(camera.position.x, -4.55, 4.55);
     camera.position.y = THREE.MathUtils.clamp(camera.position.y, 0.85, 4.55);
-    camera.position.z = THREE.MathUtils.clamp(camera.position.z, -10.6, 10.6);
+    camera.position.z = THREE.MathUtils.clamp(camera.position.z, -11.6, 11.6);
 
     if (!reducedMotion) {
       dust.rotation.y = elapsed * 0.008;
@@ -1274,6 +1277,7 @@ export function Library3D({
   const [hover, setHover] = useState<HoverState | null>(null);
   const [ready, setReady] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [railPage, setRailPage] = useState(0);
   const [railOpen, setRailOpen] = useState(
     () => typeof window === "undefined" || window.innerWidth >= 900,
   );
@@ -1284,9 +1288,17 @@ export function Library3D({
       if (work) {
         setSelected(work);
         const hallIndex = shelves.findIndex((shelf) =>
-          shelf.works.some((item) => item.id === work.id),
+          shelf.catalogWorks.some((item) => item.id === work.id),
         );
-        if (hallIndex >= 0) setActiveHall(hallIndex);
+        if (hallIndex >= 0) {
+          setActiveHall(hallIndex);
+          const position = shelves[hallIndex].catalogWorks.findIndex(
+            (item) => item.id === work.id,
+          );
+          if (position >= 0) {
+            setRailPage(Math.floor(position / RAIL_PAGE_SIZE));
+          }
+        }
       } else {
         setSelected(null);
       }
@@ -1387,11 +1399,13 @@ export function Library3D({
         dataNote: "الكتب والأعداد من الفهرس المحمّل؛ العمارة والمؤثرات زخرفية.",
         reset: "إعادة المشهد",
         shelf: "رف هذا الجناح",
-        shelfCount: (visible: number, total: number) =>
-          `${visible.toLocaleString("ar-EG")} كتابًا على الرف · ${total.toLocaleString("ar-EG")} مؤهلاً للقراءة`,
+        shelfCount: (all: number, readable: number) =>
+          `${all.toLocaleString("ar-EG")} كتابًا على هذا الجدار · ${readable.toLocaleString("ar-EG")} منها بنص قابل للقراءة`,
+        legend: "الشريط الذهبي على كعب الكتاب = نص قابل للقراءة داخل المنصة.",
         collapse: "طيّ الرف",
         expand: "عرض الرف",
         open: "افتح في غرفة القراءة",
+        openRecord: "عرض سجل الكتاب",
         browse: "استعرض رفوف الجناح",
         close: "إغلاق",
         loading: "يُفتح رواق المكتبة…",
@@ -1399,6 +1413,13 @@ export function Library3D({
         fallback: "تعذّر تشغيل المشهد ثلاثي الأبعاد في هذا المتصفح. رف الكتب أدناه يعمل بالكامل.",
         authorUnknown: "المؤلف غير مثبت",
         readable: "نص كامل قابل للقراءة",
+        catalogOnly: "سجل فهرسي موثق — لا توجد نسخة نصية قابلة للقراءة داخل المنصة بعد.",
+        readableShort: "قابل للقراءة",
+        catalogShort: "سجل فهرسي",
+        pagePrev: "الصفحة السابقة من الرف",
+        pageNext: "الصفحة التالية من الرف",
+        pageOf: (page: number, pages: number) =>
+          `صفحة ${page.toLocaleString("ar-EG")} من ${pages.toLocaleString("ar-EG")}`,
         hintMobile: "اضغط كتابًا لاختياره",
       }
     : {
@@ -1410,11 +1431,13 @@ export function Library3D({
         dataNote: "Books and counts come from the loaded catalog; the architecture and effects are decorative.",
         reset: "Reset view",
         shelf: "This wing's shelf",
-        shelfCount: (visible: number, total: number) =>
-          `${visible.toLocaleString("en-US")} on the shelf · ${total.toLocaleString("en-US")} cleared for reading`,
+        shelfCount: (all: number, readable: number) =>
+          `${all.toLocaleString("en-US")} books on this wall · ${readable.toLocaleString("en-US")} with readable text`,
+        legend: "A gold band on the spine marks a text the reader can open inside.",
         collapse: "Collapse shelf",
         expand: "Show shelf",
         open: "Open in reading chamber",
+        openRecord: "View the catalog record",
         browse: "Browse this wing's shelves",
         close: "Close",
         loading: "Opening the Library arcade…",
@@ -1422,15 +1445,33 @@ export function Library3D({
         fallback: "The 3D scene is unavailable in this browser. The book shelf below still works.",
         authorUnknown: "Author not established",
         readable: "Full text readable",
+        catalogOnly: "A documented catalog record — no readable text copy is available inside yet.",
+        readableShort: "Readable",
+        catalogShort: "Catalog record",
+        pagePrev: "Previous shelf page",
+        pageNext: "Next shelf page",
+        pageOf: (page: number, pages: number) =>
+          `Page ${page.toLocaleString("en-US")} of ${pages.toLocaleString("en-US")}`,
         hintMobile: "Select a book to begin",
       };
 
   const toneHex = activeShelf
     ? `#${activeShelf.hall.tone.toString(16).padStart(6, "0")}`
     : "#0d3a31";
-  const visibleWorks = activeShelf?.works ?? [];
+  const activeCatalog = activeShelf?.catalogWorks ?? [];
+  const railPageCount = Math.max(
+    1,
+    Math.ceil(activeCatalog.length / RAIL_PAGE_SIZE),
+  );
+  const safeRailPage = Math.min(railPage, railPageCount - 1);
+  const visibleWorks = activeCatalog.slice(
+    safeRailPage * RAIL_PAGE_SIZE,
+    (safeRailPage + 1) * RAIL_PAGE_SIZE,
+  );
   const selectedHall = selected
-    ? shelves.find((shelf) => shelf.works.some((item) => item.id === selected.id))
+    ? shelves.find((shelf) =>
+        shelf.catalogWorks.some((item) => item.id === selected.id),
+      )
     : undefined;
 
   return (
@@ -1498,13 +1539,21 @@ export function Library3D({
             onClick={() => {
               setActiveHall(index);
               setSelected(null);
+              setRailPage(0);
               controllerRef.current?.focusHall(index);
             }}
             aria-pressed={index === activeHall}
+            title={
+              lang === "ar"
+                ? `${shelf.catalogTotal.toLocaleString("ar-EG")} عملاً على الجدار · ${shelf.total.toLocaleString("ar-EG")} قابل للقراءة`
+                : `${shelf.catalogTotal.toLocaleString("en-US")} works on the wall · ${shelf.total.toLocaleString("en-US")} readable`
+            }
             style={{ "--hall-accent": shelf.hall.accent } as CSSProperties}
           >
             <span>{lang === "ar" ? shelf.hall.titleAr : shelf.hall.titleEn}</span>
-            <small>{shelf.total.toLocaleString(lang === "ar" ? "ar-EG" : "en-US")}</small>
+            <small>
+              {shelf.catalogTotal.toLocaleString(lang === "ar" ? "ar-EG" : "en-US")}
+            </small>
           </button>
         ))}
       </div>
@@ -1559,7 +1608,7 @@ export function Library3D({
           </p>
           <p className={styles.detailAvailability}>
             <Eye size={14} aria-hidden="true" />
-            {canReadTextInside(selected) ? copy.readable : copy.authorUnknown}
+            {canReadTextInside(selected) ? copy.readable : copy.catalogOnly}
           </p>
           <div className={styles.detailActions}>
             <button
@@ -1568,7 +1617,7 @@ export function Library3D({
               onClick={() => onOpenWork(selected)}
             >
               <BookOpen size={16} aria-hidden="true" />
-              {copy.open}
+              {canReadTextInside(selected) ? copy.open : copy.openRecord}
             </button>
             <button
               type="button"
@@ -1592,28 +1641,64 @@ export function Library3D({
           <div>
             <span className={styles.railEyebrow}>{copy.shelf}</span>
             <strong>
-              {copy.shelfCount(visibleWorks.length, activeShelf?.total ?? 0)}
+              {copy.shelfCount(activeCatalog.length, activeShelf?.total ?? 0)}
             </strong>
+            <p className={styles.railLegend}>{copy.legend}</p>
           </div>
-          <button
-            type="button"
-            className={styles.railToggle}
-            onClick={() => setRailOpen((value) => !value)}
-            aria-expanded={railOpen}
-          >
-            {railOpen ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
-            {railOpen ? copy.collapse : copy.expand}
-          </button>
+          <div className={styles.railHeaderActions}>
+            {railPageCount > 1 ? (
+              <div className={styles.railPager}>
+                <button
+                  type="button"
+                  className={styles.railPageButton}
+                  onClick={() =>
+                    setRailPage((value) => Math.max(0, value - 1))
+                  }
+                  disabled={safeRailPage <= 0}
+                  aria-label={copy.pagePrev}
+                  title={copy.pagePrev}
+                >
+                  <ChevronRight size={14} />
+                </button>
+                <span>{copy.pageOf(safeRailPage + 1, railPageCount)}</span>
+                <button
+                  type="button"
+                  className={styles.railPageButton}
+                  onClick={() =>
+                    setRailPage((value) =>
+                      Math.min(railPageCount - 1, value + 1),
+                    )
+                  }
+                  disabled={safeRailPage >= railPageCount - 1}
+                  aria-label={copy.pageNext}
+                  title={copy.pageNext}
+                >
+                  <ChevronLeft size={14} />
+                </button>
+              </div>
+            ) : null}
+            <button
+              type="button"
+              className={styles.railToggle}
+              onClick={() => setRailOpen((value) => !value)}
+              aria-expanded={railOpen}
+            >
+              {railOpen ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
+              {railOpen ? copy.collapse : copy.expand}
+            </button>
+          </div>
         </header>
         {railOpen ? (
           <div className={styles.railTrack}>
             {visibleWorks.map((work) => {
               const seed = hashWorkId(work.id);
+              const readable = canReadTextInside(work);
               return (
                 <button
                   key={work.id}
                   type="button"
-                  className={`${styles.bookCard} ${selected?.id === work.id ? styles.bookCardOn : ""}`}
+                  className={`${styles.bookCard} ${readable ? styles.bookCardReadable : styles.bookCardCatalog} ${selected?.id === work.id ? styles.bookCardOn : ""}`}
+                  data-readable={readable ? "1" : "0"}
                   onClick={() => {
                     setSelected(work);
                     runtimeRef.current?.setPaused(true);
@@ -1628,11 +1713,18 @@ export function Library3D({
                   <span className={styles.bookMeta}>
                     <strong>{displayTitle(work, lang)}</strong>
                     <small>{displayAuthor(work, lang)}</small>
+                    <span
+                      className={
+                        readable ? styles.readableTag : styles.catalogTag
+                      }
+                    >
+                      {readable ? copy.readableShort : copy.catalogShort}
+                    </span>
                   </span>
                 </button>
               );
             })}
-            {visibleWorks.length === 0 ? (
+            {activeCatalog.length === 0 ? (
               <p className={styles.emptyRail}>{copy.empty}</p>
             ) : null}
           </div>
