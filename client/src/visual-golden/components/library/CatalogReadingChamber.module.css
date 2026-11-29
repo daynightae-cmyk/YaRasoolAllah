@@ -30,6 +30,28 @@
   box-shadow: var(--shadow-panel), var(--shadow-gold);
   transform-style: preserve-3d;
 }
+.chamber[data-fullscreen="true"] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  z-index: 2147483647;
+}
+.chamber[data-fullscreen="true"] .header,
+.chamber[data-fullscreen="true"] .tabs,
+.chamber[data-fullscreen="true"] .tools {
+  position: sticky;
+  z-index: 10;
+}
+.chamber[data-fullscreen="true"] .body {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .header {
   position: relative;
   z-index: 2;

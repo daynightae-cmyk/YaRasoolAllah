@@ -9,6 +9,8 @@ import {
   ExternalLink,
   FileText,
   Headphones,
+  Maximize2,
+  Minimize2,
   Minus,
   NotebookPen,
   Plus,
@@ -217,6 +219,7 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
   const [fontScale, setFontScale] = useState(1);
   const [noteDraft, setNoteDraft] = useState("");
   const [noteOpen, setNoteOpen] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const favoriteId = `library:${work.id}`;
@@ -390,6 +393,29 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
     setNoteOpen(false);
   };
 
+  const toggleFullscreen = () => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!fullscreen) {
+      void dialog.requestFullscreen?.().catch(() => {
+        // Fullscreen API may be unavailable or denied; keep dialog mode.
+      });
+    } else {
+      void document.exitFullscreen?.().catch(() => {
+        // Ignore exit failures.
+      });
+    }
+    setFullscreen((prev) => !prev);
+  };
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      setFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
+  }, []);
+
   const copy = lang === "ar" ? {
     details: "الكتاب",
     text: "قراءة",
@@ -460,6 +486,7 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
       <section
         ref={dialogRef}
         className={styles.chamber}
+        data-fullscreen={fullscreen ? "true" : undefined}
         data-visual="library-chamber"
         data-opening={opening ? "cover" : "open"}
         data-opening-turned={turning ? "1" : "0"}
@@ -487,6 +514,9 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
             </button>
             <button ref={closeRef} type="button" onClick={onClose} aria-label={lang === "ar" ? "إغلاق" : "Close"}>
               <X size={17} />
+            </button>
+            <button type="button" onClick={toggleFullscreen} aria-label={fullscreen ? "الخروج من وضع ملء الشاشة" : "وضع ملء الشاشة"} aria-pressed={fullscreen}>
+              {fullscreen ? <Minimize2 size={16} aria-hidden="true" /> : <Maximize2 size={16} aria-hidden="true" />}
             </button>
           </div>
         </header>
