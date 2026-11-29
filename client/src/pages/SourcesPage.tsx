@@ -1031,7 +1031,7 @@ export default function SourcesPage() {
                   </div>
                   <dl className={styles.facts}>
                     <div><dt>المؤلف</dt><dd>{work.authorAr}</dd></div>
-                    <div><dt>OpenITI URI</dt><dd dir="ltr">{work.openitiWorkUri ?? "غير مثبت"}</dd></div>
+                    <div><dt>OpenITI URI</dt><dd dir="ltr">{work.openitiWorkUri ?? "لا نسخة رقمية معتمدة"}</dd></div>
                     <div><dt>الحالة التحريرية</dt><dd>{work.bibliographicStatus}</dd></div>
                     <div><dt>المراجعة العلمية</dt><dd>{work.scholarlyReviewStatus}</dd></div>
                     <div><dt>النسخ المسجلة</dt><dd>{versions.length}</dd></div>
