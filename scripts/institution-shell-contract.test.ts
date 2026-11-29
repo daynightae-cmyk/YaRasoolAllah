@@ -32,6 +32,17 @@ const quranPage = read("client/src/visual-golden/pages/QuranPage.tsx");
 const discovery = read("client/src/visual-golden/services/discovery.ts");
 const contentLanguage = read("client/src/visual-golden/services/content-language.ts");
 const catalogReader = read("client/src/visual-golden/components/library/CatalogReadingChamber.tsx");
+const livingThreshold = read("client/src/visual-golden/components/entry/LivingThreshold.tsx");
+
+describe("threshold SVG geometry", () => {
+  it("keeps polygon points as numeric coordinate pairs without path commands", () => {
+    const polygons = [...livingThreshold.matchAll(/<polygon\b[^>]*\bpoints="([^"]+)"/g)];
+    assert.ok(polygons.length > 0, "expected the threshold keystone polygon");
+    for (const [, points] of polygons) {
+      assert.match(points ?? "", /^[\d\s,.-]+$/);
+    }
+  });
+});
 
 describe("institution workspace aliases", () => {
   it("keeps every public alias attached to its canonical navigation wing", () => {

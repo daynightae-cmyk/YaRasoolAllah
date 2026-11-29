@@ -304,7 +304,7 @@ export function LivingThreshold({
             <line x1="72" y1="320" x2="72" y2="790" stroke="#5a657e" strokeWidth="1.2" opacity="0.6" />
             <line x1="538" y1="320" x2="538" y2="790" stroke="#5a657e" strokeWidth="1.2" opacity="0.6" />
             {/* Keystone star */}
-            <polygon points="320,40 332,64 358,64 338,80 346,104 320,89 294,104 302,80 282,64 308,64 Z" fill="#c9a227" />
+            <polygon points="320,40 332,64 358,64 338,80 346,104 320,89 294,104 302,80 282,64 308,64" fill="#c9a227" />
             {/* Base steps */}
             <rect x="20" y="785" width="600" height="15" fill="#1f2738" />
             <rect x="35" y="800" width="570" height="10" fill="#161c28" />

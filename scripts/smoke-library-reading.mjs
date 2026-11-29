@@ -507,7 +507,11 @@ try {
     )
     .map((event) => ({
       method: event.method,
-      text: event.params?.entry?.text ?? event.params?.exceptionDetails?.text ?? event.params?.type ?? "unknown",
+      text: event.params?.entry?.text ??
+        event.params?.exceptionDetails?.text ??
+        event.params?.args?.map((arg) => arg.value ?? arg.description ?? arg.type).join(" ") ??
+        event.params?.type ??
+        "unknown",
     }));
 
   if (runtimeErrors.length) {
