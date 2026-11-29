@@ -36,7 +36,7 @@ const chromePath =
 const cdpPort = Number(process.env.VISUAL_CDP_PORT ?? 9337);
 const stamp = new Date()
   .toISOString()
-  .replace(/[:\-]/g, "")
+  .replace(/[:-]/g, "")
   .slice(0, 13);
 const defaultOutputDir = resolve(
   "artifacts",
