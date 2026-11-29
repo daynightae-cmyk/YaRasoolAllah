@@ -20,7 +20,9 @@ export type ProceduralTextureKind =
   | "wood"
   | "rock"
   | "stone"
-  | "leather";
+  | "leather"
+  | "weathered-wood"
+  | "aged-plaster";
 
 export interface ProceduralTextureOptions {
   /** Texture edge length in pixels (power of two keeps mipmaps cheap). */
@@ -91,6 +93,20 @@ function fbm(
   return sum / norm;
 }
 
+/** Apply a weathering grain multiplier across every pixel. */
+function weatherGrain(data: Uint8ClampedArray, size: number, noise: (x: number, y: number, period: number) => number, frequency = 8, octaves = 4, basePeriod = 8, contrast = 0.34): void {
+  for (let py = 0; py < size; py += 1) {
+    for (let px = 0; px < size; px += 1) {
+      const grain = fbm(noise, (px / size) * frequency, (py / size) * frequency, octaves, basePeriod);
+      const idx = (py * size + px) * 4;
+      const factor = 0.82 + grain * contrast;
+      data[idx] = Math.min(255, Math.max(0, data[idx] * factor));
+      data[idx + 1] = Math.min(255, Math.max(0, data[idx + 1] * factor));
+      data[idx + 2] = Math.min(255, Math.max(0, data[idx + 2] * factor));
+    }
+  }
+}
+
 /**
  * Generate a tiling procedural texture. Returns `null` when there is no DOM
  * (server-side rendering, Node tests) so callers can fall back to plain
@@ -117,138 +133,228 @@ export function createProceduralTexture(
   const noise = makeValueNoise(seed + 17);
 
   if (kind === "mud-brick") {
-    // Packed earth courses: horizontal beds with staggered vertical joints.
-    ctx.fillStyle = "#9c7d58";
+    // Packed earth courses: horizontal beds with staggered vertical joints and
+    // a visible mortar line between every course. Each brick has its own shade
+    // so the wall reads as hand-laid earth, not a flat pattern.
+    ctx.fillStyle = "#8b6f4f";
     ctx.fillRect(0, 0, size, size);
-    const rows = 10;
+    const rows = 12;
     const rowH = size / rows;
     for (let row = 0; row < rows; row += 1) {
       const y = row * rowH;
-      const offset = (row % 2) * (size / 12);
-      for (let col = -1; col < 7; col += 1) {
-        const x = col * (size / 6) + offset;
-        const shade = 0.86 + random() * 0.22;
-        const r = Math.round(156 * shade);
-        const g = Math.round(125 * shade);
-        const b = Math.round(88 * shade);
+      const offset = (row % 2) * (size / 14);
+      for (let col = -1; col < 9; col += 1) {
+        const x = col * (size / 7) + offset;
+        const shade = 0.82 + random() * 0.3;
+        const r = Math.round(139 * shade);
+        const g = Math.round(111 * shade);
+        const b = Math.round(79 * shade);
         ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-        ctx.fillRect(x + 1, y + 1, size / 6 - 2, rowH - 2);
+        ctx.fillRect(x + 2, y + 2, size / 7 - 4, rowH - 4);
       }
+      // Mortar line between courses.
+      ctx.fillStyle = "rgba(60, 48, 34, 0.5)";
+      ctx.fillRect(0, y + rowH - 2, size, 2);
     }
-    // Weathering wash.
+    // Weathering wash: darker streaks where rain would run.
     const image = ctx.getImageData(0, 0, size, size);
     const data = image.data;
-    for (let py = 0; py < size; py += 1) {
-      for (let px = 0; px < size; px += 1) {
-        const grain = fbm(noise, (px / size) * 8, (py / size) * 8, 4, 8);
-        const idx = (py * size + px) * 4;
-        const factor = 0.82 + grain * 0.34;
-        data[idx] = Math.min(255, data[idx] * factor);
-        data[idx + 1] = Math.min(255, data[idx + 1] * factor);
-        data[idx + 2] = Math.min(255, data[idx + 2] * factor);
-      }
-    }
+    weatherGrain(data, size, noise, 10, 5, 6, 0.4);
     ctx.putImageData(image, 0, 0);
   } else if (kind === "wood") {
+    // Warm timber with visible grain lines, subtle knots and a soft edge
+    // highlight so beams and doors read as carved wood.
     ctx.fillStyle = "#5b4330";
     ctx.fillRect(0, 0, size, size);
-    for (let i = 0; i < 180; i += 1) {
+    for (let i = 0; i < 220; i += 1) {
       const y = random() * size;
-      const shade = 0.72 + random() * 0.5;
-      ctx.strokeStyle = `rgba(${Math.round(104 * shade)}, ${Math.round(76 * shade)}, ${Math.round(52 * shade)}, 0.55)`;
-      ctx.lineWidth = 0.6 + random() * 2.4;
+      const shade = 0.68 + random() * 0.5;
+      ctx.strokeStyle = `rgba(${Math.round(104 * shade)}, ${Math.round(76 * shade)}, ${Math.round(52 * shade)}, 0.5)`;
+      ctx.lineWidth = 0.5 + random() * 2.6;
       ctx.beginPath();
       ctx.moveTo(0, y);
-      for (let x = 0; x <= size; x += 16) {
-        ctx.lineTo(x, y + Math.sin(x * 0.05 + i) * 1.8 + (random() - 0.5) * 1.4);
+      for (let x = 0; x <= size; x += 14) {
+        ctx.lineTo(x, y + Math.sin(x * 0.06 + i) * 2 + (random() - 0.5) * 1.6);
       }
       ctx.stroke();
     }
+    // A few darker knots so the wood reads as real timber.
+    for (let i = 0; i < 14; i += 1) {
+      const kx = random() * size;
+      const ky = random() * size;
+      const kr = 2 + random() * 5;
+      const grad = ctx.createRadialGradient(kx, ky, 0, kx, ky, kr);
+      grad.addColorStop(0, "rgba(30, 20, 12, 0.45)");
+      grad.addColorStop(1, "rgba(30, 20, 12, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(kx, ky, kr, 0, Math.PI * 2);
+      ctx.fill();
+    }
   } else if (kind === "plaster") {
+    // Lime plaster: warm off-white with fine mottling, subtle trowel marks
+    // and a very slight yellow cast so it reads as hand-applied plaster.
     const image = ctx.createImageData(size, size);
     const data = image.data;
     for (let py = 0; py < size; py += 1) {
       for (let px = 0; px < size; px += 1) {
-        const n = fbm(noise, (px / size) * 6, (py / size) * 6, 5, 6);
-        const mottle = fbm(noise, (px / size) * 22 + 40, (py / size) * 22 + 40, 3, 16);
-        const v = 176 + n * 52 + (mottle - 0.5) * 26;
+        const n = fbm(noise, (px / size) * 7, (py / size) * 7, 5, 7);
+        const mottle = fbm(noise, (px / size) * 24 + 44, (py / size) * 24 + 44, 3, 18);
+        const v = 184 + n * 46 + (mottle - 0.5) * 24;
         const idx = (py * size + px) * 4;
-        data[idx] = Math.min(255, v + 14);
-        data[idx + 1] = Math.min(255, v - 2);
-        data[idx + 2] = Math.min(255, v - 30);
+        data[idx] = Math.min(255, v + 16);
+        data[idx + 1] = Math.min(255, v + 2);
+        data[idx + 2] = Math.min(255, v - 26);
         data[idx + 3] = 255;
       }
     }
+    // Faint trowel streaks.
+    for (let i = 0; i < 40; i += 1) {
+      const y = random() * size;
+      ctx.strokeStyle = "rgba(200, 180, 150, 0.18)";
+      ctx.lineWidth = 1 + random() * 2;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      for (let x = 0; x <= size; x += 20) {
+        ctx.lineTo(x, y + Math.sin(x * 0.04 + i) * 1.2 + (random() - 0.5) * 0.8);
+      }
+      ctx.stroke();
+    }
     ctx.putImageData(image, 0, 0);
   } else if (kind === "rock") {
+    // Sedimentary rock: horizontal strata with chert bands, grainy matrix and
+    // subtle colour drift so cliff faces read as layered stone.
     const image = ctx.createImageData(size, size);
     const data = image.data;
     for (let py = 0; py < size; py += 1) {
       for (let px = 0; px < size; px += 1) {
-        const strata = Math.sin((py / size) * 22 + fbm(noise, px / 12, py / 12, 3, 8) * 5) * 0.5 + 0.5;
-        const grain = fbm(noise, (px / size) * 14, (py / size) * 14, 4, 14);
-        const v = 92 + strata * 46 + grain * 44;
+        const strata = Math.sin((py / size) * 20 + fbm(noise, px / 12, py / 12, 3, 8) * 4.5) * 0.5 + 0.5;
+        const grain = fbm(noise, (px / size) * 16, (py / size) * 16, 4, 16);
+        const base = 96 + strata * 42 + grain * 40;
         const idx = (py * size + px) * 4;
-        data[idx] = Math.min(255, v + 16);
-        data[idx + 1] = Math.min(255, v + 4);
-        data[idx + 2] = Math.min(255, v - 10);
+        data[idx] = Math.min(255, base + 14);
+        data[idx + 1] = Math.min(255, base + 2);
+        data[idx + 2] = Math.min(255, base - 12);
         data[idx + 3] = 255;
       }
     }
     ctx.putImageData(image, 0, 0);
   } else if (kind === "stone") {
-    // Cut stone blocks with visible strata, chisel variation and weathered
-    // edges — for mountain outcrops, trench walls and building plinths.
+    // Cut ashlar stone blocks with visible strata, chisel variation and weathered
+    // mortar joints — for mountain outcrops, trench walls and building plinths.
     const image = ctx.createImageData(size, size);
     const data = image.data;
     for (let py = 0; py < size; py += 1) {
       for (let px = 0; px < size; px += 1) {
-        const strata = Math.sin((py / size) * 14 + fbm(noise, px / 10, py / 10, 3, 8) * 4) * 0.5 + 0.5;
-        const chisel = fbm(noise, (px / size) * 18 + 50, (py / size) * 18 + 50, 4, 10);
-        const grain = fbm(noise, (px / size) * 26, (py / size) * 26, 3, 12);
-        const base = 110 + strata * 40 + chisel * 24 + grain * 16;
+        const strata = Math.sin((py / size) * 13 + fbm(noise, px / 10, py / 10, 3, 8) * 3.5) * 0.5 + 0.5;
+        const chisel = fbm(noise, (px / size) * 20 + 52, (py / size) * 20 + 52, 4, 12);
+        const grain = fbm(noise, (px / size) * 28, (py / size) * 28, 3, 14);
+        const base = 106 + strata * 38 + chisel * 22 + grain * 14;
         const idx = (py * size + px) * 4;
-        data[idx] = Math.min(255, base + 12);
-        data[idx + 1] = Math.min(255, base - 2);
-        data[idx + 2] = Math.min(255, base - 14);
+        data[idx] = Math.min(255, base + 10);
+        data[idx + 1] = Math.min(255, base - 1);
+        data[idx + 2] = Math.min(255, base - 12);
         data[idx + 3] = 255;
       }
     }
-    // Mortar joints between blocks.
+    // Crisp mortar joints between blocks.
     const block = size / 8;
     for (let by = 0; by < size; by += block) {
       for (let bx = 0; bx < size; bx += block) {
-        const joint = fbm(noise, bx / 30, by / 30, 2, 8);
-        ctx.fillStyle = `rgba(70, 60, 50, ${0.25 + joint * 0.15})`;
-        ctx.fillRect(bx, by, block, 2);
-        ctx.fillRect(bx, by, 2, block);
+        const joint = fbm(noise, bx / 32, by / 32, 2, 8);
+        ctx.fillStyle = `rgba(56, 48, 40, ${0.3 + joint * 0.18})`;
+        ctx.fillRect(bx, by, block, 2.5);
+        ctx.fillRect(bx, by, 2.5, block);
       }
     }
     ctx.putImageData(image, 0, 0);
   } else if (kind === "leather") {
-    // Leather grain for book bindings: pebbled surface with spine crease
-    // and subtle tone variation — no fabricated lettering, just material.
+    // Leather grain for book bindings: pebbled surface with spine crease and
+    // subtle tone variation — no fabricated lettering, just material.
     ctx.fillStyle = "#6b4a2e";
     ctx.fillRect(0, 0, size, size);
     const image = ctx.getImageData(0, 0, size, size);
     const data = image.data;
     for (let py = 0; py < size; py += 1) {
       for (let px = 0; px < size; px += 1) {
-        const grain = fbm(noise, (px / size) * 40, (py / size) * 40, 3, 10);
-        const crease = Math.abs(Math.sin((px / size) * Math.PI * 4)) * 0.3;
-        const v = 105 + grain * 40 - crease * 20;
+        const grain = fbm(noise, (px / size) * 44, (py / size) * 44, 3, 12);
+        const crease = Math.abs(Math.sin((px / size) * Math.PI * 5)) * 0.35;
+        const v = 102 + grain * 38 - crease * 22;
         const idx = (py * size + px) * 4;
-        data[idx] = Math.min(255, v + 8);
-        data[idx + 1] = Math.min(255, v - 6);
-        data[idx + 2] = Math.min(255, v - 24);
+        data[idx] = Math.min(255, v + 6);
+        data[idx + 1] = Math.min(255, v - 4);
+        data[idx + 2] = Math.min(255, v - 22);
         data[idx + 3] = 255;
       }
     }
     ctx.putImageData(image, 0, 0);
     // Spine band and edge wear.
-    ctx.strokeStyle = "rgba(40, 28, 18, 0.35)";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(size * 0.18, 0, size * 0.64, size);
+    ctx.strokeStyle = "rgba(36, 24, 16, 0.4)";
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(size * 0.16, 0, size * 0.68, size);
+  } else if (kind === "weathered-wood") {
+    // Aged, sun-bleached timber: greyer than fresh wood, with crack lines and
+    // worn grain — for doors, beams and awnings exposed to the elements.
+    ctx.fillStyle = "#7a6a52";
+    ctx.fillRect(0, 0, size, size);
+    for (let i = 0; i < 160; i += 1) {
+      const y = random() * size;
+      const shade = 0.6 + random() * 0.45;
+      ctx.strokeStyle = `rgba(${Math.round(120 * shade)}, ${Math.round(104 * shade)}, ${Math.round(82 * shade)}, 0.45)`;
+      ctx.lineWidth = 0.4 + random() * 2;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      for (let x = 0; x <= size; x += 16) {
+        ctx.lineTo(x, y + Math.sin(x * 0.05 + i) * 1.5 + (random() - 0.5) * 1.2);
+      }
+      ctx.stroke();
+    }
+    // Weather cracks.
+    for (let i = 0; i < 10; i += 1) {
+      const x = random() * size;
+      ctx.strokeStyle = "rgba(44, 34, 22, 0.5)";
+      ctx.lineWidth = 0.6 + random() * 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      for (let y = 0; y <= size; y += 12) {
+        ctx.lineTo(x + Math.sin(y * 0.08 + i) * 2.5, y);
+      }
+      ctx.stroke();
+    }
+  } else if (kind === "aged-plaster") {
+    // Old lime plaster with fine crazing cracks, slight discolouration and a
+    // warmer tone than fresh plaster — for weathered building walls.
+    const image = ctx.createImageData(size, size);
+    const data = image.data;
+    for (let py = 0; py < size; py += 1) {
+      for (let px = 0; px < size; px += 1) {
+        const n = fbm(noise, (px / size) * 8, (py / size) * 8, 5, 8);
+        const mottle = fbm(noise, (px / size) * 26 + 48, (py / size) * 26 + 48, 3, 20);
+        const v = 176 + n * 42 + (mottle - 0.5) * 22;
+        const idx = (py * size + px) * 4;
+        data[idx] = Math.min(255, v + 12);
+        data[idx + 1] = Math.min(255, v - 1);
+        data[idx + 2] = Math.min(255, v - 22);
+        data[idx + 3] = 255;
+      }
+    }
+    // Fine crazing crack network.
+    for (let i = 0; i < 30; i += 1) {
+      const x = random() * size;
+      const y = random() * size;
+      ctx.strokeStyle = "rgba(130, 112, 86, 0.35)";
+      ctx.lineWidth = 0.4 + random() * 0.8;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      for (let t = 0; t < 40; t += 1) {
+        ctx.lineTo(
+          x + Math.sin(t * 0.3 + i) * 6,
+          y + Math.cos(t * 0.25 + i) * 6,
+        );
+      }
+      ctx.stroke();
+    }
+    ctx.putImageData(image, 0, 0);
   } else {
     // sand / gravel
     const gravel = kind === "gravel";
@@ -256,32 +362,32 @@ export function createProceduralTexture(
     const data = image.data;
     for (let py = 0; py < size; py += 1) {
       for (let px = 0; px < size; px += 1) {
-        const grain = fbm(noise, (px / size) * (gravel ? 26 : 10), (py / size) * (gravel ? 26 : 10), 4, gravel ? 24 : 10);
+        const grain = fbm(noise, (px / size) * (gravel ? 28 : 11), (py / size) * (gravel ? 28 : 11), 4, gravel ? 26 : 11);
         const ripple = gravel
           ? 0
-          : Math.sin((px / size) * 18 + fbm(noise, px / 20, py / 20, 2, 6) * 6) * 0.5 + 0.5;
-        let v = 168 + grain * 62 + ripple * 14;
+          : Math.sin((px / size) * 20 + fbm(noise, px / 22, py / 22, 2, 7) * 5.5) * 0.5 + 0.5;
+        let v = 170 + grain * 60 + ripple * 12;
         if (gravel) {
           // Darker pits between pebbles.
-          const pit = fbm(noise, (px / size) * 40 + 11, (py / size) * 40 + 11, 2, 40);
-          if (pit > 0.72) v -= 46 * (pit - 0.72) * 3;
+          const pit = fbm(noise, (px / size) * 42 + 12, (py / size) * 42 + 12, 2, 42);
+          if (pit > 0.72) v -= 44 * (pit - 0.72) * 3;
         }
         const idx = (py * size + px) * 4;
-        data[idx] = Math.min(255, v + 10);
-        data[idx + 1] = Math.min(255, v - 4);
-        data[idx + 2] = Math.min(255, v - 30);
+        data[idx] = Math.min(255, v + 8);
+        data[idx + 1] = Math.min(255, v - 2);
+        data[idx + 2] = Math.min(255, v - 28);
         data[idx + 3] = 255;
       }
     }
     ctx.putImageData(image, 0, 0);
     if (gravel) {
       // A sprinkle of light pebbles so the gravel reads as stones, not noise.
-      for (let i = 0; i < size * 1.5; i += 1) {
+      for (let i = 0; i < size * 1.6; i += 1) {
         const x = random() * size;
         const y = random() * size;
-        const r = 0.6 + random() * 1.8;
-        const shade = 150 + random() * 70;
-        ctx.fillStyle = `rgba(${Math.round(shade + 18)}, ${Math.round(shade + 2)}, ${Math.round(shade - 22)}, 0.75)`;
+        const r = 0.5 + random() * 2;
+        const shade = 148 + random() * 72;
+        ctx.fillStyle = `rgba(${Math.round(shade + 16)}, ${Math.round(shade)}, ${Math.round(shade - 24)}, 0.78)`;
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();

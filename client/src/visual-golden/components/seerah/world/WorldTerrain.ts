@@ -844,6 +844,32 @@ export function generateWorldTerrain(
       group.add(backWall);
       structureGeometries.push(backWall.geometry);
 
+      // ---- Wall ornament: decorative horizontal bands ---------------------------------
+      // A lime-wash band runs across each wall face, breaking up the plain
+      // mud-brick surface and giving the building a hand-crafted read.
+      const bandCount = Math.max(2, Math.floor(s.height / 1.6));
+      for (let b = 0; b < bandCount; b += 1) {
+        const by = -s.height / 2 + (b + 1) * (s.height / (bandCount + 1));
+        for (const wall of [leftWall, rightWall, backWall]) {
+          const band = new THREE.Mesh(
+            new THREE.BoxGeometry(
+              wall.geometry.parameters.width ?? s.width,
+              0.05,
+              wall.geometry.parameters.depth ?? s.depth,
+            ),
+            plasterMat,
+          );
+          band.position.copy(wall.position);
+          band.position.y = by;
+          band.position.z += wall === backWall ? wallThickness / 2 + 0.026 : 0;
+          band.position.x += wall === leftWall || wall === rightWall ? wallThickness / 2 + 0.026 : 0;
+          band.castShadow = false;
+          band.receiveShadow = true;
+          group.add(band);
+          structureGeometries.push(band.geometry);
+        }
+      }
+
       // ---- Front wall (with door opening) ----
       const doorW = Math.max(0.6, s.width * 0.35);
       const doorH = Math.max(0.9, s.height * 0.55);
@@ -904,6 +930,49 @@ export function generateWorldTerrain(
           jamb.castShadow = true;
           group.add(jamb);
           structureGeometries.push(jamb.geometry);
+        }
+
+        // ---- Front porch (small raised landing + timber rail) ----
+        // Some houses step up from the street to the door; the landing keeps
+        // the entrance grounded and adds human scale to the street.
+        const porchSeed = Math.abs(((s.x * 73856093) ^ (s.z * 19349663) ^ config.seed) >>> 0);
+        const hasPorch = porchSeed % 3 === 0;
+        if (hasPorch) {
+          const porchW = doorW + 0.5;
+          const porchD = 1.1;
+          const porchH = 0.28;
+          const porch = new THREE.Mesh(
+            new THREE.BoxGeometry(porchW, porchH, porchD),
+            beamMat,
+          );
+          porch.position.set(0, -s.height / 2 + porchH / 2, s.depth / 2 + porchD / 2 + wallThickness / 2 - 0.02);
+          porch.castShadow = true;
+          porch.receiveShadow = true;
+          group.add(porch);
+          structureGeometries.push(porch.geometry);
+
+          // Porch rail: two rails on the front face.
+          const railY = -s.height / 2 + porchH + 0.35;
+          for (const rY of [railY, railY + 0.18]) {
+            const rail = new THREE.Mesh(
+              new THREE.BoxGeometry(porchW + 0.18, 0.05, 0.06),
+              beamMat,
+            );
+            rail.position.set(0, rY, s.depth / 2 + porchD / 2 + wallThickness / 2 + 0.02);
+            rail.castShadow = true;
+            group.add(rail);
+            structureGeometries.push(rail.geometry);
+          }
+          for (const side of [-1, 1]) {
+            const post = new THREE.Mesh(
+              new THREE.BoxGeometry(0.08, 0.45, 0.08),
+              beamMat,
+            );
+            post.position.set(side * (porchW / 2 + 0.05), -s.height / 2 + porchH + 0.22, s.depth / 2 + porchD / 2 + wallThickness / 2 + 0.02);
+            post.castShadow = true;
+            group.add(post);
+            structureGeometries.push(post.geometry);
+          }
         }
       }
 
