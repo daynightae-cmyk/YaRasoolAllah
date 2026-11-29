@@ -289,7 +289,7 @@ export default function SeerahPage() {
           </div>
           {seerahSourceWorks.map((work) => (
             <Link key={work.workId} href="/sources">
-              <small>{work.openitiWorkUri}</small>
+              <small>{work.openitiWorkUri ?? "لا نسخة رقمية معتمدة"}</small>
               <strong>{work.titleAr}</strong>
               <span>{work.workId === "work-waqidi-maghazi" ? "مصدر تاريخي منسوب · مراجعة علمية" : "فهرس ونسخ رقمية · مراجعة علمية"}</span>
             </Link>
