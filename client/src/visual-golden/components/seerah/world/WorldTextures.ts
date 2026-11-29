@@ -18,7 +18,9 @@ export type ProceduralTextureKind =
   | "mud-brick"
   | "plaster"
   | "wood"
-  | "rock";
+  | "rock"
+  | "stone"
+  | "leather";
 
 export interface ProceduralTextureOptions {
   /** Texture edge length in pixels (power of two keeps mipmaps cheap). */
@@ -194,6 +196,59 @@ export function createProceduralTexture(
       }
     }
     ctx.putImageData(image, 0, 0);
+  } else if (kind === "stone") {
+    // Cut stone blocks with visible strata, chisel variation and weathered
+    // edges — for mountain outcrops, trench walls and building plinths.
+    const image = ctx.createImageData(size, size);
+    const data = image.data;
+    for (let py = 0; py < size; py += 1) {
+      for (let px = 0; px < size; px += 1) {
+        const strata = Math.sin((py / size) * 14 + fbm(noise, px / 10, py / 10, 3, 8) * 4) * 0.5 + 0.5;
+        const chisel = fbm(noise, (px / size) * 18 + 50, (py / size) * 18 + 50, 4, 10);
+        const grain = fbm(noise, (px / size) * 26, (py / size) * 26, 3, 12);
+        const base = 110 + strata * 40 + chisel * 24 + grain * 16;
+        const idx = (py * size + px) * 4;
+        data[idx] = Math.min(255, base + 12);
+        data[idx + 1] = Math.min(255, base - 2);
+        data[idx + 2] = Math.min(255, base - 14);
+        data[idx + 3] = 255;
+      }
+    }
+    // Mortar joints between blocks.
+    const block = size / 8;
+    for (let by = 0; by < size; by += block) {
+      for (let bx = 0; bx < size; bx += block) {
+        const joint = fbm(noise, bx / 30, by / 30, 2, 8);
+        ctx.fillStyle = `rgba(70, 60, 50, ${0.25 + joint * 0.15})`;
+        ctx.fillRect(bx, by, block, 2);
+        ctx.fillRect(bx, by, 2, block);
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+  } else if (kind === "leather") {
+    // Leather grain for book bindings: pebbled surface with spine crease
+    // and subtle tone variation — no fabricated lettering, just material.
+    ctx.fillStyle = "#6b4a2e";
+    ctx.fillRect(0, 0, size, size);
+    const image = ctx.getImageData(0, 0, size, size);
+    const data = image.data;
+    for (let py = 0; py < size; py += 1) {
+      for (let px = 0; px < size; px += 1) {
+        const grain = fbm(noise, (px / size) * 40, (py / size) * 40, 3, 10);
+        const crease = Math.abs(Math.sin((px / size) * Math.PI * 4)) * 0.3;
+        const v = 105 + grain * 40 - crease * 20;
+        const idx = (py * size + px) * 4;
+        data[idx] = Math.min(255, v + 8);
+        data[idx + 1] = Math.min(255, v - 6);
+        data[idx + 2] = Math.min(255, v - 24);
+        data[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    // Spine band and edge wear.
+    ctx.strokeStyle = "rgba(40, 28, 18, 0.35)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(size * 0.18, 0, size * 0.64, size);
   } else {
     // sand / gravel
     const gravel = kind === "gravel";

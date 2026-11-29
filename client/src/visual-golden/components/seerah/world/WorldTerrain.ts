@@ -258,9 +258,9 @@ export function generateWorldTerrain(
         break;
       }
       case "mountain-pass": {
-        // Steep walls with narrow pass — but the corridor opens into a wide
-        // plain at both ends so the spawn point frames the camp ahead
-        // instead of staring into a black canyon wall.
+        // Steep walls with narrow pass — now with irregular ridgelines,
+        // rock strata bands and erosion-inspired undercutting so the mountain
+        // reads as natural geological formation, not a smooth artificial mound.
         const wallDist = Math.min(Math.abs(x - 20), Math.abs(x + 20));
         const passHeight = Math.max(0, 15 - wallDist) * 2;
         const endOpen = THREE.MathUtils.clamp((Math.abs(z) - 30) / 45, 0, 1);
@@ -268,6 +268,18 @@ export function generateWorldTerrain(
         // Pass floor
         if (Math.abs(x) < 10) {
           height = Math.min(height, 3 + fbm(x * 0.05, z * 0.05) * 1.5);
+        }
+        // Strata bands: horizontal-ish rock layers that follow the slope,
+        // giving the mountain face a layered, sedimentary read.
+        const strataBand = Math.sin((height / 3 + z * 0.04) * Math.PI * 2 + fbm(x * 0.02, z * 0.02, 2, 6) * 1.2);
+        if (strataBand > 0.72) {
+          height += 0.4 * Math.pow(strataBand - 0.72, 2);
+        }
+        // Erosion undercut at the base: the mountain foot recedes slightly
+        // so the wall does not read as a vertical cliff slammed into the ground.
+        const baseUndercut = Math.max(0, 4 - Math.abs(height - 2)) * 0.15;
+        if (height < 6 && Math.abs(x) > 12) {
+          height -= baseUndercut;
         }
         break;
       }
@@ -397,7 +409,7 @@ export function generateWorldTerrain(
   // painted plane. The texture is bright by design — it modulates the
   // vertex colour instead of replacing it.
   const rockyBiome = biome === "rocky-plain" || biome === "mountain-pass";
-  const groundTexture = createProceduralTexture(rockyBiome ? "rock" : "sand", {
+  const groundTexture = createProceduralTexture(rockyBiome ? "stone" : "sand", {
     size: 256,
     seed: config.seed + 31,
   });
@@ -434,6 +446,9 @@ export function generateWorldTerrain(
   // Solid collision shapes accumulate here (rocks, boundary walls).
   const collisionShapes: WorldCollisionShape[] = [];
 
+  // Stone texture used for mountain rock, outcrops and building plinths.
+  const stoneTexture = createProceduralTexture("stone", { size: 256, seed: config.seed + 44 });
+
   // Generate instanced rocks
   const instances: THREE.InstancedMesh[] = [];
   const rockCount = Math.floor(
@@ -446,6 +461,7 @@ export function generateWorldTerrain(
       color: new THREE.Color(config.rockColor ?? biomeCfg.colorRock),
       roughness: 0.9,
       metalness: 0.05,
+      ...(stoneTexture ? { map: stoneTexture } : {}),
     });
     const rocks = new THREE.InstancedMesh(rockGeo, rockMat, rockCount);
 
@@ -713,7 +729,7 @@ export function generateWorldTerrain(
       color: 0x7d6547,
       roughness: 0.99,
       metalness: 0,
-      ...(mudTexture ? { map: mudTexture } : {}),
+      ...(stoneTexture ? { map: stoneTexture } : mudTexture ? { map: mudTexture } : {}),
     });
     const roofMat = new THREE.MeshStandardMaterial({
       color: 0x5a4a3a,

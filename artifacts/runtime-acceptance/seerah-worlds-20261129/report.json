@@ -1,0 +1,494 @@
+{
+  "ok": true,
+  "origin": "http://127.0.0.1:3000",
+  "worlds": [
+    "desert-camp",
+    "badr-valley",
+    "uhud-mountain",
+    "hira-cave",
+    "madinah-walk",
+    "khandaq-trench",
+    "hijrah-road"
+  ],
+  "movement": {
+    "desert-camp": {
+      "before": {
+        "scene": "desert-camp",
+        "x": -30,
+        "y": 5.0669103050231925,
+        "z": 60,
+        "onGround": true,
+        "dom": {}
+      },
+      "after": {
+        "scene": "desert-camp",
+        "x": -28.739717822375432,
+        "y": 5.038477522911908,
+        "z": 57.479435644750865,
+        "onGround": true,
+        "dom": {
+          "x": "-28.75",
+          "z": "57.49",
+          "onGround": "true"
+        }
+      },
+      "distance": 2.8180766199999976,
+      "terrainGrounded": true
+    },
+    "badr-valley": {
+      "before": {
+        "scene": "badr-valley",
+        "x": -54,
+        "y": 15.636071090698243,
+        "z": -54,
+        "onGround": true,
+        "dom": {
+          "x": "-54.00",
+          "z": "-54.00",
+          "onGround": "true"
+        }
+      },
+      "after": {
+        "scene": "badr-valley",
+        "x": -52.150449147432255,
+        "y": 15.483549107523604,
+        "z": -52.150449147432255,
+        "onGround": true,
+        "dom": {
+          "x": "-52.15",
+          "z": "-52.15",
+          "onGround": "true"
+        }
+      },
+      "distance": 2.615659900000026,
+      "terrainGrounded": true
+    },
+    "uhud-mountain": {
+      "before": {
+        "scene": "uhud-mountain",
+        "x": 52,
+        "y": 88.96798034667967,
+        "z": -52,
+        "onGround": true,
+        "dom": {
+          "x": "52.00",
+          "z": "-52.00",
+          "onGround": "true"
+        }
+      },
+      "after": {
+        "scene": "uhud-mountain",
+        "x": 50.150452753676845,
+        "y": 82.55069277197666,
+        "z": -50.150452753676845,
+        "onGround": true,
+        "dom": {
+          "x": "50.15",
+          "z": "-50.15",
+          "onGround": "true"
+        }
+      },
+      "distance": 2.6156548000000175,
+      "terrainGrounded": true
+    },
+    "hira-cave": {
+      "before": {
+        "scene": "hira-cave",
+        "x": -30.732083757845686,
+        "y": 20.101314240353076,
+        "z": 23.685818035666596,
+        "onGround": true,
+        "dom": {
+          "x": "-30.73",
+          "z": "23.69",
+          "onGround": "true"
+        }
+      },
+      "after": {
+        "scene": "hira-cave",
+        "x": -29.79248244549235,
+        "y": 21.524075617062394,
+        "z": 21.858950474784297,
+        "onGround": true,
+        "dom": {
+          "x": "-29.80",
+          "z": "21.87",
+          "onGround": "true"
+        }
+      },
+      "distance": 2.0543358321316774,
+      "terrainGrounded": true
+    },
+    "madinah-walk": {
+      "before": {
+        "scene": "madinah-walk",
+        "x": -44,
+        "y": 1.5473477849189055,
+        "z": -45.50927582494867,
+        "onGround": true,
+        "dom": {
+          "x": "-44.00",
+          "z": "-45.51",
+          "onGround": "true"
+        }
+      },
+      "after": {
+        "scene": "madinah-walk",
+        "x": -41.818302490373696,
+        "y": 1.536414864085005,
+        "z": -45.50927582494867,
+        "onGround": true,
+        "dom": {
+          "x": "-41.83",
+          "z": "-45.51",
+          "onGround": "true"
+        }
+      },
+      "distance": 2.1816975096263036,
+      "terrainGrounded": true
+    },
+    "khandaq-trench": {
+      "before": {
+        "scene": "khandaq-trench",
+        "x": 50,
+        "y": 1.4848061585912895,
+        "z": -48,
+        "onGround": true,
+        "dom": {
+          "x": "50.00",
+          "z": "-48.00",
+          "onGround": "true"
+        }
+      },
+      "after": {
+        "scene": "khandaq-trench",
+        "x": 48.11337173967856,
+        "y": 1.2362642943845874,
+        "z": -46.18883687009139,
+        "onGround": true,
+        "dom": {
+          "x": "48.12",
+          "z": "-46.20",
+          "onGround": "true"
+        }
+      },
+      "distance": 2.6152778199999775,
+      "terrainGrounded": true
+    },
+    "hijrah-road": {
+      "before": {
+        "scene": "hijrah-road",
+        "x": 50,
+        "y": 5.178218364715576,
+        "z": 120,
+        "onGround": true,
+        "dom": {
+          "x": "50.00",
+          "z": "120.00",
+          "onGround": "true"
+        }
+      },
+      "after": {
+        "scene": "hijrah-road",
+        "x": 48.61369352801015,
+        "y": 5.338508216992041,
+        "z": 117.78190964481624,
+        "onGround": true,
+        "dom": {
+          "x": "48.61",
+          "z": "117.78",
+          "onGround": "true"
+        }
+      },
+      "distance": 2.6156778200000406,
+      "terrainGrounded": true
+    }
+  },
+  "collision": {
+    "desert-camp": {
+      "solidCount": 64,
+      "ground": 6.027013405941253,
+      "box": {
+        "minX": 10.65,
+        "maxX": 13.35,
+        "minZ": 6.65,
+        "maxZ": 9.35,
+        "minY": 7.076694899749755,
+        "maxY": 8.176694899749755
+      },
+      "start": {
+        "x": 9.450000000000001,
+        "y": 6.027013405941253,
+        "z": 8
+      },
+      "playerAfterInput": {
+        "scene": "desert-camp",
+        "x": 10.3,
+        "y": 7.414404024505617,
+        "z": 8,
+        "onGround": true,
+        "dom": {
+          "x": "10.30",
+          "z": "8.00",
+          "onGround": "true"
+        }
+      },
+      "blockedByWorldGeometry": true
+    }
+  },
+  "travel": [
+    {
+      "from": "desert-camp",
+      "to": "badr-valley",
+      "gate": "gate-to-badr-valley",
+      "prompt": {
+        "id": "gate-to-badr-valley",
+        "distance": 0,
+        "target": "badr-valley"
+      },
+      "interaction": {
+        "success": true,
+        "action": "navigate",
+        "url": "/seerah/world?scene=badr-valley&from=desert-camp",
+        "gate": "gate-to-badr-valley"
+      },
+      "arrived": {
+        "scene": "badr-valley",
+        "from": "desert-camp",
+        "state": "running",
+        "ambient": "scheduled"
+      }
+    },
+    {
+      "from": "badr-valley",
+      "to": "desert-camp",
+      "gate": "gate-to-desert-camp",
+      "prompt": {
+        "id": "gate-to-desert-camp",
+        "distance": 0,
+        "target": "desert-camp"
+      },
+      "interaction": {
+        "success": true,
+        "action": "navigate",
+        "url": "/seerah/world?scene=desert-camp&from=badr-valley",
+        "gate": "gate-to-desert-camp"
+      },
+      "arrived": {
+        "scene": "desert-camp",
+        "from": "badr-valley",
+        "state": "running",
+        "ambient": "scheduled"
+      }
+    },
+    {
+      "from": "desert-camp",
+      "to": "uhud-mountain",
+      "gate": "gate-to-uhud-mountain",
+      "prompt": {
+        "id": "gate-to-uhud-mountain",
+        "distance": 0,
+        "target": "uhud-mountain"
+      },
+      "interaction": {
+        "success": true,
+        "action": "navigate",
+        "url": "/seerah/world?scene=uhud-mountain&from=desert-camp",
+        "gate": "gate-to-uhud-mountain"
+      },
+      "arrived": {
+        "scene": "uhud-mountain",
+        "from": "desert-camp",
+        "state": "running",
+        "ambient": "scheduled"
+      }
+    },
+    {
+      "from": "uhud-mountain",
+      "to": "desert-camp",
+      "gate": "gate-to-desert-camp",
+      "prompt": {
+        "id": "gate-to-desert-camp",
+        "distance": 0,
+        "target": "desert-camp"
+      },
+      "interaction": {
+        "success": true,
+        "action": "navigate",
+        "url": "/seerah/world?scene=desert-camp&from=uhud-mountain",
+        "gate": "gate-to-desert-camp"
+      },
+      "arrived": {
+        "scene": "desert-camp",
+        "from": "uhud-mountain",
+        "state": "running",
+        "ambient": "scheduled"
+      }
+    },
+    {
+      "from": "desert-camp",
+      "to": "hira-cave",
+      "gate": "gate-to-hira-cave",
+      "prompt": {
+        "id": "gate-to-hira-cave",
+        "distance": 0,
+        "target": "hira-cave"
+      },
+      "interaction": {
+        "success": true,
+        "action": "navigate",
+        "url": "/seerah/world?scene=hira-cave&from=desert-camp",
+        "gate": "gate-to-hira-cave"
+      },
+      "arrived": {
+        "scene": "hira-cave",
+        "from": "desert-camp",
+        "state": "running",
+        "ambient": "scheduled"
+      }
+    },
+    {
+      "from": "hira-cave",
+      "to": "desert-camp",
+      "gate": "gate-to-desert-camp",
+      "prompt": {
+        "id": "gate-to-desert-camp",
+        "distance": 0,
+        "target": "desert-camp"
+      },
+      "interaction": {
+        "success": true,
+        "action": "navigate",
+        "url": "/seerah/world?scene=desert-camp&from=hira-cave",
+        "gate": "gate-to-desert-camp"
+      },
+      "arrived": {
+        "scene": "desert-camp",
+        "from": "hira-cave",
+        "state": "running",
+        "ambient": "scheduled"
+      }
+    },
+    {
+      "from": "desert-camp",
+      "to": "madinah-walk",
+      "gate": "gate-to-madinah-walk",
+      "prompt": {
+        "id": "gate-to-madinah-walk",
+        "distance": 0,
+        "target": "madinah-walk"
+      },
+      "interaction": {
+        "success": true,
+        "action": "navigate",
+        "url": "/seerah/world?scene=madinah-walk&from=desert-camp",
+        "gate": "gate-to-madinah-walk"
+      },
+      "arrived": {
+        "scene": "madinah-walk",
+        "from": "desert-camp",
+        "state": "running",
+        "ambient": "scheduled"
+      }
+    },
+    {
+      "from": "madinah-walk",
+      "to": "khandaq-trench",
+      "gate": "gate-to-khandaq-trench",
+      "prompt": {
+        "id": "gate-to-khandaq-trench",
+        "distance": 0,
+        "target": "khandaq-trench"
+      },
+      "interaction": {
+        "success": true,
+        "action": "navigate",
+        "url": "/seerah/world?scene=khandaq-trench&from=madinah-walk",
+        "gate": "gate-to-khandaq-trench"
+      },
+      "arrived": {
+        "scene": "khandaq-trench",
+        "from": "madinah-walk",
+        "state": "running",
+        "ambient": "scheduled"
+      }
+    },
+    {
+      "from": "khandaq-trench",
+      "to": "madinah-walk",
+      "gate": "gate-to-madinah-walk",
+      "prompt": {
+        "id": "gate-to-madinah-walk",
+        "distance": 0,
+        "target": "madinah-walk"
+      },
+      "interaction": {
+        "success": true,
+        "action": "navigate",
+        "url": "/seerah/world?scene=madinah-walk&from=khandaq-trench",
+        "gate": "gate-to-madinah-walk"
+      },
+      "arrived": {
+        "scene": "madinah-walk",
+        "from": "khandaq-trench",
+        "state": "running",
+        "ambient": "scheduled"
+      }
+    },
+    {
+      "from": "madinah-walk",
+      "to": "hijrah-road",
+      "gate": "gate-to-hijrah-road",
+      "prompt": {
+        "id": "gate-to-hijrah-road",
+        "distance": 0,
+        "target": "hijrah-road"
+      },
+      "interaction": {
+        "success": true,
+        "action": "navigate",
+        "url": "/seerah/world?scene=hijrah-road&from=madinah-walk",
+        "gate": "gate-to-hijrah-road"
+      },
+      "arrived": {
+        "scene": "hijrah-road",
+        "from": "madinah-walk",
+        "state": "running",
+        "ambient": "scheduled"
+      }
+    },
+    {
+      "from": "hijrah-road",
+      "to": "desert-camp",
+      "gate": "gate-to-desert-camp",
+      "prompt": {
+        "id": "gate-to-desert-camp",
+        "distance": 0,
+        "target": "desert-camp"
+      },
+      "interaction": {
+        "success": true,
+        "action": "navigate",
+        "url": "/seerah/world?scene=desert-camp&from=hijrah-road",
+        "gate": "gate-to-desert-camp"
+      },
+      "arrived": {
+        "scene": "desert-camp",
+        "from": "hijrah-road",
+        "state": "running",
+        "ambient": "scheduled"
+      }
+    }
+  ],
+  "screenshots": [
+    "world-desert-camp-runtime.jpg",
+    "world-badr-valley-arrival.jpg",
+    "world-desert-camp-arrival.jpg",
+    "world-uhud-mountain-arrival.jpg",
+    "world-hira-cave-arrival.jpg",
+    "world-madinah-walk-arrival.jpg",
+    "world-khandaq-trench-arrival.jpg",
+    "world-hijrah-road-arrival.jpg"
+  ],
+  "runtimeErrors": []
+}

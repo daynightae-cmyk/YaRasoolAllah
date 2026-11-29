@@ -837,7 +837,13 @@
     linear-gradient(270deg, #2b1d10cb, #26190c69 41%, #2d1e0b12 76%),
     linear-gradient(0deg, #28170635, transparent 48%);
 }
-.tableEntry { margin: .65rem clamp(.6rem, 1.6vw, 1.4rem); text-align: center; }
+.tableEntry {
+  position: relative;
+  min-height: clamp(420px, 60vh, 760px);
+  margin: .65rem clamp(.6rem, 1.6vw, 1.4rem);
+  overflow: hidden;
+  text-align: center;
+}
 .atlasHeroBody {
   position: relative;
   z-index: 2;

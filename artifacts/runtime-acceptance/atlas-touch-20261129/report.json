@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "origin": "http://127.0.0.1:3000",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "mobile": true
+  },
+  "steps": {
+    "initial": {
+      "rect": {
+        "x": 17.59375,
+        "y": 187.4375,
+        "width": 362.8125,
+        "height": 506.390625
+      },
+      "transform": "translate(0px, 0px) scale(1)",
+      "markers": [
+        "badr-wadi",
+        "badr-wells",
+        "badr-near-bank",
+        "badr-far-bank",
+        "badr-maqam"
+      ]
+    },
+    "markerTap": {
+      "tapped": "badr-wadi",
+      "result": {
+        "id": "badr-wadi",
+        "ariaPressed": "true"
+      }
+    },
+    "pinch": {
+      "before": "translate(-7.26px, 5.06px) scale(1)",
+      "after": "translate(181.406px, 263.562px) scale(3)"
+    },
+    "panAfterPinch": {
+      "before": "translate(181.406px, 263.562px) scale(3)",
+      "after": "translate(205.406px, 276.562px) scale(3)"
+    }
+  }
+}
