@@ -9,7 +9,11 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Image,
+  LayoutGrid,
   LoaderCircle,
+  Maximize2,
+  Minimize2,
   Minus,
   Plus,
   RotateCcw,
@@ -107,6 +111,8 @@ export function ManuscriptReader({ source, onClose }: Props) {
   const [zoom, setZoom] = useState(1);
   const [imageStatus, setImageStatus] = useState<"loading" | "ready" | "error">("loading");
   const [panning, setPanning] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [pageTransition, setPageTransition] = useState("none");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -163,16 +169,44 @@ export function ManuscriptReader({ source, onClose }: Props) {
   }, [currentImage]);
 
   const goToPage = (index: number) => {
-    setPageIndex(clampManuscriptPage(index, pageCount));
+    const target = clampManuscriptPage(index, pageCount);
+    if (target === pageIndex) return;
+    setPageTransition(target > pageIndex ? "slide-next" : "slide-prev");
+    setPageIndex(target);
+    // Reset the transition class after the animation so the next page turn can replay.
+    setTimeout(() => setPageTransition("none"), 180);
   };
   const changeZoom = (delta: number) => {
     setZoom((value) => clampManuscriptZoom(Number((value + delta).toFixed(2))));
+  };
+
+  const toggleFullscreen = () => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!fullscreen) {
+      void dialog.requestFullscreen?.().catch(() => {
+        // Fullscreen API may be unavailable or denied; keep dialog mode.
+      });
+    } else {
+      void document.exitFullscreen?.().catch(() => {
+        // Ignore exit failures.
+      });
+    }
+    setFullscreen((prev) => !prev);
   };
   const commitPageDraft = () => {
     const requested = Number(pageDraft);
     if (Number.isFinite(requested)) goToPage(requested - 1);
     else setPageDraft(String(pageIndex + 1));
   };
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      setFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
+  }, []);
 
   const onDialogKeyDown = (event: ReactKeyboardEvent<HTMLDialogElement>) => {
     if (event.key === "Tab") {
@@ -264,6 +298,7 @@ export function ManuscriptReader({ source, onClose }: Props) {
     <dialog
       ref={dialogRef}
       className={styles.reader}
+      data-fullscreen={fullscreen ? "true" : "false"}
       aria-modal="true"
       aria-labelledby="manuscript-reader-title"
       aria-describedby="manuscript-reader-shortcuts"
@@ -387,6 +422,14 @@ export function ManuscriptReader({ source, onClose }: Props) {
               <button type="button" onClick={() => setZoom(1)} aria-label={copy.zoomReset} aria-keyshortcuts="0">
                 <RotateCcw aria-hidden="true" />
               </button>
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                aria-label={fullscreen ? "الخروج من وضع ملء الشاشة" : "وضع ملء الشاشة"}
+                aria-pressed={fullscreen}
+              >
+                {fullscreen ? <Minimize2 size={16} aria-hidden="true" /> : <Maximize2 size={16} aria-hidden="true" />}
+              </button>
             </div>
           </div>
 
@@ -413,7 +456,7 @@ export function ManuscriptReader({ source, onClose }: Props) {
             {imageStatus === "error" || !currentImage ? (
               <div className={styles.imageState} role="alert">{copy.imageError}</div>
             ) : (
-              <div className={styles.imageStage} style={{ width: `${Math.round(zoom * 100)}%` }}>
+              <div className={styles.imageStage} data-transition={pageTransition} style={{ width: `${Math.round(zoom * 100)}%` }}>
                 <img
                   key={`${current.id}-${currentImage}`}
                   src={currentImage}
@@ -444,6 +487,33 @@ export function ManuscriptReader({ source, onClose }: Props) {
             ) : null}
             <p className={styles.shortcuts}>{copy.shortcuts}</p>
           </footer>
+
+          {/* Thumbnail strip — visual navigation across all manuscript pages */}
+          <nav className={styles.thumbnailStrip} aria-label={copy.page}>
+            {load.manifest.canvases.map((canvas, index) => {
+              const isActive = index === pageIndex;
+              const thumb = manuscriptPageImage(canvas, 0.33);
+              return (
+                <button
+                  key={canvas.id}
+                  type="button"
+                  className={`${styles.thumbnailButton} ${isActive ? styles.thumbnailActive : ""}`}
+                  onClick={() => goToPage(index)}
+                  aria-label={`${copy.page} ${index + 1}`}
+                  aria-pressed={isActive}
+                >
+                  <img
+                    src={thumb}
+                    alt={`${canvas.label}`}
+                    loading="lazy"
+                    decoding="async"
+                    className={styles.thumbnailImg}
+                  />
+                  <span className={styles.thumbnailIndex}>{index + 1}</span>
+                </button>
+              );
+            })}
+          </nav>
         </>
       ) : null}
     </dialog>

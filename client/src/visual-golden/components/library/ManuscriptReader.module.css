@@ -263,6 +263,96 @@
   to { transform: rotate(360deg); }
 }
 
+/* --- Page transition between turns --- */
+.imageStage[data-transition="slide-next"] img,
+.imageStage[data-transition="slide-prev"] img {
+  animation: pageTurn 180ms ease-out both;
+}
+
+@keyframes pageTurn {
+  0% { opacity: 0.55; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* --- Thumbnail strip for visual page navigation --- */
+.thumbnailStrip {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.6rem 1rem 0.8rem;
+  border-top: 1px solid rgba(216, 177, 63, 0.18);
+  background: rgba(2, 7, 9, 0.6);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.thumbnailStrip::-webkit-scrollbar {
+  height: 6px;
+}
+.thumbnailStrip::-webkit-scrollbar-thumb {
+  background: rgba(231, 197, 82, 0.35);
+  border-radius: 3px;
+}
+.thumbnailButton {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 72px;
+  flex: none;
+  padding: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: rgba(4, 18, 15, 0.6);
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.thumbnailButton:hover {
+  border-color: rgba(231, 197, 82, 0.55);
+  background: rgba(4, 18, 15, 0.8);
+}
+.thumbnailActive {
+  border-color: #e7c75f;
+  background: rgba(231, 197, 82, 0.18);
+  box-shadow: 0 0 12px rgba(231, 197, 82, 0.25);
+}
+.thumbnailImg {
+  width: 64px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #12231e;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  display: block;
+}
+.thumbnailIndex {
+  font-size: 0.62rem;
+  color: rgba(255, 246, 215, 0.65);
+}
+
+/* --- Fullscreen mode --- */
+.reader[data-fullscreen="true"] {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  z-index: 2147483647;
+}
+.reader[data-fullscreen="true"]::backdrop {
+  background: #020706;
+}
+.reader[data-fullscreen="true"] .viewport {
+  padding: 0;
+}
+.reader[data-fullscreen="true"] .thumbnailStrip {
+  padding: 0.4rem 1rem 0.6rem;
+}
+
 @media (max-width: 720px) {
   .reader {
     width: 100%;
