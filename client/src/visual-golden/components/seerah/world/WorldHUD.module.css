@@ -241,6 +241,35 @@
   color: #f5efe6;
 }
 
+/* Touch equivalent of the E key: the prompt carries an explicit button so a
+   phone user can open a point of interest without a physical keyboard. */
+.interactButton {
+  margin-top: 6px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 160, 23, 0.65);
+  background: linear-gradient(145deg, rgba(212, 160, 23, 0.22), rgba(212, 160, 23, 0.08));
+  color: #f7e9c8;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.interactButton:hover,
+.interactButton:focus-visible {
+  background: linear-gradient(145deg, rgba(212, 160, 23, 0.38), rgba(212, 160, 23, 0.16));
+}
+
+.interactButton:active {
+  transform: scale(0.97);
+}
+
+.reducedMotion .interactButton {
+  transition: none;
+}
+
 .promptDesc {
   font-size: 0.7rem;
   color: rgba(245, 239, 230, 0.7);

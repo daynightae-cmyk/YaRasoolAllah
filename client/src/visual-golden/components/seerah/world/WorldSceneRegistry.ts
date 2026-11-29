@@ -83,6 +83,27 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
   // Camera forward is (-sin yaw, -cos yaw): yaw 0 faces -Z, toward the camp
   // at the world's centre (the player spawns at +Z on the desert path).
   entryYaw: 0,
+  // ---- ROAD NETWORK ----
+  // A caravan track crossing the camp with a branch to every travel gate,
+  // plus narrow footpaths to the well, the merchant and the guide.
+  paths: [
+    { points: [[0, 70], [0, 40], [0, 10], [0, -20], [0, -58], [0, -80]], width: 4.2 },
+    [[0, 40], [-28, 48], [-58, 56]],
+    [[0, -10], [-30, -32], [-58, -56]],
+    [[0, 40], [30, 48], [58, 56]],
+    [[0, -10], [30, -32], [58, -56]],
+    { points: [[0, 10], [-8, 14], [-15, 15]], kind: "footpath" },
+    { points: [[0, 10], [6, 9], [12, 8]], kind: "footpath" },
+    [[0, -10], [10, -10], [20, -10]],
+    { points: [[-15, 15], [-20, -4], [-25, -20]], kind: "footpath" },
+  ],
+  // ---- LANDMARKS ----
+  landmarks: [
+    { id: "lm-camp-junction", kind: "waypoint-cairn", position: new THREE.Vector3(2, 2, 12), radius: 1.2 },
+    { id: "lm-camp-market", kind: "market-stalls", position: new THREE.Vector3(-17, 2, 18), radius: 6, count: 3, yaw: 0.25 },
+    { id: "lm-camp-grove", kind: "palm-grove", position: new THREE.Vector3(26, 2, -16), radius: 13, count: 6 },
+    { id: "lm-camp-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-42, 2, -12), radius: 8, count: 6 },
+  ],
   props: [
     { id: "prop-well-camp", type: "well", position: new THREE.Vector3(12, 2, 8) },
     { id: "prop-fire-camp", type: "campfire", position: new THREE.Vector3(2, 2, 16) },
@@ -293,6 +314,21 @@ export const SCENE_BADR_VALLEY: WorldSceneConfig = {
   entryPosition: new THREE.Vector3(0, 2, 48),
   entryYaw: 0,
   wadiProfile: { halfWidth: 32, wallWidth: 16, wallSlope: 0.45, depth: 2 },
+  // ---- ROAD NETWORK ----
+  // The valley floor road runs between the springs, the wells and the pass
+  // out of the wadi; short trails climb to the ridge viewpoints.
+  paths: [
+    { points: [[0, 48], [0, 20], [3, 0], [8, -15], [0, -40], [-35, -58], [-70, -66]], width: 4.4 },
+    { points: [[0, 48], [0, 62], [0, 75]], width: 3.2 },
+    { points: [[0, 20], [-6, 17], [-12, 15]], kind: "footpath" },
+    { points: [[3, 0], [-1, -3], [-5, -5]], kind: "footpath" },
+  ],
+  // ---- LANDMARKS ----
+  landmarks: [
+    { id: "lm-badr-marker", kind: "waypoint-cairn", position: new THREE.Vector3(3, 2, 2), radius: 1.3 },
+    { id: "lm-badr-grove", kind: "palm-grove", position: new THREE.Vector3(-26, 2, 30), radius: 12, count: 5 },
+    { id: "lm-badr-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(26, 2, -26), radius: 9, count: 7 },
+  ],
   exits: [
     createInteraction(
       "exit-to-reading",
@@ -425,6 +461,21 @@ export const SCENE_UHUD_MOUNTAIN: WorldSceneConfig = {
   ],
   entryPosition: new THREE.Vector3(0, 2, 55),
   entryYaw: 0, // face -Z: toward the scene centre from the +Z spawn point
+  // ---- ROAD NETWORK ----
+  // The approach road climbs from the plain towards the pass, with a ridge
+  // trail and a short spur to the archers' vantage.
+  paths: [
+    { points: [[0, 55], [0, 25], [-15, 5], [-6, -4], [12, -5], [22, -24], [42, -44], [64, -62]], width: 4 },
+    { points: [[0, 55], [-8, 52], [-15, 50]], width: 3 },
+    { points: [[12, -5], [8, -8], [5, -10]], kind: "footpath" },
+    { points: [[-15, 5], [-28, -8], [-36, -28]], kind: "footpath" },
+  ],
+  // ---- LANDMARKS ----
+  landmarks: [
+    { id: "lm-uhud-marker", kind: "waypoint-cairn", position: new THREE.Vector3(0, 2, 27), radius: 1.3 },
+    { id: "lm-uhud-pass", kind: "rock-outcrop", position: new THREE.Vector3(12, 2, -5), radius: 9, count: 7 },
+    { id: "lm-uhud-grove", kind: "palm-grove", position: new THREE.Vector3(-30, 2, 28), radius: 10, count: 4 },
+  ],
   exits: [
     createInteraction(
       "exit-to-reading",
@@ -542,6 +593,21 @@ export const SCENE_KHANDAQ: WorldSceneConfig = {
   // profile now that the wadi shape is configurable per scene.
   wadiProfile: { halfWidth: 7, wallWidth: 6, wallSlope: 0.8, depth: 4.5 },
   night: true,
+  // ---- ROAD NETWORK ----
+  // A track along the trench rim, a walking line inside the ditch and the
+  // road back to the city side.
+  paths: [
+    { points: [[0, 45], [11, 30], [13, 10], [13, -12], [10, -34], [0, -55]], width: 3.6 },
+    { points: [[0, 32], [4, 16], [5, 0], [3, -16], [0, -32]], width: 2.4 },
+    { points: [[4, 16], [-3, 12], [-10, 10]], kind: "footpath" },
+    { points: [[0, -35], [-28, -46], [-56, -54]], width: 3.4 },
+  ],
+  // ---- LANDMARKS ----
+  landmarks: [
+    { id: "lm-khandaq-marker", kind: "waypoint-cairn", position: new THREE.Vector3(5, 2, 2), radius: 1.2 },
+    { id: "lm-khandaq-earthwork", kind: "mud-wall", position: new THREE.Vector3(-28, 2, -40), radius: 13, yaw: 0.5 },
+    { id: "lm-khandaq-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(22, 2, 18), radius: 8, count: 5 },
+  ],
   props: [
     { id: "prop-fire-khandaq", type: "campfire", position: new THREE.Vector3(5, 2, 9) },
   ],
@@ -688,6 +754,26 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     [[10, 25], [40, 10]],            // east building to north-east building
     [[-26, 25], [-30, -28]],         // west edge to south-west building
     [[26, 25], [38, -22]],           // east edge to south-east building
+    // The settlement is one connected network: the main street runs from the
+    // southern entry to the northern edge, with lanes to the mosque yard,
+    // the market and every travel gate.
+    { points: [[0, 55], [0, 40], [0, 25]], width: 4.4 },
+    { points: [[0, -5], [0, -25], [0, -45], [0, -60]], width: 4.2 },
+    { points: [[-10, 25], [-10, 14], [-10, 2]], width: 3.2 },
+    { points: [[-10, 2], [-7, -4], [-5, -10]], kind: "footpath" },
+    { points: [[0, 40], [16, 40], [30, 40]], width: 3.4 },
+    { points: [[0, 55], [-20, 58], [-40, 60], [-64, 60]], width: 3.4 },
+    { points: [[0, -45], [30, -52], [50, -56], [64, -60]], width: 3.4 },
+  ],
+  // ---- LANDMARKS ----
+  // The mosque arcade is an artistic reconstruction of an open prayer hall
+  // with a colonnaded court; the market row, the settlement wall and the
+  // palm grove give the streets their inhabited character.
+  landmarks: [
+    { id: "lm-madinah-mosque", kind: "mosque-arcade", position: new THREE.Vector3(-10, 2, 2), radius: 13, yaw: 0 },
+    { id: "lm-madinah-market", kind: "market-stalls", position: new THREE.Vector3(14, 2, -6), radius: 8, count: 4, yaw: -0.2 },
+    { id: "lm-madinah-wall", kind: "mud-wall", position: new THREE.Vector3(-46, 2, -34), radius: 14, yaw: 0.9 },
+    { id: "lm-madinah-grove", kind: "palm-grove", position: new THREE.Vector3(-16, 2, 32), radius: 10, count: 5 },
   ],
   entryPosition: new THREE.Vector3(0, 2, 55),
   entryYaw: 0, // face -Z: toward the scene centre from the +Z spawn point
@@ -839,6 +925,23 @@ export const SCENE_HIRA_CAVE: WorldSceneConfig = {
   entryPosition: new THREE.Vector3(0, 2, 40),
   entryYaw: 0, // face -Z: toward the scene centre from the +Z spawn point
   night: true,
+  // ---- ROAD NETWORK ----
+  // The pass approach climbs from the plain to the foot of the rock face
+  // where the cave mouth is cut into the hillside.
+  paths: [
+    { points: [[0, 40], [0, 25], [5, 2], [8, -8], [8, -14], [8, -18]], width: 3.6 },
+    { points: [[0, 25], [-18, 28], [-40, 30]], width: 3.4 },
+    { points: [[0, 40], [0, 10], [0, -20], [0, -50]], width: 3 },
+    { points: [[8, -8], [6, -10], [6, -12]], kind: "footpath" },
+  ],
+  // ---- LANDMARKS ----
+  // The cave is a rock massif with a walkable mouth — an artistic
+  // reconstruction of the setting, never a depiction of the revelation.
+  landmarks: [
+    { id: "lm-hira-cave", kind: "cave-entrance", position: new THREE.Vector3(8, 2, -15), radius: 7.5, yaw: 0 },
+    { id: "lm-hira-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-9, 2, 4), radius: 7, count: 5 },
+    { id: "lm-hira-marker", kind: "waypoint-cairn", position: new THREE.Vector3(0, 2, 27), radius: 1.2 },
+  ],
   props: [
     { id: "prop-lamp-hira", type: "campfire", position: new THREE.Vector3(8, 2, -9), scale: 0.8 },
   ],
@@ -884,8 +987,8 @@ export const SCENE_HIRA_CAVE: WorldSceneConfig = {
     ),
     createInteraction(
       "info-hira-cave",
-      new THREE.Vector3(12, 2, -15),
-      2.5,
+      new THREE.Vector3(8, 2, -15),
+      3,
       "info",
       "داخل الغار",
       "حجرة صخرية صغيرة بإضاءة قمرية خافتة؛ الغار موضع خلوة وتأمل. لا تمثيل للوحي.",
@@ -893,8 +996,8 @@ export const SCENE_HIRA_CAVE: WorldSceneConfig = {
     ),
     createInteraction(
       "info-hira-lookout",
-      new THREE.Vector3(12, 3, -10),
-      2.5,
+      new THREE.Vector3(6, 3, -11),
+      3,
       "info",
       "مطل الغار على مكة",
       "من فم الغار يُطل على السهل باتجاه مكة؛ محطة تأملية لقراءة نص الحدث ومصادره.",
@@ -958,6 +1061,28 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
   entryYaw: 0, // face -Z: down the road toward the milestones and Madinah
   // The road itself is the authored vista: keep it flat and rock-free.
   vistaCorridor: { halfWidth: 9, length: 320 },
+  // ---- ROAD NETWORK ----
+  // The long desert route with its milestones: the start at Makkah, the
+  // resting place, the open crossing, the ridge at Quba and the city gate.
+  paths: [
+    { points: [[0, 150], [0, 126], [-4, 104], [-8, 80], [-6, 52], [0, 20], [-4, -18], [-8, -58], [-12, -80], [-16, -110], [0, -140]], width: 4.4 },
+    { points: [[0, 150], [-30, 136], [-60, 120]], width: 3.4 },
+    { points: [[0, 150], [-8, 144], [-16, 138]], width: 3 },
+    { points: [[0, 126], [8, 126], [14, 126]], kind: "footpath" },
+    { points: [[-8, 80], [-14, 80], [-18, 80]], kind: "footpath" },
+    { points: [[0, 20], [8, 20], [14, 20]], kind: "footpath" },
+    { points: [[-12, -80], [-18, -86], [-24, -92]], kind: "footpath" },
+  ],
+  // ---- LANDMARKS ----
+  // Stacked-stone cairns mark the milestones of the road; the groves give
+  // the crossing a place to rest.
+  landmarks: [
+    { id: "lm-hijrah-start", kind: "waypoint-cairn", position: new THREE.Vector3(2, 2, 128), radius: 1.3 },
+    { id: "lm-hijrah-rest", kind: "waypoint-cairn", position: new THREE.Vector3(-5, 2, 54), radius: 1.3 },
+    { id: "lm-hijrah-quba", kind: "waypoint-cairn", position: new THREE.Vector3(-10, 2, -78), radius: 1.3 },
+    { id: "lm-hijrah-grove-north", kind: "palm-grove", position: new THREE.Vector3(20, 2, 110), radius: 12, count: 5 },
+    { id: "lm-hijrah-grove-south", kind: "palm-grove", position: new THREE.Vector3(24, 2, -30), radius: 10, count: 4 },
+  ],
   props: [
     { id: "prop-rest-fire", type: "campfire", position: new THREE.Vector3(-8, 2, 50) },
   ],

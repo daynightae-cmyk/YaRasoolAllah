@@ -1,0 +1,939 @@
+/**
+ * WorldLandmarks — authored environmental landmarks for the living worlds.
+ *
+ * A landmark is a real, walkable piece of the environment: an arcade you can
+ * step into, a market row you can walk between, a cave mouth with a dark
+ * interior, a cairn you can circle, a palm grove, a settlement wall, a rock
+ * outcrop. Everything sits on the terrain it was sampled from and registers
+ * collision so the player cannot walk through solid geometry — while open
+ * spaces (the courtyard, the arcade, the cave mouth) stay genuinely enterable.
+ *
+ * These are artistic reconstructions of the environment, never surveyed
+ * archaeology, and never depict the Prophet ﷺ or any companion.
+ */
+
+import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import type {
+  WorldCollisionShape,
+  WorldGraphicsTier,
+  WorldLandmarkConfig,
+  WorldSceneConfig,
+} from "./world-types";
+import { sampleTerrainHeight } from "./WorldTerrain";
+import { createProceduralTexture } from "./WorldTextures";
+
+/** Build result for the landmark layer of one scene. */
+export interface WorldLandmarkBuild {
+  group: THREE.Group;
+  collisionShapes: WorldCollisionShape[];
+  disposables: Array<() => void>;
+}
+
+/** Deterministic PRNG (mulberry32). */
+function mulberry(seed: number): () => number {
+  let value = seed >>> 0;
+  return () => {
+    value = (value + 0x6d2b79f5) >>> 0;
+    let t = value;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Stable per-id seed so a landmark looks the same on every load. */
+function seedFrom(text: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+/** Shared material palette for the landmark layer. */
+interface LandmarkPalette {
+  mud: THREE.MeshStandardMaterial;
+  mudDark: THREE.MeshStandardMaterial;
+  plaster: THREE.MeshStandardMaterial;
+  wood: THREE.MeshStandardMaterial;
+  stone: THREE.MeshStandardMaterial;
+  stoneDark: THREE.MeshStandardMaterial;
+  cloth: THREE.MeshStandardMaterial[];
+  dark: THREE.MeshStandardMaterial;
+  disposables: Array<() => void>;
+}
+
+function createPalette(config: WorldSceneConfig, seed: number): LandmarkPalette {
+  const mudTexture = createProceduralTexture("mud-brick", { size: 256, seed: seed + 3 });
+  const plasterTexture = createProceduralTexture("plaster", { size: 256, seed: seed + 4 });
+  const woodTexture = createProceduralTexture("wood", { size: 128, seed: seed + 5 });
+  const rockTexture = createProceduralTexture("rock", { size: 256, seed: seed + 6 });
+
+  const mud = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#a9885f"),
+    roughness: 0.97,
+    metalness: 0,
+    ...(mudTexture ? { map: mudTexture } : {}),
+  });
+  const mudDark = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#8d6f4c"),
+    roughness: 0.98,
+    metalness: 0,
+    ...(mudTexture ? { map: mudTexture } : {}),
+  });
+  const plaster = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#c9b394"),
+    roughness: 0.95,
+    metalness: 0,
+    ...(plasterTexture ? { map: plasterTexture } : {}),
+  });
+  const wood = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#6b4f38"),
+    roughness: 0.88,
+    metalness: 0,
+    ...(woodTexture ? { map: woodTexture } : {}),
+  });
+  const stone = new THREE.MeshStandardMaterial({
+    color: new THREE.Color(config.rockColor ?? "#8b7355"),
+    roughness: 0.94,
+    metalness: 0,
+    ...(rockTexture ? { map: rockTexture } : {}),
+  });
+  const stoneDark = new THREE.MeshStandardMaterial({
+    color: new THREE.Color(config.rockColor ?? "#8b7355").multiplyScalar(0.72),
+    roughness: 0.98,
+    metalness: 0,
+    ...(rockTexture ? { map: rockTexture } : {}),
+  });
+  const dark = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#140f0a"),
+    roughness: 1,
+    metalness: 0,
+    side: THREE.DoubleSide,
+  });
+
+  const dyeColors = ["#9c5b3c", "#7d6a92", "#b08a4e", "#8a7f5f", "#6e4f3a", "#a3703f"];
+  const cloth = dyeColors.map(
+    (hex) =>
+      new THREE.MeshStandardMaterial({
+        color: new THREE.Color(hex),
+        roughness: 0.94,
+        metalness: 0,
+        side: THREE.DoubleSide,
+      }),
+  );
+
+  return {
+    mud,
+    mudDark,
+    plaster,
+    wood,
+    stone,
+    stoneDark,
+    cloth,
+    dark,
+    disposables: [
+      () => mudTexture?.dispose(),
+      () => plasterTexture?.dispose(),
+      () => woodTexture?.dispose(),
+      () => rockTexture?.dispose(),
+      () => mud.dispose(),
+      () => mudDark.dispose(),
+      () => plaster.dispose(),
+      () => wood.dispose(),
+      () => stone.dispose(),
+      () => stoneDark.dispose(),
+      () => dark.dispose(),
+      ...cloth.map((m) => () => m.dispose()),
+    ],
+  };
+}
+
+/** A palm: trunk plus drooping fronds, merged into one geometry for instancing. */
+function createPalmGeometry(): THREE.BufferGeometry {
+  const trunk = new THREE.CylinderGeometry(0.16, 0.26, 4.2, 6, 1);
+  trunk.translate(0, 2.1, 0);
+
+  const blade = new THREE.PlaneGeometry(1.1, 3.0, 2, 6);
+  blade.translate(0, 1.5, 0);
+  const bp = blade.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < bp.count; i += 1) {
+    const t = bp.getY(i) / 3.0;
+    bp.setX(i, bp.getX(i) * Math.max(0.08, Math.sin(Math.min(1, t * 1.1) * Math.PI) * 0.92 + 0.12));
+    bp.setZ(i, Math.sin(t * Math.PI * 0.5) * 0.32 - t * t * 0.85);
+  }
+  blade.rotateX(Math.PI / 2);
+  blade.computeVertexNormals();
+
+  const parts: THREE.BufferGeometry[] = [trunk];
+  for (let b = 0; b < 8; b += 1) {
+    const part = blade.clone();
+    part.rotateY((b / 8) * Math.PI * 2);
+    part.translate(0, 4.0, 0);
+    parts.push(part);
+  }
+  blade.dispose();
+  const merged = mergeGeometries(parts)!;
+  parts.forEach((p) => p.dispose());
+  return merged;
+}
+
+/**
+ * Build every authored landmark for a scene.
+ */
+export function createWorldLandmarks(
+  config: WorldSceneConfig,
+  ground: THREE.Mesh,
+  graphicsTier: WorldGraphicsTier,
+  shadowsEnabled: boolean,
+): WorldLandmarkBuild {
+  const group = new THREE.Group();
+  group.name = "world-landmarks";
+  const collisionShapes: WorldCollisionShape[] = [];
+  const disposables: Array<() => void> = [];
+
+  const landmarks = config.landmarks ?? [];
+  if (landmarks.length === 0) {
+    return { group, collisionShapes, disposables };
+  }
+
+  const palette = createPalette(config, config.seed + 77);
+  disposables.push(...palette.disposables);
+
+  for (const landmark of landmarks) {
+    const random = mulberry(seedFrom(landmark.id));
+    const radius = landmark.radius ?? 10;
+    const yaw = landmark.yaw ?? 0;
+    const x = landmark.position.x;
+    const z = landmark.position.z;
+    const baseY = sampleTerrainHeight(ground, x, z);
+
+    const node = new THREE.Group();
+    node.position.set(x, baseY, z);
+    node.rotation.y = yaw;
+    node.name = `landmark-${landmark.id}`;
+    group.add(node);
+
+    switch (landmark.kind) {
+      case "mosque-arcade":
+        buildMosqueArcade(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
+        break;
+      case "market-stalls":
+        buildMarketStalls(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
+        break;
+      case "cave-entrance":
+        buildCaveEntrance(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
+        break;
+      case "waypoint-cairn":
+        buildWaypointCairn(node, landmark, palette, ground, shadowsEnabled, random);
+        break;
+      case "palm-grove":
+        buildPalmGrove(node, landmark, palette, ground, graphicsTier, shadowsEnabled, random, disposables);
+        break;
+      case "mud-wall":
+        buildMudWall(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
+        break;
+      case "rock-outcrop":
+        buildRockOutcrop(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
+        break;
+    }
+  }
+
+  return { group, collisionShapes, disposables };
+}
+
+/** Track a mesh's geometry for disposal and enable shadows consistently. */
+function addMesh(
+  parent: THREE.Object3D,
+  geometry: THREE.BufferGeometry,
+  material: THREE.Material,
+  position: THREE.Vector3,
+  shadowsEnabled: boolean,
+  rotationY = 0,
+): THREE.Mesh {
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.position.copy(position);
+  mesh.rotation.y = rotationY;
+  mesh.castShadow = shadowsEnabled;
+  mesh.receiveShadow = shadowsEnabled;
+  parent.add(mesh);
+  return mesh;
+}
+
+/**
+ * An open prayer hall: a mud-brick enclosure, a colonnaded arcade facing
+ * the courtyard, a domed rear chamber and a stepped threshold. The courtyard
+ * and the arcade stay open — the player can walk in.
+ */
+function buildMosqueArcade(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  shadowsEnabled: boolean,
+  collisionShapes: WorldCollisionShape[],
+  random: () => number,
+): void {
+  const halfWidth = (landmark.radius ?? 12) * 0.62;
+  const depth = (landmark.radius ?? 12) * 0.78;
+  const wallHeight = 3.4;
+  const thickness = 0.42;
+
+  const worldYaw = landmark.yaw ?? 0;
+  const cos = Math.cos(worldYaw);
+  const sin = Math.sin(worldYaw);
+  const originX = landmark.position.x;
+  const originZ = landmark.position.z;
+  const baseY = sampleTerrainHeight(ground, originX, originZ);
+
+  /** Register a wall-sized collider in world space. */
+  const addWallCollider = (lx: number, lz: number, sx: number, sy: number, sz: number) => {
+    collisionShapes.push({
+      type: "box",
+      center: new THREE.Vector3(
+        originX + lx * cos + lz * sin,
+        baseY + sy / 2,
+        originZ - lx * sin + lz * cos,
+      ),
+      size: new THREE.Vector3(sx, sy, sz),
+      rotation: new THREE.Euler(0, worldYaw, 0),
+    });
+  };
+
+  // Foundation course: sinks into the ground so no corner can float.
+  const foundation = addMesh(
+    node,
+    new THREE.BoxGeometry(halfWidth * 2 + 0.5, 0.9, depth + 0.5),
+    palette.mudDark,
+    new THREE.Vector3(0, -0.45, 0),
+    shadowsEnabled,
+  );
+  foundation.receiveShadow = true;
+
+  // Rear prayer-hall wall (solid, with the domed chamber behind it).
+  addMesh(
+    node,
+    new THREE.BoxGeometry(halfWidth * 2, wallHeight, thickness),
+    palette.mud,
+    new THREE.Vector3(0, wallHeight / 2, -depth / 2 + thickness / 2),
+    shadowsEnabled,
+  );
+  addWallCollider(0, -depth / 2 + thickness / 2, halfWidth * 2, wallHeight, thickness);
+
+  // Side walls.
+  for (const side of [-1, 1]) {
+    addMesh(
+      node,
+      new THREE.BoxGeometry(thickness, wallHeight, depth),
+      palette.mud,
+      new THREE.Vector3(side * (halfWidth - thickness / 2), wallHeight / 2, 0),
+      shadowsEnabled,
+    );
+    addWallCollider(side * (halfWidth - thickness / 2), 0, thickness, wallHeight, depth);
+  }
+
+  // Front wall in two segments, leaving a wide central gateway.
+  const gateW = Math.min(4.2, halfWidth * 0.9);
+  const frontSeg = (halfWidth * 2 - gateW) / 2;
+  for (const side of [-1, 1]) {
+    addMesh(
+      node,
+      new THREE.BoxGeometry(frontSeg, wallHeight * 0.72, thickness),
+      palette.mud,
+      new THREE.Vector3(side * (gateW / 2 + frontSeg / 2), (wallHeight * 0.72) / 2, depth / 2 - thickness / 2),
+      shadowsEnabled,
+    );
+    addWallCollider(
+      side * (gateW / 2 + frontSeg / 2),
+      depth / 2 - thickness / 2,
+      frontSeg,
+      wallHeight * 0.72,
+      thickness,
+    );
+  }
+
+  // Arcade: two rows of columns carrying wooden lintels.
+  const columnHeight = 3.0;
+  const columnRadius = 0.19;
+  const columns = 5;
+  for (let i = 0; i < columns; i += 1) {
+    const x = -halfWidth * 0.72 + (i / (columns - 1)) * halfWidth * 1.44;
+    for (const z of [-depth * 0.06, depth * 0.3]) {
+      addMesh(
+        node,
+        new THREE.CylinderGeometry(columnRadius * 0.88, columnRadius, columnHeight, 10),
+        palette.plaster,
+        new THREE.Vector3(x, columnHeight / 2, z),
+        shadowsEnabled,
+      );
+      // Slim collider: the player walks between the columns, not into them.
+      addWallCollider(x, z, columnRadius * 2, columnHeight, columnRadius * 2);
+    }
+  }
+  // Lintels over both column rows.
+  for (const z of [-depth * 0.06, depth * 0.3]) {
+    addMesh(
+      node,
+      new THREE.BoxGeometry(halfWidth * 1.5, 0.22, 0.3),
+      palette.wood,
+      new THREE.Vector3(0, columnHeight + 0.11, z),
+      shadowsEnabled,
+    );
+  }
+
+  // Domed rear chamber: drum + hemisphere + finial.
+  const domeRadius = Math.min(halfWidth * 0.52, 3.4);
+  const domeHeight = domeRadius * 0.82;
+  addMesh(
+    node,
+    new THREE.CylinderGeometry(domeRadius * 1.04, domeRadius * 1.08, 1.1, 20),
+    palette.mud,
+    new THREE.Vector3(0, wallHeight + 0.55, -depth * 0.28),
+    shadowsEnabled,
+  );
+  const dome = new THREE.SphereGeometry(domeRadius, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2);
+  addMesh(
+    node,
+    dome,
+    palette.mudDark,
+    new THREE.Vector3(0, wallHeight + 1.1, -depth * 0.28),
+    shadowsEnabled,
+  );
+  addMesh(
+    node,
+    new THREE.ConeGeometry(0.14, 0.5, 8),
+    palette.wood,
+    new THREE.Vector3(0, wallHeight + 1.1 + domeHeight + 0.2, -depth * 0.28),
+    shadowsEnabled,
+  );
+
+  // Flat roof over the rear chamber only — the courtyard stays open to the sky.
+  addMesh(
+    node,
+    new THREE.BoxGeometry(halfWidth * 1.96, 0.2, depth * 0.5),
+    palette.mudDark,
+    new THREE.Vector3(0, wallHeight + 0.1, -depth * 0.3),
+    shadowsEnabled,
+  );
+
+  // Stepped threshold at the gate.
+  for (let i = 0; i < 3; i += 1) {
+    addMesh(
+      node,
+      new THREE.BoxGeometry(gateW + i * 0.5, 0.14, 0.5 + i * 0.35),
+      palette.stone,
+      new THREE.Vector3(0, 0.07 + i * 0.14, depth / 2 + 0.25 + i * 0.17),
+      shadowsEnabled,
+    );
+  }
+
+  // Weathering: a few loose stones along the walls.
+  for (let i = 0; i < 7; i += 1) {
+    const scale = 0.12 + random() * 0.18;
+    addMesh(
+      node,
+      new THREE.DodecahedronGeometry(scale, 0),
+      palette.stone,
+      new THREE.Vector3(
+        (random() - 0.5) * halfWidth * 2,
+        scale * 0.4,
+        depth / 2 + 0.4 + random() * 0.8,
+      ),
+      shadowsEnabled,
+      random() * Math.PI,
+    );
+  }
+}
+
+/** A row of cloth-canopied market stalls with tables and wares. */
+function buildMarketStalls(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  shadowsEnabled: boolean,
+  collisionShapes: WorldCollisionShape[],
+  random: () => number,
+): void {
+  const count = Math.max(2, Math.min(8, landmark.count ?? 4));
+  const spacing = (landmark.radius ?? 8) * 0.9;
+  const worldYaw = landmark.yaw ?? 0;
+  const cos = Math.cos(worldYaw);
+  const sin = Math.sin(worldYaw);
+  const originX = landmark.position.x;
+  const originZ = landmark.position.z;
+  const baseY = sampleTerrainHeight(ground, originX, originZ);
+
+  for (let i = 0; i < count; i += 1) {
+    const stall = new THREE.Group();
+    const offset = (i - (count - 1) / 2) * spacing;
+    stall.position.set(offset, 0, (random() - 0.5) * 0.6);
+    stall.rotation.y = (random() - 0.5) * 0.18;
+    node.add(stall);
+
+    const stallY = sampleTerrainHeight(
+      ground,
+      originX + offset * cos,
+      originZ - offset * sin,
+    ) - baseY;
+
+    // Posts.
+    for (const [px, pz] of [
+      [-1.1, -0.8],
+      [1.1, -0.8],
+      [-1.1, 0.8],
+      [1.1, 0.8],
+    ]) {
+      const post = addMesh(
+        stall,
+        new THREE.CylinderGeometry(0.055, 0.07, 2.3, 6),
+        palette.wood,
+        new THREE.Vector3(px, stallY + 1.15, pz),
+        shadowsEnabled,
+      );
+      post.rotation.y = random() * 0.2;
+    }
+
+    // Canopy: a plane with a shallow sag, double sided.
+    const canopy = new THREE.PlaneGeometry(2.6, 2.1, 6, 5);
+    const cp = canopy.attributes.position as THREE.BufferAttribute;
+    for (let vi = 0; vi < cp.count; vi += 1) {
+      const x = cp.getX(vi);
+      const y = cp.getY(vi);
+      cp.setZ(vi, -Math.cos((x / 2.6) * Math.PI) * 0.12 - Math.cos((y / 2.1) * Math.PI) * 0.1);
+    }
+    canopy.computeVertexNormals();
+    const clothMat = palette.cloth[i % palette.cloth.length];
+    const canopyMesh = addMesh(
+      stall,
+      canopy,
+      clothMat,
+      new THREE.Vector3(0, stallY + 2.28, 0),
+      shadowsEnabled,
+    );
+    canopyMesh.rotation.x = -Math.PI / 2 + 0.14;
+
+    // Table + wares.
+    addMesh(
+      stall,
+      new THREE.BoxGeometry(2.0, 0.12, 0.9),
+      palette.wood,
+      new THREE.Vector3(0, stallY + 0.92, 0),
+      shadowsEnabled,
+    );
+    for (const [lx, lz] of [
+      [-0.85, 0],
+      [0.85, 0],
+    ]) {
+      addMesh(
+        stall,
+        new THREE.BoxGeometry(0.08, 0.9, 0.08),
+        palette.wood,
+        new THREE.Vector3(lx, stallY + 0.45, lz),
+        shadowsEnabled,
+      );
+    }
+    const wares = 2 + Math.floor(random() * 3);
+    for (let w = 0; w < wares; w += 1) {
+      const size = 0.16 + random() * 0.18;
+      addMesh(
+        stall,
+        new THREE.BoxGeometry(size * 1.6, size, size * 1.2),
+        w % 2 === 0 ? palette.cloth[(i + w) % palette.cloth.length] : palette.plaster,
+        new THREE.Vector3(
+          (random() - 0.5) * 1.5,
+          stallY + 1.04 + size / 2,
+          (random() - 0.5) * 0.5,
+        ),
+        shadowsEnabled,
+        random() * Math.PI,
+      );
+    }
+
+    // Collider for the table only — the space under the canopy stays open.
+    collisionShapes.push({
+      type: "box",
+      center: new THREE.Vector3(
+        originX + offset * cos,
+        baseY + stallY + 0.9,
+        originZ - offset * sin,
+      ),
+      size: new THREE.Vector3(2.0, 1.0, 0.9),
+      rotation: new THREE.Euler(0, worldYaw, 0),
+    });
+  }
+}
+
+/** A cave mouth: rock masses framing a dark, walkable recess. */
+function buildCaveEntrance(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  shadowsEnabled: boolean,
+  collisionShapes: WorldCollisionShape[],
+  random: () => number,
+): void {
+  const radius = landmark.radius ?? 7;
+  const mouthWidth = radius * 1.05;
+  const mouthHeight = radius * 0.62;
+
+  // Rock masses either side of the opening.
+  for (const side of [-1, 1]) {
+    const mass = new THREE.IcosahedronGeometry(radius * 0.78, 1);
+    const mp = mass.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < mp.count; i += 1) {
+      const scale = 0.86 + random() * 0.28;
+      mp.setXYZ(i, mp.getX(i) * scale, mp.getY(i) * scale * 0.9, mp.getZ(i) * scale);
+    }
+    mass.computeVertexNormals();
+    const mesh = addMesh(
+      node,
+      mass,
+      palette.stone,
+      new THREE.Vector3(side * (mouthWidth * 0.62), radius * 0.34, 0),
+      shadowsEnabled,
+    );
+    mesh.rotation.set(random() * 0.3, random() * Math.PI, random() * 0.3);
+    collisionShapes.push({
+      type: "sphere",
+      center: new THREE.Vector3(
+        landmark.position.x + mesh.position.x * Math.cos(landmark.yaw ?? 0),
+        sampleTerrainHeight(ground, landmark.position.x, landmark.position.z) + radius * 0.34,
+        landmark.position.z - mesh.position.x * Math.sin(landmark.yaw ?? 0),
+      ),
+      radius: radius * 0.62,
+    });
+  }
+
+  // Lintel rock above the opening.
+  const lintel = new THREE.IcosahedronGeometry(radius * 0.62, 1);
+  const lp = lintel.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < lp.count; i += 1) {
+    lp.setXYZ(i, lp.getX(i) * 1.15, lp.getY(i) * 0.6, lp.getZ(i) * 0.9);
+  }
+  lintel.computeVertexNormals();
+  const lintelMesh = addMesh(
+    node,
+    lintel,
+    palette.stoneDark,
+    new THREE.Vector3(0, mouthHeight * 0.95, 0),
+    shadowsEnabled,
+  );
+  lintelMesh.rotation.set(0.1, random() * Math.PI, 0.06);
+
+  // Dark interior: an open recess behind the mouth, not a solid box.
+  const recess = addMesh(
+    node,
+    new THREE.PlaneGeometry(mouthWidth * 0.95, mouthHeight),
+    palette.dark,
+    new THREE.Vector3(0, mouthHeight * 0.48, -radius * 0.55),
+    shadowsEnabled,
+  );
+  recess.rotation.y = Math.PI;
+
+  // Recess side walls + floor keep the interior from looking like a hole.
+  for (const side of [-1, 1]) {
+    addMesh(
+      node,
+      new THREE.PlaneGeometry(radius * 0.6, mouthHeight),
+      palette.dark,
+      new THREE.Vector3(side * mouthWidth * 0.48, mouthHeight * 0.48, -radius * 0.28),
+      shadowsEnabled,
+    ).rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
+  }
+  addMesh(
+    node,
+    new THREE.PlaneGeometry(mouthWidth * 0.95, radius * 0.6),
+    palette.stoneDark,
+    new THREE.Vector3(0, 0.02, -radius * 0.3),
+    shadowsEnabled,
+  ).rotation.x = -Math.PI / 2;
+
+  // Fallen stones around the mouth.
+  for (let i = 0; i < 6; i += 1) {
+    const scale = 0.2 + random() * 0.4;
+    addMesh(
+      node,
+      new THREE.DodecahedronGeometry(scale, 0),
+      palette.stone,
+      new THREE.Vector3(
+        (random() - 0.5) * mouthWidth * 2.1,
+        scale * 0.4,
+        0.8 + random() * 2.4,
+      ),
+      shadowsEnabled,
+      random() * Math.PI,
+    );
+  }
+}
+
+/** A stacked-stone route marker. */
+function buildWaypointCairn(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  shadowsEnabled: boolean,
+  random: () => number,
+): void {
+  const layers = 5 + Math.floor(random() * 3);
+  let y = 0;
+  for (let i = 0; i < layers; i += 1) {
+    const t = i / layers;
+    const size = 0.52 * (1 - t * 0.62);
+    const stone = addMesh(
+      node,
+      new THREE.DodecahedronGeometry(size, 0),
+      i % 2 === 0 ? palette.stone : palette.stoneDark,
+      new THREE.Vector3((random() - 0.5) * 0.12, y + size * 0.55, (random() - 0.5) * 0.12),
+      shadowsEnabled,
+      random() * Math.PI,
+    );
+    stone.scale.set(1, 0.72, 1);
+    y += size * 0.95;
+  }
+  // A standing slab beside the cairn.
+  addMesh(
+    node,
+    new THREE.BoxGeometry(0.16, 0.9, 0.42),
+    palette.stone,
+    new THREE.Vector3(0.5, 0.42, 0.1),
+    shadowsEnabled,
+    random() * 0.6,
+  ).rotation.z = 0.08;
+
+  // Scattered pebbles at the base.
+  for (let i = 0; i < 5; i += 1) {
+    const scale = 0.07 + random() * 0.1;
+    addMesh(
+      node,
+      new THREE.DodecahedronGeometry(scale, 0),
+      palette.stoneDark,
+      new THREE.Vector3((random() - 0.5) * 1.8, scale * 0.4, (random() - 0.5) * 1.8),
+      shadowsEnabled,
+      random() * Math.PI,
+    );
+  }
+}
+
+/** A grove of date palms. */
+function buildPalmGrove(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  graphicsTier: WorldGraphicsTier,
+  shadowsEnabled: boolean,
+  random: () => number,
+  disposables: Array<() => void>,
+): void {
+  const count = Math.max(3, Math.min(18, landmark.count ?? 7));
+  const radius = landmark.radius ?? 12;
+  const geometry = createPalmGeometry();
+  const material = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#4d6b3f"),
+    roughness: 0.92,
+    metalness: 0,
+  });
+  const trunks = new THREE.InstancedMesh(geometry, material, count);
+  trunks.castShadow = shadowsEnabled;
+  trunks.receiveShadow = shadowsEnabled;
+  const matrix = new THREE.Matrix4();
+  const quaternion = new THREE.Quaternion();
+  const euler = new THREE.Euler();
+
+  for (let i = 0; i < count; i += 1) {
+    const angle = (i / count) * Math.PI * 2 + random() * 0.7;
+    const r = radius * (0.35 + random() * 0.65);
+    const lx = Math.cos(angle) * r;
+    const lz = Math.sin(angle) * r;
+    const worldX = landmark.position.x + lx * Math.cos(landmark.yaw ?? 0) + lz * Math.sin(landmark.yaw ?? 0);
+    const worldZ = landmark.position.z - lx * Math.sin(landmark.yaw ?? 0) + lz * Math.cos(landmark.yaw ?? 0);
+    const y = sampleTerrainHeight(ground, worldX, worldZ);
+    const scale = 0.78 + random() * 0.4;
+    euler.set((random() - 0.5) * 0.08, random() * Math.PI * 2, (random() - 0.5) * 0.08);
+    quaternion.setFromEuler(euler);
+    matrix.compose(
+      new THREE.Vector3(lx, y - sampleTerrainHeight(ground, landmark.position.x, landmark.position.z), lz),
+      quaternion,
+      new THREE.Vector3(scale, scale * (0.9 + random() * 0.25), scale),
+    );
+    trunks.setMatrixAt(i, matrix);
+  }
+  trunks.instanceMatrix.needsUpdate = true;
+  node.add(trunks);
+  disposables.push(() => {
+    geometry.dispose();
+    material.dispose();
+  });
+
+  // A low retaining kerb of stones that marks the grove edge.
+  if (graphicsTier !== "low") {
+    for (let i = 0; i < 8; i += 1) {
+      const angle = (i / 8) * Math.PI * 2;
+      const scale = 0.16 + random() * 0.14;
+      addMesh(
+        node,
+        new THREE.DodecahedronGeometry(scale, 0),
+        palette.stone,
+        new THREE.Vector3(Math.cos(angle) * radius * 0.92, scale * 0.4, Math.sin(angle) * radius * 0.92),
+        shadowsEnabled,
+        random() * Math.PI,
+      );
+    }
+  }
+}
+
+/** A mud-brick settlement wall with buttresses and a tower. */
+function buildMudWall(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  shadowsEnabled: boolean,
+  collisionShapes: WorldCollisionShape[],
+  random: () => number,
+): void {
+  const length = (landmark.radius ?? 14) * 2;
+  const height = 3.1;
+  const thickness = 0.62;
+  const worldYaw = landmark.yaw ?? 0;
+  const cos = Math.cos(worldYaw);
+  const sin = Math.sin(worldYaw);
+  const originX = landmark.position.x;
+  const originZ = landmark.position.z;
+  const baseY = sampleTerrainHeight(ground, originX, originZ);
+
+  addMesh(
+    node,
+    new THREE.BoxGeometry(length, height, thickness),
+    palette.mud,
+    new THREE.Vector3(0, height / 2, 0),
+    shadowsEnabled,
+  );
+  collisionShapes.push({
+    type: "box",
+    center: new THREE.Vector3(originX, baseY + height / 2, originZ),
+    size: new THREE.Vector3(length, height, thickness),
+    rotation: new THREE.Euler(0, worldYaw, 0),
+  });
+
+  // Rounded coping along the top.
+  addMesh(
+    node,
+    new THREE.CylinderGeometry(thickness * 0.52, thickness * 0.52, length, 10),
+    palette.mudDark,
+    new THREE.Vector3(0, height + thickness * 0.32, 0),
+    shadowsEnabled,
+  ).rotation.z = Math.PI / 2;
+
+  // Buttresses.
+  const buttresses = Math.max(2, Math.round(length / 4));
+  for (let i = 0; i < buttresses; i += 1) {
+    const x = -length / 2 + (i / (buttresses - 1)) * length;
+    addMesh(
+      node,
+      new THREE.BoxGeometry(0.5, height * 0.82, 0.42),
+      palette.mudDark,
+      new THREE.Vector3(x, (height * 0.82) / 2, thickness * 0.85),
+      shadowsEnabled,
+    );
+  }
+
+  // Round tower at one end.
+  const towerRadius = 1.5;
+  const towerHeight = height + 1.1;
+  addMesh(
+    node,
+    new THREE.CylinderGeometry(towerRadius, towerRadius * 1.08, towerHeight, 14),
+    palette.mud,
+    new THREE.Vector3(length / 2 - towerRadius * 0.4, towerHeight / 2, 0),
+    shadowsEnabled,
+  );
+  addMesh(
+    node,
+    new THREE.CylinderGeometry(towerRadius * 1.12, towerRadius * 1.02, 0.5, 14),
+    palette.mudDark,
+    new THREE.Vector3(length / 2 - towerRadius * 0.4, towerHeight + 0.2, 0),
+    shadowsEnabled,
+  );
+  collisionShapes.push({
+    type: "cylinder",
+    center: new THREE.Vector3(
+      originX + (length / 2 - towerRadius * 0.4) * cos,
+      baseY + towerHeight / 2,
+      originZ - (length / 2 - towerRadius * 0.4) * sin,
+    ),
+    radiusTop: towerRadius,
+    radiusBottom: towerRadius * 1.08,
+    height: towerHeight,
+  });
+
+  // Battered base course hides the seam with the ground.
+  addMesh(
+    node,
+    new THREE.BoxGeometry(length + 0.4, 0.7, thickness + 0.5),
+    palette.mudDark,
+    new THREE.Vector3(0, -0.2, 0),
+    shadowsEnabled,
+  );
+
+  for (let i = 0; i < 6; i += 1) {
+    const scale = 0.1 + random() * 0.16;
+    addMesh(
+      node,
+      new THREE.DodecahedronGeometry(scale, 0),
+      palette.stone,
+      new THREE.Vector3((random() - 0.5) * length, scale * 0.4, thickness * 1.4 + random()),
+      shadowsEnabled,
+      random() * Math.PI,
+    );
+  }
+}
+
+/** A natural rock outcrop. */
+function buildRockOutcrop(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  shadowsEnabled: boolean,
+  collisionShapes: WorldCollisionShape[],
+  random: () => number,
+): void {
+  const count = Math.max(3, Math.min(12, landmark.count ?? 6));
+  const radius = landmark.radius ?? 8;
+  for (let i = 0; i < count; i += 1) {
+    const angle = (i / count) * Math.PI * 2 + random() * 0.5;
+    const r = radius * (0.2 + random() * 0.6);
+    const size = radius * (0.22 + random() * 0.3);
+    const geo = new THREE.IcosahedronGeometry(size, 1);
+    const gp = geo.attributes.position as THREE.BufferAttribute;
+    for (let v = 0; v < gp.count; v += 1) {
+      const s = 0.8 + random() * 0.4;
+      gp.setXYZ(v, gp.getX(v) * s, gp.getY(v) * s * 0.82, gp.getZ(v) * s);
+    }
+    geo.computeVertexNormals();
+    const lx = Math.cos(angle) * r;
+    const lz = Math.sin(angle) * r;
+    const worldX = landmark.position.x + lx * Math.cos(landmark.yaw ?? 0) + lz * Math.sin(landmark.yaw ?? 0);
+    const worldZ = landmark.position.z - lx * Math.sin(landmark.yaw ?? 0) + lz * Math.cos(landmark.yaw ?? 0);
+    const y = sampleTerrainHeight(ground, worldX, worldZ) - sampleTerrainHeight(ground, landmark.position.x, landmark.position.z);
+    const mesh = addMesh(
+      node,
+      geo,
+      i % 2 === 0 ? palette.stone : palette.stoneDark,
+      new THREE.Vector3(lx, y + size * 0.42, lz),
+      shadowsEnabled,
+    );
+    mesh.rotation.set(random() * 0.4, random() * Math.PI, random() * 0.4);
+    collisionShapes.push({
+      type: "sphere",
+      center: new THREE.Vector3(worldX, y + size * 0.42 + sampleTerrainHeight(ground, landmark.position.x, landmark.position.z), worldZ),
+      radius: size * 0.8,
+    });
+  }
+}

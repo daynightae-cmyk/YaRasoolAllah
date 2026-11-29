@@ -13,7 +13,14 @@
 
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import type { WorldSceneConfig, WorldCollisionShape, WorldGraphicsTier } from "./world-types";
+import type {
+  WorldSceneConfig,
+  WorldCollisionShape,
+  WorldGraphicsTier,
+  WorldPathProfile,
+} from "./world-types";
+import { normalizeWorldPaths } from "./world-types";
+import { createProceduralTexture } from "./WorldTextures";
 
 /** Deterministic pseudo-random generator (mulberry32). */
 function mulberry(seed: number) {
@@ -176,9 +183,6 @@ export function generateWorldTerrain(
 
   // Vertex colors
   const colors = new Float32Array(pos.count * 3);
-  const baseColor = biomeCfg.colorBase.clone();
-  const rockColor = biomeCfg.colorRock.clone();
-  const accentColor = biomeCfg.colorAccent.clone();
 
   const heightData = new Float32Array(pos.count);
   // One phase per dune field. Sampling a new random phase per vertex created
@@ -206,13 +210,14 @@ export function generateWorldTerrain(
         break;
       }
       case "rocky-plain": {
-        // Eroded terrain with scattered rocks, plus the authored massif that
-        // gives the Uhud viewpoint its landmark: a broad ridge on the far
-        // side of the plain, visible from the southern entry.
-        const erosion = fbm(x * 0.08, z * 0.08) * 1.5;
-        height += erosion;
-        const massif = Math.exp(-((x - 6) * (x - 6)) / 1400 - ((z + 64) * (z + 64)) / 700);
-        height += massif * 26;
+        // Eroded rock plain with low shelves and rubble. The landmark massif
+        // of each scene is authored explicitly through `authoredMountains` —
+        // no hidden peak baked into the biome, so every mountain in the game
+        // is deliberate, adjustable and documented.
+        const erosion = fbm(x * 0.08, z * 0.08) * 1.6;
+        const shelf =
+          Math.sin(x * 0.021 + z * 0.013) * 0.9 + Math.sin(x * 0.006 - z * 0.009) * 1.6;
+        height += erosion + shelf;
         break;
       }
       case "wadi": {
@@ -311,24 +316,6 @@ export function generateWorldTerrain(
     // Biome blending at edges
     const biomeBlend = biomeNoise(x * 0.008, z * 0.008);
     biomeMap[i] = biomeBlend;
-
-    // Color based on height and slope
-    const slope = estimateSlope(i, pos, segments);
-    let colorMix = THREE.MathUtils.clamp(height / (biomeCfg.heightScale * 1.5) + slope * 0.3, 0, 1);
-    colorMix += biomeBlend * 0.15;
-
-    // Surface material variation: fractal noise breaks up uniform colors so
-    // terrain reads as natural rock and sand rather than flat geometry.
-    const surfaceNoise = fbm(x * 0.15, z * 0.15, 3, 0.5);
-    colorMix += surfaceNoise * 0.12;
-
-    const color = baseColor.clone().lerp(rockColor, colorMix * 0.7).lerp(accentColor, biomeBlend * 0.1);
-    // Subtle per-vertex color variation prevents repeating patterns.
-    const detailColor = color.clone();
-    detailColor.offsetHSL(0, (surfaceNoise - 0.5) * 0.2, surfaceNoise * 0.05);
-    colors[i * 3] = detailColor.r;
-    colors[i * 3 + 1] = detailColor.g;
-    colors[i * 3 + 2] = detailColor.b;
   }
 
   // Authored sightline corridor: flatten the terrain along the entry forward
@@ -362,60 +349,71 @@ export function generateWorldTerrain(
     }
   }
 
+  // ---- ROAD CORRIDORS ---------------------------------------------------
+  // Roads are flattened into the heightfield BEFORE the surface is painted
+  // and BEFORE the normals are computed. That ordering matters: the ground
+  // under a road ends up smooth, its colour reads as compacted earth, and
+  // its lighting matches the road ribbon drawn on top of it. The old order
+  // (paint → normals → flatten) left stale normals and painted slopes that
+  // the road never actually had.
+  const pathProfiles = normalizeWorldPaths(config.paths);
+  const roadInfluence = new Float32Array(pos.count);
+  if (pathProfiles.length > 0) {
+    // Snapshot the pre-flattening profile: a road must follow the natural
+    // slope of the ground it crosses, not the height it just flattened
+    // itself into (self-referential sampling made roads drift downhill).
+    const prePathHeights = heightData.slice();
+    flattenPathsAlongRoutes({
+      pos,
+      heightData,
+      profiles: pathProfiles,
+      snapshot: prePathHeights,
+      roadInfluence,
+      worldSize,
+      segmentSize,
+      segments,
+    });
+  }
+
+  // ---- SLOPE-AWARE SURFACE PAINT ----------------------------------------
+  paintTerrainColors({
+    pos,
+    colors,
+    heightData,
+    biomeCfg,
+    config,
+    roadInfluence,
+    biomeMap,
+    segments,
+    fbm,
+  });
+
   groundGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   groundGeo.computeVertexNormals();
 
-  // Ground material
+  // ---- GROUND MATERIAL --------------------------------------------------
+  // A tiling procedural map multiplies the slope-aware vertex colours, so
+  // sand keeps a grain, rock keeps a stratum and neither reads as a flat
+  // painted plane. The texture is bright by design — it modulates the
+  // vertex colour instead of replacing it.
+  const rockyBiome = biome === "rocky-plain" || biome === "mountain-pass";
+  const groundTexture = createProceduralTexture(rockyBiome ? "rock" : "sand", {
+    size: 256,
+    seed: config.seed + 31,
+  });
+  if (groundTexture) {
+    groundTexture.repeat.set(worldSize / 12, worldSize / 12);
+  }
   const groundMat = new THREE.MeshStandardMaterial({
     vertexColors: true,
-    roughness: biomeCfg.roughness,
-    metalness: 0,
+    roughness: config.groundRoughness ?? biomeCfg.roughness,
+    metalness: config.groundMetalness ?? 0,
+    ...(groundTexture ? { map: groundTexture } : {}),
   });
 
   const ground = new THREE.Mesh(groundGeo, groundMat);
   ground.receiveShadow = shadowsEnabled;
   ground.userData.heightData = heightData;
-  // Authored earthen paths/streets: cut into the heightfield so roads
-  // follow the terrain and connect structures at proper ground contact.
-  // Each path is a polyline of [x, z] waypoints; the strip along each
-  // segment is flattened to the terrain height at its midpoint so that
-  // walls and foundations never float above the road surface.
-  if (config.paths) {
-    const pathWidth = 2.6;
-    const halfSize = worldSize / 2;
-    for (const polyline of config.paths) {
-      for (let seg = 0; seg + 1 < polyline.length; seg += 1) {
-        const ax = polyline[seg][0];
-        const az = polyline[seg][1];
-        const bx = polyline[seg + 1][0];
-        const bz = polyline[seg + 1][1];
-        const dX = bx - ax;
-        const dZ = bz - az;
-        const segLen = Math.hypot(dX, dZ);
-        if (segLen <= 0) continue;
-        const ux = dX / segLen;
-        const uz = dZ / segLen;
-        for (let i = 0; i < pos.count; i++) {
-          const px = pos.getX(i);
-          const pz = pos.getZ(i);
-          const vx = px - ax;
-          const vz = pz - az;
-          let t = (vx * ux + vz * uz) / segLen;
-          t = Math.min(1, Math.max(0, t));
-          const closestX = ax + ux * t;
-          const closestZ = az + uz * t;
-          const dist = Math.hypot(px - closestX, pz - closestZ);
-          if (dist < pathWidth) {
-            const heightAtPath = sampleTerrainHeight(ground, closestX, closestZ);
-            const blend = 1 - dist / pathWidth;
-            const newHeight = heightData[i] * (1 - blend) + heightAtPath * blend;
-            pos.setY(i, newHeight);
-            heightData[i] = newHeight;
-          }
-        }
-      }
-    }
-  }
   ground.userData.segmentSize = segmentSize;
   ground.userData.worldSize = worldSize;
   ground.userData.segments = segments;
@@ -425,6 +423,7 @@ export function generateWorldTerrain(
   disposables.push(() => {
     groundGeo.dispose();
     groundMat.dispose();
+    groundTexture?.dispose();
   });
 
   // Shared transform objects for instancing
@@ -444,7 +443,7 @@ export function generateWorldTerrain(
   if (rockCount > 0) {
     const rockGeo = new THREE.DodecahedronGeometry(1, 0);
     const rockMat = new THREE.MeshStandardMaterial({
-      color: rockColor,
+      color: new THREE.Color(config.rockColor ?? biomeCfg.colorRock),
       roughness: 0.9,
       metalness: 0.05,
     });
@@ -699,10 +698,22 @@ export function generateWorldTerrain(
   const structures: THREE.Object3D[] = [];
   if (config.structures && config.structures.length > 0) {
     const structureGeometries: THREE.BufferGeometry[] = [];
+    // Procedural surfaces: packed-earth brick courses, lime plaster and
+    // weathered timber — the building reads as material, not as a grey box.
+    const mudTexture = createProceduralTexture("mud-brick", { size: 256, seed: config.seed + 41 });
+    const plasterTexture = createProceduralTexture("plaster", { size: 256, seed: config.seed + 42 });
+    const woodTexture = createProceduralTexture("wood", { size: 128, seed: config.seed + 43 });
     const wallMat = new THREE.MeshStandardMaterial({
-      color: 0x8b7355,
-      roughness: 0.98,
+      color: 0xa58760,
+      roughness: 0.97,
       metalness: 0,
+      ...(mudTexture ? { map: mudTexture } : {}),
+    });
+    const plinthMat = new THREE.MeshStandardMaterial({
+      color: 0x7d6547,
+      roughness: 0.99,
+      metalness: 0,
+      ...(mudTexture ? { map: mudTexture } : {}),
     });
     const roofMat = new THREE.MeshStandardMaterial({
       color: 0x5a4a3a,
@@ -713,20 +724,42 @@ export function generateWorldTerrain(
       color: 0x3d2a18,
       roughness: 1,
       metalness: 0,
+      ...(woodTexture ? { map: woodTexture } : {}),
     });
     const plasterMat = new THREE.MeshStandardMaterial({
-      color: 0xa89478,
+      color: 0xc0aa88,
       roughness: 1,
       metalness: 0,
+      ...(plasterTexture ? { map: plasterTexture } : {}),
     });
     const beamMat = new THREE.MeshStandardMaterial({
-      color: 0x5c4a3a,
-      roughness: 1,
+      color: 0x6b543d,
+      roughness: 0.94,
       metalness: 0,
+      ...(woodTexture ? { map: woodTexture } : {}),
     });
-    const structureMaterials: THREE.Material[] = [wallMat, plasterMat, roofMat, doorMat, beamMat];
+    const structureMaterials: THREE.Material[] = [wallMat, plinthMat, plasterMat, roofMat, doorMat, beamMat];
     for (const s of config.structures) {
-      const gy = sampleTerrainHeight(ground, s.x, s.z);
+      // ---- GROUND CONTACT ------------------------------------------------
+      // The footprint corners are sampled individually, so a house on a slope
+      // rests on its lowest corner instead of hovering over the highest one.
+      // A foundation course hides the remaining seam with the ground.
+      const yaw = s.yaw ?? 0;
+      const cos = Math.cos(yaw);
+      const sin = Math.sin(yaw);
+      const halfW = s.width / 2;
+      const halfD = s.depth / 2;
+      const cornerHeights = [
+        [-halfW, -halfD],
+        [halfW, -halfD],
+        [-halfW, halfD],
+        [halfW, halfD],
+      ].map(([lx, lz]) =>
+        sampleTerrainHeight(ground, s.x + lx * cos + lz * sin, s.z - lx * sin + lz * cos),
+      );
+      const gy = Math.min(...cornerHeights);
+      const skirtDepth = Math.max(...cornerHeights) - gy + 0.8;
+
       const group = new THREE.Group();
       group.position.set(s.x, gy + s.height / 2, s.z);
       group.rotation.y = s.yaw ?? 0;
@@ -734,6 +767,31 @@ export function generateWorldTerrain(
       const isCourtyard = s.courtyard === true;
       const wallThickness = 0.35;
       const beamSize = 0.12;
+
+      // ---- Foundation course + plinth --------------------------------------
+      // The skirt reaches below the lowest corner so the building can never
+      // float over a slope; the plinth is the visible base course of the wall.
+      const foundationTop = -s.height / 2 + 0.12;
+      const foundationHeight = skirtDepth + 0.12;
+      const foundation = new THREE.Mesh(
+        new THREE.BoxGeometry(s.width + 0.18, foundationHeight, s.depth + 0.18),
+        plinthMat,
+      );
+      foundation.position.set(0, foundationTop - foundationHeight / 2, 0);
+      foundation.castShadow = false;
+      foundation.receiveShadow = true;
+      group.add(foundation);
+      structureGeometries.push(foundation.geometry);
+
+      const plinth = new THREE.Mesh(
+        new THREE.BoxGeometry(s.width + 0.34, 0.22, s.depth + 0.34),
+        plinthMat,
+      );
+      plinth.position.set(0, -s.height / 2 + 0.11, 0);
+      plinth.castShadow = false;
+      plinth.receiveShadow = true;
+      group.add(plinth);
+      structureGeometries.push(plinth.geometry);
 
       // ---- Left wall ----
       const leftWall = new THREE.Mesh(
@@ -810,6 +868,25 @@ export function generateWorldTerrain(
         door.castShadow = true;
         group.add(door);
         structureGeometries.push(door.geometry);
+
+        // Door frame: timber lintel and jambs, so the entrance reads as a
+        // framed opening rather than a painted rectangle.
+        const lintel = new THREE.Mesh(
+          new THREE.BoxGeometry(doorW + 0.34, 0.15, 0.14),
+          beamMat,
+        );
+        lintel.position.set(0, -s.height / 2 + doorH + 0.075, s.depth / 2 - 0.07);
+        lintel.castShadow = true;
+        group.add(lintel);
+        structureGeometries.push(lintel.geometry);
+
+        for (const side of [-1, 1]) {
+          const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.12, doorH, 0.14), beamMat);
+          jamb.position.set(side * (doorW / 2 + 0.06), -s.height / 2 + doorH / 2, s.depth / 2 - 0.07);
+          jamb.castShadow = true;
+          group.add(jamb);
+          structureGeometries.push(jamb.geometry);
+        }
       }
 
       // ---- Courtyard opening (center opening for courtyard buildings) ----
@@ -859,15 +936,65 @@ export function generateWorldTerrain(
       }
 
       // ---- Roof ----
-      const roof = new THREE.Mesh(
-        new THREE.BoxGeometry(s.width * 1.1, 0.18, s.depth * 1.1),
-        roofMat,
-      );
-      roof.position.set(0, s.height / 2 + 0.09, 0);
-      roof.castShadow = true;
-      roof.receiveShadow = true;
-      group.add(roof);
-      structureGeometries.push(roof.geometry);
+      // "flat": a roof deck with a low parapet and projecting beams.
+      // "dome": a drum, a hemispherical dome and a wooden finial.
+      if (s.roof === "dome") {
+        const domeRadius = Math.min(s.width, s.depth) * 0.42;
+        const drumHeight = 0.45;
+        const drum = new THREE.Mesh(
+          new THREE.CylinderGeometry(domeRadius * 1.04, domeRadius * 1.08, drumHeight, 20),
+          wallMat,
+        );
+        drum.position.set(0, s.height / 2 + drumHeight / 2, 0);
+        drum.castShadow = true;
+        drum.receiveShadow = true;
+        group.add(drum);
+        structureGeometries.push(drum.geometry);
+
+        const dome = new THREE.Mesh(
+          new THREE.SphereGeometry(domeRadius, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+          wallMat,
+        );
+        dome.position.set(0, s.height / 2 + drumHeight, 0);
+        dome.castShadow = true;
+        dome.receiveShadow = true;
+        group.add(dome);
+        structureGeometries.push(dome.geometry);
+
+        const finial = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.46, 8), beamMat);
+        finial.position.set(0, s.height / 2 + drumHeight + domeRadius * 0.92 + 0.2, 0);
+        finial.castShadow = true;
+        group.add(finial);
+        structureGeometries.push(finial.geometry);
+      } else {
+        const roof = new THREE.Mesh(
+          new THREE.BoxGeometry(s.width * 1.08, 0.18, s.depth * 1.08),
+          roofMat,
+        );
+        roof.position.set(0, s.height / 2 + 0.09, 0);
+        roof.castShadow = true;
+        roof.receiveShadow = true;
+        group.add(roof);
+        structureGeometries.push(roof.geometry);
+
+        // Parapet: the roof edge of a mud-brick house, not a bare slab.
+        const parapetHeight = 0.44;
+        const parapetThickness = 0.16;
+        const parapets: Array<[number, number, number, number]> = [
+          [s.width * 1.02, parapetThickness, 0, s.depth * 0.5],
+          [s.width * 1.02, parapetThickness, 0, -s.depth * 0.5],
+          [parapetThickness, s.depth * 1.02, s.width * 0.5, 0],
+          [parapetThickness, s.depth * 1.02, -s.width * 0.5, 0],
+        ];
+        for (const [pw, pd, px, pz] of parapets) {
+          const parapet = new THREE.Mesh(new THREE.BoxGeometry(pw, parapetHeight, pd), wallMat);
+          parapet.position.set(px, s.height / 2 + 0.18 + parapetHeight / 2, pz);
+          parapet.castShadow = true;
+          parapet.receiveShadow = true;
+          group.add(parapet);
+          structureGeometries.push(parapet.geometry);
+        }
+      }
 
       // ---- Wooden corner beams ----
       const cornerBeams = [
@@ -904,6 +1031,38 @@ export function generateWorldTerrain(
         window.castShadow = true;
         group.add(window);
         structureGeometries.push(window.geometry);
+
+        // Side windows on both long walls: recessed plaster panels with a
+        // timber lintel, placed low enough to light the interior.
+        const sideWindowW = Math.max(0.45, s.depth * 0.16);
+        const sideWindowH = Math.max(0.35, s.height * 0.18);
+        for (const side of [-1, 1]) {
+          const sideWindow = new THREE.Mesh(
+            new THREE.BoxGeometry(0.05, sideWindowH, sideWindowW),
+            plasterMat,
+          );
+          sideWindow.position.set(
+            side * (s.width / 2 - wallThickness + 0.025),
+            -s.height / 2 + sideWindowH / 2 + 1.05,
+            -s.depth * 0.16,
+          );
+          sideWindow.castShadow = true;
+          group.add(sideWindow);
+          structureGeometries.push(sideWindow.geometry);
+
+          const sideLintel = new THREE.Mesh(
+            new THREE.BoxGeometry(0.13, 0.1, sideWindowW + 0.22),
+            beamMat,
+          );
+          sideLintel.position.set(
+            side * (s.width / 2 - wallThickness + 0.065),
+            -s.height / 2 + sideWindowH + 1.1,
+            -s.depth * 0.16,
+          );
+          sideLintel.castShadow = true;
+          group.add(sideLintel);
+          structureGeometries.push(sideLintel.geometry);
+        }
       }
 
       structures.push(group);
@@ -951,10 +1110,205 @@ export function generateWorldTerrain(
     disposables.push(() => {
       structureGeometries.forEach((g) => g.dispose());
       structureMaterials.forEach((m) => m.dispose());
+      mudTexture?.dispose();
+      plasterTexture?.dispose();
+      woodTexture?.dispose();
     });
   }
 
   return { ground, collisionShapes, instances, structures, disposables, biomeMap };
+}
+
+/** Inputs for the road-corridor flattening pass. */
+interface FlattenPathsInput {
+  pos: THREE.BufferAttribute;
+  heightData: Float32Array;
+  profiles: WorldPathProfile[];
+  /** Heightfield snapshot taken before any road flattening. */
+  snapshot: Float32Array;
+  /** Per-vertex 0..1 proximity to a carriageway, used for the surface paint. */
+  roadInfluence: Float32Array;
+  worldSize: number;
+  segmentSize: number;
+  segments: number;
+}
+
+/**
+ * Flatten the heightfield along every authored path.
+ *
+ * The road keeps the natural slope of the ground it crosses (sampled from the
+ * pre-flattening snapshot), the carriageway is fully levelled across its
+ * width and the shoulders fade back into the surrounding terrain over the
+ * configured shoulder distance.
+ */
+function flattenPathsAlongRoutes(input: FlattenPathsInput): void {
+  const {
+    pos,
+    heightData,
+    profiles,
+    snapshot,
+    roadInfluence,
+    worldSize,
+    segmentSize,
+    segments,
+  } = input;
+  const halfSize = worldSize / 2;
+
+  /** Bilinear sample of the pre-flattening heightfield. */
+  const sampleSnapshot = (x: number, z: number): number => {
+    const fx = (x + halfSize) / segmentSize;
+    const fz = (z + halfSize) / segmentSize;
+    const x0 = THREE.MathUtils.clamp(Math.floor(fx), 0, segments);
+    const z0 = THREE.MathUtils.clamp(Math.floor(fz), 0, segments);
+    const x1 = Math.min(segments, x0 + 1);
+    const z1 = Math.min(segments, z0 + 1);
+    const tx = THREE.MathUtils.clamp(fx - x0, 0, 1);
+    const tz = THREE.MathUtils.clamp(fz - z0, 0, 1);
+    const h00 = snapshot[z0 * (segments + 1) + x0];
+    const h10 = snapshot[z0 * (segments + 1) + x1];
+    const h01 = snapshot[z1 * (segments + 1) + x0];
+    const h11 = snapshot[z1 * (segments + 1) + x1];
+    return (h00 * (1 - tx) + h10 * tx) * (1 - tz) + (h01 * (1 - tx) + h11 * tx) * tz;
+  };
+
+  for (const profile of profiles) {
+    const inner = profile.width / 2;
+    const outer = inner + profile.shoulder;
+    for (let seg = 0; seg + 1 < profile.points.length; seg += 1) {
+      const ax = profile.points[seg][0];
+      const az = profile.points[seg][1];
+      const bx = profile.points[seg + 1][0];
+      const bz = profile.points[seg + 1][1];
+      const dX = bx - ax;
+      const dZ = bz - az;
+      const segLen = Math.hypot(dX, dZ);
+      if (segLen <= 0) continue;
+      const ux = dX / segLen;
+      const uz = dZ / segLen;
+
+      for (let i = 0; i < pos.count; i += 1) {
+        const px = pos.getX(i);
+        const pz = pos.getZ(i);
+        const vx = px - ax;
+        const vz = pz - az;
+        let t = (vx * ux + vz * uz) / segLen;
+        t = Math.min(1, Math.max(0, t));
+        const closestX = ax + ux * t;
+        const closestZ = az + uz * t;
+        const dist = Math.hypot(px - closestX, pz - closestZ);
+        if (dist >= outer) continue;
+
+        // Fully levelled across the carriageway, fading out over the shoulder.
+        const blend =
+          dist <= inner
+            ? 1
+            : THREE.MathUtils.smoothstep(1 - (dist - inner) / profile.shoulder, 0, 1);
+        const target = sampleSnapshot(closestX, closestZ);
+        const current = heightData[i];
+        const next = current + (target - current) * blend * 0.92;
+        heightData[i] = next;
+        pos.setY(i, next);
+        if (blend > roadInfluence[i]) roadInfluence[i] = blend;
+      }
+    }
+  }
+}
+
+/** Inputs for the slope-aware surface painting pass. */
+interface PaintTerrainInput {
+  pos: THREE.BufferAttribute;
+  colors: Float32Array;
+  heightData: Float32Array;
+  biomeCfg: BiomeConfig;
+  config: WorldSceneConfig;
+  roadInfluence: Float32Array;
+  biomeMap: Float32Array;
+  segments: number;
+  fbm: (x: number, z: number, frequency?: number, amplitude?: number) => number;
+}
+
+/**
+ * Paint the terrain with slope-aware, biome-aware colours.
+ *
+ * Steep faces expose rock, flats stay sandy, and the ground beside a road
+ * reads as compacted earth. The colours are written AFTER the road corridors
+ * are cut, so the paint describes the terrain the player actually walks on.
+ */
+function paintTerrainColors(input: PaintTerrainInput): void {
+  const {
+    pos,
+    colors,
+    heightData,
+    biomeCfg,
+    config,
+    roadInfluence,
+    biomeMap,
+    segments,
+    fbm,
+  } = input;
+
+  const baseColor = biomeCfg.colorBase.clone();
+  const rockColor = biomeCfg.colorRock.clone();
+  const accentColor = biomeCfg.colorAccent.clone();
+  const roadColor = new THREE.Color("#a9885f");
+  const color = new THREE.Color();
+
+  for (let i = 0; i < pos.count; i += 1) {
+    const x = pos.getX(i);
+    const z = pos.getZ(i);
+    const height = heightData[i];
+    const slope = estimateSlope(i, pos, segments);
+    const biomeBlend = biomeMap[i];
+
+    // Fractal surface noise breaks up uniform colour so the ground reads as
+    // natural sand and rock rather than flat geometry.
+    const surfaceNoise = fbm(x * 0.15, z * 0.15, 3, 0.5);
+    const detailNoise = fbm(x * 0.62, z * 0.62, 2, 0.5);
+
+    let colorMix = THREE.MathUtils.clamp(
+      height / (biomeCfg.heightScale * 1.5) + slope * 0.3,
+      0,
+      1,
+    );
+    colorMix += surfaceNoise * 0.12 + biomeBlend * 0.15;
+
+    color
+      .copy(baseColor)
+      .lerp(rockColor, colorMix * 0.7)
+      .lerp(accentColor, biomeBlend * 0.1);
+
+    // Slope-aware blending: exposed rock on steep faces, sand on the flats.
+    const rockBlend = THREE.MathUtils.smoothstep(slope, 0.22, 0.75);
+    color.lerp(rockColor, rockBlend * 0.62);
+
+    // Compacted earth beside every carriageway.
+    const road = roadInfluence[i];
+    if (road > 0) color.lerp(roadColor, road * 0.68);
+
+    // Per-vertex variation prevents repeating patterns.
+    color.offsetHSL(
+      (detailNoise - 0.5) * 0.012,
+      (surfaceNoise - 0.5) * 0.18,
+      surfaceNoise * 0.05 + (detailNoise - 0.5) * 0.028,
+    );
+
+    colors[i * 3] = color.r;
+    colors[i * 3 + 1] = color.g;
+    colors[i * 3 + 2] = color.b;
+  }
+
+  // The scene's own rock tone overrides the biome default for exposed faces.
+  if (config.rockColor) {
+    const authoredRock = new THREE.Color(config.rockColor);
+    for (let i = 0; i < pos.count; i += 1) {
+      const slope = estimateSlope(i, pos, segments);
+      const blend = THREE.MathUtils.smoothstep(slope, 0.3, 0.8) * 0.35;
+      if (blend <= 0) continue;
+      colors[i * 3] = THREE.MathUtils.lerp(colors[i * 3], authoredRock.r, blend);
+      colors[i * 3 + 1] = THREE.MathUtils.lerp(colors[i * 3 + 1], authoredRock.g, blend);
+      colors[i * 3 + 2] = THREE.MathUtils.lerp(colors[i * 3 + 2], authoredRock.b, blend);
+    }
+  }
 }
 
 /** Estimate slope at vertex for color variation. */

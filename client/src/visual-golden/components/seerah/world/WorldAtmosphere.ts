@@ -231,47 +231,143 @@ export function createHorizonMeshes(
   const group = new THREE.Group();
   const random = mulberry(config.seed + 500);
   const playableHalfSize = Math.max(config.bounds.width, config.bounds.depth) / 2;
-  const count = graphicsTier === "low" ? 6 : graphicsTier === "high" ? 14 : 10;
-
-  const baseColor = new THREE.Color(config.groundColor).multiplyScalar(0.6);
   const rockColor = new THREE.Color(config.rockColor || "#5a4a3a");
-  const material = new THREE.MeshStandardMaterial({
-    color: baseColor,
+  const fogColor = new THREE.Color(config.fogColor);
+  const skyColor = new THREE.Color(config.skyColor);
+
+  // ---- LAYERED RIDGE BANDS -----------------------------------------------
+  // Three receding curtains of rock, each one tinted further towards the
+  // haze. That is what gives the horizon real depth: near ridges keep their
+  // contrast, far ridges dissolve into the sky.
+  const bandCount = graphicsTier === "low" ? 2 : 3;
+  const bandSegments = graphicsTier === "low" ? 48 : graphicsTier === "high" ? 120 : 84;
+
+  for (let layer = 0; layer < bandCount; layer += 1) {
+    const t = layer / (bandCount - 1);
+    const radius = playableHalfSize + 34 + layer * (78 + layer * 46);
+    const minHeight = 8 + layer * 13;
+    const maxHeight = 22 + layer * 24;
+    const tint = 0.38 + t * 0.44;
+    const color = rockColor.clone().lerp(fogColor, tint).lerp(skyColor, t * 0.22);
+    const band = createRidgeBand(
+      radius,
+      minHeight,
+      maxHeight,
+      bandSegments,
+      color,
+      config.seed + 500 + layer * 37,
+    );
+    band.renderOrder = -2;
+    group.add(band);
+  }
+
+  // ---- NEAR MESAS -------------------------------------------------------
+  // A handful of buttes close to the play area give the middle distance a
+  // readable silhouette instead of one flat wall of rock.
+  const mesaCount = graphicsTier === "low" ? 3 : graphicsTier === "high" ? 9 : 6;
+  const mesaGeo = new THREE.CylinderGeometry(1, 1.14, 1, 7);
+  const mesaMat = new THREE.MeshStandardMaterial({
+    color: rockColor.clone().lerp(fogColor, 0.22),
     roughness: 0.95,
     metalness: 0,
   });
 
-  const mountainGeo = new THREE.ConeGeometry(1, 1, 6);
-  const mesaGeo = new THREE.CylinderGeometry(1, 1, 1, 6);
-
-  for (let i = 0; i < count; i++) {
-    const angle = (i / count) * Math.PI * 2 + random() * 0.4;
-    const isMesa = random() < 0.4;
-    const geo = isMesa ? mesaGeo : mountainGeo;
-    const height = isMesa ? 8 + random() * 12 : 15 + random() * 25;
-    const radius = isMesa ? 6 + random() * 8 : 8 + random() * 12;
-    // Keep the whole mountain volume beyond the collision boundary. Its old
-    // nearest face could cross 18m into the playable world and engulf the
-    // camera at the edge, producing the giant inverted polygons in evidence.
-    const distance = playableHalfSize + radius + 12 + random() * 28;
-    const x = Math.cos(angle) * distance;
-    const z = Math.sin(angle) * distance;
-
-    const mesh = new THREE.Mesh(geo, material);
+  for (let i = 0; i < mesaCount; i++) {
+    const angle = (i / mesaCount) * Math.PI * 2 + random() * 0.5;
+    const height = 10 + random() * 16;
+    const radius = 7 + random() * 11;
+    // Keep the whole volume beyond the collision boundary so a distant
+    // silhouette can never engulf the camera at the edge of the world.
+    const distance = playableHalfSize + radius + 16 + random() * 34;
+    const mesh = new THREE.Mesh(mesaGeo, mesaMat);
     mesh.scale.set(radius, height, radius);
-    mesh.position.set(x, height * 0.5, z);
+    mesh.position.set(Math.cos(angle) * distance, height * 0.5 - 2, Math.sin(angle) * distance);
     mesh.rotation.y = random() * Math.PI;
-    mesh.castShadow = shadowsEnabled;
-    mesh.receiveShadow = shadowsEnabled;
+    mesh.castShadow = false;
+    mesh.receiveShadow = false;
     group.add(mesh);
   }
 
   return group;
 }
 
-/** Fog configuration helper. */
+/**
+ * One receding ridge curtain: a jagged skyline ring built from layered
+ * sine harmonics, with a skirt that drops below the horizon so no gap can
+ * ever show through between the ridges and the sky.
+ */
+function createRidgeBand(
+  radius: number,
+  minHeight: number,
+  maxHeight: number,
+  segments: number,
+  color: THREE.Color,
+  seed: number,
+): THREE.Mesh {
+  const random = mulberry(seed);
+  const phases = [
+    random() * Math.PI * 2,
+    random() * Math.PI * 2,
+    random() * Math.PI * 2,
+    random() * Math.PI * 2,
+  ];
+  const positions: number[] = [];
+  const indices: number[] = [];
+
+  const profile = (angle: number): number => {
+    const v =
+      Math.sin(angle * 3 + phases[0]) * 0.46 +
+      Math.sin(angle * 7 + phases[1]) * 0.24 +
+      Math.sin(angle * 13 + phases[2]) * 0.14 +
+      Math.sin(angle * 23 + phases[3]) * 0.08;
+    return THREE.MathUtils.clamp((v + 0.92) / 1.84, 0, 1);
+  };
+
+  for (let i = 0; i <= segments; i += 1) {
+    const t = i / segments;
+    const angle = t * Math.PI * 2;
+    const x = Math.cos(angle) * radius;
+    const z = Math.sin(angle) * radius;
+    const h = minHeight + (maxHeight - minHeight) * profile(angle);
+    positions.push(x, -40, z);
+    positions.push(x, h, z);
+  }
+
+  for (let i = 0; i < segments; i += 1) {
+    const a = i * 2;
+    const b = a + 1;
+    const c = a + 2;
+    const d = a + 3;
+    indices.push(a, c, b, b, c, d);
+  }
+
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  const material = new THREE.MeshBasicMaterial({
+    color,
+    side: THREE.BackSide,
+    // The tint is authored per layer, so scene fog must not wash it out.
+    fog: false,
+  });
+
+  return new THREE.Mesh(geometry, material);
+}
+
+/**
+ * Fog configuration.
+ *
+ * The scenes author their own near/far haze distances, so the depth cue is
+ * tuned per world (a night trench hides far more than a noon valley) instead
+ * of one exponential constant applied everywhere.
+ */
 export function setupFog(scene: THREE.Scene, config: WorldSceneConfig): void {
-  scene.fog = new THREE.FogExp2(new THREE.Color(config.fogColor), 0.008);
+  const color = new THREE.Color(config.fogColor);
+  const near = Math.max(1, config.fogNear);
+  const far = Math.max(near + 5, config.fogFar);
+  scene.fog = new THREE.Fog(color, near, far);
   scene.background = new THREE.Color(config.skyColor);
 }
 

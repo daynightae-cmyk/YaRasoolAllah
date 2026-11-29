@@ -150,6 +150,88 @@ export interface WorldParticleSystemConfig {
   material?: THREE.PointsMaterial;
 }
 
+/** A single waypoint on an authored path: [x, z] in world metres. */
+export type WorldPathWaypoint = [number, number];
+
+/** An authored path — a caravan road or a worn footpath — with its profile. */
+export interface WorldPathSpec {
+  points: WorldPathWaypoint[];
+  /** Carriageway width in metres (default 3.4 — a two-camel caravan track). */
+  width?: number;
+  /** Shoulder width in metres (default 1.1). */
+  shoulder?: number;
+  /** "road" = packed-earth carriageway, "footpath" = narrow worn trail. */
+  kind?: "road" | "footpath";
+}
+
+/** A path with every default resolved. */
+export interface WorldPathProfile {
+  points: WorldPathWaypoint[];
+  width: number;
+  shoulder: number;
+  kind: "road" | "footpath";
+}
+
+export const DEFAULT_ROAD_WIDTH = 3.4;
+export const DEFAULT_ROAD_SHOULDER = 1.1;
+export const DEFAULT_FOOTPATH_WIDTH = 1.9;
+export const DEFAULT_FOOTPATH_SHOULDER = 0.45;
+
+/**
+ * Normalize the authored path list. Scenes may use the compact
+ * `[[x, z], …]` shorthand or the full spec; both resolve to the same
+ * physical profile so terrain flattening and road geometry always agree.
+ */
+export function normalizeWorldPaths(
+  paths?: Array<WorldPathSpec | WorldPathWaypoint[]>,
+): WorldPathProfile[] {
+  if (!paths) return [];
+  const out: WorldPathProfile[] = [];
+  for (const entry of paths) {
+    const points = Array.isArray(entry) ? entry : entry.points;
+    if (!points || points.length < 2) continue;
+    const kind = Array.isArray(entry) ? "road" : entry.kind ?? "road";
+    const width = Array.isArray(entry)
+      ? kind === "road" ? DEFAULT_ROAD_WIDTH : DEFAULT_FOOTPATH_WIDTH
+      : entry.width ?? (kind === "road" ? DEFAULT_ROAD_WIDTH : DEFAULT_FOOTPATH_WIDTH);
+    const shoulder = Array.isArray(entry)
+      ? kind === "road" ? DEFAULT_ROAD_SHOULDER : DEFAULT_FOOTPATH_SHOULDER
+      : entry.shoulder ?? (kind === "road" ? DEFAULT_ROAD_SHOULDER : DEFAULT_FOOTPATH_SHOULDER);
+    out.push({ points: points.map((p) => [p[0], p[1]] as WorldPathWaypoint), width, shoulder, kind });
+  }
+  return out;
+}
+
+/** Kinds of authored environmental landmark a scene may place. */
+export type WorldLandmarkKind =
+  /** Open prayer-hall arcade with a domed rear chamber (artistic reconstruction). */
+  | "mosque-arcade"
+  /** Rows of cloth-canopied market stalls. */
+  | "market-stalls"
+  /** Rock massif with a walkable cave mouth. */
+  | "cave-entrance"
+  /** Stacked-stone route marker. */
+  | "waypoint-cairn"
+  /** Cluster of date palms. */
+  | "palm-grove"
+  /** Mud-brick settlement wall with buttresses and a tower. */
+  | "mud-wall"
+  /** Natural rock outcrop. */
+  | "rock-outcrop";
+
+/** An authored landmark placed in a world. */
+export interface WorldLandmarkConfig {
+  id: string;
+  kind: WorldLandmarkKind;
+  position: THREE.Vector3;
+  /** Facing in radians (0 = towards -Z). */
+  yaw?: number;
+  /** Extent in metres — grove radius, market half-width, cave footprint. */
+  radius?: number;
+  /** Number of repeated elements (palms, stalls, rocks). */
+  count?: number;
+}
+
 /** World scene configuration. */
 export interface WorldSceneConfig {
   id: string;
@@ -225,8 +307,13 @@ export interface WorldSceneConfig {
   /** Optional authored earthen paths/streets that cut into the terrain.
    *  Each path is a sequence of [x, z] waypoints; the heightfield is
    *  flattened along the polyline so roads follow the ground and objects
-   *  keep proper ground contact. Heights are artistic, not surveyed. */
-  paths?: Array<Array<[number, number]>>;
+   *  keep proper ground contact. Heights are artistic, not surveyed.
+   *  A path may also be a full `WorldPathSpec` with width/shoulder/kind. */
+  paths?: Array<WorldPathSpec | WorldPathWaypoint[]>;
+  /** Optional authored environmental landmarks (mosque arcade, market row,
+   *  cave mouth, palm grove, cairn, settlement wall, rock outcrop).
+   *  These are artistic reconstructions, never surveyed archaeology. */
+  landmarks?: WorldLandmarkConfig[];
   /** Exit/transition points to other worlds or pages. */
   exits: WorldInteractionPoint[];
   /** Points of interest in this world. */

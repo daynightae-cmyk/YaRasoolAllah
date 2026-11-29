@@ -25,6 +25,8 @@ import { ThreeRuntime, type ThreeRuntimeContext, type ThreeSceneAdapter } from "
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
 import { FirstPersonController } from "./FirstPersonController";
 import { generateWorldTerrain, sampleTerrainHeight } from "./WorldTerrain";
+import { createWorldRoads } from "./WorldRoads";
+import { createWorldLandmarks } from "./WorldLandmarks";
 import {
   createSkyDome,
   createHorizonMeshes,
@@ -68,6 +70,12 @@ interface LivingSeerahWorldProps {
   initialPosition?: THREE.Vector3;
   /** Initial yaw override. */
   initialYaw?: number;
+  /**
+   * The authored vantage point the traveller opened the world at. Published
+   * as a diagnostic so evidence and support can tell which view a capture
+   * or a report refers to.
+   */
+  viewpointId?: string;
   /**
    * Arabic name of the scene the traveller came from. When present, the
    * world opens with a cinematic travel transition instead of the plain
@@ -129,6 +137,7 @@ export function LivingSeerahWorld({
   immersive = true,
   initialPosition,
   initialYaw,
+  viewpointId,
   travelFromAr,
   onSceneVisited,
   entryFlight,
@@ -146,6 +155,9 @@ export function LivingSeerahWorld({
   // World systems (owned by the runtime build, released via registerDisposable).
   const controllerRef = useRef<FirstPersonController | null>(null);
   const audioRef = useRef<WorldAudio | null>(null);
+  // Live handle on the interaction system so touch users can activate a
+  // nearby point of interest without a physical keyboard.
+  const interactionRef = useRef<WorldInteraction | null>(null);
 
   // HUD state (throttled snapshots — never per-frame setState).
   const [playerState, setPlayerState] = useState<WorldPlayerState>(EMPTY_PLAYER_STATE);
@@ -185,6 +197,8 @@ export function LivingSeerahWorld({
   motionRef.current = reducedMotion;
   const initialRef = useRef({ position: initialPosition, yaw: initialYaw });
   initialRef.current = { position: initialPosition, yaw: initialYaw };
+  const viewpointRef = useRef(viewpointId ?? "entry");
+  viewpointRef.current = viewpointId ?? "entry";
   const entryFlightRef = useRef(entryFlight);
   entryFlightRef.current = entryFlight;
   /** Active Play-to-Enter camera flight (null when idle or reduced motion). */
@@ -332,6 +346,26 @@ export function LivingSeerahWorld({
     for (const structure of structures) scene.add(structure);
     for (const dispose of terrainDisposables) registerDisposable(dispose);
 
+    // ---- ROADS ----
+    // Real ribbons on the terrain: crowned carriageway, wheel ruts, graded
+    // shoulders and loose stones. Built from the same paths the terrain
+    // generator flattened, so the walking surface and the visible road agree.
+    const roads = createWorldRoads(config, ground, tier);
+    scene.add(roads.group);
+    for (const dispose of roads.disposables) registerDisposable(dispose);
+    host.dataset.worldRoadCount = String(roads.roadCount);
+    host.dataset.worldRoadLength = String(Math.round(roads.totalLength));
+
+    // ---- LANDMARKS ----
+    // Mosques, market rows, cave mouths, cairns, groves, walls and outcrops:
+    // authored places that give each world its identity.
+    const landmarks = createWorldLandmarks(config, ground, tier, shadowsEnabled);
+    scene.add(landmarks.group);
+    for (const dispose of landmarks.disposables) registerDisposable(dispose);
+    host.dataset.worldLandmarkCount = String(landmarks.group.children.length);
+    // The vantage point this world was opened at — published for evidence.
+    host.dataset.worldViewpoint = viewpointRef.current;
+
     const groundHeightAt = (x: number, z: number) => sampleTerrainHeight(ground, x, z);
     const worldHalfSize = Math.max(config.bounds.width, config.bounds.depth) / 2;
 
@@ -434,7 +468,11 @@ export function LivingSeerahWorld({
         }
       }
     });
-    registerDisposable(() => interaction.dispose());
+    registerDisposable(() => {
+      interaction.dispose();
+      if (interactionRef.current === interaction) interactionRef.current = null;
+    });
+    interactionRef.current = interaction;
 
     // E activates interaction; the controller owns movement keys itself.
     const onInteractionKey = (event: KeyboardEvent) => {
@@ -443,7 +481,9 @@ export function LivingSeerahWorld({
     window.addEventListener("keydown", onInteractionKey, { signal });
 
     // ---- FIRST PERSON CONTROLLER (new API) ----
-    const staticCollisionShapes = collisionShapes.concat(life.getCollisionShapes());
+    const staticCollisionShapes = collisionShapes
+      .concat(landmarks.collisionShapes)
+      .concat(life.getCollisionShapes());
     const startPos = initialRef.current.position ?? config.entryPosition;
     const startYaw = initialRef.current.yaw ?? config.entryYaw;
     const controller = new FirstPersonController(
@@ -895,6 +935,7 @@ export function LivingSeerahWorld({
             onNavigate={onNavigate}
             onExit={onExit}
             onToggleMute={toggleMute}
+            onInteract={() => interactionRef.current?.handleTouchInteraction()}
           />
         </Suspense>
       </div>

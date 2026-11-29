@@ -380,7 +380,7 @@ describe("procedural terrain (behavioral)", () => {
 });
 
 describe("world atmosphere geometry (behavioral)", () => {
-  it("keeps every horizon mountain volume outside the playable boundary", async () => {
+  it("keeps every horizon volume outside the playable boundary", async () => {
     const { createHorizonMeshes, createSkyDome } = await import("../client/src/visual-golden/components/seerah/world/WorldAtmosphere");
     const { DEFAULT_WORLD_SCENE } = await loadRegistry();
     const group = createHorizonMeshes(DEFAULT_WORLD_SCENE, "balanced", false);
@@ -389,10 +389,19 @@ describe("world atmosphere geometry (behavioral)", () => {
     group.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return;
       count++;
-      const radial = Math.hypot(object.position.x, object.position.z);
+      // Measure the real nearest point of the volume: a ridge band is a ring
+      // of vertices at a fixed radius, so the object position alone says
+      // nothing about how close the geometry comes to the play area.
+      const position = object.geometry.getAttribute("position");
+      let nearest = Infinity;
+      for (let i = 0; i < position.count; i += 1) {
+        const x = object.position.x + position.getX(i) * object.scale.x;
+        const z = object.position.z + position.getZ(i) * object.scale.z;
+        nearest = Math.min(nearest, Math.hypot(x, z));
+      }
       assert.ok(
-        radial - object.scale.x >= playableHalf + 12,
-        `mountain crossed the playable boundary: radial=${radial}, radius=${object.scale.x}`,
+        nearest >= playableHalf + 12,
+        `horizon volume crossed the playable boundary: nearest=${nearest}`,
       );
     });
     assert.ok(count >= 6);
@@ -826,7 +835,9 @@ describe("world integration source contracts", () => {
   it("uses the new controller API with analytic ground and real dispose", () => {
     assert.match(world, /groundHeightAt/);
     assert.match(world, /worldHalfSize/);
-    assert.match(world, /collisionShapes\.concat\(life\.getCollisionShapes\(\)\)/);
+    // Collision is the union of terrain, landmark solids and living props.
+    assert.match(world, /collisionShapes\s*\n?\s*\.concat\(landmarks\.collisionShapes\)/);
+    assert.match(world, /\.concat\(life\.getCollisionShapes\(\)\)/);
     assert.doesNotMatch(world, /footstepCallback/);
     assert.doesNotMatch(world, /as any\)\.input/);
   });
@@ -869,8 +880,11 @@ describe("world integration source contracts", () => {
 
   it("resolves arrival poses in the page and keeps travel inside wouter", () => {
     assert.match(page, /resolveArrival/);
-    assert.match(page, /initialPosition=\{arrival\?\.position\}/);
-    assert.match(page, /initialYaw=\{arrival\?\.yaw\}/);
+    // initial position may be the arrival pose, or fall back to the authored
+    // viewpoint when the traveller opened the world directly.
+    assert.match(page, /initialPosition=\{arrival\?\.position/);
+    assert.match(page, /initialYaw=\{arrival\?\.yaw/);
+    assert.match(page, /viewpointId=/);
     assert.match(page, /markSceneVisited/);
     assert.match(page, /buildTravelUrl/);
     assert.doesNotMatch(page, /window\.location\.href/);

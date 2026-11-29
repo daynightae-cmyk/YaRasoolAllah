@@ -89,6 +89,60 @@ const MAX_PIXEL_RATIO: Record<GraphicsTier, number> = {
 };
 
 /**
+ * Adaptive resolution policy.
+ *
+ * A device that cannot hold the frame budget loses pixels first and keeps
+ * its geometry — the world stays explorable instead of stuttering. The scale
+ * is only reduced after a sustained slow period, and it is restored when the
+ * device proves it can keep up again.
+ */
+const ADAPTIVE_SLOW_FRAME_MS = 26;
+const ADAPTIVE_FAST_FRAME_MS = 15;
+/** Scene work above this (ms) means the scene itself is eating the budget. */
+const ADAPTIVE_HEAVY_WORK_MS = 12;
+/** Scene work below this (ms) means the device has headroom to spare. */
+const ADAPTIVE_LIGHT_WORK_MS = 7;
+const ADAPTIVE_MIN_SCALE = 0.55;
+const ADAPTIVE_SAMPLE_WINDOW = 45;
+const ADAPTIVE_MIN_SAMPLES = 30;
+const ADAPTIVE_CHECK_INTERVAL_MS = 1500;
+
+/**
+ * Resolve the next adaptive resolution scale.
+ *
+ * Pure policy, so the behaviour can be contract-tested without a WebGL
+ * context: a device that cannot hold the frame budget loses pixels first and
+ * keeps its geometry, and it earns the pixels back once it proves it can
+ * keep up again.
+ *
+ * `averageFrameMs` is the wall-clock interval between rendered frames and
+ * `averageWorkMs` is the time the scene itself spent building that frame.
+ * Both are required: a display that is simply running at 30 Hz produces long
+ * intervals with little scene work, and that device does not need fewer
+ * pixels — only a device that is genuinely busy earns a downgrade.
+ */
+export function resolveAdaptiveScale(
+  currentScale: number,
+  averageFrameMs: number,
+  averageWorkMs = Number.NaN,
+): number {
+  const heavyScene = Number.isFinite(averageWorkMs)
+    ? averageWorkMs > ADAPTIVE_HEAVY_WORK_MS
+    : averageFrameMs > ADAPTIVE_SLOW_FRAME_MS;
+  const lightScene = Number.isFinite(averageWorkMs)
+    ? averageWorkMs < ADAPTIVE_LIGHT_WORK_MS
+    : averageFrameMs < ADAPTIVE_FAST_FRAME_MS;
+
+  if (heavyScene && currentScale > ADAPTIVE_MIN_SCALE) {
+    return Math.max(ADAPTIVE_MIN_SCALE, currentScale - 0.15);
+  }
+  if (lightScene && currentScale < 1) {
+    return Math.min(1, currentScale + 0.1);
+  }
+  return currentScale;
+}
+
+/**
  * A bounded lifecycle owner for Three.js scenes.
  *
  * It owns exactly one animation-frame scheduler, the renderer, visibility and
@@ -116,6 +170,13 @@ export class ThreeRuntime {
   private motion: EffectiveMotion;
   private state: ThreeRuntimeState = "idle";
   private graphicsTier: GraphicsTier = "balanced";
+  /** Adaptive resolution scale applied on top of the tier pixel ratio. */
+  private adaptiveScale = 1;
+  /** Recent wall-clock frame intervals, used by the adaptive policy. */
+  private frameIntervals: number[] = [];
+  /** Recent scene work per frame (ms), used by the adaptive policy. */
+  private frameWork: number[] = [];
+  private lastAdaptiveCheck = 0;
 
   constructor(options: ThreeRuntimeOptions) {
     this.options = options;
@@ -243,6 +304,11 @@ export class ThreeRuntime {
   setMotion(motion: EffectiveMotion): void {
     if (this.motion === motion) return;
     this.motion = motion;
+    // A new motion mode rebuilds the scene: start from the full resolution
+    // again and let the adaptive policy measure the fresh scene.
+    this.adaptiveScale = 1;
+    this.frameIntervals.length = 0;
+    this.frameWork.length = 0;
     this.scene?.setMotion?.(motion);
     this.syncDiagnostics();
     if (this.renderer) {
@@ -267,7 +333,48 @@ export class ThreeRuntime {
   private pixelRatio(): number {
     const deviceRatio = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1;
     const cap = this.motion === "reduced" ? 1 : MAX_PIXEL_RATIO[this.graphicsTier];
-    return Math.min(deviceRatio, cap);
+    // Reduced motion renders a single frame, so it never trades resolution.
+    const scale = this.motion === "full" ? this.adaptiveScale : 1;
+    return Math.min(deviceRatio, cap) * scale;
+  }
+
+  /**
+   * Feed the adaptive resolution policy with the measured frame cost.
+   *
+   * Sustained heavy scenes lower the resolution scale; a fast, stable device
+   * earns the pixels back.
+   */
+  private trackFrameCost(intervalMs: number, workMs: number): void {
+    if (intervalMs <= 0 || intervalMs > 500) return;
+    this.frameIntervals.push(intervalMs);
+    this.frameWork.push(Number.isFinite(workMs) ? workMs : 0);
+    if (this.frameIntervals.length > ADAPTIVE_SAMPLE_WINDOW) {
+      this.frameIntervals.shift();
+      this.frameWork.shift();
+    }
+    if (this.frameIntervals.length < ADAPTIVE_MIN_SAMPLES) return;
+
+    const now = typeof performance !== "undefined" ? performance.now() : 0;
+    if (this.lastAdaptiveCheck && now - this.lastAdaptiveCheck < ADAPTIVE_CHECK_INTERVAL_MS) return;
+
+    let sum = 0;
+    for (const sample of this.frameIntervals) sum += sample;
+    const averageFrameMs = sum / this.frameIntervals.length;
+
+    let workSum = 0;
+    for (const sample of this.frameWork) workSum += sample;
+    const averageWorkMs = workSum / this.frameWork.length;
+
+    const next = resolveAdaptiveScale(this.adaptiveScale, averageFrameMs, averageWorkMs);
+
+    if (next !== this.adaptiveScale) {
+      this.adaptiveScale = next;
+      this.renderer?.setPixelRatio(this.pixelRatio());
+      this.frameIntervals.length = 0;
+      this.frameWork.length = 0;
+      this.lastAdaptiveCheck = now;
+      this.syncDiagnostics();
+    }
   }
 
   private shadowsEnabled(): boolean {
@@ -316,6 +423,10 @@ export class ThreeRuntime {
     host.dataset.threeGraphicsTier = this.graphicsTier;
     host.dataset.threeInView = String(this.inView);
     host.dataset.threeCanRender = String(this.canRender());
+    // Published for runtime evidence: the effective resolution the device
+    // actually received, including any adaptive downgrade.
+    host.dataset.threePixelRatio = this.pixelRatio().toFixed(2);
+    host.dataset.threeAdaptiveScale = this.adaptiveScale.toFixed(2);
   }
 
   private fail(error: unknown): void {
@@ -467,12 +578,18 @@ export class ThreeRuntime {
     const delta = this.lastTimestamp
       ? Math.min(Math.max(0, (timestamp - this.lastTimestamp) / 1000), 0.05)
       : 0;
+    const previousRenderTimestamp = this.lastRenderTimestamp;
     this.lastTimestamp = timestamp;
     this.lastRenderTimestamp = timestamp;
     this.elapsed += delta;
 
     try {
+      const workStart = typeof performance !== "undefined" ? performance.now() : 0;
       this.scene?.frame(delta, this.elapsed);
+      const workEnd = typeof performance !== "undefined" ? performance.now() : 0;
+      if (this.motion === "full" && previousRenderTimestamp) {
+        this.trackFrameCost(timestamp - previousRenderTimestamp, workEnd - workStart);
+      }
     } catch (error) {
       this.fail(error);
       return;

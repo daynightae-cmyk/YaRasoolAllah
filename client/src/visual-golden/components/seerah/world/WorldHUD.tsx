@@ -41,6 +41,8 @@ interface WorldHUDProps {
   /** Callbacks */
   onExit: () => void;
   onToggleMute: () => void;
+  /** Activate the nearby interaction (touch devices have no E key). */
+  onInteract?: () => void;
   onToggleSettings?: () => void;
   onMinimize?: () => void;
   onMaximize?: () => void;
@@ -78,6 +80,7 @@ export function WorldHUD({
   onNavigate,
   onExit,
   onToggleMute,
+  onInteract,
   onToggleSettings,
   onMinimize,
   onMaximize,
@@ -238,6 +241,18 @@ export function WorldHUD({
               <span className={styles.promptDesc}>{prompt.point.descriptionAr}</span>
             )}
             <span className={styles.promptHint}>اضغط <kbd className={styles.keybind}>E</kbd> للتفاعل</span>
+            {/* Touch equivalent of the E key: the prompt itself is tappable. */}
+            {onInteract && (
+              <button
+                type="button"
+                className={styles.interactButton}
+                onClick={onInteract}
+                aria-label={`تفاعل: ${prompt.point.labelAr}`}
+                data-visual="world-interact-touch"
+              >
+                تفاعل
+              </button>
+            )}
             <div className={styles.promptDistance}>
               {Math.round(prompt.distance)} م
             </div>
