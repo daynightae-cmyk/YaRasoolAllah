@@ -15,6 +15,13 @@ import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { LivingSeerahWorld } from "@/visual-golden/components/seerah/world/LivingSeerahWorld";
 import { getWorldScene, listWorldSceneIds, DEFAULT_WORLD_SCENE } from "@/visual-golden/components/seerah/world/WorldSceneRegistry";
 import {
+  WORLD_VIEWPOINT_IDS,
+  WORLD_VIEWPOINT_LABELS_AR,
+  isWorldViewpointId,
+  resolveWorldViewpoint,
+  type WorldViewpointId,
+} from "@/visual-golden/components/seerah/world/WorldViewpoints";
+import {
   buildTravelUrl,
   markSceneVisited,
   resolveArrival,
@@ -39,6 +46,23 @@ export function SeerahWorldPage() {
 
   const scene = useMemo(() => getWorldScene(requestedSceneId) ?? DEFAULT_WORLD_SCENE, [requestedSceneId]);
   const allSceneIds = useMemo(() => listWorldSceneIds(), []);
+
+  /**
+   * The requested vantage point. Every world can be entered from four
+   * authored places — the arrival, the road, the landmark and the open
+   * landscape — and the choice is part of the address so a viewpoint can be
+   * shared, revisited and captured as evidence.
+   */
+  const requestedView = useMemo<WorldViewpointId>(() => {
+    const raw = new URLSearchParams(search).get("view");
+    return isWorldViewpointId(raw) ? raw : "entry";
+  }, [search]);
+
+  /** The resolved pose for the requested vantage point. */
+  const viewpoint = useMemo(
+    () => resolveWorldViewpoint(scene, requestedView),
+    [scene, requestedView],
+  );
 
   // The exact arrival pose for this journey — position + derived heading.
   const arrival = useMemo(() => {
@@ -101,6 +125,17 @@ export function SeerahWorldPage() {
     navigate(`/seerah/world?${params.toString()}`, { replace: true });
   };
 
+  /** Move the traveller to another authored vantage point of this world. */
+  const selectView = (viewId: WorldViewpointId) => {
+    const params = new URLSearchParams(search);
+    params.set("scene", scene.id);
+    params.set("view", viewId);
+    // An arrival pose belongs to the journey that brought the traveller in;
+    // choosing a vantage point explicitly releases it.
+    params.delete("from");
+    navigate(`/seerah/world?${params.toString()}`);
+  };
+
   /** Persist the visit locally so the station log can show the route. */
   const handleSceneVisited = useCallback((sceneId: string) => {
     markSceneVisited(sceneId);
@@ -121,11 +156,12 @@ export function SeerahWorldPage() {
         }
       >
         <LivingSeerahWorld
-          key={scene.id}
+          key={`${scene.id}:${requestedView}`}
           sceneId={scene.id}
           immersive
-          initialPosition={arrival?.position}
-          initialYaw={arrival?.yaw}
+          initialPosition={arrival?.position ?? viewpoint.position}
+          initialYaw={arrival?.yaw ?? viewpoint.yaw}
+          viewpointId={arrival ? "arrival" : requestedView}
           travelFromAr={fromScene?.nameAr}
           onSceneVisited={handleSceneVisited}
           onExit={backToReading}
@@ -155,6 +191,23 @@ export function SeerahWorldPage() {
               </button>
             );
           })}
+        </div>
+
+        <div className={styles.dockViews} role="group" aria-label="مشاهد العالم الحي">
+          {WORLD_VIEWPOINT_IDS.map((viewId) => (
+            <button
+              key={viewId}
+              type="button"
+              className={`${styles.dockView} ${viewId === requestedView ? styles.dockViewActive : ""}`}
+              onClick={() => selectView(viewId)}
+              aria-current={viewId === requestedView ? "true" : undefined}
+              aria-label={`${WORLD_VIEWPOINT_LABELS_AR[viewId]} — ${scene.nameAr}`}
+              data-visual="world-viewpoint"
+              data-viewpoint={viewId}
+            >
+              {WORLD_VIEWPOINT_LABELS_AR[viewId]}
+            </button>
+          ))}
         </div>
 
         <div className={styles.dockLinks}>

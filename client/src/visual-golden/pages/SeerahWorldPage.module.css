@@ -138,6 +138,48 @@
   text-overflow: ellipsis;
 }
 
+.dockViews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: 2px 0 0;
+}
+
+.dockView {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background: rgba(14, 11, 8, 0.78);
+  border: 1px solid rgba(212, 160, 23, 0.16);
+  border-radius: 16px;
+  color: rgba(245, 239, 230, 0.72);
+  font-size: 0.72rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+.dockView:hover {
+  border-color: rgba(212, 160, 23, 0.45);
+  background: rgba(30, 24, 18, 0.9);
+  color: #f5efe6;
+}
+
+.dockView:focus-visible {
+  outline: 2px solid #d4a017;
+  outline-offset: 2px;
+}
+
+.dockViewActive {
+  border-color: rgba(212, 160, 23, 0.75);
+  background: linear-gradient(145deg, rgba(212, 160, 23, 0.18), rgba(212, 160, 23, 0.06));
+  color: #e9c466;
+  font-weight: 600;
+}
+
 .dockLinks {
   display: flex;
   flex-wrap: wrap;
