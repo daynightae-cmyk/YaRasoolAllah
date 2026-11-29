@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import {
   Bookmark,
@@ -107,6 +107,25 @@ export function TafsirPage() {
       cancelled = true;
     };
   }, [surah]);
+
+  // Reveal panels on scroll entry
+  const panelsRef = useRef<HTMLDivElement[]>([]);
+  useEffect(() => {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -80px 0px" },
+    );
+    panelsRef.current.forEach((panel) => panel && observer.observe(panel));
+    return () => observer.disconnect();
+  }, []);
 
   const currentChapter = chapters.find((chapter) => chapter.number === surah) ?? null;
   const selectedVerse = verses.find((item) => item.ayah === ayah) ?? null;
@@ -243,7 +262,7 @@ export function TafsirPage() {
       </div>
 
       <div className={styles.layout}>
-        <aside className={styles.panel}>
+        <aside className={styles.panel} ref={(el) => (panelsRef.current[0] = el as unknown as HTMLDivElement)}>
           <SectionHead title="سياق الآيات" en="Verse Context" />
           {loading ? (
             <p className={styles.tafsir}>جارٍ تحميل السياق من المصحف المحلي…</p>
