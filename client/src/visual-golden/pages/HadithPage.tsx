@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
-import { Search, Bookmark, BookmarkCheck, ExternalLink, ShieldCheck, Database, Copy, Link2, Check, ScrollText, NotebookPen, Boxes, Lamp, LibraryBig, Users, Tags, ArrowLeft, RotateCcw, BookOpen } from "lucide-react";
+import { Search, Bookmark, BookmarkCheck, ExternalLink, ShieldCheck, Database, Copy, Link2, Check, ScrollText, NotebookPen, Boxes, Lamp, LibraryBig, Users, Tags, ArrowLeft, ArrowRight, RotateCcw, BookOpen } from "lucide-react";
 import { art } from "@/visual-golden/mock/art";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { worldPlateForWing } from "@/visual-golden/lib/institution/worlds";
@@ -137,6 +137,8 @@ export function HadithPage() {
   const results = useMemo(() => searchSamples(q, collectionId), [q, collectionId]);
   const active = results.find((sample) => sample.id === activeId) ?? results[0] ?? null;
   const activeCollection = active ? getCollection(active.collectionId) : null;
+  const [bookPage, setBookPage] = useState(0);
+  const bookPageSize = 4; // books shown per spread (page) of the reading book
   const activeBookmarked = active ? bookmarks.includes(active.id) : false;
   const seerahLinks = useMemo(() => active ? establishedSeerahLinks(active.id) : [], [active]);
 
@@ -501,36 +503,69 @@ export function HadithPage() {
       {/* The full archive stays mounted while the 3D study room is open;
           it is only visually hidden (state, search and notes keep working). */}
       <div className={showArchive ? styles.archiveHidden : undefined}>
-      <section id="hadith-collections" className={styles.pad} data-visual="hadith-collection-shelf">
+      <section id="hadith-collections" className={styles.pad} data-visual="hadith-collection-shelf hadith-book-passage">
         <SectionHead title="أبرز كتب الحديث" en="Collection Metadata — not local corpus" href="/library" />
-        <div className={`${styles.grid} stagger`}>
-          {COLLECTIONS.map((collection, i) => {
-            const localCount = LOCAL_SAMPLES.filter((sample) => sample.collectionId === collection.id).length;
-            return (
-              <button
-                key={collection.id}
-                type="button"
-                className={`${styles.card} ${collectionId === collection.id ? styles.cardOn : ""}`}
-                onClick={() => setCollectionId(collection.id)}
-                aria-pressed={collectionId === collection.id}
-                aria-label={`تصفح السجلات المحلية من ${collection.nameAr}`}
-              >
-                <img src={COLLECTION_ART[i % COLLECTION_ART.length]} alt="" />
-                <div>
-                  <span className={styles.countBadge}>
-                    {collection.totalHadithCount.toLocaleString("ar-EG")} أحاديث
-                  </span>
-                  <h3>{collection.nameAr}</h3>
-                  <p>{collection.compiler} (ت {collection.deathHijri}هـ)</p>
-                  <span>
-                    {localCount > 0
-                      ? `${localCount.toLocaleString("ar-EG")} سجلات محلية من هذا المصنف · المتن الكامل غير متاح محليًا`
-                      : "العدد ببليوغرافي معروف · لا سجلات محلية بعد"}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
+        {/* Reading-book spread: no numbers on blocks — books shown as a
+            continuous readable passage, paginated by spread. */}
+        <div className={styles.bookSpread}>
+          <button
+            type="button"
+            className={styles.bookSpreadNav}
+            onClick={() => setBookPage(Math.max(0, bookPage - 1))}
+            aria-label="الصفحة السابقة"
+            disabled={bookPage === 0}
+          >
+            <ArrowLeft size={14} aria-hidden="true" />
+          </button>
+          <div className={styles.bookPage}>
+            {COLLECTIONS.slice(bookPage * bookPageSize, (bookPage + 1) * bookPageSize).map(
+              (collection, i) => {
+                const localCount = LOCAL_SAMPLES.filter(
+                  (sample) => sample.collectionId === collection.id,
+                ).length;
+                return (
+                  <article
+                    key={collection.id}
+                    className={styles.bookPageBlock}
+                    onClick={() => setCollectionId(collection.id)}
+                    aria-label={`تصفح السجلات المحلية من ${collection.nameAr}`}
+                  >
+                    <img
+                      src={COLLECTION_ART[(bookPage * bookPageSize + i) % COLLECTION_ART.length]}
+                      alt=""
+                      className={styles.bookPageBlockCover}
+                    />
+                    <div className={styles.bookPageBlockBody}>
+                      <h3>{collection.nameAr}</h3>
+                      <p className={styles.bookPageBlockCompiler}>
+                        {collection.compiler} (ت {collection.deathHijri}هـ)
+                      </p>
+                      {localCount > 0 ? (
+                        <p className={styles.bookPageBlockLocal}>
+                          {localCount} سجلات محلية · المتن الكامل غير متاح محليًا
+                        </p>
+                      ) : (
+                        <p className={styles.bookPageBlockLocal}>
+                          عدد ببليوغرافي معروف · لا سجلات محلية بعد
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                );
+              },
+            )}
+          </div>
+          <button
+            type="button"
+            className={styles.bookSpreadNav}
+            onClick={() =>
+              setBookPage((p) => Math.min(p + 1, Math.ceil(COLLECTIONS.length / bookPageSize) - 1))
+            }
+            aria-label="الصفحة التالية"
+            disabled={bookPage >= Math.ceil(COLLECTIONS.length / bookPageSize) - 1}
+          >
+            <ArrowRight size={14} aria-hidden="true" />
+          </button>
         </div>
       </section>
 
@@ -549,7 +584,6 @@ export function HadithPage() {
               >
                 <Tags size={14} aria-hidden="true" />
                 <strong>{group.book}</strong>
-                <small>({group.count.toLocaleString("ar-EG")} سجلات)</small>
               </button>
             ))}
             {chapterGroups.length === 0 ? <p className="muted">لا أبواب مطابقة للبحث الحالي.</p> : null}
@@ -623,7 +657,6 @@ export function HadithPage() {
                 <footer>
                   <span><Users size={13} aria-hidden="true" /> الراوي: {sample.narratorAr}</span>
                   <span><ShieldCheck size={13} aria-hidden="true" /> درجة الحديث: {sample.gradeAr}</span>
-                  <span># رقم الحديث: {sample.hadithNumber.toLocaleString("ar-EG")}</span>
                   <button
                     type="button"
                     className={styles.feedOpen}

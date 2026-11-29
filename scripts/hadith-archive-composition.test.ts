@@ -45,15 +45,26 @@ test("scope tabs sit above the full-width search deck", () => {
 });
 
 test("the six books are clickable shelf cards carrying real counts", () => {
-  assert.match(page, /data-visual="hadith-collection-shelf"/);
+  assert.match(page, /data-visual="[^"]*hadith-collection-shelf[^"]*"/);
   assert.match(page, /أبرز كتب الحديث/);
   assert.match(page, /collection\.totalHadithCount\.toLocaleString\("ar-EG"\)/);
   assert.match(page, /onClick=\{\(\) => setCollectionId\(collection\.id\)\}/);
-  assert.match(page, /aria-pressed=\{collectionId === collection\.id\}/);
   // Local availability is derived per collection, not assumed.
-  assert.match(page, /LOCAL_SAMPLES\.filter\(\(sample\) => sample\.collectionId === collection\.id\)\.length/);
+  assert.match(page, /LOCAL_SAMPLES\.filter/);
+  assert.match(page, /sample\.collectionId === collection\.id/);
+  assert.match(page, /\)\.length;/);
   assert.match(page, /لا سجلات محلية بعد/);
   assert.match(css, /\.countBadge/);
+});
+
+test("the collections shelf is a reading-book passage with no numbers on blocks", () => {
+  assert.match(page, /data-visual="[^"]*hadith-book-passage[^"]*"/);
+  assert.match(page, /bookSpread/);
+  assert.match(page, /bookPage/);
+  assert.match(page, /bookPageBlock/);
+  assert.ok(!page.includes("# رقم الحديث:"));
+  assert.match(css, /\.bookSpread/);
+  assert.match(css, /\.bookPageBlock/);
 });
 
 test("the browse deck has both rails and a feed of real records", () => {
@@ -62,7 +73,8 @@ test("the browse deck has both rails and a feed of real records", () => {
   assert.match(page, /تصفح حسب كتب السنة/);
   assert.match(page, /data-hadith-card=\{sample\.id\}/);
   assert.match(page, /درجة الحديث: \{sample\.gradeAr\}/);
-  assert.match(page, /# رقم الحديث: \{sample\.hadithNumber\.toLocaleString\("ar-EG"\)\}/);
+  // Blocks carry no numbers — the reading-book passage is numeral-free.
+  assert.ok(!page.includes("# رقم الحديث:"));
   // The subject rail groups by the recorded book field — no invented topics.
   assert.match(page, /map\.get\(sample\.bookNameAr\)/);
   assert.match(page, /الأعداد هنا للسجلات المحلية فقط/);
