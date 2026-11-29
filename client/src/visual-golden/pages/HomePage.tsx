@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
   BookMarked,
@@ -213,6 +213,25 @@ export function HomePage() {
     };
   }, []);
 
+  // Reveal cards on scroll: add .is-visible when each gate card enters the viewport.
+  const cardsRef = useRef<HTMLDivElement[]>([]);
+  useEffect(() => {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -80px 0px" },
+    );
+    cardsRef.current.forEach((card) => card && observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
   const facts = discoveryFacts(chapters);
   const recentAdditions = useMemo(() => recentCatalogAdditions(4), []);
   const recentJourney = journey.slice(0, 4);
@@ -328,7 +347,14 @@ export function HomePage() {
         {mode === "cards" ? (
           <nav className={styles.gateGrid} aria-label={lang === "ar" ? "أجنحة المعرفة" : "Knowledge wings"}>
             {gateways.map((g, i) => (
-              <Link key={g.to} href={g.to} className={styles.gateCard}>
+              <Link
+                key={g.to}
+                href={g.to}
+                className={styles.gateCard}
+                ref={(el) => {
+                  cardsRef.current[i] = el as unknown as HTMLDivElement;
+                }}
+              >
                 <img src={g.img} alt="" />
                 <div className={styles.gateBody}>
                   <span className={styles.gateIndex}>{String(i + 1).padStart(2, "0")} / {String(gateways.length).padStart(2, "0")}</span>
