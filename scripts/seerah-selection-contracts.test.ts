@@ -71,6 +71,11 @@ describe("Seerah selection is synchronized with the URL", () => {
     assert.match(seerahPage, /navigate\([^\n]+\{ replace: true \}\)/);
     assert.doesNotMatch(seerahPage, /setSelection/);
   });
+
+  it("preserves the selected event in the local resume target", () => {
+    assert.match(seerahPage, /path: buildSeerahSelectionUrl\(window\.location\.href, selection\)/);
+    assert.match(seerahPage, /selectedEvent\?\.id/);
+  });
 });
 
 describe("Seerah events cannot escape their chapter", () => {

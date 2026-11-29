@@ -173,17 +173,21 @@ export function SeerahPage() {
     recordReadingProgress({
       id: "seerah",
       surface: "seerah",
-      path: `/seerah?chapter=${encodeURIComponent(chapter.id)}`,
+      path: buildSeerahSelectionUrl(window.location.href, selection),
       titleAr: "السيرة النبوية",
       titleEn: "Prophetic Biography",
-      locationAr: `الفصل ${chapter.order}: ${chapter.title}`,
-      locationEn: `Chapter ${chapter.order}`,
+      locationAr: selectedEvent
+        ? `الفصل ${chapter.order}: ${chapter.title} · ${selectedEvent.title}`
+        : `الفصل ${chapter.order}: ${chapter.title}`,
+      locationEn: selectedEvent
+        ? `Chapter ${chapter.order}: ${chapter.title} · ${selectedEvent.title}`
+        : `Chapter ${chapter.order}`,
       completed: readCount,
       total: CHAPTERS.length,
       unitAr: "فصلًا",
       unitEn: "chapters",
     });
-  }, [chapter.id, chapter.order, chapter.title, readCount, recordReadingProgress]);
+  }, [chapter.id, chapter.order, chapter.title, selectedEvent?.id, selectedEvent?.title, selection, readCount, recordReadingProgress]);
 
   const toggleRead = () => {
     const next = read.includes(chapter.id)

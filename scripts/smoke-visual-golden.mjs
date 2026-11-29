@@ -505,14 +505,27 @@ try {
           const title = document.querySelector('[data-visual="seerah-event-title"]')?.textContent || "";
           return buttons[1]?.getAttribute("aria-pressed") === "true" ? title : "";
         })()`, "selected Seerah event");
+        const selectedEventId = await evaluate(session, 'new URLSearchParams(location.search).get("event")');
+        if (!selectedEventId) throw new Error("Selected Seerah event is missing from the URL");
         const link = await waitFor(session, 'document.querySelector(\'[data-visual="seerah-event-stage"] a[href^="/atlas?place="]\')?.getAttribute("href")', "event place link");
         await evaluate(session, 'document.querySelector(\'[data-visual="seerah-event-stage"] a[href^="/atlas?place="]\').click()');
         await waitFor(session, `location.pathname === "/atlas" && location.search === ${JSON.stringify(new URL(link, origin).search)} && document.querySelector('[data-climate="places"]') !== null`, "linked Atlas place");
         await waitFor(session, `document.querySelector('.vg-shell')?.textContent?.includes(${JSON.stringify(selected)})`, "Atlas event mention");
-        const returnLink = await evaluate(session, `document.querySelector('a[href^="/seerah?chapter="]')?.getAttribute("href")`);
-        if (!returnLink) throw new Error("Atlas place has no event return link");
-        await evaluate(session, 'document.querySelector(\'a[href^="/seerah?chapter="]\').click()');
-        await waitFor(session, `location.pathname === "/seerah" && document.querySelector('[data-visual="seerah-event-title"]')?.textContent === ${JSON.stringify(selected)}`, "restored Seerah event");
+        const returnLink = await waitFor(session, `(() => {
+          const expected = ${JSON.stringify(selectedEventId)};
+          const link = [...document.querySelectorAll('a[href^="/seerah?chapter="]')]
+            .find((anchor) => new URL(anchor.href).searchParams.get("event") === expected);
+          return link?.getAttribute("href") ?? "";
+        })()`, "matching Seerah event return link");
+        await evaluate(session, `(() => {
+          const href = ${JSON.stringify(returnLink)};
+          const target = [...document.querySelectorAll('a[href^="/seerah?chapter="]')]
+            .find((anchor) => anchor.getAttribute("href") === href);
+          if (!target) throw new Error("Matching Seerah return link disappeared");
+          target.click();
+        })()`);
+        await waitFor(session, `location.pathname === "/seerah" && new URLSearchParams(location.search).get("event") === ${JSON.stringify(selectedEventId)}`, "restored Seerah event URL");
+        await waitFor(session, `document.querySelector('[data-visual="seerah-event-title"]')?.textContent === ${JSON.stringify(selected)}`, "restored Seerah event title");
         diagnostics.roundTrip = { link, returnLink, selected };
         const beforeGraphTitle = await evaluate(session, 'document.querySelector(\'[data-visual="seerah-event-title"]\')?.textContent || ""');
         const graphNavClicked = await evaluate(session, '(() => { const button = document.querySelector(\'[data-visual="seerah-event-graph"] button\'); if (!button) return false; button.click(); return true; })()');

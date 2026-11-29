@@ -1,0 +1,55 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "summary": [
+    {
+      "name": "seerah-390-rtl",
+      "path": "/seerah",
+      "width": 390,
+      "height": 844,
+      "file": "seerah-390-rtl.jpg",
+      "title": "يا رسول الله ﷺ",
+      "text": 10104,
+      "rootChildren": 1,
+      "geometry": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "detail": {
+          "x": 29,
+          "y": 4963.03125,
+          "width": 332,
+          "height": 1416.203125,
+          "top": 4963.03125,
+          "right": 361,
+          "bottom": 6379.234375,
+          "left": 29
+        },
+        "selected": 1,
+        "placeLink": "/atlas?place=node-0-11",
+        "dateUncertainty": true,
+        "graph": {
+          "x": 47.59375,
+          "y": 5338.96875,
+          "width": 294.8125,
+          "height": 968.578125,
+          "top": 5338.96875,
+          "right": 342.40625,
+          "bottom": 6307.546875,
+          "left": 47.59375
+        },
+        "graphRelations": 4,
+        "graphButtons": 1,
+        "graphDeferred": 7,
+        "graphNarrativeNote": true
+      },
+      "roundTrip": {
+        "link": "/atlas?place=node-5-7",
+        "returnLink": "/seerah?chapter=hijra-to-madinah&event=cave-thawr",
+        "selected": "غار ثور"
+      },
+      "graphNavigation": {
+        "before": "غار ثور",
+        "after": "بداية الهجرة"
+      }
+    }
+  ]
+}
