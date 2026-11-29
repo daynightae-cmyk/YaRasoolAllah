@@ -1,0 +1,114 @@
+{
+  "origin": "http://127.0.0.1:4173",
+  "comparedCount": 6,
+  "cases": [
+    {
+      "name": "library-3d-1440-dark-rtl",
+      "screenshot": "K:/_yra_wt/batch1-parity/artifacts/visual-evidence/library-3d-1440-dark-rtl.png",
+      "comparison": {
+        "sizeMismatch": true,
+        "captured": {
+          "width": 1440,
+          "height": 1000,
+          "channels": 3
+        },
+        "reference": {
+          "width": 1672,
+          "height": 941,
+          "channels": 3
+        },
+        "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png"
+      }
+    },
+    {
+      "name": "library-3d-390-dark-rtl",
+      "screenshot": "K:/_yra_wt/batch1-parity/artifacts/visual-evidence/library-3d-390-dark-rtl.png",
+      "comparison": {
+        "sizeMismatch": true,
+        "captured": {
+          "width": 390,
+          "height": 844,
+          "channels": 3
+        },
+        "reference": {
+          "width": 1672,
+          "height": 941,
+          "channels": 3
+        },
+        "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png"
+      }
+    },
+    {
+      "name": "seerah-journey-theatre-1440-dark-rtl",
+      "screenshot": "K:/_yra_wt/batch1-parity/artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png",
+      "comparison": {
+        "sizeMismatch": true,
+        "captured": {
+          "width": 1440,
+          "height": 1000,
+          "channels": 3
+        },
+        "reference": {
+          "width": 1672,
+          "height": 941,
+          "channels": 3
+        },
+        "referencePath": "artifacts/visual-references/approved/06_seerah_hijrah.png"
+      }
+    },
+    {
+      "name": "seerah-journey-theatre-390-dark-rtl",
+      "screenshot": "K:/_yra_wt/batch1-parity/artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png",
+      "comparison": {
+        "sizeMismatch": true,
+        "captured": {
+          "width": 390,
+          "height": 844,
+          "channels": 3
+        },
+        "reference": {
+          "width": 1672,
+          "height": 941,
+          "channels": 3
+        },
+        "referencePath": "artifacts/visual-references/approved/06_seerah_hijrah.png"
+      }
+    },
+    {
+      "name": "noor-theatre-1440-dark-rtl",
+      "screenshot": "K:/_yra_wt/batch1-parity/artifacts/visual-evidence/noor-theatre-1440-dark-rtl.png",
+      "comparison": {
+        "sizeMismatch": true,
+        "captured": {
+          "width": 1440,
+          "height": 900,
+          "channels": 3
+        },
+        "reference": {
+          "width": 1672,
+          "height": 941,
+          "channels": 3
+        },
+        "referencePath": "artifacts/visual-references/candidates/04_noor_media_theatre.png"
+      }
+    },
+    {
+      "name": "noor-theatre-390-dark-rtl",
+      "screenshot": "K:/_yra_wt/batch1-parity/artifacts/visual-evidence/noor-theatre-390-dark-rtl.png",
+      "comparison": {
+        "sizeMismatch": true,
+        "captured": {
+          "width": 390,
+          "height": 844,
+          "channels": 3
+        },
+        "reference": {
+          "width": 1672,
+          "height": 941,
+          "channels": 3
+        },
+        "referencePath": "artifacts/visual-references/candidates/04_noor_media_theatre.png"
+      }
+    }
+  ]
+}
