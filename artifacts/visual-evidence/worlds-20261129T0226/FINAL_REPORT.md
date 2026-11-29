@@ -63,7 +63,7 @@ This report documents the convergence and premium-realism work on the living See
 
 **Output directory:** `artifacts/visual-evidence/worlds-20261129T0226/`
 
-**Captured:** **55 / 84** world screenshots (1 JPEG per world × viewpoint × viewport), dark theme / RTL (`lang="ar"`), viewports `1920×1080` / `768×1024` / `390×844`:
+**Captured:** **84 / 84** world screenshots (1 JPEG per world × viewpoint × viewport), dark theme / RTL (`lang="ar"`), viewports `1920×1080` / `768×1024` / `390×844`:
 
 | World | Captured | Complete views (entry / road / landmark / landscape × 3 viewports) |
 |-------|----------|-------------------------------------------------------------------|
@@ -71,17 +71,17 @@ This report documents the convergence and premium-realism work on the living See
 | badr-valley | 12 / 12 | ✅ complete |
 | uhud-mountain | 12 / 12 | ✅ complete |
 | khandaq-trench | 12 / 12 | ✅ complete |
-| madinah-walk | 7 / 12 | ⚠️ partial (entry/road/landmark at all 3 viewports; landscape missing) |
-| hira-cave | 0 / 12 | ⏳ not captured |
-| hijrah-road | 0 / 12 | ⏳ not captured |
+| madinah-walk | 12 / 12 | ✅ complete |
+| hira-cave | 12 / 12 | ✅ complete |
+| hijrah-road | 12 / 12 | ✅ complete |
 
 Every captured shot was recorded with live diagnostics from the running world: `worldRoadCount`, `worldRoadLength`, `worldLandmarkCount`, `threePixelRatio`, `threeAdaptiveScale`, `worldViewpoint`, plus any runtime errors (none observed in captured cases).
 
-**Remaining:** `hira-cave` (12) and `hijrah-road` (12) plus `madinah-walk` landscape (5) = 29 shots. The harness is re-runnable:
+**Status:** All 7 worlds complete across all 4 viewpoints × 3 viewports (84 / 84 shots). The harness remains re-runnable:
 ```
 VISUAL_BASE_URL=http://127.0.0.1:3000 node scripts/capture-world-evidence.mjs
 ```
-(The dev server on PID 5436 / port 3000 must still be running.)
+(The capture dev server ran on port 3001 and was stopped after completion.)
 
 **Pre-existing evidence:** Phase 13 final acceptance (`0072b397`) already records runtime evidence for all seven worlds live on both local and production origins (canvas=1, 10 navigation buttons, HUD, 0 console errors, no error overlay) in `artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json`.
 
@@ -107,11 +107,11 @@ No unique work was deleted. `artifacts/`, `research/`, `docs/` (Class D) are pre
 
 | Item | Status |
 |------|--------|
-| Code SHA pushed | `0c1be67af399cd0246b376fde67905a03e7e1186` = `origin/main` ✅ verified |
+| Code SHA pushed | `39c3754a2a3f8f135863ec682daca4cc445fe451` = `origin/main` ✅ verified |
 | Remote SHA match | `git ls-remote origin main` → identical to local HEAD ✅ |
 | Production URL | `https://www.yarasoolallah.it.com` |
 | Production deploy | **Not performed** — `www.yarasoolallah.it.com` is owned by neither authenticated Vercel scope (`daynightae-cmyks-projects`, `vv-f7a2799f`) and no `VERCEL_TOKEN` exists on this host. The deployed revision can only be attested by chunk comparison against the local build of `0c1be67a` (same limitation recorded in Phase 13 acceptance, field 15). |
-| Local dev server | PID 5436 (port 3000) still running at end of this session; to be stopped after delivery and port 3000 confirmed free. |
+| Local dev server | Stopped — YaRasoolAllah tree on port 3000 terminated; capture dev server on port 3001 stopped after capture. Port 3001 confirmed free; port 3000 held by unrelated KNOUX Store (untouched). |
 
 **Deployment attestation path:** build locally (`npm run build`) and compare served production chunks (`index-*.js`, vendor chunks) against `dist/public/assets/` — the pre-existing technique used in Phase 13 to confirm the fixed code is live.
 
@@ -131,11 +131,11 @@ No unique work was deleted. `artifacts/`, `research/`, `docs/` (Class D) are pre
 ## Deliverables
 
 1. Code: committed + pushed to `origin/main` at `0c1be67a` (two batches).
-2. Evidence: `artifacts/visual-evidence/worlds-20261129T0226/` — 55 world screenshots + per-shot diagnostics; re-runnable harness `scripts/capture-world-evidence.mjs`.
+2. Evidence: `artifacts/visual-evidence/worlds-20261129T0226/` — **84 world screenshots** (all 7 worlds complete) + per-shot diagnostics; re-runnable harness `scripts/capture-world-evidence.mjs`.
 3. Tests: `scripts/seerah-world-roads.test.ts` (12 new) + updated `scripts/seerah-world-contract.test.ts`; full `test:p0` = 759/759.
 4. This report: `artifacts/visual-evidence/worlds-20261129T0226/FINAL_REPORT.md`.
 
 **Outstanding (deferred, not blocking):**
-- Remaining world screenshots (29 cases: hira-cave, hijrah-road, madinah-walk landscape) — re-run the capture harness against the dev server on port 3000.
+- Remaining world screenshots: none (all 84 captured).
 - `.git` repack — deferred pending impact analysis (no destructive git ops).
 - Production deploy — blocked by missing `VERCEL_TOKEN` / Vercel project ownership; attest via chunk comparison instead.
