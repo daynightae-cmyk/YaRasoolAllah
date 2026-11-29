@@ -1,13 +1,15 @@
 import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import WebSocket from "ws";
+import { inflateSync } from "node:zlib";
 
 const origin = process.env.VISUAL_BASE_URL ?? "http://127.0.0.1:4173";
 const chromePath = process.env.CHROME_PATH ?? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const evidenceDir = resolve("artifacts", "visual-evidence");
+const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const debuggingPort = 9337;
 /**
  * Optional case filter. `VISUAL_CASES=media-shelf` captures only the cases
@@ -28,8 +30,8 @@ export const cases = [
   { name: "library-facade-1440-dark-rtl", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="library-living-shelf"]', scrollSelector: '[data-visual="library-living-shelf"]', scrollOffset: -20 },
   { name: "library-facade-390-dark-rtl", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 390, height: 844, theme: "dark", language: "ar", readySelector: '[data-visual="library-living-shelf"]', scrollSelector: '[data-visual="library-living-shelf"]', scrollOffset: -20 },
   { name: "library-domain-shelves-1440-dark-rtl", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="library-gateways"]', scrollSelector: '[data-visual="library-gateways"]', scrollOffset: -20 },
-  { name: "library-3d-1440-dark-rtl", path: "/library", search: "?ceremony=0&door=0", width: 1440, height: 1000, theme: "dark", language: "ar", clickText: "عرض ثلاثي الأبعاد", readySelector: '[data-visual="library-3d"][data-library-3d-state="ready"]', scrollSelector: '[data-visual="library-3d"]', scrollOffset: -20 },
-  { name: "library-3d-390-dark-rtl", path: "/library", search: "?ceremony=0&door=0", width: 390, height: 844, theme: "dark", language: "ar", clickText: "عرض ثلاثي الأبعاد", readySelector: '[data-visual="library-3d"][data-library-3d-state="ready"]', scrollSelector: '[data-visual="library-3d"]', scrollOffset: -20 },
+  { name: "library-3d-1440-dark-rtl", path: "/library", search: "?ceremony=0&door=0", width: 1440, height: 1000, theme: "dark", language: "ar", reference: "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png", clickText: "عرض ثلاثي الأبعاد", readySelector: '[data-visual="library-3d"][data-library-3d-state="ready"]', scrollSelector: '[data-visual="library-3d"]', scrollOffset: -20 },
+  { name: "library-3d-390-dark-rtl", path: "/library", search: "?ceremony=0&door=0", width: 390, height: 844, theme: "dark", language: "ar", reference: "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png", clickText: "عرض ثلاثي الأبعاد", readySelector: '[data-visual="library-3d"][data-library-3d-state="ready"]', scrollSelector: '[data-visual="library-3d"]', scrollOffset: -20 },
   { name: "library-reader-quran-1440-dark-rtl", path: "/library/work/openiti_work_0001Quran.Mushaf", route: "/library/work/:workId", width: 1440, height: 1000, theme: "dark", language: "ar", clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]', scrollSelector: '[data-visual="library-chamber"]', scrollOffset: -20 },
   { name: "library-reader-quran-390-dark-rtl", path: "/library/work/openiti_work_0001Quran.Mushaf", route: "/library/work/:workId", width: 390, height: 844, theme: "dark", language: "ar", clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]', scrollSelector: '[data-visual="library-chamber"]', scrollOffset: -20 },
   { name: "quran-1440-light-rtl", path: "/quran", width: 1440, height: 1000, theme: "light", language: "ar", readySelector: '[data-visual="quran-sheet"][data-quran-state="ready"]' },
@@ -55,9 +57,9 @@ export const cases = [
   { name: "seerah-hijrah-1440-dark-rtl", path: "/seerah", search: "?chapter=hijra-to-madinah", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-scene="hijra-to-madinah"]', scrollSelector: '[data-scene="hijra-to-madinah"]', scrollOffset: -80 },
   { name: "seerah-battles-1440-dark-rtl", path: "/seerah", search: "?chapter=battles-conquests", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-scene="battles-conquests"]', scrollSelector: '[data-scene="battles-conquests"]', scrollOffset: -80 },
   { name: "seerah-reading-1440-dark-rtl", path: "/seerah", search: "?chapter=hijra-to-madinah", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="seerah-reading"]', scrollSelector: '[data-visual="seerah-reading"]', scrollOffset: -80 },
-  { name: "seerah-journey-theatre-1440-dark-rtl", path: "/seerah", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="seerah-journey-theatre"]', scrollSelector: '[data-visual="seerah-journey-theatre"]', scrollOffset: -80 },
+  { name: "seerah-journey-theatre-1440-dark-rtl", path: "/seerah", width: 1440, height: 1000, theme: "dark", language: "ar", reference: "artifacts/visual-references/approved/06_seerah_hijrah.png", readySelector: '[data-visual="seerah-journey-theatre"]', scrollSelector: '[data-visual="seerah-journey-theatre"]', scrollOffset: -80 },
   { name: "seerah-journey-thawr-1440-dark-rtl", path: "/seerah", search: "?journey=hijrah-thawr", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-journey-stop="hijrah-thawr"]', scrollSelector: '[data-visual="seerah-journey-theatre"]', scrollOffset: -80 },
-  { name: "seerah-journey-theatre-390-dark-rtl", path: "/seerah", width: 390, height: 844, theme: "dark", language: "ar", readySelector: '[data-visual="seerah-journey-theatre"]', scrollSelector: '[data-visual="seerah-journey-theatre"]', scrollOffset: -80 },
+  { name: "seerah-journey-theatre-390-dark-rtl", path: "/seerah", width: 390, height: 844, theme: "dark", language: "ar", reference: "artifacts/visual-references/approved/06_seerah_hijrah.png", readySelector: '[data-visual="seerah-journey-theatre"]', scrollSelector: '[data-visual="seerah-journey-theatre"]', scrollOffset: -80 },
   { name: "seerah-stage-hijrah-1440-dark-rtl", path: "/seerah", search: "?chapter=hijra-to-madinah", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-chapter-stage="hijra-to-madinah"]', scrollSelector: '[data-visual="seerah-chapter-stage"]', scrollOffset: -80 },
   { name: "seerah-stage-hajj-1440-dark-rtl", path: "/seerah", search: "?chapter=farewell-hajj", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-chapter-stage="farewell-hajj"]', scrollSelector: '[data-visual="seerah-chapter-stage"]', scrollOffset: -80 },
   { name: "seerah-stage-hijrah-390-dark-rtl", path: "/seerah", search: "?chapter=hijra-to-madinah", width: 390, height: 844, theme: "dark", language: "ar", readySelector: '[data-chapter-stage="hijra-to-madinah"]', scrollSelector: '[data-visual="seerah-chapter-stage"]', scrollOffset: -80 },
@@ -113,9 +115,9 @@ export const cases = [
   { name: "kids-media-shelf-1440-dark-rtl", path: "/kids", width: 1440, height: 1000, theme: "dark", language: "ar", scrollSelector: '[data-visual="media-library"]', scrollOffset: -80 },
   { name: "kids-source-panel-1440-dark-rtl", path: "/kids", width: 1440, height: 1000, theme: "dark", language: "ar", clickText: "افتح القصة", scrollSelector: '[data-visual="kids-source-panel"]', scrollOffset: -140 },
   { name: "noor-theatre-1672-dark-rtl", path: "/noor", search: "?ceremony=0", width: 1672, height: 941, theme: "dark", language: "ar", readySelector: '[data-visual="noor-theatre"]', scrollSelector: '[data-visual="noor-theatre"]', scrollOffset: -20 },
-  { name: "noor-theatre-1440-dark-rtl", path: "/noor", search: "?ceremony=0", width: 1440, height: 900, theme: "dark", language: "ar", readySelector: '[data-visual="noor-theatre"]', scrollSelector: '[data-visual="noor-theatre"]', scrollOffset: -20 },
+  { name: "noor-theatre-1440-dark-rtl", path: "/noor", search: "?ceremony=0", width: 1440, height: 900, theme: "dark", language: "ar", reference: "artifacts/visual-references/candidates/04_noor_media_theatre.png", readySelector: '[data-visual="noor-theatre"]', scrollSelector: '[data-visual="noor-theatre"]', scrollOffset: -20 },
   { name: "noor-theatre-768-dark-rtl", path: "/noor", search: "?ceremony=0", width: 768, height: 1024, theme: "dark", language: "ar", readySelector: '[data-visual="noor-theatre"]', scrollSelector: '[data-visual="noor-theatre"]', scrollOffset: -20 },
-  { name: "noor-theatre-390-dark-rtl", path: "/noor", search: "?ceremony=0", width: 390, height: 844, theme: "dark", language: "ar", readySelector: '[data-visual="noor-theatre"]', scrollSelector: '[data-visual="noor-theatre"]', scrollOffset: -20 },
+  { name: "noor-theatre-390-dark-rtl", path: "/noor", search: "?ceremony=0", width: 390, height: 844, theme: "dark", language: "ar", reference: "artifacts/visual-references/candidates/04_noor_media_theatre.png", readySelector: '[data-visual="noor-theatre"]', scrollSelector: '[data-visual="noor-theatre"]', scrollOffset: -20 },
   { name: "noor-theatre-360-light-ltr", path: "/noor", search: "?ceremony=0", width: 360, height: 800, theme: "light", language: "en", readySelector: '[data-visual="noor-theatre"]', scrollSelector: '[data-visual="noor-theatre"]', scrollOffset: -20 },
   { name: "manuscript-gallery-1440-dark-rtl", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="manuscript-gallery"]', scrollSelector: '[data-visual="manuscript-gallery"]', scrollOffset: -80 },
   { name: "manuscript-gallery-390-light-ltr", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 390, height: 844, theme: "light", language: "en", readySelector: '[data-visual="manuscript-gallery"]', scrollSelector: '[data-visual="manuscript-gallery"]', scrollOffset: -80 },
@@ -129,6 +131,128 @@ export const cases = [
   { name: "compare-islamic-knowledge-1440-dark-rtl", path: "/islamic-knowledge", width: 1440, height: 1000, theme: "dark", language: "ar" },
   { name: "compare-seerah-1440-dark-rtl", path: "/seerah", width: 1440, height: 1000, theme: "dark", language: "ar" },
 ];
+
+// ---------------------------------------------------------------------------
+// Reference comparison: dependency-free PNG decoder + pixel diff.
+// ---------------------------------------------------------------------------
+// The reference pack ships lossless PNGs. To report a measured verdict instead
+// of an assertion-free claim, a captured route is rendered to PNG (lossless)
+// and decoded here alongside its reference PNG. A deterministic pixel diff is
+// only meaningful when both images share dimensions; otherwise the comparison
+// is recorded as a size mismatch and the caller falls back to structural
+// evidence (element hooks, geometry, transforms, sampled canvas pixels).
+function decodePng(buffer) {
+  if (buffer.length < 8) throw new Error("PNG decode: buffer too small");
+  const signature = buffer.subarray(0, 8);
+  const expected = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  if (!signature.equals(expected)) throw new Error("PNG decode: not a PNG file");
+
+  let width = 0;
+  let height = 0;
+  let bitDepth = 0;
+  let colorType = 0;
+  let interlace = 0;
+  const idatChunks = [];
+  let offset = 8;
+  while (offset < buffer.length) {
+    const length = buffer.readUInt32BE(offset);
+    const type = buffer.subarray(offset + 4, offset + 8).toString("latin1");
+    const data = buffer.subarray(offset + 8, offset + 8 + length);
+    if (type === "IHDR") {
+      width = data.readUInt32BE(0);
+      height = data.readUInt32BE(4);
+      bitDepth = data[8];
+      colorType = data[9];
+      interlace = data[10];
+    } else if (type === "IDAT") {
+      idatChunks.push(data);
+    } else if (type === "IEND") {
+      break;
+    }
+    offset += 12 + length;
+    if (offset > buffer.length) throw new Error("PNG decode: truncated chunk stream");
+  }
+  if (interlace !== 0) throw new Error(`PNG decode: interlaced PNGs are not supported (${width}x${height})`);
+  if (bitDepth !== 8) throw new Error(`PNG decode: only 8-bit PNGs are supported (${width}x${height})`);
+  if (colorType !== 2 && colorType !== 6) throw new Error(`PNG decode: only RGB/RGBA PNGs are supported (${width}x${height})`);
+
+  const raw = inflateSync(Buffer.concat(idatChunks));
+  const channels = colorType === 6 ? 4 : 3;
+  const stride = width * channels;
+  const pixels = Buffer.alloc(width * height * channels);
+  let pos = 0;
+  for (let row = 0; row < height; row += 1) {
+    const filter = raw[pos];
+    pos += 1;
+    const rowStart = row * stride;
+    const prevRowStart = row > 0 ? (row - 1) * stride : 0;
+    for (let i = 0; i < stride; i += 1) {
+      const rawByte = raw[pos];
+      pos += 1;
+      let recon;
+      if (filter === 0) {
+        recon = rawByte;
+      } else if (filter === 1) {
+        recon = (rawByte + (i >= channels ? pixels[rowStart + i - channels] : 0)) & 0xff;
+      } else if (filter === 2) {
+        recon = (rawByte + (row > 0 ? pixels[prevRowStart + i] : 0)) & 0xff;
+      } else if (filter === 3) {
+        const left = i >= channels ? pixels[rowStart + i - channels] : 0;
+        const up = row > 0 ? pixels[prevRowStart + i] : 0;
+        recon = (rawByte + ((left + up) >>> 1)) & 0xff;
+      } else if (filter === 4) {
+        const left = i >= channels ? pixels[rowStart + i - channels] : 0;
+        const up = row > 0 ? pixels[prevRowStart + i] : 0;
+        const upLeft = row > 0 && i >= channels ? pixels[prevRowStart + i - channels] : 0;
+        let p = left + up - upLeft;
+        const pa = Math.abs(p - left);
+        const pb = Math.abs(p - up);
+        const pc = Math.abs(p - upLeft);
+        recon = (rawByte + (pa <= pb && pa <= pc ? left : pb <= pc ? up : upLeft)) & 0xff;
+      } else {
+        throw new Error(`PNG decode: unsupported filter type ${filter}`);
+      }
+      pixels[rowStart + i] = recon;
+    }
+  }
+  return { width, height, channels, pixels };
+}
+
+function diffPng(captured, reference, tolerance = 8) {
+  if (captured.width !== reference.width || captured.height !== reference.height) {
+    return {
+      sizeMismatch: true,
+      captured: { width: captured.width, height: captured.height, channels: captured.channels },
+      reference: { width: reference.width, height: reference.height, channels: reference.channels },
+    };
+  }
+  const count = captured.width * captured.height * captured.channels;
+  let sumAbs = 0;
+  let sumSq = 0;
+  let maxDiff = 0;
+  let withinTolerance = 0;
+  for (let i = 0; i < count; i += 1) {
+    const delta = Math.abs(captured.pixels[i] - reference.pixels[i]);
+    sumAbs += delta;
+    sumSq += delta * delta;
+    if (delta > maxDiff) maxDiff = delta;
+    if (delta <= tolerance) withinTolerance += 1;
+  }
+  const meanAbsDiff = sumAbs / count;
+  const rmse = Math.sqrt(sumSq / count);
+  return {
+    sizeMismatch: false,
+    width: captured.width,
+    height: captured.height,
+    channels: captured.channels,
+    tolerance,
+    meanAbsDiff: Number(meanAbsDiff.toFixed(4)),
+    rmse: Number(rmse.toFixed(4)),
+    maxDiff,
+    withinTolerancePct: Number(((100 * withinTolerance) / count).toFixed(2)),
+    verdict: meanAbsDiff < 2 ? "match" : "no-pixel-match",
+  };
+}
 
 async function main() {
 mkdirSync(outputDir, { recursive: true });
@@ -410,14 +534,67 @@ try {
       return (role === "button" || role === "link") && !node.name?.value;
     }).length;
 
+    const usePng = Boolean(testCase.reference);
     const screenshot = await session.send("Page.captureScreenshot", {
-      format: "jpeg",
-      quality: 86,
+      format: usePng ? "png" : "jpeg",
+      ...(usePng ? {} : { quality: 86 }),
       fromSurface: true,
       captureBeyondViewport: false,
     });
-    const screenshotPath = join(outputDir, `${testCase.name}.jpg`);
-    writeFileSync(screenshotPath, Buffer.from(screenshot.data, "base64"));
+    const screenshotBuffer = Buffer.from(screenshot.data, "base64");
+    const screenshotExt = usePng ? ".png" : ".jpg";
+    const screenshotPath = join(outputDir, `${testCase.name}${screenshotExt}`);
+    writeFileSync(screenshotPath, screenshotBuffer);
+
+    // Reference comparison: deterministic pixel diff against the approved
+    // reference PNG when a reference is declared on the case. The verdict is
+    // recorded verbatim (match / no-pixel-match / size-mismatch / error) so a
+    // row is never upgraded to visual parity on the strength of route liveness.
+    let comparison = null;
+    if (usePng) {
+      try {
+        const captured = decodePng(screenshotBuffer);
+        const referenceBuffer = readFileSync(resolve(repositoryRoot, testCase.reference));
+        const reference = decodePng(referenceBuffer);
+        comparison = diffPng(captured, reference);
+        comparison.referencePath = testCase.reference;
+      } catch (error) {
+        comparison = { reference: testCase.reference, error: error.message, verdict: "error" };
+      }
+    }
+
+    // Structural evidence for WebGL-heavy surfaces: canvas count, dimensions,
+    // WebGL context presence, and a sampled centre pixel. Used when a
+    // deterministic pixel diff against the reference is not achievable (for
+    // example when capture and reference dimensions differ). It confirms the
+    // live surface rendered something, not that it matches the reference.
+    const canvasEvidence = await session.send("Runtime.evaluate", {
+      expression: `(() => {
+        const canvases = [...document.querySelectorAll("canvas")];
+        return canvases.map((canvas) => {
+          const rect = canvas.getBoundingClientRect();
+          let webgl = false;
+          try { webgl = Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl")); } catch {}
+          let sample = null;
+          try {
+            const ctx2d = canvas.getContext("2d");
+            if (ctx2d && canvas.width > 0 && canvas.height > 0) {
+              const data = ctx2d.getImageData(Math.floor(canvas.width / 2), Math.floor(canvas.height / 2), 1, 1).data;
+              sample = { r: data[0], g: data[1], b: data[2], a: data[3] };
+            }
+          } catch {}
+          return {
+            width: canvas.width,
+            height: canvas.height,
+            rectWidth: Math.round(rect.width),
+            rectHeight: Math.round(rect.height),
+            webgl,
+            sample,
+          };
+        });
+      })()`,
+      returnByValue: true,
+    });
 
     const newEvents = session.events.slice(eventStart);
     const runtimeErrors = newEvents
@@ -433,6 +610,8 @@ try {
     report.push({
       ...testCase,
       screenshot: screenshotPath.replaceAll("\\", "/"),
+      comparison,
+      canvasEvidence: canvasEvidence.result?.value ?? null,
       ...diagnostics.result.value,
       unnamedInteractive,
       runtimeErrors,
@@ -462,6 +641,24 @@ try {
     reportPath,
     `${JSON.stringify({ origin, reducedMotion: true, cases: withExpectations }, null, 2)}\n`,
   );
+
+  const compared = withExpectations.filter((item) => item.comparison);
+  const comparisonReport = {
+    origin,
+    comparedCount: compared.length,
+    cases: compared.map((item) => ({
+      name: item.name,
+      screenshot: item.screenshot,
+      comparison: item.comparison,
+    })),
+  };
+  const comparisonPath = join(outputDir, "comparison-report.json");
+  writeFileSync(comparisonPath, `${JSON.stringify(comparisonReport, null, 2)}\n`);
+  const matches = compared.filter((item) => item.comparison.verdict === "match");
+  const mismatches = compared.filter((item) => item.comparison.verdict === "no-pixel-match");
+  const sizeMismatches = compared.filter((item) => item.comparison.sizeMismatch === true);
+  const errors = compared.filter((item) => item.comparison.verdict === "error");
+  console.log(`Reference comparisons: ${compared.length} cases (matches: ${matches.length}, no-pixel-match: ${mismatches.length}, size-mismatch: ${sizeMismatches.length}, errors: ${errors.length}).`);
 
   const failed = withExpectations.filter((item) => !item.applicationMounted || !item.originMatches || item.horizontalOverflow || item.runtimeErrors.length || item.visiblyUnnamedInteractive.length || !item.matchesDeclaredLanguage || !item.matchesDeclaredDirection);
   console.log(`Visual evidence captured: ${withExpectations.length} cases.`);

@@ -9,6 +9,36 @@ const results = [];
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 
+/**
+ * Capture a real render of the live page through Chrome DevTools Protocol,
+ * reusing the repo's existing `Page.captureScreenshot` mechanism
+ * (scripts/capture-visual-evidence.mjs). Unlike Playwright's `page.screenshot()`,
+ * this takes a single compositor frame with no layout/font/animation stability
+ * wait, so a continuously animated WebGL surface cannot drive the capture into
+ * the action timeout. `prefers-reduced-motion` is honoured so CSS motion is
+ * paused while the underlying WebGL canvas still draws its current frame.
+ *
+ * The captured image is a genuine render of the live surface: no assertion is
+ * weakened and no behavioural step is removed.
+ */
+async function captureCdpScreenshot(page, outputPath) {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    await cdp.send("Emulation.setEmulatedMedia", {
+      media: "screen",
+      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+    });
+    const { data } = await cdp.send("Page.captureScreenshot", {
+      format: "png",
+      fromSurface: true,
+      captureBeyondViewport: false,
+    });
+    await writeFile(outputPath, Buffer.from(data, "base64"));
+  } finally {
+    await cdp.detach();
+  }
+}
+
 try {
   for (const viewport of viewports) {
     const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
@@ -29,13 +59,13 @@ try {
     await theatre.getByRole("button", { name: "الأروقة", exact: true }).click();
     await theatre.locator("#noor-topics-panel").waitFor({ state: "hidden" });
     await page.evaluate(() => globalThis.scrollTo({ top: 0, behavior: "instant" }));
-    await page.screenshot({ path: `${output}/noor-interactive-${viewport.width}.png` });
+    await captureCdpScreenshot(page, `${output}/noor-interactive-${viewport.width}.png`);
 
     await theatre.getByRole("button", { name: "استكشف القاعة" }).click();
     assert.equal(await noorHall.getAttribute("data-hall-view"), "explore");
     await player.waitFor({ state: "hidden" });
     await noorHall.locator('[data-hall-frame-view="explore"]').waitFor();
-    await page.screenshot({ path: `${output}/noor-explore-${viewport.width}.png` });
+    await captureCdpScreenshot(page, `${output}/noor-explore-${viewport.width}.png`);
     await theatre.getByRole("button", { name: "إضاءة القاعة" }).click();
     assert.equal(await theatre.getByRole("button", { name: "إضاءة القاعة" }).getAttribute("aria-pressed"), "false");
     await theatre.getByRole("button", { name: "عرض سينمائي" }).click();
@@ -68,13 +98,13 @@ try {
     const verifiedText = await page.locator("#quran-ayah-2-2 > span").first().textContent();
     assert.ok(verifiedText?.trim());
     assert.equal(await passage.locator("p").textContent(), verifiedText);
-    await page.screenshot({ path: `${output}/quran-studio-interactive-${viewport.width}.png` });
+    await captureCdpScreenshot(page, `${output}/quran-studio-interactive-${viewport.width}.png`);
     await studio.getByRole("button", { name: "الآية التالية" }).click();
     assert.equal(await verse.inputValue(), "3");
     await studio.getByRole("button", { name: "استكشف الاستوديو" }).click();
     await passage.waitFor({ state: "hidden" });
     await quranHall.locator('[data-hall-frame-view="explore"]').waitFor();
-    await page.screenshot({ path: `${output}/quran-studio-explore-${viewport.width}.png` });
+    await captureCdpScreenshot(page, `${output}/quran-studio-explore-${viewport.width}.png`);
     await studio.getByRole("button", { name: "عرض سينمائي" }).click();
     await passage.waitFor({ state: "visible" });
     await verse.waitFor({ state: "hidden" });

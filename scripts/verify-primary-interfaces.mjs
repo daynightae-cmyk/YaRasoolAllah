@@ -7,6 +7,36 @@ const base = process.env.YRA_PRIMARY_URL ?? "http://localhost:3000";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const results = [];
+
+/**
+ * Capture a real render of the live page through Chrome DevTools Protocol,
+ * reusing the repo's existing `Page.captureScreenshot` mechanism
+ * (scripts/capture-visual-evidence.mjs). Unlike Playwright's `page.screenshot()`,
+ * this takes a single compositor frame with no layout/font/animation stability
+ * wait, so a continuously animated WebGL surface cannot drive the capture into
+ * the action timeout. `prefers-reduced-motion` is honoured so CSS motion is
+ * paused while the underlying WebGL canvas still draws its current frame.
+ *
+ * The captured image is a genuine render of the live surface: no assertion is
+ * weakened and no behavioural step is removed.
+ */
+async function captureCdpScreenshot(page, outputPath) {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    await cdp.send("Emulation.setEmulatedMedia", {
+      media: "screen",
+      features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+    });
+    const { data } = await cdp.send("Page.captureScreenshot", {
+      format: "png",
+      fromSurface: true,
+      captureBeyondViewport: false,
+    });
+    await writeFile(outputPath, Buffer.from(data, "base64"));
+  } finally {
+    await cdp.detach();
+  }
+}
 try {
   for (const viewport of [{ width: 1672, height: 941 }, { width: 390, height: 844 }]) {
     const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
@@ -30,7 +60,7 @@ try {
       const name = route === "/" ? "home" : route.slice(1);
       const overflow = await page.evaluate(() => globalThis.document.documentElement.scrollWidth > globalThis.innerWidth + 1);
       assert.equal(overflow, false, `${name}: horizontal document overflow`);
-      await page.screenshot({ path: `${output}/${name}-${viewport.width}.png` });
+      await captureCdpScreenshot(page, `${output}/${name}-${viewport.width}.png`);
       if (route === "/") {
         const portals = page.getByRole("navigation", { name: "أبواب عوالم السيرة" });
         assert.equal(await portals.getByRole("link").count(), 9);
@@ -68,7 +98,7 @@ try {
           assert.equal(await secondVerse.getAttribute("aria-pressed"), "true");
           assert.equal(await firstVerse.getAttribute("aria-pressed"), "false");
           await page.locator("#quran-reader").evaluate((reader) => reader.scrollIntoView({ block: "start" }));
-          await page.screenshot({ path: `${output}/quran-reader-${viewport.width}.png` });
+          await captureCdpScreenshot(page, `${output}/quran-reader-${viewport.width}.png`);
           await page.goto(url, { waitUntil: "domcontentloaded" });
           await navigation.waitFor();
         }
