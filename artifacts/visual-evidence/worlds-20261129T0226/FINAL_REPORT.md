@@ -107,7 +107,7 @@ No unique work was deleted. `artifacts/`, `research/`, `docs/` (Class D) are pre
 
 | Item | Status |
 |------|--------|
-| Code SHA pushed | `39c3754a2a3f8f135863ec682daca4cc445fe451` = `origin/main` ✅ verified |
+| Code SHA pushed | `39984af463ad4438450d25359984b6caf95b66a3` = `origin/main` ✅ verified |
 | Remote SHA match | `git ls-remote origin main` → identical to local HEAD ✅ |
 | Production URL | `https://www.yarasoolallah.it.com` |
 | Production deploy | **Not performed** — `www.yarasoolallah.it.com` is owned by neither authenticated Vercel scope (`daynightae-cmyks-projects`, `vv-f7a2799f`) and no `VERCEL_TOKEN` exists on this host. The deployed revision can only be attested by chunk comparison against the local build of `0c1be67a` (same limitation recorded in Phase 13 acceptance, field 15). |
@@ -131,7 +131,7 @@ No unique work was deleted. `artifacts/`, `research/`, `docs/` (Class D) are pre
 ## Deliverables
 
 1. Code: committed + pushed to `origin/main` at `0c1be67a` (two batches).
-2. Evidence: `artifacts/visual-evidence/worlds-20261129T0226/` — **84 world screenshots** (all 7 worlds complete) + per-shot diagnostics; re-runnable harness `scripts/capture-world-evidence.mjs`.
+2. Evidence: `artifacts/visual-evidence/worlds-20261129T0226/` — **84 world screenshots** (all 7 worlds complete) + per-shot diagnostics; all 84 JPEGs validated with a valid SOI marker; `world-evidence-report.json` valid (30 cases from the final capture run); re-runnable harness `scripts/capture-world-evidence.mjs`.
 3. Tests: `scripts/seerah-world-roads.test.ts` (12 new) + updated `scripts/seerah-world-contract.test.ts`; full `test:p0` = 759/759.
 4. This report: `artifacts/visual-evidence/worlds-20261129T0226/FINAL_REPORT.md`.
 
