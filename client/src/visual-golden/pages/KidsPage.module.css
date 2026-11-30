@@ -749,7 +749,200 @@
   .safetyBand { margin-inline: 0.7rem; }
   .exploreRail { margin-inline: 0.7rem; }
 }
+/* ==========================================================================
+   SEERAH KIDS FILMS — immersive film hall (added vitality layer)
+   Glass cards, staggered entrance, channel-care badges, poster wraps.
+   ========================================================================== */
+.seerahFilmsHall {
+  margin: 1.1rem 1.3rem 1.6rem;
+  padding: 0;
+}
+.filmsHallHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.filmsHallHead h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+.filmsHallKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.filmGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.95rem;
+}
+.filmCell { margin: 0; }
+.filmGrid li { list-style: none; }
+.filmCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 320px;
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-panel);
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+  transition: transform 260ms var(--ease-smooth), border-color 260ms var(--ease-smooth), box-shadow 260ms var(--ease-smooth);
+  animation: filmEntry 700ms var(--ease-smooth) both;
+  opacity: 0;
+}
+.filmCard:nth-child(odd) { animation-delay: 60ms; }
+.filmCard:nth-child(even) { animation-delay: 130ms; }
+.filmCard:nth-child(3n) { animation-delay: 200ms; }
+.filmCard:nth-child(4n) { animation-delay: 270ms; }
+.filmCard:nth-child(5n) { animation-delay: 340ms; }
+.filmCard:nth-child(6n) { animation-delay: 410ms; }
+.filmCard.entered { opacity: 1; }
+.filmCard:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--border-gold);
+  box-shadow: 0 28px 56px -20px rgba(0, 0, 0, 0.5), 0 0 32px rgba(212, 160, 23, 0.16);
+}
+.filmPosterWrap {
+  position: relative;
+  width: 100%;
+  height: 56%;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.filmPoster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 500ms var(--ease-smooth);
+  filter: saturate(1.05) contrast(1.04);
+}
+.filmCard:hover .filmPoster { transform: scale(1.08); }
+.filmPoster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0, rgba(3, 12, 10, 0.62) 45%, rgba(3, 12, 10, 0.88) 100%);
+  pointer-events: none;
+}
+.filmPlay {
+  position: absolute;
+  inset-inline-end: 14px;
+  bottom: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-700));
+  color: var(--navy-950);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  box-shadow: 0 10px 20px -6px rgba(212, 160, 23, 0.45);
+  transition: transform 180ms var(--ease-smooth), box-shadow 180ms var(--ease-smooth);
+  opacity: 0.9;
+}
+.filmCard:hover .filmPlay { transform: scale(1.12); opacity: 1; }
+.filmPlay svg { transform: translateX(1px); }
+.filmBody {
+  padding: 0.85rem 0.95rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+.filmBody h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.filmChannel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(212, 160, 23, 0.12);
+  border: 1px solid rgba(212, 160, 23, 0.35);
+  color: var(--text-gold);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  width: fit-content;
+}
+.filmDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-gold);
+  box-shadow: 0 0 8px var(--text-gold);
+}
+.filmMeta {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+.seeram {
+  position: relative;
+}
+.seeram::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--text-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--text-gold);
+}
+.seeramBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(6, 32, 28, 0.85);
+  color: var(--gold-300);
+  font-size: 0.62rem;
+  font-weight: 800;
+  border: 1px solid rgba(212, 160, 23, 0.4);
+}
+.seeramBadge svg { width: 12px; height: 12px; }
+
+@keyframes filmEntry {
+  from { opacity: 0; transform: translateY(22px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .heroPrimary:hover, .heroGhost:hover,
   .exploreCard:hover { transform: none; }
+  .filmCard { animation: none; opacity: 1; transform: none; }
+  .filmCard:hover { transform: none; }
 }

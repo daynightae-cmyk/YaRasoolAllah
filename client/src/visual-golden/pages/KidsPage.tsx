@@ -18,6 +18,7 @@ import {
   GraduationCap,
   ScrollText,
   Sparkles,
+  Play,
 } from "lucide-react";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -83,6 +84,7 @@ export function KidsPage() {
   const [colorSessions, setColorSessions] = useState(0);
   const [activeRoom, setActiveRoom] = useState<"stories" | "parents">("stories");
   const [activeAdaptationId, setActiveAdaptationId] = useState("");
+  const [activeFilmId, setActiveFilmId] = useState("");
   const [ageFilter, setAgeFilter] = useState<AgeBandFilter>("all");
   const [topicFilter, setTopicFilter] = useState<KidsTopicId | "all">("all");
   const recordReadingProgress = useInstitution((state) => state.recordReadingProgress);
@@ -468,38 +470,55 @@ export function KidsPage() {
                 </button>
               ))}
             </div>
-            <ul className={styles.adaptGrid} aria-label="قائمة التكييفات المحلية">
+            <div className={styles.filmsHallHead}>
+              <span className={styles.filmsHallKicker}><Film size={15} aria-hidden="true" /> واحة سينما السيرة · رعاية قنوات</span>
+              <h2>قاعة أفلام السيرة النبوية</h2>
+            </div>
+            <ul className={styles.filmGrid} aria-label="قاعة أفلام السيرة النبوية">
               {visibleStories.map((story, index) => {
                 const isSeen = seen.includes(story.adaptationId);
                 const isCurrent = story.adaptationId === activeAdaptationId;
                 const topic = kidsTopicForAdaptation(story.adaptationId);
                 return (
-                  <li key={story.adaptationId}>
-                    <article className={styles.adaptCard} data-seen={isSeen} data-current={isCurrent}>
-                      <span className={styles.adaptIndex} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                      <div className={styles.adaptBody}>
-                        <h3>{story.titleAr}</h3>
-                        <p>{story.summaryAr}</p>
-                        <div className={styles.adaptMeta}>
-                          <span>{ageBandLabel(story.ageBand)}</span>
-                          {topic ? <span>{topic.labelAr}</span> : null}
-                          {story.channelCare ? <span>رعاية القناة: {story.channelCare}</span> : null}
-                          {story.sourceIds.length > 0 ? <span>{story.sourceIds.length} مصادر</span> : null}
-                          {isSeen ? <span className={styles.adaptSeen}>فُتحت</span> : null}
+                  <li key={story.adaptationId} className={styles.filmCell}>
+                    <article
+                      className={`${styles.filmCard} ${isSeen ? styles.filmSeen : ''} ${isCurrent ? styles.filmActive : ''}`}
+                      data-seen={isSeen}
+                      data-current={isCurrent}
+                    >
+                      <div className={styles.filmPosterWrap}>
+                        <img className={styles.filmPoster} src={story.img} alt="" loading="lazy" decoding="async" />
+                        <div className={styles.filmPlay} aria-hidden="true">
+                          <Play size={18} />
                         </div>
+                        <span className={styles.seeramBadge}><Star size={12} aria-hidden="true" /> سيزيرة</span>
+                        {story.channelCare ? (
+                          <span className={styles.filmChannel}><span className={styles.filmDot} aria-hidden="true" /> رعاية: {story.channelCare}</span>
+                        ) : null}
                       </div>
-                      <button
-                        type="button"
-                        className="btn-gold"
-                        onClick={() => {
-                          setActiveAdaptationId(story.adaptationId);
-                          markSeen(story.adaptationId);
-                          setTheatre(true);
-                        }}
-                        aria-label={`فتح ${story.titleAr}`}
-                      >
-                        افتح القصة
-                      </button>
+                      <div className={styles.filmBody}>
+                        <h3>{story.titleAr}</h3>
+                        <div className={styles.filmMeta}>
+                          <span>{ageBandLabel(story.ageBand)}</span>
+                          {topic ? <span>· {topic.labelAr}</span> : null}
+                          {story.sourceIds.length > 0 ? <span>· {story.sourceIds.length} مصادر</span> : null}
+                          {isSeen ? <span className={styles.adaptSeen}>· فُتحت</span> : null}
+                        </div>
+                        <p>{story.summaryAr}</p>
+                        <button
+                          type="button"
+                          className="btn-gold"
+                          onClick={() => {
+                            setActiveAdaptationId(story.adaptationId);
+                            setActiveFilmId(story.adaptationId);
+                            markSeen(story.adaptationId);
+                            setTheatre(true);
+                          }}
+                          aria-label={`فتح ${story.titleAr}`}
+                        >
+                          ابدأ الفيلم
+                        </button>
+                      </div>
                     </article>
                   </li>
                 );

@@ -1228,8 +1228,99 @@ function buildTerrainScene(
   });
   context.registerDisposable(() => {
     stopAmbientSound();
-    canvas.removeEventListener("pointerdown", enableSoundOnce);
+    renderer.domElement.removeEventListener("pointerdown", enableSoundOnce);
     window.removeEventListener("keydown", enableSoundOnce);
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Ambient visual life: dust motes, lantern glows, solar pulse.       */
+  /* Pure geometry + materials — no faces, no persons, no depiction.    */
+  /* ------------------------------------------------------------------ */
+
+  /* Dust motes: slow-drifting specks that catch the low sun, keyed to
+     scene palette so they read as part of the atmosphere, not noise.   */
+  const moteCount = context.graphicsTier === "low" ? 180 : 340;
+  const motePositions = new Float32Array(moteCount * 3);
+  const moteOffsets = new Float32Array(moteCount);
+  const moteSpeeds = new Float32Array(moteCount);
+  for (let i = 0; i < moteCount; i += 1) {
+    motePositions[i * 3] = (random() - 0.5) * 86;
+    motePositions[i * 3 + 1] = 1.2 + random() * 10;
+    motePositions[i * 3 + 2] = (random() - 0.5) * 86;
+    moteOffsets[i] = random() * Math.PI * 2;
+    moteSpeeds[i] = 0.06 + random() * 0.14;
+  }
+  const moteGeometry = new THREE.BufferGeometry();
+  moteGeometry.setAttribute("position", new THREE.BufferAttribute(motePositions, 3));
+  const moteMaterial = new THREE.PointsMaterial({
+    map: glowTexture,
+    color: new THREE.Color(config.sun).lerp(new THREE.Color(config.fog), 0.35),
+    size: 0.28,
+    sizeAttenuation: true,
+    transparent: true,
+    opacity: 0.45,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const motes = new THREE.Points(moteGeometry, moteMaterial);
+  motes.frustumCulled = false;
+  scene3.add(motes);
+  context.registerDisposable(() => {
+    moteGeometry.dispose();
+    moteMaterial.dispose();
+  });
+
+  /* Lantern glows: warm soft orbs hanging above camp markers where they
+     exist, purely atmospheric — no functional light claim.             */
+  const lanternSites: [number, number][] =
+    config.eventId === "khandaq"
+      ? [[9.5, 7], [11.5, 5]]
+      : config.eventId === "khaybar"
+      ? [[-6, 6], [8, -4]]
+      : config.eventId === "hijra-start" || config.eventId === "tabuk"
+      ? [[-6, -4], [2, 2], [6, -6]]
+      : [];
+  const lanternGeo = new THREE.SphereGeometry(0.26, 10, 10);
+  const lanternMat = new THREE.MeshStandardMaterial({
+    color: config.sun,
+    emissive: config.sun,
+    emissiveIntensity: 0.9,
+    roughness: 1,
+    transparent: true,
+    opacity: 0.85,
+  });
+  const lanterns: THREE.Mesh[] = [];
+  for (const [lx, lz] of lanternSites) {
+    const ly = height(lx, lz);
+    const orb = new THREE.Mesh(lanternGeo, lanternMat);
+    orb.position.set(lx, ly + 2.4, lz);
+    orb.castShadow = context.shadowsEnabled;
+    scene3.add(orb);
+    lanterns.push(orb);
+  }
+  context.registerDisposable(() => {
+    lanternGeo.dispose();
+    lanternMat.dispose();
+  });
+
+  /* Solar pulse: a slow gentle throb on the sun sprite so daylight
+     scenes feel alive without animation gameplay. */
+  let sunPulseT = 0;
+  const sunPulse = (delta: number) => {
+    sunPulseT += delta * 0.5;
+    const k = 0.88 + Math.sin(sunPulseT) * 0.06;
+    sunSprite.scale.setScalar(34 * k);
+    sunHalo.scale.setScalar(96 * k);
+    moteMaterial.opacity = 0.35 + Math.abs(Math.sin(sunPulseT * 0.7)) * 0.18;
+    moteMaterial.needsUpdate = true;
+    lanterns.forEach((lantern) => {
+      const breathe = 0.92 + Math.sin(sunPulseT + lantern.position.x) * 0.08;
+      lantern.scale.setScalar(breathe);
+    });
+  };
+
+  context.registerDisposable(() => {
+    for (const dispose of dressingDisposables) dispose();
   });
 
   /* Observer-node beacons: a brass ring + light column per station. */
@@ -1375,6 +1466,22 @@ function buildTerrainScene(
   return {
     frame(delta) {
       dust.rotation.y += delta * 0.008;
+      sunPulse(delta);
+      const mpos = moteGeometry.attributes.position.array as Float32Array;
+      const sunDir = new THREE.Vector3(-0.58, 0.36, 0.72).normalize();
+      for (let i = 0; i < moteCount; i += 1) {
+        // Slow drift along wind direction with gentle vertical sway.
+        mpos[i * 3] += sunDir.x * moteSpeeds[i] * delta * 6;
+        mpos[i * 3 + 2] += sunDir.z * moteSpeeds[i] * delta * 6;
+        mpos[i * 3 + 1] += Math.sin(sunPulseT + moteOffsets[i]) * delta * 0.12;
+        // Wrap around the scene so the field never empties.
+        if (mpos[i * 3] > 44) mpos[i * 3] = -44;
+        if (mpos[i * 3] < -44) mpos[i * 3] = 44;
+        if (mpos[i * 3 + 2] > 44) mpos[i * 3 + 2] = -44;
+        if (mpos[i * 3 + 2] < -44) mpos[i * 3 + 2] = 44;
+        if (mpos[i * 3 + 1] < 0.6) mpos[i * 3 + 1] = 11.2;
+      }
+      moteGeometry.attributes.position.needsUpdate = true;
       if (travel) {
         travel.t = Math.min(1, travel.t + delta / 1.6);
         const k = easeInOut(travel.t);
