@@ -539,6 +539,52 @@ function buildTerrainScene(
       bankGeo.dispose();
       bankMat.dispose();
     });
+
+    // Camp-overlook markers: a banner post, an abstract shield, supply crates.
+    // Generic geometry only — no figures, no combat depiction.
+    const campMat = new THREE.MeshStandardMaterial({ color: 0x8a5a2e, roughness: 1 });
+    const bannerPoleGeo = new THREE.CylinderGeometry(0.05, 0.05, 4, 6);
+    const bannerGeo = new THREE.PlaneGeometry(1.6, 1.1);
+    const shieldGeo = new THREE.CircleGeometry(0.7, 16);
+    const crateGeo = new THREE.BoxGeometry(0.9, 0.7, 0.9);
+
+    const bannerPost = new THREE.Mesh(bannerPoleGeo, campMat);
+    bannerPost.position.set(9.5, height(9.5, 7) + 2, 7);
+    bannerPost.castShadow = context.shadowsEnabled;
+    scene3.add(bannerPost);
+
+    const banner = new THREE.Mesh(bannerGeo, campMat);
+    banner.position.set(9.5, height(9.5, 7) + 4, 7);
+    banner.rotation.x = Math.PI / 2;
+    banner.rotation.z = Math.PI / 6;
+    banner.castShadow = context.shadowsEnabled;
+    scene3.add(banner);
+
+    const shield = new THREE.Mesh(shieldGeo, campMat);
+    shield.position.set(11.5, height(11.5, 5) + 0.8, 5);
+    shield.rotation.x = Math.PI / 2;
+    shield.castShadow = context.shadowsEnabled;
+    scene3.add(shield);
+
+    const crateMat = new THREE.MeshStandardMaterial({ color: 0x6b5a42, roughness: 1 });
+    const crates: [number, number][] = [
+      [10.5, 6.5], [11.2, 7.2], [9.8, 5.8], [12.0, 5.4],
+    ];
+    for (const [cx, cz] of crates) {
+      const crate = new THREE.Mesh(crateGeo, crateMat);
+      crate.position.set(cx, height(cx, cz) + 0.35, cz);
+      crate.castShadow = context.shadowsEnabled;
+      scene3.add(crate);
+    }
+
+    dressingDisposables.push(() => {
+      bannerPoleGeo.dispose();
+      bannerGeo.dispose();
+      shieldGeo.dispose();
+      crateGeo.dispose();
+      campMat.dispose();
+      crateMat.dispose();
+    });
   }
   if (config.kind === "settlement" || config.kind === "lanes") {
     // Historically plausible generic dwellings: mud/stone blocks with flat

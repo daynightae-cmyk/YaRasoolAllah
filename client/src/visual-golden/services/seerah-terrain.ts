@@ -109,11 +109,11 @@ const TERRAIN_SCENES: TerrainSceneConfig[] = [
     eventId: "khandaq",
     kind: "trench",
     seed: 502,
-    sky: "#0b1020",
-    fog: "#131a2e",
-    ground: "#4a4038",
-    rock: "#5c544a",
-    sun: "#9fb4ff",
+    sky: "#1a0f05",
+    fog: "#3a2a1a",
+    ground: "#5a4a38",
+    rock: "#6e5a4a",
+    sun: "#ffb84d",
     nodes: [
       {
         id: "trench-edge",
@@ -139,9 +139,17 @@ const TERRAIN_SCENES: TerrainSceneConfig[] = [
         position: [-2, 1.7, -14],
         lookAt: [2, 0, 2],
       },
+      {
+        id: "camp-overlook",
+        labelAr: "مطل على المخيم (تفسيري)",
+        noteAr:
+          "محطة overlooking على خيمة القيادة والمخيم المحصن خلف خط الخندق؛ المؤثرات هنا بعناصر بنائية عامة (راية، درع، صناديق) sans depiction للأفراد، والسياق من سجل غزوة الخندق.",
+        position: [10, 2.6, 6],
+        lookAt: [2, 1, -8],
+      },
     ],
     disclosureAr:
-      "إعادة بناء فنية ثلاثية الأبعاد لمبدأ الخندق — أبعاد تقريبية تعليمية، ليست مسحًا أثريًا ولا تمثيلًا للحصار أو القتال.",
+      "إعادة بناء فنية ثلاثية الأبعاد لمبدأ الخندق — سماء غروب شمس درامية وعناصر بنائية عامة (راية، درع، صناديق) مجردة، ليست مسحًا أثريًا ولا تمثيلًا للحصار أو القتال ولا تجسيدًا لأي شخصية.",
   },
   {
     eventId: "khaybar",

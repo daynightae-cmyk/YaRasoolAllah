@@ -1,0 +1,331 @@
+{
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "source": "RAR archive (D:\\Temp\\opencode\\yra-ref-archive) + existing approved references",
+  "scope": "YA RASOOL ALLAH only — not KNOUX STORE",
+  "honestyContract": "No prophetic/companion depiction, no combat, no gore, no gameplay. Terrain is artistic interpretation; scripture and governed records stay in the DOM.",
+  "uniqueImages": 30,
+  "newFromArchive": 20,
+  "alreadyInRepo": 10,
+  "entries": [
+    {
+      "id": "ref-01",
+      "file": "ChatGPT Image Nov 22, 2026, 07_44_10 AM-1.png",
+      "batch": "nov-22-concept",
+      "shaPrefix": "f4ec4a5cb3",
+      "description": "Command tent / war room with battle map table over a sunset valley. War-room command environment.",
+      "mappedTo": "command/war-room environment (concept target for leader's tent station)",
+      "status": "reference-only"
+    },
+    {
+      "id": "ref-02",
+      "file": "ChatGPT Image Nov 22, 2026, 07_44_13 AM-2.png",
+      "batch": "nov-22-concept",
+      "shaPrefix": "10c7398c01",
+      "description": "Desert camp with tents, camels, cooking fires. Desert camp world.",
+      "mappedTo": "seerah-terrain desert camp / oasis-forts family",
+      "status": "reference-only"
+    },
+    {
+      "id": "ref-03",
+      "file": "ChatGPT Image Nov 22, 2026, 07_44_16 AM-3.png",
+      "batch": "nov-22-concept",
+      "shaPrefix": "e284177572",
+      "description": "Command tent with map table and mountain vista. War-room command environment.",
+      "mappedTo": "command/war-room environment (concept target)",
+      "status": "reference-only"
+    },
+    {
+      "id": "ref-04",
+      "file": "ChatGPT Image Nov 22, 2026, 07_44_19 AM-4.png",
+      "batch": "nov-22-concept",
+      "shaPrefix": "a033fe1b71",
+      "description": "Madinah gate with caravan supply camp, map table, 'Caravan Supply Ledger' tablet. Settlement gate environment.",
+      "mappedTo": "settlement / gate environment (concept target)",
+      "status": "reference-only"
+    },
+    {
+      "id": "ref-05",
+      "file": "ChatGPT Image Nov 22, 2026, 07_44_25 AM-5.png",
+      "batch": "nov-22-concept",
+      "shaPrefix": "1d5ad899c9",
+      "description": "Fortified trench camp overlook: trench cut, ramparts, shields, drum, banner, compass, crates, vast valley with sunburst clouds.",
+      "mappedTo": "/seerah/terrain?event=khandaq (TerrainTheatre3D trench scene)",
+      "status": "implemented",
+      "implementedIn": [
+        "client/src/visual-golden/services/seerah-terrain.ts (khandaq scene: dramatic sunrise palette + camp-overlook node)",
+        "client/src/visual-golden/components/seerah/TerrainTheatre3D.tsx (banner post, abstract shield, supply crates as geometry markers)"
+      ],
+      "evidenceRoute": "/seerah/terrain?event=khandaq"
+    },
+    {
+      "id": "ref-06",
+      "file": "ChatGPT Image Nov 22, 2026, 07_44_31 AM-6.png",
+      "batch": "nov-22-concept",
+      "shaPrefix": "87f4c6401c",
+      "description": "Night desert camp: tent with lanterns, cooking fires, camels, horses, shields, crates, rugs, banners, distant watchtowers under starry sky.",
+      "mappedTo": "/seerah/terrain?event=hijra-start (arid-plain night scene)",
+      "status": "implemented",
+      "implementedIn": [
+        "client/src/visual-golden/services/seerah-terrain.ts (hijra-start arid-plain night scene)"
+      ],
+      "evidenceRoute": "/seerah/terrain?event=hijra-start"
+    },
+    {
+      "id": "ref-07",
+      "file": "ChatGPT Image Nov 22, 2026, 07_44_33 AM-7.png",
+      "batch": "nov-22-concept",
+      "shaPrefix": "a4a6fac30b",
+      "description": "Hijrah road: camel caravan crossing dunes in golden storm light, banner on rocky outcrop with engraved map stone, compass and astrolabe on rug, distant walled city.",
+      "mappedTo": "/seerah/terrain?event=hijra-start (arid-plain night scene)",
+      "status": "implemented",
+      "implementedIn": [
+        "client/src/visual-golden/services/seerah-terrain.ts (hijra-start arid-plain night scene)"
+      ],
+      "evidenceRoute": "/seerah/terrain?event=hijra-start"
+    },
+    {
+      "id": "ref-08",
+      "file": "ChatGPT Image Nov 22, 2026, 07_44_42 AM-8.png",
+      "batch": "nov-22-concept",
+      "shaPrefix": "764231ad50",
+      "description": "Grand war-room/library hybrid: arched Islamic architecture, lanterns, green banners, map tables, armillary sphere, astrolabe, compass, landscape relief model.",
+      "mappedTo": "library / command environment (concept target)",
+      "status": "reference-only"
+    },
+    {
+      "id": "ref-09",
+      "file": "ChatGPT Image Nov 22, 2026, 07_45_36 AM-9.png",
+      "batch": "nov-22-concept",
+      "shaPrefix": "764eb4aa6c",
+      "description": "Desert camp near an oasis: tent with shields, helmets, crates, water jugs, caravan camp smoke, horses at watering hole, palm trees, town on hillside at sunset.",
+      "mappedTo": "/seerah/terrain?event=khaybar (oasis-forts scene)",
+      "status": "implemented",
+      "implementedIn": [
+        "client/src/visual-golden/services/seerah-terrain.ts (khaybar oasis-forts scene)"
+      ],
+      "evidenceRoute": "/seerah/terrain?event=khaybar"
+    },
+    {
+      "id": "ref-10",
+      "file": "ChatGPT Image Nov 22, 2026, 07_45_46 AM-10.png",
+      "batch": "nov-22-concept",
+      "shaPrefix": "9ef4ec3c9f",
+      "description": "Ghazawat entrance gateway: 'YA RASOOL ALLAH — The Living Seerah — الغزوات' sign, green banners, map table, armillary sphere, lanterns, horses, tents, arched stone gateway framing valley city.",
+      "mappedTo": "Ghazawat entrance gateway (concept target)",
+      "status": "reference-only"
+    },
+    {
+      "id": "ref-11",
+      "file": "ChatGPT Image Nov 25, 2026, 01_30_52 AM.png",
+      "batch": "nov-25-ui",
+      "shaPrefix": "606aa60983",
+      "description": "Full UI: Ghazawat wing — nav (Home, Library, Manuscripts, Interactive Atlas, Personalities), sidebar index, Campaign Milestones / Expedition Routes / Objective / Seerah tabs, Supply Ledger panel, 5 bottom cards.",
+      "mappedTo": "Ghazawat page (existing)",
+      "status": "reference-only"
+    },
+    {
+      "id": "ref-12",
+      "file": "ChatGPT Image Nov 25, 2026, 01_31_13 AM.png",
+      "batch": "nov-25-ui",
+      "shaPrefix": "0fa0e2a1b",
+      "description": "Full UI: Personalities & Relationships — network key personalities, relationship key, key related locations, key relationship milestones.",
+      "mappedTo": "/relationships (RelationshipsPage)",
+      "status": "implemented",
+      "implementedIn": [
+        "client/src/visual-golden/pages/RelationshipsPage.tsx",
+        "client/src/visual-golden/data/relationships.ts"
+      ],
+      "evidenceRoute": "/relationships"
+    },
+    {
+      "id": "ref-13",
+      "file": "ChatGPT Image Nov 25, 2026, 01_31_22 AM.png",
+      "batch": "nov-25-ui",
+      "shaPrefix": "8e8e32afbd",
+      "description": "Full UI: Personalities & Relationships variant.",
+      "mappedTo": "/relationships (RelationshipsPage)",
+      "status": "implemented",
+      "implementedIn": [
+        "client/src/visual-golden/pages/RelationshipsPage.tsx",
+        "client/src/visual-golden/data/relationships.ts"
+      ],
+      "evidenceRoute": "/relationships"
+    },
+    {
+      "id": "ref-14",
+      "file": "ChatGPT Image Nov 25, 2026, 01_34_54 AM-1.png",
+      "batch": "nov-25-ui",
+      "shaPrefix": "ecd3784cf",
+      "description": "Full UI: Home page — 9 entry cards (Library, Qur'an, Hadith, Madinah, Hijrah, Ghazawat, Atlas, Timeline, Personalities).",
+      "mappedTo": "/" (HomePage),
+      "status": "implemented",
+      "implementedIn": [
+        "client/src/visual-golden/pages/HomePage.tsx"
+      ],
+      "evidenceRoute": "/"
+    },
+    {
+      "id": "ref-15",
+      "file": "ChatGPT Image Nov 25, 2026, 01_35_32 AM-2.png",
+      "batch": "nov-25-ui",
+      "shaPrefix": "502626d004",
+      "description": "Full UI: Archive Reference Library.",
+      "mappedTo": "/library (LibraryPage)",
+      "status": "implemented",
+      "implementedIn": [
+        "client/src/visual-golden/pages/LibraryPage.tsx"
+      ],
+      "evidenceRoute": "/library"
+    },
+    {
+      "id": "ref-16",
+      "file": "ChatGPT Image Nov 25, 2026, 01_35_36 AM-3.png",
+      "batch": "nov-25-ui",
+      "shaPrefix": "a94a5d89fc",
+      "description": "Full UI: Qur'an Knowledge Chamber.",
+      "mappedTo": "/quran (QuranPage)",
+      "status": "implemented",
+      "implementedIn": [
+        "client/src/visual-golden/pages/QuranPage.tsx"
+      ],
+      "evidenceRoute": "/quran"
+    },
+    {
+      "id": "ref-17",
+      "file": "ChatGPT Image Nov 25, 2026, 01_35_39 AM-4.png",
+      "batch": "nov-25-ui",
+      "shaPrefix": "c0a2c93093",
+      "description": "Full UI: Home / Library family variant.",
+      "mappedTo": "Home / Library family (existing pages)",
+      "status": "reference-only"
+    },
+    {
+      "id": "ref-18",
+      "file": "ChatGPT Image Nov 25, 2026, 01_35_52 AM-6.png",
+      "batch": "nov-25-ui",
+      "shaPrefix": "5c7b21a4a8",
+      "description": "Full UI: Home / Library family variant.",
+      "mappedTo": "Home / Library family (existing pages)",
+      "status": "reference-only"
+    },
+    {
+      "id": "ref-19",
+      "file": "ChatGPT Image Nov 25, 2026, 01_35_59 AM-8.png",
+      "batch": "nov-25-ui",
+      "shaPrefix": "87f4c6401c",
+      "description": "Full UI: Home / Library family variant.",
+      "mappedTo": "Home / Library family (existing pages)",
+      "status": "reference-only"
+    },
+    {
+      "id": "ref-20",
+      "file": "ChatGPT Image Nov 25, 2026, 01_36_06 AM-10.png",
+      "batch": "nov-25-ui",
+      "shaPrefix": "5c7b21a4a8",
+      "description": "Full UI: Interactive Atlas — Arabian Peninsula map with cities (Makkah, Madinah, Khaybar, Tabuk, etc.) and layer toggles (Places & Cities, Routes & Campaigns, Tribes, Regions & Territories, Geographic Features).",
+      "mappedTo": "/atlas (AtlasPage / LivingAtlasPage)",
+      "status": "implemented",
+      "implementedIn": [
+        "client/src/visual-golden/pages/AtlasPage.tsx",
+        "client/src/visual-golden/pages/LivingAtlasPage.tsx"
+      ],
+      "evidenceRoute": "/atlas"
+    },
+    {
+      "id": "ref-21",
+      "file": "artifacts/visual-references/approved/01_home_living_seerah.png",
+      "batch": "approved",
+      "shaPrefix": "registered",
+      "description": "Approved: Home — The Living Seerah.",
+      "mappedTo": "/" (HomePage),
+      "status": "implemented"
+    },
+    {
+      "id": "ref-22",
+      "file": "artifacts/visual-references/approved/02_sources_archive.png",
+      "batch": "approved",
+      "shaPrefix": "registered",
+      "description": "Approved: Sources archive.",
+      "mappedTo": "/sources",
+      "status": "implemented"
+    },
+    {
+      "id": "ref-23",
+      "file": "artifacts/visual-references/approved/03_quran_chamber.png",
+      "batch": "approved",
+      "shaPrefix": "registered",
+      "description": "Approved: Qur'an chamber.",
+      "mappedTo": "/quran",
+      "status": "implemented"
+    },
+    {
+      "id": "ref-24",
+      "file": "artifacts/visual-references/approved/04_hadith_hall.png",
+      "batch": "approved",
+      "shaPrefix": "registered",
+      "description": "Approved: Hadith hall.",
+      "mappedTo": "/hadith",
+      "status": "implemented"
+    },
+    {
+      "id": "ref-25",
+      "file": "artifacts/visual-references/approved/05_seerah_madinah.png",
+      "batch": "approved",
+      "shaPrefix": "registered",
+      "description": "Approved: Seerah Madinah.",
+      "mappedTo": "/seerah",
+      "status": "implemented"
+    },
+    {
+      "id": "ref-26",
+      "file": "artifacts/visual-references/approved/06_seerah_hijrah.png",
+      "batch": "approved",
+      "shaPrefix": "registered",
+      "description": "Approved: Seerah Hijrah.",
+      "mappedTo": "/seerah",
+      "status": "implemented"
+    },
+    {
+      "id": "ref-27",
+      "file": "artifacts/visual-references/approved/07_seerah_ghazawat.png",
+      "batch": "approved",
+      "shaPrefix": "registered",
+      "description": "Approved: Seerah Ghazawat.",
+      "mappedTo": "/seerah",
+      "status": "implemented"
+    },
+    {
+      "id": "ref-28",
+      "file": "artifacts/visual-references/approved/08_interactive_atlas.png",
+      "batch": "approved",
+      "shaPrefix": "registered",
+      "description": "Approved: Interactive Atlas.",
+      "mappedTo": "/atlas",
+      "status": "implemented"
+    },
+    {
+      "id": "ref-29",
+      "file": "artifacts/visual-references/approved/09_seerah_timeline.png",
+      "batch": "approved",
+      "shaPrefix": "registered",
+      "description": "Approved: Seerah timeline.",
+      "mappedTo": "/seerah",
+      "status": "implemented"
+    },
+    {
+      "id": "ref-30",
+      "file": "artifacts/visual-references/approved/10_seerah_personalities.png",
+      "batch": "approved",
+      "shaPrefix": "registered",
+      "description": "Approved: Seerah personalities.",
+      "mappedTo": "/relationships",
+      "status": "implemented"
+    }
+  ],
+  "implementationSummary": {
+    "implemented": ["ref-05","ref-06","ref-07","ref-09","ref-12","ref-13","ref-14","ref-15","ref-16","ref-20","ref-21","ref-22","ref-23","ref-24","ref-25","ref-26","ref-27","ref-28","ref-29","ref-30"],
+    "referenceOnly": ["ref-01","ref-02","ref-03","ref-04","ref-08","ref-10","ref-11","ref-17","ref-18","ref-19"],
+    "thisSessionImplementations": ["ref-05 (khandaq trench scene enriched)"],
+    "routesVerified": ["/seerah/terrain?event=khandaq", "/relationships", "/", "/library", "/quran", "/atlas"]
+  }
+}
