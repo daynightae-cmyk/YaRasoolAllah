@@ -147,6 +147,103 @@ function heightFactory(scene: TerrainSceneConfig): (x: number, z: number) => num
 }
 
 /* ------------------------------------------------------------------ */
+/* Atmosphere & surface craft                                          */
+/* ------------------------------------------------------------------ */
+
+/** Back-side sphere painted with a vertical gradient. Vertex colours keep the
+ *  renderer's colour management intact (no custom shader colour drift). */
+function createSkyDome(config: TerrainSceneConfig) {
+  const radius = 170;
+  const geometry = new THREE.SphereGeometry(radius, 40, 24);
+  const pos = geometry.attributes.position as THREE.BufferAttribute;
+  const colors = new Float32Array(pos.count * 3);
+  const sky = new THREE.Color(config.sky);
+  const horizon = new THREE.Color(config.fog).lerp(new THREE.Color(config.sun), 0.34);
+  const zenith = sky.clone().multiplyScalar(0.58);
+  const tint = new THREE.Color();
+  for (let i = 0; i < pos.count; i += 1) {
+    const normalizedY = Math.max(0, pos.getY(i) / radius);
+    tint
+      .copy(horizon)
+      .lerp(sky, Math.pow(normalizedY, 0.42))
+      .lerp(zenith, Math.pow(normalizedY, 1.8) * 0.55);
+    colors[i * 3] = tint.r;
+    colors[i * 3 + 1] = tint.g;
+    colors[i * 3 + 2] = tint.b;
+  }
+  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  const material = new THREE.MeshBasicMaterial({
+    vertexColors: true,
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+  });
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.renderOrder = -10;
+  mesh.frustumCulled = false;
+  return { mesh, geometry, material };
+}
+
+/** Soft radial sprite shared by the sun disc and the dust motes. */
+function createGlowTexture() {
+  const size = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    gradient.addColorStop(0, "rgba(255,255,255,1)");
+    gradient.addColorStop(0.18, "rgba(255,246,220,0.92)");
+    gradient.addColorStop(0.55, "rgba(255,226,170,0.28)");
+    gradient.addColorStop(1, "rgba(255,210,150,0)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/** Grain and wind-streak sand map. Values stay close to white so the map
+ *  modulates the vertex-coloured ground instead of replacing its hue. */
+function createSandTexture(seed: number) {
+  const size = 256;
+  const noise = makeNoise(seed);
+  const random = mulberry(seed + 21);
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const image = ctx.createImageData(size, size);
+    for (let y = 0; y < size; y += 1) {
+      for (let x = 0; x < size; x += 1) {
+        const grain =
+          noise(x * 0.18, y * 0.18) * 0.55 +
+          noise(x * 0.62, y * 0.62) * 0.3 +
+          random() * 0.15;
+        const streak = Math.sin(y * 0.16 + noise(x * 0.05, y * 0.05) * 7) * 0.05;
+        const value = Math.max(0.78, Math.min(1, 0.8 + grain * 0.22 + streak));
+        const channel = Math.round(value * 255);
+        const index = (y * size + x) * 4;
+        image.data[index] = channel;
+        image.data[index + 1] = Math.round(channel * 0.985);
+        image.data[index + 2] = Math.round(channel * 0.955);
+        image.data[index + 3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(14, 14);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/* ------------------------------------------------------------------ */
 /* Scene adapter                                                       */
 /* ------------------------------------------------------------------ */
 
@@ -170,13 +267,56 @@ function buildTerrainScene(
   scene3.background = new THREE.Color(config.sky);
   scene3.fog = new THREE.Fog(new THREE.Color(config.fog), 26, 82);
 
-  const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 220);
+  const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 220);
   const height = heightFactory(config);
 
-  /* Lighting: warm key + cool ambient, shadows only when the tier allows. */
-  const sun = new THREE.DirectionalLight(new THREE.Color(config.sun), 2.1);
-  sun.position.set(-24, 32, 14);
-  if (context.shadowsEnabled) {
+  /* Sky: gradient dome plus a sun disc anchored to the key light. */
+  const skyDome = createSkyDome(config);
+  scene3.add(skyDome.mesh);
+  const glowTexture = createGlowTexture();
+  const sunDirection = new THREE.Vector3(-0.58, 0.36, 0.72).normalize();
+  const sunSprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: glowTexture,
+      color: new THREE.Color(config.sun),
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      fog: false,
+    }),
+  );
+  sunSprite.position.copy(sunDirection).multiplyScalar(150);
+  sunSprite.scale.setScalar(34);
+  const sunHalo = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: glowTexture,
+      color: new THREE.Color(config.sun),
+      transparent: true,
+      opacity: 0.26,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      fog: false,
+    }),
+  );
+  sunHalo.position.copy(sunSprite.position);
+  sunHalo.scale.setScalar(96);
+  scene3.add(sunSprite, sunHalo);
+  context.registerDisposable(() => {
+    skyDome.geometry.dispose();
+    skyDome.material.dispose();
+    glowTexture.dispose();
+    (sunSprite.material as THREE.SpriteMaterial).dispose();
+    (sunHalo.material as THREE.SpriteMaterial).dispose();
+  });
+
+  /* Lighting: warm raking key from behind-left, cool fill from the observer
+     side, and a sky/ground hemisphere so shadows never go pitch black. */
+  const skyHsl = { h: 0, s: 0, l: 0 };
+  new THREE.Color(config.sky).getHSL(skyHsl);
+  const nightScene = skyHsl.l < 0.12;
+  const sun = new THREE.DirectionalLight(new THREE.Color(config.sun), nightScene ? 1.2 : 2.4);
+  sun.position.copy(sunDirection).multiplyScalar(60);
+  if (context.shadowsEnabled && !nightScene) {
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
     sun.shadow.camera.left = -40;
@@ -185,12 +325,25 @@ function buildTerrainScene(
     sun.shadow.camera.bottom = -40;
   }
   scene3.add(sun);
-  scene3.add(
-    new THREE.HemisphereLight(new THREE.Color(config.sky), new THREE.Color(config.ground), 0.85),
+  const fill = new THREE.DirectionalLight(
+    new THREE.Color(config.fog).lerp(new THREE.Color("#9fb6c8"), 0.45),
+    nightScene ? 0.4 : 0.6,
   );
+  fill.position.set(28, 16, 34);
+  scene3.add(fill);
+  scene3.add(
+    new THREE.HemisphereLight(new THREE.Color(config.sky), new THREE.Color(config.ground), 1.05),
+  );
+  // Night scenes (Khandaq, Tabuk) have almost no sky energy; a cool ambient
+  // keeps the trench walls and dune troughs readable instead of black voids.
+  const ambient = new THREE.AmbientLight(
+    new THREE.Color(config.fog).lerp(new THREE.Color(config.sun), 0.4),
+    nightScene ? 2.2 : 0.22,
+  );
+  scene3.add(ambient);
 
-  /* Ground heightfield with vertex-color variation. */
-  const segments = context.graphicsTier === "low" ? 72 : 110;
+  /* Ground heightfield with vertex-colour variation and a sand surface. */
+  const segments = context.graphicsTier === "low" ? 96 : 140;
   const groundGeo = new THREE.PlaneGeometry(WORLD_SIZE, WORLD_SIZE, segments, segments);
   groundGeo.rotateX(-Math.PI / 2);
   const pos = groundGeo.attributes.position as THREE.BufferAttribute;
@@ -212,28 +365,50 @@ function buildTerrainScene(
   }
   groundGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   groundGeo.computeVertexNormals();
-  const groundMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0 });
+  const sandTexture = createSandTexture(config.seed + 31);
+  sandTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const groundMat = new THREE.MeshStandardMaterial({
+    vertexColors: true,
+    map: sandTexture,
+    bumpMap: sandTexture,
+    bumpScale: 0.35,
+    roughness: 0.96,
+    metalness: 0,
+  });
   const ground = new THREE.Mesh(groundGeo, groundMat);
   ground.receiveShadow = context.shadowsEnabled;
   scene3.add(ground);
   context.registerDisposable(() => {
     groundGeo.dispose();
     groundMat.dispose();
+    sandTexture.dispose();
   });
 
-  /* Scatter rocks; instanced for one draw call. */
+  /* Scatter rocks; instanced for one draw call, tinted per instance so the
+     field reads as a varied scree slope rather than repeated d20s. */
   const random = mulberry(config.seed + 13);
-  const rockGeo = new THREE.DodecahedronGeometry(1, 0);
-  const rockMat = new THREE.MeshStandardMaterial({ color: rockC, roughness: 0.9 });
-  const rockCount = context.graphicsTier === "low" ? 40 : 90;
+  const rockGeo = new THREE.IcosahedronGeometry(1, 1);
+  const rockMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.96,
+    flatShading: true,
+    bumpMap: sandTexture,
+    bumpScale: 0.22,
+  });
+  const rockCount = context.graphicsTier === "low" ? 54 : 120;
   const rocks = new THREE.InstancedMesh(rockGeo, rockMat, rockCount);
   const matrix = new THREE.Matrix4();
   const quat = new THREE.Quaternion();
   const euler = new THREE.Euler();
+  const rockTint = new THREE.Color();
   for (let i = 0; i < rockCount; i += 1) {
-    const x = (random() - 0.5) * (WORLD_SIZE - 12);
-    const z = (random() - 0.5) * (WORLD_SIZE - 12);
-    const s = 0.35 + random() * (config.kind === "mountain" ? 2.6 : 1.2);
+    // Keep the immediate foreground clear: scree starts 13m out so no boulder
+    // can swallow a third of the opening vista.
+    const angle = random() * Math.PI * 2;
+    const radius = 13 + random() * 31;
+    const x = Math.cos(angle) * radius;
+    const z = Math.sin(angle) * radius;
+    const s = 0.3 + random() * (config.kind === "mountain" ? 1.15 : 0.8);
     euler.set(random() * Math.PI, random() * Math.PI, random() * Math.PI);
     quat.setFromEuler(euler);
     matrix.compose(
@@ -242,12 +417,44 @@ function buildTerrainScene(
       new THREE.Vector3(s, s * (0.6 + random() * 0.7), s),
     );
     rocks.setMatrixAt(i, matrix);
+    rockTint.copy(rockC).multiplyScalar(0.9 + random() * 0.32);
+    rocks.setColorAt(i, rockTint);
   }
+  rocks.instanceMatrix.needsUpdate = true;
+  if (rocks.instanceColor) rocks.instanceColor.needsUpdate = true;
   rocks.castShadow = context.shadowsEnabled;
   scene3.add(rocks);
   context.registerDisposable(() => {
     rockGeo.dispose();
     rockMat.dispose();
+  });
+
+  /* Suspended dust: slow-drifting motes catch the low sun. */
+  const dustCount = context.graphicsTier === "low" ? 220 : 420;
+  const dustPositions = new Float32Array(dustCount * 3);
+  for (let i = 0; i < dustCount; i += 1) {
+    dustPositions[i * 3] = (random() - 0.5) * 74;
+    dustPositions[i * 3 + 1] = 0.8 + random() * 11;
+    dustPositions[i * 3 + 2] = (random() - 0.5) * 74;
+  }
+  const dustGeometry = new THREE.BufferGeometry();
+  dustGeometry.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
+  const dustMaterial = new THREE.PointsMaterial({
+    map: glowTexture,
+    color: new THREE.Color(config.sun).lerp(new THREE.Color(config.fog), 0.45),
+    size: 0.4,
+    sizeAttenuation: true,
+    transparent: true,
+    opacity: 0.3,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const dust = new THREE.Points(dustGeometry, dustMaterial);
+  dust.frustumCulled = false;
+  scene3.add(dust);
+  context.registerDisposable(() => {
+    dustGeometry.dispose();
+    dustMaterial.dispose();
   });
 
   /* Kind-specific set dressing. */
@@ -664,6 +871,7 @@ function buildTerrainScene(
 
   return {
     frame(delta) {
+      dust.rotation.y += delta * 0.008;
       if (travel) {
         travel.t = Math.min(1, travel.t + delta / 1.6);
         const k = easeInOut(travel.t);
