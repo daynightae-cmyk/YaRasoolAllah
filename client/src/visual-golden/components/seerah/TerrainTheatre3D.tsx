@@ -779,6 +779,178 @@ function buildTerrainScene(
       });
     }
   }
+
+  // Uhud mountain: abstract cairn + banner on a rocky outcrop (geometry only).
+  if (config.kind === "mountain") {
+    const cairnMat = new THREE.MeshStandardMaterial({
+      color: rockC.clone().multiplyScalar(0.85),
+      roughness: 1,
+    });
+    const bannerMat = new THREE.MeshStandardMaterial({
+      color: 0x2e5d34,
+      roughness: 1,
+    });
+    const poleGeo = new THREE.CylinderGeometry(0.04, 0.04, 3.2, 6);
+    const flagGeo = new THREE.PlaneGeometry(1.4, 0.9);
+    const rockGeo = new THREE.DodecahedronGeometry(1, 0);
+
+    const cairnSites: [number, number][] = [
+      [-12, -10],
+      [14, -16],
+    ];
+    for (const [rx, rz] of cairnSites) {
+      const ry = height(rx, rz);
+      const base = new THREE.Mesh(rockGeo, cairnMat);
+      base.scale.set(1.6, 1.6, 1.6);
+      base.position.set(rx, ry + 0.8, rz);
+      base.castShadow = context.shadowsEnabled;
+      scene3.add(base);
+      const top = new THREE.Mesh(rockGeo, cairnMat);
+      top.scale.set(1.1, 1.1, 1.1);
+      top.position.set(rx, ry + 2.0, rz);
+      top.castShadow = context.shadowsEnabled;
+      scene3.add(top);
+    }
+
+    const bannerSite: [number, number] = [10, -6];
+    const [bx, bz] = bannerSite;
+    const by = height(bx, bz);
+    const pole = new THREE.Mesh(poleGeo, bannerMat);
+    pole.position.set(bx, by + 1.6, bz);
+    pole.castShadow = context.shadowsEnabled;
+    scene3.add(pole);
+    const flag = new THREE.Mesh(flagGeo, bannerMat);
+    flag.position.set(bx, by + 3.4, bz);
+    flag.rotation.x = Math.PI / 2;
+    flag.rotation.z = Math.PI / 8;
+    flag.castShadow = context.shadowsEnabled;
+    scene3.add(flag);
+
+    dressingDisposables.push(() => {
+      poleGeo.dispose();
+      flagGeo.dispose();
+      rockGeo.dispose();
+      cairnMat.dispose();
+      bannerMat.dispose();
+    });
+  }
+
+  // Khaybar oasis camp: abstract tent canopy + water vessel (geometry only).
+  if (config.kind === "oasis-forts" && config.eventId === "khaybar") {
+    const tentMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2e, roughness: 1 });
+    const canopyMat = new THREE.MeshStandardMaterial({
+      color: 0x8a5a2e,
+      roughness: 0.95,
+    });
+    const postGeo = new THREE.CylinderGeometry(0.07, 0.07, 2.4, 6);
+    const canopyGeo = new THREE.BoxGeometry(3.4, 0.1, 3.4);
+    const vesselGeo = new THREE.CylinderGeometry(0.5, 0.55, 1.1, 12);
+    const vesselMat = new THREE.MeshStandardMaterial({
+      color: 0x5c4a38,
+      roughness: 1,
+    });
+
+    const tentSites: [number, number][] = [
+      [-6, 6],
+      [8, -4],
+      [-10, -8],
+    ];
+    for (const [tx, tz] of tentSites) {
+      const ty = height(tx, tz);
+      const post = new THREE.Mesh(postGeo, tentMat);
+      post.position.set(tx, ty + 1.2, tz);
+      post.castShadow = context.shadowsEnabled;
+      scene3.add(post);
+      const canopy = new THREE.Mesh(canopyGeo, canopyMat);
+      canopy.position.set(tx, ty + 2.5, tz);
+      canopy.rotation.z = 0.04;
+      canopy.castShadow = context.shadowsEnabled;
+      scene3.add(canopy);
+    }
+
+    const vesselSites: [number, number][] = [
+      [4, 2],
+      [-4, -6],
+    ];
+    for (const [vx, vz] of vesselSites) {
+      const vy = height(vx, vz);
+      const vessel = new THREE.Mesh(vesselGeo, vesselMat);
+      vessel.position.set(vx, vy + 0.55, vz);
+      vessel.castShadow = context.shadowsEnabled;
+      scene3.add(vessel);
+    }
+
+    dressingDisposables.push(() => {
+      postGeo.dispose();
+      canopyGeo.dispose();
+      vesselGeo.dispose();
+      tentMat.dispose();
+      canopyMat.dispose();
+      vesselMat.dispose();
+    });
+  }
+
+  // Tabuk road: compass dial + astrolabe ring + banner on rocky outcrop
+  // (geometry only — navigation instruments, no people).
+  if (config.kind === "arid-plain" && config.eventId === "tabuk") {
+    const brassMat = new THREE.MeshStandardMaterial({
+      color: 0xc9a227,
+      roughness: 0.4,
+      metalness: 0.6,
+    });
+    const darkMat = new THREE.MeshStandardMaterial({ color: 0x3d2b14, roughness: 1 });
+    const poleGeo = new THREE.CylinderGeometry(0.05, 0.05, 3, 6);
+    const flagGeo = new THREE.PlaneGeometry(1.2, 0.8);
+    const dialGeo = new THREE.CircleGeometry(0.7, 32);
+    const needleGeo = new THREE.BoxGeometry(0.1, 1.1, 0.06);
+    const astroGeo = new THREE.TorusGeometry(0.75, 0.05, 16, 100);
+
+    const instrumentSites: [number, number][] = [
+      [-8, 4],
+      [6, -8],
+    ];
+    for (const [ix, iz] of instrumentSites) {
+      const iy = height(ix, iz);
+      const dial = new THREE.Mesh(dialGeo, brassMat);
+      dial.position.set(ix, iy + 0.35, iz);
+      dial.rotation.x = Math.PI / 2;
+      dial.castShadow = context.shadowsEnabled;
+      scene3.add(dial);
+      const needle = new THREE.Mesh(needleGeo, darkMat);
+      needle.position.set(ix, iy + 0.36, iz);
+      needle.rotation.z = 0.45;
+      scene3.add(needle);
+      const astro = new THREE.Mesh(astroGeo, brassMat);
+      astro.position.set(ix + 1.1, iy + 0.5, iz);
+      astro.rotation.x = Math.PI / 2 - 0.2;
+      astro.castShadow = context.shadowsEnabled;
+      scene3.add(astro);
+    }
+
+    const bannerSite: [number, number] = [2, 10];
+    const [tb, bz] = bannerSite;
+    const by = height(tb, bz);
+    const pole = new THREE.Mesh(poleGeo, brassMat);
+    pole.position.set(tb, by + 1.5, bz);
+    pole.castShadow = context.shadowsEnabled;
+    scene3.add(pole);
+    const flag = new THREE.Mesh(flagGeo, brassMat);
+    flag.position.set(tb, by + 3.1, bz);
+    flag.rotation.x = Math.PI / 2;
+    flag.rotation.z = -Math.PI / 10;
+    flag.castShadow = context.shadowsEnabled;
+    scene3.add(flag);
+
+    dressingDisposables.push(() => {
+      poleGeo.dispose();
+      flagGeo.dispose();
+      dialGeo.dispose();
+      needleGeo.dispose();
+      astroGeo.dispose();
+      brassMat.dispose();
+      darkMat.dispose();
+    });
+  }
   if (config.kind === "mountain-cave") {
     // Cave chamber near (10, -18): rock shell with an opening facing +z.
     const caveMat = new THREE.MeshStandardMaterial({ color: rockC.clone().multiplyScalar(0.7), roughness: 1, side: THREE.DoubleSide });
