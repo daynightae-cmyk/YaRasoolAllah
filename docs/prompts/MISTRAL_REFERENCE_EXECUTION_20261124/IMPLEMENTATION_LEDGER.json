@@ -1,913 +1,954 @@
 [
-    {
-        "id": 1,
-        "canonical_id": 1,
-        "route": "/library",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-01-grand-library-hub.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "LibraryHub connected to LibraryPage with REF-01 grand library hub: emerald/gold plaque, Arabic+English titles, wide real search, eight arched category entrances with real catalog counts, metrics rail with governed capability numbers, reading-continuation rail, gold exploration baseline.",
-            "Real data wired: domainCounts from 9,129 catalog works per domain; mediaTotal=1,742 discovered records; manuscriptCount=2 source providers; recent=reading progress from institution store.",
-            "57 library-focused tests pass; tsc and eslint clean; committed and pushed to origin/main. Phase 02 library corrections applied: touch book selection on the canvas (tap selects, drag rotates the hall); selected book animates forward from its shelf; hall focus camera + reset retained; WebGL fallback to DOM shelves; mobile usable. tsc clean; eslint clean; 48 library tests pass; npm run build exit 0. Phase 05 manuscript museum: ManuscriptGallery mounts 2 governed IIIF sources (BnF Gallica, Qatar Digital Library) as exhibit cards with live availability checks and source links; ManuscriptReader opens real IIIF manifests with page navigation, zoom (0.7–2.6), drag pan, keyboard shortcuts, source attribution, rights statements, and honest provider_blocked/error states — no invented manuscripts or relics. 12 IIIF/manuscript tests pass.",
-            "2026-11-29 runtime evidence: /library renders live on both origins (2 canvases on the hub, /library?view=shelves renders the 3D shelf surface); selecting the صحيح البخاري entry opens the real reader route /hadith?sample=bukhari-1&collection=bukhari, and /library/work/bukhari-1 renders live (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 2,
-        "canonical_id": 2,
-        "route": "/sources",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-02-digital-repository-hub.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "SourcesPage: governed source registry (21 sources, 13 rights records, 12 provider resources, 59 works, 150 digital versions, 20 provider policies), source kind labels, permission labels, evidence statuses, rights decision labels.",
-            "Search (query), kind filter, review filter (verified/pending), pagination (table/cards view), source deep linking (?source=), treasury 3D (?treasury=1).",
-            "Established relationships only: work.sourceIds, resource.sourceId, rights.sourceId — never inferred from names/topics.",
-            "SourcesTreasury3D: card-catalog cabinets with instanced drawer fronts, brass label plates, ring pulls, open drawers with blank ivory document sheets (no text in geometry), document desk, verification shield. Honesty: no document text rendered into scene textures.",
-            "Distinguishes available full content vs metadata-only vs external vs unavailable via rights states and evidence statuses.",
-            "Phase 09: 63 source/IIF tests pass (sources-inspection, sources-treasury, sources-vault-composition, external-resource-registry, core-wings-source-truth, validate-source-governance, iiif-normalizer, iiif-reader); tsc clean; eslint clean; npm run build exit 0; runtime verified at /sources.",
-            "2026-11-29 runtime evidence: /sources renders live on both origins with the governed registry, filters, deep links and the 3D treasury (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 3,
-        "canonical_id": 3,
-        "route": "/noor",
-        "reference": "artifacts/visual-references/candidates/04_noor_media_theatre.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "scripts/verify-cinematic-halls.mjs: /noor rendered with WebGL on desktop and mobile.",
-            "Exercise media selection, 53-record catalogue, collapsible rooms, lighting, three viewing modes, and ordinary accessible view.",
-            "Added ?topic= URL deep-linking so institution sections (Qur'an, Seerah, history, etc.) open the corresponding Noor media room.",
-            "Theatre screen mounts only the official provider YouTube iframe embed (autoplay off, enablejsapi, embedding origin declared) for playback candidates — never fabricates playback.",
-            "3,512 YouTube playback candidates in the governed catalog (provider eligibility + no explicit blockers); 0 fully approved across all 7 review gates, honestly displayed — no approval is invented.",
-            "Full playback contract: media selection, play via beginPlayback, provider-native pause/seek/volume, fullscreen (native + viewport fallback), search, categories/filters, watch continuation with resume, and unavailable-content states.",
-            "Phase 04: added mute/volume toggle operating the real provider player (YT API mute/unMute), synced on attach and toggle; honest availability labels per record.",
-            "scripts/noor-theatre.test.ts 17/17 pass; tsc clean; eslint clean; npm run build exit 0.",
-            "2026-11-29 runtime evidence: /noor renders live on the local dev server with its hall controls — استكشف القاعة / عرض سينمائي / إضاءة القاعة (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 4,
-        "canonical_id": 4,
-        "route": "/library; /noor",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /library renders live on both origins (2 canvases on the hub; /library?view=shelves renders the 3D shelf surface with 1 canvas) and /noor renders live with its hall controls; 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
-            "CDP capture of /library 3D hall and /noor theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/library-3d-1440-dark-rtl.png, artifacts/visual-evidence/library-3d-390-dark-rtl.png.",
-            "Pixel comparison vs REF-04: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
-            "Structural evidence (CDP capture, /library; /noor): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors."
-        ],
-        "blocker": "Capture now works via CDP Page.captureScreenshot (the page.screenshot() 15s timeout on the continuously animated WebGL surface is resolved). Reference parity for REF-04 (/library; /noor) is not established: deterministic pixel-diff against the reference PNG is not achievable because the reference is 1672x941 while captures were made at the case viewports (desktop 1440x1000, mobile 390x844), so dimensions differ and no pixel verdict is possible. the REF-04 scholars-and-speakers catalog surface itself was not captured at reference dimensions No visual parity is claimed. Structural evidence recorded instead. Capture artifacts: artifacts/visual-evidence/library-3d-1440-dark-rtl.png, artifacts/visual-evidence/library-3d-390-dark-rtl.png. Comparison: artifacts/visual-evidence/comparison-report.json."
-    },
-    {
-        "id": 5,
-        "canonical_id": 5,
-        "route": "/kids",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-05-islamic-kids-world.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Children's World expanded from 5 to 11 platform-original adaptations covering prayer/wudu education, Prophet stories (Nuh, Yunus), and ethics (honesty, hospitality) — all labeled platform_original_not_a_direct_quote, no_prophetic_depiction, review pending.",
-            "Kids page: story grid with age bands (6-8, 9-12, 13-15) and topic filters (12 governed topics), KidsTVRoom, MediaLibrarySection (kids catalog), StoryTheatre, ColoringStudio, KidsQuizGarden, parental guidance, safety commitments.",
-            "Phase 10: genuinely interactive educational elements — story theatre with prev/next navigation, coloring studio with session counting, quiz garden with real Quran-verse questions, media library with cleared kids content, review queue, parent sources (external, clearly marked), safety band (no auto-play, no ads, no tracking, no prophetic depiction). No manipulative engagement, no invented achievements.",
-            "42 kids tests pass; tsc clean; eslint clean; npm run build exit 0; runtime verified at /kids.",
-            "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 6,
-        "canonical_id": 6,
-        "route": "/quran",
-        "reference": "artifacts/visual-references/approved/03_quran_chamber.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "scripts/verify-primary-interfaces.mjs: /quran entrance captured on desktop and mobile with working reader navigation.",
-            "QuranCinematicStudio now renders real audio playback visualization (progress bar, timestamps, playing state) driven by actual governed audio element state — no simulated recitation.",
-            "Phase 06 mushaf + recitation studio: page/surah/ayah navigation from governed Tanzil Uthmani-min corpus; reading continuation (URL + localStorage); bookmarks and personal notes; verse search; en translation and tafsir connections; mushaf book and 3D sanctuary reading surfaces.",
-            "Recitation studio: getQuranRecitations reciter selection, play/pause/seek/volume/repeat, audio progress bar, listening continuation, audioStreamError unavailable states — all driven by real HTMLAudioElement, no simulated playback.",
-            "40 Quran tests pass (mushaf-pagination, quran-player, quran-audio-failure-states, quran-sanctuary, quran-tafsir, quran-translations); tsc clean; eslint clean; npm run build exit 0.",
-            "Visual polish note: ornament, floor reflections and card artwork differ from REF-06 (visual only; functional contract fully met).",
-            "2026-11-29 runtime evidence: /quran renders live on both origins (innerText 9,598 chars locally, 0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 7,
-        "canonical_id": 7,
-        "route": "/hadith; /sunnah",
-        "reference": "artifacts/visual-references/approved/04_hadith_hall.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "scripts/verify-primary-interfaces.mjs: /hadith entrance and focus navigation captured on desktop and mobile.",
-            "HadithPage: governed collections (COLLECTIONS from hadithData), local development samples (LOCAL_SAMPLES), chapter/book grouping, feed filters (all/sahih/saved), verse reference search, per-record bookmarks, copy matn/share text/copy link, per-record notes, archive 3D hall (lazy), reading progress recording, honest corpus status.",
-            "Share text always labels records as development samples under editorial review — never claims verification, full-corpus membership, or complete isnad. Deep links only reopen governed local records.",
-            "Cross-links to Seerah derive only from established Seerah hadithRefs (data relationships, never inferred).",
-            "Phase 07: 52 Hadith/Tafsir/Daily tests pass; tsc clean; eslint clean; npm run build exit 0; runtime verified at /hadith.",
-            "Visual polish note: six functional cards and architectural ornament differ from reference (visual only; functional contract fully met).",
-            "2026-11-29 runtime evidence: /hadith renders live on both origins (innerText 6,251 chars locally, 0 console errors, no error overlay) and opens the real reader route /hadith?sample=bukhari-1&collection=bukhari. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 8,
-        "canonical_id": 8,
-        "route": "/atlas",
-        "reference": "artifacts/visual-references/approved/08_interactive_atlas.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Rejected AtlasTable3D foreground table removed (AtlasTable3D.tsx + AtlasTable3D.module.css deleted).",
-            "The Atlas is now the map itself: LivingTerrainTheatre renders the approved plate as the visually dominant surface, responsive from 1440x900 down to 390x844.",
-            "Map coordinate system: markers live on the map surface in illustration slots (x/y %), bound to the plate via a stage transform; they move with the map and do not drift on resize (tested at desktop and mobile widths).",
-            "Interactions verified at runtime: drag-to-pan, wheel zoom toward pointer, pinch-zoom-ready touch handling, camera focus onto a selected marker (recentres + highlights), reset to full-map origin.",
-            "Historical governance preserved: ATLAS_NODES, SEERAH_DATABASE, LIVING_CAMPAIGNS, source citations, reconstruction/schematic uncertainty disclosures all reused; no invented coordinates or roads.",
-            "Legacy ?table=open parameter retained — opens the corrected map experience instead of the rejected table; ?place= deep links focus the named place.",
-            "tsc clean; eslint clean; scripts/atlas-composition.test.ts 9/9 pass; npm run build exit 0.",
-            "2026-11-29 runtime evidence: /atlas renders live on both origins (5 markers, 12 images, production root 51,419 chars, 0 console errors, no error overlay) and the 2026-11-29 interaction fixes are live: wheel zoom toward the pointer, byte-identical marker focus over three consecutive clicks, reset serialization 'translate(0px, 0px) scale(1)', and no recursion crash. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 9,
-        "canonical_id": 9,
-        "route": "/seerah; /seerah/world; /atlas",
-        "reference": "artifacts/visual-references/approved/06_seerah_hijrah.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: The Hijrah world (scene=hijrah-road) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay. All seven Seerah worlds (hijrah-road, madinah-walk, uhud-mountain, badr-valley, hira-cave, khandaq-trench, desert-camp) load live. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
-            "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
-            "Pixel comparison vs REF-06: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
-            "Structural evidence (CDP capture, /seerah; /seerah/world; /atlas): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors."
-        ],
-        "blocker": "Capture now works via CDP Page.captureScreenshot (the page.screenshot() 15s timeout on the continuously animated WebGL surface is resolved). Reference parity for REF-06 (/seerah; /seerah/world; /atlas) is not established: deterministic pixel-diff against the reference PNG is not achievable because the reference is 1672x941 while captures were made at the case viewports (desktop 1440x1000, mobile 390x844), so dimensions differ and no pixel verdict is possible. No visual parity is claimed. Structural evidence recorded instead. Capture artifacts: artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png. Comparison: artifacts/visual-evidence/comparison-report.json."
-    },
-    {
-        "id": 10,
-        "canonical_id": 10,
-        "route": "/sources",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-10-manuscript-restoration-diorama.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /sources renders live on both origins (0 console errors, no error overlay) with the governed source registry, rights labels and the 3D treasury; the manuscript gallery mounts the two governed IIIF providers (BnF Gallica, Qatar Digital Library) with live availability checks. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-10 manuscript-restoration diorama is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 11,
-        "canonical_id": 11,
-        "route": "/sources",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-11-reference-library-interface.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /sources renders live with real search, kind and review filters, pagination, source deep links and the treasury view (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-11 reference-library interface is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 12,
-        "canonical_id": 12,
-        "route": "/",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-12-cinematic-door-threshold.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "client/src/visual-golden/components/entry/LivingThreshold.tsx + LivingThreshold.module.css — full-screen cinematic threshold at /: SVG night sky with moon/stars/mountains/distant town, stone arch with arabesque band, two independently swinging CSS-3D wooden door leaves with studs/ring handles/star medallion, warm seam light + floor pool, flickering lanterns, Arabic/English title block (يا رسول الله ﷺ / YA RASOOL ALLAH / The Living Seerah), top nav as real Links (JOURNEY→/seerah, PLACES→/atlas, PEOPLE→/seerah/database, EVENTS→/seerah/world, LESSONS→/library, THE LIBRARY→/library), foreground props ledge, ornate ENTER THE SEERAH button",
-            "SectionEntry3D extended with variant=\"threshold\"; HomePage passes variant=\"threshold\" so the generic 3D door no longer stacks; entry index exports LivingThreshold",
-            "Before screenshots: artifacts/visual-golden-smoke/home-1440-rtl.jpg & home-390-rtl.jpg (generic dark door). After screenshots: artifacts/evidence/ref12/after-1440-rtl.jpg & after-390-rtl.jpg (cinematic threshold at 1440x900 RTL + 390x844 mobile)",
-            "Runtime DevTools probe: [data-visual=living-threshold] mounted with door leaves + enter button, overlay opacity 1 after splash ceremony; skip via Esc / ?door=0 / reduced-motion via existing SectionEntry3D gating",
-            "npm run check (tsc) clean; eslint clean; npm run build exit 0; scripts/home-gateway.test.ts + scripts/institution-shell-contract.test.ts + scripts/public-shell-routes.test.ts 28/28 pass; full npm run test:p0 711/711 pass",
-            "2026-11-29 runtime evidence: The institutional threshold at / answers 200 in production and releases into the hub (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 13,
-        "canonical_id": 13,
-        "route": "/seerah/world; /seerah/terrain",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-13-hijrah-landscape-journey.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Living Seerah World infrastructure at /seerah/world?scene=desert-camp (Hijrah landscape): Three.js walkable world with procedural dune terrain, camel/tent/palm entities, camp well + campfire props, sand-drift particles, night-stars skybox, warm sunset fog",
-            "Cinematic entry: golden title-card entrance overlay fades to world; travel veil between scenes; exit returns to /seerah reading",
-            "Spatial navigation: WASD/arrows + Shift sprint + C crouch + Space jump; pointer-lock mouse look and drag-look fallback; touch dual-zone controls (move left half, look right half); gamepad support",
-            "Independent interactive objects: well, campfire, info hotspots (camp, well, merchant tent, caravan, road guide) with E-key proximity prompts and Arabic labels; each hotspot links to governed Seerah/chapter/atlas/database records",
-            "Environmental lighting: directional sun + bounce fill + ACES filmic tone mapping, sky dome, horizon meshes, dust motes; audio zones (camp/market/desert wind) with synthesized spatial ambience",
-            "Return controls: exit bar button + Esc key exit to reading; station log (WorldStationsPanel) tracks visited scenes locally",
-            "Mobile touch navigation verified at 390x844; reduced-motion path (immediate reveal, no head-bob, static particles) supported",
-            "Before/after screenshots: artifacts/evidence/ref13-15/world-desert-camp.jpg (1440x900) and world-desert-camp-mobile.jpg (390x844); world-madinah-walk.jpg; world-badr-valley.jpg",
-            "Runtime probe: /seerah/world canvasHost, worldDisclosure, exitBar, HUD all present; sceneId=desert-camp",
-            "npm run check (tsc) clean; eslint clean; npm run build exit 0; full test:p0 711/711 pass",
-            "2026-11-29 runtime evidence: The Living Seerah World loads live for all seven scenes on both origins (canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay); the station log opens with 11 governed entries. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 14,
-        "canonical_id": 14,
-        "route": "/seerah/world; /seerah",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-14-madinah-courtyard-gate.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Madinah entry world at /seerah/world?scene=madinah-walk: settlement biome procedural terrain (flat mosque yard, mud-brick house forms, palm grove), awning awnings, settlement dust particles, warm sky/fog",
-            "Clickable carved doorway interaction at mosque yard (info-madinah-mosque): 'ساحة المسجد الأول' with description 'إعادة بناء فنية لفكرة المسجد الأول كما تصفه المصادر'; no depiction of the Prophet ﷺ or companions",
-            "Travel gates: gate-to-desert-camp (via travel network, authored arrival pose) and gate-to-khandaq-trench; back/movement controls verified",
-            "Screenshot evidence: artifacts/evidence/ref13-15/world-madinah-walk.jpg (1440x900)",
-            "Phase 03 terrain: authored mud-brick structures placed on the settlement terrain with proper ground contact around the mosque yard and market streets, forming a connected believable settlement (artistic reconstruction, not surveyed). Uhud gained an authored 78 m massif; Badr gained surrounding ridge formations.",
-            "npm run check (tsc) clean; eslint clean; npm run build exit 0; full test:p0 711/711 pass",
-            "2026-11-29 runtime evidence: The Madinah world loads live on both origins with camera rotation confirmed by mouse drag and the courtyard collision defect fixed (commit 4223f98b, two new numerical contract tests). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 15,
-        "canonical_id": 15,
-        "route": "/seerah; /seerah/terrain",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-15-ghazawat-landscape-gate.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Ghazawat educational world entry at /seerah/world?scene=badr-valley: wadi biome procedural terrain (valley floor between sand dunes, water-proximate areas, rain-particle narrative), camel/palm entities, campfire prop",
-            "Dark carved gateway aesthetic with restrained parchment-style info panels: info-badr-hill ('مطل العدوة' - explains 'العدوة الدنيا والقصوى' terrain terminology without publishing army deployments), info-badr-valley ('قاع الوادي' - sandy basin with well locations), info-badr-wells ('جهة الآبار (تخطيطي)' - schematic water locations), info-badr-rain ('مطر ليلة بدر' - environmental rain effect only)",
-            "Exit: return to chapter reading (exit-to-reading → event badr); travel gate back to desert camp; no combat scoring, no tactical simulation, no graphic content",
-            "Screenshot evidence: artifacts/evidence/ref13-15/world-badr-valley.jpg (1440x900)",
-            "npm run check (tsc) clean; eslint clean; npm run build exit 0; full test:p0 711/711 pass",
-            "2026-11-29 runtime evidence: The Badr/Ghazawat world loads live on both origins (canvas=1, 0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 16,
-        "canonical_id": 16,
-        "route": "/atlas; /seerah/terrain",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/atlas/REF-16-relief-table-atlas.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /atlas renders live on both origins with the approved plate as the dominant surface (5 markers, 12 images), wheel zoom toward the pointer, byte-identical marker focus over three clicks and reset serialization 'translate(0px, 0px) scale(1)'; the pre-fix reset recursion crash is fixed (commit 4e9ec3f7). /seerah/terrain renders live with 0 console errors. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "The live atlas is the map theatre, not the relief-table composition shown in REF-16. Reference parity for the REF-16 relief-table atlas is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 17,
-        "canonical_id": 17,
-        "route": "/seerah",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-17-timeline-walkthrough-gallery.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "SeerahTimelineGallery.tsx + SeerahTimelineGallery.module.css — immersive timeline gallery at /seerah: ten chronological illuminated exhibition panels from the real SEERAH_JOURNEY_STOPS data (makkah-before-islam → fath-makkah), each panel a real link to its canonical /seerah?chapter=&event= deep link, Arabic era + title + orientation text + illustrative reconstruction disclosure",
-            "Curved stone-arch SVG panels with accent glow for the active stop; left/right/arrow/Home/End keyboard navigation with smooth scroll-to-active; bottom time rail with per-period dots highlighting the active period",
-            "Inserted into SeerahPage after the journey band (section data-visual=\"seerah-timeline-gallery\"); all pre-existing hero/journey-band/chapter-rail/test-locked markup untouched",
-            "Screenshot evidence: artifacts/evidence/ref17-32/seerah-17-32-1440-after.jpg (1440x900 RTL) and seerah-17-32-390-after.jpg (390x844 mobile)",
-            "Runtime probe: timelineGallery + timelineCard0/4/9 + timelineEnter all present on /seerah",
-            "npm run check (tsc) clean; eslint clean; npm run build exit 0; scripts/seerah-page-composition.test.ts 9/9 pass; full test:p0 711/711 pass"
-        ],
-        "blocker": null
-    },
-    {
-        "id": 18,
-        "canonical_id": 18,
-        "route": "/quran; /hadith",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-18-quran-hadith-study-desk.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /quran and /hadith both render live on both origins (0 console errors, no error overlay); the mushaf reader and the hadith hall are reachable and a library book selection opens the real reader route /hadith?sample=bukhari-1&collection=bukhari. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-18 Qur'an/Hadith study desk is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 19,
-        "canonical_id": 19,
-        "route": "/seerah; /seerah/database",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-19-personality-relations-parchment.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "seerah-graph.ts: governed relationship graph built from seerahChapters + ATLAS_NODES — chapter nodes, event nodes, edges (chapter-sequence, chapter-relation, chapter-continuity, event-sequence, event-place) with certainty levels (recorded/narrative/schematic), lookup functions (getSeerahChapterNode, getSeerahEventNode, getSeerahNode, getSeerahEventEdges), honest findings (collisions, unresolved locations, dangling relations), deferred relations (persons, Quran ayahs, Hadith, references, absolute chronology, event identity, places outside registry — explicitly NOT fabricated).",
-            "BasirahPage: personality/relationship exploration — search, scope (all/Quran/hadith/seerah/etc.), mode (sourced/etc.), knowledge graph (buildKnowledgeGraph), related records (findRelatedRecords), source rail, answer card, evidence card, related path.",
-            "No prophetic depiction; respectful treatment of Companions; no invented genealogical or scholarly relationships.",
-            "Phase 08: 39 timeline/graph/basirah tests pass; tsc clean; eslint clean; npm run build exit 0; runtime verified at /seerah and /basirah.",
-            "2026-11-29 runtime evidence: /seerah and /basirah render live on both origins (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 20,
-        "canonical_id": 19,
-        "route": "/seerah; /seerah/database",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-19-personality-relations-parchment.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Duplicate ledger row for canonical reference 19: record 19 is VERIFIED against the identical reference file \"docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-19-personality-relations-parchment.png\", so the evidence recorded there applies unchanged.",
-            "2026-11-29 runtime evidence: /seerah and /basirah render live on the local dev server and on https://www.yarasoolallah.it.com with 0 console errors and no error overlay (/basirah innerText 47,467 chars); the governed relationship graph and personality exploration are reachable. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 21,
-        "canonical_id": 21,
-        "route": "/sources",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-21-source-verification-desk.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /sources renders live on both origins with source verification state, rights labels, evidence statuses and the 3D treasury (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-21 source-verification desk is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity. This row and row 22 are duplicates of the same canonical reference 21 and were reconciled together."
-    },
-    {
-        "id": 22,
-        "canonical_id": 21,
-        "route": "/sources",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-21-source-verification-desk.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /sources renders live on both origins with source verification state, rights labels, evidence statuses and the 3D treasury (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-21 source-verification desk is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity. This row and row 21 are duplicates of the same canonical reference 21 and were reconciled together."
-    },
-    {
-        "id": 23,
-        "canonical_id": 23,
-        "route": "/seerah; /seerah/world",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-23-living-seerah-portal-crossroads.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "client/src/visual-golden/components/seerah/SeerahPortalCrossroads.tsx + SeerahPortalCrossroads.module.css — /seerah crossroads: central luminous arch → /seerah/world (The Living Seerah world), six independent arched portals as real wouter Links → /atlas (Atlas), /seerah (Timeline), /seerah?chapter=badr (Ghazawat), /quran (Qur'an), /hadith (Hadith), /seerah?chapter=hijra-to-madinah (Madinah & Hijrah); responsive 3×3 arcade on desktop, single column on mobile; focus-visible rings and aria labels",
-            "Inserted after the existing hero in SeerahPage.tsx; all test-locked hero markup (seerah-hero, heroPlate worlds/seerah.webp, SEERAH_COUNTS, service row, CTAs, journey band) untouched",
-            "scripts/seerah-page-composition.test.ts 9/9 pass; npm run check (tsc) clean; eslint clean; npm run build exit 0"
-        ],
-        "blocker": null
-    },
-    {
-        "id": 24,
-        "canonical_id": 24,
-        "route": "/",
-        "reference": "artifacts/visual-references/approved/01_home_living_seerah.png",
-        "status": "CURRENT_MATCH",
-        "evidence": [
-            "Existing HomePage at / is the approved reference (emerald/gold shell, Medina-vista arch, eight portal cards to real routes /seerah /quran /hadith /library /atlas /kids /audio /daily /sources, live registry-derived stats, RTL/LTR); now reached through the REF-12 threshold instead of the generic dark door",
-            "After-entry screenshot: artifacts/evidence/ref12/after-1440-rtl.jpg shows home hub post-threshold at 1440x900 RTL; artifacts/evidence/ref12/after-390-rtl.jpg at 390x844 mobile",
-            "scripts/home-gateway.test.ts asserts genuine doorway + registry-derived statistics (passes as part of 28/28 entry-flow tests)",
-            "2026-11-29 runtime evidence: The home shell at / answers 200 in production with the eight portal cards and registry-derived statistics (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 25,
-        "canonical_id": 25,
-        "route": "/sources",
-        "reference": "artifacts/visual-references/approved/02_sources_archive.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /sources renders live on both origins with the governed source registry, rights labels and the 3D treasury (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the approved sources archive artifacts/visual-references/approved/02_sources_archive.png is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 26,
-        "canonical_id": 6,
-        "route": "/quran",
-        "reference": "artifacts/visual-references/approved/03_quran_chamber.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Duplicate ledger row for canonical reference 6: record 6 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/03_quran_chamber.png\", so the evidence recorded there applies unchanged.",
-            "2026-11-29 runtime evidence: /quran renders live on the local dev server and on https://www.yarasoolallah.it.com (innerText 9,598 chars locally, 0 console errors, no error overlay); the mushaf reader navigation and the recitation studio are reachable. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 27,
-        "canonical_id": 7,
-        "route": "/hadith; /sunnah",
-        "reference": "artifacts/visual-references/approved/04_hadith_hall.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Duplicate ledger row for canonical reference 7: record 7 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/04_hadith_hall.png\", so the evidence recorded there applies unchanged.",
-            "2026-11-29 runtime evidence: /hadith renders live on both origins (innerText 6,251 chars locally, 0 console errors, no error overlay), and selecting the صحيح البخاري shelf entry in the library opens the real reader route /hadith?sample=bukhari-1&collection=bukhari. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 28,
-        "canonical_id": 28,
-        "route": "/seerah; /seerah/world",
-        "reference": "artifacts/visual-references/approved/05_seerah_madinah.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: The Madinah world (scene=madinah-walk) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', camera rotation confirmed by mouse drag ('شمال 0°' to 'شرق 72°'), 0 console errors, no error overlay. The Madinah courtyard collision defect was fixed on 2026-11-29 (commit 4223f98b): the doorway mesh is skipped for courtyards, wall colliders are rotated into world space by the structure yaw, the front wall segments are solid, the phantom collider behind the back wall is removed, and the doorway centre stays open — locked by two new numerical contract tests (scripts/seerah-world-contract.test.ts, 35/35 pass). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
-            "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
-            "Pixel comparison vs REF-05: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
-            "Structural evidence (CDP capture, /seerah; /seerah/world): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors."
-        ],
-        "blocker": "Capture now works via CDP Page.captureScreenshot (the page.screenshot() 15s timeout on the continuously animated WebGL surface is resolved). Reference parity for REF-05 (/seerah; /seerah/world) is not established: deterministic pixel-diff against the reference PNG is not achievable because the reference is 1672x941 while captures were made at the case viewports (desktop 1440x1000, mobile 390x844), so dimensions differ and no pixel verdict is possible. No visual parity is claimed. Structural evidence recorded instead. Capture artifacts: artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png. Comparison: artifacts/visual-evidence/comparison-report.json."
-    },
-    {
-        "id": 29,
-        "canonical_id": 9,
-        "route": "/seerah; /seerah/world; /atlas",
-        "reference": "artifacts/visual-references/approved/06_seerah_hijrah.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: The Hijrah world (scene=hijrah-road) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay. All seven Seerah worlds (hijrah-road, madinah-walk, uhud-mountain, badr-valley, hira-cave, khandaq-trench, desert-camp) load live. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
-            "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
-            "Pixel comparison vs REF-06: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
-            "Structural evidence (CDP capture, /seerah; /seerah/world; /atlas): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors."
-        ],
-        "blocker": "Capture now works via CDP Page.captureScreenshot (the page.screenshot() 15s timeout on the continuously animated WebGL surface is resolved). Reference parity for REF-06 (/seerah; /seerah/world; /atlas) is not established: deterministic pixel-diff against the reference PNG is not achievable because the reference is 1672x941 while captures were made at the case viewports (desktop 1440x1000, mobile 390x844), so dimensions differ and no pixel verdict is possible. No visual parity is claimed. Structural evidence recorded instead. Capture artifacts: artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png. Comparison: artifacts/visual-evidence/comparison-report.json."
-    },
-    {
-        "id": 30,
-        "canonical_id": 30,
-        "route": "/seerah; /seerah/terrain",
-        "reference": "artifacts/visual-references/approved/07_seerah_ghazawat.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: The Ghazawat/Badr world (scene=badr-valley) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
-            "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
-            "Pixel comparison vs REF-07: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
-            "Structural evidence (CDP capture, /seerah; /seerah/terrain): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors."
-        ],
-        "blocker": "Capture now works via CDP Page.captureScreenshot (the page.screenshot() 15s timeout on the continuously animated WebGL surface is resolved). Reference parity for REF-07 (/seerah; /seerah/terrain) is not established: deterministic pixel-diff against the reference PNG is not achievable because the reference is 1672x941 while captures were made at the case viewports (desktop 1440x1000, mobile 390x844), so dimensions differ and no pixel verdict is possible. No visual parity is claimed. Structural evidence recorded instead. Capture artifacts: artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png. Comparison: artifacts/visual-evidence/comparison-report.json."
-    },
-    {
-        "id": 31,
-        "canonical_id": 8,
-        "route": "/atlas",
-        "reference": "artifacts/visual-references/approved/08_interactive_atlas.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Duplicate ledger row for canonical reference 8: record 8 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/08_interactive_atlas.png\", so the evidence recorded there applies unchanged.",
-            "2026-11-29 runtime evidence: /atlas renders live on both origins (5 markers, 12 images, root 51,419 chars in production, 0 console errors, no error overlay) after the 2026-11-29 fixes: wheel zoom toward the pointer, byte-identical marker focus over three consecutive clicks, and a reset that serializes as 'translate(0px, 0px) scale(1)' — the previous 'Maximum call stack size exceeded' crash on /atlas is gone. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 32,
-        "canonical_id": 32,
-        "route": "/seerah",
-        "reference": "artifacts/visual-references/approved/09_seerah_timeline.png",
-        "status": "CURRENT_MATCH",
-        "evidence": [
-            "The REF-17 SeerahTimelineGallery (VERIFIED above) IS the REF-32 golden timeline: gold-lit exhibition of ten tall arched period cards with emerald/gold title on /seerah, bound to actual canonical periods and chapters (SEERAH_JOURNEY_STOPS with chapterId/eventId deep links), arrow + Home/End keyboard controls, active period highlighted in the time rail, deep links preserved (each card navigates to its real /seerah chapter/event selection), back route to /seerah intact",
-            "No duplicate implementation — REF-17 and REF-32 share the same timeline surface, satisfying both instructions with one component",
-            "Same evidence as REF-17: tsc/eslint/build clean; seerah-page-composition 9/9; test:p0 711/711; screenshots artifacts/evidence/ref17-32/*",
-            "2026-11-29 runtime evidence: /seerah renders live with the timeline gallery on both origins (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 33,
-        "canonical_id": 33,
-        "route": "/seerah; /seerah/database",
-        "reference": "artifacts/visual-references/approved/10_seerah_personalities.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "SEERAH_GRAPH relationship graph (seerah-graph.ts): chapter nodes + event nodes with governed edges (chapter-sequence, chapter-relation, chapter-continuity, event-sequence, event-place), certainty levels, honest findings/deferred relations, lookup functions.",
-            "BasirahPage: personality/relationship exploration — search, scope, mode, knowledge graph, related records, source rail.",
-            "No prophetic depiction; no invented genealogical or scholarly relationships.",
-            "Phase 08: 39 tests pass; tsc clean; eslint clean; npm run build exit 0; runtime verified.",
-            "2026-11-29 runtime evidence: /seerah and /seerah/database render live on both origins (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 34,
-        "canonical_id": 24,
-        "route": "/",
-        "reference": "artifacts/visual-references/approved/01_home_living_seerah.png",
-        "status": "CURRENT_MATCH",
-        "evidence": [
-            "Duplicate ledger row for canonical reference 24: record 24 is CURRENT_MATCH against the identical reference file \"artifacts/visual-references/approved/01_home_living_seerah.png\", so the evidence recorded there applies unchanged.",
-            "2026-11-29 runtime evidence: The home shell at / answers 200 in production with the emerald/gold hub, eight portal cards and registry-derived statistics, 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 35,
-        "canonical_id": 25,
-        "route": "/sources",
-        "reference": "artifacts/visual-references/approved/02_sources_archive.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /sources renders live on both origins with the governed source registry, rights labels and the 3D treasury (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the approved sources archive artifacts/visual-references/approved/02_sources_archive.png is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 36,
-        "canonical_id": 6,
-        "route": "/quran",
-        "reference": "artifacts/visual-references/approved/03_quran_chamber.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Duplicate ledger row for canonical reference 6: record 6 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/03_quran_chamber.png\", so the evidence recorded there applies unchanged.",
-            "2026-11-29 runtime evidence: /quran renders live on both origins with 0 console errors and no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 37,
-        "canonical_id": 7,
-        "route": "/hadith; /sunnah",
-        "reference": "artifacts/visual-references/approved/04_hadith_hall.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Duplicate ledger row for canonical reference 7: record 7 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/04_hadith_hall.png\", so the evidence recorded there applies unchanged.",
-            "2026-11-29 runtime evidence: /hadith renders live on both origins with 0 console errors and no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 38,
-        "canonical_id": 28,
-        "route": "/seerah; /seerah/world",
-        "reference": "artifacts/visual-references/approved/05_seerah_madinah.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: The Madinah world (scene=madinah-walk) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', camera rotation confirmed by mouse drag ('شمال 0°' to 'شرق 72°'), 0 console errors, no error overlay. The Madinah courtyard collision defect was fixed on 2026-11-29 (commit 4223f98b): the doorway mesh is skipped for courtyards, wall colliders are rotated into world space by the structure yaw, the front wall segments are solid, the phantom collider behind the back wall is removed, and the doorway centre stays open — locked by two new numerical contract tests (scripts/seerah-world-contract.test.ts, 35/35 pass). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
-            "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
-            "Pixel comparison vs REF-05: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
-            "Structural evidence (CDP capture, /seerah; /seerah/world): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors."
-        ],
-        "blocker": "Capture now works via CDP Page.captureScreenshot (the page.screenshot() 15s timeout on the continuously animated WebGL surface is resolved). Reference parity for REF-05 (/seerah; /seerah/world) is not established: deterministic pixel-diff against the reference PNG is not achievable because the reference is 1672x941 while captures were made at the case viewports (desktop 1440x1000, mobile 390x844), so dimensions differ and no pixel verdict is possible. No visual parity is claimed. Structural evidence recorded instead. Capture artifacts: artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png. Comparison: artifacts/visual-evidence/comparison-report.json."
-    },
-    {
-        "id": 39,
-        "canonical_id": 9,
-        "route": "/seerah; /seerah/world; /atlas",
-        "reference": "artifacts/visual-references/approved/06_seerah_hijrah.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: The Hijrah world (scene=hijrah-road) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay. All seven Seerah worlds (hijrah-road, madinah-walk, uhud-mountain, badr-valley, hira-cave, khandaq-trench, desert-camp) load live. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
-            "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
-            "Pixel comparison vs REF-06: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
-            "Structural evidence (CDP capture, /seerah; /seerah/world; /atlas): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors."
-        ],
-        "blocker": "Capture now works via CDP Page.captureScreenshot (the page.screenshot() 15s timeout on the continuously animated WebGL surface is resolved). Reference parity for REF-06 (/seerah; /seerah/world; /atlas) is not established: deterministic pixel-diff against the reference PNG is not achievable because the reference is 1672x941 while captures were made at the case viewports (desktop 1440x1000, mobile 390x844), so dimensions differ and no pixel verdict is possible. No visual parity is claimed. Structural evidence recorded instead. Capture artifacts: artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png. Comparison: artifacts/visual-evidence/comparison-report.json."
-    },
-    {
-        "id": 40,
-        "canonical_id": 30,
-        "route": "/seerah; /seerah/terrain",
-        "reference": "artifacts/visual-references/approved/07_seerah_ghazawat.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: The Ghazawat/Badr world (scene=badr-valley) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
-            "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
-            "Pixel comparison vs REF-07: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
-            "Structural evidence (CDP capture, /seerah; /seerah/terrain): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors."
-        ],
-        "blocker": "Capture now works via CDP Page.captureScreenshot (the page.screenshot() 15s timeout on the continuously animated WebGL surface is resolved). Reference parity for REF-07 (/seerah; /seerah/terrain) is not established: deterministic pixel-diff against the reference PNG is not achievable because the reference is 1672x941 while captures were made at the case viewports (desktop 1440x1000, mobile 390x844), so dimensions differ and no pixel verdict is possible. No visual parity is claimed. Structural evidence recorded instead. Capture artifacts: artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png. Comparison: artifacts/visual-evidence/comparison-report.json."
-    },
-    {
-        "id": 41,
-        "canonical_id": 8,
-        "route": "/atlas",
-        "reference": "artifacts/visual-references/approved/08_interactive_atlas.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Duplicate ledger row for canonical reference 8: record 8 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/08_interactive_atlas.png\", so the evidence recorded there applies unchanged.",
-            "2026-11-29 runtime evidence: /atlas renders live on both origins with the interaction fixes in place; three consecutive marker-focus clicks produce the identical transform 'translate(73.92px, -232.512px) scale(1.12)' in production. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 42,
-        "canonical_id": 32,
-        "route": "/seerah",
-        "reference": "artifacts/visual-references/approved/09_seerah_timeline.png",
-        "status": "CURRENT_MATCH",
-        "evidence": [
-            "Duplicate ledger row for canonical reference 32: record 32 is CURRENT_MATCH against the identical reference file \"artifacts/visual-references/approved/09_seerah_timeline.png\", so the evidence recorded there applies unchanged.",
-            "2026-11-29 runtime evidence: /seerah renders live with the timeline gallery on both origins, 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 43,
-        "canonical_id": 33,
-        "route": "/seerah; /seerah/database",
-        "reference": "artifacts/visual-references/approved/10_seerah_personalities.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "Duplicate ledger row for canonical reference 33: record 33 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/10_seerah_personalities.png\", so the evidence recorded there applies unchanged.",
-            "2026-11-29 runtime evidence: /seerah and /seerah/database render live on both origins with 0 console errors and no error overlay; the personality/relationship graph is reachable through the governed Basirah surface. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 44,
-        "canonical_id": 44,
-        "route": "/kids",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-44-camel-mascot.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the camel mascot artwork (REF-44) is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 45,
-        "canonical_id": 45,
-        "route": "/kids",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-45-fennec-fox-mascot.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the fennec-fox mascot artwork (REF-45) is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 46,
-        "canonical_id": 46,
-        "route": "/kids; /library; /seerah/world",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-46-golden-lantern.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the golden-lantern artwork (REF-46) is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 47,
-        "canonical_id": 47,
-        "route": "/kids; /seerah/world",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-47-date-palm.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the date-palm artwork (REF-47) is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 48,
-        "canonical_id": 48,
-        "route": "/kids; /seerah/world",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-48-stone-water-well.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the stone-water-well artwork (REF-48) is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 49,
-        "canonical_id": 49,
-        "route": "/kids; /seerah/world",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-49-desert-tent.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the desert-tent artwork (REF-49) is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 50,
-        "canonical_id": 50,
-        "route": "/kids; /seerah/world",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-50-clay-jug-bowl.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the clay-jug-and-bowl artwork (REF-50) is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 51,
-        "canonical_id": 51,
-        "route": "/kids",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-51-owl-mascot.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the owl mascot artwork (REF-51) is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 52,
-        "canonical_id": 52,
-        "route": "/daily; /library",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-52-daily-learning-lounge.png",
-        "status": "VERIFIED",
-        "evidence": [
-            "DailyPage: daily verse of the day from governed quranService (getDailyVerse), daily worship routine (quran, salah, adhkar, qiyam, sunan, sadaqah, siyam), daily lessons (Quran, Seerah, Hadith, knowledge articles — all real governed surfaces), quick tools (calendar, prayer guide, qibla, tasbih, daily verse, five pillars, Islamic knowledge, prophetic day), TasbihBeads, PrayerObservatory, QuranDuas, QuranAdhkar.",
-            "Local per-day routine persistence with fail-closed sanitizer; daily verse honesty (daily-verse-honesty test).",
-            "Phase 07: 52 Hadith/Tafsir/Daily tests pass; tsc clean; eslint clean; npm run build exit 0; runtime verified at /daily.",
-            "2026-11-29 runtime evidence: /daily renders live (innerText 7,254 chars, 0 console errors, no error overlay) and /library renders live with the reading-continuation rail populated from this session's own visits. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": null
-    },
-    {
-        "id": 53,
-        "canonical_id": 53,
-        "route": "/kids",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-53-childrens-learning-corner.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the children's learning corner (REF-53) is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 54,
-        "canonical_id": 54,
-        "route": "/quran; /tafsir",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-54-digital-quran-learning-studio.png",
-        "status": "PARTIALLY_VERIFIED",
-        "evidence": [
-            "scripts/verify-cinematic-halls.mjs: /quran?studio=1 rendered with WebGL and selected verified Qur’an text on desktop and mobile.",
-            "QuranCinematicStudio renders real audio playback visualization (progress bar, timestamps, playing state) driven by actual governed audio element state — no simulated recitation.",
-            "2026-11-29 runtime evidence: /quran (studio family) renders live on both origins with 0 console errors and no error overlay; the recitation visualization is driven by real audio element state, not a simulation. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "The independent studio uses procedural architecture. Photorealistic materials and a provider-backed waveform remain incomplete. Unchanged by the 2026-11-29 pass."
-    },
-    {
-        "id": 55,
-        "canonical_id": 55,
-        "route": "/sources",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-55-archive-diorama.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /sources renders live with the archive treasury and the governed registry (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-55 archive diorama is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 56,
-        "canonical_id": 56,
-        "route": "/sources",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-56-archive-office.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /sources renders live with source inspection, rights and evidence states (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-56 archive office is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 57,
-        "canonical_id": 57,
-        "route": "/library",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-57-library-sunset-hall.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /library renders live on both origins with 2 canvases on the hub (3D hall plus catalogue surface) and the 3D shelf surface at /library?view=shelves (1 canvas); 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
-            "CDP capture of /library 3D hall at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/library-3d-1440-dark-rtl.png, artifacts/visual-evidence/library-3d-390-dark-rtl.png.",
-            "Pixel comparison vs REF-57: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
-            "Structural evidence (CDP capture, /library): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors."
-        ],
-        "blocker": "Capture now works via CDP Page.captureScreenshot (the page.screenshot() 15s timeout on the continuously animated WebGL surface is resolved). Reference parity for REF-57 (/library) is not established: deterministic pixel-diff against the reference PNG is not achievable because the reference is 1672x941 while captures were made at the case viewports (desktop 1440x1000, mobile 390x844), so dimensions differ and no pixel verdict is possible. No visual parity is claimed. Structural evidence recorded instead. Capture artifacts: artifacts/visual-evidence/library-3d-1440-dark-rtl.png, artifacts/visual-evidence/library-3d-390-dark-rtl.png. Comparison: artifacts/visual-evidence/comparison-report.json."
-    },
-    {
-        "id": 58,
-        "canonical_id": 58,
-        "route": "/library",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-58-library-courtyard-diorama.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /library renders live on both origins with the ten domain gateways and the 3D shelf surface (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-58 library courtyard diorama is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 59,
-        "canonical_id": 59,
-        "route": "/sources",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-59-manuscript-workshop.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /sources renders live with the manuscript gallery and the two governed IIIF providers with live availability checks (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-59 manuscript workshop is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 60,
-        "canonical_id": 60,
-        "route": "/audio",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-60-quran-recording-console.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /audio renders live on both origins (innerText 7,784 chars locally, 0 console errors, no error overlay) with reciter selection and playback state driven by the real audio element. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-60 Qur'an recording console is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 61,
-        "canonical_id": 61,
-        "route": "/quran; /tafsir; /library",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-61-quran-research-library.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /quran and /library render live on both origins with the mushaf reader and the governed catalogue (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-61 Qur'an research library is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 62,
-        "canonical_id": 62,
-        "route": "/audio",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-62-recitation-studio-set.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /audio renders live on both origins with the recitation studio controls and real audio state (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-62 recitation studio set is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 63,
-        "canonical_id": 63,
-        "route": "/quran; /audio",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-63-quran-studio-reader-dashboard.png",
-        "status": "PARTIALLY_VERIFIED",
-        "evidence": [
-            "scripts/verify-primary-interfaces.mjs: the mushaf reader verified all 286 Al-Baqarah verses and the eight consecutive verses of the first spread.",
-            "2026-11-29 runtime evidence: /quran and /audio both render live on both origins (0 console errors, no error overlay); /audio was exercised but not visually accepted here. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "The full Quran reader layout remains visually distinct from REF-63. /audio was exercised live on 2026-11-29 (renders, 0 console errors) but was not visually accepted here."
-    },
-    {
-        "id": 64,
-        "canonical_id": 64,
-        "route": "/quran; /tafsir",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-64-surah-fatiha-dashboard.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /quran renders live on both origins with the mushaf reader and governed corpus navigation (0 console errors, no error overlay); the 286 Al-Baqarah verses and the first spread were verified by scripts/verify-primary-interfaces.mjs in the earlier hand-off. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-64 Surah Fatiha dashboard is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 65,
-        "canonical_id": 65,
-        "route": "/sources; /library",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-65-digital-heritage-collection.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /sources and /library render live on both origins with the governed source registry and catalogue (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-65 digital heritage collection is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 66,
-        "canonical_id": 66,
-        "route": "/library; /audio",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-66-grand-recitation-library-interior.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /library and /audio render live on both origins (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-66 grand recitation library interior is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 67,
-        "canonical_id": 67,
-        "route": "/library",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-67-digital-library-dashboard.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /library renders live with registry-derived metrics (9,129 catalogued works, 58 texts cleared for internal reading, 9,048 awaiting review, 4,389 media items), the ten domain gateways with real counts and the reading-continuation rail (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-67 digital library dashboard is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 68,
-        "canonical_id": 68,
-        "route": "/library/work/:workId",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-68-living-seerah-library-work-detail.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /library/work/bukhari-1 renders live on both origins (local root 37,631 chars, production root 34,779 chars, 0 console errors, no error overlay), and selecting the صحيح البخاري shelf entry navigates into the real reader route /hadith?sample=bukhari-1&collection=bukhari. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-68 living-Serah library work detail is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 69,
-        "canonical_id": 69,
-        "route": "/",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-69-living-seerah-home-alternative.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: The home shell at / answers 200 in production and renders the emerald/gold hub with eight portal cards and registry-derived statistics (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "The alternative entrance composition shown in REF-69 was not implemented in this hand-off. Reference parity for the REF-69 home alternative entrance is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 70,
-        "canonical_id": 69,
-        "route": "/",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-69-living-seerah-home-alternative.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: The home shell at / answers 200 in production and renders the emerald/gold hub with eight portal cards and registry-derived statistics (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "This row duplicates row 69 (same canonical reference 69) and was reconciled together. The alternative entrance composition shown in REF-69 was not implemented in this hand-off. Reference parity for the REF-69 home alternative entrance is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    },
-    {
-        "id": 71,
-        "canonical_id": 71,
-        "route": "/audio",
-        "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/audio/REF-71-noble-quran-recitation-studio.png",
-        "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
-        "evidence": [
-            "2026-11-29 runtime evidence: /audio renders live on both origins with the recitation studio (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
-        ],
-        "blocker": "Reference parity for the REF-71 noble Qur'an recitation studio is not established in this hand-off: capture of the continuously animated WebGL surface times out in this environment (page.screenshot() aborts after 15s), so no comparison against the reference PNG was possible. Route liveness and behavioural checks are recorded as evidence, not as visual parity."
-    }
+  {
+    "id": 1,
+    "canonical_id": 1,
+    "route": "/library",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-01-grand-library-hub.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "LibraryHub connected to LibraryPage with REF-01 grand library hub: emerald/gold plaque, Arabic+English titles, wide real search, eight arched category entrances with real catalog counts, metrics rail with governed capability numbers, reading-continuation rail, gold exploration baseline.",
+      "Real data wired: domainCounts from 9,129 catalog works per domain; mediaTotal=1,742 discovered records; manuscriptCount=2 source providers; recent=reading progress from institution store.",
+      "57 library-focused tests pass; tsc and eslint clean; committed and pushed to origin/main. Phase 02 library corrections applied: touch book selection on the canvas (tap selects, drag rotates the hall); selected book animates forward from its shelf; hall focus camera + reset retained; WebGL fallback to DOM shelves; mobile usable. tsc clean; eslint clean; 48 library tests pass; npm run build exit 0. Phase 05 manuscript museum: ManuscriptGallery mounts 2 governed IIIF sources (BnF Gallica, Qatar Digital Library) as exhibit cards with live availability checks and source links; ManuscriptReader opens real IIIF manifests with page navigation, zoom (0.7–2.6), drag pan, keyboard shortcuts, source attribution, rights statements, and honest provider_blocked/error states — no invented manuscripts or relics. 12 IIIF/manuscript tests pass.",
+      "2026-11-29 runtime evidence: /library renders live on both origins (2 canvases on the hub, /library?view=shelves renders the 3D shelf surface); selecting the صحيح البخاري entry opens the real reader route /hadith?sample=bukhari-1&collection=bukhari, and /library/work/bukhari-1 renders live (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 2,
+    "canonical_id": 2,
+    "route": "/sources",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-02-digital-repository-hub.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "SourcesPage: governed source registry (21 sources, 13 rights records, 12 provider resources, 59 works, 150 digital versions, 20 provider policies), source kind labels, permission labels, evidence statuses, rights decision labels.",
+      "Search (query), kind filter, review filter (verified/pending), pagination (table/cards view), source deep linking (?source=), treasury 3D (?treasury=1).",
+      "Established relationships only: work.sourceIds, resource.sourceId, rights.sourceId — never inferred from names/topics.",
+      "SourcesTreasury3D: card-catalog cabinets with instanced drawer fronts, brass label plates, ring pulls, open drawers with blank ivory document sheets (no text in geometry), document desk, verification shield. Honesty: no document text rendered into scene textures.",
+      "Distinguishes available full content vs metadata-only vs external vs unavailable via rights states and evidence statuses.",
+      "Phase 09: 63 source/IIF tests pass (sources-inspection, sources-treasury, sources-vault-composition, external-resource-registry, core-wings-source-truth, validate-source-governance, iiif-normalizer, iiif-reader); tsc clean; eslint clean; npm run build exit 0; runtime verified at /sources.",
+      "2026-11-29 runtime evidence: /sources renders live on both origins with the governed registry, filters, deep links and the 3D treasury (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 3,
+    "canonical_id": 3,
+    "route": "/noor",
+    "reference": "artifacts/visual-references/candidates/04_noor_media_theatre.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "scripts/verify-cinematic-halls.mjs: /noor rendered with WebGL on desktop and mobile.",
+      "Exercise media selection, 53-record catalogue, collapsible rooms, lighting, three viewing modes, and ordinary accessible view.",
+      "Added ?topic= URL deep-linking so institution sections (Qur'an, Seerah, history, etc.) open the corresponding Noor media room.",
+      "Theatre screen mounts only the official provider YouTube iframe embed (autoplay off, enablejsapi, embedding origin declared) for playback candidates — never fabricates playback.",
+      "3,512 YouTube playback candidates in the governed catalog (provider eligibility + no explicit blockers); 0 fully approved across all 7 review gates, honestly displayed — no approval is invented.",
+      "Full playback contract: media selection, play via beginPlayback, provider-native pause/seek/volume, fullscreen (native + viewport fallback), search, categories/filters, watch continuation with resume, and unavailable-content states.",
+      "Phase 04: added mute/volume toggle operating the real provider player (YT API mute/unMute), synced on attach and toggle; honest availability labels per record.",
+      "scripts/noor-theatre.test.ts 17/17 pass; tsc clean; eslint clean; npm run build exit 0.",
+      "2026-11-29 runtime evidence: /noor renders live on the local dev server with its hall controls — استكشف القاعة / عرض سينمائي / إضاءة القاعة (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 4,
+    "canonical_id": 4,
+    "route": "/library; /noor",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /library renders live on both origins (2 canvases on the hub; /library?view=shelves renders the 3D shelf surface with 1 canvas) and /noor renders live with its hall controls; 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "CDP capture of /library 3D hall and /noor theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/library-3d-1440-dark-rtl.png, artifacts/visual-evidence/library-3d-390-dark-rtl.png.",
+      "Pixel comparison vs REF-04: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
+      "Structural evidence (CDP capture, /library; /noor): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors.",
+      "2026-11-30 batch1b measured reference comparison (refb-library-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png -> meanAbsDiff=45.0313, rmse=72.9685, maxDiff=255, withinTolerancePct=27.38, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-library-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-04 (/library; /noor) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=45.0313, rmse=72.9685, maxDiff=255, withinTolerancePct=27.38, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 5,
+    "canonical_id": 5,
+    "route": "/kids",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-05-islamic-kids-world.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Children's World expanded from 5 to 11 platform-original adaptations covering prayer/wudu education, Prophet stories (Nuh, Yunus), and ethics (honesty, hospitality) — all labeled platform_original_not_a_direct_quote, no_prophetic_depiction, review pending.",
+      "Kids page: story grid with age bands (6-8, 9-12, 13-15) and topic filters (12 governed topics), KidsTVRoom, MediaLibrarySection (kids catalog), StoryTheatre, ColoringStudio, KidsQuizGarden, parental guidance, safety commitments.",
+      "Phase 10: genuinely interactive educational elements — story theatre with prev/next navigation, coloring studio with session counting, quiz garden with real Quran-verse questions, media library with cleared kids content, review queue, parent sources (external, clearly marked), safety band (no auto-play, no ads, no tracking, no prophetic depiction). No manipulative engagement, no invented achievements.",
+      "42 kids tests pass; tsc clean; eslint clean; npm run build exit 0; runtime verified at /kids.",
+      "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 6,
+    "canonical_id": 6,
+    "route": "/quran",
+    "reference": "artifacts/visual-references/approved/03_quran_chamber.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "scripts/verify-primary-interfaces.mjs: /quran entrance captured on desktop and mobile with working reader navigation.",
+      "QuranCinematicStudio now renders real audio playback visualization (progress bar, timestamps, playing state) driven by actual governed audio element state — no simulated recitation.",
+      "Phase 06 mushaf + recitation studio: page/surah/ayah navigation from governed Tanzil Uthmani-min corpus; reading continuation (URL + localStorage); bookmarks and personal notes; verse search; en translation and tafsir connections; mushaf book and 3D sanctuary reading surfaces.",
+      "Recitation studio: getQuranRecitations reciter selection, play/pause/seek/volume/repeat, audio progress bar, listening continuation, audioStreamError unavailable states — all driven by real HTMLAudioElement, no simulated playback.",
+      "40 Quran tests pass (mushaf-pagination, quran-player, quran-audio-failure-states, quran-sanctuary, quran-tafsir, quran-translations); tsc clean; eslint clean; npm run build exit 0.",
+      "Visual polish note: ornament, floor reflections and card artwork differ from REF-06 (visual only; functional contract fully met).",
+      "2026-11-29 runtime evidence: /quran renders live on both origins (innerText 9,598 chars locally, 0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 7,
+    "canonical_id": 7,
+    "route": "/hadith; /sunnah",
+    "reference": "artifacts/visual-references/approved/04_hadith_hall.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "scripts/verify-primary-interfaces.mjs: /hadith entrance and focus navigation captured on desktop and mobile.",
+      "HadithPage: governed collections (COLLECTIONS from hadithData), local development samples (LOCAL_SAMPLES), chapter/book grouping, feed filters (all/sahih/saved), verse reference search, per-record bookmarks, copy matn/share text/copy link, per-record notes, archive 3D hall (lazy), reading progress recording, honest corpus status.",
+      "Share text always labels records as development samples under editorial review — never claims verification, full-corpus membership, or complete isnad. Deep links only reopen governed local records.",
+      "Cross-links to Seerah derive only from established Seerah hadithRefs (data relationships, never inferred).",
+      "Phase 07: 52 Hadith/Tafsir/Daily tests pass; tsc clean; eslint clean; npm run build exit 0; runtime verified at /hadith.",
+      "Visual polish note: six functional cards and architectural ornament differ from reference (visual only; functional contract fully met).",
+      "2026-11-29 runtime evidence: /hadith renders live on both origins (innerText 6,251 chars locally, 0 console errors, no error overlay) and opens the real reader route /hadith?sample=bukhari-1&collection=bukhari. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 8,
+    "canonical_id": 8,
+    "route": "/atlas",
+    "reference": "artifacts/visual-references/approved/08_interactive_atlas.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Rejected AtlasTable3D foreground table removed (AtlasTable3D.tsx + AtlasTable3D.module.css deleted).",
+      "The Atlas is now the map itself: LivingTerrainTheatre renders the approved plate as the visually dominant surface, responsive from 1440x900 down to 390x844.",
+      "Map coordinate system: markers live on the map surface in illustration slots (x/y %), bound to the plate via a stage transform; they move with the map and do not drift on resize (tested at desktop and mobile widths).",
+      "Interactions verified at runtime: drag-to-pan, wheel zoom toward pointer, pinch-zoom-ready touch handling, camera focus onto a selected marker (recentres + highlights), reset to full-map origin.",
+      "Historical governance preserved: ATLAS_NODES, SEERAH_DATABASE, LIVING_CAMPAIGNS, source citations, reconstruction/schematic uncertainty disclosures all reused; no invented coordinates or roads.",
+      "Legacy ?table=open parameter retained — opens the corrected map experience instead of the rejected table; ?place= deep links focus the named place.",
+      "tsc clean; eslint clean; scripts/atlas-composition.test.ts 9/9 pass; npm run build exit 0.",
+      "2026-11-29 runtime evidence: /atlas renders live on both origins (5 markers, 12 images, production root 51,419 chars, 0 console errors, no error overlay) and the 2026-11-29 interaction fixes are live: wheel zoom toward the pointer, byte-identical marker focus over three consecutive clicks, reset serialization 'translate(0px, 0px) scale(1)', and no recursion crash. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 9,
+    "canonical_id": 9,
+    "route": "/seerah; /seerah/world; /atlas",
+    "reference": "artifacts/visual-references/approved/06_seerah_hijrah.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: The Hijrah world (scene=hijrah-road) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay. All seven Seerah worlds (hijrah-road, madinah-walk, uhud-mountain, badr-valley, hira-cave, khandaq-trench, desert-camp) load live. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
+      "Pixel comparison vs REF-06: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
+      "Structural evidence (CDP capture, /seerah; /seerah/world; /atlas): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors.",
+      "2026-11-30 batch1b measured reference comparison (refb-seerah-1672x941, capture 1672x941): against artifacts/visual-references/approved/06_seerah_hijrah.png -> meanAbsDiff=72.3731, rmse=95.3527, maxDiff=255, withinTolerancePct=12.76, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-seerah-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for 06 (/seerah; /seerah/world; /atlas) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=72.3731, rmse=95.3527, maxDiff=255, withinTolerancePct=12.76, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 10,
+    "canonical_id": 10,
+    "route": "/sources",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-10-manuscript-restoration-diorama.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /sources renders live on both origins (0 console errors, no error overlay) with the governed source registry, rights labels and the 3D treasury; the manuscript gallery mounts the two governed IIIF providers (BnF Gallica, Qatar Digital Library) with live availability checks. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-sources-1536x1024, capture 1536x1024): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-10-manuscript-restoration-diorama.png -> meanAbsDiff=110.1993, rmse=134.5804, maxDiff=253, withinTolerancePct=7.75, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-sources-1536x1024.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-10 (/sources) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1536x1024) gives meanAbsDiff=110.1993, rmse=134.5804, maxDiff=253, withinTolerancePct=7.75, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 11,
+    "canonical_id": 11,
+    "route": "/sources",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-11-reference-library-interface.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /sources renders live with real search, kind and review filters, pagination, source deep links and the treasury view (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-sources-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-11-reference-library-interface.png -> meanAbsDiff=59.6244, rmse=84.9253, maxDiff=255, withinTolerancePct=14.2, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-sources-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-11 (/sources) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=59.6244, rmse=84.9253, maxDiff=255, withinTolerancePct=14.2, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 12,
+    "canonical_id": 12,
+    "route": "/",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-12-cinematic-door-threshold.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "client/src/visual-golden/components/entry/LivingThreshold.tsx + LivingThreshold.module.css — full-screen cinematic threshold at /: SVG night sky with moon/stars/mountains/distant town, stone arch with arabesque band, two independently swinging CSS-3D wooden door leaves with studs/ring handles/star medallion, warm seam light + floor pool, flickering lanterns, Arabic/English title block (يا رسول الله ﷺ / YA RASOOL ALLAH / The Living Seerah), top nav as real Links (JOURNEY→/seerah, PLACES→/atlas, PEOPLE→/seerah/database, EVENTS→/seerah/world, LESSONS→/library, THE LIBRARY→/library), foreground props ledge, ornate ENTER THE SEERAH button",
+      "SectionEntry3D extended with variant=\"threshold\"; HomePage passes variant=\"threshold\" so the generic 3D door no longer stacks; entry index exports LivingThreshold",
+      "Before screenshots: artifacts/visual-golden-smoke/home-1440-rtl.jpg & home-390-rtl.jpg (generic dark door). After screenshots: artifacts/evidence/ref12/after-1440-rtl.jpg & after-390-rtl.jpg (cinematic threshold at 1440x900 RTL + 390x844 mobile)",
+      "Runtime DevTools probe: [data-visual=living-threshold] mounted with door leaves + enter button, overlay opacity 1 after splash ceremony; skip via Esc / ?door=0 / reduced-motion via existing SectionEntry3D gating",
+      "npm run check (tsc) clean; eslint clean; npm run build exit 0; scripts/home-gateway.test.ts + scripts/institution-shell-contract.test.ts + scripts/public-shell-routes.test.ts 28/28 pass; full npm run test:p0 711/711 pass",
+      "2026-11-29 runtime evidence: The institutional threshold at / answers 200 in production and releases into the hub (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 13,
+    "canonical_id": 13,
+    "route": "/seerah/world; /seerah/terrain",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-13-hijrah-landscape-journey.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Living Seerah World infrastructure at /seerah/world?scene=desert-camp (Hijrah landscape): Three.js walkable world with procedural dune terrain, camel/tent/palm entities, camp well + campfire props, sand-drift particles, night-stars skybox, warm sunset fog",
+      "Cinematic entry: golden title-card entrance overlay fades to world; travel veil between scenes; exit returns to /seerah reading",
+      "Spatial navigation: WASD/arrows + Shift sprint + C crouch + Space jump; pointer-lock mouse look and drag-look fallback; touch dual-zone controls (move left half, look right half); gamepad support",
+      "Independent interactive objects: well, campfire, info hotspots (camp, well, merchant tent, caravan, road guide) with E-key proximity prompts and Arabic labels; each hotspot links to governed Seerah/chapter/atlas/database records",
+      "Environmental lighting: directional sun + bounce fill + ACES filmic tone mapping, sky dome, horizon meshes, dust motes; audio zones (camp/market/desert wind) with synthesized spatial ambience",
+      "Return controls: exit bar button + Esc key exit to reading; station log (WorldStationsPanel) tracks visited scenes locally",
+      "Mobile touch navigation verified at 390x844; reduced-motion path (immediate reveal, no head-bob, static particles) supported",
+      "Before/after screenshots: artifacts/evidence/ref13-15/world-desert-camp.jpg (1440x900) and world-desert-camp-mobile.jpg (390x844); world-madinah-walk.jpg; world-badr-valley.jpg",
+      "Runtime probe: /seerah/world canvasHost, worldDisclosure, exitBar, HUD all present; sceneId=desert-camp",
+      "npm run check (tsc) clean; eslint clean; npm run build exit 0; full test:p0 711/711 pass",
+      "2026-11-29 runtime evidence: The Living Seerah World loads live for all seven scenes on both origins (canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay); the station log opens with 11 governed entries. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 14,
+    "canonical_id": 14,
+    "route": "/seerah/world; /seerah",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-14-madinah-courtyard-gate.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Madinah entry world at /seerah/world?scene=madinah-walk: settlement biome procedural terrain (flat mosque yard, mud-brick house forms, palm grove), awning awnings, settlement dust particles, warm sky/fog",
+      "Clickable carved doorway interaction at mosque yard (info-madinah-mosque): 'ساحة المسجد الأول' with description 'إعادة بناء فنية لفكرة المسجد الأول كما تصفه المصادر'; no depiction of the Prophet ﷺ or companions",
+      "Travel gates: gate-to-desert-camp (via travel network, authored arrival pose) and gate-to-khandaq-trench; back/movement controls verified",
+      "Screenshot evidence: artifacts/evidence/ref13-15/world-madinah-walk.jpg (1440x900)",
+      "Phase 03 terrain: authored mud-brick structures placed on the settlement terrain with proper ground contact around the mosque yard and market streets, forming a connected believable settlement (artistic reconstruction, not surveyed). Uhud gained an authored 78 m massif; Badr gained surrounding ridge formations.",
+      "npm run check (tsc) clean; eslint clean; npm run build exit 0; full test:p0 711/711 pass",
+      "2026-11-29 runtime evidence: The Madinah world loads live on both origins with camera rotation confirmed by mouse drag and the courtyard collision defect fixed (commit 4223f98b, two new numerical contract tests). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 15,
+    "canonical_id": 15,
+    "route": "/seerah; /seerah/terrain",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-15-ghazawat-landscape-gate.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Ghazawat educational world entry at /seerah/world?scene=badr-valley: wadi biome procedural terrain (valley floor between sand dunes, water-proximate areas, rain-particle narrative), camel/palm entities, campfire prop",
+      "Dark carved gateway aesthetic with restrained parchment-style info panels: info-badr-hill ('مطل العدوة' - explains 'العدوة الدنيا والقصوى' terrain terminology without publishing army deployments), info-badr-valley ('قاع الوادي' - sandy basin with well locations), info-badr-wells ('جهة الآبار (تخطيطي)' - schematic water locations), info-badr-rain ('مطر ليلة بدر' - environmental rain effect only)",
+      "Exit: return to chapter reading (exit-to-reading → event badr); travel gate back to desert camp; no combat scoring, no tactical simulation, no graphic content",
+      "Screenshot evidence: artifacts/evidence/ref13-15/world-badr-valley.jpg (1440x900)",
+      "npm run check (tsc) clean; eslint clean; npm run build exit 0; full test:p0 711/711 pass",
+      "2026-11-29 runtime evidence: The Badr/Ghazawat world loads live on both origins (canvas=1, 0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 16,
+    "canonical_id": 16,
+    "route": "/atlas; /seerah/terrain",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/atlas/REF-16-relief-table-atlas.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /atlas renders live on both origins with the approved plate as the dominant surface (5 markers, 12 images), wheel zoom toward the pointer, byte-identical marker focus over three clicks and reset serialization 'translate(0px, 0px) scale(1)'; the pre-fix reset recursion crash is fixed (commit 4e9ec3f7). /seerah/terrain renders live with 0 console errors. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-atlas-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/atlas/REF-16-relief-table-atlas.png -> meanAbsDiff=50.3372, rmse=68.782, maxDiff=254, withinTolerancePct=14.85, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-atlas-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "The live atlas is the map theatre, not the relief-table composition shown in REF-16. Reference parity for REF-16 (/atlas; /seerah/terrain) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=50.3372, rmse=68.782, maxDiff=254, withinTolerancePct=14.85, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 17,
+    "canonical_id": 17,
+    "route": "/seerah",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-17-timeline-walkthrough-gallery.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "SeerahTimelineGallery.tsx + SeerahTimelineGallery.module.css — immersive timeline gallery at /seerah: ten chronological illuminated exhibition panels from the real SEERAH_JOURNEY_STOPS data (makkah-before-islam → fath-makkah), each panel a real link to its canonical /seerah?chapter=&event= deep link, Arabic era + title + orientation text + illustrative reconstruction disclosure",
+      "Curved stone-arch SVG panels with accent glow for the active stop; left/right/arrow/Home/End keyboard navigation with smooth scroll-to-active; bottom time rail with per-period dots highlighting the active period",
+      "Inserted into SeerahPage after the journey band (section data-visual=\"seerah-timeline-gallery\"); all pre-existing hero/journey-band/chapter-rail/test-locked markup untouched",
+      "Screenshot evidence: artifacts/evidence/ref17-32/seerah-17-32-1440-after.jpg (1440x900 RTL) and seerah-17-32-390-after.jpg (390x844 mobile)",
+      "Runtime probe: timelineGallery + timelineCard0/4/9 + timelineEnter all present on /seerah",
+      "npm run check (tsc) clean; eslint clean; npm run build exit 0; scripts/seerah-page-composition.test.ts 9/9 pass; full test:p0 711/711 pass"
+    ],
+    "blocker": null
+  },
+  {
+    "id": 18,
+    "canonical_id": 18,
+    "route": "/quran; /hadith",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-18-quran-hadith-study-desk.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /quran and /hadith both render live on both origins (0 console errors, no error overlay); the mushaf reader and the hadith hall are reachable and a library book selection opens the real reader route /hadith?sample=bukhari-1&collection=bukhari. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-quran-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-18-quran-hadith-study-desk.png -> meanAbsDiff=68.8948, rmse=95.7106, maxDiff=255, withinTolerancePct=13.72, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-quran-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-18 (/quran; /hadith) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=68.8948, rmse=95.7106, maxDiff=255, withinTolerancePct=13.72, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 19,
+    "canonical_id": 19,
+    "route": "/seerah; /seerah/database",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-19-personality-relations-parchment.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "seerah-graph.ts: governed relationship graph built from seerahChapters + ATLAS_NODES — chapter nodes, event nodes, edges (chapter-sequence, chapter-relation, chapter-continuity, event-sequence, event-place) with certainty levels (recorded/narrative/schematic), lookup functions (getSeerahChapterNode, getSeerahEventNode, getSeerahNode, getSeerahEventEdges), honest findings (collisions, unresolved locations, dangling relations), deferred relations (persons, Quran ayahs, Hadith, references, absolute chronology, event identity, places outside registry — explicitly NOT fabricated).",
+      "BasirahPage: personality/relationship exploration — search, scope (all/Quran/hadith/seerah/etc.), mode (sourced/etc.), knowledge graph (buildKnowledgeGraph), related records (findRelatedRecords), source rail, answer card, evidence card, related path.",
+      "No prophetic depiction; respectful treatment of Companions; no invented genealogical or scholarly relationships.",
+      "Phase 08: 39 timeline/graph/basirah tests pass; tsc clean; eslint clean; npm run build exit 0; runtime verified at /seerah and /basirah.",
+      "2026-11-29 runtime evidence: /seerah and /basirah render live on both origins (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 20,
+    "canonical_id": 19,
+    "route": "/seerah; /seerah/database",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-19-personality-relations-parchment.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Duplicate ledger row for canonical reference 19: record 19 is VERIFIED against the identical reference file \"docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/seerah/REF-19-personality-relations-parchment.png\", so the evidence recorded there applies unchanged.",
+      "2026-11-29 runtime evidence: /seerah and /basirah render live on the local dev server and on https://www.yarasoolallah.it.com with 0 console errors and no error overlay (/basirah innerText 47,467 chars); the governed relationship graph and personality exploration are reachable. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 21,
+    "canonical_id": 21,
+    "route": "/sources",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-21-source-verification-desk.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /sources renders live on both origins with source verification state, rights labels, evidence statuses and the 3D treasury (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-sources-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-21-source-verification-desk.png -> meanAbsDiff=88.1258, rmse=118.9205, maxDiff=254, withinTolerancePct=10.94, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-sources-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-21 (/sources) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=88.1258, rmse=118.9205, maxDiff=254, withinTolerancePct=10.94, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 22,
+    "canonical_id": 21,
+    "route": "/sources",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-21-source-verification-desk.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /sources renders live on both origins with source verification state, rights labels, evidence statuses and the 3D treasury (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-sources-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-21-source-verification-desk.png -> meanAbsDiff=88.1258, rmse=118.9205, maxDiff=254, withinTolerancePct=10.94, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-sources-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-21 (/sources) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=88.1258, rmse=118.9205, maxDiff=254, withinTolerancePct=10.94, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 23,
+    "canonical_id": 23,
+    "route": "/seerah; /seerah/world",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-23-living-seerah-portal-crossroads.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "client/src/visual-golden/components/seerah/SeerahPortalCrossroads.tsx + SeerahPortalCrossroads.module.css — /seerah crossroads: central luminous arch → /seerah/world (The Living Seerah world), six independent arched portals as real wouter Links → /atlas (Atlas), /seerah (Timeline), /seerah?chapter=badr (Ghazawat), /quran (Qur'an), /hadith (Hadith), /seerah?chapter=hijra-to-madinah (Madinah & Hijrah); responsive 3×3 arcade on desktop, single column on mobile; focus-visible rings and aria labels",
+      "Inserted after the existing hero in SeerahPage.tsx; all test-locked hero markup (seerah-hero, heroPlate worlds/seerah.webp, SEERAH_COUNTS, service row, CTAs, journey band) untouched",
+      "scripts/seerah-page-composition.test.ts 9/9 pass; npm run check (tsc) clean; eslint clean; npm run build exit 0"
+    ],
+    "blocker": null
+  },
+  {
+    "id": 24,
+    "canonical_id": 24,
+    "route": "/",
+    "reference": "artifacts/visual-references/approved/01_home_living_seerah.png",
+    "status": "CURRENT_MATCH",
+    "evidence": [
+      "Existing HomePage at / is the approved reference (emerald/gold shell, Medina-vista arch, eight portal cards to real routes /seerah /quran /hadith /library /atlas /kids /audio /daily /sources, live registry-derived stats, RTL/LTR); now reached through the REF-12 threshold instead of the generic dark door",
+      "After-entry screenshot: artifacts/evidence/ref12/after-1440-rtl.jpg shows home hub post-threshold at 1440x900 RTL; artifacts/evidence/ref12/after-390-rtl.jpg at 390x844 mobile",
+      "scripts/home-gateway.test.ts asserts genuine doorway + registry-derived statistics (passes as part of 28/28 entry-flow tests)",
+      "2026-11-29 runtime evidence: The home shell at / answers 200 in production with the eight portal cards and registry-derived statistics (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 25,
+    "canonical_id": 25,
+    "route": "/sources",
+    "reference": "artifacts/visual-references/approved/02_sources_archive.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /sources renders live on both origins with the governed source registry, rights labels and the 3D treasury (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-sources-1672x941, capture 1672x941): against artifacts/visual-references/approved/02_sources_archive.png -> meanAbsDiff=65.8162, rmse=94.941, maxDiff=255, withinTolerancePct=18.14, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-sources-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for 02 (/sources) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=65.8162, rmse=94.941, maxDiff=255, withinTolerancePct=18.14, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 26,
+    "canonical_id": 6,
+    "route": "/quran",
+    "reference": "artifacts/visual-references/approved/03_quran_chamber.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Duplicate ledger row for canonical reference 6: record 6 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/03_quran_chamber.png\", so the evidence recorded there applies unchanged.",
+      "2026-11-29 runtime evidence: /quran renders live on the local dev server and on https://www.yarasoolallah.it.com (innerText 9,598 chars locally, 0 console errors, no error overlay); the mushaf reader navigation and the recitation studio are reachable. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 27,
+    "canonical_id": 7,
+    "route": "/hadith; /sunnah",
+    "reference": "artifacts/visual-references/approved/04_hadith_hall.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Duplicate ledger row for canonical reference 7: record 7 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/04_hadith_hall.png\", so the evidence recorded there applies unchanged.",
+      "2026-11-29 runtime evidence: /hadith renders live on both origins (innerText 6,251 chars locally, 0 console errors, no error overlay), and selecting the صحيح البخاري shelf entry in the library opens the real reader route /hadith?sample=bukhari-1&collection=bukhari. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 28,
+    "canonical_id": 28,
+    "route": "/seerah; /seerah/world",
+    "reference": "artifacts/visual-references/approved/05_seerah_madinah.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: The Madinah world (scene=madinah-walk) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', camera rotation confirmed by mouse drag ('شمال 0°' to 'شرق 72°'), 0 console errors, no error overlay. The Madinah courtyard collision defect was fixed on 2026-11-29 (commit 4223f98b): the doorway mesh is skipped for courtyards, wall colliders are rotated into world space by the structure yaw, the front wall segments are solid, the phantom collider behind the back wall is removed, and the doorway centre stays open — locked by two new numerical contract tests (scripts/seerah-world-contract.test.ts, 35/35 pass). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
+      "Pixel comparison vs REF-05: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
+      "Structural evidence (CDP capture, /seerah; /seerah/world): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors.",
+      "2026-11-30 batch1b measured reference comparison (refb-seerah-1672x941, capture 1672x941): against artifacts/visual-references/approved/05_seerah_madinah.png -> meanAbsDiff=66.8805, rmse=91.6215, maxDiff=255, withinTolerancePct=16, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-seerah-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for 05 (/seerah; /seerah/world) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=66.8805, rmse=91.6215, maxDiff=255, withinTolerancePct=16, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 29,
+    "canonical_id": 9,
+    "route": "/seerah; /seerah/world; /atlas",
+    "reference": "artifacts/visual-references/approved/06_seerah_hijrah.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: The Hijrah world (scene=hijrah-road) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay. All seven Seerah worlds (hijrah-road, madinah-walk, uhud-mountain, badr-valley, hira-cave, khandaq-trench, desert-camp) load live. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
+      "Pixel comparison vs REF-06: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
+      "Structural evidence (CDP capture, /seerah; /seerah/world; /atlas): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors.",
+      "2026-11-30 batch1b measured reference comparison (refb-seerah-1672x941, capture 1672x941): against artifacts/visual-references/approved/06_seerah_hijrah.png -> meanAbsDiff=72.3731, rmse=95.3527, maxDiff=255, withinTolerancePct=12.76, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-seerah-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for 06 (/seerah; /seerah/world; /atlas) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=72.3731, rmse=95.3527, maxDiff=255, withinTolerancePct=12.76, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 30,
+    "canonical_id": 30,
+    "route": "/seerah; /seerah/terrain",
+    "reference": "artifacts/visual-references/approved/07_seerah_ghazawat.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: The Ghazawat/Badr world (scene=badr-valley) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
+      "Pixel comparison vs REF-07: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
+      "Structural evidence (CDP capture, /seerah; /seerah/terrain): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors.",
+      "2026-11-30 batch1b measured reference comparison (refb-seerah-1672x941, capture 1672x941): against artifacts/visual-references/approved/07_seerah_ghazawat.png -> meanAbsDiff=63.7302, rmse=88.0994, maxDiff=255, withinTolerancePct=18.42, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-seerah-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for 07 (/seerah; /seerah/terrain) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=63.7302, rmse=88.0994, maxDiff=255, withinTolerancePct=18.42, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 31,
+    "canonical_id": 8,
+    "route": "/atlas",
+    "reference": "artifacts/visual-references/approved/08_interactive_atlas.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Duplicate ledger row for canonical reference 8: record 8 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/08_interactive_atlas.png\", so the evidence recorded there applies unchanged.",
+      "2026-11-29 runtime evidence: /atlas renders live on both origins (5 markers, 12 images, root 51,419 chars in production, 0 console errors, no error overlay) after the 2026-11-29 fixes: wheel zoom toward the pointer, byte-identical marker focus over three consecutive clicks, and a reset that serializes as 'translate(0px, 0px) scale(1)' — the previous 'Maximum call stack size exceeded' crash on /atlas is gone. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 32,
+    "canonical_id": 32,
+    "route": "/seerah",
+    "reference": "artifacts/visual-references/approved/09_seerah_timeline.png",
+    "status": "CURRENT_MATCH",
+    "evidence": [
+      "The REF-17 SeerahTimelineGallery (VERIFIED above) IS the REF-32 golden timeline: gold-lit exhibition of ten tall arched period cards with emerald/gold title on /seerah, bound to actual canonical periods and chapters (SEERAH_JOURNEY_STOPS with chapterId/eventId deep links), arrow + Home/End keyboard controls, active period highlighted in the time rail, deep links preserved (each card navigates to its real /seerah chapter/event selection), back route to /seerah intact",
+      "No duplicate implementation — REF-17 and REF-32 share the same timeline surface, satisfying both instructions with one component",
+      "Same evidence as REF-17: tsc/eslint/build clean; seerah-page-composition 9/9; test:p0 711/711; screenshots artifacts/evidence/ref17-32/*",
+      "2026-11-29 runtime evidence: /seerah renders live with the timeline gallery on both origins (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 33,
+    "canonical_id": 33,
+    "route": "/seerah; /seerah/database",
+    "reference": "artifacts/visual-references/approved/10_seerah_personalities.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "SEERAH_GRAPH relationship graph (seerah-graph.ts): chapter nodes + event nodes with governed edges (chapter-sequence, chapter-relation, chapter-continuity, event-sequence, event-place), certainty levels, honest findings/deferred relations, lookup functions.",
+      "BasirahPage: personality/relationship exploration — search, scope, mode, knowledge graph, related records, source rail.",
+      "No prophetic depiction; no invented genealogical or scholarly relationships.",
+      "Phase 08: 39 tests pass; tsc clean; eslint clean; npm run build exit 0; runtime verified.",
+      "2026-11-29 runtime evidence: /seerah and /seerah/database render live on both origins (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 34,
+    "canonical_id": 24,
+    "route": "/",
+    "reference": "artifacts/visual-references/approved/01_home_living_seerah.png",
+    "status": "CURRENT_MATCH",
+    "evidence": [
+      "Duplicate ledger row for canonical reference 24: record 24 is CURRENT_MATCH against the identical reference file \"artifacts/visual-references/approved/01_home_living_seerah.png\", so the evidence recorded there applies unchanged.",
+      "2026-11-29 runtime evidence: The home shell at / answers 200 in production with the emerald/gold hub, eight portal cards and registry-derived statistics, 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 35,
+    "canonical_id": 25,
+    "route": "/sources",
+    "reference": "artifacts/visual-references/approved/02_sources_archive.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /sources renders live on both origins with the governed source registry, rights labels and the 3D treasury (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-sources-1672x941, capture 1672x941): against artifacts/visual-references/approved/02_sources_archive.png -> meanAbsDiff=65.8162, rmse=94.941, maxDiff=255, withinTolerancePct=18.14, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-sources-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for 02 (/sources) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=65.8162, rmse=94.941, maxDiff=255, withinTolerancePct=18.14, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 36,
+    "canonical_id": 6,
+    "route": "/quran",
+    "reference": "artifacts/visual-references/approved/03_quran_chamber.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Duplicate ledger row for canonical reference 6: record 6 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/03_quran_chamber.png\", so the evidence recorded there applies unchanged.",
+      "2026-11-29 runtime evidence: /quran renders live on both origins with 0 console errors and no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 37,
+    "canonical_id": 7,
+    "route": "/hadith; /sunnah",
+    "reference": "artifacts/visual-references/approved/04_hadith_hall.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Duplicate ledger row for canonical reference 7: record 7 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/04_hadith_hall.png\", so the evidence recorded there applies unchanged.",
+      "2026-11-29 runtime evidence: /hadith renders live on both origins with 0 console errors and no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 38,
+    "canonical_id": 28,
+    "route": "/seerah; /seerah/world",
+    "reference": "artifacts/visual-references/approved/05_seerah_madinah.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: The Madinah world (scene=madinah-walk) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', camera rotation confirmed by mouse drag ('شمال 0°' to 'شرق 72°'), 0 console errors, no error overlay. The Madinah courtyard collision defect was fixed on 2026-11-29 (commit 4223f98b): the doorway mesh is skipped for courtyards, wall colliders are rotated into world space by the structure yaw, the front wall segments are solid, the phantom collider behind the back wall is removed, and the doorway centre stays open — locked by two new numerical contract tests (scripts/seerah-world-contract.test.ts, 35/35 pass). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
+      "Pixel comparison vs REF-05: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
+      "Structural evidence (CDP capture, /seerah; /seerah/world): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors.",
+      "2026-11-30 batch1b measured reference comparison (refb-seerah-1672x941, capture 1672x941): against artifacts/visual-references/approved/05_seerah_madinah.png -> meanAbsDiff=66.8805, rmse=91.6215, maxDiff=255, withinTolerancePct=16, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-seerah-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for 05 (/seerah; /seerah/world) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=66.8805, rmse=91.6215, maxDiff=255, withinTolerancePct=16, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 39,
+    "canonical_id": 9,
+    "route": "/seerah; /seerah/world; /atlas",
+    "reference": "artifacts/visual-references/approved/06_seerah_hijrah.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: The Hijrah world (scene=hijrah-road) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay. All seven Seerah worlds (hijrah-road, madinah-walk, uhud-mountain, badr-valley, hira-cave, khandaq-trench, desert-camp) load live. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
+      "Pixel comparison vs REF-06: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
+      "Structural evidence (CDP capture, /seerah; /seerah/world; /atlas): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors.",
+      "2026-11-30 batch1b measured reference comparison (refb-seerah-1672x941, capture 1672x941): against artifacts/visual-references/approved/06_seerah_hijrah.png -> meanAbsDiff=72.3731, rmse=95.3527, maxDiff=255, withinTolerancePct=12.76, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-seerah-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for 06 (/seerah; /seerah/world; /atlas) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=72.3731, rmse=95.3527, maxDiff=255, withinTolerancePct=12.76, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 40,
+    "canonical_id": 30,
+    "route": "/seerah; /seerah/terrain",
+    "reference": "artifacts/visual-references/approved/07_seerah_ghazawat.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: The Ghazawat/Badr world (scene=badr-valley) was walked live on both origins: canvas=1, 10 world navigation buttons, HUD heading 'شمال 0°', 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "CDP capture of /seerah journey theatre at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/seerah-journey-theatre-1440-dark-rtl.png, artifacts/visual-evidence/seerah-journey-theatre-390-dark-rtl.png.",
+      "Pixel comparison vs REF-07: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
+      "Structural evidence (CDP capture, /seerah; /seerah/terrain): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors.",
+      "2026-11-30 batch1b measured reference comparison (refb-seerah-1672x941, capture 1672x941): against artifacts/visual-references/approved/07_seerah_ghazawat.png -> meanAbsDiff=63.7302, rmse=88.0994, maxDiff=255, withinTolerancePct=18.42, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-seerah-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for 07 (/seerah; /seerah/terrain) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=63.7302, rmse=88.0994, maxDiff=255, withinTolerancePct=18.42, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 41,
+    "canonical_id": 8,
+    "route": "/atlas",
+    "reference": "artifacts/visual-references/approved/08_interactive_atlas.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Duplicate ledger row for canonical reference 8: record 8 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/08_interactive_atlas.png\", so the evidence recorded there applies unchanged.",
+      "2026-11-29 runtime evidence: /atlas renders live on both origins with the interaction fixes in place; three consecutive marker-focus clicks produce the identical transform 'translate(73.92px, -232.512px) scale(1.12)' in production. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 42,
+    "canonical_id": 32,
+    "route": "/seerah",
+    "reference": "artifacts/visual-references/approved/09_seerah_timeline.png",
+    "status": "CURRENT_MATCH",
+    "evidence": [
+      "Duplicate ledger row for canonical reference 32: record 32 is CURRENT_MATCH against the identical reference file \"artifacts/visual-references/approved/09_seerah_timeline.png\", so the evidence recorded there applies unchanged.",
+      "2026-11-29 runtime evidence: /seerah renders live with the timeline gallery on both origins, 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 43,
+    "canonical_id": 33,
+    "route": "/seerah; /seerah/database",
+    "reference": "artifacts/visual-references/approved/10_seerah_personalities.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "Duplicate ledger row for canonical reference 33: record 33 is VERIFIED against the identical reference file \"artifacts/visual-references/approved/10_seerah_personalities.png\", so the evidence recorded there applies unchanged.",
+      "2026-11-29 runtime evidence: /seerah and /seerah/database render live on both origins with 0 console errors and no error overlay; the personality/relationship graph is reachable through the governed Basirah surface. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 44,
+    "canonical_id": 44,
+    "route": "/kids",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-44-camel-mascot.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-kids-1254x1254, capture 1254x1254): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-44-camel-mascot.png -> meanAbsDiff=82.5375, rmse=97.18, maxDiff=253, withinTolerancePct=3.21, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-kids-1254x1254.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-44 (/kids) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1254x1254) gives meanAbsDiff=82.5375, rmse=97.18, maxDiff=253, withinTolerancePct=3.21, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 45,
+    "canonical_id": 45,
+    "route": "/kids",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-45-fennec-fox-mascot.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-kids-1254x1254, capture 1254x1254): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-45-fennec-fox-mascot.png -> meanAbsDiff=70.9598, rmse=94.2072, maxDiff=251, withinTolerancePct=7.64, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-kids-1254x1254.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-45 (/kids) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1254x1254) gives meanAbsDiff=70.9598, rmse=94.2072, maxDiff=251, withinTolerancePct=7.64, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 46,
+    "canonical_id": 46,
+    "route": "/kids; /library; /seerah/world",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-46-golden-lantern.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-kids-1254x1254, capture 1254x1254): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-46-golden-lantern.png -> meanAbsDiff=77.5113, rmse=101.6529, maxDiff=250, withinTolerancePct=6.53, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-kids-1254x1254.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-46 (/kids; /library; /seerah/world) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1254x1254) gives meanAbsDiff=77.5113, rmse=101.6529, maxDiff=250, withinTolerancePct=6.53, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 47,
+    "canonical_id": 47,
+    "route": "/kids; /seerah/world",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-47-date-palm.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-kids-1254x1254, capture 1254x1254): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-47-date-palm.png -> meanAbsDiff=71.3474, rmse=97.4185, maxDiff=253, withinTolerancePct=9.41, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-kids-1254x1254.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-47 (/kids; /seerah/world) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1254x1254) gives meanAbsDiff=71.3474, rmse=97.4185, maxDiff=253, withinTolerancePct=9.41, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 48,
+    "canonical_id": 48,
+    "route": "/kids; /seerah/world",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-48-stone-water-well.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-kids-1254x1254, capture 1254x1254): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-48-stone-water-well.png -> meanAbsDiff=77.0872, rmse=102.8391, maxDiff=249, withinTolerancePct=9.63, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-kids-1254x1254.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-48 (/kids; /seerah/world) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1254x1254) gives meanAbsDiff=77.0872, rmse=102.8391, maxDiff=249, withinTolerancePct=9.63, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 49,
+    "canonical_id": 49,
+    "route": "/kids; /seerah/world",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-49-desert-tent.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-kids-1254x1254, capture 1254x1254): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-49-desert-tent.png -> meanAbsDiff=92.6196, rmse=105.6018, maxDiff=252, withinTolerancePct=4.29, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-kids-1254x1254.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-49 (/kids; /seerah/world) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1254x1254) gives meanAbsDiff=92.6196, rmse=105.6018, maxDiff=252, withinTolerancePct=4.29, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 50,
+    "canonical_id": 50,
+    "route": "/kids; /seerah/world",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-50-clay-jug-bowl.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-kids-1254x1254, capture 1254x1254): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-50-clay-jug-bowl.png -> meanAbsDiff=99.6478, rmse=113.978, maxDiff=252, withinTolerancePct=3.81, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-kids-1254x1254.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-50 (/kids; /seerah/world) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1254x1254) gives meanAbsDiff=99.6478, rmse=113.978, maxDiff=252, withinTolerancePct=3.81, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 51,
+    "canonical_id": 51,
+    "route": "/kids",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-51-owl-mascot.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-kids-1254x1254, capture 1254x1254): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-51-owl-mascot.png -> meanAbsDiff=87.1455, rmse=97.039, maxDiff=254, withinTolerancePct=2.26, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-kids-1254x1254.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-51 (/kids) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1254x1254) gives meanAbsDiff=87.1455, rmse=97.039, maxDiff=254, withinTolerancePct=2.26, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 52,
+    "canonical_id": 52,
+    "route": "/daily; /library",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-52-daily-learning-lounge.png",
+    "status": "VERIFIED",
+    "evidence": [
+      "DailyPage: daily verse of the day from governed quranService (getDailyVerse), daily worship routine (quran, salah, adhkar, qiyam, sunan, sadaqah, siyam), daily lessons (Quran, Seerah, Hadith, knowledge articles — all real governed surfaces), quick tools (calendar, prayer guide, qibla, tasbih, daily verse, five pillars, Islamic knowledge, prophetic day), TasbihBeads, PrayerObservatory, QuranDuas, QuranAdhkar.",
+      "Local per-day routine persistence with fail-closed sanitizer; daily verse honesty (daily-verse-honesty test).",
+      "Phase 07: 52 Hadith/Tafsir/Daily tests pass; tsc clean; eslint clean; npm run build exit 0; runtime verified at /daily.",
+      "2026-11-29 runtime evidence: /daily renders live (innerText 7,254 chars, 0 console errors, no error overlay) and /library renders live with the reading-continuation rail populated from this session's own visits. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": null
+  },
+  {
+    "id": 53,
+    "canonical_id": 53,
+    "route": "/kids",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-53-childrens-learning-corner.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /kids renders live on the local dev server (innerText 17,053 chars, 0 console errors, no error overlay) with the platform-original children world and its governed content. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-kids-1671x941, capture 1671x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-53-childrens-learning-corner.png -> meanAbsDiff=88.7324, rmse=110.8292, maxDiff=255, withinTolerancePct=7.77, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-kids-1671x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-53 (/kids) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1671x941) gives meanAbsDiff=88.7324, rmse=110.8292, maxDiff=255, withinTolerancePct=7.77, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 54,
+    "canonical_id": 54,
+    "route": "/quran; /tafsir",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-54-digital-quran-learning-studio.png",
+    "status": "PARTIALLY_VERIFIED",
+    "evidence": [
+      "scripts/verify-cinematic-halls.mjs: /quran?studio=1 rendered with WebGL and selected verified Qur’an text on desktop and mobile.",
+      "QuranCinematicStudio renders real audio playback visualization (progress bar, timestamps, playing state) driven by actual governed audio element state — no simulated recitation.",
+      "2026-11-29 runtime evidence: /quran (studio family) renders live on both origins with 0 console errors and no error overlay; the recitation visualization is driven by real audio element state, not a simulation. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": "The independent studio uses procedural architecture. Photorealistic materials and a provider-backed waveform remain incomplete. Unchanged by the 2026-11-29 pass."
+  },
+  {
+    "id": 55,
+    "canonical_id": 55,
+    "route": "/sources",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-55-archive-diorama.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /sources renders live with the archive treasury and the governed registry (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-sources-1536x1024, capture 1536x1024): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-55-archive-diorama.png -> meanAbsDiff=121.8636, rmse=147.8087, maxDiff=255, withinTolerancePct=6.43, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-sources-1536x1024.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-55 (/sources) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1536x1024) gives meanAbsDiff=121.8636, rmse=147.8087, maxDiff=255, withinTolerancePct=6.43, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 56,
+    "canonical_id": 56,
+    "route": "/sources",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-56-archive-office.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /sources renders live with source inspection, rights and evidence states (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-sources-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-56-archive-office.png -> meanAbsDiff=92.7697, rmse=117.3825, maxDiff=255, withinTolerancePct=8.88, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-sources-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-56 (/sources) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=92.7697, rmse=117.3825, maxDiff=255, withinTolerancePct=8.88, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 57,
+    "canonical_id": 57,
+    "route": "/library",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-57-library-sunset-hall.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /library renders live on both origins with 2 canvases on the hub (3D hall plus catalogue surface) and the 3D shelf surface at /library?view=shelves (1 canvas); 0 console errors, no error overlay. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "CDP capture of /library 3D hall at 1440x1000 (desktop) and 390x844 (mobile): artifacts/visual-evidence/library-3d-1440-dark-rtl.png, artifacts/visual-evidence/library-3d-390-dark-rtl.png.",
+      "Pixel comparison vs REF-57: artifacts/visual-evidence/comparison-report.json (size-mismatch: reference 1672x941 vs capture viewport; no pixel verdict possible).",
+      "Structural evidence (CDP capture, /library): WebGL canvas present with a WebGL rendering context, application mounted, rendered theme/direction correct (dark/rtl), zero console errors, zero runtime errors.",
+      "2026-11-30 batch1b measured reference comparison (refb-library-sunset-1752x897, capture 1752x897): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-57-library-sunset-hall.png -> meanAbsDiff=112.7137, rmse=134.0081, maxDiff=255, withinTolerancePct=5.93, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-library-sunset-1752x897.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-57 (/library) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1752x897) gives meanAbsDiff=112.7137, rmse=134.0081, maxDiff=255, withinTolerancePct=5.93, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 58,
+    "canonical_id": 58,
+    "route": "/library",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-58-library-courtyard-diorama.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /library renders live on both origins with the ten domain gateways and the 3D shelf surface (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-library-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-58-library-courtyard-diorama.png -> meanAbsDiff=142.1857, rmse=162.2788, maxDiff=255, withinTolerancePct=3.63, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-library-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-58 (/library) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=142.1857, rmse=162.2788, maxDiff=255, withinTolerancePct=3.63, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 59,
+    "canonical_id": 59,
+    "route": "/sources",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-59-manuscript-workshop.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /sources renders live with the manuscript gallery and the two governed IIIF providers with live availability checks (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-sources-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-59-manuscript-workshop.png -> meanAbsDiff=100.8728, rmse=122.6488, maxDiff=254, withinTolerancePct=8.45, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-sources-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-59 (/sources) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=100.8728, rmse=122.6488, maxDiff=254, withinTolerancePct=8.45, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 60,
+    "canonical_id": 60,
+    "route": "/audio",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-60-quran-recording-console.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /audio renders live on both origins (innerText 7,784 chars locally, 0 console errors, no error overlay) with reciter selection and playback state driven by the real audio element. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-audio-1536x1024, capture 1536x1024): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-60-quran-recording-console.png -> meanAbsDiff=93.7299, rmse=120.1058, maxDiff=254, withinTolerancePct=8.75, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-audio-1536x1024.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-60 (/audio) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1536x1024) gives meanAbsDiff=93.7299, rmse=120.1058, maxDiff=254, withinTolerancePct=8.75, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 61,
+    "canonical_id": 61,
+    "route": "/quran; /tafsir; /library",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-61-quran-research-library.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /quran and /library render live on both origins with the mushaf reader and the governed catalogue (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-quran-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-61-quran-research-library.png -> meanAbsDiff=120.4705, rmse=143.3548, maxDiff=255, withinTolerancePct=4.91, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-quran-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-61 (/quran; /tafsir; /library) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=120.4705, rmse=143.3548, maxDiff=255, withinTolerancePct=4.91, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 62,
+    "canonical_id": 62,
+    "route": "/audio",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-62-recitation-studio-set.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /audio renders live on both origins with the recitation studio controls and real audio state (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-audio-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-62-recitation-studio-set.png -> meanAbsDiff=98.51, rmse=123.0861, maxDiff=255, withinTolerancePct=8.16, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-audio-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-62 (/audio) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=98.51, rmse=123.0861, maxDiff=255, withinTolerancePct=8.16, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 63,
+    "canonical_id": 63,
+    "route": "/quran; /audio",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-63-quran-studio-reader-dashboard.png",
+    "status": "PARTIALLY_VERIFIED",
+    "evidence": [
+      "scripts/verify-primary-interfaces.mjs: the mushaf reader verified all 286 Al-Baqarah verses and the eight consecutive verses of the first spread.",
+      "2026-11-29 runtime evidence: /quran and /audio both render live on both origins (0 console errors, no error overlay); /audio was exercised but not visually accepted here. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json."
+    ],
+    "blocker": "The full Quran reader layout remains visually distinct from REF-63. /audio was exercised live on 2026-11-29 (renders, 0 console errors) but was not visually accepted here."
+  },
+  {
+    "id": 64,
+    "canonical_id": 64,
+    "route": "/quran; /tafsir",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-64-surah-fatiha-dashboard.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /quran renders live on both origins with the mushaf reader and governed corpus navigation (0 console errors, no error overlay); the 286 Al-Baqarah verses and the first spread were verified by scripts/verify-primary-interfaces.mjs in the earlier hand-off. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-quran-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-64-surah-fatiha-dashboard.png -> meanAbsDiff=66.7597, rmse=95.5628, maxDiff=255, withinTolerancePct=20.89, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-quran-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-64 (/quran; /tafsir) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=66.7597, rmse=95.5628, maxDiff=255, withinTolerancePct=20.89, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 65,
+    "canonical_id": 65,
+    "route": "/sources; /library",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-65-digital-heritage-collection.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /sources and /library render live on both origins with the governed source registry and catalogue (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-sources-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-65-digital-heritage-collection.png -> meanAbsDiff=70.2677, rmse=102.5479, maxDiff=255, withinTolerancePct=20.34, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-sources-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-65 (/sources; /library) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=70.2677, rmse=102.5479, maxDiff=255, withinTolerancePct=20.34, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 66,
+    "canonical_id": 66,
+    "route": "/library; /audio",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-66-grand-recitation-library-interior.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /library and /audio render live on both origins (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-library-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-66-grand-recitation-library-interior.png -> meanAbsDiff=68.1146, rmse=91.8469, maxDiff=255, withinTolerancePct=11.3, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-library-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-66 (/library; /audio) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=68.1146, rmse=91.8469, maxDiff=255, withinTolerancePct=11.3, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 67,
+    "canonical_id": 67,
+    "route": "/library",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-67-digital-library-dashboard.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /library renders live with registry-derived metrics (9,129 catalogued works, 58 texts cleared for internal reading, 9,048 awaiting review, 4,389 media items), the ten domain gateways with real counts and the reading-continuation rail (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-library-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-67-digital-library-dashboard.png -> meanAbsDiff=93.9159, rmse=124.4199, maxDiff=255, withinTolerancePct=14.84, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-library-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-67 (/library) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=93.9159, rmse=124.4199, maxDiff=255, withinTolerancePct=14.84, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 68,
+    "canonical_id": 68,
+    "route": "/library/work/:workId",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-68-living-seerah-library-work-detail.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /library/work/bukhari-1 renders live on both origins (local root 37,631 chars, production root 34,779 chars, 0 console errors, no error overlay), and selecting the صحيح البخاري shelf entry navigates into the real reader route /hadith?sample=bukhari-1&collection=bukhari. Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-library-work-1671x941, capture 1671x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-68-living-seerah-library-work-detail.png -> meanAbsDiff=48.5891, rmse=76.0539, maxDiff=255, withinTolerancePct=20.73, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-library-work-1671x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-68 (/library/work/:workId) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1671x941) gives meanAbsDiff=48.5891, rmse=76.0539, maxDiff=255, withinTolerancePct=20.73, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 69,
+    "canonical_id": 69,
+    "route": "/",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-69-living-seerah-home-alternative.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: The home shell at / answers 200 in production and renders the emerald/gold hub with eight portal cards and registry-derived statistics (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-home-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-69-living-seerah-home-alternative.png -> meanAbsDiff=54.4563, rmse=77.0181, maxDiff=255, withinTolerancePct=18, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-home-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "The alternative entrance composition shown in REF-69 was not implemented in this hand-off. Reference parity for REF-69 (/) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=54.4563, rmse=77.0181, maxDiff=255, withinTolerancePct=18, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 70,
+    "canonical_id": 69,
+    "route": "/",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-69-living-seerah-home-alternative.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: The home shell at / answers 200 in production and renders the emerald/gold hub with eight portal cards and registry-derived statistics (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-home-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-69-living-seerah-home-alternative.png -> meanAbsDiff=54.4563, rmse=77.0181, maxDiff=255, withinTolerancePct=18, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-home-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "This row duplicates row 69 (same canonical reference 69) and was reconciled together. The alternative entrance composition shown in REF-69 was not implemented in this hand-off. Reference parity for REF-69 (/) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=54.4563, rmse=77.0181, maxDiff=255, withinTolerancePct=18, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  },
+  {
+    "id": 71,
+    "canonical_id": 71,
+    "route": "/audio",
+    "reference": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/audio/REF-71-noble-quran-recitation-studio.png",
+    "status": "NOT_IMPLEMENTED_IN_THIS_HANDOFF",
+    "evidence": [
+      "2026-11-29 runtime evidence: /audio renders live on both origins with the recitation studio (0 console errors, no error overlay). Measured in artifacts/runtime-evidence/phase13-acceptance-20261129/acceptance-evidence.json.",
+      "2026-11-30 batch1b measured reference comparison (refb-audio-1672x941, capture 1672x941): against docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/audio/REF-71-noble-quran-recitation-studio.png -> meanAbsDiff=56.8909, rmse=82.3972, maxDiff=254, withinTolerancePct=15.03, tolerance=8, verdict=no-pixel-match. Capture artifact: artifacts/visual-evidence/refb-audio-1672x941.png. Machine-readable result: artifacts/visual-evidence/comparison-report.json."
+    ],
+    "blocker": "Reference parity for REF-71 (/audio) is now MEASURED and NOT achieved: deterministic pixel-diff at the reference's own dimensions (1672x941) gives meanAbsDiff=56.8909, rmse=82.3972, maxDiff=254, withinTolerancePct=15.03, tolerance=8, verdict=no-pixel-match. The repository's match criterion is meanAbsDiff < 2, so this is a measured miss, not an unmeasured gap. No visual parity is claimed."
+  }
 ]

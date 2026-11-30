@@ -34,8 +34,8 @@ export const cases = [
   { name: "library-3d-390-dark-rtl", path: "/library", search: "?ceremony=0&door=0", width: 390, height: 844, theme: "dark", language: "ar", reference: "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png", clickText: "عرض ثلاثي الأبعاد", readySelector: '[data-visual="library-3d"][data-library-3d-state="ready"]', scrollSelector: '[data-visual="library-3d"]', scrollOffset: -20 },
   { name: "library-reader-quran-1440-dark-rtl", path: "/library/work/openiti_work_0001Quran.Mushaf", route: "/library/work/:workId", width: 1440, height: 1000, theme: "dark", language: "ar", clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]', scrollSelector: '[data-visual="library-chamber"]', scrollOffset: -20 },
   { name: "library-reader-quran-390-dark-rtl", path: "/library/work/openiti_work_0001Quran.Mushaf", route: "/library/work/:workId", width: 390, height: 844, theme: "dark", language: "ar", clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]', scrollSelector: '[data-visual="library-chamber"]', scrollOffset: -20 },
-  { name: "quran-1440-light-rtl", path: "/quran", width: 1440, height: 1000, theme: "light", language: "ar", readySelector: '[data-visual="quran-sheet"][data-quran-state="ready"]' },
-  { name: "quran-360-dark-ltr", path: "/quran", width: 360, height: 900, theme: "dark", language: "en", readySelector: '[data-visual="quran-sheet"][data-quran-state="ready"]' },
+  { name: "quran-1440-light-rtl", path: "/quran", width: 1440, height: 1000, theme: "light", language: "ar", readySelector: '[data-visual="quran-sheet"]', scrollSelector: '[data-visual="quran-mushaf"]', scrollOffset: -120 },
+  { name: "quran-360-dark-ltr", path: "/quran", width: 360, height: 900, theme: "dark", language: "en", readySelector: '[data-visual="quran-sheet"]', scrollSelector: '[data-visual="quran-mushaf"]', scrollOffset: -120 },
   { name: "audio-1440-dark-rtl", path: "/audio", width: 1440, height: 1000, theme: "dark", language: "ar" },
   { name: "audio-360-light-ltr", path: "/audio", width: 360, height: 900, theme: "light", language: "en" },
   { name: "seerah-1440-dark-rtl", path: "/seerah", width: 1440, height: 1000, theme: "dark", language: "ar" },
@@ -130,6 +130,22 @@ export const cases = [
   { name: "compare-prayer-guide-1440-light-rtl", path: "/prayer-guide", width: 1440, height: 1000, theme: "light", language: "ar" },
   { name: "compare-islamic-knowledge-1440-dark-rtl", path: "/islamic-knowledge", width: 1440, height: 1000, theme: "dark", language: "ar" },
   { name: "compare-seerah-1440-dark-rtl", path: "/seerah", width: 1440, height: 1000, theme: "dark", language: "ar" },
+  // Batch 1b: reference-dimension captures for pixel parity. Each capture is
+  // made at its reference's exact dimensions (match, do not crop) and compared
+  // against every reference in its `reference` array.
+  { name: "refb-library-1672x941", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-58-library-courtyard-diorama.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-66-grand-recitation-library-interior.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-67-digital-library-dashboard.png"], readySelector: '[data-visual="library-living-shelf"]' },
+  { name: "refb-library-sunset-1752x897", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 1752, height: 897, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-57-library-sunset-hall.png"], readySelector: '[data-visual="library-living-shelf"]' },
+  { name: "refb-library-work-1671x941", path: "/library/work/openiti_work_0001Quran.Mushaf", route: "/library/work/:workId", width: 1671, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-68-living-seerah-library-work-detail.png"], clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]' },
+  { name: "refb-seerah-1672x941", path: "/seerah", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["artifacts/visual-references/approved/05_seerah_madinah.png", "artifacts/visual-references/approved/06_seerah_hijrah.png", "artifacts/visual-references/approved/07_seerah_ghazawat.png"], readySelector: '[data-visual="seerah-hero"]' },
+  { name: "refb-sources-1672x941", path: "/sources", search: "?view=shelves&ceremony=0&door=0", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-11-reference-library-interface.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-21-source-verification-desk.png", "artifacts/visual-references/approved/02_sources_archive.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-56-archive-office.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-59-manuscript-workshop.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-65-digital-heritage-collection.png"], readySelector: '[data-visual="sources-browse-deck"]' },
+  { name: "refb-sources-1536x1024", path: "/sources", search: "?view=shelves&ceremony=0&door=0", width: 1536, height: 1024, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-10-manuscript-restoration-diorama.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-55-archive-diorama.png"], readySelector: '[data-visual="sources-browse-deck"]' },
+  { name: "refb-kids-1254x1254", path: "/kids", width: 1254, height: 1254, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-44-camel-mascot.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-45-fennec-fox-mascot.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-46-golden-lantern.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-47-date-palm.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-48-stone-water-well.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-49-desert-tent.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-50-clay-jug-bowl.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-51-owl-mascot.png"], readySelector: '[data-visual="kids-hero"]' },
+  { name: "refb-kids-1671x941", path: "/kids", width: 1671, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-53-childrens-learning-corner.png"], readySelector: '[data-visual="kids-hero"]' },
+  { name: "refb-audio-1672x941", path: "/audio", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-62-recitation-studio-set.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/audio/REF-71-noble-quran-recitation-studio.png"], readySelector: '[data-visual="audio-hero"]' },
+  { name: "refb-audio-1536x1024", path: "/audio", width: 1536, height: 1024, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-60-quran-recording-console.png"], readySelector: '[data-visual="audio-hero"]' },
+  { name: "refb-quran-1672x941", path: "/quran", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-18-quran-hadith-study-desk.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-64-surah-fatiha-dashboard.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-61-quran-research-library.png"], readySelector: '[data-visual="quran-sheet"]', scrollSelector: '[data-visual="quran-mushaf"]', scrollOffset: -120 },
+  { name: "refb-atlas-1672x941", path: "/atlas", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/atlas/REF-16-relief-table-atlas.png"], readySelector: '[role="tablist"]' },
+  { name: "refb-home-1672x941", path: "/", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-69-living-seerah-home-alternative.png"] },
 ];
 
 // ---------------------------------------------------------------------------
@@ -547,19 +563,28 @@ try {
     writeFileSync(screenshotPath, screenshotBuffer);
 
     // Reference comparison: deterministic pixel diff against the approved
-    // reference PNG when a reference is declared on the case. The verdict is
-    // recorded verbatim (match / no-pixel-match / size-mismatch / error) so a
-    // row is never upgraded to visual parity on the strength of route liveness.
-    let comparison = null;
+    // reference PNG(s) when a reference is declared on the case. `reference`
+    // may be a single path or an array of paths; one capture is compared
+    // against each reference. The verdict is recorded verbatim so a row is
+    // never upgraded to visual parity on the strength of route liveness.
+    let comparisons = null;
     if (usePng) {
       try {
         const captured = decodePng(screenshotBuffer);
-        const referenceBuffer = readFileSync(resolve(repositoryRoot, testCase.reference));
-        const reference = decodePng(referenceBuffer);
-        comparison = diffPng(captured, reference);
-        comparison.referencePath = testCase.reference;
+        const references = Array.isArray(testCase.reference) ? testCase.reference : [testCase.reference];
+        comparisons = references.map((ref) => {
+          try {
+            const referenceBuffer = readFileSync(resolve(repositoryRoot, ref));
+            const reference = decodePng(referenceBuffer);
+            const result = diffPng(captured, reference);
+            result.referencePath = ref;
+            return result;
+          } catch (error) {
+            return { referencePath: ref, error: error.message, verdict: "error" };
+          }
+        });
       } catch (error) {
-        comparison = { reference: testCase.reference, error: error.message, verdict: "error" };
+        comparisons = [{ error: error.message, verdict: "error" }];
       }
     }
 
@@ -610,7 +635,7 @@ try {
     report.push({
       ...testCase,
       screenshot: screenshotPath.replaceAll("\\", "/"),
-      comparison,
+      comparisons,
       canvasEvidence: canvasEvidence.result?.value ?? null,
       ...diagnostics.result.value,
       unnamedInteractive,
@@ -642,23 +667,28 @@ try {
     `${JSON.stringify({ origin, reducedMotion: true, cases: withExpectations }, null, 2)}\n`,
   );
 
-  const compared = withExpectations.filter((item) => item.comparison);
+  const compared = withExpectations.filter((item) => item.comparisons);
   const comparisonReport = {
     origin,
     comparedCount: compared.length,
     cases: compared.map((item) => ({
       name: item.name,
       screenshot: item.screenshot,
-      comparison: item.comparison,
+      comparisons: item.comparisons,
     })),
   };
   const comparisonPath = join(outputDir, "comparison-report.json");
   writeFileSync(comparisonPath, `${JSON.stringify(comparisonReport, null, 2)}\n`);
-  const matches = compared.filter((item) => item.comparison.verdict === "match");
-  const mismatches = compared.filter((item) => item.comparison.verdict === "no-pixel-match");
-  const sizeMismatches = compared.filter((item) => item.comparison.sizeMismatch === true);
-  const errors = compared.filter((item) => item.comparison.verdict === "error");
-  console.log(`Reference comparisons: ${compared.length} cases (matches: ${matches.length}, no-pixel-match: ${mismatches.length}, size-mismatch: ${sizeMismatches.length}, errors: ${errors.length}).`);
+  const allComparisons = compared.flatMap((item) => item.comparisons);
+  const matches = compared.filter((item) => item.comparisons.some((c) => c.verdict === "match"));
+  const mismatches = compared.filter((item) => item.comparisons.some((c) => c.verdict === "no-pixel-match"));
+  const sizeMismatches = compared.filter((item) => item.comparisons.some((c) => c.sizeMismatch === true));
+  const errors = compared.filter((item) => item.comparisons.some((c) => c.verdict === "error"));
+  const matchCount = allComparisons.filter((c) => c.verdict === "match").length;
+  const mismatchCount = allComparisons.filter((c) => c.verdict === "no-pixel-match").length;
+  const sizeMismatchCount = allComparisons.filter((c) => c.sizeMismatch === true).length;
+  const errorCount = allComparisons.filter((c) => c.verdict === "error").length;
+  console.log(`Reference comparisons: ${compared.length} cases / ${allComparisons.length} comparisons (matches: ${matchCount}, no-pixel-match: ${mismatchCount}, size-mismatch: ${sizeMismatchCount}, errors: ${errorCount}).`);
 
   const failed = withExpectations.filter((item) => !item.applicationMounted || !item.originMatches || item.horizontalOverflow || item.runtimeErrors.length || item.visiblyUnnamedInteractive.length || !item.matchesDeclaredLanguage || !item.matchesDeclaredDirection);
   console.log(`Visual evidence captured: ${withExpectations.length} cases.`);

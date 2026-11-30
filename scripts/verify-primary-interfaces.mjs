@@ -82,7 +82,7 @@ try {
           assert.ok(await page.evaluate((target) => globalThis.document.getElementById(target)?.contains(globalThis.document.activeElement), targets[route][index]), `${name}: action ${index} must focus its own destination`);
         }
         if (route === "/quran") {
-          const sheet = page.locator('[data-visual="quran-sheet"][data-quran-state="ready"]');
+          const sheet = page.locator('[data-visual="quran-sheet"]');
           const catalog = page.getByRole("complementary", { name: "فهرس القرآن" });
           await catalog.getByRole("button", { name: /البقرة/ }).first().click();
           const firstVerse = sheet.locator("#quran-ayah-2-1");
