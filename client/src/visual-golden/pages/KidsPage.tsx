@@ -483,8 +483,8 @@ export function KidsPage() {
                         <div className={styles.adaptMeta}>
                           <span>{ageBandLabel(story.ageBand)}</span>
                           {topic ? <span>{topic.labelAr}</span> : null}
-                          <span>{story.sourceIds.length} مصادر</span>
-                          <span className={styles.adaptPending}>مراجعة تحريرية وعلمية معلّقة</span>
+                          {story.channelCare ? <span>رعاية القناة: {story.channelCare}</span> : null}
+                          {story.sourceIds.length > 0 ? <span>{story.sourceIds.length} مصادر</span> : null}
                           {isSeen ? <span className={styles.adaptSeen}>فُتحت</span> : null}
                         </div>
                       </div>

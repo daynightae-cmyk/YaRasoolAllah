@@ -996,8 +996,240 @@ function buildTerrainScene(
       caveMat.dispose();
     });
   }
+
+  /* ------------------------------------------------------------------ */
+  /* Life in the scene: featureless human silhouettes + horses.         */
+  /* Geometry only — no faces, no named persons, no Prophet/companion
+     depiction, no combat. These are abstract travellers/settlers to give
+     the place a lived-in feeling, aligned with the Seerah event kind.   */
+  /* ------------------------------------------------------------------ */
+
+  const personMat = new THREE.MeshStandardMaterial({ color: 0x4a3a2e, roughness: 1 });
+  const bodyGeo = new THREE.CylinderGeometry(0.16, 0.16, 1.1, 6);
+  const headGeo = new THREE.SphereGeometry(0.22, 8, 8);
+  const headMat = new THREE.MeshStandardMaterial({ color: 0x8d6e5a, roughness: 1 });
+  const cloakGeo = new THREE.ConeGeometry(0.4, 0.55, 6);
+  const cloakMat = new THREE.MeshStandardMaterial({ color: 0x3d2b14, roughness: 1 });
+
+  const makeSilhouette = (x: number, z: number, facing: number) => {
+    const y = height(x, z);
+    const group = new THREE.Group();
+    const body = new THREE.Mesh(bodyGeo, personMat);
+    body.position.set(0, 0.55, 0);
+    body.castShadow = context.shadowsEnabled;
+    const head = new THREE.Mesh(headGeo, headMat);
+    head.position.set(0, 1.25, 0);
+    head.castShadow = context.shadowsEnabled;
+    const cloak = new THREE.Mesh(cloakGeo, cloakMat);
+    cloak.position.set(0, 0.85, 0);
+    cloak.rotation.x = Math.PI / 2;
+    cloak.castShadow = context.shadowsEnabled;
+    group.add(body, head, cloak);
+    group.position.set(x, y, z);
+    group.rotation.y = facing;
+    scene3.add(group);
+    return group;
+  };
+
+  const horseMat = new THREE.MeshStandardMaterial({ color: 0x5d4a38, roughness: 0.9 });
+  const horseBodyGeo = new THREE.BoxGeometry(0.9, 0.5, 1.6);
+  const horseLegGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.7, 5);
+  const horseHeadGeo = new THREE.CylinderGeometry(0.14, 0.06, 0.5, 5);
+
+  const makeHorse = (x: number, z: number, facing: number) => {
+    const y = height(x, z);
+    const body = new THREE.Mesh(horseBodyGeo, horseMat);
+    body.position.set(0, 0.75, 0);
+    const legs: THREE.Mesh[] = [];
+    for (const lx of [-0.3, 0.3]) {
+      for (const lz of [-0.6, 0.6]) {
+        const leg = new THREE.Mesh(horseLegGeo, horseMat);
+        leg.position.set(lx, 0.35, lz);
+        legs.push(leg);
+        body.add(leg);
+      }
+    }
+    const head = new THREE.Mesh(horseHeadGeo, horseMat);
+    head.position.set(0.8, 0.95, 0.2);
+    head.rotation.z = Math.PI / 6;
+    body.add(head);
+    body.position.set(x, y, z);
+    body.rotation.y = facing;
+    body.castShadow = context.shadowsEnabled;
+    scene3.add(body);
+    return body;
+  };
+
+  // Scene-appropriate life (featureless silhouettes + horses only).
+  if (config.kind === "trench" && config.eventId === "khandaq") {
+    // Camp sentries and settlers around the trench edge — silhouettes only.
+    const sentrySites: [number, number][] = [
+      [6, 8], [-7, 6], [2, 12], [-4, -8], [10, -4],
+    ];
+    for (const [sx, sz] of sentrySites) {
+      makeSilhouette(sx, sz, (sz - sx) * 0.3);
+    }
+  }
+  if (config.kind === "oasis-forts" && config.eventId === "khaybar") {
+    const oasisSites: [number, number][] = [
+      [4, 10], [-6, 4], [10, -6], [-9, -4],
+    ];
+    for (const [sx, sz] of oasisSites) {
+      makeSilhouette(sx, sz, sx * 0.2);
+    }
+  }
+  if (config.kind === "arid-plain" && config.eventId === "hijra-start") {
+    // Travellers on the road: silhouettes + horses, no faces.
+    const roadSites: [number, number][] = [
+      [-8, 14], [2, 8], [-12, 2], [7, -2],
+    ];
+    for (const [sx, sz] of roadSites) {
+      makeSilhouette(sx, sz, -0.4);
+    }
+    const horseSites: [number, number][] = [
+      [-4, 10], [6, 4], [-10, 0],
+    ];
+    for (const [hx, hz] of horseSites) {
+      makeHorse(hx, hz, -0.3);
+    }
+  }
+  if (config.kind === "arid-plain" && config.eventId === "tabuk") {
+    const roadSites: [number, number][] = [
+      [-6, 12], [10, 6], [-9, 0],
+    ];
+    for (const [sx, sz] of roadSites) {
+      makeSilhouette(sx, sz, 0.2);
+    }
+    const horseSites: [number, number][] = [
+      [2, 10], [-7, 4],
+    ];
+    for (const [hx, hz] of horseSites) {
+      makeHorse(hx, hz, 0.1);
+    }
+  }
+  if (config.kind === "settlement" && config.eventId === "arrival-madinah") {
+    const townSites: [number, number][] = [
+      [-6, 14], [2, 8], [-10, 4], [8, 2], [-4, -6],
+    ];
+    for (const [sx, sz] of townSites) {
+      makeSilhouette(sx, sz, (sx + sz) * 0.1);
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Ambient sound: procedural wind + distant hoofs/bells, gated behind
+     a user gesture so nothing plays automatically.                     */
+  /* ------------------------------------------------------------------ */
+
+  let audioCtx: AudioContext | null = null;
+  let windGain: GainNode | null = null;
+  let hoofOsc: OscillatorNode | null = null;
+  let hoofGain: GainNode | null = null;
+  let soundStarted = false;
+
+  const startAmbientSound = () => {
+    if (soundStarted || typeof window === "undefined") return;
+    try {
+      audioCtx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+      if (audioCtx.state === "suspended") void audioCtx.resume();
+
+      // Wind: low-passed noise + slow LFO for gust feeling.
+      const windNoise = audioCtx.createBufferSource();
+      const bufferSize = audioCtx.sampleRate * 2;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i += 1) data[i] = Math.random() * 2 - 1;
+      windNoise.buffer = buffer;
+      windNoise.loop = true;
+
+      const windFilter = audioCtx.createBiquadFilter();
+      windFilter.type = "lowpass";
+      windFilter.frequency.value = 400;
+      windFilter.Q.value = 1;
+
+      const windLFO = audioCtx.createOscillator();
+      windLFO.frequency.value = 0.25;
+      const windLFOGain = audioCtx.createGain();
+      windLFOGain.gain.value = 150;
+      windLFO.connect(windLFOGain);
+      windLFOGain.connect(windFilter.frequency);
+      windLFO.start();
+
+      windGain = audioCtx.createGain();
+      windGain.gain.value = config.kind === "arid-plain" || config.kind === "trench" ? 0.14 : 0.08;
+
+      windNoise.connect(windFilter).connect(windGain).connect(audioCtx.destination);
+      windNoise.start();
+
+      // Distant hoofs: soft periodic pulse (only for travel scenes).
+      if (config.eventId === "hijra-start" || config.eventId === "tabuk") {
+        hoofOsc = audioCtx.createOscillator();
+        hoofOsc.type = "sine";
+        hoofOsc.frequency.value = 110;
+        hoofGain = audioCtx.createGain();
+        hoofGain.gain.value = 0;
+        hoofOsc.connect(hoofGain).connect(audioCtx.destination);
+        hoofOsc.start();
+        let hoofT = 0;
+        const tickHoof = () => {
+          if (!soundStarted || !hoofGain || !audioCtx) return;
+          hoofT += 0.016;
+          if (hoofT > 2.6) {
+            hoofT = 0;
+            hoofGain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            hoofGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+          }
+          requestAnimationFrame(tickHoof);
+        };
+        requestAnimationFrame(tickHoof);
+      }
+
+      soundStarted = true;
+      context.signal.addEventListener("abort", stopAmbientSound, { once: true });
+    } catch {
+      // Audio is optional enhancement; scene remains fully usable without it.
+    }
+  };
+
+  const stopAmbientSound = () => {
+    soundStarted = false;
+    if (!audioCtx) {
+      windGain = null;
+      hoofOsc = null;
+      hoofGain = null;
+      return;
+    }
+    try {
+      windGain?.gain.setTargetAtTime(0, audioCtx.currentTime, 0.3);
+      hoofGain?.gain.setTargetAtTime(0, audioCtx.currentTime, 0.3);
+      setTimeout(() => {
+        void audioCtx?.close();
+      }, 400);
+    } catch {
+      // Ignore teardown errors.
+    }
+    audioCtx = null;
+    windGain = null;
+    hoofOsc = null;
+    hoofGain = null;
+  };
+
+  // Start on first user interaction (pointer down / key travel) — gesture-gated.
+  const enableSoundOnce = () => {
+    startAmbientSound();
+    renderer.domElement.removeEventListener("pointerdown", enableSoundOnce);
+    window.removeEventListener("keydown", enableSoundOnce);
+  };
+  renderer.domElement.addEventListener("pointerdown", enableSoundOnce, { once: true });
+  window.addEventListener("keydown", enableSoundOnce, { once: true });
+
   context.registerDisposable(() => {
     for (const dispose of dressingDisposables) dispose();
+  });
+  context.registerDisposable(() => {
+    stopAmbientSound();
+    canvas.removeEventListener("pointerdown", enableSoundOnce);
+    window.removeEventListener("keydown", enableSoundOnce);
   });
 
   /* Observer-node beacons: a brass ring + light column per station. */
