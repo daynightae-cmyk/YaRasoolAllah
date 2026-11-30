@@ -66,7 +66,8 @@
       "mappedTo": "/seerah/terrain?event=hijra-start (arid-plain night scene)",
       "status": "implemented",
       "implementedIn": [
-        "client/src/visual-golden/services/seerah-terrain.ts (hijra-start arid-plain night scene)"
+        "client/src/visual-golden/services/seerah-terrain.ts (hijra-start arid-plain night scene)",
+        "client/src/visual-golden/components/seerah/TerrainTheatre3D.tsx (lanterns + abstract camel silhouettes)"
       ],
       "evidenceRoute": "/seerah/terrain?event=hijra-start"
     },
@@ -76,12 +77,13 @@
       "batch": "nov-22-concept",
       "shaPrefix": "a4a6fac30b",
       "description": "Hijrah road: camel caravan crossing dunes in golden storm light, banner on rocky outcrop with engraved map stone, compass and astrolabe on rug, distant walled city.",
-      "mappedTo": "/seerah/terrain?event=hijra-start (arid-plain night scene)",
+      "mappedTo": "/seerah/terrain?event=tabuk (arid-plain day scene — compass/astrolabe/banner markers)",
       "status": "implemented",
       "implementedIn": [
-        "client/src/visual-golden/services/seerah-terrain.ts (hijra-start arid-plain night scene)"
+        "client/src/visual-golden/services/seerah-terrain.ts (tabuk arid-plain scene)",
+        "client/src/visual-golden/components/seerah/TerrainTheatre3D.tsx (compass dial + astrolabe ring + banner post)"
       ],
-      "evidenceRoute": "/seerah/terrain?event=hijra-start"
+      "evidenceRoute": "/seerah/terrain?event=tabuk"
     },
     {
       "id": "ref-08",
@@ -98,10 +100,11 @@
       "batch": "nov-22-concept",
       "shaPrefix": "764eb4aa6c",
       "description": "Desert camp near an oasis: tent with shields, helmets, crates, water jugs, caravan camp smoke, horses at watering hole, palm trees, town on hillside at sunset.",
-      "mappedTo": "/seerah/terrain?event=khaybar (oasis-forts scene)",
+      "mappedTo": "/seerah/terrain?event=khaybar (oasis-forts scene — abstract tent canopy + water vessel)",
       "status": "implemented",
       "implementedIn": [
-        "client/src/visual-golden/services/seerah-terrain.ts (khaybar oasis-forts scene)"
+        "client/src/visual-golden/services/seerah-terrain.ts (khaybar oasis-forts scene)",
+        "client/src/visual-golden/components/seerah/TerrainTheatre3D.tsx (abstract tent canopy + water vessel markers)"
       ],
       "evidenceRoute": "/seerah/terrain?event=khaybar"
     },
@@ -157,7 +160,7 @@
       "batch": "nov-25-ui",
       "shaPrefix": "ecd3784cf",
       "description": "Full UI: Home page — 9 entry cards (Library, Qur'an, Hadith, Madinah, Hijrah, Ghazawat, Atlas, Timeline, Personalities).",
-      "mappedTo": "/" (HomePage),
+      "mappedTo": "/ — HomePage",
       "status": "implemented",
       "implementedIn": [
         "client/src/visual-golden/pages/HomePage.tsx"
@@ -237,7 +240,7 @@
       "batch": "approved",
       "shaPrefix": "registered",
       "description": "Approved: Home — The Living Seerah.",
-      "mappedTo": "/" (HomePage),
+      "mappedTo": "/ — HomePage",
       "status": "implemented"
     },
     {
@@ -325,7 +328,7 @@
   "implementationSummary": {
     "implemented": ["ref-05","ref-06","ref-07","ref-09","ref-12","ref-13","ref-14","ref-15","ref-16","ref-20","ref-21","ref-22","ref-23","ref-24","ref-25","ref-26","ref-27","ref-28","ref-29","ref-30"],
     "referenceOnly": ["ref-01","ref-02","ref-03","ref-04","ref-08","ref-10","ref-11","ref-17","ref-18","ref-19"],
-    "thisSessionImplementations": ["ref-05 (khandaq trench scene enriched)"],
+    "thisSessionImplementations": ["ref-05 (khandaq trench scene enriched)", "ref-06 (hijra-start night camp markers)", "ref-07 (tabuk compass/astrolabe/banner markers)", "ref-09 (khaybar tent canopy + water vessel)"],
     "routesVerified": ["/seerah/terrain?event=khandaq", "/relationships", "/", "/library", "/quran", "/atlas"]
   }
 }
