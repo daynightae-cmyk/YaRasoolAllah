@@ -158,6 +158,25 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ["client/src/visual-golden/pages/AtlasPage.tsx", "client/src/data/seerahData.ts"],
   ),
   {
+    path: "/relationships",
+    kind: "knowledge",
+    contentLanguages: ["ar", "en"],
+    reason:
+      "Each person carries an Arabic name, relation and note beside an English name, relation and note written for this platform from the classical biographical works; the page shows one set at a time according to the interface language.",
+    englishCaveat:
+      "The English is identification copy written for this platform (name, relation, one-line note) from Ibn Hisham's Sirah and Ibn Sa'd's Tabaqat; it is not a translated quotation, and the map is deliberately incomplete.",
+    verifiedIn: [
+      "client/src/visual-golden/data/relationships.ts",
+      "client/src/visual-golden/pages/RelationshipsPage.tsx",
+    ],
+    servesContent: [
+      { language: "en", field: "nameEn", at: "client/src/visual-golden/data/relationships.ts:59" },
+      { language: "en", field: "relationEn", at: "client/src/visual-golden/data/relationships.ts:62" },
+      { language: "en", field: "noteEn", at: "client/src/visual-golden/data/relationships.ts:65" },
+    ],
+    translations: [ARABIC_ORIGINAL],
+  },
+  {
     path: "/quran",
     kind: "knowledge",
     contentLanguages: ["ar", "en", "fr", "ur"],

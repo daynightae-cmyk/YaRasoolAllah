@@ -46,6 +46,7 @@ const VisualKidsPage = lazy(() => import("@/visual-golden/pages/KidsPage").then(
 const VisualDailyPage = lazy(() => import("@/visual-golden/pages/DailyPage").then((m) => ({ default: m.DailyPage })));
 const VisualAudioPage = lazy(() => import("@/visual-golden/pages/AudioPage").then((m) => ({ default: m.AudioPage })));
 const VisualBasirahPage = lazy(() => import("@/visual-golden/pages/BasirahPage").then((m) => ({ default: m.BasirahPage })));
+const VisualRelationshipsPage = lazy(() => import("@/visual-golden/pages/RelationshipsPage").then((m) => ({ default: m.RelationshipsPage })));
 const VisualMediaReviewPage = lazy(() => import("@/visual-golden/pages/MediaReviewPage").then((m) => ({ default: m.MediaReviewPage })));
 const VisualNoorPage = lazy(() => import("@/visual-golden/pages/NoorPage").then((m) => ({ default: m.NoorPage })));
 
@@ -177,6 +178,9 @@ function AppContent() {
         </Route>
         <Route path="/seerah">
           {() => <VisualRoute><VisualSeerahPage /></VisualRoute>}
+        </Route>
+        <Route path="/relationships">
+          {() => <VisualRoute><VisualRelationshipsPage /></VisualRoute>}
         </Route>
         <Route path="/atlas">
           {() => <VisualRoute><VisualAtlasPage /></VisualRoute>}

@@ -1,0 +1,492 @@
+.page {
+  --panel: rgba(4, 30, 26, 0.72);
+  --panel-edge: rgba(212, 160, 23, 0.28);
+  container-type: inline-size;
+  color: var(--text-primary);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px clamp(14px, 3vw, 40px) 56px;
+  font-family: var(--font-ui);
+}
+
+/* ---------------------------------------------------------------- header */
+.head {
+  position: relative;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--panel-edge);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 140% at 82% 0%, rgba(16, 185, 129, 0.16), transparent 55%),
+    radial-gradient(90% 120% at 10% 100%, rgba(212, 160, 23, 0.12), transparent 60%),
+    linear-gradient(160deg, rgba(6, 44, 36, 0.92), rgba(3, 18, 16, 0.94));
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.head::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(232, 197, 71, 0.16);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--accent-gold-soft);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.4vw, 50px);
+  line-height: 1.15;
+  color: var(--gold-200);
+  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.55);
+}
+
+.lede {
+  max-width: 74ch;
+  margin: 12px 0 0;
+  color: var(--ivory-200);
+  font-size: clamp(14.5px, 1.5vw, 16.5px);
+  line-height: 1.85;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid rgba(232, 197, 71, 0.22);
+  border-radius: 999px;
+  background: rgba(2, 18, 15, 0.55);
+  color: var(--ivory-200);
+  font-size: 13px;
+}
+
+.stats strong {
+  color: var(--gold-300);
+  font-size: 16px;
+}
+
+/* ------------------------------------------------------------------ body */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  margin-top: 18px;
+  align-items: start;
+}
+
+.graphPane {
+  padding: 16px clamp(12px, 2vw, 22px) 22px;
+  border: 1px solid var(--panel-edge);
+  border-radius: 22px;
+  background:
+    radial-gradient(80% 80% at 50% 40%, rgba(16, 185, 129, 0.08), transparent 70%),
+    var(--panel);
+  box-shadow: var(--shadow-panel);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 4px 0 10px;
+}
+
+.filter {
+  --group: var(--accent-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(2, 16, 14, 0.6);
+  color: var(--ivory-200);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.filter:hover {
+  border-color: color-mix(in srgb, var(--group) 55%, transparent);
+  color: #fff;
+}
+
+.filter[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--group) 78%, transparent);
+  background: color-mix(in srgb, var(--group) 16%, rgba(2, 16, 14, 0.85));
+  color: #fff;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--group) 22%, transparent);
+}
+
+.filterDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--group);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--group) 65%, transparent);
+  flex: none;
+}
+
+/* ----------------------------------------------------------------- graph */
+.graph {
+  position: relative;
+  /* The container for the 12cqi node diameter below; the ring itself is drawn
+     as an SVG in a 720-unit viewBox and scales with this square. */
+  container-type: inline-size;
+  width: min(100%, 640px);
+  margin: 6px auto 0;
+  aspect-ratio: 1 / 1;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ringOuter {
+  fill: none;
+  stroke: rgba(232, 197, 71, 0.16);
+  stroke-width: 1;
+  stroke-dasharray: 2 10;
+}
+
+.ringInner {
+  fill: none;
+  stroke: rgba(232, 197, 71, 0.08);
+  stroke-width: 1;
+}
+
+.spoke {
+  transition: opacity 220ms ease, stroke-width 220ms ease;
+}
+
+.core {
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.55));
+}
+
+.coreRing {
+  fill: none;
+  stroke: rgba(232, 197, 71, 0.55);
+  stroke-width: 1.4;
+}
+
+.coreLabel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+  width: 20.8%;
+}
+
+.coreLabel span {
+  color: var(--accent-gold-soft);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.coreLabel strong {
+  font-family: var(--font-display);
+  font-size: clamp(11px, 3cqi, 22px);
+  color: var(--gold-200);
+  line-height: 1.25;
+}
+
+.node {
+  --group: var(--accent-gold);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  /* 12cqi of the graph's own square. The neighbour chord at 16 nodes is
+     ~13.9% of that square (2 * 35.8% * sin(pi/16)), so a 12% diameter keeps
+     visible daylight between labels even at the 1.1x active scale. */
+  width: clamp(30px, 12cqi, 88px);
+  height: clamp(30px, 12cqi, 88px);
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--group) 46%, transparent);
+  background:
+    radial-gradient(70% 70% at 35% 28%, color-mix(in srgb, var(--group) 24%, transparent), transparent 70%),
+    linear-gradient(160deg, rgba(8, 40, 33, 0.96), rgba(2, 14, 12, 0.98));
+  color: var(--ivory-50);
+  font-family: var(--font-display);
+  font-size: clamp(9px, 2cqi, 14.5px);
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 180ms ease, opacity 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.8);
+}
+
+.node:hover,
+.node:focus-visible {
+  transform: translate(-50%, -50%) scale(1.07);
+  border-color: color-mix(in srgb, var(--group) 90%, transparent);
+  outline: none;
+}
+
+.node:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--group) 45%, transparent);
+}
+
+.nodeActive {
+  transform: translate(-50%, -50%) scale(1.1);
+  border-color: var(--group);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--group) 22%, transparent),
+    0 12px 34px -12px rgba(0, 0, 0, 0.9);
+}
+
+.nodeDimmed {
+  opacity: 0.3;
+}
+
+.nodeLabel {
+  display: block;
+  max-width: 100%;
+}
+
+/* ----------------------------------------------------------- mobile list */
+.listView {
+  display: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listView h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--gold-200);
+  font-weight: 600;
+}
+
+.listView li + li {
+  margin-top: 16px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: rgba(2, 16, 14, 0.6);
+  color: var(--ivory-100);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--accent-gold);
+  background: rgba(212, 160, 23, 0.16);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------- detail */
+.detail {
+  position: sticky;
+  top: 18px;
+  padding: 20px;
+  border: 1px solid var(--panel-edge);
+  border-radius: 22px;
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(212, 160, 23, 0.12), transparent 60%),
+    linear-gradient(170deg, rgba(6, 38, 31, 0.95), rgba(2, 14, 12, 0.96));
+  box-shadow: var(--shadow-panel);
+}
+
+.detailGroup {
+  --group: var(--accent-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  padding: 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--group) 40%, transparent);
+  border-radius: 999px;
+  color: var(--ivory-200);
+  font-size: 12px;
+}
+
+.detailName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 31px);
+  line-height: 1.25;
+  color: var(--gold-200);
+}
+
+.detailRelation {
+  margin: 6px 0 0;
+  color: var(--emerald-300);
+  font-size: 14px;
+}
+
+.detailNote {
+  margin: 14px 0 0;
+  color: var(--ivory-200);
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.links {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(232, 197, 71, 0.16);
+}
+
+.linksTitle {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(232, 197, 71, 0.2);
+  border-radius: 12px;
+  color: var(--ivory-50);
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.link + .link {
+  margin-top: 8px;
+}
+
+.link:hover,
+.link:focus-visible {
+  border-color: var(--accent-gold);
+  background: rgba(212, 160, 23, 0.12);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.detailSource {
+  margin: 16px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ------------------------------------------------------------------ foot */
+.foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  border-radius: 16px;
+  background: rgba(4, 32, 26, 0.55);
+  color: var(--ivory-200);
+}
+
+.foot svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--emerald-300);
+}
+
+.foot p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+/* ------------------------------------------------------------ responsive */
+/* Container queries: the shell's sidebar + activity rail take ~500px of the
+   viewport, so the page must lay itself out by the width it is given, not by
+   the window width. @media here stacked a 360px detail panel beside a 267px
+   graph on a 1440px desktop and called it a two-column layout. */
+@container (max-width: 1040px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+
+@container (max-width: 840px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail {
+    position: static;
+  }
+}
+
+@container (max-width: 620px) {
+  .graph,
+  .filters {
+    display: none;
+  }
+
+  .listView {
+    display: block;
+    padding-top: 8px;
+  }
+
+  .graphPane {
+    padding: 18px 16px 22px;
+  }
+
+  .stats li {
+    font-size: 12px;
+  }
+}
+
+/* A container never matches a query against itself, so the page's own padding
+   stays on a viewport query (pure cosmetics; layout above is container-driven). */
+@media (max-width: 620px) {
+  .page {
+    padding: 20px 14px 40px;
+  }
+}

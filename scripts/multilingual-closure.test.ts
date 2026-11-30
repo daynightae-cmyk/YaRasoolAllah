@@ -307,6 +307,7 @@ describe("the notice tells the truth in all three cases, not one", () => {
       "/sources": "partly_translated",
       "/prophetic-day": "partly_translated",
       "/24-hours": "partly_translated",
+      "/relationships": "partly_translated",
       "/library": "partly_translated",
       "/library/work/": "partly_translated",
       "/books": "partly_translated",

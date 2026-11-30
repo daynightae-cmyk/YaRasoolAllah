@@ -252,6 +252,7 @@ const ROUTE_WORKSPACES: Record<string, RouteWorkspaceDefinition> = {
   "/who-is-muhammad/:chapter": { wing: "seerah", titleAr: "من هو محمد ﷺ", titleEn: "Who is Muhammad ﷺ", roomAr: "غرفة الشمائل", roomEn: "Character Room", documentAr: "الفصل المحدد", documentEn: "Selected chapter" },
   "/character": { wing: "seerah", titleAr: "الشمائل", titleEn: "Character", roomAr: "غرفة الشمائل", roomEn: "Character Room" },
   "/seerah": { wing: "seerah", titleAr: "السيرة النبوية", titleEn: "Prophetic Biography", roomAr: "الخط الزمني", roomEn: "Timeline" },
+  "/relationships": { wing: "seerah", titleAr: "الشخصيات والعلاقات", titleEn: "Personalities and Relationships", roomAr: "خريطة العلاقات", roomEn: "Relationship Map" },
   "/atlas": { wing: "atlas", titleAr: "الأطلس التاريخي", titleEn: "Historical Atlas", roomAr: "الخريطة التعليمية", roomEn: "Educational Map" },
   "/sunnah": { wing: "hadith", titleAr: "السنة النبوية", titleEn: "Prophetic Sunnah", roomAr: "رفوف المجموعات", roomEn: "Collection Shelves" },
   "/hadith": { wing: "hadith", titleAr: "دار الحديث", titleEn: "Hadith Hall", roomAr: "رفوف المجموعات", roomEn: "Collection Shelves" },

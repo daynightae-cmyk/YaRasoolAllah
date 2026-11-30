@@ -1,0 +1,71 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "viewports": {
+    "390": {
+      "innerWidth": 390,
+      "overflow": false,
+      "scrollWidth": 390,
+      "graphDisplay": "none",
+      "graphRectWidth": 0,
+      "listDisplay": "block",
+      "listItems": 5
+    },
+    "768": {
+      "innerWidth": 768,
+      "overflow": false,
+      "scrollWidth": 768,
+      "graphDisplay": "block",
+      "graphRectWidth": 640,
+      "listDisplay": "none",
+      "listItems": 5
+    },
+    "1440": {
+      "innerWidth": 1440,
+      "overflow": false,
+      "scrollWidth": 1440,
+      "graphDisplay": "block",
+      "graphRectWidth": 482,
+      "listDisplay": "none",
+      "listItems": 5
+    }
+  },
+  "interactions": {
+    "initial": {
+      "nodeCount": 16,
+      "filterLabels": [
+        "الكل",
+        "آل البيت",
+        "أمهات المؤمنين",
+        "الخلفاء الراشدون",
+        "الأعمام والأقارب",
+        "من الصحابة"
+      ],
+      "detailName": "خديجة بنت خويلد",
+      "detailLinks": [
+        "/seerah",
+        "/sources"
+      ],
+      "wing": "السيرة النبويةProphetic Biography"
+    },
+    "householdFilter": {
+      "pressed": "true",
+      "dimmed": 12
+    },
+    "allFilter": {
+      "pressed": "true",
+      "dimmed": 0
+    },
+    "selection": {
+      "picked": "فاطمة الزهراء — ابنة النبي ﷺ",
+      "name": "فاطمة الزهراء",
+      "pressed": "true",
+      "links": [
+        "/seerah",
+        "/who-is-muhammad"
+      ]
+    },
+    "singleSelection": true,
+    "keyboardFocus": true
+  },
+  "runtimeErrors": []
+}

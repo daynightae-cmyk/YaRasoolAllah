@@ -15,6 +15,7 @@ export const CANONICAL_VISUAL_PATHS = [
   "/tafsir",
   "/seerah",
   "/seerah/database",
+  "/relationships",
   "/atlas",
   "/sunnah",
   "/hadith",

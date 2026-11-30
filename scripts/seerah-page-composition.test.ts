@@ -116,7 +116,7 @@ test("registry totals used by the composition match the governed data exactly", 
   assert.equal(ATLAS_COUNTS.nodes, 9);
   assert.equal(listGhazawatScenes().length, 7);
   // Every rail destination is a declared canonical public route.
-  for (const path of ["/seerah/database", "/atlas", "/sources", "/basirah", "/audio"]) {
+  for (const path of ["/seerah/database", "/atlas", "/relationships", "/sources", "/basirah", "/audio"]) {
     assert.ok(
       (CANONICAL_VISUAL_PATHS as readonly string[]).includes(path),
       `${path} must stay a canonical route`,

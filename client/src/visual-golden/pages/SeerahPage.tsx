@@ -10,6 +10,7 @@ import {
   Compass,
   ArrowLeft,
   Clapperboard,
+  Users,
 } from "lucide-react";
 import { art } from "@/visual-golden/mock/art";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -32,6 +33,7 @@ import {
 import { getSeerahScene } from "@/visual-golden/services/seerah-scene";
 import { getGhazawatScene, listGhazawatScenes } from "@/visual-golden/services/seerah-ghazawat";
 import { ATLAS_COUNTS } from "@/visual-golden/services/atlas";
+import { RELATIONSHIP_GROUPS, RELATIONSHIP_PEOPLE } from "@/visual-golden/data/relationships";
 import { chapterWorldPlate, eventWorldPlate } from "@/visual-golden/services/seerah-worlds";
 import { ChapterEnvironment } from "@/visual-golden/components/seerah/ChapterEnvironment";
 import { GhazawatEnvironment } from "@/visual-golden/components/seerah/GhazawatEnvironment";
@@ -727,6 +729,13 @@ export function SeerahPage() {
             <Map size={17} aria-hidden />
             <strong>الخرائط والمسارات</strong>
             <small>{ATLAS_COUNTS.nodes} موضعًا تخطيطيًا على لوحات — بلا إحداثيات</small>
+          </Link>
+          <Link href="/relationships" className={styles.exploreCard}>
+            <Users size={17} aria-hidden />
+            <strong>الشخصيات والعلاقات</strong>
+            <small>
+              {RELATIONSHIP_PEOPLE.length} شخصية في {RELATIONSHIP_GROUPS.length} مجموعات — خريطة نصّية بلا تصوير
+            </small>
           </Link>
           <Link href="/noor" className={styles.exploreCard}>
             <Clapperboard size={17} aria-hidden />

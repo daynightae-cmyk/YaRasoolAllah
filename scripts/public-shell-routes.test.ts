@@ -13,6 +13,7 @@ test("public knowledge routes belong to the canonical visual shell", () => {
     "/library",
     "/quran",
     "/seerah",
+    "/relationships",
     "/atlas",
     "/hadith",
     "/kids",
