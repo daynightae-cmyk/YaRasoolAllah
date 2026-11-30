@@ -71,6 +71,14 @@ export function validateImplementationLedger(
         record.evidence.some((entry) => typeof entry !== "string" || !entry.trim())) {
       errors.push(`${label}.evidence must contain non-empty evidence strings`);
     }
+    // A row may only cite a value that was actually measured. The literal token
+    // "undefined" means a reconciliation read a field that did not exist, so the
+    // row is treated as unmeasured rather than silently accepted.
+    const evidenceText = Array.isArray(record.evidence) ? record.evidence.join("\n") : "";
+    const blockerText = typeof record.blocker === "string" ? record.blocker : "";
+    if (/\bundefined\b/.test(evidenceText) || /\bundefined\b/.test(blockerText)) {
+      errors.push(`${label} cites an unresolved measurement (literal "undefined"); cite only measured values`);
+    }
 
     const unresolved = record.status === "PARTIALLY_VERIFIED" || record.status === "NOT_IMPLEMENTED_IN_THIS_HANDOFF";
     if (unresolved && (typeof record.blocker !== "string" || !record.blocker.trim())) {
