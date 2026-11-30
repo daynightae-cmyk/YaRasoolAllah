@@ -586,6 +586,59 @@ function buildTerrainScene(
       crateMat.dispose();
     });
   }
+  if (config.kind === "arid-plain" && config.eventId === "hijra-start") {
+    // Hijrah-night camp markers: warm lanterns and abstract camel silhouettes.
+    // Geometry only — no riders, no combat depiction.
+    const lanternMat = new THREE.MeshStandardMaterial({
+      color: config.sun,
+      emissive: config.sun,
+      emissiveIntensity: 0.6,
+      roughness: 1,
+    });
+    const lanternGeo = new THREE.CylinderGeometry(0.08, 0.08, 1.1, 6);
+    const lanternGlass = new THREE.SphereGeometry(0.22, 8, 8);
+    const camelGeo = new THREE.CylinderGeometry(0.35, 0.5, 0.9, 6);
+    const camelMat = new THREE.MeshStandardMaterial({
+      color: rockC.clone().multiplyScalar(0.9),
+      roughness: 1,
+    });
+
+    const lanternSites: [number, number][] = [
+      [-6, -4],
+      [2, 2],
+      [6, -6],
+      [-4, 6],
+    ];
+    for (const [lx, lz] of lanternSites) {
+      const ly = height(lx, lz);
+      const pole = new THREE.Mesh(lanternGeo, lanternMat);
+      pole.position.set(lx, ly + 0.55, lz);
+      pole.castShadow = context.shadowsEnabled;
+      scene3.add(pole);
+      const glass = new THREE.Mesh(lanternGlass, lanternMat);
+      glass.position.set(lx, ly + 1.25, lz);
+      glass.castShadow = context.shadowsEnabled;
+      scene3.add(glass);
+    }
+
+    const camelSites: [number, number][] = [[-2, 0], [4, -2]];
+    for (const [cx, cz] of camelSites) {
+      const cy = height(cx, cz);
+      const camel = new THREE.Mesh(camelGeo, camelMat);
+      camel.position.set(cx, cy + 0.45, cz);
+      camel.rotation.x = -Math.PI / 2;
+      camel.castShadow = context.shadowsEnabled;
+      scene3.add(camel);
+    }
+
+    dressingDisposables.push(() => {
+      lanternGeo.dispose();
+      lanternGlass.dispose();
+      camelGeo.dispose();
+      lanternMat.dispose();
+      camelMat.dispose();
+    });
+  }
   if (config.kind === "settlement" || config.kind === "lanes") {
     // Historically plausible generic dwellings: mud/stone blocks with flat
     // roofs and timber lintels. No documented house is claimed; no people.
