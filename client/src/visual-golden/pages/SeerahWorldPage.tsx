@@ -10,7 +10,7 @@
 import { Suspense, useCallback, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useSearch } from "wouter";
-import { ArrowRight, Compass, RotateCcw } from "lucide-react";
+import { ArrowRight, Compass, Mountain, RotateCcw } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { LivingSeerahWorld } from "@/visual-golden/components/seerah/world/LivingSeerahWorld";
 import { getWorldScene, listWorldSceneIds, DEFAULT_WORLD_SCENE } from "@/visual-golden/components/seerah/world/WorldSceneRegistry";
@@ -76,6 +76,20 @@ export function SeerahWorldPage() {
     () => (fromSceneId ? getWorldScene(fromSceneId) : null),
     [fromSceneId],
   );
+
+  /**
+   * Some worlds have a matching battle-terrain studio. When one does, the
+   * same station can be observed from the terrain rather than walked, so the
+   * two Seerah surfaces are never dead ends.
+   */
+  const terrainEventId = useMemo(() => {
+    const map: Record<string, string> = {
+      "badr-valley": "badr",
+      "uhud-mountain": "uhud",
+      "khandaq-trench": "khandaq",
+    };
+    return map[scene.id] ?? "";
+  }, [scene.id]);
 
   const backToReading = useCallback(() => {
     if (new URLSearchParams(search).get("return") === "atlas") {
@@ -225,6 +239,15 @@ export function SeerahWorldPage() {
           <Link href="/seerah" className={styles.dockLink}>
             <ArrowRight size={13} aria-hidden /> درب السيرة
           </Link>
+          {terrainEventId ? (
+            <Link
+              href={`/seerah/terrain?event=${encodeURIComponent(terrainEventId)}`}
+              className={styles.dockLink}
+              data-visual="world-to-terrain"
+            >
+              <Mountain size={13} aria-hidden /> أرضية المراقبة
+            </Link>
+          ) : null}
           <Link href="/atlas" className={styles.dockLink}>
             <Compass size={13} aria-hidden /> الأطلس
           </Link>

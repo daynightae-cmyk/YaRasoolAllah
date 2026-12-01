@@ -16,7 +16,7 @@
 
 import { Suspense, lazy, useEffect, useMemo } from "react";
 import { Link, useLocation, useSearch } from "wouter";
-import { ArrowRight, Compass, Map, ScrollText } from "lucide-react";
+import { ArrowRight, Compass, Map, Mountain, ScrollText } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { getTerrainScene, listBattleTerrainScenes } from "@/visual-golden/services/seerah-terrain";
 import { getGhazawatScene } from "@/visual-golden/services/seerah-ghazawat";
@@ -41,6 +41,7 @@ export function SeerahTerrainStudio() {
    return battles[0] ?? null;
   }, [requested, battles]);
   const story = scene ? getGhazawatScene(scene.eventId) : null;
+  const activeEventId = scene?.eventId ?? "";
 
   const backToReading = () => {
     if (!scene) return;
@@ -48,6 +49,13 @@ export function SeerahTerrainStudio() {
       `/seerah?chapter=battles-conquests&event=${encodeURIComponent(scene.eventId)}`,
     );
   };
+
+  /** The same station, seen from the living world instead of the terrain studio. */
+  const worldSceneId = scene
+    ? ({ badr: "badr-valley", uhud: "uhud-mountain", khandaq: "khandaq-trench" } as Record<string, string>)[
+        scene.eventId
+      ]
+    : undefined;
 
   useEffect(() => {
     if (!scene) return;
@@ -129,6 +137,28 @@ export function SeerahTerrainStudio() {
           </dl>
         </header>
 
+        <nav className={styles.terrains} aria-label="بيئات الغزوات الأخرى" data-visual="terrain-switcher">
+          {battles.map((battle) => {
+            const battleStory = getGhazawatScene(battle.eventId);
+            const isActive = battle.eventId === activeEventId;
+            return (
+              <Link
+                key={battle.eventId}
+                href={`/seerah/terrain?event=${encodeURIComponent(battle.eventId)}`}
+                className={`${styles.terrainChip} ${isActive ? styles.terrainChipActive : ""}`}
+                aria-current={isActive ? "page" : undefined}
+                aria-label={
+                  isActive
+                    ? `${battleStory?.titleAr ?? battle.titleAr ?? battle.eventId} (الحالي)`
+                    : battleStory?.titleAr ?? battle.titleAr ?? battle.eventId
+                }
+              >
+                {battleStory?.titleAr ?? battle.titleAr ?? battle.eventId}
+              </Link>
+            );
+          })}
+        </nav>
+
         <nav className={styles.dock} aria-label="بيئات الغزوات">
           <Link
             href={`/seerah?chapter=battles-conquests&event=${encodeURIComponent(eventId)}`}
@@ -139,6 +169,15 @@ export function SeerahTerrainStudio() {
           <Link href="/seerah" className={styles.dockLink}>
             <ArrowRight size={13} aria-hidden /> درب السيرة
           </Link>
+          {worldSceneId ? (
+            <Link
+              href={`/seerah/world?scene=${encodeURIComponent(worldSceneId)}`}
+              className={styles.dockLink}
+              data-visual="terrain-to-world"
+            >
+              <Compass size={13} aria-hidden /> المكان الحي
+            </Link>
+          ) : null}
           <Link
             href={`/atlas${story?.atlasCampaignId ? `?place=${encodeURIComponent(story.atlasCampaignId)}` : ""}`}
             className={styles.dockLink}

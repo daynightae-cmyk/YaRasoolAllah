@@ -131,6 +131,8 @@ export const YouTubePlayer = forwardRef<KidsPlayerHandle, Props>(function YouTub
 
         playerRef.current = new YT.Player(hostRef.current, {
           videoId,
+          // Privacy-enhanced YouTube host for the embed frame.
+          host: "https://www.youtube-nocookie.com",
           playerVars: {
             enablejsapi: 1,
             playsinline: 1,

@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Home, Library, ScrollText, Map, BookOpen, Compass, Clapperboard, Headphones } from "lucide-react";
+import { Home, Library, ScrollText, Map, BookOpen, Compass, Clapperboard, Headphones, Users } from "lucide-react";
 import { Search, Bell, Menu, Sun, Moon, Globe, Contrast, ChevronDown, Activity } from "lucide-react";
 import { useInstitution, type MotionPreference, type ThemeMode } from "@/visual-golden/lib/institution/store";
 import { workspaceContext } from "@/visual-golden/lib/institution/workspace";
@@ -21,6 +21,7 @@ const REFERENCE_NAVIGATION = [
   { href: "/hadith", ar: "الحديث الشريف", en: "Hadith", icon: ScrollText },
   { href: "/seerah", ar: "السيرة النبوية", en: "Seerah", icon: Compass },
   { href: "/atlas", ar: "الأطلس التفاعلي", en: "Interactive Atlas", icon: Map },
+  { href: "/kids", ar: "الأطفال والعائلة", en: "Children and Family", icon: Users },
 ];
 
 const THEATRE_NAVIGATION = [

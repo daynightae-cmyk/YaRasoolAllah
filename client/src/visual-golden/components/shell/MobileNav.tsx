@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Home, BookMarked, BookOpen, Moon, Library, type LucideIcon } from "lucide-react";
+import { Home, BookMarked, BookOpen, Users, Moon, Library, type LucideIcon } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import {
   INSTITUTION_WINGS,
@@ -13,6 +13,7 @@ const ITEMS: { wing: InstitutionWingId; icon: LucideIcon }[] = [
   { wing: "library", icon: Library },
   { wing: "quran", icon: BookMarked },
   { wing: "seerah", icon: BookOpen },
+  { wing: "kids", icon: Users },
   { wing: "daily", icon: Moon },
 ];
 

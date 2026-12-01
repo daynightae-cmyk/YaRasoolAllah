@@ -78,6 +78,48 @@
   color: rgba(201, 191, 168, 0.92);
 }
 
+/* The dock lives inside the stage, above the terrain canvas, so it must win
+   over the stage's stacking context for taps; the switcher and links each
+   keep their own target size on touch screens. */
+.dock,
+.terrains {
+  isolation: isolate;
+}
+
+/* The other battle terrains: visible, named, never a hidden cycle. */
+.terrains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.terrainChip {
+  padding: 0.22rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(6, 14, 16, 0.55);
+  color: rgba(243, 233, 210, 0.82);
+  font-size: 0.6rem;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.terrainChip:hover,
+.terrainChip:focus-visible {
+  border-color: rgba(212, 160, 23, 0.62);
+  color: #e8c547;
+}
+
+.terrainChipActive {
+  border-color: rgba(212, 160, 23, 0.75);
+  color: #e8c547;
+  font-weight: 700;
+}
+
 .captionStats {
   display: flex;
   gap: 0.9rem;

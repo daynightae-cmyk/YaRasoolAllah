@@ -94,6 +94,8 @@ test("the explore rail routes into canonical governed surfaces only", () => {
   assert.match(page, /قاعدة السيرة الزمنية/);
   assert.match(page, /مقالات ودراسات/);
   assert.match(page, /الصوت والتلاوات/);
+  assert.match(page, /data-visual="seerah-explore-world"/);
+  assert.match(page, /<Link href="\/seerah\/world" className=\{styles\.exploreCard\}/);
   // Measured counts only.
   assert.match(page, /\{ATLAS_COUNTS\.nodes\} موضعًا تخطيطيًا/);
   assert.match(page, /\{SEERAH_COUNTS\.timelineEvents\} محطة مسجّلة/);
@@ -116,7 +118,7 @@ test("registry totals used by the composition match the governed data exactly", 
   assert.equal(ATLAS_COUNTS.nodes, 9);
   assert.equal(listGhazawatScenes().length, 7);
   // Every rail destination is a declared canonical public route.
-  for (const path of ["/seerah/database", "/atlas", "/relationships", "/sources", "/basirah", "/audio"]) {
+  for (const path of ["/seerah/database", "/seerah/world", "/seerah/terrain", "/atlas", "/relationships", "/sources", "/basirah", "/audio"]) {
     assert.ok(
       (CANONICAL_VISUAL_PATHS as readonly string[]).includes(path),
       `${path} must stay a canonical route`,
@@ -128,4 +130,19 @@ test("the composition stays responsive and motion-safe", () => {
   assert.match(css, /@media \(max-width: 1000px\)[\s\S]*?\.exploreGrid \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.exploreGrid \{ grid-template-columns: minmax\(0, 1fr\); \}/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
+test("the terrain and living-world studios hand the reader back and forth", () => {
+  const worldPage = read("client/src/visual-golden/pages/SeerahWorldPage.tsx");
+  const terrainPage = read("client/src/visual-golden/pages/SeerahTerrainStudio.tsx");
+  assert.match(worldPage, /data-visual="world-to-terrain"/);
+  assert.match(worldPage, /\/seerah\/terrain\?event=/);
+  assert.match(terrainPage, /data-visual="terrain-to-world"/);
+  assert.match(terrainPage, /\/seerah\/world\?scene=/);
+  for (const id of ["badr-valley", "uhud-mountain", "khandaq-trench"]) {
+    assert.ok(worldPage.includes(id), `world needs a terrain hand-off for ${id}`);
+  }
+  for (const event of ["badr", "uhud", "khandaq"]) {
+    assert.ok(terrainPage.includes(event), `terrain needs a world hand-off for ${event}`);
+  }
 });

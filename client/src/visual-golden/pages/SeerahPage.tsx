@@ -730,6 +730,11 @@ export function SeerahPage() {
             <strong>الخرائط والمسارات</strong>
             <small>{ATLAS_COUNTS.nodes} موضعًا تخطيطيًا على لوحات — بلا إحداثيات</small>
           </Link>
+          <Link href="/seerah/world" className={styles.exploreCard} data-visual="seerah-explore-world">
+            <Compass size={17} aria-hidden />
+            <strong>المكان الحي</strong>
+            <small>سبع بيئات قابلة للمشي، والانتقال بينها عبر بوابات سفر مكتوبة</small>
+          </Link>
           <Link href="/relationships" className={styles.exploreCard}>
             <Users size={17} aria-hidden />
             <strong>الشخصيات والعلاقات</strong>
@@ -783,7 +788,10 @@ export function SeerahPage() {
           </p>
         </div>
         <div className={styles.closingActions}>
-          <Link href="/atlas" className="btn-gold">
+          <Link href="/seerah/world" className="btn-gold">
+            <Compass size={14} /> ادخل العالم الحي
+          </Link>
+          <Link href="/atlas" className="btn-outline">
             <Map size={14} /> افتح الأطلس
           </Link>
           <Link href="/seerah/database" className="btn-outline">

@@ -11,16 +11,24 @@ import { ContentLanguageNotice } from "./ContentLanguageNotice";
 import { SplashCeremony } from "@/visual-golden/components/ceremony/SplashCeremony";
 import { AmbientSound } from "@/visual-golden/audio/AmbientSound";
 import { WorldBackdrop } from "./WorldBackdrop";
+import { BodyPortal } from "@/visual-golden/components/shared/BodyPortal";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
 import { workspaceContext } from "@/visual-golden/lib/institution/workspace";
 import styles from "./shell.module.css";
 
 function shouldShowSplash(): boolean {
+  // A page load always begins at the gate. The ceremony owns its own close,
+  // and the session flag only skips it after an in-app visit - a reload is a
+  // fresh arrival, not a silent bypass of the entrance.
   if (typeof window === "undefined") return false;
   const query = new URLSearchParams(window.location.search);
   if (query.get("ceremony") === "0") return false;
   if (query.get("ceremony") === "1") return true;
+  const navigation = performance.getEntriesByType("navigation")[0] as
+    | PerformanceNavigationTiming
+    | undefined;
+  if (!navigation || navigation.type === "reload") return true;
   try {
     return sessionStorage.getItem("yra-splash") !== "1";
   } catch {
@@ -41,7 +49,7 @@ function isEditingTarget(target: EventTarget | null): boolean {
 export function InstitutionShell({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [discover, setDiscover] = useState(false);
-  const [splash, setSplash] = useState(false);
+  const [splashSettled, setSplashSettled] = useState(() => !shouldShowSplash());
   const [pathname] = useLocation();
   const contentRef = useRef<HTMLElement>(null);
   const theme = useInstitution((state) => state.theme);
@@ -54,13 +62,18 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   const effectiveMotion = useEffectiveMotion();
   const reducedMotion = effectiveMotion === "reduced";
 
+  // One render decision: the ceremony is either closed for this session or
+  // open. It is mounted in a body portal so the fixed layer is never clipped
+  // by the shell's transformed page wrapper.
+  const splash = !splashSettled;
+
   const closeSplash = useCallback(() => {
     try {
       sessionStorage.setItem("yra-splash", "1");
     } catch {
       // Storage can be unavailable; the ceremony may still close.
     }
-    setSplash(false);
+    setSplashSettled(true);
   }, []);
 
   const closeSidebar = useCallback(() => setSidebarOpen(false), []);
@@ -85,16 +98,12 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
     setSidebarOpen(false);
     setDiscover(false);
     setPanel(null);
-    setSplash(true);
+    setSplashSettled(false);
   }, [setPanel]);
 
   useEffect(() => {
     hydrate();
   }, [hydrate]);
-
-  useEffect(() => {
-    if (shouldShowSplash()) setSplash(true);
-  }, []);
 
   useEffect(() => {
     recordVisit(pathname, lang === "ar" ? workspace.titleAr : workspace.titleEn);
@@ -143,7 +152,7 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   // whole layout. Navigation chrome hides but the shell, theme, motion and
   // a11y landmarks stay mounted, so the reader is never trapped. /library is
   // deliberately NOT cinema: the approved hub (REF-01) keeps the institution
-  // header + sidebar and scrolls inside #main-content like every other wing —
+  // header + sidebar and scrolls inside #main-content like every other wing -
   // clipping it here is what stalled production scrolling.
   const cinema = /^\/(seerah\/terrain|seerah\/world)(\/|$)/.test(pathname);
   const referenceNavigation = ["/", "/quran", "/hadith", "/seerah", "/noor", "/atlas"].includes(pathname);
@@ -159,7 +168,6 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
       data-reference-nav={referenceNavigation ? "" : undefined}
       dir={lang === "ar" || lang === "ur" ? "rtl" : "ltr"}
     >
-      {splash ? <SplashCeremony onDone={closeSplash} reducedMotion={reducedMotion} /> : null}
       <WorldBackdrop wing={workspace.wing.id} />
       <Spotlight />
       <div className={styles.ambient} aria-hidden>
@@ -178,6 +186,11 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
       <MobileNav />
       <DiscoveryPalette open={discover} onClose={() => setDiscover(false)} />
       <ShellDrawer />
+      {splash ? (
+        <BodyPortal lockScroll>
+          <SplashCeremony onDone={closeSplash} reducedMotion={reducedMotion} />
+        </BodyPortal>
+      ) : null}
     </div>
   );
 }
