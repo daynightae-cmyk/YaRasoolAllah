@@ -10,9 +10,11 @@
  * - reads an educational note per station,
  * - exits back to the reading surface at any time (button or Escape).
  *
- * Honesty: no people, no combat, no gore, no gameplay. Every scene declares
- * itself an artistic interpretation. Reduced motion renders discrete frames
- * and instant node jumps; WebGL failure falls back to the caller's plate.
+ * Honesty: no people, no portraits, no combat, no gore, no gameplay — only
+ * landscape, camp props and anonymous mounts. Never the Prophet ﷺ, never a
+ * companion, never a named person. Every scene declares itself an artistic
+ * interpretation. Reduced motion renders discrete frames and instant node
+ * jumps; WebGL failure falls back to the caller's plate.
  *
  * Engine rules (three-runtime-contract): no renderer creation, no rAF, no
  * matchMedia here — ThreeRuntime owns scheduling, visibility and cleanup.
@@ -442,10 +444,11 @@ function buildTerrainScene(
   const dustMaterial = new THREE.PointsMaterial({
     map: glowTexture,
     color: new THREE.Color(config.sun).lerp(new THREE.Color(config.fog), 0.45),
-    size: 0.4,
-    sizeAttenuation: true,
+    // Constant screen-space size: dust stays a speck even an arm's length away.
+    size: 2.2,
+    sizeAttenuation: false,
     transparent: true,
-    opacity: 0.3,
+    opacity: 0.34,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
@@ -487,14 +490,17 @@ function buildTerrainScene(
       fortGeo.dispose();
       fortMat.dispose();
     });
-    // Palm groves: cylinder trunk + cone fronds, instanced.
+    // Palm groves: one trunk draw + one fan-of-fronds draw.
     const trunkGeo = new THREE.CylinderGeometry(0.14, 0.22, 3.4, 5);
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5a4326, roughness: 1 });
-    const frondGeo = new THREE.ConeGeometry(1.5, 1.1, 6);
+    const frondGeo = new THREE.ConeGeometry(0.26, 2.0, 4);
+    frondGeo.translate(0, 1.0, 0);
     const frondMat = new THREE.MeshStandardMaterial({ color: 0x2e5d34, roughness: 0.9 });
     const palmCount = context.graphicsTier === "low" ? 18 : 34;
+    const frondsPerPalm = 6;
     const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, palmCount);
-    const fronds = new THREE.InstancedMesh(frondGeo, frondMat, palmCount);
+    const fronds = new THREE.InstancedMesh(frondGeo, frondMat, palmCount * frondsPerPalm);
+    const frondEuler = new THREE.Euler();
     for (let i = 0; i < palmCount; i += 1) {
       const angle = random() * Math.PI * 2;
       const radius = 6 + random() * 22;
@@ -506,8 +512,16 @@ function buildTerrainScene(
       quat.setFromEuler(euler);
       matrix.compose(new THREE.Vector3(x, y + 1.7, z), quat, new THREE.Vector3(1, 0.85 + random() * 0.4, 1));
       trunks.setMatrixAt(i, matrix);
-      matrix.compose(new THREE.Vector3(x, y + 3.6, z), quat, new THREE.Vector3(1, 1, 1));
-      fronds.setMatrixAt(i, matrix);
+      for (let f = 0; f < frondsPerPalm; f += 1) {
+        frondEuler.set(0, (f / frondsPerPalm) * Math.PI * 2 + i * 0.7, Math.PI * (0.56 + (f % 3) * 0.07));
+        quat.setFromEuler(frondEuler);
+        matrix.compose(
+          new THREE.Vector3(x, y + 3.58, z),
+          quat,
+          new THREE.Vector3(1, 0.88 + (f % 2) * 0.24, 1),
+        );
+        fronds.setMatrixAt(i * frondsPerPalm + f, matrix);
+      }
     }
     trunks.castShadow = context.shadowsEnabled;
     scene3.add(trunks, fronds);
@@ -528,7 +542,7 @@ function buildTerrainScene(
       const x = (i / bankCount - 0.5) * 60 + (random() - 0.5) * 2;
       const side = i % 2 === 0 ? 1 : -1;
       const z = side * (4.4 + random() * 0.8);
-      const s = 0.5 + random() * 0.8;
+      const s = 0.24 + random() * 0.38;
       euler.set(random() * 3, random() * 3, random() * 3);
       quat.setFromEuler(euler);
       matrix.compose(new THREE.Vector3(x, height(x, z) + 0.2, z), quat, new THREE.Vector3(s, s * 0.6, s));
@@ -587,8 +601,8 @@ function buildTerrainScene(
     });
   }
   if (config.kind === "arid-plain" && config.eventId === "hijra-start") {
-    // Hijrah-night camp markers: warm lanterns and abstract camel silhouettes.
-    // Geometry only — no riders, no combat depiction.
+    // Hijrah-night camp lanterns. The caravan itself is built later from the
+    // shared mount factory, so there is one camel language in the scene.
     const lanternMat = new THREE.MeshStandardMaterial({
       color: config.sun,
       emissive: config.sun,
@@ -597,11 +611,6 @@ function buildTerrainScene(
     });
     const lanternGeo = new THREE.CylinderGeometry(0.08, 0.08, 1.1, 6);
     const lanternGlass = new THREE.SphereGeometry(0.22, 8, 8);
-    const camelGeo = new THREE.CylinderGeometry(0.35, 0.5, 0.9, 6);
-    const camelMat = new THREE.MeshStandardMaterial({
-      color: rockC.clone().multiplyScalar(0.9),
-      roughness: 1,
-    });
 
     const lanternSites: [number, number][] = [
       [-6, -4],
@@ -621,22 +630,10 @@ function buildTerrainScene(
       scene3.add(glass);
     }
 
-    const camelSites: [number, number][] = [[-2, 0], [4, -2]];
-    for (const [cx, cz] of camelSites) {
-      const cy = height(cx, cz);
-      const camel = new THREE.Mesh(camelGeo, camelMat);
-      camel.position.set(cx, cy + 0.45, cz);
-      camel.rotation.x = -Math.PI / 2;
-      camel.castShadow = context.shadowsEnabled;
-      scene3.add(camel);
-    }
-
     dressingDisposables.push(() => {
       lanternGeo.dispose();
       lanternGlass.dispose();
-      camelGeo.dispose();
       lanternMat.dispose();
-      camelMat.dispose();
     });
   }
   if (config.kind === "settlement" || config.kind === "lanes") {
@@ -691,14 +688,17 @@ function buildTerrainScene(
       darkMat.dispose();
       woodMat.dispose();
     });
-    // Palms around settlements (generic oasis vegetation).
+    // Palms around settlements: instanced trunks plus a fan of fronds each.
     const trunkGeo = new THREE.CylinderGeometry(0.14, 0.22, 3.4, 5);
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5a4326, roughness: 1 });
-    const frondGeo = new THREE.ConeGeometry(1.5, 1.1, 6);
+    const frondGeo = new THREE.ConeGeometry(0.26, 2.0, 4);
+    frondGeo.translate(0, 1.0, 0);
     const frondMat = new THREE.MeshStandardMaterial({ color: 0x2e5d34, roughness: 0.9 });
     const palmCount = context.graphicsTier === "low" ? 14 : 26;
+    const frondsPerPalm = 6;
     const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, palmCount);
-    const fronds = new THREE.InstancedMesh(frondGeo, frondMat, palmCount);
+    const fronds = new THREE.InstancedMesh(frondGeo, frondMat, palmCount * frondsPerPalm);
+    const frondEuler = new THREE.Euler();
     for (let i = 0; i < palmCount; i += 1) {
       const angle = random() * Math.PI * 2;
       const radius = 10 + random() * 18;
@@ -710,8 +710,16 @@ function buildTerrainScene(
       quat.setFromEuler(euler);
       matrix.compose(new THREE.Vector3(x, y + 1.7, z), quat, new THREE.Vector3(1, 0.85 + random() * 0.4, 1));
       trunks.setMatrixAt(i, matrix);
-      matrix.compose(new THREE.Vector3(x, y + 3.6, z), quat, new THREE.Vector3(1, 1, 1));
-      fronds.setMatrixAt(i, matrix);
+      for (let f = 0; f < frondsPerPalm; f += 1) {
+        frondEuler.set(0, (f / frondsPerPalm) * Math.PI * 2 + i * 0.7, Math.PI * (0.56 + (f % 3) * 0.07));
+        quat.setFromEuler(frondEuler);
+        matrix.compose(
+          new THREE.Vector3(x, y + 3.58, z),
+          quat,
+          new THREE.Vector3(1, 0.88 + (f % 2) * 0.24, 1),
+        );
+        fronds.setMatrixAt(i * frondsPerPalm + f, matrix);
+      }
     }
     trunks.castShadow = context.shadowsEnabled;
     scene3.add(trunks, fronds);
@@ -835,15 +843,16 @@ function buildTerrainScene(
     });
   }
 
-  // Khaybar oasis camp: abstract tent canopy + water vessel (geometry only).
+  // Khaybar oasis camp: pitched tents + water vessels (geometry only).
   if (config.kind === "oasis-forts" && config.eventId === "khaybar") {
     const tentMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2e, roughness: 1 });
     const canopyMat = new THREE.MeshStandardMaterial({
       color: 0x8a5a2e,
       roughness: 0.95,
     });
-    const postGeo = new THREE.CylinderGeometry(0.07, 0.07, 2.4, 6);
-    const canopyGeo = new THREE.BoxGeometry(3.4, 0.1, 3.4);
+    const postGeo = new THREE.CylinderGeometry(0.06, 0.06, 2.0, 6);
+    // Four-sided cone = a pitched tent roof, not a floating slab.
+    const canopyGeo = new THREE.ConeGeometry(2.5, 1.15, 4);
     const vesselGeo = new THREE.CylinderGeometry(0.5, 0.55, 1.1, 12);
     const vesselMat = new THREE.MeshStandardMaterial({
       color: 0x5c4a38,
@@ -857,13 +866,15 @@ function buildTerrainScene(
     ];
     for (const [tx, tz] of tentSites) {
       const ty = height(tx, tz);
-      const post = new THREE.Mesh(postGeo, tentMat);
-      post.position.set(tx, ty + 1.2, tz);
-      post.castShadow = context.shadowsEnabled;
-      scene3.add(post);
+      for (const [ox, oz] of [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]]) {
+        const post = new THREE.Mesh(postGeo, tentMat);
+        post.position.set(tx + ox, ty + 1.0, tz + oz);
+        post.castShadow = context.shadowsEnabled;
+        scene3.add(post);
+      }
       const canopy = new THREE.Mesh(canopyGeo, canopyMat);
-      canopy.position.set(tx, ty + 2.5, tz);
-      canopy.rotation.z = 0.04;
+      canopy.position.set(tx, ty + 2.42, tz);
+      canopy.rotation.y = Math.PI / 4;
       canopy.castShadow = context.shadowsEnabled;
       scene3.add(canopy);
     }
@@ -998,133 +1009,264 @@ function buildTerrainScene(
   }
 
   /* ------------------------------------------------------------------ */
-  /* Life in the scene: featureless human silhouettes + horses.         */
-  /* Geometry only — no faces, no named persons, no Prophet/companion
-     depiction, no combat. These are abstract travellers/settlers to give
-     the place a lived-in feeling, aligned with the Seerah event kind.   */
+  /* Life in the scene: mounts and camp props, never a person.          */
+  /*                                                                    */
+  /* The approved art direction is non-figurative: no human silhouette,  */
+  /* no portrait, no named person, never the Prophet ﷺ and never a       */
+  /* companion. Horses and camels are riderless scenery; the sacred      */
+  /* focus of every station stays empty.                                */
   /* ------------------------------------------------------------------ */
 
-  const personMat = new THREE.MeshStandardMaterial({ color: 0x4a3a2e, roughness: 1 });
-  const bodyGeo = new THREE.CylinderGeometry(0.16, 0.16, 1.1, 6);
-  const headGeo = new THREE.SphereGeometry(0.22, 8, 8);
-  const headMat = new THREE.MeshStandardMaterial({ color: 0x8d6e5a, roughness: 1 });
-  const cloakGeo = new THREE.ConeGeometry(0.4, 0.55, 6);
-  const cloakMat = new THREE.MeshStandardMaterial({ color: 0x3d2b14, roughness: 1 });
+  const earthMat = new THREE.MeshStandardMaterial({ color: 0x6b543c, roughness: 1 });
+  const lampMat = new THREE.MeshStandardMaterial({
+    color: config.sun,
+    emissive: config.sun,
+    emissiveIntensity: 0.55,
+    roughness: 1,
+  });
 
-  const makeSilhouette = (x: number, z: number, facing: number) => {
-    const y = height(x, z);
+  const lampPostGeo = new THREE.CylinderGeometry(0.05, 0.05, 0.9, 5);
+  const lampGlassGeo = new THREE.SphereGeometry(0.17, 7, 7);
+  const cairnGeo = new THREE.DodecahedronGeometry(0.3, 0);
+  const bundleGeo = new THREE.BoxGeometry(0.78, 0.42, 0.54);
+  const palmTrunkGeo = new THREE.CylinderGeometry(0.1, 0.16, 2.5, 6);
+  // Fronds pivot at the crown, so tilting them fans outward instead of
+  // spinning a cone around its own midpoint (which read as a propeller).
+  const palmFrondGeo = new THREE.ConeGeometry(0.13, 1.5, 4);
+  palmFrondGeo.translate(0, 0.75, 0);
+  const palmCoreGeo = new THREE.SphereGeometry(0.17, 6, 5);
+  const palmMat = new THREE.MeshStandardMaterial({ color: 0x2f4a2a, roughness: 1 });
+
+  const mountMat = new THREE.MeshStandardMaterial({ color: 0x5d4a38, roughness: 0.9 });
+  const mountDarkMat = new THREE.MeshStandardMaterial({ color: 0x3a2d21, roughness: 0.95 });
+  // Barrel torso along +z; low-poly but rounded, never a crate.
+  const mountTorsoGeo = new THREE.CylinderGeometry(0.27, 0.29, 1.5, 8);
+  mountTorsoGeo.rotateX(Math.PI / 2);
+  const mountNeckGeo = new THREE.CylinderGeometry(0.1, 0.22, 0.7, 6);
+  const mountHeadGeo = new THREE.BoxGeometry(0.19, 0.24, 0.44);
+  const mountMuzzleGeo = new THREE.BoxGeometry(0.13, 0.15, 0.16);
+  const mountEarGeo = new THREE.ConeGeometry(0.045, 0.14, 4);
+  const mountLegGeo = new THREE.CylinderGeometry(0.085, 0.07, 0.78, 5);
+  const mountTailGeo = new THREE.ConeGeometry(0.09, 0.62, 5);
+  const mountHumpGeo = new THREE.SphereGeometry(0.34, 8, 6);
+  const mountManeGeo = new THREE.BoxGeometry(0.06, 0.42, 0.1);
+
+  /** Horse or camel, low-poly and quiet — a mount, never a rider. */
+  const makeMount = (kind: "horse" | "camel", x: number, z: number, facing: number) => {
     const group = new THREE.Group();
-    const body = new THREE.Mesh(bodyGeo, personMat);
-    body.position.set(0, 0.55, 0);
+    const camel = kind === "camel";
+    const legHeight = camel ? 1.14 : 0.82;
+    const bodyY = legHeight + 0.28;
+    const neckLength = camel ? 1.0 : 0.62;
+    // Measured from vertical: the camel neck is long and shallow, the horse
+    // neck rises at a steeper angle.
+    const neckTilt = camel ? Math.PI * 0.11 : Math.PI * 0.21;
+    const neckBase = new THREE.Vector3(0, bodyY + 0.18, camel ? 0.66 : 0.62);
+
+    const body = new THREE.Mesh(mountTorsoGeo, mountMat);
+    body.position.set(0, bodyY, 0);
+    if (camel) body.scale.set(1.04, 1.08, 1.1);
     body.castShadow = context.shadowsEnabled;
-    const head = new THREE.Mesh(headGeo, headMat);
-    head.position.set(0, 1.25, 0);
+    group.add(body);
+
+    for (const lx of [-0.22, 0.22]) {
+      for (const lz of [-0.56, 0.56]) {
+        const leg = new THREE.Mesh(mountLegGeo, mountDarkMat);
+        leg.scale.y = legHeight / 0.78;
+        leg.position.set(lx, legHeight / 2, lz);
+        leg.castShadow = context.shadowsEnabled;
+        group.add(leg);
+      }
+    }
+
+    // Neck and head share one axis so the animal stays coherent from any angle.
+    const neckDir = new THREE.Vector3(0, Math.cos(neckTilt), Math.sin(neckTilt));
+    const neck = new THREE.Mesh(mountNeckGeo, mountMat);
+    neck.position.copy(neckBase).addScaledVector(neckDir, neckLength * 0.5);
+    neck.rotation.x = -neckTilt;
+    neck.scale.y = neckLength / 0.7;
+    neck.castShadow = context.shadowsEnabled;
+    group.add(neck);
+
+    const headAnchor = neckBase.clone().addScaledVector(neckDir, neckLength + 0.08);
+    // Head and ears share one pivot so the muzzle always follows the neck.
+    const headGroup = new THREE.Group();
+    headGroup.position.copy(headAnchor);
+    headGroup.rotation.x = camel ? 0.68 : 0.44;
+    const head = new THREE.Mesh(mountHeadGeo, mountMat);
     head.castShadow = context.shadowsEnabled;
-    const cloak = new THREE.Mesh(cloakGeo, cloakMat);
-    cloak.position.set(0, 0.85, 0);
-    cloak.rotation.x = Math.PI / 2;
-    cloak.castShadow = context.shadowsEnabled;
-    group.add(body, head, cloak);
-    group.position.set(x, y, z);
+    const muzzle = new THREE.Mesh(mountMuzzleGeo, mountDarkMat);
+    muzzle.position.set(0, -0.05, 0.23);
+    headGroup.add(head, muzzle);
+    for (const ex of [-0.07, 0.07]) {
+      const ear = new THREE.Mesh(mountEarGeo, mountDarkMat);
+      ear.position.set(ex, 0.15, -0.13);
+      ear.rotation.x = -0.22;
+      headGroup.add(ear);
+    }
+    group.add(headGroup);
+
+    const tail = new THREE.Mesh(mountTailGeo, mountDarkMat);
+    tail.position.set(0, bodyY - 0.14, -0.8);
+    tail.rotation.x = Math.PI * 0.88;
+    group.add(tail);
+
+    if (camel) {
+      const hump = new THREE.Mesh(mountHumpGeo, mountMat);
+      hump.position.set(0, bodyY + 0.38, -0.12);
+      hump.scale.set(1, 1.1, 1.34);
+      hump.castShadow = context.shadowsEnabled;
+      group.add(hump);
+    } else {
+      const mane = new THREE.Mesh(mountManeGeo, mountDarkMat);
+      mane.position
+        .copy(neckBase)
+        .addScaledVector(neckDir, neckLength * 0.55)
+        .add(new THREE.Vector3(0, 0.02, 0.08));
+      mane.rotation.x = -neckTilt;
+      group.add(mane);
+    }
+
+    group.position.set(x, height(x, z), z);
     group.rotation.y = facing;
     scene3.add(group);
     return group;
   };
 
-  const horseMat = new THREE.MeshStandardMaterial({ color: 0x5d4a38, roughness: 0.9 });
-  const horseBodyGeo = new THREE.BoxGeometry(0.9, 0.5, 1.6);
-  const horseLegGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.7, 5);
-  const horseHeadGeo = new THREE.CylinderGeometry(0.14, 0.06, 0.5, 5);
+  const lampSites: Array<[number, number]> = [];
+  const cairnSites: Array<[number, number]> = [];
+  const bundleSites: Array<[number, number]> = [];
+  const palmSites: Array<[number, number]> = [];
 
-  const makeHorse = (x: number, z: number, facing: number) => {
-    const y = height(x, z);
-    const body = new THREE.Mesh(horseBodyGeo, horseMat);
-    body.position.set(0, 0.75, 0);
-    const legs: THREE.Mesh[] = [];
-    for (const lx of [-0.3, 0.3]) {
-      for (const lz of [-0.6, 0.6]) {
-        const leg = new THREE.Mesh(horseLegGeo, horseMat);
-        leg.position.set(lx, 0.35, lz);
-        legs.push(leg);
-        body.add(leg);
-      }
-    }
-    const head = new THREE.Mesh(horseHeadGeo, horseMat);
-    head.position.set(0.8, 0.95, 0.2);
-    head.rotation.z = Math.PI / 6;
-    body.add(head);
-    body.position.set(x, y, z);
-    body.rotation.y = facing;
-    body.castShadow = context.shadowsEnabled;
-    scene3.add(body);
-    return body;
-  };
-
-  // Scene-appropriate life (featureless silhouettes + horses only).
   if (config.kind === "trench" && config.eventId === "khandaq") {
-    // Camp sentries and settlers around the trench edge — silhouettes only.
-    const sentrySites: [number, number][] = [
-      [6, 8], [-7, 6], [2, 12], [-4, -8], [10, -4],
-    ];
-    for (const [sx, sz] of sentrySites) {
-      makeSilhouette(sx, sz, (sz - sx) * 0.3);
-    }
+    // Trench-side camp: lamps along the lip, supplies behind, and riderless
+    // mounts at the rim. No person stands in the scene.
+    lampSites.push([6, 8], [-7, 6], [2, 12]);
+    bundleSites.push([10, 4], [11, 3.2], [-5, -7]);
+    // A tethered horse to the right keeps the near lip from reading empty.
+    makeMount("horse", 3.5, 6.2, Math.PI * 0.62);
+    // Across the cut: mounts far enough to stay silhouettes.
+    makeMount("camel", 7.0, -4.0, 2.2);
+    makeMount("horse", -7.2, -7.0, 0.9);
   }
   if (config.kind === "oasis-forts" && config.eventId === "khaybar") {
-    const oasisSites: [number, number][] = [
-      [4, 10], [-6, 4], [10, -6], [-9, -4],
-    ];
-    for (const [sx, sz] of oasisSites) {
-      makeSilhouette(sx, sz, sx * 0.2);
-    }
+    // Oasis groves, irrigation edges, and a small riderless caravan resting
+    // in the open sand of the opening view.
+    palmSites.push([4, 10], [-6, 4], [10, -6], [-9, -4], [6, 12]);
+    lampSites.push([2, 6], [-4, -2]);
+    makeMount("camel", 7.6, -5.2, 2.2);
+    makeMount("camel", 3.4, 12.6, 2.5);
+    makeMount("horse", -4.6, 12.2, -2.4);
   }
   if (config.kind === "arid-plain" && config.eventId === "hijra-start") {
-    // Travellers on the road: silhouettes + horses, no faces.
-    const roadSites: [number, number][] = [
-      [-8, 14], [2, 8], [-12, 2], [7, -2],
-    ];
-    for (const [sx, sz] of roadSites) {
-      makeSilhouette(sx, sz, -0.4);
-    }
-    const horseSites: [number, number][] = [
-      [-4, 10], [6, 4], [-10, 0],
-    ];
-    for (const [hx, hz] of horseSites) {
-      makeHorse(hx, hz, -0.3);
-    }
+    // A road with waymarks, lamps and a caravan resting far from the camp.
+    cairnSites.push([-8, 14], [-4, 9], [0, 5], [4, 1], [8, -3]);
+    lampSites.push([2, 8], [-12, 2]);
+    makeMount("camel", -9.2, 16.0, 0.5);
+    makeMount("camel", -10.4, 17.4, 0.56);
+    makeMount("horse", 9.2, -6.2, 2.6);
   }
   if (config.kind === "arid-plain" && config.eventId === "tabuk") {
-    const roadSites: [number, number][] = [
-      [-6, 12], [10, 6], [-9, 0],
-    ];
-    for (const [sx, sz] of roadSites) {
-      makeSilhouette(sx, sz, 0.2);
-    }
-    const horseSites: [number, number][] = [
-      [2, 10], [-7, 4],
-    ];
-    for (const [hx, hz] of horseSites) {
-      makeHorse(hx, hz, 0.1);
-    }
+    cairnSites.push([-8, 12], [-3, 7], [3, 3], [9, -1]);
+    lampSites.push([2, 8], [-9, 2]);
+    makeMount("horse", 3.4, 9.4, 0.2);
+    makeMount("camel", -8.6, 1.6, 1.4);
   }
   if (config.kind === "settlement" && config.eventId === "arrival-madinah") {
-    const townSites: [number, number][] = [
-      [-6, 14], [2, 8], [-10, 4], [8, 2], [-4, -6],
-    ];
-    for (const [sx, sz] of townSites) {
-      makeSilhouette(sx, sz, (sx + sz) * 0.1);
+    palmSites.push([-6, 14], [8, 2], [-10, 4]);
+    lampSites.push([2, 8], [-4, -6], [8, -4]);
+    makeMount("camel", 9.4, 1.2, -0.9);
+  }
+
+  for (const [lx, lz] of lampSites) {
+    const ly = height(lx, lz);
+    const post = new THREE.Mesh(lampPostGeo, earthMat);
+    post.position.set(lx, ly + 0.45, lz);
+    post.castShadow = context.shadowsEnabled;
+    const glass = new THREE.Mesh(lampGlassGeo, lampMat);
+    glass.position.set(lx, ly + 1.0, lz);
+    scene3.add(post, glass);
+  }
+
+  for (const [cx, cz] of cairnSites) {
+    const cy = height(cx, cz);
+    for (let i = 0; i < 3; i += 1) {
+      const stone = new THREE.Mesh(cairnGeo, earthMat);
+      stone.scale.setScalar(1 - i * 0.22);
+      stone.position.set(cx + (i - 1) * 0.12, cy + 0.18 + i * 0.3, cz);
+      stone.castShadow = context.shadowsEnabled;
+      scene3.add(stone);
     }
   }
 
+  for (const [bx, bz] of bundleSites) {
+    const bundle = new THREE.Mesh(bundleGeo, earthMat);
+    bundle.position.set(bx, height(bx, bz) + 0.21, bz);
+    bundle.rotation.y = bx * 0.3;
+    bundle.castShadow = context.shadowsEnabled;
+    scene3.add(bundle);
+  }
+
+  for (const [px, pz] of palmSites) {
+    const py = height(px, pz);
+    const trunk = new THREE.Mesh(palmTrunkGeo, earthMat);
+    trunk.position.set(px, py + 1.25, pz);
+    trunk.castShadow = context.shadowsEnabled;
+    scene3.add(trunk);
+
+    // Crown: a drooping fan of fronds, so the grove reads as date palms
+    // instead of a row of cones.
+    const crownY = py + 2.52;
+    const core = new THREE.Mesh(palmCoreGeo, palmMat);
+    core.position.set(px, crownY, pz);
+    scene3.add(core);
+    const fronds = 7;
+    for (let f = 0; f < fronds; f += 1) {
+      const frond = new THREE.Mesh(palmFrondGeo, palmMat);
+      const angle = (f / fronds) * Math.PI * 2 + px * 0.3;
+      // Vary droop and length so the crown breaks out of a plain cone.
+      const droop = Math.PI * (0.55 + (f % 3) * 0.055);
+      frond.position.set(px, crownY, pz);
+      frond.rotation.order = "YXZ";
+      frond.rotation.y = -angle;
+      frond.rotation.z = droop;
+      frond.scale.set(1, 0.85 + (f % 2) * 0.3, 1);
+      frond.castShadow = context.shadowsEnabled;
+      scene3.add(frond);
+    }
+  }
+
+  dressingDisposables.push(() => {
+    earthMat.dispose();
+    lampMat.dispose();
+    palmMat.dispose();
+    mountMat.dispose();
+    mountDarkMat.dispose();
+    lampPostGeo.dispose();
+    lampGlassGeo.dispose();
+    cairnGeo.dispose();
+    bundleGeo.dispose();
+    palmTrunkGeo.dispose();
+    palmFrondGeo.dispose();
+    palmCoreGeo.dispose();
+    mountTorsoGeo.dispose();
+    mountNeckGeo.dispose();
+    mountHeadGeo.dispose();
+    mountMuzzleGeo.dispose();
+    mountEarGeo.dispose();
+    mountLegGeo.dispose();
+    mountTailGeo.dispose();
+    mountHumpGeo.dispose();
+    mountManeGeo.dispose();
+  });
+
   /* ------------------------------------------------------------------ */
-  /* Ambient sound: procedural wind + distant hoofs/bells, gated behind
-     a user gesture so nothing plays automatically.                     */
+  /* Ambient sound: procedural wind only, gated behind a user gesture so */
+  /* nothing plays automatically. No hooves, no crowd, no battle noise.  */
   /* ------------------------------------------------------------------ */
 
   let audioCtx: AudioContext | null = null;
   let windGain: GainNode | null = null;
-  let hoofOsc: OscillatorNode | null = null;
-  let hoofGain: GainNode | null = null;
   let soundStarted = false;
 
   const startAmbientSound = () => {
@@ -1161,29 +1303,6 @@ function buildTerrainScene(
       windNoise.connect(windFilter).connect(windGain).connect(audioCtx.destination);
       windNoise.start();
 
-      // Distant hoofs: soft periodic pulse (only for travel scenes).
-      if (config.eventId === "hijra-start" || config.eventId === "tabuk") {
-        hoofOsc = audioCtx.createOscillator();
-        hoofOsc.type = "sine";
-        hoofOsc.frequency.value = 110;
-        hoofGain = audioCtx.createGain();
-        hoofGain.gain.value = 0;
-        hoofOsc.connect(hoofGain).connect(audioCtx.destination);
-        hoofOsc.start();
-        let hoofT = 0;
-        const tickHoof = () => {
-          if (!soundStarted || !hoofGain || !audioCtx) return;
-          hoofT += 0.016;
-          if (hoofT > 2.6) {
-            hoofT = 0;
-            hoofGain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-            hoofGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
-          }
-          requestAnimationFrame(tickHoof);
-        };
-        requestAnimationFrame(tickHoof);
-      }
-
       soundStarted = true;
       context.signal.addEventListener("abort", stopAmbientSound, { once: true });
     } catch {
@@ -1195,13 +1314,10 @@ function buildTerrainScene(
     soundStarted = false;
     if (!audioCtx) {
       windGain = null;
-      hoofOsc = null;
-      hoofGain = null;
       return;
     }
     try {
       windGain?.gain.setTargetAtTime(0, audioCtx.currentTime, 0.3);
-      hoofGain?.gain.setTargetAtTime(0, audioCtx.currentTime, 0.3);
       setTimeout(() => {
         void audioCtx?.close();
       }, 400);
@@ -1210,8 +1326,6 @@ function buildTerrainScene(
     }
     audioCtx = null;
     windGain = null;
-    hoofOsc = null;
-    hoofGain = null;
   };
 
   // Start on first user interaction (pointer down / key travel) — gesture-gated.
@@ -1255,10 +1369,10 @@ function buildTerrainScene(
   const moteMaterial = new THREE.PointsMaterial({
     map: glowTexture,
     color: new THREE.Color(config.sun).lerp(new THREE.Color(config.fog), 0.35),
-    size: 0.28,
-    sizeAttenuation: true,
+    size: 2.4,
+    sizeAttenuation: false,
     transparent: true,
-    opacity: 0.45,
+    opacity: 0.4,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
@@ -1280,20 +1394,27 @@ function buildTerrainScene(
       : config.eventId === "hijra-start" || config.eventId === "tabuk"
       ? [[-6, -4], [2, 2], [6, -6]]
       : [];
-  const lanternGeo = new THREE.SphereGeometry(0.26, 10, 10);
+  const lanternGeo = new THREE.SphereGeometry(0.15, 10, 10);
   const lanternMat = new THREE.MeshStandardMaterial({
     color: config.sun,
     emissive: config.sun,
-    emissiveIntensity: 0.9,
+    emissiveIntensity: 0.5,
     roughness: 1,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.8,
   });
   const lanterns: THREE.Mesh[] = [];
+  const nearStation = (lx: number, lz: number) =>
+    config.nodes.some(
+      (node) => Math.hypot(node.position[0] - lx, node.position[2] - lz) < 4.2,
+    );
   for (const [lx, lz] of lanternSites) {
+    // A glowing orb right on top of a station fills the screen with a white
+    // disc; those sites simply stay unlit.
+    if (nearStation(lx, lz)) continue;
     const ly = height(lx, lz);
     const orb = new THREE.Mesh(lanternGeo, lanternMat);
-    orb.position.set(lx, ly + 2.4, lz);
+    orb.position.set(lx, ly + 1.95, lz);
     orb.castShadow = context.shadowsEnabled;
     scene3.add(orb);
     lanterns.push(orb);
@@ -1324,17 +1445,18 @@ function buildTerrainScene(
   });
 
   /* Observer-node beacons: a brass ring + light column per station. */
-  const beaconGeo = new THREE.TorusGeometry(0.9, 0.06, 8, 40);
+  const beaconGeo = new THREE.TorusGeometry(0.72, 0.05, 8, 40);
   const beaconMat = new THREE.MeshStandardMaterial({
     color: 0xd4a017,
     emissive: 0x8a6a10,
-    emissiveIntensity: 0.7,
+    emissiveIntensity: 0.55,
     roughness: 0.4,
     metalness: 0.6,
   });
-  const beamGeo = new THREE.CylinderGeometry(0.05, 0.12, 3.2, 6, 1, true);
-  const beamMat = new THREE.MeshBasicMaterial({ color: 0xe8c547, transparent: true, opacity: 0.28, depthWrite: false });
+  const beamGeo = new THREE.CylinderGeometry(0.03, 0.07, 1.6, 6, 1, true);
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0xe8c547, transparent: true, opacity: 0.18, depthWrite: false });
   const beacons: THREE.Mesh[] = [];
+  const beams: THREE.Mesh[] = [];
   const beaconGroup = new THREE.Group();
   for (const node of config.nodes) {
     const [x, , z] = node.position;
@@ -1347,6 +1469,7 @@ function buildTerrainScene(
     beam.position.set(x, y + 1.7, z);
     beaconGroup.add(ring, beam);
     beacons.push(ring);
+    beams.push(beam);
   }
   scene3.add(beaconGroup);
   context.registerDisposable(() => {
@@ -1383,6 +1506,14 @@ function buildTerrainScene(
     tmp.copy(look).sub(eye);
     yaw = Math.atan2(-tmp.x, -tmp.z);
     pitch = Math.atan2(tmp.y, Math.hypot(tmp.x, tmp.z));
+    // Standing close to a beacon would fill the frame with a giant ring and a
+    // light column: light only the stations still worth walking to.
+    beacons.forEach((ring, i) => {
+      const node = config.nodes[i];
+      const far = Math.hypot(node.position[0] - eye.x, node.position[2] - eye.z) > 6;
+      ring.visible = far;
+      beams[i].visible = far;
+    });
   };
   applyStation(0);
 
@@ -1657,21 +1788,21 @@ export function TerrainTheatre3D({ scene: config, onExit, onUnavailable, immersi
       data-terrain={config.eventId}
       data-node={node.id}
       data-immersive={immersive ? "true" : undefined}
-      aria-label={`بيئة ${config.eventId} ثلاثية الأبعاد — مراقب محايد`}
+      aria-label={`بيئة ${config.titleAr ?? config.eventId} ثلاثية الأبعاد — مراقب محايد`}
       onKeyDown={onKeyDown}
       tabIndex={0}
     >
       <div ref={hostRef} className={styles.canvasHost} data-visual="seerah-terrain-canvas" />
 
-      <div className={styles.hud}>
+      <div className={styles.hud} data-terrain-hud>
         <div className={styles.hudTop}>
-          <span className={styles.badge} data-visual="seerah-terrain-badge">
+          <span className={styles.badge} data-visual="seerah-terrain-badge" data-terrain-hud>
             <Compass size={13} aria-hidden /> بيئة ثلاثية الأبعاد — مراقب محايد
             <span className={styles.badgeIndex}>
               {nodeIndex + 1}/{config.nodes.length}
             </span>
           </span>
-          <div className={styles.hudActions}>
+          <div className={styles.hudActions} data-terrain-hud>
             <button
               type="button"
               className={styles.hudButton}
@@ -1692,12 +1823,13 @@ export function TerrainTheatre3D({ scene: config, onExit, onUnavailable, immersi
           </div>
         </div>
 
-        <div className={styles.stationNote} aria-live="polite" data-terrain-station={node.id}>
-          <strong>{node.labelAr}</strong>
-          <p>{node.noteAr}</p>
-        </div>
+        <div className={styles.hudBottom}>
+          <div className={styles.stationNote} aria-live="polite" data-terrain-station={node.id}>
+            <strong>{node.labelAr}</strong>
+            <p>{node.noteAr}</p>
+          </div>
 
-        <div className={styles.travelRow}>
+          <div className={styles.travelRow}>
           <button
             type="button"
             className={styles.travelButton}
@@ -1733,10 +1865,11 @@ export function TerrainTheatre3D({ scene: config, onExit, onUnavailable, immersi
           >
             التالية <ChevronLeft size={16} aria-hidden />
           </button>
-        </div>
+          </div>
 
-        <p className={styles.disclosure}>{config.disclosureAr}</p>
-        <p className={styles.hint}>اسحب للنظر حولك · الأسهم للتنقل · انقر الحلقة النحاسية للانتقال · Esc للخروج</p>
+          <p className={styles.disclosure}>{config.disclosureAr}</p>
+          <p className={styles.hint}>اسحب للنظر حولك · الأسهم للتنقل · انقر الحلقة النحاسية للانتقال · Esc للخروج</p>
+        </div>
       </div>
     </section>
   );

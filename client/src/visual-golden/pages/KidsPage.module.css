@@ -877,20 +877,25 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+/* Overlay chip: the credit rides on the poster, never below it. */
 .filmChannel {
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 48px;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-top: auto;
-  padding: 0.3rem 0.65rem;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
   border-radius: 999px;
-  background: rgba(212, 160, 23, 0.12);
-  border: 1px solid rgba(212, 160, 23, 0.35);
-  color: var(--text-gold);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  background: rgba(6, 22, 20, 0.82);
+  border: 1px solid rgba(212, 160, 23, 0.42);
+  color: var(--gold-300, #e8c547);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   width: fit-content;
+  backdrop-filter: blur(6px);
 }
 .filmDot {
   width: 6px;
@@ -901,7 +906,9 @@
 }
 .filmMeta {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
   font-size: 0.66rem;
   color: var(--text-muted);
   margin-bottom: 0.25rem;

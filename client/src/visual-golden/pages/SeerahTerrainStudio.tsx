@@ -57,7 +57,7 @@ export function SeerahTerrainStudio() {
       path: `/seerah/terrain?event=${encodeURIComponent(scene.eventId)}`,
       titleAr: "السيرة النبوية",
       titleEn: "Prophetic Biography",
-      locationAr: `استوديو التضاريس: ${story ? story.titleAr : scene.eventId}`,
+      locationAr: `استوديو التضاريس: ${story ? story.titleAr : scene.titleAr ?? scene.eventId}`,
       locationEn: `Terrain studio: ${scene.eventId}`,
       completed: 0,
       total: scene.nodes.length,
@@ -110,7 +110,7 @@ export function SeerahTerrainStudio() {
         <header className={styles.caption}>
           <div className={styles.captionText}>
             <span className={styles.captionKicker}>السيرة النبوية · بيئة المكان</span>
-            <h1>{story ? story.titleAr : eventId}</h1>
+            <h1>{story ? story.titleAr : scene.titleAr ?? eventId}</h1>
             <p>{story ? story.eraAr : "محطة موثقة في السجل"}</p>
           </div>
           <dl className={styles.captionStats}>

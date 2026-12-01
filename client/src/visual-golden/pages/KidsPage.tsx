@@ -471,7 +471,7 @@ export function KidsPage() {
               ))}
             </div>
             <div className={styles.filmsHallHead}>
-              <span className={styles.filmsHallKicker}><Film size={15} aria-hidden="true" /> واحة سينما السيرة · رعاية قنوات</span>
+              <span className={styles.filmsHallKicker}><Film size={15} aria-hidden="true" /> واحة سينما السيرة · إنتاج المنصة</span>
               <h2>قاعة أفلام السيرة النبوية</h2>
             </div>
             <ul className={styles.filmGrid} aria-label="قاعة أفلام السيرة النبوية">
@@ -491,9 +491,11 @@ export function KidsPage() {
                         <div className={styles.filmPlay} aria-hidden="true">
                           <Play size={18} />
                         </div>
-                        <span className={styles.seeramBadge}><Star size={12} aria-hidden="true" /> سيزيرة</span>
-                        {story.channelCare ? (
-                          <span className={styles.filmChannel}><span className={styles.filmDot} aria-hidden="true" /> رعاية: {story.channelCare}</span>
+                        <span className={styles.seeramBadge}><Star size={12} aria-hidden="true" /> سيرة</span>
+                        {story.productionLabel === "platform_original" ? (
+                          <span className={styles.filmChannel} title={story.productionNote}>
+                            <span className={styles.filmDot} aria-hidden="true" /> إنتاج المنصة
+                          </span>
                         ) : null}
                       </div>
                       <div className={styles.filmBody}>
@@ -502,6 +504,7 @@ export function KidsPage() {
                           <span>{ageBandLabel(story.ageBand)}</span>
                           {topic ? <span>· {topic.labelAr}</span> : null}
                           {story.sourceIds.length > 0 ? <span>· {story.sourceIds.length} مصادر</span> : null}
+                          <span className={styles.adaptPending} title="لم يكتمل التحقق التحريري والعلمي بعد">· مراجعة تحريرية وعلمية معلّقة</span>
                           {isSeen ? <span className={styles.adaptSeen}>· فُتحت</span> : null}
                         </div>
                         <p>{story.summaryAr}</p>

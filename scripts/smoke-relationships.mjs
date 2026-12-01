@@ -143,8 +143,6 @@ async function screenshot(session, name) {
 }
 
 const FILTER_SCOPE = '[role="group"][aria-label="تصفية المجموعات"] button';
-const DETAIL_SCOPE = '[data-visual="relationships-detail"]';
-const LIST_SCOPE = '[data-visual="relationships-list"]';
 
 /** The page's own dataset, read from the DOM so the smoke cannot drift from it. */
 const readGraph = `(() => {

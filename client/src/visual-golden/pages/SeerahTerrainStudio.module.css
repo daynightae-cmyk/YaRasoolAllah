@@ -164,24 +164,53 @@
   color: #e8c547;
 }
 
+/* Exit lives in the caption sheet on small screens only. */
+.captionExitPill {
+  display: none;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  padding: 0.32rem 0.72rem;
+  width: fit-content;
+  border: 1px solid rgba(212, 160, 23, 0.45);
+  border-radius: 999px;
+  background: rgba(6, 14, 16, 0.72);
+  color: #e8c547;
+  font-size: 0.64rem;
+  font-weight: 600;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
 @media (max-width: 720px) {
-  .stage {
-    height: calc(100svh - 0.9rem);
-    min-height: 480px;
-    border-radius: 12px;
-  }
+  /* The caption becomes a compact top strip: the terrain keeps the middle of
+     the viewport instead of being hidden behind a tall story card. */
   .caption {
-    inset-inline: 0.7rem;
+    inset-inline: 0.6rem;
+    top: 3.4rem;
+    bottom: auto;
     max-width: none;
-    top: 3.5rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(8, 18, 20, 0.86), rgba(4, 10, 12, 0.94));
+    backdrop-filter: blur(12px) saturate(1.1);
+    -webkit-backdrop-filter: blur(12px) saturate(1.1);
   }
+  .captionText h1 {
+    font-size: 0.95rem;
+    margin: 0.12rem 0;
+  }
+  .captionText p {
+    font-size: 0.6rem;
+  }
+  /* Four numbers on a 390px screen cost more room than they explain. */
   .captionStats {
-    gap: 0.7rem;
-    flex-wrap: wrap;
+    display: none;
   }
-  .dock {
-    inset-inline: 0.7rem;
-    bottom: 0.7rem;
+  /* The dock already links back to the reading column here, so the floating
+     exit pill would sit on top of the travel chips. */
+  .exitBar {
+    display: none;
   }
 }
 
@@ -191,7 +220,7 @@
   }
 }
 
-/* --- Internal exit affordance: visible even when shell chrome is hidden. --- */
+/* --- Exit: the studio always offers a way back to the reading column. --- */
 .exitBar {
   position: absolute;
   inset-inline-end: clamp(0.8rem, 2vw, 1.4rem);

@@ -45,6 +45,8 @@ export interface TerrainSceneConfig {
   /** Canonical event id — must match GhazawatSceneConfig.eventId or a
    *  canonical station id from seerahData.ts. */
   eventId: string;
+  /** Arabic display title, shown when the event has no Ghazawat scene record. */
+  titleAr?: string;
   /** Optional canonical chapter id when the scene opens a chapter environment
    *  rather than a single station. */
   chapterId?: string;
@@ -69,6 +71,7 @@ export interface TerrainSceneConfig {
 const TERRAIN_SCENES: TerrainSceneConfig[] = [
   {
     eventId: "uhud",
+    titleAr: "غزوة أحد",
     kind: "mountain",
     seed: 301,
     sky: "#2a1f14",
@@ -107,6 +110,7 @@ const TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "khandaq",
+    titleAr: "غزوة الخندق",
     kind: "trench",
     seed: 502,
     sky: "#1a0f05",
@@ -143,7 +147,7 @@ const TERRAIN_SCENES: TerrainSceneConfig[] = [
         id: "camp-overlook",
         labelAr: "مطل على المخيم (تفسيري)",
         noteAr:
-          "محطة overlooking على خيمة القيادة والمخيم المحصن خلف خط الخندق؛ المؤثرات هنا بعناصر بنائية عامة (راية، درع، صناديق) sans depiction للأفراد، والسياق من سجل غزوة الخندق.",
+          "من هذا المطل تظهر خيمة القيادة والمخيم المحصن خلف خط الخندق؛ العناصر المعروضة راية ودرع وصناديق بنائية عامة، بلا تجسيد لأي فرد، والسياق من سجل غزوة الخندق.",
         position: [10, 2.6, 6],
         lookAt: [2, 1, -8],
       },
@@ -153,6 +157,7 @@ const TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "khaybar",
+    titleAr: "غزوة خيبر",
     kind: "oasis-forts",
     seed: 703,
     sky: "#332413",
@@ -191,6 +196,7 @@ const TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "hunayn",
+    titleAr: "غزوة حنين",
     kind: "valley",
     seed: 804,
     sky: "#1d2416",
@@ -229,6 +235,7 @@ const TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "tabuk",
+    titleAr: "غزوة تبوك",
     kind: "arid-plain",
     seed: 905,
     sky: "#3a2c17",
@@ -284,6 +291,7 @@ for (const scene of TERRAIN_SCENES) {
 const CHAPTER_TERRAIN_SCENES: TerrainSceneConfig[] = [
   {
     eventId: "birth",
+    titleAr: "المولد النبوي",
     chapterId: "birth-and-upbringing",
     kind: "settlement",
     seed: 1101,
@@ -323,6 +331,7 @@ const CHAPTER_TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "first-revelation",
+    titleAr: "بدء الوحي",
     chapterId: "prophethood-beginning",
     kind: "mountain-cave",
     seed: 1202,
@@ -370,6 +379,7 @@ const CHAPTER_TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "secret-dawah",
+    titleAr: "الدعوة السرية",
     chapterId: "secret-public-dawah",
     kind: "lanes",
     seed: 1303,
@@ -409,6 +419,7 @@ const CHAPTER_TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "cave-thawr",
+    titleAr: "غار ثور",
     chapterId: "hijra-to-madinah",
     kind: "mountain-cave",
     seed: 1404,
@@ -456,6 +467,7 @@ const CHAPTER_TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "hijra-start",
+    titleAr: "بداية الهجرة",
     chapterId: "hijra-to-madinah",
     kind: "arid-plain",
     seed: 1505,
@@ -503,6 +515,7 @@ const CHAPTER_TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "arrival-quba",
+    titleAr: "وصول قباء",
     chapterId: "hijra-to-madinah",
     kind: "settlement",
     seed: 1606,
@@ -542,6 +555,7 @@ const CHAPTER_TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "arrival-madinah",
+    titleAr: "دخول المدينة",
     chapterId: "establishing-state",
     kind: "settlement",
     seed: 1707,
@@ -581,6 +595,7 @@ const CHAPTER_TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "badr",
+    titleAr: "غزوة بدر",
     chapterId: "battles-conquests",
     kind: "valley",
     seed: 1808,
@@ -620,6 +635,7 @@ const CHAPTER_TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "mecca-conquest",
+    titleAr: "فتح مكة",
     chapterId: "battles-conquests",
     kind: "settlement",
     seed: 1909,
@@ -659,6 +675,7 @@ const CHAPTER_TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "farewell-hajj",
+    titleAr: "حجة الوداع",
     chapterId: "farewell-hajj",
     kind: "arid-plain",
     seed: 2010,
@@ -698,6 +715,7 @@ const CHAPTER_TERRAIN_SCENES: TerrainSceneConfig[] = [
   },
   {
     eventId: "final-illness",
+    titleAr: "المرض الأخير",
     chapterId: "prophet-death",
     kind: "settlement",
     seed: 2111,

@@ -67,6 +67,21 @@
   gap: 0.5rem;
 }
 
+/* Everything below the top bar lives in one bottom stack so the note, the
+   travel rail and the policy lines never scatter across the canvas. */
+.hudBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+/* The immersive studio draws its own caption (top) and dock (bottom), so the
+   theatre keeps its stack clear of both. */
+.theatre[data-immersive="true"] .hud {
+  padding-bottom: 3.1rem;
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -202,8 +217,9 @@
   margin: 0.45rem 0 0;
   font-size: 0.6rem;
   line-height: 1.7;
-  color: var(--text-muted, #b3a88f);
+  color: #d8cdb4;
   text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }
 
 .hint {
@@ -214,22 +230,48 @@
 }
 
 /* --- Responsive --- */
-@media (max-width: 700px) {
-  .theatre {
-    height: clamp(300px, 62vw, 420px);
+@media (max-width: 720px) {
+  /* One screen, three bands: controls, terrain, travel. The stage reserves
+     room for the sticky dock and keeps the travel chips on a single swipable
+     row so nothing piles up over the scene. */
+  .theatre[data-immersive="true"] .hud {
+    position: absolute;
+    inset: 0;
+    padding: 0.55rem 0.55rem 6.2rem;
   }
   .stationNote {
-    max-width: 92%;
+    max-width: 100%;
+    padding: 0.5rem 0.65rem;
   }
   .stationNote p {
     font-size: 0.62rem;
+    line-height: 1.65;
   }
   .travelRow {
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 0.15rem;
+  }
+  .travelRow::-webkit-scrollbar {
+    display: none;
+  }
+  .nodeRail {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+  .nodeChip {
+    white-space: nowrap;
   }
   .hint {
     display: none;
+  }
+  .disclosure {
+    font-size: 0.55rem;
+    line-height: 1.6;
   }
 }
 

@@ -153,6 +153,22 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/seerah/terrain",
+    "The terrain theatre draws its station notes, disclosures and controls in Arabic only; the 3D scene itself carries no English text.",
+    [
+      "client/src/visual-golden/components/seerah/TerrainTheatre3D.tsx",
+      "client/src/visual-golden/pages/SeerahTerrainStudio.tsx",
+    ],
+  ),
+  arabicOnly(
+    "/seerah/world",
+    "The living Seerah world draws its gate labels, station panels and disclosures in Arabic only; the 3D scene itself carries no English text.",
+    [
+      "client/src/visual-golden/components/seerah/world/LivingSeerahWorld.tsx",
+      "client/src/visual-golden/pages/SeerahWorldPage.tsx",
+    ],
+  ),
+  arabicOnly(
     "/atlas",
     "Atlas place names come from the Arabic timeline-event locations in seerahData.",
     ["client/src/visual-golden/pages/AtlasPage.tsx", "client/src/data/seerahData.ts"],
@@ -345,8 +361,8 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     "The governance registries carry English bibliographic titles and authors, and the page renders work.titleEn directly.",
     ["shared/knowledge-registry.ts", "client/src/pages/SourcesPage.tsx"],
     [
-      { language: "en", field: "titleEn", at: "shared/knowledge-registry.ts:99" },
-        { language: "en", field: "authorEn", at: "shared/knowledge-registry.ts:101" },
+      { language: "en", field: "titleEn", at: "shared/knowledge-registry.ts:108" },
+      { language: "en", field: "authorEn", at: "shared/knowledge-registry.ts:110" },
       ],
       "The English is a bibliographic title and author written by this platform, not a translation of the work, whose full text is not available here.",
     ),

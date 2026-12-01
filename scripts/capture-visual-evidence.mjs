@@ -113,7 +113,7 @@ export const cases = [
   { name: "audio-player-1440-dark-rtl", path: "/audio", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="audio-player"]', scrollSelector: '[data-visual="audio-player"]', scrollOffset: -80 },
   { name: "audio-hero-390-dark-rtl", path: "/audio", width: 390, height: 844, theme: "dark", language: "ar", readySelector: '[data-visual="audio-hero"]', scrollSelector: '[data-visual="audio-hero"]', scrollOffset: -70 },
   { name: "kids-media-shelf-1440-dark-rtl", path: "/kids", width: 1440, height: 1000, theme: "dark", language: "ar", scrollSelector: '[data-visual="media-library"]', scrollOffset: -80 },
-  { name: "kids-source-panel-1440-dark-rtl", path: "/kids", width: 1440, height: 1000, theme: "dark", language: "ar", clickText: "افتح القصة", scrollSelector: '[data-visual="kids-source-panel"]', scrollOffset: -140 },
+  { name: "kids-source-panel-1440-dark-rtl", path: "/kids", width: 1440, height: 1000, theme: "dark", language: "ar", clickText: "ابدأ الفيلم", scrollSelector: '[data-visual="kids-source-panel"]', scrollOffset: -140 },
   { name: "noor-theatre-1672-dark-rtl", path: "/noor", search: "?ceremony=0", width: 1672, height: 941, theme: "dark", language: "ar", readySelector: '[data-visual="noor-theatre"]', scrollSelector: '[data-visual="noor-theatre"]', scrollOffset: -20 },
   { name: "noor-theatre-1440-dark-rtl", path: "/noor", search: "?ceremony=0", width: 1440, height: 900, theme: "dark", language: "ar", reference: "artifacts/visual-references/candidates/04_noor_media_theatre.png", readySelector: '[data-visual="noor-theatre"]', scrollSelector: '[data-visual="noor-theatre"]', scrollOffset: -20 },
   { name: "noor-theatre-768-dark-rtl", path: "/noor", search: "?ceremony=0", width: 768, height: 1024, theme: "dark", language: "ar", readySelector: '[data-visual="noor-theatre"]', scrollSelector: '[data-visual="noor-theatre"]', scrollOffset: -20 },
@@ -680,10 +680,6 @@ try {
   const comparisonPath = join(outputDir, "comparison-report.json");
   writeFileSync(comparisonPath, `${JSON.stringify(comparisonReport, null, 2)}\n`);
   const allComparisons = compared.flatMap((item) => item.comparisons);
-  const matches = compared.filter((item) => item.comparisons.some((c) => c.verdict === "match"));
-  const mismatches = compared.filter((item) => item.comparisons.some((c) => c.verdict === "no-pixel-match"));
-  const sizeMismatches = compared.filter((item) => item.comparisons.some((c) => c.sizeMismatch === true));
-  const errors = compared.filter((item) => item.comparisons.some((c) => c.verdict === "error"));
   const matchCount = allComparisons.filter((c) => c.verdict === "match").length;
   const mismatchCount = allComparisons.filter((c) => c.verdict === "no-pixel-match").length;
   const sizeMismatchCount = allComparisons.filter((c) => c.sizeMismatch === true).length;

@@ -10,7 +10,7 @@
 import { Suspense, useCallback, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useSearch } from "wouter";
-import { ArrowRight, Compass, RotateCcw, LogOut } from "lucide-react";
+import { ArrowRight, Compass, RotateCcw } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { LivingSeerahWorld } from "@/visual-golden/components/seerah/world/LivingSeerahWorld";
 import { getWorldScene, listWorldSceneIds, DEFAULT_WORLD_SCENE } from "@/visual-golden/components/seerah/world/WorldSceneRegistry";
@@ -230,10 +230,6 @@ export function SeerahWorldPage() {
           </Link>
         </div>
       </nav>
-
-      <Link href="/seerah" className={styles.exitBar} data-visual="seerah-world-exit-bar">
-        <LogOut size={13} aria-hidden /> الخروج إلى القراءة
-      </Link>
     </div>
   );
 
