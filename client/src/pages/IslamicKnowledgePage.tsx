@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { useProgress } from "../contexts/ProgressContext";
 import { useLanguage } from "../contexts/LanguageContext";
 import { ISLAMIC_KNOWLEDGE_DATA, ISLAMIC_KNOWLEDGE_PENDING_REVIEW, ISLAMIC_KNOWLEDGE_PROVENANCE } from "../data/islamicKnowledgeData";
+import { ALL_ISLAMIC_CONTENT, ISLAMIC_CONTENT_DISCLOSURE, IslamicContentItem } from "../data/islamicContent";
 import { LegacyIcon } from "@/components/common/LegacyIcon";
 
 interface KnowledgeItem {
@@ -21,7 +22,9 @@ interface KnowledgeItem {
   relatedTopics: string[];
   sourceIds: string[];
   reviewStatus: "pending_review" | "reviewed";
+  reviewStatusRaw?: "verified" | "pending_review" | "development_sample";
   reviewNote: string;
+  sourceUrl?: string;
 }
 
 export default function IslamicKnowledgePage() {
@@ -36,17 +39,46 @@ export default function IslamicKnowledgePage() {
   }, [updateLastVisited]);
 
   const categories = [
-    { id: "all", name: "الكل", icon: "category", count: ISLAMIC_KNOWLEDGE_DATA.length },
+    { id: "all", name: "الكل", icon: "category", count: 0 },
     { id: "aqeedah", name: "العقيدة", icon: "psychology", count: 0 },
     { id: "fiqh", name: "الفقه", icon: "gavel", count: 0 },
     { id: "hadith", name: "الحديث", icon: "format_quote", count: 0 },
-    { id: "history", name: "التاريخ الإسلامي", icon: "history_edu", count: 0 },
+    { id: "quran", name: "القرآن", icon: "book", count: 0 },
+    { id: "seerah", name: "السيرة", icon: "compass", count: 0 },
     { id: "ethics", name: "الأخلاق والآداب", icon: "favorite", count: 0 },
-    { id: "contemporary", name: "القضايا المعاصرة", icon: "public", count: 0 }
+    { id: "worship", name: "العبادات", icon: "pray", count: 0 },
+    { id: "pillars", name: "الأركان", icon: "star", count: 0 },
+    { id: "knowledge", name: "معرفة إسلامية", icon: "school", count: 0 }
   ];
 
-  /** Published items plus the inherited drafts, kept visibly separate. */
-  const knowledgeItems: KnowledgeItem[] = [...ISLAMIC_KNOWLEDGE_DATA, ...ISLAMIC_KNOWLEDGE_PENDING_REVIEW];
+  const mapToKnowledgeItem = (item: IslamicContentItem): KnowledgeItem => ({
+    id: item.id,
+    title: item.titleAr,
+    description: item.summaryAr,
+    category: item.category,
+    difficulty: item.difficulty,
+    readTime: item.readTimeMinutes,
+    tags: item.tags,
+    content: item.contentAr,
+    relatedTopics: item.relatedIds,
+    sourceIds: [item.source],
+    reviewStatus: item.reviewStatus === "verified" ? "reviewed" : "pending_review",
+    reviewStatusRaw: item.reviewStatus,
+    reviewNote: item.reviewNote ?? "",
+    sourceUrl: item.sourceUrl,
+  });
+
+  const verifiedItems = ALL_ISLAMIC_CONTENT.filter((i) => i.reviewStatus === "verified").map(mapToKnowledgeItem);
+  const pendingItems = ISLAMIC_KNOWLEDGE_PENDING_REVIEW;
+  const knowledgeItems: KnowledgeItem[] = [...verifiedItems, ...pendingItems];
+
+  categories.forEach((category) => {
+    if (category.id !== "all") {
+      category.count = knowledgeItems.filter((item) => item.category === category.id).length;
+    }
+  });
+
+  const disclosureNote = ISLAMIC_CONTENT_DISCLOSURE.honesty;
 
   // Calculate counts for each category
   categories.forEach(category => {
@@ -103,8 +135,7 @@ export default function IslamicKnowledgePage() {
             المعرفة الإسلامية الشاملة
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-300 font-inter max-w-2xl mx-auto">
-            فهرس المحتوى التعليمي المنقول من النسخة الأساسية. كل مادة هنا مسودة بانتظار التوثيق والمراجعة،
-            ولم يُنشر منها شيء بعد.
+            فهرس المعرفة الإسلامية الموثقة — موادّ تُعرض مع مصدرها وحالة مراجعتها بوضوح. لا يُعرض أي عنصر كحقيقة قطعية ما لم يحمل حالة "موثق · مصدر مذكور".
           </p>
         </div>
 
@@ -205,10 +236,24 @@ export default function IslamicKnowledgePage() {
                     <Badge variant="outline" className="text-emerald-600">
                       {item.readTime} دقيقة
                     </Badge>
-                    {item.reviewStatus === "pending_review" ? (
+                    {item.reviewStatusRaw === "verified" ? (
+                      <Badge className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                        موثق · مصدر مذكور
+                      </Badge>
+                    ) : (
                       <Badge className="bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40">
                         مسودة · بانتظار المراجعة
                       </Badge>
+                    )}
+                    {item.sourceUrl ? (
+                      <a
+                        href={item.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs underline underline-offset-4 text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300"
+                      >
+                        〈مصدر〉
+                      </a>
                     ) : null}
                   </div>
                   
