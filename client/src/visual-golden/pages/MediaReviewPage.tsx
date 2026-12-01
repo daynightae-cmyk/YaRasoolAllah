@@ -3,6 +3,7 @@ import { ClipboardCheck } from "lucide-react";
 import { DISCOVERED_MEDIA_CATALOG } from "@/visual-golden/data/media-discovery.generated";
 import { filterMediaDiscoveryRecords, mediaReviewCounts } from "@/visual-golden/services/media/review-gates";
 import { MediaReviewTable } from "@/visual-golden/components/media/MediaReviewTable";
+import { KidsReviewQueue } from "@/visual-golden/components/kids/KidsReviewQueue";
 import styles from "./MediaReviewPage.module.css";
 
 export function MediaReviewPage() {
@@ -161,6 +162,8 @@ export function MediaReviewPage() {
         pendingCount={counts.pending}
         onOpenSource={openSource}
       />
+
+      <KidsReviewQueue />
     </div>
   );
 }

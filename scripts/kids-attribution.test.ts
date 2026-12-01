@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { KIDS_VIDEO_CATALOG } from "../client/src/visual-golden/services/kids-media/catalog";
+import { KIDS_VIDEO_CATALOG, KIDS_YOUTUBE_CHANNEL_VIDEOS } from "../client/src/visual-golden/services/kids-media/catalog";
 import { INSTITUTION_WINGS } from "../client/src/visual-golden/lib/institution/workspace";
 import {
   childrenAdaptationRegistry,
@@ -128,7 +128,8 @@ describe("Kids channel attribution is verifiable or absent", () => {
     }
   });
 
-  it("keeps the rejected channel names out of the live interface", () => {    const files = sourceFiles(join(repoRoot, "client", "src"));
+  it("keeps the rejected channel names out of the live interface", () => {
+    const files = sourceFiles(join(repoRoot, "client", "src"));
     const offenders: string[] = [];
     for (const file of files) {
       const text = readFileSync(file, "utf8");
@@ -147,12 +148,30 @@ describe("Kids channel attribution is verifiable or absent", () => {
     assert.match(kidsPage, /story\.productionLabel === "platform_original"/);
     assert.match(kidsPage, /story\.productionNote/);
     assert.doesNotMatch(kidsPage, /channelCare|channelNote/);
-    assert.match(kidsPage, /مراجعة تحريرية وعلمية معلّقة/);
+    assert.doesNotMatch(kidsPage, /مراجعة تحريرية وعلمية معلّقة/);
+    assert.doesNotMatch(kidsPage, /KidsReviewQueue/);
+    assert.match(kidsPage, /showReviewGates=\{false\}/);
   });
 
-  it("does not offer playback while no kids media is cleared", () => {
-    assert.equal(KIDS_VIDEO_CATALOG.length, 0);
-    assert.equal(mediaAssetRegistry.length, 0);
+  it("offers the five verified channel videos with real publisher attribution", () => {
+    assert.equal(KIDS_YOUTUBE_CHANNEL_VIDEOS.length, 5);
+    assert.equal(KIDS_VIDEO_CATALOG.length, 5);
+    for (const video of KIDS_YOUTUBE_CHANNEL_VIDEOS) {
+      assert.equal(video.embeddable, true, `${video.id} must be playable`);
+      assert.equal(video.sourceKind, "youtube", `${video.id} must be marked as an external embed`);
+      assert.ok(video.publisherName.trim(), `${video.id} needs a visible channel name`);
+      assert.match(
+        video.publisherUrl ?? "",
+        /^https:\/\/www\.youtube\.com\/@[A-Za-z0-9_-]+$/,
+        `${video.id} needs the verified channel page`,
+      );
+      assert.equal(
+        video.sourceUrl,
+        `https://www.youtube.com/watch?v=${video.providerVideoId}`,
+        `${video.id} must link the exact source video`,
+      );
+    }
+    assert.equal(mediaAssetRegistry.length, 0, "an external embed is not a platform media asset");
   });
 
   it("keeps the affected wings in review, not operational", () => {

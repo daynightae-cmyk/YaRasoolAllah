@@ -29,10 +29,10 @@ test("the hero keeps the plate composition with a measured ledger", () => {
   assert.match(page, /worldPlateForWing\("kids"\)\.plate/);
   assert.match(page, /styles\.heroPlate/);
   assert.match(page, /\{KIDS_COUNTS\.adaptations\}/);
-  assert.match(page, /\{KIDS_COUNTS\.clearedMedia\}/);
+  assert.match(page, /\{KIDS_VIDEO_CATALOG\.length\}/);
   assert.match(page, /\{AGE_BANDS\.length\}/);
   assert.match(page, /\{PARENT_DISCOVERY_SOURCES\.length\}/);
-  assert.match(page, /«موارد الاستكشاف» صفحات ناشرين ليراجعها الأهل، وليست حلقات معتمدة أو تشغيلًا داخل المنصة/);
+  assert.match(page, /الحلقات الخارجية تُشغَّل من يوتيوب مع اسم قناتها ورابط مصدرها/);
   assert.match(css, /\.heroPlate|\.gardenWorld/);
   assert.match(css, /\.heroPledge/);
   assert.match(css, /\.heroLedger/);
@@ -58,7 +58,7 @@ test("the page keeps a single h1 and real entry CTAs", () => {
 test("declared commitments stay commitments, never a certificate", () => {
   assert.match(page, /بلا تجسيد للنبي صلى الله عليه وسلم ولا للصحابة/);
   assert.match(page, /لا إعلانات ولا تتبّع داخل مسرح الأطفال/);
-  assert.match(page, /المراجعة العلمية معلّقة على كل تكييف قبل النشر/);
+  assert.match(page, /أفلام السيرة من إنتاج المنصة، والفيديوهات الخارجية باسم قناتها/);
   assert.match(page, /هذه التزامات تصميمية معلنة، وليست شهادة سلامة محتوى/);
   assert.doesNotMatch(page, /شهادة سلامة معتمدة/);
   assert.doesNotMatch(page, /معتمد علميًا/);

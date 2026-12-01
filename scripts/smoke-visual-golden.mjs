@@ -42,7 +42,7 @@ const cases = [
   { name: "who-1440-rtl", path: "/who-is-muhammad", width: 1440, height: 1000 },
   { name: "who-390-rtl", path: "/who-is-muhammad", width: 390, height: 844 },
   { name: "kids-360-rtl", path: "/kids", width: 360, height: 844 },
-  { name: "kids-transport-1440-rtl", path: "/kids", width: 1440, height: 1000, assertTransportLocked: true },
+  { name: "kids-transport-1440-rtl", path: "/kids", width: 1440, height: 1000, assertTransportEnabled: true },
   { name: "hadith-1440-rtl", path: "/hadith", width: 1440, height: 1000 },
   { name: "hadith-390-rtl", path: "/hadith", width: 390, height: 844 },
   { name: "daily-1440-rtl", path: "/daily", width: 1440, height: 1000 },
@@ -429,6 +429,48 @@ try {
       }
       if (!remoteState.reasonShown) {
         throw new Error(`${item.name} disabled controls do not state the reason: ${JSON.stringify(remoteState)}`);
+      }
+      diagnostics.theatreTransport = remoteState;
+    }
+    if (item.assertTransportEnabled) {
+      // The verified channel catalogue is playable, so the remote must offer
+      // at least one enabled action and must not describe an empty shelf.
+      await waitFor(
+        session,
+        `(() => {
+          const remote = document.querySelector('[aria-label="ريموت مسرح النور"]');
+          return remote ? remote.querySelectorAll("button").length : 0;
+        })()`,
+        `${item.name} theatre remote`,
+        200,
+      );
+      const remoteState = await evaluate(session, `(() => {
+        const remote = document.querySelector('[aria-label="ريموت مسرح النور"]');
+        if (!remote) return { error: "no remote" };
+        const buttons = [...remote.querySelectorAll("button")].map((b) => ({
+          label: (b.getAttribute("aria-label") || "").replace(/\\s+/g, " ").trim(),
+          disabled: b.disabled,
+        }));
+        const navigation = new Set(["رجوع", "الرئيسية"]);
+        const actionable = buttons.filter((b) => !navigation.has(b.label));
+        return {
+          total: buttons.length,
+          enabled: actionable.filter((b) => !b.disabled).length,
+          locked: actionable.filter((b) => b.disabled).length,
+          emptyReason: buttons.some((b) => b.label.includes("لا توجد حلقات")),
+        };
+      })()`);
+      if (remoteState.error) {
+        throw new Error(`${item.name} theatre remote missing: ${JSON.stringify(remoteState)}`);
+      }
+      if (remoteState.total < 10) {
+        throw new Error(`${item.name} theatre remote looks incomplete: ${JSON.stringify(remoteState)}`);
+      }
+      if (remoteState.enabled < 1) {
+        throw new Error(`${item.name} transport is locked while playable videos exist: ${JSON.stringify(remoteState)}`);
+      }
+      if (remoteState.emptyReason) {
+        throw new Error(`${item.name} transport still describes an empty shelf: ${JSON.stringify(remoteState)}`);
       }
       diagnostics.theatreTransport = remoteState;
     }

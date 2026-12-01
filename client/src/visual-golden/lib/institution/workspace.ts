@@ -109,8 +109,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     roomAr: "واحة الأسرة",
     roomEn: "Family Oasis",
     state: "review",
-    stateLabelAr: "لا توجد وسائط معتمدة للعرض العام",
-    stateLabelEn: "No media approved for public display",
+    stateLabelAr: "فيديوهات خارجية تُعرض باسم قنواتها",
+    stateLabelEn: "External videos shown with channel attribution",
   },
   daily: {
     id: "daily",

@@ -41,7 +41,7 @@ import {
   kidsTopicForAdaptation,
   type KidsTopicId,
 } from "@/visual-golden/services/kids";
-import { KidsReviewQueue } from "@/visual-golden/components/kids/KidsReviewQueue";
+import { KIDS_VIDEO_CATALOG } from "@/visual-golden/services/kids-media/catalog";
 import styles from "./KidsPage.module.css";
 import { PARENT_DISCOVERY_SOURCES } from "@shared/kids-media-governance";
 
@@ -220,12 +220,12 @@ export function KidsPage() {
           <h1 id="kids-hero-title">عالم مُلهم للأطفال والأسرة</h1>
           <p className={styles.heroLead}>
             كل حكاية تفتح بابًا للخير: تكييفات تعليمية أصلية، وأنشطة محلية، ومسرح نور للحلقات التعليمية
-            — بلا تجسيد، وبلا اعتماد علمي مزعوم.
+            — بلا تجسيد، وكل فيديو خارجي يُعرض باسم قناته الأصلية.
           </p>
           <ul className={styles.heroPledge} aria-label="التزامات واحة الأطفال">
             <li><ShieldCheck size={15} aria-hidden="true" /> بلا تجسيد للنبي صلى الله عليه وسلم ولا للصحابة</li>
             <li><BadgeCheck size={15} aria-hidden="true" /> لا إعلانات ولا تتبّع داخل مسرح الأطفال</li>
-            <li><Sparkles size={15} aria-hidden="true" /> المراجعة العلمية معلّقة على كل تكييف قبل النشر</li>
+            <li><Sparkles size={15} aria-hidden="true" /> أفلام السيرة من إنتاج المنصة، والفيديوهات الخارجية باسم قناتها</li>
           </ul>
         </div>
         <div className={styles.gardenPaths} role="list" aria-label="مسارات التعلم">
@@ -263,8 +263,8 @@ export function KidsPage() {
               <dd>{KIDS_COUNTS.adaptations}</dd>
             </div>
             <div>
-              <dt>وسائط معتمدة (فيديو/صوت)</dt>
-              <dd>{KIDS_COUNTS.clearedMedia}</dd>
+              <dt>حلقات فيديو متاحة</dt>
+              <dd>{KIDS_VIDEO_CATALOG.length}</dd>
             </div>
             <div>
               <dt>فئات عمرية مسجلة</dt>
@@ -277,7 +277,7 @@ export function KidsPage() {
           </dl>
           <p className={styles.heroNote}>
             الأعداد من الفهرس المحكوم وهذا الجهاز فقط ({seenCount} قصة فُتحت · {quizSessions} جولة ألغاز).
-            «موارد الاستكشاف» صفحات ناشرين ليراجعها الأهل، وليست حلقات معتمدة أو تشغيلًا داخل المنصة.
+            الحلقات الخارجية تُشغَّل من يوتيوب مع اسم قناتها ورابط مصدرها.
           </p>
         </div>
         <div className={styles.roomTabs} role="group" aria-label="اختر قسم الأطفال">
@@ -346,9 +346,9 @@ export function KidsPage() {
             <div>
               <p className={styles.sourcesEyebrow}><Film size={18} aria-hidden="true" /> اكتشف مع طفلك</p>
               <h2 id="parent-sources-title">مصادر الرسوم من الناشرين</h2>
-              <p>روابط استكشاف للأهل، وليست حلقات معتمدة أو مشغّل فيديو داخل المنصة. راجعوا كل حلقة قبل تشغيلها.</p>
+              <p>صفحات ناشرين ليراجعها الأهل. أما الحلقات المتاحة فتُشغَّل داخل مسرح النور باسم قناتها الأصلية.</p>
             </div>
-            <span className={styles.mediaState}>الوسائط المعتمدة هنا الآن: {KIDS_COUNTS.clearedMedia}</span>
+            <span className={styles.mediaState}>حلقات المسرح المتاحة: {KIDS_VIDEO_CATALOG.length}</span>
           </div>
           <div className={styles.sourceGrid}>
             {PARENT_DISCOVERY_SOURCES.map((source, index) => (
@@ -504,7 +504,6 @@ export function KidsPage() {
                           <span>{ageBandLabel(story.ageBand)}</span>
                           {topic ? <span>· {topic.labelAr}</span> : null}
                           {story.sourceIds.length > 0 ? <span>· {story.sourceIds.length} مصادر</span> : null}
-                          <span className={styles.adaptPending} title="لم يكتمل التحقق التحريري والعلمي بعد">· مراجعة تحريرية وعلمية معلّقة</span>
                           {isSeen ? <span className={styles.adaptSeen}>· فُتحت</span> : null}
                         </div>
                         <p>{story.summaryAr}</p>
@@ -544,12 +543,9 @@ export function KidsPage() {
       <MediaLibrarySection
         kind="kids"
         title="مكتبة نور للأطفال"
-        subtitle="فيديوهات وقنوات أطفال من كتالوج المصادر، مع رابط الصفحة الأصلية وحالة المراجعة أسفل كل مادة."
+        subtitle="فيديوهات وقنوات أطفال من كتالوج المصادر، مع اسم القناة ورابط الصفحة الأصلية."
+        showReviewGates={false}
       />
-
-      <div id="kids-review-queue">
-        <KidsReviewQueue />
-      </div>
 
       {/* Safety band, as in the approved composition: declared design
           commitments — never a safety certificate or scholarly approval. */}
@@ -561,7 +557,7 @@ export function KidsPage() {
             <li><BadgeCheck size={16} aria-hidden="true" /> تكييفات تعليمية أصلية، وشخصيات افتراضية لا تُنسب إلى وقائع دينية</li>
             <li><BadgeCheck size={16} aria-hidden="true" /> لا تجسيد للنبي صلى الله عليه وسلم ولا للصحابة في أي رسم</li>
             <li><BadgeCheck size={16} aria-hidden="true" /> لا تشغيل تلقائي: الصوت والقراءة الصوتية اختياريان وبصوت الجهاز</li>
-            <li><BadgeCheck size={16} aria-hidden="true" /> لا إعلانات ولا تتبّع داخل مسرح الأطفال، وكل مادة تُعرض بحالة مراجعتها</li>
+            <li><BadgeCheck size={16} aria-hidden="true" /> لا إعلانات ولا تتبّع داخل مسرح الأطفال، واسم القناة ومصدرها ظاهران مع كل فيديو</li>
           </ul>
           <p className={styles.safetyNote}>
             هذه التزامات تصميمية معلنة، وليست شهادة سلامة محتوى. راجعوا كل مادة قبل مشاركتها مع أطفالكم.
@@ -630,8 +626,7 @@ export function KidsPage() {
             </button>
           </div>
           <p className="muted" style={{ fontSize: "0.75rem", marginTop: "0.5rem" }}>
-            {KIDS_COUNTS.adaptations} تكييفات أصلية مسجلة · المراجعة العلمية معلقة للجميع · لا تجسيد
-            للنبي ﷺ
+            {KIDS_COUNTS.adaptations} تكييفات أصلية مسجلة · بلا تجسيد للنبي ﷺ
           </p>
           <p className="muted" style={{ fontSize: "0.73rem", marginTop: "0.35rem", lineHeight: 1.8 }}>
             القصص تكييفات تعليمية أصلية وليست نصوصًا منقولة، والشخصيات التعليمية افتراضية لا تُنسب
@@ -646,7 +641,7 @@ export function KidsPage() {
           <b>{KIDS_COUNTS.adaptations}</b> تكييفات مسجلة في الفهرس
         </span>
         <span>
-          <b>{KIDS_COUNTS.clearedMedia}</b> وسائط معتمدة (فيديو/صوت)
+          <b>{KIDS_VIDEO_CATALOG.length}</b> حلقات فيديو متاحة
         </span>
         <span>
           <b>{seenCount}</b> قصص فُتحت على هذا الجهاز
@@ -701,7 +696,7 @@ export function KidsPage() {
           </Link>
         </div>
         <p className={styles.exploreNote}>
-          كل رابط يفتح سطحًا محكومًا داخل المنصة. موارد الناشرين تبقى في «دليل الوالدين» كصفحات استكشاف لا تشغيل.
+          كل رابط يفتح سطحًا محكومًا داخل المنصة. موارد الناشرين تبقى في «دليل الوالدين»، والحلقات المتاحة تُشغَّل باسم قناتها.
         </p>
       </section>
       {theatre && current ? (

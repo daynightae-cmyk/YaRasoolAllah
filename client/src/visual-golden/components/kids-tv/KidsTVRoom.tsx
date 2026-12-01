@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, Info, Radio, Tv } from "lucide-react";
 import { KIDS_TOPIC_LABELS, KIDS_VIDEO_CATALOG, buildKidsVideoRows } from "@/visual-golden/services/kids-media/catalog";
-import { DISCOVERED_KIDS_VIDEOS } from "@/visual-golden/data/kids-youtube-discovered.generated";
 import { getContinueWatchingIds, readKidsProgress, writeKidsProgress } from "@/visual-golden/services/kids-media/progress";
 import type {
   KidsPlayerHandle,
@@ -26,11 +25,10 @@ const PLAYER_ACTIVE_STATES: KidsTVState[] = ["playing", "paused", "loading", "en
 
 export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) {
   const playable = useMemo(() => videos.filter((video) => video.embeddable), [videos]);
-  // The catalogue is empty until an episode clears content, depiction, age and
-  // rights review, so the transport is offered honestly: disabled, with a
-  // reason, rather than enabled and inert.
+  // Every card is source-attributed. The transport is locked only when the
+  // catalogue is genuinely empty, never because of a hidden review gate.
   const nothingPlayable = playable.length === 0;
-  const transportReason = "لا توجد حلقة معتمدة للتشغيل بعد";
+  const transportReason = "لا توجد حلقات متاحة الآن";
   const [currentId, setCurrentId] = useState(playable[0]?.id ?? "");
   const current = playable.find((video) => video.id === currentId) ?? playable[0];
   const [tvState, setTvState] = useState<KidsTVState>("idle");
@@ -382,7 +380,7 @@ export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) 
         <header className={styles.roomIntro}>
           <p><Radio size={16} aria-hidden="true" /> واحة الأطفال</p>
           <h2 id="kids-tv-title">مسرح النور</h2>
-          <span>اختر الحلقة، اضغط OK، ثم شاهد داخل مشغّل يوتيوب دون تغطية.</span>
+          <span>اختر الحلقة، اضغط OK، ثم شاهد داخل مشغّل يوتيوب. كل حلقة تظهر باسم قناتها الأصلية.</span>
         </header>
 
         <div className={styles.stage}>
@@ -391,12 +389,8 @@ export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) 
               <div className={styles.bezel}>
                 <div className={styles.screen} data-player-active="false">
                   <div className={styles.pendingScreen} role="status">
-                    <strong>الحلقات المختارة قيد المراجعة والتحقق قبل النشر</strong>
-                    <span>
-                      لا توجد حلقات معتمدة للتشغيل في الفهرس الحالي. يعمل التشغيل العام
-                      للحلقات المعتمدة فقط، وتبقى المواد المكتشفة قيد المراجعة الدينية
-                      والتربوية والحقوقية قبل النشر.
-                    </span>
+                    <strong>لا توجد حلقات متاحة الآن</strong>
+                    <span>ستظهر الحلقات هنا عند إضافتها، مع اسم قناتها ورابط مصدرها.</span>
                   </div>
                 </div>
               </div>
@@ -428,34 +422,6 @@ export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) 
             onCommand={handleCommand}
           />
         </div>
-
-        <div className={styles.library}>
-          <div className={styles.reviewQueueHead} role="status">
-            <div>
-              <span>مكتبة الاستحواذ المرئي</span>
-              <strong>{DISCOVERED_KIDS_VIDEOS.length} روابط فيديو مستعادة وقيد المراجعة</strong>
-            </div>
-            <p>
-              الروابط التي جمعناها لم تعد مختفية. تظهر هنا داخل المؤسسة كعناصر مكتشفة،
-              ولا يتحول أي عنصر إلى تشغيل عام حتى تنتهي مراجعة المحتوى والتصوير والعمر والحقوق.
-            </p>
-          </div>
-          <div className={styles.pendingRail} aria-label="الفيديوهات المكتشفة قيد المراجعة">
-            {DISCOVERED_KIDS_VIDEOS.map((video) => (
-              <article key={video.id} className={styles.pendingCard}>
-                <div className={styles.pendingThumb}>
-                  <img src={video.thumbnailUrl} alt="" loading="lazy" />
-                  <span>قيد المراجعة</span>
-                </div>
-                <div>
-                  <strong>{video.titleAr}</strong>
-                  <small>{video.publisherName}</small>
-                  <p>{video.titleOriginal}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
       </section>
     );
   }
@@ -472,7 +438,7 @@ export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) 
       <header className={styles.roomIntro}>
         <p><Radio size={16} aria-hidden="true" /> واحة الأطفال</p>
         <h2 id="kids-tv-title">مسرح النور</h2>
-        <span>اختر الحلقة، اضغط OK، ثم شاهد داخل مشغّل يوتيوب دون تغطية.</span>
+        <span>اختر الحلقة، اضغط OK، ثم شاهد داخل مشغّل يوتيوب. كل حلقة تظهر باسم قناتها الأصلية.</span>
       </header>
 
       <div className={styles.stage}>
@@ -533,11 +499,27 @@ export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) 
             <div>
               <span>{tvState === "ended" ? "انتهت الحلقة" : "يعرض الآن"}</span>
               <h3>{current.titleAr}</h3>
+              <p className={styles.channelLine}>
+                من قناة{" "}
+                {current.publisherUrl ? (
+                  <a href={current.publisherUrl} target="_blank" rel="noopener noreferrer">
+                    {current.publisherName}
+                  </a>
+                ) : (
+                  current.publisherName
+                )}
+                {" "}على يوتيوب
+              </p>
               <p>{current.description}</p>
             </div>
             <div className={styles.infoActions}>
               {onReadStory ? (
                 <button type="button" onClick={onReadStory}><BookOpen size={16} /> اقرأ قصة</button>
+              ) : null}
+              {current.publisherUrl ? (
+                <a href={current.publisherUrl} target="_blank" rel="noopener noreferrer">
+                  <Info size={16} /> صفحة القناة
+                </a>
               ) : null}
               <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">
                 <Info size={16} /> معلومات المصدر

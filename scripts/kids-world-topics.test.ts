@@ -24,6 +24,10 @@ import { childrenAdaptationRegistry } from "../shared/knowledge-registry";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const kidsPage = readFileSync(join(repoRoot, "client/src/visual-golden/pages/KidsPage.tsx"), "utf8");
+const mediaReviewPage = readFileSync(
+  join(repoRoot, "client/src/visual-golden/pages/MediaReviewPage.tsx"),
+  "utf8",
+);
 const reviewQueue = readFileSync(
   join(repoRoot, "client/src/visual-golden/components/kids/KidsReviewQueue.tsx"),
   "utf8",
@@ -102,9 +106,10 @@ describe("Children's World topic architecture", () => {
     assert.ok(kidsPending.length > 0, "the pending review queue must have real discovered items");
   });
 
-  it("renders the topic rail and the review queue on the kids page", () => {
+  it("renders the topic rail on the kids page and keeps the review queue on the review page", () => {
     assert.match(kidsPage, /data-visual="kids-topic-rail"/);
-    assert.match(kidsPage, /<KidsReviewQueue \/>/);
+    assert.doesNotMatch(kidsPage, /KidsReviewQueue/);
+    assert.match(mediaReviewPage, /<KidsReviewQueue \/>/);
     assert.match(kidsPage, /KIDS_TOPICS\.map/);
     assert.match(reviewQueue, /data-visual="kids-review-queue"/);
     assert.match(reviewQueue, /recordReviewDecision/);

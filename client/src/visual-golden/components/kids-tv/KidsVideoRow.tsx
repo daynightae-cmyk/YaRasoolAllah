@@ -38,6 +38,7 @@ export function KidsVideoRow({ title, videos, selectedId, onSelect }: Props) {
             onClick={() => onSelect(video)}
             onKeyDown={(event) => onCardKeyDown(event, index)}
             aria-pressed={video.id === selectedId}
+            aria-label={`تشغيل ${video.titleAr} من قناة ${video.publisherName}`}
           >
             <span className={styles.videoThumb}>
               <img src={video.thumbnailUrl} alt="" loading="lazy" />
@@ -45,7 +46,7 @@ export function KidsVideoRow({ title, videos, selectedId, onSelect }: Props) {
             </span>
             <span className={styles.videoCardBody}>
               <strong>{video.titleAr}</strong>
-              <small>{video.series ?? video.publisherName}</small>
+              <small>{video.series ? `${video.series} · ` : ""}من قناة {video.publisherName}</small>
             </span>
           </button>
         ))}

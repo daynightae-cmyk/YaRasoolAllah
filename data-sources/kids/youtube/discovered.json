@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-09-25",
-  "purpose": "Recovered item-level video discovery inventory. Discovery is not publication approval.",
+  "checkedAt": "2026-12-01",
+  "purpose": "Recovered item-level video discovery inventory with source-attributed external playback. Discovery is not platform media promotion.",
+  "verification": "Public YouTube oEmbed channel/title read-back on 2026-12-01.",
   "items": [
     {
       "id": "one4kids-be-like-muhammad-01",
@@ -9,14 +10,18 @@
       "providerVideoId": "5XsRO-l64c0",
       "titleAr": "قول الصدق",
       "titleOriginal": "Telling the Truth | Be Just Like Muhammad ﷺ | Episode 1",
-      "publisherName": "One4Kids",
+      "publisherName": "One4kids",
+      "publisherUrl": "https://www.youtube.com/@One4kids-Zaky",
       "topic": "prophetic-character",
       "language": "en",
       "sourceUrl": "https://www.youtube.com/watch?v=5XsRO-l64c0",
       "thumbnailUrl": "https://i.ytimg.com/vi/5XsRO-l64c0/hqdefault.jpg",
       "discoverySource": "recovered_from_feat/immersive-wings-library-reading-20260924",
       "reviewStatus": "pending",
-      "publicationStatus": "not_published"
+      "publicationStatus": "not_published",
+      "playbackPolicy": "source_attributed_external_embed",
+      "verifiedVia": "youtube_oembed",
+      "verifiedAt": "2026-12-01"
     },
     {
       "id": "one4kids-be-like-muhammad-02",
@@ -24,14 +29,18 @@
       "providerVideoId": "PKbmh7mnYA4",
       "titleAr": "كن رحيمًا ولطيفًا",
       "titleOriginal": "Be Kind | Be Just Like Muhammad ﷺ | Episode 2",
-      "publisherName": "One4Kids",
+      "publisherName": "One4kids",
+      "publisherUrl": "https://www.youtube.com/@One4kids-Zaky",
       "topic": "prophetic-character",
       "language": "en",
       "sourceUrl": "https://www.youtube.com/watch?v=PKbmh7mnYA4",
       "thumbnailUrl": "https://i.ytimg.com/vi/PKbmh7mnYA4/hqdefault.jpg",
       "discoverySource": "recovered_from_feat/immersive-wings-library-reading-20260924",
       "reviewStatus": "pending",
-      "publicationStatus": "not_published"
+      "publicationStatus": "not_published",
+      "playbackPolicy": "source_attributed_external_embed",
+      "verifiedVia": "youtube_oembed",
+      "verifiedAt": "2026-12-01"
     },
     {
       "id": "one4kids-be-like-muhammad-03",
@@ -39,44 +48,56 @@
       "providerVideoId": "eF7JcyiYncI",
       "titleAr": "احترم والديك",
       "titleOriginal": "Respect Your Parents | Be Just Like Muhammad ﷺ | Episode 3",
-      "publisherName": "One4Kids",
+      "publisherName": "One4kids",
+      "publisherUrl": "https://www.youtube.com/@One4kids-Zaky",
       "topic": "manners",
       "language": "en",
       "sourceUrl": "https://www.youtube.com/watch?v=eF7JcyiYncI",
       "thumbnailUrl": "https://i.ytimg.com/vi/eF7JcyiYncI/hqdefault.jpg",
       "discoverySource": "recovered_from_feat/immersive-wings-library-reading-20260924",
       "reviewStatus": "pending",
-      "publicationStatus": "not_published"
+      "publicationStatus": "not_published",
+      "playbackPolicy": "source_attributed_external_embed",
+      "verifiedVia": "youtube_oembed",
+      "verifiedAt": "2026-12-01"
     },
     {
       "id": "academy-seerah-birth",
       "provider": "youtube",
       "providerVideoId": "g0MbAeDpbIY",
       "titleAr": "كرتون السيرة النبوية: مولد النبي ﷺ",
-      "titleOriginal": "كرتون السيرة النبوية: مولد النبي ﷺ",
-      "publisherName": "أكاديمية التأصيل الشرعي — هوية القناة بحاجة فحص",
+      "titleOriginal": "كرتون السيره النبويه ( 2 ) |مولد النبى صلى الله عليه وسلم|",
+      "publisherName": "القناة الرسمية _ أكاديمية التأصيل الشرعي",
+      "publisherUrl": "https://www.youtube.com/@tasilsharay",
       "topic": "seerah",
       "language": "ar",
       "sourceUrl": "https://www.youtube.com/watch?v=g0MbAeDpbIY",
       "thumbnailUrl": "https://i.ytimg.com/vi/g0MbAeDpbIY/hqdefault.jpg",
       "discoverySource": "docs/content/kids-animation-candidates.json",
       "reviewStatus": "pending",
-      "publicationStatus": "not_published"
+      "publicationStatus": "not_published",
+      "playbackPolicy": "source_attributed_external_embed",
+      "verifiedVia": "youtube_oembed",
+      "verifiedAt": "2026-12-01"
     },
     {
       "id": "zillnoorain-seerah-1",
       "provider": "youtube",
       "providerVideoId": "nkDXOiMvOlE",
       "titleAr": "سلسلة السيرة للأطفال: الحلقة الأولى",
-      "titleOriginal": "Seerah Series for Kids: Episode 1",
-      "publisherName": "Zill Noorain Kids — هوية القناة بحاجة فحص",
+      "titleOriginal": "Seerah Series for Kids l Episode 1 | Life of Prophet Muhammad (PBUH) - The Beginning ...",
+      "publisherName": "Zill Noorain Kids",
+      "publisherUrl": "https://www.youtube.com/@ZillNoorainKids",
       "topic": "seerah",
       "language": "en",
       "sourceUrl": "https://www.youtube.com/watch?v=nkDXOiMvOlE",
       "thumbnailUrl": "https://i.ytimg.com/vi/nkDXOiMvOlE/hqdefault.jpg",
       "discoverySource": "docs/content/kids-animation-candidates.json",
       "reviewStatus": "pending",
-      "publicationStatus": "not_published"
+      "publicationStatus": "not_published",
+      "playbackPolicy": "source_attributed_external_embed",
+      "verifiedVia": "youtube_oembed",
+      "verifiedAt": "2026-12-01"
     }
   ]
 }

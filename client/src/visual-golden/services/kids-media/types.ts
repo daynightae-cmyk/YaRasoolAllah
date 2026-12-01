@@ -21,6 +21,10 @@ export interface KidsVideo {
   description?: string;
   publisherName: string;
   publisherChannelId?: string;
+  /** Public channel page used for visible source attribution. */
+  publisherUrl?: string;
+  /** Approved platform asset, or a source-attributed external embed. */
+  sourceKind?: "platform" | "youtube";
   thumbnailUrl: string;
   topic: KidsVideoTopic;
   series?: string;

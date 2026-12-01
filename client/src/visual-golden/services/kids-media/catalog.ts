@@ -1,8 +1,47 @@
 import { APPROVED_YOUTUBE_KIDS_VIDEOS } from "@/visual-golden/data/kids-youtube-approved.generated";
+import { DISCOVERED_KIDS_VIDEOS } from "@/visual-golden/data/kids-youtube-discovered.generated";
 import type { KidsVideo, KidsVideoTopic } from "./types";
 
-/** Runtime media comes only from the item-level approval promotion pipeline. */
-export const KIDS_VIDEO_CATALOG: KidsVideo[] = APPROVED_YOUTUBE_KIDS_VIDEOS;
+/**
+ * Source-attributed YouTube embeds.
+ *
+ * These are real videos from their real channels. They are not platform media
+ * assets and they do not claim an approval promotion; the player links back to
+ * the publisher on every card and in the now-playing bar.
+ */
+export const KIDS_YOUTUBE_CHANNEL_VIDEOS: KidsVideo[] = DISCOVERED_KIDS_VIDEOS.map((video) => ({
+  id: video.id,
+  provider: "youtube",
+  providerVideoId: video.providerVideoId,
+  titleAr: video.titleAr,
+  titleOriginal: video.titleOriginal,
+  description: video.titleOriginal,
+  publisherName: video.publisherName,
+  publisherUrl: video.publisherUrl,
+  sourceKind: "youtube",
+  thumbnailUrl: video.thumbnailUrl,
+  topic: video.topic,
+  series: video.series,
+  language: video.language,
+  embeddable: true,
+  sourceUrl: video.sourceUrl,
+  tags: [video.publisherName, video.topic],
+}));
+
+function dedupeById(videos: KidsVideo[]): KidsVideo[] {
+  const seen = new Set<string>();
+  return videos.filter((video) => {
+    if (seen.has(video.id)) return false;
+    seen.add(video.id);
+    return true;
+  });
+}
+
+/** Runtime media: approved platform assets first, then verified channel embeds. */
+export const KIDS_VIDEO_CATALOG: KidsVideo[] = dedupeById([
+  ...APPROVED_YOUTUBE_KIDS_VIDEOS,
+  ...KIDS_YOUTUBE_CHANNEL_VIDEOS,
+]);
 
 export const KIDS_TOPIC_LABELS: Record<KidsVideoTopic, string> = {
   seerah: "السيرة النبوية ﷺ",

@@ -10,7 +10,13 @@ import {
 import type { MediaDiscoveryRecord } from "@/visual-golden/services/media/types";
 import styles from "./MediaLibrarySection.module.css";
 
-type Props = { kind: "kids" | "seerah"; title: string; subtitle: string };
+type Props = {
+  kind: "kids" | "seerah";
+  title: string;
+  subtitle: string;
+  /** Kids source shelves show publisher attribution instead of a review gate. */
+  showReviewGates?: boolean;
+};
 
 const GATE_ORDER = Object.keys(MEDIA_REVIEW_GATE_LABELS) as MediaReviewGateKey[];
 const KIDS_CATEGORIES = new Set(["kids", "القرآن الكريم للأطفال"]);
@@ -37,7 +43,7 @@ const formatDuration = (seconds: number | null) => {
 const provenanceLabel = (record: MediaDiscoveryRecord) =>
   `${record.provenance.sourceFile} · سطر ${record.provenance.sourceRow}`;
 
-export function MediaLibrarySection({ kind, title, subtitle }: Props) {
+export function MediaLibrarySection({ kind, title, subtitle, showReviewGates = true }: Props) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [channel, setChannel] = useState("all");
@@ -95,25 +101,37 @@ export function MediaLibrarySection({ kind, title, subtitle }: Props) {
     <section className={styles.section} aria-labelledby={`${kind}-media-title`} data-visual="media-library" data-media-kind={kind}>
       <div className={styles.heading}>
         <div>
-          <span className={styles.eyebrow}><ShieldAlert size={15} /> كتالوج استحواذ موثّق المصدر</span>
+          <span className={styles.eyebrow}>
+            <ShieldAlert size={15} /> {showReviewGates ? "كتالوج استحواذ موثّق المصدر" : "فيديوهات من قنواتها الأصلية"}
+          </span>
           <h2 id={`${kind}-media-title`}>{title}</h2>
           <p>{subtitle}</p>
         </div>
-        <div className={styles.count} aria-label={`عدد السجلات ${records.length}، المعتمد للنشر ${approvedCount}`}>
+        <div className={styles.count} aria-label={showReviewGates ? `عدد السجلات ${records.length}، المعتمد للنشر ${approvedCount}` : `عدد المواد ${records.length}، القنوات ${Math.max(0, channels.length - 1)}`}>
           <strong>{records.length}</strong>
-          <span>سجلًا في الكتالوج الموحّد</span>
-          <span>{approvedCount} معتمد للنشر</span>
+          <span>{showReviewGates ? "سجلًا في الكتالوج الموحّد" : "مادة من مصادرها الأصلية"}</span>
+          <span>{showReviewGates ? `${approvedCount} معتمد للنشر` : `${Math.max(0, channels.length - 1)} قناة`}</span>
         </div>
       </div>
 
-      <div className={styles.notice} role="note">
-        <ShieldAlert size={17} />
-        <span>
-          كل مادة هنا مسجّلة في كتالوج الاستحواذ الموحّد بوصفها <b>قيد المراجعة</b>: الحقوق غير محسومة،
-          والتضمين غير مختبر، والمراجعة التحريرية والدينية لم تكتمل. لا يوجد تشغيل داخلي قبل اجتياز كل
-          بوابات الاعتماد؛ زر «فتح المصدر» ينقلك إلى الصفحة الرسمية على YouTube فقط.
-        </span>
-      </div>
+      {showReviewGates ? (
+        <div className={styles.notice} role="note">
+          <ShieldAlert size={17} />
+          <span>
+            كل مادة هنا مسجّلة في كتالوج الاستحواذ الموحّد بوصفها <b>قيد المراجعة</b>: الحقوق غير محسومة،
+            والتضمين غير مختبر، والمراجعة التحريرية والدينية لم تكتمل. لا يوجد تشغيل داخلي قبل اجتياز كل
+            بوابات الاعتماد؛ زر «فتح المصدر» ينقلك إلى الصفحة الرسمية على YouTube فقط.
+          </span>
+        </div>
+      ) : (
+        <div className={styles.notice} role="note">
+          <ExternalLink size={17} />
+          <span>
+            كل مادة تُعرض من مصدرها الأصلي على يوتيوب. اسم القناة ورابط الصفحة مذكوران أسفل كل مادة،
+            ولا تُستضاف ملفاتها على المنصة.
+          </span>
+        </div>
+      )}
 
       <div className={styles.toolbar}>
         <label className={styles.search}>
@@ -164,12 +182,12 @@ export function MediaLibrarySection({ kind, title, subtitle }: Props) {
                 className={styles.cardButton}
                 type="button"
                 onClick={() => setSelected(record)}
-                aria-label={`عرض تفاصيل المراجعة لـ ${displayTitle(record)}`}
+                aria-label={showReviewGates ? `عرض تفاصيل المراجعة لـ ${displayTitle(record)}` : `عرض تفاصيل ${displayTitle(record)}`}
               >
                 <span className={styles.thumb}>
                   {thumbnail ? <img src={thumbnail} alt="" loading="lazy" /> : <span className={styles.thumbFallback} aria-hidden="true" />}
-                  <span className={styles.play}><ShieldAlert size={16} /></span>
-                  <b>{isMediaRecordApproved(record) ? "معتمد" : "قيد المراجعة"}</b>
+                  <span className={styles.play}>{showReviewGates ? <ShieldAlert size={16} /> : <ExternalLink size={16} />}</span>
+                  <b>{showReviewGates ? (isMediaRecordApproved(record) ? "معتمد" : "قيد المراجعة") : "يوتيوب"}</b>
                 </span>
                 <span className={styles.body}>
                   <strong>{displayTitle(record)}</strong>
@@ -214,18 +232,20 @@ export function MediaLibrarySection({ kind, title, subtitle }: Props) {
               {selected.series_name ? ` · ${selected.series_name}` : ""}
             </p>
 
-            <div className={styles.gateGrid} aria-label="بوابات المراجعة">
-              {GATE_ORDER.map((gate) => {
-                const passed = isMediaGatePassed(gate, selected[gate]);
-                return (
-                  <div key={gate} className={styles.gate} data-passed={passed}>
-                    {passed ? <CheckCircle2 size={15} /> : <XCircle size={15} />}
-                    <span>{MEDIA_REVIEW_GATE_LABELS[gate]}</span>
-                    <b>{selected[gate] ?? "UNKNOWN"}</b>
-                  </div>
-                );
-              })}
-            </div>
+            {showReviewGates ? (
+              <div className={styles.gateGrid} aria-label="بوابات المراجعة">
+                {GATE_ORDER.map((gate) => {
+                  const passed = isMediaGatePassed(gate, selected[gate]);
+                  return (
+                    <div key={gate} className={styles.gate} data-passed={passed}>
+                      {passed ? <CheckCircle2 size={15} /> : <XCircle size={15} />}
+                      <span>{MEDIA_REVIEW_GATE_LABELS[gate]}</span>
+                      <b>{selected[gate] ?? "UNKNOWN"}</b>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : null}
 
             <div className={styles.modalSource}>
               <strong>المصدر والناشر</strong>
@@ -237,8 +257,8 @@ export function MediaLibrarySection({ kind, title, subtitle }: Props) {
               ) : null}
               <span>سجل الاستحواذ: {provenanceLabel(selected)}</span>
               <span>بصمة الإدخال: <code className={styles.hash}>{selected.provenance.inputSha256.slice(0, 16)}…</code></span>
-              {selected.review_next_action ? <span>الخطوة التالية: {selected.review_next_action}</span> : null}
-              {selected.notes ? <small>{selected.notes}</small> : null}
+              {showReviewGates && selected.review_next_action ? <span>الخطوة التالية: {selected.review_next_action}</span> : null}
+              {showReviewGates && selected.notes ? <small>{selected.notes}</small> : null}
             </div>
           </div>
         </div>

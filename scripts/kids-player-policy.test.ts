@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { KIDS_VIDEO_CATALOG } from "../client/src/visual-golden/services/kids-media/catalog";
 
 const room = readFileSync("client/src/visual-golden/components/kids-tv/KidsTVRoom.tsx", "utf8");
 const player = readFileSync("client/src/visual-golden/components/kids-tv/providers/YouTubePlayer.tsx", "utf8");
@@ -22,7 +23,13 @@ test("active YouTube viewport is not covered by theatre chrome", () => {
   assert.doesNotMatch(player, /controls:\s*0/);
 });
 
-test("public kids catalog contains only records emitted by the approval pipeline", () => {
-  assert.match(catalog, /KIDS_VIDEO_CATALOG: KidsVideo\[\] = APPROVED_YOUTUBE_KIDS_VIDEOS/);
+test("public kids catalog combines approved assets with verified source-attributed embeds", () => {
+  assert.match(catalog, /KIDS_YOUTUBE_CHANNEL_VIDEOS/);
+  assert.match(catalog, /KIDS_VIDEO_CATALOG/);
   assert.doesNotMatch(catalog, /CURATED_SEED_VIDEOS|providerVideoId:\s*["']/);
+  for (const video of KIDS_VIDEO_CATALOG) {
+    assert.ok(video.publisherName.trim(), `${video.id} needs a channel name`);
+    assert.match(video.sourceUrl, /^https:\/\/www\.youtube\.com\/watch\?v=/);
+    assert.equal(video.embeddable, true);
+  }
 });

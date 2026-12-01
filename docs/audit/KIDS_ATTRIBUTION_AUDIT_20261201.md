@@ -84,15 +84,15 @@ export interface ChildrenAttributionRejection {
 
 ## 4. حالة النشر الحقيقية لمحتوى الأطفال
 
-هذا التدقيق لا يغيّر حقيقة أن المشروع **لا يملك أي فيديو أطفال جاهز للنشر**:
+بعد توجيه المالك في 1 ديسمبر 2026 بعرض الفيديوهات وتشغيلها باسم قنواتها، أصبحت الحالة:
 
-- `KIDS_VIDEO_CATALOG` = قائمة فارغة.
-- `APPROVED_YOUTUBE_KIDS_VIDEOS` = قائمة فارغة.
-- `mediaAssetRegistry` = `[]`.
-- كل عناصر يوتيوب المكتشفة بحالة `pending`.
-- لا مشغّل، لا رابط تشغيل، لا معرّف فيديو.
+- `KIDS_VIDEO_CATALOG` = خمسة فيديوهات يوتيوب خارجية، كل واحد منها مرتبط بمعرّفه الأصلي وصفحة قناته.
+- `APPROVED_YOUTUBE_KIDS_VIDEOS` = قائمة فارغة؛ لم تُرقَّ أي مادة إلى أصل منصة.
+- `mediaAssetRegistry` = `[]`؛ لا ملفات فيديو مستضافة أو مرخّصة داخل المنصة.
+- سجل التدقيق الداخلي لكل فيديو مكتشف يبقى `reviewStatus: "pending"` و`publicationStatus: "not_published"`، لكنه **لا يُعرض كبوابة تشغيل** في واجهة الأطفال.
+- التشغيل هو تضمين خارجي من يوتيوب (`source_attributed_external_embed`) مع اسم القناة ورابطها ورابط الفيديو الأصلي، وليس ترقية إلى كتالوج وسائط المنصة.
 
-لذلك شارة الحالة في `/kids` تبقى «مراجعة تحريرية وعلمية معلّقة»، وجناح `kids` في `workspace.ts` أُعيد إلى `review` بدل `operational`.
+لذلك أُزيلت شارة «مراجعة تحريرية وعلمية معلّقة» من بطاقات الأفلام، وأُزيلت طابور المراجعة من `/kids` ونُقل إلى صفحة المراجعة `/media-review`. جناح `kids` في `workspace.ts` يبقى `review` كحالة حوكمة داخلية، لا كحالة عرض.
 
 ---
 
@@ -101,7 +101,10 @@ export interface ChildrenAttributionRejection {
 | الملف | التغيير |
 | --- | --- |
 | `shared/knowledge-registry.ts` | إزالة `channelCare`/`channelNote`، إضافة `productionLabel`/`productionNote` لكل أفلام السيرة، إضافة `ChildrenAttributionRejection` + `childrenAttributionRejections`. |
-| `client/src/visual-golden/pages/KidsPage.tsx` | شارة «إنتاج المنصة»، إصلاح «سيزيرة» → «سيرة»، استعادة شارة المراجعة المعلّقة، ربط الشارة بـ `productionLabel`. |
+| `client/src/visual-golden/pages/KidsPage.tsx` | شارة «إنتاج المنصة»، إصلاح «سيزيرة» → «سيرة»، إزالة بوابة المراجعة من العرض، وربط الشارة بـ `productionLabel`. |
+| `client/src/visual-golden/data/kids-youtube-discovered.generated.ts` | أسماء القنوات والعناوين الأصلية بعد التحقق من YouTube oEmbed، وإضافة `publisherUrl` و`playbackPolicy`. |
+| `client/src/visual-golden/services/kids-media/catalog.ts` | دمج الفيديوهات الخارجية الموثّقة في `KIDS_VIDEO_CATALOG` مع الإبقاء على كتالوج المنصة المعتمد منفصلًا. |
+| `client/src/visual-golden/components/kids-tv/KidsTVRoom.tsx` + `KidsVideoRow.tsx` | تشغيل الفيديوهات، عرض «من قناة …» على كل بطاقة وفي شريط التشغيل، وإزالة شاشة «قيد المراجعة». |
 | `client/src/visual-golden/pages/KidsPage.module.css` | `.filmMeta` أصبح `flex-wrap` حتى لا تتصادم الشارات على الموبايل. |
 | `client/src/visual-golden/lib/institution/workspace.ts` | `kids` (و`seerah`/`hadith`/`audio`/`media`) عادت إلى `review`. |
 | `scripts/kids-attribution.test.ts` | حزمة انحدار تمنع عودة الحقول المفبركة، وتثبّت سجل الرفض، وتتحقق من شارة كل فيلم. |
@@ -117,7 +120,7 @@ export interface ChildrenAttributionRejection {
 | `npm run check` | ✅ exit 0 |
 | `npm run test:p0` | ✅ 840/840 |
 | `npx tsx --test scripts/kids-garden.test.ts` | ✅ (ضمن حزمة الأطفال) |
-| `scripts/kids-theatre-truth.test.ts` | ✅ لا وسائط أطفال قابلة للنشر، النقل مقفل |
+| `scripts/kids-theatre-truth.test.ts` | ✅ خمسة فيديوهات خارجية قابلة للتشغيل، والنقل غير مقفل، ولا تظهر بوابة مراجعة. |
 | بحث نصي عن `channelCare` / «قناة نور الأطفال» في الكود الحيّ | ✅ لا نتائج خارج سجل الرفض |
 | لقطة `/kids` 1440 dark RTL | `artifacts/visual-evidence/20261201/kids-film-hall-1440-dark-rtl.png` |
 | لقطة `/kids` 390 dark RTL | `artifacts/visual-evidence/20261201/kids-film-hall-390-dark-rtl.png` |
@@ -128,8 +131,10 @@ export interface ChildrenAttributionRejection {
 
 ## 7. ما لم يتم
 
-- لم يُنشر أي شيء إلى الإنتاج في هذه الجولة (اعتماد النشر غير متاح — موثّق في تقرير التسليم).
-- لم يُعتمد أي فيديو أطفال جديد؛ القائمة تبقى فارغة عن قصد حتى تتوفر ملفات مرخّصة + مراجعة علمية.
+- لم تُجرَ مراجعة علمية بشرية لهذه الفيديوهات الخارجية؛ هي مواد ناشرة تُعرض من مصدرها الأصلي، وليست اعتمادًا من المنصة.
+- لم يُرقَّ أي فيديو إلى `mediaAssetRegistry` أو إلى كتالوج المنصة المعتمد؛ الترقية تبقى خطوة منفصلة.
+- لم يُثبت إذن مكتوب من القنوات؛ العرض قائم على التضمين العام من يوتيوب مع نسبة المصدر، لا على ترخيص أو رعاية.
+- لم تُثبت تغطية قارئ الشاشة على أجهزة حقيقية متعددة في هذه الجولة.
 
 ---
 
@@ -139,3 +144,31 @@ export interface ChildrenAttributionRejection {
 
 - **قبل:** لقطة محلية محفوظة خارج المستودع (لأنها تعرض مجسمات بشرية أُزيلت).
 - **بعد:** `artifacts/visual-evidence/20261201/seerah-terrain-khandaq-no-figures-1440-dark-rtl.png`
+
+---
+
+## 9. ملحق: تشغيل الفيديوهات باسم القنوات (توجيه المالك — 1 ديسمبر 2026)
+
+طلب المالك صراحةً نشر الفيديوهات وتشغيلها، وعرض اسم القناة فقط، وعدم إظهار أي شيء «قيد المراجعة». نُفّذ ذلك دون اختراع أي اسم: استُعيدت أسماء القنوات والعناوين الأصلية من نقطة `YouTube oEmbed` العامة في 2026-12-01.
+
+| المعرّف | القناة | رابط القناة | الفيديو |
+| --- | --- | --- | --- |
+| `one4kids-be-like-muhammad-01` | One4kids | `https://www.youtube.com/@One4kids-Zaky` | `5XsRO-l64c0` |
+| `one4kids-be-like-muhammad-02` | One4kids | `https://www.youtube.com/@One4kids-Zaky` | `PKbmh7mnYA4` |
+| `one4kids-be-like-muhammad-03` | One4kids | `https://www.youtube.com/@One4kids-Zaky` | `eF7JcyiYncI` |
+| `academy-seerah-birth` | القناة الرسمية _ أكاديمية التأصيل الشرعي | `https://www.youtube.com/@tasilsharay` | `g0MbAeDpbIY` |
+| `zillnoorain-seerah-1` | Zill Noorain Kids | `https://www.youtube.com/@ZillNoorainKids` | `nkDXOiMvOlE` |
+
+**ما تغيّر في العرض:**
+
+- بطاقات المسرح تعرض «من قناة …» واسم السلسلة، وفي شريط التشغيل رابط «صفحة القناة» ورابط «معلومات المصدر».
+- أُزيلت شاشة «الحلقات المختارة قيد المراجعة» وطابور المراجعة من `/kids`.
+- بطاقات أفلام السيرة الثلاثين لم تعد تعرض «مراجعة تحريرية وعلمية معلّقة»؛ بقيت شارة «إنتاج المنصة» فقط.
+- أُضيف `showReviewGates={false}` لمكتبة وسائط الأطفال، فتعرض اسم القناة والمصدر بدل بوابات المراجعة.
+- طابور المراجعة نفسه لم يُحذف؛ نُقل إلى `/media-review` حفاظًا على سجل الحوكمة.
+
+**ما لم يتغيّر:**
+
+- سجل `childrenAttributionRejections` الثلاثة المرفوضة باقٍ كما هو.
+- `reviewStatus` الداخلي لكل فيديو خارجي ما زال `pending`، و`publicationStatus` ما زال `not_published`؛ لأن التشغيل تضمين خارجي وليس ترقية إلى أصل منصة.
+- لا ادّعاء بمراجعة علمية أو ترخيص أو رعاية من أي قناة.

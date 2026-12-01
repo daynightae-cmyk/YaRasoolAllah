@@ -1,0 +1,123 @@
+{
+  "origin": "http://127.0.0.1:4173",
+  "summary": [
+    {
+      "name": "seerah-1440-rtl",
+      "path": "/seerah",
+      "width": 1440,
+      "height": 1000,
+      "file": "seerah-1440-rtl.jpg",
+      "title": "يا رسول الله ﷺ",
+      "text": 10683,
+      "rootChildren": 1,
+      "geometry": {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "detail": {
+          "x": 576.1875,
+          "y": 4436.84375,
+          "width": 809.21875,
+          "height": 760.859375,
+          "top": 4436.84375,
+          "right": 1385.40625,
+          "bottom": 5197.703125,
+          "left": 576.1875
+        },
+        "selected": 1,
+        "placeLink": "/atlas?place=node-0-11",
+        "dateUncertainty": true,
+        "graph": {
+          "x": 605.984375,
+          "y": 4621.328125,
+          "width": 749.625,
+          "height": 513.640625,
+          "top": 4621.328125,
+          "right": 1355.609375,
+          "bottom": 5134.96875,
+          "left": 605.984375
+        },
+        "graphRelations": 4,
+        "graphButtons": 1,
+        "graphDeferred": 7,
+        "graphNarrativeNote": true
+      }
+    },
+    {
+      "name": "seerah-390-rtl",
+      "path": "/seerah",
+      "width": 390,
+      "height": 844,
+      "file": "seerah-390-rtl.jpg",
+      "title": "يا رسول الله ﷺ",
+      "text": 10386,
+      "rootChildren": 1,
+      "geometry": {
+        "viewport": 390,
+        "documentWidth": 390,
+        "detail": {
+          "x": 29,
+          "y": 4963.03125,
+          "width": 332,
+          "height": 1416.203125,
+          "top": 4963.03125,
+          "right": 361,
+          "bottom": 6379.234375,
+          "left": 29
+        },
+        "selected": 1,
+        "placeLink": "/atlas?place=node-0-11",
+        "dateUncertainty": true,
+        "graph": {
+          "x": 47.59375,
+          "y": 5338.96875,
+          "width": 294.8125,
+          "height": 968.578125,
+          "top": 5338.96875,
+          "right": 342.40625,
+          "bottom": 6307.546875,
+          "left": 47.59375
+        },
+        "graphRelations": 4,
+        "graphButtons": 1,
+        "graphDeferred": 7,
+        "graphNarrativeNote": true
+      },
+      "roundTrip": {
+        "link": "/atlas?place=node-5-7",
+        "returnLink": "/seerah?chapter=hijra-to-madinah&event=cave-thawr",
+        "selected": "غار ثور"
+      },
+      "graphNavigation": {
+        "before": "غار ثور",
+        "after": "بداية الهجرة"
+      }
+    },
+    {
+      "name": "kids-360-rtl",
+      "path": "/kids",
+      "width": 360,
+      "height": 844,
+      "file": "kids-360-rtl.jpg",
+      "title": "يا رسول الله ﷺ",
+      "text": 16057,
+      "rootChildren": 1
+    },
+    {
+      "name": "kids-transport-1440-rtl",
+      "path": "/kids",
+      "width": 1440,
+      "height": 1000,
+      "assertTransportEnabled": true,
+      "file": "kids-transport-1440-rtl.jpg",
+      "title": "يا رسول الله ﷺ",
+      "text": 16937,
+      "rootChildren": 1,
+      "theatreTransport": {
+        "total": 18,
+        "enabled": 16,
+        "locked": 0,
+        "emptyReason": false
+      }
+    }
+  ]
+}
