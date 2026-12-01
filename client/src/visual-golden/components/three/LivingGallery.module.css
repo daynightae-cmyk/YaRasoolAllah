@@ -1,0 +1,101 @@
+.galleryWrap {
+  position: relative;
+  width: 100%;
+  min-height: 70vh;
+  background: #070c0a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  background: radial-gradient(circle at 50% 30%, #12241a 0%, #070c0a 60%);
+}
+
+.hud {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 22px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(7, 12, 10, 0.85) 100%);
+  pointer-events: none;
+}
+
+.card {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 150px;
+  max-width: 170px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: rgba(10, 16, 14, 0.6);
+  border: 1px solid rgba(212, 163, 115, 0.18);
+  backdrop-filter: blur(6px);
+  color: #e8f0e4;
+  font-size: 0.68rem;
+  text-align: center;
+  transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card:not(.cardActive):hover {
+  border-color: rgba(212, 163, 115, 0.5);
+  transform: translateY(-4px);
+}
+
+.cardActive {
+  border-color: #d4a373;
+  background: rgba(212, 163, 115, 0.12);
+  box-shadow: 0 0 20px rgba(212, 163, 115, 0.25);
+  z-index: 5;
+}
+
+.cardId {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: #d4a373;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.cardTitle {
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.cardEn {
+  font-size: 0.58rem;
+  color: #b7c9bd;
+  line-height: 1.15;
+}
+
+.hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(7, 12, 10, 0.75);
+  border: 1px solid rgba(212, 163, 115, 0.35);
+  color: #b7c9bd;
+  font-size: 0.72rem;
+  pointer-events: none;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
