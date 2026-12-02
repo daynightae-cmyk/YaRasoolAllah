@@ -36,6 +36,10 @@ export class WorldParticleSystem {
   private ages: Float32Array | null = null;
   private time = 0;
   private reducedMotion = false;
+  /** Shared wind vector (XZ) fed by the environment so the dust blows in the
+   * same direction as the cloth, the sky haze and the ground detail. */
+  private readonly sharedWind = new THREE.Vector2();
+  private windStrength = 1;
 
   constructor(
     context: WorldRuntimeContext,
@@ -124,6 +128,15 @@ export class WorldParticleSystem {
     this.lifetimes[index] = this.config.lifetime * (0.7 + Math.random() * 0.6);
   }
 
+  /** Feed the shared wind field (XZ, world metres/second) so the dust blows
+   * in the same direction as the cloth, the sky haze and the ground detail.
+   * The particles add a light time-based gust on top, but the direction now
+   * comes from the real environment, not a private sine wave. */
+  setWind(x: number, z: number, strength = 1): void {
+    this.sharedWind.set(x, z);
+    this.windStrength = THREE.MathUtils.clamp(strength, 0, 3);
+  }
+
   /** Update particles each frame. */
   update(deltaTime: number, elapsedTime: number, playerPosition: THREE.Vector3): void {
     if (!this.points || !this.geometry || !this.positions || !this.velocities || !this.lifetimes || !this.ages) return;
@@ -134,9 +147,19 @@ export class WorldParticleSystem {
     const size = new THREE.Vector3().subVectors(area.max, area.min);
     const center = new THREE.Vector3().addVectors(area.max, area.min).multiplyScalar(0.5);
 
-    // Wind turbulence based on time
-    const windX = Math.sin(elapsedTime * 0.3) * 0.5 + Math.sin(elapsedTime * 0.7) * 0.3;
-    const windZ = Math.cos(elapsedTime * 0.25) * 0.4 + Math.cos(elapsedTime * 0.6) * 0.2;
+    // The dominant drift is the shared wind; a small time-based gust keeps the
+    // field from reading as a rigid, unlit sheet. The shared vector is already
+    // wind-speed-scaled (m/s), so we take its DIRECTION and scale it with a
+    // modest gust so the dust reads a coherent breeze, not a gale.
+    const gustX = Math.sin(elapsedTime * 0.3) * 0.18 + Math.sin(elapsedTime * 0.7) * 0.12;
+    const gustZ = Math.cos(elapsedTime * 0.25) * 0.16 + Math.cos(elapsedTime * 0.6) * 0.1;
+    const swx = this.sharedWind.x, swz = this.sharedWind.y;
+    const sMag = Math.hypot(swx, swz);
+    const dirX = sMag > 1e-4 ? swx / sMag : 0;
+    const dirZ = sMag > 1e-4 ? swz / sMag : 0;
+    const gustScale = 0.55 * this.windStrength;
+    const windX = dirX * gustScale + gustX;
+    const windZ = dirZ * gustScale + gustZ;
 
     for (let i = 0; i < this.config.count; i++) {
       this.ages[i] += deltaTime;
@@ -192,32 +215,81 @@ export class WorldParticleSystem {
   }
 }
 
-/** Sky dome with procedural gradient. */
+/**
+ * The uniforms the living sky is painted with. The environment owns them and
+ * repaints them as the sun travels, so the sky, the fog and the light always
+ * agree about the hour of the day.
+ */
+export interface WorldSkyUniforms {
+  uHorizon: { value: THREE.Color };
+  uZenith: { value: THREE.Color };
+  uSunDirection: { value: THREE.Vector3 };
+  uSunColor: { value: THREE.Color };
+  /** 0 at night, 1 in full daylight - drives the disc, the halo and the warmth. */
+  uSunIntensity: { value: number };
+  /** Seconds - the cirrus drifts with it. */
+  uTime: { value: number };
+  /** 0..1 - how much dust the air carries. */
+  uHaze: { value: number };
+  /** 0..1 - how much high cloud the sky carries. */
+  uCirrus: { value: number };
+}
+
+/**
+ * The sky dome.
+ *
+ * A painted dome is a wall of flat colour: the gradient bands, the sun is a
+ * sticker and the horizon is a hard line. This dome is lit per pixel instead.
+ * The colour is composed in the fragment shader - a horizon-to-zenith ramp,
+ * the warm band of light that gathers around the sun's azimuth, a Mie halo,
+ * the sun's own disc, and thin high cirrus that drifts with the wind - and it
+ * is written into the standard material pipeline, so it takes the same ACES
+ * tone mapping and the same output colour space as the rest of the world.
+ *
+ * The environment repaints `uHorizon` / `uZenith` as the day turns, and
+ * `uSunDirection` follows the solar arc, so dawn, noon, dusk and night are
+ * one continuous sky rather than four different skies.
+ */
 export function createSkyDome(config: WorldSceneConfig, graphicsTier: WorldGraphicsTier): THREE.Mesh {
   const radius = Math.max(config.bounds.width, config.bounds.depth) * 1.2;
-  const segments = graphicsTier === "low" ? 16 : 24;
-  const rings = graphicsTier === "low" ? 12 : 18;
+  // The shading is per pixel, so the dome itself can stay cheap.
+  const segments = graphicsTier === "low" ? 20 : 32;
+  const rings = graphicsTier === "low" ? 12 : 20;
 
   const geometry = new THREE.SphereGeometry(radius, segments, rings);
 
-  // BackSide renders the interior without a negative-determinant transform.
-  // Vertex colors for sky gradient
-  const pos = geometry.attributes.position;
-  const colors = new Float32Array(pos.count * 3);
   const skyColor = new THREE.Color(config.skyColor);
-  const horizonColor = new THREE.Color(config.fogColor).lerp(new THREE.Color(config.sunColor), 0.3);
+  const sunColor = new THREE.Color(config.sunColor);
+  const horizonColor = new THREE.Color(config.fogColor).lerp(sunColor, 0.3);
   const zenithColor = skyColor.clone().multiplyScalar(0.6);
 
+  // The vertex colours stay as a fallback palette: if the injected shader is
+  // ever unavailable, the dome still shows a believable gradient.
+  const pos = geometry.attributes.position;
+  const colors = new Float32Array(pos.count * 3);
   for (let i = 0; i < pos.count; i++) {
     const y = pos.getY(i);
     const normalizedY = THREE.MathUtils.clamp(y / radius, 0, 1);
-    // Warm haze stays at the horizon; the cooler/darker zenith is overhead.
-    const color = horizonColor.clone().lerp(skyColor, Math.pow(normalizedY, 0.42)).lerp(zenithColor, Math.pow(normalizedY, 1.8) * 0.55);
+    const color = horizonColor
+      .clone()
+      .lerp(skyColor, Math.pow(normalizedY, 0.42))
+      .lerp(zenithColor, Math.pow(normalizedY, 1.8) * 0.55);
     colors[i * 3] = color.r;
     colors[i * 3 + 1] = color.g;
     colors[i * 3 + 2] = color.b;
   }
   geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+  const uniforms: WorldSkyUniforms = {
+    uHorizon: { value: horizonColor.clone() },
+    uZenith: { value: zenithColor.clone() },
+    uSunDirection: { value: config.sunPosition.clone().normalize() },
+    uSunColor: { value: sunColor.clone() },
+    uSunIntensity: { value: 1 },
+    uTime: { value: 0 },
+    uHaze: { value: 0.3 },
+    uCirrus: { value: graphicsTier === "low" ? 0.4 : 0.7 },
+  };
 
   const material = new THREE.MeshBasicMaterial({
     vertexColors: true,
@@ -226,7 +298,116 @@ export function createSkyDome(config: WorldSceneConfig, graphicsTier: WorldGraph
     fog: false,
   });
 
-  return new THREE.Mesh(geometry, material);
+  // The sky is written into the built-in pipeline instead of a raw shader so
+  // it keeps the renderer's tone mapping, output colour space and dithering.
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uHorizon = uniforms.uHorizon;
+    shader.uniforms.uZenith = uniforms.uZenith;
+    shader.uniforms.uSunDirection = uniforms.uSunDirection;
+    shader.uniforms.uSunColor = uniforms.uSunColor;
+    shader.uniforms.uSunIntensity = uniforms.uSunIntensity;
+    shader.uniforms.uTime = uniforms.uTime;
+    shader.uniforms.uHaze = uniforms.uHaze;
+    shader.uniforms.uCirrus = uniforms.uCirrus;
+
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+         varying vec3 vSkyDirection;`,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+         vSkyDirection = normalize( position );`,
+      );
+
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+         varying vec3 vSkyDirection;
+         uniform vec3 uHorizon;
+         uniform vec3 uZenith;
+         uniform vec3 uSunDirection;
+         uniform vec3 uSunColor;
+         uniform float uSunIntensity;
+         uniform float uTime;
+         uniform float uHaze;
+         uniform float uCirrus;
+
+         float skyHash( vec2 p ) {
+           return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5453123 );
+         }
+
+         // Smooth value noise: the cirrus must never read as a grid of cells.
+         float skyNoise( vec2 p ) {
+           vec2 cell = floor( p );
+           vec2 local = fract( p );
+           local = local * local * ( 3.0 - 2.0 * local );
+           float a = skyHash( cell );
+           float b = skyHash( cell + vec2( 1.0, 0.0 ) );
+           float c = skyHash( cell + vec2( 0.0, 1.0 ) );
+           float d = skyHash( cell + vec2( 1.0, 1.0 ) );
+           return mix( mix( a, b, local.x ), mix( c, d, local.x ), local.y );
+         }`,
+      )
+      .replace(
+        "#include <opaque_fragment>",
+        `
+         vec3 skyDir = normalize( vSkyDirection );
+         float skyHeight = clamp( skyDir.y, -1.0, 1.0 );
+         vec3 skySun = normalize( uSunDirection );
+         float sunFacing = max( dot( skyDir, skySun ), 0.0 );
+
+         // The vertical ramp: warm haze at the horizon, deep colour overhead.
+         float ramp = pow( clamp( skyHeight, 0.0, 1.0 ), 0.42 );
+         vec3 skyColor = mix( uHorizon, uZenith, ramp );
+
+         // Below the skyline the dome sinks into the dust of the ground.
+         skyColor = mix( skyColor * 0.66, skyColor, smoothstep( -0.16, 0.03, skyHeight ) );
+
+         // Aerial perspective: the light that gathers around the sun's bearing.
+         // The band is strongest exactly where the air is thickest - the
+         // low horizon - and fades to nothing overhead, so the sky keeps a
+         // warm shoulder against the pale crown instead of one flat tint.
+         vec3 skyFlat = normalize( vec3( skyDir.x, 0.0, skyDir.z ) );
+         vec3 sunFlat = normalize( vec3( skySun.x, 0.0, skySun.z ) );
+         float bearing = max( dot( skyFlat, sunFlat ), 0.0 );
+         float lowBand = pow( 1.0 - clamp( abs( skyHeight ) * 2.6, 0.0, 1.0 ), 2.2 );
+         skyColor += uSunColor * lowBand * pow( bearing, 2.6 ) * ( 0.34 + uHaze * 0.4 ) * uSunIntensity;
+
+         // The halo of dust and vapour around the sun, then the disc itself.
+         float halo = pow( sunFacing, 7.0 ) * 0.34 + pow( sunFacing, 48.0 ) * 0.6;
+         skyColor += uSunColor * halo * ( 0.38 + uHaze * 0.55 ) * uSunIntensity;
+         float disc = smoothstep( 0.99965, 0.99992, sunFacing );
+         skyColor += uSunColor * disc * 2.2 * uSunIntensity;
+
+         // High cirrus: thin, stretched and slow. Only above the skyline.
+         float cirrusMask = smoothstep( 0.03, 0.34, skyHeight ) * ( 1.0 - smoothstep( 0.52, 0.98, skyHeight ) );
+         if ( cirrusMask > 0.001 ) {
+           vec2 cirrusUv = vec2( atan( skyDir.z, skyDir.x ) * 1.6, skyHeight * 4.4 );
+           float drift = uTime * 0.009;
+           // Two stretched sheets of noise, pulled into bands by the wind.
+           float sheet = skyNoise( cirrusUv * vec2( 1.4, 3.2 ) + vec2( drift, 0.0 ) );
+           sheet = sheet * 0.68 + skyNoise( cirrusUv * vec2( 3.1, 6.4 ) + vec2( drift * 1.7, 0.4 ) ) * 0.32;
+           float streak = smoothstep( 0.46, 0.88, sheet + sin( cirrusUv.x * 2.0 + drift * 2.0 ) * 0.12 );
+           vec3 lit = mix( skyColor, uSunColor, 0.34 ) + 0.045;
+           skyColor = mix( skyColor, lit, streak * cirrusMask * uCirrus * 0.6 );
+         }
+
+         gl_FragColor = vec4( skyColor, 1.0 );
+        `,
+      );
+  };
+  // Force a unique program so the injected sky never shares a cache entry.
+  material.customProgramCacheKey = () => "world-sky-dome-v1";
+
+  const dome = new THREE.Mesh(geometry, material);
+  dome.userData.skyUniforms = uniforms;
+  dome.renderOrder = -10;
+  dome.frustumCulled = false;
+  return dome;
 }
 
 /** Distant horizon geometry (mountains, mesas). */
@@ -379,7 +560,11 @@ export function setupFog(scene: THREE.Scene, config: WorldSceneConfig): void {
 }
 
 /** Sun light setup with cinematic intensity. */
-export function createSunLight(config: WorldSceneConfig, shadowsEnabled: boolean): THREE.DirectionalLight {
+export function createSunLight(
+  config: WorldSceneConfig,
+  shadowsEnabled: boolean,
+  shadowMapSize = 2048,
+): THREE.DirectionalLight {
   const sun = new THREE.DirectionalLight(new THREE.Color(config.sunColor), config.sunIntensity);
   // Push the light far along its direction so the shadow camera's near plane
   // sits BEHIND the whole world. At the raw config distance (~78u) the near
@@ -397,7 +582,7 @@ export function createSunLight(config: WorldSceneConfig, shadowsEnabled: boolean
     sun.shadow.camera.bottom = -frustumSize;
     sun.shadow.camera.near = 1;
     sun.shadow.camera.far = frustumSize * 2.5;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(shadowMapSize, shadowMapSize);
     sun.shadow.bias = -0.0005;
     sun.shadow.normalBias = 0.02;
   }

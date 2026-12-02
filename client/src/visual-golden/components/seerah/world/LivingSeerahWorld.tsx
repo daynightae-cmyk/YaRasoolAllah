@@ -395,7 +395,7 @@ export function LivingSeerahWorld({
       });
     });
 
-    const sun = createSunLight(config, shadowsEnabled);
+    const sun = createSunLight(config, shadowsEnabled, tier === "high" ? 2048 : 1024);
     scene.add(sun);
     registerDisposable(() => { sun.shadow?.map?.dispose(); });
 
@@ -786,7 +786,10 @@ export function LivingSeerahWorld({
     // Pointer lock + audio unlock on canvas click (user gesture).
     const canvas = renderer.domElement;
     const requestLock = () => {
-      controller.requestPointerLock(canvas);
+      // On a handset the look pad owns the gaze; pointer lock is unsupported or
+      // flaky on iOS/Android and a stray tap locking it would fight the drag.
+      // Skip the lock there, but still unlock audio (it needs the gesture).
+      if (!touchModeRef.current) controller.requestPointerLock(canvas);
       if (!gestureRef.current) {
         gestureRef.current = true;
         audio.onUserGesture();
@@ -905,12 +908,17 @@ export function LivingSeerahWorld({
 
         life.update(delta, elapsed, playerPos);
         ambient.update(delta);
-        for (const ps of particleSystems) ps.update(delta, elapsed, playerPos);
-        // The environment owns the clock, the wind and the weather; life and
-        // ground detail read its wind so every moving thing agrees.
+        // The environment owns the clock, the wind and the weather; life, the
+        // dust, the cloth and the ground detail all read its wind so every
+        // moving thing agrees. Compute it before the particles update so the
+        // dust blows where the air actually is, not a frame behind.
         environment.update(delta, elapsed);
         const wind = environment.getWind();
         const windStrength = environment.getWindStrength();
+        for (const ps of particleSystems) {
+          ps.setWind(wind.x, wind.z, windStrength);
+          ps.update(delta, elapsed, playerPos);
+        }
         vitality.update(delta, elapsed, {
           hour: vitalityClock.hour,
           sunElevationDeg: vitalityClock.sunElevationDeg,
@@ -1071,6 +1079,9 @@ export function LivingSeerahWorld({
       tierOverride: profileRef.current?.tier,
       pixelRatioCap: profileRef.current?.maxPixelRatio,
       frameIntervalMs: profileRef.current?.frameIntervalMs,
+      // Cast shadows are the world's main depth cue, so a desktop-class
+      // session asks for them. A handset never does: the low tier refuses.
+      shadows: profileRef.current?.tier === "low" ? "off" : "on",
       onFallback: (error) => {
         if (disposed) return;
         console.warn("[LivingSeerahWorld] runtime fallback:", error);

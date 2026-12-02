@@ -72,6 +72,16 @@ export interface ThreeRuntimeOptions {
    * it up: the tier's cadence is the budget the scene was measured against.
    */
   frameIntervalMs?: number;
+  /**
+   * Shadow policy for this scene only.
+   *
+   * "auto" (the default) keeps the tier's own rule: shadows on the high
+   * tier only. A scene that knows its own budget - the Living World, which
+   * reads the viewport, the pointer and the device - may ask for shadows on
+   * a balanced machine, because a world without cast shadows loses its
+   * depth. A handset still never gets them: the low tier refuses both.
+   */
+  shadows?: "auto" | "on" | "off";
   onStateChange?: (state: ThreeRuntimeState) => void;
   onFallback?: (error: unknown) => void;
   onContextLost?: () => void;
@@ -419,7 +429,12 @@ export class ThreeRuntime {
   }
 
   private shadowsEnabled(): boolean {
-    return this.motion === "full" && this.graphicsTier === "high";
+    // Reduced motion and the low tier never cast shadows: a handset cannot
+    // afford a second pass over the scene.
+    if (this.motion === "reduced" || this.graphicsTier === "low") return false;
+    if (this.options.shadows === "off") return false;
+    if (this.options.shadows === "on") return true;
+    return this.graphicsTier === "high";
   }
 
   private registerDisposable(dispose: () => void): () => void {

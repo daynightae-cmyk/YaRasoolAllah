@@ -191,6 +191,81 @@ export function createFrondAlphaTexture(): THREE.CanvasTexture | null {
  * (server-side rendering, Node tests) so callers can fall back to plain
  * vertex-coloured materials.
  */
+/**
+ * The height of the wind-rippled sand at a point of the tile.
+ *
+ * Every term is a sum of sines with whole-number frequencies in both axes,
+ * so the field repeats exactly at the tile edge - the ground can repeat
+ * across a hundred metres without ever showing a seam. The long crests
+ * carry the wind's direction; the shorter ones break them up.
+ */
+function sandHeight(u: number, v: number): number {
+  const tau = Math.PI * 2;
+  const crestWarp = 0.18 * Math.sin(v * tau * 2 + 0.6);
+  const primary = Math.sin((u * 3 + crestWarp) * tau);
+  const secondary = Math.sin((u * 7 + 0.12 * Math.sin(v * tau * 3)) * tau + v * tau);
+  const cross = Math.sin((v * 11 + 0.1 * Math.sin(u * tau * 2)) * tau + 1.1);
+  const grain = Math.sin(u * tau * 23 + v * tau * 19) * 0.25 + Math.sin(u * tau * 41 - v * tau * 31) * 0.16;
+  return primary * 0.62 + secondary * 0.22 + cross * 0.09 + grain * 0.07;
+}
+
+/**
+ * A normal map for wind-rippled sand.
+ *
+ * Flat sand is a dead surface: the light slides over it without ever
+ * catching. With the ripples as a normal map, the low sun draws every
+ * crest - the ground gains a texture of light that moves with the day.
+ */
+export function createSandNormalTexture(
+  options: ProceduralTextureOptions = {},
+): THREE.CanvasTexture | null {
+  if (typeof document === "undefined" || typeof document.createElement !== "function") {
+    return null;
+  }
+  const size = options.size ?? 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const image = ctx.createImageData(size, size);
+  const data = image.data;
+  const strength = 2.6;
+
+  // The height field is sampled with wrap-around so the normals also tile.
+  const heightAt = (px: number, py: number): number => {
+    const x = ((px % size) + size) % size;
+    const y = ((py % size) + size) % size;
+    return sandHeight(x / size, y / size);
+  };
+
+  for (let py = 0; py < size; py += 1) {
+    for (let px = 0; px < size; px += 1) {
+      const dx = (heightAt(px + 1, py) - heightAt(px - 1, py)) * strength;
+      const dy = (heightAt(px, py + 1) - heightAt(px, py - 1)) * strength;
+      const length = Math.sqrt(dx * dx + dy * dy + 1);
+      const nx = -dx / length;
+      const ny = -dy / length;
+      const nz = 1 / length;
+      const idx = (py * size + px) * 4;
+      data[idx] = Math.round((nx * 0.5 + 0.5) * 255);
+      data[idx + 1] = Math.round((ny * 0.5 + 0.5) * 255);
+      data[idx + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+      data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.anisotropy = 4;
+  texture.colorSpace = THREE.NoColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 export function createProceduralTexture(
   kind: ProceduralTextureKind,
   options: ProceduralTextureOptions = {},
@@ -212,31 +287,36 @@ export function createProceduralTexture(
   const noise = makeValueNoise(seed + 17);
 
   if (kind === "mud-brick") {
-    // Packed earth courses: horizontal beds with staggered vertical joints and
-    // a visible mortar line between every course. Each brick has its own shade
-    // so the wall reads as hand-laid earth, not a flat pattern.
-    // Sun-dried earth reads pale ochre in desert light. The texture carries the
-    // hue and the material tints it lightly; baking it dark here made every
-    // wall render as a near-black box once the map multiplied the tint.
-    ctx.fillStyle = "#b59468";
+    // Packed-earth courses: short sun-dried bricks in staggered beds with a
+    // soft, dusty joint between courses. The joints stay faint - heavy dark
+    // lines read as horizontal planks, not as earth. Each brick leans a
+    // little from the base hue, so the wall reads as hand-laid mud, not a
+    // printed grid. Sun-dried earth reads pale ochre in desert light; the
+    // material tint multiplies it per building.
+    ctx.fillStyle = "#b8986c";
     ctx.fillRect(0, 0, size, size);
-    const rows = 12;
+    const rows = 14;
+    const cols = 9;
     const rowH = size / rows;
+    const colW = size / cols;
     for (let row = 0; row < rows; row += 1) {
       const y = row * rowH;
-      const offset = (row % 2) * (size / 14);
-      for (let col = -1; col < 9; col += 1) {
-        const x = col * (size / 7) + offset;
-        const shade = 0.86 + random() * 0.26;
-        const r = Math.round(181 * shade);
-        const g = Math.round(148 * shade);
-        const b = Math.round(104 * shade);
+      const offset = (row % 2) * (colW / 2);
+      for (let col = -1; col < cols + 1; col += 1) {
+        const x = col * colW + offset;
+        // A small jitter per brick: packed earth never lines up perfectly.
+        const shade = 0.93 + random() * 0.14;
+        const warm = (random() - 0.5) * 0.05;
+        const r = Math.round(184 * shade + warm * 90);
+        const g = Math.round(152 * shade + warm * 50);
+        const b = Math.round(108 * shade - warm * 40);
         ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-        ctx.fillRect(x + 2, y + 2, size / 7 - 4, rowH - 4);
+        const inset = 1.5 + random() * 1.2;
+        ctx.fillRect(x + inset, y + inset, colW - inset * 2, rowH - inset * 2);
       }
-      // Mortar line between courses: a shadowed joint, not a black rule.
-      ctx.fillStyle = "rgba(92, 74, 52, 0.42)";
-      ctx.fillRect(0, y + rowH - 2, size, 2);
+      // Mortar: a soft dusty seam, barely darker than the brick.
+      ctx.fillStyle = "rgba(120, 98, 72, 0.16)";
+      ctx.fillRect(0, y + rowH - 1.5, size, 1.5);
     }
     // Weathering wash: darker streaks where rain would run.
     const image = ctx.getImageData(0, 0, size, size);
@@ -445,10 +525,19 @@ export function createProceduralTexture(
     for (let py = 0; py < size; py += 1) {
       for (let px = 0; px < size; px += 1) {
         const grain = fbm(noise, (px / size) * (gravel ? 28 : 11), (py / size) * (gravel ? 28 : 11), 4, gravel ? 26 : 11);
-        const ripple = gravel
-          ? 0
-          : Math.sin((px / size) * 20 + fbm(noise, px / 22, py / 22, 2, 7) * 5.5) * 0.5 + 0.5;
-        let v = 170 + grain * 60 + ripple * 12;
+        let v = 170 + grain * 60;
+        if (!gravel) {
+          // Wind ripples and the broad, slow drift of the sand. The ripple
+          // field is tileable, so the ground never shows a seam.
+          const ripple = sandHeight(px / size, py / size);
+          v += ripple * 13;
+          // A slow drift of lighter and darker sand across the tile.
+          const drift = Math.sin((px / size) * Math.PI * 2) * Math.cos((py / size) * Math.PI * 2 * 3);
+          v += drift * 9;
+        } else {
+          const ripple = Math.sin((px / size) * 20 + fbm(noise, px / 22, py / 22, 2, 7) * 5.5) * 0.5 + 0.5;
+          v += ripple * 12;
+        }
         if (gravel) {
           // Darker pits between pebbles.
           const pit = fbm(noise, (px / size) * 42 + 12, (py / size) * 42 + 12, 2, 42);

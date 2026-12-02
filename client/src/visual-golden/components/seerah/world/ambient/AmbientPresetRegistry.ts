@@ -76,8 +76,38 @@ function market(count: number, rng: () => number, sceneId: string): AmbientEntit
     { role: "traveler", state: "walk" },
     { role: "water_carrier", state: "walk" },
   ];
-  const cx = sceneId === "madinah-walk" ? -2 : 0;
-  const cz = sceneId === "madinah-walk" ? 6 : 12;
+  if (sceneId === "madinah-walk") {
+    // The street market: two counter-rows of traders facing each other across
+    // the main street, one beside each line of stall canopies. A ring of
+    // vendors in open ground put half the crowd inside a wall; two rows keep
+    // the carriageway walkable and the street reads as a market, not dirt.
+    // Vendors (gesture/work) stay put at their stalls; a few porters,
+    // travellers and water-carriers carry their loads along the street.
+    const zStart = 29.5;
+    const zStep = 4.4;
+    for (let i = 0; i < count; i++) {
+      const row = i % 2 === 0 ? 1 : -1;
+      const x = row * 4.4;
+      const z = zStart + Math.floor(i / 2) * zStep;
+      const role = roles[i % roles.length];
+      const stationary = role.state === "work" || role.state === "gesture";
+      result.push(definition("market", "human", role.role, role.state, i, [x, z], stationary ? [] : [
+        [x, z],
+        [x, z - 12],
+        [x, z - 22],
+      ], rng(), role.role === "porter" ? 0.82 : 0.68));
+    }
+    // The load line: pack camels and one horse led in, parked on the east
+    // verge ahead of the stalls so the walkway stays clear.
+    for (let i = 0; i < 3; i++) {
+      const kind: AmbientEntityKind = i === 2 ? "horse" : "camel";
+      result.push(definition("market", kind, "animal", "idle", count + i,
+        [6.8, 21 - i * 3.4], [], rng(), 0.45));
+    }
+    return result;
+  }
+  const cx = 0;
+  const cz = 12;
   for (let i = 0; i < count; i++) {
     const angle = (i / count) * Math.PI * 2;
     const radius = 7 + (i % 3) * 3;
@@ -150,21 +180,85 @@ function caravan(count: number, rng: () => number, sceneId: string): AmbientEnti
   return result;
 }
 
+/**
+ * A marching column, not a flat grid. The traveller walks up the wadi floor /
+ * the plain and the army stands ahead of them: a vanguard rank nearest the
+ * visitor, the main body in staggered files behind it, a looser line of
+ * cavalry on the flank, and a small supply train rearguarding the column.
+ *
+ * It is an artistic reconstruction - a generic, anonymous column in open
+ * ground. No named units, no counted army, no banners bearing a sigil, no
+ * re-enacted charge; the soldiers simply advance and re-form in a slow loop.
+ * Each scene has its own ground, so the column is offset to a side that keeps
+ * the road clear and stays off the authored mountains.
+ */
 function march(count: number, rng: () => number, sceneId: string): AmbientEntityDefinition[] {
   const result: AmbientEntityDefinition[] = [];
-  const baseZ = sceneId === "khandaq-trench" ? -32 : -40;
-  for (let i = 0; i < count; i++) {
-    const cavalry = i > 0 && i % 9 === 0;
-    const column = i % 7;
-    const row = Math.floor(i / 7);
-    const x = -27 + column * 8 + (row % 2) * 1.2;
-    const z = baseZ - row * 5;
-    const route: Array<[number, number]> = [[x, z], [x + 7, z + 18], [x + 12, z + 27], [x, z]];
-    if (cavalry) {
-      result.push(definition("march", "horse", "cavalry_unit", "march", i, [x, z], route, rng(), 0.95));
-    } else {
-      result.push(definition("march", "human", "infantry_unit", "march", i, [x, z], route, rng(), 0.66));
-    }
+  const khandaq = sceneId === "khandaq-trench";
+  // Column centre line, set off the road; the traveller walks up beside it.
+  // The vanguard sits in the mid-ground of the spawn view (a wall of soldiers
+  // ahead of the visitor) and the ranks extend back into the valley - not a
+  // grid parked a kilometre away that the fog swallows.
+  const columnX = khandaq ? -11 : sceneId === "uhud-mountain" ? -15 : -8;
+  const frontZ = khandaq ? -8 : sceneId === "uhud-mountain" ? 6 : 28;
+  const fileGap = 1.9; // spacing between files within a rank
+  const rankGap = 2.5; // depth between ranks
+  const files = 5; // men per rank
+
+  const cavalryCount = Math.max(2, Math.round(count * 0.16));
+  const supplyCount = Math.max(1, Math.round(count * 0.12));
+  const infantryCount = Math.max(4, count - cavalryCount - supplyCount);
+
+  // ---- Main body: ranks of infantry advancing toward the visitor --------
+  for (let i = 0; i < infantryCount; i += 1) {
+    const rank = Math.floor(i / files);
+    const file = i % files;
+    const x = columnX + (file - (files - 1) / 2) * fileGap + (rank % 2) * 0.5;
+    const z = frontZ - rank * rankGap;
+    // A slow advance and re-form: each rank steps forward and drifts back to a
+    // slightly offset footing so the column shimmers rather than marching in
+    // lockstep, and no one ever visibly walks in reverse.
+    const step = 4 + (rank % 3) * 1.4;
+    const route: Array<[number, number]> = [
+      [x, z],
+      [x + 1.1, z + step],
+      [x - 0.7, z + step * 0.35],
+      [x, z],
+    ];
+    result.push(definition("march", "human", "infantry_unit", "march", i, [x, z], route, rng(), 0.7));
+  }
+
+  // ---- Cavalry: a looser line on the flank, riding ahead of the body ----
+  for (let i = 0; i < cavalryCount; i += 1) {
+    const x = columnX - (files * fileGap * 0.5) - 5;
+    const z = frontZ + 3 - i * 3.2;
+    const route: Array<[number, number]> = [
+      [x, z],
+      [x - 3.5, z + 8],
+      [x + 2.5, z + 13],
+      [x, z],
+    ];
+    result.push(definition("march", "horse", "cavalry_unit", "march", i + 100, [x, z], route, rng(), 1.0));
+  }
+
+  // ---- Supply train: a SHORT, LIVING TAIL at the rear of the column ----
+  // A camel walking the road, a porter carrying a load, and a camels parked in
+  // the shade - so the column has a moving logistics end, not just parked
+  // animals. All generic, anonymous and faceless.
+  const tailStartZ = frontZ - 2.5;
+  result.push(definition("march", "camel", "animal", "walk", 200,
+    [columnX + 3.5, tailStartZ],
+    [[columnX + 3.5, tailStartZ], [columnX + 3.5, tailStartZ - 6], [columnX + 3.5, tailStartZ - 2], [columnX + 3.5, tailStartZ]],
+    rng(), 0.55));
+  result.push(definition("march", "human", "porter", "walk", 201,
+    [columnX - 3.5, tailStartZ + 0.5],
+    [[columnX - 3.5, tailStartZ + 0.5], [columnX - 3.5, tailStartZ - 5.5], [columnX - 3.5, tailStartZ + 0.5]],
+    rng(), 0.5));
+  for (let i = 0; i < Math.max(0, supplyCount - 2); i += 1) {
+    const z = tailStartZ - 5 - i * 3;
+    const parked = i % 2 === 0;
+    result.push(definition("march", parked ? "camel" : "horse", "animal", "idle", 202 + i,
+      [columnX + (parked ? 5 : 4.5), z], [], rng(), 0.4));
   }
   return result;
 }

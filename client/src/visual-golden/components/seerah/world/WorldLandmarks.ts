@@ -175,32 +175,61 @@ function createPalmTrunkGeometry(): THREE.BufferGeometry {
 
 /** A palm crown: drooping fronds merged into one geometry for instancing. */
 function createPalmFrondGeometry(): THREE.BufferGeometry {
-  const blade = new THREE.PlaneGeometry(1.1, 3.0, 2, 6);
-  blade.translate(0, 1.5, 0);
+  // A date palm's frond is long, narrow and hangs: it leaves the crown as a
+  // spear, arches over and falls almost to the ground. The old crown was a
+  // wide green paddle on a flat pitch, which read as an umbrella.
+  const blade = new THREE.PlaneGeometry(0.62, 3.4, 2, 8);
+  blade.translate(0, 1.7, 0);
   const bp = blade.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < bp.count; i += 1) {
-    const t = bp.getY(i) / 3.0;
-    bp.setX(i, bp.getX(i) * Math.max(0.08, Math.sin(Math.min(1, t * 1.1) * Math.PI) * 0.92 + 0.12));
-    // The frond lifts out of the crown, runs level, then falls — the same
-    // curve the scene palms use (after rotateX, +Z points downward).
-    bp.setZ(i, t * t * 1.25 - Math.sin(t * Math.PI * 0.5) * 0.45);
+    const t = bp.getY(i) / 3.4;
+    // The blade is widest a third of the way out and tapers to a point.
+    const width = Math.max(0.05, Math.sin(Math.min(1, t * 1.18) * Math.PI) * 0.86 + 0.1);
+    bp.setX(i, bp.getX(i) * width);
+    // The spine lifts out of the crown, runs out level, then falls away.
+    bp.setZ(i, t * t * 2.05 - Math.sin(t * Math.PI * 0.5) * 0.5);
   }
   blade.rotateX(Math.PI / 2);
   blade.computeVertexNormals();
 
   const parts: THREE.BufferGeometry[] = [];
-  const frondCount = 15;
+  const frondCount = 13;
   for (let b = 0; b < frondCount; b += 1) {
     const part = blade.clone();
     // Pitch the fronds around the crown: the young ones stand, the mature
     // ones arch, the oldest hang. One flat pitch reads as a green disc.
-    const pitch = -0.6 + (b / (frondCount - 1)) * 1.2;
+    const pitch = -0.72 + (b / (frondCount - 1)) * 1.34;
     part.rotateX(pitch);
-    part.rotateY((b / frondCount) * Math.PI * 2 + (b % 3) * 0.09);
+    // Every frond hangs to its own side, so the crown never closes into a
+    // symmetrical wheel.
+    part.rotateY((b / frondCount) * Math.PI * 2 + (b % 3) * 0.21 + Math.sin(b * 1.7) * 0.12);
+    // A slight roll along the frond's own axis gives it a twist.
+    part.rotateZ(Math.sin(b * 2.3) * 0.16);
     part.translate(0, 4.0, 0);
     parts.push(part);
   }
   blade.dispose();
+  const merged = mergeGeometries(parts)!;
+  parts.forEach((p) => p.dispose());
+  return merged;
+}
+
+/**
+ * The date clusters that hang under a palm's crown: three small bunches of
+ * amber fruit. They are what tells the eye that this is a date palm and not
+ * a spiky tree.
+ */
+function createPalmDateGeometry(): THREE.BufferGeometry {
+  const cluster = new THREE.SphereGeometry(0.16, 6, 5);
+  cluster.scale(1, 1.35, 1);
+  const parts: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < 7; i += 1) {
+    const berry = cluster.clone();
+    const angle = (i / 7) * Math.PI * 2;
+    berry.translate(Math.cos(angle) * 0.11, -0.1 - (i % 3) * 0.07, Math.sin(angle) * 0.11);
+    parts.push(berry);
+  }
+  cluster.dispose();
   const merged = mergeGeometries(parts)!;
   parts.forEach((p) => p.dispose());
   return merged;
@@ -264,6 +293,9 @@ export function createWorldLandmarks(
         break;
       case "rock-outcrop":
         buildRockOutcrop(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
+        break;
+      case "street-props":
+        buildStreetProps(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random, disposables);
         break;
     }
   }
@@ -593,6 +625,120 @@ function buildMarketStalls(
   }
 }
 
+/**
+ * Goods laid out in the street itself: woven rugs rolled and unrolled on
+ * the earth, a bank of storage jars, and stacked cloth bales on a low
+ * platform. The street is a marketplace, so its middle ground carries the
+ * trade - without it the carriageway reads as bare dirt between two walls.
+ * No colliders: the props sit low and the street stays fully walkable.
+ */
+function buildStreetProps(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  shadowsEnabled: boolean,
+  _collisionShapes: WorldCollisionShape[],
+  random: () => number,
+  disposables: Array<() => void>,
+): void {
+  const jarMat = new THREE.MeshStandardMaterial({ color: "#8a5937", roughness: 0.88, metalness: 0 });
+  // The bales reuse the palette cloths, which the palette already disposes.
+  const baleMats = palette.cloth.slice(0, 4);
+  disposables.push(() => jarMat.dispose());
+
+  const rugCount = Math.max(2, Math.min(5, landmark.count ?? 3));
+  const span = (landmark.radius ?? 8) * 0.9;
+
+  // ---- Rugs on the carriageway ------------------------------------------
+  for (let i = 0; i < rugCount; i += 1) {
+    const lx = (i - (rugCount - 1) / 2) * (span / Math.max(1, rugCount)) + (random() - 0.5) * 0.8;
+    const lz = (random() - 0.5) * 2.2;
+    const worldX = landmark.position.x + lx;
+    const worldZ = landmark.position.z + lz;
+    const y = sampleTerrainHeight(ground, worldX, worldZ);
+    const w = 1.5 + random() * 0.9;
+    const d = 1.0 + random() * 0.6;
+    const cloth = baleMats[(i + 1) % baleMats.length];
+    if (i % 3 === 0) {
+      // A rolled rug: a cylinder laid on its side, ready to be unrolled.
+      const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, w * 0.9, 8), cloth);
+      roll.rotation.z = Math.PI / 2;
+      roll.position.set(lx, y + 0.16, lz);
+      roll.rotation.y = random() * Math.PI;
+      roll.castShadow = shadowsEnabled;
+      roll.receiveShadow = shadowsEnabled;
+      node.add(roll);
+    } else {
+      // An unrolled rug: a thin box with a slightly bumpy top.
+      const rug = new THREE.Mesh(new THREE.BoxGeometry(w, 0.035, d), cloth);
+      rug.position.set(lx, y + 0.02, lz);
+      rug.rotation.y = (random() - 0.5) * 0.3;
+      rug.receiveShadow = shadowsEnabled;
+      node.add(rug);
+      // A fold line: a second, narrower strip in a darker cloth.
+      const fold = new THREE.Mesh(
+        new THREE.BoxGeometry(w * 0.96, 0.02, d * 0.28),
+        baleMats[i % baleMats.length],
+      );
+      fold.position.set(lx, y + 0.045, lz);
+      fold.rotation.y = rug.rotation.y;
+      fold.receiveShadow = shadowsEnabled;
+      node.add(fold);
+    }
+  }
+
+  // ---- A bank of storage jars at one end ---------------------------------
+  const bankX = span * 0.55;
+  const bankZ = -1.2;
+  const bankY = sampleTerrainHeight(ground, landmark.position.x + bankX, landmark.position.z + bankZ);
+  for (let i = 0; i < 5; i += 1) {
+    const jr = 0.2 + (i % 3) * 0.05;
+    const jar = new THREE.Mesh(new THREE.SphereGeometry(jr, 8, 6), jarMat);
+    jar.scale.set(0.82, 1.3, 0.82);
+    jar.position.set(
+      bankX + (i % 3) * 0.5 - 0.5 + (random() - 0.5) * 0.12,
+      bankY + jr * 1.02,
+      bankZ + Math.floor(i / 3) * 0.5 + (random() - 0.5) * 0.12,
+    );
+    jar.castShadow = shadowsEnabled;
+    node.add(jar);
+  }
+  // A low mat under the jar bank.
+  const mat = new THREE.Mesh(
+    new THREE.BoxGeometry(1.7, 0.03, 1.3),
+    baleMats[baleMats.length - 1],
+  );
+  mat.position.set(bankX, bankY + 0.015, bankZ);
+  mat.receiveShadow = shadowsEnabled;
+  node.add(mat);
+
+  // ---- Stacked cloth bales on a low platform ------------------------------
+  const baleX = -span * 0.55;
+  const baleZ = 1.4;
+  const baleY = sampleTerrainHeight(ground, landmark.position.x + baleX, landmark.position.z + baleZ);
+  const platform = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.16, 1.5), palette.wood);
+  platform.position.set(baleX, baleY + 0.08, baleZ);
+  platform.castShadow = shadowsEnabled;
+  platform.receiveShadow = shadowsEnabled;
+  node.add(platform);
+  const baleStacks = 2 + Math.floor(random() * 2);
+  for (let s = 0; s < baleStacks; s += 1) {
+    const bx = baleX + (s - (baleStacks - 1) / 2) * 0.62;
+    for (let b = 0; b < 2 + (s % 2); b += 1) {
+      const bale = new THREE.Mesh(
+        new THREE.BoxGeometry(0.52, 0.3, 0.72),
+        baleMats[(s + b) % baleMats.length],
+      );
+      bale.position.set(bx + (random() - 0.5) * 0.05, baleY + 0.16 + 0.15 + b * 0.31, baleZ + (random() - 0.5) * 0.08);
+      bale.rotation.y = (random() - 0.5) * 0.22;
+      bale.castShadow = shadowsEnabled;
+      bale.receiveShadow = shadowsEnabled;
+      node.add(bale);
+    }
+  }
+}
+
 /** A cave mouth: rock masses framing a dark, walkable recess. */
 function buildCaveEntrance(
   node: THREE.Group,
@@ -789,9 +935,23 @@ function buildPalmGrove(
   trunks.receiveShadow = shadowsEnabled;
   fronds.castShadow = shadowsEnabled;
   fronds.receiveShadow = shadowsEnabled;
+
+  // Date bunches under the crown, and a different green for every tree: a
+  // grove of identical palms reads as a row of props.
+  const dateGeometry = createPalmDateGeometry();
+  const dateMaterial = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#c98b3c"),
+    roughness: 0.72,
+    metalness: 0,
+    emissive: 0x3a2408,
+    emissiveIntensity: 0.5,
+  });
+  const dates = new THREE.InstancedMesh(dateGeometry, dateMaterial, count * 3);
+  dates.castShadow = shadowsEnabled;
   const matrix = new THREE.Matrix4();
   const quaternion = new THREE.Quaternion();
   const euler = new THREE.Euler();
+  const tint = new THREE.Color();
 
   for (let i = 0; i < count; i += 1) {
     const angle = (i / count) * Math.PI * 2 + random() * 0.7;
@@ -802,7 +962,11 @@ function buildPalmGrove(
     const worldZ = landmark.position.z - lx * Math.sin(landmark.yaw ?? 0) + lz * Math.cos(landmark.yaw ?? 0);
     const y = sampleTerrainHeight(ground, worldX, worldZ);
     const scale = 0.78 + random() * 0.4;
-    euler.set((random() - 0.5) * 0.08, random() * Math.PI * 2, (random() - 0.5) * 0.08);
+    // The trunk leans: a palm that stands perfectly straight looks planted
+    // yesterday.
+    const lean = (random() - 0.5) * 0.16;
+    const leanDir = random() * Math.PI * 2;
+    euler.set(lean * Math.cos(leanDir), random() * Math.PI * 2, lean * Math.sin(leanDir));
     quaternion.setFromEuler(euler);
     matrix.compose(
       new THREE.Vector3(lx, y - sampleTerrainHeight(ground, landmark.position.x, landmark.position.z), lz),
@@ -811,15 +975,43 @@ function buildPalmGrove(
     );
     trunks.setMatrixAt(i, matrix);
     fronds.setMatrixAt(i, matrix);
+
+    // Each tree carries its own green: sun-bleached, deep, or half dry.
+    // The tint multiplies the material colour, so keep it at or below 1.0 -
+    // above that the crowns clamp to a flat neon wash.
+    const green = 0.8 + random() * 0.2;
+    tint.setRGB(green * (0.93 + random() * 0.07), green, green * (0.85 + random() * 0.15));
+    fronds.setColorAt(i, tint);
+
+    // Three bunches of dates, tucked under the crown.
+    for (let d = 0; d < 3; d += 1) {
+      const dateAngle = (d / 3) * Math.PI * 2 + random() * 0.6;
+      const dateMatrix = new THREE.Matrix4();
+      const datePosition = new THREE.Vector3(
+        Math.cos(dateAngle) * 0.26 * scale,
+        3.72 * scale,
+        Math.sin(dateAngle) * 0.26 * scale,
+      );
+      dateMatrix.compose(
+        datePosition,
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(0.2, dateAngle, 0.15)),
+        new THREE.Vector3(scale, scale, scale),
+      );
+      dates.setMatrixAt(i * 3 + d, dateMatrix);
+    }
   }
   trunks.instanceMatrix.needsUpdate = true;
   fronds.instanceMatrix.needsUpdate = true;
-  node.add(trunks, fronds);
+  dates.instanceMatrix.needsUpdate = true;
+  if (fronds.instanceColor) fronds.instanceColor.needsUpdate = true;
+  node.add(trunks, fronds, dates);
   disposables.push(() => {
     trunkGeometry.dispose();
     frondGeometry.dispose();
+    dateGeometry.dispose();
     trunkMaterial.dispose();
     frondMaterial.dispose();
+    dateMaterial.dispose();
     frondAlpha?.dispose();
   });
 

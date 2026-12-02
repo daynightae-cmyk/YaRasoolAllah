@@ -8,6 +8,12 @@
   background: #1a140d;
   overflow: hidden;
   contain: layout style paint;
+  /* A mobile FPS must not scroll, bounce or double-tap-zoom. `touch-action:
+     none` on the root covers every descendant (canvas + HUD + controls) so
+     a drag never leaks to the page. `overscroll-behavior` kills the rubber
+     band at the viewport edges on iOS/Android. */
+  touch-action: none;
+  overscroll-behavior: none;
 }
 
 .world.immersive {

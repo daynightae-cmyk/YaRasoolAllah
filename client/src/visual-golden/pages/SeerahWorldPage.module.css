@@ -261,9 +261,10 @@
 @media (pointer: coarse) {
   .worldLayer {
     /* The dock becomes three thin scrolling strips plus the reconstruction
-       plaque, so the world keeps most of the phone screen while the honest
-       label stays readable above the thumb controls. */
-    --world-bottom-space: 170px;
+       plaque. Measured on a 390×664 handset (iPhone 13 profile): the dock
+       is ~204px, so the clearance is 208 — at 170px the stick and action
+       cluster dipped UNDER the dock by ~12px. */
+    --world-bottom-space: 208px;
   }
 
   .dockDisclosure {

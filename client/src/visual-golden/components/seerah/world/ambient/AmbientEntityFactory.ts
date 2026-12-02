@@ -129,58 +129,128 @@ export class AmbientEntityFactory {
     return material;
   }
 
+  /**
+   * A stable, tiny integer hash of an id. Used to spread a deterministic
+   * subset of the column across visual variants (a banner bearer, a darker
+   * cloak) without any per-entity randomness that could change between runs.
+   */
+  private idHash(id: string): number {
+    let h = 2166136261;
+    for (let i = 0; i < id.length; i += 1) {
+      h ^= id.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
   private buildHuman(definition: AmbientEntityDefinition, group: THREE.Group, limbs: THREE.Group[]): void {
-    const palettes = [0x76523a, 0x8a6a4b, 0x5e6255, 0x806047, 0x6a5144];
-    const cloth = this.material(`human-cloth-${definition.role}-${definition.id.length % 3}`, palettes[definition.id.length % palettes.length]);
+    const infantry = definition.role === "infantry_unit";
+    // Soldiers read a shade duller and stiffer than the marketplace crowd.
+    const palettes = infantry
+      ? [0x6e6152, 0x75695a, 0x5f5a4e, 0x6b5d4b]
+      : [0x76523a, 0x8a6a4b, 0x5e6255, 0x806047, 0x6a5144];
+    const slot = this.idHash(definition.id) % palettes.length;
+    const cloth = this.material(`human-cloth-${definition.role}-${definition.id.length % 3}`, palettes[slot]);
+    const veil = this.material(`human-veil-${definition.role}`, palettes[(slot + 2) % palettes.length]);
     const dark = this.material("human-dark", 0x352b24);
-    const skin = this.material("anonymous-skin", 0x8f6d50);
-    const robe = this.mesh(this.geometry("human-robe", () => new THREE.CylinderGeometry(0.22, 0.34, 1.05, 8)), cloth);
-    robe.position.y = 0.68;
+    const leather = this.material("human-leather", 0x4a3826);
+
+    // A long robe from the shoulders to the ankles, slightly flared at the hem.
+    const robe = this.mesh(this.geometry("human-robe", () => new THREE.CylinderGeometry(0.2, 0.36, 1.16, 8)), cloth);
+    robe.position.y = 0.61;
     group.add(robe);
-    const torso = this.mesh(this.geometry("human-torso", () => new THREE.CapsuleGeometry(0.2, 0.36, 3, 7)), cloth);
-    torso.position.y = 1.18;
+    // A fuller chest mass under the cloth so the shoulders read, not a tube.
+    const torso = this.mesh(this.geometry("human-torso", () => new THREE.CapsuleGeometry(0.21, 0.3, 3, 7)), cloth);
+    torso.position.y = 1.22;
     group.add(torso);
-    const head = this.mesh(this.geometry("human-head", () => new THREE.SphereGeometry(0.145, 8, 6)), skin);
-    head.position.y = 1.65;
+    // A woven sash at the waist - a working figure always carries a belt.
+    const sash = this.mesh(this.geometry("human-sash", () => new THREE.TorusGeometry(0.215, 0.032, 5, 10)), leather);
+    sash.rotation.x = Math.PI / 2;
+    sash.position.y = 0.97;
+    group.add(sash);
+
+    // The head is fully covered: a veil-toned skull with NO skin and NO face,
+    // under a turban, so every figure is faceless by construction. This is the
+    // one line the project never crosses.
+    const head = this.mesh(this.geometry("human-head", () => new THREE.SphereGeometry(0.15, 9, 7)), veil);
+    head.position.y = 1.62;
     head.userData.noFacialIdentity = true;
     group.add(head);
-    const wrap = this.mesh(this.geometry("human-wrap", () => new THREE.SphereGeometry(0.151, 8, 4, 0, Math.PI * 2, 0, Math.PI * 0.48)), cloth);
-    wrap.position.y = 1.68;
-    group.add(wrap);
+    const turban = this.mesh(this.geometry("human-turban", () => new THREE.CylinderGeometry(0.156, 0.148, 0.1, 9)), veil);
+    turban.position.y = 1.7;
+    group.add(turban);
 
+    // Cloth sleeves on shoulder pivots (animated by the crowd manager); short
+    // leg stubs under the robe so the stride still reads.
     for (const side of [-1, 1]) {
       const armPivot = new THREE.Group();
-      armPivot.position.set(side * 0.25, 1.36, 0);
-      const arm = this.mesh(this.geometry("human-arm", () => new THREE.CapsuleGeometry(0.052, 0.43, 2, 5)), cloth);
-      arm.position.y = -0.26;
+      armPivot.position.set(side * 0.26, 1.4, 0);
+      const arm = this.mesh(this.geometry("human-arm", () => new THREE.CapsuleGeometry(0.05, 0.42, 2, 5)), cloth);
+      arm.position.y = -0.24;
       armPivot.add(arm);
       group.add(armPivot);
       limbs.push(armPivot);
       const legPivot = new THREE.Group();
-      legPivot.position.set(side * 0.11, 0.45, 0);
-      const leg = this.mesh(this.geometry("human-leg", () => new THREE.CapsuleGeometry(0.06, 0.42, 2, 5)), dark);
-      leg.position.y = -0.25;
+      legPivot.position.set(side * 0.11, 0.42, 0);
+      const leg = this.mesh(this.geometry("human-leg", () => new THREE.CapsuleGeometry(0.06, 0.4, 2, 5)), dark);
+      leg.position.y = -0.24;
       legPivot.add(leg);
       group.add(legPivot);
       limbs.push(legPivot);
     }
 
+    if (infantry) {
+      // A long spear held upright in the right hand and a round shield on the
+      // left arm: the column reads as soldiers, yet the spear is bare and the
+      // shield is blank - no emblem, banner-sigil or text names a faction.
+      const spear = this.mesh(this.geometry("infantry-spear", () => {
+        const shaft = new THREE.CylinderGeometry(0.017, 0.017, 2.1, 5);
+        const tip = new THREE.ConeGeometry(0.034, 0.15, 5);
+        tip.translate(0, 1.12, 0);
+        return mergeGeometries([shaft, tip], false)!;
+      }), leather);
+      spear.position.set(0.3, 1.12, 0.14);
+      spear.rotation.z = -0.06;
+      group.add(spear);
+      const shield = this.mesh(this.geometry("infantry-shield", () => new THREE.CylinderGeometry(0.2, 0.2, 0.04, 10)), this.material("infantry-shield", 0x6b4f33));
+      shield.rotation.x = Math.PI / 2;
+      shield.position.set(-0.3, 1.1, 0.16);
+      group.add(shield);
+      // A small, stable subset of the column carries a unit banner: a tall
+      // pole and a BLANK cloth field. Deterministic by id, unassigned, no text.
+      if (this.idHash(definition.id) % 6 === 0) {
+        const pole = this.mesh(this.geometry("banner-pole", () => new THREE.CylinderGeometry(0.02, 0.02, 2.7, 5)), this.material("banner-pole", 0x4a3a2a));
+        pole.position.set(0.34, 1.35, -0.02);
+        group.add(pole);
+        const fieldMat = this.material("banner-field", 0x7d6a4a);
+        fieldMat.side = THREE.DoubleSide;
+        const field = this.mesh(this.geometry("banner-field", () => new THREE.PlaneGeometry(0.5, 0.42)), fieldMat);
+        field.position.set(0.58, 2.3, -0.02);
+        group.add(field);
+      }
+    }
+    if (definition.role === "shepherd") {
+      const staff = this.mesh(this.geometry("shepherd-staff", () => new THREE.CylinderGeometry(0.02, 0.02, 1.5, 5)), leather);
+      staff.position.set(0.28, 0.82, 0.05);
+      staff.rotation.z = 0.05;
+      group.add(staff);
+    }
     if (definition.role === "porter" || definition.role === "caravan_worker") {
-      const bundle = this.mesh(this.geometry("porter-bundle", () => new THREE.BoxGeometry(0.38, 0.42, 0.22)), this.material("bundle", 0x756044));
-      bundle.position.set(0, 1.22, -0.24);
+      const bundle = this.mesh(this.geometry("porter-bundle", () => new THREE.BoxGeometry(0.4, 0.44, 0.24)), this.material("bundle", 0x756044));
+      bundle.position.set(0, 1.2, -0.26);
       bundle.rotation.z = 0.08;
       group.add(bundle);
     }
     if (definition.role === "water_carrier") {
-      const jar = this.mesh(this.geometry("water-jar", () => new THREE.SphereGeometry(0.16, 7, 5)), this.material("jar", 0x8a5937));
+      const jar = this.mesh(this.geometry("water-jar", () => new THREE.SphereGeometry(0.17, 7, 5)), this.material("jar", 0x8a5937));
       jar.scale.set(0.8, 1.25, 0.8);
-      jar.position.set(0.32, 0.92, 0.04);
+      jar.position.set(0.34, 0.9, 0.05);
       group.add(jar);
     }
     if (definition.role === "craftsman") {
-      const tool = this.mesh(this.geometry("craft-tool", () => new THREE.CylinderGeometry(0.025, 0.025, 0.48, 5)), dark);
-      tool.position.set(0.27, 0.98, 0.2);
-      tool.rotation.z = 0.55;
+      const tool = this.mesh(this.geometry("craft-tool", () => new THREE.CylinderGeometry(0.025, 0.025, 0.5, 5)), dark);
+      tool.position.set(0.27, 1.0, 0.2);
+      tool.rotation.z = 0.5;
       group.add(tool);
     }
   }
@@ -206,6 +276,29 @@ export class AmbientEntityFactory {
     const head = this.mesh(this.geometry(camel ? "camel-head" : "horse-head", () => new THREE.BoxGeometry(camel ? 0.28 : 0.3, 0.3, camel ? 0.52 : 0.58)), coat);
     head.position.set(0, camel ? 2.13 : 1.95, camel ? 1.14 : 1.08);
     group.add(head);
+    if (!camel) {
+      // A real horse reads past the box: a tapered muzzle, two ears, a full
+      // mane down the crest and a braided tail. The head is still only a head -
+      // no rider, no named figure, ever.
+      const muzzle = this.mesh(this.geometry("horse-muzzle", () => new THREE.BoxGeometry(0.22, 0.22, 0.3)), coat);
+      muzzle.position.set(0, 1.92, 1.38);
+      group.add(muzzle);
+      const earMat = this.material("horse-dark-coat", 0x45362b);
+      for (const side of [-1, 1]) {
+        const ear = this.mesh(this.geometry("horse-ear", () => new THREE.ConeGeometry(0.05, 0.14, 4)), earMat);
+        ear.position.set(side * 0.09, 2.16, 1.0);
+        ear.rotation.z = -side * 0.22;
+        group.add(ear);
+      }
+      const mane = this.mesh(this.geometry("horse-mane", () => new THREE.BoxGeometry(0.09, 0.72, 0.22)), earMat);
+      mane.position.set(0, 1.9, 0.6);
+      mane.rotation.x = 0.55;
+      group.add(mane);
+      const tail = this.mesh(this.geometry("horse-tail", () => new THREE.CapsuleGeometry(0.05, 0.5, 2, 5)), earMat);
+      tail.position.set(0, 0.98, -0.86);
+      tail.rotation.x = 0.32;
+      group.add(tail);
+    }
     for (const x of [-0.27, 0.27]) {
       for (const z of [-0.48, 0.5]) {
         const pivot = new THREE.Group();
@@ -215,13 +308,24 @@ export class AmbientEntityFactory {
         pivot.add(leg);
         group.add(pivot);
         limbs.push(pivot);
+        // A dark hoof at the leg end: the leg is a dark capsule, but the foot
+        // needs its own shape to stop the legs looking like stumps.
+        if (!camel) {
+          const hoof = this.mesh(this.geometry("horse-hoof", () => new THREE.BoxGeometry(0.09, 0.07, 0.13)), this.material("hoof", 0x241c16));
+          hoof.position.y = -0.97;
+          pivot.add(hoof);
+        }
       }
     }
     if (!camel && definition.role === "cavalry_unit") {
-      // A neutral pack saddle, never a rider mapped to a historical person.
-      const saddle = this.mesh(this.geometry("horse-saddle", () => new THREE.BoxGeometry(0.5, 0.12, 0.62)), this.material("saddle", 0x65432d));
-      saddle.position.set(0, 1.53, -0.05);
+      // A neutral pack saddle and a folded blanket over the withers, never a
+      // rider mapped to a historical person.
+      const saddle = this.mesh(this.geometry("horse-saddle", () => new THREE.BoxGeometry(0.48, 0.1, 0.66)), this.material("saddle", 0x65432d));
+      saddle.position.set(0, 1.52, -0.02);
       group.add(saddle);
+      const blanket = this.mesh(this.geometry("horse-blanket", () => new THREE.BoxGeometry(0.56, 0.06, 0.9)), this.material("blanket", 0x6e5b3f));
+      blanket.position.set(0, 1.58, -0.05);
+      group.add(blanket);
     }
   }
 
