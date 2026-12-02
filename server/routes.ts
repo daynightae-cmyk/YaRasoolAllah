@@ -2,6 +2,7 @@ import type { Express, Request, Response } from "express";
 import { z } from "zod";
 import {
   insertBookmarkSchema,
+  insertContentReviewSchema,
   insertPrayerTimesSchema,
   insertProgressSchema,
 } from "../shared/schema.js";
@@ -232,6 +233,136 @@ export function registerRoutes(app: Express): void {
       res.status(201).json(await storage.createPrayerSettings(settingsData));
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : "Prayer settings write failed";
+      res.status(400).json({ message, requestId: req.requestId });
+    }
+  });
+
+  /* ---- Quran ---- */
+  app.get("/api/content/surahs", async (req, res) => {
+    try {
+      const surahs = await storage.getAllSurahs();
+      res.json(surahs);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to load surahs";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
+  app.get("/api/content/surahs/:number/ayahs", async (req, res) => {
+    try {
+      const surahNumber = parseInt(req.params.number, 10);
+      if (!surahNumber) {
+        res.status(400).json({ message: "Invalid surah number", requestId: req.requestId });
+        return;
+      }
+      const ayahs = await storage.getAyahsBySurah(surahNumber);
+      res.json(ayahs);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to load ayahs";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
+  /* ---- Hadith ---- */
+  app.get("/api/content/hadith/collections", async (req, res) => {
+    try {
+      const collections = await storage.getAllHadithCollections();
+      res.json(collections);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to load hadith collections";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
+  app.get("/api/content/hadith/:collectionId/records", async (req, res) => {
+    try {
+      const records = await storage.getHadithRecordsByCollection(req.params.collectionId);
+      res.json(records);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to load hadith records";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
+  app.get("/api/content/hadith/search", async (req, res) => {
+    try {
+      const q = req.query.q as string;
+      if (!q || q.length < 2) {
+        res.json([]);
+        return;
+      }
+      const results = await storage.searchHadith(q);
+      res.json(results);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Hadith search failed";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
+  /* ---- Knowledge ---- */
+  app.get("/api/content/knowledge", async (req, res) => {
+    try {
+      const entries = await storage.getAllKnowledgeEntries();
+      res.json(entries);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to load knowledge entries";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
+  app.get("/api/content/knowledge/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id, 10);
+      const entry = await storage.getKnowledgeEntryById(id);
+      if (!entry) {
+        res.status(404).json({ message: "Knowledge entry not found", requestId: req.requestId });
+        return;
+      }
+      res.json(entry);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to load knowledge entry";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
+  app.get("/api/content/knowledge/category/:category", async (req, res) => {
+    try {
+      const entries = await storage.getKnowledgeEntriesByCategory(req.params.category);
+      res.json(entries);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to load knowledge by category";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
+  /* ---- Reviews ---- */
+  app.get("/api/content/reviews", async (req, res) => {
+    try {
+      const type = req.query.type as string;
+      const id = req.query.id as string;
+      if (!type || !id) {
+        res.status(400).json({ message: "type and id required", requestId: req.requestId });
+        return;
+      }
+      const reviews = await storage.getContentReviews(type, id);
+      res.json(reviews);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to load reviews";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
+  app.post("/api/content/reviews", authenticateToken, async (req: Request, res: Response) => {
+    try {
+      const { user } = req as AuthedRequest;
+      const reviewData = insertContentReviewSchema.parse({
+        ...req.body,
+        reviewerId: user.userId,
+      });
+      const review = await storage.createContentReview(reviewData);
+      res.status(201).json(review);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to create review";
       res.status(400).json({ message, requestId: req.requestId });
     }
   });

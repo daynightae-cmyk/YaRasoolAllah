@@ -1,9 +1,15 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, ilike, or } from "drizzle-orm";
 import {
   users,
   progress,
   bookmarks,
   prayerTimes,
+  quranSurahs,
+  quranAyahs,
+  hadithCollections,
+  hadithRecords,
+  knowledgeEntries,
+  contentReviews,
   type User,
   type InsertUser,
   type Progress,
@@ -12,6 +18,18 @@ import {
   type InsertBookmark,
   type PrayerTimes,
   type InsertPrayerTimes,
+  type QuranSurah,
+  type InsertQuranSurah,
+  type QuranAyah,
+  type InsertQuranAyah,
+  type HadithCollection,
+  type InsertHadithCollection,
+  type HadithRecord,
+  type InsertHadithRecord,
+  type KnowledgeEntry,
+  type InsertKnowledgeEntry,
+  type ContentReview,
+  type InsertContentReview,
 } from "../shared/schema.js";
 import { getDb } from "./db.js";
 import { getPersistenceMode } from "./env.js";
@@ -45,6 +63,31 @@ export interface IStorage {
     userId: number,
     updates: Partial<InsertPrayerTimes>,
   ): Promise<PrayerTimes | undefined>;
+
+  /* ---- Quran ---- */
+  getAllSurahs(): Promise<QuranSurah[]>;
+  getSurahByNumber(number: number): Promise<QuranSurah | undefined>;
+  getAyahsBySurah(surahNumber: number): Promise<QuranAyah[]>;
+
+  /* ---- Hadith ---- */
+  getAllHadithCollections(): Promise<HadithCollection[]>;
+  getHadithCollectionById(id: string): Promise<HadithCollection | undefined>;
+  getHadithRecordsByCollection(
+    collectionId: string,
+  ): Promise<HadithRecord[]>;
+  searchHadith(query: string): Promise<HadithRecord[]>;
+
+  /* ---- Knowledge ---- */
+  getAllKnowledgeEntries(): Promise<KnowledgeEntry[]>;
+  getKnowledgeEntryById(id: number): Promise<KnowledgeEntry | undefined>;
+  getKnowledgeEntriesByCategory(category: string): Promise<KnowledgeEntry[]>;
+
+  /* ---- Reviews ---- */
+  getContentReviews(
+    contentType: string,
+    contentId: string,
+  ): Promise<ContentReview[]>;
+  createContentReview(review: InsertContentReview): Promise<ContentReview>;
 }
 
 export class MemStorage implements IStorage {
@@ -52,20 +95,44 @@ export class MemStorage implements IStorage {
   private progress: Map<number, Progress>;
   private bookmarks: Map<number, Bookmark>;
   private prayerSettings: Map<number, PrayerTimes>;
+  private quranSurahs: Map<number, QuranSurah>;
+  private quranAyahs: Map<number, QuranAyah>;
+  private hadithCollections: Map<string, HadithCollection>;
+  private hadithRecords: Map<number, HadithRecord>;
+  private knowledgeEntries: Map<number, KnowledgeEntry>;
+  private contentReviews: Map<number, ContentReview>;
   private currentUserId: number;
   private currentProgressId: number;
   private currentBookmarkId: number;
   private currentPrayerSettingsId: number;
+  private currentSurahId: number;
+  private currentAyahId: number;
+  private currentHadithCollectionId: number;
+  private currentHadithRecordId: number;
+  private currentKnowledgeId: number;
+  private currentReviewId: number;
 
   constructor() {
     this.users = new Map();
     this.progress = new Map();
     this.bookmarks = new Map();
     this.prayerSettings = new Map();
+    this.quranSurahs = new Map();
+    this.quranAyahs = new Map();
+    this.hadithCollections = new Map();
+    this.hadithRecords = new Map();
+    this.knowledgeEntries = new Map();
+    this.contentReviews = new Map();
     this.currentUserId = 1;
     this.currentProgressId = 1;
     this.currentBookmarkId = 1;
     this.currentPrayerSettingsId = 1;
+    this.currentSurahId = 1;
+    this.currentAyahId = 1;
+    this.currentHadithCollectionId = 1;
+    this.currentHadithRecordId = 1;
+    this.currentKnowledgeId = 1;
+    this.currentReviewId = 1;
   }
 
   async getUser(id: number): Promise<User | undefined> {
@@ -192,6 +259,99 @@ export class MemStorage implements IStorage {
     this.prayerSettings.set(settings.id, updatedSettings);
     return updatedSettings;
   }
+
+  /* ---- Quran ---- */
+  async getAllSurahs(): Promise<QuranSurah[]> {
+    return Array.from(this.quranSurahs.values()).sort(
+      (a, b) => a.number - b.number,
+    );
+  }
+
+  async getSurahByNumber(number: number): Promise<QuranSurah | undefined> {
+    return this.quranSurahs.get(number);
+  }
+
+  async getAyahsBySurah(surahNumber: number): Promise<QuranAyah[]> {
+    return Array.from(this.quranAyahs.values())
+      .filter((a) => a.surahNumber === surahNumber)
+      .sort((a, b) => a.ayahNumber - b.ayahNumber);
+  }
+
+  /* ---- Hadith ---- */
+  async getAllHadithCollections(): Promise<HadithCollection[]> {
+    return Array.from(this.hadithCollections.values());
+  }
+
+  async getHadithCollectionById(
+    id: string,
+  ): Promise<HadithCollection | undefined> {
+    return this.hadithCollections.get(id);
+  }
+
+  async getHadithRecordsByCollection(
+    collectionId: string,
+  ): Promise<HadithRecord[]> {
+    return Array.from(this.hadithRecords.values())
+      .filter((r) => r.collectionId === collectionId)
+      .sort((a, b) => a.hadithNumber - b.hadithNumber);
+  }
+
+  async searchHadith(query: string): Promise<HadithRecord[]> {
+    const q = query.toLowerCase();
+    return Array.from(this.hadithRecords.values()).filter(
+      (r) =>
+        r.textAr.toLowerCase().includes(q) ||
+        r.narratorAr.toLowerCase().includes(q) ||
+        r.bookNameAr.toLowerCase().includes(q) ||
+        r.chapterNameAr.toLowerCase().includes(q),
+    );
+  }
+
+  /* ---- Knowledge ---- */
+  async getAllKnowledgeEntries(): Promise<KnowledgeEntry[]> {
+    return Array.from(this.knowledgeEntries.values()).sort(
+      (a, b) => a.id - b.id,
+    );
+  }
+
+  async getKnowledgeEntryById(
+    id: number,
+  ): Promise<KnowledgeEntry | undefined> {
+    return this.knowledgeEntries.get(id);
+  }
+
+  async getKnowledgeEntriesByCategory(
+    category: string,
+  ): Promise<KnowledgeEntry[]> {
+    return Array.from(this.knowledgeEntries.values())
+      .filter((e) => e.category === category)
+      .sort((a, b) => a.id - b.id);
+  }
+
+  /* ---- Reviews ---- */
+  async getContentReviews(
+    contentType: string,
+    contentId: string,
+  ): Promise<ContentReview[]> {
+    return Array.from(this.contentReviews.values()).filter(
+      (r) => r.contentType === contentType && r.contentId === contentId,
+    );
+  }
+
+  async createContentReview(
+    review: InsertContentReview,
+  ): Promise<ContentReview> {
+    const id = this.currentReviewId++;
+    const entry: ContentReview = {
+      ...review,
+      id,
+      reviewerId: review.reviewerId ?? null,
+      decisionNote: review.decisionNote ?? null,
+      reviewedAt: new Date(),
+    };
+    this.contentReviews.set(id, entry);
+    return entry;
+  }
 }
 
 export class PgStorage implements IStorage {
@@ -301,6 +461,120 @@ export class PgStorage implements IStorage {
       .update(prayerTimes)
       .set({ ...updates, updatedAt: new Date() })
       .where(eq(prayerTimes.userId, userId))
+      .returning();
+    return item;
+  }
+
+  /* ---- Quran ---- */
+  async getAllSurahs(): Promise<QuranSurah[]> {
+    return await this.db.select().from(quranSurahs).orderBy(quranSurahs.number);
+  }
+
+  async getSurahByNumber(number: number): Promise<QuranSurah | undefined> {
+    const [item] = await this.db
+      .select()
+      .from(quranSurahs)
+      .where(eq(quranSurahs.number, number));
+    return item ?? undefined;
+  }
+
+  async getAyahsBySurah(surahNumber: number): Promise<QuranAyah[]> {
+    return await this.db
+      .select()
+      .from(quranAyahs)
+      .where(eq(quranAyahs.surahNumber, surahNumber))
+      .orderBy(quranAyahs.ayahNumber);
+  }
+
+  /* ---- Hadith ---- */
+  async getAllHadithCollections(): Promise<HadithCollection[]> {
+    return await this.db.select().from(hadithCollections);
+  }
+
+  async getHadithCollectionById(
+    id: string,
+  ): Promise<HadithCollection | undefined> {
+    const [item] = await this.db
+      .select()
+      .from(hadithCollections)
+      .where(eq(hadithCollections.id, id));
+    return item ?? undefined;
+  }
+
+  async getHadithRecordsByCollection(
+    collectionId: string,
+  ): Promise<HadithRecord[]> {
+    return await this.db
+      .select()
+      .from(hadithRecords)
+      .where(eq(hadithRecords.collectionId, collectionId))
+      .orderBy(hadithRecords.hadithNumber);
+  }
+
+  async searchHadith(query: string): Promise<HadithRecord[]> {
+    return await this.db
+      .select()
+      .from(hadithRecords)
+      .where(
+        or(
+          ilike(hadithRecords.textAr, `%${query}%`),
+          ilike(hadithRecords.narratorAr, `%${query}%`),
+          ilike(hadithRecords.bookNameAr, `%${query}%`),
+          ilike(hadithRecords.chapterNameAr, `%${query}%`),
+        ),
+      );
+  }
+
+  /* ---- Knowledge ---- */
+  async getAllKnowledgeEntries(): Promise<KnowledgeEntry[]> {
+    return await this.db
+      .select()
+      .from(knowledgeEntries)
+      .orderBy(knowledgeEntries.id);
+  }
+
+  async getKnowledgeEntryById(
+    id: number,
+  ): Promise<KnowledgeEntry | undefined> {
+    const [item] = await this.db
+      .select()
+      .from(knowledgeEntries)
+      .where(eq(knowledgeEntries.id, id));
+    return item ?? undefined;
+  }
+
+  async getKnowledgeEntriesByCategory(
+    category: string,
+  ): Promise<KnowledgeEntry[]> {
+    return await this.db
+      .select()
+      .from(knowledgeEntries)
+      .where(eq(knowledgeEntries.category, category))
+      .orderBy(knowledgeEntries.id);
+  }
+
+  /* ---- Reviews ---- */
+  async getContentReviews(
+    contentType: string,
+    contentId: string,
+  ): Promise<ContentReview[]> {
+    return await this.db
+      .select()
+      .from(contentReviews)
+      .where(
+        and(
+          eq(contentReviews.contentType, contentType),
+          eq(contentReviews.contentId, contentId),
+        ),
+      );
+  }
+
+  async createContentReview(
+    review: InsertContentReview,
+  ): Promise<ContentReview> {
+    const [item] = await this.db
+      .insert(contentReviews)
+      .values(review)
       .returning();
     return item;
   }

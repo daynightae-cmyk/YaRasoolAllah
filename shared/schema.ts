@@ -270,6 +270,101 @@ export const insertProviderResourceRegistryEntrySchema = createInsertSchema(
   providerResourceRegistryEntries,
 );
 
+/* ------------------------------------------------------------------ */
+/*  Quran tables                                                      */
+/* ------------------------------------------------------------------ */
+export const quranSurahs = pgTable("quran_surahs", {
+  id: serial("id").primaryKey(),
+  number: integer("number").notNull().unique(),
+  nameAr: text("name_ar").notNull(),
+  nameEn: text("name_en").notNull(),
+  revelationType: text("revelation_type").notNull(), // "meccan" | "medinan"
+  ayahCount: integer("ayah_count").notNull(),
+  source: text("source").notNull().default("tanzil"),
+  sourceUrl: text("source_url"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const quranAyahs = pgTable("quran_ayahs", {
+  id: serial("id").primaryKey(),
+  surahNumber: integer("surah_number").notNull().references(() => quranSurahs.number),
+  ayahNumber: integer("ayah_number").notNull(),
+  textAr: text("text_ar").notNull(),
+  translationEn: text("translation_en"),
+  transliteration: text("transliteration"),
+  source: text("source").notNull().default("tanzil"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+/* ------------------------------------------------------------------ */
+/*  Hadith tables                                                     */
+/* ------------------------------------------------------------------ */
+export const hadithCollections = pgTable("hadith_collections", {
+  id: text("id").primaryKey(), // "bukhari", "muslim", ...
+  nameAr: text("name_ar").notNull(),
+  nameEn: text("name_en").notNull(),
+  compiler: text("compiler").notNull(),
+  totalHadithCount: integer("total_hadith_count").notNull(),
+  descriptionAr: text("description_ar"),
+  descriptionEn: text("description_en"),
+  isAvailable: boolean("is_available").notNull().default(false),
+  source: text("source").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const hadithRecords = pgTable("hadith_records", {
+  id: serial("id").primaryKey(),
+  collectionId: text("collection_id").notNull().references(() => hadithCollections.id),
+  bookNumber: integer("book_number").notNull(),
+  bookNameAr: text("book_name_ar").notNull(),
+  chapterNameAr: text("chapter_name_ar").notNull(),
+  hadithNumber: integer("hadith_number").notNull(),
+  narratorAr: text("narrator_ar").notNull(),
+  textAr: text("text_ar").notNull(),
+  textEn: text("text_en"),
+  gradeAr: text("grade_ar").notNull(),
+  gradeEn: text("grade_en"),
+  gradeSource: text("grade_source").notNull(),
+  gradeAssessor: text("grade_assessor"),
+  editorialReviewStatus: text("editorial_review_status").notNull().default("pending_review"),
+  contentAvailability: text("content_availability").notNull().default("development_sample"),
+  provenance: text("provenance").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+/* ------------------------------------------------------------------ */
+/*  Knowledge entries & reviews                                       */
+/* ------------------------------------------------------------------ */
+export const knowledgeEntries = pgTable("knowledge_entries", {
+  id: serial("id").primaryKey(),
+  category: text("category").notNull(),
+  titleAr: text("title_ar").notNull(),
+  titleEn: text("title_en").notNull(),
+  contentAr: text("content_ar").notNull(),
+  contentEn: text("content_en"),
+  summaryAr: text("summary_ar").notNull(),
+  summaryEn: text("summary_en"),
+  source: text("source").notNull(),
+  sourceUrl: text("source_url"),
+  reviewStatus: text("review_status").notNull().default("pending_review"),
+  reviewNote: text("review_note"),
+  tags: jsonb("tags").default([]),
+  difficulty: text("difficulty").notNull().default("beginner"),
+  readTimeMinutes: integer("read_time_minutes").notNull().default(0),
+  relatedIds: jsonb("related_ids").default([]),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const contentReviews = pgTable("content_reviews", {
+  id: serial("id").primaryKey(),
+  contentType: text("content_type").notNull(), // "quran" | "hadith" | "knowledge"
+  contentId: text("content_id").notNull(),
+  reviewerId: integer("reviewer_id").references(() => users.id),
+  decision: text("decision").notNull(), // "approved" | "rejected" | "pending"
+  decisionNote: text("decision_note"),
+  reviewedAt: timestamp("reviewed_at").defaultNow(),
+});
+
 // Types
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -312,3 +407,48 @@ export type ProviderResourceRegistryRow =
 export type InsertProviderResourceRegistryRow = z.infer<
   typeof insertProviderResourceRegistryEntrySchema
 >;
+
+export type QuranSurah = typeof quranSurahs.$inferSelect;
+export type InsertQuranSurah = z.infer<typeof insertQuranSurahSchema>;
+export type QuranAyah = typeof quranAyahs.$inferSelect;
+export type InsertQuranAyah = z.infer<typeof insertQuranAyahSchema>;
+
+export type HadithCollection = typeof hadithCollections.$inferSelect;
+export type InsertHadithCollection = z.infer<typeof insertHadithCollectionSchema>;
+export type HadithRecord = typeof hadithRecords.$inferSelect;
+export type InsertHadithRecord = z.infer<typeof insertHadithRecordSchema>;
+
+export type KnowledgeEntry = typeof knowledgeEntries.$inferSelect;
+export type InsertKnowledgeEntry = z.infer<typeof insertKnowledgeEntrySchema>;
+export type ContentReview = typeof contentReviews.$inferSelect;
+export type InsertContentReview = z.infer<typeof insertContentReviewSchema>;
+
+/* ------------------------------------------------------------------ */
+/*  Insert schemas for new tables                                     */
+/* ------------------------------------------------------------------ */
+export const insertQuranSurahSchema = createInsertSchema(quranSurahs).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertQuranAyahSchema = createInsertSchema(quranAyahs).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertHadithCollectionSchema = createInsertSchema(hadithCollections).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertHadithRecordSchema = createInsertSchema(hadithRecords).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertKnowledgeEntrySchema = createInsertSchema(knowledgeEntries).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertContentReviewSchema = createInsertSchema(contentReviews).omit({
+  id: true,
+  reviewedAt: true,
+});
