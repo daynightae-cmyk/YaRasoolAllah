@@ -1,0 +1,165 @@
+/* ==========================================================================
+   WORLD TOUCH CONTROLS — تحكّم الهاتف
+   Visible, thumb-sized controls for the Living Seerah World. Hidden entirely
+   on pointer devices, where the keyboard and mouse remain the real input.
+   ========================================================================== */
+
+.controls {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  font-family: var(--font-cairo, "Cairo", system-ui, sans-serif);
+}
+
+.controls > * {
+  pointer-events: auto;
+}
+
+/* --- Look surface (right half) ------------------------------------------- */
+.lookZone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 56%;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.lookHint {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgba(212, 160, 23, 0.22);
+  border-radius: 999px;
+  background: rgba(10, 8, 6, 0.42);
+  color: rgba(245, 239, 230, 0.55);
+  font-size: 0.66rem;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* --- Movement stick (left thumb) ----------------------------------------- */
+.stick {
+  position: absolute;
+  left: 18px;
+  bottom: calc(var(--world-bottom-space, 0px) + 22px + env(safe-area-inset-bottom, 0px));
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(212, 160, 23, 0.12), transparent 62%),
+    radial-gradient(circle at 50% 50%, rgba(12, 22, 18, 0.72), rgba(6, 10, 8, 0.82));
+  border: 1px solid rgba(212, 160, 23, 0.34);
+  box-shadow:
+    0 12px 30px -14px rgba(0, 0, 0, 0.9),
+    inset 0 0 26px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.stickRing {
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border: 1px dashed rgba(232, 197, 71, 0.22);
+  pointer-events: none;
+}
+
+.stickKnob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #f2d98f;
+  background: linear-gradient(160deg, rgba(48, 38, 16, 0.95), rgba(16, 12, 6, 0.95));
+  border: 1px solid rgba(232, 197, 71, 0.55);
+  box-shadow:
+    0 8px 18px -8px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 235, 180, 0.25);
+  pointer-events: none;
+  transition: transform 90ms linear;
+}
+
+.stickLabel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  text-align: center;
+  font-size: 0.62rem;
+  color: rgba(245, 239, 230, 0.6);
+  pointer-events: none;
+}
+
+/* --- Action cluster ------------------------------------------------------- */
+.actions {
+  position: absolute;
+  right: 14px;
+  bottom: calc(var(--world-bottom-space, 0px) + 20px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.action {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 66px;
+  min-height: 66px;
+  padding: 0.35rem 0.2rem;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 160, 23, 0.34);
+  background: linear-gradient(160deg, rgba(24, 19, 10, 0.86), rgba(8, 7, 5, 0.9));
+  color: #f2d98f;
+  font-family: inherit;
+  font-size: 0.62rem;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.action:active,
+.actionOn {
+  border-color: rgba(232, 197, 71, 0.9);
+  background: linear-gradient(160deg, rgba(88, 66, 20, 0.92), rgba(38, 28, 8, 0.94));
+  color: #ffe9a8;
+}
+
+.actionInteract {
+  border-color: rgba(232, 197, 71, 0.85);
+  background: linear-gradient(160deg, #d4a017, #8a6410);
+  color: #1a1405;
+  font-weight: 700;
+}
+
+/* Touch devices only — a desktop never sees this layer. */
+@media (pointer: coarse) {
+  .controls {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stickKnob {
+    transition: none;
+  }
+}

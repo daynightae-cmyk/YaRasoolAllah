@@ -104,6 +104,15 @@ export class FirstPersonController {
   private gamepadLook = { x: 0, y: 0 };
   private gamepadButtons = { sprint: false, crouch: false, jump: false };
 
+  /** On-screen analog stick (x: right+, y: back+; magnitude 0..1). */
+  private touchAnalog = { x: 0, y: 0 };
+  /** Accumulated look-pad drag in pixels; consumed on the next frame. */
+  private touchLookDelta = { x: 0, y: 0 };
+  private touchSprint = false;
+  private touchJump = false;
+  /** True while the on-screen controls own the touch surface. */
+  private externalTouch = false;
+
   private interactionPoints: Array<{
     id: string;
     position: THREE.Vector3;
@@ -277,6 +286,20 @@ export class FirstPersonController {
       this.applyLook(gl.x * deltaTime * 900, gl.y * deltaTime * 700, MOUSE_SENSITIVITY);
       this.options.onMotionInput?.();
     }
+    // On-screen look pad: the drag accumulated since the last frame.
+    if (
+      this.inputEnabled &&
+      (this.touchLookDelta.x !== 0 || this.touchLookDelta.y !== 0)
+    ) {
+      this.applyLook(
+        this.touchLookDelta.x,
+        this.touchLookDelta.y,
+        TOUCH_LOOK_SENSITIVITY,
+      );
+      this.touchLookDelta.x = 0;
+      this.touchLookDelta.y = 0;
+      this.options.onMotionInput?.();
+    }
     this.computeWishDirection();
     if (this.wishDir.lengthSq() > 0) this.options.onMotionInput?.();
     this.applyHorizontalMotion(deltaTime);
@@ -302,6 +325,14 @@ export class FirstPersonController {
         this.wishDir.x += gm.x;
         this.wishDir.z += gm.y;
       }
+      // On-screen analog stick (y positive = backward, matching the pad).
+      const ta = this.touchAnalog;
+      const taMag = Math.hypot(ta.x, ta.y);
+      if (taMag > 0.08) {
+        const strength = Math.min(1, taMag);
+        this.wishDir.x += ta.x * strength;
+        this.wishDir.z += ta.y * strength;
+      }
     }
     if (this.wishDir.lengthSq() > 0) {
       this.wishDir.normalize();
@@ -319,7 +350,7 @@ export class FirstPersonController {
       this.inputEnabled && (this.input.crouch || this.gamepadButtons.crouch);
     this.state.sprinting =
       this.inputEnabled &&
-      (this.input.sprint || this.gamepadButtons.sprint) &&
+      (this.input.sprint || this.gamepadButtons.sprint || this.touchSprint) &&
       !this.state.crouching &&
       this.state.onGround;
 
@@ -357,7 +388,7 @@ export class FirstPersonController {
 
   private applyVerticalMotion(dt: number): void {
     const vel = this.state.velocity;
-    const jumpHeld = this.input.jump || this.gamepadButtons.jump;
+    const jumpHeld = this.input.jump || this.gamepadButtons.jump || this.touchJump;
     if (this.inputEnabled && jumpHeld && !this.prevJump && this.state.onGround) {
       vel.y = JUMP_VELOCITY;
       this.state.onGround = false;
@@ -578,6 +609,53 @@ export class FirstPersonController {
     this.gamepadButtons.jump = Boolean(buttons.jump);
   }
 
+  /**
+   * Hand the touch surface to the on-screen controls.
+   *
+   * The window-level touch fallback (left half walks, right half looks) is
+   * invisible and unusable on a handset. When the visible stick and look pad
+   * are mounted they own every touch, so the two systems never fight over
+   * the same finger.
+   */
+  setExternalTouch(active: boolean): void {
+    this.externalTouch = active;
+    if (active) {
+      this.touchAnalog.x = 0;
+      this.touchAnalog.y = 0;
+      this.touchLookDelta.x = 0;
+      this.touchLookDelta.y = 0;
+      this.touchSprint = false;
+      this.touchJump = false;
+    }
+  }
+
+  /** Feed the on-screen analog stick: x right+, y back+, magnitude 0..1. */
+  setTouchMove(x: number, y: number): void {
+    const mag = Math.hypot(x, y);
+    if (mag > 1) {
+      x /= mag;
+      y /= mag;
+    }
+    this.touchAnalog.x = x;
+    this.touchAnalog.y = y;
+  }
+
+  /** Feed a look-pad drag (pixels). */
+  addTouchLook(dx: number, dy: number): void {
+    this.touchLookDelta.x += dx;
+    this.touchLookDelta.y += dy;
+  }
+
+  /** Hold-to-sprint from the on-screen button. */
+  setTouchSprint(active: boolean): void {
+    this.touchSprint = active;
+  }
+
+  /** Hold-to-jump from the on-screen button. */
+  setTouchJump(down: boolean): void {
+    this.touchJump = down;
+  }
+
   requestPointerLock(canvas: HTMLCanvasElement): void {
     if (this.pointerLocked) return;
     try {
@@ -589,6 +667,7 @@ export class FirstPersonController {
   }
 
   handleTouchStart(event: TouchEvent): void {
+    if (this.externalTouch) return;
     for (const touch of Array.from(event.changedTouches)) {
       if (touch.clientX < window.innerWidth / 2) {
         if (this.touchMoveId === null) {
@@ -604,6 +683,7 @@ export class FirstPersonController {
   }
 
   handleTouchMove(event: TouchEvent): void {
+    if (this.externalTouch) return;
     for (const touch of Array.from(event.changedTouches)) {
       if (touch.identifier === this.touchMoveId) {
         let dx = touch.clientX - this.touchMoveStart.x;
@@ -630,6 +710,7 @@ export class FirstPersonController {
   }
 
   handleTouchEnd(event: TouchEvent): void {
+    if (this.externalTouch) return;
     for (const touch of Array.from(event.changedTouches)) {
       if (touch.identifier === this.touchMoveId) {
         this.touchMoveId = null;

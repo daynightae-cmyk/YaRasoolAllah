@@ -65,11 +65,15 @@ interface LandmarkPalette {
   disposables: Array<() => void>;
 }
 
-function createPalette(config: WorldSceneConfig, seed: number): LandmarkPalette {
-  const mudTexture = createProceduralTexture("mud-brick", { size: 256, seed: seed + 3 });
-  const plasterTexture = createProceduralTexture("plaster", { size: 256, seed: seed + 4 });
-  const woodTexture = createProceduralTexture("wood", { size: 128, seed: seed + 5 });
-  const rockTexture = createProceduralTexture("rock", { size: 256, seed: seed + 6 });
+function createPalette(
+  config: WorldSceneConfig,
+  seed: number,
+  textureScale = 1,
+): LandmarkPalette {
+  const mudTexture = createProceduralTexture("mud-brick", { size: Math.round(256 * textureScale), seed: seed + 3 });
+  const plasterTexture = createProceduralTexture("plaster", { size: Math.round(256 * textureScale), seed: seed + 4 });
+  const woodTexture = createProceduralTexture("wood", { size: Math.round(128 * textureScale), seed: seed + 5 });
+  const rockTexture = createProceduralTexture("rock", { size: Math.round(256 * textureScale), seed: seed + 6 });
 
   const mud = new THREE.MeshStandardMaterial({
     color: new THREE.Color("#a9885f"),
@@ -210,6 +214,7 @@ export function createWorldLandmarks(
   ground: THREE.Mesh,
   graphicsTier: WorldGraphicsTier,
   shadowsEnabled: boolean,
+  textureScale = 1,
 ): WorldLandmarkBuild {
   const group = new THREE.Group();
   group.name = "world-landmarks";
@@ -221,7 +226,7 @@ export function createWorldLandmarks(
     return { group, collisionShapes, disposables };
   }
 
-  const palette = createPalette(config, config.seed + 77);
+  const palette = createPalette(config, config.seed + 77, textureScale);
   disposables.push(...palette.disposables);
 
   for (const landmark of landmarks) {

@@ -37,10 +37,17 @@ export class WorldParticleSystem {
   private time = 0;
   private reducedMotion = false;
 
-  constructor(context: WorldRuntimeContext, config: WorldParticleSystemConfig) {
+  constructor(
+    context: WorldRuntimeContext,
+    config: WorldParticleSystemConfig,
+    densityScale = 1,
+  ) {
     this.context = context;
     this.config = {
-      count: config.count,
+      count: Math.max(
+        8,
+        Math.round(config.count * THREE.MathUtils.clamp(densityScale, 0.25, 1)),
+      ),
       area: config.area,
       particleSize: config.particleSize,
       color: config.color,
@@ -463,8 +470,16 @@ function makeGlowTexture(color: THREE.Color): THREE.CanvasTexture {
  *  size/opacity/phase attributes actually drive the rendering, motion is
  *  computed on the GPU from uTime (zero per-frame CPU work), and each mote
  *  oscillates around a fixed anchor so nothing ever drifts away. */
-export function createDustMotes(config: WorldSceneConfig, graphicsTier: WorldGraphicsTier): THREE.Points {
-  const count = graphicsTier === "low" ? 40 : graphicsTier === "high" ? 180 : 100;
+export function createDustMotes(
+  config: WorldSceneConfig,
+  graphicsTier: WorldGraphicsTier,
+  densityScale = 1,
+): THREE.Points {
+  const baseCount = graphicsTier === "low" ? 40 : graphicsTier === "high" ? 180 : 100;
+  const count = Math.max(
+    12,
+    Math.round(baseCount * THREE.MathUtils.clamp(densityScale, 0.25, 1)),
+  );
   const geometry = new THREE.BufferGeometry();
   const positions = new Float32Array(count * 3);
   const sizes = new Float32Array(count);
@@ -578,8 +593,13 @@ export function createHemisphereLight(config: WorldSceneConfig): THREE.Hemispher
 export function createNightStars(
   config: WorldSceneConfig,
   graphicsTier: WorldGraphicsTier,
+  densityScale = 1,
 ): THREE.Points {
-  const count = graphicsTier === "low" ? 220 : graphicsTier === "high" ? 900 : 520;
+  const baseCount = graphicsTier === "low" ? 220 : graphicsTier === "high" ? 900 : 520;
+  const count = Math.max(
+    90,
+    Math.round(baseCount * THREE.MathUtils.clamp(densityScale, 0.25, 1)),
+  );
   const radius = Math.max(config.bounds.width, config.bounds.depth) * 0.95;
 
   const geometry = new THREE.BufferGeometry();
@@ -704,8 +724,13 @@ export class FootstepDust {
   constructor(
     private readonly context: WorldRuntimeContext,
     graphicsTier: WorldGraphicsTier,
+    densityScale = 1,
   ) {
-    const count = graphicsTier === "low" ? 8 : graphicsTier === "high" ? 28 : 16;
+    const baseCount = graphicsTier === "low" ? 8 : graphicsTier === "high" ? 28 : 16;
+    const count = Math.max(
+      4,
+      Math.round(baseCount * THREE.MathUtils.clamp(densityScale, 0.25, 1)),
+    );
     this.texture = makeSoftPuffTexture();
 
     for (let i = 0; i < count; i++) {

@@ -14,7 +14,7 @@
  */
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Compass, Volume2, VolumeX, Settings, LogOut, Minimize2, Maximize2, Route, Wind, Sun, Eye, Sparkles } from "lucide-react";
+import { Compass, Volume2, VolumeX, Settings, LogOut, Minimize2, Maximize2, Route, Wind, Sun, Eye, Sparkles, ChevronDown } from "lucide-react";
 import type { WorldPlayerState, WorldGraphicsTier, InteractionPrompt } from "./world-types";
 import type { WorldEnvironmentSnapshot } from "./WorldEnvironment";
 import type { WorldVitalitySnapshot } from "./WorldVitality";
@@ -99,6 +99,12 @@ export function WorldHUD({
   // The unified station log (all sections of the institution).
   const [stationsOpen, setStationsOpen] = useState(false);
   const [visitedScenes, setVisitedScenes] = useState<string[]>([]);
+  /**
+   * The environment card is a table of five readings. On a handset that
+   * table is a third of the screen, so it starts folded into a single line
+   * (time · weather · the place's pulse) and opens on demand.
+   */
+  const [environmentOpen, setEnvironmentOpen] = useState(false);
   // Coordinates stay available for diagnostics via the HUD data attribute.
   const showCoordinates = false;
 
@@ -112,6 +118,12 @@ export function WorldHUD({
   useEffect(() => {
     setVisitedScenes(getVisitedScenes());
   }, [currentSceneId]);
+
+  // A handset starts with the readings folded; a desktop keeps them open.
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    setEnvironmentOpen(!window.matchMedia("(pointer: coarse)").matches);
+  }, []);
 
   // Keyboard shortcuts: Escape (exit) and M (mute) are owned by the world
   // component; C is crouch in the controller. The HUD binds no global keys.
@@ -187,39 +199,58 @@ export function WorldHUD({
             data-weather={environment.weather}
             data-vitality={vitality?.labelAr}
           >
-            <div className={styles.environmentTitle}>
+            <button
+              type="button"
+              className={styles.environmentTitle}
+              onClick={() => setEnvironmentOpen((open) => !open)}
+              aria-expanded={environmentOpen}
+              aria-label="حسّ المكان"
+              title="حسّ المكان"
+            >
               <Sun size={13} aria-hidden />
               <span>حسّ المكان</span>
-            </div>
-            <dl className={styles.environmentList}>
-              <div className={styles.environmentRow}>
-                <dt>الوقت</dt>
-                <dd>{environment.phaseAr}</dd>
+              <span className={styles.environmentSummary}>
+                {environment.phaseAr} · {environment.weatherAr}
+              </span>
+              <ChevronDown
+                size={14}
+                aria-hidden
+                className={environmentOpen ? styles.chevronOpen : styles.chevron}
+              />
+            </button>
+            {vitality ? (
+              <div className={styles.environmentVitalityLine} data-visual="world-vitality">
+                <Sparkles size={11} aria-hidden />
+                <span>{vitality.labelAr}</span>
               </div>
-              <div className={styles.environmentRow}>
-                <dt>الجو</dt>
-                <dd className={environment.weather === "sandstorm" ? styles.environmentStorm : undefined}>
-                  {environment.weatherAr}
-                </dd>
-              </div>
-              <div className={styles.environmentRow}>
-                <dt><Wind size={11} aria-hidden /> الريح</dt>
-                <dd>
-                  {environment.windDirectionAr} · {environment.windSpeed.toFixed(1)} م/ث
-                </dd>
-              </div>
-              <div className={styles.environmentRow}>
-                <dt><Eye size={11} aria-hidden /> المدى</dt>
-                <dd>{Math.round(environment.visibility)} م</dd>
-              </div>
-              {vitality && (
-                <div className={`${styles.environmentRow} ${styles.environmentVitality}`} data-visual="world-vitality">
-                  <dt><Sparkles size={11} aria-hidden /> نبض الحياة</dt>
-                  <dd>{vitality.labelAr}</dd>
-                </div>
-              )}
-            </dl>
-            <p className={styles.environmentNote}>بيئة فنية مُعاد بناؤها — وليست وصفًا تاريخيًا.</p>
+            ) : null}
+            {environmentOpen ? (
+              <>
+                <dl className={styles.environmentList}>
+                  <div className={styles.environmentRow}>
+                    <dt>الوقت</dt>
+                    <dd>{environment.phaseAr}</dd>
+                  </div>
+                  <div className={styles.environmentRow}>
+                    <dt>الجو</dt>
+                    <dd className={environment.weather === "sandstorm" ? styles.environmentStorm : undefined}>
+                      {environment.weatherAr}
+                    </dd>
+                  </div>
+                  <div className={styles.environmentRow}>
+                    <dt><Wind size={11} aria-hidden /> الريح</dt>
+                    <dd>
+                      {environment.windDirectionAr} · {environment.windSpeed.toFixed(1)} م/ث
+                    </dd>
+                  </div>
+                  <div className={styles.environmentRow}>
+                    <dt><Eye size={11} aria-hidden /> المدى</dt>
+                    <dd>{Math.round(environment.visibility)} م</dd>
+                  </div>
+                </dl>
+                <p className={styles.environmentNote}>بيئة فنية مُعاد بناؤها — وليست وصفًا تاريخيًا.</p>
+              </>
+            ) : null}
           </div>
         )}
       </div>

@@ -330,8 +330,8 @@
   }
 
   .disclosure {
-    font-size: 0.6rem;
-    padding: 0 12px;
+    /* The dock plaque owns the label on a handset. */
+    display: none;
   }
 }
 

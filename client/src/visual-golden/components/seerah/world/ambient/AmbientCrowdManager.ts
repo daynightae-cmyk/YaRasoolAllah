@@ -42,6 +42,12 @@ export interface AmbientCrowdManagerOptions {
   collisionShapes: WorldCollisionShape[];
   groundHeightAt: (x: number, z: number) => number;
   assetLoader?: AmbientAssetLoader;
+  /**
+   * Multiplier on the number of anonymous ambient entities spawned for a
+   * preset. The preset layout is still built in full; only the active slice
+   * shrinks, so a handset keeps a believable camp without the desktop crowd.
+   */
+  densityScale?: number;
 }
 
 const KINDS: AmbientEntityKind[] = ["human", "horse", "camel", "sheep", "goat", "bird"];
@@ -52,6 +58,7 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
   private readonly groundHeightAt: (x: number, z: number) => number;
   private readonly collisionShapes: WorldCollisionShape[];
   private readonly loader: AmbientAssetLoader;
+  private readonly densityScale: number;
   private readonly factory = new AmbientEntityFactory();
   private readonly root = new THREE.Group();
   private readonly spatial = new AmbientSpatialIndex(5);
@@ -80,6 +87,11 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     this.collisionShapes = options.collisionShapes;
     this.groundHeightAt = options.groundHeightAt;
     this.loader = options.assetLoader ?? new OptionalAmbientAssetLoader();
+    const density = options.densityScale;
+    this.densityScale =
+      typeof density === "number" && Number.isFinite(density)
+        ? Math.min(1, Math.max(0.25, density))
+        : 1;
     const tier = options.context.graphicsTier;
     this.performance = new AmbientPerformanceBudget(tier === "high" ? "high" : tier === "low" ? "low" : "medium");
     this.appliedQuality = this.performance.getQuality();
@@ -123,7 +135,11 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     this.activePresets.add(preset);
     // Build the bounded high-density layout once, then change the active/LOD
     // subset as quality moves. A later upgrade never needs a network refetch.
-    const definitions = createAmbientPresetDefinitions(this.sceneConfig, preset, "high");
+    const definitions = (() => {
+      const full = createAmbientPresetDefinitions(this.sceneConfig, preset, "high");
+      if (this.densityScale >= 1) return full;
+      return full.slice(0, Math.max(1, Math.round(full.length * this.densityScale)));
+    })();
     let cursor = 0;
     const workers = Array.from({ length: Math.min(3, definitions.length) }, async () => {
       while (cursor < definitions.length && !this.disposed && generation === this.generation) {

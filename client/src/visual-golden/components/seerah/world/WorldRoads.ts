@@ -71,6 +71,7 @@ export function createWorldRoads(
   config: WorldSceneConfig,
   ground: THREE.Mesh,
   graphicsTier: WorldGraphicsTier,
+  textureScale = 1,
 ): WorldRoadBuild {
   const group = new THREE.Group();
   group.name = "world-roads";
@@ -88,8 +89,8 @@ export function createWorldRoads(
   const rutColor = new THREE.Color("#7f6240");
   const gravelColor = new THREE.Color("#a39077");
 
-  const roadTexture = createProceduralTexture("sand", { size: 256, seed: config.seed + 91, repeat: 1 });
-  const gravelTexture = createProceduralTexture("gravel", { size: 256, seed: config.seed + 92, repeat: 1 });
+  const roadTexture = createProceduralTexture("sand", { size: Math.round(256 * textureScale), seed: config.seed + 91, repeat: 1 });
+  const gravelTexture = createProceduralTexture("gravel", { size: Math.round(256 * textureScale), seed: config.seed + 92, repeat: 1 });
 
   const material = new THREE.MeshStandardMaterial({
     vertexColors: true,

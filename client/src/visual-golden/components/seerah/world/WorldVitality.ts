@@ -267,6 +267,7 @@ export class WorldVitality {
   private readonly scene: THREE.Scene;
   private readonly groundAt: (x: number, z: number) => number;
   private readonly tier: WorldGraphicsTier;
+  private readonly densityScale: number;
   private readonly random: () => number;
   private readonly profile: VitalityProfile;
 
@@ -313,11 +314,13 @@ export class WorldVitality {
     scene: THREE.Scene,
     groundAt: (x: number, z: number) => number,
     tier: WorldGraphicsTier,
+    densityScale = 1,
   ) {
     this.config = config;
     this.scene = scene;
     this.groundAt = groundAt;
     this.tier = tier;
+    this.densityScale = THREE.MathUtils.clamp(densityScale, 0.3, 1);
     this.profile = profileFor(config.biome);
     this.random = mulberry((config.seed ?? 1337) + 907);
     this.group.name = "world-vitality";
@@ -336,7 +339,8 @@ export class WorldVitality {
 
   private buildFlocks(): void {
     const flockCount = this.tier === "low" ? 1 : 2;
-    const birdsPerFlock = this.tier === "low" ? 6 : this.tier === "high" ? 10 : 8;
+    const baseBirds = this.tier === "low" ? 6 : this.tier === "high" ? 10 : 8;
+    const birdsPerFlock = Math.max(3, Math.round(baseBirds * this.densityScale));
     const total = flockCount * birdsPerFlock;
     const geometry = createBirdGeometry();
     const material = new THREE.MeshBasicMaterial({
@@ -393,7 +397,10 @@ export class WorldVitality {
 
   private buildDustDevils(): void {
     const tierCap = this.tier === "low" ? 1 : this.tier === "high" ? 3 : 2;
-    const count = Math.max(1, Math.min(this.profile.devils, tierCap));
+    const count = Math.max(
+      1,
+      Math.min(this.profile.devils, tierCap, Math.round(tierCap * this.densityScale)),
+    );
     const half = Math.max(this.config.bounds.width, this.config.bounds.depth) / 2;
     const perDevil = this.tier === "low" ? 90 : 150;
     for (let i = 0; i < count; i += 1) {

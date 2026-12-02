@@ -20,6 +20,12 @@ export interface WorldDetailsOptions {
   /** Terrain sampler — every detail sits on the real ground. */
   sampler: (x: number, z: number) => number;
   graphicsTier: WorldGraphicsTier;
+  /**
+   * Multiplier on decorative density, resolved by the world's graphics
+   * profile. The tier sets the base density; this lets a phone keep the
+   * place readable instead of blank, without the desktop count.
+   */
+  detailScale?: number;
   /** Wind vector shared with the environment (updated every frame). */
   wind: THREE.Vector3;
 }
@@ -187,15 +193,28 @@ export function createWorldDetails(options: WorldDetailsOptions): WorldDetails {
 
   const density = BIOME_DENSITY[config.biome ?? "dunes"] ?? BIOME_DENSITY.dunes;
   const tierScale = graphicsTier === "high" ? 1.35 : graphicsTier === "low" ? 0.55 : 1;
+  const detailScale = THREE.MathUtils.clamp(options.detailScale ?? 1, 0.2, 1.5);
 
   const pebbleCount = Math.round(
-    THREE.MathUtils.clamp((area / density.pebble) * tierScale, density.minPebble, 2200),
+    THREE.MathUtils.clamp(
+      THREE.MathUtils.clamp((area / density.pebble) * tierScale, density.minPebble, 2200) * detailScale,
+      24,
+      2200,
+    ),
   );
   const tuftCount = Math.round(
-    THREE.MathUtils.clamp((area / density.tuft) * tierScale, density.minTuft, 1600),
+    THREE.MathUtils.clamp(
+      THREE.MathUtils.clamp((area / density.tuft) * tierScale, density.minTuft, 1600) * detailScale,
+      16,
+      1600,
+    ),
   );
   const shrubCount = Math.round(
-    THREE.MathUtils.clamp((area / density.shrub) * tierScale, density.minShrub, 520),
+    THREE.MathUtils.clamp(
+      THREE.MathUtils.clamp((area / density.shrub) * tierScale, density.minShrub, 520) * detailScale,
+      8,
+      520,
+    ),
   );
 
   const swayShared = {

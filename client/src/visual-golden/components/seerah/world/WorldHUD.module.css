@@ -134,12 +134,55 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
   font-size: 0.72rem;
   font-weight: 700;
   color: #d4a017;
-  padding-bottom: 6px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid rgba(212, 160, 23, 0.14);
+  text-align: start;
+  cursor: pointer;
+}
+
+.environmentTitle:focus-visible {
+  outline: 2px solid #d4a017;
+  outline-offset: 2px;
+}
+
+.environmentSummary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgba(245, 239, 230, 0.62);
+  font-weight: 500;
+  font-size: 0.64rem;
+}
+
+.chevron,
+.chevronOpen {
+  flex: 0 0 auto;
+  transition: transform 180ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* The place's pulse stays visible even when the readings are folded. */
+.environmentVitalityLine {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(212, 160, 23, 0.18);
+  color: rgba(245, 236, 216, 0.9);
+  font-size: 0.66rem;
+  line-height: 1.5;
 }
 
 .environmentList {
@@ -512,6 +555,115 @@
 
   .compassCard {
     padding: 14px 18px;
+  }
+}
+
+/* --- Phone layout: the interface steps aside for the place ---------------- */
+@media (max-width: 700px) {
+  .topLeft {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    right: 8px;
+    /* Leave the left corner for the icon-only control cluster. */
+    left: 104px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .compassCard {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    min-width: 0;
+  }
+
+  .compassRose {
+    width: 32px;
+    height: 32px;
+    margin: 0;
+  }
+
+  .compassInfo {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .cardinal {
+    font-size: 0.72rem;
+  }
+
+  .headingDegrees {
+    font-size: 0.58rem;
+  }
+
+  .locationCard {
+    flex: 1 1 90px;
+    min-width: 0;
+    padding: 6px 10px;
+  }
+
+  .worldName {
+    font-size: 0.78rem;
+  }
+
+  .environmentCard {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 6px 10px 8px;
+  }
+
+  .environmentNote {
+    display: none;
+  }
+
+  .topRight {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    left: 8px;
+  }
+
+  .controlButton {
+    padding: 10px;
+    min-height: 44px;
+  }
+
+  .controlLabel,
+  .volumeValue {
+    display: none;
+  }
+
+  .promptContainer {
+    /* Clear of the thumb controls and the scene dock underneath them. */
+    bottom: calc(278px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .promptCard {
+    padding: 10px 16px;
+    min-width: 0;
+    max-width: 84vw;
+  }
+
+  .promptHint {
+    display: none;
+  }
+
+  .bottomRight {
+    /* The bottom-left corner belongs to the movement stick, so the exit
+       button joins the control cluster at the top-left instead. */
+    top: calc(58px + env(safe-area-inset-top, 0px));
+    left: 8px;
+    bottom: auto;
+  }
+
+  .exitButton {
+    padding: 10px;
+  }
+
+  .exitButton span {
+    display: none;
   }
 }
 

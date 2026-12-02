@@ -252,6 +252,15 @@ export function SeerahWorldPage() {
             <Compass size={13} aria-hidden /> الأطلس
           </Link>
         </div>
+
+        {/* Handset plaque: the chrome carries the reconstruction label, so it
+            can never be buried under the thumb controls. */}
+        <p className={styles.dockDisclosure} data-visual="world-disclosure-dock">
+          <span>{scene.disclosureAr}</span>
+          <span className={styles.dockAttribution}>
+            الشخصيات البيئية المعروضة: تمثيلات إجرائية بسيطة، دون ملامح أو هوية، وليست صورًا لأشخاص بعينهم.
+          </span>
+        </p>
       </nav>
     </div>
   );

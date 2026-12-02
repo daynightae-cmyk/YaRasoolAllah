@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { DoorOpen, SkipForward, Volume2, VolumeX } from "lucide-react";
 import * as THREE from "three";
 import {
@@ -847,7 +848,7 @@ export function DoorSimulation3D({
         : "";
   const nameVisible = isLight || isDoor || isOpening;
 
-  return (
+  const door = (
     <div
       className={`${styles.overlay} ${phaseClass} ${isExiting ? styles.exiting : ""}`}
       role="region"
@@ -973,6 +974,15 @@ export function DoorSimulation3D({
       </span>
     </div>
   );
+
+  // The doorway is a full-viewport threshold. The shell content owns a
+  // stacking context, so a fixed overlay rendered inside it is painted
+  // under the app header and the mobile navigation — on a phone that left
+  // the door squeezed into a strip between them. Portalling to <body> puts
+  // the threshold in the root stacking context, where it covers the chrome
+  // exactly as it does on a desktop.
+  if (typeof document === "undefined") return null;
+  return createPortal(door, document.body);
 }
 
 DoorSimulation3D.displayName = "DoorSimulation3D";

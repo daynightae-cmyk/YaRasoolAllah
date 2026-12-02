@@ -21,8 +21,13 @@
 
 import { useCallback, useEffect, useRef, useState, useMemo, Suspense, lazy } from "react";
 import * as THREE from "three";
-import { ThreeRuntime, type ThreeRuntimeContext, type ThreeSceneAdapter } from "@/visual-golden/components/three/three-runtime";
+import { ThreeRuntime, detectGraphicsTier, type ThreeRuntimeContext, type ThreeSceneAdapter } from "@/visual-golden/components/three/three-runtime";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
+import { readDeviceCapacitySignals } from "@/visual-golden/lib/institution/device-capacity";
+import {
+  resolveWorldGraphicsProfile,
+  type WorldGraphicsProfile,
+} from "./world-graphics-profile";
 import { FirstPersonController } from "./FirstPersonController";
 import { generateWorldTerrain, sampleTerrainHeight } from "./WorldTerrain";
 import { createWorldRoads } from "./WorldRoads";
@@ -45,6 +50,7 @@ import {
 import { WorldLife } from "./WorldLife";
 import { WorldEnvironment, type WorldEnvironmentSnapshot } from "./WorldEnvironment";
 import { WorldVitality, type WorldVitalitySnapshot } from "./WorldVitality";
+import { WorldTouchControls } from "./WorldTouchControls";
 import { createWorldDetails } from "./WorldDetails";
 import { WorldAudio } from "./WorldAudio";
 import { WorldInteraction, type InteractionPrompt } from "./WorldInteraction.tsx";
@@ -121,6 +127,55 @@ const REDUCED_MOTION_GRACE_SECONDS = 0.7;
 const BASE_FOV = 70;
 /** Extra lens width while sprinting — the world opens up at speed. */
 const SPRINT_FOV_BONUS = 9;
+/** The widest the portrait lens may open before the view turns fish-eye. */
+const MAX_PORTRAIT_FOV = 88;
+
+/**
+ * Open the lens on a portrait screen.
+ *
+ * A 70° vertical field on a 9:19.5 phone leaves barely a corridor of
+ * horizontal view, so the traveller sees a wall instead of a place. The
+ * vertical field widens until the horizontal one is usable again, with a
+ * hard ceiling so the view never becomes a fish-eye.
+ */
+function fovForAspect(aspect: number): number {
+  if (!Number.isFinite(aspect) || aspect <= 0) return BASE_FOV;
+  if (aspect >= 1) return BASE_FOV;
+  const half = Math.tan((BASE_FOV * Math.PI) / 360);
+  const widened = (2 * Math.atan(half / aspect) * 180) / Math.PI;
+  return Math.min(MAX_PORTRAIT_FOV, Math.max(BASE_FOV, widened));
+}
+
+/**
+ * Resolve the world's quality policy for this session.
+ *
+ * The runtime resolves a general tier from CPU/memory/reduced-motion; the
+ * world then adds the viewport shape and the phone-specific trade. Both
+ * decisions are made from the same browser signals, once, so the renderer
+ * budget and the geometry budget can never disagree.
+ */
+function resolveSessionWorldProfile(reducedMotion: boolean): WorldGraphicsProfile {
+  if (typeof window === "undefined") {
+    return resolveWorldGraphicsProfile({
+      runtimeTier: "balanced",
+      coarsePointer: false,
+      viewportWidth: 1440,
+      viewportHeight: 900,
+    });
+  }
+  const signals = readDeviceCapacitySignals();
+  const runtimeTier = detectGraphicsTier({ ...signals, reducedMotion });
+  return resolveWorldGraphicsProfile({
+    runtimeTier,
+    coarsePointer: signals.coarsePointer === true,
+    viewportWidth: window.innerWidth,
+    viewportHeight: window.innerHeight,
+    hardwareConcurrency: signals.hardwareConcurrency,
+    deviceMemory: signals.deviceMemory,
+    saveData: signals.saveData,
+    reducedMotion,
+  });
+}
 
 const EMPTY_PLAYER_STATE: WorldPlayerState = {
   position: new THREE.Vector3(),
@@ -218,10 +273,47 @@ export function LivingSeerahWorld({
 
   const threeSceneRef = useRef<THREE.Scene | null>(null);
   const threeCameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+  /**
+   * The world's own quality policy for this session. Resolved once from the
+   * device before the runtime starts, then read by every subsystem during
+   * the build. Kept in a ref so the adapter never rebuilds for it.
+   */
+  const profileRef = useRef<WorldGraphicsProfile | null>(null);
+
+  /**
+   * The session policy. Resolved from the same browser signals the runtime
+   * reads, so the scene's geometry budget and the renderer's budget agree.
+   * Recomputing on a motion change does not rebuild the world; the ref only
+   * feeds the next build (the runtime applies motion live).
+   */
+  const worldProfile = useMemo(
+    () => resolveSessionWorldProfile(reducedMotion),
+    [reducedMotion],
+  );
+  profileRef.current = worldProfile;
+
+  /**
+   * Touch devices get the visible controls. The check is a one-time read:
+   * a handset does not turn into a desktop mid-session, and a live media
+   * query would only add work to the frame budget.
+   */
+  const touchMode = useMemo(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return false;
+    }
+    return window.matchMedia("(pointer: coarse)").matches;
+  }, []);
+  const touchModeRef = useRef(touchMode);
+  touchModeRef.current = touchMode;
+  /** The aspect-adjusted base lens, so the sprint bonus follows the screen. */
+  const baseFovRef = useRef(BASE_FOV);
 
   const initializeWorld = useCallback(async (threeContext: ThreeRuntimeContext): Promise<WorldSceneHandle> => {
     const { renderer, graphicsTier: tier, shadowsEnabled, registerDisposable, signal, host } = threeContext;
     const config = sceneConfig;
+    // Resolved by the effect below before the runtime starts; every subsystem
+    // below honours this single policy instead of inventing its own scales.
+    const profile = profileRef.current as WorldGraphicsProfile;
 
     const scene = new THREE.Scene();
     threeSceneRef.current = scene;
@@ -232,10 +324,24 @@ export function LivingSeerahWorld({
     // clips into a background-coloured hole.
     const skyRadius = Math.max(config.bounds.width, config.bounds.depth) * 1.2;
     const spawnOffset = Math.max(config.entryPosition.length(), Math.max(config.bounds.width, config.bounds.depth) / 2);
-    const camera = new THREE.PerspectiveCamera(BASE_FOV, Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight), 0.1, skyRadius + spawnOffset + 120);
+    const initialAspect = Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight);
+    baseFovRef.current = fovForAspect(initialAspect);
+    const camera = new THREE.PerspectiveCamera(baseFovRef.current, initialAspect, 0.1, skyRadius + spawnOffset + 120);
     threeCameraRef.current = camera;
 
     setGraphicsTier(tier);
+
+    // Publish the resolved policy so browser evidence can explain exactly
+    // which trade this device received, without reading scene internals.
+    host.dataset.worldProfileTier = profile.tier;
+    host.dataset.worldProfileHandheld = String(profile.handheld);
+    host.dataset.worldProfilePixelRatio = profile.maxPixelRatio.toFixed(2);
+    host.dataset.worldProfileFrameIntervalMs = profile.frameIntervalMs.toFixed(1);
+    host.dataset.worldProfileDetailScale = profile.detailScale.toFixed(2);
+    host.dataset.worldProfileParticleScale = profile.particleScale.toFixed(2);
+    host.dataset.worldProfileAmbientScale = profile.ambientScale.toFixed(2);
+    host.dataset.worldProfileTextureScale = profile.textureScale.toFixed(2);
+    host.dataset.worldProfileReasons = profile.reasons.join(" | ");
 
     // Shared time + player view for subsystems (mutated per frame, no React).
     const timeState = { delta: 0, elapsed: 0 };
@@ -317,7 +423,7 @@ export function LivingSeerahWorld({
     });
 
     // ---- DUST MOTES (GPU-animated; static under reduced motion) ----
-    const dustMotes = createDustMotes(config, tier);
+    const dustMotes = createDustMotes(config, tier, profile.particleScale);
     dustMotesRef.current = dustMotes;
     scene.add(dustMotes);
     registerDisposable(() => {
@@ -332,7 +438,7 @@ export function LivingSeerahWorld({
     // A moonless desert sky needs a real sky: hundreds of twinkling
     // points instead of a flat black gradient. The stars exist in every
     // world now; the environment fades them in with the night.
-    const stars = createNightStars(config, tier);
+    const stars = createNightStars(config, tier, profile.particleScale);
     stars.visible = Boolean(config.night);
     starsRef.current = stars;
     scene.add(stars);
@@ -346,7 +452,7 @@ export function LivingSeerahWorld({
 
     // ---- TERRAIN ----
     const { ground, collisionShapes, instances, structures, disposables: terrainDisposables } =
-      generateWorldTerrain(config, tier, shadowsEnabled);
+      generateWorldTerrain(config, tier, shadowsEnabled, profile.textureScale, profile.detailScale);
     scene.add(ground);
     for (const inst of instances) scene.add(inst);
     for (const structure of structures) scene.add(structure);
@@ -356,7 +462,7 @@ export function LivingSeerahWorld({
     // Real ribbons on the terrain: crowned carriageway, wheel ruts, graded
     // shoulders and loose stones. Built from the same paths the terrain
     // generator flattened, so the walking surface and the visible road agree.
-    const roads = createWorldRoads(config, ground, tier);
+    const roads = createWorldRoads(config, ground, tier, profile.textureScale);
     scene.add(roads.group);
     for (const dispose of roads.disposables) registerDisposable(dispose);
     host.dataset.worldRoadCount = String(roads.roadCount);
@@ -365,7 +471,7 @@ export function LivingSeerahWorld({
     // ---- LANDMARKS ----
     // Mosques, market rows, cave mouths, cairns, groves, walls and outcrops:
     // authored places that give each world its identity.
-    const landmarks = createWorldLandmarks(config, ground, tier, shadowsEnabled);
+    const landmarks = createWorldLandmarks(config, ground, tier, shadowsEnabled, profile.textureScale);
     scene.add(landmarks.group);
     for (const dispose of landmarks.disposables) registerDisposable(dispose);
     host.dataset.worldLandmarkCount = String(landmarks.group.children.length);
@@ -378,7 +484,7 @@ export function LivingSeerahWorld({
     // ---- PARTICLES ----
     const particleSystems: WorldParticleSystem[] = [];
     for (const pConfig of config.particles) {
-      const ps = new WorldParticleSystem(worldContext, pConfig);
+      const ps = new WorldParticleSystem(worldContext, pConfig, profile.particleScale);
       scene.add(ps.build());
       particleSystems.push(ps);
       registerDisposable(() => ps.dispose());
@@ -445,6 +551,7 @@ export function LivingSeerahWorld({
       config,
       sampler: groundHeightAt,
       graphicsTier: tier,
+      detailScale: profile.detailScale,
       wind: new THREE.Vector3(1, 0, 0),
     });
     scene.add(details.group);
@@ -485,13 +592,13 @@ export function LivingSeerahWorld({
     // ---- VITALITY (the small life the environment answers) ----
     // Flocks at first light, dust devils at midday, ground mist before
     // sunrise, meteors at night. All seeded, all released on teardown.
-    const vitality = new WorldVitality(config, scene, groundHeightAt, tier);
+    const vitality = new WorldVitality(config, scene, groundHeightAt, tier, profile.ambientScale);
     vitality.setReducedMotion(motionRef.current);
     registerDisposable(() => vitality.dispose());
     let vitalityClock = environment.getSnapshot();
 
     // ---- FOOTSTEP DUST ----
-    const footDust = new FootstepDust(worldContext, tier);
+    const footDust = new FootstepDust(worldContext, tier, profile.particleScale);
     footDustRef.current = footDust;
 
     // ---- AUDIO (opt-in; synthesized, no fetched assets) ----
@@ -572,6 +679,9 @@ export function LivingSeerahWorld({
       },
     );
     controllerRef.current = controller;
+    // On a handset the visible stick and look pad own every touch; the
+    // invisible half-screen fallback stays switched off.
+    controller.setExternalTouch(touchModeRef.current);
     for (const point of allPoints) controller.addInteractionPoint(point.id, point.position, point.radius);
     registerDisposable(() => {
       controller.dispose();
@@ -615,6 +725,7 @@ export function LivingSeerahWorld({
       context: worldContext,
       collisionShapes: staticCollisionShapes,
       groundHeightAt,
+      densityScale: profile.ambientScale,
     });
     let ambientState: "scheduled" | "loading" | "ready" | "isolated-error" = "scheduled";
     ambient.setReducedMotion(motionRef.current);
@@ -829,7 +940,8 @@ export function LivingSeerahWorld({
         // Running widens the lens the way human peripheral vision opens
         // up; breathing and the weight-shift sway keep the camera attached
         // to a body instead of a tripod.
-        const targetFov = state.sprinting ? BASE_FOV + SPRINT_FOV_BONUS : BASE_FOV;
+        const targetFov =
+          (state.sprinting ? baseFovRef.current + SPRINT_FOV_BONUS : baseFovRef.current);
         if (Math.abs(camera.fov - targetFov) > 0.01) {
           camera.fov += (targetFov - camera.fov) * Math.min(1, delta * 4.5);
           camera.updateProjectionMatrix();
@@ -907,7 +1019,11 @@ export function LivingSeerahWorld({
         }
       },
       resize: (width: number, height: number) => {
-        camera.aspect = width / height;
+        const aspect = width / Math.max(1, height);
+        camera.aspect = aspect;
+        const fov = fovForAspect(aspect);
+        baseFovRef.current = fov;
+        camera.fov = fov;
         camera.updateProjectionMatrix();
       },
       setMotion: (motion: "full" | "reduced") => {
@@ -950,6 +1066,11 @@ export function LivingSeerahWorld({
       host,
       motion: effectiveMotion,
       adapter,
+      // The world resolves its own budget; the runtime enforces it on this
+      // instance only (no other scene inherits the phone trade).
+      tierOverride: profileRef.current?.tier,
+      pixelRatioCap: profileRef.current?.maxPixelRatio,
+      frameIntervalMs: profileRef.current?.frameIntervalMs,
       onFallback: (error) => {
         if (disposed) return;
         console.warn("[LivingSeerahWorld] runtime fallback:", error);
@@ -1019,6 +1140,18 @@ export function LivingSeerahWorld({
       tabIndex={0}
     >
       <div ref={hostRef} className={styles.canvasHost} data-visual="world-canvas" />
+
+      {/* Handset controls — visible stick, look pad and action buttons. */}
+      {touchMode ? (
+        <WorldTouchControls
+          onMove={(x, y) => controllerRef.current?.setTouchMove(x, y)}
+          onLook={(dx, dy) => controllerRef.current?.addTouchLook(dx, dy)}
+          onSprint={(active) => controllerRef.current?.setTouchSprint(active)}
+          onJump={(down) => controllerRef.current?.setTouchJump(down)}
+          onInteract={() => interactionRef.current?.handleTouchInteraction()}
+          canInteract={Boolean(currentPrompt)}
+        />
+      ) : null}
 
       {/* HUD Overlay */}
       <div className={styles.hudOverlay}>

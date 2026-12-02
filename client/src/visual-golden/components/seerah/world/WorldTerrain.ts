@@ -159,6 +159,8 @@ export function generateWorldTerrain(
   config: WorldSceneConfig,
   graphicsTier: WorldGraphicsTier,
   shadowsEnabled: boolean,
+  textureScale = 1,
+  detailScale = 1,
 ): WorldTerrainResult {
   const random = mulberry(config.seed);
   const fbm = makeFBM(random, 5);
@@ -410,7 +412,7 @@ export function generateWorldTerrain(
   // vertex colour instead of replacing it.
   const rockyBiome = biome === "rocky-plain" || biome === "mountain-pass";
   const groundTexture = createProceduralTexture(rockyBiome ? "stone" : "sand", {
-    size: 256,
+    size: Math.round(256 * textureScale),
     seed: config.seed + 31,
   });
   if (groundTexture) {
@@ -447,12 +449,13 @@ export function generateWorldTerrain(
   const collisionShapes: WorldCollisionShape[] = [];
 
   // Stone texture used for mountain rock, outcrops and building plinths.
-  const stoneTexture = createProceduralTexture("stone", { size: 256, seed: config.seed + 44 });
+  const stoneTexture = createProceduralTexture("stone", { size: Math.round(256 * textureScale), seed: config.seed + 44 });
 
   // Generate instanced rocks
   const instances: THREE.InstancedMesh[] = [];
   const rockCount = Math.floor(
-    (graphicsTier === "low" ? 60 : graphicsTier === "high" ? 180 : 120) * biomeCfg.rockDensity / 0.15,
+    (graphicsTier === "low" ? 60 : graphicsTier === "high" ? 180 : 120) * biomeCfg.rockDensity / 0.15
+      * THREE.MathUtils.clamp(detailScale, 0.2, 1.2),
   );
 
   if (rockCount > 0) {
@@ -528,7 +531,8 @@ export function generateWorldTerrain(
 
   // Generate vegetation (palms, bushes, grass tufts)
   const vegCount = Math.floor(
-    (graphicsTier === "low" ? 30 : graphicsTier === "high" ? 100 : 60) * biomeCfg.vegetationDensity / 0.15,
+    (graphicsTier === "low" ? 30 : graphicsTier === "high" ? 100 : 60) * biomeCfg.vegetationDensity / 0.15
+      * THREE.MathUtils.clamp(detailScale, 0.2, 1.2),
   );
 
   if (vegCount > 0 && biome !== "dunes") {
@@ -716,9 +720,9 @@ export function generateWorldTerrain(
     const structureGeometries: THREE.BufferGeometry[] = [];
     // Procedural surfaces: packed-earth brick courses, lime plaster and
     // weathered timber — the building reads as material, not as a grey box.
-    const mudTexture = createProceduralTexture("mud-brick", { size: 256, seed: config.seed + 41 });
-    const plasterTexture = createProceduralTexture("plaster", { size: 256, seed: config.seed + 42 });
-    const woodTexture = createProceduralTexture("wood", { size: 128, seed: config.seed + 43 });
+    const mudTexture = createProceduralTexture("mud-brick", { size: Math.round(256 * textureScale), seed: config.seed + 41 });
+    const plasterTexture = createProceduralTexture("plaster", { size: Math.round(256 * textureScale), seed: config.seed + 42 });
+    const woodTexture = createProceduralTexture("wood", { size: Math.round(128 * textureScale), seed: config.seed + 43 });
     const wallMat = new THREE.MeshStandardMaterial({
       // The map already carries the ochre; a near-white tint lets the sun read
       // on the brick instead of multiplying it into a dark brown box.

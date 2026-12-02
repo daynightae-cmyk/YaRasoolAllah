@@ -23,6 +23,9 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
+  /* Space the scene dock reserves at the bottom, so the world can keep its
+     thumb controls clear of it. */
+  --world-bottom-space: 0px;
 }
 
 .worldLayer .dock {
@@ -189,6 +192,12 @@
   border-top: 1px solid rgba(212, 160, 23, 0.1);
 }
 
+/* The handset plaque. Hidden on desktop, where the world carries its own. */
+.dockDisclosure {
+  display: none;
+  margin: 0;
+}
+
 .dockLink {
   display: inline-flex;
   align-items: center;
@@ -250,20 +259,76 @@
 
 /* Mobile adjustments */
 @media (pointer: coarse) {
+  .worldLayer {
+    /* The dock becomes three thin scrolling strips plus the reconstruction
+       plaque, so the world keeps most of the phone screen while the honest
+       label stays readable above the thumb controls. */
+    --world-bottom-space: 170px;
+  }
+
+  .dockDisclosure {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 2px;
+    padding: 6px 2px 2px;
+    border-top: 1px solid rgba(212, 160, 23, 0.14);
+    font-size: 0.56rem;
+    line-height: 1.45;
+    color: rgba(245, 239, 230, 0.52);
+    text-align: center;
+  }
+
+  .dockAttribution {
+    color: rgba(245, 239, 230, 0.36);
+    font-size: 0.52rem;
+  }
+
   .dock {
-    padding: 10px 12px 14px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    gap: 4px;
+    background: linear-gradient(180deg, transparent, rgba(10, 8, 6, 0.92) 45%);
+  }
+
+  .dockScenes,
+  .dockViews,
+  .dockLinks {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 2px 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dockScenes::-webkit-scrollbar,
+  .dockViews::-webkit-scrollbar,
+  .dockLinks::-webkit-scrollbar {
+    display: none;
   }
 
   .dockScene {
-    padding: 8px 14px;
-    font-size: 0.8rem;
-    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    min-height: 34px;
+  }
+
+  .dockView {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    min-height: 32px;
   }
 
   .dockLink {
-    padding: 10px 16px;
-    font-size: 0.85rem;
-    min-height: 44px;
+    padding: 7px 12px;
+    font-size: 0.74rem;
+    min-height: 36px;
+  }
+
+  .dockLinks {
+    border-top: none;
+    padding-top: 0;
   }
 
   .exitBar {

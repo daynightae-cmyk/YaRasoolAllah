@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "wouter";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
@@ -136,7 +137,7 @@ export function LivingThreshold({
   const isRtl = lang === "ar";
   const nav = isRtl ? NAV_AR : NAV_EN;
 
-  return (
+  const threshold = (
     <div
       className={`${styles.overlay} ${phase !== "leaving" ? styles.visible : ""}`}
       data-visual="living-threshold"
@@ -432,6 +433,13 @@ export function LivingThreshold({
       </div>
     </div>
   );
+
+  // Like the library doorway, the threshold is a full-viewport scene. Inside
+  // the shell's stacking context it was painted under the app header and the
+  // mobile navigation, so a phone saw only a sliver of it. Portalling to
+  // <body> puts it in the root context, where it owns the viewport.
+  if (typeof document === "undefined") return null;
+  return createPortal(threshold, document.body);
 }
 
 LivingThreshold.displayName = "LivingThreshold";

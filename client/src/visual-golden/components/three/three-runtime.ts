@@ -48,6 +48,30 @@ export interface ThreeRuntimeOptions {
   paused?: boolean;
   transparent?: boolean;
   motion?: EffectiveMotion;
+  /**
+   * Opt-in tier for this scene only.
+   *
+   * The runtime resolves a general device tier on its own. A scene that
+   * knows more about its own budget — the Living World, for example, which
+   * reads the viewport shape — may ask for a different tier here. Nothing
+   * else in the app is affected: the override lives on this instance.
+   */
+  tierOverride?: GraphicsTier;
+  /**
+   * Upper bound for the renderer pixel ratio on this instance only.
+   *
+   * The world profile resolves a handset's pixel budget itself; the runtime
+   * still owns adaptive resolution on top of this ceiling. Never raises the
+   * tier's own cap - a scene may only ask for fewer pixels than the tier.
+   */
+  pixelRatioCap?: number;
+  /**
+   * Minimum interval between rendered frames on this instance only.
+   *
+   * An override may only relax the tier's cadence (run slower), never speed
+   * it up: the tier's cadence is the budget the scene was measured against.
+   */
+  frameIntervalMs?: number;
   onStateChange?: (state: ThreeRuntimeState) => void;
   onFallback?: (error: unknown) => void;
   onContextLost?: () => void;
@@ -194,7 +218,9 @@ export class ThreeRuntime {
     this.setState("starting");
 
     try {
-      this.graphicsTier = detectGraphicsTier(browserSignals(this.motion === "reduced"));
+      this.graphicsTier =
+        this.options.tierOverride ??
+        detectGraphicsTier(browserSignals(this.motion === "reduced"));
       this.syncDiagnostics();
       const renderer = new THREE.WebGLRenderer({
         antialias: this.graphicsTier === "high",
@@ -332,10 +358,25 @@ export class ThreeRuntime {
 
   private pixelRatio(): number {
     const deviceRatio = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1;
-    const cap = this.motion === "reduced" ? 1 : MAX_PIXEL_RATIO[this.graphicsTier];
     // Reduced motion renders a single frame, so it never trades resolution.
-    const scale = this.motion === "full" ? this.adaptiveScale : 1;
-    return Math.min(deviceRatio, cap) * scale;
+    if (this.motion === "reduced") return Math.min(deviceRatio, 1);
+    const tierCap = MAX_PIXEL_RATIO[this.graphicsTier];
+    const requested = this.options.pixelRatioCap;
+    const cap =
+      typeof requested === "number" && Number.isFinite(requested) && requested > 0
+        ? Math.min(tierCap, requested)
+        : tierCap;
+    return Math.min(deviceRatio, cap) * this.adaptiveScale;
+  }
+
+  /** The minimum interval between rendered frames for this instance. */
+  private frameInterval(): number {
+    const tierInterval = MIN_FRAME_INTERVAL[this.graphicsTier];
+    const requested = this.options.frameIntervalMs;
+    if (typeof requested !== "number" || !Number.isFinite(requested)) {
+      return tierInterval;
+    }
+    return Math.max(tierInterval, requested);
   }
 
   /**
@@ -427,6 +468,7 @@ export class ThreeRuntime {
     // actually received, including any adaptive downgrade.
     host.dataset.threePixelRatio = this.pixelRatio().toFixed(2);
     host.dataset.threeAdaptiveScale = this.adaptiveScale.toFixed(2);
+    host.dataset.threeFrameIntervalMs = this.frameInterval().toFixed(1);
   }
 
   private fail(error: unknown): void {
@@ -569,7 +611,7 @@ export class ThreeRuntime {
     this.frameId = null;
     if (!this.canRender()) return;
 
-    const minimumInterval = MIN_FRAME_INTERVAL[this.graphicsTier];
+    const minimumInterval = this.frameInterval();
     if (this.motion === "full" && timestamp - this.lastRenderTimestamp < minimumInterval) {
       this.scheduleContinuous();
       return;
