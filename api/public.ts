@@ -1,7 +1,25 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { createPublicContentApp } from "../server/create-public-content-app.js";
+import { seedDatabase } from "../server/seed.js";
+import { storage } from "../server/storage.js";
 
 const app = createPublicContentApp();
+
+/**
+ * The serverless function has no long-lived process, so the content store
+ * is (re)built on the first request of each cold start. The seed is
+ * idempotent and reads the bundled, provenance-documented sources.
+ */
+let ready: Promise<void> | null = null;
+function ensureSeeded(): Promise<void> {
+  if (!ready) {
+    ready = seedDatabase(storage).catch((error: unknown) => {
+      ready = null;
+      throw error;
+    });
+  }
+  return ready;
+}
 
 export function reconstructContentApiUrl(requestUrl: string | undefined): string | null {
   const url = new URL(requestUrl || "/api/public", "http://localhost");
@@ -13,12 +31,26 @@ export function reconstructContentApiUrl(requestUrl: string | undefined): string
   return `/api/content/${path}${query ? `?${query}` : ""}`;
 }
 
-export default function handler(req: IncomingMessage, res: ServerResponse) {
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
   const target = reconstructContentApiUrl(req.url);
   if (!target) {
     res.statusCode = 404;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.end(JSON.stringify({ message: "مسار محتوى غير صالح." }));
+    return;
+  }
+
+  try {
+    await ensureSeeded();
+  } catch (error: unknown) {
+    res.statusCode = 500;
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.end(
+      JSON.stringify({
+        message: "تعذّر تجهيز المحتوى.",
+        detail: error instanceof Error ? error.message : String(error),
+      }),
+    );
     return;
   }
 

@@ -1,4 +1,5 @@
 import express, { type Express } from "express";
+import { registerContentRoutes } from "./content-routes.js";
 import { registerMp3QuranCatalogRoutes } from "./mp3quran-catalog.js";
 import { registerOpenItiReaderRoutes } from "./openiti-reader.js";
 import { registerOpenLibraryRoutes } from "./open-library.js";
@@ -39,6 +40,9 @@ export function createPublicContentApp(): Express {
   registerQuranTafsirRoutes(app);
   registerHadithStatusRoutes(app);
   registerOpenItiReaderRoutes(app);
+  // The Islamic content API (Quran, hadith, knowledge, reviews) is public
+  // and serves the same URLs in production as on the self-hosted server.
+  registerContentRoutes(app);
   registerApiNotFound(app);
 
   app.use(errorHandler);
