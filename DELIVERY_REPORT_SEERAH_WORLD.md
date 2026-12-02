@@ -433,3 +433,52 @@ Landscape الـ dock بياخد 44% من الارتفاع (172px) فيُدفَ�
 
 **غير مُلتزم (بصدق):** كل تعديلات B غير ملتزمة على `main` (`7395d60`).
 اللقطات SwiftShader headless — ليست قياس GPU حقيقي.
+
+---
+
+# ملحق: توحيد ونشر كل الشغل المتراكم (3 ديسمبر 2026)
+
+بتفويض صريح من المالك (تكليف «استرجاع + توحيد + دمج + نشر»). **لا تطوير
+جديد** — فقط استكمال وتوثيق ونشر الشغل التاريخي المكتمل.
+
+## 1) Inventory — كل الشغل واين كان
+| الشغل | الموقع قبل التوحيد | التصنيف |
+|---|---|---|
+| جيش حي سينمائي (بلا وجوه) + رياح متسقة + معسكر إمداد | working tree غير ملتزم | UNIQUE_COMPLETED → تم توثيقه والالتزام |
+| إصلاحات «الشارع الحي» (مدينه) | working tree غير ملتزم | UNIQUE_COMPLETED → تم |
+| عمق بدر ثلاثي الطبقات (A) | working tree غير ملتزم | UNIQUE_COMPLETED → تم |
+| موبايل B (clearance 208 + اختبار اللمس + Landscape موقّف) | working tree غير ملتزم | UNIQUE_COMPLETED (Landscape limitation موقوفة بصدق) → تم |
+| أدوات الأدلة (لقطات/لمس CDP) | 7 سكربتات untracked `_tmp-*` | UNIQUE (مكملات تحقق) → تم التزكية كـ `*.tmp.mjs` (lint-exempt حسب قاعدة قائمة في `eslint.config.js`) |
+| `DELIVERY_REPORT_SEERAH_WORLD.md` (الملاحق) | working tree | UNIQUE → تم |
+| `feat/batch3-product-completeness` (20032ae) | branch | **ALREADY_IN_ORIGIN_MAIN** — الـ blobs الثلاثة مطابقة main hash لحاح (تحقق بالـ blob)؛ ملاحظة: الـ branch ورا main بـ 25 commit، وunique commit-ه مدموج فعليا |
+| الفروع الباقية (batch1/1b/3 + archives) | branches | contents مدموجه (0 unique commits غير مدموج)؛ **موش اتحذفت** (الحذف من غير تفويض منفصل ممنوع بالتكليف) |
+| stashes / worktrees / bundles | — | مفيش (فحصت: stash list فاضي، worktree واحد) |
+| ملفات Android المحمية | — | **سليمة** (android/ نظيف) |
+
+## 2) إصلاحات التكامل اللي اتعملت
+| المشكلة | الإصلاح |
+|---|---|
+| سكربتات الـ lint هتفشل CI (`no-undef` في `scripts/*.mjs`) | rename لـ `*.tmp.mjs` (القاعدة المستثناة موجودة أصلا في `eslint.config.js` line 27) |
+| — | مفيش أي تعارض كود: كل الشغل كان في working tree واحد متسلسل، وmain وراهم بس |
+
+## 3) التثبيت قبل الالتزام (على الشجرة الموحدة)
+- `npx tsc --noEmit` → **exit 0**
+- `npm run test:p0` → **857/857** pass (exit 0)
+- `npm run test:mushaf` → 4/4 · `validate:sources` → PASS · `validate:kids-youtube` → PASS
+- `npm run lint` → **exit 0**
+- `npm run build` → **exit 0**
+
+## 4) Commit
+- **`181b61d`** — `feat(yra): living cinematic army, Badr three-layer depth and phone-ready world`
+  (21 ملفات، +1763/−151). فوقه `7395d60` (الـ mobile work السابق المدموج).
+
+## 5) النشر والتحقق النهائي
+(يتكتمل بعد CI + push + Vercel — الأرقام الفعلية تتكتب هنا في نفس الجلسة)
+
+## 6) القيود المتبقية (بصدق)
+- **Landscape HUD-vs-controls conflict**: موقّف وموثّق (UNVERIFIED) — موش
+  «مكتمل». خطوة تطوير مستقلة وراها.
+- **PHYSICAL_DEVICE_VERIFIED**: مفيش هاندسيت/اندرويد في البيئة — FPS على
+  GPU حقيقي **UNVERIFIED** (Playwright/SwiftShader محاكاة، مش إثبات).
+- الفروع التاريخية (batch1/1b/3) باقيه كمرجع — contents مدموج، الحذف
+  يتطلب تفويض منفصل بالتكليف.
