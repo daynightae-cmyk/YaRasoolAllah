@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { createApiApp } from "./create-app.js";
 import { log } from "./logging.js";
+import { ensureDatabaseSchema } from "./schema-bootstrap.js";
 import { compressedDataJson } from "./static-json.js";
 import { serveStatic, setupVite } from "./vite.js";
 import { seedDatabase } from "./seed.js";
@@ -11,6 +12,7 @@ import { storage } from "./storage.js";
   const app = createApiApp();
   const server = createServer(app);
 
+  await ensureDatabaseSchema();
   await seedDatabase(storage);
 
   if (app.get("env") === "development") {

@@ -136,14 +136,16 @@ export async function seedDatabase(store: IStorage): Promise<void> {
   const knowledge = buildKnowledgeEntries();
 
   const writtenSurahs = await store.seedQuranSurahs(surahs);
-  const writtenAyahs = await store.seedQuranAyahs(ayahs);
+  const existingAyahs = await store.countQuranAyahs();
+  const writtenAyahs =
+    existingAyahs >= ayahs.length ? 0 : await store.seedQuranAyahs(ayahs);
   await store.seedHadithCollections(collections);
   await store.seedHadithRecords(records);
   const writtenKnowledge = await store.seedKnowledgeEntries(knowledge);
 
   console.log(
     `[seed] ${mode}: ${surahs.length} surahs (${writtenSurahs} new), ` +
-      `${ayahs.length} verses (${writtenAyahs} new), ` +
+      `${ayahs.length} verses (${writtenAyahs} new, ${existingAyahs} already present), ` +
       `${collections.length} hadith collections, ${records.length} development samples, ` +
       `${knowledge.length} knowledge entries (${writtenKnowledge} new)`,
   );

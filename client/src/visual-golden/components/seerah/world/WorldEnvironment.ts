@@ -873,8 +873,9 @@ function makeGlowTexture(color: THREE.Color): THREE.CanvasTexture | null {
 }
 
 /**
- * The cloud bank's texture: soft, layered puffs with a torn edge, so the
- * sprites read as weather rather than as cotton wool.
+ * The cloud bank's texture: a cumulus bank with a lit crown, a shadowed
+ * belly and a torn edge, so the sprites read as weather rather than as
+ * cotton wool. Painted in three passes — shadow, body, rim light.
  */
 function makeCloudTexture(): THREE.CanvasTexture | null {
   if (typeof document === "undefined" || typeof document.createElement !== "function") return null;
@@ -887,24 +888,59 @@ function makeCloudTexture(): THREE.CanvasTexture | null {
   ctx.clearRect(0, 0, width, height);
   const random = mulberry(4477);
 
-  // A row of overlapping puffs with a flat base — the shape of a fair-weather
-  // cloud bank seen from below.
+  // The bank: a row of overlapping puffs with a flattish base.
   const puffs = 26;
+  const puffsData: Array<{ x: number; y: number; r: number }> = [];
   for (let i = 0; i < puffs; i++) {
     const t = i / (puffs - 1);
     const x = width * (0.08 + t * 0.84) + (random() - 0.5) * width * 0.06;
     const baseY = height * (0.62 + random() * 0.1);
     const r = height * (0.16 + random() * 0.24) * (0.6 + Math.sin(t * Math.PI) * 0.7);
     const y = baseY - r * (0.35 + random() * 0.45);
-    const gradient = ctx.createRadialGradient(x, y, r * 0.1, x, y, r);
-    gradient.addColorStop(0, "rgba(255,255,255,0.95)");
-    gradient.addColorStop(0.55, "rgba(255,255,255,0.5)");
-    gradient.addColorStop(1, "rgba(255,255,255,0)");
+    puffsData.push({ x, y, r });
+  }
+
+  // ---- pass 1: the shadowed belly, offset downward ----
+  for (const puff of puffsData) {
+    const { x, y, r } = puff;
+    const gradient = ctx.createRadialGradient(x, y + r * 0.42, r * 0.05, x, y + r * 0.42, r * 1.05);
+    gradient.addColorStop(0, "rgba(96,104,124,0.85)");
+    gradient.addColorStop(0.55, "rgba(120,128,148,0.42)");
+    gradient.addColorStop(1, "rgba(140,148,166,0)");
     ctx.fillStyle = gradient;
     ctx.beginPath();
-    ctx.ellipse(x, y, r * (1.2 + random() * 0.5), r, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y + r * 0.42, r * (1.15 + random() * 0.45), r * 0.9, 0, 0, Math.PI * 2);
     ctx.fill();
   }
+
+  // ---- pass 2: the lit body ----
+  for (const puff of puffsData) {
+    const { x, y, r } = puff;
+    const gradient = ctx.createRadialGradient(x, y - r * 0.18, r * 0.08, x, y - r * 0.18, r);
+    gradient.addColorStop(0, "rgba(255,255,255,1)");
+    gradient.addColorStop(0.45, "rgba(252,250,246,0.86)");
+    gradient.addColorStop(0.78, "rgba(238,238,242,0.36)");
+    gradient.addColorStop(1, "rgba(232,234,242,0)");
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.ellipse(x, y, r * (1.15 + random() * 0.5), r, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // ---- pass 3: the rim light along the crown ----
+  ctx.globalCompositeOperation = "lighter";
+  for (const puff of puffsData) {
+    const { x, y, r } = puff;
+    const gradient = ctx.createRadialGradient(x, y - r * 0.45, r * 0.04, x, y - r * 0.45, r * 0.62);
+    gradient.addColorStop(0, "rgba(255,250,238,0.55)");
+    gradient.addColorStop(1, "rgba(255,250,238,0)");
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.ellipse(x, y - r * 0.45, r * 0.72, r * 0.42, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalCompositeOperation = "source-over";
+
   // Feather the underside so the bank does not end in a hard line.
   const fade = ctx.getImageData(0, 0, width, height);
   const data = fade.data;

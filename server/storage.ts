@@ -92,6 +92,7 @@ export interface IStorage {
   /* ---- Seeding (idempotent upserts) ---- */
   seedQuranSurahs(rows: InsertQuranSurah[]): Promise<number>;
   seedQuranAyahs(rows: InsertQuranAyah[]): Promise<number>;
+  countQuranAyahs(): Promise<number>;
   seedHadithCollections(rows: InsertHadithCollection[]): Promise<number>;
   seedHadithRecords(rows: InsertHadithRecord[]): Promise<number>;
   seedKnowledgeEntries(rows: InsertKnowledgeEntry[]): Promise<number>;
@@ -405,6 +406,10 @@ export class MemStorage implements IStorage {
       written += 1;
     }
     return written;
+  }
+
+  async countQuranAyahs(): Promise<number> {
+    return this.quranAyahs.size;
   }
 
   async seedHadithCollections(rows: InsertHadithCollection[]): Promise<number> {
@@ -752,6 +757,13 @@ export class PgStorage implements IStorage {
         });
     }
     return rows.length;
+  }
+
+  async countQuranAyahs(): Promise<number> {
+    const [row] = await this.db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(quranAyahs);
+    return row?.count ?? 0;
   }
 
   async seedHadithCollections(rows: InsertHadithCollection[]): Promise<number> {

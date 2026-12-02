@@ -32,6 +32,22 @@ if (!url) {
 
 const sql = neon(url);
 
+/**
+ * Split a migration file into single statements. The repository's migrations
+ * never put a semicolon or a `--` inside a string literal, which is what makes
+ * this simple splitter safe; a future migration that needs one should move to
+ * a migration tool instead of loosening this.
+ */
+function splitStatements(body) {
+  return body
+    .split("\n")
+    .map((line) => line.replace(/--.*$/, ""))
+    .join("\n")
+    .split(";")
+    .map((statement) => statement.trim())
+    .filter(Boolean);
+}
+
 const files = (await readdir(migrationsDir))
   .filter((name) => name.endsWith(".sql"))
   .sort();
@@ -68,9 +84,13 @@ for (const name of files) {
   const body = await readFile(join(migrationsDir, name), "utf8");
   console.log(`\napplying ${name}…`);
   try {
-    await sql.query(body);
+    const statements = splitStatements(body);
+    if (statements.length === 0) throw new Error("migration contains no statements");
+    // One HTTP round trip, one transaction: a migration either lands whole or
+    // not at all.
+    await sql.transaction(statements.map((statement) => sql(statement)));
     await sql`INSERT INTO schema_migrations (name) VALUES (${name})`;
-    console.log(`applied ${name}`);
+    console.log(`applied ${name} (${statements.length} statements)`);
   } catch (error) {
     console.error(`FAILED ${name}:`, error?.message ?? error);
     process.exit(1);

@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { createPublicContentApp } from "../server/create-public-content-app.js";
+import { ensureDatabaseSchema } from "../server/schema-bootstrap.js";
 import { seedDatabase } from "../server/seed.js";
 import { storage } from "../server/storage.js";
 
@@ -13,10 +14,12 @@ const app = createPublicContentApp();
 let ready: Promise<void> | null = null;
 function ensureSeeded(): Promise<void> {
   if (!ready) {
-    ready = seedDatabase(storage).catch((error: unknown) => {
-      ready = null;
-      throw error;
-    });
+    ready = ensureDatabaseSchema()
+      .then(() => seedDatabase(storage))
+      .catch((error: unknown) => {
+        ready = null;
+        throw error;
+      });
   }
   return ready;
 }
@@ -43,12 +46,17 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   try {
     await ensureSeeded();
   } catch (error: unknown) {
+    const cause = error instanceof Error ? error.cause : undefined;
+    const causeMessage =
+      cause instanceof Error ? cause.message : cause ? String(cause) : undefined;
+    console.error("[content-api] seed failed:", error, cause ?? "");
     res.statusCode = 500;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.end(
       JSON.stringify({
         message: "تعذّر تجهيز المحتوى.",
         detail: error instanceof Error ? error.message : String(error),
+        ...(causeMessage ? { cause: causeMessage } : {}),
       }),
     );
     return;
