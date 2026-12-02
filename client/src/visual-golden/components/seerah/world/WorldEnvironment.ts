@@ -270,45 +270,93 @@ export class WorldEnvironment {
   }
 
   /**
-   * A living cloud bank.
+   * A living sky.
    *
-   * A flat gradient is a painted sky; a sky with weather is a world. The
-   * clouds drift with the same wind that bends the grass, catch the sun's
-   * colour at dawn and dusk, and vanish when the sandstorm closes in.
+   * A flat gradient is a painted sky; a sky with weather is a world. Cumulus
+   * towers are built from clustered sprites so they read as volume rather
+   * than a stretched smear, horizon banks carry the dawn light, and both
+   * drift with the same wind that bends the grass and vanish when the
+   * sandstorm closes in.
    */
   private buildClouds(): void {
-    const texture = makeCloudTexture();
-    if (!texture) return;
+    const bankTexture = makeCloudTexture("bank");
+    const cumulusTexture = makeCloudTexture("cumulus");
+    if (!bankTexture && !cumulusTexture) return;
     const group = new THREE.Group();
     group.name = "world-cloud-bank";
     const half = Math.max(this.config.bounds.width, this.config.bounds.depth) / 2;
     const radius = half * 2.1;
-    const count = this.context.graphicsTier === "low" ? 8 : this.context.graphicsTier === "high" ? 18 : 12;
-    for (let i = 0; i < count; i++) {
-      const material = new THREE.SpriteMaterial({
-        map: texture,
-        color: new THREE.Color("#ffffff"),
-        transparent: true,
-        opacity: 0.34 + this.random() * 0.3,
-        depthWrite: false,
-        fog: false,
-      });
-      const sprite = new THREE.Sprite(material);
-      const angle = this.random() * Math.PI * 2;
-      const distance = radius * (0.55 + this.random() * 0.6);
-      const scale = 34 + this.random() * 62;
-      sprite.position.set(
-        Math.cos(angle) * distance,
-        62 + this.random() * 64,
-        Math.sin(angle) * distance,
-      );
-      sprite.scale.set(scale * (1.5 + this.random() * 0.9), scale * (0.46 + this.random() * 0.26), 1);
-      sprite.material.rotation = (this.random() - 0.5) * 0.5;
-      sprite.userData = { drift: 0.5 + this.random() * 0.9, depth: distance / radius };
-      group.add(sprite);
-      this.cloudSprites.push(sprite);
+    const tier = this.context.graphicsTier;
+    const clusters = tier === "low" ? 4 : tier === "high" ? 9 : 6;
+    const puffTexture = cumulusTexture ?? bankTexture!;
+
+    for (let i = 0; i < clusters; i++) {
+      const angle = (i / clusters) * Math.PI * 2 + (this.random() - 0.5) * 0.7;
+      const distance = radius * (0.62 + this.random() * 0.4);
+      const centreX = Math.cos(angle) * distance;
+      const centreZ = Math.sin(angle) * distance;
+      const centreY = 70 + this.random() * 52;
+      const size = 20 + this.random() * 18;
+      const puffs = 3 + Math.floor(this.random() * 3);
+      for (let puff = 0; puff < puffs; puff++) {
+        const material = new THREE.SpriteMaterial({
+          map: puffTexture,
+          color: new THREE.Color("#ffffff"),
+          transparent: true,
+          opacity: 0.22 + this.random() * 0.16,
+          depthWrite: false,
+          fog: false,
+        });
+        const sprite = new THREE.Sprite(material);
+        const puffScale = size * (0.6 + this.random() * 0.55);
+        sprite.position.set(
+          centreX + (this.random() - 0.5) * size * 1.5,
+          centreY + (this.random() - 0.35) * size * 0.5,
+          centreZ + (this.random() - 0.5) * size * 0.8,
+        );
+        sprite.scale.set(
+          puffScale * (1.05 + this.random() * 0.35),
+          puffScale * (0.72 + this.random() * 0.2),
+          1,
+        );
+        material.rotation = (this.random() - 0.5) * 0.4;
+        sprite.userData = { drift: 0.45 + this.random() * 0.7, depth: distance / radius };
+        group.add(sprite);
+        this.cloudSprites.push(sprite);
+      }
     }
-    group.userData.texture = texture;
+
+    // Horizon banks: wide, faint, low — the layer that catches dawn colour.
+    if (bankTexture) {
+      const banks = tier === "low" ? 2 : 3;
+      for (let i = 0; i < banks; i++) {
+        const angle = (i / banks) * Math.PI * 2 + 0.6;
+        const distance = radius * (0.9 + this.random() * 0.3);
+        const material = new THREE.SpriteMaterial({
+          map: bankTexture,
+          color: new THREE.Color("#ffffff"),
+          transparent: true,
+          opacity: 0.16 + this.random() * 0.12,
+          depthWrite: false,
+          fog: false,
+        });
+        const sprite = new THREE.Sprite(material);
+        const width = 90 + this.random() * 70;
+        sprite.position.set(
+          Math.cos(angle) * distance,
+          44 + this.random() * 16,
+          Math.sin(angle) * distance,
+        );
+        sprite.scale.set(width, width * (0.22 + this.random() * 0.08), 1);
+        sprite.userData = { drift: 0.7 + this.random() * 0.6, depth: distance / radius };
+        group.add(sprite);
+        this.cloudSprites.push(sprite);
+      }
+    }
+
+    group.userData.textures = [bankTexture, cumulusTexture].filter(
+      (texture): texture is THREE.CanvasTexture => texture !== null,
+    );
     this.targets.scene.add(group);
     this.clouds = group;
   }
@@ -426,9 +474,9 @@ export class WorldEnvironment {
       const warm = new THREE.Color(this.config.sunColor);
       const cool = new THREE.Color("#8fa6d8");
       const day = new THREE.Color("#fffaf0");
-      const tint = cool.clone().lerp(day, 1 - nightFactor).lerp(warm, (1 - nightFactor) * 0.35);
-      // Lift the cloud above the tone-mapped sky so it reads as lit vapour.
-      tint.multiplyScalar(1.25);
+      const tint = cool.clone().lerp(day, 1 - nightFactor).lerp(warm, (1 - nightFactor) * 0.28);
+      // A gentle lift, not a wash: the texture already carries its own light.
+      tint.multiplyScalar(1.08);
       material.color.copy(tint);
       const base = (sprite.userData.baseOpacity as number | undefined) ?? material.opacity;
       if (sprite.userData.baseOpacity === undefined) sprite.userData.baseOpacity = base;
@@ -841,7 +889,9 @@ export class WorldEnvironment {
     }
     if (this.clouds) {
       for (const sprite of this.cloudSprites) (sprite.material as THREE.Material).dispose();
-      (this.clouds.userData.texture as THREE.Texture | undefined)?.dispose();
+      const textures = this.clouds.userData.textures as THREE.Texture[] | undefined;
+      if (textures) for (const texture of textures) texture.dispose();
+      else (this.clouds.userData.texture as THREE.Texture | undefined)?.dispose();
       this.targets.scene.remove(this.clouds);
       this.clouds = null;
       this.cloudSprites = [];
@@ -873,31 +923,58 @@ function makeGlowTexture(color: THREE.Color): THREE.CanvasTexture | null {
 }
 
 /**
- * The cloud bank's texture: a cumulus bank with a lit crown, a shadowed
- * belly and a torn edge, so the sprites read as weather rather than as
- * cotton wool. Painted in three passes — shadow, body, rim light.
+ * The cloud textures: a wide bank with a flattish base, and a domed cumulus
+ * tower. Both carry a lit crown, a shadowed belly and a torn edge, so the
+ * sprites read as weather rather than as cotton wool. Painted in three
+ * passes — shadow, body, rim light.
  */
-function makeCloudTexture(): THREE.CanvasTexture | null {
+function makeCloudTexture(variant: "bank" | "cumulus" = "bank"): THREE.CanvasTexture | null {
   if (typeof document === "undefined" || typeof document.createElement !== "function") return null;
-  const width = 512;
-  const height = 256;
+  const cumulus = variant === "cumulus";
+  const width = cumulus ? 384 : 512;
+  const height = cumulus ? 384 : 256;
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext("2d")!;
   ctx.clearRect(0, 0, width, height);
-  const random = mulberry(4477);
+  const random = mulberry(cumulus ? 8821 : 4477);
 
-  // The bank: a row of overlapping puffs with a flattish base.
-  const puffs = 26;
   const puffsData: Array<{ x: number; y: number; r: number }> = [];
-  for (let i = 0; i < puffs; i++) {
-    const t = i / (puffs - 1);
-    const x = width * (0.08 + t * 0.84) + (random() - 0.5) * width * 0.06;
-    const baseY = height * (0.62 + random() * 0.1);
-    const r = height * (0.16 + random() * 0.24) * (0.6 + Math.sin(t * Math.PI) * 0.7);
-    const y = baseY - r * (0.35 + random() * 0.45);
-    puffsData.push({ x, y, r });
+  if (cumulus) {
+    // A dome: tall in the middle, shoulders falling away, small side puffs.
+    const puffs = 11;
+    for (let i = 0; i < puffs; i++) {
+      const t = i / (puffs - 1);
+      const angle = Math.PI * (0.1 + t * 0.8);
+      const dome = Math.sin(angle);
+      const r = height * (0.09 + 0.17 * dome) * (0.85 + random() * 0.4);
+      puffsData.push({
+        x: width * (0.5 + Math.cos(angle) * 0.33 * (0.75 + random() * 0.4)),
+        y: height * (0.64 - dome * 0.28 * (0.7 + random() * 0.5)),
+        r,
+      });
+    }
+    for (let i = 0; i < 4; i += 1) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const r = height * (0.06 + random() * 0.07);
+      puffsData.push({
+        x: width * (0.5 + side * (0.3 + random() * 0.14)),
+        y: height * (0.56 + random() * 0.12),
+        r,
+      });
+    }
+  } else {
+    // The bank: a row of overlapping puffs with a flattish base.
+    const puffs = 26;
+    for (let i = 0; i < puffs; i++) {
+      const t = i / (puffs - 1);
+      const x = width * (0.08 + t * 0.84) + (random() - 0.5) * width * 0.06;
+      const baseY = height * (0.62 + random() * 0.1);
+      const r = height * (0.16 + random() * 0.24) * (0.6 + Math.sin(t * Math.PI) * 0.7);
+      const y = baseY - r * (0.35 + random() * 0.45);
+      puffsData.push({ x, y, r });
+    }
   }
 
   // ---- pass 1: the shadowed belly, offset downward ----
@@ -941,13 +1018,17 @@ function makeCloudTexture(): THREE.CanvasTexture | null {
   }
   ctx.globalCompositeOperation = "source-over";
 
-  // Feather the underside so the bank does not end in a hard line.
+  // Feather the silhouette: the bank fades top and bottom, the cumulus keeps
+  // its flat base but never ends in a hard horizontal line.
   const fade = ctx.getImageData(0, 0, width, height);
   const data = fade.data;
   for (let py = 0; py < height; py++) {
     for (let px = 0; px < width; px++) {
       const idx = (py * width + px) * 4;
-      const vertical = 1 - Math.pow(Math.abs((py / height) * 2 - 1), 2.2);
+      const v = py / height;
+      const vertical = cumulus
+        ? 1 - Math.pow(Math.max(0, (v - 0.78) / 0.22), 1.4)
+        : 1 - Math.pow(Math.abs(v * 2 - 1), 2.2);
       const edge = Math.sin((px / width) * Math.PI);
       data[idx + 3] = Math.round(data[idx + 3] * vertical * (0.45 + edge * 0.55));
     }
