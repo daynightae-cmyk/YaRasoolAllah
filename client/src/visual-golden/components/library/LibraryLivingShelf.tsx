@@ -1,10 +1,11 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { categoryLabel } from "@/visual-golden/services/library-catalog-presentation";
 import {
   displayAuthor,
   displayTitle,
+  hashWorkId,
   canReadTextInside,
   type CatalogWork,
 } from "@/visual-golden/services/catalog-library";

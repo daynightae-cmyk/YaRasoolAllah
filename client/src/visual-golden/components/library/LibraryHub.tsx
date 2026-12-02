@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, type CSSProperties } from "react";
 import { Link } from "wouter";
 import {
   BarChart3,
@@ -21,6 +21,31 @@ import type { ReadingProgressEntry } from "@/visual-golden/lib/institution/readi
 import styles from "./LibraryHub.module.css";
 
 export type LibraryHubView = "library3d" | "shelves" | "catalog";
+
+/**
+ * Eight binding recipes for the miniature shelf bays. Each domain gets a
+ * different leather so the row of portals reads as a real bookcase rather
+ * than eight copies of the same tile. Colours only — no invented content.
+ */
+const PORTAL_BINDINGS = [
+  { base: "#1d4c3d", deep: "#07241d", foil: "#e8c547" },
+  { base: "#4b2018", deep: "#220c09", foil: "#e6bd6c" },
+  { base: "#1b2a4a", deep: "#0a1124", foil: "#dcc17a" },
+  { base: "#43331a", deep: "#1e1508", foil: "#f0d38a" },
+  { base: "#123c3c", deep: "#061e1e", foil: "#e0c67e" },
+  { base: "#3a223d", deep: "#1a0d1d", foil: "#e6c987" },
+  { base: "#35380f", deep: "#171906", foil: "#ecdb9b" },
+  { base: "#243239", deep: "#0d171b", foil: "#d9c48c" },
+] as const;
+
+/** Deterministic dust motes — a seeded constellation, not animation noise. */
+const HALL_MOTES = Array.from({ length: 18 }, (_, index) => ({
+  x: (index * 37 + 11) % 100,
+  y: (index * 53 + 7) % 100,
+  size: 1 + (index % 3) * 0.7,
+  duration: 18 + (index % 7) * 2.6,
+  delay: -((index * 1.9) % 20),
+}));
 
 interface Props {
   lang: "ar" | "en";
@@ -154,13 +179,71 @@ export function LibraryHub({
 
   return (
     <section className={styles.hub} data-visual="library-hub">
+      <div className={styles.hall} aria-hidden="true">
+        <svg
+          className={styles.tracery}
+          viewBox="0 0 1200 760"
+          preserveAspectRatio="xMidYMin slice"
+          focusable="false"
+        >
+          <defs>
+            <pattern id="library-hall-tracery" width="120" height="120" patternUnits="userSpaceOnUse">
+              <g fill="none" stroke="currentColor" strokeWidth="0.7">
+                <path d="M60 8 L72 32 L98 32 L78 50 L88 76 L60 62 L32 76 L42 50 L22 32 L48 32 Z" />
+                <circle cx="60" cy="44" r="12" />
+                <path d="M0 60 H22 M98 60 H120 M60 88 V120 M0 0 L14 14 M120 0 L106 14" />
+              </g>
+            </pattern>
+            <radialGradient id="library-hall-fade" cx="50%" cy="16%" r="80%">
+              <stop offset="0" stopColor="#fff" stopOpacity="0.9" />
+              <stop offset="0.55" stopColor="#fff" stopOpacity="0.3" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </radialGradient>
+            <mask id="library-hall-mask">
+              <rect width="1200" height="760" fill="url(#library-hall-fade)" />
+            </mask>
+          </defs>
+          <rect
+            width="1200"
+            height="760"
+            fill="url(#library-hall-tracery)"
+            mask="url(#library-hall-mask)"
+          />
+        </svg>
+        <span className={styles.hallGlow} />
+        <span className={styles.hallHorizon} />
+        <div className={styles.motes}>
+          {HALL_MOTES.map((mote, index) => (
+            <span
+              key={index}
+              style={
+                {
+                  "--x": `${mote.x}%`,
+                  "--y": `${mote.y}%`,
+                  "--size": `${mote.size}px`,
+                  "--duration": `${mote.duration}s`,
+                  "--delay": `${mote.delay}s`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+        <span className={styles.vignette} />
+      </div>
+
       <div className={styles.hubMain}>
         <header className={styles.plaque}>
+          <span className={styles.sconceLeft} aria-hidden />
+          <span className={styles.sconceRight} aria-hidden />
+          <span className={styles.cornice} aria-hidden />
           <span className={styles.medallion} aria-hidden>
             <BookOpen size={26} />
           </span>
           <h1 className={styles.plaqueTitle}>{copy.hubTitle}</h1>
           <p className={styles.plaqueEn}>{copy.hubTitleEn}</p>
+          <span className={styles.rule} aria-hidden>
+            <i />
+          </span>
           <p className={styles.plaqueSub}>{subtitle}</p>
         </header>
 
@@ -186,8 +269,9 @@ export function LibraryHub({
         </form>
 
         <div className={styles.portals} role="list" aria-label={copy.portalsLabel}>
-          {domains.map((domain) => {
+          {domains.map((domain, index) => {
             const count = domainCounts[domain.category] ?? 0;
+            const binding = PORTAL_BINDINGS[index % PORTAL_BINDINGS.length];
             return (
               <button
                 key={domain.category}
@@ -196,15 +280,30 @@ export function LibraryHub({
                 className={styles.portal}
                 onClick={() => onEnterDomain(domain.category)}
                 title={ar ? domain.hintAr : domain.hintEn}
+                style={
+                  {
+                    "--bind": binding.base,
+                    "--bind-deep": binding.deep,
+                    "--foil": binding.foil,
+                  } as CSSProperties
+                }
               >
                 <span className={styles.portalArch} aria-hidden>
+                  <span className={styles.portalHalo} />
                   <span className={styles.portalMark}>{domain.mark}</span>
+                  <span className={styles.portalShelf}>
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className={styles.portalLedge} />
                 </span>
                 <span className={styles.portalName}>
                   {ar ? domain.titleAr : domain.titleEn}
                 </span>
                 <span className={styles.portalCount}>
-                  +{formatCount(count)} {copy.unit}
+                  <b>+{formatCount(count)}</b> {copy.unit}
                 </span>
               </button>
             );
