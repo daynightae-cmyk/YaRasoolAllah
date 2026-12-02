@@ -78,6 +78,11 @@ for (const scene of SCENES) {
         landmarkCount: data.worldLandmarkCount ?? null,
         ambientState: data.worldAmbientState ?? null,
         ambientActive: data.worldAmbientActive ?? null,
+        vitality: data.worldVitality ?? null,
+        vitalityBirds: data.worldVitalityBirds ?? null,
+        vitalityDevils: data.worldVitalityDevils ?? null,
+        vitalityMist: data.worldVitalityMist ?? null,
+        vitalityMeteor: data.worldVitalityMeteor ?? null,
         envCardText:
           envCard instanceof globalThis.HTMLElement
             ? envCard.textContent?.replace(/\s+/g, " ").trim()

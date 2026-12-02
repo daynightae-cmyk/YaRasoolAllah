@@ -14,9 +14,10 @@
  */
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Compass, Volume2, VolumeX, Settings, LogOut, Minimize2, Maximize2, Route, Wind, Sun, Eye } from "lucide-react";
+import { Compass, Volume2, VolumeX, Settings, LogOut, Minimize2, Maximize2, Route, Wind, Sun, Eye, Sparkles } from "lucide-react";
 import type { WorldPlayerState, WorldGraphicsTier, InteractionPrompt } from "./world-types";
 import type { WorldEnvironmentSnapshot } from "./WorldEnvironment";
+import type { WorldVitalitySnapshot } from "./WorldVitality";
 import { getVisitedScenes } from "./WorldTravel";
 import { WorldStationsPanel } from "./WorldStationsPanel";
 import styles from "./WorldHUD.module.css";
@@ -37,6 +38,8 @@ interface WorldHUDProps {
   heading: number;
   /** Live environment snapshot (time of day, weather, wind). */
   environment?: WorldEnvironmentSnapshot | null;
+  /** What is alive right now: flocks, dust devils, mist, meteors. */
+  vitality?: WorldVitalitySnapshot | null;
   /** Id of the scene currently loaded (station log highlight). */
   currentSceneId?: string;
   /** Navigate to another station (wouter navigate from the host page). */
@@ -80,6 +83,7 @@ export function WorldHUD({
   areaNameAr,
   heading,
   environment,
+  vitality,
   currentSceneId,
   onNavigate,
   onExit,
@@ -181,6 +185,7 @@ export function WorldHUD({
             data-visual="world-environment"
             data-phase={environment.phase}
             data-weather={environment.weather}
+            data-vitality={vitality?.labelAr}
           >
             <div className={styles.environmentTitle}>
               <Sun size={13} aria-hidden />
@@ -207,6 +212,12 @@ export function WorldHUD({
                 <dt><Eye size={11} aria-hidden /> المدى</dt>
                 <dd>{Math.round(environment.visibility)} م</dd>
               </div>
+              {vitality && (
+                <div className={`${styles.environmentRow} ${styles.environmentVitality}`} data-visual="world-vitality">
+                  <dt><Sparkles size={11} aria-hidden /> نبض الحياة</dt>
+                  <dd>{vitality.labelAr}</dd>
+                </div>
+              )}
             </dl>
             <p className={styles.environmentNote}>بيئة فنية مُعاد بناؤها — وليست وصفًا تاريخيًا.</p>
           </div>

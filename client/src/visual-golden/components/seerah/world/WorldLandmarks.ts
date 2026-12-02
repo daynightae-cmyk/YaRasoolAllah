@@ -155,7 +155,18 @@ function createPalette(config: WorldSceneConfig, seed: number): LandmarkPalette 
 function createPalmTrunkGeometry(): THREE.BufferGeometry {
   const trunk = new THREE.CylinderGeometry(0.16, 0.26, 4.2, 6, 1);
   trunk.translate(0, 2.1, 0);
-  return trunk;
+  // The crown collar: the fibrous knot where the fronds leave the trunk, so
+  // the canopy grows out of something instead of floating on a bare pole.
+  const collar = new THREE.CylinderGeometry(0.3, 0.21, 0.38, 7, 1);
+  collar.translate(0, 4.0, 0);
+  const merged = mergeGeometries([trunk, collar]);
+  if (!merged) {
+    collar.dispose();
+    return trunk;
+  }
+  trunk.dispose();
+  collar.dispose();
+  return merged;
 }
 
 /** A palm crown: drooping fronds merged into one geometry for instancing. */
@@ -174,9 +185,14 @@ function createPalmFrondGeometry(): THREE.BufferGeometry {
   blade.computeVertexNormals();
 
   const parts: THREE.BufferGeometry[] = [];
-  for (let b = 0; b < 11; b += 1) {
+  const frondCount = 15;
+  for (let b = 0; b < frondCount; b += 1) {
     const part = blade.clone();
-    part.rotateY((b / 11) * Math.PI * 2);
+    // Pitch the fronds around the crown: the young ones stand, the mature
+    // ones arch, the oldest hang. One flat pitch reads as a green disc.
+    const pitch = -0.6 + (b / (frondCount - 1)) * 1.2;
+    part.rotateX(pitch);
+    part.rotateY((b / frondCount) * Math.PI * 2 + (b % 3) * 0.09);
     part.translate(0, 4.0, 0);
     parts.push(part);
   }
@@ -746,13 +762,13 @@ function buildPalmGrove(
     metalness: 0,
   });
   const frondMaterial = new THREE.MeshStandardMaterial({
-    color: new THREE.Color("#5f7f49"),
+    color: new THREE.Color("#75975a"),
     roughness: 0.92,
     metalness: 0,
     side: THREE.DoubleSide,
     // Keeps the canopy green on the shadow side instead of black cut-outs.
-    emissive: 0x183a16,
-    emissiveIntensity: 0.8,
+    emissive: 0x24461e,
+    emissiveIntensity: 0.95,
   });
   // Feathered leaflets: the frond is cut into real leaflets, so the palm
   // reads as a palm and not as a green paddle.

@@ -720,36 +720,38 @@ export function generateWorldTerrain(
     const plasterTexture = createProceduralTexture("plaster", { size: 256, seed: config.seed + 42 });
     const woodTexture = createProceduralTexture("wood", { size: 128, seed: config.seed + 43 });
     const wallMat = new THREE.MeshStandardMaterial({
-      color: 0xa58760,
+      // The map already carries the ochre; a near-white tint lets the sun read
+      // on the brick instead of multiplying it into a dark brown box.
+      color: 0xf3e7d2,
       roughness: 0.97,
       metalness: 0,
       ...(mudTexture ? { map: mudTexture } : {}),
     });
     const plinthMat = new THREE.MeshStandardMaterial({
-      color: 0x7d6547,
+      color: 0xcbb28c,
       roughness: 0.99,
       metalness: 0,
       ...(stoneTexture ? { map: stoneTexture } : mudTexture ? { map: mudTexture } : {}),
     });
     const roofMat = new THREE.MeshStandardMaterial({
-      color: 0x5a4a3a,
+      color: 0x7a6248,
       roughness: 1,
       metalness: 0,
     });
     const doorMat = new THREE.MeshStandardMaterial({
-      color: 0x3d2a18,
+      color: 0x9c7850,
       roughness: 1,
       metalness: 0,
       ...(woodTexture ? { map: woodTexture } : {}),
     });
     const plasterMat = new THREE.MeshStandardMaterial({
-      color: 0xc0aa88,
+      color: 0xf0e4cc,
       roughness: 1,
       metalness: 0,
       ...(plasterTexture ? { map: plasterTexture } : {}),
     });
     const beamMat = new THREE.MeshStandardMaterial({
-      color: 0x6b543d,
+      color: 0xa9855c,
       roughness: 0.94,
       metalness: 0,
       ...(woodTexture ? { map: woodTexture } : {}),
@@ -1126,6 +1128,24 @@ export function generateWorldTerrain(
           group.add(parapet);
           structureGeometries.push(parapet.geometry);
         }
+
+        // Roof beam ends: palm-trunk joists run through the wall and show
+        // their cut ends under the eaves — the detail that turns a slab roof
+        // into a built roof.
+        const roofBeamCount = Math.max(3, Math.floor(s.width / 1.8));
+        for (let b = 0; b < roofBeamCount; b += 1) {
+          const bx = -s.width / 2 + (b + 0.5) * (s.width / roofBeamCount);
+          for (const side of [-1, 1]) {
+            const beamEnd = new THREE.Mesh(
+              new THREE.BoxGeometry(0.14, 0.14, 0.5),
+              beamMat,
+            );
+            beamEnd.position.set(bx, s.height / 2 - 0.14, side * (s.depth / 2 + 0.12));
+            beamEnd.castShadow = true;
+            group.add(beamEnd);
+            structureGeometries.push(beamEnd.geometry);
+          }
+        }
       }
 
       // ---- Wooden corner beams ----
@@ -1164,6 +1184,33 @@ export function generateWorldTerrain(
         group.add(window);
         structureGeometries.push(window.geometry);
 
+        // A dark pane just proud of the plaster turns the white patch into a
+        // real opening, and a timber lintel caps it.
+        const windowPane = new THREE.Mesh(
+          new THREE.BoxGeometry(windowW * 0.64, windowH * 0.64, 0.02),
+          doorMat,
+        );
+        windowPane.position.set(
+          s.width / 2 - wallThickness - windowW / 2 - 0.5,
+          -s.height / 2 + windowH / 2 + 1,
+          -s.depth / 2 - 0.046,
+        );
+        group.add(windowPane);
+        structureGeometries.push(windowPane.geometry);
+
+        const windowLintel = new THREE.Mesh(
+          new THREE.BoxGeometry(windowW + 0.26, 0.1, 0.12),
+          beamMat,
+        );
+        windowLintel.position.set(
+          s.width / 2 - wallThickness - windowW / 2 - 0.5,
+          -s.height / 2 + windowH + 1.02,
+          -s.depth / 2 - 0.06,
+        );
+        windowLintel.castShadow = true;
+        group.add(windowLintel);
+        structureGeometries.push(windowLintel.geometry);
+
         // Side windows on both long walls: recessed plaster panels with a
         // timber lintel, placed low enough to light the interior.
         const sideWindowW = Math.max(0.45, s.depth * 0.16);
@@ -1181,6 +1228,18 @@ export function generateWorldTerrain(
           sideWindow.castShadow = true;
           group.add(sideWindow);
           structureGeometries.push(sideWindow.geometry);
+
+          const sidePane = new THREE.Mesh(
+            new THREE.BoxGeometry(0.02, sideWindowH * 0.66, sideWindowW * 0.66),
+            doorMat,
+          );
+          sidePane.position.set(
+            side * (s.width / 2 - wallThickness + 0.055),
+            -s.height / 2 + sideWindowH / 2 + 1.05,
+            -s.depth * 0.16,
+          );
+          group.add(sidePane);
+          structureGeometries.push(sidePane.geometry);
 
           const sideLintel = new THREE.Mesh(
             new THREE.BoxGeometry(0.13, 0.1, sideWindowW + 0.22),

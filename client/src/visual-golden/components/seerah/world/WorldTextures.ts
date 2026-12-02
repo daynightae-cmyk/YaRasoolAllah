@@ -215,7 +215,10 @@ export function createProceduralTexture(
     // Packed earth courses: horizontal beds with staggered vertical joints and
     // a visible mortar line between every course. Each brick has its own shade
     // so the wall reads as hand-laid earth, not a flat pattern.
-    ctx.fillStyle = "#8b6f4f";
+    // Sun-dried earth reads pale ochre in desert light. The texture carries the
+    // hue and the material tints it lightly; baking it dark here made every
+    // wall render as a near-black box once the map multiplied the tint.
+    ctx.fillStyle = "#b59468";
     ctx.fillRect(0, 0, size, size);
     const rows = 12;
     const rowH = size / rows;
@@ -224,15 +227,15 @@ export function createProceduralTexture(
       const offset = (row % 2) * (size / 14);
       for (let col = -1; col < 9; col += 1) {
         const x = col * (size / 7) + offset;
-        const shade = 0.82 + random() * 0.3;
-        const r = Math.round(139 * shade);
-        const g = Math.round(111 * shade);
-        const b = Math.round(79 * shade);
+        const shade = 0.86 + random() * 0.26;
+        const r = Math.round(181 * shade);
+        const g = Math.round(148 * shade);
+        const b = Math.round(104 * shade);
         ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
         ctx.fillRect(x + 2, y + 2, size / 7 - 4, rowH - 4);
       }
-      // Mortar line between courses.
-      ctx.fillStyle = "rgba(60, 48, 34, 0.5)";
+      // Mortar line between courses: a shadowed joint, not a black rule.
+      ctx.fillStyle = "rgba(92, 74, 52, 0.42)";
       ctx.fillRect(0, y + rowH - 2, size, 2);
     }
     // Weathering wash: darker streaks where rain would run.

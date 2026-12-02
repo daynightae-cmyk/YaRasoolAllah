@@ -431,15 +431,15 @@ export class WorldLife {
     const group = new THREE.Group();
     group.position.copy(position);
 
-    const trunkColor = new THREE.Color(0x4a3728);
-    const frondColor = new THREE.Color(0x3a6b3c).lerp(new THREE.Color(0x4a7c3a), random() * 0.3);
+    const trunkColor = new THREE.Color(0x5a4430);
+    const frondColor = new THREE.Color(0x558547).lerp(new THREE.Color(0x6b9a54), random() * 0.35);
     const matTrunk = new THREE.MeshStandardMaterial({ color: trunkColor, roughness: 1 });
     const matFrond = new THREE.MeshStandardMaterial({
       color: frondColor,
       roughness: 0.9,
       // Keeps palms green on the shadow side instead of black cut-outs.
-      emissive: 0x183a16,
-      emissiveIntensity: 0.8,
+      emissive: 0x24461e,
+      emissiveIntensity: 0.95,
       side: THREE.DoubleSide,
     });
     // A real date-palm frond is feathered, not a solid paddle: the alpha
@@ -483,9 +483,11 @@ export class WorldLife {
       frondGeo.rotateX(Math.PI / 2);
       frondGeo.computeVertexNormals();
     }
-    for (let i = 0; i < 9; i++) {
-      const angle = (i / 9) * Math.PI * 2 + random() * 0.3;
-      const tilt = -0.08 + random() * 0.16;
+    for (let i = 0; i < 13; i++) {
+      const angle = (i / 13) * Math.PI * 2 + random() * 0.3;
+      // Young fronds stand, mature ones arch, old ones hang. A single flat
+      // pitch made the crown read as one green disc from every angle.
+      const tilt = -0.55 + random() * 0.95;
       const frond = new THREE.Mesh(frondGeo, matFrond);
       frond.position.set(0, trunkHeight * 0.98, 0);
       frond.rotation.y = angle;

@@ -44,6 +44,7 @@ import {
 } from "./WorldAtmosphere";
 import { WorldLife } from "./WorldLife";
 import { WorldEnvironment, type WorldEnvironmentSnapshot } from "./WorldEnvironment";
+import { WorldVitality, type WorldVitalitySnapshot } from "./WorldVitality";
 import { createWorldDetails } from "./WorldDetails";
 import { WorldAudio } from "./WorldAudio";
 import { WorldInteraction, type InteractionPrompt } from "./WorldInteraction.tsx";
@@ -169,6 +170,7 @@ export function LivingSeerahWorld({
   const [audioState, setAudioState] = useState<{ muted: boolean; volume: number } | null>(null);
   /** Throttled environment snapshot (time, weather, wind) for the HUD. */
   const [environmentSnapshot, setEnvironmentSnapshot] = useState<WorldEnvironmentSnapshot | null>(null);
+  const [vitalitySnapshot, setVitalitySnapshot] = useState<WorldVitalitySnapshot | null>(null);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [entered, setEntered] = useState(false);
@@ -480,6 +482,14 @@ export function LivingSeerahWorld({
     details.setReducedMotion(motionRef.current);
     registerDisposable(() => environment.dispose());
 
+    // ---- VITALITY (the small life the environment answers) ----
+    // Flocks at first light, dust devils at midday, ground mist before
+    // sunrise, meteors at night. All seeded, all released on teardown.
+    const vitality = new WorldVitality(config, scene, groundHeightAt, tier);
+    vitality.setReducedMotion(motionRef.current);
+    registerDisposable(() => vitality.dispose());
+    let vitalityClock = environment.getSnapshot();
+
     // ---- FOOTSTEP DUST ----
     const footDust = new FootstepDust(worldContext, tier);
     footDustRef.current = footDust;
@@ -790,6 +800,14 @@ export function LivingSeerahWorld({
         environment.update(delta, elapsed);
         const wind = environment.getWind();
         const windStrength = environment.getWindStrength();
+        vitality.update(delta, elapsed, {
+          hour: vitalityClock.hour,
+          sunElevationDeg: vitalityClock.sunElevationDeg,
+          weather: vitalityClock.weather,
+          wind,
+          windStrength,
+          visibility: vitalityClock.visibility,
+        });
         life.setWind(wind.x, wind.z, windStrength);
         details.update(delta, elapsed, wind);
         if (dustMotesRef.current && !motionRef.current) {
@@ -859,6 +877,7 @@ export function LivingSeerahWorld({
           host.dataset.worldAmbientFrameMs = ambientStats.frameTimeMs?.toFixed(2) ?? "";
           // Environment diagnostics — the living world's own vital signs.
           const env = environment.getSnapshot();
+          vitalityClock = env;
           setEnvironmentSnapshot(env);
           host.dataset.worldEnvPhase = env.phase;
           host.dataset.worldEnvHour = env.hour.toFixed(2);
@@ -869,6 +888,14 @@ export function LivingSeerahWorld({
           host.dataset.worldEnvVisibility = env.visibility.toFixed(0);
           host.dataset.worldEnvSunElevation = env.sunElevationDeg.toFixed(1);
           host.dataset.worldEnvSandCurtain = env.sandCurtainDistance.toFixed(1);
+          // Vitality diagnostics — what is alive in the scene right now.
+          const vital = vitality.getSnapshot();
+          setVitalitySnapshot(vital);
+          host.dataset.worldVitality = vital.labelAr;
+          host.dataset.worldVitalityBirds = String(vital.birds);
+          host.dataset.worldVitalityDevils = String(vital.dustDevils);
+          host.dataset.worldVitalityMist = String(vital.mist);
+          host.dataset.worldVitalityMeteor = String(vital.shootingStar);
         }
 
         renderer.render(scene, camera);
@@ -889,6 +916,7 @@ export function LivingSeerahWorld({
         life.setReducedMotion(reduced);
         ambient.setReducedMotion(reduced);
         environment.setReducedMotion(reduced);
+        vitality.setReducedMotion(reduced);
         details.setReducedMotion(reduced);
         for (const ps of particleSystems) ps.setReducedMotion(reduced);
         audio.setReducedMotion(reduced);
@@ -1004,6 +1032,7 @@ export function LivingSeerahWorld({
             worldNameAr={worldNameAr}
             heading={playerState.yaw}
             environment={environmentSnapshot}
+            vitality={vitalitySnapshot}
             currentSceneId={sceneConfig.id}
             onNavigate={onNavigate}
             onExit={onExit}
