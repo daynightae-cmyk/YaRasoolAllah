@@ -26,6 +26,7 @@
  */
 
 import * as THREE from "three";
+import type { WorldSkyUniforms } from "./WorldAtmosphere";
 import type {
   WorldSceneConfig,
   WorldGraphicsTier,
@@ -447,6 +448,12 @@ export class WorldEnvironment {
     this.updateClouds(dt);
     this.updateWater(elapsedTime);
     this.updateFireflies(dt, elapsedTime);
+
+    // The high cirrus drifts. Under reduced motion the sky holds its pose.
+    if (!this.reducedMotion) {
+      const sky = this.skyUniforms();
+      if (sky) sky.uTime.value = elapsedTime;
+    }
   }
 
   /** Drift the cloud bank downwind and tint it with the current light. */
@@ -601,6 +608,9 @@ export class WorldEnvironment {
     const dayFactor = smoothstep(-6, 14, elevation);
     const nightFactor = smoothstep(4, -9, elevation);
     const stormDim = this.weather === "sandstorm" ? 0.35 : this.weather === "haze" ? 0.82 : 1;
+    // A device without shadows needs more ambient fill, because nothing else
+    // models the forms.
+    const shadowFill = this.context.shadowsEnabled ? 1 : 1.34;
 
     // The sun light becomes moonlight once the sun is below the horizon.
     const warm = new THREE.Color("#ffb066");
@@ -619,13 +629,22 @@ export class WorldEnvironment {
 
     // Warm bounce from the anti-sun side keeps shadow faces alive.
     bounce.color.copy(lightColor).lerp(new THREE.Color(this.config.groundColor), 0.5);
-    bounce.intensity = THREE.MathUtils.lerp(0.34, 0.62, dayFactor) * stormDim + nightFactor * 0.16;
+    bounce.intensity = THREE.MathUtils.lerp(0.22, 0.42, dayFactor) * stormDim * shadowFill + nightFactor * 0.16;
     bounce.position.copy(dir).negate().setY(Math.abs(dir.y) * 0.6).multiplyScalar(this.lightDistance * 0.6);
 
     // Ambient fill: never so dark that the traveller loses the ground.
     const skyFill = this.scratchHorizon.clone().lerp(new THREE.Color(this.config.skyColor), 0.35);
     hemi.color.copy(skyFill);
-    hemi.intensity = THREE.MathUtils.lerp(0.72, 1.05, dayFactor) * stormDim;
+    hemi.intensity = THREE.MathUtils.lerp(0.40, 0.62, dayFactor) * stormDim * shadowFill;
+
+    // The sky follows the same light: the disc, the halo and the warm band
+    // around the sun's bearing all move with the solar arc.
+    const sky = this.skyUniforms();
+    if (sky) {
+      sky.uSunDirection.value.copy(dir);
+      sky.uSunColor.value.copy(lightColor);
+      sky.uSunIntensity.value = Math.max(0, dayFactor) * stormDim;
+    }
 
     // Sun/moon glow follow the light and change character after dusk.
     const glow = this.targets.sunGlow;
@@ -658,14 +677,16 @@ export class WorldEnvironment {
 
     const dayZenith = new THREE.Color(this.config.skyColor)
       // Lift the authored sky out of the murk: the palette stays in the
-      // scene's family, but daylight has to read as daylight.
-      .lerp(new THREE.Color("#8fb0d6"), 0.42)
-      .multiplyScalar(1.18);
+      // scene's family, but daylight has to read as daylight. The lift stays
+      // gentle - a strongly brightened zenith reads as a washed-out sky,
+      // which is the one flaw the street shots kept showing.
+      .lerp(new THREE.Color("#8fb0d6"), 0.34)
+      .multiplyScalar(1.02);
     const nightZenith = new THREE.Color("#0b1230");
     const duskZenith = new THREE.Color("#3d4b78");
     const zenith = nightZenith.clone().lerp(duskZenith, dawnFactor).lerp(dayZenith, dayFactor);
 
-    const dayHorizon = new THREE.Color(this.config.fogColor).lerp(new THREE.Color(this.config.sunColor), 0.3);
+    const dayHorizon = new THREE.Color(this.config.fogColor).lerp(new THREE.Color(this.config.sunColor), 0.44);
     const nightHorizon = new THREE.Color("#141d3d");
     const duskHorizon = new THREE.Color("#e58a4e");
     const horizon = nightHorizon.clone().lerp(duskHorizon, dawnFactor).lerp(dayHorizon, dayFactor);
@@ -729,8 +750,27 @@ export class WorldEnvironment {
     this.temperatureC += (targetTemp - this.temperatureC) * 0.02;
   }
 
+  /**
+   * The sky's own uniforms, when the dome is the lit one. The environment
+   * paints them; the dome's vertex colours stay as a fallback.
+   */
+  private skyUniforms(): WorldSkyUniforms | null {
+    const uniforms = (this.targets.skyDome.userData as { skyUniforms?: WorldSkyUniforms }).skyUniforms;
+    return uniforms ?? null;
+  }
+
   /** Rewrite the sky dome's vertex colours from the live palette. */
   private paintSky(horizon: THREE.Color, zenith: THREE.Color): void {
+    const sky = this.skyUniforms();
+    if (sky) {
+      // The lit sky: the palette lives in uniforms, so the gradient is smooth
+      // per pixel instead of stepping between the dome's vertices.
+      sky.uHorizon.value.copy(horizon);
+      sky.uZenith.value.copy(zenith);
+      sky.uHaze.value = this.weather === "sandstorm" ? 1 : this.weather === "haze" ? 0.68 : 0.3;
+      sky.uCirrus.value = this.weather === "sandstorm" ? 0.08 : this.weather === "haze" ? 0.22 : 0.62;
+      return;
+    }
     const geometry = this.targets.skyDome.geometry as THREE.BufferGeometry;
     const colors = geometry.getAttribute("color") as THREE.BufferAttribute | undefined;
     if (!colors || !this.skyVertexY) return;

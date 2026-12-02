@@ -217,7 +217,9 @@ export type WorldLandmarkKind =
   /** Mud-brick settlement wall with buttresses and a tower. */
   | "mud-wall"
   /** Natural rock outcrop. */
-  | "rock-outcrop";
+  | "rock-outcrop"
+  /** Goods laid out in the street: woven rugs, storage jars and cloth bales. */
+  | "street-props";
 
 /** An authored landmark placed in a world. */
 export interface WorldLandmarkConfig {

@@ -20,7 +20,7 @@ import type {
   WorldPathProfile,
 } from "./world-types";
 import { normalizeWorldPaths } from "./world-types";
-import { createProceduralTexture } from "./WorldTextures";
+import { createProceduralTexture, createSandNormalTexture } from "./WorldTextures";
 
 /** Deterministic pseudo-random generator (mulberry32). */
 function mulberry(seed: number) {
@@ -418,11 +418,23 @@ export function generateWorldTerrain(
   if (groundTexture) {
     groundTexture.repeat.set(worldSize / 12, worldSize / 12);
   }
+  // The ripples of wind-blown sand need a normal map: without one the light
+  // slides over the ground without ever catching a crest.
+  const sandNormals = rockyBiome
+    ? null
+    : createSandNormalTexture({
+        size: Math.round(256 * textureScale),
+        seed: config.seed + 31,
+      });
+  if (sandNormals) {
+    sandNormals.repeat.set(worldSize / 12, worldSize / 12);
+  }
   const groundMat = new THREE.MeshStandardMaterial({
     vertexColors: true,
     roughness: config.groundRoughness ?? biomeCfg.roughness,
     metalness: config.groundMetalness ?? 0,
     ...(groundTexture ? { map: groundTexture } : {}),
+    ...(sandNormals ? { normalMap: sandNormals, normalScale: new THREE.Vector2(0.75, 0.75) } : {}),
   });
 
   const ground = new THREE.Mesh(groundGeo, groundMat);
@@ -438,12 +450,14 @@ export function generateWorldTerrain(
     groundGeo.dispose();
     groundMat.dispose();
     groundTexture?.dispose();
+    sandNormals?.dispose();
   });
 
   // Shared transform objects for instancing
   const matrix = new THREE.Matrix4();
   const quat = new THREE.Quaternion();
   const euler = new THREE.Euler();
+  const frondTint = new THREE.Color();
 
   // Solid collision shapes accumulate here (rocks, boundary walls).
   const collisionShapes: WorldCollisionShape[] = [];
@@ -542,26 +556,30 @@ export function generateWorldTerrain(
       const palmCount = vegType === "palm" ? vegCount : Math.floor(vegCount * 0.4);
       const trunkGeo = new THREE.CylinderGeometry(0.15, 0.22, 3.8, 5);
       const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3728, roughness: 1 });
-      // Crown = six flattened, drooping blades merged into one geometry so a
-      // single InstancedMesh still draws the whole palm head (a cone read as
-      // a green umbrella from the player's eye level).
-      const blade = new THREE.PlaneGeometry(1.05, 2.9, 2, 6);
-      blade.translate(0, 1.45, 0);
+      // The crown is a fountain of long, narrow fronds that leave the trunk
+      // as a spear, arch over and fall. Flat blades on one pitch read as a
+      // green umbrella, which is what a palm must never look like.
+      const blade = new THREE.PlaneGeometry(0.58, 3.2, 2, 7);
+      blade.translate(0, 1.6, 0);
       {
         const bp = blade.attributes.position as THREE.BufferAttribute;
         for (let vi = 0; vi < bp.count; vi++) {
-          const t = bp.getY(vi) / 2.9;
+          const t = bp.getY(vi) / 3.2;
           // Leaf silhouette: narrow at crown, widest mid-blade, pointed tip.
-          bp.setX(vi, bp.getX(vi) * Math.max(0.1, Math.sin(Math.min(1, t * 1.15) * Math.PI) * 0.9 + 0.15));
-          bp.setZ(vi, Math.sin(t * Math.PI * 0.5) * 0.3 - t * t * 0.8);
+          bp.setX(vi, bp.getX(vi) * Math.max(0.08, Math.sin(Math.min(1, t * 1.18) * Math.PI) * 0.86 + 0.1));
+          bp.setZ(vi, Math.sin(t * Math.PI * 0.5) * 0.34 - t * t * 1.9);
         }
         blade.rotateX(Math.PI / 2);
         blade.computeVertexNormals();
       }
       const frondParts: THREE.BufferGeometry[] = [];
-      for (let b = 0; b < 9; b++) {
+      const frondCount = 11;
+      for (let b = 0; b < frondCount; b++) {
         const part = blade.clone();
-        part.rotateY((b / 9) * Math.PI * 2);
+        const pitch = -0.72 + (b / (frondCount - 1)) * 1.3;
+        part.rotateX(pitch);
+        part.rotateY((b / frondCount) * Math.PI * 2 + Math.sin(b * 1.9) * 0.22);
+        part.rotateZ(Math.sin(b * 2.4) * 0.14);
         frondParts.push(part);
       }
       blade.dispose();
@@ -631,9 +649,16 @@ export function generateWorldTerrain(
           new THREE.Vector3(1, 1, 1),
         );
         fronds.setMatrixAt(i, matrix);
+        // Every palm carries its own green: a row of identical crowns reads
+        // as a row of props. The tint multiplies the material colour, so it
+        // stays inside 0.82..1.0 - anything above 1.0 clamps to a neon wash.
+        const green = 0.82 + random() * 0.18;
+        frondTint.setRGB(green * (0.93 + random() * 0.07), green, green * (0.86 + random() * 0.14));
+        fronds.setColorAt(i, frondTint);
       }
       trunks.castShadow = shadowsEnabled;
       fronds.castShadow = shadowsEnabled;
+      if (fronds.instanceColor) fronds.instanceColor.needsUpdate = true;
       instances.push(trunks, fronds);
 
       disposables.push(() => {
@@ -761,6 +786,13 @@ export function generateWorldTerrain(
       ...(woodTexture ? { map: woodTexture } : {}),
     });
     const structureMaterials: THREE.Material[] = [wallMat, plinthMat, plasterMat, roofMat, doorMat, beamMat];
+    // Awning cloths for the door-front canopies: a street where every shop
+    // carries the same pale plaster reads as one building repeated.
+    const awningMats = [0x8a5a3a, 0x7d6a52, 0x9c6f4e, 0x6f5b48].map(
+      (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, metalness: 0, side: THREE.DoubleSide }),
+    );
+    const jarMat = new THREE.MeshStandardMaterial({ color: 0x8a5937, roughness: 0.88, metalness: 0 });
+    structureMaterials.push(...awningMats, jarMat);
     for (const s of config.structures) {
       // ---- GROUND CONTACT ------------------------------------------------
       // The footprint corners are sampled individually, so a house on a slope
@@ -792,6 +824,22 @@ export function generateWorldTerrain(
       const wallThickness = 0.35;
       const beamSize = 0.12;
 
+      // ---- THIS HOUSE'S WALL ----------------------------------------------
+      // A city is not one colour repeated: each house keeps a family of the
+      // settlement's earth tones but leans its own way - sun-bleached, fresh
+      // lime, dark packed mud, half-replastered. The mud-brick map still
+      // carries the course lines; only the tint shifts per building.
+      const houseSeed = (Math.abs(((s.x * 73856093) ^ (s.z * 19349663) ^ (config.seed * 8349))) >>> 0) % 9973 / 9973;
+      const houseWall = new THREE.MeshStandardMaterial({
+        color: [0xf3e7d2, 0xe8d6b4, 0xdcc79c, 0xcfb389][Math.floor(houseSeed * 4)],
+        roughness: 0.97,
+        metalness: 0,
+        ...(mudTexture ? { map: mudTexture } : {}),
+      });
+      structureMaterials.push(houseWall);
+      const isStreetFront = Math.abs(s.x) < 16 && s.z > 26 && s.z < 54;
+      const awningMat = isStreetFront ? awningMats[Math.floor(houseSeed * 100) % awningMats.length] : null;
+
       // ---- Foundation course + plinth --------------------------------------
       // The skirt reaches below the lowest corner so the building can never
       // float over a slope; the plinth is the visible base course of the wall.
@@ -820,7 +868,7 @@ export function generateWorldTerrain(
       // ---- Left wall ----
       const leftWall = new THREE.Mesh(
         new THREE.BoxGeometry(wallThickness, s.height, s.depth),
-        wallMat,
+        houseWall,
       );
       leftWall.position.set(-s.width / 2 + wallThickness / 2, 0, 0);
       leftWall.castShadow = true;
@@ -831,7 +879,7 @@ export function generateWorldTerrain(
       // ---- Right wall ----
       const rightWall = new THREE.Mesh(
         new THREE.BoxGeometry(wallThickness, s.height, s.depth),
-        wallMat,
+        houseWall,
       );
       rightWall.position.set(s.width / 2 - wallThickness / 2, 0, 0);
       rightWall.castShadow = true;
@@ -842,7 +890,7 @@ export function generateWorldTerrain(
       // ---- Back wall ----
       const backWall = new THREE.Mesh(
         new THREE.BoxGeometry(s.width, s.height, wallThickness),
-        wallMat,
+        houseWall,
       );
       backWall.position.set(0, 0, -s.depth / 2 + wallThickness / 2);
       backWall.castShadow = true;
@@ -882,7 +930,7 @@ export function generateWorldTerrain(
       const frontWallWidth = s.width - doorW - wallThickness * 2;
       const frontWallLeft = new THREE.Mesh(
         new THREE.BoxGeometry(Math.max(0.4, frontWallWidth / 2), s.height, wallThickness),
-        wallMat,
+        houseWall,
       );
       frontWallLeft.position.set(
         -s.width / 2 + wallThickness / 2 + Math.max(0.4, frontWallWidth / 2) / 2,
@@ -896,7 +944,7 @@ export function generateWorldTerrain(
 
       const frontWallRight = new THREE.Mesh(
         new THREE.BoxGeometry(Math.max(0.4, frontWallWidth / 2), s.height, wallThickness),
-        wallMat,
+        houseWall,
       );
       frontWallRight.position.set(
         s.width / 2 - wallThickness / 2 - Math.max(0.4, frontWallWidth / 2) / 2,
@@ -980,6 +1028,97 @@ export function generateWorldTerrain(
             structureGeometries.push(post.geometry);
           }
         }
+
+        // ---- Street-front life ---------------------------------------------
+        // A house that faces the main street wears its trade on its face:
+        // a cloth awning tilted over the door (the fabric sags where it
+        // sags), a short rug stretched to the threshold, and - on the wider
+        // fronts - a window with its dark pane set in. These are the details
+        // that turn a row of identical boxes into a street of shops.
+        if (isStreetFront && awningMat) {
+          const awningW = doorW + 1.4;
+          const awningD = 1.7;
+          const cloth = new THREE.PlaneGeometry(awningW, awningD, 5, 3);
+          {
+            const cp = cloth.attributes.position as THREE.BufferAttribute;
+            for (let vi = 0; vi < cp.count; vi += 1) {
+              const lx = cp.getX(vi);
+              const ly = cp.getY(vi);
+              // Sag toward the free edge, plus one slow ripple across.
+              cp.setZ(vi, -Math.pow(Math.max(0, -ly / (awningD / 2)), 1.4) * 0.16 + Math.sin(lx * 2.1) * 0.03);
+            }
+          }
+          cloth.rotateX(-Math.PI / 2 + 0.5);
+          cloth.computeVertexNormals();
+          const awning = new THREE.Mesh(cloth, awningMat);
+          awning.position.set(0, -s.height / 2 + doorH + 0.34, s.depth / 2 + awningD / 2 - 0.12);
+          awning.castShadow = true;
+          awning.receiveShadow = true;
+          group.add(awning);
+          structureGeometries.push(cloth);
+
+          // The door mat: a low striped strip just clear of the threshold.
+          const rugW = doorW * 0.92;
+          const rug = new THREE.Mesh(new THREE.BoxGeometry(rugW, 0.035, 0.85), awningMat);
+          rug.position.set(0, -s.height / 2 + 0.035, s.depth / 2 + 0.62);
+          rug.receiveShadow = true;
+          group.add(rug);
+          structureGeometries.push(rug.geometry);
+
+          // A small bank of storage jars beside the door: the entrance of a
+          // working house is never bare. Three pots, the tallest first.
+          if (houseSeed > 0.3 && houseSeed < 0.72) {
+            const jarSide = houseSeed > 0.5 ? 1 : -1;
+            for (let ji = 0; ji < 3; ji += 1) {
+              const jr = 0.16 + (2 - ji) * 0.03;
+              const jar = new THREE.Mesh(
+                new THREE.SphereGeometry(jr, 8, 6),
+                jarMat,
+              );
+              jar.scale.set(0.82, 1.3, 0.82);
+              jar.position.set(
+                jarSide * (doorW / 2 + 0.28) + ji * 0.05,
+                -s.height / 2 + jr * 1.05,
+                s.depth / 2 + 0.28 + ji * 0.14,
+              );
+              jar.castShadow = true;
+              group.add(jar);
+              structureGeometries.push(jar.geometry);
+            }
+          }
+
+          // A front window on wider shop-fronts: plaster inset, dark pane,
+          // timber lintel - the light inside reads as a lived-in room.
+          if (s.width > 5.4) {
+            const side = houseSeed > 0.5 ? 1 : -1;
+            const fWinW = Math.max(0.5, s.width * 0.13);
+            const fWinH = Math.max(0.4, s.height * 0.17);
+            const fWinX = side * (s.width / 4 + 0.35);
+            const fWinY = -s.height / 2 + fWinH / 2 + s.height * 0.42;
+            const fFrame = new THREE.Mesh(
+              new THREE.BoxGeometry(fWinW + 0.16, fWinH + 0.16, 0.05),
+              plasterMat,
+            );
+            fFrame.position.set(fWinX, fWinY, s.depth / 2 + 0.012);
+            group.add(fFrame);
+            structureGeometries.push(fFrame.geometry);
+            const fPane = new THREE.Mesh(
+              new THREE.BoxGeometry(fWinW, fWinH, 0.03),
+              doorMat,
+            );
+            fPane.position.set(fWinX, fWinY, s.depth / 2 + 0.045);
+            group.add(fPane);
+            structureGeometries.push(fPane.geometry);
+            const fLintel = new THREE.Mesh(
+              new THREE.BoxGeometry(fWinW + 0.3, 0.09, 0.12),
+              beamMat,
+            );
+            fLintel.position.set(fWinX, fWinY + fWinH / 2 + 0.13, s.depth / 2 + 0.06);
+            fLintel.castShadow = true;
+            group.add(fLintel);
+            structureGeometries.push(fLintel.geometry);
+          }
+        }
       }
 
       // ---- Courtyard opening (center opening for courtyard buildings) ----
@@ -990,7 +1129,7 @@ export function generateWorldTerrain(
         // Courtyard floor (ground contact)
         const courtFloor = new THREE.Mesh(
           new THREE.BoxGeometry(courtW, 0.05, courtD),
-          wallMat,
+          houseWall,
         );
         courtFloor.position.set(0, -s.height / 2 + 0.025, 0);
         courtFloor.castShadow = true;
@@ -1001,7 +1140,7 @@ export function generateWorldTerrain(
         // Courtyard front opening wall (partial)
         const courtFrontWall = new THREE.Mesh(
           new THREE.BoxGeometry((courtW - doorW) / 2, courtH, wallThickness),
-          wallMat,
+          houseWall,
         );
         courtFrontWall.position.set(
           -courtW / 4 - (courtW - doorW) / 4,
@@ -1015,7 +1154,7 @@ export function generateWorldTerrain(
 
         const courtFrontWallRight = new THREE.Mesh(
           new THREE.BoxGeometry((courtW - doorW) / 2, courtH, wallThickness),
-          wallMat,
+          houseWall,
         );
         courtFrontWallRight.position.set(
           courtW / 4 + (courtW - doorW) / 4,
@@ -1036,7 +1175,7 @@ export function generateWorldTerrain(
         const drumHeight = 0.45;
         const drum = new THREE.Mesh(
           new THREE.CylinderGeometry(domeRadius * 1.04, domeRadius * 1.08, drumHeight, 20),
-          wallMat,
+          houseWall,
         );
         drum.position.set(0, s.height / 2 + drumHeight / 2, 0);
         drum.castShadow = true;
@@ -1046,7 +1185,7 @@ export function generateWorldTerrain(
 
         const dome = new THREE.Mesh(
           new THREE.SphereGeometry(domeRadius, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
-          wallMat,
+          houseWall,
         );
         dome.position.set(0, s.height / 2 + drumHeight, 0);
         dome.castShadow = true;
@@ -1125,7 +1264,7 @@ export function generateWorldTerrain(
           [parapetThickness, s.depth * 1.02, -s.width * 0.5, 0],
         ];
         for (const [pw, pd, px, pz] of parapets) {
-          const parapet = new THREE.Mesh(new THREE.BoxGeometry(pw, parapetHeight, pd), wallMat);
+          const parapet = new THREE.Mesh(new THREE.BoxGeometry(pw, parapetHeight, pd), houseWall);
           parapet.position.set(px, s.height / 2 + 0.18 + parapetHeight / 2, pz);
           parapet.castShadow = true;
           parapet.receiveShadow = true;

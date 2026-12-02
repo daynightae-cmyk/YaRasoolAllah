@@ -72,8 +72,8 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
   environment: { startHour: 16.4, cycleMinutes: 40, climate: "dusty" },
   skyColor: "#3a2f1c",
   fogColor: "#4a3a26",
-  fogNear: 15,
-  fogFar: 120,
+  fogNear: 30,
+  fogFar: 165,
   sunPosition: new THREE.Vector3(-40, 60, 30),
   sunColor: "#ffd9a0",
   sunIntensity: 2.2,
@@ -297,8 +297,8 @@ export const SCENE_BADR_VALLEY: WorldSceneConfig = {
   environment: { startHour: 9.4, cycleMinutes: 46, climate: "arid" },
   skyColor: "#2c2214",
   fogColor: "#42331d",
-  fogNear: 20,
-  fogFar: 100,
+  fogNear: 38,
+  fogFar: 155,
   sunPosition: new THREE.Vector3(-30, 50, 20),
   sunColor: "#ffdf9e",
   sunIntensity: 2.5,
@@ -312,6 +312,12 @@ export const SCENE_BADR_VALLEY: WorldSceneConfig = {
     { x: -88, z: 0, height: 44, width: 70, falloff: 2.2, ridgeAngle: 1.57, ridgeStretch: 3 },
     { x: 88, z: 0, height: 40, width: 78, falloff: 2.2, ridgeAngle: 1.57, ridgeStretch: 3 },
     { x: 0, z: -88, height: 34, width: 90, falloff: 2.6 },
+    // A SECOND, broader and lower ridge layered against the far wall (both
+    // inside the terrain bounds): the overlapping, differently-shaped far
+    // ranges give the horizon a real background layer with depth instead of
+    // one flat wall of rock. Lower + gentler falloff reads as further away.
+    { x: -45, z: -84, height: 20, width: 150, falloff: 3.4 },
+    { x: 55, z: -85, height: 24, width: 160, falloff: 3.2 },
   ],
   // A broad valley (not a trench): spawn at the southern mouth looking down
   // the wadi floor toward the wells and the far hills.
@@ -332,6 +338,13 @@ export const SCENE_BADR_VALLEY: WorldSceneConfig = {
     { id: "lm-badr-marker", kind: "waypoint-cairn", position: new THREE.Vector3(3, 2, 2), radius: 1.3 },
     { id: "lm-badr-grove", kind: "palm-grove", position: new THREE.Vector3(-26, 2, 30), radius: 12, count: 5 },
     { id: "lm-badr-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(26, 2, -26), radius: 9, count: 7 },
+    // FOREGROUND: two small boulder clusters off the road at the wadi mouth.
+    // The terrain's scatter rocks never land in the spawn corridor (kept
+    // clear by design), so the near view had no solid near-mid anchors;
+    // small authored clusters restore the near → mid → far falloff without
+    // blocking the road or either trail.
+    { id: "lm-badr-fore-east", kind: "rock-outcrop", position: new THREE.Vector3(13, 2, 28), radius: 4.5, count: 5 },
+    { id: "lm-badr-fore-west", kind: "rock-outcrop", position: new THREE.Vector3(-15, 2, 21), radius: 3.6, count: 4 },
   ],
   exits: [
     createInteraction(
@@ -416,6 +429,22 @@ export const SCENE_BADR_VALLEY: WorldSceneConfig = {
     { id: "palm-badr-1", animationType: "sway", animationSpeed: 0.3, cullDistance: 80, position: new THREE.Vector3(-26, 0, 30) },
     { id: "palm-badr-2", animationType: "sway", animationSpeed: 0.25, cullDistance: 80, position: new THREE.Vector3(26, 0, 2) },
     { id: "palm-badr-3", animationType: "sway", animationSpeed: 0.35, cullDistance: 80, position: new THREE.Vector3(-28, 0, -32) },
+    // A small supply camp on the left wadi floor, set off the road behind the
+    // abstract marching column - the logistics tail of a column, not a
+    // documented army encampment. Tents sway in the wind.
+    { id: "tent-badr-1", animationType: "sway", animationSpeed: 0.34, cullDistance: 80, position: new THREE.Vector3(-21, 0, -2) },
+    { id: "tent-badr-2", animationType: "sway", animationSpeed: 0.4, cullDistance: 80, position: new THREE.Vector3(-16, 0, -9) },
+    // FOREGROUND palms flanking the road at the wadi mouth: the first 15m of
+    // the view needs a close silhouette so the eye reads depth (near → mid →
+    // far). Authored INSIDE the spawn camera frustum (±5m lateral) so they
+    // actually frame the view — 12m+ out used to sit off-frame and the
+    // foreground read as flat sand.
+    { id: "palm-badr-4", animationType: "sway", animationSpeed: 0.32, cullDistance: 80, position: new THREE.Vector3(5.5, 0, 38) },
+    { id: "palm-badr-5", animationType: "sway", animationSpeed: 0.26, cullDistance: 80, position: new THREE.Vector3(-4.5, 0, 33) },
+  ],
+  // A small watch-fire beside the supply tents.
+  props: [
+    { id: "prop-fire-badr", type: "campfire", position: new THREE.Vector3(-19, 0, -6) },
   ],
   particles: [
     createParticles(
@@ -431,7 +460,7 @@ export const SCENE_BADR_VALLEY: WorldSceneConfig = {
       50,
     ),
   ],
-  disclosureAr: "بيئة وادٍ ثلاثية الأبعاد تفسيرية لبدر — تضاريس عامة بلا نشر موثق للجيوش، ولا تجسيد ولا قتال ولا لعب.",
+  disclosureAr: "بيئة وادٍ ثلاثية الأبعاد تفسيرية لبدر — إعادة بناء فنية تقريبية تشمل عموداً عسكرياً مجرّداً (بلا وجوه ولا شعارات) بمعسكر إمداد صغير؛ ليست مسحًا موثقًا للجيوش، ولا تمثيلًا لشخصيات، ولا قتالًا ولا لعبًا.",
   canonicalRef: { chapterId: "battles-conquests", eventId: "badr" },
 };
 
@@ -449,8 +478,8 @@ export const SCENE_UHUD_MOUNTAIN: WorldSceneConfig = {
   environment: { startHour: 8.3, cycleMinutes: 46, climate: "arid" },
   skyColor: "#2a1f14",
   fogColor: "#3d2c1a",
-  fogNear: 25,
-  fogFar: 150,
+  fogNear: 40,
+  fogFar: 195,
   sunPosition: new THREE.Vector3(-25, 45, 15),
   sunColor: "#ffd9a0",
   sunIntensity: 2.1,
@@ -553,6 +582,13 @@ export const SCENE_UHUD_MOUNTAIN: WorldSceneConfig = {
   lifeEntities: [
     { id: "palm-uhud-1", animationType: "sway", animationSpeed: 0.3, cullDistance: 80 },
     { id: "palm-uhud-2", animationType: "sway", animationSpeed: 0.25, cullDistance: 80 },
+    // A supply camp on the lower plain, off the approach road, behind the
+    // abstract column - the logistics tail, not a documented deployment.
+    { id: "tent-uhud-1", animationType: "sway", animationSpeed: 0.34, cullDistance: 80, position: new THREE.Vector3(-24, 0, -8) },
+    { id: "tent-uhud-2", animationType: "sway", animationSpeed: 0.4, cullDistance: 80, position: new THREE.Vector3(-19, 0, -14) },
+  ],
+  props: [
+    { id: "prop-fire-uhud", type: "campfire", position: new THREE.Vector3(-22, 0, -12) },
   ],
   particles: [
     createParticles(
@@ -568,7 +604,7 @@ export const SCENE_UHUD_MOUNTAIN: WorldSceneConfig = {
       30,
     ),
   ],
-  disclosureAr: "بيئة جبلية ثلاثية الأبعاد تفسيرية لجبل أحد — ليست مسحًا أثريًا ولا إعادة تمثيل للمعركة، ولا تجسيد لأي شخصية.",
+  disclosureAr: "بيئة جبلية ثلاثية الأبعاد تفسيرية لجبل أحد — إعادة بناء فنية تقريبية تشمل عموداً عسكرياً مجرّداً (بلا وجوه ولا شعارات) بمعسكر إمداد صغير؛ ليست مسحًا أثريًا ولا إعادة تمثيل للمعركة، ولا تجسيدًا لأي شخصية.",
   canonicalRef: { chapterId: "battles-conquests", eventId: "uhud" },
 };
 
@@ -584,8 +620,8 @@ export const SCENE_KHANDAQ: WorldSceneConfig = {
   bounds: { width: 140, depth: 140, height: 30 },
   skyColor: "#0b1020",
   fogColor: "#131a2e",
-  fogNear: 12,
-  fogFar: 70,
+  fogNear: 20,
+  fogFar: 96,
   sunPosition: new THREE.Vector3(-20, 35, 10),
   sunColor: "#9fb4ff",
   sunIntensity: 1.6,
@@ -706,7 +742,7 @@ export const SCENE_KHANDAQ: WorldSceneConfig = {
       20,
     ),
   ],
-  disclosureAr: "إعادة بناء فنية ثلاثية الأبعاد لمبدأ الخندق — أبعاد تقريبية تعليمية، ليست مسحًا أثريًا ولا تمثيلًا للحصار أو القتال.",
+  disclosureAr: "إعادة بناء فنية ثلاثية الأبعاد لمبدأ الخندق — أبعاد تقريبية تعليمية تشمل عموداً عسكرياً مجرّداً (بلا وجوه ولا شعارات) بمعسكر خيام؛ ليست مسحًا أثريًا ولا تمثيلًا للحصار أو القتال.",
   canonicalRef: { chapterId: "battles-conquests", eventId: "khandaq" },
 };
 
@@ -724,8 +760,8 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
   environment: { startHour: 7.4, cycleMinutes: 38, climate: "clear" },
   skyColor: "#3a3020",
   fogColor: "#54452c",
-  fogNear: 20,
-  fogFar: 100,
+  fogNear: 38,
+  fogFar: 155,
   sunPosition: new THREE.Vector3(-35, 55, 25),
   sunColor: "#fff0c8",
   sunIntensity: 2.3,
@@ -750,6 +786,20 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { x: -6, z: 36, yaw: -2.5, width: 7, height: 3.5, depth: 9 },
     { x: 38, z: -22, yaw: 1.2, width: 6, height: 3, depth: 7 },
     { x: -30, z: -28, yaw: -0.8, width: 7, height: 3.5, depth: 10 },
+    // ---- THE STREET WALL -------------------------------------------------
+    // The traveller arrives on an empty road; a city has to close around the
+    // road. These are the shop-fronts that line the main street on both
+    // sides: shallow houses with their doors ON the street - the yaw turns
+    // each front west/east toward the carriageway - set back far enough to
+    // leave a broad, walkable market street between them. Their heights,
+    // widths and angles vary so the street never reads as two parallel
+    // fences.
+    { x: 14, z: 48, yaw: -1.42, width: 6.5, height: 3.2, depth: 7 },
+    { x: 13, z: 40, yaw: -1.5, width: 7.5, height: 3.8, depth: 8 },
+    { x: 14.5, z: 31, yaw: -1.37, width: 6, height: 3.1, depth: 7 },
+    { x: -14, z: 47, yaw: 1.47, width: 7, height: 3.4, depth: 8 },
+    { x: -13.5, z: 38.5, yaw: 1.44, width: 6.5, height: 3.6, depth: 7.5 },
+    { x: -14.5, z: 30, yaw: 1.6, width: 6, height: 3.05, depth: 7 },
   ],
   // Earthen streets connecting the mosque yard, market and settlement edges.
   // Paths cut into the terrain so walls keep proper ground contact.
@@ -782,9 +832,14 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
   // palm grove give the streets their inhabited character.
   landmarks: [
     { id: "lm-madinah-mosque", kind: "mosque-arcade", position: new THREE.Vector3(-10, 2, 2), radius: 13, yaw: 0 },
-    { id: "lm-madinah-market", kind: "market-stalls", position: new THREE.Vector3(14, 2, -6), radius: 8, count: 4, yaw: -0.2 },
+    // The market runs down the east side of the main street: a line of
+    // canopied stalls parallel to the carriageway, not a blob in its middle.
+    { id: "lm-madinah-market", kind: "market-stalls", position: new THREE.Vector3(9, 2, 36), radius: 7, count: 5, yaw: 1.45 },
+    // Goods laid out on the west verge: rugs, jars and cloth bales keep the
+    // street's middle ground alive without blocking the walkway.
+    { id: "lm-madinah-street-props", kind: "street-props", position: new THREE.Vector3(-4.5, 2, 35), radius: 5.5, count: 4 },
     { id: "lm-madinah-wall", kind: "mud-wall", position: new THREE.Vector3(-46, 2, -34), radius: 14, yaw: 0.9 },
-    { id: "lm-madinah-grove", kind: "palm-grove", position: new THREE.Vector3(-16, 2, 32), radius: 10, count: 5 },
+    { id: "lm-madinah-grove", kind: "palm-grove", position: new THREE.Vector3(-28, 2, 48), radius: 7, count: 5 },
   ],
   entryPosition: new THREE.Vector3(0, 2, 55),
   entryYaw: 0, // face -Z: toward the scene centre from the +Z spawn point
@@ -926,8 +981,8 @@ export const SCENE_HIRA_CAVE: WorldSceneConfig = {
   environment: { startHour: 4.2, cycleMinutes: 80, climate: "clear" },
   skyColor: "#0c1120",
   fogColor: "#141c30",
-  fogNear: 10,
-  fogFar: 60,
+  fogNear: 16,
+  fogFar: 86,
   sunPosition: new THREE.Vector3(-15, 30, 10),
   sunColor: "#b8c8ff",
   sunIntensity: 1.2,
@@ -1063,8 +1118,8 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
   environment: { startHour: 1.6, cycleMinutes: 75, climate: "dusty" },
   skyColor: "#472a38",
   fogColor: "#6b4230",
-  fogNear: 20,
-  fogFar: 170,
+  fogNear: 32,
+  fogFar: 205,
   sunPosition: new THREE.Vector3(-70, 22, -90),
   sunColor: "#ffb066",
   sunIntensity: 2.4,
