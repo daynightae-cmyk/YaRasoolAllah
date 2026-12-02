@@ -182,6 +182,16 @@ export const BOOTSTRAP_MIGRATIONS: BootstrapMigration[] = [
         ON quran_surahs (number)`,
     ],
   },
+  {
+    name: "0005_content_key_arbiter.sql",
+    statements: [
+      // A partial index cannot arbitrate ON CONFLICT (content_key); the seed
+      // needs the full unique index. NULLs stay distinct either way.
+      `DROP INDEX IF EXISTS idx_knowledge_entries_content_key`,
+      `CREATE UNIQUE INDEX IF NOT EXISTS idx_knowledge_entries_content_key
+        ON knowledge_entries (content_key)`,
+    ],
+  },
 ];
 
 let bootstrapPromise: Promise<void> | null = null;

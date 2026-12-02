@@ -49,13 +49,18 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     const cause = error instanceof Error ? error.cause : undefined;
     const causeMessage =
       cause instanceof Error ? cause.message : cause ? String(cause) : undefined;
+    const rawDetail = error instanceof Error ? error.message : String(error);
     console.error("[content-api] seed failed:", error, cause ?? "");
     res.statusCode = 500;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.end(
       JSON.stringify({
         message: "تعذّر تجهيز المحتوى.",
-        detail: error instanceof Error ? error.message : String(error),
+        // A raw Drizzle error carries the whole statement and every seeded
+        // row; that stays in the server log, not in a public response.
+        detail: rawDetail.startsWith("Failed query")
+          ? "The database rejected the seed query."
+          : rawDetail,
         ...(causeMessage ? { cause: causeMessage } : {}),
       }),
     );

@@ -103,6 +103,7 @@ describe("schema bootstrap", () => {
           normalized.startsWith("CREATE TABLE IF NOT EXISTS") ||
           normalized.startsWith("CREATE INDEX IF NOT EXISTS") ||
           normalized.startsWith("CREATE UNIQUE INDEX IF NOT EXISTS") ||
+          normalized.startsWith("DROP INDEX IF EXISTS") ||
           normalized.startsWith("ALTER TABLE") && normalized.includes("ADD COLUMN IF NOT EXISTS");
         assert.ok(
           guarded,
