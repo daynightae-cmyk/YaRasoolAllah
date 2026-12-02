@@ -13,6 +13,7 @@
 
 import * as THREE from "three";
 import type { WorldLifeEntity, WorldGraphicsTier, WorldRuntimeContext, WorldCollisionShape } from "./world-types";
+import { createFrondAlphaTexture } from "./WorldTextures";
 
 /** Animation state for a life entity. */
 interface LifeAnimationState {
@@ -34,10 +35,27 @@ export class WorldLife {
   private reducedMotion = false;
   private graphicsTier: WorldGraphicsTier;
   private collisionShapes: WorldCollisionShape[] = [];
+  /** Live wind from the environment — cloth and fronds follow the real air. */
+  private windX = 0;
+  private windZ = 0;
+  private windStrength = 0.08;
 
   constructor(context: WorldRuntimeContext, graphicsTier: WorldGraphicsTier) {
     this.context = context;
     this.graphicsTier = graphicsTier;
+  }
+
+  /**
+   * Feed the live wind field into the life system.
+   *
+   * @param directionX Unit wind direction on the X axis.
+   * @param directionZ Unit wind direction on the Z axis.
+   * @param strength Normalised strength (0 = calm, 1.5 = storm).
+   */
+  setWind(directionX: number, directionZ: number, strength: number): void {
+    this.windX = directionX * strength;
+    this.windZ = directionZ * strength;
+    this.windStrength = 0.08 + strength * 0.22;
   }
 
   /** Solid shapes registered by entity creators (tents, palms, awnings). */
@@ -420,10 +438,18 @@ export class WorldLife {
       color: frondColor,
       roughness: 0.9,
       // Keeps palms green on the shadow side instead of black cut-outs.
-      emissive: 0x0f2611,
-      emissiveIntensity: 0.6,
+      emissive: 0x183a16,
+      emissiveIntensity: 0.8,
       side: THREE.DoubleSide,
     });
+    // A real date-palm frond is feathered, not a solid paddle: the alpha
+    // mask cuts the blade into leaflets so the silhouette reads as a palm.
+    const frondAlpha = createFrondAlphaTexture();
+    if (frondAlpha) {
+      matFrond.alphaMap = frondAlpha;
+      matFrond.alphaTest = 0.42;
+      matFrond.transparent = false;
+    }
 
     // Trunk (slightly curved)
     const trunkHeight = 4.5 * scale;
@@ -448,15 +474,17 @@ export class WorldLife {
         // Leaf silhouette: narrow at crown, widest mid-blade, pointed tip.
         const taper = Math.max(0.1, Math.sin(Math.min(1, t * 1.15) * Math.PI) * 0.9 + 0.15);
         fp.setX(vi, fp.getX(vi) * taper);
-        // Arch: rise briefly then droop toward the tip.
-        fp.setZ(vi, Math.sin(t * Math.PI * 0.5) * 0.35 * scale - t * t * 1.1 * scale);
+        // Arch: the frond lifts out of the crown, runs level, then falls.
+        // (After the rotateX below, +Z becomes downward — so the curve is
+        // written with the tip positive to make the leaf droop.)
+        fp.setZ(vi, (t * t * 1.25 - Math.sin(t * Math.PI * 0.5) * 0.45) * scale);
       }
       // Lay the blade along +Z, arch becoming vertical relief.
       frondGeo.rotateX(Math.PI / 2);
       frondGeo.computeVertexNormals();
     }
-    for (let i = 0; i < 7; i++) {
-      const angle = (i / 7) * Math.PI * 2 + random() * 0.3;
+    for (let i = 0; i < 9; i++) {
+      const angle = (i / 9) * Math.PI * 2 + random() * 0.3;
       const tilt = -0.08 + random() * 0.16;
       const frond = new THREE.Mesh(frondGeo, matFrond);
       frond.position.set(0, trunkHeight * 0.98, 0);
@@ -465,6 +493,32 @@ export class WorldLife {
       frond.castShadow = true;
       group.add(frond);
       fronds.push(frond);
+    }
+
+    // Crown: the dense knot where the fronds leave the trunk, plus a small
+    // cluster of dates. Two extra meshes that make the tree read as alive.
+    const crown = new THREE.Mesh(
+      new THREE.SphereGeometry(0.22 * scale, 8, 6),
+      new THREE.MeshStandardMaterial({ color: 0x3f3320, roughness: 1 }),
+    );
+    crown.position.set(0, trunkHeight * 0.99, 0);
+    crown.scale.set(1, 0.7, 1);
+    crown.castShadow = true;
+    group.add(crown);
+
+    const dateMaterial = new THREE.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.72 });
+    const dateGeometry = new THREE.SphereGeometry(0.09 * scale, 6, 5);
+    for (let i = 0; i < 9; i++) {
+      const date = new THREE.Mesh(dateGeometry, dateMaterial);
+      const angle = random() * Math.PI * 2;
+      const radius = (0.24 + random() * 0.3) * scale;
+      date.position.set(
+        Math.cos(angle) * radius,
+        trunkHeight * 0.99 - (0.12 + random() * 0.34) * scale,
+        Math.sin(angle) * radius,
+      );
+      date.scale.set(1, 1.5, 1);
+      group.add(date);
     }
 
     // Store original frond rotations
@@ -577,6 +631,10 @@ export class WorldLife {
     );
     water.rotation.x = -Math.PI / 2;
     water.position.y = -1.45 * scale;
+    // Tagged so the living environment can ripple the surface with the
+    // live wind instead of leaving a flat disc of colour.
+    water.userData.waterSurface = true;
+    water.userData.waterBase = (water.geometry.getAttribute("position").array as Float32Array).slice();
     group.add(water);
 
     // Timber frame.
@@ -776,9 +834,9 @@ export class WorldLife {
   update(deltaTime: number, elapsedTime: number, playerPosition: THREE.Vector3): void {
     if (this.reducedMotion) return;
 
-    const windX = Math.sin(elapsedTime * 0.25) * 0.4 + Math.sin(elapsedTime * 0.6) * 0.2;
-    const windZ = Math.cos(elapsedTime * 0.2) * 0.3 + Math.cos(elapsedTime * 0.55) * 0.15;
-    const windStrength = 0.08;
+    const windX = this.windX + Math.sin(elapsedTime * 0.25) * 0.18;
+    const windZ = this.windZ + Math.cos(elapsedTime * 0.2) * 0.14;
+    const windStrength = this.windStrength;
 
     for (const anim of this.entities) {
       // Distance culling

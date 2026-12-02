@@ -14,8 +14,9 @@
  */
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Compass, Volume2, VolumeX, Settings, LogOut, Minimize2, Maximize2, Route } from "lucide-react";
+import { Compass, Volume2, VolumeX, Settings, LogOut, Minimize2, Maximize2, Route, Wind, Sun, Eye } from "lucide-react";
 import type { WorldPlayerState, WorldGraphicsTier, InteractionPrompt } from "./world-types";
+import type { WorldEnvironmentSnapshot } from "./WorldEnvironment";
 import { getVisitedScenes } from "./WorldTravel";
 import { WorldStationsPanel } from "./WorldStationsPanel";
 import styles from "./WorldHUD.module.css";
@@ -34,6 +35,8 @@ interface WorldHUDProps {
   areaNameAr?: string;
   /** Compass heading in degrees (0 = North). */
   heading: number;
+  /** Live environment snapshot (time of day, weather, wind). */
+  environment?: WorldEnvironmentSnapshot | null;
   /** Id of the scene currently loaded (station log highlight). */
   currentSceneId?: string;
   /** Navigate to another station (wouter navigate from the host page). */
@@ -76,6 +79,7 @@ export function WorldHUD({
   worldNameAr,
   areaNameAr,
   heading,
+  environment,
   currentSceneId,
   onNavigate,
   onExit,
@@ -168,6 +172,45 @@ export function WorldHUD({
             </div>
           )}
         </div>
+
+        {/* The place's own pulse: light, weather and wind — the environment
+            is simulated, so the traveller can watch the day move. */}
+        {environment && (
+          <div
+            className={styles.environmentCard}
+            data-visual="world-environment"
+            data-phase={environment.phase}
+            data-weather={environment.weather}
+          >
+            <div className={styles.environmentTitle}>
+              <Sun size={13} aria-hidden />
+              <span>حسّ المكان</span>
+            </div>
+            <dl className={styles.environmentList}>
+              <div className={styles.environmentRow}>
+                <dt>الوقت</dt>
+                <dd>{environment.phaseAr}</dd>
+              </div>
+              <div className={styles.environmentRow}>
+                <dt>الجو</dt>
+                <dd className={environment.weather === "sandstorm" ? styles.environmentStorm : undefined}>
+                  {environment.weatherAr}
+                </dd>
+              </div>
+              <div className={styles.environmentRow}>
+                <dt><Wind size={11} aria-hidden /> الريح</dt>
+                <dd>
+                  {environment.windDirectionAr} · {environment.windSpeed.toFixed(1)} م/ث
+                </dd>
+              </div>
+              <div className={styles.environmentRow}>
+                <dt><Eye size={11} aria-hidden /> المدى</dt>
+                <dd>{Math.round(environment.visibility)} م</dd>
+              </div>
+            </dl>
+            <p className={styles.environmentNote}>بيئة فنية مُعاد بناؤها — وليست وصفًا تاريخيًا.</p>
+          </div>
+        )}
       </div>
 
       {/* Top-right: Audio & Settings */}

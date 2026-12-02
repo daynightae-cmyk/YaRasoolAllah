@@ -21,7 +21,7 @@ import type {
   WorldSceneConfig,
 } from "./world-types";
 import { sampleTerrainHeight } from "./WorldTerrain";
-import { createProceduralTexture } from "./WorldTextures";
+import { createFrondAlphaTexture, createProceduralTexture } from "./WorldTextures";
 
 /** Build result for the landmark layer of one scene. */
 export interface WorldLandmarkBuild {
@@ -151,26 +151,32 @@ function createPalette(config: WorldSceneConfig, seed: number): LandmarkPalette 
   };
 }
 
-/** A palm: trunk plus drooping fronds, merged into one geometry for instancing. */
-function createPalmGeometry(): THREE.BufferGeometry {
+/** A palm trunk: one merged geometry for instancing. */
+function createPalmTrunkGeometry(): THREE.BufferGeometry {
   const trunk = new THREE.CylinderGeometry(0.16, 0.26, 4.2, 6, 1);
   trunk.translate(0, 2.1, 0);
+  return trunk;
+}
 
+/** A palm crown: drooping fronds merged into one geometry for instancing. */
+function createPalmFrondGeometry(): THREE.BufferGeometry {
   const blade = new THREE.PlaneGeometry(1.1, 3.0, 2, 6);
   blade.translate(0, 1.5, 0);
   const bp = blade.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < bp.count; i += 1) {
     const t = bp.getY(i) / 3.0;
     bp.setX(i, bp.getX(i) * Math.max(0.08, Math.sin(Math.min(1, t * 1.1) * Math.PI) * 0.92 + 0.12));
-    bp.setZ(i, Math.sin(t * Math.PI * 0.5) * 0.32 - t * t * 0.85);
+    // The frond lifts out of the crown, runs level, then falls — the same
+    // curve the scene palms use (after rotateX, +Z points downward).
+    bp.setZ(i, t * t * 1.25 - Math.sin(t * Math.PI * 0.5) * 0.45);
   }
   blade.rotateX(Math.PI / 2);
   blade.computeVertexNormals();
 
-  const parts: THREE.BufferGeometry[] = [trunk];
-  for (let b = 0; b < 8; b += 1) {
+  const parts: THREE.BufferGeometry[] = [];
+  for (let b = 0; b < 11; b += 1) {
     const part = blade.clone();
-    part.rotateY((b / 8) * Math.PI * 2);
+    part.rotateY((b / 11) * Math.PI * 2);
     part.translate(0, 4.0, 0);
     parts.push(part);
   }
@@ -732,15 +738,36 @@ function buildPalmGrove(
 ): void {
   const count = Math.max(3, Math.min(18, landmark.count ?? 7));
   const radius = landmark.radius ?? 12;
-  const geometry = createPalmGeometry();
-  const material = new THREE.MeshStandardMaterial({
-    color: new THREE.Color("#4d6b3f"),
-    roughness: 0.92,
+  const trunkGeometry = createPalmTrunkGeometry();
+  const frondGeometry = createPalmFrondGeometry();
+  const trunkMaterial = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#5b432c"),
+    roughness: 1,
     metalness: 0,
   });
-  const trunks = new THREE.InstancedMesh(geometry, material, count);
+  const frondMaterial = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#5f7f49"),
+    roughness: 0.92,
+    metalness: 0,
+    side: THREE.DoubleSide,
+    // Keeps the canopy green on the shadow side instead of black cut-outs.
+    emissive: 0x183a16,
+    emissiveIntensity: 0.8,
+  });
+  // Feathered leaflets: the frond is cut into real leaflets, so the palm
+  // reads as a palm and not as a green paddle.
+  const frondAlpha = createFrondAlphaTexture();
+  if (frondAlpha) {
+    frondMaterial.alphaMap = frondAlpha;
+    frondMaterial.alphaTest = 0.42;
+    frondMaterial.transparent = false;
+  }
+  const trunks = new THREE.InstancedMesh(trunkGeometry, trunkMaterial, count);
+  const fronds = new THREE.InstancedMesh(frondGeometry, frondMaterial, count);
   trunks.castShadow = shadowsEnabled;
   trunks.receiveShadow = shadowsEnabled;
+  fronds.castShadow = shadowsEnabled;
+  fronds.receiveShadow = shadowsEnabled;
   const matrix = new THREE.Matrix4();
   const quaternion = new THREE.Quaternion();
   const euler = new THREE.Euler();
@@ -762,12 +789,17 @@ function buildPalmGrove(
       new THREE.Vector3(scale, scale * (0.9 + random() * 0.25), scale),
     );
     trunks.setMatrixAt(i, matrix);
+    fronds.setMatrixAt(i, matrix);
   }
   trunks.instanceMatrix.needsUpdate = true;
-  node.add(trunks);
+  fronds.instanceMatrix.needsUpdate = true;
+  node.add(trunks, fronds);
   disposables.push(() => {
-    geometry.dispose();
-    material.dispose();
+    trunkGeometry.dispose();
+    frondGeometry.dispose();
+    trunkMaterial.dispose();
+    frondMaterial.dispose();
+    frondAlpha?.dispose();
   });
 
   // A low retaining kerb of stones that marks the grove edge.

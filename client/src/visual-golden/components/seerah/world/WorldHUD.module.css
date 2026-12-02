@@ -118,6 +118,72 @@
   font-family: "SF Mono", "Fira Code", monospace;
 }
 
+/* Environment card — the place's own pulse (light, weather, wind) */
+.environmentCard {
+  background: linear-gradient(145deg, rgba(20, 16, 12, 0.78), rgba(10, 8, 6, 0.86));
+  border: 1px solid rgba(212, 160, 23, 0.18);
+  border-radius: 10px;
+  padding: 8px 12px 10px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  min-width: 150px;
+  max-width: 190px;
+}
+
+.environmentTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #d4a017;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.14);
+}
+
+.environmentList {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.environmentRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.66rem;
+}
+
+.environmentRow dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(245, 239, 230, 0.55);
+  margin: 0;
+}
+
+.environmentRow dd {
+  margin: 0;
+  color: rgba(245, 239, 230, 0.92);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.environmentStorm {
+  color: #e0a45c;
+}
+
+.environmentNote {
+  margin: 7px 0 0;
+  font-size: 0.55rem;
+  line-height: 1.5;
+  color: rgba(245, 239, 230, 0.42);
+}
+
 /* Top-right: Audio & Settings */
 .topRight {
   position: absolute;

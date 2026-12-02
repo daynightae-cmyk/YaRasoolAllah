@@ -232,6 +232,36 @@ export interface WorldLandmarkConfig {
   count?: number;
 }
 
+/** Coarse phase of the simulated day in a living world. */
+export type WorldDayPhase = "dawn" | "morning" | "noon" | "afternoon" | "dusk" | "night";
+
+/** Simulated weather state in a living world. */
+export type WorldWeather = "clear" | "haze" | "sandstorm";
+
+/** Climate personality — baseline wind and how often storms roll through. */
+export type WorldClimate = "arid" | "dusty" | "clear";
+
+/**
+ * Authoring block for a scene's living environment.
+ *
+ * The environment is an artistic reconstruction of the place's light and
+ * weather — never a historical or meteorological claim.
+ */
+export interface WorldEnvironmentConfig {
+  /** Hour of the day the world opens at (0–24, fractional). */
+  startHour?: number;
+  /** Real minutes for one full 24h cycle. `0` freezes the clock. */
+  cycleMinutes?: number;
+  /** Climate personality (baseline wind, storm likelihood). */
+  climate?: WorldClimate;
+  /** Force a weather state instead of letting the simulation choose. */
+  weather?: WorldWeather | "auto";
+  /** Freeze the clock (night scenes keep their authored light). */
+  frozen?: boolean;
+  /** Deterministic seed for the weather sequence. */
+  seed?: number;
+}
+
 /** World scene configuration. */
 export interface WorldSceneConfig {
   id: string;
@@ -275,6 +305,11 @@ export interface WorldSceneConfig {
   wadiProfile?: { halfWidth: number; wallWidth: number; wallSlope?: number; depth?: number };
   /** Night scenes get a star field and cooler ambient contrast. */
   night?: boolean;
+  /**
+   * Living environment: the simulated clock, wind and weather that turn the
+   * authored scene into a world that changes while the traveller walks.
+   */
+  environment?: WorldEnvironmentConfig;
   /** Static scenery props (wells, campfires) at authored positions. */
   props?: WorldSceneProp[];
   /** Optional authored mountain profiles. Each peak deforms the terrain

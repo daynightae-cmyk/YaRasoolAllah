@@ -68,6 +68,8 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
   seed: 20261122,
   biome: "dunes",
   bounds: { width: 200, depth: 200, height: 50 },
+  // Late-afternoon light over a caravan road; the wind is what moves here.
+  environment: { startHour: 16.4, cycleMinutes: 40, climate: "dusty" },
   skyColor: "#3a2f1c",
   fogColor: "#4a3a26",
   fogNear: 15,
@@ -291,6 +293,8 @@ export const SCENE_BADR_VALLEY: WorldSceneConfig = {
   seed: 20261123,
   biome: "wadi",
   bounds: { width: 180, depth: 180, height: 40 },
+  // Clear morning in the valley; the day climbs while the traveller walks.
+  environment: { startHour: 9.4, cycleMinutes: 46, climate: "arid" },
   skyColor: "#2c2214",
   fogColor: "#42331d",
   fogNear: 20,
@@ -441,6 +445,8 @@ export const SCENE_UHUD_MOUNTAIN: WorldSceneConfig = {
   seed: 20261124,
   biome: "rocky-plain",
   bounds: { width: 160, depth: 160, height: 60 },
+  // Early morning on the mountain — the light is still climbing.
+  environment: { startHour: 8.3, cycleMinutes: 46, climate: "arid" },
   skyColor: "#2a1f14",
   fogColor: "#3d2c1a",
   fogNear: 25,
@@ -593,6 +599,9 @@ export const SCENE_KHANDAQ: WorldSceneConfig = {
   // profile now that the wadi shape is configurable per scene.
   wadiProfile: { halfWidth: 7, wallWidth: 6, wallSlope: 0.8, depth: 4.5 },
   night: true,
+  // A night siege: the trench keeps its authored darkness while the wind
+  // and the dust still move.
+  environment: { startHour: 22.4, cycleMinutes: 70, climate: "clear" },
   // ---- ROAD NETWORK ----
   // A track along the trench rim, a walking line inside the ditch and the
   // road back to the city side.
@@ -711,6 +720,8 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
   seed: 20261126,
   biome: "settlement",
   bounds: { width: 160, depth: 160, height: 30 },
+  // Morning over the first city: the street wakes before the traveller does.
+  environment: { startHour: 7.4, cycleMinutes: 38, climate: "clear" },
   skyColor: "#3a3020",
   fogColor: "#54452c",
   fogNear: 20,
@@ -911,6 +922,8 @@ export const SCENE_HIRA_CAVE: WorldSceneConfig = {
   seed: 20261127,
   biome: "mountain-pass",
   bounds: { width: 120, depth: 120, height: 50 },
+  // Before dawn in the mountain pass — moonlight, cold air, no wind.
+  environment: { startHour: 4.2, cycleMinutes: 80, climate: "clear" },
   skyColor: "#0c1120",
   fogColor: "#141c30",
   fogNear: 10,
@@ -1046,6 +1059,8 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
   seed: 20261128,
   biome: "dunes",
   bounds: { width: 160, depth: 320, height: 40 },
+  // The night journey: a long road under stars with wind from the west.
+  environment: { startHour: 1.6, cycleMinutes: 75, climate: "dusty" },
   skyColor: "#472a38",
   fogColor: "#6b4230",
   fogNear: 20,

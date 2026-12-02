@@ -498,6 +498,8 @@ export function createDustMotes(config: WorldSceneConfig, graphicsTier: WorldGra
       uTime: { value: 0 },
       uColor: { value: new THREE.Color(config.sunColor) },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      uWind: { value: new THREE.Vector3(1, 0, 0) },
+      uWindStrength: { value: 0.2 },
     },
     vertexShader: /* glsl */ `
       attribute float aSize;
@@ -505,6 +507,8 @@ export function createDustMotes(config: WorldSceneConfig, graphicsTier: WorldGra
       attribute float aPhase;
       uniform float uTime;
       uniform float uPixelRatio;
+      uniform vec3 uWind;
+      uniform float uWindStrength;
       varying float vOpacity;
       void main() {
         // Bounded wind drift around the anchor — the air moves across the
@@ -515,6 +519,8 @@ export function createDustMotes(config: WorldSceneConfig, graphicsTier: WorldGra
         p.x += sin(t * 0.7) * 0.45 + gust * 0.7;
         p.y += sin(t) * 0.36 + sin(uTime * 0.11 + aPhase) * 0.09;
         p.z += cos(t * 0.9) * 0.45 + gust * 0.3;
+        // The live wind field carries the motes downwind.
+        p += uWind * uWindStrength * (0.35 + 0.65 * sin(t * 0.8));
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
         gl_PointSize = aSize * uPixelRatio * 220.0 / max(1.0, -mv.z);
@@ -627,6 +633,7 @@ export function createNightStars(
     uniforms: {
       uTime: { value: 0 },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      uDim: { value: 1 },
     },
     vertexShader: /* glsl */ `
       attribute float aSize;
@@ -635,6 +642,7 @@ export function createNightStars(
       attribute vec3 aTint;
       uniform float uTime;
       uniform float uPixelRatio;
+      uniform float uDim;
       varying float vOpacity;
       varying vec3 vTint;
       void main() {
@@ -642,7 +650,7 @@ export function createNightStars(
         gl_Position = projectionMatrix * mv;
         gl_PointSize = aSize * uPixelRatio * 300.0 / max(1.0, -mv.z);
         float twinkle = 0.72 + 0.28 * sin(uTime * 1.1 + aPhase * 3.0);
-        vOpacity = aOpacity * twinkle;
+        vOpacity = aOpacity * twinkle * uDim;
         vTint = aTint;
       }
     `,

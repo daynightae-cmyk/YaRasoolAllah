@@ -48,6 +48,8 @@ interface ActiveAmbience {
   gain: GainNode;
   panner: PannerNode | null;
   volume: number;
+  /** Which bed is playing — the wind bed follows the live wind field. */
+  kind: AmbienceKind;
 }
 
 interface ActiveOneShot {
@@ -70,6 +72,10 @@ export class WorldAudio {
   private fadingOut: ActiveAmbience[] = [];
   private oneShots: ActiveOneShot[] = [];
   private oneShotId = 0;
+  /** Live wind strength (0–1.5) and the traveller's position for gust voices. */
+  private windIntensity = 0.4;
+  private lastGustVoice = 0;
+  private readonly listenerPosition = new THREE.Vector3();
 
   private masterVolume = 0.9;
   private muted = false;
@@ -340,7 +346,7 @@ export class WorldAudio {
     }
     source.start(0);
 
-    const incoming: ActiveAmbience = { source, gain, panner, volume: recipe.volume };
+    const incoming: ActiveAmbience = { source, gain, panner, volume: recipe.volume, kind: recipe.kind };
     const now = this.context.currentTime;
     gain.gain.setTargetAtTime(recipe.volume, now, CROSSFADE_TIME / 3);
 
@@ -363,6 +369,38 @@ export class WorldAudio {
     try { a.source.disconnect(); } catch { /* ignore */ }
     try { a.gain.disconnect(); } catch { /* ignore */ }
     try { a.panner?.disconnect(); } catch { /* ignore */ }
+  }
+
+  /**
+   * Let the live wind field shape the sound of the place.
+   *
+   * The wind bed rises and falls with the gust, other beds only lean a
+   * little, and a strong gust plays a short gust voice so the traveller
+   * hears the air change before seeing it.
+   *
+   * @param intensity Normalised wind strength (0 = calm, 1.5 = storm).
+   */
+  setWindIntensity(intensity: number): void {
+    if (!this.context || this.disposed) return;
+    const clamped = Math.max(0, Math.min(1.5, intensity));
+    this.windIntensity = clamped;
+
+    const active = this.activeAmbience;
+    if (active && this.canPlay()) {
+      const factor = active.kind === "wind" ? 0.5 + clamped * 0.7 : 0.85 + clamped * 0.22;
+      active.gain.gain.setTargetAtTime(
+        active.volume * factor,
+        this.context.currentTime,
+        0.5,
+      );
+    }
+
+    // A gust that peaks hard gets a voice of its own.
+    const now = this.context.currentTime;
+    if (clamped > 0.85 && now - this.lastGustVoice > 8) {
+      this.lastGustVoice = now;
+      void this.playEnvironmental("wind", this.listenerPosition);
+    }
   }
 
   /** Update the active zone from player position (call each frame). */
@@ -474,6 +512,7 @@ export class WorldAudio {
   /** Update the audio listener from player state (call each frame). */
   updateListener(playerState: WorldPlayerState): void {
     if (!this.context || this.disposed) return;
+    this.listenerPosition.copy(playerState.position);
     const listener = this.context.listener;
     const pos = playerState.position;
     const cosPitch = Math.cos(playerState.pitch);

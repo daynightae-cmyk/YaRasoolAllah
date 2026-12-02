@@ -43,6 +43,8 @@ import {
   WorldParticleSystem,
 } from "./WorldAtmosphere";
 import { WorldLife } from "./WorldLife";
+import { WorldEnvironment, type WorldEnvironmentSnapshot } from "./WorldEnvironment";
+import { createWorldDetails } from "./WorldDetails";
 import { WorldAudio } from "./WorldAudio";
 import { WorldInteraction, type InteractionPrompt } from "./WorldInteraction.tsx";
 import { getWorldScene, DEFAULT_WORLD_SCENE } from "./WorldSceneRegistry";
@@ -165,6 +167,8 @@ export function LivingSeerahWorld({
   const [worldNameAr, setWorldNameAr] = useState("");
   const [currentPrompt, setCurrentPrompt] = useState<InteractionPrompt | null>(null);
   const [audioState, setAudioState] = useState<{ muted: boolean; volume: number } | null>(null);
+  /** Throttled environment snapshot (time, weather, wind) for the HUD. */
+  const [environmentSnapshot, setEnvironmentSnapshot] = useState<WorldEnvironmentSnapshot | null>(null);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [entered, setEntered] = useState(false);
@@ -322,21 +326,21 @@ export function LivingSeerahWorld({
       if (dustMotesRef.current === dustMotes) dustMotesRef.current = null;
     });
 
-    // ---- NIGHT STARS (night scenes only) ----
+    // ---- NIGHT STARS (the environment brings them out after dusk) ----
     // A moonless desert sky needs a real sky: hundreds of twinkling
-    // points instead of a flat black gradient.
-    if (config.night) {
-      const stars = createNightStars(config, tier);
-      starsRef.current = stars;
-      scene.add(stars);
-      registerDisposable(() => {
-        stars.geometry.dispose();
-        const m = stars.material;
-        if (Array.isArray(m)) m.forEach((x) => x.dispose());
-        else m.dispose();
-        if (starsRef.current === stars) starsRef.current = null;
-      });
-    }
+    // points instead of a flat black gradient. The stars exist in every
+    // world now; the environment fades them in with the night.
+    const stars = createNightStars(config, tier);
+    stars.visible = Boolean(config.night);
+    starsRef.current = stars;
+    scene.add(stars);
+    registerDisposable(() => {
+      stars.geometry.dispose();
+      const m = stars.material;
+      if (Array.isArray(m)) m.forEach((x) => x.dispose());
+      else m.dispose();
+      if (starsRef.current === stars) starsRef.current = null;
+    });
 
     // ---- TERRAIN ----
     const { ground, collisionShapes, instances, structures, disposables: terrainDisposables } =
@@ -431,6 +435,50 @@ export function LivingSeerahWorld({
         life.createCampfire(propPosition, prop.scale ?? 1, hashString(prop.id));
       }
     }
+
+    // ---- GROUND DETAILS (the clutter you only notice on foot) ----
+    // Loose stones, dry grass tufts and thorn scrub, all resting on the
+    // real terrain height and all bending to the live wind field.
+    const details = createWorldDetails({
+      config,
+      sampler: groundHeightAt,
+      graphicsTier: tier,
+      wind: new THREE.Vector3(1, 0, 0),
+    });
+    scene.add(details.group);
+    host.dataset.worldDetailCount = String(details.count);
+    host.dataset.worldDetailBreakdown = `${details.breakdown.pebbles}:${details.breakdown.tufts}:${details.breakdown.shrubs}`;
+    registerDisposable(() => {
+      scene.remove(details.group);
+      details.dispose();
+    });
+
+    // ---- LIVING ENVIRONMENT (clock, wind, weather) ----
+    // The authored sun becomes the opening-hour sun; from there the sky,
+    // the fog, the stars and the air move on their own.
+    const waterSurfaces: THREE.Object3D[] = [];
+    scene.traverse((object) => {
+      if (object.userData?.waterSurface) waterSurfaces.push(object);
+    });
+    const environment = new WorldEnvironment(
+      worldContext,
+      config,
+      {
+        scene,
+        sun,
+        hemi,
+        bounce,
+        skyDome,
+        sunGlow,
+        stars,
+        dustMotes,
+        waterSurfaces,
+      },
+      config.environment ?? {},
+    );
+    environment.setReducedMotion(motionRef.current);
+    details.setReducedMotion(motionRef.current);
+    registerDisposable(() => environment.dispose());
 
     // ---- FOOTSTEP DUST ----
     const footDust = new FootstepDust(worldContext, tier);
@@ -737,6 +785,13 @@ export function LivingSeerahWorld({
         life.update(delta, elapsed, playerPos);
         ambient.update(delta);
         for (const ps of particleSystems) ps.update(delta, elapsed, playerPos);
+        // The environment owns the clock, the wind and the weather; life and
+        // ground detail read its wind so every moving thing agrees.
+        environment.update(delta, elapsed);
+        const wind = environment.getWind();
+        const windStrength = environment.getWindStrength();
+        life.setWind(wind.x, wind.z, windStrength);
+        details.update(delta, elapsed, wind);
         if (dustMotesRef.current && !motionRef.current) {
           updateDustMotes(dustMotesRef.current, delta, elapsed);
         }
@@ -747,6 +802,9 @@ export function LivingSeerahWorld({
 
         audio.updateListener(state);
         audio.updateZones(state);
+        // The wind bed follows the live wind field — the traveller hears the
+        // air change a moment before the dust shows it.
+        audio.setWindIntensity(windStrength);
         interaction.update(delta, state, camera);
 
         // ---- CAMERA: sprint FOV, breathing, sway ----
@@ -799,6 +857,18 @@ export function LivingSeerahWorld({
           host.dataset.worldAmbientQuality = ambientStats.qualityTier;
           host.dataset.worldAmbientDrawCalls = String(ambientStats.drawCalls);
           host.dataset.worldAmbientFrameMs = ambientStats.frameTimeMs?.toFixed(2) ?? "";
+          // Environment diagnostics — the living world's own vital signs.
+          const env = environment.getSnapshot();
+          setEnvironmentSnapshot(env);
+          host.dataset.worldEnvPhase = env.phase;
+          host.dataset.worldEnvHour = env.hour.toFixed(2);
+          host.dataset.worldEnvWeather = env.weather;
+          host.dataset.worldEnvWind = env.windSpeed.toFixed(2);
+          host.dataset.worldEnvWindDirection = env.windDirectionAr;
+          host.dataset.worldEnvTemperature = env.temperatureC.toFixed(1);
+          host.dataset.worldEnvVisibility = env.visibility.toFixed(0);
+          host.dataset.worldEnvSunElevation = env.sunElevationDeg.toFixed(1);
+          host.dataset.worldEnvSandCurtain = env.sandCurtainDistance.toFixed(1);
         }
 
         renderer.render(scene, camera);
@@ -818,6 +888,8 @@ export function LivingSeerahWorld({
         controller.setReducedMotion(reduced);
         life.setReducedMotion(reduced);
         ambient.setReducedMotion(reduced);
+        environment.setReducedMotion(reduced);
+        details.setReducedMotion(reduced);
         for (const ps of particleSystems) ps.setReducedMotion(reduced);
         audio.setReducedMotion(reduced);
         if (reduced && dustMotesRef.current) settleDustMotes(dustMotesRef.current);
@@ -931,6 +1003,7 @@ export function LivingSeerahWorld({
             audio={audioState}
             worldNameAr={worldNameAr}
             heading={playerState.yaw}
+            environment={environmentSnapshot}
             currentSceneId={sceneConfig.id}
             onNavigate={onNavigate}
             onExit={onExit}

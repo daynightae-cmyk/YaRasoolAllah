@@ -108,6 +108,85 @@ function weatherGrain(data: Uint8ClampedArray, size: number, noise: (x: number, 
 }
 
 /**
+ * The alpha mask of a date-palm frond.
+ *
+ * A real frond is a rib (the rachis) carrying dozens of narrow leaflets that
+ * step down both sides and shorten toward the tip. Painting the mask with
+ * a solid inner blade plus tapered leaflets gives the palm a feathered
+ * silhouette instead of a flat green paddle — and it is generated on a
+ * canvas, never downloaded.
+ */
+export function createFrondAlphaTexture(): THREE.CanvasTexture | null {
+  if (typeof document === "undefined" || typeof document.createElement !== "function") return null;
+  const width = 256;
+  const height = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = "#ffffff";
+
+  const random = mulberry(88123);
+  const mid = width / 2;
+  const top = 8;
+  const span = height - 26;
+  // Canvas textures are flipped vertically by Three.js, so the crown (t = 0)
+  // is painted at the BOTTOM of the canvas and the tip (t = 1) at the top.
+  const yAt = (t: number) => height - top - t * span;
+
+  // ---- the solid inner blade (the leaf's own body, close to the rib) ----
+  const steps = 24;
+  ctx.beginPath();
+  ctx.moveTo(mid, yAt(0));
+  for (let i = 0; i <= steps; i += 1) {
+    const t = i / steps;
+    const half = width * 0.5 * (0.03 + 0.045 * Math.sin(Math.min(1, t * 1.05) * Math.PI));
+    ctx.lineTo(mid + half, yAt(t));
+  }
+  for (let i = steps; i >= 0; i -= 1) {
+    const t = i / steps;
+    const half = width * 0.5 * (0.03 + 0.045 * Math.sin(Math.min(1, t * 1.05) * Math.PI));
+    ctx.lineTo(mid - half, yAt(t));
+  }
+  ctx.closePath();
+  ctx.fill();
+
+  // ---- the rachis: a firm rib running the whole length ----
+  ctx.fillRect(mid - 4, 0, 8, height);
+
+  // ---- leaflets stepping down both sides ----
+  // They stay almost horizontal and well separated, so the frond reads as a
+  // feather of individual leaflets rather than as one solid leaf.
+  const pairs = 26;
+  for (let i = 0; i < pairs; i += 1) {
+    const t = i / (pairs - 1);
+    const y = yAt(t);
+    // Longest in the middle third, short at the crown and at the tip.
+    const reach = width * 0.46 * Math.sin(Math.min(1, t * 1.08) * Math.PI) + width * 0.045;
+    const angle = 0.07 + t * 0.13;
+    const drop = Math.tan(angle);
+    ctx.strokeStyle = `rgba(255,255,255,${0.85 + random() * 0.15})`;
+    ctx.lineWidth = 4 + random() * 3;
+    ctx.lineCap = "round";
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(mid + side * width * 0.06, y);
+      ctx.lineTo(mid + side * reach, y + drop * reach * 0.45);
+      ctx.stroke();
+    }
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
  * Generate a tiling procedural texture. Returns `null` when there is no DOM
  * (server-side rendering, Node tests) so callers can fall back to plain
  * vertex-coloured materials.
