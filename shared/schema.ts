@@ -337,6 +337,12 @@ export const hadithRecords = pgTable("hadith_records", {
 /* ------------------------------------------------------------------ */
 export const knowledgeEntries = pgTable("knowledge_entries", {
   id: serial("id").primaryKey(),
+  /**
+   * Stable key of the entry inside the verified content registry
+   * (e.g. "pillar-1"). The serial id is an internal row number; the
+   * content key is what links a database row to the published entry.
+   */
+  contentKey: text("content_key"),
   category: text("category").notNull(),
   titleAr: text("title_ar").notNull(),
   titleEn: text("title_en").notNull(),
@@ -436,7 +442,6 @@ export const insertQuranAyahSchema = createInsertSchema(quranAyahs).omit({
 });
 
 export const insertHadithCollectionSchema = createInsertSchema(hadithCollections).omit({
-  id: true,
   createdAt: true,
 });
 export const insertHadithRecordSchema = createInsertSchema(hadithRecords).omit({

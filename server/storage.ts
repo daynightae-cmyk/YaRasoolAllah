@@ -1,4 +1,4 @@
-import { and, eq, ilike, or } from "drizzle-orm";
+import { and, eq, ilike, or, sql } from "drizzle-orm";
 import {
   users,
   progress,
@@ -88,6 +88,13 @@ export interface IStorage {
     contentId: string,
   ): Promise<ContentReview[]>;
   createContentReview(review: InsertContentReview): Promise<ContentReview>;
+
+  /* ---- Seeding (idempotent upserts) ---- */
+  seedQuranSurahs(rows: InsertQuranSurah[]): Promise<number>;
+  seedQuranAyahs(rows: InsertQuranAyah[]): Promise<number>;
+  seedHadithCollections(rows: InsertHadithCollection[]): Promise<number>;
+  seedHadithRecords(rows: InsertHadithRecord[]): Promise<number>;
+  seedKnowledgeEntries(rows: InsertKnowledgeEntry[]): Promise<number>;
 }
 
 export class MemStorage implements IStorage {
@@ -98,8 +105,10 @@ export class MemStorage implements IStorage {
   private quranSurahs: Map<number, QuranSurah>;
   private quranAyahs: Map<number, QuranAyah>;
   private hadithCollections: Map<string, HadithCollection>;
-  private hadithRecords: Map<number, HadithRecord>;
+  private hadithRecords: Map<string, HadithRecord>;
   private knowledgeEntries: Map<number, KnowledgeEntry>;
+  /** Registry key -> row id, so re-seeding updates instead of duplicating. */
+  private knowledgeKeyToId: Map<string, number>;
   private contentReviews: Map<number, ContentReview>;
   private currentUserId: number;
   private currentProgressId: number;
@@ -122,6 +131,7 @@ export class MemStorage implements IStorage {
     this.hadithCollections = new Map();
     this.hadithRecords = new Map();
     this.knowledgeEntries = new Map();
+    this.knowledgeKeyToId = new Map();
     this.contentReviews = new Map();
     this.currentUserId = 1;
     this.currentProgressId = 1;
@@ -352,6 +362,135 @@ export class MemStorage implements IStorage {
     this.contentReviews.set(id, entry);
     return entry;
   }
+
+  /* ---- Seeding (idempotent) ---- */
+  async seedQuranSurahs(rows: InsertQuranSurah[]): Promise<number> {
+    let written = 0;
+    for (const row of rows) {
+      const existing = this.quranSurahs.get(row.number);
+      if (existing) {
+        this.quranSurahs.set(row.number, { ...existing, ...row, id: existing.id });
+        continue;
+      }
+      const id = this.currentSurahId++;
+      this.quranSurahs.set(row.number, {
+        ...row,
+        id,
+        sourceUrl: row.sourceUrl ?? null,
+        createdAt: new Date(),
+      } as QuranSurah);
+      written += 1;
+    }
+    return written;
+  }
+
+  async seedQuranAyahs(rows: InsertQuranAyah[]): Promise<number> {
+    let written = 0;
+    for (const row of rows) {
+      const key = row.surahNumber * 1000 + row.ayahNumber;
+      const existing = this.quranAyahs.get(key);
+      if (existing) {
+        this.quranAyahs.set(key, { ...existing, ...row, id: existing.id });
+        continue;
+      }
+      const id = this.currentAyahId++;
+      this.quranAyahs.set(key, {
+        ...row,
+        id,
+        translationEn: row.translationEn ?? null,
+        transliteration: row.transliteration ?? null,
+        source: row.source ?? "tanzil",
+        createdAt: new Date(),
+      } as QuranAyah);
+      written += 1;
+    }
+    return written;
+  }
+
+  async seedHadithCollections(rows: InsertHadithCollection[]): Promise<number> {
+    let written = 0;
+    for (const row of rows) {
+      const existing = this.hadithCollections.get(row.id);
+      if (existing) {
+        this.hadithCollections.set(row.id, { ...existing, ...row });
+        continue;
+      }
+      this.hadithCollections.set(row.id, {
+        ...row,
+        descriptionAr: row.descriptionAr ?? null,
+        descriptionEn: row.descriptionEn ?? null,
+        isAvailable: row.isAvailable ?? false,
+        createdAt: new Date(),
+      } as HadithCollection);
+      written += 1;
+    }
+    return written;
+  }
+
+  async seedHadithRecords(rows: InsertHadithRecord[]): Promise<number> {
+    let written = 0;
+    for (const row of rows) {
+      const key = this.hadithRecordKey(row.collectionId, row.hadithNumber);
+      const existing = this.hadithRecords.get(key);
+      if (existing) {
+        this.hadithRecords.set(key, { ...existing, ...row, id: existing.id });
+        continue;
+      }
+      const id = this.currentHadithRecordId++;
+      this.hadithRecords.set(key, {
+        ...row,
+        id,
+        textEn: row.textEn ?? null,
+        gradeEn: row.gradeEn ?? null,
+        gradeAssessor: row.gradeAssessor ?? null,
+        editorialReviewStatus: row.editorialReviewStatus ?? "pending_review",
+        contentAvailability: row.contentAvailability ?? "development_sample",
+        createdAt: new Date(),
+      } as HadithRecord);
+      written += 1;
+    }
+    return written;
+  }
+
+  async seedKnowledgeEntries(rows: InsertKnowledgeEntry[]): Promise<number> {
+    let written = 0;
+    for (const row of rows) {
+      const key = row.contentKey ?? `entry-${row.category}-${written}`;
+      const existingId = this.knowledgeKeyToId.get(key);
+      if (existingId !== undefined) {
+        const existing = this.knowledgeEntries.get(existingId);
+        if (existing) {
+          this.knowledgeEntries.set(existingId, {
+            ...existing,
+            ...row,
+            id: existing.id,
+          });
+        }
+        continue;
+      }
+      const id = this.currentKnowledgeId++;
+      this.knowledgeKeyToId.set(key, id);
+      this.knowledgeEntries.set(id, {
+        ...row,
+        id,
+        contentKey: key,
+        contentEn: row.contentEn ?? null,
+        summaryEn: row.summaryEn ?? null,
+        sourceUrl: row.sourceUrl ?? null,
+        reviewNote: row.reviewNote ?? null,
+        tags: row.tags ?? [],
+        relatedIds: row.relatedIds ?? [],
+        createdAt: new Date(),
+      } as KnowledgeEntry);
+      written += 1;
+    }
+    return written;
+  }
+
+  /** Stable map key for a hadith record (collection + number). */
+  private hadithRecordKey(collectionId: string, hadithNumber: number): string {
+    return `${collectionId}:${hadithNumber}`;
+  }
 }
 
 export class PgStorage implements IStorage {
@@ -577,6 +716,106 @@ export class PgStorage implements IStorage {
       .values(review)
       .returning();
     return item;
+  }
+
+  /* ---- Seeding (idempotent) ---- */
+  async seedQuranSurahs(rows: InsertQuranSurah[]): Promise<number> {
+    if (rows.length === 0) return 0;
+    await this.db
+      .insert(quranSurahs)
+      .values(rows)
+      .onConflictDoUpdate({
+        target: quranSurahs.number,
+        set: {
+          nameAr: sql`excluded.name_ar`,
+          nameEn: sql`excluded.name_en`,
+          revelationType: sql`excluded.revelation_type`,
+          ayahCount: sql`excluded.ayah_count`,
+          source: sql`excluded.source`,
+          sourceUrl: sql`excluded.source_url`,
+        },
+      });
+    return rows.length;
+  }
+
+  async seedQuranAyahs(rows: InsertQuranAyah[]): Promise<number> {
+    if (rows.length === 0) return 0;
+    // Chunked so a 6236-verse seed never builds one huge statement.
+    const chunkSize = 500;
+    for (let index = 0; index < rows.length; index += chunkSize) {
+      const chunk = rows.slice(index, index + chunkSize);
+      await this.db
+        .insert(quranAyahs)
+        .values(chunk)
+        .onConflictDoNothing({
+          target: [quranAyahs.surahNumber, quranAyahs.ayahNumber],
+        });
+    }
+    return rows.length;
+  }
+
+  async seedHadithCollections(rows: InsertHadithCollection[]): Promise<number> {
+    if (rows.length === 0) return 0;
+    await this.db
+      .insert(hadithCollections)
+      .values(rows)
+      .onConflictDoUpdate({
+        target: hadithCollections.id,
+        set: {
+          nameAr: sql`excluded.name_ar`,
+          nameEn: sql`excluded.name_en`,
+          compiler: sql`excluded.compiler`,
+          totalHadithCount: sql`excluded.total_hadith_count`,
+          descriptionAr: sql`excluded.description_ar`,
+          descriptionEn: sql`excluded.description_en`,
+          isAvailable: sql`excluded.is_available`,
+          source: sql`excluded.source`,
+        },
+      });
+    return rows.length;
+  }
+
+  async seedHadithRecords(rows: InsertHadithRecord[]): Promise<number> {
+    if (rows.length === 0) return 0;
+    await this.db
+      .insert(hadithRecords)
+      .values(rows)
+      .onConflictDoNothing({
+        target: [
+          hadithRecords.collectionId,
+          hadithRecords.hadithNumber,
+          hadithRecords.bookNumber,
+        ],
+      });
+    return rows.length;
+  }
+
+  async seedKnowledgeEntries(rows: InsertKnowledgeEntry[]): Promise<number> {
+    if (rows.length === 0) return 0;
+    await this.db
+      .insert(knowledgeEntries)
+      .values(rows)
+      .onConflictDoUpdate({
+        target: knowledgeEntries.contentKey,
+        set: {
+          category: sql`excluded.category`,
+          titleAr: sql`excluded.title_ar`,
+          titleEn: sql`excluded.title_en`,
+          contentAr: sql`excluded.content_ar`,
+          contentEn: sql`excluded.content_en`,
+          summaryAr: sql`excluded.summary_ar`,
+          summaryEn: sql`excluded.summary_en`,
+          source: sql`excluded.source`,
+          sourceUrl: sql`excluded.source_url`,
+          reviewStatus: sql`excluded.review_status`,
+          reviewNote: sql`excluded.review_note`,
+          tags: sql`excluded.tags`,
+          difficulty: sql`excluded.difficulty`,
+          readTimeMinutes: sql`excluded.read_time_minutes`,
+          relatedIds: sql`excluded.related_ids`,
+        },
+      });
+    return rows.length;
   }
 }
 

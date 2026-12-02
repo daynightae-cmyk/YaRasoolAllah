@@ -29,6 +29,7 @@ const BabAlsamaaSettingsPage = lazy(() => import("./pages/BabAlsamaaSettingsPage
 const IslamicCalendarPage = lazy(() => import("./pages/IslamicCalendarPage"));
 const DigitalTasbihPage = lazy(() => import("./pages/DigitalTasbihPage"));
 const QiblaCompassPage = lazy(() => import("./pages/QiblaCompassPage"));
+const ContentManagementPage = lazy(() => import("./pages/ContentManagementPage"));
 const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
@@ -71,6 +72,11 @@ function AppContent() {
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
 
   useEffect(() => {
+    // The admin console is a working tool, not a tour: it opens directly.
+    if (typeof location === "string" && location.startsWith("/content-management")) {
+      setShowWelcomeModal(false);
+      return;
+    }
     try {
       setShowWelcomeModal(
         localStorage.getItem("institution-welcome-seen") !== "true",
@@ -78,7 +84,7 @@ function AppContent() {
     } catch {
       setShowWelcomeModal(false);
     }
-  }, []);
+  }, [location]);
 
   const handleCloseWelcomeModal = () => {
     setShowWelcomeModal(false);
@@ -233,6 +239,9 @@ function AppContent() {
               <DashboardPage />
             </AppLayout>
           )}
+        </Route>
+        <Route path="/content-management">
+          {() => <ContentManagementPage />}
         </Route>
         <Route component={NotFound} />
       </Switch>

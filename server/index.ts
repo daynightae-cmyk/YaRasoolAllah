@@ -5,12 +5,13 @@ import { log } from "./logging.js";
 import { compressedDataJson } from "./static-json.js";
 import { serveStatic, setupVite } from "./vite.js";
 import { seedDatabase } from "./seed.js";
+import { storage } from "./storage.js";
 
 (async () => {
   const app = createApiApp();
   const server = createServer(app);
 
-  await seedDatabase();
+  await seedDatabase(storage);
 
   if (app.get("env") === "development") {
     // The 10.7 MB library catalog crosses the wire gzipped (~0.9 MB) even in

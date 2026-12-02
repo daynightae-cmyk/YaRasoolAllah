@@ -436,7 +436,7 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     "The verse and its dua are Arabic, but the reader also shows the English translation carried by the local development samples.",
     ["client/src/services/quranService.ts", "client/src/pages/DailyVersePage.tsx"],
     [
-        { language: "en", field: "translation", at: "client/src/services/quranService.ts:975" },
+        { language: "en", field: "translation", at: "client/src/services/quranService.ts:370" },
       ],
       "The English is a local development sample translation, not a governed edition; the governed editions are only available on the Quran route.",
     ),

@@ -140,8 +140,11 @@ describe("data encoding integrity", () => {
     assert.doesNotMatch(brand, new RegExp(String.fromCharCode(0xfffd)));
     assert.match(brand, /مؤسسة|دار|أبواب/);
 
+    // The chapter metadata now lives in shared/ so the server seed and the
+    // client mushaf read the same records.
+    const quranChapters = readFileSync(join(repoRoot, "shared/quranChapters.ts"), "utf8");
+    assert.match(quranChapters, /arabicName: "الانشقاق"/);
     const quranService = readFileSync(join(repoRoot, "client/src/services/quranService.ts"), "utf8");
-    assert.match(quranService, /arabicName: "الانشقاق"/);
     assert.match(quranService, /surahName: "الرحمن"/);
 
     const babAlsamaa = readFileSync(
