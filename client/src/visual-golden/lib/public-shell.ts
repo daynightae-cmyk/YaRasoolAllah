@@ -22,6 +22,7 @@ export const CANONICAL_VISUAL_PATHS = [
   "/sunnah",
   "/hadith",
   "/kids",
+  "/kids/library",
   "/children-tv",
   "/daily",
   "/quran-audio",

@@ -44,6 +44,7 @@ const VisualSeerahWorldPage = lazy(() => import("@/visual-golden/pages/SeerahWor
 const VisualAtlasPage = lazy(() => import("@/visual-golden/pages/AtlasPage").then((m) => ({ default: m.AtlasPage })));
 const VisualHadithPage = lazy(() => import("@/visual-golden/pages/HadithPage").then((m) => ({ default: m.HadithPage })));
 const VisualKidsPage = lazy(() => import("@/visual-golden/pages/KidsPage").then((m) => ({ default: m.KidsPage })));
+const VisualKidsStoryGardenPage = lazy(() => import("@/visual-golden/pages/KidsStoryGardenPage").then((m) => ({ default: m.KidsStoryGardenPage })));
 const VisualDailyPage = lazy(() => import("@/visual-golden/pages/DailyPage").then((m) => ({ default: m.DailyPage })));
 const VisualAudioPage = lazy(() => import("@/visual-golden/pages/AudioPage").then((m) => ({ default: m.AudioPage })));
 const VisualBasirahPage = lazy(() => import("@/visual-golden/pages/BasirahPage").then((m) => ({ default: m.BasirahPage })));
@@ -205,6 +206,9 @@ function AppContent() {
         </Route>
         <Route path="/women-in-islam">
           {() => <VisualRoute><WomenInIslamPage /></VisualRoute>}
+        </Route>
+        <Route path="/kids/library">
+          {() => <VisualRoute><VisualKidsStoryGardenPage /></VisualRoute>}
         </Route>
         <Route path="/kids">
           {() => <VisualRoute><VisualKidsPage /></VisualRoute>}
