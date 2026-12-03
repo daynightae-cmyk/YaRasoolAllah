@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import {
   Bookmark,
   BookmarkCheck,
@@ -51,6 +51,7 @@ function verseKey(surah: number, ayah: number) {
 }
 
 export function TafsirPage() {
+  const [, navigate] = useLocation();
   const [chapters, setChapters] = useState<QuranChapter[]>([]);
   const [verses, setVerses] = useState<QuranVerse[]>([]);
   const [surah, setSurah] = useState(2);
@@ -249,7 +250,12 @@ export function TafsirPage() {
           >
             {selectedBookmarked ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
           </button>
-          <button type="button" title="لا يوجد تسجيل صوتي معتمد مربوط بهذه الشاشة" aria-label="استماع غير متاح" disabled style={{ opacity: 0.55, cursor: "not-allowed" }}>
+          <button
+            type="button"
+            title="استماع إلى التلاوة من عالم الصوت"
+            aria-label="استماع إلى تلاوة السورة من عالم الصوت"
+            onClick={() => navigate(`/audio?surah=${surah}`)}
+          >
             <Headphones size={15} />
           </button>
           <button type="button" onClick={shareVerse} aria-label="مشاركة الآية">
