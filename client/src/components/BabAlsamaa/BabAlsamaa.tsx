@@ -12,7 +12,6 @@ interface SpiritualResponse {
   dua: string;
   verse?: string;
   story?: string;
-  audio?: string;
   source: string;
   mood: string;
 }
@@ -33,8 +32,6 @@ export default function BabAlsamaa({
   const [response, setResponse] = useState<SpiritualResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [mood, setMood] = useState<string>("");
-  const [isPlaying, setIsPlaying] = useState(false);
-  const audioRef = useRef<HTMLAudioElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -74,7 +71,6 @@ export default function BabAlsamaa({
           "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا",
         story:
           "قال النبي ﷺ: 'ما أصاب المسلم من نصب ولا و��ب ولا هم ولا حزن ولا أذى ولا غم، حتى الشوكة يشاكها، إلا كفر الله بها من خطاياه'",
-        audio: "/audio/dua-sadness.mp3",
         source: "صحيح البخاري",
         mood: "محزون",
       },
@@ -84,7 +80,6 @@ export default function BabAlsamaa({
           "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
         story:
           "كان النبي ﷺ إذا خاف قوماً قال: 'اللهم إنا نجعلك في نحورهم ونعوذ بك من شرورهم'",
-        audio: "/audio/dua-fear.mp3",
         source: "سورة الرعد",
         mood: "خائف",
       },
@@ -94,7 +89,6 @@ export default function BabAlsamaa({
           "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ",
         story:
           "دعا موسى عليه السلام: 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي' فاستجاب الله له",
-        audio: "/audio/dua-guidance.mp3",
         source: "سورة البقرة",
         mood: "محتار",
       },
@@ -103,7 +97,6 @@ export default function BabAlsamaa({
         verse: "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ",
         story:
           "قال النبي ﷺ: 'من لم يشكر الناس لم يشكر الله'، فالشكر سبب لزيادة النعم",
-        audio: "/audio/dua-gratitude.mp3",
         source: "سورة إبراهيم",
         mood: "شاكر",
       },
@@ -111,7 +104,6 @@ export default function BabAlsamaa({
         dua: "ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة إنك أنت الوهاب",
         verse: "إِنَّ رَحْمَتَ اللَّهِ قَرِيبٌ مِّنَ الْمُحْسِنِينَ",
         story: "قال الله تعالى: 'أنا عند ظن عبدي بي، فليظن بي ما شاء'",
-        audio: "/audio/dua-hope.mp3",
         source: "سورة الأعراف",
         mood: "راجي",
       },
@@ -119,7 +111,6 @@ export default function BabAlsamaa({
         dua: "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار",
         verse: "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ",
         story: "قال النبي ﷺ: 'لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه'",
-        audio: "/audio/dua-general.mp3",
         source: "سورة البقرة",
         mood: "مؤمن",
       },
@@ -173,18 +164,6 @@ export default function BabAlsamaa({
     );
   };
 
-  const playAudio = () => {
-    if (audioRef.current && response?.audio) {
-      if (isPlaying) {
-        audioRef.current.pause();
-        setIsPlaying(false);
-      } else {
-        audioRef.current.play();
-        setIsPlaying(true);
-      }
-    }
-  };
-
   const shareResponse = () => {
     if (!response) return;
 
@@ -214,7 +193,6 @@ https://yarasoolallah.org
     setMessage("");
     setResponse(null);
     setMood("");
-    setIsPlaying(false);
   };
 
   if (!isOpen) return null;
@@ -446,17 +424,6 @@ https://yarasoolallah.org
 
                   {/* Actions */}
                   <div className="flex flex-wrap gap-3 justify-center">
-                    {response.audio && (
-                      <Button
-                        onClick={playAudio}
-                        variant="outline"
-                        className="border-blue-400/50 text-blue-300 hover:bg-blue-500/20"
-                      >
-                        <LegacyIcon name={isPlaying ? "pause" : "play_arrow"} className="mr-2" />
-                        {isPlaying ? "إيقاف" : "استمع للدعاء"}
-                      </Button>
-                    )}
-
                     <Button
                       onClick={shareResponse}
                       variant="outline"
@@ -476,16 +443,6 @@ https://yarasoolallah.org
                     </Button>
                   </div>
                 </motion.div>
-              )}
-
-              {/* Audio element */}
-              {response?.audio && (
-                <audio
-                  ref={audioRef}
-                  src={response.audio}
-                  onEnded={() => setIsPlaying(false)}
-                  className="hidden"
-                />
               )}
 
               {/* Close button */}
