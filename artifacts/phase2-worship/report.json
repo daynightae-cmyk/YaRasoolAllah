@@ -1,0 +1,97 @@
+{
+  "routes": {
+    "/prayer-guide": {
+      "title": "يا رسول الله ﷺ",
+      "h1": "خريطة عملية لخطوات الصلاة",
+      "h2": [
+        "الوضوء",
+        "خطوات الصلاة",
+        "أربعة محاور، مسار واحد",
+        "مصدر المحتوى وحالة المراجعة",
+        "أدوات مرتبطة"
+      ],
+      "visual": "prayer-guide",
+      "headings": 10,
+      "buttons": 35,
+      "links": 24,
+      "scrollHeight": 2160,
+      "overflow": 0,
+      "hasLegacyCard": false
+    },
+    "/qibla-compass": {
+      "title": "يا رسول الله ﷺ",
+      "h1": "أينما كنت، إلى البيت الحرام",
+      "h2": [
+        "موقع الحساب",
+        "محاذاة الجهاز",
+        "كيف تُحسب الزاوية؟",
+        "أدوات مرتبطة"
+      ],
+      "visual": "qibla-compass",
+      "headings": 5,
+      "buttons": 22,
+      "links": 24,
+      "scrollHeight": 1256,
+      "overflow": 0,
+      "hasLegacyCard": false
+    },
+    "/digital-tasbih": {
+      "title": "يا رسول الله ﷺ",
+      "h1": "اذكر الله… تطمئن القلوب",
+      "h2": [
+        "اختر ذكرك",
+        "اضبط جلستك",
+        "مع الذكر",
+        "أدوات مرتبطة"
+      ],
+      "visual": "digital-tasbih",
+      "headings": 5,
+      "buttons": 30,
+      "links": 24,
+      "scrollHeight": 1629,
+      "overflow": 0,
+      "hasLegacyCard": false
+    },
+    "/prayer-guide@390": {
+      "overflow": 0,
+      "innerOverflow": 32,
+      "h1": "خريطة عملية لخطوات الصلاة"
+    },
+    "/qibla-compass@390": {
+      "overflow": 0,
+      "innerOverflow": 32,
+      "h1": "أينما كنت، إلى البيت الحرام"
+    },
+    "/digital-tasbih@390": {
+      "overflow": 0,
+      "innerOverflow": 32,
+      "h1": "اذكر الله… تطمئن القلوب"
+    }
+  },
+  "problems": [],
+  "interactions": {
+    "prayer": {
+      "before": "أنجزت 0 من 10 خطوات",
+      "after": "أنجزت 1 من 10 خطوات",
+      "stored": "[\"1\"]",
+      "persisted": "أنجزت 1 من 10 خطوات"
+    },
+    "qibla": {
+      "bearingBefore": "260.2°",
+      "bearingAfter": "318.5°",
+      "cityChip": "318.5° من الشمال شمال غرب مكة المكرمة"
+    },
+    "tasbihDefault": {
+      "english": "Glory be to Allah",
+      "hasCurrentCard": 0,
+      "defaultPreset": "سُبْحَانَ اللَّهِGlory be to Allahالهدف 33"
+    },
+    "tasbih": {
+      "countBefore": "0",
+      "countAfter": "3",
+      "english": "Glory be to Allah",
+      "stats": "الدورة3 / 33اللفات0المتبقي30",
+      "storedHasCount": true
+    }
+  }
+}

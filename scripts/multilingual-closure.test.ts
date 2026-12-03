@@ -190,7 +190,7 @@ describe("a declaration cannot claim Arabic-only while the code shows English", 
       ["/hadith", "textEn", "client/src/data/hadithData.ts"],
       ["/sunnah", "textEn", "client/src/data/hadithData.ts"],
       ["/daily-verse", "translation", "client/src/services/quranService.ts"],
-      ["/digital-tasbih", "translation", "client/src/pages/DigitalTasbihPage.tsx"],
+      ["/digital-tasbih", "translation", "client/src/visual-golden/services/worship-tools.ts"],
     ] as const;
     for (const [path, field, file] of proven) {
       const declaration = routeContentDeclaration(path);

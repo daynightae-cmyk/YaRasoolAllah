@@ -451,8 +451,12 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ),
   arabicOnly(
     "/prayer-guide",
-    "PrayerGuide labels and devotional classifications are Arabic, and the step dataset is currently empty so no passage renders at all.",
-    ["client/src/data/prayerGuideData.ts", "client/src/pages/PrayerGuidePage.tsx"],
+    "PrayerGuide renders the governed legacy step dataset, its Arabic descriptions and its pending-review notes in Arabic; the only Latin text is the repository provenance identifier, which is not translated knowledge.",
+    [
+      "client/src/data/prayerGuideData.ts",
+      "client/src/visual-golden/pages/PrayerGuidePage.tsx",
+      "client/src/visual-golden/services/worship-tools.ts",
+    ],
   ),
   arabicOnly(
     "/islamic-knowledge",
@@ -476,17 +480,27 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
   ),
   withEnglish(
     "/digital-tasbih",
-    "Each dhikr shows its Arabic text and reward alongside an English translation, which the counter renders beneath the Arabic.",
-    ["client/src/pages/DigitalTasbihPage.tsx"],
+    "The counter renders Arabic dhikr with a short platform-authored English rendering beneath it, and shows no reward or acceptance figures.",
     [
-        { language: "en", field: "translation", at: "client/src/pages/DigitalTasbihPage.tsx:29" },
-      ],
-      "The English is a short rendering written beside the Arabic dhikr, not a published translation of a canonical collection.",
-    ),
+      "client/src/visual-golden/pages/DigitalTasbihPage.tsx",
+      "client/src/visual-golden/services/worship-tools.ts",
+    ],
+    [
+      {
+        language: "en",
+        field: "translation",
+        at: "client/src/visual-golden/services/worship-tools.ts:173",
+      },
+    ],
+    "The English is a short platform-authored rendering shown beside the Arabic dhikr, not a published translation of a canonical collection. No reward or acceptance figures are shown.",
+  ),
   arabicOnly(
     "/qibla-compass",
-    "QiblaCompass renders Arabic city names, direction labels and instructions; the calculation is numeric.",
-    ["client/src/pages/QiblaCompassPage.tsx"],
+    "QiblaCompass renders Arabic city names, direction labels and instructions; the calculation is numeric and the timezone is a technical identifier.",
+    [
+      "client/src/visual-golden/pages/QiblaCompassPage.tsx",
+      "client/src/visual-golden/services/prayer/qibla.ts",
+    ],
   ),
   {
     path: "/ai-assistant",
