@@ -47,10 +47,22 @@ boundary updates it. Statuses are evidence-backed only:
 
 ### Findings — full public-route content audit (backlog #2, evidence base)
 
-- **True dead/disabled surfaces (unconditionally broken):** 5 kids activity/parent cards (fixed in PR #124) + **1** `TafsirPage` audio button (`visual-golden/pages/TafsirPage.tsx:252`, "لا يوجد تسجيل صوتي معتمد مربوط بهذه الشاشة"). All other `disabled=` usages are legitimate state gating (prev/next, loading, no-selection) — not dead.
+- **True dead/disabled surfaces (unconditionally broken):** 5 kids activity/parent cards (**fixed PR #124**) + **1** `TafsirPage` audio button (`visual-golden/pages/TafsirPage.tsx:252`) — **fixed PR #125** (now deep-links to the real `/audio?surah=N` recitation studio; does not fake a tafsir recording). **Result: the app now has zero unconditionally-dead surfaces.** All remaining `disabled=` usages are legitimate state gating (prev/next bounds, loading, no-selection).
 - **"قيد المراجعة" provenance labels** are by-design, data-driven (real counts) across HadithPage, SourcesPage, PropheticDayPage, PrayerGuidePage, TafsirPage, ReadingChamber, MediaLibrarySection, NoorMediaTheatre, KidsReviewQueue, and the global InstitutionShell/StatusCenter. These are honest governance labels, **not** stubs — must not be falsified.
 - **Dead i18n:** `comingSoon` keys (`locales/en.json:160` / `ar.json:160`) are consumed by no component.
 - **Orphaned legacy files** (no route, text not reachable): `pages/QuranPage.tsx` (:86-89, :449, :460, :547) + 5 other legacy `pages/*` duplicates (QuranPage, SeerahPage, PrayerGuidePage, QiblaCompassPage, DigitalTasbihPage, HomePage) superseded by `visual-golden` versions.
+
+### Findings — seerah wing completeness audit (backlog #3, evidence base)
+
+- **The seerah wing is already fully functional end-to-end — no dead buttons, no stubs, no empty chapters.** All routes registered and backed by real data:
+  - `/seerah` — 8 chapters, each with real multi-paragraph Arabic `details` + 26 chapter timeline events. Reading path, journey (10 stops), chapter stage, event graph.
+  - `/seerah/database` — **101 events / 58 people / 32 places / 15 sources / 10 eras** (206 records, all `pending_review`), 6 filters, era rail, event detail with verbatim Quran (Tanzil) + book-level external hadith refs only.
+  - `/seerah/terrain?event=` — 7 ghazawat scenes, 5 battle terrains + 8 chapter opening terrains.
+  - `/seerah/world?scene=` — 7 walkable Three.js worlds, 4 viewpoints each, travel gates, first-person controller.
+- **The "قيد المراجعة" / "مراجعة علمية معلّقة" / "قيد الانتظار — مادة تحريرية محلية" labels are a DELIBERATE, golden-test-locked scholarly-review boundary, NOT a stub.** `seerah-review-checklist.test.ts` locks `signed === 0`, `pending === 206`, exact certainty/precision splits; `seerah-database.test.ts` locks `auditSeerahDatabase() === []` + counts; `seerah-selection-contracts.test.ts` locks the exact `SEERAH_CONTENT_STATUS` notice wording. **Marking records reviewed/approved would break golden tests by design and falsify governance — it must NOT be done.**
+- **By-policy thin (not broken):** hadith = local samples / external book-level refs only (no invented numbers/texts); atlas = 9 of 32 places mapped (9/23, 65/30 splits locked); 2 chapters (`prophethood-beginning`, `farewell-hajj`) have only 1 timeline event each (no test forces a per-chapter minimum, so safe to enrich later).
+- **Actionable, test-safe follow-ups (deferred, not required for "ready"):** enrich the two 1-event chapters with more stations; decide fate of the never-populated `audioAvailable`/`videoAvailable` chapter fields.
+- **Verdict: seerah is READY (real + working). The remaining "review" framing is honest governance, not a defect.**
 
 ---
 
@@ -71,9 +83,9 @@ boundary updates it. Statuses are evidence-backed only:
 | # | Objective | Status | Notes |
 | --- | --- | --- | --- |
 | 1 | Kids TV: in-platform playback, never leaves to youtube.com | **IMPLEMENTED AND VERIFIED** | PR #123 (HEAD `f7df42b`). 869 provider-verified videos play in-platform; grid card = in-platform play; remote + curtains + windowed rails. |
-| 1b | Kids: no dead / "قيد الإعداد" / not-ready surfaces | **IMPLEMENTED AND VERIFIED** | PR #124 (HEAD `64f8d66`). The 5 dead cards are real working local tools (craft/challenge/tips/family/templates); "قيد الإعداد" gone; footer shows measured localStorage counts. |
-| 2 | Content audit matrix (all public routes) | **AUDIT COMPLETE** | Full route + "not ready" inventory recorded in the Findings block above. One remaining real dead surface: `TafsirPage.tsx:252` audio button (device-conditional). Orphaned legacy `pages/*` duplicates flagged for future cleanup. |
-| 3 | Seerah chapter completeness | NOT STARTED | |
+| 1b | No dead / "قيد الإعداد" / "not ready" surfaces anywhere | **IMPLEMENTED AND VERIFIED** | PR #124 (kids 5 cards → real local tools, HEAD `64f8d66`) + PR #125 (tafsir audio button → real `/audio?surah=N` recitation studio, HEAD `65d07453`). **Zero unconditionally-dead surfaces remain in the app.** |
+| 2 | Content audit matrix (all public routes) | **AUDIT COMPLETE** | Full route + "not ready" inventory in the Findings blocks above. Orphaned legacy `pages/*` duplicates flagged for future cleanup (text not reachable on any live route). |
+| 3 | Seerah chapter completeness | **READY (real + working)** | Seerah wing audit: 8 real chapters + 101-event DB + 7 3D worlds + terrain + journey — no stubs/dead surfaces. The "قيد المراجعة" labels are a test-locked scholarly-review boundary (must not be falsified). See Findings block. |
 | 4 | Hadith authenticity + functionality | NOT STARTED | |
 | 5 | Real book catalog + reader | NOT STARTED | |
 | 6 | Children's story content | NOT STARTED | |
