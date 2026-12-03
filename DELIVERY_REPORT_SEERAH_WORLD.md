@@ -472,8 +472,24 @@ Landscape الـ dock بياخد 44% من الارتفاع (172px) فيُدفَ�
 - **`181b61d`** — `feat(yra): living cinematic army, Badr three-layer depth and phone-ready world`
   (21 ملفات، +1763/−151). فوقه `7395d60` (الـ mobile work السابق المدموج).
 
-## 5) النشر والتحقق النهائي
-(يتكتمل بعد CI + push + Vercel — الأرقام الفعلية تتكتب هنا في نفس الجلسة)
+## 5) النشر والتحقق النهائي (الأرقام الفعلية)
+| البند | القيمة |
+|---|---|
+| Commit التكامل | `181b61d` (feat) + `e8bdf3b` (docs) |
+| Branch | `integration/full-work-consolidation-20261203` (مُدفع، **اتحذف بعد الدمج** — مافيهاش شغل فريد) |
+| PR | **#119** — https://github.com/daynightae-cmyk/YaRasoolAllah/pull/119 |
+| Merge commit | **`f05659903cfa62346631ea0ea5ab4823391bd4e5`** (2026-12-02T23:49:10Z) |
+| CI على الـ merge commit | **quality: success** · **verify: success** (check-runs على `f056599`) |
+| CI على الـ PR | quality pass (2m27s) · verify pass (3m41s) · Vercel pass |
+| `origin/main` النهائي | **`f056599`** = local `main` (متطابق، tree نظيف، مفيش stash) |
+| Vercel deployment | status context على `f056599` = **success** · صفحة الديبلي (slug) `AojD6AEnq` — https://vercel.com/knuux7-3141/ya-rasool-allah/AojD6AEnqFFNDAEMwR4ufERbSt8J · الـ deployment ID الرقمي مش متوفّر (مفيش Vercel token في البيئة — مكنش لازم: الـ commit status + الـ bundle proof أدق) |
+| Production URL | **https://ya-rasool-allah.vercel.app** |
+
+### إثبات أن الكود المدموج هو اللي في الـ production (مش claim)
+- HTTP 200: `/` · `/seerah/world?scene=badr-valley` · `/api/content/surahs` (23KB، 114 سورة) · `/api/content/knowledge` (9.8KB).
+- الـ bundle `assets/LivingSeerahWorld-CF-fffbQ.js` (239KB) بيشمل **كل الـ strings الفريدة** من شغلتنا: `tent-badr-1`، `palm-badr-4`، `palm-badr-5`، `lm-badr-fore-east`، `lm-badr-fore-west`، `setTouchMove`، `world-touch-stick`، `setWind`، `cavalry_unit`، `prop-fire-badr`، `authoredMountains`.
+- الـ CSS `assets/SeerahWorldPage-Bkuny0rV.css` بيشمل **`208px` + `world-bottom-space`** (fix الخلوص بـ Portrait منشور).
+- ملفات Android المحمية سليمة على `origin/main` (بداية `capacitor.build.gradle` = DO NOT EDIT القياسية، android/ نظيف).
 
 ## 6) القيود المتبقية (بصدق)
 - **Landscape HUD-vs-controls conflict**: موقّف وموثّق (UNVERIFIED) — موش
