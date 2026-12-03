@@ -25,6 +25,12 @@ import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { worldPlateForWing } from "@/visual-golden/lib/institution/worlds";
 import { ColoringStudio } from "@/visual-golden/components/unique/ColoringStudio";
 import { KidsQuizGarden } from "@/visual-golden/components/unique/KidsQuizGarden";
+import {
+  KidsLocalTool,
+  kidsChallengeStreak,
+  kidsCraftDoneCount,
+  type KidsLocalToolId,
+} from "@/visual-golden/components/unique/KidsLocalTools";
 import { StoryTheatre } from "@/visual-golden/components/present/StoryTheatre";
 import { KidsTVRoom, type KidsTVRoomHandle } from "@/visual-golden/components/kids-tv/KidsTVRoom";
 import { MediaLibrarySection } from "@/visual-golden/components/media/MediaLibrarySection";
@@ -84,6 +90,11 @@ export function KidsPage() {
   const [colorSessions, setColorSessions] = useState(0);
   const [activeRoom, setActiveRoom] = useState<"stories" | "parents">("stories");
   const [activeAdaptationId, setActiveAdaptationId] = useState("");
+  const [activeLocalTool, setActiveLocalTool] = useState<KidsLocalToolId | null>(null);
+  // Measured local progress (real localStorage, refreshed whenever a tool closes
+  // or the page mounts) so the footer never prints a fabricated count.
+  const [craftDone, setCraftDone] = useState(() => kidsCraftDoneCount());
+  const [challengeStreak, setChallengeStreak] = useState(() => kidsChallengeStreak());
   const tvRoomRef = useRef<KidsTVRoomHandle>(null);
   const [activeFilmId, setActiveFilmId] = useState("");
   const [ageFilter, setAgeFilter] = useState<AgeBandFilter>("all");
@@ -133,6 +144,13 @@ export function KidsPage() {
       unitEn: "stories",
     });
   }, [current, recordReadingProgress, seenCount]);
+
+  // When a local tool closes (or on first mount) refresh the measured counts
+  // from real localStorage so the footer reflects what actually happened.
+  useEffect(() => {
+    setCraftDone(kidsCraftDoneCount());
+    setChallengeStreak(kidsChallengeStreak());
+  }, [activeLocalTool]);
 
   const markSeen = (adaptationId: string) => {
     if (!isRegisteredKidsAdaptationId(adaptationId)) return;
@@ -601,15 +619,15 @@ export function KidsPage() {
               <strong>تلوين</strong>
               <span>استوديو تفاعلي محلي</span>
             </button>
-            <button type="button" disabled title="الأعمال اليدوية قيد الإعداد" style={{ opacity: 0.6 }}>
+            <button type="button" onClick={() => setActiveLocalTool("craft")} data-visual="kids-craft-open">
               <Lightbulb size={18} />
               <strong>اصنع بنفسك</strong>
-              <span>قيد الإعداد</span>
+              <span>أفكار يدوية محلية</span>
             </button>
-            <button type="button" disabled title="التحديات اليومية غير متوفرة بعد" style={{ opacity: 0.6 }}>
+            <button type="button" onClick={() => setActiveLocalTool("challenge")} data-visual="kids-challenge-open">
               <Star size={18} />
               <strong>تحديات يومية</strong>
-              <span>غير متوفرة بعد</span>
+              <span>تحدٍّ واحد كل يوم</span>
             </button>
           </div>
         </section>
@@ -628,20 +646,20 @@ export function KidsPage() {
         <section className={styles.panel}>
           <SectionHead title="دليل الوالدين" en="Parental Guidance" />
           <div className={styles.parentGrid}>
-            <button type="button" disabled title="نصائح تربوية قيد الإعداد" style={{ opacity: 0.6 }}>
+            <button type="button" onClick={() => setActiveLocalTool("tips")} data-visual="kids-tips-open">
               <BookOpen size={18} />
               <strong>نصائح تربوية</strong>
-              <span>قيد الإعداد</span>
+              <span>إرشاد عام للأهل</span>
             </button>
-            <button type="button" disabled title="أنشطة عائلية قيد الإعداد" style={{ opacity: 0.6 }}>
+            <button type="button" onClick={() => setActiveLocalTool("family")} data-visual="kids-family-open">
               <Users size={18} />
               <strong>أنشطة عائلية</strong>
-              <span>قيد الإعداد</span>
+              <span>أفكار لوقت مشترك</span>
             </button>
-            <button type="button" disabled title="موارد وقوالب قيد الإعداد" style={{ opacity: 0.6 }}>
+            <button type="button" onClick={() => setActiveLocalTool("templates")} data-visual="kids-templates-open">
               <FileText size={18} />
               <strong>موارد وقوالب</strong>
-              <span>قيد الإعداد</span>
+              <span>قوالب قابلة للنسخ</span>
             </button>
           </div>
           <p className="muted" style={{ fontSize: "0.75rem", marginTop: "0.5rem" }}>
@@ -670,6 +688,12 @@ export function KidsPage() {
         </span>
         <span>
           <b>{quizSessions}</b> جولات ألغاز مكتملة محليًا
+        </span>
+        <span>
+          <b>{craftDone}</b> أفكار يدوية مكتملة محليًا
+        </span>
+        <span>
+          <b>{challengeStreak}</b> يوم تحدٍّ متتابع محليًا
         </span>
       </footer>
 
@@ -747,6 +771,9 @@ export function KidsPage() {
           onClose={() => setQuizOpen(false)}
           onSessionComplete={recordQuizSession}
         />
+      ) : null}
+      {activeLocalTool ? (
+        <KidsLocalTool tool={activeLocalTool} onClose={() => setActiveLocalTool(null)} />
       ) : null}
     </div>
   );

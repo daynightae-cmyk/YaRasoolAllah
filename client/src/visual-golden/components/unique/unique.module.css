@@ -405,3 +405,127 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Kids local tools (craft / challenge / tips / family / templates) --- */
+.toolBoard {
+  background: linear-gradient(180deg, #1c4436, #0c221c);
+}
+.toolSubtitle {
+  margin: -0.2rem 0 0.8rem;
+  color: var(--gold-300, #f3dd9a);
+  font-size: 0.78rem;
+}
+.toolList {
+  display: grid;
+  gap: 0.75rem;
+}
+.toolChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.toolChip {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgba(232, 197, 71, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 253, 243, 0.05);
+  color: #fdfaf0;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.toolChip:hover {
+  border-color: var(--gold-400, #e8c547);
+  background: rgba(232, 197, 71, 0.12);
+}
+.toolChipOn {
+  border-color: var(--gold-400, #e8c547);
+  background: rgba(232, 197, 71, 0.2);
+  transform: translateY(-1px);
+}
+.toolChip:focus-visible {
+  outline: 3px solid var(--gold-300);
+  outline-offset: 2px;
+}
+.toolBody {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(232, 197, 71, 0.28);
+  border-radius: 14px;
+  background: rgba(255, 253, 243, 0.045);
+}
+.toolBody h3 {
+  margin: 0.2rem 0 0;
+  color: #fff0bd;
+  font-size: 0.92rem;
+}
+.toolBody p {
+  margin: 0;
+  color: #fdfaf0;
+  font-size: 0.85rem;
+  line-height: 1.9;
+}
+.toolMeta {
+  margin: 0 0 0.2rem;
+  color: var(--gold-300, #f3dd9a);
+  font-size: 0.74rem;
+}
+.toolUl,
+.toolOl {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  color: #f6efdb;
+  font-size: 0.82rem;
+  line-height: 1.9;
+}
+.toolUl li,
+.toolOl li {
+  margin-bottom: 0.1rem;
+}
+.toolPre {
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(232, 197, 71, 0.25);
+  border-radius: 10px;
+  background: rgba(4, 12, 12, 0.5);
+  color: #f6efdb;
+  font-size: 0.8rem;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+.challengeCard {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+  padding: 1rem;
+  border: 1px solid rgba(232, 197, 71, 0.4);
+  border-radius: 14px;
+  background: linear-gradient(150deg, rgba(232, 197, 71, 0.12), rgba(255, 253, 243, 0.04));
+}
+.challengeText {
+  margin: 0;
+  color: #fff8e9;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.9;
+}
+.toolFootnote {
+  margin: 0.1rem 0 0;
+  color: #9fbfae;
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toolChip {
+    transition: none;
+  }
+  .toolChipOn {
+    transform: none;
+  }
+}

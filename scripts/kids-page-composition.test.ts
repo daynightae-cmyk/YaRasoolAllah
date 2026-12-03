@@ -116,6 +116,32 @@ test("registry totals used by the composition match the governed data exactly", 
   assert.ok(PARENT_DISCOVERY_SOURCES.length > 0);
 });
 
+test("the activities and parent tools are real, working local tools (never dead 'قيد الإعداد')", () => {
+  const tools = read("client/src/visual-golden/components/unique/KidsLocalTools.tsx");
+  const toolsCss = read("client/src/visual-golden/components/unique/unique.module.css");
+  // The page wires the five formerly-disabled cards to a real, working local tool.
+  assert.match(page, /from "@\/visual-golden\/components\/unique\/KidsLocalTools"/);
+  assert.match(page, /<KidsLocalTool tool=\{activeLocalTool\}/);
+  // None of the five tool entry points may be left disabled or flagged "not ready".
+  assert.doesNotMatch(page, /disabled title="[^"]*(قيد الإعداد|غير متوفرة بعد)/);
+  assert.doesNotMatch(page, /قيد الإعداد/);
+  assert.doesNotMatch(page, /غير متوفرة بعد/);
+  // Each tool is a real, addressable in-page action with a measured, local footer.
+  for (const anchor of ["kids-craft-open", "kids-challenge-open", "kids-tips-open", "kids-family-open", "kids-templates-open"]) {
+    assert.match(page, new RegExp(`data-visual="${anchor}"`), `${anchor} must be a working tool entry`);
+  }
+  // The tool component is a genuine accessible dialog, not a static placeholder.
+  assert.match(tools, /role="dialog"/);
+  assert.match(tools, /aria-modal="true"/);
+  assert.match(tools, /useDialogFocus|handleKeyDown/);
+  assert.match(tools, /localStorage/);
+  assert.match(toolsCss, /\.toolBoard/);
+  assert.match(toolsCss, /\.challengeCard/);
+  // Footer counts are measured (real localStorage), never hand-typed.
+  assert.match(page, /kidsCraftDoneCount\(\)/);
+  assert.match(page, /kidsChallengeStreak\(\)/);
+});
+
 test("the composition stays responsive and motion-safe", () => {
   assert.match(css, /@media \(max-width: 1000px\)[\s\S]*?\.exploreGrid \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
   assert.match(css, /@media \(max-width: 700px\)[\s\S]*?\.exploreGrid \{ grid-template-columns: 1fr; \}/);
