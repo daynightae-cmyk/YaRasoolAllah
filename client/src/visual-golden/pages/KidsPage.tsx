@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import {
   Puzzle,
@@ -26,7 +26,7 @@ import { worldPlateForWing } from "@/visual-golden/lib/institution/worlds";
 import { ColoringStudio } from "@/visual-golden/components/unique/ColoringStudio";
 import { KidsQuizGarden } from "@/visual-golden/components/unique/KidsQuizGarden";
 import { StoryTheatre } from "@/visual-golden/components/present/StoryTheatre";
-import { KidsTVRoom } from "@/visual-golden/components/kids-tv/KidsTVRoom";
+import { KidsTVRoom, type KidsTVRoomHandle } from "@/visual-golden/components/kids-tv/KidsTVRoom";
 import { MediaLibrarySection } from "@/visual-golden/components/media/MediaLibrarySection";
 import {
   KIDS_COUNTS,
@@ -84,6 +84,7 @@ export function KidsPage() {
   const [colorSessions, setColorSessions] = useState(0);
   const [activeRoom, setActiveRoom] = useState<"stories" | "parents">("stories");
   const [activeAdaptationId, setActiveAdaptationId] = useState("");
+  const tvRoomRef = useRef<KidsTVRoomHandle>(null);
   const [activeFilmId, setActiveFilmId] = useState("");
   const [ageFilter, setAgeFilter] = useState<AgeBandFilter>("all");
   const [topicFilter, setTopicFilter] = useState<KidsTopicId | "all">("all");
@@ -164,6 +165,16 @@ export function KidsPage() {
     markSeen(current.adaptationId);
     setTheatre(true);
   };
+
+  /**
+   * In-platform playback entry point for the discovery library: load the
+   * clicked video on the in-app TV and bring it into view. The card's
+   * external "المصدر" link stays for publisher attribution, but the primary
+   * action never leaves the page.
+   */
+  const playFromGrid = useCallback((videoId: string) => {
+    tvRoomRef.current?.focusVideo(videoId);
+  }, []);
 
   /** Move to the previous/next registered adaptation and keep the theatre open. */
   const openRelativeStory = (offset: number) => {
@@ -280,7 +291,7 @@ export function KidsPage() {
           </dl>
           <p className={styles.heroNote}>
             الأعداد من الفهرس المحكوم وهذا الجهاز فقط ({seenCount} قصة فُتحت · {quizSessions} جولة ألغاز).
-            الحلقات الخارجية تُشغَّل من يوتيوب مع اسم قناتها ورابط مصدرها.
+            الحلقات تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي باسم قناتها ورابط مصدرها.
           </p>
         </div>
         <div className={styles.roomTabs} role="group" aria-label="اختر قسم الأطفال">
@@ -537,17 +548,22 @@ export function KidsPage() {
               </p>
             )}
           </section>
-          <div id="kids-tv-room">
-            <KidsTVRoom onReadStory={current ? openCurrentStory : undefined} />
-          </div>
         </>
       )}
+
+      {/* The TV stays mounted for the whole page so the library's in-platform
+          play button always has a live target. It is shown in the stories room
+          and hidden while the parents guide is active. */}
+      <div id="kids-tv-room" hidden={activeRoom !== "stories"}>
+        <KidsTVRoom ref={tvRoomRef} onReadStory={current ? openCurrentStory : undefined} />
+      </div>
 
       <MediaLibrarySection
         kind="kids"
         title="مكتبة نور للأطفال"
-        subtitle="فيديوهات وقنوات أطفال من كتالوج المصادر، مع اسم القناة ورابط الصفحة الأصلية."
+        subtitle="فيديوهات من قنواتها الأصلية؛ تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي، مع اسم القناة ورابط المصدر."
         showReviewGates={false}
+        onPlayInPlatform={playFromGrid}
       />
 
       {/* Safety band, as in the approved composition: declared design

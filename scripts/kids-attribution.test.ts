@@ -153,9 +153,18 @@ describe("Kids channel attribution is verifiable or absent", () => {
     assert.match(kidsPage, /showReviewGates=\{false\}/);
   });
 
-  it("offers the five verified channel videos with real publisher attribution", () => {
+  it("gives every catalogue video a real, visible channel name", () => {
+    // The public TV exposes the full provider-verified kids catalogue; every
+    // single card and the now-playing bar must carry the real channel name.
+    for (const video of KIDS_VIDEO_CATALOG) {
+      assert.ok(video.publisherName.trim(), `${video.id} needs a visible channel name`);
+      assert.equal(video.embeddable, true, `${video.id} must be playable`);
+      assert.match(video.sourceUrl, /^https:\/\/www\.youtube\.com\/watch\?v=/);
+    }
+  });
+
+  it("keeps the hand-recovered channel videos on their exact source pages", () => {
     assert.equal(KIDS_YOUTUBE_CHANNEL_VIDEOS.length, 5);
-    assert.equal(KIDS_VIDEO_CATALOG.length, 5);
     for (const video of KIDS_YOUTUBE_CHANNEL_VIDEOS) {
       assert.equal(video.embeddable, true, `${video.id} must be playable`);
       assert.equal(video.sourceKind, "youtube", `${video.id} must be marked as an external embed`);

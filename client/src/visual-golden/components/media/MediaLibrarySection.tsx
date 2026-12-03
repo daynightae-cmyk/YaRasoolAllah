@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { CheckCircle2, ExternalLink, Search, ShieldAlert, X, XCircle } from "lucide-react";
+import { CheckCircle2, ExternalLink, Play, Search, ShieldAlert, X, XCircle } from "lucide-react";
 import { DISCOVERED_MEDIA_CATALOG } from "@/visual-golden/data/media-discovery.generated";
+import { KIDS_EMBED_VERDICTS } from "@/visual-golden/data/kids-embed-verdicts.generated";
 import {
   MEDIA_REVIEW_GATE_LABELS,
   isMediaGatePassed,
@@ -16,6 +17,26 @@ type Props = {
   subtitle: string;
   /** Kids source shelves show publisher attribution instead of a review gate. */
   showReviewGates?: boolean;
+  /**
+   * In-platform playback hook (kids only). When provided, a card that the
+   * provider confirmed embeddable opens on the in-app TV instead of leaving
+   * the page. The external source stays as a visible attribution link.
+   */
+  onPlayInPlatform?: (videoId: string) => void;
+};
+
+/**
+ * The live provider verdicts are the playback gate for in-platform embedding:
+ * a video opens on the TV only when the provider confirmed it is public and
+ * embeddable at the verdict timestamp.
+ */
+const EMBEDDABLE_KIDS_IDS = new Set(
+  KIDS_EMBED_VERDICTS.filter((verdict) => verdict.embeddable).map((verdict) => verdict.videoId),
+);
+
+const isKidsEmbeddable = (record: MediaDiscoveryRecord) => {
+  const videoId = record.video_id;
+  return videoId !== null && videoId !== undefined && EMBEDDABLE_KIDS_IDS.has(videoId);
 };
 
 const GATE_ORDER = Object.keys(MEDIA_REVIEW_GATE_LABELS) as MediaReviewGateKey[];
@@ -43,7 +64,7 @@ const formatDuration = (seconds: number | null) => {
 const provenanceLabel = (record: MediaDiscoveryRecord) =>
   `${record.provenance.sourceFile} · سطر ${record.provenance.sourceRow}`;
 
-export function MediaLibrarySection({ kind, title, subtitle, showReviewGates = true }: Props) {
+export function MediaLibrarySection({ kind, title, subtitle, showReviewGates = true, onPlayInPlatform }: Props) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [channel, setChannel] = useState("all");
@@ -51,10 +72,15 @@ export function MediaLibrarySection({ kind, title, subtitle, showReviewGates = t
   const [selected, setSelected] = useState<MediaDiscoveryRecord | null>(null);
   const [visibleCount, setVisibleCount] = useState(12);
 
-  const records = useMemo(
-    () => DISCOVERED_MEDIA_CATALOG.filter((record) => belongsToKind(record, kind)),
-    [kind],
-  );
+  const inPlatform = kind === "kids" && onPlayInPlatform !== undefined;
+
+  const records = useMemo(() => {
+    const base = DISCOVERED_MEDIA_CATALOG.filter((record) => belongsToKind(record, kind));
+    // In-platform kids library: only offer the videos the provider confirmed
+    // embeddable. The handful the provider refused are not shown as playable —
+    // they remain in the governed discovery ledger with their real status.
+    return inPlatform ? base.filter(isKidsEmbeddable) : base;
+  }, [inPlatform, kind]);
   const approvedCount = useMemo(
     () => records.filter((record) => isMediaRecordApproved(record)).length,
     [records],
@@ -97,6 +123,8 @@ export function MediaLibrarySection({ kind, title, subtitle, showReviewGates = t
 
   const resetPaging = () => setVisibleCount(12);
 
+  const canPlayInPlatform = kind === "kids" && onPlayInPlatform !== undefined;
+
   return (
     <section className={styles.section} aria-labelledby={`${kind}-media-title`} data-visual="media-library" data-media-kind={kind}>
       <div className={styles.heading}>
@@ -125,10 +153,11 @@ export function MediaLibrarySection({ kind, title, subtitle, showReviewGates = t
         </div>
       ) : (
         <div className={styles.notice} role="note">
-          <ExternalLink size={17} />
+          <Play size={17} />
           <span>
-            كل مادة تُعرض من مصدرها الأصلي على يوتيوب. اسم القناة ورابط الصفحة مذكوران أسفل كل مادة،
-            ولا تُستضاف ملفاتها على المنصة.
+            الحلقات تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي باسم قناتها الأصلية، ولا تُستضاف
+            ملفاتها على المنصة. رابط «المصدر» أسفل كل مادة هو نسبة القناة، يفتح صفحة الفيديو الرسمية
+            فقط عند الرغبة في مراجعتها.
           </span>
         </div>
       )}
@@ -176,31 +205,60 @@ export function MediaLibrarySection({ kind, title, subtitle, showReviewGates = t
         {visible.map((record) => {
           const thumbnail = thumbnailFor(record);
           const duration = formatDuration(record.duration_seconds);
+          const title = displayTitle(record);
+          const channelName = record.channel_name ?? "قناة غير موثقة";
+          const opensPlatform = inPlatform && isKidsEmbeddable(record);
           return (
             <article className={styles.card} key={record.id}>
               <button
                 className={styles.cardButton}
                 type="button"
-                onClick={() => setSelected(record)}
-                aria-label={showReviewGates ? `عرض تفاصيل المراجعة لـ ${displayTitle(record)}` : `عرض تفاصيل ${displayTitle(record)}`}
+                onClick={() => (opensPlatform && record.video_id ? onPlayInPlatform?.(record.video_id) : setSelected(record))}
+                aria-label={
+                  opensPlatform
+                    ? `تشغيل ${title} داخل المنصة من قناة ${channelName}`
+                    : showReviewGates
+                      ? `عرض تفاصيل المراجعة لـ ${title}`
+                      : `عرض تفاصيل ${title}`
+                }
               >
                 <span className={styles.thumb}>
                   {thumbnail ? <img src={thumbnail} alt="" loading="lazy" /> : <span className={styles.thumbFallback} aria-hidden="true" />}
-                  <span className={styles.play}>{showReviewGates ? <ShieldAlert size={16} /> : <ExternalLink size={16} />}</span>
-                  <b>{showReviewGates ? (isMediaRecordApproved(record) ? "معتمد" : "قيد المراجعة") : "يوتيوب"}</b>
+                  <span className={styles.play}>
+                    {opensPlatform ? <Play size={16} fill="currentColor" /> : showReviewGates ? <ShieldAlert size={16} /> : <ExternalLink size={16} />}
+                  </span>
+                  <b>
+                    {opensPlatform ? "مشغّل داخلي" : showReviewGates ? (isMediaRecordApproved(record) ? "معتمد" : "قيد المراجعة") : "يوتيوب"}
+                  </b>
                 </span>
                 <span className={styles.body}>
-                  <strong>{displayTitle(record)}</strong>
-                  <small>{record.channel_name ?? "قناة غير موثقة"}{record.series_name ? ` · ${record.series_name}` : ""}</small>
+                  <strong>{title}</strong>
+                  <small>{channelName}{record.series_name ? ` · ${record.series_name}` : ""}</small>
                   <em>{record.category ?? "غير مصنّف"}{record.episode_number ? ` · حلقة ${record.episode_number}` : ""}{duration ? ` · ${duration}` : ""}</em>
                 </span>
               </button>
               <div className={styles.source}>
-                <span>المصدر: صفحة الفيديو على YouTube</span>
-                {record.official_url ? (
-                  <a href={record.official_url} target="_blank" rel="noopener noreferrer">فتح المصدر <ExternalLink size={13} /></a>
-                ) : null}
-                <span>القناة/الناشر: {record.channel_name ?? "غير موثق"}</span>
+                {opensPlatform ? (
+                  <>
+                    <span>اسم القناة: {channelName}</span>
+                    {record.official_url ? (
+                      <a href={record.official_url} target="_blank" rel="noopener noreferrer" aria-label={`فتح المصدر الرسمي لـ ${title} (موقع خارجي)`}>
+                        المصدر <ExternalLink size={13} />
+                      </a>
+                    ) : null}
+                    <button type="button" className={styles.sourceDetails} onClick={() => setSelected(record)}>
+                      تفاصيل المصدر
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <span>المصدر: صفحة الفيديو على YouTube</span>
+                    {record.official_url ? (
+                      <a href={record.official_url} target="_blank" rel="noopener noreferrer">فتح المصدر <ExternalLink size={13} /></a>
+                    ) : null}
+                    <span>القناة/الناشر: {channelName}</span>
+                  </>
+                )}
               </div>
             </article>
           );
