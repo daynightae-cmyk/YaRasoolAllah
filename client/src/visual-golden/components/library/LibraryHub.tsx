@@ -6,14 +6,12 @@ import {
   BookOpenText,
   Box,
   Clock3,
-  Download,
   Footprints,
   Globe2,
   LibraryBig,
   Search,
   SlidersHorizontal,
   Sparkles,
-  Bot,
 } from "lucide-react";
 import type { DomainGateway } from "./LibraryDomainShelves";
 import type { CatalogCapabilityReport } from "@/visual-golden/services/catalog-library";
@@ -137,9 +135,6 @@ export function LibraryHub({
         viewCatalog: "الفهرس",
         seerahTrips: "رحلات السيرة التفاعلية",
         atlas: "الأطلس التاريخي",
-        assistant: "مساعد الباحث الذكي",
-        offline: "التنزيلات دون اتصال",
-        soon: "غير متاح بعد في هذه النسخة",
       }
     : {
         hubTitle: "The Islamic Digital Library",
@@ -160,9 +155,6 @@ export function LibraryHub({
         viewCatalog: "Catalog",
         seerahTrips: "Interactive Seerah journeys",
         atlas: "Historical Atlas",
-        assistant: "Research assistant",
-        offline: "Offline downloads",
-        soon: "Not available in this version yet",
       };
 
   const metrics = [
@@ -386,12 +378,6 @@ export function LibraryHub({
         <Link href="/atlas" className={styles.baselineLink}>
           <Globe2 size={16} aria-hidden /> {copy.atlas}
         </Link>
-        <button type="button" className={styles.baselineGhost} disabled title={copy.soon}>
-          <Bot size={16} aria-hidden /> {copy.assistant}
-        </button>
-        <button type="button" className={styles.baselineGhost} disabled title={copy.soon}>
-          <Download size={16} aria-hidden /> {copy.offline}
-        </button>
       </nav>
     </section>
   );
