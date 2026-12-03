@@ -1,0 +1,1044 @@
+/* ------------------------------------------------------------------------- */
+/* محراب الصلاة — prayer learning path                                        */
+/* ------------------------------------------------------------------------- */
+
+.page {
+  --pg-gold: #e8c547;
+  --pg-gold-bright: #f6da74;
+  --pg-emerald: #6ee7b7;
+  --pg-ink: #04120e;
+  --pg-panel: rgba(7, 26, 21, 0.82);
+  --pg-stroke: rgba(232, 197, 71, 0.22);
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(0.9rem, 2.2vw, 1.5rem) clamp(0.6rem, 2.2vw, 1.3rem) 3.4rem;
+  color: #eaf4ee;
+  overflow-x: hidden;
+}
+
+.aurora {
+  position: absolute;
+  inset: -3rem -2rem auto;
+  height: 40rem;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 48% at 18% 0%, rgba(232, 197, 71, 0.14), transparent 70%),
+    radial-gradient(55% 52% at 88% 6%, rgba(110, 231, 183, 0.11), transparent 72%),
+    radial-gradient(70% 55% at 50% 100%, rgba(9, 58, 45, 0.42), transparent 75%);
+  filter: blur(2px);
+}
+
+/* Hero -------------------------------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(270px, 0.78fr);
+  gap: clamp(1rem, 2.6vw, 2.1rem);
+  align-items: stretch;
+  padding: clamp(1.1rem, 2.5vw, 1.9rem);
+  border-radius: clamp(18px, 2.2vw, 28px);
+  border: 1px solid var(--pg-stroke);
+  background:
+    linear-gradient(145deg, rgba(11, 38, 30, 0.94), rgba(3, 14, 11, 0.92) 58%),
+    radial-gradient(120% 100% at 100% 0%, rgba(232, 197, 71, 0.11), transparent 62%);
+  box-shadow:
+    0 34px 80px -48px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.heroCopy {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--pg-gold);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.hero h1 {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: clamp(1.8rem, 4vw, 3.1rem);
+  line-height: 1.28;
+  color: #fdf7e3;
+  text-wrap: balance;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
+}
+
+.lead {
+  margin: 0;
+  max-width: 62ch;
+  color: rgba(208, 232, 221, 0.82);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: clamp(0.86rem, 1.2vw, 0.98rem);
+  line-height: 1.95;
+}
+
+.heroChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heroChips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.32rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 190, 173, 0.22);
+  background: rgba(6, 22, 17, 0.6);
+  color: rgba(222, 240, 231, 0.86);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.72rem;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-top: 0.55rem;
+}
+
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.52rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.58);
+  background: linear-gradient(180deg, rgba(76, 61, 17, 0.98), rgba(38, 30, 8, 0.98));
+  color: #fdf2cf;
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 16px 32px -20px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.primaryAction:hover {
+  transform: translateY(-1px);
+  border-color: rgba(246, 218, 116, 0.86);
+  background: linear-gradient(180deg, rgba(95, 76, 20, 0.98), rgba(48, 38, 10, 0.98));
+}
+
+.ghostAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 190, 173, 0.26);
+  background: rgba(5, 19, 15, 0.52);
+  color: rgba(222, 240, 231, 0.9);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.ghostAction:hover {
+  border-color: rgba(232, 197, 71, 0.6);
+  color: #fdf4d9;
+}
+
+.progressLine {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.35rem;
+  color: rgba(198, 224, 211, 0.8);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.72rem;
+}
+
+.progressTrack {
+  flex: 1;
+  max-width: 320px;
+  height: 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9b7613, var(--pg-gold-bright));
+  box-shadow: 0 0 14px rgba(232, 197, 71, 0.4);
+  transition: width 420ms var(--ease-smooth, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+/* Mihrab ------------------------------------------------------------------ */
+
+.mihrab {
+  display: grid;
+  align-content: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.arch {
+  position: relative;
+  min-height: 360px;
+  border-radius: 50% 50% 20px 20px / 34% 34% 20px 20px;
+  border: 1px solid rgba(232, 197, 71, 0.36);
+  overflow: hidden;
+  background: #061b15;
+  box-shadow:
+    0 30px 60px -34px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 7px rgba(232, 197, 71, 0.06),
+    inset 0 0 0 8px rgba(232, 197, 71, 0.16);
+}
+
+.arch img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: saturate(0.78) brightness(0.58) contrast(1.05);
+  transform: scale(1.03);
+}
+
+.archVeil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 14, 11, 0.15), rgba(3, 14, 11, 0.42) 48%, rgba(3, 14, 11, 0.94) 100%),
+    radial-gradient(70% 55% at 50% 22%, rgba(232, 197, 71, 0.16), transparent 70%);
+}
+
+.archOrnament {
+  position: absolute;
+  inset: 14px;
+  border-radius: inherit;
+  border: 1px solid rgba(232, 197, 71, 0.28);
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(232, 197, 71, 0.1) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgba(232, 197, 71, 0.08) 0 1px, transparent 1px 16px);
+  mask-image: linear-gradient(180deg, black 0%, transparent 46%, transparent 70%, black 100%);
+  -webkit-mask-image: linear-gradient(180deg, black 0%, transparent 46%, transparent 70%, black 100%);
+}
+
+.archContent {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 1.15rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.archKicker {
+  color: rgba(232, 197, 71, 0.82);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+}
+
+.archContent b {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0.25rem 0 0.15rem;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 197, 71, 0.5);
+  background: radial-gradient(circle at 35% 28%, rgba(246, 218, 116, 0.28), rgba(21, 34, 12, 0.9));
+  color: var(--pg-gold-bright);
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: 1.5rem;
+  box-shadow: 0 0 26px rgba(232, 197, 71, 0.18);
+}
+
+.archContent strong {
+  color: #fdf7e3;
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  line-height: 1.4;
+}
+
+.archContent small {
+  color: rgba(206, 230, 217, 0.72);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.72rem;
+}
+
+.archFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-inline: 0.35rem;
+  color: rgba(198, 224, 211, 0.72);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.7rem;
+}
+
+/* Layout ------------------------------------------------------------------ */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 350px);
+  gap: clamp(0.8rem, 1.8vw, 1.3rem);
+  margin-top: clamp(0.9rem, 2vw, 1.4rem);
+  align-items: start;
+}
+
+.stage {
+  position: relative;
+  padding: clamp(1rem, 2.2vw, 1.6rem);
+  border-radius: 22px;
+  border: 1px solid rgba(232, 197, 71, 0.24);
+  background:
+    linear-gradient(160deg, rgba(10, 36, 29, 0.92), rgba(4, 16, 13, 0.94)),
+    radial-gradient(100% 80% at 100% 0%, rgba(232, 197, 71, 0.08), transparent 60%);
+  box-shadow:
+    0 24px 60px -40px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  scroll-margin-top: 84px;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset-inline: 1.4rem;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 197, 71, 0.55), transparent);
+}
+
+.stageTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.stageNumber {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  border: 1px solid rgba(232, 197, 71, 0.42);
+  background:
+    linear-gradient(145deg, rgba(70, 57, 16, 0.9), rgba(18, 28, 12, 0.94));
+  color: var(--pg-gold-bright);
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: 1.8rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 24px -18px rgba(0, 0, 0, 0.9);
+}
+
+.stageTitles {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.stageTitles p {
+  margin: 0 0 0.15rem;
+  color: rgba(232, 197, 71, 0.8);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.72rem;
+}
+
+.stageTitles h2 {
+  margin: 0;
+  color: #fdf7e3;
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.35;
+}
+
+.badgeRequired,
+.badgeSunnah {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badgeRequired {
+  border: 1px solid rgba(232, 197, 71, 0.42);
+  background: rgba(232, 197, 71, 0.12);
+  color: #f6da74;
+}
+
+.badgeSunnah {
+  border: 1px solid rgba(110, 231, 183, 0.32);
+  background: rgba(110, 231, 183, 0.1);
+  color: #a7f3d0;
+}
+
+.stageDesc {
+  margin: 1rem 0 0;
+  color: rgba(224, 240, 232, 0.9);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: clamp(0.96rem, 1.3vw, 1.08rem);
+  line-height: 2;
+}
+
+.arabicText {
+  margin: 0.9rem 0 0;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 197, 71, 0.24);
+  background: rgba(232, 197, 71, 0.06);
+  color: #fdf4d9;
+  font-family: var(--font-reading, "Noto Naskh Arabic", serif);
+  font-size: 1.2rem;
+  line-height: 2.2;
+  text-align: center;
+}
+
+.stageMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 1rem;
+  color: rgba(198, 224, 211, 0.66);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.72rem;
+}
+
+.reviewNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  background: rgba(120, 78, 8, 0.16);
+  color: rgba(253, 230, 138, 0.9);
+}
+
+.reviewNote svg {
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+}
+
+.reviewNote p {
+  margin: 0;
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.78rem;
+  line-height: 1.85;
+}
+
+.stageActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.completeAction,
+.doneAction,
+.stepNav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-height: 44px;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.completeAction {
+  border: 1px solid rgba(232, 197, 71, 0.5);
+  background: linear-gradient(180deg, rgba(76, 61, 17, 0.96), rgba(38, 30, 8, 0.96));
+  color: #fdf2cf;
+  font-weight: 700;
+}
+
+.completeAction:hover {
+  transform: translateY(-1px);
+  border-color: rgba(246, 218, 116, 0.9);
+}
+
+.doneAction {
+  border: 1px solid rgba(110, 231, 183, 0.4);
+  background: rgba(16, 185, 129, 0.14);
+  color: #a7f3d0;
+  font-weight: 700;
+}
+
+.stepNav {
+  border: 1px solid rgba(148, 190, 173, 0.22);
+  background: rgba(6, 22, 17, 0.56);
+  color: rgba(224, 240, 232, 0.86);
+}
+
+.stepNav:hover {
+  border-color: rgba(232, 197, 71, 0.5);
+  color: #fdf4d9;
+}
+
+/* Rail -------------------------------------------------------------------- */
+
+.rail {
+  position: sticky;
+  top: 84px;
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-radius: 22px;
+  border: 1px solid rgba(232, 197, 71, 0.2);
+  background:
+    linear-gradient(180deg, rgba(8, 30, 24, 0.94), rgba(4, 16, 13, 0.94)),
+    radial-gradient(100% 60% at 50% 0%, rgba(110, 231, 183, 0.06), transparent 70%);
+  box-shadow:
+    0 22px 50px -38px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.railHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.railRing {
+  position: relative;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+}
+
+.railRing svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 8;
+}
+
+.ringBar {
+  fill: none;
+  stroke: var(--pg-gold-bright);
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px rgba(232, 197, 71, 0.45));
+  transition: stroke-dasharray 420ms var(--ease-smooth, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.railRing span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fdf4d9;
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: 0.95rem;
+}
+
+.railKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  color: rgba(232, 197, 71, 0.8);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.68rem;
+}
+
+.railHead h2 {
+  margin: 0.1rem 0 0.15rem;
+  color: #fdf7e3;
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: 1.15rem;
+}
+
+.railHead p:last-child {
+  margin: 0;
+  color: rgba(198, 224, 211, 0.68);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.68rem;
+  line-height: 1.7;
+}
+
+.railGroups {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.railGroup {
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.railGroup header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.railGroup h3 {
+  margin: 0;
+  color: #f0e6c8;
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: 0.98rem;
+}
+
+.railGroup header span {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.28);
+  color: rgba(232, 197, 71, 0.86);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.66rem;
+}
+
+.railGroup > p {
+  margin: 0.1rem 0 0.4rem;
+  color: rgba(198, 224, 211, 0.58);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.66rem;
+  line-height: 1.7;
+}
+
+.railGroup ul {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.32rem 0.5rem;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(218, 236, 226, 0.78);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.76rem;
+  text-align: start;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.stepButton:hover {
+  background: rgba(255, 255, 255, 0.045);
+  color: #fdf4d9;
+}
+
+.stepButtonOn {
+  border-color: rgba(232, 197, 71, 0.4);
+  background: linear-gradient(90deg, rgba(232, 197, 71, 0.14), rgba(232, 197, 71, 0.03));
+  color: #fdf4d9;
+}
+
+.stepButtonDone .stepMark {
+  border-color: rgba(110, 231, 183, 0.42);
+  background: rgba(16, 185, 129, 0.16);
+  color: #a7f3d0;
+}
+
+.stepMark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(232, 197, 71, 0.24);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(232, 197, 71, 0.86);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.66rem;
+}
+
+.stepLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stepRequired {
+  flex: 0 0 auto;
+  color: rgba(232, 197, 71, 0.6);
+  font-size: 0.6rem;
+}
+
+.resetRail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.4rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 190, 173, 0.18);
+  background: rgba(6, 22, 17, 0.5);
+  color: rgba(198, 224, 211, 0.66);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.resetRail:hover {
+  border-color: rgba(232, 197, 71, 0.4);
+  color: #fdf4d9;
+}
+
+/* Map --------------------------------------------------------------------- */
+
+.map {
+  margin-top: clamp(1.1rem, 2.4vw, 1.8rem);
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  border-radius: 22px;
+  border: 1px solid rgba(232, 197, 71, 0.16);
+  background: rgba(5, 20, 16, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.sectionHead h2 {
+  margin: 0.1rem 0 0;
+  color: #fdf7e3;
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+}
+
+.sectionHead > p {
+  margin: 0;
+  max-width: 38ch;
+  color: rgba(198, 224, 211, 0.62);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.72rem;
+  line-height: 1.8;
+}
+
+.mapGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.mapCard {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  min-height: 148px;
+  padding: 0.85rem;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 197, 71, 0.18);
+  background:
+    linear-gradient(160deg, rgba(12, 40, 32, 0.82), rgba(4, 16, 13, 0.86));
+  color: #eaf4ee;
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  text-align: start;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.mapCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 197, 71, 0.46);
+  background:
+    linear-gradient(160deg, rgba(16, 50, 40, 0.9), rgba(5, 20, 16, 0.92));
+}
+
+.mapIndex {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 0.3rem;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 197, 71, 0.3);
+  color: var(--pg-gold-bright);
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: 0.95rem;
+}
+
+.mapCard strong {
+  color: #fdf7e3;
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: 1.02rem;
+}
+
+.mapCard small {
+  color: rgba(198, 224, 211, 0.66);
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+.mapMeta {
+  margin-top: 0.4rem;
+  color: rgba(232, 197, 71, 0.76);
+  font-size: 0.66rem;
+}
+
+/* Lower ------------------------------------------------------------------- */
+
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: clamp(0.8rem, 1.8vw, 1.2rem);
+  margin-top: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.provenance,
+.related {
+  padding: 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(232, 197, 71, 0.16);
+  background: rgba(5, 20, 16, 0.62);
+  backdrop-filter: blur(8px);
+}
+
+.provenance header,
+.related header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  color: var(--pg-gold);
+}
+
+.provenance h2,
+.related h2 {
+  margin: 0;
+  color: #fdf7e3;
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: 1.15rem;
+}
+
+.provenance > p {
+  margin: 0 0 0.7rem;
+  color: rgba(208, 232, 221, 0.76);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.78rem;
+  line-height: 1.9;
+}
+
+.provenance dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.provenance dl div {
+  padding: 0.55rem 0.65rem;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.provenance dt {
+  color: rgba(232, 197, 71, 0.76);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.64rem;
+}
+
+.provenance dd {
+  margin: 0.1rem 0 0;
+  color: rgba(224, 240, 232, 0.86);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.related {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+}
+
+.relatedLink {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.65rem 0.7rem;
+  border-radius: 13px;
+  border: 1px solid rgba(148, 190, 173, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.relatedLink:hover {
+  border-color: rgba(232, 197, 71, 0.38);
+  background: rgba(232, 197, 71, 0.06);
+}
+
+.relatedLink span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #f0e6c8;
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.8rem;
+}
+
+.relatedLink small {
+  color: rgba(198, 224, 211, 0.6);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.68rem;
+  line-height: 1.7;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1120px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(250px, 0.9fr);
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 320px);
+  }
+  .mapGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .mihrab {
+    max-width: 460px;
+    width: 100%;
+    justify-self: center;
+  }
+  .arch {
+    min-height: 320px;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .rail {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .lower {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .page {
+    padding-inline: 0.55rem;
+  }
+  .hero {
+    padding: 0.9rem;
+  }
+  .hero h1 {
+    font-size: 1.65rem;
+  }
+  .stage {
+    padding: 0.9rem;
+  }
+  .stageNumber {
+    width: 52px;
+    height: 52px;
+    font-size: 1.45rem;
+  }
+  .stageTop {
+    gap: 0.6rem;
+  }
+  .badgeRequired,
+  .badgeSunnah {
+    order: 3;
+  }
+  .stageActions {
+    gap: 0.4rem;
+  }
+  .completeAction,
+  .doneAction,
+  .stepNav {
+    flex: 1 1 auto;
+    padding-inline: 0.7rem;
+  }
+  .mapGrid {
+    grid-template-columns: 1fr;
+  }
+  .provenance dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryAction,
+  .ghostAction,
+  .mapCard,
+  .stepButton,
+  .relatedLink,
+  .progressTrack span,
+  .ringBar {
+    transition: none;
+  }
+}
