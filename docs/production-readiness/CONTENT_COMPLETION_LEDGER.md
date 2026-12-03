@@ -31,6 +31,29 @@ boundary updates it. Statuses are evidence-backed only:
 
 ---
 
+## Run 2026-12-03 — kids: dead "قيد الإعداد" cards → real local tools (backlog #1, continued)
+
+| Field | Value |
+| --- | --- |
+| Baseline SHA | `cb2ea67` (PR #123 kids TV) |
+| Branch / PR | `feat/kids-local-tools` / **#124** (squash-merged) |
+| HEAD after | `64f8d66` (== origin/main) |
+| Completed | The five unconditionally-disabled kids cards (اصنع بنفسك، تحديات يومية، نصائح تربوية، أنشطة عائلية، موارد وقوالب) — the only dead "not ready" surfaces left in the app — are now **real, working, local-only tools**. No dead buttons remain on `/kids`. |
+| Tools | `KidsLocalTools.tsx` = one accessible modal (same focus entry/trap/Escape/restore contract as ColoringStudio + KidsQuizGarden) with 5 local tools: 6 craft ideas (done-persisted), deterministic daily challenge (local streak), 7 parenting tips (mark-read), 6 family activities, 4 copyable worksheets. No depiction, no scholarly/safety-certificate claims. |
+| Truthfulness | Footer shows **measured** localStorage counts (`kidsCraftDoneCount` / `kidsChallengeStreak`), never hand-typed. "قيد الإعداد" removed from the page. |
+| Tests | `check` ✓ · `lint` ✓ · `test:p0` 897/897 ✓ · `build` ✓ (new golden assertion locks the tools as real + asserts the dead copy is gone). |
+| CI | quality ✓ · verify ✓ · Vercel ✓ |
+| Runtime | Chromium: all five tools open, interact, persist, and close on Escape; footer reflects measured counts; **0 non-benign console errors**. |
+
+### Findings — full public-route content audit (backlog #2, evidence base)
+
+- **True dead/disabled surfaces (unconditionally broken):** 5 kids activity/parent cards (fixed in PR #124) + **1** `TafsirPage` audio button (`visual-golden/pages/TafsirPage.tsx:252`, "لا يوجد تسجيل صوتي معتمد مربوط بهذه الشاشة"). All other `disabled=` usages are legitimate state gating (prev/next, loading, no-selection) — not dead.
+- **"قيد المراجعة" provenance labels** are by-design, data-driven (real counts) across HadithPage, SourcesPage, PropheticDayPage, PrayerGuidePage, TafsirPage, ReadingChamber, MediaLibrarySection, NoorMediaTheatre, KidsReviewQueue, and the global InstitutionShell/StatusCenter. These are honest governance labels, **not** stubs — must not be falsified.
+- **Dead i18n:** `comingSoon` keys (`locales/en.json:160` / `ar.json:160`) are consumed by no component.
+- **Orphaned legacy files** (no route, text not reachable): `pages/QuranPage.tsx` (:86-89, :449, :460, :547) + 5 other legacy `pages/*` duplicates (QuranPage, SeerahPage, PrayerGuidePage, QiblaCompassPage, DigitalTasbihPage, HomePage) superseded by `visual-golden` versions.
+
+---
+
 ## Run 2026-12-03 — worship tools checkpoint
 
 | Field | Value |
@@ -48,7 +71,8 @@ boundary updates it. Statuses are evidence-backed only:
 | # | Objective | Status | Notes |
 | --- | --- | --- | --- |
 | 1 | Kids TV: in-platform playback, never leaves to youtube.com | **IMPLEMENTED AND VERIFIED** | PR #123 (HEAD `f7df42b`). 869 provider-verified videos play in-platform; grid card = in-platform play; remote + curtains + windowed rails. |
-| 2 | Content audit matrix (all public routes) | NOT STARTED | |
+| 1b | Kids: no dead / "قيد الإعداد" / not-ready surfaces | **IMPLEMENTED AND VERIFIED** | PR #124 (HEAD `64f8d66`). The 5 dead cards are real working local tools (craft/challenge/tips/family/templates); "قيد الإعداد" gone; footer shows measured localStorage counts. |
+| 2 | Content audit matrix (all public routes) | **AUDIT COMPLETE** | Full route + "not ready" inventory recorded in the Findings block above. One remaining real dead surface: `TafsirPage.tsx:252` audio button (device-conditional). Orphaned legacy `pages/*` duplicates flagged for future cleanup. |
 | 3 | Seerah chapter completeness | NOT STARTED | |
 | 4 | Hadith authenticity + functionality | NOT STARTED | |
 | 5 | Real book catalog + reader | NOT STARTED | |
