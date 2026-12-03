@@ -32,7 +32,7 @@ test("the hero keeps the plate composition with a measured ledger", () => {
   assert.match(page, /\{KIDS_VIDEO_CATALOG\.length\}/);
   assert.match(page, /\{AGE_BANDS\.length\}/);
   assert.match(page, /\{PARENT_DISCOVERY_SOURCES\.length\}/);
-  assert.match(page, /الحلقات الخارجية تُشغَّل من يوتيوب مع اسم قناتها ورابط مصدرها/);
+  assert.match(page, /الحلقات تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي باسم قناتها ورابط مصدرها/);
   assert.match(css, /\.heroPlate|\.gardenWorld/);
   assert.match(css, /\.heroPledge/);
   assert.match(css, /\.heroLedger/);

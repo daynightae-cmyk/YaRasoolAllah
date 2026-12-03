@@ -7,9 +7,15 @@ type Props = {
   videos: KidsVideo[];
   selectedId: string;
   onSelect: (video: KidsVideo) => void;
+  /**
+   * When true the caller renders the row heading itself and only the scroll
+   * rail is drawn. Used by the room, which wraps each topic row with its own
+   * expandable heading + «عرض المزيد» control.
+   */
+  bare?: boolean;
 };
 
-export function KidsVideoRow({ title, videos, selectedId, onSelect }: Props) {
+export function KidsVideoRow({ title, videos, selectedId, onSelect, bare = false }: Props) {
   const onCardKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
@@ -21,36 +27,42 @@ export function KidsVideoRow({ title, videos, selectedId, onSelect }: Props) {
     buttons?.[nextIndex]?.focus();
   };
 
+  const rail = (
+    <div className={styles.videoRail} role="grid" aria-label={title}>
+      {videos.map((video, index) => (
+        <button
+          key={video.id}
+          type="button"
+          role="gridcell"
+          data-video-card
+          className={video.id === selectedId ? styles.videoCardSelected : styles.videoCard}
+          onClick={() => onSelect(video)}
+          onKeyDown={(event) => onCardKeyDown(event, index)}
+          aria-pressed={video.id === selectedId}
+          aria-label={`تشغيل ${video.titleAr} من قناة ${video.publisherName}`}
+        >
+          <span className={styles.videoThumb}>
+            <img src={video.thumbnailUrl} alt="" loading="lazy" />
+            {video.episode ? <b>الحلقة {video.episode}</b> : null}
+          </span>
+          <span className={styles.videoCardBody}>
+            <strong>{video.titleAr}</strong>
+            <small>{video.series ? `${video.series} · ` : ""}من قناة {video.publisherName}</small>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+
+  if (bare) return rail;
+
   return (
     <section className={styles.videoRow} aria-label={title}>
       <div className={styles.rowHeading}>
         <h3>{title}</h3>
         <span>{videos.length} حلقات</span>
       </div>
-      <div className={styles.videoRail} role="grid" aria-label={title}>
-        {videos.map((video, index) => (
-          <button
-            key={video.id}
-            type="button"
-            role="gridcell"
-            data-video-card
-            className={video.id === selectedId ? styles.videoCardSelected : styles.videoCard}
-            onClick={() => onSelect(video)}
-            onKeyDown={(event) => onCardKeyDown(event, index)}
-            aria-pressed={video.id === selectedId}
-            aria-label={`تشغيل ${video.titleAr} من قناة ${video.publisherName}`}
-          >
-            <span className={styles.videoThumb}>
-              <img src={video.thumbnailUrl} alt="" loading="lazy" />
-              {video.episode ? <b>الحلقة {video.episode}</b> : null}
-            </span>
-            <span className={styles.videoCardBody}>
-              <strong>{video.titleAr}</strong>
-              <small>{video.series ? `${video.series} · ` : ""}من قناة {video.publisherName}</small>
-            </span>
-          </button>
-        ))}
-      </div>
+      {rail}
     </section>
   );
 }

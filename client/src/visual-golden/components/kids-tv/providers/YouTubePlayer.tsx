@@ -69,6 +69,12 @@ export const YouTubePlayer = forwardRef<KidsPlayerHandle, Props>(function YouTub
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<any>(null);
   const volumeRef = useRef(72);
+  // The player instance is created once and driven imperatively afterwards.
+  // Capturing the first video id keeps switching flicker-free (no iframe
+  // destroy/recreate) and preserves buffer + progress across cues.
+  const initialVideoIdRef = useRef(videoId);
+  const latestCallbacksRef = useRef({ onStateChange, onError, onAutoplayBlocked });
+  latestCallbacksRef.current = { onStateChange, onError, onAutoplayBlocked };
 
   useImperativeHandle(
     ref,
@@ -122,6 +128,10 @@ export const YouTubePlayer = forwardRef<KidsPlayerHandle, Props>(function YouTub
     [],
   );
 
+  // Create the player once, then route every state/error through the latest
+  // callbacks. videoId is NOT a dependency: the room drives switching through
+  // load()/cueVideoById, which avoids destroying and recreating the iframe on
+  // every change.
   useEffect(() => {
     let cancelled = false;
 
@@ -130,7 +140,7 @@ export const YouTubePlayer = forwardRef<KidsPlayerHandle, Props>(function YouTub
         if (cancelled || !hostRef.current) return;
 
         playerRef.current = new YT.Player(hostRef.current, {
-          videoId,
+          videoId: initialVideoIdRef.current,
           // Privacy-enhanced YouTube host for the embed frame.
           host: "https://www.youtube-nocookie.com",
           playerVars: {
@@ -144,20 +154,21 @@ export const YouTubePlayer = forwardRef<KidsPlayerHandle, Props>(function YouTub
           events: {
             onReady: (event: any) => {
               event.target?.setVolume?.(volumeRef.current);
-              onStateChange("ready");
+              latestCallbacksRef.current.onStateChange("ready");
             },
-            onStateChange: (event: any) => onStateChange(mapYoutubeState(Number(event.data))),
+            onStateChange: (event: any) =>
+              latestCallbacksRef.current.onStateChange(mapYoutubeState(Number(event.data))),
             onError: (event: any) => {
-              onStateChange("error");
-              onError(Number(event.data));
+              latestCallbacksRef.current.onStateChange("error");
+              latestCallbacksRef.current.onError(Number(event.data));
             },
-            onAutoplayBlocked: () => onAutoplayBlocked(),
+            onAutoplayBlocked: () => latestCallbacksRef.current.onAutoplayBlocked(),
           },
         });
       })
       .catch(() => {
-        onStateChange("error");
-        onError();
+        latestCallbacksRef.current.onStateChange("error");
+        latestCallbacksRef.current.onError();
       });
 
     return () => {
@@ -169,7 +180,7 @@ export const YouTubePlayer = forwardRef<KidsPlayerHandle, Props>(function YouTub
       }
       playerRef.current = null;
     };
-  }, [onAutoplayBlocked, onError, onStateChange, videoId]);
+  }, []);
 
   return (
     <div

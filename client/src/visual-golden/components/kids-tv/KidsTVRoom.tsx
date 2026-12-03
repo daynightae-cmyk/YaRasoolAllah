@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, Info, Radio, Tv } from "lucide-react";
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
+import { BookOpen, ChevronDown, Info, Radio, Tv } from "lucide-react";
 import { KIDS_TOPIC_LABELS, KIDS_VIDEO_CATALOG, buildKidsVideoRows } from "@/visual-golden/services/kids-media/catalog";
 import { getContinueWatchingIds, readKidsProgress, writeKidsProgress } from "@/visual-golden/services/kids-media/progress";
 import type {
@@ -21,9 +21,30 @@ type Props = {
   onReadStory?: () => void;
 };
 
+export interface KidsTVRoomHandle {
+  /**
+   * Load a catalogue video on the TV screen, start playback, and scroll the
+   * room into view. This is the in-platform playback entry point used by the
+   * discovery grid's play button — it never leaves the page.
+   */
+  focusVideo(videoId: string): void;
+}
+
 const PLAYER_ACTIVE_STATES: KidsTVState[] = ["playing", "paused", "loading", "ended"];
 
-export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) {
+/**
+ * Per-topic rows are windowed: the first N cards render immediately, the rest
+ * behind «عرض المزيد». This keeps a 800+ catalogue fast to render and read,
+ * while every video stays reachable (expand a row, or search / filter, which
+ * shows the full matched set).
+ */
+const ROW_WINDOW = 8;
+
+export const KidsTVRoom = forwardRef<KidsTVRoomHandle, Props>(function KidsTVRoom(
+  { videos = KIDS_VIDEO_CATALOG, onReadStory },
+  ref,
+) {
+  const sectionRef = useRef<HTMLElement>(null);
   const playable = useMemo(() => videos.filter((video) => video.embeddable), [videos]);
   // Every card is source-attributed. The transport is locked only when the
   // catalogue is genuinely empty, never because of a hidden review gate.
@@ -42,6 +63,7 @@ export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) 
   const [friendlyError, setFriendlyError] = useState("");
   const [libraryQuery, setLibraryQuery] = useState("");
   const [activeTopic, setActiveTopic] = useState<KidsVideoTopic | "all">("all");
+  const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
 
   const playerRef = useRef<KidsPlayerHandle>(null);
   const screenRef = useRef<HTMLDivElement>(null);
@@ -137,6 +159,61 @@ export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) 
         pendingPlayRef.current = true;
       }
     }, 720);
+  }, []);
+
+  /**
+   * In-platform playback entry point: load a catalogue video, start it on the
+   * TV, and bring the room into view. Used by the discovery grid's play button
+   * so a card click never leaves the page.
+   */
+  const focusVideo = useCallback((videoId: string) => {
+    // The grid hands us the provider id (record.video_id); the catalogue is
+    // keyed by record.id ("youtube:<id>"). Match either so the in-platform
+    // entry point always resolves the right video.
+    const video = playable.find(
+      (candidate) => candidate.id === videoId || candidate.providerVideoId === videoId,
+    );
+    if (!video) return;
+
+    setLibraryQuery("");
+    setActiveTopic("all");
+    setExpandedRows((rows) => {
+      const next = new Set(rows);
+      next.add(video.topic);
+      return next;
+    });
+
+    currentRef.current = video;
+    setCurrentId(video.id);
+    setFriendlyError("");
+    setAutoplayBlocked(false);
+    resumeAppliedRef.current = null;
+
+    if (hasStartedRef.current && (tvState === "playing" || tvState === "paused")) {
+      // A video is already on screen: swap it in and keep playing.
+      setTvState("loading");
+      if (playerReadyRef.current) {
+        playerRef.current?.load(video.providerVideoId, true);
+      } else {
+        pendingPlayRef.current = true;
+      }
+    } else {
+      // First play (or after closing the cabinet): open the curtains and play.
+      openAndPlay();
+    }
+
+    sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [openAndPlay, playable, tvState]);
+
+  useImperativeHandle(ref, () => ({ focusVideo }), [focusVideo]);
+
+  const toggleRow = useCallback((topic: string) => {
+    setExpandedRows((rows) => {
+      const next = new Set(rows);
+      if (next.has(topic)) next.delete(topic);
+      else next.add(topic);
+      return next;
+    });
   }, []);
 
   const handlePlayerState = useCallback((next: KidsPlayerState) => {
@@ -433,7 +510,7 @@ export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) 
   const isPlaying = playerState === "playing";
 
   return (
-    <section className={styles.room} aria-labelledby="kids-tv-title">
+    <section className={styles.room} aria-labelledby="kids-tv-title" ref={sectionRef}>
       <div className={styles.ambient} aria-hidden="true" />
       <header className={styles.roomIntro}>
         <p><Radio size={16} aria-hidden="true" /> واحة الأطفال</p>
@@ -599,15 +676,40 @@ export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) 
           />
         ) : null}
 
-        {baseRows.map((row) => (
-          <KidsVideoRow
-            key={row.id}
-            title={row.title}
-            videos={row.videos}
-            selectedId={current.id}
-            onSelect={(video) => switchTo(video, false)}
-          />
-        ))}
+        {baseRows.map((row) => {
+          const expanded = expandedRows.has(row.id) || libraryQuery.length > 0 || activeTopic !== "all";
+          const windowed = expanded ? row.videos : row.videos.slice(0, ROW_WINDOW);
+          const hidden = row.videos.length - windowed.length;
+          return (
+            <section key={row.id} className={styles.videoRow} aria-label={row.title}>
+              <div className={styles.rowHeading}>
+                <h3>{row.title}</h3>
+                <span>{row.videos.length} حلقات</span>
+              </div>
+              <KidsVideoRow
+                title={row.title}
+                videos={windowed}
+                selectedId={current.id}
+                onSelect={(video) => switchTo(video, false)}
+                bare
+              />
+              {hidden > 0 && !expanded ? (
+                <div className={styles.rowMore}>
+                  <button type="button" onClick={() => toggleRow(row.id)}>
+                    عرض المزيد من {row.title} ({hidden} أخرى) <ChevronDown size={15} aria-hidden="true" />
+                  </button>
+                </div>
+              ) : null}
+              {expanded && row.videos.length > ROW_WINDOW ? (
+                <div className={styles.rowMore}>
+                  <button type="button" onClick={() => toggleRow(row.id)}>
+                    إظهار أقل <ChevronDown size={15} aria-hidden="true" style={{ transform: "rotate(180deg)" }} />
+                  </button>
+                </div>
+              ) : null}
+            </section>
+          );
+        })}
 
         {!filteredVideos.length ? (
           <div className={styles.noResults} role="status">
@@ -627,4 +729,4 @@ export function KidsTVRoom({ videos = KIDS_VIDEO_CATALOG, onReadStory }: Props) 
       </div>
     </section>
   );
-}
+});

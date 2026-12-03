@@ -8,6 +8,8 @@ import {
   KIDS_YOUTUBE_CHANNEL_VIDEOS,
 } from "../client/src/visual-golden/services/kids-media/catalog";
 import { DISCOVERED_KIDS_VIDEOS } from "../client/src/visual-golden/data/kids-youtube-discovered.generated";
+import { DISCOVERED_MEDIA_CATALOG } from "../client/src/visual-golden/data/media-discovery.generated";
+import { KIDS_EMBED_VERDICTS } from "../client/src/visual-golden/data/kids-embed-verdicts.generated";
 import { childrenAdaptationRegistry, mediaAssetRegistry } from "../shared/knowledge-registry";
 import { mayPublishKidsMedia } from "../shared/kids-media-governance";
 
@@ -21,9 +23,57 @@ const kidsPage = read("client/src/visual-golden/pages/KidsPage.tsx");
 
 const playableCatalog = KIDS_VIDEO_CATALOG.filter((video) => video.embeddable);
 
+const KIDS_CATEGORIES = new Set(["kids", "القرآن الكريم للأطفال"]);
+const EMBEDDABLE_IDS = new Set(
+  KIDS_EMBED_VERDICTS.filter((verdict) => verdict.embeddable).map((verdict) => verdict.videoId),
+);
+
+/**
+ * Independently derive the expected playable catalogue size: the union, by
+ * provider id, of (a) the hand-recovered channel videos and (b) every kids
+ * discovery record the provider confirmed embeddable. This mirrors the
+ * catalogue's own dedup so the test asserts *what the provider verified*,
+ * not a hand-typed number.
+ */
+function expectedPlayCount(): number {
+  const ids = new Set<string>(KIDS_YOUTUBE_CHANNEL_VIDEOS.map((video) => video.providerVideoId));
+  for (const record of DISCOVERED_MEDIA_CATALOG) {
+    if (!KIDS_CATEGORIES.has(record.category ?? "")) continue;
+    const id = record.video_id;
+    if (!id || !EMBEDDABLE_IDS.has(id)) continue;
+    ids.add(id);
+  }
+  return ids.size;
+}
+
 describe("what the Kids theatre can actually play, measured", () => {
-  it("offers the five verified channel videos as external embeds", () => {
-    assert.equal(playableCatalog.length, 5, "the catalogue must expose the five verified videos");
+  it("offers the full provider-verified kids catalogue as in-platform embeds", () => {
+    const expected = expectedPlayCount();
+    // The discovery kids set is large (hundreds of channels) and every video
+    // the catalogue exposes must be one the provider confirmed embeddable.
+    assert.ok(expected >= 800, `expected a large verified catalogue, got ${expected}`);
+    assert.equal(
+      playableCatalog.length,
+      expected,
+      "the catalogue must expose exactly the provider-verified embeddable kids videos",
+    );
+    assert.equal(KIDS_VIDEO_CATALOG.length, playableCatalog.length, "no non-embeddable video may reach the public TV");
+
+    const seenProvider = new Set<string>();
+    for (const video of KIDS_VIDEO_CATALOG) {
+      assert.equal(video.embeddable, true, `${video.id} must be playable`);
+      assert.equal(video.sourceKind, "youtube", `${video.id} must be an external embed`);
+      assert.ok(video.publisherName.trim(), `${video.id} needs a real channel name`);
+      assert.match(video.sourceUrl, /^https:\/\/www\.youtube\.com\/watch\?v=/);
+      assert.ok(
+        !seenProvider.has(video.providerVideoId),
+        `${video.id} repeats a provider id already in the catalogue`,
+      );
+      seenProvider.add(video.providerVideoId);
+    }
+  });
+
+  it("keeps the hand-recovered channel videos correctly attributed", () => {
     for (const video of KIDS_YOUTUBE_CHANNEL_VIDEOS) {
       assert.equal(video.sourceKind, "youtube", `${video.id} must be an external embed`);
       assert.equal(video.embeddable, true, `${video.id} must be playable`);

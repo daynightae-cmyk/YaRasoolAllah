@@ -11,3 +11,4 @@
 .gate[data-passed="true"] svg{color:#70c997}
 .gate[data-passed="true"] b{color:#b8ebcd}
 .hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.68rem;color:#f3d98a;background:rgba(1,8,14,.6);border-radius:6px;padding:.1rem .3rem}
+.sourceDetails{display:inline-flex;align-items:center;gap:.25rem;background:transparent;border:0;padding:0;color:#f1d77e;font:inherit;font-size:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.sourceDetails:hover{color:#fff0bd}.sourceDetails:focus-visible{outline:2px solid rgba(239,205,107,.85);outline-offset:2px;border-radius:4px}

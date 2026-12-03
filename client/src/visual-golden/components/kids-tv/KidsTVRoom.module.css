@@ -623,6 +623,35 @@
 .videoCardBody strong { font-size: 0.84rem; }
 .videoCardBody small { color: rgba(255,248,233,0.54); font-size: 0.68rem; }
 
+.rowMore {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+.rowMore button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(231, 197, 103, 0.34);
+  border-radius: 12px;
+  background: rgba(18, 30, 44, 0.72);
+  color: #f2dba0;
+  font-size: 0.82rem;
+  backdrop-filter: blur(6px);
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.rowMore button:hover {
+  background: rgba(28, 44, 62, 0.9);
+  border-color: rgba(239, 205, 107, 0.6);
+  transform: translateY(-1px);
+}
+.rowMore button:focus-visible {
+  outline: 2px solid rgba(239, 205, 107, 0.85);
+  outline-offset: 2px;
+}
+
 .mobileRemoteButton {
   display: none;
   width: min(460px, 100%);
