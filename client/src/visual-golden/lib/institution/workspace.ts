@@ -270,6 +270,7 @@ const ROUTE_WORKSPACES: Record<string, RouteWorkspaceDefinition> = {
   "/five-pillars": { wing: "reference", titleAr: "أركان الإسلام", titleEn: "Five Pillars", roomAr: "المواد المرجعية", roomEn: "Reference Materials" },
   "/women-in-islam": { wing: "reference", titleAr: "المرأة في الإسلام", titleEn: "Women in Islam", roomAr: "المواد المرجعية", roomEn: "Reference Materials" },
   "/kids": { wing: "kids", titleAr: "الأطفال والعائلة", titleEn: "Children and Family", roomAr: "واحة الأسرة", roomEn: "Family Oasis" },
+  "/kids/library": { wing: "kids", titleAr: "حديقة الحكايات", titleEn: "Story Garden", roomAr: "جناح الحكايات", roomEn: "Story Wing" },
   "/children-tv": { wing: "kids", titleAr: "الأطفال والعائلة", titleEn: "Children and Family", roomAr: "واحة الأسرة", roomEn: "Family Oasis" },
   "/media-review": { wing: "kids", titleAr: "مراجعة الوسائط", titleEn: "Media Review", roomAr: "غرفة المراجعة التحريرية", roomEn: "Editorial Review Room" },
   "/noor": { wing: "media", titleAr: "مسرح النور", titleEn: "Noor Media Theatre", roomAr: "قاعة المعرفة المرئية", roomEn: "Visual Knowledge Hall" },

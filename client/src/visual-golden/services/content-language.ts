@@ -268,6 +268,15 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ["client/src/visual-golden/pages/KidsPage.tsx"],
   ),
   arabicOnly(
+    "/kids/library",
+    "The story garden renders the same governed children adaptations in Arabic only; the 3D garden and its kiosk plaques are decorative chrome, and the seen count is a local device fact.",
+    [
+      "client/src/visual-golden/pages/KidsStoryGardenPage.tsx",
+      "client/src/visual-golden/components/kids-library/KidsStoryGarden3D.tsx",
+      "client/src/visual-golden/services/kids-story-garden.ts",
+    ],
+  ),
+  arabicOnly(
     "/children-tv",
     "App.tsx routes /children-tv to the same KidsPage, so the same Arabic-only adaptations apply.",
     ["client/src/App.tsx", "client/src/visual-golden/pages/KidsPage.tsx"],

@@ -255,6 +255,9 @@ export function KidsPage() {
           >
             <Users size={16} aria-hidden="true" /> دليل ولي الأمر
           </button>
+          <Link href="/kids/library" className={styles.heroGhost}>
+            <Leaf size={16} aria-hidden="true" /> حديقة الحكايات ثلاثية الأبعاد
+          </Link>
         </div>
         <div className={styles.heroLedger}>
           <dl className={styles.heroStats} aria-label="أعداد واحة الأطفال المسجلة">
