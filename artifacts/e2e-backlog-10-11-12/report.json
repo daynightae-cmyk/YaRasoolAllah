@@ -1,0 +1,203 @@
+{
+  "base": "http://127.0.0.1:3000",
+  "failures": 0,
+  "total": 39,
+  "results": [
+    {
+      "name": "preflight server reachable",
+      "pass": true,
+      "detail": "http://127.0.0.1:3000/api/health -> 200"
+    },
+    {
+      "name": "route /",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"يا رسول الله ﷺ\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /quran",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"القرآن الكريم\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /hadith",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"الحديث الشريف\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /seerah",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"السيرة النبوية\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /seerah/database",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"قاعدة السيرة الزمنية\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /atlas",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"الأطلس التاريخي التفاعلي\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /library",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"المكتبة الإسلامية الرقمية\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /kids",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"عالم مُلهم للأطفال والأسرة\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /kids/library",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"اثنتا عشرة بوابة حول شجرة واحدة\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /audio",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"عالم من التلاوة والصوت\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /daily",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"الهداية اليومية والعبادة\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /basirah",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"بَصِيرَة\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /noor",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"مسرح النور\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "route /media-review",
+      "pass": true,
+      "detail": "rtl/ar theme=dark motion=full h1=1(\"مراجعة الوسائط المستوردة\") door=false hOv=n unlabeled=0 axe(crit)0 consoleErr=0 netfail=0"
+    },
+    {
+      "name": "light-theme /",
+      "pass": true,
+      "detail": "html=light shell=light"
+    },
+    {
+      "name": "light-theme /hadith",
+      "pass": true,
+      "detail": "html=light shell=light"
+    },
+    {
+      "name": "light-theme /seerah",
+      "pass": true,
+      "detail": "html=light shell=light"
+    },
+    {
+      "name": "reduced-motion /",
+      "pass": true,
+      "detail": "shell=reduced html=reduced"
+    },
+    {
+      "name": "reduced-motion /seerah",
+      "pass": true,
+      "detail": "shell=reduced html=reduced"
+    },
+    {
+      "name": "splash-ceremony",
+      "pass": true,
+      "detail": "shown=true dismissed=true sessionSet=true"
+    },
+    {
+      "name": "mobile /",
+      "pass": true,
+      "detail": "hOv=n h1=1 mobileNav=true"
+    },
+    {
+      "name": "mobile /hadith",
+      "pass": true,
+      "detail": "hOv=n h1=1 mobileNav=true"
+    },
+    {
+      "name": "mobile /seerah",
+      "pass": true,
+      "detail": "hOv=n h1=1 mobileNav=true"
+    },
+    {
+      "name": "mobile /library",
+      "pass": true,
+      "detail": "hOv=n h1=1 mobileNav=true"
+    },
+    {
+      "name": "mobile /kids",
+      "pass": true,
+      "detail": "hOv=n h1=1 mobileNav=true"
+    },
+    {
+      "name": "mobile /audio",
+      "pass": true,
+      "detail": "hOv=n h1=1 mobileNav=true"
+    },
+    {
+      "name": "J1 entry+nav",
+      "pass": true,
+      "detail": "from=/ to=/hadith"
+    },
+    {
+      "name": "J2 kids-tv in-platform",
+      "pass": true,
+      "detail": "cardFound=true embedded=true channel=true urlLeft=false consoleErr=0"
+    },
+    {
+      "name": "J3 seerah chapter deep-link",
+      "pass": true,
+      "detail": "reading=true explore=true"
+    },
+    {
+      "name": "J4 hadith search+review-label",
+      "pass": true,
+      "detail": "reviewLabel=true"
+    },
+    {
+      "name": "J5 library reader real text",
+      "pass": true,
+      "detail": "work=true chamber=true tab=true textLen=48022 pinnedOpenITI=true provenanceLabel=true internalApi=false consoleErr=0 sample=\"1 ( موطأ الإمام مالك ) 1 ( 1 بسم الله الرحمن الرحيم ) | 1 - \""
+    },
+    {
+      "name": "J6 story theatre",
+      "pass": true,
+      "detail": "opened=true summary=true"
+    },
+    {
+      "name": "J7 audio theatre",
+      "pass": true,
+      "detail": "api=200 reciters=40 streaming=true audioEls=1"
+    },
+    {
+      "name": "J8 cross-section deep-links",
+      "pass": true,
+      "detail": "all 5 resolved"
+    },
+    {
+      "name": "J9 db register/login/profile",
+      "pass": true,
+      "detail": "register=201 profile=200 login=200"
+    },
+    {
+      "name": "J10 reload persistence (real fields)",
+      "pass": true,
+      "detail": "last=/seerah recentIncludesHadith=true theme=dark"
+    },
+    {
+      "name": "J11 unknown-route notfound",
+      "pass": true,
+      "detail": "is404=true hasApp=true consoleErr=0"
+    },
+    {
+      "name": "J12 mobile hadith journey",
+      "pass": true,
+      "detail": "hOverflow=false"
+    }
+  ],
+  "status": "complete"
+}

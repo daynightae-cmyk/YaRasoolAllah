@@ -85,7 +85,7 @@ export function PrayerLocationSelector({ location, onSelect, onGeo, geoBusy }: P
           ))}
         </div>
       ) : null}
-      <div className={styles.chips} role="listbox" aria-label={lang === "ar" ? "المدن" : "Cities"}>
+      <div className={styles.chips} aria-label={lang === "ar" ? "المدن" : "Cities"}>
         {cities.slice(0, 12).map((c) => (
           <button key={c.id} type="button" className={c.id === location.id ? styles.chipOn : ""} onClick={() => onSelect(c)}>
             {lang === "ar" ? c.cityAr : c.cityEn}

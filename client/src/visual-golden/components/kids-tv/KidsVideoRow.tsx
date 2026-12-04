@@ -27,13 +27,16 @@ export function KidsVideoRow({ title, videos, selectedId, onSelect, bare = false
     buttons?.[nextIndex]?.focus();
   };
 
+  // A scrollable row of labeled video buttons. It is intentionally a plain
+  // group (not an ARIA grid): a grid requires gridcell>row structure and the
+  // buttons carry their own accessible names + arrow-key navigation, so a
+  // grid role here would only produce invalid-structure violations.
   const rail = (
-    <div className={styles.videoRail} role="grid" aria-label={title}>
+    <div className={styles.videoRail} aria-label={title}>
       {videos.map((video, index) => (
         <button
           key={video.id}
           type="button"
-          role="gridcell"
           data-video-card
           className={video.id === selectedId ? styles.videoCardSelected : styles.videoCard}
           onClick={() => onSelect(video)}

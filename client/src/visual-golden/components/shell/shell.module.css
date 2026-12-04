@@ -663,8 +663,12 @@
   font-weight: 700;
   opacity: 1 !important;
 }
+/* The inactive language label stays visually secondary to the active one
+   (weight 400 vs 700, no gold-300 emphasis), but 0.45 was a WCAG 1.4.3
+   "serious" contrast failure on an interactive control. 0.75 preserves the
+   hierarchy while clearing the 4.5:1 threshold. */
 .langOff {
-  opacity: 0.45;
+  opacity: 0.75;
 }
 
 .userChip {

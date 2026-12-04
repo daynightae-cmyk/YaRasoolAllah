@@ -679,7 +679,7 @@ export function AtlasPage() {
             </button>
           </div>
           {mode === "theatre" ? (
-            <div className={styles.campaigns} role="list">
+            <div className={styles.campaigns} aria-label="غزوات السيرة">
               {LIVING_CAMPAIGNS.map((item) => (
                 <button
                   key={item.id}
