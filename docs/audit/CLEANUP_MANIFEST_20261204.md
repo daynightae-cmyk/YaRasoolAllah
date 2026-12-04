@@ -17,6 +17,17 @@ directory, nothing tracked by git was removed.
 | Item | Category | Files | Bytes | Provenance | References | Regenerability | Action |
 |---|---|---:|---:|---|---|---|---|
 | `scripts/*.tmp.{mjs,mts}` | one-shot temp tooling | 44 | 128,211 | previous agent capture/patch probes (phase2-*, probe-*, kids-art-*, touch-*, shot-*) | 0 code references (git grep on every name); 2 docs mention 2 names in past-tense notes only | fully (each script was a single-run Playwright helper; outcomes are already captured as PNGs in artifacts/) | **DELETE** |
+
+Tracking note (added 2026-12-04, post-merge correction): 37 of the 44 tmp
+files were untracked working-tree leftovers; **7 were tracked in git**
+(`army-shot`, `mobile-landscape`, `mobile-shot`, `shot`, `touch-fn`,
+`touch-one`, `touch-profile` — all `.tmp.mjs`, committed as one-shot
+screenshot probes in earlier PRs). They were removed from the working tree
+together with the other 44 as part of this cleanup; the tracked deletions are
+recorded in the git history of the `chore/storage-cleanup-20261204` branch.
+No script content was unique or load-bearing: each was a one-run
+Playwright/pixel probe whose captured outcomes already exist under
+`artifacts/`. The original manifest text below has been corrected to match.
 | `dist/` | build output | 372 | 193,653,147 | `npm run build` (vite build + esbuild server) | 0 git-tracked files inside; gitignored; no runtime references | fully — `npm run build` reproduces it (re-run after deletion as the safety gate) | **DELETE + REBUILD** |
 
 ## Rejected candidates (kept — evidence attached)
@@ -34,8 +45,10 @@ directory, nothing tracked by git was removed.
 
 1. Every deletion individually inventoried above (no bulk pattern except
    `scripts/*.tmp.*`, which was name-by-name reference-checked first).
-2. `git status` after cleanup: clean working tree (nothing tracked was touched;
-   the 44 tmp files were all untracked).
+2. `git status` after cleanup: the working tree removed all 44 tmp files
+   (37 untracked leftovers + 7 tracked one-shot probes, see the tracking
+   note above); the tracked deletions are recorded in the cleanup branch
+   history and verified here. `dist/` was never tracked.
 3. `npm run build` re-run after `dist/` removal — result recorded in the final
    report (gate for this cleanup).
 4. No active process was using `dist/` (dev server serves from `client/` via

@@ -10,6 +10,7 @@ import {
   Film,
   HandHeart,
   Headphones,
+  Home,
   Info,
   Landmark,
   LayoutGrid,
@@ -19,7 +20,11 @@ import {
   Maximize2,
   Mic2,
   Minimize2,
+  Minus,
+  Pause,
   Play,
+  Plus,
+  Power,
   RotateCcw,
   ScrollText,
   Search,
@@ -67,7 +72,8 @@ import {
 } from "@/visual-golden/services/media/watch-progress";
 import { recordMediaCategory } from "@/visual-golden/services/media/taxonomy";
 import type { MediaDiscoveryRecord } from "@/visual-golden/services/media/types";
-import type { HallView } from "@/visual-golden/components/three/CinematicHall";
+import type { HallScreenState, HallView } from "@/visual-golden/components/three/CinematicHall";
+import type { KidsRemoteCommand } from "@/visual-golden/components/kids-tv/KidsRemote";
 import { art } from "@/visual-golden/mock/art";
 import styles from "./NoorMediaTheatre.module.css";
 
@@ -89,6 +95,7 @@ interface ProviderPlayer {
   isMuted(): boolean;
   mute(): void;
   unMute(): void;
+  setVolume?(volume: number): void;
   seekTo(seconds: number, autostart: boolean): void;
   playVideo(): void;
   pauseVideo(): void;
@@ -213,6 +220,9 @@ export function NoorMediaTheatre() {
   const [topicsOpen, setTopicsOpen] = useState(false);
   const [playlistOpen, setPlaylistOpen] = useState(true);
   const [plainView, setPlainView] = useState(false);
+  const [remoteOpen, setRemoteOpen] = useState(false);
+  const [screenOff, setScreenOff] = useState(false);
+  const [volume, setVolume] = useState(72);
   const screenRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const fullscreenRequestRef = useRef(0);
@@ -225,6 +235,9 @@ export function NoorMediaTheatre() {
   const [watchProgress, setWatchProgress] = useState<Record<string, WatchProgressEntry>>(() =>
     typeof window === "undefined" ? {} : loadWatchProgress(window.localStorage),
   );
+  // Live position of the provider player, sampled by the app's own read-only
+  // provider-API attach. Drives the progress bar and the screen light.
+  const [playerPosition, setPlayerPosition] = useState({ seconds: 0, duration: 0, playing: false });
 
   const counts = useMemo(() => mediaReviewCounts(NOOR_MEDIA_RECORDS), []);
   const playbackCandidateCount = useMemo(
@@ -274,6 +287,7 @@ export function NoorMediaTheatre() {
     setPlayerState("idle");
     setPlayerAttempt(0);
     setFullscreenMessage("");
+    setPlayerPosition({ seconds: 0, duration: 0, playing: false });
     pendingResumeRef.current = null;
     resumeAppliedForRef.current = null;
     if (playerRef.current) {
@@ -319,6 +333,12 @@ export function NoorMediaTheatre() {
       try {
         const seconds = player.getCurrentTime();
         const duration = player.getDuration();
+        const playing = player.getPlayerState() === 1;
+        setPlayerPosition((current) => ({
+          seconds: Number.isFinite(seconds) ? seconds : current.seconds,
+          duration: Number.isFinite(duration) ? duration : current.duration,
+          playing,
+        }));
         if (!Number.isFinite(seconds) || seconds <= 0 || !Number.isFinite(duration) || duration <= 0) return;
         const saved = saveWatchProgress(window.localStorage, id, seconds, duration);
         setWatchProgress((current) => {
@@ -414,6 +434,37 @@ export function NoorMediaTheatre() {
     window.addEventListener("keydown", onEscape);
     return () => window.removeEventListener("keydown", onEscape);
   }, [view]);
+
+  // The hall's remote is a real keyboard too: arrows, enter and space drive
+  // the same commands the physical remote buttons send. The handler lives in a
+  // ref so the listener is registered once and always calls the fresh version.
+  const remoteHandlerRef = useRef<(command: KidsRemoteCommand) => void>(() => undefined);
+  useEffect(() => {
+    const keyMap: Record<string, KidsRemoteCommand> = {
+      Enter: "ok",
+      " ": "play-pause",
+      Escape: "back",
+      Home: "home",
+      ArrowUp: "volume-up",
+      ArrowDown: "volume-down",
+      ArrowLeft: "left",
+      ArrowRight: "right",
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable) return;
+      if (document.fullscreenElement || dialogRef.current?.open) return;
+      const command = keyMap[event.key];
+      if (!command) return;
+      // A focused button owns its own Enter/Space — let it activate first.
+      if (tag === "BUTTON" && (event.key === "Enter" || event.key === " ")) return;
+      event.preventDefault();
+      remoteHandlerRef.current(command);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -522,6 +573,126 @@ export function NoorMediaTheatre() {
     }
   };
 
+  // Apply the local volume preference to the provider player when it is
+  // attached. Read-only surface: the theatre never reads the provider's audio
+  // level, only writes the user's own preference.
+  useEffect(() => {
+    const player = playerRef.current;
+    if (!player) return;
+    try {
+      if (muted) player.mute();
+      else {
+        player.unMute();
+        player.setVolume?.(volume);
+      }
+    } catch { /* provider API not ready yet */ }
+  }, [volume, muted, playerState, apiTick, screenOff]);
+
+  /** The hall screen lights from the real provider state, never a fake glow. */
+  const screenState: HallScreenState = screenOff
+    ? "standby"
+    : playerState === "ready"
+      ? "live"
+      : playerState === "loading"
+        ? "loading"
+        : playerState === "error"
+          ? "fault"
+          : "standby";
+
+  const nudgeVolume = (delta: number) => {
+    setVolume((current) => Math.max(0, Math.min(100, current + delta)));
+    if (muted && delta > 0) setMuted(false);
+  };
+
+  /** Every remote control acts only on the provider player through its own
+   *  API; when no frame is attached the controls stay honest about it. */
+  const handleRemote = (command: KidsRemoteCommand) => {
+    if (command === "ok") {
+      // Selecting: starts playback of the material on the hall screen.
+      if (selectedPlayable && embedUrl && playerState === "idle" && !screenOff) beginPlayback();
+      return;
+    }
+    const player = playerRef.current;
+    switch (command) {
+      case "power":
+        if (screenOff) {
+          // Power on: the hall screen wakes and starts the reserved material.
+          setScreenOff(false);
+          if (selectedPlayable && embedUrl && playerState === "idle") beginPlayback();
+        } else {
+          // Power off: the screen goes dark and the provider frame is released.
+          setScreenOff(true);
+          setPlayerState("idle");
+          pendingResumeRef.current = null;
+          if (playerRef.current) {
+            try { playerRef.current.destroy(); } catch { /* provider frame already gone */ }
+            playerRef.current = null;
+          }
+        }
+        break;
+      case "play-pause":
+        if (player && playerState === "ready") {
+          try {
+            if (player.getPlayerState() === 1) player.pauseVideo();
+            else player.playVideo();
+          } catch { /* provider frame busy */ }
+        }
+        break;
+      case "previous":
+        selectRelative(-1);
+        break;
+      case "next":
+        selectRelative(1);
+        break;
+      case "channel-up":
+        selectRelative(1);
+        break;
+      case "channel-down":
+        selectRelative(-1);
+        break;
+      case "left":
+        if (player && playerState === "ready") {
+          try { player.seekTo(Math.max(0, player.getCurrentTime() - 10), false); } catch { /* not ready */ }
+        }
+        break;
+      case "right":
+        if (player && playerState === "ready") {
+          try { player.seekTo(Math.max(0, player.getCurrentTime() + 10), false); } catch { /* not ready */ }
+        }
+        break;
+      case "up":
+      case "volume-up":
+        nudgeVolume(10);
+        break;
+      case "down":
+      case "volume-down":
+        nudgeVolume(-10);
+        break;
+      case "mute":
+        setMuted((value) => !value);
+        break;
+      case "fullscreen":
+        void toggleFullscreen();
+        break;
+      case "home":
+        window.scrollTo({ top: 0, behavior: effectiveMotion === "reduced" ? "auto" : "smooth" });
+        break;
+      case "back":
+        if (fullscreenMode) {
+          setFullscreenMode(null);
+          if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+        } else if (remoteOpen) {
+          setRemoteOpen(false);
+        } else if (detail) {
+          setDetail(null);
+        }
+        break;
+      default:
+        break;
+    }
+  };
+  remoteHandlerRef.current = handleRemote;
+
   const requestResume = (seconds: number) => {
     if (!selected) return;
     resumeAppliedForRef.current = selected.id;
@@ -551,7 +722,13 @@ export function NoorMediaTheatre() {
     >
       <div className={styles.room} data-view={plainView ? "interactive" : view} data-plain={plainView}>
       {!plainView ? <Suspense fallback={null}>
-        <CinematicHall room="noor" view={view} illuminated={illuminated} />
+        <CinematicHall
+          room="noor"
+          view={view}
+          illuminated={illuminated}
+          audience
+          screenState={screenState}
+        />
       </Suspense> : null}
       <header className={styles.masthead}>
         <div className={styles.mastheadCopy}>
@@ -572,6 +749,9 @@ export function NoorMediaTheatre() {
         </button> : null}
         <button type="button" aria-pressed={plainView} onClick={() => { setView("interactive"); setPlainView((value) => !value); }}>عرض مبسّط</button>
         {view === "interactive" ? <>
+          <button type="button" aria-controls="noor-remote-panel" aria-expanded={remoteOpen} onClick={() => setRemoteOpen((value) => !value)}>
+            <Headphones size={15} aria-hidden /> ريموت القاعة
+          </button>
           <button type="button" aria-controls="noor-topics-panel" aria-expanded={topicsOpen} onClick={() => setTopicsOpen((value) => !value)}>الأروقة</button>
           <button type="button" aria-controls="noor-playlist-panel" aria-expanded={playlistOpen} onClick={() => setPlaylistOpen((value) => !value)}>قائمة التشغيل</button>
         </> : null}
@@ -612,12 +792,16 @@ export function NoorMediaTheatre() {
               ref={screenRef}
               className={styles.screenFrame}
               data-player-state={selectedPlayable ? playerState : "blocked"}
+              data-screen-state={screenState}
               data-media-id={selected?.id ?? "none"}
               data-expanded={fullscreen}
               data-fullscreen-mode={fullscreenMode ?? "none"}
             >
               <div className={styles.screenTopline}>
-                <span><Clapperboard size={15} aria-hidden /> {selected ? recordMediaCategory(selected) : "لا توجد مادة محددة"}</span>
+                <span className={styles.screenToplineRight}>
+                  <span className={styles.screenLed} aria-hidden="true" />
+                  <span><Clapperboard size={15} aria-hidden /> {selected ? recordMediaCategory(selected) : "لا توجد مادة محددة"}</span>
+                </span>
                 <span className={selectedPlayable ? styles.approvedBadge : styles.reviewBadge}>
                   {selectedPlayable ? <ShieldCheck size={14} /> : <ShieldAlert size={14} />}
                   {selected ? availabilityLabel(selected) : "نتائج فارغة"}
@@ -709,8 +893,24 @@ export function NoorMediaTheatre() {
                     </div>
                   </>
                 )}
+                {screenOff ? (
+                  <div className={styles.screenOffVeil} role="status">
+                    <Power size={30} aria-hidden />
+                    <strong>شاشة القاعة مطفأة</strong>
+                    <span>المادة محجوزة على الشاشة؛ فعّل التشغيل من ريموت القاعة أو الزر الرئيسي.</span>
+                  </div>
+                ) : null}
               </div>
 
+              <div className={styles.screenProgress} aria-hidden={!selectedPlayable || playerState !== "ready"}>
+                <div
+                  className={styles.screenProgressBar}
+                  data-playing={playerState === "ready" && playerPosition.playing}
+                  style={selectedPlayable && playerState === "ready" && playerPosition.duration > 0
+                    ? { width: `${Math.min(100, (playerPosition.seconds / playerPosition.duration) * 100)}%` }
+                    : undefined}
+                />
+              </div>
               <div className={styles.screenControls}>
                 <span className={styles.playerTruth} aria-live="polite">
                   {playerState === "ready"
@@ -793,6 +993,75 @@ export function NoorMediaTheatre() {
               })}
             </ol>
             {!filtered.length ? <p className={styles.playlistEmpty}>القائمة فارغة بهذه الفلاتر.</p> : null}
+          </aside>
+
+          <aside
+            id="noor-remote-panel"
+            hidden={view !== "interactive" || !remoteOpen}
+            className={`${styles.glassPanel} ${styles.remotePanel}`}
+            aria-label="ريموت قاعة مسرح النور"
+            aria-labelledby="noor-remote-title"
+          >
+            <header className={styles.panelHead}>
+              <Power size={16} aria-hidden />
+              <div><h2 id="noor-remote-title">ريموت القاعة</h2><span lang="en">Hall remote</span></div>
+            </header>
+            <div className={styles.remotePowerRow}>
+              <button
+                type="button"
+                className={styles.remotePower}
+                aria-pressed={screenOff}
+                aria-label={screenOff ? "تشغيل شاشة القاعة" : "إطفاء شاشة القاعة"}
+                onClick={() => handleRemote("power")}
+              >
+                <Power size={18} aria-hidden />
+                <span>{screenOff ? "الشاشة مطفأة" : "الشاشة تعمل"}</span>
+              </button>
+              {screenOff && selected ? <small className={styles.remotePowerNote}>المادة محجوزة: {noorMediaTitle(selected)}</small> : null}
+            </div>
+
+            <div className={styles.remoteDpad} aria-hidden={false}>
+              <button type="button" aria-label="رفع الصوت" onClick={() => handleRemote("volume-up")} disabled={!selectedPlayable || playerState !== "ready"}><Plus size={13} aria-hidden /> الصوت</button>
+              <button type="button" aria-label="اختيار وتشغيل" onClick={() => handleRemote("ok")} disabled={!selectedPlayable || playerState !== "idle" || screenOff}>OK</button>
+              <button type="button" aria-label="خفض الصوت" onClick={() => handleRemote("volume-down")} disabled={!selectedPlayable || playerState !== "ready"}><Minus size={13} aria-hidden /> الصوت</button>
+            </div>
+
+            <div className={styles.remoteTransport}>
+              <button type="button" aria-label="المادة السابقة" onClick={() => handleRemote("previous")} disabled={!filtered.length}><SkipForward size={17} aria-hidden /></button>
+              <button
+                type="button"
+                aria-label={playerPosition.playing ? "إيقاف مؤقت" : "تشغيل"}
+                onClick={() => handleRemote("play-pause")}
+                disabled={!selectedPlayable || playerState !== "ready" || screenOff}
+                className={styles.remotePlay}
+              >
+                {playerPosition.playing ? <Pause size={19} aria-hidden /> : <Play size={19} aria-hidden />}
+              </button>
+              <button type="button" aria-label="المادة التالية" onClick={() => handleRemote("next")} disabled={!filtered.length}><SkipBack size={17} aria-hidden /></button>
+            </div>
+
+            <div className={styles.remoteTransport}>
+              <button type="button" aria-label="العودة عشر ثوان" onClick={() => handleRemote("left")} disabled={!selectedPlayable || playerState !== "ready" || screenOff}><SkipBack size={15} aria-hidden /> 10</button>
+              <button type="button" aria-label={muted ? "إلغاء كتم الصوت" : "كتم الصوت"} onClick={() => handleRemote("mute")} aria-pressed={muted} disabled={!selectedPlayable || playerState !== "ready"}>
+                {muted ? <VolumeX size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
+              </button>
+              <button type="button" aria-label="التقديم عشر ثوان" onClick={() => handleRemote("right")} disabled={!selectedPlayable || playerState !== "ready" || screenOff}>10 <SkipForward size={15} aria-hidden /></button>
+            </div>
+
+            <div className={styles.remotePairRow}>
+              <button type="button" onClick={() => handleRemote("fullscreen")} aria-label="ملء الشاشة">
+                {fullscreen ? <Minimize2 size={15} aria-hidden /> : <Maximize2 size={15} aria-hidden />} {fullscreen ? "تصغير" : "ملء الشاشة"}
+              </button>
+              <button type="button" onClick={() => handleRemote("home")} aria-label="العودة إلى أعلى القاعة"><Home size={15} aria-hidden /> الأعلى</button>
+            </div>
+
+            <p className={styles.remoteTruth} aria-live="polite">
+              {playerState === "ready"
+                ? playerPosition.playing
+                  ? `يُشغَّل الآن: ${noorMediaDuration(playerPosition.seconds) ?? "0:00"}/${noorMediaDuration(playerPosition.duration) ?? "—"}`
+                  : "المشغل جاهز؛ التشغيل من الزر أو من داخل المشغل الرسمي."
+                : "لا يوجد مشغل رسمي مُحمَّل — لا أمر يُنفَّذ."}
+            </p>
           </aside>
         </div>
 

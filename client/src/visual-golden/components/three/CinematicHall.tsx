@@ -9,23 +9,60 @@ import styles from "./CinematicHall.module.css";
 
 export type HallView = "explore" | "interactive" | "cinema";
 
+/** The playback state of the screen that lights the hall. */
+export type HallScreenState = "standby" | "loading" | "live" | "fault";
+
 interface HallProps {
   room: "noor" | "quran";
   view: HallView;
   illuminated: boolean;
+  /** Seated stylized audience (the Noor auditorium). Off by default. */
+  audience?: boolean;
+  /** Which light the screen on stage is casting into the hall. */
+  screenState?: HallScreenState;
 }
 
 interface HallHandle extends ThreeSceneHandle {
   updateView(view: HallView): void;
   updateLighting(illuminated: boolean): void;
+  updateScreenState(state: HallScreenState): void;
 }
 
-export default function CinematicHall({ room, view, illuminated }: HallProps) {
+/** Deterministic figure count: 30 velvet seats (5 rows × 2 sides × 3), four
+ *  left empty so the hall reads as inhabited rather than stocked. */
+export function noorAudienceCount(): number {
+  let count = 0;
+  let index = 0;
+  for (let row = 0; row < 5; row += 1) {
+    for (const side of [-1, 1]) {
+      for (let seat = 0; seat < 3; seat += 1) {
+        index += 1;
+        if (index % 7 !== 3) count += 1;
+      }
+    }
+  }
+  return count;
+}
+
+/** Small deterministic hash — the same figure always gets the same variation. */
+function pseudo(seed: number): number {
+  const value = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+  return value - Math.floor(value);
+}
+
+export default function CinematicHall({
+  room,
+  view,
+  illuminated,
+  audience = false,
+  screenState = "standby",
+}: HallProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const runtimeRef = useRef<ThreeRuntime | null>(null);
   const sceneRef = useRef<HallHandle | null>(null);
   const viewRef = useRef(view);
   const lightingRef = useRef(illuminated);
+  const screenStateRef = useRef(screenState);
   const motion = useEffectiveMotion();
   const [state, setState] = useState<ThreeRuntimeState>("idle");
 
@@ -40,6 +77,11 @@ export default function CinematicHall({ room, view, illuminated }: HallProps) {
   }, [illuminated]);
 
   useEffect(() => {
+    screenStateRef.current = screenState;
+    sceneRef.current?.updateScreenState(screenState);
+  }, [screenState]);
+
+  useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
     const runtime = new ThreeRuntime({
@@ -47,7 +89,8 @@ export default function CinematicHall({ room, view, illuminated }: HallProps) {
       motion,
       onStateChange: setState,
       adapter: {
-        build({ renderer, invalidate, graphicsTier }) {
+        build(context) {
+          const { renderer, invalidate, graphicsTier } = context;
           const scene = new THREE.Scene();
           scene.background = new THREE.Color("#172748");
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -103,6 +146,27 @@ export default function CinematicHall({ room, view, illuminated }: HallProps) {
           const wood = material({ color: "#6b3e20", roughness: .53 });
           const page = material({ color: "#ffedc6", roughness: .59 });
           const equipment = material({ color: "#252a38", roughness: .41, metalness: .42 });
+
+          // Live screen light: the picture on stage is a real light source in
+          // the hall. Its colour follows the provider player's state.
+          const SCREEN_LIGHT: Record<HallScreenState, THREE.Color> = {
+            standby: new THREE.Color("#8ba6e0"),
+            loading: new THREE.Color("#7fa0e6"),
+            live: new THREE.Color("#ffc887"),
+            fault: new THREE.Color("#c46a52"),
+          };
+          const screenLight = new THREE.PointLight(SCREEN_LIGHT.standby, 95, 34, 2);
+          screenLight.position.set(0, 5.6, -14.2);
+          scene.add(screenLight);
+          const audiencePalette = [
+            new THREE.Color("#54648f"),
+            new THREE.Color("#6b4a52"),
+            new THREE.Color("#43645b"),
+            new THREE.Color("#8a6b45"),
+            new THREE.Color("#4c5578"),
+            new THREE.Color("#70563f"),
+            new THREE.Color("#3e5f6e"),
+          ];
 
           const add = (geometry: THREE.BufferGeometry, finish: THREE.Material, x: number, y: number, z: number) => {
             geometries.add(geometry);
@@ -245,6 +309,14 @@ export default function CinematicHall({ room, view, illuminated }: HallProps) {
           const seatBase = new RoundedBoxGeometry(1.05, .38, .92, 2, .12);
           const seatBack = new RoundedBoxGeometry(1.05, 1.06, .25, 2, .09);
           const seatArm = new RoundedBoxGeometry(.10, .24, .92, 1, .045);
+          const figureTorso = new THREE.CapsuleGeometry(.31, .5, 3, 12);
+          const figureHead = new THREE.SphereGeometry(.205, 14, 10);
+          const headCover = new THREE.SphereGeometry(.24, 14, 8, 0, Math.PI * 2, 0, Math.PI * .58);
+          geometries.add(figureTorso);
+          geometries.add(figureHead);
+          geometries.add(headCover);
+          const headSkin = material({ color: "#d8c3a4", roughness: .6 });
+          const headCloth = material({ color: "#efe6d2", roughness: .72 });
           for (let row = 0; row < 5; row += 1) {
             for (const side of [-1, 1]) {
               for (let seat = 0; seat < 3; seat += 1) {
@@ -256,6 +328,57 @@ export default function CinematicHall({ room, view, illuminated }: HallProps) {
                 add(seatArm, brass, x - .56, .63, z);
               }
             }
+          }
+
+          // Seated audience — stylized, anonymous, dignified. Abstract figures
+          // of cloth and stone only: no faces, no features, no likeness. Each
+          // figure keeps a deterministic colour, lean and sway so the hall
+          // feels inhabited while the screen runs. Reduced motion stills them.
+          if (audience) {
+            const sway: Array<{
+              torso: THREE.Mesh;
+              headPivot: THREE.Group;
+              speed: number;
+              phase: number;
+              lean: number;
+            }> = [];
+            let figureIndex = 0;
+            for (let row = 0; row < 5; row += 1) {
+              for (const side of [-1, 1]) {
+                for (let seat = 0; seat < 3; seat += 1) {
+                  figureIndex += 1;
+                  if (figureIndex % 7 === 3) continue; // a few seats stay empty
+                  const x = side * (4.1 + seat * 1.39 + row * .23);
+                  const z = 4.8 + row * 2.23;
+                  const finish = material({
+                    color: audiencePalette[figureIndex % audiencePalette.length],
+                    roughness: .82,
+                    metalness: .04,
+                  });
+                  const torso = new THREE.Mesh(figureTorso, finish);
+                  torso.position.set(x, 1.06, z + .05);
+                  torso.scale.set(.96, 1, .82);
+                  // Head pivot sits at the neck so the figure can nod and
+                  // lean about its own centre, not the hall origin.
+                  const headPivot = new THREE.Group();
+                  headPivot.position.set(x, 1.58, z);
+                  const head = new THREE.Mesh(figureHead, headSkin);
+                  head.position.set(0, .2, -.06);
+                  const cloth = new THREE.Mesh(headCover, headCloth);
+                  cloth.position.set(0, .21, -.06);
+                  headPivot.add(head, cloth);
+                  scene.add(torso, headPivot);
+                  sway.push({
+                    torso,
+                    headPivot,
+                    speed: .5 + pseudo(figureIndex) * .5,
+                    phase: pseudo(figureIndex * 3.7) * Math.PI * 2,
+                    lean: (pseudo(figureIndex * 9.1) - .5) * .14,
+                  });
+                }
+              }
+            }
+            (scene.userData as { hallSway?: typeof sway }).hallSway = sway;
           }
 
           if (room === "quran") {
@@ -314,10 +437,44 @@ export default function CinematicHall({ room, view, illuminated }: HallProps) {
             practicals.forEach((lamp) => { lamp.intensity = lit ? 72 : 28; });
             invalidate();
           };
+          let screenLightMode: HallScreenState = "standby";
+          const updateScreenState = (next: HallScreenState) => {
+            screenLightMode = next;
+            screenLight.color.copy(SCREEN_LIGHT[next]);
+            invalidate();
+          };
+          const swayFigures = (elapsed: number) => {
+            const figures = (scene.userData as {
+              hallSway?: Array<{
+                torso: THREE.Mesh;
+                headPivot: THREE.Group;
+                speed: number;
+                phase: number;
+                lean: number;
+              }>;
+            }).hallSway;
+            if (!figures) return;
+            for (const figure of figures) {
+              figure.torso.rotation.z = figure.lean + Math.sin(elapsed * figure.speed + figure.phase) * .028;
+              figure.headPivot.rotation.z = Math.sin(elapsed * figure.speed * .8 + figure.phase) * .05;
+              figure.headPivot.rotation.x = -0.06 + Math.sin(elapsed * figure.speed + figure.phase * 1.7) * .022;
+            }
+          };
           const handle: HallHandle = {
             updateView,
             updateLighting,
-            frame() {
+            updateScreenState,
+            frame(delta, elapsed) {
+              // The screen's light bleeds into the hall at its target colour;
+              // a live program breathes gently, standby stays a still glow.
+              screenLight.color.lerp(SCREEN_LIGHT[screenLightMode], Math.min(1, delta * 3.5));
+              screenLight.intensity =
+                screenLightMode === "live"
+                  ? 86 + Math.sin(elapsed * 3.1) * 7 + Math.sin(elapsed * 1.31) * 4
+                  : screenLightMode === "fault"
+                    ? 52
+                    : 82;
+              if (context.motion !== "reduced") swayFigures(elapsed);
               renderer.render(scene, camera);
               if (host.dataset.hallFrameView !== viewRef.current) host.dataset.hallFrameView = viewRef.current;
             },
