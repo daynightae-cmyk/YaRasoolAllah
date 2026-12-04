@@ -33,6 +33,9 @@ const discovery = read("client/src/visual-golden/services/discovery.ts");
 const contentLanguage = read("client/src/visual-golden/services/content-language.ts");
 const catalogReader = read("client/src/visual-golden/components/library/CatalogReadingChamber.tsx");
 const livingThreshold = read("client/src/visual-golden/components/entry/LivingThreshold.tsx");
+const kidsVideoRow = read("client/src/visual-golden/components/kids-tv/KidsVideoRow.tsx");
+const prayerLocation = read("client/src/visual-golden/components/prayer/PrayerLocationSelector.tsx");
+const seerahTimeline = read("client/src/visual-golden/components/seerah/SeerahTimelineGallery.tsx");
 
 describe("threshold SVG geometry", () => {
   it("keeps polygon points as numeric coordinate pairs without path commands", () => {
@@ -41,6 +44,49 @@ describe("threshold SVG geometry", () => {
     for (const [, points] of polygons) {
       assert.match(points ?? "", /^[\d\s,.-]+$/);
     }
+  });
+
+  it("never nests SVG elements inside a foreignObject (React renders them as unknown HTML tags)", () => {
+    // Regression lock: the palm fronds were once wrapped in a <foreignObject>,
+    // which made React emit a real browser console error on home ("Warning:
+    // Unknown tag `<path>`..."). SVG <path>/<polygon>/<circle> children must
+    // stay direct children of the SVG namespace.
+    assert.doesNotMatch(livingThreshold, /<foreignObject/, "LivingThreshold must not use <foreignObject>");
+  });
+});
+
+describe("app-owned ARIA structure (WCAG 4.1.2, locked against axe regressions)", () => {
+  it("the kids video rail is a labeled group, not an invalid ARIA grid", () => {
+    // Regression lock: role="grid" with bare gridcell buttons and no row was a
+    // critical axe violation. The rail is a scroll group of self-labeled
+    // buttons with arrow-key navigation; no grid role.
+    assert.doesNotMatch(kidsVideoRow, /role="grid"/, "kids video rail must not declare role=grid");
+    assert.doesNotMatch(kidsVideoRow, /role="gridcell"/, "kids video cards must not declare role=gridcell");
+  });
+
+  it("the prayer city chips are a plain labeled group, not a listbox of buttons", () => {
+    // Regression lock: role="listbox" containing <button> children (which are
+    // not role=option) was a critical axe violation on /daily.
+    assert.doesNotMatch(prayerLocation, /role="listbox"/, "city chips must not declare role=listbox");
+  });
+
+  it("the seerah timeline track is not a list with non-listitem children", () => {
+    // Regression lock: role="list" with direct <a> card children was a
+    // critical axe violation. The rail (era dots, plain divs) may keep its
+    // list role because its children are role=listitem.
+    const trackBlock = seerahTimeline.match(/className=\{styles\.track\}[^>]*>/)?.[0] ?? "";
+    assert.doesNotMatch(trackBlock, /role="list"/, "timeline track must not declare role=list with link children");
+    assert.match(seerahTimeline, /className=\{styles\.rail\}[^>]*role="list"/, "era rail may keep role=list");
+    assert.match(seerahTimeline, /role="listitem"/, "era dots are listitem children");
+  });
+
+  it("the inactive language label clears WCAG 1.4.3 contrast (no sub-0.75 opacity)", () => {
+    // Regression lock: .langOff at opacity 0.45 (gold on the header chip) was
+    // a serious axe color-contrast failure on an interactive control.
+    const langOff = shellCss.match(/\.langOff\s*\{([^}]*)\}/)?.[1] ?? "";
+    const opacityMatch = langOff.match(/opacity:\s*([0-9.]+)/);
+    const opacity = opacityMatch ? Number(opacityMatch[1]) : 1;
+    assert.ok(opacity >= 0.75, `.langOff opacity ${opacity} is below the locked 0.75 contrast floor`);
   });
 });
 

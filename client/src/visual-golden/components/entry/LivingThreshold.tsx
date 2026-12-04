@@ -210,10 +210,12 @@ export function LivingThreshold({
             <circle cx={x + 5} cy={634 - (i % 2) * 5} r={1.5} />
           </g>
         ))}
-        {/* Palm fronds top-left */}
-        <foreignObject x="0" y="0" width="340" height="300">
-          {PALM_FRONDS}
-        </foreignObject>
+        {/* Palm fronds top-left. These SVG <path> elements are direct children
+            of the <svg> backdrop, wrapped only in a plain SVG <g>. They must
+            NOT be wrapped in an HTML-namespace container, because React would
+            then render them as unknown HTML tags (a real browser console
+            error) even though they are valid SVG children here. */}
+        <g>{PALM_FRONDS}</g>
       </svg>
 
       {/* Floor + far horizon lines */}

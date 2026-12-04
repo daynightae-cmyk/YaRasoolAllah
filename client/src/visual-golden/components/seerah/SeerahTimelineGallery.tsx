@@ -120,7 +120,7 @@ export function SeerahTimelineGallery() {
         >
           <ChevronRight size={16} aria-hidden style={{ transform: "rotate(180deg)" }}/>
         </button>
-        <div ref={trackRef} className={styles.track} role="list" aria-label="محطات الخط الزمني">
+        <div ref={trackRef} className={styles.track} aria-label="محطات الخط الزمني">
           {stops.map((stop, i) => {
             const isActive = i === activeIndex;
             return (
@@ -169,7 +169,7 @@ export function SeerahTimelineGallery() {
           {stops.map((stop, i) => {
             const isActive = i === activeIndex;
             return (
-              <div key={stop.id} className={styles.eraDot} aria-hidden={!isActive}>
+              <div key={stop.id} className={styles.eraDot} role="listitem" aria-hidden={!isActive}>
                 <span className={`${styles.eraLabel} ${isActive ? "active" : ""}`}>
                   {stop.eraAr}
                 </span>

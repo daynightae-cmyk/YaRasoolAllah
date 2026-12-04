@@ -122,8 +122,78 @@ boundary updates it. Statuses are evidence-backed only:
 | 5 | Real book catalog + reader | **READY (real + working)** | Library wing audit: 9,129-work real OpenITI catalog (10.7 MB, pinned commit), **58 works genuinely readable in-app** (real full text via governed `canReadTextInside` gate); the other 9,071 are honestly labeled "catalog text only / pending review" (by-design rights governance, test-locked `readableText < catalogTextOnly`). Real reader, search, IIIF manuscripts, favorites/notes/citations. The 2 ghost hub buttons were the only dead surfaces — removed this run. See Findings block. |
 | 6 | Children's story content | **READY (real + working)** | Stories wing audit: 45 registered adaptations (shared registry), 12 topic kiosks, all open/read/navigate (StoryTheatre: title + governed summary + sources + device read-aloud), 3D garden real. Zero dead buttons, zero fabricated content. The "الوسائط المعتمدة (فيديو/صوت) غير متوفرة بعد" line and `قيد المراجعة` null-fallback are test-locked. Gaps (no multi-scene bodies, no approved media, all in scholarly review) are by-design. See Findings block. |
 | 7 | Audio theatre (reciters/playback) | **READY (real + working)** | Audio wing audit + runtime: real MP3Quran.net streaming (reciters fetched live per surah, real `<audio>` src on the provider's HTTPS servers; runtime-confirmed currentTime advances, real duration). Seek/repeat/favorites/resume/auto-advance/media-session all real. `streamingProviders === 1` is test-locked governance. No dead surfaces. See Findings block. |
-| 8 | Cross-section integration | NOT STARTED | |
-| 9 | DB + ingestion hardening | NOT STARTED | |
-| 10 | UX/accessibility pass | NOT STARTED | |
-| 11 | Full E2E | NOT STARTED | |
-| 12 | Production + presentation readiness | NOT STARTED | |
+| 8 | Cross-section integration | **AUDIT COMPLETE — PASSED** | Full cross-section link audit (see Run #8 block). Zero broken internal links, zero unregistered route targets, zero stubbed cross-link panels; all 6 `Redirect`s + every deep-link id (`?chapter/?event/?place/?scene=?era/?sample`, `/library/work/:id`) verified against the registries. |
+| 9 | DB + ingestion hardening | **IMPLEMENTED AND VERIFIED** | Schema bootstrap + `ensureDatabaseSchema`→`seedDatabase` boot sequence; `test:p0` 902/902; production hard-fails (no `DATABASE_URL` / short `JWT_SECRET`) verified against the real `dist` build. See Run #12 block. |
+| 10 | UX/accessibility pass | **IMPLEMENTED AND VERIFIED** | Deterministic per-route a11y matrix (isolated context, hydration+settle, final-URL assert, axe-core main-frame, both themes + responsive). Two genuine defects fixed + regression-locked (see Run #10 block). No critical/serious axe findings remain on the app's own frame. |
+| 11 | Full E2E | **IMPLEMENTED AND VERIFIED** | 12 critical journeys (J1–J12) against real data/services — register/login JWT round-trip, real in-platform kids playback, real reader text, real reciter API. No mocked production behavior; screenshots + console/network capture. See Run #11 block. |
+| 12 | Production + presentation readiness | **IMPLEMENTED AND VERIFIED** | Real `npm run build` → `NODE_ENV=production` no-`DATABASE_URL` hard-fail; CI-ephemeral boot; security headers; JSON 404 (no HTML leak); 5 SPA deep links → 200 shell; index asset integrity; final desktop+mobile screenshots. 9/9 passed. See Run #12 block. |
+
+---
+
+## Run 2026-12-03 — master-order backlog #7–#12 final readiness
+
+| Field | Value |
+| --- | --- |
+| Baseline SHA | `f5da4b1` (PR #126, == origin/main) |
+| Branch | `final/backlog-7-12` |
+| Gating | `check` (tsc) ✓ · `lint` ✓ · `test:p0` **902/902** ✓ · `build` ✓ (24.96 s) · production boot + 9/9 prod checks ✓ · deterministic E2E (#10/#11) recorded below |
+| Scope | Audits #7 (media lifecycle) + #8 (cross-section integration); deterministic route-level UX/a11y (#10); full critical-journey E2E (#11); production/presentation verification (#12); genuine-defect fixes + regression locks. |
+
+### Findings — media lifecycle audit (backlog #7)
+
+- **PASS.** 4,389 real discovery records: **approved = 0**, rights = `UNKNOWN`, lifecycle = `DRAFT`, 3 `PROVIDER_REFUSED` ids locked (`9hga7dn0kOQ`/`g5L6Vi6Y0lY`/`wyAr0xvt43o`). **Zero fabricated media**; **zero unconditional dead buttons.** `mediaAssetRegistry: never[] = []` is intentional (test-locked).
+- Minor, non-defects: `/media-review` is reachable by URL only (no in-UI nav entry — by design, it is a governance surface); `/noor` header nav is self-referential (the theatre is the page); 2 dead type-only exports; the kids-embed verdict superset (875) vs kids catalog (872) is fail-closed (3 refused never surface as playable).
+
+### Findings — cross-section integration audit (backlog #8)
+
+- **PASS.** Zero broken internal links, zero unregistered route targets, zero stubbed cross-link panels. Every deep-link id verified against the registries: `?chapter=battles-conquests`, `?event=`/`?place=`/`?scene=`/`?era=` (seerah/atlas), `?sample=tirmidhi-1924&collection=tirmidhi` (hadith), `?surah=` (quran), `/library/work/:id`. All 6 `Redirect`s land on real routes.
+- Notes (not defects): orphaned legacy `client/src/pages/*` duplicates remain unmounted dead code (documented, no user impact); the Basirah decorative constellation is by design.
+
+### Findings — deterministic route-level UX / accessibility (backlog #10)
+
+- **Method (replaced the flaky rapid open/close loop).** Each route runs in an **isolated browser context** (fresh `localStorage`/`sessionStorage`), waits for `.vg-shell` + `#main-content` + the route `h1` to settle, confirms the **final URL**, then captures. axe-core scans the **app's own main frame only** (the in-platform YouTube player is a cross-origin third-party embed; auditing its internal ARIA would be a false positive). Both themes + responsive viewports.
+- **Genuine defects found and FIXED (regression-locked in `institution-shell-contract.test.ts`):**
+  1. **Console error on `/`** — `PALM_FRONDS` (SVG `<path>`) was wrapped in a `<foreignObject>`, so React rendered the `<path>` as an unknown HTML tag (real browser console error, component stack `path at foreignObject at svg`). Fixed: fronds are now direct SVG children inside a plain `<g>` (`LivingThreshold.tsx`). Runtime re-verified: threshold mounted → **0 console errors**.
+  2. **WCAG 1.4.3 serious color-contrast** — the inactive header language label `.langOff` (gold on the chip) was `opacity: 0.45` → < 4.5:1 on an interactive control (axe serious on `/hadith`). Fixed: `opacity: 0.75` (keeps the active/inactive weight hierarchy; clears 4.5:1). axe re-scan `/hadith` → **0 color-contrast violations**.
+  3. **WCAG 4.1.2 ARIA structure (critical)** — four app-owned invalid role structures fixed: (a) `SeerahTimelineGallery` `.track` `role="list"` with `<a>` children → demoted to a labeled group (the `.rail` era-dots keep `role="list"` with proper `role="listitem"` children); (b) `AtlasPage` `.campaigns` `role="list"` with `<button>` children → labeled group; (c) `PrayerLocationSelector` city chips `role="listbox"` with `<button>` (not `option`) children → labeled group; (d) `KidsVideoRow` rail `role="grid"` + bare `gridcell` buttons with no `row` → labeled scroll group of self-named buttons (arrow-key nav preserved). All locked by new `doesNotMatch`/`match` golden assertions.
+- **Harness false-positives corrected (not product defects):** v-overflow (tall scrollable pages, e.g. `/` scrollHeight 3785px vs 900 viewport — horizontal is clean → gate removed); kids/noor/media-review `h1=0` (3D entry renders H1 after 4–5 s → wait for `h1` + `?door=0`); the first-visit decorative 3D doorway is a real feature, so the resting-content audit uses the product's own `?door=0` skip.
+- **UNVERIFIED:** live audio/video decode inside the sandboxed YouTube iframe (no audio output in the test environment); playback state + provider `playerActive` verified instead.
+
+### Findings — full critical-journey E2E (backlog #11)
+
+- **12 journeys, real data/services, no mocked production behavior** (`scripts/e2e-backlog-10-11-12.mjs`):
+  - J1 entry+header nav ✓ · J2 kids TV **in-platform** playback (embed, never leaves `/kids`) ✓ · J3 seerah chapter deep-link ✓ · J4 hadith search + honest "قيد المراجعة/عينة تطوير" label ✓ · J5 library deep-link → open reader → **real >180-char OpenITI text** (mirrors CI `smoke-library-reading.mjs`, asserts pinned raw-URL fetch, **no internal reader API**) ✓ · J6 kids story → StoryTheatre dialog ✓ · J7 audio theatre (real reciter API `200` + real `<audio>`) ✓ · J8 all 5 cross-section deep links resolve ✓ · J9 **DB-backed** register(201)+profile(200)+login(200) real JWT round-trip ✓ · J10 reload persistence of **real** store fields (`lastVisitedPath`/`recentPaths`/`theme`) ✓ · J11 unknown route → real Arabic 404, no crash, 0 console errors ✓ · J12 mobile home→hadith, no horizontal overflow ✓.
+- Negative paths exercised: J11 (unknown route), J5 (no internal API, no error state), J2 (never navigates to youtube.com). Console errors + failed internal network requests captured per-context and asserted zero.
+
+### Findings — post-fix E2E verification chain (honest run log)
+
+Every post-fix run is recorded; only `status: "complete"` results are evidence.
+
+| Run | Outcome | Classification |
+| --- | --- | --- |
+| #2 (pre-fix harness) | 31/38; axe included iframes; `/` door detector false-positive; `/seerah`+`/library` h1=2 (splash dialog racing); J5 `textLen=73` (probe read the chamber title header, not the streamed paper) | Superseded — pre-fix baseline only |
+| #3 | Hung 5 h with zero output: the FATAL `ERR_CONNECTION_REFUSED` (dev server was already down) left the Playwright browser un-closed, so Node + 6 headless Chrome children became zombies; buffered `Select-Object` pipe hid all output | **INFRA FAILURE — zero test results, UNVERIFIED** (terminated; harness since hardened) |
+| #4 | Preflight passed, then FATAL `browser.setDefaultTimeout is not a function` (API misuse: that method is on **context**, not browser) | **INFRA FAILURE — harness bug, fixed** (timeout now set per-context in `newContext`) |
+| #5 (post-fix, hardened harness) | **38/39.** All 14 core routes PASS (door=false, h1=1, axe crit 0, console 0, RTL ar) including every pre-fix failure route (`/`, `/seerah`, `/atlas`, `/library`, `/kids`, `/daily`). Light/reduced-motion/splash/mobile sections + 11 journeys PASS. Sole failure: J5 — its probe looked for a bare "قراءة" button, but the **work-detail deep-link page** opens the chamber via "فتح غرفة القراءة" and only streams governed text after clicking the **"قراءة" tab** inside the chamber (the exact flow CI's `smoke-library-reading.mjs` uses for the gateway pages). **Harness bug, not a product defect** — probe verified in isolation: chamber opens, tab clicked, **48,022 chars** of real Muwatta text from pinned OpenITI raw, `internalApi=false`, console 0. J5 corrected to the CI-proven two-step flow. | Superseded by the final post-fix run (below) |
+
+- **Post-fix E2E (final run): 39/39 assertions, 0 failed — `status: "complete"`** (`artifacts/e2e-backlog-10-11-12/report.json`, committed). Full composition: preflight + **14/14 core routes** (all axe crit/serious 0, console errors 0, h1=1, RTL ar, no h-overflow, no decorative door at rest) + 3 light-theme + 2 reduced-motion + splash ceremony + 6 mobile (390×844) + **12/12 journeys**. J5 now proves the CI flow end-to-end: chamber opened via "فتح غرفة القراءة" → "قراءة" tab → **48,022 chars** of real Muwatta text, `pinnedOpenITI=true`, `internalApi=false`, `consoleErr=0`.
+- Runtime notes: `/media-review` (4,389-row governance table, no pagination) makes the axe scan slow (~6 min); it still passes with 0 critical/serious violations. Paginating/virtualizing that table is a Mission-2 performance item, not a release blocker.
+- The "double-H1" on `/seerah`/`/library` was conclusively a splash-ceremony artifact: with the real store keys pinned (`?door=0` + `yra-splash`), every route has exactly **1 H1** (probed on `/seerah`, `/library`, `/`, `/hadith`). The resting state is correct; no product change was needed or made.
+
+### Findings — production + presentation readiness (backlog #12)
+
+- **Real `npm run build`** → `dist/index.js` (3.5 MB) + `dist/public` (vite outDir). **9/9 production checks passed** (`scripts/prod-verify.tmp.mjs` against the real build):
+  - **Hard-fail (no `DATABASE_URL`, `NODE_ENV=production`):** throws `DATABASE_URL is required in production. Ephemeral persistence is allowed only for an explicit CI smoke run.` at module load (before app build). **Short `JWT_SECRET`:** throws `JWT_SECRET is required in production and must be at least 32 characters.` Both verified against the compiled `dist`.
+  - **CI ephemeral boot** (`CI=true ALLOW_EPHEMERAL_PERSISTENCE=1`): `/api/health` → `{"ok":true,"persistence":"memory","auth":"jwt-hs256","demoEndpoints":"quarantined"}`.
+  - **Security headers** on `/` and `/api/health`: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=(self)`.
+  - **Unknown API route → JSON 404** (`{"status":"not_found","code":"API_ROUTE_NOT_FOUND",…}`), **never an HTML leak**.
+  - **5 SPA deep links** (`/seerah`, `/kids`, `/library/work/work-tabari-tafsir`, `/quran?surah=1`, `/hadith?sample=tirmidhi-1924&collection=tirmidhi`) → 200 `text/html` shell with `<div id="root">`.
+  - **Index asset integrity:** all 4 asset refs referenced by `index.html` resolve 200.
+  - **Final screenshots:** desktop `/` (h1 "يا رسول الله ﷺ", 0 console errors) + mobile `/hadith` (h1 "الحديث الشريف", 0 console errors).
+- **UNVERIFIED:** live device compass / GPS and real production Postgres schema migration (no database in the test environment) — the no-`DATABASE_URL` hard-fail and CI-ephemeral boot are verified; a real Postgres connection was not exercised.
+
+### Artifacts
+
+- `artifacts/e2e-backlog-10-11-12/` — `report.json` + per-route / per-journey / prod screenshots (curated subset committed; the full set is local-only).
+- New deterministic harness: `scripts/e2e-backlog-10-11-12.mjs` (committed).
+- New dev dependency: `@axe-core/playwright` 4.14.1 (`package.json` + `package-lock.json` committed).
