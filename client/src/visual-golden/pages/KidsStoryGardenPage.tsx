@@ -319,7 +319,7 @@ export function KidsStoryGardenPage() {
                           >
                             <span className={styles.storyChipTitle}>{book.story.titleAr}</span>
                             <small>
-                              {ageBandLabel(book.story.ageBand)}
+                              {ageBandLabel(book.story.ageBand)} · {book.story.readingMinutesLabel}
                               {storySeen ? " · فُتحت" : ""}
                             </small>
                             <BookOpen size={13} aria-hidden="true" />
@@ -346,9 +346,10 @@ export function KidsStoryGardenPage() {
           <h2 id="kids-garden-governance">حدود المحتوى</h2>
           <p>
             كل الحكايات تكييفات أصلية للمنصة من فهرس تكييفات الأطفال المحكوم،
-            وكلها موسومة بمراجعة علمية معلّقة. لا يصوّر المشهد النبي ﷺ ولا أي
-            شخصية محددة، والنجوم والفراشات والعمارة زخرفية لا تحمل ادعاءً
-            تاريخيًا.
+            وكلها موسومة بمراجعة علمية معلّقة. لكل حكاية لوحة أصلية منشأة
+            بالذكاء الاصطناعي ومراجعة بصريًا، بلا أشخاص، ومسجلة ببصمة SHA-256 في
+            بيان الأصول. لا يصوّر المشهد النبي ﷺ ولا أي شخصية محددة، والنجوم
+            والفراشات والعمارة زخرفية لا تحمل ادعاءً تاريخيًا.
           </p>
         </div>
         <span className={styles.governanceTag}>
@@ -361,8 +362,11 @@ export function KidsStoryGardenPage() {
         <StoryTheatre
           title={current.titleAr}
           image={current.img}
-          summary={current.summaryAr}
+          content={current.content}
           ageBand={ageBandLabel(current.ageBand)}
+          readingLevelLabel={current.readingLevelLabelAr}
+          minutesLabel={current.readingMinutesLabel}
+          wordCount={current.readingWordCount}
           adaptationLabel={current.adaptationLabel}
           editorialStatus={current.editorialStatus}
           reviewStatus={current.reviewStatus}

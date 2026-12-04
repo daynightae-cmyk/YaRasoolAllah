@@ -1,14 +1,28 @@
-import { art } from "@/visual-golden/mock/art";
 import {
   childrenAdaptationRegistry,
   mediaAssetRegistry,
   workRegistry,
   type ChildrenAdaptationRecord,
 } from "@shared/knowledge-registry";
+import {
+  KIDS_READING_LEVELS,
+  getKidsStoryContent,
+  storyMinutesLabel,
+  storyReadingStats,
+  type KidsStoryContent,
+} from "@shared/kids-stories";
 import { sourceRegistry } from "@shared/source-registry";
 
 export interface KidsStory extends ChildrenAdaptationRecord {
+  /** Original per-story illustration plate (never a shared category image). */
   img: string;
+  /** Full authored reader content. Rendering a card without it is a bug. */
+  content: KidsStoryContent;
+  hookAr: string;
+  readingLevel: KidsStoryContent["readingLevel"];
+  readingLevelLabelAr: string;
+  readingMinutesLabel: string;
+  readingWordCount: number;
 }
 
 export interface KidsAdaptationSource {
@@ -16,18 +30,28 @@ export interface KidsAdaptationSource {
   titleAr: string;
 }
 
-const ART_BY_AGE: Record<ChildrenAdaptationRecord["ageBand"], string> = {
-  "6-8": art.storyReading,
-  "9-12": art.storyHijrah,
-  "13-15": art.storyCamel,
-};
-
-const ART_FALLBACK = [art.storyReading, art.storyHijrah, art.storyCamel, art.storyAnimals, art.kidsRead];
-
-export const KIDS_STORIES: KidsStory[] = childrenAdaptationRegistry.map((adaptation, index) => ({
-  ...adaptation,
-  img: ART_BY_AGE[adaptation.ageBand] ?? ART_FALLBACK[index % ART_FALLBACK.length],
-}));
+export const KIDS_STORIES: KidsStory[] = childrenAdaptationRegistry.map((adaptation) => {
+  const content = getKidsStoryContent(adaptation.adaptationId);
+  if (!content) {
+    // Fail loudly: a registered adaptation without authored content must never
+    // silently fall back to a registry summary or a stock image.
+    throw new Error(`missing kids story content for ${adaptation.adaptationId}`);
+  }
+  if (!content.illustration.file.startsWith("/visual-golden/art/stories/")) {
+    throw new Error(`story ${adaptation.adaptationId} is missing its own plate`);
+  }
+  const stats = storyReadingStats(content);
+  return {
+    ...adaptation,
+    img: content.illustration.file,
+    content,
+    hookAr: content.hookAr,
+    readingLevel: content.readingLevel,
+    readingLevelLabelAr: KIDS_READING_LEVELS[content.readingLevel].labelAr,
+    readingMinutesLabel: storyMinutesLabel(stats.estimatedMinutes),
+    readingWordCount: stats.words,
+  };
+});
 
 const REGISTERED_ADAPTATION_IDS = new Set(KIDS_STORIES.map((story) => story.adaptationId));
 
@@ -57,7 +81,8 @@ export function shouldCountColoringSession(hasInteracted: boolean, alreadyCounte
 }
 
 export function ageBandLabel(ageBand: ChildrenAdaptationRecord["ageBand"]): string {
-  return `${ageBand} سنوات`;
+  // Bidi isolates keep "13-15" in visual LTR order inside RTL Arabic copy.
+  return `\u2066${ageBand}\u2067 سنوات`;
 }
 
 const KIDS_REVIEW_STATUS_LABELS: Record<string, string> = {
