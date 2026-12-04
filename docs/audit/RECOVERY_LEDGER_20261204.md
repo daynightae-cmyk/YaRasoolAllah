@@ -1,0 +1,121 @@
+# Recovery Ledger — Grand Autonomous Execution (2026-12-04)
+
+Created: 2026-12-04 (session continuation of `ses_dc5d15253ffeOCv6ccADzJM4Jp`,
+"Ya Rasool Allah platform content completion"). This ledger is the authoritative
+record of what was recovered, what is in progress, and what is already merged.
+It supersedes the stale ledgers dated 2026-11-02 (`docs/tasks/EXECUTION_LEDGER_CURRENT.md`,
+`docs/audit/EXECUTION_LEDGER.md`), which predate PRs #119–#127.
+
+## 1. Forensic baseline
+
+| Item | Value |
+|---|---|
+| Working directory | `K:\Knoux Projects\YaRasoolAllah\Base` |
+| Branch | `main` |
+| HEAD | `c7850a0b4dc8a44973dfd642e77cc0e2563984d0` |
+| `origin/main` | `c7850a0b4dc8a44973dfd642e77cc0e2563984d0` (synchronized, verified via `git fetch --prune`) |
+| Worktrees | single (this checkout); none other |
+| Stashes | none |
+| Open PRs | none (all 12 PRs #116–#127 MERGED; last merge #127 at 2026-12-04T01:41:25Z, head `9d869bf`) |
+| Active processes | dev server on :3000 (npm dev, running since 03:33); two `tsx server` API processes; NVIDIA visual-NIM helper processes (user's); no active story-generation job, no active E2E run |
+| Attached file | `C:\Users\day night\OneDrive\Desktop\حلل` = 35,334,905-byte JSON export of the previous OpenCode session (messages + tool results); reference only, outside repo, untouched |
+
+## 2. What is already merged into origin/main (PRs #116–#127)
+
+Kids in-platform TV (PR #123, head `f7df42b` — the `KidsTVRoom` / `KidsRemote` /
+`KidsCurtains` / `YouTubePlayer` architecture) — **merged**.
+The 3D story garden at `/kids/library` (PR #121) — merged.
+Daily wing: prayer guide, qibla compass, digital tasbih (PR #122) — merged.
+Kids dead-card → real local tools (PR #124), tafsir audio button (PR #125),
+dead surfaces removal (PR #126), backlog 7–12 six fixes + 39/39 E2E (PR #127) — merged.
+
+## 3. Local branches — classification (Phase 1.2)
+
+| Branch | Head | Ahead of main | Classification | Evidence |
+|---|---|---|---|---|
+| `feat/kids-story-garden` | `1a0763b` | 0 | **D — DUPLICATE** | ancestor of main via PR #121 merge `454c520` |
+| `feat/batch1b-pixel-parity` | `5ccf858` | 0 | **D — DUPLICATE** | ancestor of main (merge-base = head) |
+| `archive/batch1b-pixel-parity` | `5ccf858` | 0 | **D — DUPLICATE** | same head as above |
+| `feat/batch1-visual-parity` | `84672fa` | 0 | **D — DUPLICATE** | ancestor of main |
+| `feat/batch3-product-completeness` | `20032ae` | **1** | **A — READY TO INTEGRATE** | unique commit `20032ae` "honest null-state for work-sadi-tafsir" — the only non-main commit across all branches |
+| `archive/batch3-product-completeness` | `20032ae` | **1** | **A — READY TO INTEGRATE** (same head as feat/batch3) | same unique commit |
+
+`git fsck --unreachable` commits (`9d869bf`, `d735522`, `cf438a5`, etc.) are the
+pre-merge head SHAs of already-merged PRs #127/#123/#125 — not lost work.
+
+### Disposition of `20032ae`
+
+The commit's intended content is **already present in origin/main**:
+
+- `client/src/pages/SeerahPage.tsx:292` → `work.openitiWorkUri ?? "لا نسخة رقمية معتمدة"` — present.
+- `client/src/pages/SourcesPage.tsx:1034` → same honest null-state — present.
+- `scripts/sadi-tafsir-honest-null.test.ts` — present in main; only byte difference
+  vs the branch is the trailing newline at EOF (EOL nit, no semantic change).
+
+Therefore the branch adds **no new functionality**; it is re-classified
+**D — DUPLICATE (already absorbed)** and its branches must NOT be merged (a merge
+would only revert the EOF-newline convention). The branches are left in place
+(no deletion per directive); a PR is unnecessary and would be noise.
+
+## 4. Uncommitted working tree (Phase 0 recovery target)
+
+The working tree holds one coherent, **complete** implementation batch:
+**the 45-story children's narrative transformation** (the last in-flight work
+before this session was stopped mid-verification).
+
+Modified (8 tracked files):
+
+| File | Change |
+|---|---|
+| `shared/kids-stories/*` (NEW, 7 files, untracked) | Full authored content for all 45 stories: scenes, hooks, activities, provenance, reading levels |
+| `client/public/visual-golden/art/stories/*` (NEW, 46 files: 45 plates + manifest.json) | Per-story original illustrations + SHA-256 provenance manifest |
+| `client/src/visual-golden/services/kids.ts` | `KIDS_STORIES` now requires real content (fails loudly), per-story plates, RTL-isolated `ageBandLabel` (`⁦…⁧`) |
+| `client/src/visual-golden/components/present/StoryTheatre.tsx` | Full reader: portal dialog, progress bar, resume position, font sizing, read-aloud, activities, provenance |
+| `client/src/visual-golden/components/present/present.module.css` | Reader styles (+475 lines) |
+| `client/src/visual-golden/pages/KidsPage.tsx` | "مكتبة الحكايات" (replaces the film-hall framing for stories), reading-level + minutes metadata, hook text |
+| `client/src/visual-golden/pages/KidsStoryGardenPage.tsx` | Age-band + minutes chip, per-story provenance copy, full-content reader wiring |
+| `package.json` / `scripts/capture-visual-evidence.mjs` / `scripts/kids-garden.test.ts` | Test-suite additions (`kids-story-content.test.ts`), updated regression expectations |
+
+Untracked evidence (keep): `artifacts/kids-stories-v2/**` (desktop/tablet/mobile
+captures, contact sheets, `deep/age-chip-check.png`), `artifacts/phase2-audit/**`
+(13 worship-tool captures), `artifacts/e2e-backlog-10-11-12/journey-*` &
+`route-*` & `mobile--*` (19 new capture files; 11 of the 30 in that directory are
+new vs main).
+
+Untracked disposable (Phase 2 candidates, to be inventoried): 31
+`scripts/*.tmp.{mjs,mts,ts}` helper scripts (~all one-shot capture/patch tooling),
+`scripts/story-content-verify.tmp.mts` (created this session).
+
+## 5. Verification performed before commit
+
+| Gate | Result |
+|---|---|
+| `npx tsc --noEmit` | PASS (0 errors) |
+| `npx tsx --test scripts/kids-story-content.test.ts kids-story-garden kids-page-composition kids-theatre-truth kids-player-policy kids-attribution kids-discovery-recovery kids-world-topics` | 77/77 PASS |
+| Story content completeness (45/45) | PASS — scenes 4–7 per story, words 115–349, ≥3 activities each, hook + rationale + provenance all present, 100% registry coverage both directions |
+| Illustration integrity | 45/45 plates present, **45/45 SHA-256 match manifest**, 0 extra files, 0 missing |
+| Runtime: `/kids` (localhost:3000) | h1 correct, zero console errors, chips render `⁦9-12⁧ سنوات · قراءة نامية · 3 دقائق تقريبًا` (RTL bidi isolates correct), reader dialog opens, progressbar 0%, read-aloud degrades honestly |
+| Runtime: `/kids/library` garden | 3D canvas present, 12 gates, 45 stories, 12/12 topics opened chip text correct |
+| Runtime: `/noor?ceremony=0` | theatre present, real player wired (3,517-item governed catalog), categories, queue, lighting controls |
+| Last stopped task (age-range RTL) | **CLOSED**: fix applied (U+2066/U+2067 isolates in `ageBandLabel`) and visually verified — `artifacts/kids-stories-v2/deep/age-chip-check.png` shows `13-15` in correct LTR order inside RTL copy |
+
+## 6. What is genuinely missing / unresolved
+
+- Noor Theatre immersive auditorium (Phase 3) — not yet started; existing theatre
+  is functional (real player, catalog, queue) but the hall exploration is a
+  2D hero composition, not the cinematic auditorium with seated audience.
+- Platform-wide Phase 4/5/6/7 audit & transformation — not yet started in this session.
+- E2E suite (`e2e-backlog-10-11-12`) was re-run for 39/39 **before** this story batch
+  was written (committed in #127); it must be re-run after the story batch is merged.
+- Production environment (Vercel `DATABASE_URL`/`JWT_SECRET`, TASK 001/002) remains
+  owner-blocked as of the last ledger; not touched here.
+- The 31 tmp scripts: individually to be classified E or kept-as-tooling during Phase 2.
+
+## 7. Next action (this session)
+
+1. Commit the story batch on a branch; open PR; verify gates (tsc, full
+   `test:p0`, build); merge after green; verify resulting `origin/main` SHA.
+2. Re-run the 39-case E2E evidence sweep post-merge.
+3. Phase 2: storage inventory + cleanup manifest (evidence-driven, no blind clean).
+4. Phase 3: Noor Theatre immersive auditorium.
+5. Phase 4–7: platform-wide transformation, media architecture, content, devices, a11y.
