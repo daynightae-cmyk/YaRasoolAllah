@@ -145,6 +145,10 @@ function shouldShowDoor(active: boolean, wing: Wing, reducedMotion: boolean): bo
   const forced = forcedDoorPreference();
   if (forced === "0") return false;
   if (forced === "1") return !splashCeremonyActive();
+  // The home page IS the landing surface: its hero must never be blocked by a
+  // full-screen gate. Inner wings keep the first-visit doorway; the home
+  // threshold remains reachable on demand via ?door=1.
+  if (wing === "home") return false;
   if (splashCeremonyActive()) return false;
   return !hasSeenDoor(wing);
 }

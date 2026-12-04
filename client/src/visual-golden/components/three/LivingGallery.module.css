@@ -23,12 +23,20 @@
   height: 150px;
   display: flex;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
-  padding-bottom: 22px;
+  padding: 0 14px 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 163, 115, 0.4) transparent;
   background: linear-gradient(to bottom, transparent 0%, rgba(7, 12, 10, 0.85) 100%);
   pointer-events: none;
 }
+
+.hud::-webkit-scrollbar { height: 6px; }
+.hud::-webkit-scrollbar-thumb { background: rgba(212, 163, 115, 0.35); border-radius: 3px; }
+.hud::-webkit-scrollbar-track { background: transparent; }
 
 .card {
   pointer-events: auto;
