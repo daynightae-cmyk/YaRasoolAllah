@@ -73,17 +73,17 @@
           {
             "seconds": 2,
             "duration": 2166,
-            "updatedAt": 1796380601878
+            "updatedAt": 1796416147720
           },
           {
-            "seconds": 7,
+            "seconds": 6,
             "duration": 2166,
-            "updatedAt": 1796380605881
+            "updatedAt": 1796416151590
           },
           {
-            "seconds": 15,
+            "seconds": 14,
             "duration": 2166,
-            "updatedAt": 1796380614066
+            "updatedAt": 1796416159566
           }
         ],
         "advancing": true
@@ -96,26 +96,26 @@
         {
           "seconds": 2,
           "duration": 2166,
-          "updatedAt": 1796380601878
+          "updatedAt": 1796416147720
         },
         {
-          "seconds": 7,
+          "seconds": 6,
           "duration": 2166,
-          "updatedAt": 1796380605881
+          "updatedAt": 1796416151590
         },
         {
-          "seconds": 15,
+          "seconds": 14,
           "duration": 2166,
-          "updatedAt": 1796380614066
+          "updatedAt": 1796416159566
         }
       ],
-      "savedSeconds": 15
+      "savedSeconds": 14
     }
   },
   "resume": {
-    "chipSeconds": 15,
+    "chipSeconds": 38,
     "afterResume": {
-      "seconds": 19,
+      "seconds": 42,
       "duration": 2166
     }
   },
