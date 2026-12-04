@@ -18,7 +18,6 @@ import {
   GraduationCap,
   ScrollText,
   Sparkles,
-  Play,
 } from "lucide-react";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -503,10 +502,10 @@ export function KidsPage() {
               ))}
             </div>
             <div className={styles.filmsHallHead}>
-              <span className={styles.filmsHallKicker}><Film size={15} aria-hidden="true" /> واحة سينما السيرة · إنتاج المنصة</span>
-              <h2>قاعة أفلام السيرة النبوية</h2>
+              <span className={styles.filmsHallKicker}><BookOpen size={15} aria-hidden="true" /> حكايات الأطفال · إنتاج المنصة</span>
+              <h2>مكتبة الحكايات</h2>
             </div>
-            <ul className={styles.filmGrid} aria-label="قاعة أفلام السيرة النبوية">
+            <ul className={styles.filmGrid} aria-label="مكتبة حكايات الأطفال">
               {visibleStories.map((story, index) => {
                 const isSeen = seen.includes(story.adaptationId);
                 const isCurrent = story.adaptationId === activeAdaptationId;
@@ -521,9 +520,9 @@ export function KidsPage() {
                       <div className={styles.filmPosterWrap}>
                         <img className={styles.filmPoster} src={story.img} alt="" loading="lazy" decoding="async" />
                         <div className={styles.filmPlay} aria-hidden="true">
-                          <Play size={18} />
+                          <BookOpen size={18} />
                         </div>
-                        <span className={styles.seeramBadge}><Star size={12} aria-hidden="true" /> سيرة</span>
+                        <span className={styles.seeramBadge}><Star size={12} aria-hidden="true" /> حكاية</span>
                         {story.productionLabel === "platform_original" ? (
                           <span className={styles.filmChannel} title={story.productionNote}>
                             <span className={styles.filmDot} aria-hidden="true" /> إنتاج المنصة
@@ -534,11 +533,12 @@ export function KidsPage() {
                         <h3>{story.titleAr}</h3>
                         <div className={styles.filmMeta}>
                           <span>{ageBandLabel(story.ageBand)}</span>
+                          <span>· {story.readingLevelLabelAr}</span>
+                          <span>· {story.readingMinutesLabel}</span>
                           {topic ? <span>· {topic.labelAr}</span> : null}
-                          {story.sourceIds.length > 0 ? <span>· {story.sourceIds.length} مصادر</span> : null}
                           {isSeen ? <span className={styles.adaptSeen}>· فُتحت</span> : null}
                         </div>
-                        <p>{story.summaryAr}</p>
+                        <p>{story.hookAr}</p>
                         <button
                           type="button"
                           className="btn-gold"
@@ -548,9 +548,9 @@ export function KidsPage() {
                             markSeen(story.adaptationId);
                             setTheatre(true);
                           }}
-                          aria-label={`فتح ${story.titleAr}`}
+                          aria-label={`اقرأ الحكاية: ${story.titleAr}`}
                         >
-                          ابدأ الفيلم
+                          اقرأ الحكاية
                         </button>
                       </div>
                     </article>
@@ -746,8 +746,11 @@ export function KidsPage() {
         <StoryTheatre
           title={current.titleAr}
           image={current.img}
-          summary={current.summaryAr}
+          content={current.content}
           ageBand={ageBandLabel(current.ageBand)}
+          readingLevelLabel={current.readingLevelLabelAr}
+          minutesLabel={current.readingMinutesLabel}
+          wordCount={current.readingWordCount}
           adaptationLabel={current.adaptationLabel}
           editorialStatus={current.editorialStatus}
           reviewStatus={current.reviewStatus}

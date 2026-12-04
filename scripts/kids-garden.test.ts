@@ -116,7 +116,7 @@ describe("the garden wires the activity honestly", () => {
   it("read-aloud is opt-in device speech reading the same governed text", () => {
     assert.match(theatre, /data-visual="kids-read-aloud"/);
     assert.match(theatre, /new SpeechSynthesisUtterance\(readAloudText\)/);
-    assert.match(theatre, /const readAloudText = \[title, summary\]\.filter\(Boolean\)\.join\("\. "\)/);
+    assert.match(theatre, /const readAloudText = \[title, \.\.\.content\.scenes\.map\(\(scene\) => `\$\{scene\.headingAr\}\. \$\{scene\.bodyAr\}`\)\]\.join\("\. "\)/);
     assert.match(theatre, /utterance\.lang = "ar"/);
     assert.match(theatre, /aria-pressed=\{speaking\}/);
     // Only offered when an Arabic-capable voice actually exists (async voices watched).
@@ -132,6 +132,21 @@ describe("the garden wires the activity honestly", () => {
     assert.match(theatre, /window\.speechSynthesis\.cancel\(\)/);
     // The existing no-approved-media honesty line stays intact.
     assert.match(theatre, /الوسائط المعتمدة \(فيديو\/صوت\) غير متوفرة بعد/);
+  });
+
+  it("the reader renders the whole story, keeps position, and offers real activities", () => {
+    assert.match(theatre, /content\.scenes\.map\(/);
+    assert.match(theatre, /content\.activities\.map\(/);
+    assert.match(theatre, /role="progressbar"/);
+    assert.match(theatre, /aria-modal="true"/);
+    // Resume is a measured scroll ratio on this device, never a completion claim.
+    assert.match(theatre, /yra-kids-reader-pos-v1/);
+    assert.match(theatre, /shell\.scrollTop = saved \* Math\.max\(1, shell\.scrollHeight - shell\.clientHeight\)/);
+    assert.match(theatre, /data-visual="kids-reader-tools"/);
+    assert.match(theatre, /تصغير خط الحكاية/);
+    assert.match(theatre, /تكبير خط الحكاية/);
+    // No autoplay: speech only starts from the explicit toggle.
+    assert.match(theatre, /const toggleReadAloud = \(\) =>/);
   });
 
   it("parent guidance distinguishes fiction from history and claims no certification", () => {

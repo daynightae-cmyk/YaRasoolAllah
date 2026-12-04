@@ -1,0 +1,33 @@
+{
+  "results": [
+    {
+      "label": "desktop",
+      "h1": 1,
+      "scenes": 4,
+      "overflow": 0,
+      "progress": "55",
+      "title": "الرحمة تبدأ من البيت",
+      "errors": []
+    },
+    {
+      "label": "tablet",
+      "h1": 1,
+      "scenes": 4,
+      "overflow": 0,
+      "progress": "55",
+      "title": "الرحمة تبدأ من البيت",
+      "errors": []
+    },
+    {
+      "label": "mobile",
+      "h1": 1,
+      "scenes": 4,
+      "overflow": 0,
+      "progress": "55",
+      "title": "الرحمة تبدأ من البيت",
+      "errors": [
+        "Permissions policy violation: compute-pressure is not allowed in this document."
+      ]
+    }
+  ]
+}

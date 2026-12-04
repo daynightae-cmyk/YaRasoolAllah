@@ -1,0 +1,211 @@
+{
+  "results": [
+    {
+      "label": "mobile-375",
+      "title": "الرحمة تبدأ من البيت",
+      "heroAlt": true,
+      "sceneCount": 4,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "axeViolations": [],
+      "tapSmall": [],
+      "font": {
+        "beforeFont": "16.8px",
+        "afterFont": "18.88px",
+        "fontStore": "2",
+        "restoredFont": "18.88px"
+      },
+      "resume": {
+        "storedRatio": 0.9688473520249221,
+        "restored": 97,
+        "resumeNote": 1,
+        "closed": true
+      },
+      "errors": []
+    },
+    {
+      "label": "mobile-393",
+      "title": "الرحمة تبدأ من البيت",
+      "heroAlt": true,
+      "sceneCount": 4,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "axeViolations": [],
+      "tapSmall": [],
+      "font": {
+        "beforeFont": "16.8px",
+        "afterFont": "18.88px",
+        "fontStore": "2",
+        "restoredFont": "18.88px"
+      },
+      "resume": {
+        "storedRatio": 0.4491017964071856,
+        "restored": 47,
+        "resumeNote": 1,
+        "closed": true
+      },
+      "errors": []
+    },
+    {
+      "label": "mobile-430",
+      "title": "الرحمة تبدأ من البيت",
+      "heroAlt": true,
+      "sceneCount": 4,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "axeViolations": [],
+      "tapSmall": [],
+      "font": {
+        "beforeFont": "16.8px",
+        "afterFont": "18.88px",
+        "fontStore": "2",
+        "restoredFont": "18.88px"
+      },
+      "resume": {
+        "storedRatio": 0.4909983633387889,
+        "restored": 47,
+        "resumeNote": 1,
+        "closed": true
+      },
+      "errors": []
+    },
+    {
+      "label": "tablet-768",
+      "title": "الرحمة تبدأ من البيت",
+      "heroAlt": true,
+      "sceneCount": 4,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "axeViolations": [],
+      "tapSmall": [],
+      "font": {
+        "beforeFont": "16.8px",
+        "afterFont": "18.88px",
+        "fontStore": "2",
+        "restoredFont": "18.88px"
+      },
+      "resume": {
+        "storedRatio": 1,
+        "restored": 100,
+        "resumeNote": 1,
+        "closed": true
+      },
+      "errors": []
+    },
+    {
+      "label": "tablet-1024",
+      "title": "الرحمة تبدأ من البيت",
+      "heroAlt": true,
+      "sceneCount": 4,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "axeViolations": [],
+      "tapSmall": [],
+      "font": {
+        "beforeFont": "16.8px",
+        "afterFont": "18.88px",
+        "fontStore": "2",
+        "restoredFont": "18.88px"
+      },
+      "resume": {
+        "storedRatio": 1,
+        "restored": 100,
+        "resumeNote": 1,
+        "closed": true
+      },
+      "errors": []
+    },
+    {
+      "label": "desktop-1280",
+      "title": "الرحمة تبدأ من البيت",
+      "heroAlt": true,
+      "sceneCount": 4,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "axeViolations": [],
+      "tapSmall": [],
+      "font": {
+        "beforeFont": "16.8px",
+        "afterFont": "18.88px",
+        "fontStore": "2",
+        "restoredFont": "18.88px"
+      },
+      "resume": {
+        "storedRatio": 0.6701414743112435,
+        "restored": 67,
+        "resumeNote": 1,
+        "closed": true
+      },
+      "errors": []
+    },
+    {
+      "label": "desktop-1366",
+      "title": "الرحمة تبدأ من البيت",
+      "heroAlt": true,
+      "sceneCount": 4,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "axeViolations": [],
+      "tapSmall": [],
+      "font": {
+        "beforeFont": "16.8px",
+        "afterFont": "18.88px",
+        "fontStore": "2",
+        "restoredFont": "18.88px"
+      },
+      "resume": {
+        "storedRatio": 0.8042895442359249,
+        "restored": 80,
+        "resumeNote": 1,
+        "closed": true
+      },
+      "errors": []
+    },
+    {
+      "label": "desktop-1440",
+      "title": "الرحمة تبدأ من البيت",
+      "heroAlt": true,
+      "sceneCount": 4,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "axeViolations": [],
+      "tapSmall": [],
+      "font": {
+        "beforeFont": "16.8px",
+        "afterFont": "18.88px",
+        "fontStore": "2",
+        "restoredFont": "18.88px"
+      },
+      "resume": {
+        "storedRatio": 0.7240547063555913,
+        "restored": 72,
+        "resumeNote": 1,
+        "closed": true
+      },
+      "errors": []
+    },
+    {
+      "label": "desktop-1920",
+      "title": "الرحمة تبدأ من البيت",
+      "heroAlt": true,
+      "sceneCount": 4,
+      "pageOverflow": 0,
+      "readerOverflow": 0,
+      "axeViolations": [],
+      "tapSmall": [],
+      "font": {
+        "beforeFont": "16.8px",
+        "afterFont": "18.88px",
+        "fontStore": "2",
+        "restoredFont": "18.88px"
+      },
+      "resume": {
+        "storedRatio": 0.8466603951081844,
+        "restored": 85,
+        "resumeNote": 1,
+        "closed": true
+      },
+      "errors": []
+    }
+  ]
+}
