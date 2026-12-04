@@ -45,26 +45,36 @@ test("scope tabs sit above the full-width search deck", () => {
 });
 
 test("the six books are clickable shelf cards carrying real counts", () => {
-  assert.match(page, /data-visual="[^"]*hadith-collection-shelf[^"]*"/);
-  assert.match(page, /أبرز كتب الحديث/);
+  assert.match(page, /data-visual="hadith-collection-gallery"/);
+  assert.match(page, /كتب السنة الستة/);
   assert.match(page, /collection\.totalHadithCount\.toLocaleString\("ar-EG"\)/);
-  assert.match(page, /onClick=\{\(\) => setCollectionId\(collection\.id\)\}/);
+  assert.match(page, /setOpenHallId\(collection\.id\)/);
   // Local availability is derived per collection, not assumed.
   assert.match(page, /LOCAL_SAMPLES\.filter/);
-  assert.match(page, /sample\.collectionId === collection\.id/);
+  assert.match(page, /s\.collectionId === collection\.id/);
   assert.match(page, /\)\.length;/);
-  assert.match(page, /لا سجلات محلية بعد/);
-  assert.match(css, /\.countBadge/);
+  assert.match(page, /قريباً — لا عينات محلية بعد/);
+  assert.match(css, /\.collectionShelf/);
+  assert.match(css, /\.collectionCard/);
 });
 
-test("the collections shelf is a reading-book passage with no numbers on blocks", () => {
-  assert.match(page, /data-visual="[^"]*hadith-book-passage[^"]*"/);
-  assert.match(page, /bookSpread/);
-  assert.match(page, /bookPage/);
-  assert.match(page, /bookPageBlock/);
-  assert.ok(!page.includes("# رقم الحديث:"));
-  assert.match(css, /\.bookSpread/);
-  assert.match(css, /\.bookPageBlock/);
+test("the collections gallery shows six canonical books as clickable halls", () => {
+  assert.match(page, /data-visual="hadith-collection-gallery"/);
+  assert.match(page, /كتب السنة الستة/);
+  assert.match(page, /COLLECTIONS\.map/);
+  assert.match(page, /setOpenHallId\(collection\.id\)/);
+  assert.match(page, /collectionShelf/);
+  assert.match(page, /collectionCard/);
+  assert.match(page, /collectionCover/);
+  assert.match(page, /collectionBody/);
+  assert.match(page, /collectionMeta/);
+  // Local availability derived per collection.
+  assert.match(page, /LOCAL_SAMPLES\.filter/);
+  assert.match(page, /s\.collectionId === collection\.id/);
+  assert.match(page, /collection\.totalHadithCount\.toLocaleString\("ar-EG"\)/);
+  assert.match(css, /\.collectionShelf/);
+  assert.match(css, /\.collectionCard/);
+  assert.match(css, /\.collectionUnavailable/);
 });
 
 test("the browse deck has both rails and a feed of real records", () => {
