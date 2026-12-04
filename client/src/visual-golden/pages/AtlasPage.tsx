@@ -145,6 +145,7 @@ export function AtlasPage() {
   const [markerId, setMarkerId] = useState(LIVING_CAMPAIGNS[0].markers[0]?.id ?? "");
   const [showOverlays, setShowOverlays] = useState(false);
   const [showMarkers, setShowMarkers] = useState(true);
+  const [showForces, setShowForces] = useState(true);
   const [listMode, setListMode] = useState(false);
   const [observer3D, setObserver3D] = useState(false);
   const [observerFailed, setObserverFailed] = useState(false);
@@ -511,6 +512,10 @@ export function AtlasPage() {
               activeIds={phase.activeMarkerIds}
               showOverlays={showOverlays}
               showMarkers={showMarkers}
+              forces={campaign.forces}
+              phaseId={phase.id}
+              showForces={showForces}
+              reducedMotion={reducedMotion}
               onSelect={setMarkerId}
               onFocus={() => {
                 // Focus onto the selected marker; keeps current zoom scale.
@@ -758,7 +763,37 @@ export function AtlasPage() {
             <input type="checkbox" checked={showMarkers} onChange={() => setShowMarkers((value) => !value)} />
             العلامات
           </label>
-          <p>لوحة فنية للمناخ. العلامات تخطيطية. لا مقياس مسافة.</p>
+          {mode === "theatre" && campaign.forces ? (
+            <label>
+              <input type="checkbox" checked={showForces} onChange={() => setShowForces((value) => !value)} />
+              أعمدة الجهتين — نقاط مجرّدة
+            </label>
+          ) : null}
+          {mode === "theatre" && campaign.forces ? (
+            <div className={styles.forceLegend} data-visual="atlas-force-legend">
+              <ul>
+                {campaign.forces.sides.map((side, index) => {
+                  const present = campaign.forces!.columns.some(
+                    (column) => column.sideId === side.id && column.phases.includes(phase.id),
+                  );
+                  return (
+                    <li key={side.id} data-side={index} data-present={present ? "true" : "false"}>
+                      <span className={styles.forceSwatch} aria-hidden="true" />
+                      <span className={styles.forceMeta}>
+                        <strong>{side.nameAr}</strong>
+                        <em>{side.strengthAr}</em>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className={styles.forceNote}>{campaign.forces.noteAr}</p>
+              <p className={styles.forceSource}>
+                الأعداد منقولة عن {campaign.forces.sides[0]?.strengthSource ?? "كتب المغازي"} — لا تُرسم على اللوحة.
+              </p>
+            </div>
+          ) : null}
+          <p>لوحة فنية للمناخ. العلامات والأعمدة تخطيطية. لا مقياس مسافة ولا عدد مرسوم.</p>
         </aside>
 
         {mode === "theatre" && marker ? (
