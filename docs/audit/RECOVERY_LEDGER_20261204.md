@@ -111,11 +111,14 @@ Untracked disposable (Phase 2 candidates, to be inventoried): 31
   owner-blocked as of the last ledger; not touched here.
 - The 31 tmp scripts: individually to be classified E or kept-as-tooling during Phase 2.
 
-## 7. Next action (this session)
+## 7. Progress log (this session)
 
-1. Commit the story batch on a branch; open PR; verify gates (tsc, full
-   `test:p0`, build); merge after green; verify resulting `origin/main` SHA.
-2. Re-run the 39-case E2E evidence sweep post-merge.
-3. Phase 2: storage inventory + cleanup manifest (evidence-driven, no blind clean).
-4. Phase 3: Noor Theatre immersive auditorium.
-5. Phase 4–7: platform-wide transformation, media architecture, content, devices, a11y.
+- [x] Story batch committed → **PR #128** → CI green (quality, verify, verify-public-contracts, Vercel preview) → **squash-merged to origin/main @ `6b543a2`** (verified via `git pull --ff-only`).
+- [x] Phase 2 cleanup executed: 44 tmp scripts + `dist/` removed = **185.56 MB measured reclaimed** (K: free 6.97→7.16 GB). `npm run build` re-run PASS (29s) after removal. Full manifest: `docs/audit/CLEANUP_MANIFEST_20261204.md`.
+- [ ] 39-case E2E evidence sweep re-run post-merge (queued — pending the four redesign batches so the sweep captures final state; the previous 39/39 run is committed evidence for the pre-story tree).
+- [ ] Owner priorities (2026-12-04, in order of stated urgency):
+  1. **Historical Atlas** — must be fixed for phone, needs armies/forces, non-conventional design.
+  2. **Kids** — UI must be joyful, not dull.
+  3. **Hadith** — big dedicated collections/books with professional reading.
+  4. **Noor Theatre** — the TV in the hall must actually be working and the audience watching.
+  All four fold into the Grand Directive phases 3–7; execution is batched and parallel where safe.
