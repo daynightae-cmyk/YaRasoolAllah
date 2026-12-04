@@ -1,0 +1,25 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "comparedCount": 1,
+  "cases": [
+    {
+      "name": "refb-atlas-1672x941",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/atlas-armies/refb-atlas-1672x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 50.5164,
+          "rmse": 68.9941,
+          "maxDiff": 254,
+          "withinTolerancePct": 14.84,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/atlas/REF-16-relief-table-atlas.png"
+        }
+      ]
+    }
+  ]
+}

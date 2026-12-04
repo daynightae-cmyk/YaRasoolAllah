@@ -129,3 +129,48 @@ test("the composition stays responsive and motion-safe", () => {
   assert.match(css, /@media \(max-width: 720px\)[\s\S]*?\.eraRail \{ grid-column: 1 \/ -1; \}/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
+
+test("schematic force columns are present on the plate with attributed strengths", () => {
+  // Every living campaign declares forces with sides, columns, and an honesty note.
+  for (const campaign of LIVING_CAMPAIGNS) {
+    assert.ok(campaign.forces, `campaign ${campaign.id} must have forces`);
+    assert.ok(campaign.forces!.sides.length >= 1, `campaign ${campaign.id} needs at least one side`);
+    assert.ok(campaign.forces!.columns.length >= 1, `campaign ${campaign.id} needs at least one column`);
+    assert.ok(campaign.forces!.noteAr.length > 0, `campaign ${campaign.id} forces need an honesty note`);
+    // Each side has strength text and source (attributed, never drawn on plate).
+    for (const side of campaign.forces!.sides) {
+      assert.ok(side.strengthAr.length > 0, `side ${side.id} needs strengthAr`);
+      assert.ok(side.strengthSource.length > 0, `side ${side.id} needs strengthSource`);
+    }
+    // Columns either have a route (polyline of waypoints) or a campAt (standing dots),
+    // and are bound to specific phases — they don't appear everywhere.
+    for (const column of campaign.forces!.columns) {
+      const hasRoute = !!column.route && column.route.length > 0;
+      const hasCamp = !!column.campAt;
+      assert.ok(hasRoute || hasCamp, `column ${column.id} needs route or campAt`);
+      assert.ok(column.phases.length > 0, `column ${column.id} must appear in at least one phase`);
+      for (const phaseId of column.phases) {
+        const phase = campaign.phases.find((p) => p.id === phaseId);
+        assert.ok(phase, `column ${column.id} references unknown phase ${phaseId}`);
+      }
+    }
+  }
+  // The theatre component receives and renders the columns.
+  assert.match(page, /forces=\{campaign\.forces\}/);
+  assert.match(page, /phaseId=\{phase\.id\}/);
+  assert.match(page, /showForces=\{showForces\}/);
+  assert.match(page, /reducedMotion=\{reducedMotion\}/);
+  // The layers panel contains the force toggle and the attributed legend.
+  assert.match(page, /setShowForces/);
+  assert.match(page, /أعمدة الجهتين — نقاط مجرّدة/);
+  assert.match(page, /data-visual="atlas-force-legend"/);
+  assert.match(css, /\.forceLegend/);
+  assert.match(css, /\.forceSwatch/);
+  assert.match(css, /\.forceMeta/);
+  assert.match(css, /\.forceNote/);
+  assert.match(css, /\.forceSource/);
+  // The columns layer respects prefers-reduced-motion.
+  const forcesCss = read("client/src/visual-golden/components/atlas/ForceColumns.module.css");
+  assert.match(forcesCss, /\.still/);
+  assert.match(forcesCss, /@media \(prefers-reduced-motion: reduce\)/);
+});

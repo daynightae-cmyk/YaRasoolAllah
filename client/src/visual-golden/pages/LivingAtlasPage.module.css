@@ -268,6 +268,74 @@
   line-height: 1.75;
   color: var(--text-muted);
 }
+/* Schematic force legend inside the layers panel: which side is on the plate
+   right now, and the reported strengths (attributed, never drawn on the map). */
+.forceLegend {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(236, 211, 139, 0.22);
+}
+.forceLegend ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.42rem;
+}
+.forceLegend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.5;
+  transition: opacity 240ms var(--ease-smooth);
+}
+.forceLegend li[data-present="true"] {
+  opacity: 1;
+}
+.forceSwatch {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.forceLegend li[data-side="0"] .forceSwatch {
+  background: radial-gradient(circle, #ffe6b0, #e8c17a 60%, rgba(232, 193, 122, 0));
+  box-shadow: 0 0 8px rgba(232, 193, 122, 0.7);
+}
+.forceLegend li[data-side="1"] .forceSwatch {
+  background: radial-gradient(circle, #d6ecf6, #8fb6c9 60%, rgba(143, 182, 201, 0));
+  box-shadow: 0 0 8px rgba(143, 182, 201, 0.65);
+}
+.forceMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.04rem;
+  min-width: 0;
+}
+.forceMeta strong {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.forceMeta em {
+  font-style: normal;
+  font-size: 0.66rem;
+  color: var(--text-gold);
+}
+.forceNote {
+  margin: 0.5rem 0 0;
+  font-size: 0.68rem !important;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.forceSource {
+  margin: 0.25rem 0 0;
+  font-size: 0.62rem !important;
+  line-height: 1.6;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
 .floatCard {
   position: absolute;
   z-index: 7;

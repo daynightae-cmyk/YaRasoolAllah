@@ -7,8 +7,9 @@ import {
   useRef,
   useState,
 } from "react";
-import type { AtlasMarker, OverlayPath, Weather } from "@/visual-golden/data/living-atlas";
+import type { AtlasMarker, CampaignForces, OverlayPath, Weather } from "@/visual-golden/data/living-atlas";
 import { CERTAINTY_LABEL } from "@/visual-golden/data/living-atlas";
+import { ForceColumns } from "./ForceColumns";
 import styles from "./LivingTerrainTheatre.module.css";
 import {
   applyTransform,
@@ -31,6 +32,14 @@ interface Props {
   activeIds: string[];
   showOverlays: boolean;
   showMarkers: boolean;
+  /** Schematic force columns for the active phase (theatre mode only). */
+  forces?: CampaignForces;
+  /** Active phase id used to filter which force columns are on the plate. */
+  phaseId?: string;
+  /** Whether the force-column layer is shown (default true). */
+  showForces?: boolean;
+  /** Honour the user's reduced-motion preference for the columns. */
+  reducedMotion?: boolean;
   /** Initial zoom scale (default 1). The theatre manages its own zoom state
    *  internally so that pan, wheel, pinch and reset share one authoritative
    *  transform state. */
@@ -65,6 +74,10 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
     activeIds,
     showOverlays,
     showMarkers,
+    forces,
+    phaseId,
+    showForces = true,
+    reducedMotion = false,
     initialZoom = 1,
     onSelect,
     onFocus,
@@ -461,6 +474,14 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
               );
             })
           : null}
+        {forces && phaseId ? (
+          <ForceColumns
+            forces={forces}
+            phaseId={phaseId}
+            show={showForces}
+            reduced={reducedMotion}
+          />
+        ) : null}
         <div className={styles.vignette} aria-hidden />
       </div>
     </div>

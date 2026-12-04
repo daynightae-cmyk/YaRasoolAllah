@@ -73,6 +73,49 @@ export interface Campaign {
   phases: AtlasPhase[];
   markers: AtlasMarker[];
   overlays: OverlayPath[];
+  forces?: CampaignForces;
+}
+
+/**
+ * Schematic force columns for the 2.5D plate theatre.
+ *
+ * Honesty contract (extends the campaign honesty notes above):
+ * - A column is a row of anonymous dots moving slowly along a route drawn in
+ *   the same illustration slots the markers use (percent of the plate, never
+ *   coordinates). The number of dots is decorative and NEVER a count.
+ * - Strengths shown in the legend are the numbers as reported in the sources
+ *   (carried from the Maghazi), quoted and attributed — the plate itself does
+ *   not render or count them.
+ * - No named units, no banners, no charges, no combat simulation, no people:
+ *   the columns simply stand, advance and re-form in a slow loop, the same way
+ *   the platform's ambient march columns do.
+ * - Columns appear only in the phases where the sources describe that side
+ *   being at that place; a phase with no described position shows no column.
+ */
+export interface ForceSide {
+  id: string;
+  nameAr: string;
+  strengthAr: string;
+  strengthSource: string;
+}
+
+export interface ForceColumn {
+  id: string;
+  sideId: string;
+  /** Schematic route waypoints in plate-percent space (0–100 both axes).
+   *  Dots are distributed along this line and drawn as a faint dashed guide.
+   *  Optional — a camp-only column uses `campAt` instead. */
+  route?: Array<{ x: number; y: number }>;
+  /** Optional standing-camp dot (plate percent). */
+  campAt?: { x: number; y: number };
+  /** Phase ids during which this column is present on the plate. */
+  phases: string[];
+}
+
+export interface CampaignForces {
+  noteAr: string;
+  sides: ForceSide[];
+  columns: ForceColumn[];
 }
 
 export const CERTAINTY_LABEL: Record<Certainty, string> = {
@@ -134,7 +177,7 @@ export const LIVING_CAMPAIGNS: Campaign[] = [
         id: "badr-water",
         titleAr: "الماء والمكان",
         bodyAr:
-          "يربط العرض بين خبر الماء والمشورة وبين أثر المطر المذكور في القرآن، من غير رسم معسكرات أو تحركات عسكرية.",
+          "يربط العرض بين خبر الماء والمشورة وبين أثر المطر المذكور في القرآن، من غير رسم معسكرات أو أشخاص؛ عمودا الجهتين نقاط مجرّدة تدلّان على السياق لا محاكاة قتال.",
         weather: "rain-afterglow",
         hourLabel: "ليل إلى فجر",
         activeMarkerIds: ["badr-wells", "badr-near-bank", "badr-maqam"],
@@ -244,6 +287,46 @@ export const LIVING_CAMPAIGNS: Campaign[] = [
         certainty: "schematic",
       },
     ],
+    forces: {
+      noteAr:
+        "عمودان مجرّدان من نقاط ضوء يدلّان على جهتي السند حول الوادي، لا صفوف مقاتلين ولا عدد مرسوم على اللوحة. الأعداد المذكورة منقولة كما وردت في كتب المغازي.",
+      sides: [
+        {
+          id: "badr-muslim",
+          nameAr: "جهة المدينة",
+          strengthAr: "٣١٣ – ٣١٧ رجلاً",
+          strengthSource: "كتب المغازي",
+        },
+        {
+          id: "badr-quraish",
+          nameAr: "جهة قريش",
+          strengthAr: "نحو ألف مقاتل و١٠٠ فرس",
+          strengthSource: "كتب المغازي",
+        },
+      ],
+      columns: [
+        {
+          id: "badr-col-muslim",
+          sideId: "badr-muslim",
+          route: [
+            { x: 26, y: 67 },
+            { x: 34, y: 63 },
+            { x: 42, y: 61 },
+          ],
+          phases: ["badr-water", "badr-criterion"],
+        },
+        {
+          id: "badr-col-quraish",
+          sideId: "badr-quraish",
+          route: [
+            { x: 82, y: 33 },
+            { x: 74, y: 39 },
+            { x: 66, y: 43 },
+          ],
+          phases: ["badr-water", "badr-criterion"],
+        },
+      ],
+    },
   },
   {
     id: "uhud",
@@ -267,7 +350,7 @@ export const LIVING_CAMPAIGNS: Campaign[] = [
         id: "uhud-wall",
         titleAr: "الجبل كحماية",
         bodyAr:
-          "يُعرض الجبل وجبل الرماة كمعلمين لفهم الرواية، بلا صفوف مقاتلين ولا محاكاة حركة.",
+          "يُعرض الجبل وجبل الرماة كمعلمين لفهم الرواية، مع عمودين مجرّدين يدلّان على الجهتين بلا صفوف مقاتلين ولا محاكاة قتال.",
         weather: "dust-afternoon",
         hourLabel: "نهار",
         activeMarkerIds: ["uhud-ridge", "uhud-archers", "uhud-maqam"],
@@ -367,6 +450,46 @@ export const LIVING_CAMPAIGNS: Campaign[] = [
         certainty: "schematic",
       },
     ],
+    forces: {
+      noteAr:
+        "عمودان مجرّدان يدلّان على جهتي السرد حول الجبل: خط المدينة عند سفحه، وعمود قريش من جهة السهل. نقاط ضوء لا أشخاص، وبلا محاكاة قتال.",
+      sides: [
+        {
+          id: "uhud-muslim",
+          nameAr: "جهة المدينة",
+          strengthAr: "٧٠٠ مقاتل",
+          strengthSource: "كتب المغازي",
+        },
+        {
+          id: "uhud-quraish",
+          nameAr: "جهة قريش",
+          strengthAr: "٣٠٠٠ مقاتل و٢٠٠ فرس",
+          strengthSource: "كتب المغازي",
+        },
+      ],
+      columns: [
+        {
+          id: "uhud-col-muslim",
+          sideId: "uhud-muslim",
+          route: [
+            { x: 30, y: 45 },
+            { x: 40, y: 40 },
+            { x: 48, y: 37 },
+          ],
+          phases: ["uhud-wall", "uhud-turn"],
+        },
+        {
+          id: "uhud-col-quraish",
+          sideId: "uhud-quraish",
+          route: [
+            { x: 72, y: 71 },
+            { x: 64, y: 65 },
+            { x: 58, y: 60 },
+          ],
+          phases: ["uhud-wall", "uhud-turn"],
+        },
+      ],
+    },
   },
   {
     id: "khandaq",
@@ -508,6 +631,46 @@ export const LIVING_CAMPAIGNS: Campaign[] = [
         certainty: "approximate",
       },
     ],
+    forces: {
+      noteAr:
+        "خط المرابطين خلف الخندق، وعمود الأحزاب من الشمال: نقاط مجرّدة بلا مخيمات مرسومة ولا أعداد على اللوحة. الأعداد منقولة كما وردت.",
+      sides: [
+        {
+          id: "khandaq-muslim",
+          nameAr: "المرابطون",
+          strengthAr: "نحو ٣٠٠٠ مرابط",
+          strengthSource: "كتب المغازي",
+        },
+        {
+          id: "khandaq-ahzab",
+          nameAr: "الأحزاب",
+          strengthAr: "نحو ١٠٬٠٠٠",
+          strengthSource: "كتب المغازي",
+        },
+      ],
+      columns: [
+        {
+          id: "khandaq-col-muslim",
+          sideId: "khandaq-muslim",
+          route: [
+            { x: 34, y: 46 },
+            { x: 50, y: 45 },
+            { x: 66, y: 46 },
+          ],
+          phases: ["khandaq-dig", "khandaq-hold", "khandaq-wind"],
+        },
+        {
+          id: "khandaq-col-ahzab",
+          sideId: "khandaq-ahzab",
+          route: [
+            { x: 44, y: 24 },
+            { x: 52, y: 26 },
+            { x: 60, y: 27 },
+          ],
+          phases: ["khandaq-hold", "khandaq-wind"],
+        },
+      ],
+    },
   },
   {
     id: "fath",
@@ -546,7 +709,7 @@ export const LIVING_CAMPAIGNS: Campaign[] = [
         id: "fath-pass-phase",
         titleAr: "الممر",
         bodyAr:
-          "تتحرك الإضاءة إلى الممر الجبلي فقط. لا ركب ولا هيئة ولا تمثيل لشخص النبي ﷺ.",
+          "تتحرك الإضاءة إلى الممر الجبلي فقط، ويظهر عمود مجرّد يدلّ على وجهة الدخول؛ لا ركب حقيقي ولا هيئة ولا تمثيل لشخص النبي ﷺ.",
         weather: "lamps-approach",
         hourLabel: "ما قبل الفجر",
         activeMarkerIds: ["fath-pass", "fath-basin", "fath-maqam"],
@@ -641,6 +804,36 @@ export const LIVING_CAMPAIGNS: Campaign[] = [
         certainty: "schematic",
       },
     ],
+    forces: {
+      noteAr:
+        "عمود واحد مجرّد يمثّل وجهة الدخول عبر الممر ثم استقراره عند بطن الوادي، لا استعراض قوة ولا ركب حقيقي. العدد منقول كما ورد في المغازي.",
+      sides: [
+        {
+          id: "fath-enter",
+          nameAr: "وفد الدخول",
+          strengthAr: "نحو ١٠٬٠٠٠ بكامل عتادهم",
+          strengthSource: "كتب المغازي",
+        },
+      ],
+      columns: [
+        {
+          id: "fath-col-march",
+          sideId: "fath-enter",
+          route: [
+            { x: 44, y: 22 },
+            { x: 48, y: 34 },
+            { x: 50, y: 46 },
+          ],
+          phases: ["fath-pass-phase"],
+        },
+        {
+          id: "fath-col-settled",
+          sideId: "fath-enter",
+          campAt: { x: 50, y: 54 },
+          phases: ["fath-dawn"],
+        },
+      ],
+    },
   },
 ];
 

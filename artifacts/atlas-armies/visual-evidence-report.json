@@ -1,0 +1,1000 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "reducedMotion": true,
+  "cases": [
+    {
+      "name": "atlas-1440-dark-rtl",
+      "path": "/atlas",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[role=\"tablist\"]",
+      "clickText": "مسرح الغزوات",
+      "scrollSelector": "[data-visual=\"atlas-theatre-evidence\"]",
+      "scrollOffset": -80,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/atlas-armies/atlas-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/atlas",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 2844,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheet_3wsy6_129",
+          "left": -60,
+          "right": 1664,
+          "width": 1724
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheetB_3wsy6_131",
+          "left": -60,
+          "right": 1664,
+          "width": 1724
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -44,
+          "right": 67,
+          "width": 111
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -29,
+          "right": 53,
+          "width": 82
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -29,
+          "right": 53,
+          "width": 82
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -152,
+          "right": -50,
+          "width": 102
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -138,
+          "right": -65,
+          "width": 73
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -138,
+          "right": -65,
+          "width": 73
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -282,
+          "right": -159,
+          "width": 124
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -268,
+          "right": -173,
+          "width": 95
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -268,
+          "right": -173,
+          "width": 95
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "atlas-place-badr-1440-dark-rtl",
+      "path": "/atlas",
+      "search": "?place=%D8%A8%D8%AF%D8%B1",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"atlas-place-timeline\"]",
+      "scrollSelector": "[data-visual=\"atlas-place-timeline\"]",
+      "scrollOffset": -80,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/atlas-armies/atlas-place-badr-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/atlas?place=%D8%A8%D8%AF%D8%B1",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 5950,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheet_3wsy6_129",
+          "left": -60,
+          "right": 1664,
+          "width": 1724
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheetB_3wsy6_131",
+          "left": -60,
+          "right": 1664,
+          "width": 1724
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -44,
+          "right": 67,
+          "width": 111
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -29,
+          "right": 53,
+          "width": 82
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -29,
+          "right": 53,
+          "width": 82
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -152,
+          "right": -50,
+          "width": 102
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -138,
+          "right": -65,
+          "width": 73
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -138,
+          "right": -65,
+          "width": 73
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -282,
+          "right": -159,
+          "width": 124
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -268,
+          "right": -173,
+          "width": 95
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -268,
+          "right": -173,
+          "width": 95
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "atlas-campaign-record-1440-dark-rtl",
+      "path": "/atlas",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[role=\"tablist\"]",
+      "clickText": "مسرح الغزوات",
+      "scrollSelector": "[data-visual=\"atlas-campaign-record\"]",
+      "scrollOffset": -80,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/atlas-armies/atlas-campaign-record-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/atlas",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 2844,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheet_3wsy6_129",
+          "left": -60,
+          "right": 1664,
+          "width": 1724
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheetB_3wsy6_131",
+          "left": -60,
+          "right": 1664,
+          "width": 1724
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -44,
+          "right": 67,
+          "width": 111
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -29,
+          "right": 53,
+          "width": 82
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -29,
+          "right": 53,
+          "width": 82
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -152,
+          "right": -50,
+          "width": 102
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -138,
+          "right": -65,
+          "width": 73
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -138,
+          "right": -65,
+          "width": 73
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -282,
+          "right": -159,
+          "width": 124
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -268,
+          "right": -173,
+          "width": 95
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -268,
+          "right": -173,
+          "width": 95
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "atlas-hero-1440-dark-rtl",
+      "path": "/atlas",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"atlas-era-rail\"]",
+      "scrollSelector": "[data-visual=\"atlas-hero\"]",
+      "scrollOffset": -10,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/atlas-armies/atlas-hero-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/atlas",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 2844,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheet_3wsy6_129",
+          "left": -60,
+          "right": 1664,
+          "width": 1724
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheetB_3wsy6_131",
+          "left": -60,
+          "right": 1664,
+          "width": 1724
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -44,
+          "right": 67,
+          "width": 111
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -29,
+          "right": 53,
+          "width": 82
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -29,
+          "right": 53,
+          "width": 82
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -152,
+          "right": -50,
+          "width": 102
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -138,
+          "right": -65,
+          "width": 73
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -138,
+          "right": -65,
+          "width": 73
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -282,
+          "right": -159,
+          "width": 124
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -268,
+          "right": -173,
+          "width": 95
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -268,
+          "right": -173,
+          "width": 95
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "atlas-lower-deck-1440-dark-rtl",
+      "path": "/atlas",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"atlas-lower-deck\"]",
+      "scrollSelector": "[data-visual=\"atlas-lower-deck\"]",
+      "scrollOffset": -60,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/atlas-armies/atlas-lower-deck-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/atlas",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 2844,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheet_3wsy6_129",
+          "left": -60,
+          "right": 1664,
+          "width": 1724
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheetB_3wsy6_131",
+          "left": -60,
+          "right": 1664,
+          "width": 1724
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -44,
+          "right": 67,
+          "width": 111
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -29,
+          "right": 53,
+          "width": 82
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -29,
+          "right": 53,
+          "width": 82
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -152,
+          "right": -50,
+          "width": 102
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -138,
+          "right": -65,
+          "width": 73
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -138,
+          "right": -65,
+          "width": 73
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -282,
+          "right": -159,
+          "width": 124
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -268,
+          "right": -173,
+          "width": 95
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -268,
+          "right": -173,
+          "width": 95
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "atlas-hero-390-dark-rtl",
+      "path": "/atlas",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"atlas-era-rail\"]",
+      "scrollSelector": "[data-visual=\"atlas-hero\"]",
+      "scrollOffset": -10,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/atlas-armies/atlas-hero-390-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/atlas",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "bodyWidth": 390,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheet_3wsy6_129",
+          "left": -65,
+          "right": 455,
+          "width": 519
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheetB_3wsy6_131",
+          "left": -65,
+          "right": 455,
+          "width": 519
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -115,
+          "right": 8,
+          "width": 123
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -100,
+          "right": -6,
+          "width": 94
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -100,
+          "right": -6,
+          "width": 94
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -295,
+          "right": -121,
+          "width": 173
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -280,
+          "right": -136,
+          "width": 144
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -280,
+          "right": -136,
+          "width": 144
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -455,
+          "right": -301,
+          "width": 154
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -440,
+          "right": -316,
+          "width": 125
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -440,
+          "right": -316,
+          "width": 125
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -610,
+          "right": -461,
+          "width": 149
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "atlas-lower-deck-390-dark-rtl",
+      "path": "/atlas",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"atlas-lower-deck\"]",
+      "scrollSelector": "[data-visual=\"atlas-lower-deck\"]",
+      "scrollOffset": -20,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/atlas-armies/atlas-lower-deck-390-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/atlas",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "bodyWidth": 390,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheet_3wsy6_129",
+          "left": -65,
+          "right": 455,
+          "width": 519
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheetB_3wsy6_131",
+          "left": -65,
+          "right": 455,
+          "width": 519
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -115,
+          "right": 8,
+          "width": 123
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -100,
+          "right": -6,
+          "width": 94
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -100,
+          "right": -6,
+          "width": 94
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -295,
+          "right": -121,
+          "width": 173
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -280,
+          "right": -136,
+          "width": 144
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -280,
+          "right": -136,
+          "width": 144
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -455,
+          "right": -301,
+          "width": 154
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -440,
+          "right": -316,
+          "width": 125
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -440,
+          "right": -316,
+          "width": 125
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -610,
+          "right": -461,
+          "width": 149
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "refb-atlas-1672x941",
+      "path": "/atlas",
+      "width": 1672,
+      "height": 941,
+      "theme": "dark",
+      "language": "ar",
+      "reference": [
+        "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/atlas/REF-16-relief-table-atlas.png"
+      ],
+      "readySelector": "[role=\"tablist\"]",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/atlas-armies/refb-atlas-1672x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 50.5164,
+          "rmse": 68.9941,
+          "maxDiff": 254,
+          "withinTolerancePct": 14.84,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/atlas/REF-16-relief-table-atlas.png"
+        }
+      ],
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/atlas",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1672,
+      "viewportHeight": 941,
+      "documentWidth": 1672,
+      "documentHeight": 2753,
+      "bodyWidth": 1672,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheet_3wsy6_129",
+          "left": -106,
+          "right": 1942,
+          "width": 2049
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheetB_3wsy6_131",
+          "left": -106,
+          "right": 1942,
+          "width": 2049
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -50,
+          "right": 73,
+          "width": 124
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -36,
+          "right": 59,
+          "width": 95
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -36,
+          "right": 59,
+          "width": 95
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    }
+  ]
+}
