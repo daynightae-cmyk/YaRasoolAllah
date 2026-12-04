@@ -1,0 +1,646 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "comparedCount": 19,
+  "cases": [
+    {
+      "name": "library-3d-1440-dark-rtl",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/library-3d-1440-dark-rtl.png",
+      "comparisons": [
+        {
+          "sizeMismatch": true,
+          "captured": {
+            "width": 1440,
+            "height": 1000,
+            "channels": 3
+          },
+          "reference": {
+            "width": 1672,
+            "height": 941,
+            "channels": 3
+          },
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png"
+        }
+      ]
+    },
+    {
+      "name": "library-3d-390-dark-rtl",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/library-3d-390-dark-rtl.png",
+      "comparisons": [
+        {
+          "sizeMismatch": true,
+          "captured": {
+            "width": 390,
+            "height": 844,
+            "channels": 3
+          },
+          "reference": {
+            "width": 1672,
+            "height": 941,
+            "channels": 3
+          },
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png"
+        }
+      ]
+    },
+    {
+      "name": "seerah-journey-theatre-1440-dark-rtl",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/seerah-journey-theatre-1440-dark-rtl.png",
+      "comparisons": [
+        {
+          "sizeMismatch": true,
+          "captured": {
+            "width": 1440,
+            "height": 1000,
+            "channels": 3
+          },
+          "reference": {
+            "width": 1672,
+            "height": 941,
+            "channels": 3
+          },
+          "referencePath": "artifacts/visual-references/approved/06_seerah_hijrah.png"
+        }
+      ]
+    },
+    {
+      "name": "seerah-journey-theatre-390-dark-rtl",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/seerah-journey-theatre-390-dark-rtl.png",
+      "comparisons": [
+        {
+          "sizeMismatch": true,
+          "captured": {
+            "width": 390,
+            "height": 844,
+            "channels": 3
+          },
+          "reference": {
+            "width": 1672,
+            "height": 941,
+            "channels": 3
+          },
+          "referencePath": "artifacts/visual-references/approved/06_seerah_hijrah.png"
+        }
+      ]
+    },
+    {
+      "name": "noor-theatre-1440-dark-rtl",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/noor-theatre-1440-dark-rtl.png",
+      "comparisons": [
+        {
+          "sizeMismatch": true,
+          "captured": {
+            "width": 1440,
+            "height": 900,
+            "channels": 3
+          },
+          "reference": {
+            "width": 1672,
+            "height": 941,
+            "channels": 3
+          },
+          "referencePath": "artifacts/visual-references/candidates/04_noor_media_theatre.png"
+        }
+      ]
+    },
+    {
+      "name": "noor-theatre-390-dark-rtl",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/noor-theatre-390-dark-rtl.png",
+      "comparisons": [
+        {
+          "sizeMismatch": true,
+          "captured": {
+            "width": 390,
+            "height": 844,
+            "channels": 3
+          },
+          "reference": {
+            "width": 1672,
+            "height": 941,
+            "channels": 3
+          },
+          "referencePath": "artifacts/visual-references/candidates/04_noor_media_theatre.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-library-1672x941",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-library-1672x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 45.8161,
+          "rmse": 73.7054,
+          "maxDiff": 255,
+          "withinTolerancePct": 26.93,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 142.2908,
+          "rmse": 162.2676,
+          "maxDiff": 255,
+          "withinTolerancePct": 3.77,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-58-library-courtyard-diorama.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 68.0489,
+          "rmse": 91.7423,
+          "maxDiff": 255,
+          "withinTolerancePct": 11.52,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-66-grand-recitation-library-interior.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 94.2736,
+          "rmse": 124.9478,
+          "maxDiff": 255,
+          "withinTolerancePct": 14.82,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-67-digital-library-dashboard.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-library-sunset-1752x897",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-library-sunset-1752x897.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1752,
+          "height": 897,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 113.3572,
+          "rmse": 134.4059,
+          "maxDiff": 255,
+          "withinTolerancePct": 5.97,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-57-library-sunset-hall.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-library-work-1671x941",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-library-work-1671x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1671,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 48.5852,
+          "rmse": 76.0599,
+          "maxDiff": 255,
+          "withinTolerancePct": 20.87,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-68-living-seerah-library-work-detail.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-seerah-1672x941",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-seerah-1672x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 66.9856,
+          "rmse": 91.7359,
+          "maxDiff": 255,
+          "withinTolerancePct": 15.97,
+          "verdict": "no-pixel-match",
+          "referencePath": "artifacts/visual-references/approved/05_seerah_madinah.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 72.4723,
+          "rmse": 95.442,
+          "maxDiff": 255,
+          "withinTolerancePct": 12.71,
+          "verdict": "no-pixel-match",
+          "referencePath": "artifacts/visual-references/approved/06_seerah_hijrah.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 63.8957,
+          "rmse": 88.2753,
+          "maxDiff": 255,
+          "withinTolerancePct": 18.33,
+          "verdict": "no-pixel-match",
+          "referencePath": "artifacts/visual-references/approved/07_seerah_ghazawat.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-sources-1672x941",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-sources-1672x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 59.6249,
+          "rmse": 84.9256,
+          "maxDiff": 255,
+          "withinTolerancePct": 14.2,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-11-reference-library-interface.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 88.1271,
+          "rmse": 118.9205,
+          "maxDiff": 254,
+          "withinTolerancePct": 10.94,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-21-source-verification-desk.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 65.8179,
+          "rmse": 94.942,
+          "maxDiff": 255,
+          "withinTolerancePct": 18.13,
+          "verdict": "no-pixel-match",
+          "referencePath": "artifacts/visual-references/approved/02_sources_archive.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 92.7664,
+          "rmse": 117.379,
+          "maxDiff": 255,
+          "withinTolerancePct": 8.88,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-56-archive-office.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 100.8673,
+          "rmse": 122.6438,
+          "maxDiff": 254,
+          "withinTolerancePct": 8.45,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-59-manuscript-workshop.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 70.269,
+          "rmse": 102.5483,
+          "maxDiff": 255,
+          "withinTolerancePct": 20.34,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-65-digital-heritage-collection.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-sources-1536x1024",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-sources-1536x1024.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1536,
+          "height": 1024,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 110.1994,
+          "rmse": 134.5797,
+          "maxDiff": 253,
+          "withinTolerancePct": 7.74,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-10-manuscript-restoration-diorama.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1536,
+          "height": 1024,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 121.8587,
+          "rmse": 147.8041,
+          "maxDiff": 255,
+          "withinTolerancePct": 6.43,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-55-archive-diorama.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-kids-1254x1254",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-kids-1254x1254.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 84.3412,
+          "rmse": 98.8099,
+          "maxDiff": 253,
+          "withinTolerancePct": 3.3,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-44-camel-mascot.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 76.3375,
+          "rmse": 98.4487,
+          "maxDiff": 251,
+          "withinTolerancePct": 6.78,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-45-fennec-fox-mascot.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 81.8303,
+          "rmse": 104.999,
+          "maxDiff": 250,
+          "withinTolerancePct": 6.58,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-46-golden-lantern.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 76.7753,
+          "rmse": 101.6921,
+          "maxDiff": 253,
+          "withinTolerancePct": 8.19,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-47-date-palm.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 83.6408,
+          "rmse": 107.6781,
+          "maxDiff": 249,
+          "withinTolerancePct": 7.4,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-48-stone-water-well.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 92.8673,
+          "rmse": 106.1636,
+          "maxDiff": 252,
+          "withinTolerancePct": 4.36,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-49-desert-tent.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 95.7563,
+          "rmse": 111.3771,
+          "maxDiff": 252,
+          "withinTolerancePct": 4.21,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-50-clay-jug-bowl.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 88.6185,
+          "rmse": 98.4453,
+          "maxDiff": 254,
+          "withinTolerancePct": 2.22,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-51-owl-mascot.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-kids-1671x941",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-kids-1671x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1671,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 88.7607,
+          "rmse": 110.8479,
+          "maxDiff": 255,
+          "withinTolerancePct": 7.74,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-53-childrens-learning-corner.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-audio-1672x941",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-audio-1672x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 98.4856,
+          "rmse": 123.0706,
+          "maxDiff": 255,
+          "withinTolerancePct": 8.17,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-62-recitation-studio-set.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 56.8759,
+          "rmse": 82.3829,
+          "maxDiff": 254,
+          "withinTolerancePct": 15.04,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/audio/REF-71-noble-quran-recitation-studio.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-audio-1536x1024",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-audio-1536x1024.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1536,
+          "height": 1024,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 93.7278,
+          "rmse": 120.1047,
+          "maxDiff": 254,
+          "withinTolerancePct": 8.75,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-60-quran-recording-console.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-quran-1672x941",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-quran-1672x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 68.8949,
+          "rmse": 95.7103,
+          "maxDiff": 255,
+          "withinTolerancePct": 13.72,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-18-quran-hadith-study-desk.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 66.7616,
+          "rmse": 95.5635,
+          "maxDiff": 255,
+          "withinTolerancePct": 20.88,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-64-surah-fatiha-dashboard.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 120.4683,
+          "rmse": 143.3523,
+          "maxDiff": 255,
+          "withinTolerancePct": 4.91,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-61-quran-research-library.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-atlas-1672x941",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-atlas-1672x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 50.5164,
+          "rmse": 68.9941,
+          "maxDiff": 254,
+          "withinTolerancePct": 14.84,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/atlas/REF-16-relief-table-atlas.png"
+        }
+      ]
+    },
+    {
+      "name": "refb-home-1672x941",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/e2e-final-sweep/refb-home-1672x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1672,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 54.541,
+          "rmse": 77.1223,
+          "maxDiff": 255,
+          "withinTolerancePct": 18.01,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-69-living-seerah-home-alternative.png"
+        }
+      ]
+    }
+  ]
+}

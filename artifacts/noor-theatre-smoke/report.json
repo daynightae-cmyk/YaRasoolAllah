@@ -72,17 +72,30 @@
           {
             "seconds": 3,
             "duration": 2166,
+<<<<<<< HEAD
             "updatedAt": 1796412021285
           },
           {
             "seconds": 11,
             "duration": 2166,
             "updatedAt": 1796412029149
+=======
+            "updatedAt": 1796416147720
           },
           {
-            "seconds": 15,
+            "seconds": 6,
             "duration": 2166,
+            "updatedAt": 1796416151590
+>>>>>>> 49b9dfb (feat(education): modernize all education pages to visual-golden architecture)
+          },
+          {
+            "seconds": 14,
+            "duration": 2166,
+<<<<<<< HEAD
             "updatedAt": 1796412033256
+=======
+            "updatedAt": 1796416159566
+>>>>>>> 49b9dfb (feat(education): modernize all education pages to visual-golden architecture)
           }
         ],
         "advancing": true
@@ -95,26 +108,45 @@
         {
           "seconds": 3,
           "duration": 2166,
+<<<<<<< HEAD
           "updatedAt": 1796412021285
         },
         {
           "seconds": 11,
           "duration": 2166,
           "updatedAt": 1796412029149
+=======
+          "updatedAt": 1796416147720
         },
         {
-          "seconds": 15,
+          "seconds": 6,
           "duration": 2166,
+          "updatedAt": 1796416151590
+>>>>>>> 49b9dfb (feat(education): modernize all education pages to visual-golden architecture)
+        },
+        {
+          "seconds": 14,
+          "duration": 2166,
+<<<<<<< HEAD
           "updatedAt": 1796412033256
+=======
+          "updatedAt": 1796416159566
+>>>>>>> 49b9dfb (feat(education): modernize all education pages to visual-golden architecture)
         }
       ],
-      "savedSeconds": 15
+      "savedSeconds": 14
     }
   },
   "resume": {
+<<<<<<< HEAD
     "chipSeconds": 22,
     "afterResume": {
       "seconds": 27,
+=======
+    "chipSeconds": 38,
+    "afterResume": {
+      "seconds": 42,
+>>>>>>> 49b9dfb (feat(education): modernize all education pages to visual-golden architecture)
       "duration": 2166
     }
   },
