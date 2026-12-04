@@ -18,10 +18,20 @@ import {
   GraduationCap,
   ScrollText,
   Sparkles,
+  Sun,
+  Moon,
+  Cloud,
+  Rainbow,
+  Music,
+  Laugh,
+  Wand2,
+  Flower,
+  Wind,
 } from "lucide-react";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { worldPlateForWing } from "@/visual-golden/lib/institution/worlds";
+import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
 import { ColoringStudio } from "@/visual-golden/components/unique/ColoringStudio";
 import { KidsQuizGarden } from "@/visual-golden/components/unique/KidsQuizGarden";
 import {
@@ -55,6 +65,20 @@ const QUIZ_KEY = "kids-quiz-sessions-v1";
 const AGE_BANDS = ["6-8", "9-12", "13-15"] as const;
 type AgeBandFilter = "all" | (typeof AGE_BANDS)[number];
 
+/** Joyful ambient particles — deterministic, reduced-motion safe, purely decorative. */
+const JOY_PARTICLES = 18;
+const JOY_SEED = 0x5ea1f3a7;
+function joyRng(seed: number): () => number {
+  let v = seed >>> 0;
+  return () => {
+    v = (v + 0x6d2b79f5) >>> 0;
+    let t = v;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 function safeReadSeen(): string[] {
   try {
     const raw = localStorage.getItem(SEEN_KEY);
@@ -80,7 +104,66 @@ function safeReadQuizSessions(): number {
   }
 }
 
+/** Magical ambient background — floating sparkles, gentle drift, respect reduced motion. */
+function JoyfulAmbient({ reduced }: { reduced: boolean }) {
+  const rng = useMemo(() => joyRng(JOY_SEED), []);
+  const particles = useMemo(() => {
+    const out: Array<{ x: number; y: number; size: number; hue: number; delay: number; duration: number; driftX: number; driftY: number; icon: number }> = [];
+    const icons = [0, 1, 2, 3, 4, 5]; // star, heart, flower, butterfly, sparkle, music
+    for (let i = 0; i < JOY_PARTICLES; i += 1) {
+      out.push({
+        x: 5 + rng() * 90,
+        y: 10 + rng() * 80,
+        size: 18 + rng() * 24,
+        hue: rng() * 60 + 280, // pink to purple to blue
+        delay: rng() * 4,
+        duration: 12 + rng() * 18,
+        driftX: (rng() - 0.5) * 30,
+        driftY: -(20 + rng() * 40),
+        icon: Math.floor(rng() * icons.length),
+      });
+    }
+    return out;
+  }, [rng]);
+
+  if (reduced) return null;
+
+  const Icons = [
+    <Star key="star" aria-hidden="true" />,
+    <Heart key="heart" aria-hidden="true" />,
+    <Flower key="flower" aria-hidden="true" />,
+    <Wind key="wind" aria-hidden="true" />,
+    <Sparkles key="sparkles" aria-hidden="true" />,
+    <Music key="music" aria-hidden="true" />,
+  ];
+
+  return (
+    <div className={styles.joyAmbient} aria-hidden="true">
+      {particles.map((p, i) => (
+        <span
+          key={i}
+          className={styles.joyParticle}
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            fontSize: `${p.size}px`,
+            color: `hsl(${p.hue}, 75%, 70%)`,
+            animationDelay: `${p.delay}s`,
+            animationDuration: `${p.duration}s`,
+            "--driftX": `${p.driftX}px`,
+            "--driftY": `${p.driftY}px`,
+          } as React.CSSProperties}
+        >
+          {Icons[p.icon]}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function KidsPage() {
+  const effectiveMotion = useEffectiveMotion();
+  const reduced = effectiveMotion === "reduced";
   const [theatre, setTheatre] = useState(false);
   const [coloring, setColoring] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
@@ -234,6 +317,7 @@ export function KidsPage() {
   return (
     <div className={styles.page}>
       <section className={styles.garden} data-visual="kids-hero" aria-labelledby="kids-hero-title">
+        <JoyfulAmbient reduced={reduced} />
         <img
           className={`${styles.gardenWorld} ${styles.heroPlate}`}
           src={worldPlateForWing("kids").plate}
@@ -244,10 +328,10 @@ export function KidsPage() {
         />
         <div className={styles.heroShade} aria-hidden="true" />
         <div className={styles.gardenIntro}>
-          <span className={styles.gardenMark}><Leaf size={18} aria-hidden="true" /> واحة الأطفال والأسرة</span>
-          <h1 id="kids-hero-title">عالم مُلهم للأطفال والأسرة</h1>
+          <span className={styles.gardenMark}><Sparkles size={18} aria-hidden="true" /> واحة الأطفال والأسرة</span>
+          <h1 id="kids-hero-title">عالم سحري للأطفال والأسرة</h1>
           <p className={styles.heroLead}>
-            كل حكاية تفتح بابًا للخير: تكييفات تعليمية أصلية، وأنشطة محلية، ومسرح نور للحلقات التعليمية
+            كل حكاية تفتح بابًا للعجب: تكييفات تعليمية أصلية، ورسومات تتنفس، ومسرح نور يضيء بالحكمة
             — بلا تجسيد، وكل فيديو خارجي يُعرض باسم قناته الأصلية.
           </p>
           <ul className={styles.heroPledge} aria-label="التزامات واحة الأطفال">

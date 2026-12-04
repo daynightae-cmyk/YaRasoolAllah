@@ -953,3 +953,119 @@
   .filmCard { animation: none; opacity: 1; transform: none; }
   .filmCard:hover { transform: none; }
 }
+
+/* ==========================================================================
+   JOYFUL AMBIENT — magical particles for the kids oasis
+   Purely decorative, deterministic, reduced-motion safe.
+   ========================================================================== */
+.joyAmbient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  /* Clip particles to viewport to prevent horizontal overflow during animation */
+  clip-path: inset(0);
+}
+.joyParticle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: joyFloat var(--duration, 15s) ease-in-out var(--delay, 0s) infinite;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+@keyframes joyFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--driftX, 0), 0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(var(--driftX, 0), calc(var(--driftY, -30px) * 0.3)) scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(var(--driftX, 0), var(--driftY, -30px)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--driftX, 0), calc(var(--driftY, -30px) * 1.2)) scale(0.6);
+  }
+}
+
+/* Story card enhancements — more storybook feel */
+.filmCard {
+  animation: filmEntry 700ms var(--ease-smooth) both;
+}
+.filmCard:nth-child(1) { animation-delay: 80ms; }
+.filmCard:nth-child(2) { animation-delay: 140ms; }
+.filmCard:nth-child(3) { animation-delay: 200ms; }
+.filmCard:nth-child(4) { animation-delay: 260ms; }
+.filmCard:nth-child(5) { animation-delay: 320ms; }
+.filmCard:nth-child(6) { animation-delay: 380ms; }
+.filmCard:nth-child(7) { animation-delay: 440ms; }
+.filmCard:nth-child(8) { animation-delay: 500ms; }
+
+.filmPosterWrap {
+  position: relative;
+  overflow: hidden;
+}
+.filmPoster {
+  transition: transform 600ms var(--ease-smooth), filter 600ms var(--ease-smooth);
+}
+.filmCard:hover .filmPoster {
+  transform: scale(1.04);
+  filter: saturate(1.1) brightness(1.05);
+}
+.filmPlay {
+  opacity: 0;
+  transform: translateY(-120%) scale(0.9);
+  transition: opacity 300ms var(--ease-smooth), transform 300ms var(--ease-smooth);
+}
+.filmCard:hover .filmPlay {
+  opacity: 1;
+  transform: translateY(-120%) scale(1);
+}
+.filmBody {
+  transition: transform 300ms var(--ease-smooth);
+}
+.filmCard:hover .filmBody {
+  transform: translateY(-4px);
+}
+.seeramBadge {
+  animation: badgePop 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes badgePop {
+  from { opacity: 0; transform: scale(0.6) rotate(-12deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* Activity buttons — more playful */
+.actGrid button,
+.parentGrid button {
+  position: relative;
+  overflow: hidden;
+}
+.actGrid button::before,
+.parentGrid button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-smooth);
+}
+.actGrid button:hover::before,
+.parentGrid button:hover::before {
+  opacity: 1;
+}
+
+/* Badge earned animation */
+.badges div[style*="gold-400"] {
+  animation: badgeEarn 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes badgeEarn {
+  0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(212, 160, 23, 0); }
+  50% { transform: scale(1.03); box-shadow: 0 0 20px 8px rgba(212, 160, 23, 0.35); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 160, 23, 0); }
+}

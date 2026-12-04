@@ -1,0 +1,1543 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "reducedMotion": true,
+  "cases": [
+    {
+      "name": "kids-hero-1440-dark-rtl",
+      "path": "/kids",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"kids-hero\"]",
+      "scrollSelector": "[data-visual=\"kids-hero\"]",
+      "scrollOffset": -70,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/kids-joyful-v2/kids-hero-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/kids",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 14792,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -107,
+          "right": 1,
+          "width": 109
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -274,
+          "right": -115,
+          "width": 159
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -116,
+          "right": 94,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoCardBody_1a24v_1235",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "small",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -338,
+          "right": -128,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "b",
+          "id": "",
+          "className": "",
+          "left": -199,
+          "right": -137,
+          "width": 62
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        }
+      ],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "kids-interest-rail-1440-dark-rtl",
+      "path": "/kids",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"kids-interest-rail\"]",
+      "scrollSelector": "[data-visual=\"kids-interest-rail\"]",
+      "scrollOffset": -120,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/kids-joyful-v2/kids-interest-rail-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/kids",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 16621,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -107,
+          "right": 1,
+          "width": 109
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -274,
+          "right": -115,
+          "width": 159
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -116,
+          "right": 94,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoCardBody_1a24v_1235",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "small",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -338,
+          "right": -128,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "b",
+          "id": "",
+          "className": "",
+          "left": -199,
+          "right": -137,
+          "width": 62
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        }
+      ],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "kids-safety-band-1440-dark-rtl",
+      "path": "/kids",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"kids-safety-band\"]",
+      "scrollSelector": "[data-visual=\"kids-safety-band\"]",
+      "scrollOffset": -80,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/kids-joyful-v2/kids-safety-band-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/kids",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 16621,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -107,
+          "right": 1,
+          "width": 109
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -274,
+          "right": -115,
+          "width": 159
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -116,
+          "right": 94,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoCardBody_1a24v_1235",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "small",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -338,
+          "right": -128,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "b",
+          "id": "",
+          "className": "",
+          "left": -199,
+          "right": -137,
+          "width": 62
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        }
+      ],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "kids-explore-rail-1440-dark-rtl",
+      "path": "/kids",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"kids-explore-rail\"]",
+      "scrollSelector": "[data-visual=\"kids-explore-rail\"]",
+      "scrollOffset": -80,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/kids-joyful-v2/kids-explore-rail-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/kids",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 16621,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -107,
+          "right": 1,
+          "width": 109
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -274,
+          "right": -115,
+          "width": 159
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -116,
+          "right": 94,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoCardBody_1a24v_1235",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "small",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -338,
+          "right": -128,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "b",
+          "id": "",
+          "className": "",
+          "left": -199,
+          "right": -137,
+          "width": 62
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        }
+      ],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "kids-hero-390-dark-rtl",
+      "path": "/kids",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"kids-hero\"]",
+      "scrollSelector": "[data-visual=\"kids-hero\"]",
+      "scrollOffset": -70,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/kids-joyful-v2/kids-hero-390-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/kids",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "bodyWidth": 390,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -1,
+          "right": 127,
+          "width": 128
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -147,
+          "right": -8,
+          "width": 139
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -269,
+          "right": -154,
+          "width": 115
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -405,
+          "right": -276,
+          "width": 129
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -555,
+          "right": -412,
+          "width": 143
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -680,
+          "right": -562,
+          "width": 118
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -810,
+          "right": -688,
+          "width": 123
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -926,
+          "right": -817,
+          "width": 109
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -1093,
+          "right": -933,
+          "width": 159
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -12,
+          "right": 178,
+          "width": 190
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -11,
+          "right": 177,
+          "width": 188
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -11,
+          "right": 177,
+          "width": 188
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        },
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        }
+      ],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "kids-media-shelf-1440-dark-rtl",
+      "path": "/kids",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "scrollSelector": "[data-visual=\"media-library\"]",
+      "scrollOffset": -80,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/kids-joyful-v2/kids-media-shelf-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/kids",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 16621,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -107,
+          "right": 1,
+          "width": 109
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -274,
+          "right": -115,
+          "width": 159
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -116,
+          "right": 94,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoCardBody_1a24v_1235",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "small",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -338,
+          "right": -128,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "b",
+          "id": "",
+          "className": "",
+          "left": -199,
+          "right": -137,
+          "width": 62
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        }
+      ],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "kids-source-panel-1440-dark-rtl",
+      "path": "/kids",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "clickText": "اقرأ الحكاية",
+      "scrollSelector": "[data-visual=\"kids-source-panel\"]",
+      "scrollOffset": -140,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/kids-joyful-v2/kids-source-panel-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/kids",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 16642,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -107,
+          "right": 1,
+          "width": 109
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -274,
+          "right": -115,
+          "width": 159
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -116,
+          "right": 94,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoCardBody_1a24v_1235",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "small",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -338,
+          "right": -128,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "b",
+          "id": "",
+          "className": "",
+          "left": -199,
+          "right": -137,
+          "width": 62
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "compare-kids-1440-dark-rtl",
+      "path": "/kids",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "language": "ar",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/kids-joyful-v2/compare-kids-1440-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/kids",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentWidth": 1440,
+      "documentHeight": 16621,
+      "bodyWidth": 1440,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -107,
+          "right": 1,
+          "width": 109
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -274,
+          "right": -115,
+          "width": 159
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -116,
+          "right": 94,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoCardBody_1a24v_1235",
+          "left": -115,
+          "right": 93,
+          "width": 208
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "small",
+          "id": "",
+          "className": "",
+          "left": -104,
+          "right": 81,
+          "width": 186
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -338,
+          "right": -128,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -337,
+          "right": -129,
+          "width": 208
+        },
+        {
+          "tag": "b",
+          "id": "",
+          "className": "",
+          "left": -199,
+          "right": -137,
+          "width": 62
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "refb-kids-1254x1254",
+      "path": "/kids",
+      "width": 1254,
+      "height": 1254,
+      "theme": "dark",
+      "language": "ar",
+      "reference": [
+        "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-44-camel-mascot.png",
+        "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-45-fennec-fox-mascot.png",
+        "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-46-golden-lantern.png",
+        "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-47-date-palm.png",
+        "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-48-stone-water-well.png",
+        "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-49-desert-tent.png",
+        "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-50-clay-jug-bowl.png",
+        "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-51-owl-mascot.png"
+      ],
+      "readySelector": "[data-visual=\"kids-hero\"]",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/kids-joyful-v2/refb-kids-1254x1254.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 84.3219,
+          "rmse": 98.7723,
+          "maxDiff": 253,
+          "withinTolerancePct": 3.29,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-44-camel-mascot.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 76.3558,
+          "rmse": 98.4387,
+          "maxDiff": 251,
+          "withinTolerancePct": 6.77,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-45-fennec-fox-mascot.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 81.8352,
+          "rmse": 104.967,
+          "maxDiff": 250,
+          "withinTolerancePct": 6.57,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-46-golden-lantern.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 76.7978,
+          "rmse": 101.6852,
+          "maxDiff": 253,
+          "withinTolerancePct": 8.18,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-47-date-palm.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 83.6528,
+          "rmse": 107.6502,
+          "maxDiff": 249,
+          "withinTolerancePct": 7.39,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-48-stone-water-well.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 92.8122,
+          "rmse": 106.1211,
+          "maxDiff": 252,
+          "withinTolerancePct": 4.38,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-49-desert-tent.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 95.6698,
+          "rmse": 111.3215,
+          "maxDiff": 252,
+          "withinTolerancePct": 4.22,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-50-clay-jug-bowl.png"
+        },
+        {
+          "sizeMismatch": false,
+          "width": 1254,
+          "height": 1254,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 88.5741,
+          "rmse": 98.4006,
+          "maxDiff": 254,
+          "withinTolerancePct": 2.22,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-kids/REF-51-owl-mascot.png"
+        }
+      ],
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/kids",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1254,
+      "viewportHeight": 1254,
+      "documentWidth": 1254,
+      "documentHeight": 14619,
+      "bodyWidth": 1254,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -79,
+          "right": 30,
+          "width": 109
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -245,
+          "right": -86,
+          "width": 159
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -88,
+          "right": 122,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -87,
+          "right": 121,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -87,
+          "right": 121,
+          "width": 208
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoCardBody_1a24v_1235",
+          "left": -87,
+          "right": 121,
+          "width": 208
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -76,
+          "right": 110,
+          "width": 186
+        },
+        {
+          "tag": "small",
+          "id": "",
+          "className": "",
+          "left": -76,
+          "right": 110,
+          "width": 186
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -309,
+          "right": -99,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -308,
+          "right": -100,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -308,
+          "right": -100,
+          "width": 208
+        },
+        {
+          "tag": "b",
+          "id": "",
+          "className": "",
+          "left": -171,
+          "right": -108,
+          "width": 62
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        }
+      ],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "refb-kids-1671x941",
+      "path": "/kids",
+      "width": 1671,
+      "height": 941,
+      "theme": "dark",
+      "language": "ar",
+      "reference": [
+        "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-53-childrens-learning-corner.png"
+      ],
+      "readySelector": "[data-visual=\"kids-hero\"]",
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/kids-joyful-v2/refb-kids-1671x941.png",
+      "comparisons": [
+        {
+          "sizeMismatch": false,
+          "width": 1671,
+          "height": 941,
+          "channels": 3,
+          "tolerance": 8,
+          "meanAbsDiff": 88.4584,
+          "rmse": 110.6435,
+          "maxDiff": 255,
+          "withinTolerancePct": 7.93,
+          "verdict": "no-pixel-match",
+          "referencePath": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-53-childrens-learning-corner.png"
+        }
+      ],
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/kids",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 1671,
+      "viewportHeight": 941,
+      "documentWidth": 1671,
+      "documentHeight": 15168,
+      "bodyWidth": 1671,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -43,
+          "right": 116,
+          "width": 159
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -107,
+          "right": 103,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -106,
+          "right": 102,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -106,
+          "right": 102,
+          "width": 208
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoCardBody_1a24v_1235",
+          "left": -106,
+          "right": 102,
+          "width": 208
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -95,
+          "right": 91,
+          "width": 186
+        },
+        {
+          "tag": "small",
+          "id": "",
+          "className": "",
+          "left": -95,
+          "right": 91,
+          "width": 186
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "_videoCard_1a24v_783",
+          "left": -328,
+          "right": -118,
+          "width": 210
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoThumb_1a24v_1175",
+          "left": -327,
+          "right": -119,
+          "width": 208
+        },
+        {
+          "tag": "img",
+          "id": "",
+          "className": "",
+          "left": -327,
+          "right": -119,
+          "width": 208
+        },
+        {
+          "tag": "b",
+          "id": "",
+          "className": "",
+          "left": -184,
+          "right": -127,
+          "width": 57
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_videoCardBody_1a24v_1235",
+          "left": -327,
+          "right": -119,
+          "width": 208
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [
+        {
+          "method": "Log.entryAdded",
+          "text": "Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube-nocookie.com') does not match the recipient window's origin ('http://127.0.0.1:3000').",
+          "url": "https://www.youtube.com/s/player/05692067/www-widgetapi.vflset/www-widgetapi.js"
+        }
+      ],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    }
+  ]
+}
