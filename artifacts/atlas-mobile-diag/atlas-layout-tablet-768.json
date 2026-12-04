@@ -1,0 +1,88 @@
+{
+  "viewport": {
+    "w": 768,
+    "h": 1024
+  },
+  "doc": {
+    "scrollHeight": 1024,
+    "clientHeight": 1024,
+    "bodyScroll": 1024
+  },
+  "page": {
+    "class": "_page_rnasg_1",
+    "height": "3880.2px",
+    "minHeight": "956px",
+    "maxHeight": "none",
+    "overflow": "hidden",
+    "position": "relative",
+    "offsetHeight": 3880,
+    "scrollHeight": 5820,
+    "clientHeight": 3880
+  },
+  "sections": {
+    "hero": {
+      "present": true,
+      "pos": "relative",
+      "overflow": "hidden",
+      "rect": {
+        "top": 114,
+        "height": 464,
+        "bottom": 577
+      }
+    },
+    "mapStage": {
+      "present": true,
+      "pos": "relative",
+      "overflow": "hidden",
+      "rect": {
+        "top": 588,
+        "height": 614,
+        "bottom": 1202
+      }
+    },
+    "eraRail": {
+      "present": true,
+      "pos": "relative",
+      "overflow": "visible",
+      "rect": {
+        "top": 1217,
+        "height": 81,
+        "bottom": 1298
+      }
+    },
+    "theatreEvidence": {
+      "present": true,
+      "pos": "absolute",
+      "overflow": "visible",
+      "rect": {
+        "top": 1791,
+        "height": 273,
+        "bottom": 2065
+      }
+    },
+    "placeEvidence": {
+      "present": false
+    },
+    "lowerDeck": {
+      "present": true,
+      "pos": "relative",
+      "overflow": "visible",
+      "rect": {
+        "top": 2870,
+        "height": 985,
+        "bottom": 3855
+      }
+    },
+    "observerEnter": {
+      "present": true,
+      "pos": "static",
+      "overflow": "visible",
+      "rect": {
+        "top": 1315,
+        "height": 44,
+        "bottom": 1359
+      }
+    }
+  },
+  "headerHeight": "68px"
+}

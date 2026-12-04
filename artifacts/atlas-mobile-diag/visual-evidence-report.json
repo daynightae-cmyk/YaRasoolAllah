@@ -1,0 +1,274 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "reducedMotion": true,
+  "cases": [
+    {
+      "name": "atlas-hero-390-dark-rtl",
+      "path": "/atlas",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"atlas-era-rail\"]",
+      "scrollSelector": "[data-visual=\"atlas-hero\"]",
+      "scrollOffset": -10,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/atlas-mobile-diag/atlas-hero-390-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/atlas",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "bodyWidth": 390,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheet_3wsy6_129",
+          "left": -65,
+          "right": 455,
+          "width": 519
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheetB_3wsy6_131",
+          "left": -65,
+          "right": 455,
+          "width": 519
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -115,
+          "right": 8,
+          "width": 123
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -100,
+          "right": -6,
+          "width": 94
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -100,
+          "right": -6,
+          "width": 94
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -295,
+          "right": -121,
+          "width": 173
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -280,
+          "right": -136,
+          "width": 144
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -280,
+          "right": -136,
+          "width": 144
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -455,
+          "right": -301,
+          "width": 154
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -440,
+          "right": -316,
+          "width": 125
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -440,
+          "right": -316,
+          "width": 125
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -610,
+          "right": -461,
+          "width": 149
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    },
+    {
+      "name": "atlas-lower-deck-390-dark-rtl",
+      "path": "/atlas",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "language": "ar",
+      "readySelector": "[data-visual=\"atlas-lower-deck\"]",
+      "scrollSelector": "[data-visual=\"atlas-lower-deck\"]",
+      "scrollOffset": -20,
+      "screenshot": "K:/Knoux Projects/YaRasoolAllah/Base/artifacts/atlas-mobile-diag/atlas-lower-deck-390-dark-rtl.jpg",
+      "comparisons": null,
+      "canvasEvidence": [],
+      "url": "http://127.0.0.1:3000/atlas",
+      "title": "يا رسول الله ﷺ",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "bodyWidth": 390,
+      "applicationMounted": true,
+      "expectedOrigin": "http://127.0.0.1:3000",
+      "originMatches": true,
+      "direction": "rtl",
+      "shellLanguage": "ar",
+      "contentLanguageNotice": false,
+      "contentLanguageShape": null,
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheet_3wsy6_129",
+          "left": -65,
+          "right": 455,
+          "width": 519
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "_sheetB_3wsy6_131",
+          "left": -65,
+          "right": 455,
+          "width": 519
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -115,
+          "right": 8,
+          "width": 123
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -100,
+          "right": -6,
+          "width": 94
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -100,
+          "right": -6,
+          "width": 94
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -295,
+          "right": -121,
+          "width": 173
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -280,
+          "right": -136,
+          "width": 144
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -280,
+          "right": -136,
+          "width": 144
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -455,
+          "right": -301,
+          "width": 154
+        },
+        {
+          "tag": "strong",
+          "id": "",
+          "className": "",
+          "left": -440,
+          "right": -316,
+          "width": 125
+        },
+        {
+          "tag": "span",
+          "id": "",
+          "className": "",
+          "left": -440,
+          "right": -316,
+          "width": 125
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "",
+          "left": -610,
+          "right": -461,
+          "width": 149
+        }
+      ],
+      "visiblyUnnamedInteractive": [],
+      "unnamedInteractive": 0,
+      "runtimeErrors": [],
+      "expectedLanguage": "ar",
+      "expectedDirection": "rtl",
+      "matchesDeclaredLanguage": true,
+      "matchesDeclaredDirection": true
+    }
+  ]
+}
