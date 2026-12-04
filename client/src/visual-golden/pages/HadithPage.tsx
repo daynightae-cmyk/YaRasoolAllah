@@ -1,6 +1,33 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
-import { Search, Bookmark, BookmarkCheck, ExternalLink, ShieldCheck, Database, Copy, Link2, Check, ScrollText, NotebookPen, Boxes, Lamp, LibraryBig, Users, Tags, ArrowLeft, ArrowRight, RotateCcw, BookOpen } from "lucide-react";
+import {
+  Search,
+  Bookmark,
+  BookmarkCheck,
+  ExternalLink,
+  ShieldCheck,
+  Database,
+  Copy,
+  Link2,
+  Check,
+  ScrollText,
+  NotebookPen,
+  Boxes,
+  Lamp,
+  LibraryBig,
+  Users,
+  Tags,
+  ArrowLeft,
+  ArrowRight,
+  RotateCcw,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Star,
+  GraduationCap,
+  Filter,
+  Sparkles,
+} from "lucide-react";
 import { art } from "@/visual-golden/mock/art";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { worldPlateForWing } from "@/visual-golden/lib/institution/worlds";
@@ -20,8 +47,10 @@ import {
   getCollection,
   getHadithCorpusStatus,
   searchSamples,
+  samplesForCollection,
   type HadithCorpusStatus,
 } from "@/visual-golden/services/hadith";
+import { HadithCollectionHall } from "@/visual-golden/components/hadith/HadithCollectionHall";
 import styles from "./HadithPage.module.css";
 
 // Three.js stays out of the initial chunk: the archive loads only when the
@@ -38,7 +67,7 @@ type CorpusState =
   | { state: "ready"; payload: HadithCorpusStatus }
   | { state: "error"; message: string };
 
-async function copyTextToClipboard(text: string): Promise<boolean> {
+export async function copyTextToClipboard(text: string): Promise<boolean> {
   try {
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
@@ -131,6 +160,8 @@ export function HadithPage() {
   );
   const [archiveFailed, setArchiveFailed] = useState(false);
   const [archiveLamp, setArchiveLamp] = useState(true);
+  // Collection hall state — when a collection is selected, show its dedicated hall.
+  const [openHallId, setOpenHallId] = useState<string | null>(null);
   const recordReadingProgress = useInstitution((state) => state.recordReadingProgress);
   const addNote = useInstitution((state) => state.addNote);
 
@@ -503,76 +534,153 @@ export function HadithPage() {
       {/* The full archive stays mounted while the 3D study room is open;
           it is only visually hidden (state, search and notes keep working). */}
       <div className={showArchive ? styles.archiveHidden : undefined}>
-      <section id="hadith-collections" className={styles.pad} data-visual="hadith-collection-shelf hadith-book-passage">
-        <SectionHead title="أبرز كتب الحديث" en="Collection Metadata — not local corpus" href="/library" />
-        {/* Reading-book spread: no numbers on blocks — books shown as a
-            continuous readable passage, paginated by spread. */}
-        <div className={styles.bookSpread}>
-          <button
-            type="button"
-            className={styles.bookSpreadNav}
-            onClick={() => setBookPage(Math.max(0, bookPage - 1))}
-            aria-label="الصفحة السابقة"
-            disabled={bookPage === 0}
-          >
-            <ArrowLeft size={14} aria-hidden="true" />
-          </button>
-          <div className={styles.bookPage}>
-            {COLLECTIONS.slice(bookPage * bookPageSize, (bookPage + 1) * bookPageSize).map(
-              (collection, i) => {
-                const localCount = LOCAL_SAMPLES.filter(
-                  (sample) => sample.collectionId === collection.id,
-                ).length;
+
+      {/* ============================================================
+          COLLECTION HALL — dedicated reading hall for a selected book
+          ============================================================ */}
+      {openHallId ? (
+        (() => {
+          const hallCollection = getCollection(openHallId);
+          if (!hallCollection) return null;
+          const hallSamples = samplesForCollection(openHallId);
+          return (
+            <HadithCollectionHall
+              key={openHallId}
+              collection={hallCollection}
+              samples={hallSamples}
+              onClose={() => setOpenHallId(null)}
+            />
+          );
+        })()
+      ) : (
+        <>
+          {/* ============================================================
+              COLLECTIONS GALLERY — beautiful shelf of the six canonical books
+              ============================================================ */}
+          <section id="hadith-collections" className={styles.pad} data-visual="hadith-collection-gallery">
+            <SectionHead title="كتب السنة الستة" en="The Six Canonical Collections" href="/library" />
+            <div className={styles.collectionShelf} role="list" aria-label="مصنفات السنة">
+              {COLLECTIONS.map((collection, index) => {
+                const localCount = LOCAL_SAMPLES.filter((s) => s.collectionId === collection.id).length;
+                const isAvailable = localCount > 0;
                 return (
                   <article
                     key={collection.id}
-                    className={styles.bookPageBlock}
-                    onClick={() => setCollectionId(collection.id)}
-                    aria-label={`تصفح السجلات المحلية من ${collection.nameAr}`}
+                    className={`${styles.collectionCard} ${!isAvailable ? styles.collectionUnavailable : ""}`}
+                    role="listitem"
+                    onClick={() => setOpenHallId(collection.id)}
+                    tabIndex={0}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpenHallId(collection.id); }}}
+                    aria-label={`افتح قاعة ${collection.nameAr}`}
                   >
-                    <img
-                      src={COLLECTION_ART[(bookPage * bookPageSize + i) % COLLECTION_ART.length]}
-                      alt=""
-                      className={styles.bookPageBlockCover}
-                    />
-                    <div className={styles.bookPageBlockBody}>
-                      <h3>{collection.nameAr}</h3>
-                      <p className={styles.bookPageBlockCompiler}>
-                        {collection.compiler} (ت {collection.deathHijri}هـ)
-                      </p>
-                      {localCount > 0 ? (
-                        <p className={styles.bookPageBlockLocal}>
-                          {localCount} سجلات محلية · المتن الكامل غير متاح محليًا
-                        </p>
-                      ) : (
-                        <p className={styles.bookPageBlockLocal}>
-                          عدد ببليوغرافي معروف · لا سجلات محلية بعد
-                        </p>
+                    <div className={styles.collectionCover}>
+                      <img src={COLLECTION_ART[index % COLLECTION_ART.length]} alt="" loading="lazy" decoding="async" />
+                      <div className={styles.collectionGlow} aria-hidden="true" />
+                      {!isAvailable && (
+                        <span className={styles.comingSoon}>قريباً — لا عينات محلية بعد</span>
                       )}
+                    </div>
+                    <div className={styles.collectionBody}>
+                      <h3>{collection.nameAr}</h3>
+                      <p className={styles.collectionCompiler}>{collection.compiler} (ت {collection.deathHijri}هـ)</p>
+                      <div className={styles.collectionMeta}>
+                        <span><BookOpen size={13} aria-hidden="true" /> {collection.totalHadithCount.toLocaleString("ar-EG")} حديثاً — عدد ببليوغرافي</span>
+                        <span><Sparkles size={13} aria-hidden="true" /> {localCount} عينات تطوير محلية</span>
+                      </div>
+                      <p className={styles.collectionDesc}>{collection.descriptionAr}</p>
+                      <div className={styles.collectionAction}>
+                        <span>{isAvailable ? "ادخل القاعة" : "متابعة التطور"}</span>
+                        <ChevronLeft size={14} aria-hidden="true" />
+                      </div>
                     </div>
                   </article>
                 );
-              },
-            )}
-          </div>
-          <button
-            type="button"
-            className={styles.bookSpreadNav}
-            onClick={() =>
-              setBookPage((p) => Math.min(p + 1, Math.ceil(COLLECTIONS.length / bookPageSize) - 1))
-            }
-            aria-label="الصفحة التالية"
-            disabled={bookPage >= Math.ceil(COLLECTIONS.length / bookPageSize) - 1}
-          >
-            <ArrowRight size={14} aria-hidden="true" />
-          </button>
-        </div>
-      </section>
+              })}
+            </div>
+          </section>
 
-      {/* Three-column browsing deck, as in the approved composition:
-          subjects rail · hadith feed · books rail. Every card is a real
-          local record; nothing is padded with invented ahadith. */}
-      <div id="hadith-records" className={styles.browseDeck} data-visual="hadith-browse-deck">
+          {/* ============================================================
+              SEARCH & BROWSE DECK — unified search across all/local
+              ============================================================ */}
+          <div id="hadith-search" className={styles.searchDeck} data-visual="hadith-search-deck">
+            <div className={styles.scopeTabs} role="tablist" aria-label="نطاق البحث">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={collectionId === "all"}
+                className={collectionId === "all" ? styles.scopeOn : ""}
+                onClick={() => setCollectionId("all")}
+              >
+                <Search size={14} aria-hidden="true" /> بحث شامل
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={collectionId !== "all"}
+                className={collectionId !== "all" ? styles.scopeOn : ""}
+                onClick={() => setCollectionId(collectionId === "all" ? COLLECTIONS[0].id : collectionId)}
+              >
+                <BookOpen size={14} aria-hidden="true" /> حسب الكتاب
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={false}
+                onClick={() => { setCollectionId("all"); setQ(""); }}
+              >
+                <Users size={14} aria-hidden="true" /> حسب الراوي
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={false}
+                onClick={() => { setCollectionId("all"); setQ(""); }}
+              >
+                <Tags size={14} aria-hidden="true" /> حسب الموضوع
+              </button>
+            </div>
+            <form className={styles.search} onSubmit={(e) => e.preventDefault()}>
+              <Search size={16} aria-hidden="true" />
+              <label htmlFor="hadith-local-search" style={VISUALLY_HIDDEN_LABEL_STYLE}>
+                البحث في السجلات المحلية
+              </label>
+              <input
+                id="hadith-local-search"
+                aria-label="البحث في السجلات المحلية"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="ابحث في السجلات المحلية: النص، الراوي، الكتاب، الباب، أو رقم الحديث..."
+              />
+              <button className="btn-gold" type="submit" aria-label="ابحث في السجلات المحلية">
+                بحث
+              </button>
+            </form>
+            <div className={styles.chips}>
+              <button type="button" onClick={() => setCollectionId("all")} className={collectionId === "all" ? styles.on : ""}>
+                كل السجلات المحلية ({HADITH_COUNTS.localSamples})
+              </button>
+              {COLLECTIONS.map((collection) => (
+                <button
+                  key={collection.id}
+                  type="button"
+                  onClick={() => setCollectionId(collection.id)}
+                  className={collectionId === collection.id ? styles.on : ""}
+                >
+                  {collection.nameAr}
+                </button>
+              ))}
+              {(q || collectionId !== "all") ? (
+                <button type="button" className={styles.resetChip} onClick={() => { setQ(""); setCollectionId("all"); }}>
+                  <RotateCcw size={13} aria-hidden="true" /> إعادة تعيين
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          {/* Three-column browsing deck, as in the approved composition:
+              subjects rail · hadith feed · books rail. Every card is a real
+              local record; nothing is padded with invented ahadith. */}
+          <div id="hadith-records" className={styles.browseDeck} data-visual="hadith-browse-deck">
         <aside className={styles.railPanel} ref={chapterListRef} aria-label="تصفح الأحاديث حسب الموضوع">
           <SectionHead title="تصفح حسب كتب الأبواب" en="By recorded book" />
           <div className={styles.railList}>
@@ -893,6 +1001,9 @@ export function HadithPage() {
           </p>
         </article>
       </div>
+        </>
+      )}
+
       </div>
     </div>
   );

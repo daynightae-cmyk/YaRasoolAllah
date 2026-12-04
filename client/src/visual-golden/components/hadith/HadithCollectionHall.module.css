@@ -1,0 +1,448 @@
+/* Hadith Collection Hall — dedicated reading hall for each canonical book.
+   Professional book-like layout, scholarly typography, clear development-sample labeling. */
+
+.hall {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(232, 197, 71, 0.08), transparent 50%),
+    linear-gradient(180deg, #0f1a16, #0a1210);
+  color: #f5edd8;
+}
+
+.hallHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.2rem;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.22);
+  background: rgba(8, 22, 18, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 10;
+}
+
+.backBtn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  background: rgba(6, 18, 14, 0.8);
+  color: #e8c547;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 200ms, border-color 200ms, transform 200ms;
+}
+.backBtn:hover { background: rgba(212, 160, 23, 0.15); border-color: #e8c547; transform: translateX(-2px); }
+.backBtn:focus-visible { outline: 3px solid #e8c547; outline-offset: 2px; }
+
+.hallIdentity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.hallSeal {
+  flex: none;
+  color: #e8c547;
+  filter: drop-shadow(0 0 8px rgba(232, 197, 71, 0.6));
+}
+.hallIdentity h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  color: #fefdf8;
+  letter-spacing: -0.02em;
+}
+.hallCompiler {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #b6b0a4;
+  font-style: italic;
+}
+
+.hallMeta {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  color: #b6b0a4;
+}
+.hallStat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(212, 160, 23, 0.2);
+  border-radius: 999px;
+  background: rgba(232, 197, 71, 0.06);
+}
+
+.hallBody {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  height: calc(100vh - 72px);
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .hallBody { grid-template-columns: 280px 1fr; }
+}
+@media (max-width: 900px) {
+  .hallBody { grid-template-columns: 1fr; }
+  .hallSidebar { position: absolute; inset: 0; z-index: 20; background: #0a1210; transform: translateX(-100%); transition: transform 300ms var(--ease-smooth); }
+  .hallSidebar.open { transform: translateX(0); }
+}
+
+/* Sidebar — record list with scholarly filters */
+.hallSidebar {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid rgba(212, 160, 23, 0.15);
+  background: rgba(6, 14, 12, 0.9);
+  overflow: hidden;
+}
+
+.searchBar {
+  position: relative;
+  padding: 0.85rem;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.12);
+}
+.searchBar label { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+.searchBar svg { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #8a7d6b; }
+.searchBar input {
+  width: 100%;
+  padding: 0.6rem 0.8rem 0.6rem 2.8rem;
+  border: 1px solid rgba(212, 160, 23, 0.25);
+  border-radius: 10px;
+  background: rgba(2, 8, 6, 0.7);
+  color: #f5edd8;
+  font: inherit;
+  font-size: 0.85rem;
+}
+.searchBar input::placeholder { color: #6a6050; }
+.searchBar input:focus { outline: none; border-color: #e8c547; box-shadow: 0 0 0 3px rgba(232, 197, 71, 0.15); }
+
+.filterChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.12);
+}
+.chipOn {
+  border-color: #e8c547 !important;
+  background: rgba(212, 160, 23, 0.18) !important;
+  color: #fefdf8 !important;
+}
+.filterChips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(212, 160, 23, 0.25);
+  border-radius: 999px;
+  background: rgba(4, 12, 10, 0.6);
+  color: #b6b0a4;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms var(--ease-smooth);
+}
+.filterChips button:hover { border-color: #e8c547; background: rgba(212, 160, 23, 0.12); color: #fefdf8; }
+.chipReset { border-color: rgba(150, 140, 120, 0.3) !important; color: #8a7d6b !important; }
+.chipReset:hover { border-color: #9a8a6a !important; background: rgba(150, 140, 120, 0.1) !important; }
+
+.sampleList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+.emptyState {
+  padding: 2rem;
+  text-align: center;
+  color: #6a6050;
+  font-size: 0.8rem;
+}
+.sampleItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: start;
+  padding: 0.65rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #b6b0a4;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 200ms var(--ease-smooth);
+}
+.sampleItem:hover {
+  background: rgba(212, 160, 23, 0.08);
+  border-color: rgba(212, 160, 23, 0.25);
+}
+.sampleActive {
+  background: rgba(232, 197, 71, 0.12) !important;
+  border-color: #e8c547 !important;
+  color: #fefdf8 !important;
+}
+.sampleBookmarked { /* subtle gold accent for bookmarked */ }
+.sampleNumber { font-family: var(--font-display); font-weight: 700; color: #e8c547; white-space: nowrap; }
+.sampleBook { color: #d4c8b0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sampleChapter { color: #8a7d6b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sampleGrade { white-space: nowrap; font-size: 0.65rem; padding: 0.1rem 0.4rem; border-radius: 4px; background: rgba(232, 197, 71, 0.1); color: #e8c547; }
+.bookmarkIcon { color: #e8c547; flex: none; }
+
+/* Main reading area */
+.hallMain {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 1.5rem 2rem;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(232, 197, 71, 0.05), transparent 60%),
+    linear-gradient(180deg, transparent, rgba(6, 14, 12, 0.4));
+}
+
+/* Welcome state — closed book cover */
+.welcomeBook {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .welcomeBook { grid-template-columns: 1fr; }
+}
+.welcomeCover {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(22, 42, 34, 0.9), rgba(10, 20, 16, 0.95)),
+    url("/visual-golden/art/books.webp") center/cover;
+  box-shadow: 0 24px 56px -16px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.03);
+}
+.welcomeCover svg { color: #e8c547; filter: drop-shadow(0 0 16px rgba(232,197,71,0.5)); }
+.welcomeCover h2 { margin: 0; font-family: var(--font-display); font-size: 1.6rem; text-align: center; color: #fefdf8; }
+.welcomeCover p { margin: 0; font-size: 0.85rem; line-height: 1.8; color: #b6b0a4; text-align: center; }
+.welcomeContent { display: flex; flex-direction: column; gap: 1rem; }
+.welcomeStat { display: flex; flex-direction: column; gap: 0.2rem; }
+.welcomeStat strong { font-family: var(--font-display); font-size: 2rem; color: #e8c547; }
+.welcomeStat span { font-size: 0.8rem; color: #8a7d6b; }
+.welcomeNote { margin: 0; font-size: 0.85rem; line-height: 1.9; color: #b6b0a4; }
+.welcomeNote strong { color: #fefdf8; }
+.welcomeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid #e8c547;
+  border-radius: 999px;
+  background: transparent;
+  color: #e8c547;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 200ms var(--ease-smooth);
+}
+.welcomeLink:hover { background: rgba(232, 197, 71, 0.12); }
+
+/* Reading book — open book layout */
+.readingBook {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.bookHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.18);
+}
+.bookBadge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  border-radius: 999px;
+  background: rgba(232, 197, 71, 0.12);
+  color: #e8c547;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.bookIdentity h2 { margin: 0 0 0.5rem; font-family: var(--font-display); font-size: 1.4rem; color: #fefdf8; }
+.bookMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  color: #8a7d6b;
+}
+.bookMeta span { display: inline-flex; align-items: center; gap: 0.25rem; }
+
+.bookTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.toolBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: 999px;
+  background: rgba(4, 12, 10, 0.6);
+  color: #b6b0a4;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms var(--ease-smooth);
+}
+.toolBtn:hover { border-color: #e8c547; background: rgba(212, 160, 23, 0.12); color: #fefdf8; }
+.toolActive { border-color: #e8c547; background: rgba(212, 160, 23, 0.18); color: #fefdf8; }
+
+.bookPages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 900px) {
+  .bookPages { grid-template-columns: 1fr; }
+}
+.bookPage {
+  position: relative;
+  padding: 1.5rem;
+  border: 1px solid rgba(212, 160, 23, 0.18);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(255,253,243,0.03), rgba(255,253,243,0.01)),
+    radial-gradient(ellipse at 50% 0%, rgba(232,197,71,0.04), transparent 50%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+.pageNumber {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  color: #e8c547;
+  opacity: 0.7;
+}
+.matnText {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 2.1;
+  color: #fefdf8;
+  text-align: justify;
+  text-justify: distribute;
+}
+
+.bookFooter {
+  border-top: 1px solid rgba(212, 160, 23, 0.18);
+  padding-top: 1.5rem;
+}
+.provenance {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: #b6b0a4;
+}
+.provenance strong { color: #e8c547; }
+
+.seerahLinks {
+  margin-top: 1rem;
+}
+.seerahLinks strong { display: block; margin-bottom: 0.5rem; font-size: 0.8rem; color: #e8c547; }
+.seerahLinks ul { margin: 0; padding-right: 1.2rem; display: grid; gap: 0.4rem; }
+.seerahLinks li { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; font-size: 0.8rem; }
+.seerahLinks a { color: #e8c547; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 200ms; }
+.seerahLinks a:hover { border-color: #e8c547; }
+.seerahLinks span { color: #8a7d6b; font-size: 0.7rem; }
+.noLinks { color: #6a6050; font-size: 0.8rem; font-style: italic; }
+
+/* Note overlay */
+.noteOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+}
+.noteCard {
+  width: 100%;
+  max-width: 520px;
+  padding: 1.5rem;
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: 16px;
+  background: #0f1a16;
+  box-shadow: 0 32px 72px -16px rgba(0,0,0,0.6);
+}
+.noteCard h3 { margin: 0 0 1rem; font-family: var(--font-display); color: #fefdf8; }
+.noteCard textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 0.85rem;
+  border: 1px solid rgba(212, 160, 23, 0.25);
+  border-radius: 10px;
+  background: rgba(2,8,6,0.7);
+  color: #f5edd8;
+  font: inherit;
+  font-size: 0.85rem;
+  resize: vertical;
+  font-family: var(--font-ui);
+}
+.noteCard textarea:focus { outline: none; border-color: #e8c547; box-shadow: 0 0 0 3px rgba(232,197,71,0.15); }
+.noteActions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; }
+.btnGhost, .btnPrimary {
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 200ms var(--ease-smooth);
+}
+.btnGhost { border: 1px solid rgba(150,140,120,0.3); background: transparent; color: #b6b0a4; }
+.btnGhost:hover { border-color: #9a8a6a; background: rgba(150,140,120,0.1); }
+.btnPrimary { border: 1px solid #e8c547; background: linear-gradient(140deg, #176b56, #10493a); color: #fdfaf0; }
+.btnPrimary:hover { background: linear-gradient(140deg, #1a7a62, #125340); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sampleItem, .filterChips button, .toolBtn, .backBtn, .welcomeLink, .btnGhost, .btnPrimary { transition: none; }
+  .sampleItem:hover { transform: none; }
+}
