@@ -1,0 +1,20 @@
+{
+  "viewport": 390,
+  "docWidth": 390,
+  "worst": [
+    {
+      "tag": "SPAN",
+      "cls": "_sheetB_3wsy6_131",
+      "right": 65,
+      "width": 519,
+      "top": 581
+    },
+    {
+      "tag": "SPAN",
+      "cls": "_sheet_3wsy6_129",
+      "right": 51,
+      "width": 519,
+      "top": 603
+    }
+  ]
+}

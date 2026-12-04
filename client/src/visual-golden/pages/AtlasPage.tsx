@@ -603,7 +603,7 @@ export function AtlasPage() {
         ) : null}
       </div>
 
-      <div className={styles.stageWrap} ref={stageRef}>
+      <div className={styles.stageWrap} ref={stageRef} data-observer={String(showObserver)}>
         <StagePortal active={stageExpanded}>
         {listMode ? (
           <ol className={styles.listEq}>

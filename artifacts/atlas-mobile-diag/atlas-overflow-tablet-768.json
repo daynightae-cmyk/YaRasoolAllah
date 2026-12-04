@@ -1,0 +1,27 @@
+{
+  "viewport": 768,
+  "docWidth": 768,
+  "worst": [
+    {
+      "tag": "SPAN",
+      "cls": "_sheetB_3wsy6_131",
+      "right": 136,
+      "width": 1041,
+      "top": 465
+    },
+    {
+      "tag": "SPAN",
+      "cls": "_sheet_3wsy6_129",
+      "right": 125,
+      "width": 1041,
+      "top": 482
+    },
+    {
+      "tag": "IMG",
+      "cls": "_plate_1jh6v_35",
+      "right": 8,
+      "width": 783,
+      "top": -7
+    }
+  ]
+}

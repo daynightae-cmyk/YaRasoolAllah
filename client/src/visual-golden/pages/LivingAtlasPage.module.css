@@ -564,29 +564,37 @@
     grid-column: 1 / -1;
   }
 }
+/* Mobile: the stage deck stacks its controls in normal flow and the 3D
+   observer slot collapses to zero while it is empty, so the atlas stays
+   reachable instead of pushing the evidence deck past half a viewport of
+   dead canvas. When the observer actually mounts (data-observer="true") the
+   slot re-opens with a real 3D height. */
 @media (max-width: 720px) {
   .stageWrap {
-    min-height: 980px;
-    display: flex;
-    flex-direction: column;
+    min-height: 0;
+    display: block;
   }
   .frame {
     position: relative;
     inset: auto;
-    min-height: 470px;
-    order: 2;
-    margin-top: 15.5rem;
+    min-height: 0;
+    margin-top: 0;
+  }
+  .stageWrap[data-observer="true"] .frame {
+    min-height: 60dvh;
   }
   .top {
-    top: 0.8rem;
-    inset-inline: 0.7rem;
+    position: relative;
+    top: auto;
+    inset-inline: auto;
     width: auto;
+    margin: 0.7rem 0.7rem 0;
     transform: none;
     text-align: start;
   }
   .top h1,
   .stageTitle {
-    font-size: 2.15rem;
+    font-size: 1.7rem;
   }
   .lede {
     font-size: 0.76rem;
@@ -604,26 +612,33 @@
     padding-bottom: 0.2rem;
   }
   .tools {
-    top: 16.3rem;
+    position: relative;
+    top: auto;
+    inset-inline-start: auto;
     display: flex;
+    justify-content: flex-end;
+    margin: 0.55rem 0.7rem 0;
   }
   .layers {
     position: relative;
     inset: auto;
-    order: 3;
-    margin: 0.7rem;
+    margin: 0.7rem 0.7rem 0;
     width: auto;
   }
   .floatCard {
     position: relative;
     inset: auto;
-    order: 4;
-    margin: 0 0.7rem 6.5rem;
+    top: auto;
+    margin: 0.7rem 0.7rem 0;
     width: auto;
   }
   .phaseRail {
-    width: calc(100% - 1rem);
-    bottom: 0.5rem;
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: auto;
+    margin: 0.7rem 0.7rem 1rem;
     grid-template-columns: 36px 1fr 36px;
   }
   .phaseRail ol {
@@ -631,7 +646,7 @@
     grid-template-columns: repeat(3, minmax(118px, 1fr));
   }
   .listEq {
-    padding: 17rem 0.7rem 6rem;
+    padding: 0.7rem 0.7rem 0.7rem;
   }
   .listEq button {
     display: grid;
@@ -1242,6 +1257,29 @@
 .stageContent {
   position: absolute;
   inset: 0;
+}
+/* On phones the stage deck must sit in normal flow so the controls, layers,
+   evidence card and phase rail stack and scroll with the page. This override
+   lives here — after the base rule — because the earlier mobile block is
+   outranked by the later base declaration in the cascade. */
+@media (max-width: 720px) {
+  .stageHome,
+  .stageContent {
+    position: relative;
+    inset: auto;
+  }
+  /* The expanded stage is portaled into a body-level fixed layer; there the
+     host flows in and the fixed layer scrolls, so the full deck stays
+     reachable at any phone height. */
+  [data-visual="atlas-stage-expanded"] {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  [data-visual="atlas-stage-expanded"] .stageContent {
+    position: relative;
+    inset: auto;
+    min-height: 100%;
+  }
 }
 /* In-flow placeholder keeps page height while the stage is expanded. */
 .stagePlaceholder {

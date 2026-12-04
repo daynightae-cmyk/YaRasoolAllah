@@ -1,0 +1,81 @@
+{
+  "scroller": {
+    "chain": [
+      {
+        "tag": "DIV",
+        "id": null,
+        "cls": "_page_wxkd6_1",
+        "overflowY": "hidden",
+        "clientHeight": 3880,
+        "scrollHeight": 5820,
+        "scrollable": false
+      },
+      {
+        "tag": "DIV",
+        "id": null,
+        "cls": "vg-page-enter",
+        "overflowY": "visible",
+        "clientHeight": 3880,
+        "scrollHeight": 3880,
+        "scrollable": false
+      },
+      {
+        "tag": "MAIN",
+        "id": "main-content",
+        "cls": "_content_1oetw_9",
+        "overflowY": "auto",
+        "clientHeight": 859,
+        "scrollHeight": 3880,
+        "scrollable": true
+      },
+      {
+        "tag": "DIV",
+        "id": null,
+        "cls": "_mainArea_1oetw_7",
+        "overflowY": "auto",
+        "clientHeight": 960,
+        "scrollHeight": 960,
+        "scrollable": false
+      },
+      {
+        "tag": "DIV",
+        "id": null,
+        "cls": "_shell_1oetw_5 vg-shell",
+        "overflowY": "hidden",
+        "clientHeight": 1024,
+        "scrollHeight": 1024,
+        "scrollable": false
+      },
+      {
+        "tag": "DIV",
+        "id": null,
+        "cls": "app font-cairo",
+        "overflowY": "visible",
+        "clientHeight": 1024,
+        "scrollHeight": 1024,
+        "scrollable": false
+      },
+      {
+        "tag": "DIV",
+        "id": "root",
+        "cls": "",
+        "overflowY": "visible",
+        "clientHeight": 1024,
+        "scrollHeight": 1024,
+        "scrollable": false
+      }
+    ],
+    "found": {
+      "tag": "MAIN",
+      "id": "main-content",
+      "cls": "_content_1oetw_9"
+    }
+  },
+  "scrollInfo": {
+    "maxScroll": 3021,
+    "client": 859,
+    "scroll": 0,
+    "id": "main-content"
+  },
+  "bands": 4
+}
