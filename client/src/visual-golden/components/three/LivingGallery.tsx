@@ -91,25 +91,32 @@ export default function LivingGallery() {
           renderer.outputColorSpace = THREE.SRGBColorSpace;
 
           const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
-          camera.position.set(0, 6, 22);
+          // Frame the gallery wall (cards live around z ≈ -22), not the empty
+          // origin — otherwise the constellation renders as distant specks.
+          camera.position.set(0, 3.2, 1.5);
 
           const orbit = new OrbitControls(camera, renderer.domElement);
           orbit.enablePan = true;
-          orbit.minDistance = 8;
-          orbit.maxDistance = 60;
+          orbit.target.set(0, 1.1, -22);
+          orbit.minDistance = 5;
+          orbit.maxDistance = 46;
           orbit.minPolarAngle = Math.PI * 0.12;
           orbit.maxPolarAngle = Math.PI * 0.72;
           orbit.addEventListener("change", invalidate);
+          orbit.update();
 
-          const ambient = new THREE.AmbientLight("#e8f0e4", 0.6);
+          const ambient = new THREE.AmbientLight("#e8f0e4", 1.15);
           scene.add(ambient);
-          const key = new THREE.DirectionalLight("#ffe6b8", 1.6);
+          const key = new THREE.DirectionalLight("#ffe6b8", 2.2);
           key.position.set(-10, 18, 8);
           if (motion === "full") key.castShadow = true;
           scene.add(key);
-          const fill = new THREE.PointLight("#8fd6ff", 1.2);
+          const fill = new THREE.PointLight("#8fd6ff", 1.6, 80);
           fill.position.set(12, 6, -10);
           scene.add(fill);
+          const rim = new THREE.PointLight("#d4a373", 1.1, 90);
+          rim.position.set(0, 4, 6);
+          scene.add(rim);
 
           const raycaster = new THREE.Raycaster();
           const pointer = new THREE.Vector2();
