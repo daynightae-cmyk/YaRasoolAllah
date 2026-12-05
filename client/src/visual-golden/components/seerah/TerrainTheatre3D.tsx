@@ -23,6 +23,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Compass, LogOut, RotateCcw } from "lucide-react";
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import {
   ThreeRuntime,
   type ThreeRuntimeContext,
@@ -271,6 +272,22 @@ function buildTerrainScene(
 
   const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 220);
   const height = heightFactory(config);
+
+  /* Living-world registries (populated by the battle-array builder below):
+     mounts that idle-sway while still — presence, never combat — and the
+     camp torch flames that breathe with the wind. */
+  const swayMounts: Array<{
+    head: THREE.Group;
+    tail: THREE.Mesh;
+    headBase: number;
+    tailBase: number;
+    phase: number;
+    speed: number;
+    ax: number;
+    ay: number;
+  }> = [];
+  const flames: Array<{ mesh: THREE.Mesh; phase: number; sx: number; sy: number; sz: number }> = [];
+  const smokePuffs: Array<{ mesh: THREE.Mesh; phase: number; speed: number; x: number; y: number; z: number }> = [];
 
   /* Sky: gradient dome plus a sun disc anchored to the key light. */
   const skyDome = createSkyDome(config);
@@ -1062,8 +1079,19 @@ function buildTerrainScene(
   const mountBlanketGeo = new THREE.BoxGeometry(0.64, 0.07, 0.74);
   const mountRollGeo = new THREE.CylinderGeometry(0.1, 0.1, 0.66, 6);
 
-  /** Horse or camel, low-poly and quiet — a mount, never a rider. */
-  const makeMount = (kind: "horse" | "camel", x: number, z: number, facing: number) => {
+  /**
+   * Horse or camel, low-poly and quiet — a mount, never a rider.
+   * `sway: true` registers the group for the ambient idle sway (a held
+   * breath: head, ears and tail drift a few degrees) — presence, not
+   * locomotion; in reduced-motion the sway never runs at all.
+   */
+  const makeMount = (
+    kind: "horse" | "camel",
+    x: number,
+    z: number,
+    facing: number,
+    opts: { sway?: boolean } = {},
+  ) => {
     const group = new THREE.Group();
     const camel = kind === "camel";
     const palette = camel ? camelCoats : horseCoats;
@@ -1159,6 +1187,18 @@ function buildTerrainScene(
     group.position.set(x, height(x, z), z);
     group.rotation.y = facing;
     scene3.add(group);
+    if (opts.sway) {
+      swayMounts.push({
+        head: headGroup,
+        tail,
+        headBase: headGroup.rotation.x,
+        tailBase: tail.rotation.x,
+        phase: ((Math.abs(x * 13 + z * 7) % 628) / 100) * Math.PI,
+        speed: 0.35 + (((x * 7 + z * 13) % 17 + 17) % 17) / 17 * 0.3,
+        ax: 0.06 + (((x * 3 + z * 11) % 7 + 7) % 7) / 7 * 0.04,
+        ay: 0.05,
+      });
+    }
     return group;
   };
 
@@ -1222,74 +1262,458 @@ function buildTerrainScene(
     "secret-dawah": [["camel", 0.5, 12, 2.1]],
   };
   for (const [kind, x, z, facing] of extraMountSites[config.eventId] ?? []) {
-    makeMount(kind, x, z, facing);
+    makeMount(kind, x, z, facing, { sway: true });
   }
 
-  /* ------------------------------------------------------------------ */
-  /* Badr battle array: two quiet lines of riderless mounts facing each
-     other across the valley gap, with rocks between — stillness broken
-     only by the observer's gaze. No riders, no combat, no motion except
-     atmosphere. The flanks carry many dwellings so the world reads as
-     inhabited rather than empty. */
-  if (config.eventId === "badr") {
-    const rowGeo = new THREE.BoxGeometry(0.26, 0.26, 0.26);
-    const rowMat = new THREE.MeshStandardMaterial({ color: 0x4a3426, roughness: 0.95 });
-    const houseMat = new THREE.MeshStandardMaterial({ color: 0x9a7d5c, roughness: 0.97 });
-    const tentMat = new THREE.MeshStandardMaterial({ color: 0x7c5a3a, roughness: 0.95 });
-    const tentGeo = new THREE.ConeGeometry(0.55, 1.15, 4);
-    const houseGeo = new THREE.BoxGeometry(1.4, 0.9, 1.15);
+  /* ================================================================== */
+  /* Living battle worlds — the standing armies                          */
+  /*                                                                     */
+  /* One shared army language for every ghazwah terrain: two host camps, */
+  /* each with dense ranks of riderless mounts (horses + camels) facing  */
+  /* each other across open ground, supply baggage trains, rock lines,   */
+  /* camp fires and large encampments of tents and mud houses on the     */
+  /* flanks — a held breath of two worlds facing one another.            */
+  /*                                                                     */
+  /* Honesty: no riders, no warriors, no combat, no blood, no banners    */
+  /* with text. Mounts are scenery; the only living motion is ambient    */
+  /* idle sway (head/tail), torch flame, smoke and dust — frozen         */
+  /* entirely under reduced motion. Nothing claims a documented army     */
+  /* placement: it reads as *the kind of place* the sources describe,    */
+  /* exactly like the terrain itself.                                    */
+  /* ================================================================== */
 
-    // Left line (horses) faces +Z toward the valley centre; right line (camels) faces -Z.
-    const rowCount = 9;
-    for (let i = 0; i < rowCount; i += 1) {
-      const z = -13 + i * 3;
-      makeMount("horse", -10.6, z, 0);
-      makeMount("camel", 10.6, z, Math.PI);
-      // Low rocks between the two lines read as the valley gap.
-      if (i % 2 === 0) {
-        const rock = new THREE.Mesh(cairnGeo, earthMat);
-        rock.position.set(0, height(0, z) + 0.35, z);
-        rock.scale.setScalar(0.9 + Math.sin(i) * 0.15);
-        rock.castShadow = context.shadowsEnabled;
-        scene3.add(rock);
+  interface BattleSide {
+    /** Centre of this host's camp. */
+    cx: number;
+    cz: number;
+    /** Rank rows and mounts per rank. */
+    rows: number;
+    perRow: number;
+    /** Row spacing along the facing axis, mount spacing along the rank. */
+    rowGap: number;
+    mountGap: number;
+    /** The other side's centre, used for facing/aiming. */
+    other: [number, number];
+  }
+
+  interface BattleConfig {
+    left: BattleSide;
+    right: BattleSide;
+    /** Encampment tents per flank. */
+    tentsPerSide: number;
+    /** Mud houses per flank. */
+    housesPerSide: number;
+    /** Baggage camels per side behind the ranks. */
+    baggagePerSide: number;
+    /** Rock line between the hosts: [x, z, scale][] */
+    rocks: Array<[number, number, number]>;
+    /** Camp fires: [x, z][] */
+    fires: [number, number][];
+  }
+
+  const BATTLE_CONFIGS: Record<string, BattleConfig> = {
+    badr: {
+      left: { cx: -11, cz: 0, rows: 4, perRow: 7, rowGap: 2.5, mountGap: 2.1, other: [11, 0] },
+      right: { cx: 11, cz: 0, rows: 4, perRow: 7, rowGap: 2.5, mountGap: 2.1, other: [-11, 0] },
+      tentsPerSide: 9,
+      housesPerSide: 4,
+      baggagePerSide: 3,
+      rocks: [[0, -10, 1.3], [-2, -3, 1.0], [1.5, 3, 1.4], [-1, 10, 0.9], [3, -6, 0.8], [-3, 6, 0.85]],
+      fires: [[-13.5, -9], [13.5, -9], [-13.5, 9], [13.5, 9]],
+    },
+    uhud: {
+      left: { cx: -9, cz: 17, rows: 3, perRow: 6, rowGap: 2.5, mountGap: 2.1, other: [2, 4] },
+      right: { cx: 2, cz: 4, rows: 3, perRow: 5, rowGap: 2.5, mountGap: 2.1, other: [-9, 17] },
+      tentsPerSide: 6,
+      housesPerSide: 2,
+      baggagePerSide: 2,
+      rocks: [[-4, 11, 1.2], [5, 9, 0.9], [-7, 22, 1.0]],
+      fires: [[-12, 24], [7, 7]],
+    },
+    khandaq: {
+      left: { cx: 0, cz: 16, rows: 3, perRow: 6, rowGap: 2.6, mountGap: 2.2, other: [0, -10] },
+      right: { cx: 0, cz: -14, rows: 3, perRow: 6, rowGap: 2.6, mountGap: 2.2, other: [0, 10] },
+      tentsPerSide: 8,
+      housesPerSide: 3,
+      baggagePerSide: 3,
+      rocks: [[8, 13, 1.1], [-8, 13, 0.9]],
+      fires: [[-14, 13], [14, 13], [-14, -13], [14, -13]],
+    },
+    hunayn: {
+      left: { cx: -8, cz: 14, rows: 3, perRow: 6, rowGap: 2.5, mountGap: 2.1, other: [6, -4] },
+      right: { cx: 6, cz: -4, rows: 3, perRow: 5, rowGap: 2.5, mountGap: 2.1, other: [-8, 14] },
+      tentsPerSide: 6,
+      housesPerSide: 2,
+      baggagePerSide: 2,
+      rocks: [[-2, 6, 1.2], [4, 10, 0.9], [-4, -8, 1.0]],
+      fires: [[-11, 20], [9, -9]],
+    },
+    "mecca-conquest": {
+      left: { cx: 0, cz: 20, rows: 4, perRow: 8, rowGap: 2.5, mountGap: 2.1, other: [0, -4] },
+      right: { cx: -16, cz: -6, rows: 3, perRow: 5, rowGap: 2.5, mountGap: 2.1, other: [0, 8] },
+      tentsPerSide: 10,
+      housesPerSide: 2,
+      baggagePerSide: 4,
+      rocks: [[12, 10, 1.0], [-8, 12, 0.8]],
+      fires: [[12, 24], [-22, 2], [20, -4]],
+    },
+    tabuk: {
+      left: { cx: -10, cz: -4, rows: 4, perRow: 7, rowGap: 2.6, mountGap: 2.2, other: [14, 2] },
+      right: { cx: 14, cz: 2, rows: 3, perRow: 6, rowGap: 2.6, mountGap: 2.2, other: [-10, -4] },
+      tentsPerSide: 10,
+      housesPerSide: 2,
+      baggagePerSide: 4,
+      rocks: [[2, -2, 1.1], [10, -8, 0.9], [-4, 6, 1.0]],
+      fires: [[-15, -10], [19, -6], [-15, 4], [19, 8]],
+    },
+  };
+
+  const battle = BATTLE_CONFIGS[config.eventId];
+  if (battle) {
+    const isLow = context.graphicsTier === "low";
+    const scale = isLow ? 0.7 : 1;
+    const armyRand = mulberry(config.seed + 9091);
+
+    /* ---- Shared army geometry (unit 1.0, merged where possible) ---- */
+
+    const torsoGeo = new THREE.CylinderGeometry(0.3, 0.32, 1.7, 7);
+    torsoGeo.rotateX(Math.PI / 2);
+    const neckGeo = new THREE.CylinderGeometry(0.11, 0.24, 0.8, 5);
+    const headGeo = new THREE.BoxGeometry(0.2, 0.26, 0.48);
+    const earGeo = new THREE.ConeGeometry(0.05, 0.15, 4);
+    const legGeo = new THREE.CylinderGeometry(0.09, 0.075, 0.85, 4);
+    const tailGeo = new THREE.ConeGeometry(0.1, 0.7, 4);
+    const humpGeo = new THREE.SphereGeometry(0.36, 7, 5);
+    const maneGeo = new THREE.BoxGeometry(0.07, 0.45, 0.11);
+    const blanketGeo = new THREE.BoxGeometry(0.7, 0.08, 0.82);
+    const rollGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.72, 5);
+    const saddleGeo = new THREE.BoxGeometry(0.36, 0.18, 0.6);
+
+    const coatMat = new THREE.MeshStandardMaterial({ color: 0x7a5a3a, roughness: 0.92 });
+    const blanketMat = new THREE.MeshStandardMaterial({ color: 0x8a5a3a, roughness: 0.96 });
+
+    const buildMountGeometry = (camel: boolean) => {
+      const parts: THREE.BufferGeometry[] = [];
+      // Compose T·R per part: rotate about the part's own centre, then move
+      // it into place (translate-then-rotate would orbit the whole part).
+      const add = (geo: THREE.BufferGeometry, x: number, y: number, z: number, rx = 0) => {
+        const m = new THREE.Matrix4().makeTranslation(x, y, z);
+        if (rx) m.multiply(new THREE.Matrix4().makeRotationX(rx));
+        geo.applyMatrix4(m);
+        parts.push(geo);
+      };
+      const bodyY = camel ? 1.5 : 1.1;
+      add(torsoGeo.clone().scale(camel ? 1.05 : 0.95, camel ? 1.1 : 0.95, camel ? 1.15 : 0.95), 0, bodyY, 0);
+      add(neckGeo.clone().scale(1, camel ? 1.5 : 1, 1), 0, bodyY + 0.45, 0.85, 0.55);
+      add(headGeo.clone(), 0, bodyY + 0.75, 1.05, camel ? 0.3 : 0.25);
+      add(earGeo.clone(), 0.08, bodyY + 0.98, 0.92, -0.2);
+      add(earGeo.clone(), -0.08, bodyY + 0.98, 0.92, -0.2);
+      const legScaleY = camel ? 1.4 : 1;
+      const legLegH = camel ? 0.56 : 0.42;
+      add(legGeo.clone().scale(1, legScaleY, 1), -0.25, legLegH, 0.65);
+      add(legGeo.clone().scale(1, legScaleY, 1), 0.25, legLegH, 0.65);
+      add(legGeo.clone().scale(1, legScaleY, 1), -0.25, legLegH, -0.65);
+      add(legGeo.clone().scale(1, legScaleY, 1), 0.25, legLegH, -0.65);
+      add(tailGeo.clone(), 0, bodyY - 0.1, -0.95, 2.6);
+      if (camel) {
+        add(humpGeo.clone().scale(1, 1.15, 1.35), 0, bodyY + 0.55, -0.15);
+        const roll = rollGeo.clone();
+        roll.rotateZ(Math.PI / 2);
+        add(roll, 0, bodyY + 1.0, -0.15);
+      } else {
+        add(maneGeo.clone(), 0, bodyY + 0.5, 1.0, -0.35);
+        add(saddleGeo.clone(), 0, bodyY + 0.32, -0.05);
+        add(blanketGeo.clone(), 0, bodyY + 0.42, -0.05);
       }
-      // Flanking quiet silhouettes between lines, farther back.
-      if (i % 3 === 0) {
-        const far = new THREE.Mesh(rowGeo, rowMat);
-        far.position.set(-4.6, height(-4.6, z - 4) + 0.13, z - 4);
-        far.castShadow = context.shadowsEnabled;
-        scene3.add(far);
-        const far2 = new THREE.Mesh(rowGeo, rowMat);
-        far2.position.set(4.6, height(4.6, z - 4) + 0.13, z - 4);
-        far2.castShadow = context.shadowsEnabled;
-        scene3.add(far2);
+      const merged = mergeGeometries(parts)!;
+      parts.forEach((g) => g.dispose());
+      return merged;
+    };
+
+    const horseGeo = buildMountGeometry(false);
+    const camelGeo = buildMountGeometry(true);
+
+    const maxHorses = 300;
+    const maxCamels = 240;
+    const horseMesh = new THREE.InstancedMesh(horseGeo, coatMat, maxHorses);
+    const camelMesh = new THREE.InstancedMesh(camelGeo, coatMat, maxCamels);
+    horseMesh.count = 0;
+    camelMesh.count = 0;
+    horseMesh.castShadow = context.shadowsEnabled;
+    camelMesh.castShadow = context.shadowsEnabled;
+    const iMatrix = new THREE.Matrix4();
+    const iQuat = new THREE.Quaternion();
+    const iEuler = new THREE.Euler();
+    const iScale = new THREE.Vector3();
+    const iPos = new THREE.Vector3();
+
+    const placeMount = (kind: "horse" | "camel", x: number, z: number, facing: number) => {
+      const mesh = kind === "horse" ? horseMesh : camelMesh;
+      if (mesh.count >= mesh.instanceMatrix.count) return;
+      iEuler.set(0, facing, 0);
+      iQuat.setFromEuler(iEuler);
+      iPos.set(x, height(x, z) - 0.05, z);
+      iScale.setScalar(0.92 + armyRand() * 0.16);
+      iMatrix.compose(iPos, iQuat, iScale);
+      mesh.setMatrixAt(mesh.count, iMatrix);
+      mesh.count += 1;
+    };
+
+    /* Camp dressing geometry + materials. */
+    const tentGeo = new THREE.ConeGeometry(1.1, 2.3, 4);
+    const tentMat = new THREE.MeshStandardMaterial({ color: 0x7c5a3a, roughness: 0.97 });
+    const hutBodyGeo = new THREE.BoxGeometry(2.2, 1.7, 2.0);
+    const hutMat = new THREE.MeshStandardMaterial({ color: 0x9a7d5c, roughness: 0.98 });
+    const hutRoofGeo = new THREE.BoxGeometry(2.5, 0.3, 2.3);
+    const hutRoofMat = new THREE.MeshStandardMaterial({ color: 0x6b5138, roughness: 0.96 });
+    const crateGeo = new THREE.BoxGeometry(1.0, 0.8, 1.0);
+    const crateMat = new THREE.MeshStandardMaterial({ color: 0x6b5a42, roughness: 1 });
+    const campPoleGeo = new THREE.CylinderGeometry(0.07, 0.09, 1.6, 5);
+    const stoneMat = new THREE.MeshStandardMaterial({ color: rockC.clone().multiplyScalar(1.05), roughness: 1 });
+    const fireCoreGeo = new THREE.SphereGeometry(0.34, 8, 6);
+    const flameGeo = new THREE.ConeGeometry(0.26, 0.8, 5);
+    const flameMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(config.sun).lerp(new THREE.Color("#ff7a2a"), 0.35),
+      transparent: true,
+      opacity: 0.9,
+      depthWrite: false,
+    });
+    const fireMat = new THREE.MeshStandardMaterial({
+      color: config.sun,
+      emissive: config.sun,
+      emissiveIntensity: 1.6,
+      roughness: 1,
+    });
+    const smokeGeo = new THREE.SphereGeometry(0.3, 6, 5);
+    const smokeMat = new THREE.MeshBasicMaterial({
+      color: 0x8a8a8a,
+      transparent: true,
+      opacity: 0.16,
+      depthWrite: false,
+    });
+
+    const tents = new THREE.InstancedMesh(tentGeo, tentMat, battle.tentsPerSide * 2 + 8);
+    tents.count = 0;
+    tents.castShadow = context.shadowsEnabled;
+    const huts = new THREE.InstancedMesh(hutBodyGeo, hutMat, battle.housesPerSide * 2 + 4);
+    huts.count = 0;
+    huts.castShadow = context.shadowsEnabled;
+    const roofs = new THREE.InstancedMesh(hutRoofGeo, hutRoofMat, battle.housesPerSide * 2 + 4);
+    roofs.count = 0;
+    const crates = new THREE.InstancedMesh(crateGeo, crateMat, 32);
+    crates.count = 0;
+    const campPoles = new THREE.InstancedMesh(campPoleGeo, earthMat, 32);
+    campPoles.count = 0;
+    scene3.add(horseMesh, camelMesh, tents, huts, roofs, crates, campPoles);
+
+    const placeTent = (x: number, z: number, s = 1) => {
+      if (tents.count >= tents.instanceMatrix.count) return;
+      iEuler.set(0, (Math.floor(armyRand() * 8) * Math.PI) / 4, 0);
+      iQuat.setFromEuler(iEuler);
+      iPos.set(x, height(x, z) + 0.04, z);
+      iScale.set(s, s * (0.9 + armyRand() * 0.25), s);
+      iMatrix.compose(iPos, iQuat, iScale);
+      tents.setMatrixAt(tents.count, iMatrix);
+      tents.count += 1;
+    };
+    const placeHut = (x: number, z: number, s = 1) => {
+      if (huts.count >= huts.instanceMatrix.count) return;
+      iEuler.set(0, (Math.floor(armyRand() * 4) * Math.PI) / 2, 0);
+      iQuat.setFromEuler(iEuler);
+      iPos.set(x, height(x, z) + 0.85 * s, z);
+      iScale.setScalar(s);
+      iMatrix.compose(iPos, iQuat, iScale);
+      huts.setMatrixAt(huts.count, iMatrix);
+      huts.count += 1;
+      if (roofs.count < roofs.instanceMatrix.count) {
+        iPos.set(x, height(x, z) + 1.85 * s, z);
+        iMatrix.compose(iPos, iQuat, iScale);
+        roofs.setMatrixAt(roofs.count, iMatrix);
+        roofs.count += 1;
+      }
+    };
+    const placeCrate = (x: number, z: number, s = 1) => {
+      if (crates.count >= crates.instanceMatrix.count) return;
+      iEuler.set(0, armyRand() * Math.PI, 0);
+      iQuat.setFromEuler(iEuler);
+      iPos.set(x, height(x, z) + 0.4 * s, z);
+      iScale.setScalar(s);
+      iMatrix.compose(iPos, iQuat, iScale);
+      crates.setMatrixAt(crates.count, iMatrix);
+      crates.count += 1;
+    };
+    const placePole = (x: number, z: number) => {
+      if (campPoles.count >= campPoles.instanceMatrix.count) return;
+      iEuler.set(0, 0, 0);
+      iQuat.setFromEuler(iEuler);
+      iPos.set(x, height(x, z) + 0.8, z);
+      iScale.setScalar(1);
+      iMatrix.compose(iPos, iQuat, iScale);
+      campPoles.setMatrixAt(campPoles.count, iMatrix);
+      campPoles.count += 1;
+    };
+
+    /* ---- Build both hosts ---- */
+    for (const side of [battle.left, battle.right]) {
+      const [ox, oz] = side.other;
+      const base = Math.atan2(ox - side.cx, oz - side.cz);
+      const rightX = Math.cos(base);
+      const rightZ = -Math.sin(base);
+      const rows = Math.max(1, Math.round(side.rows * scale));
+      for (let r = 0; r < rows; r += 1) {
+        const along = (r - (rows - 1) / 2) * side.rowGap;
+        for (let m = 0; m < side.perRow; m += 1) {
+          const across = (m - (side.perRow - 1) / 2) * side.mountGap;
+          const x = side.cx - Math.sin(base) * along + rightX * across + (armyRand() - 0.5) * 0.5;
+          const z = side.cz - Math.cos(base) * along + rightZ * across + (armyRand() - 0.5) * 0.5;
+          const kind = r === 0 ? (m % 2 === 0 ? "horse" : "camel") : (m + r) % 3 === 0 ? "camel" : "horse";
+          placeMount(kind, x, z, base + (armyRand() - 0.5) * 0.3);
+        }
+      }
+      // Baggage train behind the ranks: loaded camels + supply crates.
+      const behindX = side.cx + Math.sin(base) * (rows * side.rowGap + 4);
+      const behindZ = side.cz + Math.cos(base) * (rows * side.rowGap + 4);
+      const baggage = Math.max(1, Math.round(battle.baggagePerSide * scale));
+      for (let b = 0; b < baggage; b += 1) {
+        const x = behindX + rightX * (b - (baggage - 1) / 2) * 1.8;
+        const z = behindZ + rightZ * (b - (baggage - 1) / 2) * 1.8;
+        placeMount("camel", x, z, base + (armyRand() - 0.5) * 0.5);
+        if (b % 2 === 0) placeCrate(x + rightX * 1.1, z + rightZ * 1.1);
+      }
+      // Large encampment on the flank: dense tent rows + mud houses,
+      // market poles — a lived-in world, generic, never documented.
+      const campDir = rightX * Math.sin(base) + rightZ * -Math.cos(base) >= 0 ? 1 : -1;
+      for (let t = 0; t < battle.tentsPerSide; t += 1) {
+        const row = Math.floor(t / 3);
+        const col = t % 3;
+        const x = side.cx + rightX * campDir * (10 + row * 3) + Math.sin(base) * (col - 1) * 3;
+        const z = side.cz + rightZ * campDir * (10 + row * 3) + -Math.cos(base) * (col - 1) * 3;
+        placeTent(x, z, 0.9 + armyRand() * 0.4);
+      }
+      for (let hIdx = 0; hIdx < battle.housesPerSide; hIdx += 1) {
+        const x = side.cx + rightX * campDir * (16 + hIdx * 3.4) + (armyRand() - 0.5) * 3;
+        const z = side.cz + rightZ * campDir * (16 + hIdx * 3.4) + (armyRand() - 0.5) * 3;
+        placeHut(x, z, 0.85 + armyRand() * 0.4);
+        if (hIdx % 2 === 1) placeCrate(x + 1.8, z + 1.2, 0.8);
+      }
+      for (let pIdx = 0; pIdx < 3; pIdx += 1) {
+        const x = side.cx + rightX * campDir * (12 + pIdx * 2.2) - Math.sin(base) * 4.5;
+        const z = side.cz + rightZ * campDir * (12 + pIdx * 2.2) + Math.cos(base) * 4.5;
+        placePole(x, z);
       }
     }
 
-    // Many dwellings on both flanks: mud houses and pitched tents, generic,
-    // never claimed as documented architecture, no people inside.
-    const flankZs = [-11, -7, -3, 1, 5, 9];
-    for (const z of flankZs) {
-      for (const sx of [-20, -16, 20, 16]) {
-        const h = Math.random() > 0.5 ? houseGeo : tentGeo;
-        const m = h === houseGeo ? houseMat : tentMat;
-        const dwell = new THREE.Mesh(h, m);
-        const hx = sx + (Math.random() * 2 - 1);
-        const hz = z + (Math.random() * 2 - 1);
-        dwell.position.set(hx, height(hx, hz) + 0.05, hz);
-        dwell.rotation.y = (Math.random() - 0.5) * 0.5;
-        dwell.castShadow = context.shadowsEnabled;
-        scene3.add(dwell);
+    /* Front watch: individual mounts (not instances) hold the open ground
+       in front of each host's ranks. These are the nearest living things to
+       the observer — heads, ears and tails drift in a slow idle sway, a
+       held breath of two armies facing one another. */
+    for (let sideIndex = 0; sideIndex < 2; sideIndex += 1) {
+      const side = sideIndex === 0 ? battle.left : battle.right;
+      const [ox, oz] = side.other;
+      const base = Math.atan2(ox - side.cx, oz - side.cz);
+      const perpX = Math.cos(base);
+      const perpZ = -Math.sin(base);
+      const aheadX = -Math.sin(base);
+      const aheadZ = -Math.cos(base);
+      for (let wIdx = 0; wIdx < 2; wIdx += 1) {
+        const wx = side.cx + aheadX * 5.5 + perpX * (wIdx === 0 ? -3.2 : 3.2);
+        const wz = side.cz + aheadZ * 5.5 + perpZ * (wIdx === 0 ? -3.2 : 3.2);
+        const kind = (wIdx + sideIndex) % 2 === 0 ? "horse" : "camel";
+        makeMount(kind, wx, wz, base + (wIdx === 0 ? 0.15 : -0.15), { sway: true });
       }
     }
+
+    /* Rock line between the hosts. */
+    for (const [rx, rz, rs] of battle.rocks) {
+      const rock = new THREE.Mesh(cairnGeo, stoneMat);
+      rock.position.set(rx, height(rx, rz) + 0.3, rz);
+      rock.scale.set(rs, rs * 0.7, rs);
+      rock.rotation.y = armyRand() * Math.PI;
+      rock.castShadow = context.shadowsEnabled;
+      scene3.add(rock);
+      // Companion boulder so no gap reads empty.
+      const boulder = new THREE.Mesh(cairnGeo, stoneMat);
+      boulder.position.set(rx + 1.6, height(rx + 1.6, rz) + 0.2, rz + 0.8);
+      boulder.scale.setScalar(rs * 0.55);
+      boulder.castShadow = context.shadowsEnabled;
+      scene3.add(boulder);
+    }
+
+    /* Camp fires: ember core + flame + rising smoke puffs. */
+    for (const [fx, fz] of battle.fires) {
+      const fy = height(fx, fz);
+      // Ring of stones.
+      for (let sIdx = 0; sIdx < 6; sIdx += 1) {
+        const angle = (sIdx / 6) * Math.PI * 2;
+        const stone = new THREE.Mesh(cairnGeo, stoneMat);
+        stone.position.set(fx + Math.cos(angle) * 0.55, fy + 0.1, fz + Math.sin(angle) * 0.55);
+        stone.scale.setScalar(0.32);
+        stone.castShadow = context.shadowsEnabled;
+        scene3.add(stone);
+      }
+      const ember = new THREE.Mesh(fireCoreGeo, fireMat);
+      ember.position.set(fx, fy + 0.18, fz);
+      scene3.add(ember);
+      const flame = new THREE.Mesh(flameGeo, flameMat);
+      flame.position.set(fx, fy + 0.62, fz);
+      scene3.add(flame);
+      flames.push({
+        mesh: flame,
+        phase: fx * 0.7 + fz * 0.3,
+        sx: 0.8 + ((Math.abs(fx) % 3) + 1) * 0.08,
+        sy: 0.9 + ((Math.abs(fz) % 3) + 1) * 0.08,
+        sz: 0.8 + ((Math.abs(fx) % 2) + 1) * 0.08,
+      });
+      if (!isLow) {
+        for (let pIdx = 0; pIdx < 3; pIdx += 1) {
+          const puff = new THREE.Mesh(smokeGeo, smokeMat);
+          const px = fx + (armyRand() - 0.5) * 0.4;
+          const py = fy + 1.1 + pIdx * 0.9;
+          const pz = fz + (armyRand() - 0.5) * 0.4;
+          puff.position.set(px, py, pz);
+          puff.scale.setScalar(0.5 + pIdx * 0.35);
+          scene3.add(puff);
+          smokePuffs.push({ mesh: puff, phase: pIdx * 1.7 + fx * 0.5, speed: 0.22 + armyRand() * 0.12, x: px, y: py - 0.9, z: pz });
+        }
+      }
+    }
+
+    horseMesh.instanceMatrix.needsUpdate = true;
+    camelMesh.instanceMatrix.needsUpdate = true;
+    tents.instanceMatrix.needsUpdate = true;
+    huts.instanceMatrix.needsUpdate = true;
+    roofs.instanceMatrix.needsUpdate = true;
+    crates.instanceMatrix.needsUpdate = true;
+    campPoles.instanceMatrix.needsUpdate = true;
 
     dressingDisposables.push(() => {
-      rowGeo.dispose();
-      rowMat.dispose();
-      houseMat.dispose();
-      tentMat.dispose();
+      horseMesh.dispose();
+      camelMesh.dispose();
+      tents.dispose();
+      huts.dispose();
+      roofs.dispose();
+      crates.dispose();
+      campPoles.dispose();
+      horseGeo.dispose();
+      camelGeo.dispose();
+      coatMat.dispose();
+      blanketMat.dispose();
       tentGeo.dispose();
-      houseGeo.dispose();
+      tentMat.dispose();
+      hutBodyGeo.dispose();
+      hutMat.dispose();
+      hutRoofGeo.dispose();
+      hutRoofMat.dispose();
+      crateGeo.dispose();
+      crateMat.dispose();
+      campPoleGeo.dispose();
+      stoneMat.dispose();
+      fireCoreGeo.dispose();
+      flameGeo.dispose();
+      flameMat.dispose();
+      fireMat.dispose();
+      smokeGeo.dispose();
+      smokeMat.dispose();
     });
   }
 
@@ -1714,9 +2138,32 @@ function buildTerrainScene(
   const easeInOut = (t: number) => t * t * (3 - 2 * t);
 
   return {
-    frame(delta) {
+    frame(delta, sceneTime) {
       dust.rotation.y += delta * 0.008;
       sunPulse(delta);
+      /* Living camps: torch flames breathe, smoke rises and sways, mounts
+         hold a slow idle sway — a world that is *alive while still*.
+         In reduced-motion the runtime only renders discrete frames on
+         user interaction, so this drifts only when the visitor moves —
+         the same contract as the dust field above. */
+      for (const f of flames) {
+        const t = f.phase + sceneTime;
+        f.mesh.scale.set(f.sx * (0.92 + Math.sin(t * 6.3) * 0.08), f.sy * (1 + Math.sin(t * 7.7) * 0.14), f.sz * (0.92 + Math.cos(t * 5.9) * 0.08));
+        f.mesh.rotation.y = Math.sin(t * 2.1) * 0.3;
+      }
+      for (const puff of smokePuffs) {
+        const t = puff.phase + sceneTime * puff.speed;
+        puff.mesh.position.y = puff.y + ((t * 1.4) % 3.2);
+        puff.mesh.position.x = puff.x + Math.sin(t * 2.2) * 0.35;
+        puff.mesh.position.z = puff.z + Math.cos(t * 1.7) * 0.25;
+        puff.mesh.scale.setScalar(0.5 + ((t * 1.4) % 3.2) * 0.35);
+      }
+      for (const sway of swayMounts) {
+        const t = sway.phase + sceneTime * sway.speed;
+        sway.head.rotation.x = sway.headBase + Math.sin(t) * sway.ax;
+        sway.head.rotation.y = Math.sin(t * 0.6) * sway.ay;
+        sway.tail.rotation.x = sway.tailBase + Math.sin(t * 0.8 + 1.2) * sway.ax * 0.8;
+      }
       const mpos = moteGeometry.attributes.position.array as Float32Array;
       const sunDir = new THREE.Vector3(-0.58, 0.36, 0.72).normalize();
       for (let i = 0; i < moteCount; i += 1) {

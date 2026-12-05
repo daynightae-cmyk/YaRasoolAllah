@@ -153,6 +153,17 @@ export const cases = [
   { name: "refb-quran-1672x941", path: "/quran", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-18-quran-hadith-study-desk.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/quran/REF-64-surah-fatiha-dashboard.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-61-quran-research-library.png"], readySelector: '[data-visual="quran-sheet"]', scrollSelector: '[data-visual="quran-mushaf"]', scrollOffset: -120 },
   { name: "refb-atlas-1672x941", path: "/atlas", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/atlas/REF-16-relief-table-atlas.png"], readySelector: '[role="tablist"]' },
   { name: "refb-home-1672x941", path: "/", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/entrance/REF-69-living-seerah-home-alternative.png"] },
+  // Living battle worlds: the full-screen terrain studio for each ghazwah,
+  // where the standing armies (ranks of riderless mounts, baggage trains,
+  // rock lines, camp fires, tent + house encampments) are built in WebGL.
+  // These are the interactive 3D references the owner approved.
+  { name: "terrain-badr-1440-dark-rtl", path: "/seerah/terrain", search: `?event=${encodeURIComponent("badr")}`, width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="seerah-terrain-theatre"]', settleMs: 4000 },
+  { name: "terrain-uhud-1440-dark-rtl", path: "/seerah/terrain", search: `?event=${encodeURIComponent("uhud")}`, width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="seerah-terrain-theatre"]', settleMs: 4000 },
+  { name: "terrain-khandaq-1440-dark-rtl", path: "/seerah/terrain", search: `?event=${encodeURIComponent("khandaq")}`, width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="seerah-terrain-theatre"]', settleMs: 4000 },
+  { name: "terrain-hunayn-1440-dark-rtl", path: "/seerah/terrain", search: `?event=${encodeURIComponent("hunayn")}`, width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="seerah-terrain-theatre"]', settleMs: 4000 },
+  { name: "terrain-tabuk-1440-dark-rtl", path: "/seerah/terrain", search: `?event=${encodeURIComponent("tabuk")}`, width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="seerah-terrain-theatre"]', settleMs: 4000 },
+  { name: "terrain-mecca-1440-dark-rtl", path: "/seerah/terrain", search: `?event=${encodeURIComponent("mecca-conquest")}`, width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="seerah-terrain-theatre"]', settleMs: 4000 },
+  { name: "terrain-badr-390-dark-rtl", path: "/seerah/terrain", search: `?event=${encodeURIComponent("badr")}`, width: 390, height: 844, theme: "dark", language: "ar", readySelector: '[data-visual="seerah-terrain-theatre"]', settleMs: 4000 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -489,6 +500,10 @@ try {
       if (!found) throw new Error(`Visual evidence never became ready for ${testCase.name}: ${testCase.readySelector}`);
       await delay(300);
     }
+    // WebGL scenes keep building after the DOM is ready (geometry, instancing,
+    // first render). A settle delay gives the scene time to be on screen so
+    // the evidence is not a blank canvas.
+    if (testCase.settleMs) await delay(testCase.settleMs);
     if (testCase.scrollSelector) {
       await session.send("Runtime.evaluate", {
         expression: `document.querySelector(${JSON.stringify(testCase.scrollSelector)})?.scrollIntoView({ block: "start" })`,
