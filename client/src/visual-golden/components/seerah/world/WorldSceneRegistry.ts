@@ -756,19 +756,99 @@ export const SCENE_KHANDAQ: WorldSceneConfig = {
 /* ============================================================
  * SCENE 5: Madinah Walk (Early Madinah Settlement)
  * ============================================================ */
+
+type SettlementStructure = NonNullable<WorldSceneConfig["structures"]>[number];
+
+/**
+ * The city's outskirts: three rings of small mud-brick houses along the outer
+ * boulevard and its back lanes, generated deterministically from a fixed
+ * lattice. They are flagged `distant` so the terrain builds them from three
+ * instanced shells (wall, roof, door) - a real dense city edge for the cost of
+ * three draw calls, with one solid collider each so the streets stay walkable.
+ */
+function buildMadinahOutskirts(): SettlementStructure[] {
+  const houses: SettlementStructure[] = [];
+  // Cheap deterministic jitter keeps rows from reading as a spreadsheet
+  // without introducing per-run randomness.
+  const jitter = (n: number) => ((n * 37 + 11) % 11) - 5;
+  // `layer` is the depth of the row behind the boulevard. Each layer rises a
+  // little so a flat-roofed mud city still reads as layered massing instead
+  // of one flat cut-out when seen from the street.
+  const place = (x: number, z: number, yaw: number, layer = 0) => {
+    const serial = houses.length;
+    houses.push({
+      x: Number((x + jitter(serial) * 0.38).toFixed(2)),
+      z: Number((z + jitter(serial + 5) * 0.38).toFixed(2)),
+      yaw: Number((yaw + jitter(serial + 2) * 0.008).toFixed(3)),
+      width: 5.6 + ((serial * 13) % 4) * 0.85,
+      height: Number((2.9 + ((serial * 7) % 4) * 0.34 + layer * 0.72).toFixed(2)),
+      depth: 6.6 + ((serial * 11) % 4) * 0.85,
+      distant: true,
+    });
+  };
+
+  // ---- THE STREET WALL OF THE OUTER BOULEVARD ---------------------------
+  // Detailed houses sit at x/z = 0 and ±32; the frontage closes every other
+  // lot so the ring reads as a continuous street rather than six houses in a
+  // desert. The centre lot on each axis stays open as the public gate square,
+  // and the ±32 lots stay clear of the authored detailed houses.
+  const frontage = [-72, -62, -52, -42, -22, -12, 12, 22, 42, 52, 62, 72];
+  for (const offset of frontage) {
+    place(offset, -84, 0, 0);
+    place(offset, 84, Math.PI, 0);
+    place(-84, offset, Math.PI / 2, 0);
+    place(84, offset, -Math.PI / 2, 0);
+  }
+
+  // ---- BACK LANES: a second and third row of roofs ----------------------
+  // The lanes behind the boulevard remain open at their centre so the four
+  // gate squares look through the city instead of into a blind wall.
+  const setback = [-78, -65, -52, -39, -26, -13, 13, 26, 39, 52, 65, 78];
+  for (const offset of setback) {
+    place(offset, -95, 0, 1);
+    place(offset, 95, Math.PI, 1);
+    place(-95, offset, Math.PI / 2, 1);
+    place(95, offset, -Math.PI / 2, 1);
+  }
+  const outerLane = [-76, -61, -46, -31, -16, -1, 14, 29, 44, 59, 74];
+  for (const offset of outerLane) {
+    place(offset, -109, 0, 2);
+    place(offset, 109, Math.PI, 2);
+    place(-109, offset, Math.PI / 2, 2);
+    place(109, offset, -Math.PI / 2, 2);
+  }
+
+  // ---- ROUNDED CORNERS ---------------------------------------------------
+  // Two houses on each diagonal turn the square block into a settlement edge
+  // instead of four rows meeting at an empty 90-degree point.
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      const yaw = Math.atan2(-sx, -sz);
+      place(sx * 98, sz * 98, yaw, 1);
+      place(sx * 112, sz * 112, yaw, 2);
+    }
+  }
+
+  return houses;
+}
+
+const MADINAH_OUTSKIRTS = buildMadinahOutskirts();
+
 export const SCENE_MADINAH_WALK: WorldSceneConfig = {
   id: "madinah-walk",
   nameAr: "شوارع المدينة الأولى",
   descriptionAr: "مسجد من جريد وسقف بسيط، وبيوت من طين، ومؤاخاة بين المهاجرين والأنصار. هنا قامت الدولة.",
   seed: 20261126,
   biome: "settlement",
-  bounds: { width: 160, depth: 160, height: 30 },
+  // A city, not a courtyard: the walkable settlement now reaches well past
+  // the old 160 m plate, with generated outskirts along its outer boulevard.
+  bounds: { width: 260, depth: 260, height: 30 },
   // Morning over the first city: the street wakes before the traveller does.
   environment: { startHour: 7.4, cycleMinutes: 38, climate: "clear" },
   skyColor: "#3a3020",
   fogColor: "#54452c",
   fogNear: 38,
-  fogFar: 155,
+  fogFar: 175,
   sunPosition: new THREE.Vector3(-35, 55, 25),
   sunColor: "#fff0c8",
   sunIntensity: 2.3,
@@ -861,6 +941,27 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { x: -14, z: 47, yaw: 1.47, width: 7, height: 3.4, depth: 8 },
     { x: -13.5, z: 38.5, yaw: 1.44, width: 6.5, height: 3.6, depth: 7.5 },
     { x: -14.5, z: 30, yaw: 1.6, width: 6, height: 3.05, depth: 7 },
+    // ---- THE OUTER BOULEVARD ---------------------------------------------
+    // Detailed houses fronting the ring road, one to each side of the four
+    // radial lanes. Their doors open onto the boulevard, so the outer city
+    // is walkable rather than just a skyline.
+    { x: 84, z: 0, yaw: -1.52, width: 6.5, height: 3.4, depth: 8 },
+    { x: 84, z: 32, yaw: -1.57, width: 7.2, height: 3.7, depth: 8.5 },
+    { x: 84, z: -32, yaw: -1.55, width: 6.2, height: 3.2, depth: 7.4 },
+    { x: -84, z: 0, yaw: 1.55, width: 6.8, height: 3.5, depth: 8 },
+    { x: -84, z: 32, yaw: 1.57, width: 6, height: 3.2, depth: 7.2 },
+    { x: -84, z: -32, yaw: 1.52, width: 7.4, height: 3.8, depth: 8.6 },
+    { x: 0, z: 84, yaw: 3.12, width: 6.6, height: 3.3, depth: 8 },
+    { x: 32, z: 84, yaw: 3.16, width: 7.1, height: 3.6, depth: 8.4 },
+    { x: -32, z: 84, yaw: 3.08, width: 6.1, height: 3.1, depth: 7.3 },
+    { x: 0, z: -84, yaw: 0.02, width: 7, height: 3.5, depth: 8.2 },
+    { x: 32, z: -84, yaw: 0.04, width: 6.3, height: 3.2, depth: 7.5 },
+    { x: -32, z: -84, yaw: 0.01, width: 7.5, height: 3.9, depth: 8.8 },
+    // ---- DISTANT OUTSKIRTS -----------------------------------------------
+    // ~70 houses along the outer boulevard and its back lane. They are
+    // instanced shells (wall + parapet roof) with one solid collider each:
+    // the city can keep growing without a thousand hidden draw calls.
+    ...MADINAH_OUTSKIRTS,
   ],
   // Earthen streets connecting the mosque yard, market and settlement edges.
   // Paths cut into the terrain so walls keep proper ground contact.
@@ -901,6 +1002,18 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { points: [[60, 44], [72, 52], [66, 62], [52, 66], [42, 58], [50, 48]], width: 2.6 },
     { points: [[-60, -44], [-72, -52], [-66, -62], [-52, -66], [-42, -58], [-50, -48]], width: 2.6 },
     { points: [[60, -44], [72, -52], [66, -62], [52, -66], [42, -58], [50, -48]], width: 2.6 },
+    // ---- THE OUTER BOULEVARD ------------------------------------------------
+    // A full ring street fronted by the detailed houses at ±84, with four
+    // radial spokes joining it to the quarter lanes and the main street. This
+    // is the road that makes the outskirt rows a city edge instead of scenery:
+    // the traveller can walk the ring, turn down any spoke, and come back to
+    // the mosque yard without retracing a single lane. 4.6 m wide: two carts
+    // abreast, a loaded camel line, and still a footpath at the shoulder.
+    { points: [[-77, 77], [77, 77], [77, -77], [-77, -77], [-77, 77]], width: 4.6 },
+    { points: [[0, 77], [0, 68], [0, 55]], width: 4.2 },              // north spoke to the entry
+    { points: [[0, -77], [0, -68], [0, -60]], width: 4.2 },            // south spoke to the far gate
+    { points: [[77, 0], [62, 4], [40, 10]], width: 3.6 },              // east spoke into the NE quarter
+    { points: [[-77, 0], [-62, 4], [-42, 8]], width: 3.6 },            // west spoke into the SW quarter
   ],
   // ---- LANDMARKS ----
   // The mosque arcade is an artistic reconstruction of an open prayer hall
@@ -935,6 +1048,17 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { id: "lm-props-ne", kind: "street-props", position: new THREE.Vector3(58, 2, -48), radius: 5, count: 3 },
     { id: "lm-props-sw", kind: "street-props", position: new THREE.Vector3(-58, 2, 48), radius: 5, count: 3 },
     { id: "lm-props-se", kind: "street-props", position: new THREE.Vector3(58, 2, 48), radius: 5, count: 3 },
+    // ---- OUTER BOULEVARD LIFE ----------------------------------------------
+    // The ring road's own landmarks: a public well where the water carriers
+    // stop, palm stands at two corners, and earthen wall fragments closing the
+    // gaps between houses. All outside the carriageway so the ring stays open.
+    { id: "lm-outskirts-cairn", kind: "waypoint-cairn", position: new THREE.Vector3(44, 2, 66), radius: 1.6 },
+    { id: "lm-outskirts-grove-nw", kind: "palm-grove", position: new THREE.Vector3(-52, 2, 68), radius: 6, count: 4 },
+    { id: "lm-outskirts-grove-se", kind: "palm-grove", position: new THREE.Vector3(52, 2, -68), radius: 6, count: 4 },
+    { id: "lm-outskirts-wall-e", kind: "mud-wall", position: new THREE.Vector3(72, 2, 58), radius: 10, yaw: 1.57 },
+    { id: "lm-outskirts-wall-w", kind: "mud-wall", position: new THREE.Vector3(-72, 2, -58), radius: 10, yaw: 1.57 },
+    { id: "lm-outskirts-props-n", kind: "street-props", position: new THREE.Vector3(-20, 2, 70), radius: 5, count: 4 },
+    { id: "lm-outskirts-props-s", kind: "street-props", position: new THREE.Vector3(20, 2, -70), radius: 5, count: 4 },
   ],
   entryPosition: new THREE.Vector3(0, 2, 55),
   entryYaw: 0, // face -Z: toward the scene centre from the +Z spawn point
@@ -1020,7 +1144,7 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
   audioZones: [
     createAudioZone(
       "zone-madinah-city",
-      new THREE.Box3(new THREE.Vector3(-80, 0, -80), new THREE.Vector3(80, 20, 80)),
+      new THREE.Box3(new THREE.Vector3(-125, 0, -125), new THREE.Vector3(125, 20, 125)),
       "ambience-market",
       20,
       5,
@@ -1043,12 +1167,18 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { id: "palm-madinah-2", animationType: "sway", animationSpeed: 0.3, cullDistance: 100, position: new THREE.Vector3(-16, 0, 32) },
     { id: "palm-madinah-3", animationType: "sway", animationSpeed: 0.2, cullDistance: 100, position: new THREE.Vector3(18, 0, 16) },
     { id: "palm-madinah-4", animationType: "sway", animationSpeed: 0.35, cullDistance: 100, position: new THREE.Vector3(-18, 0, 10) },
+    // Outer boulevard palms: the ring is a street, not a wall of houses. These
+    // stand inside the ring road at its four bends, clear of the carriageway.
+    { id: "palm-madinah-ring-nw", animationType: "sway", animationSpeed: 0.28, cullDistance: 140, position: new THREE.Vector3(-52, 0, 68) },
+    { id: "palm-madinah-ring-se", animationType: "sway", animationSpeed: 0.24, cullDistance: 140, position: new THREE.Vector3(52, 0, -68) },
+    { id: "palm-madinah-ring-ne", animationType: "sway", animationSpeed: 0.3, cullDistance: 140, position: new THREE.Vector3(68, 0, 52) },
+    { id: "palm-madinah-ring-sw", animationType: "sway", animationSpeed: 0.26, cullDistance: 140, position: new THREE.Vector3(-68, 0, -52) },
   ],
   particles: [
     createParticles(
       "madinah-dust",
-      500,
-      new THREE.Box3(new THREE.Vector3(-80, 0.5, -80), new THREE.Vector3(80, 12, 80)),
+      650,
+      new THREE.Box3(new THREE.Vector3(-125, 0.5, -125), new THREE.Vector3(125, 12, 125)),
       0.05,
       new THREE.Color("#c4a57a"),
       0.25,

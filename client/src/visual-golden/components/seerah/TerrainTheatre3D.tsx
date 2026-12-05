@@ -1037,8 +1037,17 @@ function buildTerrainScene(
   const palmCoreGeo = new THREE.SphereGeometry(0.17, 6, 5);
   const palmMat = new THREE.MeshStandardMaterial({ color: 0x2f4a2a, roughness: 1 });
 
-  const mountMat = new THREE.MeshStandardMaterial({ color: 0x5d4a38, roughness: 0.9 });
+  // A diorama where every horse is the same brown and every camel the same
+  // tan reads as duplicated props. Coats are drawn from small shared
+  // palettes, so the herd varies without a material per animal.
+  const horseCoats = [0x5d4a38, 0x7a4a2a, 0x3a312b, 0x8a7a64, 0x6b4a2f].map(
+    (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.9 }),
+  );
+  const camelCoats = [0x9a805c, 0x8b6f4e, 0xb09a72, 0x7d6448].map(
+    (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.94 }),
+  );
   const mountDarkMat = new THREE.MeshStandardMaterial({ color: 0x3a2d21, roughness: 0.95 });
+  const mountBlanketMat = new THREE.MeshStandardMaterial({ color: 0x7c4a3a, roughness: 0.97 });
   // Barrel torso along +z; low-poly but rounded, never a crate.
   const mountTorsoGeo = new THREE.CylinderGeometry(0.27, 0.29, 1.5, 8);
   mountTorsoGeo.rotateX(Math.PI / 2);
@@ -1050,11 +1059,16 @@ function buildTerrainScene(
   const mountTailGeo = new THREE.ConeGeometry(0.09, 0.62, 5);
   const mountHumpGeo = new THREE.SphereGeometry(0.34, 8, 6);
   const mountManeGeo = new THREE.BoxGeometry(0.06, 0.42, 0.1);
+  const mountBlanketGeo = new THREE.BoxGeometry(0.64, 0.07, 0.74);
+  const mountRollGeo = new THREE.CylinderGeometry(0.1, 0.1, 0.66, 6);
 
   /** Horse or camel, low-poly and quiet — a mount, never a rider. */
   const makeMount = (kind: "horse" | "camel", x: number, z: number, facing: number) => {
     const group = new THREE.Group();
     const camel = kind === "camel";
+    const palette = camel ? camelCoats : horseCoats;
+    const coatIndex = Math.abs(Math.round(x * 13 + z * 7 + (camel ? 3 : 0))) % palette.length;
+    const mountMat = palette[coatIndex];
     const legHeight = camel ? 1.14 : 0.82;
     const bodyY = legHeight + 0.28;
     const neckLength = camel ? 1.0 : 0.62;
@@ -1127,6 +1141,21 @@ function buildTerrainScene(
       group.add(mane);
     }
 
+    // Tack: a folded blanket over the horse's back, a rolled load over the
+    // camel's hump. Neutral cloth, no rider and no markings.
+    if (camel) {
+      const roll = new THREE.Mesh(mountRollGeo, mountBlanketMat);
+      roll.rotation.z = Math.PI / 2;
+      roll.position.set(0, bodyY + 0.76, -0.12);
+      roll.castShadow = context.shadowsEnabled;
+      group.add(roll);
+    } else {
+      const blanket = new THREE.Mesh(mountBlanketGeo, mountBlanketMat);
+      blanket.position.set(0, bodyY + 0.29, -0.02);
+      blanket.castShadow = context.shadowsEnabled;
+      group.add(blanket);
+    }
+
     group.position.set(x, height(x, z), z);
     group.rotation.y = facing;
     scene3.add(group);
@@ -1176,6 +1205,25 @@ function buildTerrainScene(
     palmSites.push([-6, 14], [8, 2], [-10, 4]);
     lampSites.push([2, 8], [-4, -6], [8, -4]);
     makeMount("camel", 9.4, 1.2, -0.9);
+  }
+
+  // Every other observatory scene with open ground gets its own animals, so
+  // horses and camels are part of the whole platform, not only the battle
+  // dioramas that already carried a caravan. Positions sit clear of the
+  // authored dwellings, cairns and station nodes; the mounts stay riderless.
+  const extraMountSites: Record<string, Array<["horse" | "camel", number, number, number]>> = {
+    uhud: [["horse", -6, 12, 1.1], ["camel", 9, 10, 2.4], ["horse", 16, 3, -1.2]],
+    hunayn: [["horse", 7, 10, 1.3], ["camel", -7, 12, 2.2], ["horse", -8, 4, 0.6]],
+    badr: [["horse", 6, 8, 0.9], ["camel", -6, 7, 2.5], ["horse", -2, -6, -0.4]],
+    birth: [["camel", 3, 7, 2.3], ["horse", -4, 10, 0.7]],
+    "arrival-quba": [["camel", 3, 7, 2.3], ["horse", -4, 10, 0.7]],
+    "mecca-conquest": [["camel", 3, 8, 2.2], ["horse", -5, 10, 0.8]],
+    "farewell-hajj": [["camel", 7, 9, 2.4], ["horse", -8, 8, 0.9], ["horse", 0, -8, -0.5]],
+    "final-illness": [["camel", 2, 8, 2.2], ["horse", -4, 10, 0.8]],
+    "secret-dawah": [["camel", 0.5, 12, 2.1]],
+  };
+  for (const [kind, x, z, facing] of extraMountSites[config.eventId] ?? []) {
+    makeMount(kind, x, z, facing);
   }
 
   for (const [lx, lz] of lampSites) {
@@ -1240,8 +1288,10 @@ function buildTerrainScene(
     earthMat.dispose();
     lampMat.dispose();
     palmMat.dispose();
-    mountMat.dispose();
+    horseCoats.forEach((material) => material.dispose());
+    camelCoats.forEach((material) => material.dispose());
     mountDarkMat.dispose();
+    mountBlanketMat.dispose();
     lampPostGeo.dispose();
     lampGlassGeo.dispose();
     cairnGeo.dispose();
@@ -1258,6 +1308,8 @@ function buildTerrainScene(
     mountTailGeo.dispose();
     mountHumpGeo.dispose();
     mountManeGeo.dispose();
+    mountBlanketGeo.dispose();
+    mountRollGeo.dispose();
   });
 
   /* ------------------------------------------------------------------ */

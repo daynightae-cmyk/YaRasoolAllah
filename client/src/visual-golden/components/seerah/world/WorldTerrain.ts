@@ -475,7 +475,10 @@ export function generateWorldTerrain(
   if (rockCount > 0) {
     const rockGeo = new THREE.DodecahedronGeometry(1, 0);
     const rockMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(config.rockColor ?? biomeCfg.colorRock),
+      // The stone map already sits at mid-grey; multiplying it by the raw
+      // scene rock hex (linear-space) turned every boulder into a black
+      // silhouette. Lift the tint so the rock lands on the authored tone.
+      color: new THREE.Color(config.rockColor ?? biomeCfg.colorRock).multiplyScalar(3.1),
       roughness: 0.9,
       metalness: 0.05,
       ...(stoneTexture ? { map: stoneTexture } : {}),
@@ -743,6 +746,14 @@ export function generateWorldTerrain(
   const structures: THREE.Object3D[] = [];
   if (config.structures && config.structures.length > 0) {
     const structureGeometries: THREE.BufferGeometry[] = [];
+    // Outskirt houses are deferred to a batched instanced pass below. They
+    // keep a solid collider each but skip the ~25 meshes of an interior
+    // building that the fog and the distance make invisible anyway.
+    const distantStructures: Array<{
+      config: NonNullable<WorldSceneConfig["structures"]>[number];
+      gy: number;
+      skirtDepth: number;
+    }> = [];
     // Procedural surfaces: packed-earth brick courses, lime plaster and
     // weathered timber — the building reads as material, not as a grey box.
     const mudTexture = createProceduralTexture("mud-brick", { size: Math.round(256 * textureScale), seed: config.seed + 41 });
@@ -823,6 +834,19 @@ export function generateWorldTerrain(
       );
       const gy = Math.min(...cornerHeights);
       const skirtDepth = Math.max(...cornerHeights) - gy + 0.8;
+
+      if (s.distant === true) {
+        // One solid box per outskirt house - the walkable city contract is
+        // unchanged; only the rendering is batched.
+        collisionShapes.push({
+          type: "box",
+          center: new THREE.Vector3(s.x, gy + s.height / 2, s.z),
+          size: new THREE.Vector3(s.width, s.height, s.depth),
+          rotation: new THREE.Euler(0, s.yaw ?? 0, 0),
+        });
+        distantStructures.push({ config: s, gy, skirtDepth });
+        continue;
+      }
 
       const group = new THREE.Group();
       group.name = s.courtyard === true ? "courtyard-settlement-structure" : "settlement-structure";
@@ -1482,6 +1506,68 @@ export function generateWorldTerrain(
         });
       }
     }
+
+    // ---- OUTSKIRT SHELLS (instanced) -------------------------------------
+    // Every house on the outer boulevard is one wall box, one roof slab and
+    // one door card: three draw calls for the whole ring, however many houses
+    // the city grows. Per-instance colour keeps the row from looking stamped.
+    if (distantStructures.length > 0) {
+      const dummy = new THREE.Object3D();
+      const color = new THREE.Color();
+      const palette = [0xe8d6b4, 0xdcc79c, 0xcfb389, 0xe2ccae, 0xd6bd9a, 0xc9a97e];
+      const wallShellGeometry = new THREE.BoxGeometry(1, 1, 1);
+      const roofSlabGeometry = new THREE.BoxGeometry(1, 1, 1);
+      const doorCardGeometry = new THREE.PlaneGeometry(1, 1);
+      const wallShells = new THREE.InstancedMesh(wallShellGeometry, wallMat, distantStructures.length);
+      const roofSlabs = new THREE.InstancedMesh(roofSlabGeometry, roofMat, distantStructures.length);
+      const doorCards = new THREE.InstancedMesh(doorCardGeometry, doorMat, distantStructures.length);
+      wallShells.name = "outskirt-house-walls";
+      roofSlabs.name = "outskirt-house-roofs";
+      doorCards.name = "outskirt-house-doors";
+      for (let i = 0; i < distantStructures.length; i += 1) {
+        const { config: s, gy, skirtDepth } = distantStructures[i];
+        const yaw = s.yaw ?? 0;
+        const tint = palette[i % palette.length];
+        // Wall shell: grounded below the lowest corner, exactly house height.
+        dummy.position.set(s.x, gy + (s.height - skirtDepth) / 2, s.z);
+        dummy.rotation.set(0, yaw, 0);
+        dummy.scale.set(s.width, s.height + skirtDepth, s.depth);
+        dummy.updateMatrix();
+        wallShells.setMatrixAt(i, dummy.matrix);
+        wallShells.setColorAt(i, color.setHex(tint));
+        // Flat mud roof with a slightly proud lip.
+        dummy.position.set(s.x, gy + s.height + 0.09, s.z);
+        dummy.rotation.set(0, yaw, 0);
+        dummy.scale.set(s.width + 0.38, 0.2, s.depth + 0.38);
+        dummy.updateMatrix();
+        roofSlabs.setMatrixAt(i, dummy.matrix);
+        // A recessed street door on the front face.
+        dummy.position.set(
+          s.x + Math.sin(yaw) * (s.depth / 2 + 0.02),
+          gy + 1.05,
+          s.z + Math.cos(yaw) * (s.depth / 2 + 0.02),
+        );
+        dummy.rotation.set(0, yaw, 0);
+        dummy.scale.set(1.15, 2.05, 1);
+        dummy.updateMatrix();
+        doorCards.setMatrixAt(i, dummy.matrix);
+      }
+      wallShells.instanceMatrix.needsUpdate = true;
+      roofSlabs.instanceMatrix.needsUpdate = true;
+      doorCards.instanceMatrix.needsUpdate = true;
+      if (wallShells.instanceColor) wallShells.instanceColor.needsUpdate = true;
+      wallShells.castShadow = shadowsEnabled;
+      wallShells.receiveShadow = shadowsEnabled;
+      roofSlabs.castShadow = shadowsEnabled;
+      roofSlabs.receiveShadow = shadowsEnabled;
+      doorCards.receiveShadow = false;
+      const outskirts = new THREE.Group();
+      outskirts.name = "madinah-outskirts";
+      outskirts.add(wallShells, roofSlabs, doorCards);
+      structures.push(outskirts);
+      structureGeometries.push(wallShellGeometry, roofSlabGeometry, doorCardGeometry);
+    }
+
     disposables.push(() => {
       structureGeometries.forEach((g) => g.dispose());
       structureMaterials.forEach((m) => m.dispose());

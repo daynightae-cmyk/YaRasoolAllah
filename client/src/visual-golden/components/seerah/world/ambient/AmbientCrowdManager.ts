@@ -34,6 +34,10 @@ interface RuntimeEntity {
   mixer: THREE.AnimationMixer | null;
   ownedAssetRoot: THREE.Group | null;
   radius: number;
+  /** Cached distance to the visitor, refreshed once per LOD pass. */
+  distance: number;
+  /** True when this entity earned one of the bounded detail slots. */
+  detailAllowed: boolean;
 }
 
 export interface AmbientCrowdManagerOptions {
@@ -52,6 +56,21 @@ export interface AmbientCrowdManagerOptions {
 
 const KINDS: AmbientEntityKind[] = ["human", "horse", "camel", "sheep", "goat", "bird"];
 
+/**
+ * Far-LOD instance capacity per kind. A large column now fields well over a
+ * hundred anonymous figures; the old fixed 96 slots silently truncated the
+ * horizon population exactly when the world became crowded. These ceilings
+ * sit above the largest authored preset (march) with headroom for the future.
+ */
+const FAR_CAPACITY: Record<AmbientEntityKind, number> = {
+  human: 320,
+  horse: 180,
+  camel: 180,
+  sheep: 96,
+  goat: 96,
+  bird: 64,
+};
+
 export class AmbientCrowdManager implements AmbientCrowdManagerContract {
   private readonly sceneConfig: WorldSceneConfig;
   private readonly context: WorldRuntimeContext;
@@ -68,6 +87,7 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
   private readonly entities: RuntimeEntity[] = [];
   private readonly farMeshes = new Map<AmbientEntityKind, THREE.InstancedMesh>();
   private readonly activePresets = new Set<AmbientPresetName>();
+  private readonly detailSelection: RuntimeEntity[] = [];
   private navGrid: NavGrid | null = null;
   private initialized = false;
   private disposed = false;
@@ -113,7 +133,11 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
       collisionShapes: this.collisionShapes,
     });
     for (const kind of KINDS) {
-      const mesh = new THREE.InstancedMesh(this.factory.getFarGeometry(kind), this.factory.farMaterial(kind), 96);
+      const mesh = new THREE.InstancedMesh(
+        this.factory.getFarGeometry(kind),
+        this.factory.farMaterial(kind),
+        FAR_CAPACITY[kind],
+      );
       mesh.name = `ambient-far-${kind}`;
       mesh.count = 0;
       mesh.frustumCulled = false;
@@ -135,11 +159,9 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     this.activePresets.add(preset);
     // Build the bounded high-density layout once, then change the active/LOD
     // subset as quality moves. A later upgrade never needs a network refetch.
-    const definitions = (() => {
-      const full = createAmbientPresetDefinitions(this.sceneConfig, preset, "high");
-      if (this.densityScale >= 1) return full;
-      return full.slice(0, Math.max(1, Math.round(full.length * this.densityScale)));
-    })();
+    const definitions = this.sampleDefinitions(
+      createAmbientPresetDefinitions(this.sceneConfig, preset, "high"),
+    );
     let cursor = 0;
     const workers = Array.from({ length: Math.min(3, definitions.length) }, async () => {
       while (cursor < definitions.length && !this.disposed && generation === this.generation) {
@@ -156,6 +178,35 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
       // Async population can finish after the one reduced-motion frame.
       this.context.invalidate();
     }
+  }
+
+  /**
+   * Shrink a full preset for a lighter device without deleting species.
+   *
+   * Taking the first N definitions used to keep the humans of a caravan and
+   * drop every camel and horse because they are appended afterwards. This
+   * keeps a proportional, evenly-spread slice per kind+role, so a handset
+   * still sees a real caravan - just a smaller one - and both cavalry wings
+   * remain represented.
+   */
+  private sampleDefinitions(full: AmbientEntityDefinition[]): AmbientEntityDefinition[] {
+    const scale = this.densityScale;
+    if (scale >= 1) return full;
+    const totals = new Map<string, number>();
+    const keyOf = (entity: AmbientEntityDefinition) => `${entity.kind}:${entity.role}`;
+    for (const entity of full) {
+      const key = keyOf(entity);
+      totals.set(key, (totals.get(key) ?? 0) + 1);
+    }
+    const seen = new Map<string, number>();
+    return full.filter((entity) => {
+      const key = keyOf(entity);
+      const total = totals.get(key) ?? 1;
+      const quota = Math.max(1, Math.round(total * scale));
+      const index = seen.get(key) ?? 0;
+      seen.set(key, index + 1);
+      return Math.floor((index + 1) * quota / total) > Math.floor(index * quota / total);
+    });
   }
 
   private async spawnOne(definition: AmbientEntityDefinition, generation: number): Promise<void> {
@@ -210,6 +261,8 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
       mixer,
       ownedAssetRoot: asset?.root ?? null,
       radius: definition.kind === "human" ? 0.34 : definition.kind === "bird" ? 0.1 : definition.kind === "sheep" || definition.kind === "goat" ? 0.32 : 0.72,
+      distance: Infinity,
+      detailAllowed: false,
     };
     this.entities.push(entity);
     this.root.add(visual.root);
@@ -257,9 +310,7 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
 
       entity.animationPhase += dt * (definition.state === "march" ? 5 : 3.2);
       entity.mixer?.update(dt);
-      const distance = visual.root.position.distanceTo(player);
-      const detailDistance = this.performance.getQuality() === "high" ? 30 : this.performance.getQuality() === "medium" ? 22 : 15;
-      if (distance <= detailDistance) {
+      if (entity.lod === "detail") {
         this.animateDetail(entity);
         this.animatedEntities++;
       }
@@ -385,12 +436,30 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     const quality = this.performance.getQuality();
     const detailDistance = quality === "high" ? 30 : quality === "medium" ? 22 : 15;
     const midDistance = quality === "high" ? 68 : quality === "medium" ? 52 : 38;
+    // A crowd can be large without a large draw-call bill: only the nearest N
+    // entities pay for full segmented meshes. Everyone else in view uses the
+    // single-mesh mid silhouette, then the instanced far silhouette. Without
+    // this ceiling a hundred-figure column would multiply the scene's draw
+    // calls by ten the moment the visitor walked into it.
+    const detailBudget = quality === "high" ? 32 : quality === "medium" ? 22 : 12;
+    this.detailSelection.length = 0;
+    for (const entity of this.entities) {
+      entity.distance = entity.visual.root.position.distanceTo(player);
+      entity.detailAllowed = false;
+      if (entity.enabled && entity.distance <= detailDistance) this.detailSelection.push(entity);
+    }
+    if (this.detailSelection.length > detailBudget) {
+      this.detailSelection.sort((a, b) => a.distance - b.distance);
+      this.detailSelection.length = detailBudget;
+    }
+    for (const entity of this.detailSelection) entity.detailAllowed = true;
+
     this.visibleEntities = 0;
     for (const entity of this.entities) {
-      const distance = entity.visual.root.position.distanceTo(player);
+      const distance = entity.distance;
       const previous = entity.lod;
       if (!entity.enabled || distance > 155) entity.lod = "culled";
-      else if (distance <= detailDistance) entity.lod = "detail";
+      else if (entity.detailAllowed) entity.lod = "detail";
       else if (distance <= midDistance) entity.lod = "mid";
       else entity.lod = "far";
       entity.visible = entity.lod !== "culled";

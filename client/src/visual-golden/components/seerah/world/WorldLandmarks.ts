@@ -100,13 +100,15 @@ function createPalette(
     ...(woodTexture ? { map: woodTexture } : {}),
   });
   const stone = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(config.rockColor ?? "#8b7355"),
+    // The rock map is a mid-grey detail layer, so the tint is lifted to keep
+    // the authored rock colour instead of multiplying it down to near-black.
+    color: new THREE.Color(config.rockColor ?? "#8b7355").multiplyScalar(3.1),
     roughness: 0.94,
     metalness: 0,
     ...(rockTexture ? { map: rockTexture } : {}),
   });
   const stoneDark = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(config.rockColor ?? "#8b7355").multiplyScalar(0.72),
+    color: new THREE.Color(config.rockColor ?? "#8b7355").multiplyScalar(2.2),
     roughness: 0.98,
     metalness: 0,
     ...(rockTexture ? { map: rockTexture } : {}),

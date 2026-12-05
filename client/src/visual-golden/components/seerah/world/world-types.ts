@@ -340,6 +340,13 @@ export interface WorldSceneConfig {
     roof?: "flat" | "dome";
     /** When true, the front wall has a courtyard opening instead of a door. */
     courtyard?: boolean;
+    /**
+     * Far outskirt house: rendered as an instanced shell (wall + parapet
+     * roof) instead of a fully detailed house. A dense city edge must cost a
+     * couple of draw calls, not hundreds of meshes the fog hides anyway.
+     * It still contributes exactly one solid collision box.
+     */
+    distant?: boolean;
   }>;
   /** Optional authored earthen paths/streets that cut into the terrain.
    *  Each path is a sequence of [x, z] waypoints; the heightfield is

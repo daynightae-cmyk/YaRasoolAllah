@@ -141,18 +141,66 @@ function nearestOnPaths(
   return best;
 }
 
-/** The longest authored path of a scene. */
-function longestPath(scene: WorldSceneConfig): ReadonlyArray<readonly [number, number]> | null {
-  let longest: ReadonlyArray<readonly [number, number]> | null = null;
-  let longestLength = -1;
+/**
+ * A road stop should stand inside the composed foreground, not arbitrarily
+ * deep into a path that may climb a wadi wall. Long roads are capped at a
+ * short walk from their start; short roads keep their authored fraction.
+ */
+function approachPoint(
+  path: ReadonlyArray<readonly [number, number]>,
+  preferredFraction: number,
+): PathPoint | null {
+  const length = polylineLength(path);
+  if (length <= 0) return null;
+  const fraction = Math.min(preferredFraction, 30 / length);
+  return pointAlong(path, fraction);
+}
+
+/**
+ * Step onto the shoulder of a road. The authored caravans and columns walk the
+ * carriageway itself, so a camera placed exactly on the centreline opens
+ * inside an animal. Two or three metres to the side keeps the lens clear and
+ * lets the road read diagonally through the frame.
+ */
+function roadside(point: PathPoint, metres: number): { x: number; z: number } {
+  // Right-hand side of travel in XZ (y-up): (-dz, 0, dx).
+  return { x: point.x - point.dz * metres, z: point.z + point.dx * metres };
+}
+
+/** The scene's main approach: the road that actually leaves the entry point. */
+function mainPath(scene: WorldSceneConfig): ReadonlyArray<readonly [number, number]> | null {
+  const entry = scene.entryPosition;
+  let best: ReadonlyArray<readonly [number, number]> | null = null;
+  let bestDistance = Infinity;
+  let bestCenterDistance = Infinity;
+  let bestLength = -1;
   for (const profile of normalizeWorldPaths(scene.paths)) {
     const length = polylineLength(profile.points);
-    if (length > longestLength) {
-      longestLength = length;
-      longest = profile.points;
+    // A stub is not a road; the viewpoint needs somewhere to stand.
+    if (length < 12) continue;
+    const nearest = nearestOnPaths(profile.points, entry.x, entry.z);
+    const distance = nearest
+      ? Math.hypot(entry.x - nearest.x, entry.z - nearest.z)
+      : Infinity;
+    // Proximity to the arrival pose wins: a new outer boulevard can be the
+    // longest line in the city, but the "road" stop must still look down the
+    // street the traveller actually arrived on. Among roads starting at the
+    // gate, the one heading into the settlement beats the one leaving it.
+    const toCentre = nearestOnPaths(profile.points, 0, 0);
+    const centerDistance = toCentre ? Math.hypot(toCentre.x, toCentre.z) : Infinity;
+    if (
+      distance < bestDistance - 0.001 ||
+      (Math.abs(distance - bestDistance) <= 0.001 &&
+        (centerDistance < bestCenterDistance - 0.001 ||
+          (Math.abs(centerDistance - bestCenterDistance) <= 0.001 && length > bestLength)))
+    ) {
+      bestDistance = distance;
+      bestCenterDistance = centerDistance;
+      bestLength = length;
+      best = profile.points;
     }
   }
-  return longest;
+  return best;
 }
 
 /** The landmark worth photographing — a place, not a road marker. */
@@ -180,7 +228,7 @@ export function resolveWorldViewpoint(
     yaw: scene.entryYaw ?? 0,
   };
 
-  const path = longestPath(scene);
+  const path = mainPath(scene);
 
   if (id === "courtyard") {
     const courtyard = scene.structures?.find((structure) => structure.courtyard);
@@ -221,13 +269,17 @@ export function resolveWorldViewpoint(
   if (id === "entry" || !path) return { ...entryPose, id };
 
   if (id === "road") {
-    const point = pointAlong(path, 0.4);
+    const point = approachPoint(path, 0.4);
     if (!point) return { ...entryPose, id };
+    const stand = roadside(point, 2.6);
+    // Aim well down the carriageway, not at the next animal.
+    const targetX = point.x + point.dx * 18;
+    const targetZ = point.z + point.dz * 18;
     return {
       id,
       labelAr: WORLD_VIEWPOINT_LABELS_AR[id],
-      position: new THREE.Vector3(point.x, 0, point.z),
-      yaw: yawTowards(point.dx, point.dz),
+      position: new THREE.Vector3(stand.x, 0, stand.z),
+      yaw: yawTowards(targetX - stand.x, targetZ - stand.z),
     };
   }
 
@@ -252,14 +304,20 @@ export function resolveWorldViewpoint(
     };
   }
 
-  // Landscape: stand late on the route and look across the open terrain.
-  const point = pointAlong(path, 0.72);
+  // Landscape: stand on the shoulder of the approach and look diagonally
+  // across the road. A perpendicular glance works in open sand but opens
+  // against a house facade in the city; the diagonal keeps the route, the
+  // open ground and the receding facades in one frame.
+  const point = approachPoint(path, 0.72);
   if (!point) return { ...entryPose, id };
+  const stand = roadside(point, 3.4);
+  const aimX = point.dx + point.dz * 0.62;
+  const aimZ = point.dz - point.dx * 0.62;
   return {
     id: "landscape",
     labelAr: WORLD_VIEWPOINT_LABELS_AR.landscape,
-    position: new THREE.Vector3(point.x, 0, point.z),
-    yaw: yawTowards(-point.dz, point.dx),
+    position: new THREE.Vector3(stand.x, 0, stand.z),
+    yaw: yawTowards(aimX, aimZ),
   };
 }
 
