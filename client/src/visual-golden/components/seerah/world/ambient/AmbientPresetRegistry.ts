@@ -50,6 +50,7 @@ function definition(
   waypoints: Array<[number, number]>,
   phase: number,
   speed = 1,
+  scale?: number,
 ): AmbientEntityDefinition {
   const serial = String(index + 1).padStart(3, "0");
   const prefix = role === "infantry_unit" || role === "cavalry_unit" ? "army" : "ambient";
@@ -62,7 +63,7 @@ function definition(
     position,
     waypoints,
     speed: speed * (0.88 + (phase % 0.17)),
-    scale: 0.92 + (phase % 0.14),
+    scale: scale ?? (0.92 + (phase % 0.14)),
     phase: phase * Math.PI * 2,
   };
 }
@@ -181,16 +182,22 @@ function caravan(count: number, rng: () => number, sceneId: string): AmbientEnti
 }
 
 /**
- * A marching column, not a flat grid. The traveller walks up the wadi floor /
- * the plain and the army stands ahead of them: a vanguard rank nearest the
- * visitor, the main body in staggered files behind it, a looser line of
- * cavalry on the flank, and a small supply train rearguarding the column.
+ * A living army column in open ground - not a flat grid, not a re-enacted
+ * charge. The traveller walks up the wadi floor / the plain and the army
+ * stands ahead of them:
+ * - a vanguard rank nearest the visitor,
+ * - the main body in staggered files behind it,
+ * - cavalry wings on both flanks riding ahead of the body,
+ * - sentinels watching the perimeter,
+ * - a living supply train at the rear (camel, porter, pack animals).
  *
  * It is an artistic reconstruction - a generic, anonymous column in open
  * ground. No named units, no counted army, no banners bearing a sigil, no
  * re-enacted charge; the soldiers simply advance and re-form in a slow loop.
  * Each scene has its own ground, so the column is offset to a side that keeps
  * the road clear and stays off the authored mountains.
+ * Every entity is anonymousEnvironmentalEntity: heads are veiled, banners are
+ * blank cloth fields with no sigil or text, no faces are ever modelled.
  */
 function march(count: number, rng: () => number, sceneId: string): AmbientEntityDefinition[] {
   const result: AmbientEntityDefinition[] = [];
@@ -202,13 +209,13 @@ function march(count: number, rng: () => number, sceneId: string): AmbientEntity
   const columnX = khandaq ? -11 : sceneId === "uhud-mountain" ? -15 : -8;
   const frontZ = khandaq ? -8 : sceneId === "uhud-mountain" ? 6 : 28;
   const fileGap = 1.9; // spacing between files within a rank
-  const rankGap = 2.5; // depth between ranks
-  const files = 5; // men per rank
+  const rankGap = 2.4; // depth between ranks
+  const files = 8; // men per rank
 
-  const cavalryCount = Math.max(2, Math.round(count * 0.2));
-  const supplyCount = Math.max(1, Math.round(count * 0.14));
-  const sentinelCount = Math.max(2, Math.round(count * 0.1));
-  const infantryCount = Math.max(4, count - cavalryCount - supplyCount - sentinelCount);
+  const cavalryCount = Math.max(3, Math.round(count * 0.22)); // both wings
+  const sentinelCount = Math.max(2, Math.round(count * 0.08)); // flank guards
+  const supplyCount = Math.max(2, Math.round(count * 0.14)); // living logistics tail
+  const infantryCount = Math.max(6, count - cavalryCount - sentinelCount - supplyCount);
 
   // ---- Main body: ranks of infantry advancing toward the visitor --------
   for (let i = 0; i < infantryCount; i += 1) {
@@ -226,7 +233,9 @@ function march(count: number, rng: () => number, sceneId: string): AmbientEntity
       [x - 0.7, z + step * 0.35],
       [x, z],
     ];
-    result.push(definition("march", "human", "infantry_unit", "march", i, [x, z], route, rng(), 0.7));
+    // Scale varies slightly per figure so ranks read as individuals, not clones.
+    const scale = 0.9 + rng() * 0.16;
+    result.push(definition("march", "human", "infantry_unit", "march", i, [x, z], route, rng(), 0.7, scale));
   }
 
   // ---- Vanguard: the front-most rank steps slightly ahead of the column ---
@@ -234,7 +243,7 @@ function march(count: number, rng: () => number, sceneId: string): AmbientEntity
   // than the rest - a visible lead without any named commander.
   for (let i = 0; i < files; i += 1) {
     const x = columnX + (i - (files - 1) / 2) * fileGap;
-    const z = frontZ + 1.6;
+    const z = frontZ + 1.8;
     const route: Array<[number, number]> = [
       [x, z],
       [x + 0.9, z + 2.6],
@@ -244,10 +253,11 @@ function march(count: number, rng: () => number, sceneId: string): AmbientEntity
     result.push(definition("march", "human", "infantry_unit", "march", i + 1000, [x, z], route, rng(), 0.75));
   }
 
-  // ---- Cavalry: a looser line on the flank, riding ahead of the body ----
+  // ---- Cavalry wings: looser lines on BOTH flanks, riding ahead of the body ----
+  // Left wing.
   for (let i = 0; i < cavalryCount; i += 1) {
-    const x = columnX - (files * fileGap * 0.5) - 5;
-    const z = frontZ + 3 - i * 3.2;
+    const x = columnX - (files * fileGap * 0.5) - 5 - i * 0.15;
+    const z = frontZ + 3 - i * 3.0;
     const route: Array<[number, number]> = [
       [x, z],
       [x - 3.5, z + 8],
@@ -256,13 +266,25 @@ function march(count: number, rng: () => number, sceneId: string): AmbientEntity
     ];
     result.push(definition("march", "horse", "cavalry_unit", "march", i + 2000, [x, z], route, rng(), 1.0));
   }
+  // Right wing.
+  for (let i = 0; i < cavalryCount; i += 1) {
+    const x = columnX + (files * fileGap * 0.5) + 5 + i * 0.15;
+    const z = frontZ + 3 - i * 3.0;
+    const route: Array<[number, number]> = [
+      [x, z],
+      [x + 3.5, z + 8],
+      [x - 2.5, z + 13],
+      [x, z],
+    ];
+    result.push(definition("march", "horse", "cavalry_unit", "march", i + 3000, [x, z], route, rng(), 1.0));
+  }
 
   // ---- Sentinels: guards watching the flanks of the column --------------
   // They stand off the line of march and watch the perimeter, moving in a
   // short slow loop so the army reads as alert, not just parked men.
   for (let i = 0; i < sentinelCount; i += 1) {
     const side = i % 2 === 0 ? -1 : 1;
-    const x = columnX + side * (files * fileGap * 0.5 + 5.5);
+    const x = columnX + side * (files * fileGap * 0.5 + 6);
     const z = frontZ - (i % 4) * 2.5;
     const route: Array<[number, number]> = [
       [x, z],
@@ -270,7 +292,7 @@ function march(count: number, rng: () => number, sceneId: string): AmbientEntity
       [x, z + 6],
       [x, z],
     ];
-    result.push(definition("march", "human", "infantry_unit", "idle", i + 3000, [x, z], route, rng(), 0.5));
+    result.push(definition("march", "human", "infantry_unit", "idle", i + 4000, [x, z], route, rng(), 0.5));
   }
 
   // ---- Supply train: a SHORT, LIVING TAIL at the rear of the column ----

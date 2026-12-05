@@ -815,6 +815,38 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { x: 10, z: 54, yaw: 1.6, width: 6, height: 3.1, depth: 8 },
     { x: -40, z: 42, yaw: -0.4, width: 8, height: 3.5, depth: 10 },
     { x: 36, z: -40, yaw: 0.7, width: 7, height: 3.4, depth: 9 },
+    // ---- CITY BLOCKS: four settled quarters at the settlement edges -------
+    // Each cluster forms a small quarter: houses facing inward to a shared
+    // courtyard lane, set back from the main road so the carriageway stays
+    // open. Sizes, yaws and materials vary per house so no two read alike.
+    // North-West quarter
+    { x: -70, z: -62, yaw: -0.4, width: 6.5, height: 3.2, depth: 8 },
+    { x: -62, z: -70, yaw: -1.5, width: 7, height: 3.5, depth: 9 },
+    { x: -78, z: -74, yaw: -0.2, width: 5.5, height: 3.0, depth: 7 },
+    { x: -80, z: -56, yaw: -1.7, width: 6, height: 3.3, depth: 8 },
+    { x: -66, z: -52, yaw: 0.3, width: 7.5, height: 3.6, depth: 9 },
+    { x: -74, z: -44, yaw: 1.4, width: 6, height: 3.1, depth: 7 },
+    // North-East quarter
+    { x: 70, z: -62, yaw: 0.4, width: 6.5, height: 3.2, depth: 8 },
+    { x: 62, z: -70, yaw: 1.5, width: 7, height: 3.5, depth: 9 },
+    { x: 78, z: -74, yaw: 0.2, width: 5.5, height: 3.0, depth: 7 },
+    { x: 80, z: -56, yaw: -1.4, width: 6, height: 3.3, depth: 8 },
+    { x: 66, z: -52, yaw: -0.3, width: 7.5, height: 3.6, depth: 9 },
+    { x: 74, z: -44, yaw: -1.5, width: 6, height: 3.1, depth: 7 },
+    // South-West quarter
+    { x: -70, z: 62, yaw: 0.4, width: 6.5, height: 3.2, depth: 8 },
+    { x: -62, z: 70, yaw: -1.5, width: 7, height: 3.5, depth: 9 },
+    { x: -78, z: 74, yaw: 0.2, width: 5.5, height: 3.0, depth: 7 },
+    { x: -80, z: 56, yaw: -1.7, width: 6, height: 3.3, depth: 8 },
+    { x: -66, z: 52, yaw: 0.3, width: 7.5, height: 3.6, depth: 9 },
+    { x: -74, z: 44, yaw: 1.4, width: 6, height: 3.1, depth: 7 },
+    // South-East quarter
+    { x: 70, z: 62, yaw: -0.4, width: 6.5, height: 3.2, depth: 8 },
+    { x: 62, z: 70, yaw: 1.5, width: 7, height: 3.5, depth: 9 },
+    { x: 78, z: 74, yaw: -0.2, width: 5.5, height: 3.0, depth: 7 },
+    { x: 80, z: 56, yaw: -1.4, width: 6, height: 3.3, depth: 8 },
+    { x: 66, z: 52, yaw: -0.3, width: 7.5, height: 3.6, depth: 9 },
+    { x: 74, z: 44, yaw: -1.5, width: 6, height: 3.1, depth: 7 },
     // ---- THE STREET WALL --------------------------------------------------
     // The traveller arrives on an empty road; a city has to close around the
     // road. These are the shop-fronts that line the main street on both
@@ -854,6 +886,21 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { points: [[0, 40], [16, 40], [30, 40]], width: 3.4 },
     { points: [[0, 55], [-20, 58], [-40, 60], [-64, 60]], width: 3.4 },
     { points: [[0, -45], [30, -52], [50, -56], [64, -60]], width: 3.4 },
+    // ---- LANES TO THE QUARTERS --------------------------------------------
+    // Narrow lanes branch off the main street into each quarter, so the
+    // traveller can leave the carriageway and walk between houses. The lanes
+    // stay clear of building footprints; gates are wide enough for a person
+    // and a porter, not a column.
+    { points: [[0, 25], [-22, 30], [-44, 36], [-60, 44], [-72, 52]], width: 3.0 },   // to NW quarter
+    { points: [[0, 25], [22, 30], [44, 36], [60, 44], [72, 52]], width: 3.0 },       // to NE quarter
+    { points: [[0, -5], [-22, -10], [-40, -18], [-58, -28], [-72, -40]], width: 3.0 }, // to SW quarter
+    { points: [[0, -5], [22, -10], [40, -18], [58, -28], [72, -40]], width: 3.0 },   // to SE quarter
+    // Quarter rings: loops inside each block so the street reads as a
+    // neighbourhood, not just dead-end rows.
+    { points: [[-60, 44], [-72, 52], [-66, 62], [-52, 66], [-42, 58], [-50, 48]], width: 2.6 },
+    { points: [[60, 44], [72, 52], [66, 62], [52, 66], [42, 58], [50, 48]], width: 2.6 },
+    { points: [[-60, -44], [-72, -52], [-66, -62], [-52, -66], [-42, -58], [-50, -48]], width: 2.6 },
+    { points: [[60, -44], [72, -52], [66, -62], [52, -66], [42, -58], [50, -48]], width: 2.6 },
   ],
   // ---- LANDMARKS ----
   // The mosque arcade is an artistic reconstruction of an open prayer hall
@@ -875,6 +922,19 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     // the near -> mid -> far falloff the flat street entry lacked.
     { id: "lm-madinah-fore-east", kind: "rock-outcrop", position: new THREE.Vector3(5.5, 2, 48), radius: 4, count: 4 },
     { id: "lm-madinah-fore-west", kind: "rock-outcrop", position: new THREE.Vector3(-4.5, 2, 52), radius: 3.6, count: 5 },
+    // Quarter markets: small open squares at the heart of each quarter, with
+    // canopied stalls and goods laid out — the settlement's daily trade, not
+    // a grand bazaar. Each sits off its quarter lane so the lane stays open.
+    { id: "lm-market-nw", kind: "market-stalls", position: new THREE.Vector3(-66, 2, -56), radius: 6, count: 4, yaw: 0.5 },
+    { id: "lm-market-ne", kind: "market-stalls", position: new THREE.Vector3(66, 2, -56), radius: 6, count: 4, yaw: -0.5 },
+    { id: "lm-market-sw", kind: "market-stalls", position: new THREE.Vector3(-66, 2, 56), radius: 6, count: 4, yaw: 0.5 },
+    { id: "lm-market-se", kind: "market-stalls", position: new THREE.Vector3(66, 2, 56), radius: 6, count: 4, yaw: -0.5 },
+    // Street-side goods: rugs, jars and cloth bales beside each quarter's
+    // entry lane, keeping the middle ground alive without blocking the walk.
+    { id: "lm-props-nw", kind: "street-props", position: new THREE.Vector3(-58, 2, -48), radius: 5, count: 3 },
+    { id: "lm-props-ne", kind: "street-props", position: new THREE.Vector3(58, 2, -48), radius: 5, count: 3 },
+    { id: "lm-props-sw", kind: "street-props", position: new THREE.Vector3(-58, 2, 48), radius: 5, count: 3 },
+    { id: "lm-props-se", kind: "street-props", position: new THREE.Vector3(58, 2, 48), radius: 5, count: 3 },
   ],
   entryPosition: new THREE.Vector3(0, 2, 55),
   entryYaw: 0, // face -Z: toward the scene centre from the +Z spawn point
