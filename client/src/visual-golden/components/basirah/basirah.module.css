@@ -269,6 +269,23 @@
   display: grid;
   gap: 0.55rem;
 }
+.moreBtn {
+  margin-top: 0.7rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  color: var(--text-gold);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.moreBtn:hover {
+  border-color: var(--text-gold);
+  background: rgba(212, 163, 115, 0.12);
+}
 .resultCard {
   position: relative;
   display: grid;

@@ -133,6 +133,10 @@ export function BasirahPage() {
   }, [q, scope]);
 
   const hits = useMemo(() => searchBasirah(index, q, scope), [index, q, scope]);
+  // Render window: an unfiltered catalog of 200+ records would build a very
+  // tall DOM; show the first page and let the reader expand explicitly.
+  const [showAllHits, setShowAllHits] = useState(false);
+  const visibleHits = showAllHits ? hits : hits.slice(0, 24);
 
   const modeLabel = (lang === "ar" ? BASIRAH_MODES.find((m) => m.id === mode)?.ar : BASIRAH_MODES.find((m) => m.id === mode)?.en) ?? mode;
 
@@ -185,7 +189,7 @@ export function BasirahPage() {
                 {lang === "ar" ? "سجلات مرتبطة بالاستعلام" : "Knowledge-linked records"}
               </h3>
               <div className={styles.resultList}>
-                {hits.map((record) => (
+                {visibleHits.map((record) => (
                   <button
                     key={record.id}
                     type="button"
@@ -203,6 +207,13 @@ export function BasirahPage() {
                   </button>
                 ))}
               </div>
+              {hits.length > visibleHits.length ? (
+                <button type="button" className={styles.moreBtn} onClick={() => setShowAllHits(true)}>
+                  {lang === "ar"
+                    ? `عرض كل السجلات (${hits.length}) — تبقى ${hits.length - visibleHits.length} سجلًا`
+                    : `Show all ${hits.length} records — ${hits.length - visibleHits.length} more`}
+                </button>
+              ) : null}
             </section>
           ) : null}
 
