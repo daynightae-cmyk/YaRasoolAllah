@@ -211,6 +211,10 @@
   position: relative;
   z-index: 2;
   display: grid;
+  /* The page is RTL, but the reference composition keeps the map on the left
+     and the layers/explore rail on the right, so the grid runs LTR. The Arabic
+     panel text re-enables RTL itself (see .rail / .mapNote). */
+  direction: ltr;
   grid-template-columns: minmax(0, 1fr) minmax(252px, 308px);
   gap: clamp(0.65rem, 1.35vw, 1.15rem);
   align-items: start;
@@ -663,42 +667,48 @@
 
 .deskBand {
   position: relative;
-  z-index: 1;
-  height: clamp(62px, 8.6vw, 124px);
-  margin-top: -4.5%;
+  z-index: 4;
+  height: clamp(74px, 10vw, 150px);
+  margin-top: -7%;
   overflow: hidden;
   pointer-events: none;
+  background: #120b05;
 }
 
 .deskLeft,
 .deskRight {
   position: absolute;
   bottom: 0;
-  width: 45%;
+  width: 48%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.82;
+  object-position: bottom;
+  opacity: 0.96;
 }
 
 .deskLeft {
   left: 0;
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 74%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 74%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 78%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 78%, transparent);
 }
 
 .deskRight {
   right: 0;
-  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 88%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 84%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 84%, transparent);
 }
 
+/* A warm lamp-glow sits over the desk so the book, compass and scrolls read
+   as lit foreground props, while the top edge dissolves back into the page. */
 .deskBand::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(2, 10, 8, 0.86), transparent 44%, rgba(2, 10, 8, 0.14) 74%, rgba(2, 10, 8, 0.7)),
-    linear-gradient(90deg, rgba(2, 10, 8, 0.7), transparent 24%, transparent 76%, rgba(2, 10, 8, 0.7));
+    linear-gradient(180deg, rgba(2, 10, 8, 0.92), rgba(2, 10, 8, 0.2) 34%, transparent 52%, rgba(10, 6, 2, 0.5) 100%),
+    radial-gradient(ellipse at 24% 96%, rgba(255, 196, 88, 0.22), transparent 42%),
+    radial-gradient(ellipse at 78% 96%, rgba(255, 186, 74, 0.18), transparent 46%),
+    linear-gradient(90deg, rgba(2, 10, 8, 0.6), transparent 20%, transparent 80%, rgba(2, 10, 8, 0.6));
 }
 
 /* ------------------------------------------------------------------- note */
@@ -706,6 +716,7 @@
 .mapNote {
   position: relative;
   z-index: 3;
+  direction: rtl;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -742,6 +753,9 @@
 /* ------------------------------------------------------------------- rail */
 
 .rail {
+  /* The outer grid runs LTR for composition; the rail's Arabic content reads
+     RTL again, so panel heads, layer rows and the note lay out as written. */
+  direction: rtl;
   display: grid;
   gap: clamp(0.55rem, 1vw, 0.9rem);
   align-content: start;
