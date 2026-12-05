@@ -37,7 +37,6 @@ import { discoveryFacts, recentCatalogAdditions } from "@/visual-golden/services
 import { SEERAH_COUNTS } from "@/visual-golden/services/seerah";
 import { worldPlateForWing } from "@/visual-golden/lib/institution/worlds";
 import p from "@/visual-golden/components/present/present.module.css";
-import LivingGallery from "@/visual-golden/components/three/LivingGallery";
 import styles from "./HomePage.module.css";
 
 const gateways = [
@@ -416,14 +415,6 @@ export function HomePage() {
             ))}
           </div>
         ) : null}
-      </section>
-
-      <section className={styles.section} aria-label="معرض الصور الحية">
-        <SectionHead
-          title={lang === "ar" ? "معرض السيرة الحية" : "Living Seerah Gallery"}
-          en="Owner-approved references, reconstructed as walkable 3D surfaces"
-        />
-        <LivingGallery />
       </section>
 
       <section className={styles.section}>
