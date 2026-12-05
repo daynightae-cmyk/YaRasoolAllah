@@ -14,6 +14,7 @@ import {
   NotebookPen,
   Boxes,
   Lamp,
+  Layers,
   LibraryBig,
   Users,
   Tags,
@@ -412,6 +413,38 @@ export function HadithPage() {
             { title: "أدوات البحث", en: "Research tools", description: "البحث في فهارس المؤسسة", icon: Search, href: "/basirah", image: art.lantern },
           ]} />
           <img className={chamber.desk} src="/visual-golden/art/hadith-reference-desk.webp" alt="" />
+          <nav className={styles.actionBand} data-visual="hadith-action-band" aria-label="أدوات الدراسة في دار الحديث">
+            <button type="button" onClick={() => { setCollectionId("all"); setQ(""); document.getElementById("hadith-search")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+              <BookOpen size={16} aria-hidden="true" />
+              <span>استعراض الأحاديث</span>
+              <small>Browse Hadiths</small>
+            </button>
+            <button type="button" onClick={() => { setCollectionId("all"); document.getElementById("hadith-search")?.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => document.getElementById("hadith-local-search")?.focus(), 450); }}>
+              <Search size={16} aria-hidden="true" />
+              <span>بحث متقدم</span>
+              <small>Advanced Search</small>
+            </button>
+            <button type="button" onClick={() => { setCollectionId("all"); setQ(""); chapterListRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+              <Tags size={16} aria-hidden="true" />
+              <span>تصفية حسب الموضوع</span>
+              <small>Filter by Theme</small>
+            </button>
+            <button type="button" onClick={() => studyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+              <Layers size={16} aria-hidden="true" />
+              <span>دراسة الإسناد</span>
+              <small>Analyze Isnad</small>
+            </button>
+            <button type="button" aria-pressed={feedFilter === "saved"} onClick={() => { setFeedFilter("saved"); recordListRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+              <Bookmark size={16} aria-hidden="true" />
+              <span>قائمة المفضلة</span>
+              <small>My Collection</small>
+            </button>
+            <button type="button" onClick={() => { setNoteOpen(true); studyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+              <NotebookPen size={16} aria-hidden="true" />
+              <span>ملاحظات ودراسات</span>
+              <small>Notes &amp; Studies</small>
+            </button>
+          </nav>
           <div className={chamber.hallSummary}>
             <div className={`${styles.heroLedger} ${chamber.hallLedger}`} aria-label="أعداد الأرشيف">
               <div>
