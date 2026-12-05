@@ -244,36 +244,32 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Quick Stats Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        {/* Local activity — real counters stored on this device only */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-2">
           {[
             {
-              label: "المستخدمون الإجمالي",
-              value: quickStats.totalUsers.toLocaleString("ar"),
+              label: "زيارات الصفحة على هذا الجهاز",
+              value: localStats.totalVisits.toLocaleString("ar"),
               icon: <Users className="w-6 h-6" />,
               color: "from-blue-500 to-indigo-600",
-              change: "+2.3%",
             },
             {
-              label: "النشط اليوم",
-              value: quickStats.dailyActive.toLocaleString("ar"),
-              icon: <Activity className="w-6 h-6" />,
+              label: "صفحات مُكتشفة",
+              value: localStats.uniquePages.toLocaleString("ar"),
+              icon: <Eye className="w-6 h-6" />,
               color: "from-emerald-500 to-green-600",
-              change: "+5.7%",
             },
             {
-              label: "النمو الشهري",
-              value: `${quickStats.monthlyGrowth}%`,
-              icon: <TrendingUp className="w-6 h-6" />,
+              label: "أعمال مسجّلة للقراءة",
+              value: localStats.readingWorks.toLocaleString("ar"),
+              icon: <BookOpen className="w-6 h-6" />,
               color: "from-amber-500 to-yellow-600",
-              change: "+1.2%",
             },
             {
-              label: "رضا المستخدمين",
-              value: `${quickStats.satisfaction}%`,
+              label: "مفضلات وملاحظات محفوظة",
+              value: localStats.savedItems.toLocaleString("ar"),
               icon: <Heart className="w-6 h-6" />,
               color: "from-red-500 to-pink-600",
-              change: "+0.3%",
             },
           ].map((stat, index) => (
             <Card
@@ -295,15 +291,8 @@ export default function DashboardPage() {
                   >
                     <div className="text-white">{stat.icon}</div>
                   </div>
-                  <Badge
-                    className={cn(
-                      "text-xs",
-                      stat.change.startsWith("+")
-                        ? "bg-green-100 text-green-700"
-                        : "bg-red-100 text-red-700",
-                    )}
-                  >
-                    {stat.change}
+                  <Badge className="text-xs bg-slate-100 text-slate-600">
+                    محلي
                   </Badge>
                 </div>
                 <div
@@ -326,6 +315,15 @@ export default function DashboardPage() {
             </Card>
           ))}
         </div>
+        <p
+          className={cn(
+            "text-xs mb-8 font-inter",
+            mode === "heaven" ? "text-white/50" : "text-gray-500",
+          )}
+        >
+          كل الأرقام أعلاه قراءات محلية على هذا الجهاز فقط — لا توجد إحصائيات
+          خوادم، ولا تقييمات معلنة، ولا أرقام مخترعة.
+        </p>
 
         {/* Navigation Tabs */}
         <div className="flex flex-wrap gap-2 mb-8">
@@ -770,49 +768,49 @@ export default function DashboardPage() {
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[
                   {
-                    title: "الاستخدام اليومي",
-                    value: "156,432",
-                    change: "+12.3%",
+                    title: "إجمالي الزيارات (هذا الجهاز)",
+                    value: localStats.totalVisits.toLocaleString("ar"),
+                    change: "محلي",
                     icon: <Activity className="w-8 h-8" />,
                     color: "from-blue-500 to-indigo-600",
                     chart: "line",
                   },
                   {
-                    title: "المميزات الأكثر استخداماً",
-                    value: "القرآن الصوتي",
-                    change: "78%",
+                    title: "صفحات مُكتشفة",
+                    value: localStats.uniquePages.toLocaleString("ar"),
+                    change: "محلي",
                     icon: <TrendingUp className="w-8 h-8" />,
                     color: "from-emerald-500 to-green-600",
                     chart: "pie",
                   },
                   {
-                    title: "متوسط وقت الجلسة",
-                    value: "24:36",
-                    change: "+5.7%",
+                    title: "آخر الصفحات المفتوحة",
+                    value: localStats.recentCount.toLocaleString("ar"),
+                    change: "محلي",
                     icon: <Clock className="w-8 h-8" />,
                     color: "from-purple-500 to-violet-600",
                     chart: "bar",
                   },
                   {
-                    title: "التحميلات الجديدة",
-                    value: "2,847",
-                    change: "+18.9%",
+                    title: "أعمال مسجّلة للقراءة",
+                    value: localStats.readingWorks.toLocaleString("ar"),
+                    change: "محلي",
                     icon: <Download className="w-8 h-8" />,
                     color: "from-amber-500 to-yellow-600",
                     chart: "area",
                   },
                   {
-                    title: "التقييمات الإيجابية",
-                    value: "98.7%",
-                    change: "+0.3%",
+                    title: "مفضلات محفوظة",
+                    value: favorites.length.toLocaleString("ar"),
+                    change: "محلي",
                     icon: <Star className="w-8 h-8" />,
                     color: "from-red-500 to-pink-600",
                     chart: "gauge",
                   },
                   {
-                    title: "المحتوى المشارك",
-                    value: "45,678",
-                    change: "+22.1%",
+                    title: "ملاحظات شخصية",
+                    value: notes.length.toLocaleString("ar"),
+                    change: "محلي",
                     icon: <Share2 className="w-8 h-8" />,
                     color: "from-teal-500 to-cyan-600",
                     chart: "line",
@@ -837,14 +835,7 @@ export default function DashboardPage() {
                         >
                           <div className="text-white">{metric.icon}</div>
                         </div>
-                        <Badge
-                          className={cn(
-                            "text-xs",
-                            metric.change.startsWith("+")
-                              ? "bg-green-100 text-green-700"
-                              : "bg-red-100 text-red-700",
-                          )}
-                        >
+                        <Badge className="text-xs bg-slate-100 text-slate-600">
                           {metric.change}
                         </Badge>
                       </div>

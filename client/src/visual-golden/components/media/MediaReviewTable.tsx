@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { MediaDiscoveryRecord } from "@/visual-golden/services/media/types";
 import {
   isMediaGatePassed,
@@ -6,6 +7,9 @@ import {
   type MediaReviewGateKey,
 } from "@/visual-golden/services/media/review-gates";
 import styles from "./MediaReviewTable.module.css";
+
+/** Render window: 4k+ discovery records would otherwise build a multi-million-px DOM. */
+const PAGE_SIZE = 40;
 
 function GateChip({ label, status, passed }: { label: string; status: string; passed: boolean }) {
   return (
@@ -48,6 +52,24 @@ export function MediaReviewTable({
   onOpenSource: (url: string) => void;
 }) {
   const gates = Object.keys(MEDIA_REVIEW_GATE_LABELS) as MediaReviewGateKey[];
+  const [page, setPage] = useState(0);
+
+  // Any filter/search change produces a new records array — restart at page 0.
+  useEffect(() => {
+    setPage(0);
+  }, [records]);
+
+  const pageCount = Math.max(1, Math.ceil(records.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount - 1);
+  const visible = records.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
+  const windowPages = Array.from(
+    { length: Math.min(7, pageCount) },
+    (_, i) => {
+      const half = 3;
+      let start = Math.max(0, Math.min(pageCount - 7, safePage - half));
+      return start + i;
+    },
+  );
 
   return (
     <section className={styles.reviewTable} aria-label="جدول مراجعة الوسائط المستوردة">
@@ -73,7 +95,7 @@ export function MediaReviewTable({
             </tr>
           </thead>
           <tbody>
-            {records.map((record) => {
+            {visible.map((record) => {
               const isBlocked = !isMediaRecordApproved(record);
               const title = record.title_ar ?? record.title_original ?? "(بدون عنوان)";
               return (
@@ -144,9 +166,45 @@ export function MediaReviewTable({
         </table>
       </div>
 
+      {records.length > PAGE_SIZE ? (
+        <nav className={styles.pager} aria-label="تصفح صفحات الجدول">
+          <button
+            type="button"
+            className={styles.pagerBtn}
+            disabled={safePage === 0}
+            onClick={() => setPage(safePage - 1)}
+          >
+            السابقة
+          </button>
+          {windowPages.map((p) => (
+            <button
+              key={p}
+              type="button"
+              className={`${styles.pagerBtn} ${p === safePage ? styles.pagerActive : ""}`}
+              aria-current={p === safePage ? "page" : undefined}
+              onClick={() => setPage(p)}
+            >
+              {(p + 1).toLocaleString("ar")}
+            </button>
+          ))}
+          <button
+            type="button"
+            className={styles.pagerBtn}
+            disabled={safePage >= pageCount - 1}
+            onClick={() => setPage(safePage + 1)}
+          >
+            التالية
+          </button>
+        </nav>
+      ) : null}
+
       <div className={styles.footer}>
         <p>
-          <strong>{records.length}</strong> سجل معروض · <strong>{totalCount}</strong> في الكتالوج ·{" "}
+          عرض{" "}
+          <strong>
+            {records.length === 0 ? 0 : safePage * PAGE_SIZE + 1}–{safePage * PAGE_SIZE + visible.length}
+          </strong>{" "}
+          من <strong>{records.length}</strong> سجل معروض · <strong>{totalCount}</strong> في الكتالوج ·{" "}
           <strong>{approvedCount}</strong> معتمد للعرض العام · <strong>{pendingCount}</strong> معلّق للمراجعة
         </p>
         <p className={styles.note}>

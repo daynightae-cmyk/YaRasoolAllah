@@ -200,6 +200,43 @@
   white-space: normal !important;
 }
 
+.pager {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pagerBtn {
+  min-width: 38px;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--foreground);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.pagerBtn:hover:not(:disabled) {
+  background: rgba(212, 163, 115, 0.12);
+  border-color: rgba(212, 163, 115, 0.5);
+}
+
+.pagerBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagerActive {
+  background: rgba(212, 163, 115, 0.22);
+  border-color: #d4a373;
+  font-weight: 700;
+}
+
 .footer {
   margin-top: 1rem;
   padding-top: 1rem;

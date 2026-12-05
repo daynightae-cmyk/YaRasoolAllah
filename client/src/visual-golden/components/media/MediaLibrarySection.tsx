@@ -52,6 +52,23 @@ const thumbnailFor = (record: MediaDiscoveryRecord) =>
   record.thumbnail_url ??
   (record.video_id ? `https://i.ytimg.com/vi/${record.video_id}/hqdefault.jpg` : null);
 
+/**
+ * Provider thumbnails are hot-linked from i.ytimg.com; when the network or the
+ * provider blocks them, fall back to the styled plate instead of a broken-image
+ * icon. The card keeps its title/channel attribution either way.
+ */
+function ThumbImage({ src }: { src: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <span className={styles.thumbFallback} aria-hidden="true">
+        <Play size={22} />
+      </span>
+    );
+  }
+  return <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} />;
+}
+
 const formatDuration = (seconds: number | null) => {
   if (!seconds || seconds <= 0) return null;
   const minutes = Math.round(seconds / 60);
@@ -223,7 +240,7 @@ export function MediaLibrarySection({ kind, title, subtitle, showReviewGates = t
                 }
               >
                 <span className={styles.thumb}>
-                  {thumbnail ? <img src={thumbnail} alt="" loading="lazy" /> : <span className={styles.thumbFallback} aria-hidden="true" />}
+                  {thumbnail ? <ThumbImage src={thumbnail} /> : <span className={styles.thumbFallback} aria-hidden="true" />}
                   <span className={styles.play}>
                     {opensPlatform ? <Play size={16} fill="currentColor" /> : showReviewGates ? <ShieldAlert size={16} /> : <ExternalLink size={16} />}
                   </span>
