@@ -90,10 +90,15 @@ export default function DailyVersePage() {
     platform: "whatsapp",
     contact: "",
   });
-  const [shareStats, setShareStats] = useState({
-    today: 0,
-    total: 1247,
-    week: 28,
+  // Real, locally-persisted share counters — no fabricated totals.
+  const [shareStats, setShareStats] = useState(() => {
+    try {
+      const raw = localStorage.getItem("daily-verse-shares-v1");
+      if (raw) return JSON.parse(raw) as { today: number; total: number; week: number };
+    } catch {
+      // fall through to honest zeros
+    }
+    return { today: 0, total: 0, week: 0 };
   });
 
   useEffect(() => {
@@ -173,12 +178,16 @@ https://yarasoolallah.org
 #الآية_اليومية #القرآن_الكريم #يا_رسول_الله
     `.trim();
 
-    // Update share stats
-    setShareStats((prev) => ({
-      ...prev,
-      today: prev.today + 1,
-      total: prev.total + 1,
-    }));
+    // Update share stats — persisted locally, counted honestly.
+    setShareStats((prev) => {
+      const next = { ...prev, today: prev.today + 1, total: prev.total + 1 };
+      try {
+        localStorage.setItem("daily-verse-shares-v1", JSON.stringify(next));
+      } catch {
+        // Storage unavailable: the in-memory count still updates.
+      }
+      return next;
+    });
 
     // Handle different platforms
     switch (platform) {
