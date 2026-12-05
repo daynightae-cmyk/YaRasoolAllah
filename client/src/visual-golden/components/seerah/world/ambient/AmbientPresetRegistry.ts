@@ -12,7 +12,7 @@ import type {
 
 export const AMBIENT_SCENE_PRESETS: Record<string, AmbientPresetName[]> = {
   "desert-camp": ["camp", "caravan"],
-  "madinah-walk": ["market", "caravan"],
+  "madinah-walk": ["market", "caravan", "camp"],
   "badr-valley": ["march", "caravan"],
   "uhud-mountain": ["march"],
   "khandaq-trench": ["march", "camp"],
@@ -205,9 +205,10 @@ function march(count: number, rng: () => number, sceneId: string): AmbientEntity
   const rankGap = 2.5; // depth between ranks
   const files = 5; // men per rank
 
-  const cavalryCount = Math.max(2, Math.round(count * 0.16));
-  const supplyCount = Math.max(1, Math.round(count * 0.12));
-  const infantryCount = Math.max(4, count - cavalryCount - supplyCount);
+  const cavalryCount = Math.max(2, Math.round(count * 0.2));
+  const supplyCount = Math.max(1, Math.round(count * 0.14));
+  const sentinelCount = Math.max(2, Math.round(count * 0.1));
+  const infantryCount = Math.max(4, count - cavalryCount - supplyCount - sentinelCount);
 
   // ---- Main body: ranks of infantry advancing toward the visitor --------
   for (let i = 0; i < infantryCount; i += 1) {
@@ -228,6 +229,21 @@ function march(count: number, rng: () => number, sceneId: string): AmbientEntity
     result.push(definition("march", "human", "infantry_unit", "march", i, [x, z], route, rng(), 0.7));
   }
 
+  // ---- Vanguard: the front-most rank steps slightly ahead of the column ---
+  // One file at the head reads as the point of the spear, nearer the visitor
+  // than the rest - a visible lead without any named commander.
+  for (let i = 0; i < files; i += 1) {
+    const x = columnX + (i - (files - 1) / 2) * fileGap;
+    const z = frontZ + 1.6;
+    const route: Array<[number, number]> = [
+      [x, z],
+      [x + 0.9, z + 2.6],
+      [x - 0.5, z + 2.6 * 0.5],
+      [x, z],
+    ];
+    result.push(definition("march", "human", "infantry_unit", "march", i + 1000, [x, z], route, rng(), 0.75));
+  }
+
   // ---- Cavalry: a looser line on the flank, riding ahead of the body ----
   for (let i = 0; i < cavalryCount; i += 1) {
     const x = columnX - (files * fileGap * 0.5) - 5;
@@ -238,7 +254,23 @@ function march(count: number, rng: () => number, sceneId: string): AmbientEntity
       [x + 2.5, z + 13],
       [x, z],
     ];
-    result.push(definition("march", "horse", "cavalry_unit", "march", i + 100, [x, z], route, rng(), 1.0));
+    result.push(definition("march", "horse", "cavalry_unit", "march", i + 2000, [x, z], route, rng(), 1.0));
+  }
+
+  // ---- Sentinels: guards watching the flanks of the column --------------
+  // They stand off the line of march and watch the perimeter, moving in a
+  // short slow loop so the army reads as alert, not just parked men.
+  for (let i = 0; i < sentinelCount; i += 1) {
+    const side = i % 2 === 0 ? -1 : 1;
+    const x = columnX + side * (files * fileGap * 0.5 + 5.5);
+    const z = frontZ - (i % 4) * 2.5;
+    const route: Array<[number, number]> = [
+      [x, z],
+      [x + side * 2.2, z + 3],
+      [x, z + 6],
+      [x, z],
+    ];
+    result.push(definition("march", "human", "infantry_unit", "idle", i + 3000, [x, z], route, rng(), 0.5));
   }
 
   // ---- Supply train: a SHORT, LIVING TAIL at the rear of the column ----

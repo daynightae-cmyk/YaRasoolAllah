@@ -158,6 +158,33 @@
   }
 }
 
+/* Handset LANDSCAPE: the dock swallows ~44% of the short axis at the bottom,
+   so pin the visible controls to the top edges instead of fighting it.
+   Portrait (26 px clearance) is left untouched and stays verified. */
+@media (pointer: coarse) and (orientation: landscape) {
+  .lookZone {
+    width: 42%;
+    top: 0;
+    bottom: auto;
+    height: 55%;
+  }
+  .lookHint {
+    top: auto;
+    bottom: 12px;
+    right: 14px;
+  }
+  .actions {
+    bottom: auto;
+    top: 10px;
+    right: 14px;
+  }
+  .stick {
+    bottom: auto;
+    top: 10px;
+    left: 18px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stickKnob {
     transition: none;

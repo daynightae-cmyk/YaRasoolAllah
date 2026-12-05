@@ -793,6 +793,16 @@ export function generateWorldTerrain(
     );
     const jarMat = new THREE.MeshStandardMaterial({ color: 0x8a5937, roughness: 0.88, metalness: 0 });
     structureMaterials.push(...awningMats, jarMat);
+    // A single shared warm-glow card for the windows that read as lit from
+    // within - created once and reused by every inhabited house so no
+    // material leaks when the world is rebuilt.
+    const glowMat = new THREE.MeshBasicMaterial({
+      color: 0xffd48a,
+      transparent: true,
+      opacity: 0.5,
+      side: THREE.DoubleSide,
+    });
+    structureMaterials.push(glowMat);
     for (const s of config.structures) {
       // ---- GROUND CONTACT ------------------------------------------------
       // The footprint corners are sampled individually, so a house on a slope
@@ -1057,6 +1067,16 @@ export function generateWorldTerrain(
           group.add(awning);
           structureGeometries.push(cloth);
 
+          // Street-front awning: stored so its fabric can follow the live
+          // wind field in the world frame (flag below). Every house keeps
+          // its own rest pose, so the street reads as lived-in, not repeated.
+          if (!group.userData.streetAwnings) group.userData.streetAwnings = [];
+          group.userData.streetAwnings.push({
+            mesh: awning,
+            baseX: awning.rotation.x,
+            baseZ: awning.rotation.z,
+          });
+
           // The door mat: a low striped strip just clear of the threshold.
           const rugW = doorW * 0.92;
           const rug = new THREE.Mesh(new THREE.BoxGeometry(rugW, 0.035, 0.85), awningMat);
@@ -1117,6 +1137,27 @@ export function generateWorldTerrain(
             fLintel.castShadow = true;
             group.add(fLintel);
             structureGeometries.push(fLintel.geometry);
+
+            // ---- Lamplit window ----
+            // A warm inner glow in a fixed subset of wide street-front
+            // windows: the house reads as inhabited, and a street where some
+            // windows glow while others stay dark feels like real life, not
+            // a film set. The point light sits just inside the pane so the
+            // glow reads as coming from within the room; a soft glow card
+            // behind the pane makes the window itself read as lit.
+            if (houseSeed < 0.35) {
+              const lamp = new THREE.PointLight(0xffe6b8, 0.85, 5.0);
+              lamp.position.set(fWinX, fWinY, s.depth / 2 + 0.02);
+              lamp.decay = 2;
+              lamp.castShadow = false;
+              group.add(lamp);
+              const glow = new THREE.Mesh(
+                new THREE.PlaneGeometry(fWinW * 1.15, fWinH * 1.15),
+                glowMat,
+              );
+              glow.position.set(fWinX, fWinY, s.depth / 2 + 0.065);
+              group.add(glow);
+            }
           }
         }
       }

@@ -105,6 +105,13 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
     { id: "lm-camp-market", kind: "market-stalls", position: new THREE.Vector3(-17, 2, 18), radius: 6, count: 3, yaw: 0.25 },
     { id: "lm-camp-grove", kind: "palm-grove", position: new THREE.Vector3(26, 2, -16), radius: 13, count: 6 },
     { id: "lm-camp-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-42, 2, -12), radius: 8, count: 6 },
+    // FOREGROUND: two small rock clusters flanking the desert path at the
+    // traveller's near view (z~58-62 from the z=70 spawn), framing the road
+    // to the camp at centre without blocking it (road runs at x=0). Gives the
+    // scene a Near ~15m / Mid: camp ~30m / Far: dunes falloff instead of flat
+    // empty sand. Authored ±5m lateral so the carriageway stays walkable.
+    { id: "lm-desert-fore-east", kind: "rock-outcrop", position: new THREE.Vector3(5.5, 2, 58), radius: 4, count: 4 },
+    { id: "lm-desert-fore-west", kind: "rock-outcrop", position: new THREE.Vector3(-4.5, 2, 62), radius: 3.6, count: 5 },
   ],
   props: [
     { id: "prop-well-camp", type: "well", position: new THREE.Vector3(12, 2, 8) },
@@ -786,7 +793,29 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { x: -6, z: 36, yaw: -2.5, width: 7, height: 3.5, depth: 9 },
     { x: 38, z: -22, yaw: 1.2, width: 6, height: 3, depth: 7 },
     { x: -30, z: -28, yaw: -0.8, width: 7, height: 3.5, depth: 10 },
-    // ---- THE STREET WALL -------------------------------------------------
+    // ---- ADDITIONAL HOUSES: west flank of the main road -------------------
+    { x: -46, z: -6, yaw: 0.3, width: 5.5, height: 3.2, depth: 7 },
+    { x: -52, z: 14, yaw: -0.2, width: 6.5, height: 3.8, depth: 9 },
+    { x: -40, z: 26, yaw: 1.6, width: 6, height: 3.2, depth: 8 },
+    { x: -55, z: -18, yaw: -1.4, width: 7, height: 3.5, depth: 9 },
+    // ---- ADDITIONAL HOUSES: east flank of the main road -------------------
+    { x: 44, z: -4, yaw: -0.4, width: 5.5, height: 3.0, depth: 7 },
+    { x: 50, z: 16, yaw: 0.2, width: 7.5, height: 3.8, depth: 9 },
+    { x: 42, z: 30, yaw: -1.7, width: 6, height: 3.4, depth: 8 },
+    { x: 56, z: -20, yaw: 1.4, width: 7, height: 3.2, depth: 9 },
+    // ---- ADDITIONAL HOUSES: north edge (away from the x=0 road) -----------
+    { x: -22, z: -44, yaw: -0.5, width: 6.5, height: 3.6, depth: 8 },
+    { x: 18, z: -48, yaw: 0.4, width: 5.8, height: 3.2, depth: 7 },
+    { x: -36, z: -42, yaw: -1.5, width: 8, height: 3.5, depth: 10 },
+    { x: 30, z: -46, yaw: -0.3, width: 6.5, height: 3.4, depth: 8 },
+    // ---- ADDITIONAL HOUSES: south edge (away from the x=0 road) -----------
+    { x: -26, z: 46, yaw: -0.7, width: 6, height: 3.3, depth: 8 },
+    { x: 24, z: 48, yaw: 0.5, width: 5.5, height: 3.0, depth: 7 },
+    { x: -14, z: 52, yaw: -1.3, width: 7.5, height: 3.8, depth: 9 },
+    { x: 10, z: 54, yaw: 1.6, width: 6, height: 3.1, depth: 8 },
+    { x: -40, z: 42, yaw: -0.4, width: 8, height: 3.5, depth: 10 },
+    { x: 36, z: -40, yaw: 0.7, width: 7, height: 3.4, depth: 9 },
+    // ---- THE STREET WALL --------------------------------------------------
     // The traveller arrives on an empty road; a city has to close around the
     // road. These are the shop-fronts that line the main street on both
     // sides: shallow houses with their doors ON the street - the yaw turns
@@ -840,6 +869,12 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { id: "lm-madinah-street-props", kind: "street-props", position: new THREE.Vector3(-4.5, 2, 35), radius: 5.5, count: 4 },
     { id: "lm-madinah-wall", kind: "mud-wall", position: new THREE.Vector3(-46, 2, -34), radius: 14, yaw: 0.9 },
     { id: "lm-madinah-grove", kind: "palm-grove", position: new THREE.Vector3(-28, 2, 48), radius: 7, count: 5 },
+    // FOREGROUND: two small rock clusters flanking the street at the
+    // traveller's near view (z~48-52 from the z=55 spawn), framing the road
+    // into the settlement without blocking it (road runs at x=0). Restores
+    // the near -> mid -> far falloff the flat street entry lacked.
+    { id: "lm-madinah-fore-east", kind: "rock-outcrop", position: new THREE.Vector3(5.5, 2, 48), radius: 4, count: 4 },
+    { id: "lm-madinah-fore-west", kind: "rock-outcrop", position: new THREE.Vector3(-4.5, 2, 52), radius: 3.6, count: 5 },
   ],
   entryPosition: new THREE.Vector3(0, 2, 55),
   entryYaw: 0, // face -Z: toward the scene centre from the +Z spawn point

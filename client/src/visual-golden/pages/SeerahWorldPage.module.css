@@ -267,6 +267,15 @@
     --world-bottom-space: 208px;
   }
 
+  /* In landscape the handset dock is a full-width bar at the bottom, so the
+     bottom-anchored clearance is meaningless; controls are re-pinned to the
+     top edges in WorldTouchControls and the world keeps full vertical room. */
+  @media (pointer: coarse) and (orientation: landscape) {
+    .worldLayer {
+      --world-bottom-space: 0px;
+    }
+  }
+
   .dockDisclosure {
     display: flex;
     flex-direction: column;

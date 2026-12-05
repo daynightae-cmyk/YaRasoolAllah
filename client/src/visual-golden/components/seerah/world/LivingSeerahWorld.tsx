@@ -929,6 +929,25 @@ export function LivingSeerahWorld({
         });
         life.setWind(wind.x, wind.z, windStrength);
         details.update(delta, elapsed, wind);
+
+        // ---- STREET AWNINGS ----
+        // Street-front cloth awnings follow the live wind field so the
+        // settlement reads as inhabited air, not a static film set. Each
+        // house keeps its own rest pose; the wind moves them together.
+        // Respect reduced motion: nothing here moves when the user asked
+        // for stillness.
+        if (!motionRef.current) {
+          const awningTime = elapsed * 2;
+          const sway = Math.sin(awningTime) * 0.04;
+          threeSceneRef.current?.traverse((obj) => {
+            const awnings = obj.userData?.streetAwnings;
+            if (!awnings) return;
+            for (const aw of awnings) {
+              aw.mesh.rotation.x = aw.baseX + sway + wind.x * 0.02;
+              aw.mesh.rotation.z = aw.baseZ + wind.z * 0.02;
+            }
+          });
+        }
         if (dustMotesRef.current && !motionRef.current) {
           updateDustMotes(dustMotesRef.current, delta, elapsed);
         }
