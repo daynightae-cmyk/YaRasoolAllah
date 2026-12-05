@@ -66,7 +66,7 @@ export function MediaReviewTable({
     { length: Math.min(7, pageCount) },
     (_, i) => {
       const half = 3;
-      let start = Math.max(0, Math.min(pageCount - 7, safePage - half));
+      const start = Math.max(0, Math.min(pageCount - 7, safePage - half));
       return start + i;
     },
   );

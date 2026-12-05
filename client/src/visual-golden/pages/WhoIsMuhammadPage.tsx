@@ -68,8 +68,8 @@ export function WhoIsMuhammadPage({ defaultChapterId }: { defaultChapterId?: str
               الفصل المطلوب «{unknownChapterId}» غير موجود — يُعرض الفصل الأول بدلاً منه.
             </div>
           )}
-          <p className={styles.kick}><Sparkles size={15} aria-hidden="true" /> من هو محمد بن عبد الله ﷺ؟</p>
-          <h1>رحلة استكشافية للإنسانية</h1>
+          <p className={styles.kick}><Sparkles size={15} aria-hidden="true" /> مسار تعريفي جامع للإنسانية</p>
+          <h1>من هو محمد بن عبد الله ﷺ؟</h1>
           <p className={styles.lead}>
             رحلة استكشافية موجهة لكل إنسان باحث عن المعرفة المجردة، تعتمد الروايات المحققة
             والمصادر الأصلية دون أي تجسيد، وتكشف سيرة نبي الرحمة في سياقها التاريخي الحقيقي.
