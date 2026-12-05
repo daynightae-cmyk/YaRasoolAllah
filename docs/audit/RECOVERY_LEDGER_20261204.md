@@ -131,3 +131,16 @@ Untracked disposable (Phase 2 candidates, to be inventoried): 31
   3. **Hadith** — **DONE** — big dedicated collections/books with professional reading.
   4. **Noor Theatre** — **DONE** — the TV in the hall is working and the audience watching.
   All four fold into the Grand Directive phases 3–7; execution is batched and parallel where safe.
+
+## 8. Full-site sweep (owner directive 2026-12-05: "لا يحجب عنك شي — مرور على كل page")
+
+ - [x] **Home "error" root-caused at runtime** (fresh visit blocked by LivingThreshold door; LivingGallery camera framed empty origin → 43 planes as specks, bright-pixel 4.0%) → **PR #136 squash-merged @ `5beb38e`** (verified `gh pr view 136` MERGED). Door skipped for `wing==="home"` (still `?door=1`), gallery camera retargeted (0,1.1,-22) from (0,3.2,1.5), HUD rail overflow-x auto. Re-probe: fresh load → hero direct, gallery bright 9.7%.
+ - [x] **Batch B direct-to-main @ `09c3fe0` + CI fix @ `20551a0`**: education routes wired to visual-golden pages in App.tsx; Dashboard quickStats fake globals removed (local-only counters + "محلي" badges); MediaReviewTable paginated 40/page (page 2,158,778px → ~17k px); MediaLibrarySection ThumbImage onError → styled plate (broken i.ytimg thumbs 9→0 on /noor, 6→0 on /kids). PR #135 closed as superseded. tsc 0, test:p0 919/919, eslint clean (prefer-const fixed), SMOKE_CASES 7/7 ok:true.
+ - [x] **DailyVersePage fake share counters** (1247/28 hardcoded) → real localStorage-persisted counters @ `4d4027a`.
+ - [x] **Basirah DOM weight** — empty-query catalog rendered all 206+ records (59k px) → capped at 24 + explicit "عرض كل السجلات" @ `01d76ff` (26k px), related graph panel capped at 12.
+ - [x] **capture-visual-evidence.mjs hardened @ `60ed3d4`**: click targets polled up to 30s (lazy 10MB library chunk), reader routes skip ceremony via `search`, cross-origin Log noise separated as `thirdPartyNoise` (does not fail cases; same-origin exceptions still do) @ `fd2df3f`.
+ - [x] **Dashboard fully honest @ `fd2df3f`**: SmartDashboard rewritten (no 1247 sessions / 2840 points / badges / friends / 10s random increment — real store counters, real recent-pages list, working quick links, honest empty states); dead quickStats(12450/94) removed; audio-tab fake playlists (12/8/23/15) & fake recent listens replaced by real favorites/notes/audio visits; settings action navigates to /bab-alsamaa-settings.
+ - [x] **Full route sweep runtime-verified** (1440x900 + 390x844, `?ceremony=0&door=0`): all 29 routes mount, 0 horizontal overflow, 0 broken local images, 0 app-origin console errors. Only expected states: /calendar geolocation denial → honest manual fallback UI; /api/content/audio 503 (provider unconfigured).
+ - [x] **capture:visual 119 cases** (`artifacts/sweep-final-20261205`): 0 mount failures, 0 overflow, 0 unnamed interactive, 0 lang/dir mismatch; 11 "runtime error" cases were 100% cross-origin YouTube widgetapi postMessage noise → now classified thirdPartyNoise; re-run in progress (`artifacts/sweep-final-20261205b`, after fd2df3f).
+ - [ ] CI on `fd2df3f` (runs 47476239404 / 47476239410) — pending at log time.
+ - Blocked (owner/environment, unchanged): production Vercel env (DATABASE_URL/JWT_SECRET); full hadith corpus (credential_blocked); owner screenshots unreadable to the model (verified via Playwright probes instead).
