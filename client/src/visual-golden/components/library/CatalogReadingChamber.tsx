@@ -322,6 +322,10 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
   const totalPages = Math.max(1, Math.ceil(matchedSegments.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const pageSegments = matchedSegments.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  // The facing (left) leaf of the open spread: the next page, so the reader
+  // sees a real book with two leaves open at once, not a single scrolling column.
+  const nextSegments = matchedSegments.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+  const hasNext = currentPage < totalPages;
   const spokenText = pageSegments.map((segment) => segment.text).join("\n\n");
 
   useEffect(() => {
@@ -645,13 +649,52 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
                       {" "}<ExternalLink size={12} aria-hidden="true" />
                     </a>
                   </div>
-                  <article key={currentPage} className={styles.paper} data-page={currentPage} dir={textDirection} lang={textLanguage} style={{ fontSize: `calc(1.08rem * ${fontScale})` }}>
-                    {pageSegments.map((segment) => (
-                      segment.kind === "heading"
-                        ? <h3 key={segment.index}>{segment.text}</h3>
-                        : <p key={segment.index}>{segment.text}</p>
-                    ))}
-                  </article>
+                  {/* The open book: two facing leaves with a central binding.
+                      The right leaf is the current page; the left leaf is the
+                      next page — a real spread, not one scrolling column. In
+                      the RTL reading flow the eye starts on the right leaf and
+                      continues onto the left. */}
+                  <div className={styles.book} data-visual="reading-book-spread">
+                    <div className={`${styles.bookLeaf} ${styles.leafRight}`}>
+                      <article
+                        key={currentPage}
+                        className={styles.paper}
+                        data-page={currentPage}
+                        dir={textDirection}
+                        lang={textLanguage}
+                        style={{ fontSize: `calc(1.05rem * ${fontScale})` }}
+                      >
+                        {pageSegments.map((segment) => (
+                          segment.kind === "heading"
+                            ? <h3 key={segment.index}>{segment.text}</h3>
+                            : <p key={segment.index}>{segment.text}</p>
+                        ))}
+                      </article>
+                      <span className={styles.leafFolio}>{currentPage}</span>
+                    </div>
+                    <div className={styles.gutter} aria-hidden />
+                    <div className={`${styles.bookLeaf} ${styles.leafLeft}`}>
+                      <article
+                        key={`next-${currentPage}`}
+                        className={`${styles.paper} ${styles.paperNext}`}
+                        data-page={hasNext ? currentPage + 1 : undefined}
+                        dir={textDirection}
+                        lang={textLanguage}
+                        style={{ fontSize: `calc(1.05rem * ${fontScale})` }}
+                      >
+                        {hasNext ? (
+                          nextSegments.map((segment) => (
+                            segment.kind === "heading"
+                              ? <h3 key={segment.index}>{segment.text}</h3>
+                              : <p key={segment.index}>{segment.text}</p>
+                          ))
+                        ) : (
+                          <p className={styles.leafEnd}>{lang === "ar" ? "— " : "—"}</p>
+                        )}
+                      </article>
+                      <span className={styles.leafFolio}>{hasNext ? currentPage + 1 : ""}</span>
+                    </div>
+                  </div>
                   <footer className={styles.pager}>
                     <button type="button" aria-keyshortcuts="ArrowRight PageUp" disabled={currentPage <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))}>
                       <ChevronRight size={15} /> {copy.previous}

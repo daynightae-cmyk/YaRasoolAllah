@@ -297,7 +297,12 @@ describe("the reader keeps the reader's place", () => {
   it("turns Arabic and English reading pages with the matching keyboard controls", () => {
     assert.match(chamber, /event\.key === "ArrowLeft" \|\| event\.key === "PageDown"/);
     assert.match(chamber, /event\.key === "ArrowRight" \|\| event\.key === "PageUp"/);
-    assert.match(chamber, /key=\{currentPage\} className=\{styles\.paper\}/);
+    // The reader renders as a real open book: a two-leaf spread (data-visual
+    // marker) whose current leaf is keyed by the page, so a reader's place is
+    // stable across re-renders of the facing page.
+    assert.match(chamber, /data-visual="reading-book-spread"/);
+    assert.match(chamber, /key=\{currentPage\}/);
+    assert.match(chamber, /className=\{styles\.paper\}/);
     assert.match(chamber, /aria-keyshortcuts="ArrowLeft PageDown"/);
     assert.match(chamber, /aria-keyshortcuts="ArrowRight PageUp"/);
     assert.match(
