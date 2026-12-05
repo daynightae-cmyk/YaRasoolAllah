@@ -26,31 +26,85 @@
     repeating-conic-gradient(from 40deg, rgba(16, 185, 129, 0.14) 0 1.2deg, transparent 1.2deg 80deg);
   animation: rosette-turn 26s linear infinite;
 }
+/* --- Living theatre stage ------------------------------------------------ */
+/* The approved Ghazawat gateway is the stage backdrop: stone arch and camp
+   above, the commander's map table below. The interactive plate sits on that
+   table, so the reference composition is the experience itself. */
 .stageWrap {
   position: relative;
   z-index: 1;
-  min-height: clamp(680px, 82vh, 980px);
+  min-height: clamp(1040px, 108vh, 1180px);
   overflow: hidden;
-  border-bottom: 1px solid var(--atlas-line);
+  border-block: 1px solid var(--atlas-line);
+  background: #040b08;
+  isolation: isolate;
 }
-.stageWrap {
-  position: relative;
-  min-height: clamp(680px, 82vh, 980px);
+.stageScene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
-  border-bottom: 1px solid var(--atlas-line);
+  pointer-events: none;
+}
+.stageScenePlate {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  filter: brightness(0.88) saturate(1.05) contrast(1.03);
+}
+.stageSceneShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 10, 8, 0.72) 0%, rgba(3, 10, 8, 0.18) 18%, transparent 38%, rgba(2, 8, 6, 0.42) 74%, #020806 100%),
+    radial-gradient(ellipse at 50% 30%, transparent 30%, rgba(2, 8, 6, 0.55) 100%);
+}
+.stageSceneGlow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 34% at 50% 42%, rgba(255, 196, 110, 0.13), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 50% 88%, rgba(232, 197, 71, 0.12), transparent 72%);
+  mix-blend-mode: screen;
 }
 .frame {
   position: absolute;
-  inset: 0;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(4.6rem, 7.6vh, 6rem);
+  width: min(1180px, calc(100% - clamp(1.2rem, 4vw, 3.4rem)));
+  aspect-ratio: 1090 / 505;
+  transform: translateX(-50%);
+  border: 1px solid rgba(232, 197, 71, 0.6);
+  border-radius: clamp(12px, 1.2vw, 18px);
+  background: #07150f;
+  overflow: hidden;
+  box-shadow:
+    0 46px 96px -38px rgba(0, 0, 0, 0.96),
+    0 0 0 1px rgba(0, 0, 0, 0.72),
+    0 0 0 7px rgba(46, 28, 13, 0.55),
+    0 0 0 8px rgba(232, 197, 71, 0.16),
+    inset 0 0 70px rgba(0, 0, 0, 0.5);
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 7;
+  border: 1px solid rgba(232, 197, 71, 0.2);
+  border-radius: calc(clamp(12px, 1.2vw, 18px) - 4px);
+  pointer-events: none;
 }
 .frame::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 5;
   pointer-events: none;
   background:
-    linear-gradient(180deg, #1c120c7a 0%, transparent 23%, transparent 78%, #20150d70 100%),
-    linear-gradient(90deg, #27180e38, transparent 24%, transparent 76%, #27180e31);
+    linear-gradient(180deg, rgba(4, 14, 10, 0.34), transparent 16%, transparent 78%, rgba(2, 8, 6, 0.46) 100%),
+    radial-gradient(ellipse at 50% 46%, transparent 62%, rgba(2, 8, 6, 0.28) 100%);
 }
 /* The 3D observer owns its own HUD gradients; keep the plate grade off it. */
 .frame:has([data-visual="seerah-terrain-theatre"])::after {
@@ -60,19 +114,28 @@
   height: 100%;
   border-radius: 0;
 }
-
-/* Dominant map viewport: the living theatre fills the stage and scales with
-   the window. Markers inside are positioned in percentages so they never
-   drift on resize. */
-.mapViewport {
+/* Observer mode: the 3D terrain takes the whole stage behind the HUD. */
+.stageWrap[data-observer="true"] .frame {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  min-height: clamp(420px, 60vh, 760px);
-  overflow: hidden;
-  background: #0b0805;
+  left: 0;
+  bottom: 0;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
+.stageWrap[data-observer="true"] .frame::before,
+.stageWrap[data-observer="true"] .frame::after {
+  display: none;
+}
+
+
+/* Stage header plaque — a live title sign inside the arch, replacing the
+   painted sign with real campaign controls. */
 .observerLoading {
   display: grid;
   place-items: center;
@@ -94,12 +157,24 @@
 .top {
   position: absolute;
   z-index: 6;
-  inset-inline: 50%;
-  transform: translateX(50%);
-  top: clamp(1rem, 3vw, 2.2rem);
-  width: min(760px, calc(100% - 8rem));
+  left: 50%;
+  transform: translateX(-50%);
+  top: clamp(1rem, 2.4vw, 2rem);
+  width: min(860px, calc(100% - clamp(1.4rem, 8vw, 8rem)));
+  padding: clamp(0.8rem, 1.6vw, 1.15rem) clamp(0.9rem, 2.2vw, 1.6rem) clamp(0.9rem, 1.8vw, 1.2rem);
+  border: 1px solid rgba(232, 197, 71, 0.44);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(30, 92, 71, 0.42), transparent 58%),
+    linear-gradient(170deg, rgba(4, 24, 18, 0.94), rgba(2, 10, 8, 0.97));
+  box-shadow:
+    0 34px 70px -32px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 242, 189, 0.14),
+    inset 0 0 46px rgba(0, 0, 0, 0.3);
   text-align: center;
   pointer-events: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .kicker {
   display: inline-flex;
@@ -124,11 +199,11 @@
 }
 .top h1,
 .stageTitle {
-  margin: 0.7rem 0 0.2rem;
-  font-size: clamp(2.1rem, 5vw, 4.6rem);
+  margin: 0.55rem 0 0.2rem;
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.08;
   color: var(--text-primary);
   text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
 }
@@ -226,7 +301,8 @@
   position: absolute;
   z-index: 7;
   inset-inline-start: 1rem;
-  bottom: 5.8rem;
+  top: clamp(16.4rem, 30vh, 18.6rem);
+  bottom: auto;
   width: min(255px, calc(100% - 2rem));
   padding: 0.8rem;
   border: 1px solid var(--border-panel);
@@ -611,19 +687,92 @@
   border-radius: 7px 7px 1px 1px !important;
   box-shadow: 0 0 14px rgba(212, 160, 23, 0.4);
 }
-@media (max-width: 1050px) {
+/* Tablet + narrow desktop: the stage becomes one flowing column — title
+   plaque, controls, framed table, layers, evidence, phase rail. */
+@media (max-width: 1100px) {
   .stageWrap {
-    min-height: 880px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 1rem;
+  }
+  .stageScenePlate {
+    object-position: 50% 16%;
+    filter: brightness(0.52) saturate(1.05);
+  }
+  .stageSceneShade {
+    background:
+      linear-gradient(180deg, rgba(3, 10, 8, 0.86), rgba(3, 10, 8, 0.52) 26%, rgba(2, 8, 6, 0.86) 72%, #020806 100%);
   }
   .top {
-    width: calc(100% - 6rem);
-  }
-  .floatCard {
+    position: relative;
+    left: auto;
     top: auto;
-    bottom: 7rem;
+    transform: none;
+    width: auto;
+    margin: 0.75rem 0.7rem 0;
+    order: 1;
+    text-align: start;
+  }
+  .tools {
+    position: relative;
+    top: auto;
+    inset-inline-start: auto;
+    display: flex;
+    justify-content: flex-end;
+    margin: 0.6rem 0.7rem 0;
+    order: 2;
+  }
+  .frame,
+  .listEq {
+    position: relative;
+    inset: auto;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: auto;
+    margin: 0.7rem 0.7rem 0;
+    order: 3;
+  }
+  .frame {
+    aspect-ratio: 1090 / 505;
+  }
+  .listEq {
+    padding: 0.8rem;
   }
   .layers {
-    bottom: 7rem;
+    position: relative;
+    inset: auto;
+    top: auto;
+    bottom: auto;
+    width: auto;
+    margin: 0.7rem 0.7rem 0;
+    order: 4;
+  }
+  .floatCard {
+    position: relative;
+    inset: auto;
+    top: auto;
+    bottom: auto;
+    width: auto;
+    margin: 0.7rem 0.7rem 0;
+    order: 5;
+  }
+  .phaseRail {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: auto;
+    margin: 0.7rem 0.7rem 0.2rem;
+    order: 6;
+  }
+  .stageWrap[data-observer="true"] .frame {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: 60dvh;
+    aspect-ratio: auto;
   }
   .board {
     grid-template-columns: 1fr 1fr;
@@ -632,33 +781,14 @@
     grid-column: 1 / -1;
   }
 }
-/* Mobile: the stage deck stacks its controls in normal flow and the 3D
-   observer slot collapses to zero while it is empty, so the atlas stays
-   reachable instead of pushing the evidence deck past half a viewport of
-   dead canvas. When the observer actually mounts (data-observer="true") the
-   slot re-opens with a real 3D height. */
+/* Phones: tighter plaque, a compact table window, stacked controls. */
 @media (max-width: 720px) {
   .stageWrap {
-    min-height: 0;
     display: block;
   }
-  .frame {
-    position: relative;
-    inset: auto;
-    min-height: 0;
-    margin-top: 0;
-  }
-  .stageWrap[data-observer="true"] .frame {
-    min-height: 60dvh;
-  }
   .top {
-    position: relative;
-    top: auto;
-    inset-inline: auto;
-    width: auto;
-    margin: 0.7rem 0.7rem 0;
-    transform: none;
-    text-align: start;
+    margin: 0.6rem 0.55rem 0;
+    padding: 0.85rem 0.75rem;
   }
   .top h1,
   .stageTitle {
@@ -679,34 +809,20 @@
     overflow-x: auto;
     padding-bottom: 0.2rem;
   }
+  .frame {
+    margin: 0.6rem 0.55rem 0;
+    aspect-ratio: auto;
+    height: clamp(300px, 48vh, 380px);
+  }
   .tools {
-    position: relative;
-    top: auto;
-    inset-inline-start: auto;
-    display: flex;
-    justify-content: flex-end;
-    margin: 0.55rem 0.7rem 0;
+    margin-inline: 0.55rem;
   }
-  .layers {
-    position: relative;
-    inset: auto;
-    margin: 0.7rem 0.7rem 0;
-    width: auto;
-  }
-  .floatCard {
-    position: relative;
-    inset: auto;
-    top: auto;
-    margin: 0.7rem 0.7rem 0;
-    width: auto;
+  .layers,
+  .floatCard,
+  .phaseRail {
+    margin-inline: 0.55rem;
   }
   .phaseRail {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    transform: none;
-    width: auto;
-    margin: 0.7rem 0.7rem 1rem;
     grid-template-columns: 36px 1fr 36px;
   }
   .phaseRail ol {
@@ -714,7 +830,7 @@
     grid-template-columns: repeat(3, minmax(118px, 1fr));
   }
   .listEq {
-    padding: 0.7rem 0.7rem 0.7rem;
+    padding: 0.6rem 0.55rem;
   }
   .listEq button {
     display: grid;
@@ -903,6 +1019,17 @@
   min-height: 300px;
   box-shadow: var(--shadow-panel);
 }
+.atlasHero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 226, 138, 0.14),
+    inset 0 0 120px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
 .atlasHeroPlate {
   position: absolute;
   inset: 0;
@@ -917,24 +1044,44 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(270deg, #2b1d10cb, #26190c69 41%, #2d1e0b12 76%),
-    linear-gradient(0deg, #28170635, transparent 48%);
-}
-.tableEntry {
-  position: relative;
-  min-height: clamp(420px, 60vh, 760px);
-  margin: .65rem clamp(.6rem, 1.6vw, 1.4rem);
-  overflow: hidden;
-  text-align: center;
+    linear-gradient(270deg, #05150fc9, #0520188f 41%, #03120d4d 76%),
+    linear-gradient(0deg, #020a08d9, #03100b42 44%, #020a0866 100%),
+    radial-gradient(ellipse at 50% 34%, transparent 32%, rgba(2, 10, 8, 0.58) 100%);
 }
 .atlasHeroBody {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.8fr);
-  gap: clamp(1rem, 3vw, 2.4rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.8rem, 1.6vw, 1.3rem);
   align-items: center;
-  padding: clamp(1.2rem, 3vw, 2.2rem);
+  padding: clamp(0.9rem, 2vw, 1.6rem) clamp(0.65rem, 1.6vw, 1.4rem) clamp(1rem, 2vw, 1.6rem);
+}
+.atlasHeroFoot {
+  display: grid;
+  gap: clamp(0.6rem, 1.2vw, 0.95rem);
+  justify-items: center;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: clamp(0.85rem, 1.8vw, 1.3rem) clamp(0.7rem, 1.8vw, 1.6rem);
+  border: 1px solid rgba(232, 197, 71, 0.34);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(24, 78, 60, 0.3), transparent 62%),
+    linear-gradient(165deg, rgba(4, 22, 16, 0.9), rgba(2, 10, 8, 0.94));
+  box-shadow:
+    0 30px 64px -34px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 242, 189, 0.1);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.atlasHeroLede {
+  margin: 0;
+  max-width: 74ch;
+  color: rgba(248, 243, 228, 0.84);
+  font-size: clamp(0.76rem, 1vw, 0.88rem);
+  line-height: 1.95;
 }
 .atlasHeroCopy { display: grid; gap: 0.7rem; justify-items: start; }
 .atlasEyebrow {
@@ -1017,8 +1164,9 @@
 }
 .atlasLedger {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
+  width: min(760px, 100%);
   border: 1px solid rgba(232, 197, 71, 0.4);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -1028,7 +1176,7 @@
 .atlasLedger > div {
   display: grid;
   gap: 0.2rem;
-  padding: 0.9rem 1rem;
+  padding: 0.75rem 0.65rem;
   background: rgba(4, 20, 16, 0.88);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -1036,13 +1184,58 @@
 .atlasLedger strong {
   color: var(--text-gold);
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  font-size: clamp(1.05rem, 1.7vw, 1.45rem);
   line-height: 1.2;
 }
 .atlasLedger span {
   color: rgba(245, 237, 216, 0.72);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   line-height: 1.5;
+}
+
+/* Divider between the interactive plate and the living theatre. */
+.theatreDivider {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.7rem, 2vw, 1.4rem);
+  margin: clamp(1rem, 2.4vw, 1.8rem) clamp(0.6rem, 1.6vw, 1.4rem) 0;
+  padding: 0.2rem 0.4rem;
+  text-align: center;
+}
+.theatreDivider > div {
+  flex: 1;
+  display: grid;
+  gap: 0.2rem;
+  justify-items: center;
+}
+.theatreDividerRule {
+  flex: 1 1 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 197, 71, 0.46), transparent);
+}
+.theatreDividerKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-gold);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.theatreDivider h2 {
+  margin: 0;
+  color: var(--ivory-50);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+}
+.theatreDivider p {
+  margin: 0;
+  max-width: 62ch;
+  color: rgba(245, 237, 216, 0.62);
+  font-size: 0.73rem;
+  line-height: 1.85;
 }
 
 /* Era rail: the ten recorded Seerah eras with playback controls. */
@@ -1325,6 +1518,28 @@
 .stageContent {
   position: absolute;
   inset: 0;
+}
+[data-visual="atlas-stage-expanded"] {
+  overflow-y: auto;
+}
+[data-visual="atlas-stage-expanded"] .stageContent {
+  min-height: max(1040px, 100%);
+}
+/* Below the desktop stage, the deck flows in the page so the plaque, table,
+   layers and evidence card stack instead of overlapping at narrow widths. */
+@media (max-width: 1100px) {
+  .stageHome,
+  .stageContent {
+    position: relative;
+    inset: auto;
+  }
+  [data-visual="atlas-stage-expanded"] {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  [data-visual="atlas-stage-expanded"] .stageContent {
+    min-height: 100%;
+  }
 }
 /* On phones the stage deck must sit in normal flow so the controls, layers,
    evidence card and phase rail stack and scroll with the page. This override
@@ -1681,7 +1896,7 @@
 
 @media (max-width: 1100px) {
   .atlasHeroBody { grid-template-columns: 1fr; }
-  .atlasLedger { max-width: 480px; }
+  .atlasLedger { max-width: 680px; }
   .lowerDeck { grid-template-columns: 1fr; }
   .eraRailWrap { grid-template-columns: auto auto minmax(0, 1fr); }
 }
@@ -1691,4 +1906,7 @@
   .featuredGrid { grid-template-columns: 1fr 1fr; }
   .specialGrid { grid-template-columns: 1fr 1fr; }
   .atlasHero { min-height: 0; }
+  .atlasLedger { grid-template-columns: 1fr 1fr; }
+  .theatreDividerRule { display: none; }
+  .theatreDivider { padding-inline: 0.9rem; }
 }

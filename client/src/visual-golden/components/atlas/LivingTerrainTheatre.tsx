@@ -424,7 +424,7 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
             aria-hidden
           />
         ) : null}
-        <svg className={styles.overlay} viewBox="0 0 100 56.25" preserveAspectRatio="xMidYMid slice" aria-hidden>
+        <svg className={styles.overlay} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
           {showOverlays
             ? overlays.map((path) => {
                 const stroke =

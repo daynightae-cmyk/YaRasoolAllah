@@ -4,7 +4,7 @@
   overflow: hidden;
   width: 100%;
   height: 100%;
-  min-height: 420px;
+  min-height: 0;
   background: var(--atlas-sky, #120c0a);
   border-radius: 0;
 }
@@ -158,10 +158,13 @@
   stroke-linecap: round;
 }
 .ridgeLabel {
-  fill: rgba(250, 240, 214, 0.72);
-  font-size: 2.1px;
+  fill: rgba(250, 240, 214, 0.78);
+  font-size: 1.5px;
   font-family: Amiri, serif;
   text-anchor: middle;
+  paint-order: stroke;
+  stroke: rgba(6, 10, 8, 0.55);
+  stroke-width: 0.25px;
 }
 .marker {
   position: absolute;

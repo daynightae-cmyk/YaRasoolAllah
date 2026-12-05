@@ -30,6 +30,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { LivingTerrainTheatre, type LivingTerrainTheatreRef } from "@/visual-golden/components/atlas/LivingTerrainTheatre";
+import { AtlasReferenceStage } from "@/visual-golden/components/atlas/AtlasReferenceStage";
 import { atlasCampaignTerrain } from "@/visual-golden/services/atlas-terrain";
 import { art } from "@/visual-golden/mock/art";
 import { SEERAH_DATABASE, SEERAH_DATABASE_COUNTS, getEventsForEra } from "@/data/seerah";
@@ -69,6 +70,7 @@ import styles from "./LivingAtlasPage.module.css";
 
 const HIJAZ_PLATE = "/visual-golden/art/atlas-hero.webp";
 const ATLAS_WORLD_PLATE = "/visual-golden/art/worlds/atlas.webp";
+const THEATRE_SCENE = "/visual-golden/art/atlas-reference/ghazawat-gateway.webp";
 
 // Specialized atlases map to real registry views. Counts are measured.
 const ghazawatScenes = listGhazawatScenes();
@@ -442,16 +444,22 @@ export function AtlasPage() {
 
   return (
     <div className={styles.page} data-climate={mode === "theatre" ? weather : "places"}>
-      {/* Full-page hero, as in the approved composition: plate art with the
-          atlas identity, service row and honest registry counts. */}
+      {/* Full-page hero, rebuilt on the approved interactive atlas plate:
+          the artwork is the composition, and every pin, card and layer on it
+          is a real interactive control. The honest ledger stays attached. */}
       <section className={styles.atlasHero} aria-labelledby="atlas-title" data-visual="atlas-hero">
         <img className={styles.atlasHeroPlate} src={ATLAS_WORLD_PLATE} alt="" />
         <div className={styles.atlasHeroShade} aria-hidden="true" />
         <div className={styles.atlasHeroBody}>
-          <div className={styles.atlasHeroCopy}>
-            <span className={styles.atlasEyebrow}><Compass size={15} aria-hidden="true" /> الأطلس التاريخي الإسلامي</span>
-            <h1 id="atlas-title">الأطلس التاريخي التفاعلي</h1>
-            <p>
+          <AtlasReferenceStage
+            eyebrow={<><Compass size={15} aria-hidden="true" /> الأطلس التاريخي الإسلامي</>}
+            title={<h1 id="atlas-title">الأطلس التفاعلي</h1>}
+            subtitle="Interactive Atlas of the Seerah"
+            onOpenPlace={openImmersive}
+          />
+
+          <div className={styles.atlasHeroFoot}>
+            <p className={styles.atlasHeroLede}>
               رحلة بصرية عبر الزمن والمكان: مسارح الغزوات الموثقة ومواضع السيرة التخطيطية
               على لوحات فنية — بلا تجسيد للنبي ﷺ ولا محاكاة قتال، وبلا إحداثيات مساحية.
             </p>
@@ -463,102 +471,50 @@ export function AtlasPage() {
             </div>
             <div className={styles.atlasHeroCtas}>
               <button type="button" className={styles.atlasCtaPrimary} onClick={() => stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
-                <MapIcon size={15} aria-hidden="true" /> استكشف الأطلس التفاعلي
+                <MapIcon size={15} aria-hidden="true" /> استكشف المسرح الحي
               </button>
               <Link href="/seerah/database" className={styles.atlasCtaGhost}>
                 <BookMarked size={15} aria-hidden="true" /> تصفح قاعدة السيرة الزمنية
               </Link>
             </div>
-          </div>
-          <div className={styles.atlasLedger} aria-label="أعداد الأطلس المسجلة">
-            <div>
-              <strong>{ATLAS_COUNTS.nodes.toLocaleString("ar-EG")}</strong>
-              <span>مواضع تخطيطية</span>
-            </div>
-            <div>
-              <strong>{LIVING_CAMPAIGNS.length.toLocaleString("ar-EG")}</strong>
-              <span>مسارح غزوات موثقة</span>
-            </div>
-            <div>
-              <strong>{SEERAH_DATABASE_COUNTS.events.toLocaleString("ar-EG")}</strong>
-              <span>حدثًا في قاعدة السيرة</span>
-            </div>
-            <div>
-              <strong>{SEERAH_DATABASE_COUNTS.eras.toLocaleString("ar-EG")}</strong>
-              <span>عصور زمنية مسجلة</span>
+            <div className={styles.atlasLedger} aria-label="أعداد الأطلس المسجلة">
+              <div>
+                <strong>{ATLAS_COUNTS.nodes.toLocaleString("ar-EG")}</strong>
+                <span>مواضع تخطيطية</span>
+              </div>
+              <div>
+                <strong>{LIVING_CAMPAIGNS.length.toLocaleString("ar-EG")}</strong>
+                <span>مسارح غزوات موثقة</span>
+              </div>
+              <div>
+                <strong>{SEERAH_DATABASE_COUNTS.events.toLocaleString("ar-EG")}</strong>
+                <span>حدثًا في قاعدة السيرة</span>
+              </div>
+              <div>
+                <strong>{SEERAH_DATABASE_COUNTS.eras.toLocaleString("ar-EG")}</strong>
+                <span>عصور زمنية مسجلة</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      <header className={styles.theatreDivider} data-visual="atlas-theatre-divider">
+        <span className={styles.theatreDividerRule} aria-hidden="true" />
+        <div>
+          <span className={styles.theatreDividerKicker}><Mountain size={15} aria-hidden="true" /> المسرح الحي</span>
+          <h2>الغزوات على الأرض المعلّمة</h2>
+          <p>
+            مشهد واحد: طاولة الخريطة الحية داخل بوابة الغزوات، بمراحلها وطبقاتها وشواهدها،
+            مع مراقبة ثلاثية الأبعاد اختيارية. لا صور للرسول ﷺ ولا محاكاة قتال.
+          </p>
+        </div>
+        <span className={styles.theatreDividerRule} aria-hidden="true" />
+      </header>
+
       {/* Dominant living historical map — the approved Atlas composition
          becomes the interactive experience itself. Markers live on the map
          surface and move with it; they never drift on resize. */}
-      <section
-        className={styles.tableEntry}
-        aria-label="الأطلس التاريخي التفاعلي"
-        data-visual="atlas-map-stage"
-      >
-        <div className={styles.mapViewport}>
-          {mode === "theatre" ? (
-            <LivingTerrainTheatre
-              ref={theatreRef}
-              plate={campaign.plate}
-              plateAlt={`لوحة فنية لمناخ ${campaign.nameAr} — ليست خريطة مساحية. ${campaign.terrainTeacherAr}`}
-              weather={weather}
-              overlays={campaign.overlays}
-              markers={campaign.markers}
-              selectedId={markerId}
-              activeIds={phase.activeMarkerIds}
-              showOverlays={showOverlays}
-              showMarkers={showMarkers}
-              forces={campaign.forces}
-              phaseId={phase.id}
-              showForces={showForces}
-              reducedMotion={reducedMotion}
-              onSelect={setMarkerId}
-              onFocus={() => {
-                // Focus onto the selected marker; keeps current zoom scale.
-                setMarkerId(markerId);
-              }}
-              onReset={() => {
-                setMarkerId(campaign.markers[0]?.id ?? "");
-                theatreRef.current?.reset();
-              }}
-              bounds={[0, 0, 100, 100]}
-            />
-          ) : (
-            <LivingTerrainTheatre
-              ref={theatreRef}
-              plate={HIJAZ_PLATE}
-              plateAlt="لوحة فنية لمرتفعات الحجاز — مواضع السيرة عليها تخطيطية وليست إحداثيات."
-              weather="clear-dawn"
-              overlays={[]}
-              markers={places.map((node) => ({
-                id: node.id,
-                labelAr: node.name,
-                x: node.layout.x,
-                y: node.layout.y,
-                kind: "place",
-                certainty: "schematic",
-                descriptionAr: node.mentions.map((mention) => mention.eventTitle).join(" · "),
-                source: "فصول السيرة الموجودة في المنصة",
-              }))}
-              selectedId={place?.id ?? ""}
-              activeIds={place ? [place.id] : []}
-              showOverlays={false}
-              showMarkers={showMarkers}
-              onSelect={setPlaceId}
-              onFocus={() => setPlaceId(place?.id ?? "")}
-              onReset={() => {
-                setPlaceId(places[0]?.id ?? "");
-                theatreRef.current?.reset();
-              }}
-              bounds={[0, 0, 100, 100]}
-            />
-          )}
-        </div>
-      </section>
 
       {/* Era timeline rail — the ten recorded Seerah eras, with playback. */}
       <div className={styles.eraRailWrap} data-visual="atlas-era-rail">
@@ -608,7 +564,27 @@ export function AtlasPage() {
         ) : null}
       </div>
 
-      <div className={styles.stageWrap} ref={stageRef} data-observer={String(showObserver)}>
+      <div
+        className={styles.stageWrap}
+        ref={stageRef}
+        data-observer={String(showObserver)}
+        data-mode={mode}
+        data-visual="atlas-map-stage"
+      >
+        {/* The approved Ghazawat gateway is the stage itself: stone arch and
+            camp above, the commander's map table below. The interactive plate
+            sits on that table, so the reference scene is the experience. */}
+        <div className={styles.stageScene} aria-hidden="true">
+          <img
+            className={styles.stageScenePlate}
+            src={mode === "theatre" ? THEATRE_SCENE : ATLAS_WORLD_PLATE}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <div className={styles.stageSceneShade} />
+          <div className={styles.stageSceneGlow} />
+        </div>
         <StagePortal active={stageExpanded}>
         {listMode ? (
           <ol className={styles.listEq}>
@@ -637,7 +613,7 @@ export function AtlasPage() {
             })}
           </ol>
         ) : (
-          <div className={styles.frame}>
+          <div className={styles.frame} data-visual="atlas-table-frame">
             {mode === "theatre" ? (
               showObserver && observerTerrain ? (
                 <Suspense fallback={<div className={styles.observerLoading}>جارٍ تحميل البيئة ثلاثية الأبعاد…</div>}>
@@ -651,10 +627,62 @@ export function AtlasPage() {
                   />
                 </Suspense>
               ) : (
-                null
+                <LivingTerrainTheatre
+                  ref={theatreRef}
+                  plate={campaign.plate}
+                  plateAlt={`لوحة فنّية لطاولة الخريطة — علامات ${campaign.nameAr} تخطيطية وليست إحداثيات مساحية. ${campaign.terrainTeacherAr}`}
+                  weather={weather}
+                  overlays={campaign.overlays}
+                  markers={campaign.markers}
+                  selectedId={markerId}
+                  activeIds={phase.activeMarkerIds}
+                  showOverlays={showOverlays}
+                  showMarkers={showMarkers}
+                  forces={campaign.forces}
+                  phaseId={phase.id}
+                  showForces={showForces}
+                  reducedMotion={reducedMotion}
+                  onSelect={setMarkerId}
+                  onFocus={() => {
+                    // Focus onto the selected marker; keeps current zoom scale.
+                    setMarkerId(markerId);
+                  }}
+                  onReset={() => {
+                    setMarkerId(campaign.markers[0]?.id ?? "");
+                    theatreRef.current?.reset();
+                  }}
+                  bounds={[0, 0, 100, 100]}
+                />
               )
             ) : (
-              null
+              <LivingTerrainTheatre
+                ref={theatreRef}
+                plate={HIJAZ_PLATE}
+                plateAlt="لوحة فنية لمرتفعات الحجاز — مواضع السيرة عليها تخطيطية وليست إحداثيات."
+                weather="clear-dawn"
+                overlays={[]}
+                markers={places.map((node) => ({
+                  id: node.id,
+                  labelAr: node.name,
+                  x: node.layout.x,
+                  y: node.layout.y,
+                  kind: "place",
+                  certainty: "schematic",
+                  descriptionAr: node.mentions.map((mention) => mention.eventTitle).join(" · "),
+                  source: "فصول السيرة الموجودة في المنصة",
+                }))}
+                selectedId={place?.id ?? ""}
+                activeIds={place ? [place.id] : []}
+                showOverlays={false}
+                showMarkers={showMarkers}
+                onSelect={setPlaceId}
+                onFocus={() => setPlaceId(place?.id ?? "")}
+                onReset={() => {
+                  setPlaceId(places[0]?.id ?? "");
+                  theatreRef.current?.reset();
+                }}
+                bounds={[0, 0, 100, 100]}
+              />
             )}
           </div>
         )}
