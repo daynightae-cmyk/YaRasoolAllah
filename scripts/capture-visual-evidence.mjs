@@ -32,8 +32,8 @@ export const cases = [
   { name: "library-domain-shelves-1440-dark-rtl", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 1440, height: 1000, theme: "dark", language: "ar", readySelector: '[data-visual="library-gateways"]', scrollSelector: '[data-visual="library-gateways"]', scrollOffset: -20 },
   { name: "library-3d-1440-dark-rtl", path: "/library", search: "?ceremony=0&door=0", width: 1440, height: 1000, theme: "dark", language: "ar", reference: "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png", clickText: "عرض ثلاثي الأبعاد", readySelector: '[data-visual="library-3d"][data-library-3d-state="ready"]', scrollSelector: '[data-visual="library-3d"]', scrollOffset: -20 },
   { name: "library-3d-390-dark-rtl", path: "/library", search: "?ceremony=0&door=0", width: 390, height: 844, theme: "dark", language: "ar", reference: "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png", clickText: "عرض ثلاثي الأبعاد", readySelector: '[data-visual="library-3d"][data-library-3d-state="ready"]', scrollSelector: '[data-visual="library-3d"]', scrollOffset: -20 },
-  { name: "library-reader-quran-1440-dark-rtl", path: "/library/work/openiti_work_0001Quran.Mushaf", route: "/library/work/:workId", width: 1440, height: 1000, theme: "dark", language: "ar", clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]', scrollSelector: '[data-visual="library-chamber"]', scrollOffset: -20 },
-  { name: "library-reader-quran-390-dark-rtl", path: "/library/work/openiti_work_0001Quran.Mushaf", route: "/library/work/:workId", width: 390, height: 844, theme: "dark", language: "ar", clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]', scrollSelector: '[data-visual="library-chamber"]', scrollOffset: -20 },
+  { name: "library-reader-quran-1440-dark-rtl", path: "/library/work/openiti_work_0001Quran.Mushaf", search: "?ceremony=0&door=0", route: "/library/work/:workId", width: 1440, height: 1000, theme: "dark", language: "ar", clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]', scrollSelector: '[data-visual="library-chamber"]', scrollOffset: -20 },
+  { name: "library-reader-quran-390-dark-rtl", path: "/library/work/openiti_work_0001Quran.Mushaf", search: "?ceremony=0&door=0", route: "/library/work/:workId", width: 390, height: 844, theme: "dark", language: "ar", clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]', scrollSelector: '[data-visual="library-chamber"]', scrollOffset: -20 },
   { name: "quran-1440-light-rtl", path: "/quran", width: 1440, height: 1000, theme: "light", language: "ar", readySelector: '[data-visual="quran-sheet"]', scrollSelector: '[data-visual="quran-mushaf"]', scrollOffset: -120 },
   { name: "quran-360-dark-ltr", path: "/quran", width: 360, height: 900, theme: "dark", language: "en", readySelector: '[data-visual="quran-sheet"]', scrollSelector: '[data-visual="quran-mushaf"]', scrollOffset: -120 },
   { name: "audio-1440-dark-rtl", path: "/audio", width: 1440, height: 1000, theme: "dark", language: "ar" },
@@ -139,7 +139,7 @@ export const cases = [
   // against every reference in its `reference` array.
   { name: "refb-library-1672x941", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-04-scholars-speakers-catalog.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-58-library-courtyard-diorama.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-66-grand-recitation-library-interior.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-67-digital-library-dashboard.png"], readySelector: '[data-visual="library-living-shelf"]' },
   { name: "refb-library-sunset-1752x897", path: "/library", search: "?view=shelves&ceremony=0&door=0", width: 1752, height: 897, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-57-library-sunset-hall.png"], readySelector: '[data-visual="library-living-shelf"]' },
-  { name: "refb-library-work-1671x941", path: "/library/work/openiti_work_0001Quran.Mushaf", route: "/library/work/:workId", width: 1671, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-68-living-seerah-library-work-detail.png"], clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]' },
+  { name: "refb-library-work-1671x941", path: "/library/work/openiti_work_0001Quran.Mushaf", search: "?ceremony=0&door=0", route: "/library/work/:workId", width: 1671, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/library/REF-68-living-seerah-library-work-detail.png"], clickSequence: ["فتح غرفة القراءة", "قراءة"], readySelector: '[data-reader-governed="true"]' },
   { name: "refb-seerah-1672x941", path: "/seerah", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["artifacts/visual-references/approved/05_seerah_madinah.png", "artifacts/visual-references/approved/06_seerah_hijrah.png", "artifacts/visual-references/approved/07_seerah_ghazawat.png"], readySelector: '[data-visual="seerah-hero"]' },
   { name: "refb-sources-1672x941", path: "/sources", search: "?view=shelves&ceremony=0&door=0", width: 1672, height: 941, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-11-reference-library-interface.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-21-source-verification-desk.png", "artifacts/visual-references/approved/02_sources_archive.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-56-archive-office.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-59-manuscript-workshop.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/archive/REF-65-digital-heritage-collection.png"], readySelector: '[data-visual="sources-browse-deck"]' },
   { name: "refb-sources-1536x1024", path: "/sources", search: "?view=shelves&ceremony=0&door=0", width: 1536, height: 1024, theme: "dark", language: "ar", reference: ["docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-10-manuscript-restoration-diorama.png", "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/assets-rooms/REF-55-archive-diorama.png"], readySelector: '[data-visual="sources-browse-deck"]' },
@@ -438,19 +438,31 @@ try {
 
     const clickSequence = testCase.clickSequence ?? (testCase.clickText ? [testCase.clickText] : []);
     for (const clickText of clickSequence) {
-      const actionResult = await session.send("Runtime.evaluate", {
-        expression: `(() => {
-          const candidates = [...document.querySelectorAll("[role=tab]")]
-            .concat([...document.querySelectorAll("button")]);
-          const target = candidates.find((button) => button.textContent?.includes(${JSON.stringify(clickText)}));
-          if (!target) throw new Error(${JSON.stringify(`Visual evidence action target not found: ${clickText}`)});
-          target.scrollIntoView({ block: "center", inline: "nearest" });
-          target.click();
-        })()`,
-      });
-      if (actionResult.exceptionDetails) {
-        const detail = actionResult.exceptionDetails.exception?.description ?? actionResult.exceptionDetails.text;
-        throw new Error(`Visual action failed for ${testCase.name} (${clickText}): ${detail}`);
+      // The action target can mount late (lazy route chunks, the 10 MB library
+      // catalog). Poll briefly instead of failing on the first missing frame.
+      const clickDeadline = Date.now() + 30_000;
+      let clicked = false;
+      let lastDetail = "";
+      while (Date.now() < clickDeadline) {
+        const actionResult = await session.send("Runtime.evaluate", {
+          expression: `(() => {
+            const candidates = [...document.querySelectorAll("[role=tab]")]
+              .concat([...document.querySelectorAll("button")]);
+            const target = candidates.find((button) => button.textContent?.includes(${JSON.stringify(clickText)}));
+            if (!target) throw new Error(${JSON.stringify(`Visual evidence action target not found: ${clickText}`)});
+            target.scrollIntoView({ block: "center", inline: "nearest" });
+            target.click();
+          })()`,
+        });
+        if (!actionResult.exceptionDetails) {
+          clicked = true;
+          break;
+        }
+        lastDetail = actionResult.exceptionDetails.exception?.description ?? actionResult.exceptionDetails.text;
+        await delay(500);
+      }
+      if (!clicked) {
+        throw new Error(`Visual action failed for ${testCase.name} (${clickText}): ${lastDetail}`);
       }
       await delay(testCase.actionDelayMs ?? 1200);
     }
