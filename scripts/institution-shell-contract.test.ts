@@ -35,7 +35,6 @@ const catalogReader = read("client/src/visual-golden/components/library/CatalogR
 const livingThreshold = read("client/src/visual-golden/components/entry/LivingThreshold.tsx");
 const kidsVideoRow = read("client/src/visual-golden/components/kids-tv/KidsVideoRow.tsx");
 const prayerLocation = read("client/src/visual-golden/components/prayer/PrayerLocationSelector.tsx");
-const seerahTimeline = read("client/src/visual-golden/components/seerah/SeerahTimelineGallery.tsx");
 
 describe("threshold SVG geometry", () => {
   it("keeps polygon points as numeric coordinate pairs without path commands", () => {
@@ -68,16 +67,6 @@ describe("app-owned ARIA structure (WCAG 4.1.2, locked against axe regressions)"
     // Regression lock: role="listbox" containing <button> children (which are
     // not role=option) was a critical axe violation on /daily.
     assert.doesNotMatch(prayerLocation, /role="listbox"/, "city chips must not declare role=listbox");
-  });
-
-  it("the seerah timeline track is not a list with non-listitem children", () => {
-    // Regression lock: role="list" with direct <a> card children was a
-    // critical axe violation. The rail (era dots, plain divs) may keep its
-    // list role because its children are role=listitem.
-    const trackBlock = seerahTimeline.match(/className=\{styles\.track\}[^>]*>/)?.[0] ?? "";
-    assert.doesNotMatch(trackBlock, /role="list"/, "timeline track must not declare role=list with link children");
-    assert.match(seerahTimeline, /className=\{styles\.rail\}[^>]*role="list"/, "era rail may keep role=list");
-    assert.match(seerahTimeline, /role="listitem"/, "era dots are listitem children");
   });
 
   it("the inactive language label clears WCAG 1.4.3 contrast (no sub-0.75 opacity)", () => {

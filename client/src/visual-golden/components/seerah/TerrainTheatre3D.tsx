@@ -1214,7 +1214,6 @@ function buildTerrainScene(
   const extraMountSites: Record<string, Array<["horse" | "camel", number, number, number]>> = {
     uhud: [["horse", -6, 12, 1.1], ["camel", 9, 10, 2.4], ["horse", 16, 3, -1.2]],
     hunayn: [["horse", 7, 10, 1.3], ["camel", -7, 12, 2.2], ["horse", -8, 4, 0.6]],
-    badr: [["horse", 6, 8, 0.9], ["camel", -6, 7, 2.5], ["horse", -2, -6, -0.4]],
     birth: [["camel", 3, 7, 2.3], ["horse", -4, 10, 0.7]],
     "arrival-quba": [["camel", 3, 7, 2.3], ["horse", -4, 10, 0.7]],
     "mecca-conquest": [["camel", 3, 8, 2.2], ["horse", -5, 10, 0.8]],
@@ -1224,6 +1223,74 @@ function buildTerrainScene(
   };
   for (const [kind, x, z, facing] of extraMountSites[config.eventId] ?? []) {
     makeMount(kind, x, z, facing);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Badr battle array: two quiet lines of riderless mounts facing each
+     other across the valley gap, with rocks between — stillness broken
+     only by the observer's gaze. No riders, no combat, no motion except
+     atmosphere. The flanks carry many dwellings so the world reads as
+     inhabited rather than empty. */
+  if (config.eventId === "badr") {
+    const rowGeo = new THREE.BoxGeometry(0.26, 0.26, 0.26);
+    const rowMat = new THREE.MeshStandardMaterial({ color: 0x4a3426, roughness: 0.95 });
+    const houseMat = new THREE.MeshStandardMaterial({ color: 0x9a7d5c, roughness: 0.97 });
+    const tentMat = new THREE.MeshStandardMaterial({ color: 0x7c5a3a, roughness: 0.95 });
+    const tentGeo = new THREE.ConeGeometry(0.55, 1.15, 4);
+    const houseGeo = new THREE.BoxGeometry(1.4, 0.9, 1.15);
+
+    // Left line (horses) faces +Z toward the valley centre; right line (camels) faces -Z.
+    const rowCount = 9;
+    for (let i = 0; i < rowCount; i += 1) {
+      const z = -13 + i * 3;
+      makeMount("horse", -10.6, z, 0);
+      makeMount("camel", 10.6, z, Math.PI);
+      // Low rocks between the two lines read as the valley gap.
+      if (i % 2 === 0) {
+        const rock = new THREE.Mesh(cairnGeo, earthMat);
+        rock.position.set(0, height(0, z) + 0.35, z);
+        rock.scale.setScalar(0.9 + Math.sin(i) * 0.15);
+        rock.castShadow = context.shadowsEnabled;
+        scene3.add(rock);
+      }
+      // Flanking quiet silhouettes between lines, farther back.
+      if (i % 3 === 0) {
+        const far = new THREE.Mesh(rowGeo, rowMat);
+        far.position.set(-4.6, height(-4.6, z - 4) + 0.13, z - 4);
+        far.castShadow = context.shadowsEnabled;
+        scene3.add(far);
+        const far2 = new THREE.Mesh(rowGeo, rowMat);
+        far2.position.set(4.6, height(4.6, z - 4) + 0.13, z - 4);
+        far2.castShadow = context.shadowsEnabled;
+        scene3.add(far2);
+      }
+    }
+
+    // Many dwellings on both flanks: mud houses and pitched tents, generic,
+    // never claimed as documented architecture, no people inside.
+    const flankZs = [-11, -7, -3, 1, 5, 9];
+    for (const z of flankZs) {
+      for (const sx of [-20, -16, 20, 16]) {
+        const h = Math.random() > 0.5 ? houseGeo : tentGeo;
+        const m = h === houseGeo ? houseMat : tentMat;
+        const dwell = new THREE.Mesh(h, m);
+        const hx = sx + (Math.random() * 2 - 1);
+        const hz = z + (Math.random() * 2 - 1);
+        dwell.position.set(hx, height(hx, hz) + 0.05, hz);
+        dwell.rotation.y = (Math.random() - 0.5) * 0.5;
+        dwell.castShadow = context.shadowsEnabled;
+        scene3.add(dwell);
+      }
+    }
+
+    dressingDisposables.push(() => {
+      rowGeo.dispose();
+      rowMat.dispose();
+      houseMat.dispose();
+      tentMat.dispose();
+      tentGeo.dispose();
+      houseGeo.dispose();
+    });
   }
 
   for (const [lx, lz] of lampSites) {

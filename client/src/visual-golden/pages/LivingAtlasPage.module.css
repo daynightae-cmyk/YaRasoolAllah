@@ -33,7 +33,11 @@
 .stageWrap {
   position: relative;
   z-index: 1;
-  min-height: clamp(1040px, 108vh, 1180px);
+  /* One fixed interactive stage card — like the interactive atlas plate —
+     it never scrolls with the page. Every layer inside stays in place and
+     only marker selection / controls move. */
+  height: clamp(860px, 96vh, 1080px);
+  min-height: 0;
   overflow: hidden;
   border-block: 1px solid var(--atlas-line);
   background: #040b08;
@@ -72,9 +76,10 @@
   position: absolute;
   z-index: 3;
   left: 50%;
-  bottom: clamp(4.6rem, 7.6vh, 6rem);
+  top: clamp(13.5rem, 22%, 19rem);
+  bottom: clamp(4.8rem, 8%, 6.5rem);
   width: min(1180px, calc(100% - clamp(1.2rem, 4vw, 3.4rem)));
-  aspect-ratio: 1090 / 505;
+  aspect-ratio: auto;
   transform: translateX(-50%);
   border: 1px solid rgba(232, 197, 71, 0.6);
   border-radius: clamp(12px, 1.2vw, 18px);
@@ -159,9 +164,9 @@
   z-index: 6;
   left: 50%;
   transform: translateX(-50%);
-  top: clamp(1rem, 2.4vw, 2rem);
-  width: min(860px, calc(100% - clamp(1.4rem, 8vw, 8rem)));
-  padding: clamp(0.8rem, 1.6vw, 1.15rem) clamp(0.9rem, 2.2vw, 1.6rem) clamp(0.9rem, 1.8vw, 1.2rem);
+  top: clamp(0.6rem, 1.4vw, 1rem);
+  width: min(860px, calc(100% - clamp(1.2rem, 4vw, 3.4rem)));
+  padding: clamp(0.6rem, 1.6vw, 1.15rem) clamp(0.9rem, 2.2vw, 1.6rem) clamp(0.9rem, 1.8vw, 1.2rem);
   border: 1px solid rgba(232, 197, 71, 0.44);
   border-radius: 18px;
   background:
@@ -687,115 +692,21 @@
   border-radius: 7px 7px 1px 1px !important;
   box-shadow: 0 0 14px rgba(212, 160, 23, 0.4);
 }
-/* Tablet + narrow desktop: the stage becomes one flowing column — title
-   plaque, controls, framed table, layers, evidence, phase rail. */
+/* Tablet + narrow desktop: the stage stays a fixed interactive card —
+   title plaque, controls, framed table, layers, evidence, phase rail.
+   No column flex flow; children keep their absolute positions within
+   the fixed stage height. Only spacing/typography tweaks below. */
 @media (max-width: 1100px) {
-  .stageWrap {
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    padding-bottom: 1rem;
-  }
-  .stageScenePlate {
-    object-position: 50% 16%;
-    filter: brightness(0.52) saturate(1.05);
-  }
-  .stageSceneShade {
-    background:
-      linear-gradient(180deg, rgba(3, 10, 8, 0.86), rgba(3, 10, 8, 0.52) 26%, rgba(2, 8, 6, 0.86) 72%, #020806 100%);
-  }
   .top {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    width: auto;
-    margin: 0.75rem 0.7rem 0;
-    order: 1;
-    text-align: start;
-  }
-  .tools {
-    position: relative;
-    top: auto;
-    inset-inline-start: auto;
-    display: flex;
-    justify-content: flex-end;
-    margin: 0.6rem 0.7rem 0;
-    order: 2;
-  }
-  .frame,
-  .listEq {
-    position: relative;
-    inset: auto;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    width: auto;
-    margin: 0.7rem 0.7rem 0;
-    order: 3;
-  }
-  .frame {
-    aspect-ratio: 1090 / 505;
-  }
-  .listEq {
-    padding: 0.8rem;
-  }
-  .layers {
-    position: relative;
-    inset: auto;
-    top: auto;
-    bottom: auto;
-    width: auto;
-    margin: 0.7rem 0.7rem 0;
-    order: 4;
-  }
-  .floatCard {
-    position: relative;
-    inset: auto;
-    top: auto;
-    bottom: auto;
-    width: auto;
-    margin: 0.7rem 0.7rem 0;
-    order: 5;
-  }
-  .phaseRail {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    width: auto;
-    margin: 0.7rem 0.7rem 0.2rem;
-    order: 6;
-  }
-  .stageWrap[data-observer="true"] .frame {
-    position: relative;
-    inset: auto;
-    width: auto;
-    height: 60dvh;
-    aspect-ratio: auto;
-  }
-  .board {
-    grid-template-columns: 1fr 1fr;
-  }
-  .legend {
-    grid-column: 1 / -1;
-  }
-}
-/* Phones: tighter plaque, a compact table window, stacked controls. */
-@media (max-width: 720px) {
-  .stageWrap {
-    display: block;
-  }
-  .top {
-    margin: 0.6rem 0.55rem 0;
-    padding: 0.85rem 0.75rem;
+    margin: 0.5rem 0.5rem 0;
+    padding: 0.5rem 0.5rem 0.5rem 0.5rem;
   }
   .top h1,
   .stageTitle {
-    font-size: 1.7rem;
+    font-size: 1.5rem;
   }
   .lede {
-    font-size: 0.76rem;
+    font-size: 0.72rem;
   }
   .kicker em {
     display: none;
@@ -810,27 +721,85 @@
     padding-bottom: 0.2rem;
   }
   .frame {
-    margin: 0.6rem 0.55rem 0;
+    margin: 0.5rem;
     aspect-ratio: auto;
-    height: clamp(300px, 48vh, 380px);
+    height: clamp(300px, 42vh, 380px);
   }
   .tools {
-    margin-inline: 0.55rem;
+    margin-inline: 0.5rem;
   }
   .layers,
   .floatCard,
   .phaseRail {
-    margin-inline: 0.55rem;
+    margin-inline: 0.5rem;
   }
   .phaseRail {
-    grid-template-columns: 36px 1fr 36px;
+    grid-template-columns: 30px 1fr 30px;
   }
   .phaseRail ol {
     overflow-x: auto;
-    grid-template-columns: repeat(3, minmax(118px, 1fr));
+    grid-template-columns: repeat(3, minmax(100px, 1fr));
   }
   .listEq {
-    padding: 0.6rem 0.55rem;
+    padding: 0.5rem 0.45rem;
+  }
+  .listEq button {
+    display: grid;
+  }
+  .board {
+    grid-template-columns: 1fr;
+  }
+  .legend {
+    grid-column: auto;
+  }
+}
+/* Phones: tighter plaque, compact table window, stacked controls. */
+@media (max-width: 720px) {
+  .top {
+    margin: 0.4rem 0.4rem 0;
+    padding: 0.6rem 0.55rem 0.4rem 0.55rem;
+  }
+  .top h1,
+  .stageTitle {
+    font-size: 1.4rem;
+  }
+  .lede {
+    font-size: 0.7rem;
+  }
+  .kicker em {
+    display: none;
+  }
+  .modes,
+  .campaigns {
+    justify-content: flex-start;
+  }
+  .campaigns {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.1rem;
+  }
+  .frame {
+    margin: 0.4rem 0.35rem 0;
+    aspect-ratio: auto;
+    height: clamp(280px, 44vh, 340px);
+  }
+  .tools {
+    margin-inline: 0.4rem;
+  }
+  .layers,
+  .floatCard,
+  .phaseRail {
+    margin-inline: 0.4rem;
+  }
+  .phaseRail {
+    grid-template-columns: 28px 1fr 28px;
+  }
+  .phaseRail ol {
+    overflow-x: auto;
+    grid-template-columns: repeat(3, minmax(90px, 1fr));
+  }
+  .listEq {
+    padding: 0.4rem 0.35rem;
   }
   .listEq button {
     display: grid;
