@@ -95,7 +95,8 @@ export function BasirahPage() {
       setRelatedRecords([]);
       return;
     }
-    setRelatedRecords(findRelatedRecords(knowledgeGraph, selectedRecord.id));
+    // Depth-2 graph expansion can surface dozens of nodes; keep the panel readable.
+    setRelatedRecords(findRelatedRecords(knowledgeGraph, selectedRecord.id).slice(0, 12));
   }, [knowledgeGraph, selectedRecord]);
 
   useEffect(() => {

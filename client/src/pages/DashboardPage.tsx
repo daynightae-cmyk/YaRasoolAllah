@@ -1,7 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useLocation } from "wouter";
 import { useTheme } from "@/components/ThemeProvider";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
+import { workspaceContext } from "@/visual-golden/lib/institution/workspace";
 import SmartDashboard from "@/components/SmartDashboard";
 import AdvancedAudioPlayer from "@/components/AdvancedAudioPlayer";
 import SurahList from "@/components/SurahList";
@@ -65,6 +67,7 @@ import { cn } from "@/lib/utils";
 export default function DashboardPage() {
   const { mode } = useTheme();
   const { t } = useLanguage();
+  const [, navigate] = useLocation();
 
   const [activeTab, setActiveTab] = useState<
     "overview" | "audio" | "surahs" | "analytics"
@@ -96,6 +99,15 @@ export default function DashboardPage() {
     savedItems: favorites.length + notes.length,
     recentCount: recentPaths.length,
   };
+
+  // Real "listened recently" = audio-wing pages actually visited on this device.
+  const recentAudio = recentPaths
+    .filter((p) => p.startsWith("/audio") || p.startsWith("/quran-audio"))
+    .slice(0, 4)
+    .map((p) => ({
+      name: workspaceContext(p).titleAr,
+      detail: `${(visits[p] ?? 1).toLocaleString("ar")} زيارة`,
+    }));
 
   const tabs = [
     {
@@ -144,22 +156,6 @@ export default function DashboardPage() {
     });
     setActiveTab("audio");
   };
-
-  const [quickStats, setQuickStats] = useState({
-    totalUsers: 0,
-    dailyActive: 0,
-    monthlyGrowth: 0,
-    satisfaction: 0,
-  });
-
-  useEffect(() => {
-    setQuickStats({
-      totalUsers: 12450,
-      dailyActive: 3420,
-      monthlyGrowth: 12.5,
-      satisfaction: 94,
-    });
-  }, []);
 
   return (
     <div
@@ -428,7 +424,7 @@ export default function DashboardPage() {
                       >
                         {mode === "heaven"
                           ? "لوحة التحكم المباركة جاهزة لخدمتك في رحلتك الروحانية"
-                          : "لوحة التحكم الذكية محدثة ومستعدة لإدارة جميع احتياجاتك"}
+                          : "نشاطك الحقيقي على هذا الجهاز — قراءات محلية فقط بلا أرقام معلنة"}
                       </p>
                     </div>
                   </div>
@@ -479,7 +475,7 @@ export default function DashboardPage() {
                       {
                         icon: <Settings className="w-5 h-5" />,
                         label: "الإعدادات",
-                        action: () => {},
+                        action: () => navigate("/bab-alsamaa-settings"),
                       },
                     ].map((action, index) => (
                       <Button
@@ -538,23 +534,13 @@ export default function DashboardPage() {
                     {[
                       {
                         name: "المفضلة",
-                        count: 12,
+                        count: favorites.length,
                         color: "from-red-500 to-pink-600",
                       },
                       {
-                        name: "للاستماع لاحقاً",
-                        count: 8,
+                        name: "ملاحظاتي",
+                        count: notes.length,
                         color: "from-blue-500 to-indigo-600",
-                      },
-                      {
-                        name: "السور القصيرة",
-                        count: 23,
-                        color: "from-green-500 to-emerald-600",
-                      },
-                      {
-                        name: "للتأمل",
-                        count: 15,
-                        color: "from-purple-500 to-violet-600",
                       },
                     ].map((playlist, index) => (
                       <div
@@ -629,23 +615,17 @@ export default function DashboardPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    {[
-                      {
-                        name: "سورة البقرة",
-                        reciter: "السديس",
-                        time: "2:30:45",
-                      },
-                      {
-                        name: "سورة آل عمران",
-                        reciter: "العفاسي",
-                        time: "1:45:20",
-                      },
-                      {
-                        name: "سورة الكهف",
-                        reciter: "الشريم",
-                        time: "1:15:30",
-                      },
-                    ].map((item, index) => (
+                    {recentAudio.length === 0 ? (
+                      <p
+                        className={cn(
+                          "text-sm font-inter",
+                          mode === "heaven" ? "text-white/70" : "text-gray-600",
+                        )}
+                      >
+                        لا توجد زيارات لصفحات الصوت بعد على هذا الجهاز — زر جناح الصوت لتسجيل أول زيارة.
+                      </p>
+                    ) : (
+                    recentAudio.map((item, index) => (
                       <div
                         key={index}
                         className={cn(
@@ -681,11 +661,12 @@ export default function DashboardPage() {
                                 : "text-gray-600",
                             )}
                           >
-                            {item.reciter} • {item.time}
+                            {item.detail}
                           </div>
                         </div>
                       </div>
-                    ))}
+                    ))
+                    )}
                   </CardContent>
                 </Card>
               </div>

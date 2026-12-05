@@ -638,15 +638,24 @@ try {
     });
 
     const newEvents = session.events.slice(eventStart);
+    // Browser log entries (Log.entryAdded) also surface noise from cross-origin
+    // third-party frames — e.g. the YouTube player's widgetapi postMessage warnings
+    // inside embeds. Those are not app defects, so only same-origin log entries
+    // count as runtime errors; the rest are recorded separately as thirdPartyNoise.
+    const isAppOrigin = (url) => !url || url.startsWith(origin) || url.startsWith("/");
+    const toEntry = (event) => ({
+      method: event.method,
+      text: event.params?.entry?.text ?? event.params?.exceptionDetails?.text ?? event.params?.type ?? "unknown",
+      url: event.params?.entry?.url ?? event.params?.exceptionDetails?.url ?? null,
+    });
     const runtimeErrors = newEvents
       .filter((event) => event.method === "Runtime.exceptionThrown" ||
-        (event.method === "Log.entryAdded" && ["error", "warning"].includes(event.params.entry.level)) ||
+        (event.method === "Log.entryAdded" && ["error", "warning"].includes(event.params.entry.level) && isAppOrigin(event.params.entry.url)) ||
         (event.method === "Runtime.consoleAPICalled" && event.params.type === "error"))
-      .map((event) => ({
-        method: event.method,
-        text: event.params?.entry?.text ?? event.params?.exceptionDetails?.text ?? event.params?.type ?? "unknown",
-        url: event.params?.entry?.url ?? event.params?.exceptionDetails?.url ?? null,
-      }));
+      .map(toEntry);
+    const thirdPartyNoise = newEvents
+      .filter((event) => event.method === "Log.entryAdded" && ["error", "warning"].includes(event.params.entry.level) && !isAppOrigin(event.params.entry.url))
+      .map(toEntry);
 
     report.push({
       ...testCase,
@@ -656,6 +665,7 @@ try {
       ...diagnostics.result.value,
       unnamedInteractive,
       runtimeErrors,
+      thirdPartyNoise,
     });
   }
 
@@ -707,6 +717,7 @@ try {
   console.log(`Application mount failures: ${withExpectations.filter((item) => !item.applicationMounted || !item.originMatches).length}.`);
   console.log(`Horizontal overflow failures: ${withExpectations.filter((item) => item.horizontalOverflow).length}.`);
   console.log(`Runtime error cases: ${withExpectations.filter((item) => item.runtimeErrors.length).length}.`);
+  console.log(`Cases with third-party (cross-origin embed) log noise only: ${withExpectations.filter((item) => !item.runtimeErrors.length && item.thirdPartyNoise?.length).length}.`);
   console.log(`Cases with visible unnamed interactive elements: ${withExpectations.filter((item) => item.visiblyUnnamedInteractive.length).length}.`);
   console.log(`Cases whose rendered language/direction did not match the case name: ${mismatched.length}.`);
   if (failed.length) {
