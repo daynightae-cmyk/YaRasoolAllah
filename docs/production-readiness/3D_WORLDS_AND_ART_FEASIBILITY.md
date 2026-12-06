@@ -9,16 +9,21 @@
 
 ## 1. 3D historical worlds — delivered this batch
 
-The living Seerah world grew from **7 to 11** walkable scenes. The four documented
-Ghazawat that had a governed terrain scene but **no walkable world** now have one,
-each derived (not duplicated) from the existing governed records:
+The living Seerah world grew from **7 to 15** walkable scenes. Eight environments
+that had a governed terrain scene but **no walkable world** now have one, each
+derived (not duplicated) from the existing governed records — four documented
+Ghazawat and four non-battle chapters:
 
-| Scene id | Ghazwah | Source of every value |
+| Scene id | Environment | Source of every value |
 | --- | --- | --- |
-| `khaybar-oasis` | خيبر | palette/seed/disclosure/nodes from `seerah-terrain.ts`; title from `seerah-ghazawat.ts` |
-| `hunayn-valley` | حنين | same |
-| `tabuk-plain` | تبوك | same |
+| `khaybar-oasis` | غزوة خيبر | palette/seed/disclosure/nodes from `seerah-terrain.ts`; title from `seerah-ghazawat.ts` |
+| `hunayn-valley` | غزوة حنين | same |
+| `tabuk-plain` | غزوة تبوك | same |
 | `makkah-fath` | فتح مكة | same |
+| `makkah-dwellings` | المولد والنشأة | palette/seed/nodes/disclosure from the chapter terrain scene; title from it |
+| `makkah-lanes` | الدعوة السرية | same |
+| `arafat-plain` | حجة الوداع | same |
+| `madinah-closing` | المرض الأخير | same |
 
 A factory (`buildGhazawatWorld`) reads the terrain scene's sky/fog/ground/rock/sun
 palette, its seed, its observer-node labels/notes (wired to the governed database
@@ -30,11 +35,11 @@ scene carries the canonical `chapterId`/`eventId`. Nothing is minted.
 
 | Family | Count | Walkable world | Terrain scene | Ghazawat scene |
 | --- | --- | --- | --- | --- |
-| Seerah chapters | 8 | 4 | 8 | — |
+| Seerah chapters | 8 | **8** | 8 | — |
 | Documented Ghazawat | 7 | **7** | 7 | 7 |
 
-Every documented Ghazwah now has **both** a terrain observer scene and a
-first-person walkable world. Terrain and walkable worlds are contract-verified by
+Every Seerah chapter and every documented Ghazwah now has a first-person walkable
+world, on top of its terrain observer scene. Terrain and walkable worlds are contract-verified by
 `seerah-world-contract`, `seerah-world-roads` (roads on their built ground),
 `world-environment-contract`, `world-viewpoints` and `world-vitality-contract`
 (all green).
@@ -63,8 +68,8 @@ and is recorded as an authoring/asset decision.
 
 | Item | Governed source available? | Buildable now / needs licensed asset / needs authoring decision |
 | --- | --- | --- |
-| Walkable world for khaybar / hunayn / tabuk / mecca-conquest | Yes — `seerah-terrain.ts` + `seerah-ghazawat.ts` | **Built this batch** |
-| Walkable world for the 4 non-battle chapters (birth, secret-dawah, farewell-hajj, prophet-death) | Yes — chapter terrain scenes exist with palettes + nodes | Buildable now (same derived pattern; not built here) |
+| Walkable world for khaybar / hunayn / tabuk / mecca-conquest | Yes — `seerah-terrain.ts` + `seerah-ghazawat.ts` | **Built** |
+| Walkable world for the 4 non-battle chapters (birth, secret-dawah, farewell-hajj, prophet-death) | Yes — chapter terrain scenes exist with palettes + nodes | **Built** |
 | 3D armies / cavalry / anatomical horses & camels / cloth | No — no licensed rigged meshes in-repo, no asset pipeline | **Needs licensed asset** (cannot be procedurally honest at the required fidelity) |
 | Sacred-content figures | N/A | **Prohibited** — never depict the Prophet ﷺ, other prophets or companions |
 | Per-scene children's plates (~150+) | Text scenes exist; art does not | **Needs licensed asset / authoring decision** (generation + manifest + reader change) |
@@ -74,8 +79,6 @@ and is recorded as an authoring/asset decision.
 
 ## 4. What remains honestly open
 
-- Walkable worlds for the four **non-battle** chapters (the same derived pattern
-  applies; they are not built in this batch).
 - The **army/animal/cloth** fidelity the brief asks for is a licensed-asset task,
   not a procedural one; the current worlds remain stylized/abstract and disclose
   it.
