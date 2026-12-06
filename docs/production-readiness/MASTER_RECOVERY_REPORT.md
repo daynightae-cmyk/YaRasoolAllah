@@ -73,17 +73,20 @@ Live browser checks (in-app browser against the fresh build on :3100):
   `SeerahPage.tsx:188-199`. Not a world interaction.
 - **Route sweep:** ~50 declared routes render with content and no error boundary.
 
-## 5. Git integration
+## 5. Git integration (completed)
 
-See `docs/production-readiness/FINAL_PRODUCTION_READINESS_REPORT.md` for the
-final SHA record. Integration strategy:
+Forward-only integration into `main`, verified:
 
-1. Commit code + tests + harnesses as one focused fix commit.
-2. Commit documentation separately.
-3. Commit refreshed evidence artifacts separately.
-4. Push to `origin/main` (forward-only, no force, no rewrite).
-5. Verify GitHub Actions on the pushed SHA.
-6. Stamp final verification in a follow-up docs commit.
+| Step | Commit | Result |
+| --- | --- | --- |
+| Fix | `f8b80dd` | code + tests + harnesses |
+| Docs | `3cd7c95` | audit + readiness reports |
+| Evidence | `44467a6` | refreshed screenshots/reports |
+| Push | `587ddee..44467a6` | `origin/main` advanced (no force) |
+| CI | Quality Gates + Visual Golden | **both success** |
+
+`HEAD == origin/main == remote main == 44467a69854736e9fb18420188bf136c3d2eef60`.
+Working tree clean. See `FINAL_PRODUCTION_READINESS_REPORT.md` §6 for the record.
 
 ## 6. What remains honestly open
 

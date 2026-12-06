@@ -11,8 +11,11 @@
 | Repository | `daynightae-cmyk/YaRasoolAllah` |
 | Branch | `main` |
 | Base (handoff) SHA | `587ddee388394de22af4f12eb1c8d774b597f49f` |
-| Final HEAD / origin/main | **[STAMP]** |
-| Working tree | clean of unaccounted modifications after integration |
+| Verified code SHA (all gates + CI) | `44467a69854736e9fb18420188bf136c3d2eef60` |
+| origin/main at verification | `44467a69854736e9fb18420188bf136c3d2eef60` |
+| GitHub remote main (`git ls-remote`) | `44467a69854736e9fb18420188bf136c3d2eef60` |
+| Integration commits | `f8b80dd` fix · `3cd7c95` docs · `44467a6` evidence |
+| Working tree | clean of unaccounted modifications |
 
 ## 2. Local gates (all on the final tree)
 
@@ -32,9 +35,9 @@
 
 | Workflow | Status on final SHA |
 | --- | --- |
-| Quality Gates | **[STAMP]** |
-| Visual Golden Verify | **[STAMP]** |
-| Provider verification | **[STAMP]** (network-dependent; may be skipped/limited) |
+| Quality Gates | ✅ success (run 47667319048) |
+| Visual Golden Verify | ✅ success (run 47667319016) |
+| Provider verification | network-dependent; not a release gate for this SHA |
 
 ## 4. Production runtime
 
@@ -59,9 +62,16 @@ claimed** as done; they are recorded as open in the Master Execution Ledger.
 
 ## 6. Final integration record [STAMP]
 
-- Final local `main` SHA:
-- `origin/main` SHA:
-- GitHub remote `main` SHA (`git ls-remote`):
-- Equality check (`local == origin == remote`):
-- CI run URL / conclusion:
-- Unmerged completed work remaining:
+- Final local `main` SHA: `44467a69854736e9fb18420188bf136c3d2eef60`
+- `origin/main` SHA: `44467a69854736e9fb18420188bf136c3d2eef60`
+- GitHub remote `main` SHA (`gh api git/ref/heads/main`):
+  `44467a69854736e9fb18420188bf136c3d2eef60`
+- Equality check (`local == origin == remote`): **TRUE**
+- CI runs on `44467a6`:
+  - Quality Gates — **success** — run 47667319048
+  - Visual Golden Verify — **success** — run 47667319016
+- History: `587ddee` (handoff) → `f8b80dd` (fix) → `3cd7c95` (docs) → `44467a6` (evidence).
+  Forward-only; no force-push, no reset, no rebase, no branch/worktree deletion.
+- Unmerged completed work remaining: none known. Branch-unique material is
+  documented in `docs/audit/UNMERGED_UNIQUE_WORK.md` and consists only of the
+  retired legacy Seerah page + superseded gallery + temporary probes.
