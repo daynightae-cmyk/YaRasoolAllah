@@ -70,7 +70,8 @@ and is recorded as an authoring/asset decision.
 | --- | --- | --- |
 | Walkable world for khaybar / hunayn / tabuk / mecca-conquest | Yes — `seerah-terrain.ts` + `seerah-ghazawat.ts` | **Built** |
 | Walkable world for the 4 non-battle chapters (birth, secret-dawah, farewell-hajj, prophet-death) | Yes — chapter terrain scenes exist with palettes + nodes | **Built** |
-| 3D armies / cavalry / anatomical horses & camels / cloth | No — no licensed rigged meshes in-repo, no asset pipeline | **Needs licensed asset** (cannot be procedurally honest at the required fidelity) |
+| 3D animals / cloth / props (rigged horse & camel, drape, tack) | Ingestion path **now in place** — empty governed `models/manifest.json` + fail-safe loader + per-world opt-in | **Needs licensed asset** — integration is now a **data-only** change when a pack lands |
+| 3D rider / cavalry figures | No (and governance-gated) | **Governance-gated OFF** — owner ruling required; only distance-only silhouettes could ever be enabled |
 | Sacred-content figures | N/A | **Prohibited** — never depict the Prophet ﷺ, other prophets or companions |
 | Per-scene children's plates (~150+) | Text scenes exist; art does not | **Needs licensed asset / authoring decision** (generation + manifest + reader change) |
 | Real readable editions / gating (Books) | Yes — governed OpenITI registry | Buildable now (prior batch: 58 readable of 9,129, test-locked) |
@@ -79,9 +80,12 @@ and is recorded as an authoring/asset decision.
 
 ## 4. What remains honestly open
 
-- The **army/animal/cloth** fidelity the brief asks for is a licensed-asset task,
+- The **animal/cloth/prop** fidelity the brief asks for is a licensed-asset task,
   not a procedural one; the current worlds remain stylized/abstract and disclose
-  it.
+  it. The **fail-safe ingestion path** now exists (empty governed
+  `models/manifest.json` + `services/model-assets.ts` + per-world opt-in), so
+  integration becomes a **data-only change** when a licensed pack lands. Rider/
+  cavalry figures stay governance-gated OFF.
 - **Per-scene children's plates** (asset production) — the gap is now a precise,
   tested number instead of a claim.
 - Production DB persistence and human scholarly sign-off stay **BLOCKED**.
