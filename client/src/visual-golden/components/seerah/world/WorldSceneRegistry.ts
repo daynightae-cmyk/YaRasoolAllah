@@ -15,6 +15,8 @@
 
 import * as THREE from "three";
 import type { WorldSceneConfig, WorldInteractionPoint, WorldAudioZone, WorldParticleSystemConfig } from "./world-types";
+import { getTerrainScene } from "@/visual-golden/services/seerah-terrain";
+import { getGhazawatScene } from "@/visual-golden/services/seerah-ghazawat";
 
 export type { WorldSceneConfig } from "./world-types";
 
@@ -172,6 +174,42 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
       "بوابة درب الهجرة",
       "سفر إلى درب الهجرة الصحراوي؛ مسار تعليمي بين مكة والمدينة.",
       { type: "scene", id: "hijrah-road" },
+    ),
+    createInteraction(
+      "gate-to-khaybar-oasis",
+      new THREE.Vector3(70, 2, 70),
+      5,
+      "transition",
+      "بوابة واحة خيبر",
+      "سفر إلى واحة خيبر وحصونها؛ بيئة نخيل وعمارة عامة تفسيرية.",
+      { type: "scene", id: "khaybar-oasis" },
+    ),
+    createInteraction(
+      "gate-to-hunayn-valley",
+      new THREE.Vector3(-70, 2, 70),
+      5,
+      "transition",
+      "بوابة وادي حنين",
+      "سفر إلى وادي حنين الضيق؛ تضاريس تفسيرية بلا إحداثيات موثقة.",
+      { type: "scene", id: "hunayn-valley" },
+    ),
+    createInteraction(
+      "gate-to-tabuk-plain",
+      new THREE.Vector3(70, 2, -70),
+      5,
+      "transition",
+      "بوابة سهل تبوك",
+      "سفر إلى السهل المفتوح في طريق تبوك؛ بيئة صحراوية تفسيرية.",
+      { type: "scene", id: "tabuk-plain" },
+    ),
+    createInteraction(
+      "gate-to-makkah-fath",
+      new THREE.Vector3(-70, 2, -70),
+      5,
+      "transition",
+      "بوابة مكة الفتح",
+      "سفر إلى محيط مكة زمن الفتح؛ عمارة عامة تفسيرية بلا تجسيد.",
+      { type: "scene", id: "makkah-fath" },
     ),
   ],
   interactions: [
@@ -1500,6 +1538,185 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
   canonicalRef: { chapterId: "hijra-to-madinah" },
 };
 
+/* ============================================================
+ * Derived Ghazawat worlds (campaign environments)
+ *
+ * Every documented Ghazwah already has a governed `TerrainSceneConfig`
+ * (client/src/visual-golden/services/seerah-terrain.ts) and a
+ * `GhazawatSceneConfig` (…/seerah-ghazawat.ts). The four battles that had no
+ * *walkable* world (khaybar, hunayn, tabuk, the conquest of Makkah) are built
+ * here from those governed records: the palette, seed, disclosure and the
+ * observer nodes all come from the terrain scene, and the title from the
+ * ghazawat scene. Nothing is duplicated and no fact is minted — this factory
+ * only arranges an environment the record already describes, and every scene
+ * keeps an explicit artistic-reconstruction disclosure.
+ * ============================================================ */
+
+const TERRAIN_KIND_BIOME: Record<string, WorldSceneConfig["biome"]> = {
+  mountain: "mountain-pass",
+  trench: "wadi",
+  "oasis-forts": "oasis",
+  valley: "wadi",
+  "arid-plain": "dunes",
+  settlement: "settlement",
+  lanes: "settlement",
+  "mountain-cave": "mountain-pass",
+};
+
+interface GhazawatWorldArgs {
+  id: string;
+  eventId: string;
+  landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
+  life?: WorldSceneConfig["lifeEntities"];
+}
+
+function buildGhazawatWorld(args: GhazawatWorldArgs): WorldSceneConfig {
+  const terrain = getTerrainScene(args.eventId);
+  const ghazawat = getGhazawatScene(args.eventId);
+  if (!terrain || !ghazawat) {
+    throw new Error(`buildGhazawatWorld: no governed scene for ${args.eventId}`);
+  }
+  return {
+    id: args.id,
+    nameAr: ghazawat.titleAr,
+    descriptionAr: `${ghazawat.titleAr} — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الغزوة نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية ولا تمثيل للقتال.`,
+    seed: terrain.seed,
+    biome: TERRAIN_KIND_BIOME[terrain.kind] ?? "dunes",
+    bounds: { width: 180, depth: 180, height: 48 },
+    environment: { startHour: 15.4, cycleMinutes: 44, climate: "dusty", seed: terrain.seed },
+    skyColor: terrain.sky,
+    fogColor: terrain.fog,
+    fogNear: 30,
+    fogFar: 165,
+    sunPosition: new THREE.Vector3(-40, 58, 30),
+    sunColor: terrain.sun,
+    sunIntensity: 2.1,
+    groundColor: terrain.ground,
+    groundRoughness: 0.95,
+    groundMetalness: 0,
+    rockColor: terrain.rock,
+    entryPosition: new THREE.Vector3(0, 2, 70),
+    entryYaw: 0,
+    paths: [
+      { points: [[0, 70], [0, 24], [0, -24], [0, -78]], width: 4.2 },
+      { points: [[0, 24], [-38, 10], [-66, 0]], width: 3.4 },
+      { points: [[0, -24], [38, 0], [66, 12]], width: 3.4 },
+    ],
+    landmarks: args.landmarks,
+    exits: [
+      createInteraction(
+        `exit-to-reading-${args.id}`,
+        new THREE.Vector3(0, 2, -84),
+        4,
+        "transition",
+        "العودة إلى القراءة",
+        "الخروج من العالم الحي والعودة إلى قاعدة السيرة الزمنية ومصادرها",
+        { type: "chapter", id: "battles-conquests" },
+      ),
+      createInteraction(
+        `gate-to-desert-camp-${args.id}`,
+        new THREE.Vector3(0, 2, -78),
+        5,
+        "transition",
+        "بوابة درب الصحراء",
+        "سفر إلى درب الصحراء ومعسكر القوافل في العالم الحي",
+        { type: "scene", id: "desert-camp" },
+      ),
+    ],
+    // Observer stations come straight from the governed terrain scene, so the
+    // walkable world measures the same record the terrain studio shows.
+    interactions: terrain.nodes.map((node) =>
+      createInteraction(
+        `info-${args.id}-${node.id}`,
+        new THREE.Vector3(node.position[0], 2, node.position[2]),
+        4,
+        "info",
+        node.labelAr,
+        node.noteAr,
+        { type: "database", id: args.eventId },
+      ),
+    ),
+    audioZones: [
+      createAudioZone(
+        `zone-${args.id}`,
+        new THREE.Box3(new THREE.Vector3(-90, 0, -90), new THREE.Vector3(90, 20, 90)),
+        "ambience-desert-wind",
+        20,
+        0,
+      ),
+    ],
+    lifeEntities: args.life ?? [
+      { id: `${args.id}-palm-1`, animationType: "sway", animationSpeed: 0.28, cullDistance: 100 },
+    ],
+    particles: [
+      createParticles(
+        `${args.id}-dust`,
+        700,
+        new THREE.Box3(new THREE.Vector3(-90, 0.5, -90), new THREE.Vector3(90, 14, 90)),
+        0.08,
+        new THREE.Color("#e0c49a"),
+        0.32,
+        new THREE.Vector3(-0.4, 0, -0.15),
+        0.45,
+        16,
+        40,
+      ),
+    ],
+    // Keep the terrain scene's own disclosure, prefixed with the explicit
+    // reconstruction label the world contract requires of every scene.
+    disclosureAr: `بيئة ثلاثية الأبعاد تفسيرية — ${terrain.disclosureAr}`,
+    canonicalRef: { chapterId: "battles-conquests", eventId: ghazawat.eventId },
+  };
+}
+
+export const SCENE_KHAYBAR_OASIS = buildGhazawatWorld({
+  id: "khaybar-oasis",
+  eventId: "khaybar",
+  landmarks: [
+    { id: "lm-khaybar-grove", kind: "palm-grove", position: new THREE.Vector3(-30, 2, -10), radius: 16, count: 9 },
+    { id: "lm-khaybar-wall", kind: "mud-wall", position: new THREE.Vector3(30, 2, 12), radius: 14 },
+    { id: "lm-khaybar-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-42, 2, 40), radius: 8, count: 5 },
+  ],
+  life: [
+    { id: "khaybar-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
+    { id: "khaybar-palm-2", animationType: "sway", animationSpeed: 0.3, cullDistance: 100 },
+  ],
+});
+
+export const SCENE_HUNAYN_VALLEY = buildGhazawatWorld({
+  id: "hunayn-valley",
+  eventId: "hunayn",
+  landmarks: [
+    { id: "lm-hunayn-north", kind: "rock-outcrop", position: new THREE.Vector3(-40, 2, 0), radius: 10, count: 7 },
+    { id: "lm-hunayn-south", kind: "rock-outcrop", position: new THREE.Vector3(40, 2, -10), radius: 9, count: 6 },
+    { id: "lm-hunayn-cairn", kind: "waypoint-cairn", position: new THREE.Vector3(0, 2, 12), radius: 1.2 },
+  ],
+});
+
+export const SCENE_TABUK_PLAIN = buildGhazawatWorld({
+  id: "tabuk-plain",
+  eventId: "tabuk",
+  landmarks: [
+    { id: "lm-tabuk-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-34, 2, 10), radius: 8, count: 5 },
+    { id: "lm-tabuk-cairn", kind: "waypoint-cairn", position: new THREE.Vector3(2, 2, -6), radius: 1.2 },
+    { id: "lm-tabuk-grove", kind: "palm-grove", position: new THREE.Vector3(34, 2, -20), radius: 12, count: 6 },
+  ],
+});
+
+export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
+  id: "makkah-fath",
+  eventId: "mecca-conquest",
+  landmarks: [
+    { id: "lm-fath-wall", kind: "mud-wall", position: new THREE.Vector3(-30, 2, 0), radius: 16 },
+    { id: "lm-fath-market", kind: "market-stalls", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: 0.3 },
+    { id: "lm-fath-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(30, 2, -32), radius: 8, count: 5 },
+  ],
+  life: [
+    { id: "fath-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
+    { id: "fath-awning-1", animationType: "flutter", animationSpeed: 0.5, cullDistance: 60 },
+  ],
+});
+
 /** All scenes registry. */
 export const WORLD_SCENES: WorldSceneConfig[] = [
   SCENE_DESERT_CAMP,
@@ -1509,6 +1726,10 @@ export const WORLD_SCENES: WorldSceneConfig[] = [
   SCENE_MADINAH_WALK,
   SCENE_HIRA_CAVE,
   SCENE_HIJRAH_ROAD,
+  SCENE_KHAYBAR_OASIS,
+  SCENE_HUNAYN_VALLEY,
+  SCENE_TABUK_PLAIN,
+  SCENE_MAKKAH_FATH,
 ];
 
 /** Get scene by ID. */

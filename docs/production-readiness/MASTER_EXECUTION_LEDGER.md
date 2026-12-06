@@ -113,8 +113,8 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 | --- | --- | --- | --- |
 | A1 | **Al-Aws** | **Delivered.** A dedicated `/seerah/aws` page composes the tribe only from governed records: the people whose relation/note names الأوس (سعد بن معاذ «سيد الأوس»), the brother tribe الخزرج (سعد بن عبادة), and the events that name them or list them (بيعة العقبة، بنو قريظة، وفاة سعد بن معاذ، …) with their cited sources and places. It adds no genealogy, lineage or dates and states the record's silence explicitly. Contract test 9/9; runtime smoke PASS. See §H.D. | LOCALLY_VERIFIED · CI_VERIFIED |
 | A2 | Books (C5) | Real editions/gating/pagination as previously recorded (58 readable of 9,129; gating test-locked). | LOCALLY_VERIFIED (prior) |
-| A3 | 3D worlds (C7) | Larger model/army/animal art remains art-asset production. | OUTSTANDING |
-| A4 | Per-scene children's artwork | Only applicable once stories carry multi-scene bodies; each story is currently one governed summary (test-locked). | OUTSTANDING (by design) |
+| A3 | 3D worlds (C7) | **Every documented Ghazwah now has a walkable world** (7→11 scenes, derived from the governed terrain + ghazawat records). Walkable worlds for the 4 non-battle chapters remain buildable-now by the same pattern. Army/cavalry/anatomical-animal fidelity needs **licensed rigged assets** (no in-repo meshes; procedural cannot be honest at that fidelity). See §H.E. | PARTIALLY_DELIVERED · LOCALLY_VERIFIED · CI_VERIFIED |
+| A4 | Per-scene children's artwork | Stories are **full multi-scene narratives** (not single summaries). Each ships one cover plate; **0 per-scene plates** exist. Producing ~150+ plates + a manifest/reader change is **asset production / authoring**. Gap recorded precisely by `kids-artwork-coverage.ts`. | DEFECT_CONFIRMED (asset gap) |
 | A5 | Visual-reference + full responsive/RTL/dark-light sweep | **Done in the TRAE slice** — `docs/production-readiness/FULL_PLATFORM_VISUAL_AUDIT.md` + `scripts/capture-visual-matrix.mjs`: 80 runtime cells (360–1920 × dark/light × RTL/LTR), 0 overflow, 0 hydration failures; reference registry 30 (20 implemented / 10 reference-only). Pixel-parity vs approved references + the 10 reference-only targets remain outstanding. | LOCALLY_VERIFIED (structural); pixel-parity OUTSTANDING |
 
 ### H.C — External blockers (not agent-fixable)
@@ -146,6 +146,27 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 - **Honesty:** the page states that the database keeps no reconstructed tribal
   genealogy, no invented lineage and no invented dates; where the record is
   silent the page says so rather than filling it in.
+
+### H.E — 3D historical worlds + artwork feasibility (continuation batch)
+
+- **Walkable worlds 7 → 11.** `WorldSceneRegistry` gains a `buildGhazawatWorld`
+  factory that derives each new scene from the governed `seerah-terrain` +
+  `seerah-ghazawat` records. It adds `khaybar-oasis`, `hunayn-valley`,
+  `tabuk-plain` and `makkah-fath`, with desert-camp gates and travel arrivals in
+  `WorldTravel`. Every documented Ghazwah now has a walkable world.
+- **Verified:** `seerah-world-contract`, `seerah-world-roads` (roads sit on the
+  terrain they were built from), `world-environment-contract`,
+  `world-viewpoints`, `world-vitality-contract`, `seerah-play-to-enter` —
+  **83/83**; repo-wide `lint` 0; `build` 0; `test:p0` re-run below.
+- **Coverage inventory (governed):** `services/seerah-world-coverage.ts` +
+  `services/kids-artwork-coverage.ts`, locked by
+  `scripts/coverage-inventory.test.ts` (4/4). Report:
+  `docs/production-readiness/3D_WORLDS_AND_ART_FEASIBILITY.md`.
+- **Children's artwork:** stories carry multi-scene narratives; **0** per-scene
+  plates exist. Recorded as an asset-production gap, not fabricated.
+- **Honesty:** new scenes disclose artistic reconstruction; no armies, combat,
+  gore or sacred depiction; army/animal fidelity marked as a licensed-asset
+  dependency.
 
 ---
 

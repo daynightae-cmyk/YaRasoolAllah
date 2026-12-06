@@ -26,7 +26,7 @@ const SCENE_IDS = listWorldSceneIds();
 
 describe("world road network (behavioral)", () => {
   it("gives every world a connected road network", () => {
-    assert.equal(SCENE_IDS.length, 7, "all seven Seerah worlds are covered");
+    assert.equal(SCENE_IDS.length, 11, "all eleven Seerah worlds are covered");
     for (const id of SCENE_IDS) {
       const scene = getWorldScene(id)!;
       const profiles = normalizeWorldPaths(scene.paths);
