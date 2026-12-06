@@ -207,7 +207,7 @@ Every post-fix run is recorded; only `status: "complete"` results are evidence.
 | Baseline SHA | `bf26b9d` (+ local `e5dceba` atlas/noor/routing fix) |
 | Branch | `main` |
 | Scope | The six remaining wings, each with real browser evidence and a regression lock. Every fix below was found by a harness, not by reading code. |
-| Tests | `check` ✓ · `lint` ✓ · `test:p0` 1027/1027 ✓ · `build` ✓ · new suites: `atlas-marker-layout` (9), `atlas-station-coverage` (5), `mushaf-pagination` (5), `noor-theatre` (20), `sadi-tafsir-honest-null` (3) |
+| Tests | `check` ✓ · `lint` ✓ · `test:p0` 1039/1039 ✓ · `build` ✓ · new suites: `atlas-marker-layout` (9), `atlas-station-coverage` (5), `atlas-narrative-walk` (7), `mushaf-pagination` (5), `noor-theatre` (20), `sadi-tafsir-honest-null` (3), `provider-wait-contract` (5) |
 
 ### Wings
 

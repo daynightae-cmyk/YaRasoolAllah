@@ -822,6 +822,7 @@ export function AtlasPage() {
                 <span role="status" data-visual="atlas-narrative-position">
                   المحطة {(placeWalk.index + 1).toLocaleString("ar-EG")} من{" "}
                   {placeWalk.total.toLocaleString("ar-EG")}
+                  {place ? ` · ${place.name}` : ""}
                 </span>
                 <button
                   type="button"
