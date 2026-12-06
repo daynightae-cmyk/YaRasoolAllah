@@ -49,6 +49,8 @@ test("every Seerah chapter has a terrain scene; coverage is derived, not asserte
   );
   assert.equal(summary.battles, listGhazawatScenes().length);
   assert.equal(summary.battlesWithWalkableWorld, summary.battles);
+  // Every chapter — battle and non-battle alike — now has a walkable world.
+  assert.equal(summary.chaptersWithWalkableWorld, summary.chapters);
 });
 
 test("the coverage modules read from the registries and hard-code no scene list", () => {
