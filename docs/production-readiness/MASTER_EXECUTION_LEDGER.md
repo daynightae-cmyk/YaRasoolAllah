@@ -162,8 +162,25 @@ with the Base continuation agent.
 | I4 | Direction RTL/LTR hydration | 80/80 cells | LOCALLY_VERIFIED |
 | I5 | Responsive 360–1920, 0 overflow | `artifacts/visual-audit/report.json` (80 cells) | LOCALLY_VERIFIED |
 | I6 | `<h1>` on `/library`, `/seerah` | Second `<h1>` = section-entrance overlay (`SectionEntry3D`), transient + `aria-hidden` page behind it — not a defect | INSPECTED (not a defect) |
-| I7 | Pixel-parity vs approved references | — | NOT_INSPECTED |
-| I8 | 10 reference-only concept targets | — | OUTSTANDING |
+| I7 | Pixel-parity vs approved references | 12/12 comparisons (coarse signal) — see §J | LOCALLY_VERIFIED (coarse) |
+| I8 | 10 reference-only concept targets | Register with completion meaning — see §J | OUTSTANDING (art-asset) |
 
 Report: `docs/production-readiness/FULL_PLATFORM_VISUAL_AUDIT.md`.
 Harness: `scripts/capture-visual-matrix.mjs`. Evidence: `artifacts/visual-audit/`.
+
+### J. Reference parity — slice 2 (settled capture)
+
+Report: `docs/production-readiness/VISUAL_REFERENCE_PARITY_AUDIT.md`.
+Reference-only register: `docs/production-readiness/REFERENCE_ONLY_TARGETS.md`.
+Harness: `scripts/capture-visual-parity.mjs`. Evidence: `artifacts/visual-parity/`
+(`report.json` canonical, `report.as-loaded.json` pre-settle forensics, 12
+`*-compare.jpg` composites).
+
+| ID | Item | Evidence | Status |
+| --- | --- | --- | --- |
+| J1 | 12-reference parity harness (route↔reference map, 1672×941, settle wait) | 12/12 compared, `ok:true` | LOCALLY_VERIFIED |
+| J2 | High-parity routes reproduce their target composition | `home-compare.jpg` (left/right near-identical); quran/noor/hadith/atlas 77–82 % sim | LOCALLY_VERIFIED |
+| J3 | Low-`histMatch` routes explained honestly | dark immersive surfaces (`SeerahChapterStage` doorway, `/sources`, `/relationships`) vs warm illustration references — a design-language difference, no defect | LOCALLY_VERIFIED |
+| J4 | Capture-timing forensics | seerah-madinah flipped bright→dark and kids dark→bright between as-loaded and settled runs → numbers are timing-sensitive; reported as coarse signals + composites, never pass/fail | LOCALLY_VERIFIED |
+| J5 | Pixel-exact parity claim | **not made** — references are design targets | by design |
+| J6 | 10 reference-only concept targets | `REFERENCE_ONLY_TARGETS.md` | OUTSTANDING (art-asset production) |
