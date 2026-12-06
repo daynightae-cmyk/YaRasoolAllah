@@ -34,6 +34,7 @@ delete process.env.TWILIO_FROM;
 process.env.AUTH_IDENTITY_FILE = join(tmpdir(), `yra-auth-identities-${process.pid}.json`);
 
 const { createApiApp } = await import("./create-app");
+const { getIdentityStore } = await import("./auth-identities");
 const { ChallengeStore } = await import("./auth-passkey");
 const { safeRedirectPath } = await import("./auth-google");
 const { normalizePhone, OtpStore } = await import("./auth-phone");
@@ -121,6 +122,37 @@ test("register and legacy login issue an httpOnly session cookie that /me accept
     // drop it, and does not pretend to revoke an already-issued signature.
     const profile = await fetch(`${base}/api/user/profile`, { headers: { authorization: "Bearer demo-token" } });
     assert.equal(profile.status, 403);
+  });
+});
+
+test("linked providers are a distinct set, never one row per credential", async () => {
+  await withServer(createApiApp(), async (base) => {
+    const unique = `passkey-set-${randomBytes(4).toString("hex")}`;
+    const registered = await fetch(`${base}/api/register`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ username: unique, email: `${unique}@example.com`, password: "long-enough-pass" }),
+    });
+    assert.equal(registered.status, 201);
+    const cookie = sessionCookie(registered);
+    const { user } = (await registered.json()) as { user: { id: number } };
+    assert.equal(typeof user.id, "number", "register must return the persisted user id");
+
+    // A reader can enrol two passkeys (e.g. phone + laptop). Both identities
+    // point at the same account, but the linked-methods list is a set of
+    // provider *types* — passkey must appear exactly once.
+    const identities = getIdentityStore();
+    identities.add({ provider: "passkey", providerAccountId: `cred-a-${unique}`, userId: user.id });
+    identities.add({ provider: "passkey", providerAccountId: `cred-b-${unique}`, userId: user.id });
+
+    const me = await fetch(`${base}/api/auth/me`, { headers: { cookie } });
+    assert.equal(me.status, 200);
+    const meBody = (await me.json()) as { user: { providers: string[] } };
+    assert.deepEqual(
+      meBody.user.providers,
+      ["passkey"],
+      "two passkey credentials must collapse to a single provider entry",
+    );
   });
 });
 

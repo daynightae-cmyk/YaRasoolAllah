@@ -187,9 +187,17 @@ export function registerAuthRoutes(app: Express): void {
       res.json({ user: null });
       return;
     }
-    const providers = getIdentityStore()
-      .listForUser(user.id)
-      .map((identity) => identity.provider);
+    // The linked-methods list is a set of provider *types*. A reader can hold
+    // several passkey credentials (one per device); without de-duplication that
+    // surfaced as "مفتاح المرور · مفتاح المرور" in the header. Report each
+    // linked method once, in link order.
+    const providers = [
+      ...new Set(
+        getIdentityStore()
+          .listForUser(user.id)
+          .map((identity) => identity.provider),
+      ),
+    ];
     res.json({ user: { ...publicUser(user), providers } });
   });
 
