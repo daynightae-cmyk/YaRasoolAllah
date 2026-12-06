@@ -123,5 +123,6 @@ record**. The harness now removes that timing sensitivity, so §3 is stable.
 
 ## 7. CI
 
-Slice commit `97ede5c` — Quality Gates `47690948938` success · Visual Golden
-Verify `47690948786` success.
+Parity slice `29e00ce` — Quality Gates `47709534756` success · Visual Golden
+Verify `47709534753` success. Earlier slice `97ede5c` — Quality Gates
+`47690948938` · Visual Golden Verify `47690948786`.
