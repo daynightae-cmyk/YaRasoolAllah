@@ -481,6 +481,7 @@ describe("governed content links", () => {
     assert.deepEqual(
       WORLD_SCENES.map((s) => s.id).sort(),
       [
+        "arafat-plain",
         "badr-valley",
         "desert-camp",
         "hijrah-road",
@@ -488,8 +489,11 @@ describe("governed content links", () => {
         "hunayn-valley",
         "khandaq-trench",
         "khaybar-oasis",
+        "madinah-closing",
         "madinah-walk",
+        "makkah-dwellings",
         "makkah-fath",
+        "makkah-lanes",
         "tabuk-plain",
         "uhud-mountain",
       ],

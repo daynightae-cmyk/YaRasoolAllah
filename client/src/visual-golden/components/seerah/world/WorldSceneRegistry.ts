@@ -211,6 +211,42 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
       "سفر إلى محيط مكة زمن الفتح؛ عمارة عامة تفسيرية بلا تجسيد.",
       { type: "scene", id: "makkah-fath" },
     ),
+    createInteraction(
+      "gate-to-makkah-dwellings",
+      new THREE.Vector3(90, 2, 90),
+      5,
+      "transition",
+      "بوابة مساكن مكة",
+      "سفر إلى مساكن مكة قبل البعثة؛ عمارة عامة تفسيرية.",
+      { type: "scene", id: "makkah-dwellings" },
+    ),
+    createInteraction(
+      "gate-to-makkah-lanes",
+      new THREE.Vector3(-90, 2, 90),
+      5,
+      "transition",
+      "بوابة أزقة مكة",
+      "سفر إلى أزقة مكة زمن الدعوة؛ بيئة عامة تفسيرية.",
+      { type: "scene", id: "makkah-lanes" },
+    ),
+    createInteraction(
+      "gate-to-arafat-plain",
+      new THREE.Vector3(90, 2, -90),
+      5,
+      "transition",
+      "بوابة سهل عرفات",
+      "سفر إلى سهل عرفات زمن حجة الوداع؛ بيئة محايدة تفسيرية.",
+      { type: "scene", id: "arafat-plain" },
+    ),
+    createInteraction(
+      "gate-to-madinah-closing",
+      new THREE.Vector3(-90, 2, -90),
+      5,
+      "transition",
+      "بوابة ختام المدينة",
+      "سفر إلى بيئة ختامية ساكنة لقراءة الفصل الأخير؛ بلا تجسيد.",
+      { type: "scene", id: "madinah-closing" },
+    ),
   ],
   interactions: [
     createInteraction(
@@ -1563,23 +1599,34 @@ const TERRAIN_KIND_BIOME: Record<string, WorldSceneConfig["biome"]> = {
   "mountain-cave": "mountain-pass",
 };
 
-interface GhazawatWorldArgs {
+interface WalkableWorldArgs {
   id: string;
   eventId: string;
+  nameAr: string;
+  descriptionAr: string;
   landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
   life?: WorldSceneConfig["lifeEntities"];
+  canonicalRef: NonNullable<WorldSceneConfig["canonicalRef"]>;
+  interactionRef: NonNullable<WorldInteractionPoint["targetRef"]>;
+  /** Where the "return to reading" exit leads. */
+  readRef: NonNullable<WorldInteractionPoint["targetRef"]>;
 }
 
-function buildGhazawatWorld(args: GhazawatWorldArgs): WorldSceneConfig {
+/**
+ * Build a walkable world from a governed terrain scene. The palette, seed,
+ * observer stations and disclosure come from `seerah-terrain`; the caller
+ * supplies only the identity and the canonical/interaction refs. Nothing is
+ * duplicated and no fact is minted.
+ */
+function buildWalkableWorld(args: WalkableWorldArgs): WorldSceneConfig {
   const terrain = getTerrainScene(args.eventId);
-  const ghazawat = getGhazawatScene(args.eventId);
-  if (!terrain || !ghazawat) {
-    throw new Error(`buildGhazawatWorld: no governed scene for ${args.eventId}`);
+  if (!terrain) {
+    throw new Error(`buildWalkableWorld: no governed terrain scene for ${args.eventId}`);
   }
   return {
     id: args.id,
-    nameAr: ghazawat.titleAr,
-    descriptionAr: `${ghazawat.titleAr} — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الغزوة نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية ولا تمثيل للقتال.`,
+    nameAr: args.nameAr,
+    descriptionAr: args.descriptionAr,
     seed: terrain.seed,
     biome: TERRAIN_KIND_BIOME[terrain.kind] ?? "dunes",
     bounds: { width: 180, depth: 180, height: 48 },
@@ -1611,7 +1658,7 @@ function buildGhazawatWorld(args: GhazawatWorldArgs): WorldSceneConfig {
         "transition",
         "العودة إلى القراءة",
         "الخروج من العالم الحي والعودة إلى قاعدة السيرة الزمنية ومصادرها",
-        { type: "chapter", id: "battles-conquests" },
+        args.readRef,
       ),
       createInteraction(
         `gate-to-desert-camp-${args.id}`,
@@ -1633,7 +1680,7 @@ function buildGhazawatWorld(args: GhazawatWorldArgs): WorldSceneConfig {
         "info",
         node.labelAr,
         node.noteAr,
-        { type: "database", id: args.eventId },
+        args.interactionRef,
       ),
     ),
     audioZones: [
@@ -1665,8 +1712,55 @@ function buildGhazawatWorld(args: GhazawatWorldArgs): WorldSceneConfig {
     // Keep the terrain scene's own disclosure, prefixed with the explicit
     // reconstruction label the world contract requires of every scene.
     disclosureAr: `بيئة ثلاثية الأبعاد تفسيرية — ${terrain.disclosureAr}`,
-    canonicalRef: { chapterId: "battles-conquests", eventId: ghazawat.eventId },
+    canonicalRef: args.canonicalRef,
   };
+}
+
+interface GhazawatWorldArgs {
+  id: string;
+  eventId: string;
+  landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
+  life?: WorldSceneConfig["lifeEntities"];
+}
+
+function buildGhazawatWorld(args: GhazawatWorldArgs): WorldSceneConfig {
+  const ghazawat = getGhazawatScene(args.eventId);
+  if (!ghazawat) {
+    throw new Error(`buildGhazawatWorld: no governed ghazawat scene for ${args.eventId}`);
+  }
+  return buildWalkableWorld({
+    ...args,
+    nameAr: ghazawat.titleAr,
+    descriptionAr: `${ghazawat.titleAr} — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الغزوة نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية ولا تمثيل للقتال.`,
+    canonicalRef: { chapterId: "battles-conquests", eventId: ghazawat.eventId },
+    interactionRef: { type: "database", id: args.eventId },
+    readRef: { type: "chapter", id: "battles-conquests" },
+  });
+}
+
+/** A walkable world for a non-battle Seerah chapter (terrain scene exists). */
+function buildChapterWorld(args: {
+  id: string;
+  eventId: string;
+  chapterId: string;
+  landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
+  life?: WorldSceneConfig["lifeEntities"];
+}): WorldSceneConfig {
+  const terrain = getTerrainScene(args.eventId);
+  if (!terrain?.titleAr) {
+    throw new Error(`buildChapterWorld: no governed chapter scene for ${args.eventId}`);
+  }
+  return buildWalkableWorld({
+    id: args.id,
+    eventId: args.eventId,
+    landmarks: args.landmarks,
+    life: args.life,
+    nameAr: terrain.titleAr,
+    descriptionAr: `${terrain.titleAr} — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الفصل نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية.`,
+    canonicalRef: { chapterId: args.chapterId },
+    interactionRef: { type: "chapter", id: args.chapterId },
+    readRef: { type: "chapter", id: args.chapterId },
+  });
 }
 
 export const SCENE_KHAYBAR_OASIS = buildGhazawatWorld({
@@ -1717,6 +1811,59 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
   ],
 });
 
+/* ---- Derived chapter worlds (non-battle chapters) ---- */
+
+export const SCENE_MAKKAH_DWELLINGS = buildChapterWorld({
+  id: "makkah-dwellings",
+  eventId: "birth",
+  chapterId: "birth-and-upbringing",
+  landmarks: [
+    { id: "lm-dwellings-wall", kind: "mud-wall", position: new THREE.Vector3(-30, 2, 0), radius: 15 },
+    { id: "lm-dwellings-market", kind: "market-stalls", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: -0.2 },
+    { id: "lm-dwellings-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(34, 2, -28), radius: 9, count: 6 },
+  ],
+  life: [
+    { id: "dwellings-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
+    { id: "dwellings-awning-1", animationType: "flutter", animationSpeed: 0.5, cullDistance: 60 },
+  ],
+});
+
+export const SCENE_MAKKAH_LANES = buildChapterWorld({
+  id: "makkah-lanes",
+  eventId: "secret-dawah",
+  chapterId: "secret-public-dawah",
+  landmarks: [
+    { id: "lm-lanes-wall", kind: "mud-wall", position: new THREE.Vector3(-28, 2, 4), radius: 14 },
+    { id: "lm-lanes-market", kind: "market-stalls", position: new THREE.Vector3(22, 2, 10), radius: 7, count: 3, yaw: 0.2 },
+    { id: "lm-lanes-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-36, 2, -24), radius: 8, count: 5 },
+  ],
+});
+
+export const SCENE_ARAFAT_PLAIN = buildChapterWorld({
+  id: "arafat-plain",
+  eventId: "farewell-hajj",
+  chapterId: "farewell-hajj",
+  landmarks: [
+    { id: "lm-arafat-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-34, 2, 6), radius: 10, count: 6 },
+    { id: "lm-arafat-cairn", kind: "waypoint-cairn", position: new THREE.Vector3(2, 2, -4), radius: 1.2 },
+    { id: "lm-arafat-grove", kind: "palm-grove", position: new THREE.Vector3(34, 2, -22), radius: 11, count: 5 },
+  ],
+});
+
+export const SCENE_MADINAH_CLOSING = buildChapterWorld({
+  id: "madinah-closing",
+  eventId: "final-illness",
+  chapterId: "prophet-death",
+  landmarks: [
+    { id: "lm-closing-wall", kind: "mud-wall", position: new THREE.Vector3(-30, 2, 0), radius: 15 },
+    { id: "lm-closing-arcade", kind: "mosque-arcade", position: new THREE.Vector3(26, 2, 12), radius: 9 },
+    { id: "lm-closing-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(32, 2, -30), radius: 8, count: 5 },
+  ],
+  life: [
+    { id: "closing-palm-1", animationType: "sway", animationSpeed: 0.24, cullDistance: 100 },
+  ],
+});
+
 /** All scenes registry. */
 export const WORLD_SCENES: WorldSceneConfig[] = [
   SCENE_DESERT_CAMP,
@@ -1730,6 +1877,10 @@ export const WORLD_SCENES: WorldSceneConfig[] = [
   SCENE_HUNAYN_VALLEY,
   SCENE_TABUK_PLAIN,
   SCENE_MAKKAH_FATH,
+  SCENE_MAKKAH_DWELLINGS,
+  SCENE_MAKKAH_LANES,
+  SCENE_ARAFAT_PLAIN,
+  SCENE_MADINAH_CLOSING,
 ];
 
 /** Get scene by ID. */

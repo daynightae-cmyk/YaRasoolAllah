@@ -70,6 +70,15 @@ export const WORLD_TRAVEL_ARRIVALS: Record<string, ArrivalSpec> = {
   "tabuk-plain->desert-camp": { position: [0, 2, 70], lookAt: [0, 2, 0] },
   "desert-camp->makkah-fath": { position: [0, 2, 66], lookAt: [0, 2, -20] },
   "makkah-fath->desert-camp": { position: [0, 2, 70], lookAt: [0, 2, 0] },
+  // Derived non-battle chapter worlds: camp → chapter environment and back.
+  "desert-camp->makkah-dwellings": { position: [0, 2, 66], lookAt: [0, 2, -20] },
+  "makkah-dwellings->desert-camp": { position: [0, 2, 70], lookAt: [0, 2, 0] },
+  "desert-camp->makkah-lanes": { position: [0, 2, 66], lookAt: [0, 2, -20] },
+  "makkah-lanes->desert-camp": { position: [0, 2, 70], lookAt: [0, 2, 0] },
+  "desert-camp->arafat-plain": { position: [0, 2, 66], lookAt: [0, 2, -20] },
+  "arafat-plain->desert-camp": { position: [0, 2, 70], lookAt: [0, 2, 0] },
+  "desert-camp->madinah-closing": { position: [0, 2, 66], lookAt: [0, 2, -20] },
+  "madinah-closing->desert-camp": { position: [0, 2, 70], lookAt: [0, 2, 0] },
 };
 
 /** Stable id for a directed travel edge. */

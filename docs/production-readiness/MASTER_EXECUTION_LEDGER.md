@@ -113,7 +113,7 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 | --- | --- | --- | --- |
 | A1 | **Al-Aws** | **Delivered.** A dedicated `/seerah/aws` page composes the tribe only from governed records: the people whose relation/note names الأوس (سعد بن معاذ «سيد الأوس»), the brother tribe الخزرج (سعد بن عبادة), and the events that name them or list them (بيعة العقبة، بنو قريظة، وفاة سعد بن معاذ، …) with their cited sources and places. It adds no genealogy, lineage or dates and states the record's silence explicitly. Contract test 9/9; runtime smoke PASS. See §H.D. | LOCALLY_VERIFIED · CI_VERIFIED |
 | A2 | Books (C5) | Real editions/gating/pagination as previously recorded (58 readable of 9,129; gating test-locked). | LOCALLY_VERIFIED (prior) |
-| A3 | 3D worlds (C7) | **Every documented Ghazwah now has a walkable world** (7→11 scenes, derived from the governed terrain + ghazawat records). Walkable worlds for the 4 non-battle chapters remain buildable-now by the same pattern. Army/cavalry/anatomical-animal fidelity needs **licensed rigged assets** (no in-repo meshes; procedural cannot be honest at that fidelity). See §H.E. | PARTIALLY_DELIVERED · LOCALLY_VERIFIED · CI_VERIFIED |
+| A3 | 3D worlds (C7) | **Every Seerah chapter and every documented Ghazwah now has a first-person walkable world** (7→15 scenes, derived from the governed terrain + ghazawat records). Army/cavalry/anatomical-animal fidelity still needs **licensed rigged assets** (no in-repo meshes; procedural cannot be honest at that fidelity). See §H.E/§H.F. | DELIVERED (coverage) · LOCALLY_VERIFIED · CI_VERIFIED |
 | A4 | Per-scene children's artwork | Stories are **full multi-scene narratives** (not single summaries). Each ships one cover plate; **0 per-scene plates** exist. Producing ~150+ plates + a manifest/reader change is **asset production / authoring**. Gap recorded precisely by `kids-artwork-coverage.ts`. | DEFECT_CONFIRMED (asset gap) |
 | A5 | Visual-reference + full responsive/RTL/dark-light sweep | **Done in the TRAE slice** — `docs/production-readiness/FULL_PLATFORM_VISUAL_AUDIT.md` + `scripts/capture-visual-matrix.mjs`: 80 runtime cells (360–1920 × dark/light × RTL/LTR), 0 overflow, 0 hydration failures; reference registry 30 (20 implemented / 10 reference-only). Pixel-parity vs approved references + the 10 reference-only targets remain outstanding. | LOCALLY_VERIFIED (structural); pixel-parity OUTSTANDING |
 
@@ -149,11 +149,14 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 
 ### H.E — 3D historical worlds + artwork feasibility (continuation batch)
 
-- **Walkable worlds 7 → 11.** `WorldSceneRegistry` gains a `buildGhazawatWorld`
-  factory that derives each new scene from the governed `seerah-terrain` +
-  `seerah-ghazawat` records. It adds `khaybar-oasis`, `hunayn-valley`,
-  `tabuk-plain` and `makkah-fath`, with desert-camp gates and travel arrivals in
-  `WorldTravel`. Every documented Ghazwah now has a walkable world.
+- **Walkable worlds 7 → 15.** `WorldSceneRegistry` gains a shared
+  `buildWalkableWorld` builder plus `buildGhazawatWorld`/`buildChapterWorld`
+  that derive each new scene from the governed `seerah-terrain` (+
+  `seerah-ghazawat` for battles). It adds `khaybar-oasis`, `hunayn-valley`,
+  `tabuk-plain`, `makkah-fath` and the chapter worlds `makkah-dwellings`,
+  `makkah-lanes`, `arafat-plain`, `madinah-closing`, with desert-camp gates and
+  travel arrivals in `WorldTravel`. Every Seerah chapter and every documented
+  Ghazwah now has a walkable world.
 - **Verified:** `seerah-world-contract`, `seerah-world-roads` (roads sit on the
   terrain they were built from), `world-environment-contract`,
   `world-viewpoints`, `world-vitality-contract`, `seerah-play-to-enter` —
