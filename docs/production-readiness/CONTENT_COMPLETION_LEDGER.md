@@ -237,8 +237,8 @@ Every post-fix run is recorded; only `status: "complete"` results are evidence.
 
 ### Honest limits in this run
 
-- **Quran translation / tafsir providers are unreachable from this machine** (`api.alquran.cloud`, `quranenc`, `tanzil` metadata): the study panel renders its stated boundary ("الترجمة غير متاحة من المزوّد لهذا الموضع حاليًا") instead of provider material. The recitation stream itself **is** reachable (`cdn.mp3quran.net`) and the browser proved a real stream URL. The provider's own console noise is recorded as a warning, never as a product error.
+- **Quran translation / tafsir providers were unreachable from that machine** (`api.alquran.cloud`, `quranenc`, `tanzil` metadata): the study panel rendered its stated boundary instead of provider material. **Re-measured in the post-push audit (2026-12-06): all four providers answered from this host**, the translation route returned real `en.sahih` text with attribution, and the study panel showed it. Both environments are honest; the panel accepts either state.
 - **The atlas remains schematic**: positions are illustration slots, never geographic coordinates, and the UI keeps saying so ("موضع تخطيطي — ليس إحداثيات").
 - **No new geographic layer was added.** The three declared composite routes are a statement about what cannot be drawn as a pin, not a map. The farewell station keeps the location string the timeline records (`مكة المكرمة وعرفة`); it is declared as a multi-place station rather than split into an invented "Arafat" pin with a new coordinate and a re-attributed event.
-- **`git push` to `origin/main` is blocked from this machine** (`github.com:443` unreachable); the work is committed on `main` locally and the push must be retried from a connected host.
+- **`git push` was blocked from that machine** (`github.com:443` unreachable) at the time; **resolved**: `bf26b9d..587ddee main -> main` was pushed, and the post-push audit pushed further commits from this host.
 

@@ -1,0 +1,85 @@
+# Master Execution Ledger — TRAE takeover (2026-12-06)
+
+Status vocabulary (per mission §21): NOT_INSPECTED · INSPECTED · DEFECT_CONFIRMED ·
+IN_PROGRESS · IMPLEMENTED · LOCALLY_VERIFIED · CI_VERIFIED · INTEGRATED ·
+PRODUCTION_VERIFIED · BLOCKED.
+
+This ledger records what the TRAE takeover actually inspected and verified. It
+does not upgrade a requirement to VERIFIED without evidence in this session.
+
+## A. Recovery & ownership
+
+| ID | Area | Requirement | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| R1 | Handoff | Read `HANDOFF_TRAE.md` + supporting evidence | LOCALLY_VERIFIED | file read; 52-entry snapshot matches |
+| R2 | Working tree | 41 modified + 11 untracked entries preserved | LOCALLY_VERIFIED | `git status` = 52 at handoff; 53 after R12 fix |
+| R3 | Remote | `HEAD == main == origin/main == 587ddee` at start | LOCALLY_VERIFIED | `git rev-parse`, `git ls-remote` |
+| R4 | Ownership | No concurrent agent editing tree | LOCALLY_VERIFIED | tree stable across session; handoff is sole owner |
+
+## B. CI repair
+
+| ID | Area | Requirement | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| C1 | Lint | 4 browser-global ESLint errors fixed | LOCALLY_VERIFIED | `npm run lint` exit 0 |
+| C2 | Typecheck | `npm run check` clean | LOCALLY_VERIFIED | exit 0 |
+| C3 | Atlas deep link | `?place=` selects linked station, not first | LOCALLY_VERIFIED | `?place=غار ثور` → `node-5-7` live |
+| C4 | Visual Golden | full 44-case suite | LOCALLY_VERIFIED | `ok:true, captured:44` ×2 (final dist) |
+| C5 | P0 suite | full `test:p0` | LOCALLY_VERIFIED | 1048/1048 ×2 |
+| C6 | CI on origin | Quality Gates + Visual Golden green on pushed SHA | BLOCKED (pending push) | see §F |
+
+## C. Product / routes
+
+| ID | Area | Requirement | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| P1 | Routing | ~50 declared routes render without error boundary | LOCALLY_VERIFIED | browser sweep (3 batches) |
+| P2 | Aliases | `/media-theater`→`/noor`, `/al-mufti-al-mubeen` and `/ai-assistant`→`/basirah`, `/home`→`/`, `/login`→`/access`, `/daily-reminders`→`/daily` | LOCALLY_VERIFIED | sweep |
+| P3 | Library reader | real two-leaf reading chamber | LOCALLY_VERIFIED | `readingChamber {ok,hasRights,hasFormat}` |
+| P4 | Noor playback | provider element + refusal gates | LOCALLY_VERIFIED | real youtube-nocookie embed; blocked sample stays blocked |
+| P5 | Noor 3D projection | video visible on auditorium screen + explore continuation | INSPECTED | not re-captured this session (see NOOR doc) |
+| P6 | Seerah URL | canonicalisation is page-owned, not world | LOCALLY_VERIFIED | plain load → canonical URL in ~700ms; source 188-199 |
+| P7 | Seerah mobile | play-to-enter + touch + reduced motion | LOCALLY_VERIFIED | harness PASS; see SEERAH doc |
+| P8 | Quran/tafsir/hadith/sources | render + governance | INSPECTED | routes render; governance validators pass |
+
+## D. Validators
+
+| ID | Command | Status | Result |
+| --- | --- | --- | --- |
+| V1 | `validate:sources` | LOCALLY_VERIFIED | PASS — 21 sources, 13 rights, 12 providers, 59 works, 150 versions, 45 children adaptations |
+| V2 | `validate:implementation-ledger` | LOCALLY_VERIFIED | PASS — 71 reference records |
+| V3 | `review:seerah` | LOCALLY_VERIFIED | 206 records; 0/206 human-signed; 1527 tech verified, 459 open |
+| V4 | `validate:kids-youtube` | LOCALLY_VERIFIED | PASS — 2 publishers |
+| V5 | `test:mushaf` | LOCALLY_VERIFIED | 5/5 |
+| V6 | `npm run build` | LOCALLY_VERIFIED | exit 0, Vite ~33s, `dist/index.js` 3.5 MB |
+
+## E. Fixes made this session
+
+| ID | File | Change |
+| --- | --- | --- |
+| F1 | `LivingSeerahWorld.tsx` | publish settled entry pose once so reduced-motion scenes expose an auditable position |
+| F2 | `smoke-seerah-play-to-enter.mjs` | require non-empty finite numeric pose; wait for it instead of reading early |
+| F3 | (carried) `AtlasPage.tsx`, `SplashCeremony.tsx`, harnesses, contract tests | recovered from OpenCode handoff, re-verified |
+
+## F. Delivery / git
+
+| ID | Requirement | Status |
+| --- | --- | --- |
+| G1 | committed logical groups | see MASTER_RECOVERY_REPORT |
+| G2 | pushed to origin/main | see report |
+| G3 | CI green on final SHA | see report |
+| G4 | local main == origin/main | see report |
+
+## G. Honest blockers (not converted to success)
+
+- **B1 Production runtime config**: `/api/health` reports `persistence:"memory"`,
+  `auth:"jwt-hs256"`, `demoEndpoints:"quarantined"`. The production API returns
+  `503 RUNTIME_CONFIG_MISSING` when `DATABASE_URL`/`JWT_SECRET` are absent. No
+  real infra credentials are available in this environment; persistence is
+  ephemeral/memory. This is a deployment-configuration boundary, not a code fix.
+- **B2 Human scholarly review**: `review:seerah` shows 0/206 records
+  human-signed. This is a content-governance gate requiring named human
+  reviewers; it cannot be fabricated by an agent.
+- **B3 3D auditorium projection capture**: not re-captured this session (P5).
+- **B4 Large visual/asset transformation items** (§8, §12, §13 of the master
+  brief: full 3D model/army/animal overhaul, per-scene story artwork) are not
+  claimed; they require art-asset production and dedicated captures beyond this
+  takeover. Existing implementations were not destroyed.
