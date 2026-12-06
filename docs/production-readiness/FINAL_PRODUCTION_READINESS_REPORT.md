@@ -4,6 +4,38 @@
 > commit after the push and CI check. Sections marked **[STAMP] ** are completed
 > there.
 
+## 0. Current state (supersedes the 2026-12-06 candidate below)
+
+The sections below are the **2026-12-06 release candidate**
+(`44467a69…`), preserved as history. The live state as of this
+continuation is:
+
+| Item | Value |
+| --- | --- |
+| Invariant | `HEAD == main == origin/main == remote == c5b89dc098847fc08fc4fbee1bdc2c5e5b722866` |
+| Working tree | clean |
+| CI on `c5b89dc` | Quality Gates `47710077085` success · Visual Golden Verify `47710077089` success |
+| Independent gate re-run (integrated `29e00ce`) | `lint` 0 · `check` 0 · `test:p0` **1062/1062** · `build` 0 · `validate:sources` 0 · `validate:implementation-ledger` 0 · `validate:kids-youtube` 0 · `review:seerah` 0 (technical) · `test:mushaf` 0 |
+
+**Progress since the candidate below (each integrated and CI-verified):**
+
+- **Al-Aws** — dedicated `/seerah/aws` page composed only from governed
+  records (contract 9/9, runtime smoke PASS), integrated at `c3e53bd`.
+- **3D walkable worlds 7 → 15** — every Seerah chapter (8/8) and every documented
+  Ghazwah (7/7) now has a first-person walkable world, derived from the governed
+  terrain + ghazawat records (`coverage-inventory.test.ts` locks the counts).
+- **Reference-parity audit** — `VISUAL_REFERENCE_PARITY_AUDIT.md` +
+  `scripts/capture-visual-parity.mjs`: 12 routes vs approved references, reported
+  as a **coarse signal** (similarity % + histogram match) beside 12 side-by-side
+  composites, with deterministic (visually-stable) capture. Not a pass/fail.
+
+**Unchanged, honestly blocked:** production database persistence
+(no authorized `DATABASE_URL`/`JWT_SECRET`; production fails closed with
+`RUNTIME_CONFIG_MISSING`) — **BLOCKED**; human scholarly sign-off
+(`review:seerah` 0/206) — **BLOCKED**; and licensed-asset items
+(army/cavalry/anatomical cavalry & animals/cloth; ~150+ per-scene children's
+plates) — **OUTSTANDING (asset production, not agent-fabricable)**.
+
 ## 1. Release candidate
 
 | Item | Value |
