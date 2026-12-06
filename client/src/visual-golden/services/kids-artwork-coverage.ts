@@ -10,6 +10,7 @@
  * It introduces no data: the counts are read from the story library.
  */
 import { KIDS_STORY_CONTENT_LIST } from "@shared/kids-stories";
+import { storyScenePlateCount } from "@/visual-golden/services/story-scene-plates";
 
 export interface KidsArtworkCoverage {
   stories: number;
@@ -31,7 +32,9 @@ export function kidsArtworkCoverage(): KidsArtworkCoverage {
   const coverPlates = KIDS_STORY_CONTENT_LIST.filter((story) =>
     Boolean(story.illustration?.artId),
   ).length;
-  const scenePlates = 0;
+  // Derived from the governed manifest: the count of valid shipped scene plates
+  // (empty until the commissioning batch lands — never a hard-coded zero).
+  const scenePlates = storyScenePlateCount();
   return {
     stories,
     scenes,
