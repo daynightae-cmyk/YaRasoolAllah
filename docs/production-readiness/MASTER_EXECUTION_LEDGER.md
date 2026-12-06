@@ -185,3 +185,4 @@ Harness: `scripts/capture-visual-parity.mjs`. Evidence: `artifacts/visual-parity
 | J5 | Pixel-exact parity claim | **not made** — references are design targets | by design |
 | J6 | 10 reference-only concept targets | `REFERENCE_ONLY_TARGETS.md` | OUTSTANDING (art-asset production) |
 | J7 | CI on slice commit | Quality Gates `47690948938` success · Visual Golden Verify `47690948786` success (SHA `97ede5c`) | CI_VERIFIED |
+| J8 | Independent re-verification of integrated `main` | In `ya-visual-audit` worktree at `0fab69c`: `lint` 0 · `check` 0 · `test:p0` **1058/1058** · `build` 0 (Vite 30.27 s, `dist/index.js` 3.52 MB) · `validate:sources` 0 · `validate:implementation-ledger` 0 · `validate:kids-youtube` 0 · `review:seerah` 0 · `test:mushaf` 0 | LOCALLY_VERIFIED |
