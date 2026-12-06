@@ -1,0 +1,21 @@
+{
+  "origin": "http://127.0.0.1:4331",
+  "page": {
+    "people": 1,
+    "brother": 1,
+    "events": 12,
+    "sources": 6,
+    "places": 7,
+    "limits": 3,
+    "hasSaadMuadh": true,
+    "hasSaadUbadah": true,
+    "hasAqabah": true,
+    "hasQurayzah": true,
+    "hasHonestNull": true,
+    "eventLinks": 12,
+    "errorBoundary": false,
+    "documentWidth": 1440,
+    "viewport": 1440
+  },
+  "runtimeErrors": []
+}
