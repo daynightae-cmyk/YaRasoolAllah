@@ -1,0 +1,16 @@
+{
+  "startedAt": "2026-12-06T23:52:37.976Z",
+  "databaseUrl": "absent",
+  "jwtSecret": "absent",
+  "status": "blocked",
+  "steps": [
+    {
+      "name": "config present",
+      "ok": null,
+      "detail": "DATABASE_URL/JWT_SECRET absent — BLOCKED"
+    }
+  ],
+  "runtimeErrors": [],
+  "reason": "DATABASE_URL and/or JWT_SECRET are absent. No authorized production connection is available, so durable persistence cannot be exercised. Production keeps failing closed (RUNTIME_CONFIG_MISSING).",
+  "finishedAt": "2026-12-06T23:52:37.977Z"
+}
