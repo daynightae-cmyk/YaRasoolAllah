@@ -44,6 +44,7 @@ import {
   storyProgressPercent,
 } from "@/visual-golden/services/story-engine";
 import { StoryStage } from "./StoryStage";
+import { resolveScenePlate } from "@/visual-golden/services/story-scene-plates";
 import styles from "./present.module.css";
 
 interface Props {
@@ -137,6 +138,8 @@ export function StoryTheatre({
 
   const current = storyPageAt(page, sceneCount);
   const scene = current.kind === "scene" ? content.scenes[current.sceneIndex] : null;
+  // Opt-in per-scene plate: null (the shipped default) keeps today's StoryStage.
+  const scenePlate = current.kind === "scene" ? resolveScenePlate(content.adaptationId, current.sceneIndex) : null;
   const progress = storyProgressPercent(page, sceneCount);
   const artDirection = KIDS_ART_DIRECTIONS[content.illustration.direction];
   const narrativeKind = KIDS_NARRATIVE_KIND_LABELS[content.narrativeKind];
@@ -580,11 +583,17 @@ export function StoryTheatre({
           ) : current.kind === "scene" && scene ? (
             <section className={styles.scenePage} aria-labelledby="story-scene-title">
               <div className={styles.stageFrame} data-visual="kids-story-stage">
-                <StoryStage
-                  direction={content.illustration.direction}
-                  sceneIndex={current.sceneIndex}
-                  sceneCount={sceneCount}
-                />
+                {scenePlate ? (
+                  <figure className={styles.scenePlate} data-scene-plate={scenePlate.artId}>
+                    <img src={scenePlate.file} alt={scenePlate.altAr} decoding="async" />
+                  </figure>
+                ) : (
+                  <StoryStage
+                    direction={content.illustration.direction}
+                    sceneIndex={current.sceneIndex}
+                    sceneCount={sceneCount}
+                  />
+                )}
                 <div className={styles.stageCaption}>
                   <span>{artDirection.labelAr}</span>
                   <span aria-hidden="true">·</span>
