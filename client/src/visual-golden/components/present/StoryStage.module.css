@@ -1,0 +1,89 @@
+/* Decorative story diorama — calm, slow motion that serves the scene. */
+.stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.drift {
+  animation: stageDrift 38s ease-in-out infinite alternate;
+}
+
+.sway {
+  animation: stageSway 9s ease-in-out infinite alternate;
+}
+
+.twinkle {
+  animation: stageTwinkle 5.5s ease-in-out infinite;
+}
+
+.flicker {
+  animation: stageFlicker 4.2s ease-in-out infinite;
+}
+
+.float {
+  animation: stageFloat 11s ease-in-out infinite alternate;
+}
+
+@keyframes stageDrift {
+  from {
+    transform: translateX(-16px);
+  }
+  to {
+    transform: translateX(16px);
+  }
+}
+
+@keyframes stageSway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes stageTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes stageFlicker {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.98);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  70% {
+    opacity: 0.82;
+    transform: scale(1);
+  }
+}
+
+@keyframes stageFloat {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .sway,
+  .twinkle,
+  .flicker,
+  .float {
+    animation: none;
+  }
+}

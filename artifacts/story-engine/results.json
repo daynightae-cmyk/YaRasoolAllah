@@ -1,0 +1,113 @@
+{
+  "base": "http://localhost:3000",
+  "storyTitle": "الرحمة تبدأ من البيت",
+  "results": [
+    {
+      "name": "a governed story opens in a dedicated story dialog",
+      "ok": true,
+      "detail": "الرحمة تبدأ من البيت"
+    },
+    {
+      "name": "the cover shows the real story title and the authored plate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the cover offers an explicit start action (no autoplay)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the first scene renders a real SVG stage",
+      "ok": true,
+      "detail": "story-clay"
+    },
+    {
+      "name": "the scene heading is the authored heading, not generated filler",
+      "ok": true,
+      "detail": "مواء على النافذة"
+    },
+    {
+      "name": "the stage contains animated scenery",
+      "ok": true,
+      "detail": "4 animated layers"
+    },
+    {
+      "name": "next page advances to the second authored scene",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the stage keeps a stable, non-scaling box between scenes",
+      "ok": true,
+      "detail": "569x427"
+    },
+    {
+      "name": "the bookmark control stores a real page marker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the finale shows the authored activities",
+      "ok": true,
+      "detail": "3 activities"
+    },
+    {
+      "name": "the finale states the real media boundary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reopening offers the saved page as a labelled continuation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reopening does not silently jump the child into the middle of the story",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "continuing lands on the saved page",
+      "ok": true,
+      "detail": "saved page 5"
+    },
+    {
+      "name": "ArrowLeft advances one scene",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion freezes every stage animation",
+      "ok": true,
+      "detail": "0 animated layers"
+    },
+    {
+      "name": "reduced motion keeps the scene visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet viewport has no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile viewport has no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile stage keeps a real rendered box",
+      "ok": true,
+      "detail": "366px"
+    },
+    {
+      "name": "no first-party runtime errors or console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

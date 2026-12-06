@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   X,
@@ -16,6 +16,12 @@ import {
   Compass,
   PencilLine,
   Search,
+  Star,
+  Bookmark,
+  BookmarkCheck,
+  Play,
+  RotateCcw,
+  ListTree,
 } from "lucide-react";
 import type { KidsAdaptationSource } from "@/visual-golden/services/kids";
 import { kidsReviewStatusLabel } from "@/visual-golden/services/kids";
@@ -25,6 +31,19 @@ import {
   type KidsStoryActivityKind,
   type KidsStoryContent,
 } from "@shared/kids-stories";
+import {
+  STORY_BOOKMARK_KEY,
+  STORY_PAGE_KEY,
+  STORY_COVER,
+  clampStoryPage,
+  parseStoryBookmark,
+  parseStoryPages,
+  scenePageIndex,
+  storyPageAt,
+  storyPageCount,
+  storyProgressPercent,
+} from "@/visual-golden/services/story-engine";
+import { StoryStage } from "./StoryStage";
 import styles from "./present.module.css";
 
 interface Props {
@@ -49,7 +68,6 @@ interface Props {
 }
 
 const FONT_KEY = "yra-kids-reader-font-v1";
-const POS_KEY = "yra-kids-reader-pos-v1";
 const FONT_STEPS = [0.95, 1.05, 1.18, 1.32, 1.48];
 
 const ACTIVITY_META: Record<KidsStoryActivityKind, { labelAr: string; icon: typeof Search }> = {
@@ -64,17 +82,16 @@ function readFontStep(): number {
   return Number.isInteger(raw) && raw >= 0 && raw < FONT_STEPS.length ? raw : 1;
 }
 
-function readPositions(): Record<string, number> {
-  if (typeof window === "undefined") return {};
+function bookmarkKey(title: string): string {
+  return `${STORY_BOOKMARK_KEY}:${title}`;
+}
+
+function readBookmark(title: string): { page: number; at: number } | null {
+  if (typeof window === "undefined") return null;
   try {
-    const parsed = JSON.parse(window.localStorage.getItem(POS_KEY) ?? "{}") as Record<string, unknown>;
-    const result: Record<string, number> = {};
-    for (const [key, value] of Object.entries(parsed)) {
-      if (typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 1) result[key] = value;
-    }
-    return result;
+    return parseStoryBookmark(window.localStorage.getItem(bookmarkKey(title)));
   } catch {
-    return {};
+    return null;
   }
 }
 
@@ -98,24 +115,63 @@ export function StoryTheatre({
   onNext,
   onClose,
 }: Props) {
+  const sceneCount = content.scenes.length;
+  const totalPages = storyPageCount(sceneCount);
   const [open, setOpen] = useState(false);
+  const [page, setPage] = useState(STORY_COVER);
+  const [resumePage, setResumePage] = useState<number | null>(null);
+  const [bookmark, setBookmark] = useState<{ page: number; at: number } | null>(null);
+  const [turn, setTurn] = useState<"next" | "prev" | "still">("still");
   const [fontStep, setFontStep] = useState<number>(() => readFontStep());
-  const [progress, setProgress] = useState(0);
-  const [resumeAvailable, setResumeAvailable] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
   const [arabicVoiceReady, setArabicVoiceReady] = useState(false);
   const [speechError, setSpeechError] = useState(false);
+  const [rate, setRate] = useState(1);
 
   const shellRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
-  const lastSaveRef = useRef(0);
-  const progressRef = useRef(0);
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  const restoredRef = useRef(false);
   const onCloseRef = useRef(onClose);
+
+  const current = storyPageAt(page, sceneCount);
+  const scene = current.kind === "scene" ? content.scenes[current.sceneIndex] : null;
+  const progress = storyProgressPercent(page, sceneCount);
+  const artDirection = KIDS_ART_DIRECTIONS[content.illustration.direction];
+  const narrativeKind = KIDS_NARRATIVE_KIND_LABELS[content.narrativeKind];
 
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
+
+  /* Restore this device's page for this story. The cover always shows first;
+     the saved page is offered as an explicit, labelled continuation. */
+  useEffect(() => {
+    let saved: number | null = null;
+    try {
+      saved = parseStoryPages(window.localStorage.getItem(STORY_PAGE_KEY))[title] ?? null;
+    } catch {
+      saved = null;
+    }
+    const clamped = typeof saved === "number" ? clampStoryPage(saved, sceneCount) : STORY_COVER;
+    setResumePage(clamped > STORY_COVER ? clamped : null);
+    setBookmark(readBookmark(title));
+    setPage(STORY_COVER);
+    setTurn("still");
+    restoredRef.current = true;
+  }, [title, sceneCount, totalPages]);
+
+  useEffect(() => {
+    if (!restoredRef.current) return;
+    try {
+      const pages = parseStoryPages(window.localStorage.getItem(STORY_PAGE_KEY));
+      pages[title] = page;
+      window.localStorage.setItem(STORY_PAGE_KEY, JSON.stringify(pages));
+    } catch {
+      // Storage may be disabled; the reader still works without resume.
+    }
+  }, [page, title]);
 
   useEffect(() => {
     const t = requestAnimationFrame(() => setOpen(true));
@@ -124,7 +180,7 @@ export function StoryTheatre({
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
 
-    const onKey = (e: KeyboardEvent) => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key === "Escape") {
         onCloseRef.current();
         return;
@@ -156,52 +212,65 @@ export function StoryTheatre({
     };
   }, []);
 
-  // Restore the reader to where this device left off — a real measured ratio,
-  // not a claim of completed reading.
+  const goToPage = useCallback(
+    (next: number) => {
+      setPage((previous) => {
+        const target = clampStoryPage(next, sceneCount);
+        if (target === previous) return previous;
+        setTurn(target > previous ? "next" : "prev");
+        return target;
+      });
+    },
+    [sceneCount],
+  );
+
+  // Every page starts at the top of the reader; page changes never leave the
+  // child halfway down a previous scene.
   useEffect(() => {
     const shell = shellRef.current;
-    if (!shell) return;
-    const saved = readPositions()[title];
-    if (saved && saved > 0.01) {
-      requestAnimationFrame(() => {
-        shell.scrollTop = saved * Math.max(1, shell.scrollHeight - shell.clientHeight);
-        progressRef.current = Math.min(100, Math.round(saved * 100));
-        setProgress(progressRef.current);
-        setResumeAvailable(true);
-      });
-    } else {
-      shell.scrollTop = 0;
-      progressRef.current = 0;
-      setProgress(0);
-      setResumeAvailable(false);
-    }
-  }, [title]);
+    if (shell) shell.scrollTop = 0;
+  }, [page]);
 
-  const handleScroll = useCallback(() => {
-    const shell = shellRef.current;
-    if (!shell) return;
-    const max = Math.max(1, shell.scrollHeight - shell.clientHeight);
-    const ratio = Math.min(1, Math.max(0, shell.scrollTop / max));
-    const percent = Math.round(ratio * 100);
-    if (percent !== progressRef.current) {
-      progressRef.current = percent;
-      setProgress(percent);
-    }
-    const now = Date.now();
-    if (now - lastSaveRef.current < 400) return;
-    lastSaveRef.current = now;
-    try {
-      const positions = readPositions();
-      positions[title] = ratio;
-      window.localStorage.setItem(POS_KEY, JSON.stringify(positions));
-    } catch {
-      // Storage can be disabled; reading still works, only resume is skipped.
-    }
-  }, [title]);
+  // Keyboard page turns: in an Arabic book, "next" is to the left.
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      const target = e.target;
+      if (target instanceof HTMLElement) {
+        const tag = target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable) return;
+        if ((tag === "BUTTON" || tag === "A") && (e.key === " " || e.key === "PageDown" || e.key === "PageUp")) {
+          return;
+        }
+      }
+      if (e.key === "ArrowLeft" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        setPage((previous) => {
+          const next = clampStoryPage(previous + 1, sceneCount);
+          if (next !== previous) setTurn("next");
+          return next;
+        });
+      } else if (e.key === "ArrowRight" || e.key === "PageUp") {
+        e.preventDefault();
+        setPage((previous) => {
+          const next = clampStoryPage(previous - 1, sceneCount);
+          if (next !== previous) setTurn("prev");
+          return next;
+        });
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        setPage(STORY_COVER);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        setPage(totalPages - 1);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sceneCount, totalPages]);
 
   const changeFont = (direction: -1 | 1) => {
-    setFontStep((current) => {
-      const next = Math.min(FONT_STEPS.length - 1, Math.max(0, current + direction));
+    setFontStep((currentStep) => {
+      const next = Math.min(FONT_STEPS.length - 1, Math.max(0, currentStep + direction));
       try {
         window.localStorage.setItem(FONT_KEY, String(next));
       } catch {
@@ -211,11 +280,26 @@ export function StoryTheatre({
     });
   };
 
-  // Accessible read-aloud: the device's own speech engine reads the SAME
-  // governed text shown on screen - never a generated recording. Strictly
-  // opt-in (no autoplay), stops on close, and degrades to a visible note when
-  // the device offers no Arabic-capable voice. Some engines load voices
-  // asynchronously, so we watch voiceschanged too.
+  const toggleBookmark = () => {
+    const at = Date.now();
+    try {
+      if (bookmark && bookmark.page === page) {
+        window.localStorage.removeItem(bookmarkKey(title));
+        setBookmark(null);
+        return;
+      }
+      window.localStorage.setItem(bookmarkKey(title), JSON.stringify({ page, at }));
+      setBookmark({ page, at });
+    } catch {
+      // A disabled storage must not break reading; the in-memory value is kept.
+      setBookmark(bookmark && bookmark.page === page ? null : { page, at });
+    }
+  };
+
+  /* Accessible read-aloud: the device's own speech engine reads the SAME
+     governed text shown on screen — never a generated recording. Strictly
+     opt-in (no autoplay), stops on close, and degrades to a visible note when
+     the device offers no Arabic-capable voice. */
   useEffect(() => {
     if (!("speechSynthesis" in window)) {
       setSpeechSupported(false);
@@ -235,14 +319,15 @@ export function StoryTheatre({
     };
   }, []);
 
-  // A different story stops any ongoing reading - voice never bleeds across items.
+  // A different story or page stops any ongoing reading - voice never bleeds.
   useEffect(() => {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     setSpeaking(false);
     setSpeechError(false);
-  }, [title]);
+  }, [title, page]);
 
   const readAloudText = [title, ...content.scenes.map((scene) => `${scene.headingAr}. ${scene.bodyAr}`)].join(". ");
+  const speechText = scene ? `${scene.headingAr}. ${scene.bodyAr}` : readAloudText;
 
   const toggleReadAloud = () => {
     if (!speechSupported || !arabicVoiceReady) return;
@@ -262,6 +347,8 @@ export function StoryTheatre({
       return;
     }
     utterance.voice = arabicVoice;
+    utterance.text = speechText;
+    utterance.rate = rate;
     utterance.onend = () => setSpeaking(false);
     utterance.onerror = () => {
       setSpeaking(false);
@@ -272,8 +359,79 @@ export function StoryTheatre({
     setSpeaking(true);
   };
 
-  const artDirection = KIDS_ART_DIRECTIONS[content.illustration.direction];
-  const narrativeKind = KIDS_NARRATIVE_KIND_LABELS[content.narrativeKind];
+  const chapters = useMemo(
+    () => [
+      { page: STORY_COVER, label: "الغلاف" },
+      ...content.scenes.map((item, index) => ({
+        page: scenePageIndex(index, sceneCount),
+        label: item.headingAr,
+      })),
+      { page: totalPages - 1, label: "الختام" },
+    ],
+    [content.scenes, sceneCount, totalPages],
+  );
+
+  const tools = (
+    <div className={styles.readerTools} data-visual="kids-reader-tools">
+      <div className={styles.fontControl} role="group" aria-label="حجم خط الحكاية">
+        <button
+          type="button"
+          onClick={() => changeFont(-1)}
+          disabled={fontStep === 0}
+          aria-label="تصغير خط الحكاية"
+        >
+          <Minus size={14} aria-hidden="true" /> أ
+        </button>
+        <span aria-live="polite">حجم الخط</span>
+        <button
+          type="button"
+          onClick={() => changeFont(1)}
+          disabled={fontStep === FONT_STEPS.length - 1}
+          aria-label="تكبير خط الحكاية"
+        >
+          أ <Plus size={14} aria-hidden="true" />
+        </button>
+      </div>
+      <div className={styles.readAloud} data-visual="kids-read-aloud">
+        {speechSupported && arabicVoiceReady ? (
+          <button
+            type="button"
+            onClick={toggleReadAloud}
+            aria-pressed={speaking}
+            aria-label={speaking ? "إيقاف قراءة الحكاية" : "قراءة الحكاية بصوت الجهاز"}
+          >
+            {speaking ? <VolumeX size={15} aria-hidden="true" /> : <Volume2 size={15} aria-hidden="true" />}
+            {speaking ? "إيقاف القراءة" : scene ? "اقرأ هذا المشهد" : "اقرأ الحكاية كاملة"}
+          </button>
+        ) : (
+          <span className={styles.readAloudNote}>
+            {speechSupported
+              ? "لا يوجد صوت عربي في محرك النطق بجهازك - يمكنك قراءة النص بنفسك."
+              : "القراءة الصوتية غير مدعومة على هذا الجهاز - يمكنك القراءة بنفسك."}
+          </span>
+        )}
+        <span className={styles.readAloudNote}>
+          الصوت من محرك النطق في جهازك، وليس تسجيلًا معتمدًا. لا تشغيل تلقائي.
+          {scene ? " يقرأ المشهد الحالي فقط." : " يقرأ النص الكامل للحكاية."}
+        </span>
+        {speechError ? (
+          <span role="alert" className={styles.readAloudNote}>
+            تعذر تشغيل الصوت على هذا الجهاز - يمكنك متابعة القراءة بالنص.
+          </span>
+        ) : null}
+      </div>
+      {speechSupported && arabicVoiceReady ? (
+        <label className={styles.speedControl}>
+          <span>سرعة السرد</span>
+          <select value={rate} onChange={(event) => setRate(Number(event.target.value))}>
+            <option value={0.85}>هادئة</option>
+            <option value={1}>عادية</option>
+            <option value={1.15}>أسرع قليلًا</option>
+          </select>
+        </label>
+      ) : null}
+    </div>
+  );
 
   return createPortal(
     <div
@@ -282,8 +440,8 @@ export function StoryTheatre({
       role="dialog"
       aria-modal="true"
       aria-label={`${title} — حكاية للقراءة`}
-      onScroll={handleScroll}
       data-reader-level={content.readingLevel}
+      data-story-page={page}
     >
       <div className={styles.curtain} aria-hidden>
         <div className={styles.curtainL} />
@@ -296,9 +454,25 @@ export function StoryTheatre({
             <span className={styles.readerKicker}>
               <BookOpen size={15} aria-hidden="true" /> حكاية من واحة الأطفال
             </span>
-            <span className={styles.readerProgressLabel}>
-              {progress}% مقروء
+            <span className={styles.readerProgressLabel} aria-live="polite">
+              {current.kind === "scene"
+                ? `المشهد ${current.sceneIndex + 1} من ${sceneCount} · ${progress}%`
+                : `${progress}%`}
             </span>
+            <button
+              type="button"
+              className={styles.bookmarkToggle}
+              onClick={toggleBookmark}
+              aria-pressed={bookmark?.page === page}
+              aria-label={bookmark?.page === page ? "إزالة علامة هذا الموضع" : "حفظ علامة عند هذا الموضع"}
+              title="علامة قراءة على هذا الجهاز"
+            >
+              {bookmark?.page === page ? (
+                <BookmarkCheck size={16} aria-hidden="true" />
+              ) : (
+                <Bookmark size={16} aria-hidden="true" />
+              )}
+            </button>
             <button
               ref={closeRef}
               type="button"
@@ -312,7 +486,7 @@ export function StoryTheatre({
           <div
             className={styles.readerProgress}
             role="progressbar"
-            aria-label="نسبة التقدم في قراءة الحكاية"
+            aria-label="نسبة التقدم في الحكاية"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={progress}
@@ -321,189 +495,249 @@ export function StoryTheatre({
           </div>
         </header>
 
-        <div className={styles.readerHero}>
-          <figure className={styles.readerHeroFigure}>
-            <img src={image} alt={content.illustration.altAr} decoding="async" />
-            <figcaption>
-              <span>{artDirection.labelAr}</span> · لوحة أصلية منشأة بالذكاء الاصطناعي لهذه الحكاية
-            </figcaption>
-          </figure>
-          <div className={styles.readerHeroText}>
-            <p className={styles.readerEyebrow}>{narrativeKind}</p>
-            <h1>{title}</h1>
-            {en ? <p className={styles.readerEn} dir="ltr">{en}</p> : null}
-            <p className={styles.readerHook}>{content.hookAr}</p>
-            <ul className={styles.readerChips} aria-label="بيانات الحكاية">
-              {readingLevelLabel ? (
-                <li>
-                  <BookOpen size={14} aria-hidden="true" /> {readingLevelLabel}
-                </li>
-              ) : null}
-              {minutesLabel ? (
-                <li>
-                  <Clock3 size={14} aria-hidden="true" /> {minutesLabel}
-                </li>
-              ) : null}
-              {ageBand ? <li>{ageBand}</li> : null}
-              {typeof wordCount === "number" ? <li>{wordCount} كلمة</li> : null}
-            </ul>
-            {resumeAvailable ? (
-              <p className={styles.readerResume} role="status">
-                استعدنا موضع القراءة المحفوظ على هذا الجهاز. يمكنك المتابعة من حيث توقفت.
-              </p>
-            ) : null}
-            <div className={styles.readerTools} data-visual="kids-reader-tools">
-              <div className={styles.fontControl} role="group" aria-label="حجم خط الحكاية">
-                <button
-                  type="button"
-                  onClick={() => changeFont(-1)}
-                  disabled={fontStep === 0}
-                  aria-label="تصغير خط الحكاية"
-                >
-                  <Minus size={14} aria-hidden="true" /> أ
-                </button>
-                <span aria-live="polite">حجم الخط</span>
-                <button
-                  type="button"
-                  onClick={() => changeFont(1)}
-                  disabled={fontStep === FONT_STEPS.length - 1}
-                  aria-label="تكبير خط الحكاية"
-                >
-                  أ <Plus size={14} aria-hidden="true" />
-                </button>
-              </div>
-              <div className={styles.readAloud} data-visual="kids-read-aloud">
-                {speechSupported && arabicVoiceReady ? (
-                  <button
-                    type="button"
-                    onClick={toggleReadAloud}
-                    aria-pressed={speaking}
-                    aria-label={speaking ? "إيقاف قراءة الحكاية" : "قراءة الحكاية كاملة بصوت الجهاز"}
-                  >
-                    {speaking ? <VolumeX size={15} aria-hidden="true" /> : <Volume2 size={15} aria-hidden="true" />}
-                    {speaking ? "إيقاف القراءة" : "اقرأ الحكاية"}
-                  </button>
-                ) : (
-                  <span className={styles.readAloudNote}>
-                    {speechSupported
-                      ? "لا يوجد صوت عربي في محرك النطق بجهازك - يمكنك قراءة النص بنفسك."
-                      : "القراءة الصوتية غير مدعومة على هذا الجهاز - يمكنك القراءة بنفسك."}
-                  </span>
-                )}
-                <span className={styles.readAloudNote}>
-                  الصوت من محرك النطق في جهازك، وليس تسجيلًا معتمدًا. لا تشغيل تلقائي. يقرأ النص الكامل للحكاية.
-                </span>
-                {speechError ? (
-                  <span role="alert" className={styles.readAloudNote}>
-                    تعذر تشغيل الصوت على هذا الجهاز - يمكنك متابعة القراءة بالنص.
-                  </span>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div
-          className={styles.readerBody}
-          style={{ ["--reader-font" as string]: `${FONT_STEPS[fontStep]}rem` }}
+          ref={pageRef}
+          className={`${styles.readerPage} ${turn === "next" ? styles.turnNext : turn === "prev" ? styles.turnPrev : ""}`}
+          key={`${title}-${page}`}
         >
-          <p className={styles.readerIntro}>
-            <Sparkles size={15} aria-hidden="true" />
-            <span>
-              <strong>لماذا هذا المستوى؟</strong> {content.readingLevelRationaleAr}
-            </span>
-          </p>
+          {current.kind === "cover" ? (
+            <section className={styles.cover} aria-labelledby="story-cover-title">
+              <figure className={styles.coverPlate}>
+                <img src={image} alt={content.illustration.altAr} decoding="async" />
+                <figcaption>
+                  <span>{artDirection.labelAr}</span> · لوحة أصلية لهذه الحكاية، بلا أشخاص
+                </figcaption>
+              </figure>
+              <div className={styles.coverText}>
+                <p className={styles.readerEyebrow}>{narrativeKind}</p>
+                <h1 id="story-cover-title">{title}</h1>
+                {en ? <p className={styles.readerEn} dir="ltr">{en}</p> : null}
+                <p className={styles.readerHook}>{content.hookAr}</p>
+                <ul className={styles.readerChips} aria-label="بيانات الحكاية">
+                  {readingLevelLabel ? (
+                    <li>
+                      <BookOpen size={14} aria-hidden="true" /> {readingLevelLabel}
+                    </li>
+                  ) : null}
+                  {minutesLabel ? (
+                    <li>
+                      <Clock3 size={14} aria-hidden="true" /> {minutesLabel}
+                    </li>
+                  ) : null}
+                  {ageBand ? <li>{ageBand}</li> : null}
+                  {typeof wordCount === "number" ? <li>{wordCount} كلمة</li> : null}
+                  <li>{sceneCount} مشاهد</li>
+                </ul>
 
-          {content.scenes.map((scene, index) => (
-            <article key={`${scene.headingAr}-${index}`} className={styles.readerScene} data-scene={index + 1}>
-              <h2>
-                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                {scene.headingAr}
-              </h2>
-              <p>{scene.bodyAr}</p>
-            </article>
-          ))}
+                <div className={styles.coverActions}>
+                  <button type="button" className={styles.primaryAction} onClick={() => goToPage(scenePageIndex(0, sceneCount))}>
+                    <Play size={16} aria-hidden="true" /> افتح الحكاية
+                  </button>
+                  {resumePage !== null ? (
+                    <button type="button" className={styles.secondaryAction} onClick={() => goToPage(resumePage)}>
+                      <RotateCcw size={15} aria-hidden="true" />{" "}
+                      {resumePage === totalPages - 1
+                        ? "متابعة إلى الختام"
+                        : `متابعة من المشهد ${storyPageAt(resumePage, sceneCount).sceneIndex + 1}`}
+                    </button>
+                  ) : null}
+                  {resumePage !== null ? (
+                    <button type="button" className={styles.ghostAction} onClick={() => goToPage(STORY_COVER)}>
+                      من البداية
+                    </button>
+                  ) : null}
+                </div>
 
-          <section className={styles.readerActivities} aria-labelledby="reader-activities-title">
-            <h2 id="reader-activities-title">بعد الحكاية</h2>
-            <p>ثلاثة أنشطة قصيرة: واحد لتلاحظ، وواحد لتفكر، وواحد لتصنع.</p>
-            <ul>
-              {content.activities.map((activity, index) => {
-                const meta = ACTIVITY_META[activity.kind];
-                const Icon = meta.icon;
-                return (
-                  <li key={`${activity.kind}-${index}`} className={styles.activityCard}>
-                    <span className={styles.activityKind}>
-                      <Icon size={14} aria-hidden="true" /> {meta.labelAr}
-                    </span>
-                    <p>{activity.promptAr}</p>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+                {resumePage !== null ? (
+                  <p className={styles.readerResume} role="status">
+                    محفوظ على هذا الجهاز موضع سابق. المتابعة اختيارية، ولا تعني أنك أكملت الحكاية.
+                  </p>
+                ) : null}
+                {bookmark ? (
+                  <p className={styles.readerResume} role="status">
+                    <BookmarkCheck size={14} aria-hidden="true" /> توجد علامة محفوظة عند{" "}
+                    {bookmark.page === STORY_COVER
+                      ? "الغلاف"
+                      : bookmark.page === totalPages - 1
+                        ? "الختام"
+                        : `المشهد ${storyPageAt(bookmark.page, sceneCount).sceneIndex + 1}`}
+                    .{" "}
+                    <button type="button" className={styles.inlineAction} onClick={() => goToPage(bookmark.page)}>
+                      اذهب إليها
+                    </button>
+                  </p>
+                ) : null}
 
-          <section className={styles.readerProvenance} aria-labelledby="reader-provenance-title">
-            <h2 id="reader-provenance-title">
-              <ShieldCheck size={16} aria-hidden="true" /> من أين جاءت الحكاية؟
-            </h2>
-            <p>{content.provenanceNoteAr}</p>
-            <p className={styles.readerProvenanceMeta}>
-              {narrativeKind} · {artDirection.noteAr}
-            </p>
-            <p className="muted" style={{ fontSize: "0.8rem" }}>
-              الوسائط المعتمدة (فيديو/صوت) غير متوفرة بعد - لا يوجد فيلم أو تسجيل معتمد لهذه الحكاية.
-            </p>
-            <p className="muted" style={{ fontSize: "0.78rem", display: "flex", gap: 4, alignItems: "center" }}>
-              <ShieldCheck size={13} aria-hidden="true" />
-              {adaptationLabel === "platform_original_not_a_direct_quote"
-                ? "تكييف أصلي من المنصة - ليس اقتباسًا حرفيًا من مصدر"
-                : "تكييف أصلي"}
-              {editorialStatus ? ` · التحرير: ${kidsReviewStatusLabel(editorialStatus)}` : ""}
-              {reviewStatus ? ` · المراجعة العلمية: ${kidsReviewStatusLabel(reviewStatus)}` : ""}
-            </p>
-            {depictionPolicy ? (
-              <p className="muted" style={{ fontSize: "0.78rem" }}>
-                سياسة التصوير: لا تصوير للنبي ﷺ ولا للصحابة
-                {typeof sourceCount === "number" ? ` · ${sourceCount} مصادر مسجلة` : ""}
-              </p>
-            ) : null}
-          </section>
+                <p className={styles.readerIntro}>
+                  <Sparkles size={15} aria-hidden="true" />
+                  <span>
+                    <strong>لماذا هذا المستوى؟</strong> {content.readingLevelRationaleAr}
+                  </span>
+                </p>
+                {tools}
+              </div>
+            </section>
+          ) : current.kind === "scene" && scene ? (
+            <section className={styles.scenePage} aria-labelledby="story-scene-title">
+              <div className={styles.stageFrame} data-visual="kids-story-stage">
+                <StoryStage
+                  direction={content.illustration.direction}
+                  sceneIndex={current.sceneIndex}
+                  sceneCount={sceneCount}
+                />
+                <div className={styles.stageCaption}>
+                  <span>{artDirection.labelAr}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    المشهد {current.sceneIndex + 1} / {sceneCount}
+                  </span>
+                </div>
+              </div>
+              <div className={styles.sceneText} style={{ ["--reader-font" as string]: `${FONT_STEPS[fontStep]}rem` }}>
+                <p className={styles.sceneKicker}>
+                  <span aria-hidden="true">{String(current.sceneIndex + 1).padStart(2, "0")}</span>
+                  {scene.headingAr}
+                </p>
+                <h2 id="story-scene-title">{scene.headingAr}</h2>
+                <p className={styles.sceneBody} dir="rtl">
+                  {scene.bodyAr}
+                </p>
+                {tools}
+              </div>
+            </section>
+          ) : (
+            <section className={styles.finale} aria-labelledby="story-finale-title">
+              <div className={styles.finaleHead}>
+                <p className={styles.readerEyebrow}>
+                  <Star size={14} aria-hidden="true" /> ختام الحكاية
+                </p>
+                <h2 id="story-finale-title">{title}</h2>
+                <p className={styles.finaleLine}>{content.hookAr}</p>
+                <div className={styles.finaleActions}>
+                  <button type="button" className={styles.secondaryAction} onClick={() => goToPage(STORY_COVER)}>
+                    <RotateCcw size={15} aria-hidden="true" /> أغلق الحكاية وارجع للغلاف
+                  </button>
+                </div>
+              </div>
+
+              <section className={styles.readerActivities} aria-labelledby="reader-activities-title">
+                <h3 id="reader-activities-title">بعد الحكاية</h3>
+                <p>ثلاثة أنشطة قصيرة: واحد لتلاحظ، وواحد لتفكر، وواحد لتصنع.</p>
+                <ul>
+                  {content.activities.map((activity, index) => {
+                    const meta = ACTIVITY_META[activity.kind];
+                    const Icon = meta.icon;
+                    return (
+                      <li key={`${activity.kind}-${index}`} className={styles.activityCard}>
+                        <span className={styles.activityKind}>
+                          <Icon size={14} aria-hidden="true" /> {meta.labelAr}
+                        </span>
+                        <p>{activity.promptAr}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+
+              <section className={styles.readerProvenance} aria-labelledby="reader-provenance-title">
+                <h3 id="reader-provenance-title">
+                  <ShieldCheck size={16} aria-hidden="true" /> من أين جاءت الحكاية؟
+                </h3>
+                <p>{content.provenanceNoteAr}</p>
+                <p className={styles.readerProvenanceMeta}>
+                  {narrativeKind} · {artDirection.noteAr}
+                </p>
+                <p className="muted" style={{ fontSize: "0.8rem" }}>
+                  الوسائط المعتمدة (فيديو/صوت) غير متوفرة بعد - لا يوجد فيلم أو تسجيل معتمد لهذه الحكاية.
+                </p>
+                <p className="muted" style={{ fontSize: "0.78rem", display: "flex", gap: 4, alignItems: "center" }}>
+                  <ShieldCheck size={13} aria-hidden="true" />
+                  {adaptationLabel === "platform_original_not_a_direct_quote"
+                    ? "تكييف أصلي من المنصة - ليس اقتباسًا حرفيًا من مصدر"
+                    : "تكييف أصلي"}
+                  {editorialStatus ? ` · التحرير: ${kidsReviewStatusLabel(editorialStatus)}` : ""}
+                  {reviewStatus ? ` · المراجعة العلمية: ${kidsReviewStatusLabel(reviewStatus)}` : ""}
+                </p>
+                {depictionPolicy ? (
+                  <p className="muted" style={{ fontSize: "0.78rem" }}>
+                    سياسة التصوير: لا تصوير للنبي ﷺ ولا للصحابة
+                    {typeof sourceCount === "number" ? ` · ${sourceCount} مصادر مسجلة` : ""}
+                  </p>
+                ) : null}
+              </section>
+
+              {sources?.length ? (
+                <div className={styles.sourcePanel} data-visual="kids-source-panel">
+                  <div className={styles.sourcePanelHead}>
+                    <Link2 size={15} aria-hidden="true" />
+                    <strong>المصادر: خزانة المعرفة</strong>
+                  </div>
+                  <p>
+                    التكييف الأصلي لا يستبدل المصدر. يمكنك التحقق من كل مدخل في خزانة المصادر، ورؤية حدود
+                    المعرفة وحالة المراجعة.
+                  </p>
+                  <ul>
+                    {sources.map((source) => (
+                      <li key={source.sourceId}>
+                        <span>{source.titleAr}</span>
+                        <small dir="ltr">{source.sourceId}</small>
+                      </li>
+                    ))}
+                  </ul>
+                  <a className={styles.sourceLink} href="/sources">
+                    فتح خزانة المصادر
+                  </a>
+                </div>
+              ) : null}
+            </section>
+          )}
         </div>
 
-        {sources?.length ? (
-          <div className={styles.theatreFooter}>
-            <div className={styles.sourcePanel} data-visual="kids-source-panel">
-              <div className={styles.sourcePanelHead}>
-                <Link2 size={15} aria-hidden="true" />
-                <strong>المصادر: خزانة المعرفة</strong>
-              </div>
-              <p>
-                التكييف الأصلي لا يستبدل المصدر. يمكنك التحقق من كل مدخل في خزانة المصادر، ورؤية حدود
-                المعرفة وحالة المراجعة.
-              </p>
-              <ul>
-                {sources.map((source) => (
-                  <li key={source.sourceId}>
-                    <span>{source.titleAr}</span>
-                    <small dir="ltr">{source.sourceId}</small>
-                  </li>
-                ))}
-              </ul>
-              <a className={styles.sourceLink} href="/sources">
-                فتح خزانة المصادر
-              </a>
-            </div>
+        <nav className={styles.storyPager} aria-label="التنقل بين صفحات الحكاية" data-visual="kids-story-pager">
+          <button
+            type="button"
+            onClick={() => goToPage(page - 1)}
+            disabled={page === STORY_COVER}
+            aria-label="الصفحة السابقة"
+          >
+            <ArrowRight size={15} aria-hidden="true" /> السابق
+          </button>
+          <div className={styles.chapterRail} role="group" aria-label="فصول الحكاية">
+            {chapters.map((chapter, index) => (
+              <button
+                key={`${chapter.page}-${chapter.label}`}
+                type="button"
+                aria-current={page === chapter.page ? "page" : undefined}
+                aria-label={
+                  index === 0 ? "الغلاف" : index === chapters.length - 1 ? "الختام" : `المشهد ${index}: ${chapter.label}`
+                }
+                className={page === chapter.page ? styles.chapterOn : undefined}
+                onClick={() => goToPage(chapter.page)}
+              >
+                {index === 0 ? <ListTree size={13} aria-hidden="true" /> : index === chapters.length - 1 ? <Star size={13} aria-hidden="true" /> : index}
+              </button>
+            ))}
           </div>
-        ) : null}
+          <button
+            type="button"
+            onClick={() => goToPage(page + 1)}
+            disabled={page === totalPages - 1 || (current.kind === "finale" && !onNext)}
+            aria-label="الصفحة التالية"
+          >
+            التالي <ArrowLeft size={15} aria-hidden="true" />
+          </button>
+        </nav>
 
         {position && position.total > 1 ? (
           <div className={styles.theatreNav} aria-label="التنقل بين حكايات المجموعة" data-visual="kids-theatre-nav">
             <button type="button" onClick={onPrevious} disabled={!onPrevious} aria-label="الحكاية السابقة">
               <ArrowRight size={14} aria-hidden="true" /> السابقة
             </button>
-            <span>
-              {position.index + 1} / {position.total}
+            <span className={styles.theatreNavLabel}>
+              <small>حكايات المجموعة</small>
+              <b>
+                {position.index + 1} / {position.total}
+              </b>
             </span>
             <button type="button" onClick={onNext} disabled={!onNext} aria-label="الحكاية التالية">
               التالية <ArrowLeft size={14} aria-hidden="true" />

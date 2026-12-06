@@ -134,14 +134,17 @@ describe("the garden wires the activity honestly", () => {
     assert.match(theatre, /الوسائط المعتمدة \(فيديو\/صوت\) غير متوفرة بعد/);
   });
 
-  it("the reader renders the whole story, keeps position, and offers real activities", () => {
+  it("the reader pages through the whole story, keeps position, and offers real activities", () => {
     assert.match(theatre, /content\.scenes\.map\(/);
     assert.match(theatre, /content\.activities\.map\(/);
     assert.match(theatre, /role="progressbar"/);
     assert.match(theatre, /aria-modal="true"/);
-    // Resume is a measured scroll ratio on this device, never a completion claim.
-    assert.match(theatre, /yra-kids-reader-pos-v1/);
-    assert.match(theatre, /shell\.scrollTop = saved \* Math\.max\(1, shell\.scrollHeight - shell\.clientHeight\)/);
+    // Resume is the last page this device reached, never a completion claim.
+    assert.match(theatre, /STORY_PAGE_KEY/);
+    assert.match(theatre, /parseStoryPages/);
+    assert.match(theatre, /clampStoryPage/);
+    assert.match(theatre, /storyProgressPercent/);
+    assert.match(theatre, /data-visual="kids-story-pager"/);
     assert.match(theatre, /data-visual="kids-reader-tools"/);
     assert.match(theatre, /تصغير خط الحكاية/);
     assert.match(theatre, /تكبير خط الحكاية/);
