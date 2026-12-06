@@ -73,7 +73,7 @@ and is recorded as an authoring/asset decision.
 | 3D animals / cloth / props (rigged horse & camel, drape, tack) | Ingestion path **now in place** — empty governed `models/manifest.json` + fail-safe loader + per-world opt-in | **Needs licensed asset** — integration is now a **data-only** change when a pack lands |
 | 3D rider / cavalry figures | No (and governance-gated) | **Governance-gated OFF** — owner ruling required; only distance-only silhouettes could ever be enabled |
 | Sacred-content figures | N/A | **Prohibited** — never depict the Prophet ﷺ, other prophets or companions |
-| Per-scene children's plates (~150+) | Text scenes exist; art does not | **Needs licensed asset / authoring decision** (generation + manifest + reader change) |
+| Per-scene children's plates (234) | Text scenes exist; art does not | **Needs licensed asset / authoring** — the manifest + reader plumbing is now delivered (fail-safe), so wiring is a **data-only** change |
 | Real readable editions / gating (Books) | Yes — governed OpenITI registry | Buildable now (prior batch: 58 readable of 9,129, test-locked) |
 | Human scholarly sign-off (206 Seerah records) | No — requires named humans | **External blocker** |
 | Production DB persistence | No — no authorized channel | **External blocker** (fail-closed) |

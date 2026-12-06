@@ -114,7 +114,7 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 | A1 | **Al-Aws** | **Delivered.** A dedicated `/seerah/aws` page composes the tribe only from governed records: the people whose relation/note names الأوس (سعد بن معاذ «سيد الأوس»), the brother tribe الخزرج (سعد بن عبادة), and the events that name them or list them (بيعة العقبة، بنو قريظة، وفاة سعد بن معاذ، …) with their cited sources and places. It adds no genealogy, lineage or dates and states the record's silence explicitly. Contract test 9/9; runtime smoke PASS. See §H.D. | LOCALLY_VERIFIED · CI_VERIFIED |
 | A2 | Books (C5) | Real editions/gating/pagination as previously recorded (58 readable of 9,129; gating test-locked). | LOCALLY_VERIFIED (prior) |
 | A3 | 3D worlds (C7) | **Every Seerah chapter and every documented Ghazwah now has a first-person walkable world** (7→15 scenes, derived from the governed terrain + ghazawat records). Army/cavalry/anatomical-animal fidelity still needs **licensed rigged assets** (no in-repo meshes; procedural cannot be honest at that fidelity; FLUX/TRELLIS output is `internal evaluation only` and cannot ship). Integration is specified in `3D_ASSET_INTEGRATION_CONTRACT.md` (art direction + drop layout + manifest/rights gate). See §H.E/§H.F. | DELIVERED (coverage) · LOCALLY_VERIFIED · CI_VERIFIED |
-| A4 | Per-scene children's artwork | Stories are **full multi-scene narratives**; governed gap is **45 stories · 234 scenes · 45 cover plates · 0 scene plates** (`kids-artwork-coverage.ts`, locked 4/4). Commission spec + delivery/manifest contract in `KIDS_PER_SCENE_ART_COMMISSION.md`; the reader/manifest plumbing is buildable now (child, fail-safe). Producing the 234 plates is **asset production / authoring**. | DEFECT_CONFIRMED (asset gap) · SPEC written |
+| A4 | Per-scene children's artwork | Stories are **full multi-scene narratives**; governed gap is **45 stories · 234 scenes · 45 cover plates · 0 scene plates** (`kids-artwork-coverage.ts`, locked 4/4). The **reader + manifest plumbing is DELIVERED** (fail-safe: `story-scene-plates.ts`, `manifest.scenePlates`, opt-in reader). Producing the 234 plates is **asset production / authoring**. See §H.G. | IMPLEMENTED (plumbing) · OUTSTANDING (assets) |
 | A5 | Visual-reference + full responsive/RTL/dark-light sweep | **Structural sweep done** (TRAE slice): `FULL_PLATFORM_VISUAL_AUDIT.md` + `scripts/capture-visual-matrix.mjs` — 80 runtime cells (360–1920 × dark/light × RTL/LTR), 0 overflow, 0 hydration failures; reference registry 30 (20 implemented / 10 reference-only). **Pixel-parity delivered** as a coarse signal + side-by-side composites: `VISUAL_REFERENCE_PARITY_AUDIT.md` + `scripts/capture-visual-parity.mjs` — 12 routes vs approved refs, deterministic capture (see §J). The 10 reference-only concept targets remain **asset production**. | LOCALLY_VERIFIED · CI_VERIFIED (parity); 10 targets OUTSTANDING (asset) |
 
 ### H.C — External blockers (not agent-fixable)
@@ -195,6 +195,27 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
   unchanged.
 - **Honesty:** no asset/mesh/license fabricated; FLUX/TRELLIS stays non-shippable;
   integration becomes a **data-only change** when a licensed pack lands.
+
+### H.G — Per-scene children's artwork plumbing (fail-safe, commission ready)
+
+- **Manifest extended:** `client/public/visual-golden/art/stories/manifest.json`
+  gains `"scenePlates": []` (empty; the 45 cover `plates` are unchanged).
+- **Resolver:** `services/story-scene-plates.ts` validates each entry (`sha256`
+  64-hex, `bytes`, integer `sceneIndex`, a real `direction`,
+  `depiction === "no_people"`) and exposes `resolveScenePlate(adaptationId,
+  sceneIndex)`. A missing/malformed entry or a missing file ⇒ `null`
+  (fail-closed). The shipped plates are read from the governed manifest.
+- **Reader (opt-in):** `components/present/StoryTheatre.tsx` renders the current
+  scene's plate only when one resolves; otherwise it renders today's
+  `StoryStage` — **no DOM/layout change while `scenePlates` is empty**.
+- **Coverage:** `kidsArtworkCoverage().scenePlates` now derives from the valid
+  shipped plates (still `0`); `coverage-inventory.test.ts` stays **4/4**.
+- **Tests:** `scripts/story-scene-plates.test.ts` (**7/7**) — empty ⇒ `null` for
+  every story/scene; malformed entries ignored; a valid entry resolves for its
+  own scene index only; the reader stays opt-in with the `StoryStage` fallback;
+  no binary plate ships.
+- **Honesty:** no plate fabricated; FLUX/TRELLIS stays non-shippable; wiring the
+  234 commissioned plates becomes a **data-only change**.
 
 ---
 
