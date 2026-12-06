@@ -1,11 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   CANONICAL_VISUAL_PATHS,
   INTENTIONAL_APP_LAYOUT_PATHS,
+  isCanonicalPublicPath,
   isCanonicalVisualPath,
   isIntentionalAppLayoutPath,
 } from "../client/src/visual-golden/lib/public-shell";
+
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 
 test("public knowledge routes belong to the canonical visual shell", () => {
   const publicRoutes = [
@@ -56,4 +63,16 @@ test("dashboard and notification settings remain intentional AppLayout exception
 test("canonical visual paths and AppLayout exceptions do not overlap", () => {
   const overlap = CANONICAL_VISUAL_PATHS.filter((path) => isIntentionalAppLayoutPath(path));
   assert.deepEqual(overlap, []);
+});
+
+test("the access portal is a canonical public destination that stays outside the shell", () => {
+  // The portal owns the whole viewport, so it must never be double-shelled.
+  assert.equal(isCanonicalVisualPath("/access"), false);
+  assert.equal(isCanonicalPublicPath("/access"), true);
+  // The shell header points at it from every surface, so the route has to be
+  // registered for real.
+  const app = read("client/src/App.tsx");
+  assert.match(app, /<Route path="\/access">/);
+  const header = read("client/src/visual-golden/components/shell/InstitutionHeader.tsx");
+  assert.match(header, /href="\/access"/);
 });

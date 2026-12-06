@@ -259,6 +259,22 @@
   .caption em {
     display: none;
   }
+  /* On a phone the plate is small enough that every caption would sit on top
+     of the neighbouring pins, and a tap would land on the caption instead of
+     the place it names. Only the selected marker keeps its label; the others
+     stay 44px targets with their accessible name intact, and the evidence
+     card below the stage names the selected place in full. */
+  .caption {
+    display: none;
+  }
+  .markerSel .caption {
+    display: flex;
+  }
+  /* With the caption hidden the pin is the only child: centre it on the
+     authored slot so the drawn pin and the data slot stay the same point. */
+  .marker {
+    justify-content: center;
+  }
   .maqam .arch {
     width: 22px;
     height: 26px;

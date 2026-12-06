@@ -11,15 +11,13 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import WebSocket from "ws";
+// The canonical-surface contract is the product's own, so this harness can
+// never drift from the routes the shell actually serves.
+import { isCanonicalVisualPath } from "../client/src/visual-golden/lib/public-shell.ts";
 
 const origin = process.env.VISUAL_BASE_URL ?? "http://127.0.0.1:5000";
 const chromePath = process.env.CHROME_PATH;
 if (!chromePath) throw new Error("CHROME_PATH is required for the seerah composition smoke");
-
-const CANONICAL = [
-  "/", "/library", "/quran", "/tafsir", "/seerah", "/seerah/database", "/atlas",
-  "/hadith", "/kids", "/daily", "/audio", "/basirah", "/sources", "/noor",
-];
 
 const evidenceDir = resolve("artifacts", "seerah-composition-smoke");
 const profileDir = mkdtempSync(join(tmpdir(), "yra-seerah-smoke-"));
@@ -204,7 +202,7 @@ try {
   for (const href of composition.exploreHrefs) {
     if (!href || !href.startsWith("/")) throw new Error(`Explore link is not internal: ${href}`);
     const path = href.split("?")[0];
-    if (!CANONICAL.includes(path)) throw new Error(`Explore link leaves canonical surfaces: ${href}`);
+    if (!isCanonicalVisualPath(path)) throw new Error(`Explore link leaves canonical surfaces: ${href}`);
   }
 
   // 2. The hero CTA scrolls the real interactive theatre into view.

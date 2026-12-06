@@ -12,27 +12,19 @@
     },
     "flightStart": {
       "flight": "active",
-      "x": "",
-      "z": "",
-      "yaw": "",
+      "x": "0.00",
+      "z": "95.98",
+      "yaw": "0.000",
       "prompt": ""
     },
     "flightSamples": [
       {
         "flight": "active",
-        "z": 0
-      },
-      {
-        "flight": "active",
         "z": 95.98
       },
       {
         "flight": "active",
-        "z": 95.98
-      },
-      {
-        "flight": "active",
-        "z": 94.98
+        "z": 95.57
       },
       {
         "flight": "active",
@@ -48,7 +40,15 @@
       },
       {
         "flight": "active",
+        "z": 84.34
+      },
+      {
+        "flight": "active",
         "z": 80.41
+      },
+      {
+        "flight": "active",
+        "z": 77.21
       },
       {
         "flight": "active",
@@ -64,7 +64,19 @@
       },
       {
         "flight": "active",
+        "z": 70.79
+      },
+      {
+        "flight": "active",
         "z": 70.3
+      },
+      {
+        "flight": "active",
+        "z": 70.07
+      },
+      {
+        "flight": "active",
+        "z": 70
       },
       {
         "flight": "done",

@@ -10,6 +10,7 @@ import {
 import type { AtlasMarker, CampaignForces, OverlayPath, Weather } from "@/visual-golden/data/living-atlas";
 import { CERTAINTY_LABEL } from "@/visual-golden/data/living-atlas";
 import { ForceColumns } from "./ForceColumns";
+import { layoutMarkerSlots } from "./atlasMarkerLayout";
 import styles from "./LivingTerrainTheatre.module.css";
 import {
   applyTransform,
@@ -88,10 +89,48 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
   const viewportRef = useRef<HTMLDivElement>(null);
   const selected = markers.find((m) => m.id === selectedId);
 
+  // The plate is measured, not assumed: the marker layout depends on the
+  // real pixel size of the viewport so a phone keeps every place reachable.
+  const [plateSize, setPlateSize] = useState({ width: 0, height: 0 });
+  useEffect(() => {
+    const element = viewportRef.current;
+    if (!element) return;
+    const measure = () => {
+      const rect = element.getBoundingClientRect();
+      setPlateSize((previous) => (
+        Math.abs(previous.width - rect.width) < 0.5 && Math.abs(previous.height - rect.height) < 0.5
+          ? previous
+          : { width: rect.width, height: rect.height }
+      ));
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", measure);
+      return () => window.removeEventListener("resize", measure);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  /** Final marker slots after the collision-aware layout. */
+  const placements = useMemo(
+    () => layoutMarkerSlots(
+      markers.map((marker) => ({ id: marker.id, x: marker.x, y: marker.y })),
+      { width: plateSize.width, height: plateSize.height },
+    ),
+    [markers, plateSize.width, plateSize.height],
+  );
+  const placementOf = useCallback(
+    (id: string) => placements[id] ?? { x: 0, y: 0 },
+    [placements],
+  );
+
   const origin = useMemo(() => {
     if (!selected) return "50% 50%";
-    return `${selected.x}% ${selected.y}%`;
-  }, [selected]);
+    const placement = placementOf(selected.id);
+    return `${placement.x}% ${placement.y}%`;
+  }, [selected, placementOf]);
 
   // Drag-to-pan state.
   const pan = useRef({ x: 0, y: 0 });
@@ -119,8 +158,11 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
     (id: string) => {
       const marker = markers.find((m) => m.id === id);
       if (!marker) return;
-      const targetX = marker.x / 100;
-      const targetY = marker.y / 100;
+      // Focus follows the *drawn* marker: when the layout moved a crowded
+      // marker, the viewport still centres the pin the reader can see.
+      const placement = placementOf(id);
+      const targetX = placement.x / 100;
+      const targetY = placement.y / 100;
       const el = viewportRef.current;
       const stage = stageRef.current;
       if (!el || !stage) return;
@@ -137,7 +179,7 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
       stage.style.transform = applyTransform({ panX: focused.panX, panY: focused.panY, scale: zoom });
       onFocus?.(id);
     },
-    [markers, zoom, onFocus],
+    [markers, zoom, onFocus, placementOf],
   );
 
   // Re-entrancy guard: a page may wire onReset back to the imperative reset()
@@ -420,7 +462,7 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
         {selected ? (
           <div
             className={styles.lantern}
-            style={{ left: `${selected.x}%`, top: `${selected.y}%` }}
+            style={{ left: `${placementOf(selected.id).x}%`, top: `${placementOf(selected.id).y}%` }}
             aria-hidden
           />
         ) : null}
@@ -457,7 +499,7 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
                   type="button"
                   data-marker={marker.id}
                   className={`${styles.marker} ${selectedMarker ? styles.markerSel : ""} ${active ? styles.markerOn : ""} ${maqam ? styles.maqam : ""}`}
-                  style={{ left: `${marker.x}%`, top: `${marker.y}%` }}
+                  style={{ left: `${placementOf(marker.id).x}%`, top: `${placementOf(marker.id).y}%` }}
                   onClick={() => {
                     focusMarker(marker.id);
                     onSelect(marker.id);

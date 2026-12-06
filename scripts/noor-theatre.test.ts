@@ -397,3 +397,44 @@ test("capture evidence targets the actual Noor route and mount", () => {
     /path: "\/seerah"[^\n]*scrollSelector: '\[data-visual="media-library"\]'/,
   );
 });
+
+test("the official frame delegates the browser's playback permission", () => {
+  // Without `autoplay` in the frame's permissions policy the browser refuses
+  // every play command aimed at the provider — even a plain click on the
+  // theatre's own play button — so the frame loads and then stays silent
+  // forever while the theatre claims it is ready.
+  const theatre = read("client/src/visual-golden/components/media/NoorMediaTheatre.tsx");
+  const allow = theatre.match(/allow="([^"]+)"/);
+  assert.ok(allow, "the provider frame must declare its permissions policy");
+  assert.ok(
+    allow[1].split(";").map((entry) => entry.trim()).includes("autoplay"),
+    `the provider frame must delegate autoplay: ${allow[1]}`,
+  );
+});
+
+test("the theatre reports the provider channel honestly", () => {
+  const theatre = read("client/src/visual-golden/components/media/NoorMediaTheatre.tsx");
+  // The attach waits for the provider's own onReady handshake: the API
+  // constructor returns long before the player can read a position.
+  assert.match(theatre, /onReady: \(\) => \{/);
+  assert.match(theatre, /setProviderApi\("ready"\)/);
+  assert.match(theatre, /setProviderApi\("unavailable"\)/);
+  // The state is observable, so a browser run can prove it.
+  assert.match(theatre, /data-provider-api=\{providerApi\}/);
+  // The tracking claim is bound to the real provider state.
+  assert.match(theatre, /providerApi === "ready"\s*\n?\s*\?\s*"تم تحميل إطار المزود؛ يتتبع/);
+  // The remote transport only acts on a provider that is actually attached.
+  assert.match(
+    theatre,
+    /aria-label=\{playerPosition\.playing \? "إيقاف مؤقت" : "تشغيل"\}[\s\S]{0,320}providerApi !== "ready"/,
+  );
+});
+
+test("the acceptance harness presses the theatre's own play button", () => {
+  // A raw postMessage command is not a user gesture and the provider frame
+  // ignores it, so the harness must press the real control.
+  const smoke = read("scripts/smoke-noor-theatre.mjs");
+  assert.match(smoke, /#noor-remote-panel button\[aria-label="تشغيل"\]/);
+  assert.doesNotMatch(smoke, /func: "playVideo"/);
+  assert.match(smoke, /data-provider-api"\) === "ready"/);
+});

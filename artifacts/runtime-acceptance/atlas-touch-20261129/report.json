@@ -9,10 +9,10 @@
   "steps": {
     "initial": {
       "rect": {
-        "x": 17.605430603027344,
-        "y": 184.69683837890625,
-        "width": 362.78912353515625,
-        "height": 506.35809326171875
+        "x": 14.59375,
+        "y": 246.9375,
+        "width": 368.8125,
+        "height": 386.234375
       },
       "transform": "translate(0px, 0px) scale(1)",
       "markers": [
@@ -31,12 +31,12 @@
       }
     },
     "pinch": {
-      "before": "translate(-7.26px, 5.06px) scale(1)",
-      "after": "translate(181.406px, 263.562px) scale(3)"
+      "before": "translate(40.59px, -9.65px) scale(1)",
+      "after": "translate(-124.231px, -233.947px) scale(2.14606)"
     },
     "panAfterPinch": {
-      "before": "translate(181.406px, 263.562px) scale(3)",
-      "after": "translate(205.406px, 276.562px) scale(3)"
+      "before": "translate(-124.231px, -233.947px) scale(2.14606)",
+      "after": "translate(-100.231px, -220.947px) scale(2.14606)"
     }
   }
 }

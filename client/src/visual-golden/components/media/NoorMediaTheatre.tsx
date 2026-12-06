@@ -211,6 +211,11 @@ export function NoorMediaTheatre() {
   const [detail, setDetail] = useState<MediaDiscoveryRecord | null>(null);
   const [playerState, setPlayerState] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [playerAttempt, setPlayerAttempt] = useState(0);
+  /** The real state of the provider API channel. The theatre never claims to
+   *  track a watch position before the provider has confirmed it is ready. */
+  const [providerApi, setProviderApi] = useState<"idle" | "pending" | "ready" | "unavailable">("idle");
+  /** The provider's own refusal code, kept verbatim when it refuses. */
+  const [providerErrorCode, setProviderErrorCode] = useState<number | null>(null);
   const [muted, setMuted] = useState(false);
   const mutedRef = useRef(false);
   const [fullscreenMode, setFullscreenMode] = useState<"native" | "viewport" | null>(null);
@@ -288,6 +293,8 @@ export function NoorMediaTheatre() {
     setPlayerAttempt(0);
     setFullscreenMessage("");
     setPlayerPosition({ seconds: 0, duration: 0, playing: false });
+    setProviderApi("idle");
+    setProviderErrorCode(null);
     pendingResumeRef.current = null;
     resumeAppliedForRef.current = null;
     if (playerRef.current) {
@@ -299,24 +306,50 @@ export function NoorMediaTheatre() {
   // Attach the provider player once the official frame is ready, so watch
   // continuation can sample the provider-reported position. Read-only: the
   // theatre itself never starts playback.
+  //
+  // The provider API is only usable once the provider itself says so: the
+  // constructor returns immediately, while the player is still unstarted.
+  // Commands issued before the provider's own `onReady` (mute, play, seek)
+  // are silently dropped, and every position read returns 0. The theatre
+  // therefore waits for that handshake and reports the real state:
+  // pending → ready, or unavailable when the provider refuses.
   useEffect(() => {
     if (playerState !== "ready" || !frameRef.current) return;
     let cancelled = false;
+    setProviderApi("pending");
     void loadProviderApi().then((ok) => {
-      if (cancelled || !ok || !frameRef.current || playerRef.current) return;
+      if (cancelled || !ok || !frameRef.current || playerRef.current) {
+        if (!cancelled && !ok) setProviderApi("unavailable");
+        return;
+      }
       const host = window as WindowWithYouTube;
-      if (!host.YT?.Player) return;
+      if (!host.YT?.Player) {
+        setProviderApi("unavailable");
+        return;
+      }
       try {
         playerRef.current = new host.YT.Player(frameRef.current, {
           events: {
-            onError: () => { /* provider-side refusal stays inside the provider frame */ },
+            onReady: () => {
+              if (cancelled) return;
+              setProviderApi("ready");
+              // The mute preference is applied when the provider is ready —
+              // earlier commands are dropped by the provider API.
+              applyPlayerMuted(mutedRef.current);
+              setApiTick((tick) => tick + 1);
+            },
+            onError: (event) => {
+              if (cancelled) return;
+              // The provider refuses in its own words; the theatre keeps the
+              // code instead of pretending the frame is playable.
+              setProviderErrorCode(typeof event?.data === "number" ? event.data : null);
+              setProviderApi("unavailable");
+            },
           },
         });
-        // Apply the locally-stored mute preference to the newly attached player.
-        applyPlayerMuted(mutedRef.current);
-        setApiTick((tick) => tick + 1);
       } catch {
         playerRef.current = null;
+        setProviderApi("unavailable");
       }
     });
     return () => { cancelled = true; };
@@ -324,8 +357,10 @@ export function NoorMediaTheatre() {
 
   // Sample the real playback position while the official frame is mounted and
   // persist it locally for watch continuation. No autoplay, no network call.
+  // Sampling starts only after the provider confirmed the API handshake:
+  // before that every read returns 0 and would fake a "known" position.
   useEffect(() => {
-    if (playerState !== "ready" || !selected) return;
+    if (playerState !== "ready" || providerApi !== "ready" || !selected) return;
     const id = selected.id;
     const sample = () => {
       const player = playerRef.current;
@@ -355,11 +390,12 @@ export function NoorMediaTheatre() {
       window.clearInterval(timer);
       sample();
     };
-  }, [playerState, selected?.id, apiTick]);
+  }, [playerState, providerApi, selected?.id, apiTick]);
 
   // Apply a pending resume once the provider player is attached and ready.
   useEffect(() => {
-    if (playerState !== "ready" || pendingResumeRef.current == null) return;
+    if (playerState !== "ready" || providerApi !== "ready") return;
+    if (pendingResumeRef.current == null) return;
     if (resumeAppliedForRef.current !== selected?.id || !playerRef.current) return;
     const seconds = pendingResumeRef.current;
     pendingResumeRef.current = null;
@@ -367,7 +403,7 @@ export function NoorMediaTheatre() {
       playerRef.current.seekTo(seconds, true);
       playerRef.current.playVideo();
     } catch { /* provider API unavailable; the resume chip stays visible */ }
-  }, [playerState, selected?.id, apiTick]);
+  }, [playerState, providerApi, selected?.id, apiTick]);
 
   // Sync mute toggles to the provider player while it is attached.
   useEffect(() => {
@@ -792,6 +828,8 @@ export function NoorMediaTheatre() {
               ref={screenRef}
               className={styles.screenFrame}
               data-player-state={selectedPlayable ? playerState : "blocked"}
+              data-provider-api={providerApi}
+              data-provider-error={providerErrorCode ?? "none"}
               data-screen-state={screenState}
               data-media-id={selected?.id ?? "none"}
               data-expanded={fullscreen}
@@ -817,7 +855,14 @@ export function NoorMediaTheatre() {
                       className={styles.providerFrame}
                       src={mountedEmbedUrl ?? embedUrl}
                       title={`مشغل الفيديو الرسمي: ${noorMediaTitle(selected)}`}
-                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      // `autoplay` delegates the browser's playback permission
+                      // to the official frame. Without it the browser refuses
+                      // every play command aimed at the provider — even a
+                      // plain user click on the theatre's own play button —
+                      // and the frame stays loaded but permanently silent.
+                      // The theatre never plays on its own: playback only
+                      // starts from an explicit user action.
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                       referrerPolicy="strict-origin-when-cross-origin"
                       onLoad={() => setPlayerState("ready")}
@@ -913,11 +958,17 @@ export function NoorMediaTheatre() {
               </div>
               <div className={styles.screenControls}>
                 <span className={styles.playerTruth} aria-live="polite">
-                  {playerState === "ready"
-                    ? (apiTick > 0
+                  {playerState !== "ready"
+                    ? "بدون تشغيل تلقائي · بدون تقدم مشاهدة مقدّر"
+                    : providerApi === "ready"
                       ? "تم تحميل إطار المزود؛ يتتبع تقدّم المشاهدة محليًا من داخل المشغل."
-                      : "تم تحميل إطار المزود؛ التحكم والتشغيل من داخل المشغل.")
-                    : "بدون تشغيل تلقائي · بدون تقدم مشاهدة مقدّر"}
+                      : providerApi === "pending"
+                        ? "تم تحميل إطار المزود؛ جارٍ ربط واجهة المشغل…"
+                        : providerApi === "unavailable"
+                          ? providerErrorCode !== null
+                            ? `رفض إطار المزود تشغيل هذه المادة (رمز ${providerErrorCode})؛ لا يتوفر تتبّع محلي للتقدّم.`
+                            : "تعذر ربط واجهة المشغل؛ لا يتوفر تتبّع محلي للتقدّم. التشغيل من داخل المشغل الرسمي."
+                          : "تم تحميل إطار المزود؛ التحكم والتشغيل من داخل المشغل."}
                 </span>
                 <button
                   type="button"
@@ -1021,9 +1072,9 @@ export function NoorMediaTheatre() {
             </div>
 
             <div className={styles.remoteDpad} aria-hidden={false}>
-              <button type="button" aria-label="رفع الصوت" onClick={() => handleRemote("volume-up")} disabled={!selectedPlayable || playerState !== "ready"}><Plus size={13} aria-hidden /> الصوت</button>
+              <button type="button" aria-label="رفع الصوت" onClick={() => handleRemote("volume-up")} disabled={!selectedPlayable || playerState !== "ready" || providerApi !== "ready"}><Plus size={13} aria-hidden /> الصوت</button>
               <button type="button" aria-label="اختيار وتشغيل" onClick={() => handleRemote("ok")} disabled={!selectedPlayable || playerState !== "idle" || screenOff}>OK</button>
-              <button type="button" aria-label="خفض الصوت" onClick={() => handleRemote("volume-down")} disabled={!selectedPlayable || playerState !== "ready"}><Minus size={13} aria-hidden /> الصوت</button>
+              <button type="button" aria-label="خفض الصوت" onClick={() => handleRemote("volume-down")} disabled={!selectedPlayable || playerState !== "ready" || providerApi !== "ready"}><Minus size={13} aria-hidden /> الصوت</button>
             </div>
 
             <div className={styles.remoteTransport}>
@@ -1032,7 +1083,7 @@ export function NoorMediaTheatre() {
                 type="button"
                 aria-label={playerPosition.playing ? "إيقاف مؤقت" : "تشغيل"}
                 onClick={() => handleRemote("play-pause")}
-                disabled={!selectedPlayable || playerState !== "ready" || screenOff}
+                disabled={!selectedPlayable || playerState !== "ready" || providerApi !== "ready" || screenOff}
                 className={styles.remotePlay}
               >
                 {playerPosition.playing ? <Pause size={19} aria-hidden /> : <Play size={19} aria-hidden />}
@@ -1041,11 +1092,11 @@ export function NoorMediaTheatre() {
             </div>
 
             <div className={styles.remoteTransport}>
-              <button type="button" aria-label="العودة عشر ثوان" onClick={() => handleRemote("left")} disabled={!selectedPlayable || playerState !== "ready" || screenOff}><SkipBack size={15} aria-hidden /> 10</button>
-              <button type="button" aria-label={muted ? "إلغاء كتم الصوت" : "كتم الصوت"} onClick={() => handleRemote("mute")} aria-pressed={muted} disabled={!selectedPlayable || playerState !== "ready"}>
+              <button type="button" aria-label="العودة عشر ثوان" onClick={() => handleRemote("left")} disabled={!selectedPlayable || playerState !== "ready" || providerApi !== "ready" || screenOff}><SkipBack size={15} aria-hidden /> 10</button>
+              <button type="button" aria-label={muted ? "إلغاء كتم الصوت" : "كتم الصوت"} onClick={() => handleRemote("mute")} aria-pressed={muted} disabled={!selectedPlayable || playerState !== "ready" || providerApi !== "ready"}>
                 {muted ? <VolumeX size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
               </button>
-              <button type="button" aria-label="التقديم عشر ثوان" onClick={() => handleRemote("right")} disabled={!selectedPlayable || playerState !== "ready" || screenOff}>10 <SkipForward size={15} aria-hidden /></button>
+              <button type="button" aria-label="التقديم عشر ثوان" onClick={() => handleRemote("right")} disabled={!selectedPlayable || playerState !== "ready" || providerApi !== "ready" || screenOff}>10 <SkipForward size={15} aria-hidden /></button>
             </div>
 
             <div className={styles.remotePairRow}>
@@ -1056,11 +1107,15 @@ export function NoorMediaTheatre() {
             </div>
 
             <p className={styles.remoteTruth} aria-live="polite">
-              {playerState === "ready"
-                ? playerPosition.playing
-                  ? `يُشغَّل الآن: ${noorMediaDuration(playerPosition.seconds) ?? "0:00"}/${noorMediaDuration(playerPosition.duration) ?? "—"}`
-                  : "المشغل جاهز؛ التشغيل من الزر أو من داخل المشغل الرسمي."
-                : "لا يوجد مشغل رسمي مُحمَّل — لا أمر يُنفَّذ."}
+              {playerState !== "ready"
+                ? "لا يوجد مشغل رسمي مُحمَّل — لا أمر يُنفَّذ."
+                : providerApi === "ready"
+                  ? playerPosition.playing
+                    ? `يُشغَّل الآن: ${noorMediaDuration(playerPosition.seconds) ?? "0:00"}/${noorMediaDuration(playerPosition.duration) ?? "—"}`
+                    : "المشغل جاهز؛ التشغيل من الزر أو من داخل المشغل الرسمي."
+                  : providerApi === "pending"
+                    ? "واجهة المشغل قيد الربط؛ لا أمر يُنفَّذ بعد."
+                    : "تعذر ربط واجهة المشغل؛ التشغيل من داخل المشغل الرسمي فقط."}
             </p>
           </aside>
         </div>

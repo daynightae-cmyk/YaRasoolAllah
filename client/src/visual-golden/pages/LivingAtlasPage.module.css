@@ -821,20 +821,56 @@
     overflow-x: auto;
     padding-bottom: 0.1rem;
   }
-  .frame {
-    margin: 0.4rem 0.35rem 0;
-    aspect-ratio: auto;
-    height: clamp(280px, 44vh, 340px);
+  /* Phones: the stage stops being an absolute composition. On the desktop
+     layout the layers panel and the evidence card are painted ON TOP of the
+     interactive plate, so every marker tap on a phone lands on a panel
+     instead of the marker. In flow order the plate stays fully visible,
+     every marker stays tappable, and the panels remain reachable below it. */
+  .stageWrap {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .stageScene {
+    inset: 0 0 auto;
+    height: 58vh;
+  }
+  .top {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: auto;
   }
   .tools {
-    margin-inline: 0.4rem;
+    position: static;
+    inset: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.4rem;
+  }
+  .frame {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    width: auto;
+    margin: 0.4rem 0.35rem;
+    aspect-ratio: auto;
+    height: clamp(300px, 46vh, 420px);
   }
   .layers,
   .floatCard,
   .phaseRail {
-    margin-inline: 0.4rem;
+    position: static;
+    inset: auto;
+    width: auto;
+    margin: 0.4rem;
   }
   .phaseRail {
+    transform: none;
     grid-template-columns: 28px 1fr 28px;
   }
   .phaseRail ol {

@@ -10,10 +10,12 @@
     "services": 4,
     "chapters": 8,
     "allChapters": true,
-    "exploreCards": 8,
+    "exploreCards": 10,
     "exploreHrefs": [
       "/sources",
       "/atlas",
+      "/seerah/world",
+      "/relationships",
       "/noor",
       "/seerah/database",
       "/basirah",
@@ -23,8 +25,8 @@
     "heroPlate": true
   },
   "scrolled": {
-    "scrollY": 1478,
-    "top": 52
+    "scrollY": 1068,
+    "top": 462
   },
   "battles": {
     "search": "?chapter=battles-conquests&ceremony=0&door=0",

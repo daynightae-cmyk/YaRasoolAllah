@@ -2,8 +2,8 @@
   "origin": "http://127.0.0.1:3000",
   "composition": {
     "ledger": [
-      "16",
-      "0",
+      "45",
+      "869",
       "3",
       "5"
     ],
@@ -25,7 +25,7 @@
   },
   "seriesRevealed": {
     "scrollY": 0,
-    "options": 17,
+    "options": 46,
     "visible": true
   },
   "parentRoom": {

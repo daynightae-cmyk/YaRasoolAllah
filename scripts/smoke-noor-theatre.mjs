@@ -180,6 +180,62 @@ async function screenshot(session, name) {
   writeFileSync(join(evidenceDir, name), Buffer.from(shot.data, "base64"));
 }
 
+/**
+ * Clicks a real element with a trusted mouse event.
+ *
+ * The theatre's play command reaches the provider through the browser's
+ * autoplay policy, so the harness must press the theatre's own play button
+ * like a reader would — a synthetic `element.click()` is not a user gesture
+ * and the provider frame refuses it.
+ */
+async function clickAt(session, selector, label) {
+  const rect = await evaluate(session, `(() => {
+    const element = document.querySelector(${JSON.stringify(selector)});
+    if (!element) return null;
+    element.scrollIntoView({ block: "center", inline: "center" });
+    const box = element.getBoundingClientRect();
+    if (box.width <= 0 || box.height <= 0) return { hidden: true };
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  })()`);
+  if (!rect) throw new Error(`click target missing: ${label ?? selector}`);
+  if (rect.hidden) throw new Error(`click target is not visible: ${label ?? selector}`);
+  await session.send("Input.dispatchMouseEvent", {
+    type: "mouseMoved",
+    x: rect.x,
+    y: rect.y,
+    button: "none",
+  });
+  await session.send("Input.dispatchMouseEvent", {
+    type: "mousePressed",
+    x: rect.x,
+    y: rect.y,
+    button: "left",
+    clickCount: 1,
+  });
+  await session.send("Input.dispatchMouseEvent", {
+    type: "mouseReleased",
+    x: rect.x,
+    y: rect.y,
+    button: "left",
+    clickCount: 1,
+  });
+  return rect;
+}
+
+/** Opens the hall remote and presses its play button. */
+async function pressTheatrePlay(session) {
+  await clickAt(session, 'button[aria-controls="noor-remote-panel"]', "hall remote toggle");
+  await waitFor(
+    session,
+    `(() => { const panel = document.querySelector("#noor-remote-panel"); return panel && !panel.hasAttribute("hidden") ? true : null; })()`,
+    "hall remote open",
+    60,
+    200,
+  );
+  await clickAt(session, '#noor-remote-panel button[aria-label="تشغيل"]', "theatre play button");
+  return true;
+}
+
 const WATCH_KEY = "noor-watch-progress-v1";
 
 let session;
@@ -435,28 +491,27 @@ async function main() {
       attempt.errorTreatmentShown = errorShown;
       continue;
     }
-    // Wait until the app has attached the provider API (the live region then
-    // reports local progress tracking). Cold provider loads are slow.
+    // Wait until the provider itself confirms the API handshake. The theatre
+    // reports the real state, so this is evidence — not a hopeful string.
     const apiAttached = await waitFor(
       session,
-      `document.querySelector("span[aria-live]")?.textContent?.includes("يتتبع") ? true : null`,
+      `document.querySelector("[data-player-state]")?.getAttribute("data-provider-api") === "ready" ? true : null`,
       "provider API attached",
-      120,
+      240,
       500,
     ).catch(() => false);
     attempt.apiAttached = apiAttached;
+    attempt.providerApi = await evaluate(
+      session,
+      `document.querySelector("[data-player-state]")?.getAttribute("data-provider-api") ?? null`,
+    );
     if (!apiAttached) continue;
-    // Start playback inside the official provider frame (stands in for the
-    // user pressing play there), then watch the app's own position sampling.
-    const sendPlay = `(() => {
-      const iframe = document.querySelector("[data-player-state] iframe");
-      if (!iframe?.contentWindow) throw new Error("provider frame not accessible");
-      iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "https://www.youtube-nocookie.com");
-      return true;
-    })()`;
-    await evaluate(session, sendPlay);
+    // Start playback the way a reader does: press the theatre's own play
+    // button. The command travels through the provider's own API and the
+    // browser's autoplay policy, exactly as it does for a human.
+    await pressTheatrePlay(session);
     await delay(5000);
-    await evaluate(session, sendPlay); // harmless if the first one took effect
+    await pressTheatrePlay(session).catch(() => undefined); // harmless if already playing
     const readProgress = `(() => {
       const raw = localStorage.getItem(${JSON.stringify(WATCH_KEY)});
       if (!raw) return null;
@@ -525,20 +580,15 @@ async function main() {
   if (resumeState !== "ready") throw new Error(`resume playback did not reach ready: ${resumeState}`);
   await waitFor(
     session,
-    `document.querySelector("span[aria-live]")?.textContent?.includes("يتتبع") ? true : null`,
+    `document.querySelector("[data-player-state]")?.getAttribute("data-provider-api") === "ready" ? true : null`,
     "resume provider API attached",
-    120,
+    240,
     500,
   ).catch(() => { throw new Error("resume provider API never attached"); });
   // The app seeks to the stored position on resume; make sure playback runs.
-  const sendPlay = `(() => {
-    const iframe = document.querySelector("[data-player-state] iframe");
-    iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "https://www.youtube-nocookie.com");
-    return true;
-  })()`;
-  await evaluate(session, sendPlay);
+  await pressTheatrePlay(session);
   await delay(5000);
-  await evaluate(session, sendPlay);
+  await pressTheatrePlay(session).catch(() => undefined);
   const readProgress2 = `(() => {
     const raw = localStorage.getItem(${JSON.stringify(WATCH_KEY)});
     if (!raw) return null;

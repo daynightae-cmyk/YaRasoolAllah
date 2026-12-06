@@ -20,7 +20,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import WebSocket from "ws";
 
-import { isCanonicalVisualPath } from "../client/src/visual-golden/lib/public-shell.ts";
+import { isCanonicalPublicPath } from "../client/src/visual-golden/lib/public-shell.ts";
 
 const origin = process.env.VISUAL_BASE_URL ?? "http://127.0.0.1:3000";
 const chromePath =
@@ -212,7 +212,7 @@ try {
   // Every rendered route is a real canonical surface of this app. In-page
   // fragment links (the shell's skip link) are not routes.
   const offCanonical = graph.renderedLinks.filter(
-    (href) => !href.startsWith("#") && !isCanonicalVisualPath(href),
+    (href) => !href.startsWith("#") && !isCanonicalPublicPath(href),
   );
   if (offCanonical.length) {
     throw new Error(`Rendered non-canonical routes: ${JSON.stringify(offCanonical)}`);

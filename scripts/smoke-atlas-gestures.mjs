@@ -104,8 +104,11 @@ try {
 
   // Tap a different marker before zooming so the real button is visibly
   // reachable in the mobile viewport, then assert its accessible state.
-  const marker = await cdp.evaluate(`(() => { const v=document.querySelector('[role="region"]'); const b=[...v.querySelectorAll('[data-marker]')].find(x=>x.getAttribute('aria-pressed')!=="true"&&(()=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()); if(!b)return null; const r=b.getBoundingClientRect(); return {id:b.dataset.marker,x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
-  if (!marker) throw new Error("No unselected, visible Atlas marker is available to tap");
+  // The candidate must own the topmost element at its own centre: a marker
+  // that is covered by a neighbour's caption is not what the reader aimed
+  // at, so the harness must not pretend it is.
+  const marker = await cdp.evaluate(`(() => { const v=document.querySelector('[role="region"]'); const candidates=[...v.querySelectorAll('[data-marker]')].filter(x=>x.getAttribute('aria-pressed')!=="true"&&(()=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()); for (const b of candidates) { const r=b.getBoundingClientRect(); const x=r.x+r.width/2, y=r.y+r.height/2; const top=document.elementFromPoint(x,y); const owner=top&&top.closest?top.closest('[data-marker]'):null; if (owner===b) return {id:b.dataset.marker,x,y}; } return null; })()`);
+  if (!marker) throw new Error("No unselected, directly hittable Atlas marker is available to tap");
   await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 0, x: Math.round(marker.x), y: Math.round(marker.y), force: 1 }] });
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   const selected = await waitFor(cdp, `(() => { const m=document.querySelector('[data-marker="${marker.id}"]'); return m?.getAttribute('aria-pressed') === 'true' ? {id:m.dataset.marker,ariaPressed:m.getAttribute('aria-pressed')} : null })()`, "tapped marker selection", 5000);
