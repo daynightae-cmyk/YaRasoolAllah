@@ -282,7 +282,7 @@ describe("living environment integration contracts", () => {
   });
 
   it("authors an environment for every registered scene", () => {
-    assert.equal(WORLD_SCENES.length, 7);
+    assert.equal(WORLD_SCENES.length, 11);
     for (const scene of WORLD_SCENES) {
       assert.ok(scene.environment, `${scene.id} needs an authored environment`);
       assert.ok(

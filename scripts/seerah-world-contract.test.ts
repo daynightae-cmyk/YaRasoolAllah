@@ -480,7 +480,19 @@ describe("governed content links", () => {
     const { WORLD_SCENES } = await loadRegistry();
     assert.deepEqual(
       WORLD_SCENES.map((s) => s.id).sort(),
-      ["badr-valley", "desert-camp", "hijrah-road", "hira-cave", "khandaq-trench", "madinah-walk", "uhud-mountain"],
+      [
+        "badr-valley",
+        "desert-camp",
+        "hijrah-road",
+        "hira-cave",
+        "hunayn-valley",
+        "khandaq-trench",
+        "khaybar-oasis",
+        "madinah-walk",
+        "makkah-fath",
+        "tabuk-plain",
+        "uhud-mountain",
+      ],
       "the registered living-world scenes are exactly the authored set",
     );
     for (const scene of WORLD_SCENES) {

@@ -61,6 +61,15 @@ export const WORLD_TRAVEL_ARRIVALS: Record<string, ArrivalSpec> = {
   "hijrah-road->desert-camp": { position: [-30, 2, 60], lookAt: [0, 2, 0] },
   "hijrah-road->madinah-walk": { position: [-50, 2, 48], lookAt: [0, 2, 0] },
   "madinah-walk->hijrah-road": { position: [50, 2, 120], lookAt: [0, 2, 40] },
+  // Derived Ghazawat worlds: camp → campaign environment and back.
+  "desert-camp->khaybar-oasis": { position: [0, 2, 66], lookAt: [0, 2, -20] },
+  "khaybar-oasis->desert-camp": { position: [0, 2, 70], lookAt: [0, 2, 0] },
+  "desert-camp->hunayn-valley": { position: [0, 2, 66], lookAt: [0, 2, -20] },
+  "hunayn-valley->desert-camp": { position: [0, 2, 70], lookAt: [0, 2, 0] },
+  "desert-camp->tabuk-plain": { position: [0, 2, 66], lookAt: [0, 2, -20] },
+  "tabuk-plain->desert-camp": { position: [0, 2, 70], lookAt: [0, 2, 0] },
+  "desert-camp->makkah-fath": { position: [0, 2, 66], lookAt: [0, 2, -20] },
+  "makkah-fath->desert-camp": { position: [0, 2, 70], lookAt: [0, 2, 0] },
 };
 
 /** Stable id for a directed travel edge. */
