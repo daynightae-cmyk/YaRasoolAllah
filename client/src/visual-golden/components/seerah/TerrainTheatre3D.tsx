@@ -273,6 +273,17 @@ function buildTerrainScene(
   const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 220);
   const height = heightFactory(config);
 
+  /* Every observer station gets a small clearing. The marker slots are
+     schematic; left alone, a rank of mounts or a tent lands exactly on top of
+     the view point and the first frame is the inside of a horse. Excluding
+     scenery within this radius keeps the station in open ground while the
+     camp stays dense all around it. Terrain, rocks and light are untouched. */
+  const STATION_CLEARING = 4;
+  const clearOfStations = (x: number, z: number) =>
+    config.nodes.every(
+      (node) => Math.hypot(node.position[0] - x, node.position[2] - z) > STATION_CLEARING,
+    );
+
   /* Living-world registries (populated by the battle-array builder below):
      mounts that idle-sway while still — presence, never combat — and the
      camp torch flames that breathe with the wind. */
@@ -1092,6 +1103,7 @@ function buildTerrainScene(
     facing: number,
     opts: { sway?: boolean } = {},
   ) => {
+    if (!clearOfStations(x, z)) return;
     const group = new THREE.Group();
     const camel = kind === "camel";
     const palette = camel ? camelCoats : horseCoats;
@@ -1448,6 +1460,7 @@ function buildTerrainScene(
     const iPos = new THREE.Vector3();
 
     const placeMount = (kind: "horse" | "camel", x: number, z: number, facing: number) => {
+      if (!clearOfStations(x, z)) return;
       const mesh = kind === "horse" ? horseMesh : camelMesh;
       if (mesh.count >= mesh.instanceMatrix.count) return;
       iEuler.set(0, facing, 0);
@@ -1507,6 +1520,7 @@ function buildTerrainScene(
     scene3.add(horseMesh, camelMesh, tents, huts, roofs, crates, campPoles);
 
     const placeTent = (x: number, z: number, s = 1) => {
+      if (!clearOfStations(x, z)) return;
       if (tents.count >= tents.instanceMatrix.count) return;
       iEuler.set(0, (Math.floor(armyRand() * 8) * Math.PI) / 4, 0);
       iQuat.setFromEuler(iEuler);
@@ -1517,6 +1531,7 @@ function buildTerrainScene(
       tents.count += 1;
     };
     const placeHut = (x: number, z: number, s = 1) => {
+      if (!clearOfStations(x, z)) return;
       if (huts.count >= huts.instanceMatrix.count) return;
       iEuler.set(0, (Math.floor(armyRand() * 4) * Math.PI) / 2, 0);
       iQuat.setFromEuler(iEuler);
@@ -1533,6 +1548,7 @@ function buildTerrainScene(
       }
     };
     const placeCrate = (x: number, z: number, s = 1) => {
+      if (!clearOfStations(x, z)) return;
       if (crates.count >= crates.instanceMatrix.count) return;
       iEuler.set(0, armyRand() * Math.PI, 0);
       iQuat.setFromEuler(iEuler);
@@ -1543,6 +1559,7 @@ function buildTerrainScene(
       crates.count += 1;
     };
     const placePole = (x: number, z: number) => {
+      if (!clearOfStations(x, z)) return;
       if (campPoles.count >= campPoles.instanceMatrix.count) return;
       iEuler.set(0, 0, 0);
       iQuat.setFromEuler(iEuler);
@@ -1625,6 +1642,7 @@ function buildTerrainScene(
 
     /* Rock line between the hosts. */
     for (const [rx, rz, rs] of battle.rocks) {
+      if (!clearOfStations(rx, rz)) continue;
       const rock = new THREE.Mesh(cairnGeo, stoneMat);
       rock.position.set(rx, height(rx, rz) + 0.3, rz);
       rock.scale.set(rs, rs * 0.7, rs);
@@ -1641,6 +1659,7 @@ function buildTerrainScene(
 
     /* Camp fires: ember core + flame + rising smoke puffs. */
     for (const [fx, fz] of battle.fires) {
+      if (!clearOfStations(fx, fz)) continue;
       const fy = height(fx, fz);
       // Ring of stones.
       for (let sIdx = 0; sIdx < 6; sIdx += 1) {

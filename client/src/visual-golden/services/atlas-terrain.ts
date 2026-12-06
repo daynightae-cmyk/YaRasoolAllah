@@ -47,13 +47,23 @@ const CAMPAIGN_PALETTE: Record<string, { sky: string; fog: string; ground: strin
  * scene-local observer position. The mapping is deterministic and purely
  * presentational: it spreads stations across the terrain so the visitor can
  * travel between them; it claims no geographic accuracy.
+ *
+ * The observer stands on a raised overlook above the diorama. The schematic
+ * marker slots land inside the host ranks and flank camps at ground level, so
+ * a head-height eye would sit inside a mount or under a tent canopy. A raised
+ * overlook — a low ridge above the field — keeps the whole terrain legible
+ * and still reads as a person looking at the place, never as a map from above.
  */
+const MAX_OBSERVER_RADIUS = 4.5;
+
 function stationPosition(x: number, y: number, index: number): [number, number, number] {
-  const sx = (x / 100 - 0.5) * 44;
-  const sz = (y / 100 - 0.5) * 44;
-  // Alternate eye heights slightly so stations on flat ground still read
-  // as distinct viewpoints; all stay human-scale.
-  const dy = 1.7 + (index % 3) * 0.5;
+  const rawX = (x / 100 - 0.5) * 44;
+  const rawZ = (y / 100 - 0.5) * 44;
+  const radius = Math.hypot(rawX, rawZ);
+  const shrink = radius > MAX_OBSERVER_RADIUS ? MAX_OBSERVER_RADIUS / radius : 1;
+  const sx = rawX * shrink;
+  const sz = rawZ * shrink;
+  const dy = 7.2 + (index % 3) * 0.35;
   return [sx, dy, sz];
 }
 
@@ -70,9 +80,18 @@ export function atlasCampaignTerrain(campaign: Campaign): TerrainSceneConfig | n
 
   const nodes = campaign.markers.map((marker, index) => {
     const position = stationPosition(marker.x, marker.y, index);
-    // Look toward the scene centre from each station so arrival always
-    // frames the landscape; the visitor then drags to look around.
-    const lookAt: [number, number, number] = [-position[0] * 0.4, 2.2, -position[2] * 0.4];
+    // Look across the open middle from each station, angled down at the
+    // ground so the raised eye frames the landscape rather than a wall of
+    // near props. A fixed look distance keeps the pitch constant at every
+    // station; the visitor then drags to look around.
+    const radius = Math.hypot(position[0], position[2]);
+    const dirX = radius > 0.01 ? position[0] / radius : 0;
+    const dirZ = radius > 0.01 ? position[2] / radius : 1;
+    const lookAt: [number, number, number] = [
+      position[0] - dirX * 12,
+      1,
+      position[2] - dirZ * 12,
+    ];
     return {
       id: marker.id,
       labelAr: marker.labelAr,

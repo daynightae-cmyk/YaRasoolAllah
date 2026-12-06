@@ -1,0 +1,584 @@
+{
+  "generatedAt": "2026-12-06T06:26:18.238Z",
+  "base": "http://localhost:3000",
+  "passed": 40,
+  "failed": 0,
+  "results": [
+    {
+      "name": "studio-desktop: terrain fits the visible viewport",
+      "ok": true,
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "theatre": {
+        "x": 23.39,
+        "y": 23.39,
+        "w": 1178.83,
+        "h": 809.3,
+        "centerX": 612.8,
+        "centerY": 428.04
+      },
+      "canvas": {
+        "w": 1178.83,
+        "h": 809.3
+      }
+    },
+    {
+      "name": "studio-desktop: canvas fills and centres the stage",
+      "ok": true,
+      "theatre": {
+        "x": 23.39,
+        "y": 23.39,
+        "w": 1178.83,
+        "h": 809.3,
+        "centerX": 612.8,
+        "centerY": 428.04
+      },
+      "canvas": {
+        "x": 23.39,
+        "y": 23.39,
+        "w": 1178.83,
+        "h": 809.3,
+        "centerX": 612.8,
+        "centerY": 428.04
+      }
+    },
+    {
+      "name": "studio-desktop: canvas buffer matches CSS size",
+      "ok": true,
+      "buffer": {
+        "w": 1179,
+        "h": 809
+      },
+      "canvas": {
+        "w": 1178.83,
+        "h": 809.3
+      }
+    },
+    {
+      "name": "studio-desktop: the document cannot scroll the studio",
+      "ok": true,
+      "docH": 900,
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      }
+    },
+    {
+      "name": "studio-desktop: same box and centre after a scroll attempt",
+      "ok": true,
+      "before": {
+        "x": 23.39,
+        "y": 23.39,
+        "w": 1178.83,
+        "h": 809.3,
+        "centerX": 612.8,
+        "centerY": 428.04
+      },
+      "after": {
+        "x": 23.39,
+        "y": 23.39,
+        "w": 1178.83,
+        "h": 809.3,
+        "centerX": 612.8,
+        "centerY": 428.04
+      },
+      "scrollY": 0
+    },
+    {
+      "name": "studio-desktop: terrain rendered real pixels",
+      "ok": true,
+      "bytes": 100987
+    },
+    {
+      "name": "studio-tablet: terrain fits the visible viewport",
+      "ok": true,
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "theatre": {
+        "x": 17.38,
+        "y": 17.38,
+        "w": 989.25,
+        "h": 689.33,
+        "centerX": 512,
+        "centerY": 362.04
+      },
+      "canvas": {
+        "w": 989.25,
+        "h": 689.33
+      }
+    },
+    {
+      "name": "studio-tablet: canvas fills and centres the stage",
+      "ok": true,
+      "theatre": {
+        "x": 17.38,
+        "y": 17.38,
+        "w": 989.25,
+        "h": 689.33,
+        "centerX": 512,
+        "centerY": 362.04
+      },
+      "canvas": {
+        "x": 17.38,
+        "y": 17.38,
+        "w": 989.25,
+        "h": 689.33,
+        "centerX": 512,
+        "centerY": 362.04
+      }
+    },
+    {
+      "name": "studio-tablet: canvas buffer matches CSS size",
+      "ok": true,
+      "buffer": {
+        "w": 989,
+        "h": 689
+      },
+      "canvas": {
+        "w": 989.25,
+        "h": 689.33
+      }
+    },
+    {
+      "name": "studio-tablet: the document cannot scroll the studio",
+      "ok": true,
+      "docH": 768,
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      }
+    },
+    {
+      "name": "studio-tablet: same box and centre after a scroll attempt",
+      "ok": true,
+      "before": {
+        "x": 17.38,
+        "y": 17.38,
+        "w": 989.25,
+        "h": 689.33,
+        "centerX": 512,
+        "centerY": 362.04
+      },
+      "after": {
+        "x": 17.38,
+        "y": 17.38,
+        "w": 989.25,
+        "h": 689.33,
+        "centerX": 512,
+        "centerY": 362.04
+      },
+      "scrollY": 0
+    },
+    {
+      "name": "studio-tablet: terrain rendered real pixels",
+      "ok": true,
+      "bytes": 70392
+    },
+    {
+      "name": "studio-mobile: terrain fits the visible viewport",
+      "ok": true,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "theatre": {
+        "x": 10.59,
+        "y": 10.59,
+        "w": 368.81,
+        "h": 778.89,
+        "centerX": 195,
+        "centerY": 400.04
+      },
+      "canvas": {
+        "w": 368.81,
+        "h": 778.89
+      }
+    },
+    {
+      "name": "studio-mobile: canvas fills and centres the stage",
+      "ok": true,
+      "theatre": {
+        "x": 10.59,
+        "y": 10.59,
+        "w": 368.81,
+        "h": 778.89,
+        "centerX": 195,
+        "centerY": 400.04
+      },
+      "canvas": {
+        "x": 10.59,
+        "y": 10.59,
+        "w": 368.81,
+        "h": 778.89,
+        "centerX": 195,
+        "centerY": 400.04
+      }
+    },
+    {
+      "name": "studio-mobile: canvas buffer matches CSS size",
+      "ok": true,
+      "buffer": {
+        "w": 369,
+        "h": 779
+      },
+      "canvas": {
+        "w": 368.81,
+        "h": 778.89
+      }
+    },
+    {
+      "name": "studio-mobile: the document cannot scroll the studio",
+      "ok": true,
+      "docH": 844,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    },
+    {
+      "name": "studio-mobile: same box and centre after a scroll attempt",
+      "ok": true,
+      "before": {
+        "x": 10.59,
+        "y": 10.59,
+        "w": 368.81,
+        "h": 778.89,
+        "centerX": 195,
+        "centerY": 400.04
+      },
+      "after": {
+        "x": 10.59,
+        "y": 10.59,
+        "w": 368.81,
+        "h": 778.89,
+        "centerX": 195,
+        "centerY": 400.04
+      },
+      "scrollY": 0
+    },
+    {
+      "name": "studio-mobile: terrain rendered real pixels",
+      "ok": true,
+      "bytes": 42185
+    },
+    {
+      "name": "studio-landscape: terrain fits the visible viewport",
+      "ok": true,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      },
+      "theatre": {
+        "x": 14.5,
+        "y": 14.5,
+        "w": 815,
+        "h": 317.08,
+        "centerX": 422,
+        "centerY": 173.04
+      },
+      "canvas": {
+        "w": 815,
+        "h": 317.08
+      }
+    },
+    {
+      "name": "studio-landscape: canvas fills and centres the stage",
+      "ok": true,
+      "theatre": {
+        "x": 14.5,
+        "y": 14.5,
+        "w": 815,
+        "h": 317.08,
+        "centerX": 422,
+        "centerY": 173.04
+      },
+      "canvas": {
+        "x": 14.5,
+        "y": 14.5,
+        "w": 815,
+        "h": 317.08,
+        "centerX": 422,
+        "centerY": 173.04
+      }
+    },
+    {
+      "name": "studio-landscape: canvas buffer matches CSS size",
+      "ok": true,
+      "buffer": {
+        "w": 815,
+        "h": 317
+      },
+      "canvas": {
+        "w": 815,
+        "h": 317.08
+      }
+    },
+    {
+      "name": "studio-landscape: the document cannot scroll the studio",
+      "ok": true,
+      "docH": 390,
+      "viewport": {
+        "w": 844,
+        "h": 390
+      }
+    },
+    {
+      "name": "studio-landscape: same box and centre after a scroll attempt",
+      "ok": true,
+      "before": {
+        "x": 14.5,
+        "y": 14.5,
+        "w": 815,
+        "h": 317.08,
+        "centerX": 422,
+        "centerY": 173.04
+      },
+      "after": {
+        "x": 14.5,
+        "y": 14.5,
+        "w": 815,
+        "h": 317.08,
+        "centerX": 422,
+        "centerY": 173.04
+      },
+      "scrollY": 0
+    },
+    {
+      "name": "studio-landscape: terrain rendered real pixels",
+      "ok": true,
+      "bytes": 42223
+    },
+    {
+      "name": "studio-small: terrain fits the visible viewport",
+      "ok": true,
+      "viewport": {
+        "w": 360,
+        "h": 640
+      },
+      "theatre": {
+        "x": 10.59,
+        "y": 10.59,
+        "w": 338.81,
+        "h": 574.89,
+        "centerX": 180,
+        "centerY": 298.04
+      },
+      "canvas": {
+        "w": 338.81,
+        "h": 574.89
+      }
+    },
+    {
+      "name": "studio-small: canvas fills and centres the stage",
+      "ok": true,
+      "theatre": {
+        "x": 10.59,
+        "y": 10.59,
+        "w": 338.81,
+        "h": 574.89,
+        "centerX": 180,
+        "centerY": 298.04
+      },
+      "canvas": {
+        "x": 10.59,
+        "y": 10.59,
+        "w": 338.81,
+        "h": 574.89,
+        "centerX": 180,
+        "centerY": 298.04
+      }
+    },
+    {
+      "name": "studio-small: canvas buffer matches CSS size",
+      "ok": true,
+      "buffer": {
+        "w": 339,
+        "h": 575
+      },
+      "canvas": {
+        "w": 338.81,
+        "h": 574.89
+      }
+    },
+    {
+      "name": "studio-small: the document cannot scroll the studio",
+      "ok": true,
+      "docH": 640,
+      "viewport": {
+        "w": 360,
+        "h": 640
+      }
+    },
+    {
+      "name": "studio-small: same box and centre after a scroll attempt",
+      "ok": true,
+      "before": {
+        "x": 10.59,
+        "y": 10.59,
+        "w": 338.81,
+        "h": 574.89,
+        "centerX": 180,
+        "centerY": 298.04
+      },
+      "after": {
+        "x": 10.59,
+        "y": 10.59,
+        "w": 338.81,
+        "h": 574.89,
+        "centerX": 180,
+        "centerY": 298.04
+      },
+      "scrollY": 0
+    },
+    {
+      "name": "studio-small: terrain rendered real pixels",
+      "ok": true,
+      "bytes": 35184
+    },
+    {
+      "name": "world: canvas owns the full viewport",
+      "ok": true,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "centerX": 720,
+        "centerY": 450
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      }
+    },
+    {
+      "name": "world: canvas does not move after a scroll attempt",
+      "ok": true,
+      "before": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "centerX": 720,
+        "centerY": 450
+      },
+      "after": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "centerX": 720,
+        "centerY": 450
+      },
+      "scrollY": 0
+    },
+    {
+      "name": "atlas observer: one fixed viewport layer",
+      "ok": true,
+      "layer": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "centerX": 720,
+        "centerY": 450
+      },
+      "position": "fixed",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      }
+    },
+    {
+      "name": "atlas observer: terrain fills the layer exactly",
+      "ok": true,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "centerX": 720,
+        "centerY": 450
+      },
+      "layer": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "centerX": 720,
+        "centerY": 450
+      }
+    },
+    {
+      "name": "atlas observer: wheel cannot scroll the page behind it",
+      "ok": true,
+      "bodyOverflow": "hidden",
+      "before": 1278,
+      "after": 1278
+    },
+    {
+      "name": "atlas observer: same box, size and centre through scroll attempts",
+      "ok": true,
+      "before": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "centerX": 720,
+        "centerY": 450
+      },
+      "after1": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "centerX": 720,
+        "centerY": 450
+      },
+      "after2": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "centerX": 720,
+        "centerY": 450
+      }
+    },
+    {
+      "name": "atlas observer: exit restores the page",
+      "ok": true,
+      "layer": false,
+      "bodyOverflow": ""
+    },
+    {
+      "name": "chapter terrain: size is identical before and after scroll",
+      "ok": true,
+      "before": {
+        "w": 1276,
+        "h": 520,
+        "bw": 1276,
+        "bh": 520
+      },
+      "after": {
+        "w": 1276,
+        "h": 520,
+        "bw": 1276,
+        "bh": 520
+      }
+    },
+    {
+      "name": "no uncaught page errors",
+      "ok": true,
+      "pageErrors": []
+    },
+    {
+      "name": "no first-party console errors",
+      "ok": true,
+      "consoleErrors": []
+    }
+  ]
+}

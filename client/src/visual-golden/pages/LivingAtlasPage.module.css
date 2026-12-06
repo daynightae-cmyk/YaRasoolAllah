@@ -148,6 +148,49 @@
   color: var(--text-muted);
   font-size: 0.8rem;
 }
+
+/* 3D observer: one fixed viewport stage. `100dvh` tracks the real visible
+   height while the page behind it stays locked, so the terrain keeps the same
+   box and centre at every scroll offset. */
+.observerLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #040b08;
+  overscroll-behavior: none;
+}
+.observerLayer [data-visual="seerah-terrain-theatre"] {
+  height: 100%;
+  border-radius: 0;
+}
+.observerCaption {
+  position: absolute;
+  top: 0.55rem;
+  inset-inline: 0;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid rgba(232, 197, 71, 0.32);
+  border-radius: 999px;
+  background: rgba(4, 12, 10, 0.72);
+  color: rgba(243, 233, 210, 0.86);
+  font-size: 0.64rem;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+/* On phones the theatre HUD already owns the top band. */
+@media (max-width: 900px) {
+  .observerCaption {
+    display: none;
+  }
+}
 .observerEnter {
   display: inline-flex;
   align-items: center;

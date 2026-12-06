@@ -163,8 +163,15 @@ describe("terrain theatre engine contract", () => {
     assert.match(theatre, /window\.addEventListener\("keydown"/);
     // CSS gives the studio the whole viewport.
     const css = read("client/src/visual-golden/pages/SeerahTerrainStudio.module.css");
-    assert.match(css, /100svh/);
-    assert.match(css, /min-height: 520px/);
+    // One visible viewport: `svh` keeps mobile chrome from resizing the scene,
+    // `dvh` caps short landscape windows, and no fixed height floor may spill
+    // the stage past the viewport (which used to clip the HUD unreachably).
+    assert.match(css, /min-height: 100svh/);
+    assert.match(css, /height: 100dvh/);
+    assert.match(css, /max-height: 100dvh/);
+    assert.match(css, /overflow: hidden/);
+    assert.doesNotMatch(css, /min-height: 520px/);
+    assert.match(css, /max-height: 560px/, "short windows get a compact chrome");
   });
 
   it("registers the studio route in the shell", () => {

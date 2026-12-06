@@ -6,8 +6,15 @@
 .studio {
   position: relative;
   z-index: 60;
+  /* One visible viewport, exactly. `svh` keeps the smallest height on mobile
+     so the stage never jumps when browser chrome hides; `dvh` caps it so a
+     short landscape window cannot grow the document and let the scene scroll
+     out of frame. */
+  height: 100dvh;
+  max-height: 100dvh;
   min-height: 100svh;
   padding: clamp(0.6rem, 1.6vw, 1.4rem);
+  overflow: hidden;
   background:
     radial-gradient(120% 80% at 50% -10%, rgba(20, 64, 52, 0.55), transparent 60%),
     radial-gradient(90% 60% at 80% 110%, rgba(212, 160, 23, 0.12), transparent 70%),
@@ -19,8 +26,10 @@
   position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
-  height: calc(100svh - clamp(1.2rem, 3.2vw, 2.8rem));
-  min-height: 520px;
+  /* The terrain owns whatever height the viewport actually has — no fixed
+     520px floor that spills past a landscape phone and clips the HUD. */
+  height: 100%;
+  min-height: 0;
   border: 1px solid rgba(212, 160, 23, 0.22);
   border-radius: clamp(14px, 2vw, 22px);
   overflow: hidden;
@@ -253,6 +262,33 @@
      exit pill would sit on top of the travel chips. */
   .exitBar {
     display: none;
+  }
+}
+
+/* Landscape phones and split windows: the viewport is wider than it is tall,
+   so the caption drops its statistics and secondary copy instead of pushing
+   the terrain off-centre. */
+@media (max-height: 560px) {
+  .caption {
+    top: 2.9rem;
+    max-width: min(300px, 44vw);
+    padding: 0.4rem 0.55rem;
+  }
+  .captionText h1 {
+    font-size: 0.9rem;
+    margin: 0.1rem 0;
+  }
+  .captionText p,
+  .captionStats {
+    display: none;
+  }
+  .dock {
+    /* The theatre's travel rail owns the bottom band on short screens; the
+       external dock would land on top of its disclosure line. */
+    display: none;
+  }
+  .exitBar {
+    bottom: 0.45rem;
   }
 }
 

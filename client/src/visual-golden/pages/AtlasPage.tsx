@@ -367,6 +367,18 @@ export function AtlasPage() {
   const observerAvailable = !!observerTerrain && !observerFailed;
   const showObserver = observer3D && observerAvailable && !listMode;
 
+  /* The observer scene is a viewport stage, not inline page content: while it
+     is open the document behind it cannot scroll, so the terrain keeps exactly
+     one size and one centre from the first frame to the last. */
+  useEffect(() => {
+    if (!showObserver) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [showObserver]);
+
   useEffect(() => {
     const firstActive = phase.activeMarkerIds[0];
     if (firstActive) setMarkerId(firstActive);
@@ -614,19 +626,7 @@ export function AtlasPage() {
           </ol>
         ) : (
           <div className={styles.frame} data-visual="atlas-table-frame">
-            {mode === "theatre" ? (
-              showObserver && observerTerrain ? (
-                <Suspense fallback={<div className={styles.observerLoading}>جارٍ تحميل البيئة ثلاثية الأبعاد…</div>}>
-                  <TerrainTheatre3D
-                    scene={observerTerrain}
-                    onExit={() => setObserver3D(false)}
-                    onUnavailable={() => {
-                      setObserverFailed(true);
-                      setObserver3D(false);
-                    }}
-                  />
-                </Suspense>
-              ) : (
+            {mode === "theatre" && !showObserver ? (
                 <LivingTerrainTheatre
                   ref={theatreRef}
                   plate={campaign.plate}
@@ -653,7 +653,6 @@ export function AtlasPage() {
                   }}
                   bounds={[0, 0, 100, 100]}
                 />
-              )
             ) : (
               <LivingTerrainTheatre
                 ref={theatreRef}
@@ -1281,6 +1280,37 @@ export function AtlasPage() {
           <p className={styles.immersiveFoot}>
             حرّك المؤشر لتتنفس اللوحة · Esc للإغلاق · الصوت مُولّد لحظيًا (رياح صحراوية) ولا يعمل إلا باختيارك
           </p>
+        </div>,
+        document.body,
+      ) : null}
+
+      {/* 3D observer — a fixed viewport stage. The terrain must not live in the
+          scrolling stage card: any scroll would move it and any taller card
+          would clip its horizon. Portalled to <body> so no ancestor transform
+          or overflow can change its box while the visitor looks around. */}
+      {showObserver && observerTerrain ? createPortal(
+        <div
+          className={styles.observerLayer}
+          data-visual="atlas-observer-layer"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`مراقب التضاريس ثلاثي الأبعاد — ${campaign.nameAr}`}
+        >
+          <span className={styles.observerCaption}>
+            <Compass size={13} aria-hidden="true" />
+            مراقب التضاريس · {campaign.nameAr}
+          </span>
+          <Suspense fallback={<div className={styles.observerLoading}>جارٍ تحميل البيئة ثلاثية الأبعاد…</div>}>
+            <TerrainTheatre3D
+              scene={observerTerrain}
+              immersive
+              onExit={() => setObserver3D(false)}
+              onUnavailable={() => {
+                setObserverFailed(true);
+                setObserver3D(false);
+              }}
+            />
+          </Suspense>
         </div>,
         document.body,
       ) : null}
