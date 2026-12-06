@@ -5,7 +5,7 @@
     "ledger": [
       "114",
       "1",
-      "0",
+      "40",
       "متاح"
     ],
     "services": 4,
@@ -16,7 +16,7 @@
   },
   "scrolled": {
     "scrollY": 3,
-    "top": 995
+    "top": 98
   },
   "studioButton": {
     "disabled": false,

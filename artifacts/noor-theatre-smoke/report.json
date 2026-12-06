@@ -66,57 +66,90 @@
           "enablejsapi": "1",
           "origin": "http://127.0.0.1:3000"
         },
+        "state": "error",
+        "lateState": "ready",
+        "apiAttached": true,
+        "providerApi": "ready",
+        "samples": [
+          {
+            "seconds": 45,
+            "duration": 2166,
+            "updatedAt": 1796565845974
+          },
+          {
+            "seconds": 45,
+            "duration": 2166,
+            "updatedAt": 1796565845974
+          },
+          {
+            "seconds": 45,
+            "duration": 2166,
+            "updatedAt": 1796565845974
+          }
+        ],
+        "advancing": false
+      },
+      {
+        "candidateId": "youtube:_1Cb8M2bN-E",
+        "frameSrc": "https://www.youtube-nocookie.com/embed/_1Cb8M2bN-E?autoplay=0&rel=0&enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A3000",
+        "srcCheck": {
+          "host": "www.youtube-nocookie.com",
+          "autoplay": "0",
+          "rel": "0",
+          "enablejsapi": "1",
+          "origin": "http://127.0.0.1:3000"
+        },
         "state": "ready",
         "apiAttached": true,
         "providerApi": "ready",
         "samples": [
           {
             "seconds": 19,
-            "duration": 2166,
-            "updatedAt": 1796551436798
+            "duration": 857,
+            "updatedAt": 1796565969484
           },
           {
-            "seconds": 28,
-            "duration": 2166,
-            "updatedAt": 1796551444990
+            "seconds": 27,
+            "duration": 857,
+            "updatedAt": 1796565977481
           },
           {
-            "seconds": 31,
-            "duration": 2166,
-            "updatedAt": 1796551448918
+            "seconds": 35,
+            "duration": 857,
+            "updatedAt": 1796565985382
           }
         ],
         "advancing": true
       }
     ],
     "played": {
-      "candidateId": "youtube:_-zUiPTdPhg",
-      "frameSrc": "https://www.youtube-nocookie.com/embed/_-zUiPTdPhg?autoplay=0&rel=0&enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A3000",
+      "candidateId": "youtube:_1Cb8M2bN-E",
+      "frameSrc": "https://www.youtube-nocookie.com/embed/_1Cb8M2bN-E?autoplay=0&rel=0&enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A3000",
       "samples": [
         {
           "seconds": 19,
-          "duration": 2166,
-          "updatedAt": 1796551436798
+          "duration": 857,
+          "updatedAt": 1796565969484
         },
         {
-          "seconds": 28,
-          "duration": 2166,
-          "updatedAt": 1796551444990
+          "seconds": 27,
+          "duration": 857,
+          "updatedAt": 1796565977481
         },
         {
-          "seconds": 31,
-          "duration": 2166,
-          "updatedAt": 1796551448918
+          "seconds": 35,
+          "duration": 857,
+          "updatedAt": 1796565985382
         }
       ],
-      "savedSeconds": 31
+      "savedSeconds": 35
     }
   },
   "resume": {
-    "chipSeconds": 31,
+    "chipSeconds": 37,
     "afterResume": {
-      "seconds": 55,
-      "duration": 2167
+      "seconds": 59,
+      "duration": 857
     }
   },
   "refused": {

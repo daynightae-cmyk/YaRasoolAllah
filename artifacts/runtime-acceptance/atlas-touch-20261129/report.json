@@ -61,7 +61,9 @@
         "/seerah?chapter=prophet-death&event=prophet-death"
       ],
       "routeNote": "٣ محطة من أصل ١٥ محطة مسجّلة في فصول السيرة تمتد بين أكثر من موضع، فلا تُرسَم دبوساً واحداً عليها، وتُعرض هنا بمحطاتها نفسها.",
-      "overflow": true,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "fitsViewport": true,
       "visible": {
         "top": 101,
         "bottom": 780

@@ -1,14 +1,20 @@
 {
   "desktop": {
-    "before": "المحطة ١ من ١٢",
-    "after": "المحطة ٢ من ١٢",
+    "before": "المحطة ١ من ١٢ · مكة المكرمة",
+    "after": "المحطة ٢ من ١٢ · الأبواء",
     "url": "http://127.0.0.1:3000/atlas?table=open&place=%D8%A7%D9%84%D8%A3%D8%A8%D9%88%D8%A7%D8%A1",
     "selectedPin": "node-7-7",
-    "overflow": true,
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "innerWidth": 1440,
+    "fitsViewport": true,
     "errors": []
   },
   "phone": {
-    "position": "المحطة ١ من ١٢",
-    "overflow": true
+    "position": "المحطة ١ من ١٢ · مكة المكرمة",
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "innerWidth": 390,
+    "fitsViewport": true
   }
 }

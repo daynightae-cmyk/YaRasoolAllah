@@ -1,5 +1,5 @@
 {
-  "origin": "http://127.0.0.1:3000",
+  "origin": "http://127.0.0.1:3100",
   "steps": {
     "gate": {
       "tag": "BUTTON",
@@ -13,14 +13,14 @@
     "flightStart": {
       "flight": "active",
       "x": "0.00",
-      "z": "95.98",
+      "z": "96.00",
       "yaw": "0.000",
       "prompt": ""
     },
     "flightSamples": [
       {
         "flight": "active",
-        "z": 95.98
+        "z": 96
       },
       {
         "flight": "active",
@@ -28,27 +28,11 @@
       },
       {
         "flight": "active",
-        "z": 92.55
-      },
-      {
-        "flight": "active",
         "z": 90.52
       },
       {
         "flight": "active",
-        "z": 87.81
-      },
-      {
-        "flight": "active",
         "z": 84.34
-      },
-      {
-        "flight": "active",
-        "z": 80.41
-      },
-      {
-        "flight": "active",
-        "z": 77.21
       },
       {
         "flight": "active",
@@ -60,19 +44,7 @@
       },
       {
         "flight": "active",
-        "z": 71.62
-      },
-      {
-        "flight": "active",
         "z": 70.79
-      },
-      {
-        "flight": "active",
-        "z": 70.3
-      },
-      {
-        "flight": "active",
-        "z": 70.07
       },
       {
         "flight": "active",
@@ -119,8 +91,44 @@
         "yaw": "0.000",
         "prompt": ""
       }
+    },
+    "touchControls": {
+      "stick": {
+        "x": 84,
+        "y": 756,
+        "w": 132,
+        "h": 132
+      },
+      "before": {
+        "flight": "done",
+        "x": "0.00",
+        "z": "70.00",
+        "yaw": "0.000",
+        "prompt": ""
+      },
+      "during": {
+        "flight": "done",
+        "x": "0.00",
+        "z": "67.46",
+        "yaw": "0.000",
+        "prompt": ""
+      },
+      "movedBy": 2.54
+    },
+    "reducedMotion": {
+      "motion": "reduced",
+      "phase": "active",
+      "flight": "none",
+      "playerX": 0,
+      "playerZ": 70,
+      "overflow": false
     }
   },
   "runtimeErrors": [],
-  "baseOverflow": true
+  "baseLayout": {
+    "scrollWidth": 764,
+    "clientWidth": 764,
+    "innerWidth": 764,
+    "horizontalOverflow": false
+  }
 }
