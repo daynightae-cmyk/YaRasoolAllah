@@ -1,0 +1,46 @@
+{
+  "base": "http://localhost:3000",
+  "results": [
+    {
+      "name": "Bukhari collection opens as a dedicated hall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the first governed sample opens in the book reader",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "font size control changes the real rendered matn",
+      "ok": true,
+      "detail": "20px → 21px"
+    },
+    {
+      "name": "next navigation opens the next governed Bukhari sample",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the note editor accepts text and saves without a fake no-op",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile record index opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile index closes after selecting a record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught runtime errors or console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

@@ -3,6 +3,7 @@ import { registerMp3QuranCatalogRoutes } from "./mp3quran-catalog.js";
 import { registerQuranTranslationRoutes } from "./quran-translations.js";
 import { registerQuranTafsirRoutes } from "./quran-tafsir.js";
 import { registerHadithStatusRoutes } from "./hadith.js";
+import { registerAuthRoutes } from "./auth-routes.js";
 import { registerOpenItiReaderRoutes } from "./openiti-reader.js";
 import { registerOpenLibraryRoutes } from "./open-library.js";
 import { registerIiifRoutes } from "./iiif.js";
@@ -55,6 +56,7 @@ export function createApiApp(): Express {
   registerQuranTafsirRoutes(app);
   registerHadithStatusRoutes(app);
   registerOpenItiReaderRoutes(app);
+  registerAuthRoutes(app);
   registerRoutes(app);
   registerApiNotFound(app);
   app.use(errorHandler);

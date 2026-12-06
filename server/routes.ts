@@ -13,6 +13,7 @@ import {
   type AuthedRequest,
 } from "./auth.js";
 import { registerContentRoutes } from "./content-routes.js";
+import { issueSessionCookie } from "./auth-session.js";
 import { getPersistenceMode } from "./env.js";
 import { registerQuarantinedDemoRoutes } from "./legacy-endpoints.js";
 import { rateLimit } from "./rate-limit.js";
@@ -70,6 +71,7 @@ export function registerRoutes(app: Express): void {
         password: await hashPassword(userData.password),
       });
       const token = signAccessToken({ userId: user.id, username: user.username });
+      issueSessionCookie(res, { userId: user.id, username: user.username });
       res.status(201).json({ token, user: publicUser(user), expiresIn: 60 * 60 * 12 });
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : "Invalid registration";
@@ -88,6 +90,7 @@ export function registerRoutes(app: Express): void {
       }
 
       const token = signAccessToken({ userId: user.id, username: user.username });
+      issueSessionCookie(res, { userId: user.id, username: user.username });
       res.json({ token, user: publicUser(user), expiresIn: 60 * 60 * 12 });
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : "Invalid login";

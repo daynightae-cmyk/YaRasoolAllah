@@ -2,6 +2,7 @@
    Professional book-like layout, scholarly typography, clear development-sample labeling. */
 
 .hall {
+  position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
   height: 100vh;
@@ -40,6 +41,20 @@
 }
 .backBtn:hover { background: rgba(212, 160, 23, 0.15); border-color: #e8c547; transform: translateX(-2px); }
 .backBtn:focus-visible { outline: 3px solid #e8c547; outline-offset: 2px; }
+
+.mobileMenu {
+  display: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  background: rgba(6, 18, 14, 0.8);
+  color: #e8c547;
+  place-items: center;
+  cursor: pointer;
+}
+.mobileMenu:focus-visible { outline: 3px solid #e8c547; outline-offset: 2px; }
 
 .hallIdentity {
   display: flex;
@@ -96,8 +111,9 @@
 }
 @media (max-width: 900px) {
   .hallBody { grid-template-columns: 1fr; }
-  .hallSidebar { position: absolute; inset: 0; z-index: 20; background: #0a1210; transform: translateX(-100%); transition: transform 300ms var(--ease-smooth); }
-  .hallSidebar.open { transform: translateX(0); }
+  .mobileMenu { display: grid; }
+  .hallSidebar { position: absolute; inset: 0; z-index: 20; background: #0a1210; transform: translateX(100%); transition: transform 300ms var(--ease-smooth); }
+  .hallSidebarOpen { transform: translateX(0); }
 }
 
 /* Sidebar — record list with scholarly filters */
@@ -269,10 +285,16 @@
 
 /* Reading book — open book layout */
 .readingBook {
+  animation: pageIn 360ms var(--ease-smooth, ease-out) both;
   flex: 1;
   max-width: 1100px;
   margin: 0 auto;
   width: 100%;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px) rotateX(1.5deg); }
+  to { opacity: 1; transform: translateY(0) rotateX(0); }
 }
 
 .bookHeader {
@@ -329,6 +351,37 @@
 .toolBtn:hover { border-color: #e8c547; background: rgba(212, 160, 23, 0.12); color: #fefdf8; }
 .toolActive { border-color: #e8c547; background: rgba(212, 160, 23, 0.18); color: #fefdf8; }
 
+.readerToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: -0.35rem 0 1rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgba(212, 160, 23, 0.16);
+  border-radius: 12px;
+  background: rgba(4, 12, 10, 0.55);
+}
+.readerNavigation, .fontControls { display: flex; align-items: center; gap: 0.45rem; }
+.readerToolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 34px;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(212, 160, 23, 0.24);
+  border-radius: 8px;
+  background: rgba(6, 18, 14, 0.8);
+  color: #d4c8b0;
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.readerToolbar button:hover:not(:disabled) { border-color: #e8c547; color: #fefdf8; background: rgba(232,197,71,0.1); }
+.readerToolbar button:disabled { opacity: 0.35; cursor: not-allowed; }
+.readerToolbar span { min-width: 48px; text-align: center; color: #8a7d6b; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+
 .bookPages {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -361,7 +414,7 @@
 .matnText {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: var(--reader-font-size, 1.15rem);
   line-height: 2.1;
   color: #fefdf8;
   text-align: justify;
@@ -443,6 +496,7 @@
 .btnPrimary:hover { background: linear-gradient(140deg, #1a7a62, #125340); }
 
 @media (prefers-reduced-motion: reduce) {
+  .readingBook { animation: none; }
   .sampleItem, .filterChips button, .toolBtn, .backBtn, .welcomeLink, .btnGhost, .btnPrimary { transition: none; }
   .sampleItem:hover { transform: none; }
 }

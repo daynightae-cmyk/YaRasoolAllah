@@ -1,7 +1,9 @@
 import { useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { Home, Library, ScrollText, Map, BookOpen, Compass, Clapperboard, Headphones, Users } from "lucide-react";
-import { Search, Bell, Menu, Sun, Moon, Globe, Contrast, ChevronDown, Activity } from "lucide-react";
+import { Search, Bell, Menu, Sun, Moon, Globe, Contrast, ChevronDown, Activity, LogOut, UserRound } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import { friendlyName, providerLabels } from "@/lib/auth-display";
 import { useInstitution, type MotionPreference, type ThemeMode } from "@/visual-golden/lib/institution/store";
 import { workspaceContext } from "@/visual-golden/lib/institution/workspace";
 import { t } from "@/visual-golden/lib/i18n";
@@ -54,6 +56,7 @@ export function InstitutionHeader({ onMenuClick, onSearch, referenceNavigation }
   const setMotion = useInstitution((state) => state.setMotion);
   const setPanel = useInstitution((state) => state.setPanel);
   const [pathname] = useLocation();
+  const { user, signOut } = useAuth();
   const navigationLinks = pathname === "/noor" ? THEATRE_NAVIGATION : REFERENCE_NAVIGATION;
   const workspace = workspaceContext(pathname);
   const preferencesRef = useRef<HTMLDetailsElement>(null);
@@ -159,11 +162,20 @@ export function InstitutionHeader({ onMenuClick, onSearch, referenceNavigation }
           </span>
 
           <div className={styles.userChip}>
-            <div className={styles.userAvatar} aria-hidden="true">{lang === "ar" ? "ز" : "G"}</div>
-            <div className={styles.userInfo}>
-              <span className={styles.userName}>{t(lang, "welcome")}</span>
-              <span className={styles.userRole}>{t(lang, "guest")}</span>
-            </div>
+            <Link href="/access" className={styles.userLink} aria-label={user ? "إدارة العضوية" : "تسجيل الدخول"}>
+              <div className={styles.userAvatar} aria-hidden="true">
+                {user ? friendlyName(user).trim().charAt(0).toUpperCase() : <UserRound size={16} aria-hidden="true" />}
+              </div>
+              <div className={styles.userInfo}>
+                <span className={styles.userName}>{user ? friendlyName(user) : t(lang, "welcome")}</span>
+                <span className={styles.userRole}>{user ? providerLabels(user.providers) : t(lang, "guest")}</span>
+              </div>
+            </Link>
+            {user ? (
+              <button type="button" className={styles.authLogout} onClick={() => void signOut()} aria-label={lang === "ar" ? "تسجيل الخروج" : "Sign out"} title={lang === "ar" ? "تسجيل الخروج" : "Sign out"}>
+                <LogOut size={14} aria-hidden="true" />
+              </button>
+            ) : null}
           </div>
         </div>
       </div>

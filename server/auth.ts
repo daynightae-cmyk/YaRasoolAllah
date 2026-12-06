@@ -2,6 +2,7 @@ import { createHmac, randomBytes, scrypt as scryptCallback, timingSafeEqual } fr
 import { promisify } from "node:util";
 import type { NextFunction, Request, Response } from "express";
 import { getJwtSecret } from "./env.js";
+import { parseCookies, SESSION_COOKIE } from "./cookies.js";
 
 const scrypt = promisify(scryptCallback);
 const SCRYPT_KEYLEN = 32;
@@ -113,7 +114,10 @@ export function verifyAccessToken(token: string): AuthUser {
 
 export function authenticateToken(req: Request, res: Response, next: NextFunction): void {
   const header = req.headers.authorization;
-  const token = header?.startsWith("Bearer ") ? header.slice("Bearer ".length).trim() : "";
+  const bearer = header?.startsWith("Bearer ") ? header.slice("Bearer ".length).trim() : "";
+  // Browser sessions from the access portal arrive as an httpOnly cookie.
+  const cookieToken = parseCookies(req)[SESSION_COOKIE];
+  const token = bearer || cookieToken || "";
 
   if (!token) {
     res.status(401).json({ message: "Access token required", requestId: req.requestId });

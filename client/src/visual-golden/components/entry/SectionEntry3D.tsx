@@ -52,6 +52,7 @@ interface DoorComponentProps {
 }
 
 const SEEN_PREFIX = "yra-door3d-v2-seen-";
+const PORTAL_SEEN_KEY = "yra-portal-seen-v1";
 
 function DoorUnavailable({ onEntered }: DoorComponentProps) {
   useEffect(() => {
@@ -70,7 +71,8 @@ const DoorSimulation3D = lazy<ComponentType<DoorComponentProps>>(() =>
 
 function hasSeenDoor(wing: Wing): boolean {
   try {
-    return sessionStorage.getItem(`${SEEN_PREFIX}${wing}`) === "1";
+    const key = `${SEEN_PREFIX}${wing}`;
+    return localStorage.getItem(key) === "1" || sessionStorage.getItem(key) === "1";
   } catch {
     return false;
   }
@@ -124,6 +126,7 @@ function splashCeremonyActive(): boolean {
   if (query.get("ceremony") === "0") return false;
   if (query.get("ceremony") === "1") return true;
   try {
+    if (localStorage.getItem(PORTAL_SEEN_KEY) === "1") return false;
     return sessionStorage.getItem("yra-splash") !== "1";
   } catch {
     return false;
@@ -187,7 +190,9 @@ export function SectionEntry3D({
 
   const rememberEntry = useCallback(() => {
     try {
-      sessionStorage.setItem(`${SEEN_PREFIX}${wing}`, "1");
+      const key = `${SEEN_PREFIX}${wing}`;
+      sessionStorage.setItem(key, "1");
+      localStorage.setItem(key, "1");
     } catch {
       // Storage may be unavailable; the route remains directly accessible.
     }

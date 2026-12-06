@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link } from "wouter";
 import {
   ArrowLeft,
@@ -8,6 +8,9 @@ import {
   Filter,
   GraduationCap,
   Loader2,
+  Menu,
+  Minus,
+  Plus,
   Bookmark,
   BookmarkCheck,
   Search,
@@ -36,6 +39,20 @@ import styles from "./HadithCollectionHall.module.css";
 
 const BOOKMARK_KEY = "hadith-hall-bookmarks-v1";
 
+interface ReaderPreferences {
+  fontSize?: number;
+  lastSampleId?: string;
+}
+
+function safeReadPreferences(collectionId: string): ReaderPreferences {
+  try {
+    const raw = localStorage.getItem(`hadith-reader-preferences-v1:${collectionId}`);
+    return raw ? (JSON.parse(raw) as ReaderPreferences) : {};
+  } catch {
+    return {};
+  }
+}
+
 function safeReadBookmarks(): string[] {
   try {
     const raw = localStorage.getItem(BOOKMARK_KEY);
@@ -55,37 +72,43 @@ function ReadingBook({
   collection,
   activeSample,
   activeBookmarked,
-  bookmarks,
   matnCopy,
   linkCopy,
-  noteOpen,
-  noteDraft,
+  fontSize,
+  onFontSizeChange,
+  position,
+  total,
+  onPrevious,
+  onNext,
   onToggleBookmark,
   onCopyMatn,
   onCopyLink,
   onNoteOpen,
-  onSaveRecordNote,
-  onCloseNote,
 }: {
   collection: HadithCollection;
   activeSample: HadithRecord;
   activeBookmarked: boolean;
-  bookmarks: string[];
   matnCopy: "idle" | "copied" | "error";
   linkCopy: "idle" | "copied" | "error";
-  noteOpen: boolean;
-  noteDraft: string;
+  fontSize: number;
+  onFontSizeChange: (delta: number) => void;
+  position: number;
+  total: number;
+  onPrevious: () => void;
+  onNext: () => void;
   onToggleBookmark: () => void;
   onCopyMatn: () => void;
   onCopyLink: () => void;
   onNoteOpen: () => void;
-  onSaveRecordNote: () => void;
-  onCloseNote: () => void;
 }) {
   const links = useMemo(() => establishedSeerahLinks(activeSample.id), [activeSample.id]);
 
   return (
-    <article className={styles.readingBook} data-visual="hadith-reading-book">
+    <article
+      className={styles.readingBook}
+      data-visual="hadith-reading-book"
+      style={{ "--reader-font-size": `${fontSize}px` } as CSSProperties}
+    >
       <div className={styles.bookHeader}>
         <div className={styles.bookIdentity}>
           <span className={styles.bookBadge}>عينة تطوير — قيد المراجعة التحريرية</span>
@@ -117,6 +140,27 @@ function ReadingBook({
           </button>
           <button type="button" className={styles.toolBtn} onClick={onNoteOpen}>
             <GraduationCap size={14} aria-hidden="true" /> ملاحظة
+          </button>
+        </div>
+      </div>
+
+      <div className={styles.readerToolbar} aria-label="أدوات قراءة الكتاب">
+        <div className={styles.readerNavigation}>
+          <button type="button" onClick={onPrevious} disabled={position <= 0} aria-label="السجل السابق">
+            <ChevronRight size={16} aria-hidden="true" /> السابق
+          </button>
+          <span aria-live="polite">{position + 1} / {total}</span>
+          <button type="button" onClick={onNext} disabled={position >= total - 1} aria-label="السجل التالي">
+            التالي <ChevronLeft size={16} aria-hidden="true" />
+          </button>
+        </div>
+        <div className={styles.fontControls} aria-label="حجم خط القراءة">
+          <button type="button" onClick={() => onFontSizeChange(-1)} disabled={fontSize <= 16} aria-label="تصغير الخط">
+            <Minus size={14} aria-hidden="true" /> A
+          </button>
+          <span>{fontSize}</span>
+          <button type="button" onClick={() => onFontSizeChange(1)} disabled={fontSize >= 32} aria-label="تكبير الخط">
+            A <Plus size={14} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -197,12 +241,14 @@ function WelcomeBook({ collection, samples }: { collection: HadithCollection; sa
 function NoteOverlay({
   activeSample,
   noteDraft,
+  onNoteDraftChange,
   noteOpen,
   onCloseNote,
   onSaveRecordNote,
 }: {
   activeSample: HadithRecord | null;
   noteDraft: string;
+  onNoteDraftChange: (value: string) => void;
   noteOpen: boolean;
   onCloseNote: () => void;
   onSaveRecordNote: () => void;
@@ -214,8 +260,9 @@ function NoteOverlay({
       <div className={styles.noteCard} onClick={(e) => e.stopPropagation()}>
         <h3 id="note-title">ملاحظة دراسية</h3>
         <textarea
+          aria-label="ملاحظة دراسية"
           value={noteDraft}
-          onChange={(e) => { /* handled by parent */ }}
+          onChange={(e) => onNoteDraftChange(e.target.value)}
           placeholder="اكتب ملاحظتك هنا... ستحفظ مع نص الحديث المرجعي."
           rows={6}
         />
@@ -231,11 +278,18 @@ function NoteOverlay({
 export function HadithCollectionHall({ collection, samples, onClose }: Props) {
   const recordReadingProgress = useInstitution((state) => state.recordReadingProgress);
   const addNote = useInstitution((state) => state.addNote);
+  const [initialPreferences] = useState(() => safeReadPreferences(collection.id));
 
   const [q, setQ] = useState("");
   const [bookmarkFilter, setBookmarkFilter] = useState<"all" | "saved">("all");
   const [gradeFilter, setGradeFilter] = useState<"all" | "sahih" | "hasan" | "other">("all");
-  const [activeSample, setActiveSample] = useState<HadithRecord | null>(null);
+  const [activeSample, setActiveSample] = useState<HadithRecord | null>(() =>
+    samples.find((sample) => sample.id === initialPreferences.lastSampleId) ?? null,
+  );
+  const [fontSize, setFontSize] = useState(() =>
+    Math.min(32, Math.max(16, initialPreferences.fontSize ?? 20)),
+  );
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [bookmarks, setBookmarks] = useState<string[]>(() => safeReadBookmarks());
   const [matnCopy, setMatnCopy] = useState<"idle" | "copied" | "error">("idle");
   const [linkCopy, setLinkCopy] = useState<"idle" | "copied" | "error">("idle");
@@ -260,6 +314,40 @@ export function HadithCollectionHall({ collection, samples, onClose }: Props) {
   }, [samples, q, bookmarkFilter, gradeFilter, bookmarks]);
 
   const activeBookmarked = activeSample ? bookmarks.includes(activeSample.id) : false;
+  const activeIndex = activeSample ? filteredSamples.findIndex((sample) => sample.id === activeSample.id) : -1;
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        `hadith-reader-preferences-v1:${collection.id}`,
+        JSON.stringify({ fontSize, lastSampleId: activeSample?.id ?? null }),
+      );
+    } catch {
+      // Reading remains fully functional when storage is unavailable.
+    }
+  }, [activeSample?.id, collection.id, fontSize]);
+
+  useEffect(() => {
+    if (!activeSample) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      const index = filteredSamples.findIndex((sample) => sample.id === activeSample.id);
+      const next = filteredSamples[index + (event.key === "ArrowLeft" ? 1 : -1)];
+      if (!next) return;
+      event.preventDefault();
+      setActiveSample(next);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeSample, filteredSamples]);
+
+  function goRelative(delta: number) {
+    const index = filteredSamples.findIndex((sample) => sample.id === activeSample?.id);
+    const next = filteredSamples[index + delta];
+    if (next) setActiveSample(next);
+  }
 
   useEffect(() => {
     if (!activeSample) return;
@@ -269,8 +357,8 @@ export function HadithCollectionHall({ collection, samples, onClose }: Props) {
       path: `/hadith?collection=${collection.id}&sample=${activeSample.id}`,
       titleAr: `دار ${collection.nameAr}`,
       titleEn: `${collection.nameEn} Hall`,
-      locationAr: `${collection.nameAr} · حديث رقم {activeSample.hadithNumber}`,
-      locationEn: `${collection.nameEn} · Hadith {activeSample.hadithNumber}`,
+      locationAr: `${collection.nameAr} · حديث رقم ${activeSample.hadithNumber}`,
+      locationEn: `${collection.nameEn} · Hadith ${activeSample.hadithNumber}`,
       completed: null,
       total: null,
       unitAr: "حديثًا",
@@ -320,6 +408,16 @@ export function HadithCollectionHall({ collection, samples, onClose }: Props) {
   return (
     <div className={styles.hall} data-collection={collection.id} data-visual="hadith-collection-hall">
       <header className={styles.hallHeader}>
+        <button
+          type="button"
+          className={styles.mobileMenu}
+          onClick={() => setSidebarOpen((value) => !value)}
+          aria-expanded={sidebarOpen}
+          aria-controls="hadith-hall-sidebar"
+          aria-label={sidebarOpen ? "إغلاق فهرس السجلات" : "فتح فهرس السجلات"}
+        >
+          {sidebarOpen ? <ArrowLeft size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+        </button>
         <button type="button" className={styles.backBtn} onClick={onClose} aria-label="العودة للكتب">
           <ArrowLeft size={18} aria-hidden="true" />
         </button>
@@ -337,7 +435,12 @@ export function HadithCollectionHall({ collection, samples, onClose }: Props) {
       </header>
 
       <div className={styles.hallBody}>
-        <aside className={styles.hallSidebar} ref={listRef} aria-label="سجلات القاعة">
+        <aside
+          id="hadith-hall-sidebar"
+          className={`${styles.hallSidebar} ${sidebarOpen ? styles.hallSidebarOpen : ""}`}
+          ref={listRef}
+          aria-label="سجلات القاعة"
+        >
           <div className={styles.searchBar}>
             <Search size={16} aria-hidden="true" />
             <label htmlFor="hall-search" style={VISUALLY_HIDDEN_LABEL_STYLE}>البحث داخل القاعة</label>
@@ -376,7 +479,11 @@ export function HadithCollectionHall({ collection, samples, onClose }: Props) {
                   key={sample.id}
                   type="button"
                   className={`${styles.sampleItem} ${activeSample?.id === sample.id ? styles.sampleActive : ""} ${bookmarks.includes(sample.id) ? styles.sampleBookmarked : ""}`}
-                  onClick={() => { setActiveSample(sample); studyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+                  onClick={() => {
+                    setActiveSample(sample);
+                    setSidebarOpen(false);
+                    studyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
                   aria-pressed={activeSample?.id === sample.id}
                 >
                   <span className={styles.sampleNumber}>حديث {sample.hadithNumber}</span>
@@ -393,20 +500,22 @@ export function HadithCollectionHall({ collection, samples, onClose }: Props) {
         <main className={styles.hallMain} ref={studyRef} aria-label="قاعة القراءة">
           {activeSample ? (
             <ReadingBook
+              key={activeSample.id}
               collection={collection}
               activeSample={activeSample}
               activeBookmarked={activeBookmarked}
-              bookmarks={bookmarks}
               matnCopy={matnCopy}
               linkCopy={linkCopy}
-              noteOpen={noteOpen}
-              noteDraft={noteDraft}
+              fontSize={fontSize}
+              onFontSizeChange={(delta) => setFontSize((value) => Math.min(32, Math.max(16, value + delta)))}
+              position={Math.max(0, activeIndex)}
+              total={filteredSamples.length}
+              onPrevious={() => goRelative(-1)}
+              onNext={() => goRelative(1)}
               onToggleBookmark={toggleBookmark}
               onCopyMatn={copyMatn}
               onCopyLink={copyLink}
               onNoteOpen={() => setNoteOpen(true)}
-              onSaveRecordNote={saveRecordNote}
-              onCloseNote={() => setNoteOpen(false)}
             />
           ) : (
             <WelcomeBook collection={collection} samples={samples} />
@@ -417,6 +526,7 @@ export function HadithCollectionHall({ collection, samples, onClose }: Props) {
       <NoteOverlay
         activeSample={activeSample}
         noteDraft={noteDraft}
+        onNoteDraftChange={setNoteDraft}
         noteOpen={noteOpen}
         onCloseNote={() => setNoteOpen(false)}
         onSaveRecordNote={saveRecordNote}

@@ -17,19 +17,18 @@ import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-mo
 import { workspaceContext } from "@/visual-golden/lib/institution/workspace";
 import styles from "./shell.module.css";
 
+const PORTAL_SEEN_KEY = "yra-portal-seen-v1";
+
 function shouldShowSplash(): boolean {
-  // A page load always begins at the gate. The ceremony owns its own close,
-  // and the session flag only skips it after an in-app visit - a reload is a
-  // fresh arrival, not a silent bypass of the entrance.
+  // The portal is a once-per-browser arrival, not a reload gate. Explicit
+  // query parameters remain an intentional replay/escape hatch for QA and for
+  // visitors who want to experience the ceremony again.
   if (typeof window === "undefined") return false;
   const query = new URLSearchParams(window.location.search);
   if (query.get("ceremony") === "0") return false;
   if (query.get("ceremony") === "1") return true;
-  const navigation = performance.getEntriesByType("navigation")[0] as
-    | PerformanceNavigationTiming
-    | undefined;
-  if (!navigation || navigation.type === "reload") return true;
   try {
+    if (localStorage.getItem(PORTAL_SEEN_KEY) === "1") return false;
     return sessionStorage.getItem("yra-splash") !== "1";
   } catch {
     return true;
@@ -70,6 +69,7 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   const closeSplash = useCallback(() => {
     try {
       sessionStorage.setItem("yra-splash", "1");
+      localStorage.setItem(PORTAL_SEEN_KEY, "1");
     } catch {
       // Storage can be unavailable; the ceremony may still close.
     }

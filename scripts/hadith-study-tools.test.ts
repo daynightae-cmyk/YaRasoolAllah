@@ -21,6 +21,8 @@ const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 describe("hadith archive study tools", () => {
   const page = read("client/src/visual-golden/pages/HadithPage.tsx");
   const css = read("client/src/visual-golden/pages/HadithPage.module.css");
+  const hall = read("client/src/visual-golden/components/hadith/HadithCollectionHall.tsx");
+  const hallCss = read("client/src/visual-golden/components/hadith/HadithCollectionHall.module.css");
 
   it("cross-links derive only from established Seerah hadithRefs", () => {
     // bukhari-1 is cited by a real governed Seerah event.
@@ -86,5 +88,37 @@ describe("hadith archive study tools", () => {
     assert.match(page, /ليست متنًا إنتاجيًا/);
     assert.match(page, /السلسلة الكاملة غير متوفرة كبنية بيانات/);
     assert.match(page, /الأعداد المعروضة على بطاقات المصنفات هي أعداد ببليوغرافية/);
+  });
+
+  it("the collection hall note editor is a real controlled textarea", () => {
+    assert.match(hall, /value=\{noteDraft\}/);
+    assert.match(hall, /onChange=\{\(e\) => onNoteDraftChange\(e\.target\.value\)\}/);
+    assert.doesNotMatch(hall, /handled by parent/);
+    assert.match(hall, /aria-label="ملاحظة دراسية"/);
+  });
+
+  it("reader preferences persist font size and the last opened record", () => {
+    assert.match(hall, /hadith-reader-preferences-v1/);
+    assert.match(hall, /lastSampleId/);
+    assert.match(hall, /JSON\.stringify\(\{ fontSize, lastSampleId: activeSample\?\.id \?\? null \}\)/);
+    assert.match(hall, /initialPreferences\.lastSampleId/);
+    assert.match(hallCss, /font-size: var\(--reader-font-size, 1\.15rem\)/);
+  });
+
+  it("the reader supports previous-next controls and RTL keyboard navigation", () => {
+    assert.match(hall, /onPrevious=\{\(\) => goRelative\(-1\)\}/);
+    assert.match(hall, /onNext=\{\(\) => goRelative\(1\)\}/);
+    assert.match(hall, /event\.key !== "ArrowLeft" && event\.key !== "ArrowRight"/);
+    assert.match(hall, /event\.key === "ArrowLeft" \? 1 : -1/);
+    assert.match(hallCss, /\.readerToolbar/);
+  });
+
+  it("the mobile record index is reachable and closes after selection", () => {
+    assert.match(hall, /aria-controls="hadith-hall-sidebar"/);
+    assert.match(hall, /aria-expanded=\{sidebarOpen\}/);
+    assert.match(hall, /setSidebarOpen\(false\)/);
+    assert.match(hallCss, /\.mobileMenu/);
+    assert.match(hallCss, /\.hallSidebarOpen/);
+    assert.match(hallCss, /@media \(max-width: 900px\)/);
   });
 });

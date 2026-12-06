@@ -5,6 +5,7 @@ import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "./components/ThemeProvider";
+import { AuthProvider } from "./contexts/AuthContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { ProgressProvider } from "./contexts/ProgressContext";
 import { BabAlsamaaProvider, useBabAlsamaa } from "./hooks/useBabAlsamaa";
@@ -34,6 +35,7 @@ const DashboardPage = lazy(() => import("./pages/DashboardPage"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 
 const VisualHomePage = lazy(() => import("@/visual-golden/pages/HomePage").then((m) => ({ default: m.HomePage })));
+const AccessPage = lazy(() => import("@/visual-golden/pages/AccessPage"));
 const VisualLibraryPage = lazy(() => import("@/visual-golden/pages/LibraryPage").then((m) => ({ default: m.LibraryPage })));
 const VisualQuranPage = lazy(() => import("@/visual-golden/pages/QuranPage").then((m) => ({ default: m.QuranPage })));
 const VisualTafsirPage = lazy(() => import("@/visual-golden/pages/TafsirPage").then((m) => ({ default: m.TafsirPage })));
@@ -70,6 +72,7 @@ function AppContent() {
   const { isOpen, closeBab, triggerContext } = useBabAlsamaa();
   const [location] = useLocation();
   const isVisualRoute = isCanonicalVisualPath(location);
+  const isAccessRoute = location === "/access" || location === "/login";
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
 
   useEffect(() => {
@@ -85,7 +88,8 @@ function AppContent() {
     } catch {
       setShowWelcomeModal(false);
     }
-  }, [location]);
+    // Mount-only: route changes must never reopen a dismissed welcome dialog.
+  }, []);
 
   const handleCloseWelcomeModal = () => {
     setShowWelcomeModal(false);
@@ -100,6 +104,12 @@ function AppContent() {
     <>
       <Suspense fallback={<div className="min-h-screen grid place-items-center" role="status">جاري فتح الصفحة…</div>}>
       <Switch>
+        <Route path="/access">
+          {() => <AccessPage />}
+        </Route>
+        <Route path="/login">
+          {() => <Redirect to="/access" />}
+        </Route>
         <Route path="/">
           {() => <VisualRoute><VisualHomePage /></VisualRoute>}
         </Route>
@@ -251,7 +261,7 @@ function AppContent() {
       </Switch>
       </Suspense>
 
-      {!isVisualRoute && (
+      {!isVisualRoute && !isAccessRoute && (
         <Suspense fallback={null}>
         <>
           <BabAlsamaa
@@ -274,6 +284,7 @@ function AppContent() {
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
+      <AuthProvider>
       <ThemeProvider>
         <LanguageProvider>
           <ProgressProvider>
@@ -298,6 +309,7 @@ export default function App() {
           </ProgressProvider>
         </LanguageProvider>
       </ThemeProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

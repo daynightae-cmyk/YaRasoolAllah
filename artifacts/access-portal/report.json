@@ -1,0 +1,121 @@
+{
+  "base": "http://localhost:3000",
+  "at": "2026-12-06T00:52:04.821Z",
+  "results": [
+    {
+      "name": "provider discovery",
+      "ok": true,
+      "detail": "{\"google\":{\"enabled\":true},\"phone\":{\"enabled\":true,\"smsProvider\":\"dev\"},\"rpID\":\"localhost\"}"
+    },
+    {
+      "name": "google authorize redirect",
+      "ok": true,
+      "detail": "client_id=312019380062… redirect_uri=http://localhost:3000/api/auth/google/callback"
+    },
+    {
+      "name": "google state cookie",
+      "ok": true,
+      "detail": "1 cookie(s)"
+    },
+    {
+      "name": "desktop /access renders",
+      "ok": true,
+      "detail": "1440×1000"
+    },
+    {
+      "name": "tablet /access renders",
+      "ok": true,
+      "detail": "768×1024"
+    },
+    {
+      "name": "mobile /access has no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "phone OTP issued via dev adapter",
+      "ok": true,
+      "detail": "code length 6"
+    },
+    {
+      "name": "dev code chip fills the OTP input",
+      "ok": true,
+      "detail": "6-digit dev code accepted (redacted)"
+    },
+    {
+      "name": "phone OTP signs the reader in",
+      "ok": true,
+      "detail": "test identity verified (number redacted)"
+    },
+    {
+      "name": "session cookie is httpOnly",
+      "ok": true,
+      "detail": "sameSite=Lax secure=false"
+    },
+    {
+      "name": "session survives a full reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "logout returns to anonymous",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "virtual platform authenticator attached",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passkey registration creates a resident credential",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "passkey registration signs the reader in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passwordless passkey login succeeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "biometric (platform UV required) verification succeeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "forced ceremony renders on first arrival",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ceremony records the browser-level marker",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "a normal revisit never replays the ceremony",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reload never replays the ceremony",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "navigating to another wing never replays the ceremony",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/access has no uncaught runtime errors or console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
