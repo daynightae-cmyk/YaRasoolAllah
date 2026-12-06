@@ -135,8 +135,11 @@ and the world falls back to procedural — fail-closed, never fail-open.
    entry (§5 gate), and exposes `resolveAsset(worldId, subjectClass)`. On an empty
    or invalid manifest it returns `null` and the existing procedural path is used
    unchanged — the current worlds must not change while the manifest is empty.
-2. **World wiring (opt-in):** a world may declare which asset ids it accepts; if
-   none resolve, behaviour is byte-for-byte the procedural world today.
+2. **World wiring (opt-in):** a world's acceptance is a **code-side registry**
+   (`WORLD_MODEL_ASSET_OPT_IN`) — the manifest is the **rights gate**, the code
+   is the **capability**. It ships empty, so no world accepts any asset and
+   behaviour is byte-for-byte the procedural world today. *(Accepted
+   implementation choice — `aa4eead`.)*
 3. **Tests that lock the boundary:**
    - empty manifest ⇒ `resolveAsset() === null` and world output is unchanged;
    - a malformed/invalid-license entry is ignored (fail-closed);
