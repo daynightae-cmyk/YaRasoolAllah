@@ -122,7 +122,7 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 | ID | Blocker | Status |
 | --- | --- | --- |
 | B1 | **Production database persistence.** No authorized `DATABASE_URL`/`JWT_SECRET` channel exists: no `.env` (only `.env.example`), no process env, no GitHub repo/Environment secret or variable, no Vercel/Replit CLI auth, no local Postgres/Docker. The owner's ChatGPT→Replit connector is **not exposed to this harness**, and the in-app browser session is **not signed into Replit** (`/dashboard` → 404, sign-in gate). Production keeps failing closed (`RUNTIME_CONFIG_MISSING`). The owner has ruled that no authorized channel exists. | **BLOCKED** — do not ask the owner again |
-| B2 | **Human scholarly sign-off.** `review:seerah` = 0/206 human-signed. | **BLOCKED** |
+| B2 | **Human scholarly sign-off.** `review:seerah` = 0/206 human-signed (101 events · 58 people · 32 places · 15 sources). Reviewer protocol + exact sign-off format in `SEERAH_REVIEWER_PROTOCOL.md`; the fail-safe sign-off intake is buildable now (child). Closing a record requires a named human reviewer, role, date and decision — never an agent. | **BLOCKED** (named humans) · SPEC written |
 
 ### H.D — Al-Aws delivery (continuation batch)
 
