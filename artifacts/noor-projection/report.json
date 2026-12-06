@@ -1,0 +1,34 @@
+{
+  "origin": "http://127.0.0.1:4331",
+  "candidateId": "youtube:_-zUiPTdPhg",
+  "chromeHeadless": true,
+  "interactive": {
+    "state": "ready",
+    "src": "https://www.youtube-nocookie.com/embed/_-zUiPTdPhg?autoplay=0&rel=0&enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A4331",
+    "w": 590,
+    "h": 288,
+    "display": "block"
+  },
+  "explore": {
+    "framePresent": true,
+    "sameNode": true,
+    "display": "block",
+    "visibility": "visible",
+    "w": 308,
+    "h": 105,
+    "roomView": "explore",
+    "projected": {
+      "left": "468.8280609675486px",
+      "top": "280.5602339859133px",
+      "width": "312.0030828749742px",
+      "height": "113.20184299943469px"
+    },
+    "threeState": "running"
+  },
+  "backToInteractive": {
+    "framePresent": true,
+    "sameNode": true,
+    "display": "block"
+  },
+  "runtimeErrors": []
+}

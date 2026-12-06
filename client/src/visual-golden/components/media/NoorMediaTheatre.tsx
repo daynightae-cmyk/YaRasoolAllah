@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import {
   BookOpenText,
@@ -72,7 +72,7 @@ import {
 } from "@/visual-golden/services/media/watch-progress";
 import { recordMediaCategory } from "@/visual-golden/services/media/taxonomy";
 import type { MediaDiscoveryRecord } from "@/visual-golden/services/media/types";
-import type { HallScreenState, HallView } from "@/visual-golden/components/three/CinematicHall";
+import type { HallScreenRect, HallScreenState, HallView } from "@/visual-golden/components/three/CinematicHall";
 import type { KidsRemoteCommand } from "@/visual-golden/components/kids-tv/KidsRemote";
 import { art } from "@/visual-golden/mock/art";
 import styles from "./NoorMediaTheatre.module.css";
@@ -229,6 +229,19 @@ export function NoorMediaTheatre() {
   const [screenOff, setScreenOff] = useState(false);
   const [volume, setVolume] = useState(72);
   const screenRef = useRef<HTMLDivElement>(null);
+  const roomRef = useRef<HTMLDivElement>(null);
+  // The 3D hall publishes its stage-screen rectangle every rendered frame; the
+  // live provider frame is pinned to it so the program stays on the hall's own
+  // screen while the reader explores the room. Written straight to the DOM (no
+  // React state) so a moving camera never triggers a re-render.
+  const applyScreenRect = useCallback((rect: HallScreenRect) => {
+    const room = roomRef.current;
+    if (!room) return;
+    room.style.setProperty("--hall-screen-left", `${rect.left}px`);
+    room.style.setProperty("--hall-screen-top", `${rect.top}px`);
+    room.style.setProperty("--hall-screen-width", `${rect.width}px`);
+    room.style.setProperty("--hall-screen-height", `${rect.height}px`);
+  }, []);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const fullscreenRequestRef = useRef(0);
   const fullscreen = fullscreenMode !== null;
@@ -756,7 +769,12 @@ export function NoorMediaTheatre() {
       data-selected-series={selected?.series_name ?? ""}
       data-watch-progress-count={Object.keys(watchProgress).length}
     >
-      <div className={styles.room} data-view={plainView ? "interactive" : view} data-plain={plainView}>
+      <div
+        ref={roomRef}
+        className={styles.room}
+        data-view={plainView ? "interactive" : view}
+        data-plain={plainView}
+      >
       {!plainView ? <Suspense fallback={null}>
         <CinematicHall
           room="noor"
@@ -764,6 +782,7 @@ export function NoorMediaTheatre() {
           illuminated={illuminated}
           audience
           screenState={screenState}
+          onScreenRect={applyScreenRect}
         />
       </Suspense> : null}
       <header className={styles.masthead}>
@@ -792,7 +811,7 @@ export function NoorMediaTheatre() {
           <button type="button" aria-controls="noor-playlist-panel" aria-expanded={playlistOpen} onClick={() => setPlaylistOpen((value) => !value)}>قائمة التشغيل</button>
         </> : null}
       </div>
-      <section className={styles.cinema} aria-label="قاعة مسرح النور" hidden={view === "explore"} data-topics={view === "interactive" && topicsOpen} data-playlist={view === "interactive" && playlistOpen}>
+      <section className={styles.cinema} aria-label="قاعة مسرح النور" data-hall-view={view} data-topics={view === "interactive" && topicsOpen} data-playlist={view === "interactive" && playlistOpen}>
         <div className={styles.hallLight} aria-hidden="true" />
         <div className={styles.hallGrid}>
           <aside id="noor-topics-panel" hidden={view !== "interactive" || !topicsOpen} className={`${styles.glassPanel} ${styles.topics}`} aria-labelledby="noor-topics-title">
@@ -1120,7 +1139,7 @@ export function NoorMediaTheatre() {
           </aside>
         </div>
 
-        <div className={styles.filterDeck} hidden={view === "cinema"}>
+        <div className={styles.filterDeck} hidden={view !== "interactive"}>
           <label className={styles.searchBox}>
             <Search size={18} aria-hidden />
             <span className="sr-only">ابحث في مسرح النور</span>

@@ -12,6 +12,14 @@ export type HallView = "explore" | "interactive" | "cinema";
 /** The playback state of the screen that lights the hall. */
 export type HallScreenState = "standby" | "loading" | "live" | "fault";
 
+/** The stage screen's projected rectangle, in host CSS pixels. */
+export interface HallScreenRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
 interface HallProps {
   room: "noor" | "quran";
   view: HallView;
@@ -20,6 +28,13 @@ interface HallProps {
   audience?: boolean;
   /** Which light the screen on stage is casting into the hall. */
   screenState?: HallScreenState;
+  /**
+   * Reports the stage screen's projected rectangle each rendered frame, so the
+   * live provider frame can stay pinned to it while the reader explores the
+   * hall. Without this, the program is hidden exactly when the room is being
+   * explored.
+   */
+  onScreenRect?: (rect: HallScreenRect) => void;
 }
 
 interface HallHandle extends ThreeSceneHandle {
@@ -56,6 +71,7 @@ export default function CinematicHall({
   illuminated,
   audience = false,
   screenState = "standby",
+  onScreenRect,
 }: HallProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const runtimeRef = useRef<ThreeRuntime | null>(null);
@@ -63,6 +79,8 @@ export default function CinematicHall({
   const viewRef = useRef(view);
   const lightingRef = useRef(illuminated);
   const screenStateRef = useRef(screenState);
+  const onScreenRectRef = useRef(onScreenRect);
+  onScreenRectRef.current = onScreenRect;
   const motion = useEffectiveMotion();
   const [state, setState] = useState<ThreeRuntimeState>("idle");
 
@@ -292,7 +310,7 @@ export default function CinematicHall({
             screenPositions.setZ(index, (screenPositions.getX(index) / 7.9) ** 2 * .72);
           }
           screen.computeVertexNormals();
-          add(screen, led, 0, 5.15, -16.2);
+          const screenMesh = add(screen, led, 0, 5.15, -16.2);
           for (const y of [2.29, 8.02]) {
             const points = Array.from({ length: 17 }, (_, index) => {
               const x = (index / 16 - .5) * 15.94;
@@ -460,6 +478,42 @@ export default function CinematicHall({
               figure.headPivot.rotation.x = -0.06 + Math.sin(elapsed * figure.speed + figure.phase * 1.7) * .022;
             }
           };
+          // Project the stage screen's four corners so a DOM surface can be
+          // pinned exactly over it. Read after the renderer updates the world
+          // matrices, so the rectangle matches what is on screen this frame.
+          const screenCorners = [
+            new THREE.Vector3(-7.9, 2.825, 0),
+            new THREE.Vector3(7.9, 2.825, 0),
+            new THREE.Vector3(7.9, -2.825, 0),
+            new THREE.Vector3(-7.9, -2.825, 0),
+          ];
+          const projectedCorner = new THREE.Vector3();
+          const publishScreenRect = () => {
+            const width = Math.max(1, host.clientWidth || 1);
+            const height = Math.max(1, host.clientHeight || 1);
+            let minX = Infinity;
+            let minY = Infinity;
+            let maxX = -Infinity;
+            let maxY = -Infinity;
+            for (const corner of screenCorners) {
+              projectedCorner
+                .copy(corner)
+                .applyMatrix4(screenMesh.matrixWorld)
+                .project(camera);
+              const px = (projectedCorner.x * .5 + .5) * width;
+              const py = (-projectedCorner.y * .5 + .5) * height;
+              if (px < minX) minX = px;
+              if (py < minY) minY = py;
+              if (px > maxX) maxX = px;
+              if (py > maxY) maxY = py;
+            }
+            onScreenRectRef.current?.({
+              left: minX,
+              top: minY,
+              width: maxX - minX,
+              height: maxY - minY,
+            });
+          };
           const handle: HallHandle = {
             updateView,
             updateLighting,
@@ -476,6 +530,7 @@ export default function CinematicHall({
                     : 82;
               if (context.motion !== "reduced") swayFigures(elapsed);
               renderer.render(scene, camera);
+              publishScreenRect();
               if (host.dataset.hallFrameView !== viewRef.current) host.dataset.hallFrameView = viewRef.current;
             },
             resize(width, height) {

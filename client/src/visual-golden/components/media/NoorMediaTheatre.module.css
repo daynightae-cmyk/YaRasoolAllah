@@ -19,6 +19,41 @@
 .room[data-plain="true"] { background: linear-gradient(135deg, #173e3d, #102039); }
 .room :is(.masthead, .viewControls, .cinema) { z-index: 1; }
 .room [hidden] { display: none; }
+/* Explore Hall keeps the program on the hall's own screen. The room fills the
+   frame, the provider frame is pinned to the stage screen's projected
+   rectangle (published by the 3D hall each frame), and the surrounding chrome
+   is hidden so the reader looks around a room that is still playing. The
+   overlay never captures a drag outside the screen, so the hall's own camera
+   controls keep working. */
+.room[data-view="explore"] .cinema {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  pointer-events: none;
+}
+.room[data-view="explore"] .hallLight { display: none; }
+.room[data-view="explore"] .hallGrid { display: block; }
+.room[data-view="explore"] .screenColumn {
+  position: absolute;
+  left: var(--hall-screen-left, 50%);
+  top: var(--hall-screen-top, 18%);
+  width: var(--hall-screen-width, 46%);
+  height: var(--hall-screen-height, 26%);
+  margin: 0;
+  padding: 0;
+  pointer-events: auto;
+}
+.room[data-view="explore"] .screenFrame:not([data-expanded="true"]) { height: 100%; }
+.room[data-view="explore"] .screenFrame:not([data-expanded="true"]) .screenBody {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.room[data-view="explore"] .screenTopline,
+.room[data-view="explore"] .screenControls,
+.room[data-view="explore"] .nowCard,
+.room[data-view="explore"] .mediaAttribution { display: none; }
 .page * { box-sizing: border-box; }
 .page button, .page input, .page select { font: inherit; }
 .page button { cursor: pointer; }
