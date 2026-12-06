@@ -115,7 +115,7 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 | A2 | Books (C5) | Real editions/gating/pagination as previously recorded (58 readable of 9,129; gating test-locked). | LOCALLY_VERIFIED (prior) |
 | A3 | 3D worlds (C7) | Larger model/army/animal art remains art-asset production. | OUTSTANDING |
 | A4 | Per-scene children's artwork | Only applicable once stories carry multi-scene bodies; each story is currently one governed summary (test-locked). | OUTSTANDING (by design) |
-| A5 | Visual-reference + full responsive/RTL/dark-light sweep | Deterministic per-route a11y/responsive matrix recorded for the shell; a fresh full-grid sweep is outstanding. | OUTSTANDING |
+| A5 | Visual-reference + full responsive/RTL/dark-light sweep | **Done in the TRAE slice** — `docs/production-readiness/FULL_PLATFORM_VISUAL_AUDIT.md` + `scripts/capture-visual-matrix.mjs`: 80 runtime cells (360–1920 × dark/light × RTL/LTR), 0 overflow, 0 hydration failures; reference registry 30 (20 implemented / 10 reference-only). Pixel-parity vs approved references + the 10 reference-only targets remain outstanding. | LOCALLY_VERIFIED (structural); pixel-parity OUTSTANDING |
 
 ### H.C — External blockers (not agent-fixable)
 
@@ -123,3 +123,24 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 | --- | --- | --- |
 | B1 | **Production database persistence.** No authorized `DATABASE_URL`/`JWT_SECRET` channel exists: no `.env` (only `.env.example`), no process env, no GitHub repo/Environment secret or variable, no Vercel/Replit CLI auth, no local Postgres/Docker. The owner's ChatGPT→Replit connector is **not exposed to this harness**, and the in-app browser session is **not signed into Replit** (`/dashboard` → 404, sign-in gate). Production keeps failing closed (`RUNTIME_CONFIG_MISSING`). The owner has ruled that no authorized channel exists. | **BLOCKED** — do not ask the owner again |
 | B2 | **Human scholarly sign-off.** `review:seerah` = 0/206 human-signed. | **BLOCKED** |
+
+---
+
+## I. TRAE slice — visual-reference + responsive/RTL/dark-light audit (worktree `audit/visual-responsive`)
+
+Executed in a **separate git worktree** off `b47e562` to avoid concurrent writes
+with the Base continuation agent.
+
+| ID | Item | Evidence | Status |
+| --- | --- | --- | --- |
+| I1 | Reference registry | 30 unique refs (20 implemented, 10 reference-only); 12 curated PNGs | INSPECTED |
+| I2 | Typography | 3 stacks; rendered body = `Tajawal, Inter, sans-serif`; Google-Fonts `@import` (external dep) | LOCALLY_VERIFIED |
+| I3 | Theme dark/light hydration | 80/80 cells | LOCALLY_VERIFIED |
+| I4 | Direction RTL/LTR hydration | 80/80 cells | LOCALLY_VERIFIED |
+| I5 | Responsive 360–1920, 0 overflow | `artifacts/visual-audit/report.json` (80 cells) | LOCALLY_VERIFIED |
+| I6 | Duplicate `<h1>` on `/library`, `/seerah` | 2 `<h1>` each | OUTSTANDING (minor a11y) |
+| I7 | Pixel-parity vs approved references | — | NOT_INSPECTED |
+| I8 | 10 reference-only concept targets | — | OUTSTANDING |
+
+Report: `docs/production-readiness/FULL_PLATFORM_VISUAL_AUDIT.md`.
+Harness: `scripts/capture-visual-matrix.mjs`. Evidence: `artifacts/visual-audit/`.

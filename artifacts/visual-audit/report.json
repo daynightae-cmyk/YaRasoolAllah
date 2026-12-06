@@ -1,0 +1,1607 @@
+{
+  "origin": "http://127.0.0.1:3200",
+  "generatedAt": "2026-12-06T17:27:57.561Z",
+  "cases": [
+    {
+      "path": "/",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "home-1440-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 2817
+      }
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "en",
+      "file": "home-1440-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 3030
+      }
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "ar",
+      "file": "home-1440-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 2885
+      }
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "en",
+      "file": "home-1440-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 3030
+      }
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "home-390-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 2885
+      }
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "en",
+      "file": "home-390-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 3030
+      }
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "ar",
+      "file": "home-390-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 2885
+      }
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "en",
+      "file": "home-390-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 3030
+      }
+    },
+    {
+      "path": "/library",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "library-1440-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 1230
+      }
+    },
+    {
+      "path": "/library",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "en",
+      "file": "library-1440-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 1503
+      }
+    },
+    {
+      "path": "/library",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "ar",
+      "file": "library-1440-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 3681
+      }
+    },
+    {
+      "path": "/library",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "en",
+      "file": "library-1440-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 1503
+      }
+    },
+    {
+      "path": "/library",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "library-390-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 1230
+      }
+    },
+    {
+      "path": "/library",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "en",
+      "file": "library-390-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 1503
+      }
+    },
+    {
+      "path": "/library",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "ar",
+      "file": "library-390-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 3681
+      }
+    },
+    {
+      "path": "/library",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "en",
+      "file": "library-390-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 1503
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "quran-1440-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7213
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "en",
+      "file": "quran-1440-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7213
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "ar",
+      "file": "quran-1440-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7214
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "en",
+      "file": "quran-1440-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7214
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "quran-390-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7253
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "en",
+      "file": "quran-390-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7254
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "ar",
+      "file": "quran-390-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7254
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "en",
+      "file": "quran-390-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7254
+      }
+    },
+    {
+      "path": "/hadith",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "hadith-1440-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 0,
+        "textLen": 15
+      }
+    },
+    {
+      "path": "/hadith",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "en",
+      "file": "hadith-1440-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 6591
+      }
+    },
+    {
+      "path": "/hadith",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "ar",
+      "file": "hadith-1440-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 6591
+      }
+    },
+    {
+      "path": "/hadith",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "en",
+      "file": "hadith-1440-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 6591
+      }
+    },
+    {
+      "path": "/hadith",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "hadith-390-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 6591
+      }
+    },
+    {
+      "path": "/hadith",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "en",
+      "file": "hadith-390-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 6591
+      }
+    },
+    {
+      "path": "/hadith",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "ar",
+      "file": "hadith-390-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 6591
+      }
+    },
+    {
+      "path": "/hadith",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "en",
+      "file": "hadith-390-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 6591
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "seerah-1440-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 7985
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "en",
+      "file": "seerah-1440-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 8030
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "ar",
+      "file": "seerah-1440-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 8030
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "en",
+      "file": "seerah-1440-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 0,
+        "textLen": 15
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "seerah-390-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 8030
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "en",
+      "file": "seerah-390-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 8030
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "ar",
+      "file": "seerah-390-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 8030
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "en",
+      "file": "seerah-390-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 8030
+      }
+    },
+    {
+      "path": "/atlas",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "atlas-1440-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 4733
+      }
+    },
+    {
+      "path": "/atlas",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "en",
+      "file": "atlas-1440-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 4733
+      }
+    },
+    {
+      "path": "/atlas",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "ar",
+      "file": "atlas-1440-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 4733
+      }
+    },
+    {
+      "path": "/atlas",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "en",
+      "file": "atlas-1440-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 4733
+      }
+    },
+    {
+      "path": "/atlas",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "atlas-390-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 4471
+      }
+    },
+    {
+      "path": "/atlas",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "en",
+      "file": "atlas-390-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 4471
+      }
+    },
+    {
+      "path": "/atlas",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "ar",
+      "file": "atlas-390-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 4471
+      }
+    },
+    {
+      "path": "/atlas",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "en",
+      "file": "atlas-390-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 4471
+      }
+    },
+    {
+      "path": "/sources",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "sources-1440-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 30996
+      }
+    },
+    {
+      "path": "/sources",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "en",
+      "file": "sources-1440-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 30996
+      }
+    },
+    {
+      "path": "/sources",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "ar",
+      "file": "sources-1440-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 30996
+      }
+    },
+    {
+      "path": "/sources",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "en",
+      "file": "sources-1440-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 30996
+      }
+    },
+    {
+      "path": "/sources",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "sources-390-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 30996
+      }
+    },
+    {
+      "path": "/sources",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "en",
+      "file": "sources-390-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 30996
+      }
+    },
+    {
+      "path": "/sources",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "ar",
+      "file": "sources-390-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 30996
+      }
+    },
+    {
+      "path": "/sources",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "en",
+      "file": "sources-390-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 30996
+      }
+    },
+    {
+      "path": "/relationships",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "relationships-1440-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 846
+      }
+    },
+    {
+      "path": "/relationships",
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "en",
+      "file": "relationships-1440-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 1119
+      }
+    },
+    {
+      "path": "/relationships",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "ar",
+      "file": "relationships-1440-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 846
+      }
+    },
+    {
+      "path": "/relationships",
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "lang": "en",
+      "file": "relationships-1440-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 1119
+      }
+    },
+    {
+      "path": "/relationships",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "relationships-390-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 986
+      }
+    },
+    {
+      "path": "/relationships",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "lang": "en",
+      "file": "relationships-390-dark-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "dark",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 1314
+      }
+    },
+    {
+      "path": "/relationships",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "ar",
+      "file": "relationships-390-light-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "light",
+        "lang": "ar",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 986
+      }
+    },
+    {
+      "path": "/relationships",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "lang": "en",
+      "file": "relationships-390-light-en.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "ltr",
+        "theme": "light",
+        "lang": "en",
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 1314
+      }
+    },
+    {
+      "path": "/",
+      "width": 360,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "home-360-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 360,
+        "documentWidth": 360,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 2955
+      }
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "home-768-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 768,
+        "documentWidth": 768,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 2955
+      }
+    },
+    {
+      "path": "/",
+      "width": 1024,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "home-1024-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1024,
+        "documentWidth": 1024,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 2955
+      }
+    },
+    {
+      "path": "/",
+      "width": 1920,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "home-1920-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1920,
+        "documentWidth": 1920,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 2955
+      }
+    },
+    {
+      "path": "/library",
+      "width": 360,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "library-360-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 360,
+        "documentWidth": 360,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 3813
+      }
+    },
+    {
+      "path": "/library",
+      "width": 768,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "library-768-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 768,
+        "documentWidth": 768,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 3813
+      }
+    },
+    {
+      "path": "/library",
+      "width": 1024,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "library-1024-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1024,
+        "documentWidth": 1024,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 1362
+      }
+    },
+    {
+      "path": "/library",
+      "width": 1920,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "library-1920-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1920,
+        "documentWidth": 1920,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 1358
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 360,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "quran-360-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 360,
+        "documentWidth": 360,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7254
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 768,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "quran-768-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 768,
+        "documentWidth": 768,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7254
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 1024,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "quran-1024-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1024,
+        "documentWidth": 1024,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7254
+      }
+    },
+    {
+      "path": "/quran",
+      "width": 1920,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "quran-1920-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1920,
+        "documentWidth": 1920,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 1,
+        "textLen": 7214
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 360,
+      "height": 844,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "seerah-360-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 360,
+        "documentWidth": 360,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 8030
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 768,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "seerah-768-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 768,
+        "documentWidth": 768,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 8030
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 1024,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "seerah-1024-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1024,
+        "documentWidth": 1024,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 8030
+      }
+    },
+    {
+      "path": "/seerah",
+      "width": 1920,
+      "height": 1000,
+      "theme": "dark",
+      "lang": "ar",
+      "file": "seerah-1920-dark-ar.jpg",
+      "overflow": false,
+      "hydratedCorrectly": true,
+      "geometry": {
+        "dir": "rtl",
+        "theme": "dark",
+        "lang": "ar",
+        "viewport": 1920,
+        "documentWidth": 1920,
+        "bodyFont": "Tajawal, Inter, sans-serif",
+        "h1Count": 2,
+        "textLen": 8030
+      }
+    }
+  ],
+  "ok": true
+}
