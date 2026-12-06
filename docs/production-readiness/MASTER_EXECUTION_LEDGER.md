@@ -171,6 +171,31 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
   gore or sacred depiction; army/animal fidelity marked as a licensed-asset
   dependency.
 
+### H.F — 3D asset ingestion path (fail-safe, licensed-pack ready)
+
+- **Empty governed manifest:** `client/public/visual-golden/models/manifest.json`
+  = `{ "schemaVersion": 1, "generatedWith": "licensed pack ingestion", "packs": [] }`.
+- **Fail-safe loader:** `client/src/visual-golden/services/model-assets.ts` —
+  `validateModelsManifest` applies the §5 gate per entry
+  (`rightsState === "licensed_for_in_app_display"`, a valid `sha256`, a shippable
+  `subjectClass` ∈ {animal, cloth, prop}, `depiction: "no_people"`, and pack
+  `license`/`licenseUrl`/`attribution`/`source`); `resolveAsset(worldId,
+  subjectClass)` and `loadModelsManifest` return `null` on an empty or invalid
+  manifest. The procedural worlds are unchanged while the manifest is empty.
+- **Opt-in only:** `WORLD_MODEL_ASSET_OPT_IN` is empty, so no world accepts any
+  asset yet — every world keeps its procedural path.
+- **Governance:** rider/cavalry figures are OFF (no subject class; owner ruling
+  required); no sacred/companion depiction, no combat/gore.
+- **Tests:** `scripts/model-assets.test.ts` (**8/8**) lock the boundary — empty ⇒
+  `null`; invalid entries ignored (missing `sha256`, wrong rights state,
+  unshippable subject, `depiction` ≠ `no_people`, missing license); a valid entry
+  resolves only with a per-world opt-in and is loaded **once** + instanced with
+  shared geometry, from a tiny locally-authored test fixture (test data only).
+  `coverage-inventory.test.ts` stays **4/4**; the 15 walkable-world counts are
+  unchanged.
+- **Honesty:** no asset/mesh/license fabricated; FLUX/TRELLIS stays non-shippable;
+  integration becomes a **data-only change** when a licensed pack lands.
+
 ---
 
 ## I. TRAE slice — visual-reference + responsive/RTL/dark-light audit (worktree `audit/visual-responsive`)
