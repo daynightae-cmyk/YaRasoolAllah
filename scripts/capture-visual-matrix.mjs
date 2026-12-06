@@ -32,8 +32,12 @@ mkdirSync(evidenceDir, { recursive: true });
 const CORE = ["/", "/library", "/quran", "/seerah"];
 const ROUTES = ["/", "/library", "/quran", "/hadith", "/seerah", "/atlas", "/sources", "/relationships"];
 
+const pathFilter = (process.env.MATRIX_PATHS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+const want = (p) => pathFilter.length === 0 || pathFilter.includes(p);
+
 const cases = [];
 for (const path of ROUTES) {
+  if (!want(path)) continue;
   for (const width of [1440, 390]) {
     for (const theme of ["dark", "light"]) {
       for (const lang of ["ar", "en"]) {
@@ -43,6 +47,7 @@ for (const path of ROUTES) {
   }
 }
 for (const path of CORE) {
+  if (!want(path)) continue;
   for (const width of [360, 768, 1024, 1920]) {
     cases.push({ path, width, height: width <= 500 ? 844 : 1000, theme: "dark", lang: "ar" });
   }
@@ -118,7 +123,7 @@ try {
   await session.send("Page.enable");
   await session.send("Runtime.enable");
   await session.send("Page.navigate", { url: `${origin}/` });
-  await waitFor(session, 'document.readyState === "complete"', "initial");
+  await waitFor(session, `location.origin === ${JSON.stringify(new URL(origin).origin)} && document.readyState === "complete"`, "initial");
   await evaluate(session, 'sessionStorage.setItem("yra-splash", "1")');
   await session.send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
@@ -148,6 +153,12 @@ try {
         documentWidth: document.documentElement.scrollWidth,
         bodyFont: getComputedStyle(document.body).fontFamily,
         h1Count: document.querySelectorAll("h1").length,
+        h1Texts: [...document.querySelectorAll("h1")].map((h) => {
+          const chain = [];
+          let el = h.parentElement;
+          for (let i = 0; i < 5 && el; i += 1) { chain.push(el.tagName.toLowerCase() + (el.className ? "." + String(el.className).split(" ")[0] : "")); el = el.parentElement; }
+          return { t: (h.innerText || "").slice(0, 28), inMain: !!h.closest("main"), chain: chain.join(" < ") };
+        }),
         textLen: (main?.innerText || "").trim().length,
       };
     })()`);

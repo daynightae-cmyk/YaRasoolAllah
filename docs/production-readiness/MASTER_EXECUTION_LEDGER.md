@@ -138,7 +138,7 @@ with the Base continuation agent.
 | I3 | Theme dark/light hydration | 80/80 cells | LOCALLY_VERIFIED |
 | I4 | Direction RTL/LTR hydration | 80/80 cells | LOCALLY_VERIFIED |
 | I5 | Responsive 360–1920, 0 overflow | `artifacts/visual-audit/report.json` (80 cells) | LOCALLY_VERIFIED |
-| I6 | Duplicate `<h1>` on `/library`, `/seerah` | 2 `<h1>` each | OUTSTANDING (minor a11y) |
+| I6 | `<h1>` on `/library`, `/seerah` | Second `<h1>` = section-entrance overlay (`SectionEntry3D`), transient + `aria-hidden` page behind it — not a defect | INSPECTED (not a defect) |
 | I7 | Pixel-parity vs approved references | — | NOT_INSPECTED |
 | I8 | 10 reference-only concept targets | — | OUTSTANDING |
 

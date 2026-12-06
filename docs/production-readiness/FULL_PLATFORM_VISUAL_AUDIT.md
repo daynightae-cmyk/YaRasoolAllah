@@ -112,9 +112,17 @@ Evidence: `artifacts/visual-audit/report.json` + per-cell JPEGs.
 
 ## 6. Accessibility / heading observations
 
-- **Duplicate `<h1>`:** `/library` and `/seerah` render **two** `<h1>` elements
-  (11 cells each). The shell heading plus a page heading both use `<h1>`. This
-  should be reduced to a single document heading per page.
+- **Section-entrance overlay `<h1>` (corrected finding):** `/library` and
+  `/seerah` showed **two** `<h1>` elements at capture time (11 cells each). The
+  second is **not** a persistent duplicate: it is the **section-entrance
+  overlay** (`SectionEntry3D` → `DoorSimulation3D`/`LivingThreshold`, used
+  directly by `LibraryPage` and via `ChapterGateway` on `SeerahPage`). During
+  the entrance the page content behind it is `aria-hidden` and the overlay's
+  `<h1>` carries the section name as the active heading; it then unmounts. This
+  is a deliberate, transient, aria-isolated state — the same pattern as the
+  splash ceremony — captured mid-entrance. **Not a defect.** (An earlier draft
+  of this report called it a duplicate-two-`<h1>` bug; the source trace
+  corrects that.)
 - **Thin `<main>` on two desktop cells:** `/hadith@1440` and `/seerah@1440`
   captured `main.innerText` length ≈ 15 while every other cell of those routes
   rendered fully. This is a **capture-timing artifact** on a heavy canvas/media

@@ -1,6 +1,6 @@
 {
   "origin": "http://127.0.0.1:3200",
-  "generatedAt": "2026-12-06T17:27:57.561Z",
+  "generatedAt": "2026-12-06T18:19:52.586Z",
   "cases": [
     {
       "path": "/",
@@ -19,7 +19,14 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
-        "textLen": 2817
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
+        "textLen": 2885
       }
     },
     {
@@ -39,6 +46,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
         "textLen": 3030
       }
     },
@@ -59,6 +73,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
         "textLen": 2885
       }
     },
@@ -79,6 +100,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
         "textLen": 3030
       }
     },
@@ -99,6 +127,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
         "textLen": 2885
       }
     },
@@ -119,6 +154,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
         "textLen": 3030
       }
     },
@@ -139,6 +181,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
         "textLen": 2885
       }
     },
@@ -159,6 +208,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
         "textLen": 3030
       }
     },
@@ -178,7 +234,19 @@
         "viewport": 1440,
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
-        "h1Count": 1,
+        "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "المكتبة الإسلامية الرقمية",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 1230
       }
     },
@@ -199,6 +267,18 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "The Islamic Digital Library",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 1503
       }
     },
@@ -219,7 +299,19 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
-        "textLen": 3681
+        "h1Texts": [
+          {
+            "t": "المكتبة الإسلامية الرقمية",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-earth < html.theme-earth"
+          }
+        ],
+        "textLen": 1230
       }
     },
     {
@@ -239,6 +331,18 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "The Islamic Digital Library",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-earth < html.theme-earth"
+          }
+        ],
         "textLen": 1503
       }
     },
@@ -259,6 +363,18 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "المكتبة الإسلامية الرقمية",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 1230
       }
     },
@@ -279,6 +395,18 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "The Islamic Digital Library",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 1503
       }
     },
@@ -299,7 +427,19 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
-        "textLen": 3681
+        "h1Texts": [
+          {
+            "t": "المكتبة الإسلامية الرقمية",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-earth < html.theme-earth"
+          }
+        ],
+        "textLen": 1230
       }
     },
     {
@@ -319,6 +459,18 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "The Islamic Digital Library",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-earth < html.theme-earth"
+          }
+        ],
         "textLen": 1503
       }
     },
@@ -339,6 +491,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 7213
       }
     },
@@ -359,6 +518,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 7213
       }
     },
@@ -379,6 +545,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 7214
       }
     },
@@ -399,6 +572,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 7214
       }
     },
@@ -419,7 +599,14 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
-        "textLen": 7253
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
+        "textLen": 7254
       }
     },
     {
@@ -439,6 +626,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 7254
       }
     },
@@ -459,6 +653,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 7254
       }
     },
@@ -479,6 +680,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 7254
       }
     },
@@ -498,8 +706,15 @@
         "viewport": 1440,
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
-        "h1Count": 0,
-        "textLen": 15
+        "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الحديث الشريف",
+            "inMain": true,
+            "chain": "div._heroCopy_zdbak_97 < div._heroBody_zdbak_79 < section._archiveHero_zdbak_27 < div._page_zdbak_13 < div.vg-page-enter"
+          }
+        ],
+        "textLen": 6591
       }
     },
     {
@@ -519,6 +734,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الحديث الشريف",
+            "inMain": true,
+            "chain": "div._heroCopy_zdbak_97 < div._heroBody_zdbak_79 < section._archiveHero_zdbak_27 < div._page_zdbak_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 6591
       }
     },
@@ -539,6 +761,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الحديث الشريف",
+            "inMain": true,
+            "chain": "div._heroCopy_zdbak_97 < div._heroBody_zdbak_79 < section._archiveHero_zdbak_27 < div._page_zdbak_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 6591
       }
     },
@@ -559,6 +788,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الحديث الشريف",
+            "inMain": true,
+            "chain": "div._heroCopy_zdbak_97 < div._heroBody_zdbak_79 < section._archiveHero_zdbak_27 < div._page_zdbak_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 6591
       }
     },
@@ -579,6 +815,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الحديث الشريف",
+            "inMain": true,
+            "chain": "div._heroCopy_zdbak_97 < div._heroBody_zdbak_79 < section._archiveHero_zdbak_27 < div._page_zdbak_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 6591
       }
     },
@@ -599,6 +842,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الحديث الشريف",
+            "inMain": true,
+            "chain": "div._heroCopy_zdbak_97 < div._heroBody_zdbak_79 < section._archiveHero_zdbak_27 < div._page_zdbak_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 6591
       }
     },
@@ -619,6 +869,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الحديث الشريف",
+            "inMain": true,
+            "chain": "div._heroCopy_zdbak_97 < div._heroBody_zdbak_79 < section._archiveHero_zdbak_27 < div._page_zdbak_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 6591
       }
     },
@@ -639,6 +896,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الحديث الشريف",
+            "inMain": true,
+            "chain": "div._heroCopy_zdbak_97 < div._heroBody_zdbak_79 < section._archiveHero_zdbak_27 < div._page_zdbak_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 6591
       }
     },
@@ -659,6 +923,18 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 7985
       }
     },
@@ -679,6 +955,18 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 8030
       }
     },
@@ -699,6 +987,18 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-earth < html.theme-earth"
+          }
+        ],
         "textLen": 8030
       }
     },
@@ -718,8 +1018,20 @@
         "viewport": 1440,
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
-        "h1Count": 0,
-        "textLen": 15
+        "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-earth < html.theme-earth"
+          }
+        ],
+        "textLen": 8030
       }
     },
     {
@@ -739,6 +1051,18 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 8030
       }
     },
@@ -759,6 +1083,18 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 8030
       }
     },
@@ -779,6 +1115,18 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-earth < html.theme-earth"
+          }
+        ],
         "textLen": 8030
       }
     },
@@ -799,6 +1147,18 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-earth < html.theme-earth"
+          }
+        ],
         "textLen": 8030
       }
     },
@@ -819,6 +1179,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الأطلس التفاعلي",
+            "inMain": true,
+            "chain": "div._plaqueTitle_1numm_259 < header._plaque_1numm_121 < div._stage_1numm_1 < div._atlasHeroBody_s9vdg_2419 < section._atlasHero_s9vdg_2339"
+          }
+        ],
         "textLen": 4733
       }
     },
@@ -839,6 +1206,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الأطلس التفاعلي",
+            "inMain": true,
+            "chain": "div._plaqueTitle_1numm_259 < header._plaque_1numm_121 < div._stage_1numm_1 < div._atlasHeroBody_s9vdg_2419 < section._atlasHero_s9vdg_2339"
+          }
+        ],
         "textLen": 4733
       }
     },
@@ -859,6 +1233,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الأطلس التفاعلي",
+            "inMain": true,
+            "chain": "div._plaqueTitle_1numm_259 < header._plaque_1numm_121 < div._stage_1numm_1 < div._atlasHeroBody_s9vdg_2419 < section._atlasHero_s9vdg_2339"
+          }
+        ],
         "textLen": 4733
       }
     },
@@ -879,6 +1260,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الأطلس التفاعلي",
+            "inMain": true,
+            "chain": "div._plaqueTitle_1numm_259 < header._plaque_1numm_121 < div._stage_1numm_1 < div._atlasHeroBody_s9vdg_2419 < section._atlasHero_s9vdg_2339"
+          }
+        ],
         "textLen": 4733
       }
     },
@@ -899,6 +1287,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الأطلس التفاعلي",
+            "inMain": true,
+            "chain": "div._plaqueTitle_1numm_259 < header._plaque_1numm_121 < div._stage_1numm_1 < div._atlasHeroBody_s9vdg_2419 < section._atlasHero_s9vdg_2339"
+          }
+        ],
         "textLen": 4471
       }
     },
@@ -919,6 +1314,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الأطلس التفاعلي",
+            "inMain": true,
+            "chain": "div._plaqueTitle_1numm_259 < header._plaque_1numm_121 < div._stage_1numm_1 < div._atlasHeroBody_s9vdg_2419 < section._atlasHero_s9vdg_2339"
+          }
+        ],
         "textLen": 4471
       }
     },
@@ -939,6 +1341,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الأطلس التفاعلي",
+            "inMain": true,
+            "chain": "div._plaqueTitle_1numm_259 < header._plaque_1numm_121 < div._stage_1numm_1 < div._atlasHeroBody_s9vdg_2419 < section._atlasHero_s9vdg_2339"
+          }
+        ],
         "textLen": 4471
       }
     },
@@ -959,6 +1368,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الأطلس التفاعلي",
+            "inMain": true,
+            "chain": "div._plaqueTitle_1numm_259 < header._plaque_1numm_121 < div._stage_1numm_1 < div._atlasHeroBody_s9vdg_2419 < section._atlasHero_s9vdg_2339"
+          }
+        ],
         "textLen": 4471
       }
     },
@@ -979,6 +1395,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "خزانة المصادر والتحقيق",
+            "inMain": true,
+            "chain": "div._heroCopy_2gxbb_171 < section._hero_2gxbb_13 < div < div._page_2gxbb_1 < div.vg-page-enter"
+          }
+        ],
         "textLen": 30996
       }
     },
@@ -999,6 +1422,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "خزانة المصادر والتحقيق",
+            "inMain": true,
+            "chain": "div._heroCopy_2gxbb_171 < section._hero_2gxbb_13 < div < div._page_2gxbb_1 < div.vg-page-enter"
+          }
+        ],
         "textLen": 30996
       }
     },
@@ -1019,6 +1449,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "خزانة المصادر والتحقيق",
+            "inMain": true,
+            "chain": "div._heroCopy_2gxbb_171 < section._hero_2gxbb_13 < div < div._page_2gxbb_1 < div.vg-page-enter"
+          }
+        ],
         "textLen": 30996
       }
     },
@@ -1039,6 +1476,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "خزانة المصادر والتحقيق",
+            "inMain": true,
+            "chain": "div._heroCopy_2gxbb_171 < section._hero_2gxbb_13 < div < div._page_2gxbb_1 < div.vg-page-enter"
+          }
+        ],
         "textLen": 30996
       }
     },
@@ -1059,6 +1503,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "خزانة المصادر والتحقيق",
+            "inMain": true,
+            "chain": "div._heroCopy_2gxbb_171 < section._hero_2gxbb_13 < div < div._page_2gxbb_1 < div.vg-page-enter"
+          }
+        ],
         "textLen": 30996
       }
     },
@@ -1079,6 +1530,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "خزانة المصادر والتحقيق",
+            "inMain": true,
+            "chain": "div._heroCopy_2gxbb_171 < section._hero_2gxbb_13 < div < div._page_2gxbb_1 < div.vg-page-enter"
+          }
+        ],
         "textLen": 30996
       }
     },
@@ -1099,6 +1557,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "خزانة المصادر والتحقيق",
+            "inMain": true,
+            "chain": "div._heroCopy_2gxbb_171 < section._hero_2gxbb_13 < div < div._page_2gxbb_1 < div.vg-page-enter"
+          }
+        ],
         "textLen": 30996
       }
     },
@@ -1119,6 +1584,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "خزانة المصادر والتحقيق",
+            "inMain": true,
+            "chain": "div._heroCopy_2gxbb_171 < section._hero_2gxbb_13 < div < div._page_2gxbb_1 < div.vg-page-enter"
+          }
+        ],
         "textLen": 30996
       }
     },
@@ -1139,6 +1611,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الشخصيات والعلاقات",
+            "inMain": true,
+            "chain": "header._head_4ueey_25 < article._page_4ueey_1 < div.vg-page-enter < main._content_wxrqb_9 < div._mainArea_wxrqb_7"
+          }
+        ],
         "textLen": 846
       }
     },
@@ -1159,6 +1638,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "Personalities & Relationship",
+            "inMain": true,
+            "chain": "header._head_4ueey_25 < article._page_4ueey_1 < div.vg-page-enter < main._content_wxrqb_9 < div._mainArea_wxrqb_7"
+          }
+        ],
         "textLen": 1119
       }
     },
@@ -1179,6 +1665,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الشخصيات والعلاقات",
+            "inMain": true,
+            "chain": "header._head_4ueey_25 < article._page_4ueey_1 < div.vg-page-enter < main._content_wxrqb_9 < div._mainArea_wxrqb_7"
+          }
+        ],
         "textLen": 846
       }
     },
@@ -1199,6 +1692,13 @@
         "documentWidth": 1440,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "Personalities & Relationship",
+            "inMain": true,
+            "chain": "header._head_4ueey_25 < article._page_4ueey_1 < div.vg-page-enter < main._content_wxrqb_9 < div._mainArea_wxrqb_7"
+          }
+        ],
         "textLen": 1119
       }
     },
@@ -1219,6 +1719,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الشخصيات والعلاقات",
+            "inMain": true,
+            "chain": "header._head_4ueey_25 < article._page_4ueey_1 < div.vg-page-enter < main._content_wxrqb_9 < div._mainArea_wxrqb_7"
+          }
+        ],
         "textLen": 986
       }
     },
@@ -1239,6 +1746,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "Personalities & Relationship",
+            "inMain": true,
+            "chain": "header._head_4ueey_25 < article._page_4ueey_1 < div.vg-page-enter < main._content_wxrqb_9 < div._mainArea_wxrqb_7"
+          }
+        ],
         "textLen": 1314
       }
     },
@@ -1259,6 +1773,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "الشخصيات والعلاقات",
+            "inMain": true,
+            "chain": "header._head_4ueey_25 < article._page_4ueey_1 < div.vg-page-enter < main._content_wxrqb_9 < div._mainArea_wxrqb_7"
+          }
+        ],
         "textLen": 986
       }
     },
@@ -1279,6 +1800,13 @@
         "documentWidth": 390,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "Personalities & Relationship",
+            "inMain": true,
+            "chain": "header._head_4ueey_25 < article._page_4ueey_1 < div.vg-page-enter < main._content_wxrqb_9 < div._mainArea_wxrqb_7"
+          }
+        ],
         "textLen": 1314
       }
     },
@@ -1299,6 +1827,13 @@
         "documentWidth": 360,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
         "textLen": 2955
       }
     },
@@ -1319,6 +1854,13 @@
         "documentWidth": 768,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
         "textLen": 2955
       }
     },
@@ -1339,6 +1881,13 @@
         "documentWidth": 1024,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
         "textLen": 2955
       }
     },
@@ -1359,6 +1908,13 @@
         "documentWidth": 1920,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "يا رسول الله ﷺ",
+            "inMain": true,
+            "chain": "div._heroCopy_4a1qp_89 < section._hero_4a1qp_11 < div._page_4a1qp_141 < div.sectionEntry3DContent < div.sectionEntry3DWrapper"
+          }
+        ],
         "textLen": 2955
       }
     },
@@ -1379,7 +1935,19 @@
         "documentWidth": 360,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
-        "textLen": 3813
+        "h1Texts": [
+          {
+            "t": "المكتبة الإسلامية الرقمية",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
+        "textLen": 3802
       }
     },
     {
@@ -1399,7 +1967,19 @@
         "documentWidth": 768,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
-        "textLen": 3813
+        "h1Texts": [
+          {
+            "t": "المكتبة الإسلامية الرقمية",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
+        "textLen": 1362
       }
     },
     {
@@ -1419,7 +1999,19 @@
         "documentWidth": 1024,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
-        "textLen": 1362
+        "h1Texts": [
+          {
+            "t": "المكتبة الإسلامية الرقمية",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
+        "textLen": 3813
       }
     },
     {
@@ -1439,7 +2031,19 @@
         "documentWidth": 1920,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
-        "textLen": 1358
+        "h1Texts": [
+          {
+            "t": "المكتبة الإسلامية الرقمية",
+            "inMain": true,
+            "chain": "header._plaque_13uqm_223 < div._hubMain_13uqm_209 < section._hub_13uqm_13 < div._page_17agx_17 < div.sectionEntry3DContent"
+          },
+          {
+            "t": "المكتبة الكبرى",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
+        "textLen": 1362
       }
     },
     {
@@ -1459,6 +2063,13 @@
         "documentWidth": 360,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 7254
       }
     },
@@ -1479,6 +2090,13 @@
         "documentWidth": 768,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 7254
       }
     },
@@ -1499,6 +2117,13 @@
         "documentWidth": 1024,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 7254
       }
     },
@@ -1519,6 +2144,13 @@
         "documentWidth": 1920,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 1,
+        "h1Texts": [
+          {
+            "t": "القرآن الكريم",
+            "inMain": true,
+            "chain": "div._heroCopy_1aqh0_25 < section._hero_1aqh0_1 < div._quran_s5y1e_1 < div._page_1fqve_13 < div.vg-page-enter"
+          }
+        ],
         "textLen": 7214
       }
     },
@@ -1539,6 +2171,18 @@
         "documentWidth": 360,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 8030
       }
     },
@@ -1559,6 +2203,18 @@
         "documentWidth": 768,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 8030
       }
     },
@@ -1579,6 +2235,18 @@
         "documentWidth": 1024,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 8030
       }
     },
@@ -1599,6 +2267,18 @@
         "documentWidth": 1920,
         "bodyFont": "Tajawal, Inter, sans-serif",
         "h1Count": 2,
+        "h1Texts": [
+          {
+            "t": "السيرة النبوية",
+            "inMain": true,
+            "chain": "header._title_24g5y_57 < div._arcade_24g5y_33 < section._crossroads_24g5y_1 < div._page_qnspz_13 < div.vg-page-enter"
+          },
+          {
+            "t": "السيرة النبوية",
+            "inMain": false,
+            "chain": "div._nameBlock_cus0f_327 < div._overlay_cus0f_13 < body.theme-heaven < html.theme-heaven"
+          }
+        ],
         "textLen": 8030
       }
     }
