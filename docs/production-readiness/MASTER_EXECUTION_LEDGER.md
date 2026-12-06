@@ -89,3 +89,37 @@ does not upgrade a requirement to VERIFIED without evidence in this session.
   brief: full 3D model/army/animal overhaul, per-scene story artwork) are not
   claimed; they require art-asset production and dedicated captures beyond this
   takeover. Existing implementations were not destroyed.
+
+---
+
+## H. Continuation session (2026-12-06 — "Autonomous Continuation")
+
+Baseline on entry: `HEAD == main == origin/main == remote == 355fce04cc81…`,
+working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
+`47669072233`). This session is the single writer of the Base worktree.
+
+### H.A — Verified in this session
+
+| ID | Area | Requirement | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| S1 | Auth (`/api/auth/me`) | A reader with two passkey credentials saw «مفتاح المرور · مفتاح المرور» (the linked-methods list repeated one row per credential) — **B1b resolved**. | LOCALLY_VERIFIED | `server/auth-routes.ts` returns a de-duplicated provider set; new behavioural test in `server/auth-access.test.ts` ("linked providers are a distinct set, never one row per credential": two passkey identities → `["passkey"]`); `test:p0` **1049/1049** |
+| S2 | Noor **P5** | The provider program stays composited **on the 3D auditorium screen** and the same node survives Explore Hall (no remount ⇒ playback cannot restart). | LOCALLY_VERIFIED | `scripts/smoke-noor-projection.mjs` **exit 0**; `artifacts/noor-projection/report.json` — explore `{ framePresent, sameNode, display:"block", visibility:"visible", roomView:"explore" }`, projected rect `468.8/280.6/312/113.2`, `threeState:"running"`, `runtimeErrors: []`; screenshots `noor-interactive.jpg`, `noor-explore-projection.jpg` |
+| S3 | Kids (C6) | All 45 authored stories carry a distinct artwork plate with recorded provenance. | LOCALLY_VERIFIED | `client/public/visual-golden/art/stories/manifest.json` — 45 plates, each with `sha256`, `direction`, `sceneAr`, `depiction: no_people`; 45 distinct `.jpg` files |
+| S4 | Repo gates | This tree passes the CI-parity gates. | LOCALLY_VERIFIED | `lint` 0 · `test:p0` **1049/1049** · `build` 0 (`dist/index.js` 3.5 MB, Vite 29.05s) · `validate:sources` PASS · `validate:implementation-ledger` PASS (71 records) · `review:seerah` 0/206 human-signed · `validate:kids-youtube` PASS · `test:mushaf` 5/5 |
+
+### H.B — Outstanding, actionable (agent-doable)
+
+| ID | Area | What remains | Status |
+| --- | --- | --- | --- |
+| A1 | **Al-Aws** | There is **no dedicated `قبيلة الأوس` page**. The tribe is source-backed inside the Seerah database (`client/src/data/seerah/people.ts`: سعد بن معاذ «سيد الأوس»، سعد بن عبادة «سيد الخزرج»; `events-makkah.ts`: بيعة العقبة «وفد كبير من الأوس والخزرج»; `events-madinah.ts`: بنو قريظة/وفاة سعد بن معاذ). A dedicated page needs **new sourced content** and must not be fabricated. | DEFECT_CONFIRMED (no page) |
+| A2 | Books (C5) | Real editions/gating/pagination as previously recorded (58 readable of 9,129; gating test-locked). | LOCALLY_VERIFIED (prior) |
+| A3 | 3D worlds (C7) | Larger model/army/animal art remains art-asset production. | OUTSTANDING |
+| A4 | Per-scene children's artwork | Only applicable once stories carry multi-scene bodies; each story is currently one governed summary (test-locked). | OUTSTANDING (by design) |
+| A5 | Visual-reference + full responsive/RTL/dark-light sweep | Deterministic per-route a11y/responsive matrix recorded for the shell; a fresh full-grid sweep is outstanding. | OUTSTANDING |
+
+### H.C — External blockers (not agent-fixable)
+
+| ID | Blocker | Status |
+| --- | --- | --- |
+| B1 | **Production database persistence.** No authorized `DATABASE_URL`/`JWT_SECRET` channel exists: no `.env` (only `.env.example`), no process env, no GitHub repo/Environment secret or variable, no Vercel/Replit CLI auth, no local Postgres/Docker. The owner's ChatGPT→Replit connector is **not exposed to this harness**, and the in-app browser session is **not signed into Replit** (`/dashboard` → 404, sign-in gate). Production keeps failing closed (`RUNTIME_CONFIG_MISSING`). The owner has ruled that no authorized channel exists. | **BLOCKED** — do not ask the owner again |
+| B2 | **Human scholarly sign-off.** `review:seerah` = 0/206 human-signed. | **BLOCKED** |

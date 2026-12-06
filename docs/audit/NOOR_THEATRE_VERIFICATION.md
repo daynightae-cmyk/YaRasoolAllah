@@ -37,20 +37,57 @@ playback progression (~19s → 27s → 35s) and a resume path (~37s → 59s) wit
 zero runtime/console errors. Those numbers are from the prior run, not re-timed
 in this session.
 
-## 3. NOT verified in this session (must not be claimed)
+## 3. Explore-Hall projection — fixed and captured (2026-12-06, continuation)
 
-- That the playing video is visibly composited **on the 3D auditorium screen**
-  with a seated, screen-facing audience, and that playback continues while
-  "استكشاف القاعة" is open. The provider element and gate logic are verified;
-  the 3D projection capture was not re-run here.
+Earlier sessions verified the provider element and the governance gates, but the
+program was only visible in the interactive/cinema views: the `.cinema` section
+(which owns the provider frame) was `hidden` in `view === "explore"`, so
+entering «استكشف القاعة» hid the very surface that was playing and left only the
+hall's glowing stage plane — exactly the "glowing blank surface is not
+sufficient" failure the brief forbids.
+
+Fix (forward-only, no history rewrite):
+
+- `CinematicHall.tsx` projects the stage screen's four corners every rendered
+  frame and reports the rectangle in host CSS pixels through `onScreenRect`.
+- `NoorMediaTheatre.tsx` keeps the `.cinema` **mounted** in the explore view and
+  pins the live provider frame to that projected rectangle using CSS custom
+  properties written straight to the room element (no React state), so the
+  `<iframe>` node is never moved or remounted.
+- `NoorMediaTheatre.module.css` makes the room fill the frame in explore, hides
+  the surrounding chrome, and leaves the overlay `pointer-events: none` so the
+  hall camera still orbits while the screen itself stays interactive.
+
+Evidence — `scripts/smoke-noor-projection.mjs` (headless Chrome against the dev
+build on `:4331`), `artifacts/noor-projection/report.json`, **exit 0**:
+
+- Interactive view: provider frame `youtube:_-zUiPTdPhg`, `state: "ready"`, real
+  `youtube-nocookie` embed, 590×288, `display: block`.
+- Explore Hall: `framePresent: true`, `sameNode: true`, `display: block`,
+  `visibility: visible`, 308×105, `roomView: "explore"`, and the hall published
+  its projected stage rectangle
+  (`left 468.8px · top 280.6px · width 312px · height 113.2px`,
+  `threeState: "running"`) — the *same* provider node composited on the stage
+  screen.
+- Return to interactive: `sameNode: true`, `display: block` — the frame was
+  never remounted, so playback cannot have restarted.
+- `runtimeErrors: []`.
+
+Screenshots: `artifacts/noor-projection/noor-interactive.jpg`,
+`artifacts/noor-projection/noor-explore-projection.jpg`.
+
+## 4. Still open (must not be claimed)
+
+- The harness proves the same provider node stays visible and mounted across the
+  explore switch (no remount ⇒ playback cannot restart) and is positioned on the
+  projected stage screen. A frame-level timing of **advancing provider seconds
+  inside explore on a day the provider actually streams** was not separately
+  recorded this session; the interactive advancing-time path is covered by
+  `smoke-noor-theatre.mjs`.
 - Volume/mute/fullscreen transport round-trips against the provider.
 
-## 4. Status
+## 5. Status
 
 `implements: provider-backed playback + governance gates (verified).`
-`open: 3D auditorium-screen projection + explore-hall playback-continuation capture.`
-
-The next verification must capture a screenshot of the auditorium with the
-provider frame rendered on the screen surface, then enter explore mode with the
-same media still advancing. Until that capture exists, the projection claim is
-`INSPECTED`, not `PRODUCTION_VERIFIED`.
+`locally_verified (2026-12-06): explore-hall keeps the provider program on the
+projected stage screen (same node, visible, no remount, zero runtime errors).`
