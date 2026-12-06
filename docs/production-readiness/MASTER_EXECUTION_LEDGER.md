@@ -217,6 +217,29 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 - **Honesty:** no plate fabricated; FLUX/TRELLIS stays non-shippable; wiring the
   234 commissioned plates becomes a **data-only change**.
 
+### H.H — Seerah scholarly sign-off intake (fail-safe; reviewers pending)
+
+- **Empty governed store:** `artifacts/seerah/review-signoffs.json` =
+  `{ "version": "1", "signoffs": [] }` (ships empty).
+- **Builder:** `buildSeerahReviewChecklist(signoffStore)` merges valid rows
+  (gate ∈ {scholarly, edition}; non-empty `reviewer`/`reviewerRole`; valid ISO
+  `reviewedAt`; `decision` ∈ approve | approve_with_notes | request_changes |
+  reject). `approve`/`approve_with_notes` fill the record's `humanReview`, close
+  the matching checklist item and set `reviewStatus` (`scholarly_reviewed` /
+  `edition_reviewed` / `reviewed`); `request_changes`/`reject` record a visible
+  rejection but keep the gate **open**. Invalid rows are ignored (fail-closed).
+  `summary.humanReview.signed` counts records with the **scholarly** gate closed.
+- **No auto-approval, no agent sign-off** (`autoApproval === false`); nothing is
+  signed by an agent.
+- **Unchanged while empty:** `npm run review:seerah` prints
+  `Human review signed: 0 / required 206`; `review-checklist.json` and
+  `review-checklist-summary.md` stay **byte-identical**.
+- **Tests:** `scripts/seerah-signoffs.test.ts` (6) + the existing lock
+  `seerah-review-checklist.test.ts` (8) — **14/14**. Fixed a latent aliasing bug
+  on the way: the human/edition checklist items are shared module constants, so
+  closing one now **replaces it per record** instead of mutating the shared
+  object.
+
 ---
 
 ## I. TRAE slice — visual-reference + responsive/RTL/dark-light audit (worktree `audit/visual-responsive`)
