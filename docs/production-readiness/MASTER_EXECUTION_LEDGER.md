@@ -70,11 +70,17 @@ does not upgrade a requirement to VERIFIED without evidence in this session.
 
 ## G. Honest blockers (not converted to success)
 
-- **B1 Production runtime config**: `/api/health` reports `persistence:"memory"`,
-  `auth:"jwt-hs256"`, `demoEndpoints:"quarantined"`. The production API returns
-  `503 RUNTIME_CONFIG_MISSING` when `DATABASE_URL`/`JWT_SECRET` are absent. No
-  real infra credentials are available in this environment; persistence is
-  ephemeral/memory. This is a deployment-configuration boundary, not a code fix.
+- **B1 Production runtime config**: no `DATABASE_URL`/`JWT_SECRET` in any
+  authorized channel (no `.env`, no env vars, no GitHub repo/Environment
+  secrets, no Vercel/Replit CLI, no local Postgres/Docker). Verified instead:
+  auth lifecycle works end-to-end over HTTP (register→bearer `me`/`profile`,
+  tamper rejected, 401/409 paths), production **fails closed** without
+  `DATABASE_URL` (`node dist/index.js` throws "DATABASE_URL is required in
+  production"), and the serverless entry returns structured
+  `503 RUNTIME_CONFIG_MISSING`. Not faked with ephemeral persistence. Durable
+  persistence requires the operator to supply the secrets.
+- **B1b Minor**: `/api/auth/me` lists a duplicated `passkey` provider for a new
+  user (identity store) — follow-up fix, non-blocking.
 - **B2 Human scholarly review**: `review:seerah` shows 0/206 records
   human-signed. This is a content-governance gate requiring named human
   reviewers; it cannot be fabricated by an agent.

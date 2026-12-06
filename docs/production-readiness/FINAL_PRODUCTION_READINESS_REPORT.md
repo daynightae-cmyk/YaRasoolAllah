@@ -39,14 +39,45 @@
 | Visual Golden Verify | ✅ success (run 47667319016) |
 | Provider verification | network-dependent; not a release gate for this SHA |
 
-## 4. Production runtime
+## 4. Production runtime & auth boundary (verified this session)
 
-- Static client + `/api/content/*` served by `node dist/index.js`.
-- `/api/health` → `{"ok":true,"persistence":"memory","auth":"jwt-hs256","demoEndpoints":"quarantined"}`.
-- Authenticated persistence is **not** production-verified: `DATABASE_URL` /
-  `JWT_SECRET` are absent here, so the production API returns
-  `503 RUNTIME_CONFIG_MISSING` by design. This is a config boundary, not a code
-  defect, and was **not** worked around with ephemeral persistence.
+**Secrets availability — exhausted the authorized channels.** `DATABASE_URL` /
+`JWT_SECRET` are not present in any reachable channel: no `.env` (only
+`.env.example`), no process env, no GitHub repo/org or Environment secrets or
+variables (`Preview`/`Production` both empty), no Vercel/Replit CLI auth, no
+local Postgres, no Docker. This is why durable persistence cannot be exercised
+here — there is no database to connect to and no credential to use.
+
+**What was verified instead (real, over HTTP):**
+
+- **Auth lifecycle end-to-end:** `POST /api/register` → 201 (user persisted,
+  ids increment 1,2); `GET /api/auth/me` and `GET /api/user/profile` with the
+  issued **Bearer** token return the real user; without a token → `{user:null}`;
+  with a tampered token → `{user:null}` (JWT signature enforced);
+  `POST /api/auth/login` ok=200 / bad=401; duplicate register = 409;
+  `POST /api/auth/session` exchanges a bearer token for a session cookie;
+  `POST /api/auth/logout` = 200. Passwords are hashed before storage.
+- **Production fails closed:** with `NODE_ENV=production` and no `DATABASE_URL`
+  and no CI-smoke escape, `node dist/index.js` **throws**
+  `DATABASE_URL is required in production. Ephemeral persistence is allowed only
+  for an explicit CI smoke run.` It does **not** silently fall back to memory.
+- **Serverless API boundary:** `server/vercel-main-api.test.ts` → 3/3, including
+  "returns a structured, secret-free 503 when startup config is missing"
+  (`RUNTIME_CONFIG_MISSING`).
+- **Cookie policy:** session cookie is `secure: isProduction()` — correct in
+  HTTPS production; it is intentionally dropped over plain HTTP, which is why a
+  naive http client sees no session. Not a defect.
+- `/api/health` → `{"ok":true,"persistence":"memory","auth":"jwt-hs256","demoEndpoints":"quarantined"}`
+  on this machine because the running instance uses the explicit CI-smoke escape.
+
+**Conclusion:** authenticated persistence is *code-complete and verified in the
+ephemeral mode*, and the production path *refuses to run without real config*.
+Durable persistence requires the operator to supply `DATABASE_URL` (and
+`JWT_SECRET`) — it was **not** faked with ephemeral persistence.
+
+**Minor defect observed (not blocking):** `GET /api/auth/me` returned
+`providers:["passkey","passkey"]` for a brand-new password user — the identity
+store lists a duplicated provider. Worth a follow-up fix.
 
 ## 5. Verdict
 
