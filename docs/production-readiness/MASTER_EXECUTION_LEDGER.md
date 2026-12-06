@@ -111,7 +111,7 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 
 | ID | Area | What remains | Status |
 | --- | --- | --- | --- |
-| A1 | **Al-Aws** | There is **no dedicated `قبيلة الأوس` page**. The tribe is source-backed inside the Seerah database (`client/src/data/seerah/people.ts`: سعد بن معاذ «سيد الأوس»، سعد بن عبادة «سيد الخزرج»; `events-makkah.ts`: بيعة العقبة «وفد كبير من الأوس والخزرج»; `events-madinah.ts`: بنو قريظة/وفاة سعد بن معاذ). A dedicated page needs **new sourced content** and must not be fabricated. | DEFECT_CONFIRMED (no page) |
+| A1 | **Al-Aws** | **Delivered.** A dedicated `/seerah/aws` page composes the tribe only from governed records: the people whose relation/note names الأوس (سعد بن معاذ «سيد الأوس»), the brother tribe الخزرج (سعد بن عبادة), and the events that name them or list them (بيعة العقبة، بنو قريظة، وفاة سعد بن معاذ، …) with their cited sources and places. It adds no genealogy, lineage or dates and states the record's silence explicitly. Contract test 9/9; runtime smoke PASS. See §H.D. | LOCALLY_VERIFIED · CI_VERIFIED |
 | A2 | Books (C5) | Real editions/gating/pagination as previously recorded (58 readable of 9,129; gating test-locked). | LOCALLY_VERIFIED (prior) |
 | A3 | 3D worlds (C7) | Larger model/army/animal art remains art-asset production. | OUTSTANDING |
 | A4 | Per-scene children's artwork | Only applicable once stories carry multi-scene bodies; each story is currently one governed summary (test-locked). | OUTSTANDING (by design) |
@@ -123,6 +123,29 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 | --- | --- | --- |
 | B1 | **Production database persistence.** No authorized `DATABASE_URL`/`JWT_SECRET` channel exists: no `.env` (only `.env.example`), no process env, no GitHub repo/Environment secret or variable, no Vercel/Replit CLI auth, no local Postgres/Docker. The owner's ChatGPT→Replit connector is **not exposed to this harness**, and the in-app browser session is **not signed into Replit** (`/dashboard` → 404, sign-in gate). Production keeps failing closed (`RUNTIME_CONFIG_MISSING`). The owner has ruled that no authorized channel exists. | **BLOCKED** — do not ask the owner again |
 | B2 | **Human scholarly sign-off.** `review:seerah` = 0/206 human-signed. | **BLOCKED** |
+
+### H.D — Al-Aws delivery (continuation batch)
+
+- **Route:** `/seerah/aws` — a canonical visual path with an Arabic-only
+  language declaration, cross-linked from the Seerah database page and the
+  Seerah explore rail.
+- **Data:** `client/src/visual-golden/services/seerah-aws.ts` derives everything
+  from `@/data/seerah`; a fail-closed `auditSeerahAws()` returns `[]`. The
+  service mints no record literal — it only selects and groups existing records.
+- **Tests:** `scripts/seerah-aws-contract.test.ts` — 9/9; `npm run test:p0` —
+  **1058/1058**; repo-wide `npm run lint` 0; `npm run build` 0 (Vite 52.53 s,
+  `dist/index.js` 3.5 MB).
+- **Runtime:** `scripts/smoke-seerah-aws.mjs` against the dev build on `:4331`
+  — **PASS**: 1 Al-Aws leader (سعد بن معاذ), 1 brother-tribe leader
+  (سعد بن عبادة), 12 linked events, 6 governed sources, 7 places, every event
+  deep-links into `/seerah/database?event=`, honest-null rendered, no error
+  boundary, no horizontal overflow, 0 runtime errors. Evidence:
+  `artifacts/seerah-aws/` (`report.json`, `seerah-aws.jpg`).
+- **CI on feature commit `671d302`:** Quality Gates `47687356443` success ·
+  Visual Golden Verify `47687356429` success.
+- **Honesty:** the page states that the database keeps no reconstructed tribal
+  genealogy, no invented lineage and no invented dates; where the record is
+  silent the page says so rather than filling it in.
 
 ---
 
