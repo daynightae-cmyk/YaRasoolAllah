@@ -282,6 +282,7 @@ describe("the notice tells the truth in all three cases, not one", () => {
       "/seerah/database": "arabic_only",
       "/seerah/terrain": "arabic_only",
       "/seerah/world": "arabic_only",
+      "/seerah/aws": "arabic_only",
       "/atlas": "arabic_only",
       "/tafsir": "arabic_only",
       "/audio": "arabic_only",

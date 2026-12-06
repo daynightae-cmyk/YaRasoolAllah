@@ -41,6 +41,7 @@ const VisualQuranPage = lazy(() => import("@/visual-golden/pages/QuranPage").the
 const VisualTafsirPage = lazy(() => import("@/visual-golden/pages/TafsirPage").then((m) => ({ default: m.TafsirPage })));
 const VisualSeerahPage = lazy(() => import("@/visual-golden/pages/SeerahPage").then((m) => ({ default: m.SeerahPage })));
 const VisualSeerahDatabasePage = lazy(() => import("@/visual-golden/pages/SeerahDatabasePage").then((m) => ({ default: m.SeerahDatabasePage })));
+const VisualSeerahAwsPage = lazy(() => import("@/visual-golden/pages/SeerahAwsPage").then((m) => ({ default: m.SeerahAwsPage })));
 const VisualSeerahTerrainStudio = lazy(() => import("@/visual-golden/pages/SeerahTerrainStudio").then((m) => ({ default: m.SeerahTerrainStudio })));
 const VisualSeerahWorldPage = lazy(() => import("@/visual-golden/pages/SeerahWorldPage").then((m) => ({ default: m.SeerahWorldPage })));
 const VisualAtlasPage = lazy(() => import("@/visual-golden/pages/AtlasPage").then((m) => ({ default: m.AtlasPage })));
@@ -192,6 +193,9 @@ function AppContent() {
         </Route>
         <Route path="/seerah/world">
           {() => <VisualRoute><VisualSeerahWorldPage /></VisualRoute>}
+        </Route>
+        <Route path="/seerah/aws">
+          {() => <VisualRoute><VisualSeerahAwsPage /></VisualRoute>}
         </Route>
         <Route path="/seerah">
           {() => <VisualRoute><VisualSeerahPage /></VisualRoute>}

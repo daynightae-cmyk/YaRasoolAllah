@@ -414,6 +414,9 @@ export function SeerahDatabasePage() {
           <Link href="/quran" className="btn-outline">
             <BookOpen size={14} /> المصحف
           </Link>
+          <Link href="/seerah/aws" className="btn-outline">
+            <Users size={14} /> قبيلة الأوس
+          </Link>
         </div>
       </PageHero>
 

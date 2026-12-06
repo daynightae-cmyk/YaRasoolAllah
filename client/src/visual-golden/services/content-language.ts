@@ -169,6 +169,15 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/seerah/aws",
+    "The Al-Aws page composes recorded Arabic names, relations, notes, event summaries and source titles from the governed Seerah database; it introduces no fact and shows no English passage.",
+    [
+      "client/src/data/seerah/people.ts",
+      "client/src/visual-golden/services/seerah-aws.ts",
+      "client/src/visual-golden/pages/SeerahAwsPage.tsx",
+    ],
+  ),
+  arabicOnly(
     "/atlas",
     "Atlas place names come from the Arabic timeline-event locations in seerahData.",
     ["client/src/visual-golden/pages/AtlasPage.tsx", "client/src/data/seerahData.ts"],

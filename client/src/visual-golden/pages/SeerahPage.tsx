@@ -918,6 +918,11 @@ export function SeerahPage() {
             <strong>قاعدة السيرة الزمنية</strong>
             <small>{SEERAH_COUNTS.timelineEvents} محطة مسجّلة بإحالاتها</small>
           </Link>
+          <Link href="/seerah/aws" className={styles.exploreCard} data-visual="seerah-explore-aws">
+            <Users size={17} aria-hidden />
+            <strong>قبيلة الأوس</strong>
+            <small>أعلامها وأحداثها ومصادرها من سجل القاعدة نفسه — بلا نسب مُختلق</small>
+          </Link>
           <Link href="/basirah" className={styles.exploreCard}>
             <BookOpenCheck size={17} aria-hidden />
             <strong>مقالات ودراسات</strong>
