@@ -320,19 +320,122 @@ try {
   const mobileOverflow = await evaluate(session, "document.documentElement.scrollWidth > innerWidth + 1");
   if (mobileOverflow) throw new Error("Mobile world view has horizontal overflow");
 
+  // 7b. Touch controls: a real finger drag on the analog stick must move the
+  // player. The controls mount only for a coarse pointer, so touch emulation
+  // is enabled and the drag is dispatched as real touch input.
+  await session.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+  await session.send("Page.navigate", { url: `${origin}/seerah?diag=1` });
+  await waitFor(session, "document.readyState === 'complete' && location.pathname === '/seerah'", "touch seerah route");
+  await waitFor(session, `document.querySelector('[data-visual="seerah-portal-world"]') !== null`, "touch play button");
+  await evaluate(session, `document.querySelector('[data-visual="seerah-portal-world"]').click(); true;`);
+  await waitFor(session, `document.querySelector('[data-visual="world-touch-controls"]') !== null`, "touch controls mounted");
+  await waitFor(session, `(() => { const s = ${canvasState}; return s && s.flight === "done" ? s : null; })()`, "touch flight completed");
+  const stick = await evaluate(session, `(() => {
+    const el = document.querySelector('[data-visual="world-touch-stick"]');
+    if (!el) return null;
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 40 || rect.height < 40) return null;
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, w: rect.width, h: rect.height };
+  })()`);
+  if (!stick) throw new Error("The world touch stick is missing or too small to use");
+  const beforeDrag = await evaluate(session, canvasState);
+  await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 1, x: Math.round(stick.x), y: Math.round(stick.y), force: 1 }] });
+  await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ id: 1, x: Math.round(stick.x), y: Math.round(stick.y - Math.min(34, stick.h * 0.3)), force: 1 }] });
+  await delay(700);
+  const duringDrag = await evaluate(session, canvasState);
+  await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [{ id: 1, x: Math.round(stick.x), y: Math.round(stick.y - Math.min(34, stick.h * 0.3)), force: 1 }] });
+  const movedBy = Math.hypot(Number(duringDrag.x) - Number(beforeDrag.x), Number(duringDrag.z) - Number(beforeDrag.z));
+  if (!(movedBy > 0.5)) {
+    throw new Error(`Touch stick did not move the player: ${JSON.stringify({ beforeDrag, duringDrag, movedBy })}`);
+  }
+  report.steps.touchControls = { stick, before: beforeDrag, during: duringDrag, movedBy: Number(movedBy.toFixed(2)) };
+  await screenshot(session, "07-mobile-touch-controls.jpg");
+  await evaluate(session, `window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); true;`);
+  await waitFor(session, `document.querySelector('[data-visual="seerah-world-entry-layer"]') === null`, "touch world exit");
+
+  // 7c. Reduced motion: the world must still enter, report the reduced
+  // motion profile, and never overflow.
+  await session.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+  });
+  await session.send("Page.navigate", { url: `${origin}/seerah?diag=1` });
+  await waitFor(session, "document.readyState === 'complete' && location.pathname === '/seerah'", "reduced-motion seerah route");
+  await waitFor(session, `document.querySelector('[data-visual="seerah-portal-world"]') !== null`, "reduced-motion play button");
+  await evaluate(session, `document.querySelector('[data-visual="seerah-portal-world"]').click(); true;`);
+  await waitFor(session, `document.querySelector('[data-motion="reduced"]') !== null`, "reduced motion profile applied");
+  // Under reduced motion the portal intentionally passes no entry flight
+  // (`entryFlight={reducedMotion ? undefined : …}`), so the honest terminal
+  // state is worldEntryFlight "none" plus the entry layer reaching
+  // data-phase="active" with a live player position — not a flight "done".
+  const reducedState = await waitFor(session, `(() => {
+    const layer = document.querySelector('[data-visual="seerah-world-entry-layer"]');
+    const world = document.querySelector('[data-motion]');
+    const s = ${canvasState};
+    if (!layer || layer.dataset.phase !== "active" || !world || !s) return null;
+    // Under reduced motion entry is instant, so the HUD tick that publishes the
+    // player pose may not have run yet. Wait for a real coordinate rather than
+    // reading before it is written; an empty string is not a live position.
+    if (s.x === "" || s.z === "") return null;
+    return {
+      motion: world.getAttribute("data-motion"),
+      phase: layer.dataset.phase,
+      flight: s.flight,
+      playerX: s.x,
+      playerZ: s.z,
+      overflow: document.documentElement.scrollWidth > innerWidth + 1,
+    };
+  })()`, "reduced-motion entry settled");
+  if (reducedState.motion !== "reduced") throw new Error(`Reduced motion was not applied: ${JSON.stringify(reducedState)}`);
+  if (reducedState.flight !== "none" && reducedState.flight !== "skipped-reduced-motion") {
+    throw new Error(`Reduced motion must not run the cinematic flight: ${JSON.stringify(reducedState)}`);
+  }
+  // The dataset can expose the coordinate as an empty string, and `Number("")`
+  // is 0 — so both `=== null` and a bare isFinite() would accept a missing
+  // coordinate. Require a non-empty numeric token before claiming a live pose.
+  const rawX = String(reducedState.playerX ?? "").trim();
+  const rawZ = String(reducedState.playerZ ?? "").trim();
+  const reducedX = Number(rawX);
+  const reducedZ = Number(rawZ);
+  if (rawX === "" || rawZ === "" || !Number.isFinite(reducedX) || !Number.isFinite(reducedZ)) {
+    throw new Error(
+      `Reduced-motion world has no live numeric player position ` +
+        `(x=${JSON.stringify(reducedState.playerX)}, z=${JSON.stringify(reducedState.playerZ)}): ` +
+        JSON.stringify(reducedState),
+    );
+  }
+  if (reducedState.overflow) throw new Error("Reduced-motion world view has horizontal overflow");
+  report.steps.reducedMotion = { ...reducedState, playerX: reducedX, playerZ: reducedZ };
+  await screenshot(session, "08-reduced-motion-world.jpg");
+  await evaluate(session, `window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); true;`);
+  await waitFor(session, `document.querySelector('[data-visual="seerah-world-entry-layer"]') === null`, "reduced-motion exit");
+  await session.send("Emulation.setEmulatedMedia", { features: [] });
+  await session.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+
   // 8. Base page hygiene + no runtime errors.
   await session.send("Emulation.clearDeviceMetricsOverride");
-  const baseOverflow = await evaluate(
+  // This used to store the *Escape dispatch* result in a field that claimed
+  // to measure layout overflow, so the evidence said "overflow" while
+  // measuring nothing. The exit is now a named step, and the base layout is
+  // measured for real below.
+  await evaluate(
     session,
     `(() => { window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); return true; })()`,
   );
   await waitFor(session, `document.querySelector('[data-visual="seerah-world-entry-layer"]') === null`, "mobile exit");
+  const baseLayout = await evaluate(
+    session,
+    `({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth, innerWidth })`,
+  );
+  const baseHorizontalOverflow = baseLayout.scrollWidth > baseLayout.clientWidth + 1;
   const runtimeErrors = session.events
     .filter((event) => event.method === "Runtime.exceptionThrown")
     .map((event) => event.params?.exceptionDetails?.text ?? "unknown");
   report.runtimeErrors = runtimeErrors;
-  report.baseOverflow = baseOverflow;
+  report.baseLayout = { ...baseLayout, horizontalOverflow: baseHorizontalOverflow };
   writeFileSync(join(evidenceDir, "report.json"), JSON.stringify(report, null, 2));
+  if (baseHorizontalOverflow) {
+    throw new Error(`Seerah base page has horizontal overflow: ${JSON.stringify(baseLayout)}`);
+  }
   if (runtimeErrors.length) throw new Error(`Runtime errors: ${JSON.stringify(runtimeErrors)}`);
   console.log("Play-to-Enter smoke PASS");
   console.log(JSON.stringify(report));

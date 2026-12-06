@@ -171,7 +171,10 @@ try {
       routeCount: routes ? routes.querySelectorAll(':scope > ul > li').length : 0,
       routeLinks: routes ? [...routes.querySelectorAll('a')].map((a) => a.getAttribute('href')) : [],
       routeNote: routes ? routes.querySelector('p')?.textContent?.trim() ?? "" : "",
-      overflow: document.documentElement.scrollWidth <= innerWidth + 1,
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      // true = the document fits the viewport (no horizontal overflow).
+      fitsViewport: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
       visible: { top: Math.round(box.top), bottom: Math.round(box.bottom) },
     };
   })()`);
@@ -206,7 +209,9 @@ try {
   if (!table.routeLinks.every((href) => href && href.startsWith("/seerah?chapter="))) {
     throw new Error(`A declared route does not open its station: ${JSON.stringify(table.routeLinks)}`);
   }
-  if (!table.overflow) throw new Error("The place table overflows the phone viewport");
+  if (!table.fitsViewport) {
+    throw new Error(`The place table overflows the phone viewport: ${JSON.stringify({ scrollWidth: table.scrollWidth, clientWidth: table.clientWidth })}`);
+  }
   report.steps.placeTable = table;
 
   // A pin of the place table must be really tappable on a phone.

@@ -552,6 +552,20 @@ try {
         const link = await waitFor(session, 'document.querySelector(\'[data-visual="seerah-event-stage"] a[href^="/atlas?place="]\')?.getAttribute("href")', "event place link");
         await evaluate(session, 'document.querySelector(\'[data-visual="seerah-event-stage"] a[href^="/atlas?place="]\').click()');
         await waitFor(session, `location.pathname === "/atlas" && location.search === ${JSON.stringify(new URL(link, origin).search)} && document.querySelector('[data-climate="places"]') !== null`, "linked Atlas place");
+        // The URL alone is not proof: the mount-time reset used to overwrite
+        // the linked station with places[0] while the address looked right.
+        // The landed selection must be the station the link named.
+        const linkedPlaceId = new URL(link, origin).searchParams.get("place");
+        const landedPlace = await waitFor(session, `(() => {
+          const card = document.querySelector('[data-visual="atlas-place-evidence"]');
+          const pin = document.querySelector('[data-marker][aria-pressed="true"]');
+          if (!card || !pin) return null;
+          return { pin: pin.dataset.marker, title: card.querySelector('h2')?.textContent?.trim() ?? "" };
+        })()`, "landed Atlas place selection");
+        if (linkedPlaceId && !linkedPlaceId.includes(" ") && landedPlace.pin !== linkedPlaceId) {
+          throw new Error(`Atlas deep link landed on ${landedPlace.pin} instead of ${linkedPlaceId}`);
+        }
+        diagnostics.landedPlace = landedPlace;
         await waitFor(session, `document.querySelector('.vg-shell')?.textContent?.includes(${JSON.stringify(selected)})`, "Atlas event mention");
         const returnLink = await waitFor(session, `(() => {
           const expected = ${JSON.stringify(selectedEventId)};

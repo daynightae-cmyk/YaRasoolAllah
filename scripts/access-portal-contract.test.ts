@@ -16,6 +16,7 @@ const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 
 const app = read("client/src/App.tsx");
 const shell = read("client/src/visual-golden/components/shell/InstitutionShell.tsx");
+const splash = read("client/src/visual-golden/components/ceremony/SplashCeremony.tsx");
 const entry = read("client/src/visual-golden/components/entry/SectionEntry3D.tsx");
 const header = read("client/src/visual-golden/components/shell/InstitutionHeader.tsx");
 const accessPage = read("client/src/visual-golden/pages/AccessPage.tsx");
@@ -96,6 +97,16 @@ describe("the entrance plays once", () => {
     const block = app.slice(start, end);
     assert.match(block, /\}, \[\]\);/);
     assert.doesNotMatch(block, /\}, \[location\]\);/);
+  });
+
+  it("the splash invocation is not a second document heading", () => {
+    // The ceremony overlays the page while the page's own h1 is still in the
+    // DOM. A second <h1> here made the document transiently carry two top
+    // headings (caught by smoke-audio-composition). The dialog is already
+    // named by aria-label, so the invocation is presentational.
+    assert.doesNotMatch(splash, /<h1\b/);
+    assert.match(splash, /role="dialog"/);
+    assert.match(splash, /aria-label="يا رسول الله"/);
   });
 });
 

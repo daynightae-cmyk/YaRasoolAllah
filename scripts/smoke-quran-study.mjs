@@ -261,14 +261,14 @@ try {
   // --- Responsive composition ----------------------------------------------
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.waitForTimeout(300);
-  const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
-  record("desktop viewport has no horizontal overflow", desktopOverflow);
+  const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  record("desktop viewport has no horizontal overflow", !desktopOverflow);
   await shot(page, "desktop-bookmark");
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(400);
-  const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
-  record("phone viewport has no horizontal overflow", mobileOverflow);
+  const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  record("phone viewport has no horizontal overflow", !mobileOverflow);
   const mushafBox = await mushaf.boundingBox();
   record(
     "the mushaf keeps a real reading box on a phone",

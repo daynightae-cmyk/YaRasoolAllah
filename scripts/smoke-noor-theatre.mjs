@@ -27,8 +27,21 @@ if (!chromePath) throw new Error("CHROME_PATH is required for the Noor theatre s
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const evidenceDir = resolve(root, "artifacts", "noor-theatre-smoke");
 const profileDir = mkdtempSync(join(tmpdir(), "yra-noor-smoke-"));
-const debuggingPort = 9342;
+// Visual Golden defaults to 9342. A second harness on the same port attaches
+// to the wrong browser and hangs silently, so Noor uses its own port and
+// refuses to start when that port is already answering.
+const debuggingPort = Number(process.env.NOOR_DEBUG_PORT ?? 9344);
 mkdirSync(evidenceDir, { recursive: true });
+
+try {
+  const probe = await fetch(`http://127.0.0.1:${debuggingPort}/json/version`, { signal: AbortSignal.timeout(800) });
+  if (probe.ok) {
+    throw new Error(`CDP port ${debuggingPort} is already in use; set NOOR_DEBUG_PORT to a free port.`);
+  }
+} catch (error) {
+  if (error instanceof Error && error.message.includes("already in use")) throw error;
+  // Nothing answered — the port is free.
+}
 
 // Expected catalog facts come from the generated catalog itself, so the smoke
 // can never drift from the data it verifies.

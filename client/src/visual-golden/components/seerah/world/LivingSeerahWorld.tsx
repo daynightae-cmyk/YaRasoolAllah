@@ -716,6 +716,13 @@ export function LivingSeerahWorld({
       host.dataset.worldEntryFlight = flightSpec ? "skipped-reduced-motion" : "none";
     }
 
+    // Publish the settled entry pose once. Under reduced motion the animated
+    // HUD tick that normally owns these fields does not run, so a static scene
+    // would otherwise expose no auditable player position.
+    host.dataset.worldPlayerX = controller.state.position.x.toFixed(2);
+    host.dataset.worldPlayerZ = controller.state.position.z.toFixed(2);
+    host.dataset.worldPlayerYaw = controller.state.yaw.toFixed(3);
+
     // ---- OPTIONAL ANONYMOUS AMBIENT POPULATION ----
     // Construction is cheap, but NavGrid/entity creation starts only after the
     // essential scene and controls are ready. This manager owns no renderer or

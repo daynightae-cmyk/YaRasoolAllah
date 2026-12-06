@@ -69,7 +69,10 @@ export function SplashCeremony({ onDone, reducedMotion = false }: Props) {
 
       <div className={styles.stage}>
         <p className={styles.kicker}>بوابة النور</p>
-        <h1 className={styles.invocation}>يا رسول الله</h1>
+        {/* Presentational invocation, not a second document heading: the page
+            underneath keeps its own top-level heading while this dialog
+            overlays it, and the dialog is already named by aria-label. */}
+        <p className={styles.invocation}>يا رسول الله</p>
         <p className={styles.peace}>صلى الله عليه وسلم</p>
         <div className={styles.rule} />
         <p className={styles.en}>YA RASOOL ALLAH · GATEWAY OF LIGHT</p>

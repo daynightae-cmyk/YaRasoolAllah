@@ -735,10 +735,10 @@ export function AtlasPage() {
                 showMarkers={showMarkers}
                 onSelect={selectPlace}
                 onFocus={() => setPlaceId(place?.id ?? "")}
-                onReset={() => {
-                  if (places[0]) selectPlace(places[0].id);
-                  theatreRef.current?.reset();
-                }}
+                // Resetting the view must never change which station the
+                // reader linked to: the campaign effect calls reset() on
+                // mount, and selecting places[0] there silently replaced a
+                // ?place= deep link with the first station.
                 bounds={[0, 0, 100, 100]}
               />
             )}

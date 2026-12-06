@@ -1,3 +1,4 @@
+/* global document, innerWidth */
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -27,8 +28,15 @@ const results = {};
   const after = await page.locator('[data-visual="atlas-narrative-position"]').innerText();
   const url = page.url();
   const selectedPin = await page.locator('[data-marker][aria-pressed="true"]').getAttribute("data-marker");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
-  results.desktop = { before, after, url, selectedPin, overflow, errors };
+  const layout = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+    innerWidth,
+    // Named for what it means: true = the document fits the viewport.
+    fitsViewport: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+  }));
+  results.desktop = { before, after, url, selectedPin, ...layout, errors };
+  if (!layout.fitsViewport) throw new Error(`Atlas has horizontal overflow at 1440: ${JSON.stringify(layout)}`);
   await page.screenshot({ path: `${out}/atlas-narrative-walk-1440-next.jpg`, type: "jpeg", quality: 85, fullPage: false });
   await context.close();
 }
@@ -46,10 +54,17 @@ const results = {};
   await page.waitForSelector('[data-visual="atlas-narrative-walk"]', { timeout: 45000 });
   await page.locator('[data-visual="atlas-narrative-walk"]').scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${out}/atlas-narrative-walk-390.jpg`, type: "jpeg", quality: 85, fullPage: false });
+  const phoneLayout = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+    innerWidth,
+    fitsViewport: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+  }));
   results.phone = {
     position: await page.locator('[data-visual="atlas-narrative-position"]').innerText(),
-    overflow: await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+    ...phoneLayout,
   };
+  if (!phoneLayout.fitsViewport) throw new Error(`Atlas has horizontal overflow at 390: ${JSON.stringify(phoneLayout)}`);
   await context.close();
 }
 
