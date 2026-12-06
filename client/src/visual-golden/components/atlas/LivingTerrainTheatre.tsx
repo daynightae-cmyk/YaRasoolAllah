@@ -294,18 +294,13 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
 
   const handleTouchStart = useCallback(
     (event: React.TouchEvent) => {
-      if ((event.target as HTMLElement).closest("[data-marker]")) return;
       const touches = event.touches;
       pointerCount.current = touches.length;
-      if (touches.length === 1) {
-        const t = touches[0];
-        dragStart.current.active = true;
-        dragStart.current.x = t.clientX;
-        dragStart.current.y = t.clientY;
-        dragStart.current.px = pan.current.x;
-        dragStart.current.py = pan.current.y;
-        center.current = { x: t.clientX, y: t.clientY };
-      } else if (touches.length === 2) {
+      if (touches.length === 2) {
+        // A pinch always takes a fresh snapshot — even when a finger lands
+        // on a marker. Reusing the previous gesture's snapshot (distance 0
+        // after a tap) made the zoom jump to the maximum instead of the
+        // pinch ratio, and threw the map to a random position.
         dragStart.current.active = false;
         const [a, b] = Array.from(touches) as [Touch, Touch];
         const dx = a.clientX - b.clientX;
@@ -325,6 +320,21 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
         dragStart.current.my = midY - rect.top;
         dragStart.current.dist = Math.hypot(dx, dy);
         dragStart.current.zoom = zoom;
+        return;
+      }
+      if (touches.length === 1) {
+        const t = touches[0];
+        // A finger that lands on a marker belongs to the marker: the map
+        // must not pan under the reader's tap. The snapshot is still taken,
+        // so a second finger can start a clean pinch.
+        const onMarker = Boolean((event.target as HTMLElement).closest("[data-marker]"));
+        dragStart.current.active = !onMarker;
+        dragStart.current.x = t.clientX;
+        dragStart.current.y = t.clientY;
+        dragStart.current.px = pan.current.x;
+        dragStart.current.py = pan.current.y;
+        dragStart.current.dist = 0;
+        center.current = { x: t.clientX, y: t.clientY };
       }
     },
     [zoom],
@@ -343,6 +353,10 @@ export const LivingTerrainTheatre = forwardRef<LivingTerrainTheatreRef, Props>((
         if (stage) stage.style.transform = `translate(${pan.current.x}px, ${pan.current.y}px) scale(${zoom})`;
       } else if (touches.length === 2 && !dragStart.current.active) {
         event.preventDefault();
+        // Without a fresh two-finger snapshot there is no distance ratio to
+        // honour, and the map would jump. The snapshot is taken on every
+        // two-finger start, so this only guards a lost gesture.
+        if (!dragStart.current.dist) return;
         const [a, b] = Array.from(touches) as [Touch, Touch];
         const dx = a.clientX - b.clientX;
         const dy = a.clientY - b.clientY;

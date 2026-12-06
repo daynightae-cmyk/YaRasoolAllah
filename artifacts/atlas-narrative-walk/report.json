@@ -1,0 +1,14 @@
+{
+  "desktop": {
+    "before": "المحطة ١ من ١٢",
+    "after": "المحطة ٢ من ١٢",
+    "url": "http://127.0.0.1:3000/atlas?table=open&place=%D8%A7%D9%84%D8%A3%D8%A8%D9%88%D8%A7%D8%A1",
+    "selectedPin": "node-7-7",
+    "overflow": true,
+    "errors": []
+  },
+  "phone": {
+    "position": "المحطة ١ من ١٢",
+    "overflow": true
+  }
+}

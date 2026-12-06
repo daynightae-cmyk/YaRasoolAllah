@@ -159,6 +159,30 @@ test("component snapshots the gesture midpoint at pinch start", () => {
   assert.match(componentSource, /dragStart\.current\.my = midY - rect\.top/);
 });
 
+test("a pinch that starts on a marker still takes a fresh snapshot", () => {
+  // The touch start used to return early for a finger on a marker, so a
+  // pinch that began there reused the previous gesture's snapshot — whose
+  // distance was 0 after a tap. The zoom ratio then divided by 1 and the
+  // map jumped to maximum zoom at a random position.
+  const touchStart = componentSource.slice(
+    componentSource.indexOf("const handleTouchStart"),
+    componentSource.indexOf("const handleTouchMove"),
+  );
+  assert.ok(
+    touchStart.indexOf("touches.length === 2") < touchStart.indexOf("closest(\"[data-marker]\")"),
+    "the two-finger snapshot must be taken before any marker guard",
+  );
+  assert.match(touchStart, /dragStart\.current\.dist = Math\.hypot\(dx, dy\)/);
+  // A finger on a marker may not drag the map…
+  assert.match(touchStart, /dragStart\.current\.active = !onMarker/);
+  // …and a pinch without a fresh snapshot must not compute a zoom at all.
+  const touchMove = componentSource.slice(
+    componentSource.indexOf("const handleTouchMove"),
+    componentSource.indexOf("const handleTouchEnd"),
+  );
+  assert.match(touchMove, /if \(!dragStart\.current\.dist\) return;/);
+});
+
 test("pointer cancel still releases capture and stops the drag", () => {
   assert.match(componentSource, /handlePointerCancel/);
   assert.match(componentSource, /stage\.releasePointerCapture\(event\.pointerId\)/);

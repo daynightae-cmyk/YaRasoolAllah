@@ -32,11 +32,50 @@
     },
     "pinch": {
       "before": "translate(40.59px, -9.65px) scale(1)",
-      "after": "translate(-124.231px, -233.947px) scale(2.14606)"
+      "after": "translate(-124.231px, -251.138px) scale(2.14606)"
     },
     "panAfterPinch": {
-      "before": "translate(-124.231px, -233.947px) scale(2.14606)",
-      "after": "translate(-100.231px, -220.947px) scale(2.14606)"
+      "before": "translate(-124.231px, -251.138px) scale(2.14606)",
+      "after": "translate(-100.231px, -238.138px) scale(2.14606)"
+    },
+    "placeTable": {
+      "pins": [
+        "node-0-11",
+        "node-1-15",
+        "node-2-3",
+        "node-3-7",
+        "node-4-8",
+        "node-5-7",
+        "node-6-4",
+        "node-7-7",
+        "node-8-9",
+        "node-9-4",
+        "node-10-4",
+        "node-11-4"
+      ],
+      "ledger": "١٢",
+      "routeCount": 3,
+      "routeLinks": [
+        "/seerah?chapter=secret-public-dawah&event=isra-miraj",
+        "/seerah?chapter=farewell-hajj&event=farewell-hajj",
+        "/seerah?chapter=prophet-death&event=prophet-death"
+      ],
+      "routeNote": "٣ محطة من أصل ١٥ محطة مسجّلة في فصول السيرة تمتد بين أكثر من موضع، فلا تُرسَم دبوساً واحداً عليها، وتُعرض هنا بمحطاتها نفسها.",
+      "overflow": true,
+      "visible": {
+        "top": 101,
+        "bottom": 780
+      }
+    },
+    "placeTablePin": {
+      "id": "node-0-11",
+      "card": "مكة المكرمة"
+    },
+    "narrativeWalk": {
+      "before": "المحطة ١ من ١٢",
+      "after": "المحطة ٢ من ١٢",
+      "pin": "node-7-7",
+      "place": "الأبواء"
     }
   }
 }

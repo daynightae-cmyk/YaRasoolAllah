@@ -110,28 +110,182 @@ try {
   const marker = await cdp.evaluate(`(() => { const v=document.querySelector('[role="region"]'); const candidates=[...v.querySelectorAll('[data-marker]')].filter(x=>x.getAttribute('aria-pressed')!=="true"&&(()=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()); for (const b of candidates) { const r=b.getBoundingClientRect(); const x=r.x+r.width/2, y=r.y+r.height/2; const top=document.elementFromPoint(x,y); const owner=top&&top.closest?top.closest('[data-marker]'):null; if (owner===b) return {id:b.dataset.marker,x,y}; } return null; })()`);
   if (!marker) throw new Error("No unselected, directly hittable Atlas marker is available to tap");
   await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 0, x: Math.round(marker.x), y: Math.round(marker.y), force: 1 }] });
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  // CDP releases the points named in the touchEnd payload. Sending an empty
+  // array leaves the finger logically down, and the next gesture is then
+  // read as a second finger instead of a fresh one.
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [{ id: 0, x: Math.round(marker.x), y: Math.round(marker.y), force: 1 }] });
   const selected = await waitFor(cdp, `(() => { const m=document.querySelector('[data-marker="${marker.id}"]'); return m?.getAttribute('aria-pressed') === 'true' ? {id:m.dataset.marker,ariaPressed:m.getAttribute('aria-pressed')} : null })()`, "tapped marker selection", 5000);
   report.steps.markerTap = { tapped: marker.id, result: selected };
 
   const transform = () => cdp.evaluate(`document.querySelector('[role="region"]')?.firstElementChild?.style.transform ?? ""`);
   const startTransform = await transform();
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: midX - 30, y: midY }, { x: midX + 30, y: midY }] });
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: midX - 64, y: midY - 7 }, { x: midX + 64, y: midY + 7 }] });
+  const pinchLeft = { x: midX - 30, y: midY };
+  const pinchRight = { x: midX + 30, y: midY };
+  const pinchSpreadLeft = { x: midX - 64, y: midY - 7 };
+  const pinchSpreadRight = { x: midX + 64, y: midY + 7 };
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 0, ...pinchLeft }, { id: 1, ...pinchRight }] });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ id: 0, ...pinchSpreadLeft }, { id: 1, ...pinchSpreadRight }] });
   await delay(160);
   const pinched = await transform();
   if (pinched === startTransform) throw new Error(`Two-finger pinch did not change map transform: ${pinched}`);
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [{ id: 0, ...pinchSpreadLeft }, { id: 1, ...pinchSpreadRight }] });
   report.steps.pinch = { before: startTransform, after: pinched };
 
   // A fresh single finger after pinch end must pan from the current transform.
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: midX, y: midY }] });
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: midX + 24, y: midY + 13 }] });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 0, x: midX, y: midY }] });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ id: 0, x: midX + 24, y: midY + 13 }] });
   await delay(100);
   const panned = await transform();
-  if (panned === pinched) throw new Error("One-finger pan after pinch did not update the map");
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  if (panned === pinched) throw new Error(`One-finger pan after pinch did not update the map: ${pinched}`);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [{ id: 0, x: midX + 24, y: midY + 13 }] });
   report.steps.panAfterPinch = { before: pinched, after: panned };
+
+  // ---- The place table the Seerah world exit asks for --------------------
+  // `/atlas?table=open` used to be an inert parameter: the reader landed in
+  // the campaign theatre with no idea what was asked for. It must now open
+  // the schematic place table, paint every documented pin, and declare the
+  // stations that span several places instead of dropping them.
+  await cdp.send("Page.navigate", { url: `${origin}/atlas?table=open` });
+  await waitFor(cdp, `!!document.querySelector('[data-mode="places"]')`, "atlas place table");
+  // The institutional shell scrolls inside its own content column, and the
+  // stage card is taller than a phone. The map itself is the element that
+  // must be brought into the reader's view.
+  await cdp.evaluate(`document.querySelector('[data-mode="places"] [role="region"]')?.scrollIntoView({ block: "center", behavior: "instant" }); true`);
+  await delay(250);
+  const table = await cdp.evaluate(`(() => {
+    const stage = document.querySelector('[data-mode="places"]');
+    const ledger = document.querySelector('[aria-label="أعداد الأطلس المسجلة"] strong');
+    const routes = document.querySelector('[data-visual="atlas-composite-routes"]');
+    const region = stage.querySelector('[role="region"]');
+    // The visible box is the scrolling column of the shell, not the window.
+    let scroller = region?.parentElement;
+    while (scroller) {
+      const style = getComputedStyle(scroller);
+      if (/(auto|scroll)/.test(style.overflowY) && scroller.scrollHeight > scroller.clientHeight) break;
+      scroller = scroller.parentElement;
+    }
+    const box = (scroller ?? document.scrollingElement).getBoundingClientRect();
+    return {
+      pins: [...stage.querySelectorAll('[data-marker]')].map((pin) => pin.dataset.marker),
+      ledger: ledger ? ledger.textContent.trim() : "",
+      routeCount: routes ? routes.querySelectorAll(':scope > ul > li').length : 0,
+      routeLinks: routes ? [...routes.querySelectorAll('a')].map((a) => a.getAttribute('href')) : [],
+      routeNote: routes ? routes.querySelector('p')?.textContent?.trim() ?? "" : "",
+      overflow: document.documentElement.scrollWidth <= innerWidth + 1,
+      visible: { top: Math.round(box.top), bottom: Math.round(box.bottom) },
+    };
+  })()`);
+  const toNumber = (text) =>
+    Number(
+      String(text)
+        .replace(/[^٠-٩0-9]/g, "")
+        .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)),
+    );
+  const ledgerNumber = toNumber(table.ledger);
+  if (!ledgerNumber) throw new Error(`The atlas ledger does not state a pin count: ${JSON.stringify(table)}`);
+  if (table.pins.length !== ledgerNumber) {
+    throw new Error(`The place table paints ${table.pins.length} pins while the ledger states ${ledgerNumber}`);
+  }
+  if (table.pins.length < 12) {
+    throw new Error(`The place table lost the documented stations: ${table.pins.length} pins`);
+  }
+  if (table.routeCount < 1) throw new Error("The stations that span several places are not declared");
+  // The page itself states the coverage: the declared routes and the painted
+  // pins must account for every station the chapters record — nothing may be
+  // painted twice, and nothing may disappear between the two lists.
+  const statedRoutes = toNumber(table.routeNote.split("من أصل")[0]);
+  const statedTotal = toNumber(table.routeNote.split("من أصل")[1] ?? "");
+  if (statedRoutes !== table.routeCount) {
+    throw new Error(`The route board states ${statedRoutes} routes while it lists ${table.routeCount}`);
+  }
+  if (statedTotal !== table.pins.length + table.routeCount) {
+    throw new Error(
+      `The route board states ${statedTotal} stations while the page shows ${table.pins.length} pins and ${table.routeCount} routes`,
+    );
+  }
+  if (!table.routeLinks.every((href) => href && href.startsWith("/seerah?chapter="))) {
+    throw new Error(`A declared route does not open its station: ${JSON.stringify(table.routeLinks)}`);
+  }
+  if (!table.overflow) throw new Error("The place table overflows the phone viewport");
+  report.steps.placeTable = table;
+
+  // A pin of the place table must be really tappable on a phone.
+  const tablePin = await cdp.evaluate(`(() => {
+    const stage = document.querySelector('[data-mode="places"]');
+    const region = stage.querySelector('[role="region"]');
+    let scroller = region?.parentElement;
+    while (scroller) {
+      const style = getComputedStyle(scroller);
+      if (/(auto|scroll)/.test(style.overflowY) && scroller.scrollHeight > scroller.clientHeight) break;
+      scroller = scroller.parentElement;
+    }
+    const box = (scroller ?? document.scrollingElement).getBoundingClientRect();
+    const candidates = [...stage.querySelectorAll('[data-marker]')].filter((pin) => {
+      const rect = pin.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && rect.left >= box.left && rect.right <= box.right && rect.top >= box.top && rect.bottom <= box.bottom;
+    });
+    for (const pin of candidates) {
+      const rect = pin.getBoundingClientRect();
+      const x = rect.x + rect.width / 2;
+      const y = rect.y + rect.height / 2;
+      const top = document.elementFromPoint(x, y);
+      const owner = top && top.closest ? top.closest('[data-marker]') : null;
+      if (owner === pin) return { id: pin.dataset.marker, x, y };
+    }
+    return null;
+  })()`);
+  if (!tablePin) throw new Error("No place-table pin is directly hittable on the phone");
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 0, x: Math.round(tablePin.x), y: Math.round(tablePin.y), force: 1 }] });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [{ id: 0, x: Math.round(tablePin.x), y: Math.round(tablePin.y), force: 1 }] });
+  const tableSelection = await waitFor(
+    cdp,
+    `(() => { const pin = document.querySelector('[data-marker="${tablePin.id}"]'); const card = document.querySelector('[data-visual="atlas-place-evidence"]'); return pin?.getAttribute('aria-pressed') === 'true' && card ? { id: pin.dataset.marker, card: card.innerText.split('\\n')[1] ?? '' } : null; })()`,
+    "place-table pin selection",
+    8000,
+  );
+  report.steps.placeTablePin = tableSelection;
+  const tableShot = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 86, fromSurface: true });
+  writeFileSync(join(output, "atlas-mobile-place-table.jpg"), Buffer.from(tableShot.data, "base64"));
+
+  // ---- The narrative walk: a real touch on "المحطة التالية" --------------
+  // The header controls live below the plate in the phone flow, so the walk
+  // must be brought into the reader's view before it can be tapped.
+  await cdp.evaluate(`document.querySelector('[data-visual="atlas-narrative-walk"]')?.scrollIntoView({ block: "center", behavior: "instant" }); true`);
+  await delay(250);
+  const walkStep = await cdp.evaluate(`(() => {
+    const walk = document.querySelector('[data-visual="atlas-narrative-walk"]');
+    if (!walk) return null;
+    const status = walk.querySelector('[data-visual="atlas-narrative-position"]');
+    const buttons = [...walk.querySelectorAll('button')];
+    const next = buttons[buttons.length - 1];
+    if (!next || next.disabled) return null;
+    const rect = next.getBoundingClientRect();
+    const x = rect.x + rect.width / 2;
+    const y = rect.y + rect.height / 2;
+    const top = document.elementFromPoint(x, y);
+    const hittable = Boolean(top && top.closest('button') === next);
+    return { text: status ? status.textContent.trim() : '', x, y, hittable };
+  })()`);
+  if (!walkStep) throw new Error("The narrative walk is missing or offers no next station on the phone");
+  if (!walkStep.hittable) throw new Error("The narrative walk's next control is not hittable on the phone");
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ id: 0, x: Math.round(walkStep.x), y: Math.round(walkStep.y), force: 1 }] });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [{ id: 0, x: Math.round(walkStep.x), y: Math.round(walkStep.y), force: 1 }] });
+  const walkAfter = await waitFor(
+    cdp,
+    `(() => {
+      const walk = document.querySelector('[data-visual="atlas-narrative-walk"]');
+      const status = walk?.querySelector('[data-visual="atlas-narrative-position"]');
+      const selected = document.querySelector('[data-marker][aria-pressed="true"]');
+      const params = new URLSearchParams(location.search);
+      const next = { text: status ? status.textContent.trim() : '', pin: selected ? selected.dataset.marker : '', place: params.get('place') ?? '' };
+      return next.text && next.text !== ${JSON.stringify(walkStep.text)} ? next : null;
+    })()`,
+    "the narrative walk moved to the next station",
+    8000,
+  );
+  if (!walkAfter.pin) throw new Error("The narrative walk moved without selecting a station");
+  if (!walkAfter.place) throw new Error("The narrative walk did not write the station into the address");
+  report.steps.narrativeWalk = { before: walkStep.text, after: walkAfter.text, pin: walkAfter.pin, place: walkAfter.place };
 
   const screenshot = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 86, fromSurface: true });
   writeFileSync(join(output, "atlas-mobile-pinch-marker.jpg"), Buffer.from(screenshot.data, "base64"));

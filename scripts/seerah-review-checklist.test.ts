@@ -112,10 +112,10 @@ describe("Seerah review checklist boundaries", () => {
   });
 
   it("summarizes the open technical items without hiding them", () => {
-    assert.equal(checklist.summary.recordsWithOpenTechnicalItems, 53);
+    assert.equal(checklist.summary.recordsWithOpenTechnicalItems, 47);
     assert.deepEqual(checklist.summary.openItemsByKey, {
-      "atlas-link": 30,
-      "atlas-mapping": 23,
+      "atlas-link": 27,
+      "atlas-mapping": 20,
     });
 
     assert.deepEqual(checklist.summary.certainty, {
@@ -130,15 +130,18 @@ describe("Seerah review checklist boundaries", () => {
       undated: 2,
       year_only: 25,
     });
+    // Twelve places are now painted on the schematic plate (the three newly
+    // linked ones are Khaybar, Hunayn and Tabuk); the other twenty are
+    // recorded without an atlas node, and no link is invented for them.
     assert.deepEqual(checklist.summary.places, {
-      withAtlasName: 9,
-      withoutAtlasName: 23,
+      withAtlasName: 12,
+      withoutAtlasName: 20,
     });
     assert.deepEqual(checklist.summary.events, {
       withPlace: 95,
       withoutPlace: 6,
-      withAtlasLink: 65,
-      withoutAtlasLink: 30,
+      withAtlasLink: 68,
+      withoutAtlasLink: 27,
     });
   });
 

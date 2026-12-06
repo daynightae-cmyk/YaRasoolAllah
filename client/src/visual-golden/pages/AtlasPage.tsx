@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Link, useSearch } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import {
   ZoomIn,
   ZoomOut,
@@ -51,10 +51,12 @@ import {
   type Weather,
 } from "@/visual-golden/data/living-atlas";
 import {
+  ATLAS_COMPOSITE_ROUTES,
   ATLAS_COUNTS,
   ATLAS_FILTERS,
   ATLAS_NODES,
   filterNodes,
+  narrativeNeighbours,
   type AtlasFilter,
 } from "@/visual-golden/services/atlas";
 import {
@@ -87,6 +89,19 @@ const FEATURED_CAMPAIGNS = LIVING_CAMPAIGNS.map((campaign) => {
 function initialPlace() {
   const requested = new URLSearchParams(window.location.search).get("place");
   return findAtlasNodeByQuery(requested)?.id ?? null;
+}
+
+/**
+ * The mode the address asks for.
+ *
+ * `?table=open` is the address the Seerah world exit uses when it sends the
+ * reader back to the atlas: it opens the schematic place table. It used to be
+ * an inert parameter that left the reader in the theatre with no idea why.
+ */
+function initialMode(place: string | null): "theatre" | "places" {
+  const table = new URLSearchParams(window.location.search).get("table");
+  if (table === "open") return "places";
+  return place ? "places" : "theatre";
 }
 
 /**
@@ -139,9 +154,10 @@ function StagePortal({ active, children }: { active: boolean; children: ReactNod
 
 export function AtlasPage() {
   const search = useSearch();
+  const [, navigate] = useLocation();
   const requestedPlace = useMemo(() => new URLSearchParams(search).get("place"), [search]);
   const [linkedPlace] = useState(initialPlace);
-  const [mode, setMode] = useState<"theatre" | "places">(linkedPlace ? "places" : "theatre");
+  const [mode, setMode] = useState<"theatre" | "places">(() => initialMode(linkedPlace));
   const [campaignId, setCampaignId] = useState(LIVING_CAMPAIGNS[0].id);
   const [phaseIndex, setPhaseIndex] = useState(0);
   const [markerId, setMarkerId] = useState(LIVING_CAMPAIGNS[0].markers[0]?.id ?? "");
@@ -171,9 +187,49 @@ export function AtlasPage() {
   const place = places.find((node) => node.id === placeId) ?? places[0] ?? null;
   const placeSeerah = place ? seerahPlaceForAtlasNode(place) : null;
   const placeEvents = place ? seerahEventsForAtlasNode(place) : [];
+  // The narrative walk: move from one recorded station to the next in the
+  // order the chapters tell them. An order, never a drawn route.
+  const placeWalk = useMemo(
+    () => narrativeNeighbours(places, place?.id ?? ""),
+    [places, place?.id],
+  );
   const campaignEvent = seerahEventForCampaign(campaign.id);
   const campaignRecordHref = campaignSeerahHref(campaign.id);
   const campaignChapterLink = campaignChapterHref(campaign.id);
+
+  /**
+   * Switch the atlas mode and write the mode into the address, so a shared
+   * link reproduces the surface the reader was looking at.
+   */
+  const selectMode = useCallback(
+    (next: "theatre" | "places") => {
+      setMode(next);
+      const params = new URLSearchParams(search);
+      if (next === "places") params.set("table", "open");
+      else params.delete("table");
+      const query = params.toString();
+      navigate(query ? `/atlas?${query}` : "/atlas", { replace: true });
+    },
+    [navigate, search],
+  );
+
+  /**
+   * Select one schematic station and write it into the address, so a reader
+   * can share exactly the station they are looking at. The deep link resolves
+   * by the recorded Arabic name.
+   */
+  const selectPlace = useCallback(
+    (id: string) => {
+      setPlaceId(id);
+      const node = ATLAS_NODES.find((item) => item.id === id);
+      if (!node) return;
+      const params = new URLSearchParams(search);
+      params.set("table", "open");
+      params.set("place", node.name);
+      navigate(`/atlas?${params.toString()}`, { replace: true });
+    },
+    [navigate, search],
+  );
 
   // ---------------- Immersive place view (full-screen on tap) ----------------
   // One lazily-created AudioContext per page visit: a soft synthesized desert
@@ -349,10 +405,13 @@ export function AtlasPage() {
     const requested = findAtlasNodeByQuery(requestedPlace);
     if (!requested) return;
     setMode("places");
-    setPlaceFilter("all");
     setPlaceId(requested.id);
+    // Widening the filter is only needed when the requested station is hidden
+    // by it: a shared link must never silently drop the reader's filter.
+    setPlaceFilter((current) =>
+      filterNodes(current).some((node) => node.id === requested.id) ? current : "all",
+    );
   }, [requestedPlace]);
-
   useEffect(() => {
     setPhaseIndex(0);
     theatreRef.current?.reset();
@@ -674,10 +733,10 @@ export function AtlasPage() {
                 activeIds={place ? [place.id] : []}
                 showOverlays={false}
                 showMarkers={showMarkers}
-                onSelect={setPlaceId}
+                onSelect={selectPlace}
                 onFocus={() => setPlaceId(place?.id ?? "")}
                 onReset={() => {
-                  setPlaceId(places[0]?.id ?? "");
+                  if (places[0]) selectPlace(places[0].id);
                   theatreRef.current?.reset();
                 }}
                 bounds={[0, 0, 100, 100]}
@@ -703,10 +762,10 @@ export function AtlasPage() {
             نعيش الحدث بالمكان والزمن والرواية. لا صورة لرسول الله ﷺ ولا محاكاة قتال.
           </div>
           <div className={styles.modes} role="tablist" aria-label="نمط الأطلس">
-            <button type="button" role="tab" aria-selected={mode === "theatre"} onClick={() => setMode("theatre")}>
+            <button type="button" role="tab" aria-selected={mode === "theatre"} onClick={() => selectMode("theatre")}>
               مسرح الغزوات
             </button>
-            <button type="button" role="tab" aria-selected={mode === "places"} onClick={() => setMode("places")}>
+            <button type="button" role="tab" aria-selected={mode === "places"} onClick={() => selectMode("places")}>
               مواضع السيرة
             </button>
           </div>
@@ -739,6 +798,43 @@ export function AtlasPage() {
               ))}
             </div>
           )}
+          {mode === "places" && placeWalk.index >= 0 ? (
+            <div
+              className={styles.walk}
+              data-visual="atlas-narrative-walk"
+              role="group"
+              aria-label="جولة مرتبة بين مواضع السيرة"
+            >
+              <p>
+                جولة مرتبة على محطات هذا العرض بترتيب أول ذكر في الفصول — ترتيب سردي،
+                لا مسار ولا مسافة بين المواضع.
+              </p>
+              <div className={styles.walkControls}>
+                <button
+                  type="button"
+                  onClick={() => placeWalk.previous && selectPlace(placeWalk.previous.id)}
+                  disabled={!placeWalk.previous}
+                  aria-label="المحطة السابقة في الترتيب"
+                >
+                  <ChevronRight size={15} aria-hidden />
+                  المحطة السابقة
+                </button>
+                <span role="status" data-visual="atlas-narrative-position">
+                  المحطة {(placeWalk.index + 1).toLocaleString("ar-EG")} من{" "}
+                  {placeWalk.total.toLocaleString("ar-EG")}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => placeWalk.next && selectPlace(placeWalk.next.id)}
+                  disabled={!placeWalk.next}
+                  aria-label="المحطة التالية في الترتيب"
+                >
+                  المحطة التالية
+                  <ChevronLeft size={15} aria-hidden />
+                </button>
+              </div>
+            </div>
+          ) : null}
         </header>
 
         <div className={styles.tools}>
@@ -1042,6 +1138,40 @@ export function AtlasPage() {
             كل سجل معلّق للمراجعة العلمية. فتح الحدث يعرض إحالاته القرآنية
             والحديثية وقائمة مصادره، ولا يضيف الموقع علاقة غير مسجلة.
           </p>
+
+          {/* Stations whose recorded location spans several places cannot be
+              drawn as one pin, so they are declared here instead of being
+              dropped from the plate without a word. */}
+          <div className={styles.routeBoard} data-visual="atlas-composite-routes">
+            <h3>محطات تمتد بين مواضع</h3>
+            <p>
+              {ATLAS_COUNTS.compositeRoutes.toLocaleString("ar-EG")} محطة من أصل{" "}
+              {ATLAS_COUNTS.stations.toLocaleString("ar-EG")} محطة مسجّلة في فصول السيرة
+              تمتد بين أكثر من موضع، فلا تُرسَم دبوساً واحداً عليها، وتُعرض هنا
+              بمحطاتها نفسها.
+            </p>
+            <ul>
+              {ATLAS_COMPOSITE_ROUTES.map((route) => (
+                <li key={route.location}>
+                  <strong>{route.location}</strong>
+                  <ul>
+                    {route.mentions.map((mention) => (
+                      <li key={`${mention.chapterId}-${mention.eventId}`}>
+                        <Link
+                          href={`/seerah?chapter=${encodeURIComponent(mention.chapterId)}&event=${encodeURIComponent(mention.eventId)}`}
+                        >
+                          {mention.eventTitle}
+                        </Link>
+                        <span>
+                          {mention.chapterTitle} · {mention.eventDate}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       ) : null}
 

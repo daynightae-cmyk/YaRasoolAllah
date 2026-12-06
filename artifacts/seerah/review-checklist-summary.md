@@ -17,15 +17,15 @@ Version: 2026-11-20
 
 ## Technical preflight
 
-- Verified checks: 1521
-- Open checks (including human/edition review): 465
+- Verified checks: 1527
+- Open checks (including human/edition review): 459
 - Not applicable checks: 116
-- Records with open non-human technical items: 53
+- Records with open non-human technical items: 47
 
 ### Open non-human items by key
 
-- `atlas-link`: 30
-- `atlas-mapping`: 23
+- `atlas-link`: 27
+- `atlas-mapping`: 20
 
 ## Provenance declared by the records
 
@@ -45,10 +45,10 @@ Version: 2026-11-20
 
 ## Atlas linkage
 
-- Places with a recorded atlas node: 9
-- Places without a recorded atlas node: 23
+- Places with a recorded atlas node: 12
+- Places without a recorded atlas node: 20
 - Events with a place: 95
-- Events with a place but no atlas link: 30
+- Events with a place but no atlas link: 27
 
 ## Boundary
 

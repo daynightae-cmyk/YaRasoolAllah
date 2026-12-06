@@ -318,6 +318,60 @@
   font-size: 0.64rem;
   color: var(--text-muted);
 }
+/* The narrative walk — an order over the recorded stations, clearly labelled
+   as an order and never as a route between two schematic slots. */
+.walk {
+  pointer-events: auto;
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: grid;
+  gap: 0.45rem;
+  max-width: 620px;
+}
+.walk p {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.walkControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.walkControls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--atlas-line);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  border-radius: var(--radius-full);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: border-color 220ms var(--ease-smooth), background 220ms var(--ease-smooth), color 220ms var(--ease-smooth);
+}
+.walkControls button:hover:not(:disabled) {
+  border-color: var(--border-gold);
+  background: rgba(212, 160, 23, 0.10);
+  color: var(--text-primary);
+}
+.walkControls button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.walkControls [role="status"] {
+  font-size: 0.74rem;
+  color: var(--text-gold);
+  font-variant-numeric: tabular-nums;
+}
 .tools {
   position: absolute;
   z-index: 7;
@@ -1041,6 +1095,63 @@
   font-size: 0.68rem;
   line-height: 1.85;
 }
+
+/* Stations that span several places: declared, never silently dropped. */
+.routeBoard {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-lg);
+  background: rgba(2, 12, 16, 0.45);
+}
+.routeBoard h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+.routeBoard > p {
+  margin: 0 0 0.6rem;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  line-height: 1.9;
+}
+.routeBoard > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.routeBoard > ul > li {
+  padding: 0.6rem 0.7rem;
+  border: 1px dashed var(--border-panel);
+  border-radius: var(--radius-md);
+}
+.routeBoard > ul > li > strong {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-gold);
+}
+.routeBoard ul ul {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.routeBoard ul ul li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: baseline;
+  font-size: 0.74rem;
+}
+.routeBoard ul ul a {
+  color: var(--text-gold);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.routeBoard ul ul span { color: var(--text-secondary); }
 
 @media (max-width: 720px) {
   .placeBoard {

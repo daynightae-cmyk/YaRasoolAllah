@@ -115,7 +115,13 @@ test("registry totals used by the composition match the governed data exactly", 
     CHAPTERS.reduce((sum, chapter) => sum + (chapter.timelineEvents?.length ?? 0), 0),
   );
   assert.equal(SEERAH_JOURNEY_STOPS.length, 10);
-  assert.equal(ATLAS_COUNTS.nodes, 9);
+  // The atlas must account for every station of the timeline: the schematic
+  // pins plus the routes that span several places. A hard-coded pin count
+  // would only lock the number, not the coverage.
+  assert.equal(
+    ATLAS_COUNTS.nodes + ATLAS_COUNTS.compositeRoutes,
+    ATLAS_COUNTS.stations,
+  );
   assert.equal(listGhazawatScenes().length, 7);
   // Every rail destination is a declared canonical public route.
   for (const path of ["/seerah/database", "/seerah/world", "/seerah/terrain", "/atlas", "/relationships", "/sources", "/basirah", "/audio"]) {

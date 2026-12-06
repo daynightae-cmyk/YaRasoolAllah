@@ -24,15 +24,15 @@
       "pending": 206
     },
     "technical": {
-      "verified": 1521,
-      "open": 465,
+      "verified": 1527,
+      "open": 459,
       "notApplicable": 116
     },
     "openItemsByKey": {
-      "atlas-link": 30,
-      "atlas-mapping": 23
+      "atlas-link": 27,
+      "atlas-mapping": 20
     },
-    "recordsWithOpenTechnicalItems": 53,
+    "recordsWithOpenTechnicalItems": 47,
     "certainty": {
       "established": 25,
       "well_reported": 68,
@@ -46,14 +46,14 @@
       "exact_day": 13
     },
     "places": {
-      "withAtlasName": 9,
-      "withoutAtlasName": 23
+      "withAtlasName": 12,
+      "withoutAtlasName": 20
     },
     "events": {
       "withPlace": 95,
       "withoutPlace": 6,
-      "withAtlasLink": 65,
-      "withoutAtlasLink": 30
+      "withAtlasLink": 68,
+      "withoutAtlasLink": 27
     }
   },
   "records": [
@@ -11148,7 +11148,7 @@
         "hadithRefCount": 1,
         "peopleCount": 5,
         "placeId": "khaybar",
-        "atlasName": null,
+        "atlasName": "خيبر",
         "visualKey": "atlas"
       },
       "checklist": [
@@ -11220,9 +11220,9 @@
           "key": "atlas-link",
           "labelAr": "ربط الموضع بالأطلس التخطيطي",
           "labelEn": "Place link to the schematic atlas",
-          "status": "open",
-          "evidenceAr": "الموضع مسجل لكن لا توجد عقدة أطلس تخطيطية مقابلة؛ لا يُنشأ رابط خريطة.",
-          "evidenceEn": "The place is recorded but has no matching schematic atlas node; no map link is invented."
+          "status": "verified",
+          "evidenceAr": "عقدة الأطلس المسجلة: خيبر",
+          "evidenceEn": "Recorded atlas node: خيبر"
         },
         {
           "key": "people-relations",
@@ -12000,7 +12000,7 @@
         "hadithRefCount": 1,
         "peopleCount": 5,
         "placeId": "hunayn",
-        "atlasName": null,
+        "atlasName": "حنين",
         "visualKey": "atlas"
       },
       "checklist": [
@@ -12072,9 +12072,9 @@
           "key": "atlas-link",
           "labelAr": "ربط الموضع بالأطلس التخطيطي",
           "labelEn": "Place link to the schematic atlas",
-          "status": "open",
-          "evidenceAr": "الموضع مسجل لكن لا توجد عقدة أطلس تخطيطية مقابلة؛ لا يُنشأ رابط خريطة.",
-          "evidenceEn": "The place is recorded but has no matching schematic atlas node; no map link is invented."
+          "status": "verified",
+          "evidenceAr": "عقدة الأطلس المسجلة: حنين",
+          "evidenceEn": "Recorded atlas node: حنين"
         },
         {
           "key": "people-relations",
@@ -12284,7 +12284,7 @@
         "hadithRefCount": 1,
         "peopleCount": 6,
         "placeId": "tabuk",
-        "atlasName": null,
+        "atlasName": "تبوك",
         "visualKey": "atlas"
       },
       "checklist": [
@@ -12356,9 +12356,9 @@
           "key": "atlas-link",
           "labelAr": "ربط الموضع بالأطلس التخطيطي",
           "labelEn": "Place link to the schematic atlas",
-          "status": "open",
-          "evidenceAr": "الموضع مسجل لكن لا توجد عقدة أطلس تخطيطية مقابلة؛ لا يُنشأ رابط خريطة.",
-          "evidenceEn": "The place is recorded but has no matching schematic atlas node; no map link is invented."
+          "status": "verified",
+          "evidenceAr": "عقدة الأطلس المسجلة: تبوك",
+          "evidenceEn": "Recorded atlas node: تبوك"
         },
         {
           "key": "people-relations",
@@ -20572,7 +20572,7 @@
         "hadithRefCount": 0,
         "peopleCount": 0,
         "placeId": "khaybar",
-        "atlasName": null,
+        "atlasName": "خيبر",
         "visualKey": null
       },
       "checklist": [
@@ -20596,9 +20596,9 @@
           "key": "atlas-mapping",
           "labelAr": "ربط الموضع بعقدة أطلس",
           "labelEn": "Atlas node mapping",
-          "status": "open",
-          "evidenceAr": "لا توجد عقدة أطلس تخطيطية مقابلة؛ الربط مفتوح للمراجعة.",
-          "evidenceEn": "No matching schematic atlas node; the link remains open for review."
+          "status": "verified",
+          "evidenceAr": "عقدة الأطلس: خيبر",
+          "evidenceEn": "Atlas node: خيبر"
         },
         {
           "key": "encoding",
@@ -20806,7 +20806,7 @@
         "hadithRefCount": 0,
         "peopleCount": 0,
         "placeId": "hunayn",
-        "atlasName": null,
+        "atlasName": "حنين",
         "visualKey": null
       },
       "checklist": [
@@ -20830,9 +20830,9 @@
           "key": "atlas-mapping",
           "labelAr": "ربط الموضع بعقدة أطلس",
           "labelEn": "Atlas node mapping",
-          "status": "open",
-          "evidenceAr": "لا توجد عقدة أطلس تخطيطية مقابلة؛ الربط مفتوح للمراجعة.",
-          "evidenceEn": "No matching schematic atlas node; the link remains open for review."
+          "status": "verified",
+          "evidenceAr": "عقدة الأطلس: حنين",
+          "evidenceEn": "Atlas node: حنين"
         },
         {
           "key": "encoding",
@@ -20884,7 +20884,7 @@
         "hadithRefCount": 0,
         "peopleCount": 0,
         "placeId": "tabuk",
-        "atlasName": null,
+        "atlasName": "تبوك",
         "visualKey": null
       },
       "checklist": [
@@ -20908,9 +20908,9 @@
           "key": "atlas-mapping",
           "labelAr": "ربط الموضع بعقدة أطلس",
           "labelEn": "Atlas node mapping",
-          "status": "open",
-          "evidenceAr": "لا توجد عقدة أطلس تخطيطية مقابلة؛ الربط مفتوح للمراجعة.",
-          "evidenceEn": "No matching schematic atlas node; the link remains open for review."
+          "status": "verified",
+          "evidenceAr": "عقدة الأطلس: تبوك",
+          "evidenceEn": "Atlas node: تبوك"
         },
         {
           "key": "encoding",
