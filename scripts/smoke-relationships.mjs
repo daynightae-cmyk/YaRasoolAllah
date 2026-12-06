@@ -21,6 +21,10 @@ import { join, resolve } from "node:path";
 import WebSocket from "ws";
 
 import { isCanonicalPublicPath } from "../client/src/visual-golden/lib/public-shell.ts";
+import {
+  RELATIONSHIP_GROUPS,
+  RELATIONSHIP_PEOPLE,
+} from "../client/src/visual-golden/data/relationships.ts";
 
 const origin = process.env.VISUAL_BASE_URL ?? "http://127.0.0.1:3000";
 const chromePath =
@@ -190,9 +194,27 @@ try {
   const graph = await waitFor(session, readGraph, "relationship map mounts");
   if (graph.h1s.length !== 1) throw new Error(`Expected a single h1, found ${graph.h1s.length}`);
   if (graph.h1s[0] !== "الشخصيات والعلاقات") throw new Error(`Unexpected h1: ${graph.h1s[0]}`);
-  if (graph.nodeCount < 12) throw new Error(`Expected the full map, got ${graph.nodeCount} nodes`);
-  if (graph.filterCount !== 6) {
-    throw new Error(`Expected 6 filters (All + 5 groups), got ${graph.filterCount}`);
+  // The map must show exactly the registered people and the registered
+  // groups — no invented persons, no missing ones.
+  if (graph.nodeCount !== RELATIONSHIP_PEOPLE.length) {
+    throw new Error(`Expected ${RELATIONSHIP_PEOPLE.length} people, got ${graph.nodeCount} nodes`);
+  }
+  if (graph.filterCount !== RELATIONSHIP_GROUPS.length + 1) {
+    throw new Error(`Expected ${RELATIONSHIP_GROUPS.length + 1} filters (All + groups), got ${graph.filterCount}`);
+  }
+  const registeredNames = RELATIONSHIP_PEOPLE.map((person) => person.nameAr);
+  for (const person of RELATIONSHIP_PEOPLE) {
+    if (!graph.nodeLabels.some((label) => label && label.includes(person.nameAr))) {
+      throw new Error(`The map does not show ${person.nameAr}`);
+    }
+  }
+  for (const group of RELATIONSHIP_GROUPS) {
+    if (!graph.filterLabels.includes(group.titleAr)) {
+      throw new Error(`The map has no filter for ${group.titleAr}`);
+    }
+  }
+  if (registeredNames.length !== new Set(registeredNames).size) {
+    throw new Error("The people registry repeats a name");
   }
   if (graph.spokeCount !== graph.nodeCount) {
     throw new Error(`Spokes (${graph.spokeCount}) must equal nodes (${graph.nodeCount})`);
