@@ -109,3 +109,8 @@ set in §3, where all four `/seerah` captures agree with each other.
 | Per-route composites for human judgement | produced (12) |
 | Pixel-exact parity claim | **not made** (references are design targets) |
 | 10 reference-only concept targets | OUTSTANDING — see `REFERENCE_ONLY_TARGETS.md` |
+
+## 7. CI
+
+Slice commit `97ede5c` — Quality Gates `47690948938` success · Visual Golden
+Verify `47690948786` success.

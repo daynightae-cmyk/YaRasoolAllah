@@ -184,3 +184,4 @@ Harness: `scripts/capture-visual-parity.mjs`. Evidence: `artifacts/visual-parity
 | J4 | Capture-timing forensics | seerah-madinah flipped bright→dark and kids dark→bright between as-loaded and settled runs → numbers are timing-sensitive; reported as coarse signals + composites, never pass/fail | LOCALLY_VERIFIED |
 | J5 | Pixel-exact parity claim | **not made** — references are design targets | by design |
 | J6 | 10 reference-only concept targets | `REFERENCE_ONLY_TARGETS.md` | OUTSTANDING (art-asset production) |
+| J7 | CI on slice commit | Quality Gates `47690948938` success · Visual Golden Verify `47690948786` success (SHA `97ede5c`) | CI_VERIFIED |
