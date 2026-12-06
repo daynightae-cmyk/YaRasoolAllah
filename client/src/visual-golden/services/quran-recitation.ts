@@ -1,4 +1,5 @@
 import { apiUrl } from "@/lib/api-origin";
+import { fetchProviderJson } from "@/visual-golden/services/provider-fetch";
 
 export interface QuranReciterStream {
   id: number;
@@ -31,12 +32,10 @@ export async function getQuranRecitations(
   surah: number,
   signal?: AbortSignal,
 ): Promise<QuranRecitationPayload> {
-  const response = await fetch(apiUrl(`/api/content/audio/reciters?sura=${surah}`), { signal });
-  if (!response.ok) {
-    const body = await response.json().catch(() => ({})) as { message?: string };
-    throw new Error(body.message || `HTTP ${response.status}`);
-  }
-  const data = await response.json() as QuranRecitationPayload;
+  const data = await fetchProviderJson<QuranRecitationPayload>(
+    apiUrl(`/api/content/audio/reciters?sura=${surah}`),
+    signal,
+  );
   return {
     ...data,
     reciters: data.reciters.filter((item) => isAllowedProviderStream(item.streamUrl)),

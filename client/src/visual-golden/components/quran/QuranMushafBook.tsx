@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
   type TouchEvent as ReactTouchEvent,
 } from "react";
@@ -327,9 +328,29 @@ export function QuranMushafBook({
     });
   };
 
-  const cornerClick = (direction: TurnDirection) => {
+  /**
+   * The verse under a point, if any.
+   *
+   * The corner affordance floats above the paper, so a click on it never
+   * reaches the text underneath. When the reader aims at a verse that sits
+   * under the corner, the verse wins: they meant the word, not a page turn.
+   */
+  const verseAt = (x: number, y: number) => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-ayah]"));
+    return nodes.find((node) => {
+      const box = node.getBoundingClientRect();
+      return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
+    }) ?? null;
+  };
+
+  const cornerClick = (direction: TurnDirection, event: ReactMouseEvent<HTMLButtonElement>) => {
     if (suppressCornerClick.current) {
       suppressCornerClick.current = false;
+      return;
+    }
+    const verse = verseAt(event.clientX, event.clientY);
+    if (verse) {
+      verse.click();
       return;
     }
     startTurn(direction);
@@ -448,7 +469,7 @@ export function QuranMushafBook({
           onPointerMove={cornerPointerMove}
           onPointerUp={cornerPointerUp}
           onPointerCancel={() => { dragRef.current = null; setTurn(null); }}
-          onClick={() => cornerClick(1)}
+          onClick={(event) => cornerClick(1, event)}
         />
         <button
           type="button"
@@ -461,7 +482,7 @@ export function QuranMushafBook({
           onPointerMove={cornerPointerMove}
           onPointerUp={cornerPointerUp}
           onPointerCancel={() => { dragRef.current = null; setTurn(null); }}
-          onClick={() => cornerClick(-1)}
+          onClick={(event) => cornerClick(-1, event)}
         />
       </div>
 

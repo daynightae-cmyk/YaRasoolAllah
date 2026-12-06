@@ -1,4 +1,5 @@
 import { apiUrl } from "@/lib/api-origin";
+import { fetchProviderJson } from "@/visual-golden/services/provider-fetch";
 
 export type QuranTranslationLanguage = "en" | "fr" | "ur";
 
@@ -27,10 +28,8 @@ export async function getQuranTranslation(
     surah: String(surah),
     language,
   });
-  const response = await fetch(apiUrl(`/api/content/quran/translations?${params.toString()}`), { signal });
-  if (!response.ok) {
-    const body = await response.json().catch(() => ({})) as { message?: string };
-    throw new Error(body.message || `HTTP ${response.status}`);
-  }
-  return response.json() as Promise<QuranTranslationResponse>;
+  return fetchProviderJson<QuranTranslationResponse>(
+    apiUrl(`/api/content/quran/translations?${params.toString()}`),
+    signal,
+  );
 }

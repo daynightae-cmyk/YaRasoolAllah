@@ -7,6 +7,7 @@ import {
 import { SEERAH_EVENTS } from "@/data/seerah";
 import type { HadithCorpusStatus } from "@shared/hadith";
 import { apiUrl } from "@/lib/api-origin";
+import { fetchProviderJson } from "@/visual-golden/services/provider-fetch";
 
 export type { HadithCollection, HadithRecord };
 export type { HadithCorpusStatus } from "@shared/hadith";
@@ -21,15 +22,14 @@ export const HADITH_COUNTS = {
 };
 
 export async function getHadithCorpusStatus(signal?: AbortSignal): Promise<HadithCorpusStatus> {
-  const response = await fetch(apiUrl("/api/content/hadith/status"), { signal });
-  const body = await response.json().catch(() => null) as { message?: string } | null;
-  if (!response.ok) {
-    throw new Error(body?.message || `HTTP ${response.status}`);
-  }
-  if (!body) {
-    throw new Error("استجابة حالة مزودي الحديث غير صالحة.");
-  }
-  return body as HadithCorpusStatus;
+  // The status route reports on external providers; a hung upstream must not
+  // freeze the hall, so the wait is bounded and the failure is explicit.
+  const body = await fetchProviderJson<HadithCorpusStatus | null>(
+    apiUrl("/api/content/hadith/status"),
+    signal,
+  );
+  if (!body) throw new Error("استجابة حالة مزودي الحديث غير صالحة.");
+  return body;
 }
 
 export function getCollection(collectionId: string): HadithCollection | null {

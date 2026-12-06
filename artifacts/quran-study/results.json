@@ -1,0 +1,107 @@
+{
+  "base": "http://localhost:3000",
+  "results": [
+    {
+      "name": "the deep link opens the requested surah in the mushaf",
+      "ok": true,
+      "detail": "data-surah=112"
+    },
+    {
+      "name": "the requested ayah is the selected one",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Al-Ikhlas renders its four verified verses",
+      "ok": true,
+      "detail": "4 verses"
+    },
+    {
+      "name": "the mushaf shows the real Tanzil text of the surah",
+      "ok": true,
+      "detail": "سورة الإخلاص الآيات 1–4 بسم الله الرحمن الرحيم قل هو الله أح"
+    },
+    {
+      "name": "the reader names the surah and its verse count",
+      "ok": true,
+      "detail": "سورة الإخلاص"
+    },
+    {
+      "name": "selecting a verse moves the reading position",
+      "ok": true,
+      "detail": "سورة الإخلاص الآية 3 من 4"
+    },
+    {
+      "name": "the study panel states the translation and tafsir situation",
+      "ok": true,
+      "detail": "الترجمة: He neither begets nor is born, Translation: Saheeh International via AlQuran Cloud · en.sahih English"
+    },
+    {
+      "name": "the study panel is never blank",
+      "ok": true,
+      "detail": "345 characters"
+    },
+    {
+      "name": "the independent QuranEnc layer is offered separately",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the local corpus search returns real verses",
+      "ok": true,
+      "detail": "138 buttons in the sidebar"
+    },
+    {
+      "name": "a search result opens its own surah in the mushaf",
+      "ok": true,
+      "detail": "data-surah=55"
+    },
+    {
+      "name": "the reading controls really change the reading",
+      "ok": true,
+      "detail": "26.4px → 27.72px; الخط 100% → الخط 105%"
+    },
+    {
+      "name": "the bookmark is stored locally with its real key",
+      "ok": true,
+      "detail": "[\"112:2\"]"
+    },
+    {
+      "name": "the bookmark is still marked after a reload",
+      "ok": true,
+      "detail": "1 saved control"
+    },
+    {
+      "name": "the reader reports the number of stored marks",
+      "ok": true,
+      "detail": "العلامات المحفوظة: 1"
+    },
+    {
+      "name": "the recitation surface either carries a real stream or states the boundary",
+      "ok": true,
+      "detail": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/112.mp3"
+    },
+    {
+      "name": "desktop viewport has no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "phone viewport has no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the mushaf keeps a real reading box on a phone",
+      "ok": true,
+      "detail": "364x833"
+    },
+    {
+      "name": "no first-party runtime errors or console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

@@ -1,4 +1,5 @@
 import { apiUrl } from "@/lib/api-origin";
+import { fetchProviderJson } from "@/visual-golden/services/provider-fetch";
 
 export type QuranEncTranslationKey = "english_rwwad" | "urdu_junagarhi";
 export type TranslationKey = QuranEncTranslationKey;
@@ -47,6 +48,13 @@ export const QURANENC_TRANSLATION_EDITIONS: QuranEncTranslationEdition[] = [
   },
 ];
 
+/**
+ * QuranEnc surah translation, cached per edition + surah.
+ *
+ * The cache only ever holds a *settled* request: a failed or timed-out call
+ * is evicted, so the reader can retry, and a hung call can never leave a
+ * permanent spinner behind.
+ */
 export function getQuranEncTranslation(
   sura: number,
   translation: QuranEncTranslationKey,
@@ -55,16 +63,11 @@ export function getQuranEncTranslation(
   const existing = cache.get(key);
   if (existing) return existing;
 
-  const request = fetch(
-    apiUrl(`/api/content/quran/translation?sura=${encodeURIComponent(String(sura))}&translation=${encodeURIComponent(translation)}`),
-    { headers: { Accept: "application/json" } },
-  ).then(async (response) => {
-    if (!response.ok) {
-      const body = await response.json().catch(() => ({})) as { message?: string };
-      throw new Error(body.message || `HTTP ${response.status}`);
-    }
-    return response.json() as Promise<QuranEncTranslationPayload>;
-  }).catch((error) => {
+  const request = fetchProviderJson<QuranEncTranslationPayload>(
+    apiUrl(
+      `/api/content/quran/translation?sura=${encodeURIComponent(String(sura))}&translation=${encodeURIComponent(translation)}`,
+    ),
+  ).catch((error) => {
     cache.delete(key);
     throw error;
   });
