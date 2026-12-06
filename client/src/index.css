@@ -1048,16 +1048,10 @@ dd { font-size: .72rem; overflow-wrap: anywhere; }
 .atlas-active-marker-ring { animation: none; }
 .atlas-documentary__map::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 50%, rgba(61,47,31,.16)), repeating-linear-gradient(12deg, transparent 0 19px, rgba(76,57,35,.025) 20px); mix-blend-mode: multiply; }
 
-.seerah-source-rail,
 .hadith-provider-band { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid hsl(var(--border)); background: hsl(var(--border)); gap: 1px; }
-.seerah-source-rail > *,
 .hadith-provider-band article { min-width: 0; padding: 1rem; background: hsl(var(--card)); }
-.seerah-source-rail span,
 .hadith-provider-band span { color: hsl(var(--primary)); font: 700 .6rem "Cairo", sans-serif; }
-.seerah-source-rail strong,
 .hadith-provider-band strong { display: block; margin-block: .3rem; font: 700 .78rem/1.6 "Cairo", sans-serif; overflow-wrap: anywhere; }
-.seerah-source-rail small { color: hsl(var(--muted-foreground)); font: 500 .55rem "Inter", sans-serif; overflow-wrap: anywhere; }
-.seerah-source-rail a span,
 .hadith-provider-band p { display: block; color: hsl(var(--muted-foreground)); font-size: .65rem; line-height: 1.7; }
 .hadith-provider-band a { display: inline-flex; margin-top: .55rem; color: hsl(var(--primary)); font-size: .62rem; text-decoration: underline; text-underline-offset: .2rem; }
 .hadith-review-ledger { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1px; margin-block: .5rem; background: hsl(var(--border)); }
@@ -1122,7 +1116,6 @@ dd { font-size: .72rem; overflow-wrap: anywhere; }
   .catalog-desk { position: relative; top: auto; }
   .provider-ledger,
   .operational-ledger { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .seerah-source-rail,
   .hadith-provider-band,
   .hadith-review-ledger { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .rights-summary,
@@ -1157,7 +1150,6 @@ dd { font-size: .72rem; overflow-wrap: anywhere; }
   .work-register__record dl { grid-template-columns: 1fr; }
   .knowledge-shelf__books { width: 100%; max-width: 100%; }
   .children-studio__grid { grid-template-columns: 1fr; }
-  .seerah-source-rail,
   .hadith-provider-band,
   .hadith-review-ledger { grid-template-columns: 1fr; }
   .atlas-evidence-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -2052,16 +2044,10 @@ dd { font-size: .72rem; overflow-wrap: anywhere; }
 .atlas-active-marker-ring { animation: none; }
 .atlas-documentary__map::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 50%, rgba(61,47,31,.16)), repeating-linear-gradient(12deg, transparent 0 19px, rgba(76,57,35,.025) 20px); mix-blend-mode: multiply; }
 
-.seerah-source-rail,
 .hadith-provider-band { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid hsl(var(--border)); background: hsl(var(--border)); gap: 1px; }
-.seerah-source-rail > *,
 .hadith-provider-band article { min-width: 0; padding: 1rem; background: hsl(var(--card)); }
-.seerah-source-rail span,
 .hadith-provider-band span { color: hsl(var(--primary)); font: 700 .6rem "Cairo", sans-serif; }
-.seerah-source-rail strong,
 .hadith-provider-band strong { display: block; margin-block: .3rem; font: 700 .78rem/1.6 "Cairo", sans-serif; overflow-wrap: anywhere; }
-.seerah-source-rail small { color: hsl(var(--muted-foreground)); font: 500 .55rem "Inter", sans-serif; overflow-wrap: anywhere; }
-.seerah-source-rail a span,
 .hadith-provider-band p { display: block; color: hsl(var(--muted-foreground)); font-size: .65rem; line-height: 1.7; }
 .hadith-provider-band a { display: inline-flex; margin-top: .55rem; color: hsl(var(--primary)); font-size: .62rem; text-decoration: underline; text-underline-offset: .2rem; }
 .hadith-review-ledger { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1px; margin-block: .5rem; background: hsl(var(--border)); }
@@ -2260,7 +2246,6 @@ dd { font-size: .72rem; overflow-wrap: anywhere; }
   .catalog-desk { position: relative; top: auto; }
   .provider-ledger,
   .operational-ledger { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .seerah-source-rail,
   .hadith-provider-band,
   .hadith-review-ledger { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .rights-summary,
@@ -2293,7 +2278,6 @@ dd { font-size: .72rem; overflow-wrap: anywhere; }
   .work-register__record dl { grid-template-columns: 1fr; }
   .knowledge-shelf__books { width: 100%; max-width: 100%; }
   .children-studio__grid { grid-template-columns: 1fr; }
-  .seerah-source-rail,
   .hadith-provider-band,
   .hadith-review-ledger { grid-template-columns: 1fr; }
   .atlas-evidence-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }

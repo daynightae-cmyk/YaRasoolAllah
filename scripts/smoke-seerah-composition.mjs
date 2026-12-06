@@ -234,7 +234,73 @@ try {
     throw new Error(`Battles card did not drive the URL: ${battles.search}`);
   }
 
-  // 4. The chapter rail gateway opens the chronological database.
+  // 3b. The chapter layer cites what the chronological record actually
+  // records: the Quran passage resolved against the local corpus, the
+  // hadith reference, and the source citations — each with a real link
+  // into the reader that owns it.
+  await session.send("Page.navigate", { url: `${origin}/seerah?chapter=establishing-state&event=brotherhood&ceremony=0&door=0` });
+  const citations = await waitFor(
+    session,
+    `(() => {
+      const block = document.querySelector('[data-visual="seerah-event-citations"]');
+      if (!block) return null;
+      const read = (item) => ({
+        text: item.querySelector('[class*="citationText"]')?.textContent?.trim() ?? "",
+        href: item.querySelector("a")?.getAttribute("href") ?? "",
+      });
+      return {
+        quran: [...block.querySelectorAll('[data-citation-kind="quran"]')].map(read),
+        hadith: [...block.querySelectorAll('[data-citation-kind="hadith"]')].map(read),
+        sources: block.querySelectorAll('[class*="citationSources"] li').length,
+      };
+    })()`,
+    "recorded citations of the selected station",
+  );
+  if (!citations.quran.length) throw new Error("The selected station cites no Quran passage");
+  for (const citation of citations.quran) {
+    if (!citation.text) throw new Error("A Quran citation carries no text");
+    if (!citation.href.startsWith("/quran?surah=")) {
+      throw new Error(`A Quran citation does not open the mushaf: ${citation.href}`);
+    }
+  }
+  if (!citations.hadith.length) throw new Error("The selected station cites no hadith reference");
+  for (const citation of citations.hadith) {
+    if (!citation.text) throw new Error("A hadith citation carries no text");
+    if (!citation.href.startsWith("/hadith?")) {
+      throw new Error(`A hadith citation does not open the hadith hall: ${citation.href}`);
+    }
+  }
+  if (!citations.sources) throw new Error("The station lists no source citation");
+
+  // 3c. The governed works rail states the digital-version truth of every
+  // work it lists — including the work whose version is not pinned.
+  const governed = await waitFor(
+    session,
+    `(() => {
+      const rail = document.querySelector('[data-visual="seerah-governed-works"]');
+      if (!rail) return null;
+      return {
+        cards: [...rail.querySelectorAll("li")].map((item) => ({
+          identifier: item.querySelector("small")?.textContent?.trim() ?? "",
+          title: item.querySelector("strong")?.textContent?.trim() ?? "",
+          href: item.querySelector("a")?.getAttribute("href") ?? "",
+        })),
+      };
+    })()`,
+    "governed works rail",
+  );
+  if (governed.cards.length < 4) throw new Error(`The governed works rail lists ${governed.cards.length} works`);
+  const honestNull = governed.cards.filter((card) => card.identifier === "لا نسخة رقمية معتمدة");
+  if (honestNull.length !== 1) {
+    throw new Error(`The rail must state the work without a pinned digital version: ${JSON.stringify(governed.cards)}`);
+  }
+  const pinned = governed.cards.filter((card) => /^[0-9A-Za-z]/.test(card.identifier));
+  if (pinned.length < 3) throw new Error("The rail must name the pinned digital versions");
+  for (const card of governed.cards) {
+    if (card.href !== "/sources") throw new Error(`A governed work card does not open the sources surface: ${card.href}`);
+  }
+
+
   const gatewayHref = await evaluate(session, `document.querySelector('#seerah-chapters a[href="/seerah/database"]')?.getAttribute("href")`);
   await session.send("Page.navigate", { url: `${origin}${gatewayHref}` });
   const database = await waitFor(
@@ -258,7 +324,7 @@ try {
     .map((event) => event.params?.exceptionDetails?.text ?? "unknown");
   const overflow = await evaluate(session, "document.documentElement.scrollWidth > innerWidth + 1");
 
-  const report = { origin, composition, scrolled, battles, database, journey, overflow, runtimeErrors };
+  const report = { origin, composition, scrolled, battles, citations, governed, database, journey, overflow, runtimeErrors };
   writeFileSync(join(evidenceDir, "seerah-composition-report.json"), JSON.stringify(report, null, 2));
   if (overflow) throw new Error("Seerah page has horizontal overflow");
   if (runtimeErrors.length) throw new Error(`Runtime errors: ${JSON.stringify(runtimeErrors)}`);

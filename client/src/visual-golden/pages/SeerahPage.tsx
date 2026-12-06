@@ -32,6 +32,8 @@ import {
 } from "@/visual-golden/services/seerah";
 import { getSeerahScene } from "@/visual-golden/services/seerah-scene";
 import { getGhazawatScene, listGhazawatScenes } from "@/visual-golden/services/seerah-ghazawat";
+import { hydrateSeerahEventById } from "@/visual-golden/services/seerah-database";
+import { workRegistry } from "@shared/knowledge-registry";
 import { ATLAS_COUNTS } from "@/visual-golden/services/atlas";
 import { RELATIONSHIP_GROUPS, RELATIONSHIP_PEOPLE } from "@/visual-golden/data/relationships";
 import { chapterWorldPlate, eventWorldPlate } from "@/visual-golden/services/seerah-worlds";
@@ -93,6 +95,22 @@ function chapterThumb(chapterId: string, fallbackIndex: number): string {
   return chapterWorldPlate(chapterId) ?? STAGE_ART[fallbackIndex % STAGE_ART.length];
 }
 
+/**
+ * The governed works behind the Seerah material. The registry is the only
+ * source of the digital-version state: a work whose digital version is not
+ * pinned says so, instead of borrowing an identifier from a similar work.
+ */
+const SEERAH_GOVERNED_WORK_IDS = [
+  "work-ibn-hisham-sira",
+  "work-ibn-sad-tabaqat",
+  "work-waqidi-maghazi",
+  "work-sadi-tafsir",
+];
+
+const SEERAH_GOVERNED_WORKS = workRegistry.filter((work) =>
+  SEERAH_GOVERNED_WORK_IDS.includes(work.workId),
+);
+
 export function SeerahPage() {
   const search = useSearch();
   const [, navigate] = useLocation();
@@ -137,6 +155,16 @@ export function SeerahPage() {
   const ghazawatScene = selectedEvent ? getGhazawatScene(selectedEvent.id) : null;
   const eventNode = selectedEvent ? getSeerahEventNode(chapter.id, selectedEvent.id) : undefined;
   const place = eventNode?.place ?? null;
+  /**
+   * The chronological record behind the selected station: its recorded Quran
+   * passages (resolved against the bundled Tanzil corpus), its recorded hadith
+   * references and its source citations. The chapter layer cites what the
+   * database records and nothing else.
+   */
+  const eventRecord = useMemo(
+    () => (selectedEvent ? hydrateSeerahEventById(selectedEvent.id) : null),
+    [selectedEvent],
+  );
 
   const navigateToSelection = (next: SeerahSelection) => {
     navigate(buildSeerahSelectionUrl(window.location.href, next), { replace: true });
@@ -310,6 +338,40 @@ export function SeerahPage() {
           </p>
         </div>
       </header>
+
+      {/* Governed works behind the material. The registry decides whether a
+          digital version exists: a work without a pinned version says so
+          plainly instead of borrowing an identifier from a similar work. */}
+      <section
+        className={styles.governedWorks}
+        data-visual="seerah-governed-works"
+        aria-label="أعمال السيرة والمراجع المحكومة"
+      >
+        <div className={styles.governedWorksHead}>
+          <span>مصادر العمل</span>
+          <strong>أعمال مرتبطة، لا شهادة صحة جماعية</strong>
+          <p>
+            حالة النسخة الرقمية من سجل الأعمال المحكوم؛ العمل الذي لم تُثبت نسخته الرقمية يظهر
+            بلا مُعرِّف.
+          </p>
+        </div>
+        <ul className={styles.governedWorkList}>
+          {SEERAH_GOVERNED_WORKS.map((work) => (
+            <li key={work.workId}>
+              <Link href="/sources">
+                <small dir="ltr">{work.openitiWorkUri ?? "لا نسخة رقمية معتمدة"}</small>
+                <strong>{work.titleAr}</strong>
+                <span>{work.authorAr}</span>
+                <em>
+                  {work.bibliographicStatus === "editorial_review_pending"
+                    ? "سجل عمل فقط — المراجعة التحريرية معلقة"
+                    : "سجل فهرسي ونسخ رقمية — المراجعة العلمية معلقة"}
+                </em>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Destination portals — every arch a real link to a real route. */}
       <WingStart label="اختر طريقك في السيرة" actions={[
@@ -578,6 +640,102 @@ export function SeerahPage() {
                             {SEERAH_GRAPH_COUNTS.deferredKinds} أنواع علاقات مؤجّلة
                           </p>
                         </div>
+                      </section>
+                    ) : null}
+                    {eventRecord ? (
+                      <section
+                        className={styles.eventCitations}
+                        data-visual="seerah-event-citations"
+                        aria-label="المراجع المسجلة للمحطة"
+                      >
+                        <h3>المراجع المسجلة لهذه المحطة</h3>
+                        {eventRecord.quran.length === 0 &&
+                        eventRecord.hadith.length === 0 &&
+                        eventRecord.sources.length === 0 ? (
+                          <p className={styles.eventCaveat}>
+                            لا توجد إحالات مسجّلة لهذه المحطة في البنية التحريرية المحلية.
+                          </p>
+                        ) : null}
+
+                        {eventRecord.quran.map(({ ref, verses }) => (
+                          <article
+                            key={`${ref.surah}:${ref.ayahStart}-${ref.ayahEnd}`}
+                            className={styles.citation}
+                            data-citation-kind="quran"
+                          >
+                            <h4>
+                              سورة {ref.surah} · الآية {ref.ayahStart}
+                              {ref.ayahEnd > ref.ayahStart ? `–${ref.ayahEnd}` : ""}
+                            </h4>
+                            {verses.length === 0 ? (
+                              <p className={styles.eventCaveat}>
+                                نص الموضع غير موجود في المصحف المحلي الموثق.
+                              </p>
+                            ) : (
+                              <p className={styles.citationText} dir="rtl" lang="ar">
+                                {verses[0].text}
+                                {verses.length > 1 ? ` … (${verses.length} آية مسجّلة)` : ""}
+                              </p>
+                            )}
+                            <p className={styles.citationNote}>{ref.noteAr}</p>
+                            <Link
+                              href={`/quran?surah=${ref.surah}&ayah=${ref.ayahStart}`}
+                              className={styles.citationLink}
+                            >
+                              قراءة الموضع في المصحف
+                            </Link>
+                          </article>
+                        ))}
+
+                        {eventRecord.hadith.map((ref, index) => (
+                          <article
+                            key={`${ref.kind}-${index}`}
+                            className={styles.citation}
+                            data-citation-kind="hadith"
+                          >
+                            {ref.kind === "local_sample" ? (
+                              <>
+                                <h4>
+                                  {ref.sample.bookNameAr} — {ref.sample.chapterNameAr}
+                                </h4>
+                                <p className={styles.citationText} dir="rtl" lang="ar">
+                                  {ref.sample.textAr}
+                                </p>
+                                <p className={styles.citationNote}>{ref.noteAr}</p>
+                                <Link href={ref.href} className={styles.citationLink}>
+                                  فتح الحديث في دار الحديث
+                                </Link>
+                              </>
+                            ) : (
+                              <>
+                                <h4>
+                                  {ref.collectionTitleAr} — {ref.bookNameAr} · {ref.chapterNameAr}
+                                </h4>
+                                <p className={styles.eventCaveat}>
+                                  إحالة خارجية فقط — النص ليس من العينات المحلية المحفوظة.
+                                </p>
+                                <p className={styles.citationNote}>{ref.noteAr}</p>
+                                <Link href={ref.href} className={styles.citationLink}>
+                                  فتح المجموعة في دار الحديث
+                                </Link>
+                              </>
+                            )}
+                          </article>
+                        ))}
+
+                        {eventRecord.sources.length > 0 ? (
+                          <div className={styles.citationSources}>
+                            <h4>مصادر المحطة</h4>
+                            <ul>
+                              {eventRecord.sources.map(({ source, locusAr }) => (
+                                <li key={`${source.id}-${locusAr}`}>
+                                  <strong>{source.titleAr}</strong>
+                                  <span>{locusAr}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : null}
                       </section>
                     ) : null}
                     <p className={styles.eventCaveat}>
