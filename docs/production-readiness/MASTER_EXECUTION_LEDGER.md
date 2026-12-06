@@ -205,8 +205,9 @@ Harness: `scripts/capture-visual-parity.mjs`. Evidence: `artifacts/visual-parity
 | J1 | 12-reference parity harness (route↔reference map, 1672×941, settle wait) | 12/12 compared, `ok:true` | LOCALLY_VERIFIED |
 | J2 | High-parity routes reproduce their target composition | `home-compare.jpg` (left/right near-identical); quran/noor/hadith/atlas 77–82 % sim | LOCALLY_VERIFIED |
 | J3 | Low-`histMatch` routes explained honestly | dark immersive surfaces (`SeerahChapterStage` doorway, `/sources`, `/relationships`) vs warm illustration references — a design-language difference, no defect | LOCALLY_VERIFIED |
-| J4 | Capture-timing forensics | seerah-madinah flipped bright→dark and kids dark→bright between as-loaded and settled runs → numbers are timing-sensitive; reported as coarse signals + composites, never pass/fail | LOCALLY_VERIFIED |
+| J4 | Capture-timing forensics | Repeat captures revealed real run-to-run variance (`kids` bright↔dark, `noor` occasional dark) → numbers are timing-sensitive; harness hardened to a stability settle (see J9); reported as coarse signals + composites, never pass/fail | LOCALLY_VERIFIED |
 | J5 | Pixel-exact parity claim | **not made** — references are design targets | by design |
 | J6 | 10 reference-only concept targets | `REFERENCE_ONLY_TARGETS.md` | OUTSTANDING (art-asset production) |
 | J7 | CI on slice commit | Quality Gates `47690948938` success · Visual Golden Verify `47690948786` success (SHA `97ede5c`) | CI_VERIFIED |
 | J8 | Independent re-verification of integrated `main` | In `ya-visual-audit` worktree at `0fab69c`: `lint` 0 · `check` 0 · `test:p0` **1058/1058** · `build` 0 (Vite 30.27 s, `dist/index.js` 3.52 MB) · `validate:sources` 0 · `validate:implementation-ledger` 0 · `validate:kids-youtube` 0 · `review:seerah` 0 · `test:mushaf` 0 | LOCALLY_VERIFIED |
+| J9 | Harness determinism | `capture-visual-parity.mjs` captures only when two consecutive frames agree within 3/255; two independent repeat runs identical (`kids` 103,106,100 · `noor` 66,77,79), all four `/seerah` captures agree; as-loaded forensics kept in `report.as-loaded.json` | LOCALLY_VERIFIED |

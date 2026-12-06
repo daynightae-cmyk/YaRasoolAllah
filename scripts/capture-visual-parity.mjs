@@ -93,6 +93,36 @@ async function evaluate(s, expression, awaitPromise = true) {
 }
 async function waitFor(s, expr, label, attempts = 200) { for (let i = 0; i < attempts; i += 1) { const v = await evaluate(s, expr); if (v) return v; await delay(150); } throw new Error(`Timed out waiting for ${label}`); }
 
+/** Average RGB (rounded) of a screenshot data URL, computed in-page. */
+async function screenshotAvg(s, dataUrl) {
+  return evaluate(s, `(async () => {
+    const load = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("avg load")); im.src = src; });
+    const im = await load(${JSON.stringify(dataUrl)});
+    const c = document.createElement("canvas"); c.width = 64; c.height = 36;
+    const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, 64, 36);
+    const d = x.getImageData(0, 0, 64, 36).data; let r = 0, g = 0, b = 0;
+    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    const n = d.length / 4; return [Math.round(r / n), Math.round(g / n), Math.round(b / n)];
+  })()`);
+}
+
+/**
+ * Capture only once the page is visually stable: two consecutive frames whose
+ * average RGB agree within 3/255 per channel. This makes the comparison
+ * independent of per-page entrance animations (a still-animating overlay would
+ * otherwise be caught mid-flight and read as a false dark/low-parity page).
+ */
+async function stableScreenshot(s) {
+  let prev = null, shot = null;
+  for (let i = 0; i < 8; i += 1) {
+    shot = await s.send("Page.captureScreenshot", { format: "jpeg", quality: 78 });
+    const avg = await screenshotAvg(s, `data:image/jpeg;base64,${shot.data}`);
+    if (prev && Math.max(Math.abs(avg[0] - prev[0]), Math.abs(avg[1] - prev[1]), Math.abs(avg[2] - prev[2])) <= 3) return shot;
+    prev = avg; await delay(600);
+  }
+  return shot;
+}
+
 const report = { origin, viewport: { W, H }, generatedAt: new Date().toISOString(), items: [] };
 let session;
 try {
@@ -117,8 +147,9 @@ try {
     // dark, low-parity page — an artifact of capture timing, not of the design.
     await waitFor(session, `!document.querySelector('[data-visual="world-entrance"]')`, "entrance-cleared", 40).catch(() => {});
     await waitFor(session, `Array.from(document.images).every((im) => im.complete && im.naturalWidth > 0)`, "images-decoded", 40).catch(() => {});
-    await delay(1200);
-    const shot = await session.send("Page.captureScreenshot", { format: "jpeg", quality: 78 });
+    await waitFor(session, `document.fonts && document.fonts.status === "loaded"`, "fonts", 20).catch(() => {});
+    await delay(400);
+    const shot = await stableScreenshot(session);
     const dataUrl = `data:image/jpeg;base64,${shot.data}`;
     const result = await evaluate(session, `(async () => {
       const load = (src, cors) => new Promise((res, rej) => { const im = new Image(); if (cors) im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => rej(new Error("img " + src.slice(0,40))); im.src = src; });
@@ -139,7 +170,8 @@ try {
       return { meanAbsDiff: Number(meanAbsDiff.toFixed(2)), similarity: Number((100*(1-meanAbsDiff/255)).toFixed(1)), histMatch: Number(histMatch.toFixed(3)), avgRef: ar, avgLive: al, composite: cc.toDataURL("image/jpeg", 0.72) };
     })()`);
     writeFileSync(join(evidenceDir, `${item.label}-compare.jpg`), Buffer.from(result.composite.split(",")[1], "base64"));
-    const { composite, ...metrics } = result;
+    delete result.composite;
+    const metrics = result;
     report.items.push({ ...item, ...metrics, compare: `${item.label}-compare.jpg`, ok: true });
     console.log(`${item.label}: sim=${metrics.similarity}% hist=${metrics.histMatch} avgRef=${metrics.avgRef.join(",")} avgLive=${metrics.avgLive.join(",")}`);
   }

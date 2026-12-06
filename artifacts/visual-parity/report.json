@@ -4,15 +4,15 @@
     "W": 1672,
     "H": 941
   },
-  "generatedAt": "2026-12-06T19:14:24.375Z",
+  "generatedAt": "2026-12-06T22:05:54.044Z",
   "items": [
     {
       "ref": "approved/01_home_living_seerah.png",
       "route": "/",
       "label": "home",
-      "meanAbsDiff": 46.19,
+      "meanAbsDiff": 46.15,
       "similarity": 81.9,
-      "histMatch": 0.826,
+      "histMatch": 0.827,
       "avgRef": [
         113,
         86,
@@ -30,9 +30,9 @@
       "ref": "approved/02_sources_archive.png",
       "route": "/sources",
       "label": "sources",
-      "meanAbsDiff": 58.5,
+      "meanAbsDiff": 58.41,
       "similarity": 77.1,
-      "histMatch": 0.481,
+      "histMatch": 0.482,
       "avgRef": [
         105,
         78,
@@ -50,7 +50,7 @@
       "ref": "approved/03_quran_chamber.png",
       "route": "/quran",
       "label": "quran",
-      "meanAbsDiff": 48.41,
+      "meanAbsDiff": 48.39,
       "similarity": 81,
       "histMatch": 0.752,
       "avgRef": [
@@ -59,7 +59,7 @@
         50
       ],
       "avgLive": [
-        64,
+        65,
         58,
         38
       ],
@@ -70,7 +70,7 @@
       "ref": "approved/04_hadith_hall.png",
       "route": "/hadith",
       "label": "hadith",
-      "meanAbsDiff": 55.11,
+      "meanAbsDiff": 55.13,
       "similarity": 78.4,
       "histMatch": 0.781,
       "avgRef": [
@@ -90,18 +90,18 @@
       "ref": "approved/05_seerah_madinah.png",
       "route": "/seerah",
       "label": "seerah-madinah",
-      "meanAbsDiff": 71.9,
-      "similarity": 71.8,
-      "histMatch": 0.293,
+      "meanAbsDiff": 69.8,
+      "similarity": 72.6,
+      "histMatch": 0.386,
       "avgRef": [
         115,
         88,
         54
       ],
       "avgLive": [
-        21,
-        17,
-        9
+        30,
+        25,
+        12
       ],
       "compare": "seerah-madinah-compare.jpg",
       "ok": true
@@ -110,18 +110,18 @@
       "ref": "approved/06_seerah_hijrah.png",
       "route": "/seerah",
       "label": "seerah-hijrah",
-      "meanAbsDiff": 79.72,
-      "similarity": 68.7,
-      "histMatch": 0.289,
+      "meanAbsDiff": 80.84,
+      "similarity": 68.3,
+      "histMatch": 0.301,
       "avgRef": [
         129,
         98,
         62
       ],
       "avgLive": [
-        25,
-        21,
-        10
+        27,
+        22,
+        11
       ],
       "compare": "seerah-hijrah-compare.jpg",
       "ok": true
@@ -130,18 +130,18 @@
       "ref": "approved/07_seerah_ghazawat.png",
       "route": "/seerah",
       "label": "seerah-ghazawat",
-      "meanAbsDiff": 73.3,
-      "similarity": 71.3,
-      "histMatch": 0.363,
+      "meanAbsDiff": 73.9,
+      "similarity": 71,
+      "histMatch": 0.355,
       "avgRef": [
         122,
         92,
         61
       ],
       "avgLive": [
-        28,
-        24,
-        12
+        27,
+        23,
+        11
       ],
       "compare": "seerah-ghazawat-compare.jpg",
       "ok": true
@@ -150,7 +150,7 @@
       "ref": "approved/08_interactive_atlas.png",
       "route": "/atlas",
       "label": "atlas",
-      "meanAbsDiff": 58.21,
+      "meanAbsDiff": 58.18,
       "similarity": 77.2,
       "histMatch": 0.674,
       "avgRef": [
@@ -170,18 +170,18 @@
       "ref": "approved/09_seerah_timeline.png",
       "route": "/seerah",
       "label": "seerah-timeline",
-      "meanAbsDiff": 73.93,
-      "similarity": 71,
-      "histMatch": 0.311,
+      "meanAbsDiff": 74.4,
+      "similarity": 70.8,
+      "histMatch": 0.33,
       "avgRef": [
         118,
         91,
         56
       ],
       "avgLive": [
-        22,
-        18,
-        9
+        25,
+        21,
+        10
       ],
       "compare": "seerah-timeline-compare.jpg",
       "ok": true
@@ -190,9 +190,9 @@
       "ref": "approved/10_seerah_personalities.png",
       "route": "/relationships",
       "label": "personalities",
-      "meanAbsDiff": 76.92,
+      "meanAbsDiff": 76.91,
       "similarity": 69.8,
-      "histMatch": 0.341,
+      "histMatch": 0.342,
       "avgRef": [
         132,
         101,
@@ -210,9 +210,9 @@
       "ref": "approved/11_children_interactive_portal.png",
       "route": "/kids",
       "label": "kids",
-      "meanAbsDiff": 74.44,
+      "meanAbsDiff": 74.39,
       "similarity": 70.8,
-      "histMatch": 0.636,
+      "histMatch": 0.637,
       "avgRef": [
         52,
         53,
@@ -230,17 +230,17 @@
       "ref": "candidates/04_noor_media_theatre.png",
       "route": "/noor",
       "label": "noor",
-      "meanAbsDiff": 52.3,
-      "similarity": 79.5,
-      "histMatch": 0.781,
+      "meanAbsDiff": 52.55,
+      "similarity": 79.4,
+      "histMatch": 0.778,
       "avgRef": [
         72,
         62,
         65
       ],
       "avgLive": [
-        65,
-        76,
+        66,
+        77,
         79
       ],
       "compare": "noor-compare.jpg",
