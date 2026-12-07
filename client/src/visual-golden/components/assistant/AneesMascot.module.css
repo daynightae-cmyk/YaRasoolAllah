@@ -1,46 +1,74 @@
-/* «أنيس» robot-charm micro-motion. Joyful but bounded; off under reduced-motion. */
+/* «أنيس» robot-charm micro-motion.
+   A soft, springy idle hop plus a gentle sway, blink, wave and twinkle, so the
+   little robot always moves with joy — never a static icon. Reduced-motion safe. */
 
+/* Outer group: the gentle idle hop, pivoting at the feet so the squash reads. */
 .float {
-  animation: aneesFloat 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: aneesHop 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
+/* Inner group: side-to-side sway. */
 .sway {
   transform-box: fill-box;
   transform-origin: center bottom;
   animation: aneesSway 4.8s ease-in-out infinite;
 }
 
+/* Occasional blink. */
 .eyes {
   transform-box: fill-box;
   transform-origin: center;
   animation: aneesBlink 5.2s ease-in-out infinite;
 }
 
+/* The raised arm waves hello. */
 .arm {
   transform-box: fill-box;
   transform-origin: top center;
-  animation: aneesWave 5.6s ease-in-out infinite;
+  animation: aneesWave 4.8s ease-in-out infinite;
 }
 
+/* Twinkling crescent antenna. */
 .antenna {
-  animation: aneesTwinkle 2.8s ease-in-out infinite;
+  animation: aneesTwinkle 2.4s ease-in-out infinite;
 }
 
-/* Calm variant for inline, non-hero placements. */
+/* Calm variant for inline, non-hero placements: it rests, then hops softly. */
 .calm .float {
-  animation-duration: 5s;
+  animation: aneesHopCalm 3.8s ease-in-out infinite;
 }
 
 .calm .arm {
   animation: none;
 }
 
-@keyframes aneesFloat {
+/* Idle hop: a tiny crouch, a little leap, a soft landing. */
+@keyframes aneesHop {
   0%,
+  56%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  64% {
+    transform: translateY(1.4px) scaleY(0.96);
+  }
+  75% {
+    transform: translateY(-5px) scaleY(1.03);
+  }
+  87% {
+    transform: translateY(0) scaleY(0.98);
+  }
+}
+
+@keyframes aneesHopCalm {
+  0%,
+  62%,
   100% {
     transform: translateY(0);
   }
-  50% {
+  78% {
     transform: translateY(-2.4px);
   }
 }
@@ -71,20 +99,20 @@
 
 @keyframes aneesWave {
   0%,
-  58%,
+  54%,
   100% {
     transform: rotate(0deg);
   }
-  64% {
+  60% {
     transform: rotate(-26deg);
   }
-  70% {
+  66% {
     transform: rotate(-6deg);
   }
-  76% {
+  72% {
     transform: rotate(-24deg);
   }
-  82% {
+  80% {
     transform: rotate(0deg);
   }
 }
@@ -92,7 +120,7 @@
 @keyframes aneesTwinkle {
   0%,
   100% {
-    opacity: 0.75;
+    opacity: 0.72;
   }
   50% {
     opacity: 1;
