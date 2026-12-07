@@ -124,6 +124,26 @@ Rules: `sha256` and `bytes` required; `depiction` must be `no_people`; a plate
 whose file is missing, whose hash mismatches, or whose `depiction` is not
 `no_people` is **ignored** and the reader falls back to today's behaviour.
 
+### 5.1 How to deliver (pick one)
+
+| Method | Where / how | What you provide |
+| --- | --- | --- |
+| **Repo drop** | put files directly at `client/public/visual-golden/art/stories/scenes/<adaptationId>/NN.jpg` in the repo working tree | just the files |
+| **Zip** | one archive at the repo root, named `yra-story-scenes.zip`, holding `scenes/<adaptationId>/NN.jpg` (or the `<adaptationId>/` folders at its root) | the `.zip`; I extract + validate + vendor |
+| **Link** | an https URL to a `.zip` (or a folder share) | the URL; I fetch it via the in-app browser, then validate |
+
+Optional sidecar (any method): `plates.csv` with
+`adaptationId,sceneIndex,altAr,sceneAr` — `direction` is inherited from the
+story; if `altAr`/`sceneAr` are omitted I derive placeholders and flag them as
+unreviewed.
+
+**Validation on arrival** is automatic:
+`node scripts/ingest-story-scene-plates.mjs <stagingDir>` checks every plate
+against the library (correct `adaptationId`, contiguous 0-based index,
+**1024×1024 JPEG**), computes `sha256` + bytes, and emits the governed
+`scenePlates` fragment + a gap report to `artifacts/kids-plates/`. Nothing is
+wired into the manifest until it reports `complete` (234/234, 0 invalid).
+
 ## 6. Acceptance per plate
 
 A plate is accepted only with: 1024×1024 sRGB JPEG; `sha256` matches the file;
