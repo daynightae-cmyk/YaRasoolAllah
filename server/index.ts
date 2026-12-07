@@ -1,3 +1,4 @@
+import "./env-bootstrap.js";
 import { createServer } from "node:http";
 import path from "node:path";
 import { createApiApp } from "./create-app.js";

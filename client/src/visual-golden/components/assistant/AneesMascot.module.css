@@ -1,0 +1,110 @@
+/* «أنيس» robot-charm micro-motion. Joyful but bounded; off under reduced-motion. */
+
+.float {
+  animation: aneesFloat 3.4s ease-in-out infinite;
+}
+
+.sway {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: aneesSway 4.8s ease-in-out infinite;
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aneesBlink 5.2s ease-in-out infinite;
+}
+
+.arm {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: aneesWave 5.6s ease-in-out infinite;
+}
+
+.antenna {
+  animation: aneesTwinkle 2.8s ease-in-out infinite;
+}
+
+/* Calm variant for inline, non-hero placements. */
+.calm .float {
+  animation-duration: 5s;
+}
+
+.calm .arm {
+  animation: none;
+}
+
+@keyframes aneesFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.4px);
+  }
+}
+
+@keyframes aneesSway {
+  0%,
+  100% {
+    transform: rotate(-2.6deg);
+  }
+  50% {
+    transform: rotate(2.6deg);
+  }
+}
+
+@keyframes aneesBlink {
+  0%,
+  89%,
+  100% {
+    transform: scaleY(1);
+  }
+  93% {
+    transform: scaleY(0.12);
+  }
+  97% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes aneesWave {
+  0%,
+  58%,
+  100% {
+    transform: rotate(0deg);
+  }
+  64% {
+    transform: rotate(-26deg);
+  }
+  70% {
+    transform: rotate(-6deg);
+  }
+  76% {
+    transform: rotate(-24deg);
+  }
+  82% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes aneesTwinkle {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .sway,
+  .eyes,
+  .arm,
+  .antenna {
+    animation: none;
+  }
+}

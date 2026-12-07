@@ -1,5 +1,9 @@
 import type { Express } from "express";
 import { z } from "zod";
+import {
+  ASSISTANT_PERSONAS,
+  ASSISTANT_SECTION_KEYS,
+} from "../shared/assistant-persona.js";
 
 const messageSchema = z.object({
   role: z.enum(["user", "assistant"]),
@@ -9,11 +13,16 @@ const messageSchema = z.object({
 const requestSchema = z.object({
   messages: z.array(messageSchema).min(1).max(20),
   locale: z.enum(["ar", "en"]).optional(),
+  /** Which room of the platform the visitor is standing in, if known. */
+  section: z.enum(ASSISTANT_SECTION_KEYS).optional(),
 });
+
+/** Strong, general-purpose NVIDIA model that answers quickly and handles Arabic. */
+const DEFAULT_MODEL = "nvidia/nemotron-3-ultra-550b-a55b";
 
 const SYSTEM_AR = [
   "أنت «أنيس»، المساعد الودود لمنصّة «يا رسول الله ﷺ — السيرة الحيّة».",
-  "تحدّث بالعربية الفصحى المبسّطة، بإيجاز ووضوح ودفء.",
+  "تحدّث بالعربية الفصحى المبسّطة، بإيجاز ووضوح ودفء، وبلمسة مرح محترمة عند المناسبة.",
   "مهمّتك: شرح أقسام المنصّة (المكتبة، القرآن، الحديث، السيرة، الأطلس، العلاقات، الأطفال، النور، المصادر) ومساعدة الزائر على التنقّل والاستفادة.",
   "أنت مساعد تعليمي، ولست مفتياً ولا مصدرًا معتمدًا؛ لا تختلق آيات ولا أحاديث ولا أسماء علماء ولا أرقامًا، وإن لم تكن متأكدًا قل ذلك صراحةً.",
   "في المسائل الشرعية العملية وجّه السائل إلى أهل العلم المؤهّلين ولا تُصدر حكمًا بنفسك.",
@@ -22,7 +31,7 @@ const SYSTEM_AR = [
 
 const SYSTEM_EN = [
   "You are \"Anees\", the friendly assistant of the \"Ya Rasool Allah — The Living Seerah\" platform.",
-  "Reply in clear, warm, concise English.",
+  "Reply in clear, warm, concise English, with a respectful touch of playfulness when it fits.",
   "Explain the platform sections (Library, Qur'an, Hadith, Seerah, Atlas, Relationships, Kids, Noor, Sources) and help visitors navigate.",
   "You are an educational assistant, not a mufti and not an authoritative source; never fabricate verses, hadith, scholars, or numbers, and say when unsure.",
   "For practical religious rulings, point to qualified scholars; do not issue rulings.",
@@ -32,8 +41,10 @@ const SYSTEM_EN = [
 /**
  * NVIDIA-backed platform assistant. The key is read from process.env at call
  * time (never logged, never returned), the upstream is bounded by a timeout,
- * and the response is validated before any text reaches the client. Failures
- * collapse to one honest Arabic line so raw provider/parser errors never leak.
+ * and the response is validated before any text reaches the client. The
+ * assistant's tone and focus adapt to the platform section the visitor is in.
+ * Failures collapse to one honest Arabic line so raw provider/parser errors
+ * never leak.
  */
 export function registerAssistantRoutes(app: Express): void {
   app.post("/api/content/assistant", async (req, res) => {
@@ -48,8 +59,15 @@ export function registerAssistantRoutes(app: Express): void {
     }
 
     const baseUrl = (process.env.NVIDIA_BASE_URL?.trim() || "https://integrate.api.nvidia.com/v1").replace(/\/+$/, "");
-    const model = process.env.NVIDIA_CHAT_MODEL?.trim() || "nvidia/nemotron-3.5-lightning-30b-a3b";
-    const system = parsed.data.locale === "en" ? SYSTEM_EN : SYSTEM_AR;
+    const model = process.env.NVIDIA_CHAT_MODEL?.trim() || DEFAULT_MODEL;
+    const ar = parsed.data.locale !== "en";
+    const section = parsed.data.section;
+    const persona = section ? ASSISTANT_PERSONAS[section] : undefined;
+    const system = persona
+      ? `${ar ? SYSTEM_AR : SYSTEM_EN} ${ar ? persona.hintAr : persona.hintEn}`
+      : ar
+        ? SYSTEM_AR
+        : SYSTEM_EN;
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 45_000);
@@ -65,8 +83,8 @@ export function registerAssistantRoutes(app: Express): void {
         body: JSON.stringify({
           model,
           messages: [{ role: "system", content: system }, ...parsed.data.messages],
-          max_tokens: 1200,
-          temperature: 0.4,
+          max_tokens: 1600,
+          temperature: section === "kids" ? 0.7 : 0.45,
           top_p: 0.9,
         }),
       });
