@@ -33,18 +33,18 @@
   outline-offset: 2px;
 }
 
-.launcherGlyph {
-  display: grid;
+/* The freely-rotating 3D Anees that anchors the launcher — a real, cheerful
+   companion you can see and tap, not a flat icon. It floats above the pill. */
+.launcherCharm {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, rgba(232, 197, 71, 0.38), rgba(212, 160, 23, 0.08));
-  color: #f6e6a8;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
 }
 
 .launcherText {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   white-space: nowrap;
 }
 

@@ -1,0 +1,60 @@
+/* «أنيس» 3D charm host: a transparent WebGL canvas that reads as a freely
+   floating robot-child, with the original 2D SVG as the WebGL fallback.
+   The host is sized by the caller via inline width/height. */
+
+.host {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  line-height: 0;
+}
+
+.canvasHost {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvasHost canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.interactive {
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 200ms var(--ease-smooth, ease), filter 200ms var(--ease-smooth, ease);
+}
+
+.interactive:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 0 10px rgba(246, 216, 107, 0.45));
+}
+
+.interactive:focus-visible {
+  outline: 3px solid var(--accent-gold, #d4a017);
+  outline-offset: 2px;
+}
+
+.interactive:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive,
+  .interactive:hover,
+  .interactive:active {
+    transition: none;
+    transform: none;
+  }
+}

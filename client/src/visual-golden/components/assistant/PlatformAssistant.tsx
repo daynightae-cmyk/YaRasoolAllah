@@ -9,7 +9,7 @@ import {
   resolveAssistantSection,
   type AssistantSection,
 } from "@shared/assistant-persona";
-import { AneesMascot } from "./AneesMascot";
+import { Anees3D } from "./Anees3D";
 import { AneesMarkdown } from "./AneesMarkdown";
 import styles from "./PlatformAssistant.module.css";
 
@@ -283,9 +283,11 @@ export function PlatformAssistant() {
         aria-controls="platform-assistant-panel"
         aria-label={ui.launcher}
       >
-        <span className={styles.launcherGlyph} aria-hidden="true">
-          <AneesMascot size={30} />
-        </span>
+        {/* «أنيس» — a real, freely-rotating 3D companion (desktop-pet style).
+            It is decorative inside this labelled button; the button is the
+            accessible control. On weak devices / no WebGL it degrades to the
+            2D SVG charm, so the mascot is always present. */}
+        <Anees3D size={92} thinking={busy} className={styles.launcherCharm} />
         <span className={styles.launcherText}>{ui.launcher}</span>
       </button>
 
@@ -300,7 +302,7 @@ export function PlatformAssistant() {
         >
           <header className={styles.head}>
             <span className={styles.avatar} aria-hidden="true">
-              <AneesMascot size={34} thinking={busy} />
+              <Anees3D size={44} thinking={busy} />
             </span>
             <div className={styles.identity}>
               <strong>{ui.name}</strong>
