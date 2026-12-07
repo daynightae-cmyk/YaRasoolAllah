@@ -102,7 +102,7 @@
 .cinema { position: relative; padding: clamp(.65rem, 1.65vw, 1.4rem); }
 .hallLight { position: absolute; inset: 0 0 auto; height: 27rem; pointer-events: none;
   background: radial-gradient(ellipse at 12% 47%, #feba5260, transparent 23%), radial-gradient(ellipse at 88% 47%, #feba5260, transparent 23%); }
-.hallGrid { display: grid; direction: ltr; grid-template-columns: minmax(105px, 1fr) minmax(0, 3.45fr) minmax(105px, 1fr) minmax(105px, 1fr); grid-template-areas: "topics screen playlist remote"; align-items: start; gap: clamp(.65rem,1.3vw,1.25rem); position: relative; }
+.hallGrid { display: grid; direction: ltr; grid-template-columns: fit-content(11rem) minmax(0, 3.45fr) fit-content(17rem) fit-content(11rem); grid-template-areas: "topics screen playlist remote"; align-items: start; gap: clamp(.65rem,1.3vw,1.25rem); position: relative; }
 .hallGrid > * { direction: rtl; }
 .topics { grid-area: topics; }
 .screenColumn { grid-area: screen; }
@@ -236,7 +236,9 @@
 .playlistItem { width: 100%; padding: .56rem .45rem; display: flex; align-items: center; gap: .45rem; text-align: start;
   color: #d7e5db; background: #0a262c96; border: 1px solid #d6c17d1a; border-radius: 9px; }
 .playlistItem:hover,.playlistItem[data-active="true"] { border-color: #ffc969; background: linear-gradient(90deg,#164a3c,#5f3a19); box-shadow: 0 0 .6rem #ffb54b54; }
-.queueIndex { color: #eacb84; font-size: .64rem; }
+.queueArt { position: relative; flex: 0 0 60px; width: 60px; aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; border-radius: 6px; color: #eacb84; background: linear-gradient(145deg, #175b4d, #0a2a22); border: 1px solid #d6c17d33; }
+.queueArt img { width: 100%; height: 100%; object-fit: cover; }
+.queueIndex { position: absolute; inset-inline-start: 2px; bottom: 1px; padding: 0 .22rem; border-radius: 4px; background: #04120ec9; color: #ffd98a; font-size: .56rem; line-height: 1.35; }
 .queueCopy { min-width: 0; flex: 1; }
 .queueCopy strong,.queueCopy small,.queueCopy em { display: block; line-height: 1.4; overflow-wrap: anywhere; }
 .queueCopy strong { font-size: .7rem; font-weight: 700; }
@@ -269,6 +271,7 @@
 .mediaArch { position: absolute; inset: 15% 25% -8%; border: 2px solid #dbbb776b; border-bottom: none; border-radius: 70% 70% 0 0 / 35% 35% 0 0; }
 .mediaArt svg { position: relative; z-index: 1; filter: drop-shadow(0 3px 14px #daba6860); }
 .mediaArt b { position: absolute; z-index: 1; bottom: .4rem; right: .5rem; max-width: calc(100% - 1rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .65rem; font-weight: 600; color: #f5ecd9; text-shadow: 0 1px 6px #000; }
+.mediaDuration { position: absolute; z-index: 1; bottom: .4rem; left: .5rem; padding: .05rem .34rem; border-radius: 4px; background: #04120ec9; color: #ffe1a0; font-size: .63rem; font-variant-numeric: tabular-nums; }
 .mediaCopy { display: block; padding: .8rem; }
 .mediaCopy > * { display: block; }
 .mediaCopy strong { min-height: 2.7em; font-size: .83rem; line-height: 1.45; overflow-wrap: anywhere; }

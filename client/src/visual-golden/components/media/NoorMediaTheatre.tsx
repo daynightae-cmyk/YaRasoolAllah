@@ -1041,6 +1041,7 @@ export function NoorMediaTheatre() {
               {queue.map((record, index) => {
                 const active = selected?.id === record.id;
                 const duration = noorMediaDuration(record.duration_seconds);
+                const thumb = clearedNoorThumbnail(record);
                 return (
                   <li key={record.id}>
                     <button
@@ -1050,7 +1051,10 @@ export function NoorMediaTheatre() {
                       aria-current={active ? "true" : undefined}
                       onClick={() => selectRecord(record)}
                     >
-                      <span className={styles.queueIndex}>{String(queueStart + index + 1).padStart(2, "0")}</span>
+                      <span className={styles.queueArt} aria-hidden="true">
+                        {thumb ? <img src={thumb} alt="" loading="lazy" decoding="async" /> : <Film size={15} />}
+                        <span className={styles.queueIndex}>{String(queueStart + index + 1).padStart(2, "0")}</span>
+                      </span>
                       <span className={styles.queueCopy}>
                         <strong>{noorMediaTitle(record)}</strong>
                         <small>{record.speaker ?? record.channel_name ?? "ناشر غير موثق"}</small>
@@ -1233,6 +1237,7 @@ export function NoorMediaTheatre() {
                       </>
                     )}
                     <b>{record.episode_number ? `حلقة ${record.episode_number}` : recordMediaCategory(record)}</b>
+                    {duration ? <span className={styles.mediaDuration}>{duration}</span> : null}
                   </span>
                   <span className={styles.mediaCopy}>
                     <span className={styles.mediaStatus}>
