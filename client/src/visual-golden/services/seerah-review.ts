@@ -35,6 +35,41 @@ export const SEERAH_REVIEW_POLICY = {
 export type SeerahReviewChecklistStatus = "verified" | "open" | "not_applicable";
 export type SeerahReviewRecordType = "event" | "person" | "place" | "source";
 
+/**
+ * A record's review status. It stays `pending_review` until a named human
+ * closes a gate with a sign-off row; the reviewed states only appear once real
+ * humans have signed.
+ */
+export type SeerahReviewChecklistReviewStatus =
+  | "pending_review"
+  | "scholarly_reviewed"
+  | "edition_reviewed"
+  | "reviewed";
+
+export type SeerahSignoffGate = "scholarly" | "edition";
+export type SeerahSignoffDecision =
+  | "approve"
+  | "approve_with_notes"
+  | "request_changes"
+  | "reject";
+
+/** One human sign-off row (the exact format of the reviewer protocol §4). */
+export interface SeerahSignoff {
+  recordId: string;
+  gate: SeerahSignoffGate;
+  reviewer: string;
+  reviewerRole: string;
+  reviewedAt: string;
+  decision: SeerahSignoffDecision;
+  noteAr?: string;
+}
+
+/** The governed sign-off store (ships empty; filled only by named humans). */
+export interface SeerahSignoffStore {
+  version?: string | number;
+  signoffs: SeerahSignoff[];
+}
+
 export interface SeerahReviewChecklistItem {
   key: string;
   labelAr: string;
@@ -49,7 +84,7 @@ export interface SeerahReviewChecklistRecord {
   recordId: string;
   titleAr: string;
   titleEn: string;
-  reviewStatus: "pending_review";
+  reviewStatus: SeerahReviewChecklistReviewStatus;
   reviewStatusSource: "record" | "checklist";
   provenance: {
     certainty: string | null;
@@ -65,10 +100,10 @@ export interface SeerahReviewChecklistRecord {
   checklist: SeerahReviewChecklistItem[];
   humanReview: {
     required: true;
-    reviewer: null;
-    reviewerRole: null;
-    reviewedAt: null;
-    decision: null;
+    reviewer: string | null;
+    reviewerRole: string | null;
+    reviewedAt: string | null;
+    decision: SeerahSignoffDecision | null;
     noteAr: string;
     noteEn: string;
   };
@@ -565,7 +600,127 @@ function humanReview(): SeerahReviewChecklistRecord["humanReview"] {
   };
 }
 
-export function buildSeerahReviewChecklist(): SeerahReviewChecklist {
+const ISO_REVIEWED_AT = /^\d{4}-\d{2}-\d{2}(?:[T ].*)?$/;
+const SIGN_OFF_DECISIONS: readonly SeerahSignoffDecision[] = [
+  "approve",
+  "approve_with_notes",
+  "request_changes",
+  "reject",
+];
+
+/** Validate one sign-off row; returns `null` when any required field is bad. */
+export function validateSeerahSignoff(row: unknown): SeerahSignoff | null {
+  if (typeof row !== "object" || row === null || Array.isArray(row)) return null;
+  const value = row as Record<string, unknown>;
+  const recordId = typeof value.recordId === "string" ? value.recordId.trim() : "";
+  const gate = value.gate;
+  const reviewer = typeof value.reviewer === "string" ? value.reviewer.trim() : "";
+  const reviewerRole = typeof value.reviewerRole === "string" ? value.reviewerRole.trim() : "";
+  const reviewedAt = typeof value.reviewedAt === "string" ? value.reviewedAt.trim() : "";
+  const decision = value.decision;
+  if (!recordId || !reviewer || !reviewerRole) return null;
+  if (gate !== "scholarly" && gate !== "edition") return null;
+  if (!ISO_REVIEWED_AT.test(reviewedAt) || Number.isNaN(Date.parse(reviewedAt))) return null;
+  if (!SIGN_OFF_DECISIONS.includes(decision as SeerahSignoffDecision)) return null;
+  const signoff: SeerahSignoff = {
+    recordId,
+    gate,
+    reviewer,
+    reviewerRole,
+    reviewedAt,
+    decision: decision as SeerahSignoffDecision,
+  };
+  if (typeof value.noteAr === "string" && value.noteAr.trim()) signoff.noteAr = value.noteAr.trim();
+  return signoff;
+}
+
+/** Resolve a sign-off target. Accepts a bare id or a `type:id` form. */
+function findSignoffTarget(
+  records: SeerahReviewChecklistRecord[],
+  recordId: string,
+): SeerahReviewChecklistRecord | null {
+  const colon = recordId.indexOf(":");
+  const maybeType = colon > 0 ? recordId.slice(0, colon) : null;
+  const wantedType =
+    maybeType === "event" || maybeType === "person" || maybeType === "place" || maybeType === "source"
+      ? maybeType
+      : null;
+  const wantedId = wantedType ? recordId.slice(colon + 1) : recordId;
+  return (
+    records.find(
+      (record) => record.recordId === wantedId && (!wantedType || record.recordType === wantedType),
+    ) ?? null
+  );
+}
+
+/**
+ * Merge valid sign-off rows into the checklist (fail-closed). Returns the
+ * number of records whose scholarly gate a named human closed.
+ */
+function applySeerahSignoffs(records: SeerahReviewChecklistRecord[], store: unknown): number {
+  const rows: unknown[] = (() => {
+    if (typeof store !== "object" || store === null) return [];
+    const signoffs = (store as { signoffs?: unknown }).signoffs;
+    return Array.isArray(signoffs) ? signoffs : [];
+  })();
+
+  const scholarly = new Set<string>();
+  const edition = new Set<string>();
+
+  for (const raw of rows) {
+    const row = validateSeerahSignoff(raw);
+    if (!row) continue;
+    const record = findSignoffTarget(records, row.recordId);
+    if (!record) continue;
+    const key = `${record.recordType}:${record.recordId}`;
+    const closes = row.decision === "approve" || row.decision === "approve_with_notes";
+    record.humanReview = {
+      ...record.humanReview,
+      reviewer: row.reviewer,
+      reviewerRole: row.reviewerRole,
+      reviewedAt: row.reviewedAt,
+      decision: row.decision,
+      noteAr: row.noteAr
+        ? `قرار المراجع (${row.decision}): ${row.noteAr}`
+        : `قرار المراجع: ${row.decision}.`,
+      noteEn: `Reviewer decision: ${row.decision}.`,
+    };
+    // A rejection / change request is recorded but keeps the gate OPEN.
+    if (!closes) continue;
+    const itemKey = row.gate === "scholarly" ? "human-scholarly-review" : "edition-review";
+    // Replace the item rather than mutate it: the checklist item constants are
+    // shared module objects, so mutating one would leak to every record.
+    record.checklist = record.checklist.map((candidate) =>
+      candidate.key === itemKey
+        ? {
+            ...candidate,
+            status: "verified",
+            evidenceAr: `اعتماد بشري مسمّى: ${row.reviewer} (${row.reviewerRole}) بتاريخ ${row.reviewedAt} — قرار ${row.decision}.`,
+            evidenceEn: `Signed by ${row.reviewer} (${row.reviewerRole}) on ${row.reviewedAt} — decision ${row.decision}.`,
+          }
+        : candidate,
+    );
+    if (row.gate === "scholarly") scholarly.add(key);
+    else edition.add(key);
+  }
+
+  for (const record of records) {
+    const key = `${record.recordType}:${record.recordId}`;
+    const closedScholarly = scholarly.has(key);
+    const closedEdition = edition.has(key);
+    record.reviewStatus = closedScholarly && closedEdition
+      ? "reviewed"
+      : closedScholarly
+        ? "scholarly_reviewed"
+        : closedEdition
+          ? "edition_reviewed"
+          : "pending_review";
+  }
+
+  return scholarly.size;
+}
+
+export function buildSeerahReviewChecklist(signoffStore: unknown = null): SeerahReviewChecklist {
   const records: SeerahReviewChecklistRecord[] = [];
 
   for (const event of SEERAH_DATABASE.events) {
@@ -667,6 +822,9 @@ export function buildSeerahReviewChecklist(): SeerahReviewChecklist {
     });
   }
 
+  // Merge human sign-offs first, so the technical rollup reflects closed gates.
+  const signed = applySeerahSignoffs(records, signoffStore);
+
   const openItemsByKey: Record<string, number> = {};
   let verified = 0;
   let open = 0;
@@ -719,8 +877,8 @@ export function buildSeerahReviewChecklist(): SeerahReviewChecklist {
       },
       humanReview: {
         required: records.length,
-        signed: 0,
-        pending: records.length,
+        signed,
+        pending: records.length - signed,
       },
       technical: { verified, open, notApplicable },
       openItemsByKey,
@@ -744,23 +902,31 @@ export function buildSeerahReviewChecklist(): SeerahReviewChecklist {
 
 export function renderSeerahReviewSummary(checklist: SeerahReviewChecklist): string {
   const { summary } = checklist;
+  const signedByType: Record<SeerahReviewRecordType, number> = { event: 0, person: 0, place: 0, source: 0 };
+  for (const record of checklist.records) {
+    const closed = record.checklist.find((item) => item.key === "human-scholarly-review")?.status === "verified";
+    if (closed) signedByType[record.recordType] += 1;
+  }
+  const humanBoundaryLine = summary.humanReview.signed === 0
+    ? "> Every record remains `pending_review`; the human review fields are empty."
+    : `> ${summary.humanReview.signed} of ${summary.records.total} records carry a named human scholarly sign-off; the rest remain \`pending_review\`.`;
   const lines: string[] = [
     "# Seerah review checklist summary",
     "",
     `Version: ${checklist.version}`,
     "",
     "> This is a technical preflight, not a scholarly review or an approval.",
-    "> Every record remains `pending_review`; the human review fields are empty.",
+    humanBoundaryLine,
     "",
     "## Record coverage",
     "",
     "| Type | Records | Human review signed | Pending |",
     "|---|---:|---:|---:|",
-    `| Events | ${summary.records.events} | 0 | ${summary.records.events} |`,
-    `| People | ${summary.records.people} | 0 | ${summary.records.people} |`,
-    `| Places | ${summary.records.places} | 0 | ${summary.records.places} |`,
-    `| Sources | ${summary.records.sources} | 0 | ${summary.records.sources} |`,
-    `| **Total** | **${summary.records.total}** | **0** | **${summary.records.total}** |`,
+    `| Events | ${summary.records.events} | ${signedByType.event} | ${summary.records.events - signedByType.event} |`,
+    `| People | ${summary.records.people} | ${signedByType.person} | ${summary.records.people - signedByType.person} |`,
+    `| Places | ${summary.records.places} | ${signedByType.place} | ${summary.records.places - signedByType.place} |`,
+    `| Sources | ${summary.records.sources} | ${signedByType.source} | ${summary.records.sources - signedByType.source} |`,
+    `| **Total** | **${summary.records.total}** | **${summary.humanReview.signed}** | **${summary.humanReview.pending}** |`,
     "",
     "## Technical preflight",
     "",

@@ -5,7 +5,7 @@
  * or publishes a record; every `reviewStatus` stays `pending_review` and every
  * human review field stays empty until a named reviewer fills it.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -16,7 +16,19 @@ import {
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outputDir = join(repoRoot, "artifacts", "seerah");
 
-const checklist = buildSeerahReviewChecklist();
+// Human sign-offs are read from the governed store (empty by default). A
+// missing or malformed store is treated as empty — fail-closed, never fail-open.
+const signoffPath = join(outputDir, "review-signoffs.json");
+let signoffStore: unknown = null;
+if (existsSync(signoffPath)) {
+  try {
+    signoffStore = JSON.parse(readFileSync(signoffPath, "utf8"));
+  } catch {
+    signoffStore = null;
+  }
+}
+
+const checklist = buildSeerahReviewChecklist(signoffStore);
 const summary = renderSeerahReviewSummary(checklist);
 
 mkdirSync(outputDir, { recursive: true });
