@@ -156,7 +156,7 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   // header + sidebar and scrolls inside #main-content like every other wing -
   // clipping it here is what stalled production scrolling.
   const cinema = /^\/(seerah\/terrain|seerah\/world)(\/|$)/.test(pathname);
-  const referenceNavigation = ["/", "/quran", "/hadith", "/seerah", "/noor", "/atlas"].includes(pathname);
+  const referenceNavigation = ["/", "/quran", "/hadith", "/seerah", "/noor", "/atlas", "/sources", "/audio"].includes(pathname);
 
   return (
     <div
