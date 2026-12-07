@@ -18,6 +18,8 @@ import {
   GraduationCap,
   ScrollText,
   Sparkles,
+  ChevronDown,
+  ChevronUp,
   Sun,
   Moon,
   Cloud,
@@ -161,6 +163,129 @@ function JoyfulAmbient({ reduced }: { reduced: boolean }) {
   );
 }
 
+/** Decorative SVG shapes for the joyful 3D hero — original paths, no bitmap. */
+function HeroBalloon() {
+  return (
+    <svg viewBox="0 0 64 100" aria-hidden="true" focusable="false">
+      <path d="M32 4C18 4 8 15 8 30c0 17 13 30 24 34 11-4 24-17 24-34C56 15 46 4 32 4Z" fill="currentColor" />
+      <ellipse cx="23" cy="24" rx="6" ry="9" fill="#ffffff" opacity="0.45" />
+      <path d="M32 64c-2 6-6 9-6 13 0 3 3 4 6 4s6-1 6-4c0-4-4-7-6-13Z" fill="currentColor" opacity="0.85" />
+      <path d="M32 81c3 5 2 11-1 15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" opacity="0.7" />
+    </svg>
+  );
+}
+
+function HeroStar() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6 6.1 20.7l1.2-6.6L2.5 9.5l6.6-.9L12 2.5Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function HeroSparkle() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 1c.8 6 4.2 9.4 10.2 10.2C16.2 12 12.8 15.4 12 21.4 11.2 15.4 7.8 12 1.8 11.2 7.8 10.4 11.2 7 12 1Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function HeroHeart() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 21s-8-5-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 6-8 11-8 11Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function HeroCloud() {
+  return (
+    <svg viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+      <path d="M18 34a12 12 0 0 1-1-24 15 15 0 0 1 28 4 10 10 0 0 1-2 20H18Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+type HeroShapeKind = "balloon" | "star" | "sparkle" | "heart" | "cloud";
+
+/**
+ * Layered parallax scene for the kids hero. Every shape is a real DOM element
+ * placed on its own depth plane (translateZ) inside the hero's perspective, so
+ * the garden reads as a joyful 3D diorama rather than a flat banner. Purely
+ * decorative: aria-hidden, pointer-events none, and depth-only when the user
+ * asks for reduced motion.
+ */
+const HERO_SHAPES: Array<{
+  kind: HeroShapeKind;
+  x: number;
+  y: number;
+  z: number;
+  size: number;
+  hue: number;
+  delay: number;
+  dur: number;
+  drift: number;
+}> = [
+  { kind: "balloon", x: 7, y: 56, z: 90, size: 54, hue: 350, delay: 0, dur: 9, drift: 14 },
+  { kind: "balloon", x: 18, y: 68, z: 30, size: 40, hue: 196, delay: 1.6, dur: 11, drift: -12 },
+  { kind: "star", x: 30, y: 13, z: 70, size: 30, hue: 45, delay: 0.4, dur: 8, drift: 10 },
+  { kind: "sparkle", x: 12, y: 30, z: 60, size: 26, hue: 285, delay: 1.1, dur: 10, drift: -8 },
+  { kind: "heart", x: 40, y: 66, z: 50, size: 26, hue: 330, delay: 0.8, dur: 9, drift: 12 },
+  { kind: "cloud", x: 33, y: 38, z: 20, size: 62, hue: 200, delay: 2, dur: 12, drift: 16 },
+  { kind: "star", x: 23, y: 50, z: 80, size: 22, hue: 50, delay: 1.3, dur: 7, drift: -10 },
+  { kind: "sparkle", x: 45, y: 24, z: 40, size: 20, hue: 270, delay: 0.2, dur: 9, drift: 9 },
+];
+
+function HeroScene({ reduced }: { reduced: boolean }) {
+  return (
+    <div className={styles.heroScene} data-reduced={reduced ? "true" : "false"} aria-hidden="true">
+      <span className={styles.heroSun} aria-hidden="true" />
+      <svg
+        className={styles.heroArches}
+        viewBox="0 0 600 320"
+        preserveAspectRatio="xMidYMax slice"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M40 320V150a90 90 0 0 1 180 0v170Z" fill="none" stroke="currentColor" strokeWidth="10" opacity="0.5" />
+        <path d="M250 320V190a70 70 0 0 1 140 0v130Z" fill="none" stroke="currentColor" strokeWidth="10" opacity="0.4" />
+        <path d="M420 320V160a80 80 0 0 1 160 0v160Z" fill="none" stroke="currentColor" strokeWidth="10" opacity="0.45" />
+      </svg>
+      {HERO_SHAPES.map((shape, index) => (
+        <span
+          key={index}
+          className={styles.heroShape}
+          data-kind={shape.kind}
+          style={{
+            left: `${shape.x}%`,
+            top: `${shape.y}%`,
+            width: `${shape.size}px`,
+            height: `${shape.size}px`,
+            color: `hsl(${shape.hue} 82% 62%)`,
+            "--z": `${shape.z}px`,
+            "--drift": `${shape.drift}px`,
+            "--delay": `${shape.delay}s`,
+            "--dur": `${shape.dur}s`,
+          } as React.CSSProperties}
+        >
+          {shape.kind === "balloon" ? (
+            <HeroBalloon />
+          ) : shape.kind === "star" ? (
+            <HeroStar />
+          ) : shape.kind === "sparkle" ? (
+            <HeroSparkle />
+          ) : shape.kind === "heart" ? (
+            <HeroHeart />
+          ) : (
+            <HeroCloud />
+          )}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function KidsPage() {
   const effectiveMotion = useEffectiveMotion();
   const reduced = effectiveMotion === "reduced";
@@ -171,6 +296,7 @@ export function KidsPage() {
   const [seen, setSeen] = useState<string[]>(() => safeReadSeen());
   const [colorSessions, setColorSessions] = useState(0);
   const [activeRoom, setActiveRoom] = useState<"stories" | "parents">("stories");
+  const [storiesOpen, setStoriesOpen] = useState(false);
   const [activeAdaptationId, setActiveAdaptationId] = useState("");
   const [activeLocalTool, setActiveLocalTool] = useState<KidsLocalToolId | null>(null);
   // Measured local progress (real localStorage, refreshed whenever a tool closes
@@ -209,6 +335,23 @@ export function KidsPage() {
     for (const story of KIDS_STORIES) counts.set(story.ageBand, (counts.get(story.ageBand) ?? 0) + 1);
     return counts;
   }, []);
+  // The shelf drawer groups the registered adaptations into their governed
+  // story sections (the same topics the story-garden studio uses). The topic
+  // rail narrows to one section; the age rail narrows the stories inside it.
+  const storySections = useMemo(
+    () =>
+      KIDS_TOPICS.filter((topic) => topicFilter === "all" || topic.id === topicFilter)
+        .map((topic) => ({
+          topic,
+          stories: KIDS_STORIES.filter(
+            (story) =>
+              topic.adaptationIds.includes(story.adaptationId) &&
+              (ageFilter === "all" || story.ageBand === ageFilter),
+          ),
+        }))
+        .filter((section) => section.stories.length > 0),
+    [ageFilter, topicFilter],
+  );
 
   useEffect(() => {
     if (!current) return;
@@ -265,6 +408,19 @@ export function KidsPage() {
     markSeen(current.adaptationId);
     setTheatre(true);
   };
+
+  /**
+   * Reveal the stories shelf: switch to the stories room, open the drawer, and
+   * bring the shelf into view. The shelf section is always mounted in the
+   * stories room, so the scroll target exists even before the drawer expands.
+   */
+  const revealStories = useCallback(() => {
+    setActiveRoom("stories");
+    setStoriesOpen(true);
+    requestAnimationFrame(() => {
+      document.getElementById("kids-adapt-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, []);
 
   /**
    * In-platform playback entry point for the discovery library: load the
@@ -326,6 +482,7 @@ export function KidsPage() {
           decoding="async"
           aria-hidden
         />
+        <HeroScene reduced={reduced} />
         <div className={styles.heroShade} aria-hidden="true" />
         <div className={styles.gardenIntro}>
           <span className={styles.gardenMark}><Sparkles size={18} aria-hidden="true" /> واحة الأطفال والأسرة</span>
@@ -350,10 +507,7 @@ export function KidsPage() {
           <button
             type="button"
             className={styles.heroPrimary}
-            onClick={() => {
-              setActiveRoom("stories");
-              document.getElementById("kids-adapt-grid")?.scrollIntoView({ behavior: "smooth" });
-            }}
+            onClick={revealStories}
           >
             <GraduationCap size={16} aria-hidden="true" /> ابدأ الرحلة العائلية
           </button>
@@ -411,19 +565,15 @@ export function KidsPage() {
           <button
             type="button"
             onClick={() => {
-              setActiveRoom("stories");
               setAgeFilter("all");
-              document.getElementById("kids-adapt-grid")?.scrollIntoView({ behavior: "smooth" });
+              revealStories();
             }}
           >
             القصص الإسلامية
           </button>
           <button
             type="button"
-            onClick={() => {
-              setActiveRoom("stories");
-              document.getElementById("kids-adapt-grid")?.scrollIntoView({ behavior: "smooth" });
-            }}
+            onClick={revealStories}
           >
             القيم والسلوك
           </button>
@@ -483,15 +633,52 @@ export function KidsPage() {
       ) : (
         <>
           <section
-            className={styles.panel}
+            className={styles.shelfBand}
             id="kids-adapt-grid"
-            aria-label="اختيار التكييف المحلي"
-            style={{ margin: "0 1.3rem 1rem" }}
+            aria-labelledby="kids-stories-shelf-title"
+            data-visual="kids-stories-shelf"
           >
-            <SectionHead
-              title="سلسلة تكييفات الأطفال"
-              en={`Registered original adaptations · ${KIDS_COUNTS.adaptations} recorded`}
-            />
+            <div className={styles.shelfTop}>
+              <div className={styles.shelfIntro}>
+                <span className={styles.shelfKicker}>
+                  <BookOpen size={15} aria-hidden="true" /> رفّ الحكايات
+                </span>
+                <h2 id="kids-stories-shelf-title">القصص على الرفّ فوق المسرح</h2>
+                <p className={styles.shelfHint}>
+                  افتح «القصص / Stories» لتُكشف أقسام الحكايات وتفاصيلها مع فلاتر الموضوع والعمر.
+                  المسرح يبقى في الأسفل دائمًا، و{KIDS_COUNTS.adaptations} تكييفًا أصليًا مسجّلًا في الفهرس المحكوم.
+                </p>
+              </div>
+              <button
+                type="button"
+                className={storiesOpen ? `${styles.shelfHandle} ${styles.shelfHandleOpen}` : styles.shelfHandle}
+                aria-expanded={storiesOpen}
+                aria-controls="kids-stories-drawer"
+                onClick={() => setStoriesOpen((open) => !open)}
+              >
+                <span className={styles.shelfHandleIcon} aria-hidden="true"><BookOpen size={18} /></span>
+                <span className={styles.shelfHandleLabel}>
+                  <strong>القصص / Stories</strong>
+                  <small>{storiesOpen ? "إغلاق الرفّ" : `${visibleStories.length} حكاية معروضة`}</small>
+                </span>
+                <span className={styles.shelfHandleChevron} aria-hidden="true">
+                  {storiesOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                </span>
+              </button>
+            </div>
+            <div className={styles.shelfRail} aria-hidden="true" />
+            <div
+              id="kids-stories-drawer"
+              role="region"
+              aria-labelledby="kids-stories-shelf-title"
+              className={storiesOpen ? `${styles.shelfDrawer} ${styles.shelfDrawerOpen}` : styles.shelfDrawer}
+              hidden={!storiesOpen}
+            >
+              <div className={styles.drawerInner}>
+                <SectionHead
+                  title="سلسلة تكييفات الأطفال"
+                  en={`Registered original adaptations · ${KIDS_COUNTS.adaptations} recorded`}
+                />
             <label
               htmlFor="kids-adaptation-select"
               style={{ display: "block", marginBottom: "0.45rem", color: "var(--text-secondary)", fontSize: "0.82rem" }}
@@ -589,66 +776,79 @@ export function KidsPage() {
               <span className={styles.filmsHallKicker}><BookOpen size={15} aria-hidden="true" /> حكايات الأطفال · إنتاج المنصة</span>
               <h2>مكتبة الحكايات</h2>
             </div>
-            <ul className={styles.filmGrid} aria-label="مكتبة حكايات الأطفال">
-              {visibleStories.map((story, index) => {
-                const isSeen = seen.includes(story.adaptationId);
-                const isCurrent = story.adaptationId === activeAdaptationId;
-                const topic = kidsTopicForAdaptation(story.adaptationId);
-                return (
-                  <li key={story.adaptationId} className={styles.filmCell}>
-                    <article
-                      className={`${styles.filmCard} ${isSeen ? styles.filmSeen : ''} ${isCurrent ? styles.filmActive : ''}`}
-                      data-seen={isSeen}
-                      data-current={isCurrent}
-                    >
-                      <div className={styles.filmPosterWrap}>
-                        <img className={styles.filmPoster} src={story.img} alt="" loading="lazy" decoding="async" />
-                        <div className={styles.filmPlay} aria-hidden="true">
-                          <BookOpen size={18} />
-                        </div>
-                        <span className={styles.seeramBadge}><Star size={12} aria-hidden="true" /> حكاية</span>
-                        {story.productionLabel === "platform_original" ? (
-                          <span className={styles.filmChannel} title={story.productionNote}>
-                            <span className={styles.filmDot} aria-hidden="true" /> إنتاج المنصة
-                          </span>
-                        ) : null}
-                      </div>
-                      <div className={styles.filmBody}>
-                        <h3>{story.titleAr}</h3>
-                        <div className={styles.filmMeta}>
-                          <span>{ageBandLabel(story.ageBand)}</span>
-                          <span>· {story.readingLevelLabelAr}</span>
-                          <span>· {story.readingMinutesLabel}</span>
-                          {topic ? <span>· {topic.labelAr}</span> : null}
-                          {isSeen ? <span className={styles.adaptSeen}>· فُتحت</span> : null}
-                        </div>
-                        <p>{story.hookAr}</p>
-                        <button
-                          type="button"
-                          className="btn-gold"
-                          onClick={() => {
-                            setActiveAdaptationId(story.adaptationId);
-                            setActiveFilmId(story.adaptationId);
-                            markSeen(story.adaptationId);
-                            setTheatre(true);
-                          }}
-                          aria-label={`اقرأ الحكاية: ${story.titleAr}`}
+            {storySections.map(({ topic, stories }) => (
+              <section
+                key={topic.id}
+                className={styles.storySection}
+                aria-labelledby={`kids-section-${topic.id}`}
+              >
+                <header className={styles.storySectionHead}>
+                  <h3 id={`kids-section-${topic.id}`}>{topic.labelAr}</h3>
+                  <span className={styles.storySectionCount}>{stories.length} حكاية</span>
+                </header>
+                <p className={styles.storySectionDesc}>{topic.descriptionAr}</p>
+                <ul className={styles.filmGrid} aria-label={`حكايات ${topic.labelAr}`}>
+                  {stories.map((story) => {
+                    const isSeen = seen.includes(story.adaptationId);
+                    const isCurrent = story.adaptationId === activeAdaptationId;
+                    return (
+                      <li key={story.adaptationId} className={styles.filmCell}>
+                        <article
+                          className={`${styles.filmCard} ${isSeen ? styles.filmSeen : ''} ${isCurrent ? styles.filmActive : ''}`}
+                          data-seen={isSeen}
+                          data-current={isCurrent}
                         >
-                          اقرأ الحكاية
-                        </button>
-                      </div>
-                    </article>
-                  </li>
-                );
-              })}
-            </ul>
-            {!visibleStories.length && (
+                          <div className={styles.filmPosterWrap}>
+                            <img className={styles.filmPoster} src={story.img} alt="" loading="lazy" decoding="async" />
+                            <div className={styles.filmPlay} aria-hidden="true">
+                              <BookOpen size={18} />
+                            </div>
+                            <span className={styles.seeramBadge}><Star size={12} aria-hidden="true" /> حكاية</span>
+                            {story.productionLabel === "platform_original" ? (
+                              <span className={styles.filmChannel} title={story.productionNote}>
+                                <span className={styles.filmDot} aria-hidden="true" /> إنتاج المنصة
+                              </span>
+                            ) : null}
+                          </div>
+                          <div className={styles.filmBody}>
+                            <h3>{story.titleAr}</h3>
+                            <div className={styles.filmMeta}>
+                              <span>{ageBandLabel(story.ageBand)}</span>
+                              <span>· {story.readingLevelLabelAr}</span>
+                              <span>· {story.readingMinutesLabel}</span>
+                              {isSeen ? <span className={styles.adaptSeen}>· فُتحت</span> : null}
+                            </div>
+                            <p>{story.hookAr}</p>
+                            <button
+                              type="button"
+                              className="btn-gold"
+                              onClick={() => {
+                                setActiveAdaptationId(story.adaptationId);
+                                setActiveFilmId(story.adaptationId);
+                                markSeen(story.adaptationId);
+                                setTheatre(true);
+                              }}
+                              aria-label={`اقرأ الحكاية: ${story.titleAr}`}
+                            >
+                              اقرأ الحكاية
+                            </button>
+                          </div>
+                        </article>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+            {!storySections.length && (
               <p className="muted" style={{ fontSize: "0.8rem" }}>
                 {KIDS_STORIES.length === 0
                   ? "لا توجد تكييفات مسجلة بعد."
                   : "لا توجد تكييفات في هذا الموضوع أو هذه الفئة العمرية بعد."}
               </p>
             )}
+              </div>
+            </div>
           </section>
         </>
       )}

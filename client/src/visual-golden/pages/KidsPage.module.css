@@ -1082,3 +1082,296 @@
   50% { transform: scale(1.03); box-shadow: 0 0 20px 8px rgba(212, 160, 23, 0.35); }
   100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 160, 23, 0); }
 }
+
+/* ==========================================================================
+   KIDS — story-section list, story states, and hero finishing touches
+   Complements the shelf/hero rules above with only what they do not define:
+   the governed topic sections rendered inside the shelf drawer, the seen /
+   active story states, the extruded headline, and a gentle pointer parallax
+   on the hero stage (transition only; motion is dropped for reduced motion).
+   ========================================================================== */
+.heroScene {
+  transition: transform 700ms var(--ease-smooth);
+}
+.garden:hover .heroScene,
+.garden:focus-within .heroScene {
+  transform: rotateY(-2deg) rotateX(1.4deg);
+}
+.heroScene[data-reduced="true"],
+.garden:hover .heroScene[data-reduced="true"],
+.garden:focus-within .heroScene[data-reduced="true"] {
+  transition: none;
+  transform: none;
+}
+.gardenIntro h1 {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 0 rgba(21, 60, 50, 0.1), 0 12px 24px rgba(21, 60, 50, 0.18);
+}
+.filmCard.filmSeen { border-color: rgba(111, 191, 143, 0.55); }
+.filmCard.filmActive {
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 1px rgba(232, 197, 71, 0.5) inset;
+}
+.storySection { margin-top: 1.15rem; }
+.storySection:first-of-type { margin-top: 0.45rem; }
+.storySectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.storySectionHead h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+.storySectionCount {
+  color: var(--text-gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.storySectionDesc {
+  margin: 0.15rem 0 0.7rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroScene,
+  .garden:hover .heroScene,
+  .garden:focus-within .heroScene { transition: none; transform: none; }
+}
+
+/* ==========================================================================
+   JOYFUL 3D HERO — real depth
+   The garden is a perspective stage: the world plate sits back, decorative
+   shapes float on their own translateZ planes, and the existing cream scrim
+   still paints over them so the copy stays legible. Reduced-motion keeps the
+   depth but drops the motion.
+   ========================================================================== */
+.garden {
+  perspective: 1300px;
+}
+.heroScene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.heroSun {
+  position: absolute;
+  top: -70px;
+  inset-inline-end: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 216, 130, 0.72) 0, rgba(255, 205, 110, 0.2) 46%, transparent 72%);
+  transform: translate3d(0, 0, -60px);
+}
+.heroArches {
+  position: absolute;
+  inset-inline-start: -3%;
+  bottom: -4%;
+  width: 54%;
+  max-width: 640px;
+  height: 62%;
+  color: #a9d8c8;
+  opacity: 0.6;
+  transform: translate3d(0, 0, -30px);
+}
+.heroShape {
+  position: absolute;
+  display: block;
+  opacity: 0.92;
+  transform: translate3d(0, 0, var(--z, 0));
+  animation: heroFloat var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+  filter: drop-shadow(0 12px 14px rgba(20, 60, 46, 0.18));
+  will-change: transform;
+}
+.heroShape svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.heroShape[data-kind="balloon"] {
+  animation-name: heroBalloon;
+}
+@keyframes heroFloat {
+  0%, 100% { transform: translate3d(0, 0, var(--z, 0)); }
+  50% { transform: translate3d(var(--drift, 0), -16px, var(--z, 0)); }
+}
+@keyframes heroBalloon {
+  0%, 100% { transform: translate3d(0, 0, var(--z, 0)) rotate(-4deg); }
+  50% { transform: translate3d(var(--drift, 0), -20px, var(--z, 0)) rotate(5deg); }
+}
+
+/* ==========================================================================
+   STORIES SHELF → DRAWER
+   Stories live on a warm shelf ABOVE the theatre. The "القصص / Stories"
+   control is a real disclosure: aria-expanded button + role=region panel.
+   ========================================================================== */
+.shelfBand {
+  position: relative;
+  margin: 1.1rem 1.3rem 1rem;
+  padding: 1.1rem clamp(0.9rem, 2vw, 1.3rem) 1rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(232, 197, 71, 0.09), transparent 40%),
+    var(--bg-glass-strong);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.shelfTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.3rem;
+  flex-wrap: wrap;
+}
+.shelfIntro {
+  min-width: 0;
+}
+.shelfKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.shelfIntro h2 {
+  margin: 0.3rem 0 0.25rem;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.3vw, 1.7rem);
+  letter-spacing: -0.01em;
+}
+.shelfHint {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.85;
+}
+.shelfHandle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 56px;
+  padding: 0.55rem 1rem 0.55rem 0.7rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(212, 160, 23, 0.22), rgba(6, 32, 28, 0.72));
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+  transition: transform 220ms var(--ease-smooth), border-color 220ms var(--ease-smooth),
+    background 220ms var(--ease-smooth);
+}
+.shelfHandle:hover,
+.shelfHandle:focus-visible {
+  transform: translateY(-2px);
+  background: linear-gradient(150deg, rgba(212, 160, 23, 0.34), rgba(6, 32, 28, 0.8));
+}
+.shelfHandle:focus-visible {
+  outline: 3px solid var(--border-gold);
+  outline-offset: 3px;
+}
+.shelfHandleOpen {
+  border-color: var(--gold-400);
+}
+.shelfHandleIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-700));
+  color: var(--navy-950);
+}
+.shelfHandleLabel {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.shelfHandleLabel strong {
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+.shelfHandleLabel small {
+  color: var(--text-gold);
+  font-family: var(--font-latin);
+  font-size: 0.66rem;
+}
+.shelfHandleChevron {
+  display: inline-flex;
+  flex: none;
+  color: var(--text-gold);
+}
+/* Wooden ledge directly beneath the handle row. */
+.shelfRail {
+  height: 12px;
+  margin: 0.85rem 0 0;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(#7a4a1c, #3e210e 48%, #26120a);
+  box-shadow:
+    0 6px 14px -4px rgba(0, 0, 0, 0.5),
+    inset 0 1px rgba(255, 235, 180, 0.14);
+}
+.shelfDrawer {
+  display: grid;
+  margin-top: 0.9rem;
+  border: 1px solid rgba(125, 78, 33, 0.4);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(18, 8, 4, 0.28), rgba(0, 0, 0, 0.22)),
+    var(--bg-glass);
+  box-shadow: inset 0 14px 30px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+}
+.shelfDrawer[hidden] {
+  display: none;
+}
+.shelfDrawerOpen {
+  animation: shelfOpen 420ms var(--ease-smooth) both;
+}
+@keyframes shelfOpen {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.drawerInner {
+  display: grid;
+  gap: 0.15rem;
+  padding: clamp(0.85rem, 2vw, 1.1rem);
+}
+
+@media (max-width: 1000px) {
+  /* Stacked hero: the copy spans full width, so the horizontal scrim no longer
+     protects it — the depth stays, only the motion/dim balance is simpler. */
+  .heroArches { width: 78%; height: 46%; }
+  .shelfTop { align-items: stretch; }
+  .shelfHandle { width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 700px) {
+  .shelfBand { margin-inline: 0.7rem; }
+  .drawerInner { padding: 0.8rem; }
+  .heroSun { width: 190px; height: 190px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroShape { animation: none; }
+  .shelfDrawerOpen { animation: none; }
+  .shelfHandle:hover,
+  .shelfHandle:focus-visible { transform: none; }
+}
+.heroScene[data-reduced="true"] .heroShape {
+  animation: none;
+}
