@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   BookOpen,
   Bookmark,
@@ -40,6 +40,8 @@ import {
   type DirectReaderErrorCode,
 } from "@/visual-golden/services/direct-book-reader";
 import { formatLabel, rightsLabel } from "@/visual-golden/services/library-catalog-presentation";
+import { CoverOrnament } from "./CoverOrnament";
+import { workCoverIdentity } from "./workCoverIdentity";
 import styles from "./CatalogReadingChamber.module.css";
 
 interface Props {
@@ -145,16 +147,31 @@ function OpeningCover({
   lang: "ar" | "en" | "fr" | "ur";
   turning: boolean;
 }) {
+  // Each work resolves to its own stable binding — leather tone, gild and
+  // ornament — so a book opens with its own cover, not a shared placeholder.
+  const identity = workCoverIdentity(work);
+  const coverVars = {
+    "--cover-base": identity.base,
+    "--cover-deep": identity.deep,
+    "--cover-gild": identity.gild,
+    "--cover-accent": identity.accent,
+  } as CSSProperties;
+
   return (
     <div className={styles.opening} aria-hidden="true" data-visual="library-opening">
       <div className={styles.openingBook} data-turning={turning ? "1" : "0"}>
-        <div className={styles.openingFace}>
+        {/* The 3D spine edge: gives the cover real depth as it turns. */}
+        <div className={styles.openingSpine} style={coverVars} aria-hidden="true" />
+        <div className={styles.openingFace} style={coverVars}>
+          <CoverOrnament identity={identity} className={styles.openingOrnament} />
           <span className={styles.openingCategory}>{category}</span>
-          <strong className={styles.openingTitle}>{title}</strong>
-          <span className={styles.openingAuthor}>{author}</span>
-          {work.deathHijri ? (
-            <small className={styles.openingDeath}>هـ {work.deathHijri}</small>
-          ) : null}
+          <div className={styles.openingPlate}>
+            <strong className={styles.openingTitle}>{title}</strong>
+            <span className={styles.openingAuthor}>{author}</span>
+            {work.deathHijri ? (
+              <small className={styles.openingDeath}>هـ {work.deathHijri}</small>
+            ) : null}
+          </div>
           <span className={styles.openingRule} />
           <em className={styles.openingStamp}>المكتبة الكبرى</em>
           <span className={styles.openingGlare} />

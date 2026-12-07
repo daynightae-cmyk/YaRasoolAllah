@@ -117,6 +117,21 @@
 }
 
 /* The cover face: deep leather, gold rules, the title as the artwork. */
+/* The 3D spine edge: the binding side of the cover. It sits just behind the
+   face so the book reads as a real bound volume with thickness as it turns. */
+.openingSpine {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  inset-inline-start: -9px;
+  width: 9px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), var(--cover-deep, #0a1e18));
+  box-shadow: -2px 0 7px rgba(0, 0, 0, 0.6);
+  transform: translateZ(-5px);
+}
+
+/* Each work resolves to its own stable binding (leather + gild + ornament). */
 .openingFace {
   position: relative;
   width: clamp(210px, 44vw, 290px);
@@ -132,13 +147,48 @@
   border-radius: 2px 12px 12px 2px;
   background:
     radial-gradient(circle at 22% 14%, rgba(232, 197, 71, 0.16), rgba(0, 0, 0, 0) 46%),
-    linear-gradient(158deg, #1c3b31 0%, #0d2620 52%, #061712 100%);
+    linear-gradient(158deg, var(--cover-base, #1c3b31) 0%, var(--cover-deep, #0a1e18) 58%, rgba(0, 0, 0, 0.55) 100%);
   box-shadow:
-    0 30px 60px -30px rgba(0, 0, 0, 0.95),
+    0 34px 66px -30px rgba(0, 0, 0, 0.95),
     0 0 0 1px rgba(0, 0, 0, 0.5),
-    inset 6px 0 10px -8px rgba(0, 0, 0, 0.85),
-    inset 0 0 40px rgba(2, 10, 8, 0.5);
+    inset 7px 0 12px -8px rgba(0, 0, 0, 0.85),
+    inset 0 0 46px rgba(0, 0, 0, 0.45);
   color: #f4e6bf;
+}
+
+/* Faint girih/khatam motif that fills the cover, cropped to the leather. */
+.openingOrnament {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 175%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -52%);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* A gilded title plate so the catalog text stays readable over the motif. */
+.openingPlate {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.32rem;
+  padding: 0.6rem 0.75rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.12));
+  border: 1px solid rgba(232, 197, 71, 0.4);
+  border-radius: 8px;
+}
+
+/* Every cover label sits above the ornament. */
+.openingCategory,
+.openingPlate,
+.openingRule,
+.openingStamp {
+  position: relative;
+  z-index: 1;
 }
 
 /* The book-block edge: the pages the cover has been hiding. */
