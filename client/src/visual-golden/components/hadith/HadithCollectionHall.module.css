@@ -254,7 +254,7 @@
   border-radius: 16px;
   background:
     linear-gradient(145deg, rgba(22, 42, 34, 0.9), rgba(10, 20, 16, 0.95)),
-    url("/visual-golden/art/books.webp") center/cover;
+    url("/visual-golden/art/card-books.webp") center/cover;
   box-shadow: 0 24px 56px -16px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.03);
 }
 .welcomeCover svg { color: #e8c547; filter: drop-shadow(0 0 16px rgba(232,197,71,0.5)); }
