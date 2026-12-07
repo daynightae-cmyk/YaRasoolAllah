@@ -100,8 +100,8 @@
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
-  opacity: 0.42;
-  filter: saturate(1.08) brightness(1.02) contrast(1.03);
+  opacity: 0.5;
+  filter: saturate(1.12) brightness(1.03) contrast(1.05);
   pointer-events: none;
   z-index: 0;
 }
@@ -631,6 +631,9 @@
   color: #173c32;
   box-shadow: 0 18px 40px -26px rgba(14, 60, 46, 0.45);
 }
+/* Text column wrapper: allow the copy to shrink inside the grid track so a
+   long Arabic commitment line can never push the band wider than its column. */
+.safetyCopy { min-width: 0; }
 .safetyKicker {
   display: inline-flex;
   align-items: center;
@@ -1374,4 +1377,612 @@
 }
 .heroScene[data-reduced="true"] .heroShape {
   animation: none;
+}
+
+/* ==========================================================================
+   HUB → WORLDS
+   The landing is a compact hub; each portal switches an in-page `world`
+   (useState), rendered from the same page and toggled with the `hidden`
+   attribute so deep content stays mounted. No new routes.
+   ========================================================================== */
+
+/* `hidden` must beat any author display rule for the toggled containers. */
+.hub[hidden],
+.world[hidden] {
+  display: none;
+}
+
+/* ---- HUB sections ---- */
+.portals {
+  margin: 1rem 1.3rem 0;
+}
+.hubSectionHead {
+  margin-bottom: 0.7rem;
+}
+.hubKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hubSectionHead h2 {
+  margin: 0.25rem 0 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.1vw, 1.5rem);
+}
+.portalGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.portalCard {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.85rem 0.6rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 200ms var(--ease-smooth), transform 200ms var(--ease-smooth),
+    background 200ms var(--ease-smooth);
+}
+.portalCard:hover {
+  border-color: var(--border-gold);
+  background: rgba(212, 160, 23, 0.1);
+  transform: translateY(-2px);
+}
+.portalCard:focus-visible {
+  outline: 3px solid var(--border-gold);
+  outline-offset: 2px;
+}
+.portalIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(232, 197, 71, 0.22), rgba(6, 32, 28, 0.5));
+  color: var(--text-gold);
+}
+.portalCard strong {
+  color: var(--text-primary);
+  font-size: 0.84rem;
+}
+.portalCard small {
+  color: var(--text-muted);
+  font-size: 0.66rem;
+}
+
+.featureStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0.8rem 1.3rem 0;
+}
+.featureCard {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-md);
+  background: linear-gradient(140deg, rgba(212, 160, 23, 0.12), var(--bg-glass));
+  color: var(--text-secondary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 200ms var(--ease-smooth), transform 200ms var(--ease-smooth);
+}
+.featureCard:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+.featureCard:focus-visible {
+  outline: 3px solid var(--border-gold);
+  outline-offset: 2px;
+}
+.featureIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-700));
+  color: var(--navy-950);
+}
+.featureText {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.featureText strong {
+  color: var(--text-primary);
+  font-size: 0.8rem;
+}
+.featureText small {
+  color: var(--text-muted);
+  font-size: 0.64rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hubBlock {
+  margin: 1rem 1.3rem 0;
+  padding-bottom: 1.2rem;
+}
+.hubRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+  margin: 1rem 1.3rem 0;
+}
+.hubRow .safetyBand {
+  margin: 0;
+}
+.hubCard {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-panel);
+}
+.hubCardKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.hubCard h2 {
+  margin: 0.2rem 0 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+}
+.hubCard p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+.hubCardCta {
+  justify-self: start;
+  margin-top: 0.35rem;
+  min-height: 42px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  background: linear-gradient(140deg, var(--gold-400), var(--gold-700));
+  color: var(--navy-950);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hubCardCta:focus-visible {
+  outline: 3px solid var(--border-gold);
+  outline-offset: 3px;
+}
+.seriesLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+.seriesLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border-panel);
+  border-radius: 999px;
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.seriesLinks a:hover,
+.seriesLinks a:focus-visible {
+  border-color: var(--border-gold);
+  color: var(--text-primary);
+}
+.seriesLinks a:focus-visible {
+  outline: 3px solid var(--border-gold);
+  outline-offset: 2px;
+}
+
+/* ---- WORLD view (shared chrome) ---- */
+.world {
+  padding-bottom: 2rem;
+}
+.worldHead {
+  margin: 1rem 1.3rem 0;
+}
+.worldBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  background: var(--bg-glass-strong);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth);
+}
+.worldBack:hover {
+  transform: translateX(-3px);
+}
+.worldBack:focus-visible {
+  outline: 3px solid var(--border-gold);
+  outline-offset: 3px;
+}
+.worldTitleHead {
+  margin: 0.7rem 1.3rem 0.4rem;
+  max-width: 70ch;
+}
+.worldTitleHead h2 {
+  margin: 0 0 0.3rem;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+}
+.worldTitleHead p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.85;
+}
+.worldBlock {
+  margin: 1rem 1.3rem 0;
+}
+
+@media (max-width: 1000px) {
+  .portalGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .featureStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hubRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .portals,
+  .featureStrip,
+  .hubBlock,
+  .hubRow {
+    margin-inline: 0.7rem;
+  }
+  .worldHead,
+  .worldTitleHead,
+  .worldBlock {
+    margin-inline: 0.7rem;
+  }
+  .featureText small {
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portalCard:hover,
+  .featureCard:hover,
+  .worldBack:hover {
+    transform: none;
+  }
+  .portalCard,
+  .featureCard,
+  .worldBack {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   ONE-SCREEN HUB COMPACTION
+   The approved reference is a single dense screen: hero · interest rail ·
+   portals · featured row · safety+family row · paths+series row. These rules
+   only tighten the hub (scoped under .hub) so it reads in about one viewport;
+   the world views keep the roomier sizing above.
+   ========================================================================== */
+.heroPlate {
+  object-position: center 28%;
+}
+.hub {
+  padding-bottom: 1rem;
+}
+.hub .garden {
+  grid-template-columns: minmax(0, 1.5fr) minmax(210px, 0.58fr);
+  grid-template-areas:
+    "intro ledger"
+    "paths ledger"
+    "ctas ledger";
+  column-gap: 0.9rem;
+  padding: 0.5rem 0.8rem 0.45rem;
+}
+.hub .gardenIntro h1 {
+  margin: 0.12rem 0;
+  font-size: clamp(1.2rem, 2.3vw, 1.6rem);
+}
+.hub .heroLead {
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+.hub .heroPledge {
+  margin-top: 0.5rem;
+  gap: 0.3rem 0.8rem;
+}
+.hub .heroPledge li {
+  font-size: 0.68rem;
+}
+.hub .gardenPaths {
+  margin: 0.5rem 0 0;
+  gap: 0.4rem;
+}
+.hub .gardenPaths span,
+.hub .gardenPaths a {
+  padding: 0.28rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+}
+.hub .heroCtas {
+  margin-top: 0.6rem;
+  gap: 0.45rem;
+}
+.hub .heroPrimary,
+.hub .heroGhost {
+  min-height: 36px;
+  padding: 0.38rem 0.9rem;
+  font-size: 0.74rem;
+}
+.hub .heroLedger {
+  gap: 0.4rem;
+  padding: 0.6rem;
+  border-radius: 16px;
+}
+.hub .heroStats {
+  gap: 0.35rem;
+}
+.hub .heroStats div {
+  padding: 0.32rem 0.4rem;
+  border-radius: 10px;
+}
+.hub .heroStats dt {
+  font-size: 0.58rem;
+  line-height: 1.4;
+}
+.hub .heroStats dd {
+  font-size: 1.02rem;
+}
+.hub .heroNote {
+  font-size: 0.56rem;
+  line-height: 1.45;
+}
+
+.hub .interestRail {
+  margin: 0.3rem 1rem 0;
+  padding: 0.3rem 0.5rem;
+  gap: 0.3rem 0.45rem;
+}
+.hub .interestLabel {
+  font-size: 0.7rem;
+}
+.hub .interestChips {
+  gap: 0.3rem;
+}
+.hub .interestChips button,
+.hub .interestChips a {
+  min-height: 30px;
+  padding: 0.16rem 0.6rem;
+  font-size: 0.68rem;
+}
+
+.hub .portals {
+  margin: 0.3rem 1rem 0;
+}
+.hub .hubSectionHead {
+  margin-bottom: 0.35rem;
+}
+.hub .hubKicker {
+  font-size: 0.66rem;
+}
+.hub .hubSectionHead h2 {
+  font-size: 0.98rem;
+}
+.hub .portalGrid {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.hub .portalCard {
+  padding: 0.32rem 0.2rem;
+  gap: 0.06rem;
+  border-radius: 11px;
+}
+/* Portal = doorway: a warm halo + lift on hover/focus reads as "step into a
+   world" without leaving the hub screen. */
+.hub .portalCard:hover,
+.hub .portalCard:focus-visible {
+  box-shadow: 0 10px 22px -12px rgba(232, 197, 71, 0.55), 0 0 0 1px rgba(232, 197, 71, 0.4) inset;
+}
+.hub .portalIcon {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  transition: transform 220ms var(--ease-smooth);
+}
+.hub .portalCard:hover .portalIcon,
+.hub .portalCard:focus-visible .portalIcon {
+  transform: scale(1.14) rotate(-5deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub .portalCard:hover .portalIcon,
+  .hub .portalCard:focus-visible .portalIcon {
+    transform: none;
+  }
+}
+.hub .portalIcon svg {
+  width: 13px;
+  height: 13px;
+}
+.hub .portalCard strong {
+  font-size: 0.66rem;
+  line-height: 1.2;
+}
+.hub .portalCard small {
+  display: none;
+}
+
+.hub .featureStrip {
+  margin: 0.4rem 1rem 0;
+  gap: 0.4rem;
+}
+.hub .featureCard {
+  padding: 0.22rem 0.4rem;
+  gap: 0.3rem;
+}
+.hub .featureIcon {
+  width: 18px;
+  height: 18px;
+  border-radius: 7px;
+}
+.hub .featureIcon svg {
+  width: 11px;
+  height: 11px;
+}
+.hub .featureText strong {
+  font-size: 0.64rem;
+}
+.hub .featureText small {
+  display: none;
+}
+
+.hub .hubBlock {
+  margin: 0.3rem 1rem 0;
+  padding-bottom: 0;
+}
+.hub .hubRow {
+  margin: 0.3rem 1rem 0;
+  gap: 0.5rem;
+}
+.hub .hubRow .safetyBand {
+  margin: 0;
+}
+.hub .safetyBand {
+  padding: 0.45rem 0.6rem;
+  gap: 0.5rem;
+  border-radius: 13px;
+}
+.hub .safetyBandCompact {
+  grid-template-columns: minmax(0, 1fr);
+}
+.hub .safetyBandCompact .safetyArt {
+  display: none;
+}
+.hub .safetyKicker {
+  margin-bottom: 0.1rem;
+  font-size: 0.62rem;
+}
+.hub .safetyBand h2 {
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+.hub .safetyList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.2rem 0.6rem;
+  margin-bottom: 0.3rem;
+}
+.hub .safetyList li {
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+.hub .safetyList svg {
+  width: 12px;
+  height: 12px;
+}
+.hub .safetyNote {
+  font-size: 0.52rem;
+  line-height: 1.4;
+}
+.hub .hubCard {
+  padding: 0.5rem 0.65rem;
+  gap: 0.15rem;
+  border-radius: 13px;
+}
+.hub .hubCardKicker {
+  font-size: 0.6rem;
+}
+.hub .hubCard h2 {
+  font-size: 0.9rem;
+}
+.hub .hubCard p {
+  font-size: 0.64rem;
+  line-height: 1.5;
+}
+.hub .hubCardCta {
+  min-height: 28px;
+  margin-top: 0.1rem;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.66rem;
+}
+.hub .seriesLinks {
+  gap: 0.28rem;
+  margin-top: 0.1rem;
+}
+.hub .seriesLinks a {
+  min-height: 26px;
+  padding: 0.14rem 0.5rem;
+  font-size: 0.64rem;
+}
+
+@media (max-width: 1000px) {
+  .hub .garden {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "intro"
+      "paths"
+      "ctas"
+      "ledger";
+  }
+  .hub .safetyList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hub .portalGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .hub .interestRail,
+  .hub .portals,
+  .hub .featureStrip,
+  .hub .hubBlock,
+  .hub .hubRow {
+    margin-inline: 0.7rem;
+  }
+  .hub .portalGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hub .portalCard strong {
+    font-size: 0.72rem;
+  }
 }

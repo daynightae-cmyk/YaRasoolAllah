@@ -6,6 +6,14 @@ import { CatalogShelfHall } from "@/visual-golden/components/library/CatalogShel
 import { LibraryCatalog } from "@/visual-golden/components/library/LibraryCatalog";
 import { CatalogReadingChamber } from "@/visual-golden/components/library/CatalogReadingChamber";
 import { LibraryLivingShelf } from "@/visual-golden/components/library/LibraryLivingShelf";
+import {
+  LibraryCategoryChips,
+  type LibraryCategoryChip,
+} from "@/visual-golden/components/library/LibraryCategoryChips";
+import {
+  LibraryCollections,
+  type LibraryCollectionCard,
+} from "@/visual-golden/components/library/LibraryCollections";
 import { ManuscriptGallery } from "@/visual-golden/components/library/ManuscriptGallery";
 import { ManuscriptReader } from "@/visual-golden/components/library/ManuscriptReader";
 import { MANUSCRIPT_SOURCES, type ManuscriptSource } from "@/visual-golden/services/iiif";
@@ -26,6 +34,7 @@ import {
   type CatalogPayload,
   type CatalogWork,
 } from "@/visual-golden/services/catalog-library";
+import { categoryLabel } from "@/visual-golden/services/library-catalog-presentation";
 import { MEDIA_DISCOVERY_STATUS } from "@/visual-golden/data/media-discovery-status.generated";
 import styles from "./LibraryPage.module.css";
 
@@ -181,6 +190,67 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
     return counts;
   }, [payload]);
 
+  // The filter strip exposes every real category in the loaded catalog, not
+  // just the eight curated hero portals. Counts are tallies of catalogued works;
+  // the unclassified remainder is kept last and labelled honestly. Two catalog
+  // keys can share one displayed label (e.g. legacy "E-الصحابة" aliasing
+  // "E-الصحابة رضي الله عنهم"); they are merged so the strip never prints the
+  // same subject twice, and the larger key is the one that opens.
+  const categoryChips = useMemo<LibraryCategoryChip[]>(() => {
+    const byLabel = new Map<
+      string,
+      { key: string; label: string; count: number; unclassified: boolean }
+    >();
+    for (const [key, count] of Object.entries(domainCounts)) {
+      if (count <= 0) continue;
+      const label = categoryLabel(key, lang);
+      const unclassified = key.startsWith("UNCLASSIFIED");
+      const existing = byLabel.get(label);
+      if (existing) {
+        const previous = domainCounts[existing.key] ?? 0;
+        existing.count += count;
+        if (count > previous) existing.key = key;
+      } else {
+        byLabel.set(label, { key, label, count, unclassified });
+      }
+    }
+    return [...byLabel.values()]
+      .sort((a, b) => {
+        if (a.unclassified !== b.unclassified) return a.unclassified ? 1 : -1;
+        return b.count - a.count;
+      })
+      .map(({ key, label, count }) => ({ key, label, count }));
+  }, [domainCounts, lang]);
+
+  // "Selected collections" are real subject branches (`subcategory`) already
+  // present in the catalog. Each card carries its true tally and the parent
+  // domain that holds most of its works. No encyclopedia title is invented.
+  const collectionCards = useMemo<LibraryCollectionCard[]>(() => {
+    if (!payload) return [];
+    const branches = new Map<string, { count: number; byCategory: Map<string, number> }>();
+    for (const work of payload.works) {
+      const subcategory = (work.subcategory ?? "").trim();
+      if (!subcategory) continue;
+      const entry = branches.get(subcategory) ?? { count: 0, byCategory: new Map() };
+      entry.count += 1;
+      const category = work.category ?? "";
+      entry.byCategory.set(category, (entry.byCategory.get(category) ?? 0) + 1);
+      branches.set(subcategory, entry);
+    }
+    return [...branches.entries()]
+      .map(([subcategory, entry]) => {
+        const parent = [...entry.byCategory.entries()]
+          .sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+        return {
+          subcategory,
+          count: entry.count,
+          parentLabel: categoryLabel(parent, lang),
+        };
+      })
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 12);
+  }, [payload, lang]);
+
   const librarySubtitle = lang === "ar"
     ? "ادخل رواق المكتبة، اختر باباً من العلوم، واقرأ عملاً حقيقياً من الفهرس."
     : "Enter the library arcade, choose a domain of knowledge, and read a real work from the catalog.";
@@ -227,6 +297,14 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
         retry: "إعادة المحاولة",
         auto2d:
           "فُتحت الرفوف الكاملة لأن جهازك أو إعداد تقليل الحركة يفضّل عرضًا أخف. يمكنك اختيار المشهد ثلاثي الأبعاد يدويًا في أي وقت.",
+        categoryFilter: "تصفية حسب القسم",
+        allBooks: "جميع الكتب",
+        collectionsEyebrow: "من الفهرس",
+        collectionsTitle: "مجموعات مختارة",
+        collectionsBody:
+          "أبواب موضوعية كما هي مثبتة في فهرس المؤسسة، وأعدادها محسوبة من الأعمال المحمّلة. اختر باباً لتصفية الرفوف.",
+        collectionUnit: "عمل",
+        collectionAction: "تصفية المكتبة",
       }
     : {
         title: "The Grand Library",
@@ -252,6 +330,14 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
         retry: "Try again",
         auto2d:
           "The complete shelves opened because this device or your reduced-motion setting prefers a lighter view. You can still choose the 3D arcade explicitly at any time.",
+        categoryFilter: "Filter by subject",
+        allBooks: "All works",
+        collectionsEyebrow: "From the catalog",
+        collectionsTitle: "Selected collections",
+        collectionsBody:
+          "Subject branches exactly as filed in the institution's catalog; counts are tallied from the loaded works. Choose one to filter the shelves.",
+        collectionUnit: "works",
+        collectionAction: "Filter the library",
       };
 
   const enterDomain = (category: string) => {
@@ -288,6 +374,27 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
     // The 3D arcade is a browsing surface, not a text result list. When a
     // reader starts searching, move them to the shelf results immediately.
     if (value.trim().length > 1 && view === "library3d") setViewChoice("shelves");
+  };
+
+  // A collection card filters by the real `subcategory` value it prints, using
+  // the catalog's own normalized matcher. Opening one also clears any domain
+  // filter so the two controls never stack into an empty result.
+  const exploreCollection = (subcategory: string) => {
+    setShelfDomain(undefined);
+    setCatalogCategory(undefined);
+    onSearchChange(subcategory);
+  };
+
+  // The chip strip is a single-select subject filter: choosing a chip clears
+  // any typed search so "all works" really means all works.
+  const selectCategoryChip = (category: string) => {
+    setQuery("");
+    enterDomain(category);
+  };
+
+  const selectAllCategoryChips = () => {
+    setQuery("");
+    browseFromScene();
   };
 
   const gateways = payload ? (
@@ -376,6 +483,31 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
         onViewChange={(next) => setViewChoice(next)}
         onEnterDomain={enterDomain}
       />
+
+      {!initialWorkId && payload ? (
+        <>
+          <LibraryCategoryChips
+            categories={categoryChips}
+            total={payload.works.length}
+            allLabel={labels.allBooks}
+            filterLabel={labels.categoryFilter}
+            lang={hubLang}
+            activeCategory={shelfDomain}
+            onSelectAll={selectAllCategoryChips}
+            onSelectCategory={selectCategoryChip}
+          />
+          <LibraryCollections
+            collections={collectionCards}
+            lang={hubLang}
+            eyebrow={labels.collectionsEyebrow}
+            title={labels.collectionsTitle}
+            body={labels.collectionsBody}
+            unit={labels.collectionUnit}
+            action={labels.collectionAction}
+            onExplore={exploreCollection}
+          />
+        </>
+      ) : null}
 
       {!initialWorkId ? (
         <>

@@ -44,6 +44,8 @@ import {
 } from "@/visual-golden/components/unique/KidsLocalTools";
 import { StoryTheatre } from "@/visual-golden/components/present/StoryTheatre";
 import { KidsTVRoom, type KidsTVRoomHandle } from "@/visual-golden/components/kids-tv/KidsTVRoom";
+import { KidsFeaturedStories } from "@/visual-golden/components/kids/KidsFeaturedStories";
+import { KidsFamilyActivities } from "@/visual-golden/components/kids/KidsFamilyActivities";
 import { MediaLibrarySection } from "@/visual-golden/components/media/MediaLibrarySection";
 import {
   KIDS_COUNTS,
@@ -56,6 +58,7 @@ import {
   kidsAdaptationPosition,
   kidsAdaptationSources,
   kidsTopicForAdaptation,
+  type KidsStory,
   type KidsTopicId,
 } from "@/visual-golden/services/kids";
 import { KIDS_VIDEO_CATALOG } from "@/visual-golden/services/kids-media/catalog";
@@ -66,6 +69,13 @@ const SEEN_KEY = "kids-seen-adaptations-v1";
 const QUIZ_KEY = "kids-quiz-sessions-v1";
 const AGE_BANDS = ["6-8", "9-12", "13-15"] as const;
 type AgeBandFilter = "all" | (typeof AGE_BANDS)[number];
+
+/**
+ * The hub is a single landing screen; every portal opens an in-page "world".
+ * No new routes are added — the four worlds are rendered from this page and
+ * toggled with the `hidden` attribute so deep content stays mounted.
+ */
+type KidsWorld = "hub" | "stories" | "games" | "family" | "achievements";
 
 /** Joyful ambient particles — deterministic, reduced-motion safe, purely decorative. */
 const JOY_PARTICLES = 18;
@@ -286,16 +296,59 @@ function HeroScene({ reduced }: { reduced: boolean }) {
   );
 }
 
+/** Shared back control for every world view. */
+function WorldBack({ onBack }: { onBack: () => void }) {
+  return (
+    <div className={styles.worldHead}>
+      <button type="button" className={styles.worldBack} onClick={onBack}>
+        <ArrowLeft size={16} aria-hidden="true" /> العودة إلى عالم الأطفال
+      </button>
+    </div>
+  );
+}
+
+/**
+ * The declared safety commitments. Rendered compact in the hub and in full in
+ * the family world from the same source so the wording can never drift. This
+ * is a set of design commitments — never a content-safety certificate.
+ */
+function KidsSafetyBand({ compact = false }: { compact?: boolean }) {
+  return (
+    <section
+      className={compact ? `${styles.safetyBand} ${styles.safetyBandCompact}` : styles.safetyBand}
+      data-visual="kids-safety-band"
+      aria-label="التزامات واحة الأطفال"
+    >
+      <div className={styles.safetyCopy}>
+        <p className={styles.safetyKicker}><ShieldCheck size={16} aria-hidden="true" /> محتوى آمن للأطفال</p>
+        <h2>التزاماتنا قبل أن يبدأ طفلك</h2>
+        <ul className={styles.safetyList}>
+          <li><BadgeCheck size={16} aria-hidden="true" /> تكييفات تعليمية أصلية، وشخصيات افتراضية لا تُنسب إلى وقائع دينية</li>
+          <li><BadgeCheck size={16} aria-hidden="true" /> بلا تجسيد للنبي صلى الله عليه وسلم ولا للصحابة</li>
+          <li><BadgeCheck size={16} aria-hidden="true" /> لا تشغيل تلقائي: الصوت والقراءة الصوتية اختياريان وبصوت الجهاز</li>
+          <li><BadgeCheck size={16} aria-hidden="true" /> لا إعلانات ولا تتبّع داخل مسرح الأطفال، واسم القناة ومصدرها ظاهران مع كل فيديو</li>
+        </ul>
+        <p className={styles.safetyNote}>
+          هذه التزامات تصميمية معلنة، وليست شهادة سلامة محتوى. راجعوا كل مادة قبل مشاركتها مع أطفالكم.
+        </p>
+      </div>
+      <div className={styles.safetyArt} aria-hidden="true">
+        <ShieldCheck size={58} />
+      </div>
+    </section>
+  );
+}
+
 export function KidsPage() {
   const effectiveMotion = useEffectiveMotion();
   const reduced = effectiveMotion === "reduced";
+  const [world, setWorld] = useState<KidsWorld>("hub");
   const [theatre, setTheatre] = useState(false);
   const [coloring, setColoring] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
   const [quizSessions, setQuizSessions] = useState(() => safeReadQuizSessions());
   const [seen, setSeen] = useState<string[]>(() => safeReadSeen());
   const [colorSessions, setColorSessions] = useState(0);
-  const [activeRoom, setActiveRoom] = useState<"stories" | "parents">("stories");
   const [storiesOpen, setStoriesOpen] = useState(false);
   const [activeAdaptationId, setActiveAdaptationId] = useState("");
   const [activeLocalTool, setActiveLocalTool] = useState<KidsLocalToolId | null>(null);
@@ -335,23 +388,42 @@ export function KidsPage() {
     for (const story of KIDS_STORIES) counts.set(story.ageBand, (counts.get(story.ageBand) ?? 0) + 1);
     return counts;
   }, []);
-  // The shelf drawer groups the registered adaptations into their governed
-  // story sections (the same topics the story-garden studio uses). The topic
-  // rail narrows to one section; the age rail narrows the stories inside it.
-  const storySections = useMemo(
-    () =>
-      KIDS_TOPICS.filter((topic) => topicFilter === "all" || topic.id === topicFilter)
-        .map((topic) => ({
-          topic,
-          stories: KIDS_STORIES.filter(
-            (story) =>
-              topic.adaptationIds.includes(story.adaptationId) &&
-              (ageFilter === "all" || story.ageBand === ageFilter),
-          ),
-        }))
-        .filter((section) => section.stories.length > 0),
-    [ageFilter, topicFilter],
-  );
+
+  // Curated highlight band: a small, deterministic selection of real
+  // registered adaptations. The preferred ids are real governed-registry
+  // records; any gap is filled from the registry order, so the rail never
+  // fabricates an entry and survives a record being renamed away.
+  const featuredStories = useMemo(() => {
+    const byId = new Map(KIDS_STORIES.map((story) => [story.adaptationId, story]));
+    const preferred = [
+      "adaptation-seerah-for-kids",
+      "adaptation-prophet-nuh-child",
+      "adaptation-prayer-for-child",
+      "adaptation-quran-stories-child",
+      "adaptation-prophet-yunus-child",
+      "adaptation-mercy-at-home",
+    ];
+    const picked: KidsStory[] = [];
+    const pickedIds = new Set<string>();
+    for (const id of preferred) {
+      if (picked.length >= 5) break;
+      const story = byId.get(id);
+      if (story && !pickedIds.has(id)) {
+        picked.push(story);
+        pickedIds.add(id);
+      }
+    }
+    for (const story of KIDS_STORIES) {
+      if (picked.length >= 5) break;
+      if (!pickedIds.has(story.adaptationId)) {
+        picked.push(story);
+        pickedIds.add(story.adaptationId);
+      }
+    }
+    return picked;
+  }, []);
+  const featuredStory = featuredStories[0] ?? null;
+  const highlightStories = useMemo(() => featuredStories.slice(1), [featuredStories]);
 
   useEffect(() => {
     if (!current) return;
@@ -359,7 +431,7 @@ export function KidsPage() {
       id: "kids",
       surface: "kids",
       path: "/kids",
-      titleAr: "الأطفال والعماية",
+      titleAr: "الأطفال والعائلة",
       titleEn: "Children and Family",
       locationAr: current.titleAr,
       locationEn: current.adaptationLabel,
@@ -391,6 +463,15 @@ export function KidsPage() {
     });
   };
 
+  /** Open a real adaptation directly from a featured/highlight story card. */
+  const openStory = (adaptationId: string) => {
+    if (!isRegisteredKidsAdaptationId(adaptationId)) return;
+    setActiveAdaptationId(adaptationId);
+    setActiveFilmId(adaptationId);
+    markSeen(adaptationId);
+    setTheatre(true);
+  };
+
   const recordQuizSession = () => {
     setQuizSessions((count) => {
       const next = count + 1;
@@ -409,16 +490,57 @@ export function KidsPage() {
     setTheatre(true);
   };
 
+  /** Switch to a world (top of page) — the hub "tile opens another world". */
+  const openWorld = useCallback((next: KidsWorld) => {
+    setWorld(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   /**
-   * Reveal the stories shelf: switch to the stories room, open the drawer, and
-   * bring the shelf into view. The shelf section is always mounted in the
-   * stories room, so the scroll target exists even before the drawer expands.
+   * Reveal the stories shelf: switch to the stories world, open the drawer, and
+   * bring the shelf into view. The shelf section is always mounted (hidden via
+   * `hidden`), so the scroll target exists even before the drawer expands.
    */
   const revealStories = useCallback(() => {
-    setActiveRoom("stories");
+    setWorld("stories");
     setStoriesOpen(true);
     requestAnimationFrame(() => {
       document.getElementById("kids-adapt-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, []);
+
+  /** Open the stories world pre-filtered to one governed topic. */
+  const openStoriesForTopic = useCallback((topicId: KidsTopicId) => {
+    setWorld("stories");
+    setTopicFilter(topicId);
+    setAgeFilter("all");
+    setStoriesOpen(true);
+    requestAnimationFrame(() => {
+      document.getElementById("kids-adapt-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, []);
+
+  /** The parent guide lives in the family world. */
+  const openFamilyGuide = useCallback(() => {
+    setWorld("family");
+    requestAnimationFrame(() => {
+      document.getElementById("parent-sources-title")?.scrollIntoView({ behavior: "smooth" });
+    });
+  }, []);
+
+  /** The local activities live in the games world. */
+  const openActivities = useCallback(() => {
+    setWorld("games");
+    requestAnimationFrame(() => {
+      document.getElementById("kids-activities")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, []);
+
+  /** The TV room is in the stories world; keep the library's play target live. */
+  const openTvRoom = useCallback(() => {
+    setWorld("stories");
+    requestAnimationFrame(() => {
+      document.getElementById("kids-tv-room")?.scrollIntoView({ behavior: "smooth" });
     });
   }, []);
 
@@ -470,142 +592,537 @@ export function KidsPage() {
     [seenCount, threeStoryEarned, colorSessions, quizSessions],
   );
 
+  // Eight portals — each maps to one of the four in-page worlds (or a topic
+  // filter inside the stories world). No new routes are created.
+  const portals: Array<{ id: string; label: string; hint: string; Icon: typeof BookOpen; onSelect: () => void }> = [
+    { id: "quran", label: "القرآن للأطفال", hint: "سور وقصص للصغار", Icon: BookOpen, onSelect: () => openStoriesForTopic("quran-stories") },
+    { id: "prophets", label: "قصص الأنبياء", hint: "حكايات بعبرة وعظة", Icon: Star, onSelect: () => openStoriesForTopic("prophets-stories") },
+    { id: "seerah", label: "السيرة النبوية", hint: "محطات بلا تجسيد", Icon: ScrollText, onSelect: () => openStoriesForTopic("seerah-kids") },
+    { id: "games", label: "الألعاب التعليمية", hint: "ألغاز وتلوين", Icon: Puzzle, onSelect: () => openWorld("games") },
+    { id: "creative", label: "الأنشطة الإبداعية", hint: "اصنع ولوّن", Icon: Palette, onSelect: () => openWorld("games") },
+    { id: "values", label: "القيم والأخلاق", hint: "مواقف يومية", Icon: Heart, onSelect: () => openStoriesForTopic("manners") },
+    { id: "songs", label: "الأناشيد والأدعية", hint: "أذكار مبسّطة", Icon: Music, onSelect: () => openStoriesForTopic("adhkar") },
+    { id: "achievements", label: "التحديات والإنجازات", hint: "شاراتك المحلية", Icon: GraduationCap, onSelect: () => openWorld("achievements") },
+  ];
+
+  // Four feature cards — every one points at real content already on the page.
+  const featureCards: Array<{ id: string; label: string; hint: string; Icon: typeof BookOpen; onSelect: () => void }> = [
+    {
+      id: "featured-story",
+      label: "قصة مميزة",
+      hint: featuredStory ? featuredStory.titleAr : "من الفهرس المحكوم",
+      Icon: BookOpen,
+      onSelect: () => (featuredStory ? openStory(featuredStory.adaptationId) : revealStories()),
+    },
+    {
+      id: "video",
+      label: "مكتبة الفيديو",
+      hint: `${KIDS_VIDEO_CATALOG.length} حلقة متاحة`,
+      Icon: Film,
+      onSelect: openTvRoom,
+    },
+    {
+      id: "activity",
+      label: "نشاط اليوم",
+      hint: "تحدٍّ محلي على هذا الجهاز",
+      Icon: Lightbulb,
+      onSelect: () => setActiveLocalTool("challenge"),
+    },
+    {
+      id: "achievements",
+      label: "إنجازاتي",
+      hint: `${seenCount} قصة فُتحت محليًا`,
+      Icon: GraduationCap,
+      onSelect: () => openWorld("achievements"),
+    },
+  ];
+
   return (
     <div className={styles.page}>
-      <section className={styles.garden} data-visual="kids-hero" aria-labelledby="kids-hero-title">
-        <JoyfulAmbient reduced={reduced} />
-        <img
-          className={`${styles.gardenWorld} ${styles.heroPlate}`}
-          src={worldPlateForWing("kids").plate}
-          alt=""
-          loading="eager"
-          decoding="async"
-          aria-hidden
+      {/* ===================================================================
+          HUB — one landing screen. `.hub[hidden]` hides it while a world is
+          active; the worlds below stay mounted for deep content.
+          =================================================================== */}
+      <div className={styles.hub} hidden={world !== "hub"}>
+        <section className={styles.garden} data-visual="kids-hero" aria-labelledby="kids-hero-title">
+          <JoyfulAmbient reduced={reduced} />
+          <img
+            className={`${styles.gardenWorld} ${styles.heroPlate}`}
+            src={worldPlateForWing("kids").plate}
+            alt=""
+            loading="eager"
+            decoding="async"
+            aria-hidden
+          />
+          <HeroScene reduced={reduced} />
+          <div className={styles.heroShade} aria-hidden="true" />
+          <div className={styles.gardenIntro}>
+            <span className={styles.gardenMark}><Sparkles size={18} aria-hidden="true" /> واحة الأطفال والأسرة</span>
+            <h1 id="kids-hero-title">عالم سحري للأطفال والأسرة</h1>
+            <p className={styles.heroLead}>
+              كل حكاية تفتح بابًا للعجب: تكييفات تعليمية أصلية، ورسومات تتنفس، ومسرح نور يضيء بالحكمة
+              — بلا تجسيد، وكل فيديو خارجي يُعرض باسم قناته الأصلية.
+            </p>
+            <ul className={styles.heroPledge} aria-label="التزامات واحة الأطفال">
+              <li><ShieldCheck size={15} aria-hidden="true" /> بلا تجسيد للنبي صلى الله عليه وسلم ولا للصحابة</li>
+              <li><BadgeCheck size={15} aria-hidden="true" /> لا إعلانات ولا تتبّع داخل مسرح الأطفال</li>
+              <li><Sparkles size={15} aria-hidden="true" /> أفلام السيرة من إنتاج المنصة، والفيديوهات الخارجية باسم قناتها</li>
+            </ul>
+            <div className={styles.gardenPaths} role="list" aria-label="مسارات التعلم">
+              <Link role="listitem" href="/seerah"><Heart size={17} aria-hidden="true" /> سيرة النبي ﷺ</Link>
+              <span role="listitem"><Leaf size={17} aria-hidden="true" /> الأخلاق والآداب</span>
+              <Link role="listitem" href="/quran"><BookOpen size={17} aria-hidden="true" /> القرآن الكريم</Link>
+              <span role="listitem"><Star size={17} aria-hidden="true" /> قصص الأنبياء</span>
+            </div>
+          </div>
+          <div className={styles.heroCtas}>
+            <button
+              type="button"
+              className={styles.heroPrimary}
+              onClick={revealStories}
+            >
+              <GraduationCap size={16} aria-hidden="true" /> ابدأ الرحلة العائلية
+            </button>
+            <button
+              type="button"
+              className={styles.heroGhost}
+              onClick={openFamilyGuide}
+            >
+              <Users size={16} aria-hidden="true" /> دليل ولي الأمر
+            </button>
+            <Link href="/kids/library" className={styles.heroGhost}>
+              <Leaf size={16} aria-hidden="true" /> حديقة الحكايات ثلاثية الأبعاد
+            </Link>
+          </div>
+          <div className={styles.heroLedger}>
+            <dl className={styles.heroStats} aria-label="أعداد واحة الأطفال المسجلة">
+              <div>
+                <dt>تكييفات أصلية مسجلة</dt>
+                <dd>{KIDS_COUNTS.adaptations}</dd>
+              </div>
+              <div>
+                <dt>حلقات فيديو متاحة</dt>
+                <dd>{KIDS_VIDEO_CATALOG.length}</dd>
+              </div>
+              <div>
+                <dt>فئات عمرية مسجلة</dt>
+                <dd>{AGE_BANDS.length}</dd>
+              </div>
+              <div>
+                <dt>موارد استكشاف للأهل</dt>
+                <dd>{PARENT_DISCOVERY_SOURCES.length}</dd>
+              </div>
+            </dl>
+            <p className={styles.heroNote}>
+              الأعداد من الفهرس المحكوم وهذا الجهاز فقط ({seenCount} قصة فُتحت · {quizSessions} جولة ألغاز).
+              الحلقات تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي باسم قناتها ورابط مصدرها.
+            </p>
+          </div>
+        </section>
+
+        {/* Interest rail, as in the approved composition: every chip opens a
+            real wing or switches to a real in-page world/section. */}
+        <nav className={styles.interestRail} data-visual="kids-interest-rail" aria-label="تصفح حسب الاهتمام">
+          <span className={styles.interestLabel}><Star size={15} aria-hidden="true" /> تصفح حسب الاهتمام:</span>
+          <div className={styles.interestChips}>
+            <button
+              type="button"
+              onClick={() => {
+                setAgeFilter("all");
+                revealStories();
+              }}
+            >
+              القصص الإسلامية
+            </button>
+            <button
+              type="button"
+              onClick={revealStories}
+            >
+              القيم والسلوك
+            </button>
+            <button
+              type="button"
+              onClick={openTvRoom}
+            >
+              الحلقات التعليمية
+            </button>
+            <Link href="/seerah">سيرة النبي صلى الله عليه وسلم</Link>
+            <button
+              type="button"
+              onClick={openFamilyGuide}
+            >
+              الأسرة والتربية
+            </button>
+            <button
+              type="button"
+              onClick={openActivities}
+            >
+              أنشطة وتطبيقات
+            </button>
+            <Link href="/quran">لكل الأعمار</Link>
+          </div>
+        </nav>
+
+        {/* Portals — the eight worlds of the children's oasis. */}
+        <section className={styles.portals} aria-labelledby="kids-portals-title">
+          <header className={styles.hubSectionHead}>
+            <span className={styles.hubKicker}><Sparkles size={15} aria-hidden="true" /> بوابات العوالم</span>
+            <h2 id="kids-portals-title">اختر عالمًا لطفلك</h2>
+          </header>
+          <div className={styles.portalGrid}>
+            {portals.map(({ id, label, hint, Icon, onSelect }) => (
+              <button key={id} type="button" className={styles.portalCard} onClick={onSelect}>
+                <span className={styles.portalIcon} aria-hidden="true"><Icon size={20} /></span>
+                <strong>{label}</strong>
+                <small>{hint}</small>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* ROW A — featured stories band (real governed adaptations). */}
+        <div className={styles.hubBlock}>
+          {featuredStory ? (
+            <KidsFeaturedStories
+              featured={featuredStory}
+              highlights={highlightStories}
+              onOpen={openStory}
+              onExploreAll={revealStories}
+              compact
+            />
+          ) : null}
+        </div>
+
+        {/* ROW B — safety commitments + suggested family activities. */}
+        <div className={styles.hubRow}>
+          <KidsSafetyBand compact />
+          <KidsFamilyActivities onOpenFamily={() => setActiveLocalTool("family")} compact />
+        </div>
+
+        {/* ROW C — learning paths entry + favourite governed series. */}
+        <div className={styles.hubRow}>
+          <section className={styles.hubCard} aria-labelledby="kids-hub-paths-title">
+            <span className={styles.hubCardKicker}><GraduationCap size={15} aria-hidden="true" /> مسارات وإنجازات</span>
+            <h2 id="kids-hub-paths-title">مسارات التعلم للأطفال</h2>
+            <p>رحلة شارات محلية على هذا الجهاز: القصص، التلوين، الألغاز، والأفكار اليدوية.</p>
+            <button type="button" className={styles.hubCardCta} onClick={() => openWorld("achievements")}>
+              افتح الإنجازات
+            </button>
+          </section>
+          <section className={styles.hubCard} aria-labelledby="kids-hub-series-title">
+            <span className={styles.hubCardKicker}><Star size={15} aria-hidden="true" /> سلاسل مفضلة</span>
+            <h2 id="kids-hub-series-title">سلاسل مفضلة</h2>
+            <p>بوابات محكومة داخل المنصة فقط.</p>
+            <div className={styles.seriesLinks}>
+              <Link href="/seerah">السيرة النبوية</Link>
+              <Link href="/quran">القرآن الكريم</Link>
+              <Link href="/hadith">الحديث الشريف</Link>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      {/* ===================================================================
+          WORLD "stories" — featured band + full shelf + TV room + library.
+          =================================================================== */}
+      <section
+        className={styles.world}
+        hidden={world !== "stories"}
+        aria-labelledby="kids-world-stories-title"
+      >
+        <WorldBack onBack={() => openWorld("hub")} />
+        <header className={styles.worldTitleHead}>
+          <h2 id="kids-world-stories-title">عالم الحكايات والمسرح</h2>
+          <p>حكايات مسجّلة في الفهرس المحكوم، ومسرح نور يُشغّل كل حلقة باسم قناتها الأصلية.</p>
+        </header>
+
+        <div className={styles.worldBlock}>
+          {featuredStory ? (
+            <KidsFeaturedStories
+              featured={featuredStory}
+              highlights={highlightStories}
+              onOpen={openStory}
+              onExploreAll={revealStories}
+              headingId="kids-featured-stories-world-title"
+            />
+          ) : null}
+        </div>
+
+        <section
+          className={styles.shelfBand}
+          id="kids-adapt-grid"
+          aria-labelledby="kids-stories-shelf-title"
+          data-visual="kids-stories-shelf"
+        >
+          <div className={styles.shelfTop}>
+            <div className={styles.shelfIntro}>
+              <span className={styles.shelfKicker}>
+                <BookOpen size={15} aria-hidden="true" /> رفّ الحكايات
+              </span>
+              <h2 id="kids-stories-shelf-title">القصص على الرفّ فوق المسرح</h2>
+              <p className={styles.shelfHint}>
+                افتح «القصص / Stories» لتُكشف أقسام الحكايات وتفاصيلها مع فلاتر الموضوع والعمر.
+                المسرح يبقى في الأسفل دائمًا، و{KIDS_COUNTS.adaptations} تكييفًا أصليًا مسجّلًا في الفهرس المحكوم.
+              </p>
+            </div>
+            <button
+              type="button"
+              className={storiesOpen ? `${styles.shelfHandle} ${styles.shelfHandleOpen}` : styles.shelfHandle}
+              aria-expanded={storiesOpen}
+              aria-controls="kids-stories-drawer"
+              onClick={() => setStoriesOpen((open) => !open)}
+            >
+              <span className={styles.shelfHandleIcon} aria-hidden="true"><BookOpen size={18} /></span>
+              <span className={styles.shelfHandleLabel}>
+                <strong>القصص / Stories</strong>
+                <small>{storiesOpen ? "إغلاق الرفّ" : `${visibleStories.length} حكاية معروضة`}</small>
+              </span>
+              <span className={styles.shelfHandleChevron} aria-hidden="true">
+                {storiesOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+              </span>
+            </button>
+          </div>
+          <div className={styles.shelfRail} aria-hidden="true" />
+          <div
+            id="kids-stories-drawer"
+            role="region"
+            aria-labelledby="kids-stories-shelf-title"
+            className={storiesOpen ? `${styles.shelfDrawer} ${styles.shelfDrawerOpen}` : styles.shelfDrawer}
+            hidden={!storiesOpen}
+          >
+            <div className={styles.drawerInner}>
+              <SectionHead
+                title="سلسلة تكييفات الأطفال"
+                en={`Registered original adaptations · ${KIDS_COUNTS.adaptations} recorded`}
+              />
+              <label
+                htmlFor="kids-adaptation-select"
+                style={{ display: "block", marginBottom: "0.45rem", color: "var(--text-secondary)", fontSize: "0.82rem" }}
+              >
+                اختيار سريع للتكييف
+              </label>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", alignItems: "center" }}>
+                <select
+                  id="kids-adaptation-select"
+                  value={activeAdaptationId}
+                  onChange={(event) => {
+                    const nextId = event.target.value;
+                    if (nextId === "" || isRegisteredKidsAdaptationId(nextId)) {
+                      setActiveAdaptationId(nextId);
+                    }
+                  }}
+                  aria-describedby="kids-adaptation-help"
+                  disabled={KIDS_STORIES.length === 0}
+                  style={{
+                    flex: "1 1 16rem",
+                    minHeight: "2.75rem",
+                    padding: "0.55rem 0.7rem",
+                    borderRadius: "0.75rem",
+                    border: "1px solid var(--border-panel)",
+                    background: "var(--bg-glass-strong)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  <option value="">— لم يُختَر تكييف بعد —</option>
+                  {KIDS_STORIES.map((story) => (
+                    <option key={story.adaptationId} value={story.adaptationId}>
+                      {story.titleAr} · {ageBandLabel(story.ageBand)}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="btn-gold"
+                  onClick={openCurrentStory}
+                  disabled={!current}
+                  aria-label={current ? `فتح ${current.titleAr}` : "اختر تكييفًا أولًا"}
+                >
+                  افتح التكييف المختار
+                </button>
+              </div>
+              <p id="kids-adaptation-help" className="muted" style={{ margin: "0.55rem 0 0.6rem", fontSize: "0.76rem" }}>
+                الاختيار وحده لا يُحتسب فتحًا؛ تُحتسب القصة عند فتحها فعليًا من القائمة أدناه.
+              </p>
+              <div className={styles.ageFilter} role="group" aria-label="تصفح حسب الموضوع" data-visual="kids-topic-rail">
+                <span className={styles.ageFilterLabel}>الموضوع:</span>
+                <button
+                  type="button"
+                  className={topicFilter === "all" ? styles.ageChipActive : styles.ageChip}
+                  aria-pressed={topicFilter === "all"}
+                  onClick={() => setTopicFilter("all")}
+                >
+                  الكل ({KIDS_STORIES.length})
+                </button>
+                {KIDS_TOPICS.map((topic) => (
+                  <button
+                    key={topic.id}
+                    type="button"
+                    className={topicFilter === topic.id ? styles.ageChipActive : styles.ageChip}
+                    aria-pressed={topicFilter === topic.id}
+                    title={topic.descriptionAr}
+                    onClick={() => setTopicFilter(topic.id)}
+                  >
+                    {topic.labelAr}
+                  </button>
+                ))}
+              </div>
+              <div className={styles.ageFilter} role="group" aria-label="تصفية حسب الفئة العمرية" data-visual="kids-age-filter">
+                <span className={styles.ageFilterLabel}>الفئة العمرية:</span>
+                <button
+                  type="button"
+                  className={ageFilter === "all" ? styles.ageChipActive : styles.ageChip}
+                  aria-pressed={ageFilter === "all"}
+                  onClick={() => setAgeFilter("all")}
+                >
+                  الكل ({KIDS_STORIES.length})
+                </button>
+                {AGE_BANDS.map((band) => (
+                  <button
+                    key={band}
+                    type="button"
+                    className={ageFilter === band ? styles.ageChipActive : styles.ageChip}
+                    aria-pressed={ageFilter === band}
+                    onClick={() => setAgeFilter(band)}
+                  >
+                    {ageBandLabel(band)} ({ageCounts.get(band) ?? 0})
+                  </button>
+                ))}
+              </div>
+              <div className={styles.filmsHallHead}>
+                <span className={styles.filmsHallKicker}><BookOpen size={15} aria-hidden="true" /> حكايات الأطفال · إنتاج المنصة</span>
+                <h2>مكتبة الحكايات</h2>
+              </div>
+              <ul className={styles.filmGrid} aria-label="حكايات الأطفال المعروضة">
+                {visibleStories.map((story) => {
+                  const isSeen = seen.includes(story.adaptationId);
+                  const isCurrent = story.adaptationId === activeAdaptationId;
+                  const topicLabel = kidsTopicForAdaptation(story.adaptationId)?.labelAr;
+                  return (
+                    <li key={story.adaptationId} className={styles.filmCell}>
+                      <article
+                        className={`${styles.filmCard} ${isSeen ? styles.filmSeen : ''} ${isCurrent ? styles.filmActive : ''}`}
+                        data-seen={isSeen}
+                        data-current={isCurrent}
+                      >
+                        <div className={styles.filmPosterWrap}>
+                          <img className={styles.filmPoster} src={story.img} alt="" loading="lazy" decoding="async" />
+                          <div className={styles.filmPlay} aria-hidden="true">
+                            <BookOpen size={18} />
+                          </div>
+                          <span className={styles.seeramBadge}><Star size={12} aria-hidden="true" /> حكاية</span>
+                          {story.productionLabel === "platform_original" ? (
+                            <span className={styles.filmChannel} title={story.productionNote}>
+                              <span className={styles.filmDot} aria-hidden="true" /> إنتاج المنصة
+                            </span>
+                          ) : null}
+                        </div>
+                        <div className={styles.filmBody}>
+                          <h3>{story.titleAr}</h3>
+                          <div className={styles.filmMeta}>
+                            {topicLabel ? <span>{topicLabel}</span> : null}
+                            <span>· {ageBandLabel(story.ageBand)}</span>
+                            <span>· {story.readingLevelLabelAr}</span>
+                            <span>· {story.readingMinutesLabel}</span>
+                            {isSeen ? <span className={styles.adaptSeen}>· فُتحت</span> : null}
+                          </div>
+                          <p>{story.hookAr}</p>
+                          <button
+                            type="button"
+                            className="btn-gold"
+                            onClick={() => openStory(story.adaptationId)}
+                            aria-label={`اقرأ الحكاية: ${story.titleAr}`}
+                          >
+                            اقرأ الحكاية
+                          </button>
+                        </div>
+                      </article>
+                    </li>
+                  );
+                })}
+              </ul>
+              {!visibleStories.length && (
+                <p className="muted" style={{ fontSize: "0.8rem" }}>
+                  {KIDS_STORIES.length === 0
+                    ? "لا توجد تكييفات مسجلة بعد."
+                    : "لا توجد تكييفات في هذا الموضوع أو هذه الفئة العمرية بعد."}
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* The TV stays mounted for the whole page so the library's in-platform
+            play button always has a live target; it is shown in this world. */}
+        <div id="kids-tv-room" hidden={world !== "stories"}>
+          <KidsTVRoom ref={tvRoomRef} onReadStory={current ? openCurrentStory : undefined} />
+        </div>
+
+        <MediaLibrarySection
+          kind="kids"
+          title="مكتبة نور للأطفال"
+          subtitle="فيديوهات من قنواتها الأصلية؛ تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي، مع اسم القناة ورابط المصدر."
+          showReviewGates={false}
+          onPlayInPlatform={playFromGrid}
         />
-        <HeroScene reduced={reduced} />
-        <div className={styles.heroShade} aria-hidden="true" />
-        <div className={styles.gardenIntro}>
-          <span className={styles.gardenMark}><Sparkles size={18} aria-hidden="true" /> واحة الأطفال والأسرة</span>
-          <h1 id="kids-hero-title">عالم سحري للأطفال والأسرة</h1>
-          <p className={styles.heroLead}>
-            كل حكاية تفتح بابًا للعجب: تكييفات تعليمية أصلية، ورسومات تتنفس، ومسرح نور يضيء بالحكمة
-            — بلا تجسيد، وكل فيديو خارجي يُعرض باسم قناته الأصلية.
-          </p>
-          <ul className={styles.heroPledge} aria-label="التزامات واحة الأطفال">
-            <li><ShieldCheck size={15} aria-hidden="true" /> بلا تجسيد للنبي صلى الله عليه وسلم ولا للصحابة</li>
-            <li><BadgeCheck size={15} aria-hidden="true" /> لا إعلانات ولا تتبّع داخل مسرح الأطفال</li>
-            <li><Sparkles size={15} aria-hidden="true" /> أفلام السيرة من إنتاج المنصة، والفيديوهات الخارجية باسم قناتها</li>
-          </ul>
-        </div>
-        <div className={styles.gardenPaths} role="list" aria-label="مسارات التعلم">
-          <Link role="listitem" href="/seerah"><Heart size={17} aria-hidden="true" /> سيرة النبي ﷺ</Link>
-          <span role="listitem"><Leaf size={17} aria-hidden="true" /> الأخلاق والآداب</span>
-          <Link role="listitem" href="/quran"><BookOpen size={17} aria-hidden="true" /> القرآن الكريم</Link>
-          <span role="listitem"><Star size={17} aria-hidden="true" /> قصص الأنبياء</span>
-        </div>
-        <div className={styles.heroCtas}>
-          <button
-            type="button"
-            className={styles.heroPrimary}
-            onClick={revealStories}
-          >
-            <GraduationCap size={16} aria-hidden="true" /> ابدأ الرحلة العائلية
-          </button>
-          <button
-            type="button"
-            className={styles.heroGhost}
-            onClick={() => {
-              setActiveRoom("parents");
-              document.getElementById("parent-sources-title")?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            <Users size={16} aria-hidden="true" /> دليل ولي الأمر
-          </button>
-          <Link href="/kids/library" className={styles.heroGhost}>
-            <Leaf size={16} aria-hidden="true" /> حديقة الحكايات ثلاثية الأبعاد
-          </Link>
-        </div>
-        <div className={styles.heroLedger}>
-          <dl className={styles.heroStats} aria-label="أعداد واحة الأطفال المسجلة">
-            <div>
-              <dt>تكييفات أصلية مسجلة</dt>
-              <dd>{KIDS_COUNTS.adaptations}</dd>
+      </section>
+
+      {/* ===================================================================
+          WORLD "games" — the real local tools (quiz, coloring, craft).
+          =================================================================== */}
+      <section
+        className={styles.world}
+        hidden={world !== "games"}
+        aria-labelledby="kids-world-games-title"
+      >
+        <WorldBack onBack={() => openWorld("hub")} />
+        <header className={styles.worldTitleHead}>
+          <h2 id="kids-world-games-title">عالم الألعاب والإبداع</h2>
+          <p>أدوات محلية على هذا الجهاز فقط — بلا إنترنت وبلا تتبّع.</p>
+        </header>
+
+        <div className={styles.worldBlock}>
+          <section className={styles.panel} id="kids-activities">
+            <SectionHead title="أنشطة وتحديات" en="Activities — local tools only" />
+            <div className={styles.actGrid}>
+              <button type="button" onClick={() => setQuizOpen(true)} data-visual="kids-quiz-open">
+                <Puzzle size={18} />
+                <strong>ألغاز المصحف</strong>
+                <span>أسئلة من بيانات السور الحقيقية</span>
+              </button>
+              <button type="button" onClick={() => setColoring(true)}>
+                <Palette size={18} />
+                <strong>تلوين</strong>
+                <span>استوديو تفاعلي محلي</span>
+              </button>
+              <button type="button" onClick={() => setActiveLocalTool("craft")} data-visual="kids-craft-open">
+                <Lightbulb size={18} />
+                <strong>اصنع بنفسك</strong>
+                <span>أفكار يدوية محلية</span>
+              </button>
+              <button type="button" onClick={() => setActiveLocalTool("challenge")} data-visual="kids-challenge-open">
+                <Star size={18} />
+                <strong>تحديات يومية</strong>
+                <span>تحدٍّ واحد كل يوم</span>
+              </button>
             </div>
-            <div>
-              <dt>حلقات فيديو متاحة</dt>
-              <dd>{KIDS_VIDEO_CATALOG.length}</dd>
-            </div>
-            <div>
-              <dt>فئات عمرية مسجلة</dt>
-              <dd>{AGE_BANDS.length}</dd>
-            </div>
-            <div>
-              <dt>موارد استكشاف للأهل</dt>
-              <dd>{PARENT_DISCOVERY_SOURCES.length}</dd>
-            </div>
-          </dl>
-          <p className={styles.heroNote}>
-            الأعداد من الفهرس المحكوم وهذا الجهاز فقط ({seenCount} قصة فُتحت · {quizSessions} جولة ألغاز).
-            الحلقات تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي باسم قناتها ورابط مصدرها.
-          </p>
-        </div>
-        <div className={styles.roomTabs} role="group" aria-label="اختر قسم الأطفال">
-          <button type="button" className={activeRoom === "stories" ? styles.roomActive : styles.roomTab}
-            aria-pressed={activeRoom === "stories"} onClick={() => setActiveRoom("stories")}>مسرح النور</button>
-          <button type="button" className={activeRoom === "parents" ? styles.roomActive : styles.roomTab}
-            aria-pressed={activeRoom === "parents"} onClick={() => setActiveRoom("parents")}>دليل الوالدين للرسوم</button>
+          </section>
         </div>
       </section>
 
-      {/* Interest rail, as in the approved composition: every chip opens a
-          real wing or scrolls to a real in-page section — nothing invented. */}
-      <nav className={styles.interestRail} data-visual="kids-interest-rail" aria-label="تصفح حسب الاهتمام">
-        <span className={styles.interestLabel}><Star size={15} aria-hidden="true" /> تصفح حسب الاهتمام:</span>
-        <div className={styles.interestChips}>
-          <button
-            type="button"
-            onClick={() => {
-              setAgeFilter("all");
-              revealStories();
-            }}
-          >
-            القصص الإسلامية
-          </button>
-          <button
-            type="button"
-            onClick={revealStories}
-          >
-            القيم والسلوك
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveRoom("stories");
-              document.getElementById("kids-tv-room")?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            الحلقات التعليمية
-          </button>
-          <Link href="/seerah">سيرة النبي صلى الله عليه وسلم</Link>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveRoom("parents");
-              document.getElementById("parent-sources-title")?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            الأسرة والتربية
-          </button>
-          <button
-            type="button"
-            onClick={() => document.getElementById("kids-activities")?.scrollIntoView({ behavior: "smooth" })}
-          >
-            أنشطة وتطبيقات
-          </button>
-          <Link href="/quran">لكل الأعمار</Link>
-        </div>
-      </nav>
-      {activeRoom === "parents" ? (
+      {/* ===================================================================
+          WORLD "family" — parent sources + parental guidance tools.
+          =================================================================== */}
+      <section
+        className={styles.world}
+        hidden={world !== "family"}
+        aria-labelledby="kids-world-family-title"
+      >
+        <WorldBack onBack={() => openWorld("hub")} />
+        <header className={styles.worldTitleHead}>
+          <h2 id="kids-world-family-title">عالم الأسرة والتربية</h2>
+          <p>موارد يراها الأهل، وأدوات إرشاد عام — لا ندّعي اعتمادًا علميًا أو شهادة سلامة محتوى.</p>
+        </header>
+
         <section className={styles.parentSources} aria-labelledby="parent-sources-title">
           <div className={styles.sourcesHead}>
             <div>
@@ -630,402 +1147,163 @@ export function KidsPage() {
             ))}
           </div>
         </section>
-      ) : (
-        <>
-          <section
-            className={styles.shelfBand}
-            id="kids-adapt-grid"
-            aria-labelledby="kids-stories-shelf-title"
-            data-visual="kids-stories-shelf"
-          >
-            <div className={styles.shelfTop}>
-              <div className={styles.shelfIntro}>
-                <span className={styles.shelfKicker}>
-                  <BookOpen size={15} aria-hidden="true" /> رفّ الحكايات
-                </span>
-                <h2 id="kids-stories-shelf-title">القصص على الرفّ فوق المسرح</h2>
-                <p className={styles.shelfHint}>
-                  افتح «القصص / Stories» لتُكشف أقسام الحكايات وتفاصيلها مع فلاتر الموضوع والعمر.
-                  المسرح يبقى في الأسفل دائمًا، و{KIDS_COUNTS.adaptations} تكييفًا أصليًا مسجّلًا في الفهرس المحكوم.
-                </p>
-              </div>
-              <button
-                type="button"
-                className={storiesOpen ? `${styles.shelfHandle} ${styles.shelfHandleOpen}` : styles.shelfHandle}
-                aria-expanded={storiesOpen}
-                aria-controls="kids-stories-drawer"
-                onClick={() => setStoriesOpen((open) => !open)}
-              >
-                <span className={styles.shelfHandleIcon} aria-hidden="true"><BookOpen size={18} /></span>
-                <span className={styles.shelfHandleLabel}>
-                  <strong>القصص / Stories</strong>
-                  <small>{storiesOpen ? "إغلاق الرفّ" : `${visibleStories.length} حكاية معروضة`}</small>
-                </span>
-                <span className={styles.shelfHandleChevron} aria-hidden="true">
-                  {storiesOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-                </span>
+
+        <div className={styles.worldBlock}>
+          <KidsFamilyActivities
+            onOpenFamily={() => setActiveLocalTool("family")}
+            headingId="kids-family-activities-world-title"
+          />
+        </div>
+
+        <div className={styles.worldBlock}>
+          <section className={styles.panel}>
+            <SectionHead title="دليل الوالدين" en="Parental Guidance" />
+            <div className={styles.parentGrid}>
+              <button type="button" onClick={() => setActiveLocalTool("tips")} data-visual="kids-tips-open">
+                <BookOpen size={18} />
+                <strong>نصائح تربوية</strong>
+                <span>إرشاد عام للأهل</span>
+              </button>
+              <button type="button" onClick={() => setActiveLocalTool("family")} data-visual="kids-family-open">
+                <Users size={18} />
+                <strong>أنشطة عائلية</strong>
+                <span>أفكار لوقت مشترك</span>
+              </button>
+              <button type="button" onClick={() => setActiveLocalTool("templates")} data-visual="kids-templates-open">
+                <FileText size={18} />
+                <strong>موارد وقوالب</strong>
+                <span>قوالب قابلة للنسخ</span>
               </button>
             </div>
-            <div className={styles.shelfRail} aria-hidden="true" />
-            <div
-              id="kids-stories-drawer"
-              role="region"
-              aria-labelledby="kids-stories-shelf-title"
-              className={storiesOpen ? `${styles.shelfDrawer} ${styles.shelfDrawerOpen}` : styles.shelfDrawer}
-              hidden={!storiesOpen}
-            >
-              <div className={styles.drawerInner}>
-                <SectionHead
-                  title="سلسلة تكييفات الأطفال"
-                  en={`Registered original adaptations · ${KIDS_COUNTS.adaptations} recorded`}
-                />
-            <label
-              htmlFor="kids-adaptation-select"
-              style={{ display: "block", marginBottom: "0.45rem", color: "var(--text-secondary)", fontSize: "0.82rem" }}
-            >
-              اختيار سريع للتكييف
-            </label>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", alignItems: "center" }}>
-              <select
-                id="kids-adaptation-select"
-                value={activeAdaptationId}
-                onChange={(event) => {
-                  const nextId = event.target.value;
-                  if (nextId === "" || isRegisteredKidsAdaptationId(nextId)) {
-                    setActiveAdaptationId(nextId);
-                  }
-                }}
-                aria-describedby="kids-adaptation-help"
-                disabled={KIDS_STORIES.length === 0}
-                style={{
-                  flex: "1 1 16rem",
-                  minHeight: "2.75rem",
-                  padding: "0.55rem 0.7rem",
-                  borderRadius: "0.75rem",
-                  border: "1px solid var(--border-panel)",
-                  background: "var(--bg-glass-strong)",
-                  color: "var(--text-primary)",
-                }}
-              >
-                <option value="">— لم يُختَر تكييف بعد —</option>
-                {KIDS_STORIES.map((story) => (
-                  <option key={story.adaptationId} value={story.adaptationId}>
-                    {story.titleAr} · {ageBandLabel(story.ageBand)}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                className="btn-gold"
-                onClick={openCurrentStory}
-                disabled={!current}
-                aria-label={current ? `فتح ${current.titleAr}` : "اختر تكييفًا أولًا"}
-              >
-                افتح التكييف المختار
-              </button>
-            </div>
-            <p id="kids-adaptation-help" className="muted" style={{ margin: "0.55rem 0 0.6rem", fontSize: "0.76rem" }}>
-              الاختيار وحده لا يُحتسب فتحًا؛ تُحتسب القصة عند فتحها فعليًا من القائمة أدناه.
+            <p className="muted" style={{ fontSize: "0.75rem", marginTop: "0.5rem" }}>
+              {KIDS_COUNTS.adaptations} تكييفات أصلية مسجلة · بلا تجسيد للنبي ﷺ
             </p>
-            <div className={styles.ageFilter} role="group" aria-label="تصفح حسب الموضوع" data-visual="kids-topic-rail">
-              <span className={styles.ageFilterLabel}>الموضوع:</span>
-              <button
-                type="button"
-                className={topicFilter === "all" ? styles.ageChipActive : styles.ageChip}
-                aria-pressed={topicFilter === "all"}
-                onClick={() => setTopicFilter("all")}
-              >
-                الكل ({KIDS_STORIES.length})
-              </button>
-              {KIDS_TOPICS.map((topic) => (
-                <button
-                  key={topic.id}
-                  type="button"
-                  className={topicFilter === topic.id ? styles.ageChipActive : styles.ageChip}
-                  aria-pressed={topicFilter === topic.id}
-                  title={topic.descriptionAr}
-                  onClick={() => setTopicFilter(topic.id)}
-                >
-                  {topic.labelAr}
-                </button>
+            <p className="muted" style={{ fontSize: "0.73rem", marginTop: "0.35rem", lineHeight: 1.8 }}>
+              القصص تكييفات تعليمية أصلية وليست نصوصًا منقولة، والشخصيات التعليمية افتراضية لا تُنسب
+              إلى وقائع دينية. القراءة الصوتية بصوت الجهاز اختيارية ولا تعمل تلقائيًا. لا ندّعي اعتمادًا
+              علميًا أو شهادة سلامة محتوى؛ راجعوا كل مادة قبل مشاركتها مع أطفالكم.
+            </p>
+          </section>
+        </div>
+
+        <div className={styles.worldBlock}>
+          <KidsSafetyBand />
+        </div>
+      </section>
+
+      {/* ===================================================================
+          WORLD "achievements" — badges + measured local stats + explore rail.
+          =================================================================== */}
+      <section
+        className={styles.world}
+        hidden={world !== "achievements"}
+        aria-labelledby="kids-world-achievements-title"
+      >
+        <WorldBack onBack={() => openWorld("hub")} />
+        <header className={styles.worldTitleHead}>
+          <h2 id="kids-world-achievements-title">عالم التحديات والإنجازات</h2>
+          <p>كل الأرقام مقيسة من هذا الجهاز فقط ومن الفهرس المحكوم — لا شارات مزعومة.</p>
+        </header>
+
+        <div className={styles.worldBlock}>
+          <section className={styles.panel}>
+            <SectionHead title="مسارات التعلّم" en="Local badges on this device" />
+            <div className={styles.badges}>
+              {badges.map((b) => (
+                <div key={b.title} style={b.earned ? { borderColor: "var(--gold-400)" } : undefined}>
+                  <Star size={18} />
+                  <strong>{b.title}</strong>
+                  <span>{b.en}</span>
+                </div>
               ))}
-            </div>
-            <div className={styles.ageFilter} role="group" aria-label="تصفية حسب الفئة العمرية" data-visual="kids-age-filter">
-              <span className={styles.ageFilterLabel}>الفئة العمرية:</span>
-              <button
-                type="button"
-                className={ageFilter === "all" ? styles.ageChipActive : styles.ageChip}
-                aria-pressed={ageFilter === "all"}
-                onClick={() => setAgeFilter("all")}
-              >
-                الكل ({KIDS_STORIES.length})
-              </button>
-              {AGE_BANDS.map((band) => (
-                <button
-                  key={band}
-                  type="button"
-                  className={ageFilter === band ? styles.ageChipActive : styles.ageChip}
-                  aria-pressed={ageFilter === band}
-                  onClick={() => setAgeFilter(band)}
-                >
-                  {ageBandLabel(band)} ({ageCounts.get(band) ?? 0})
-                </button>
-              ))}
-            </div>
-            <div className={styles.filmsHallHead}>
-              <span className={styles.filmsHallKicker}><BookOpen size={15} aria-hidden="true" /> حكايات الأطفال · إنتاج المنصة</span>
-              <h2>مكتبة الحكايات</h2>
-            </div>
-            {storySections.map(({ topic, stories }) => (
-              <section
-                key={topic.id}
-                className={styles.storySection}
-                aria-labelledby={`kids-section-${topic.id}`}
-              >
-                <header className={styles.storySectionHead}>
-                  <h3 id={`kids-section-${topic.id}`}>{topic.labelAr}</h3>
-                  <span className={styles.storySectionCount}>{stories.length} حكاية</span>
-                </header>
-                <p className={styles.storySectionDesc}>{topic.descriptionAr}</p>
-                <ul className={styles.filmGrid} aria-label={`حكايات ${topic.labelAr}`}>
-                  {stories.map((story) => {
-                    const isSeen = seen.includes(story.adaptationId);
-                    const isCurrent = story.adaptationId === activeAdaptationId;
-                    return (
-                      <li key={story.adaptationId} className={styles.filmCell}>
-                        <article
-                          className={`${styles.filmCard} ${isSeen ? styles.filmSeen : ''} ${isCurrent ? styles.filmActive : ''}`}
-                          data-seen={isSeen}
-                          data-current={isCurrent}
-                        >
-                          <div className={styles.filmPosterWrap}>
-                            <img className={styles.filmPoster} src={story.img} alt="" loading="lazy" decoding="async" />
-                            <div className={styles.filmPlay} aria-hidden="true">
-                              <BookOpen size={18} />
-                            </div>
-                            <span className={styles.seeramBadge}><Star size={12} aria-hidden="true" /> حكاية</span>
-                            {story.productionLabel === "platform_original" ? (
-                              <span className={styles.filmChannel} title={story.productionNote}>
-                                <span className={styles.filmDot} aria-hidden="true" /> إنتاج المنصة
-                              </span>
-                            ) : null}
-                          </div>
-                          <div className={styles.filmBody}>
-                            <h3>{story.titleAr}</h3>
-                            <div className={styles.filmMeta}>
-                              <span>{ageBandLabel(story.ageBand)}</span>
-                              <span>· {story.readingLevelLabelAr}</span>
-                              <span>· {story.readingMinutesLabel}</span>
-                              {isSeen ? <span className={styles.adaptSeen}>· فُتحت</span> : null}
-                            </div>
-                            <p>{story.hookAr}</p>
-                            <button
-                              type="button"
-                              className="btn-gold"
-                              onClick={() => {
-                                setActiveAdaptationId(story.adaptationId);
-                                setActiveFilmId(story.adaptationId);
-                                markSeen(story.adaptationId);
-                                setTheatre(true);
-                              }}
-                              aria-label={`اقرأ الحكاية: ${story.titleAr}`}
-                            >
-                              اقرأ الحكاية
-                            </button>
-                          </div>
-                        </article>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            ))}
-            {!storySections.length && (
-              <p className="muted" style={{ fontSize: "0.8rem" }}>
-                {KIDS_STORIES.length === 0
-                  ? "لا توجد تكييفات مسجلة بعد."
-                  : "لا توجد تكييفات في هذا الموضوع أو هذه الفئة العمرية بعد."}
-              </p>
-            )}
-              </div>
             </div>
           </section>
-        </>
-      )}
-
-      {/* The TV stays mounted for the whole page so the library's in-platform
-          play button always has a live target. It is shown in the stories room
-          and hidden while the parents guide is active. */}
-      <div id="kids-tv-room" hidden={activeRoom !== "stories"}>
-        <KidsTVRoom ref={tvRoomRef} onReadStory={current ? openCurrentStory : undefined} />
-      </div>
-
-      <MediaLibrarySection
-        kind="kids"
-        title="مكتبة نور للأطفال"
-        subtitle="فيديوهات من قنواتها الأصلية؛ تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي، مع اسم القناة ورابط المصدر."
-        showReviewGates={false}
-        onPlayInPlatform={playFromGrid}
-      />
-
-      {/* Safety band, as in the approved composition: declared design
-          commitments — never a safety certificate or scholarly approval. */}
-      <section className={styles.safetyBand} data-visual="kids-safety-band" aria-label="التزامات واحة الأطفال">
-        <div className={styles.safetyCopy}>
-          <p className={styles.safetyKicker}><ShieldCheck size={16} aria-hidden="true" /> محتوى آمن للأطفال</p>
-          <h2>التزاماتنا قبل أن يبدأ طفلك</h2>
-          <ul className={styles.safetyList}>
-            <li><BadgeCheck size={16} aria-hidden="true" /> تكييفات تعليمية أصلية، وشخصيات افتراضية لا تُنسب إلى وقائع دينية</li>
-            <li><BadgeCheck size={16} aria-hidden="true" /> لا تجسيد للنبي صلى الله عليه وسلم ولا للصحابة في أي رسم</li>
-            <li><BadgeCheck size={16} aria-hidden="true" /> لا تشغيل تلقائي: الصوت والقراءة الصوتية اختياريان وبصوت الجهاز</li>
-            <li><BadgeCheck size={16} aria-hidden="true" /> لا إعلانات ولا تتبّع داخل مسرح الأطفال، واسم القناة ومصدرها ظاهران مع كل فيديو</li>
-          </ul>
-          <p className={styles.safetyNote}>
-            هذه التزامات تصميمية معلنة، وليست شهادة سلامة محتوى. راجعوا كل مادة قبل مشاركتها مع أطفالكم.
-          </p>
         </div>
-        <div className={styles.safetyArt} aria-hidden="true">
-          <ShieldCheck size={58} />
-        </div>
-      </section>
 
-      <div className={styles.row}>
-        <section className={styles.panel} id="kids-activities">
-          <SectionHead title="أنشطة وتحديات" en="Activities — local tools only" />
-          <div className={styles.actGrid}>
-            <button type="button" onClick={() => setQuizOpen(true)} data-visual="kids-quiz-open">
-              <Puzzle size={18} />
-              <strong>ألغاز المصحف</strong>
-              <span>أسئلة من بيانات السور الحقيقية</span>
-            </button>
-            <button type="button" onClick={() => setColoring(true)}>
-              <Palette size={18} />
-              <strong>تلوين</strong>
-              <span>استوديو تفاعلي محلي</span>
-            </button>
-            <button type="button" onClick={() => setActiveLocalTool("craft")} data-visual="kids-craft-open">
-              <Lightbulb size={18} />
-              <strong>اصنع بنفسك</strong>
-              <span>أفكار يدوية محلية</span>
-            </button>
-            <button type="button" onClick={() => setActiveLocalTool("challenge")} data-visual="kids-challenge-open">
-              <Star size={18} />
-              <strong>تحديات يومية</strong>
-              <span>تحدٍّ واحد كل يوم</span>
-            </button>
-          </div>
-        </section>
-        <section className={styles.panel}>
-          <SectionHead title="مسارات التعلّم" en="Local badges on this device" />
-          <div className={styles.badges}>
-            {badges.map((b) => (
-              <div key={b.title} style={b.earned ? { borderColor: "var(--gold-400)" } : undefined}>
-                <Star size={18} />
-                <strong>{b.title}</strong>
-                <span>{b.en}</span>
-              </div>
+        {/* Quick shortcuts — the four real entry points into the governed content. */}
+        <div className={styles.worldBlock}>
+          <section className={styles.featureStrip} aria-label="مقتطفات مميزة">
+            {featureCards.map(({ id, label, hint, Icon, onSelect }) => (
+              <button key={id} type="button" className={styles.featureCard} onClick={onSelect}>
+                <span className={styles.featureIcon} aria-hidden="true"><Icon size={17} /></span>
+                <span className={styles.featureText}>
+                  <strong>{label}</strong>
+                  <small>{hint}</small>
+                </span>
+              </button>
             ))}
-          </div>
-        </section>
-        <section className={styles.panel}>
-          <SectionHead title="دليل الوالدين" en="Parental Guidance" />
-          <div className={styles.parentGrid}>
-            <button type="button" onClick={() => setActiveLocalTool("tips")} data-visual="kids-tips-open">
-              <BookOpen size={18} />
-              <strong>نصائح تربوية</strong>
-              <span>إرشاد عام للأهل</span>
-            </button>
-            <button type="button" onClick={() => setActiveLocalTool("family")} data-visual="kids-family-open">
-              <Users size={18} />
-              <strong>أنشطة عائلية</strong>
-              <span>أفكار لوقت مشترك</span>
-            </button>
-            <button type="button" onClick={() => setActiveLocalTool("templates")} data-visual="kids-templates-open">
-              <FileText size={18} />
-              <strong>موارد وقوالب</strong>
-              <span>قوالب قابلة للنسخ</span>
-            </button>
-          </div>
-          <p className="muted" style={{ fontSize: "0.75rem", marginTop: "0.5rem" }}>
-            {KIDS_COUNTS.adaptations} تكييفات أصلية مسجلة · بلا تجسيد للنبي ﷺ
-          </p>
-          <p className="muted" style={{ fontSize: "0.73rem", marginTop: "0.35rem", lineHeight: 1.8 }}>
-            القصص تكييفات تعليمية أصلية وليست نصوصًا منقولة، والشخصيات التعليمية افتراضية لا تُنسب
-            إلى وقائع دينية. القراءة الصوتية بصوت الجهاز اختيارية ولا تعمل تلقائيًا. لا ندّعي اعتمادًا
-            علميًا أو شهادة سلامة محتوى؛ راجعوا كل مادة قبل مشاركتها مع أطفالكم.
-          </p>
-        </section>
-      </div>
-
-      <footer className={styles.stats}>
-        <span>
-          <b>{KIDS_COUNTS.adaptations}</b> تكييفات مسجلة في الفهرس
-        </span>
-        <span>
-          <b>{KIDS_VIDEO_CATALOG.length}</b> حلقات فيديو متاحة
-        </span>
-        <span>
-          <b>{seenCount}</b> قصص فُتحت على هذا الجهاز
-        </span>
-        <span>
-          <b>{colorSessions}</b> جلسات تلوين محلية
-        </span>
-        <span>
-          <b>{quizSessions}</b> جولات ألغاز مكتملة محليًا
-        </span>
-        <span>
-          <b>{craftDone}</b> أفكار يدوية مكتملة محليًا
-        </span>
-        <span>
-          <b>{challengeStreak}</b> يوم تحدٍّ متتابع محليًا
-        </span>
-      </footer>
-
-      {/* Explore rail, as in the approved composition: internal governed
-          surfaces only — publisher discovery links stay in the parents guide. */}
-      <section className={styles.exploreRail} data-visual="kids-explore-rail" aria-label="استكشف مع الأطفال">
-        <header className={styles.exploreHead}>
-          <div>
-            <p className={styles.exploreKicker}><Sparkles size={15} aria-hidden="true" /> سلاسل مفضلة ومصادر</p>
-            <h2>استكشف مع الأطفال</h2>
-          </div>
-        </header>
-        <div className={styles.exploreGrid}>
-          <Link href="/seerah" className={styles.exploreCard}>
-            <Heart size={17} aria-hidden="true" />
-            <strong>سيرة النبي صلى الله عليه وسلم</strong>
-            <small>فصول ومحطات مسجّلة، بلا مواضع مساحية</small>
-          </Link>
-          <Link href="/quran" className={styles.exploreCard}>
-            <BookOpen size={17} aria-hidden="true" />
-            <strong>القرآن الكريم</strong>
-            <small>قراءة وسور من الفهارس المحكومة</small>
-          </Link>
-          <Link href="/hadith" className={styles.exploreCard}>
-            <ScrollText size={17} aria-hidden="true" />
-            <strong>الحديث الشريف</strong>
-            <small>نطاق المحتوى الحالي معلن صراحة</small>
-          </Link>
-          <Link href="/daily" className={styles.exploreCard}>
-            <Users size={17} aria-hidden="true" />
-            <strong>اليوم والعبادة</strong>
-            <small>تذكيرات محلية بلا أجر مزعوم</small>
-          </Link>
-          <Link href="/audio" className={styles.exploreCard}>
-            <Film size={17} aria-hidden="true" />
-            <strong>الصوت والتلاوات</strong>
-            <small>استماع وتلاوة من الروافد المسجّلة</small>
-          </Link>
-          <Link href="/sources" className={styles.exploreCard}>
-            <ShieldCheck size={17} aria-hidden="true" />
-            <strong>خزانة المصادر</strong>
-            <small>فهارس محكومة بقرارات حقوق وحالة تحريرية</small>
-          </Link>
+          </section>
         </div>
-        <p className={styles.exploreNote}>
-          كل رابط يفتح سطحًا محكومًا داخل المنصة. موارد الناشرين تبقى في «دليل الوالدين»، والحلقات المتاحة تُشغَّل باسم قناتها.
-        </p>
+
+        <footer className={styles.stats}>
+          <span>
+            <b>{KIDS_COUNTS.adaptations}</b> تكييفات مسجلة في الفهرس
+          </span>
+          <span>
+            <b>{KIDS_VIDEO_CATALOG.length}</b> حلقات فيديو متاحة
+          </span>
+          <span>
+            <b>{seenCount}</b> قصص فُتحت على هذا الجهاز
+          </span>
+          <span>
+            <b>{colorSessions}</b> جلسات تلوين محلية
+          </span>
+          <span>
+            <b>{quizSessions}</b> جولات ألغاز مكتملة محليًا
+          </span>
+          <span>
+            <b>{craftDone}</b> أفكار يدوية مكتملة محليًا
+          </span>
+          <span>
+            <b>{challengeStreak}</b> يوم تحدٍّ متتابع محليًا
+          </span>
+        </footer>
+
+        <section className={styles.exploreRail} data-visual="kids-explore-rail" aria-label="استكشف مع الأطفال">
+          <header className={styles.exploreHead}>
+            <div>
+              <p className={styles.exploreKicker}><Sparkles size={15} aria-hidden="true" /> سلاسل مفضلة ومصادر</p>
+              <h2>استكشف مع الأطفال</h2>
+            </div>
+          </header>
+          <div className={styles.exploreGrid}>
+            <Link href="/seerah" className={styles.exploreCard}>
+              <Heart size={17} aria-hidden="true" />
+              <strong>سيرة النبي صلى الله عليه وسلم</strong>
+              <small>فصول ومحطات مسجّلة، بلا مواضع مساحية</small>
+            </Link>
+            <Link href="/quran" className={styles.exploreCard}>
+              <BookOpen size={17} aria-hidden="true" />
+              <strong>القرآن الكريم</strong>
+              <small>قراءة وسور من الفهارس المحكومة</small>
+            </Link>
+            <Link href="/hadith" className={styles.exploreCard}>
+              <ScrollText size={17} aria-hidden="true" />
+              <strong>الحديث الشريف</strong>
+              <small>نطاق المحتوى الحالي معلن صراحة</small>
+            </Link>
+            <Link href="/daily" className={styles.exploreCard}>
+              <Users size={17} aria-hidden="true" />
+              <strong>اليوم والعبادة</strong>
+              <small>تذكيرات محلية بلا أجر مزعوم</small>
+            </Link>
+            <Link href="/audio" className={styles.exploreCard}>
+              <Film size={17} aria-hidden="true" />
+              <strong>الصوت والتلاوات</strong>
+              <small>استماع وتلاوة من الروافد المسجّلة</small>
+            </Link>
+            <Link href="/sources" className={styles.exploreCard}>
+              <ShieldCheck size={17} aria-hidden="true" />
+              <strong>خزانة المصادر</strong>
+              <small>فهارس محكومة بقرارات حقوق وحالة تحريرية</small>
+            </Link>
+          </div>
+          <p className={styles.exploreNote}>
+            كل رابط يفتح سطحًا محكومًا داخل المنصة. موارد الناشرين تبقى في «دليل الوالدين»، والحلقات المتاحة تُشغَّل باسم قناتها.
+          </p>
+        </section>
       </section>
+
       {theatre && current ? (
         <StoryTheatre
           title={current.titleAr}

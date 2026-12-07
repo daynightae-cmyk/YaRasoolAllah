@@ -198,6 +198,96 @@
   gap: 0.45rem;
   margin-top: 0.5rem;
 }
+
+/* --- Compact landing row (default) — the heavy clock/qibla stack is opt-in --- */
+.compactSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.compactHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.compactTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.compactTitle svg { color: var(--gold-300); flex: none; }
+.compactTitle h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+.compactTitle span {
+  display: block;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+.compactActions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.compactNext {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  background: rgba(212, 160, 23, 0.12);
+}
+.compactNext small { color: var(--text-muted); font-size: 0.56rem; }
+.compactNext b { color: var(--text-gold); font-size: 0.72rem; }
+.compactNext span { color: var(--text-primary); font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+.compactToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 28px;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-panel);
+  background: var(--bg-glass-strong);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.64rem;
+  cursor: pointer;
+}
+.compactToggle:hover { border-color: var(--border-gold); color: var(--text-primary); }
+.compactSection .prayerRow { padding: 0.05rem 0 0; }
+.compactSection .prayerCard {
+  min-height: 0;
+  padding: 0.32rem 0.2rem;
+}
+.compactSection .prayerCard b { font-size: 0.86rem; margin-top: 0.05rem; }
+.compactSection .prayerCard span { font-size: 0.64rem; }
+.compactSection .prayerCard small { font-size: 0.54rem; }
+.compactSection .prayerCard .prayerIcon { margin-bottom: 0; }
+.compactSource {
+  margin: 0.05rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.56rem;
+  line-height: 1.5;
+}
+.details {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.details .observatory { padding: 0; }
+.details .split { padding: 0; }
+
 .prayerRow {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -216,6 +306,16 @@
 .prayerCard span {
   display: block;
   font-size: 0.78rem;
+}
+.prayerCard .prayerIcon {
+  display: flex;
+  justify-content: center;
+  color: var(--gold-300);
+  line-height: 0;
+  margin-bottom: 0.2rem;
+}
+.prayerNext .prayerIcon {
+  color: var(--gold-200, #f0d78c);
 }
 .prayerCard b {
   display: block;

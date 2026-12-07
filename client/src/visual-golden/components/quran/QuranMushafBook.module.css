@@ -33,7 +33,7 @@
   margin: 1rem auto 0;
   width: 100%;
   max-width: 1220px;
-  height: clamp(420px, 72vh, 620px);
+  height: var(--mushaf-book-height, clamp(420px, 72vh, 620px));
   perspective: 1100px;
   perspective-origin: 50% 50%;
   border: 1px solid #b08c48;
@@ -124,7 +124,7 @@
   min-height: 0;
   min-width: 0;
   height: 100%;
-  padding: 1.5rem 2.1rem;
+  padding: var(--mushaf-paper-padding, 1.5rem 2.1rem);
   overflow: hidden;
   background: linear-gradient(180deg, #fff7dc 0%, #f4e0a8 22%, #e6d09c 100%);
   border-radius: 0 1rem 1rem 0;

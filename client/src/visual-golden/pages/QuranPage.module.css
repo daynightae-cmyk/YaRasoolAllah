@@ -5,6 +5,7 @@
    ========================================================================== */
 
 .page {
+  position: relative;
   overflow-x: hidden;
 }
 
@@ -1203,5 +1204,645 @@
   .sanctuaryEnter,
   .sanctuaryCardTools button {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   REFERENCE-ALIGNED LANDING (03_quran.png)
+   One dense viewport: compact hero + section tabs + three working columns
+   (notes/listening/help | mushaf+player+reciters+tafsir | surah index).
+   Secondary depth lives in the tab-switched auxiliary surface; the reading
+   sheet, player and audio element stay mounted at all times.
+   ========================================================================== */
+
+.heroBand { position: relative; z-index: 2; }
+.heroBand.heroBand > section {
+  min-height: 0;
+  padding: 0.25rem 0 0.55rem;
+}
+.heroBand.heroBand section h1 {
+  font-size: clamp(1.55rem, 2.9vw, 2.35rem);
+  line-height: 1.22;
+  padding: 0.05em 0.6em;
+}
+.heroBand.heroBand section h1 + p { font-size: clamp(0.86rem, 1.4vw, 1.05rem); }
+.heroBand.heroBand section h1 ~ p {
+  padding: 0.08rem 0.55rem;
+  font-size: 0.74rem;
+  margin-top: 0.15rem;
+}
+.heroMushaf { display: none; }
+
+/* --- Section tab row (reference: تلاوة واستماع → أدوات الدراسة) --- */
+.modeTabs {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: min(calc(100% - 2rem), 1180px);
+  margin: -0.35rem auto 0.35rem;
+  padding: 0.2rem;
+  overflow-x: auto;
+  border: 1px solid rgba(232, 197, 71, 0.35);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(9, 38, 31, 0.94), rgba(4, 18, 15, 0.97));
+  box-shadow: 0 14px 34px -24px #000, inset 0 1px rgba(255, 255, 255, 0.07);
+  scrollbar-width: none;
+}
+.modeTabs::-webkit-scrollbar { display: none; }
+.modeTab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex: 1 0 auto;
+  min-height: 0;
+  height: 30px;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 180ms var(--ease-smooth), color 180ms var(--ease-smooth);
+}
+.modeTab:hover:not(:disabled) { color: var(--text-gold); background: rgba(232, 197, 71, 0.08); }
+.modeTabOn {
+  color: #241a0a;
+  background: linear-gradient(180deg, #ffe9b3, #d7a94c);
+  border-color: #f2c368;
+  box-shadow: 0 6px 18px -10px #000;
+}
+.modeTab:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* The focus/lamp dock floats over the hero corner instead of consuming a row
+   (the reference keeps this affordance in the banner edge). */
+.focusDock {
+  position: absolute;
+  top: 0.35rem;
+  inset-inline-end: 1rem;
+  z-index: 30;
+}
+.focusDock > div { padding: 0; }
+.focusDock button { min-height: 30px; padding: 0.25rem 0.6rem; font-size: 0.68rem; }
+
+/* --- Three-column workspace --- */
+.workspace {
+  grid-template-columns: minmax(214px, 15.4rem) minmax(0, 1fr) minmax(246px, 17.8rem);
+  gap: 0.7rem;
+  padding: 0.35rem 1rem 0.35rem;
+}
+.leftRail { display: grid; gap: 0.6rem; align-content: start; align-self: start; height: fit-content; min-width: 0; }
+.railPanel {
+  position: relative;
+  min-width: 0;
+  padding: 0.6rem 0.65rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+.panelHead h3 {
+  margin: 0;
+  color: var(--text-gold);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+}
+.panelCount { color: var(--text-muted); font-size: 0.64rem; white-space: nowrap; }
+
+.leftRail .selectedVerseMeta { margin-bottom: 0.4rem; padding: 0.3rem 0.45rem; }
+.leftRail .selectedVerseMeta strong { font-size: 0.8rem; }
+.leftRail .selectedVerseMeta span { font-size: 0.66rem; }
+
+.miniTools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin-bottom: 0.35rem;
+}
+.miniTools button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.35rem 0.2rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-sm);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.6rem;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-smooth), color 180ms var(--ease-smooth);
+}
+.miniTools button:hover { border-color: var(--border-gold); color: var(--text-gold); }
+.miniToolOn { border-color: var(--border-gold) !important; color: var(--text-gold) !important; }
+
+.leftRail .readingControls { margin-bottom: 0.35rem; gap: 0.25rem; font-size: 0.62rem; }
+.leftRail .readingControls button { padding: 0.28rem 0.4rem; font-size: 0.64rem; }
+
+.marksList { display: grid; gap: 0.25rem; min-width: 0; }
+.railLabel { color: var(--text-muted); font-size: 0.62rem; letter-spacing: 0.08em; }
+.marksList ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.22rem;
+  max-height: 5.6rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.markItem {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0.28rem 0.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.14);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.66rem;
+  text-align: start;
+  cursor: pointer;
+}
+.markItem:hover { border-color: var(--border-gold); color: var(--text-gold); }
+.leftRail .emptyState { margin: 0; padding: 0.45rem; font-size: 0.64rem; line-height: 1.6; }
+
+/* --- Listening queue column --- */
+.queueNow {
+  margin: 0 0 0.35rem;
+  color: var(--text-gold);
+  font-size: 0.66rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.leftRail .queuePanel { padding: 0.45rem 0.5rem; }
+.leftRail .queuePanel p { margin: 0 0 0.35rem; font-size: 0.6rem; line-height: 1.55; }
+.leftRail .queuePanel ol { gap: 0.2rem; }
+.leftRail .queuePanel li button { padding: 0.3rem 0.45rem; font-size: 0.68rem; }
+.leftRail .queuePanel li button span { font-size: 0.58rem; }
+.leftRail .queueEnd { font-size: 0.62rem; padding: 0.2rem 0.1rem; }
+.queueOpen { border-color: var(--border-gold); }
+
+/* --- Help tools column --- */
+.helpGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3rem; }
+.helpAction {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.4rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-sm);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.66rem;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-smooth), color 180ms var(--ease-smooth);
+}
+.helpAction:hover { border-color: var(--border-gold); color: var(--text-gold); }
+.helpAction svg { color: var(--text-gold); flex: none; }
+.railButtons { display: grid; gap: 0.3rem; margin-top: 0.4rem; }
+.railButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  background: rgba(212, 160, 23, 0.1);
+  color: var(--text-gold);
+  font: inherit;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+.railButton:hover { background: rgba(212, 160, 23, 0.2); }
+
+/* --- Reader column --- */
+.reader {
+  gap: 0.4rem;
+  --mushaf-book-height: clamp(206px, 22vh, 260px);
+  --mushaf-paper-padding: 0.65rem 1.15rem;
+}
+.sheetHead { padding: 0.35rem 0.55rem; border-radius: var(--radius-lg); }
+.sheetTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+}
+.sheetTitle h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ivory-50);
+  font-family: var(--font-display);
+  white-space: nowrap;
+}
+.sheetPlace, .sheetCount { color: var(--text-gold); font-size: 0.64rem; white-space: nowrap; }
+.sheetNavButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(232, 197, 71, 0.5);
+  border-radius: 999px;
+  background: rgba(2, 17, 15, 0.45);
+  color: var(--text-gold);
+  cursor: pointer;
+}
+.sheetNavButton:hover:not(:disabled) { background: rgba(232, 197, 71, 0.16); }
+.sheetNavButton:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.readerBar { display: flex; align-items: center; gap: 0.5rem; justify-content: space-between; min-width: 0; }
+.readingModes { flex: none; padding: 0.15rem; gap: 0.15rem; }
+.readingModes button { padding: 0.25rem 0.65rem; font-size: 0.66rem; }
+.readerHint {
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 0.64rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reader .catalogJump { display: none; }
+
+.reader [data-visual="quran-mushaf"] { margin-top: 0; }
+.reader [data-visual="quran-mushaf"] > div:first-child { margin-top: 0.4rem; }
+.reader [data-visual="quran-mushaf"] > div:nth-child(3) { padding: 0.3rem 0.5rem; }
+.reader [data-visual="quran-mushaf"] > div:nth-child(3) button,
+.reader [data-visual="quran-mushaf"] > div:nth-child(3) select {
+  min-height: 30px;
+  padding: 0.22rem 0.6rem;
+  font-size: 0.68rem;
+}
+.reader .sheetWrapper { display: contents; }
+
+/* Dense controls: the shared UI kit forces a 44px target on every button and
+   input. The landing is a desktop reading board, so compact affordances opt
+   out; phones get the full targets back at the bottom of this file. */
+.page.page.page .modeTab,
+.page.page.page .miniTools button,
+.page.page.page .readingControls button,
+.page.page.page .helpAction,
+.page.page.page .railButton,
+.page.page.page .memoActions button,
+.page.page.page .reciterChip,
+.page.page.page .reciterCard,
+.page.page.page .markItem,
+.page.page.page .audioPlay,
+.page.page.page .audioToggle,
+.page.page.page .sheetNavButton,
+.page.page.page .tafsirMiniLink,
+.page.page.page .auxLink,
+.page.page.page .readerJump,
+.page.page.page .bookmarkList button,
+.page.page.page .surahButton,
+.page.page.page .audioLink,
+.page.page.page .focusDock button {
+  min-height: 0;
+  min-width: 0;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+.page.page.page .audioPlay { width: 32px; height: 32px; }
+.page.page.page .audioToggle { width: 28px; height: 28px; }
+.page.page.page .seekBar { min-height: 0; min-block-size: 0; height: 18px; }
+.page.page.page .reciterSelect,
+.page.page.page .rateControl select,
+.page.page.page .sourcePicker select,
+.page.page.page .tafsirMiniHead select,
+.page.page.page .auxBody select,
+.page.page.page .translationPicker select,
+.page.page.page .translationSelect select,
+.page.page.page .search,
+.page.page.page .verseSearch input,
+.page.page.page .seekBar {
+  min-height: 0;
+  min-block-size: 0;
+}
+.page.page.page .inlineVolume input { min-height: 0; min-block-size: 0; height: 16px; }
+.page.page.page .selectedVerseMeta { padding: 0.3rem 0.45rem; }
+
+/* Keep the book chrome compact at desktop; the deep controls remain mounted. */
+@media (min-width: 1100px) {
+  .reader [data-visual="quran-mushaf"] > div:nth-child(2),
+  .reader [data-visual="quran-mushaf"] > p:nth-child(4) { display: none; }
+}
+
+/* --- Auxiliary surface: player always mounted, panels tab-switched --- */
+.auxArea { display: grid; gap: 0.45rem; min-width: 0; }
+.listenStack { display: grid; gap: 0.45rem; min-width: 0; }
+.auxBody[hidden], .listenStack[hidden] { display: none !important; }
+
+.player { display: block; padding: 0.45rem 0.6rem; }
+.playerMain { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+.player img { width: 40px; height: 40px; flex: none; border-radius: 10px; }
+.playerCopy { flex: 1; min-width: 0; }
+.playerCopy strong { font-size: 0.8rem; line-height: 1.3; }
+.playerCopy > span { font-size: 0.62rem; }
+.reciterSelect { width: min(100%, 320px); margin-top: 0.15rem; padding: 0.2rem 0.4rem; font-size: 0.66rem; }
+.inlineAudioControls { gap: 0.28rem; flex: none; flex-wrap: wrap; }
+.audioPlay { width: 34px; height: 34px; flex: none; }
+.audioToggle { width: 28px; height: 28px; }
+.inlineVolume input { width: 54px; }
+.rateControl select {
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  background: var(--bg-glass);
+  color: var(--text-gold);
+  font: inherit;
+  font-size: 0.62rem;
+  padding: 0.18rem 0.3rem;
+}
+.audioLink { min-height: 30px; padding: 0.25rem 0.5rem; font-size: 0.66rem; }
+.seekRow { margin-top: 0.3rem; gap: 0.4rem; }
+.seekTime { min-width: 2.6rem; font-size: 0.62rem; }
+
+/* --- Reciter row --- */
+.reciterStrip {
+  min-width: 0;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-panel);
+}
+.reciterStripHead { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.25rem; }
+.reciterStripHead > span { color: var(--text-gold); font-family: var(--font-display); font-size: 0.72rem; }
+.reciterStripHead small { color: var(--text-muted); font-size: 0.58rem; }
+.reciterScroll { display: flex; gap: 0.35rem; overflow-x: auto; padding-bottom: 0.15rem; scrollbar-width: thin; }
+.reciterChip {
+  flex: 0 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  width: 74px;
+  padding: 0.3rem 0.2rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.reciterChip strong { max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font-size: 0.6rem; }
+.reciterChip small { max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: 0.52rem; }
+.reciterChipOn { border-color: var(--border-gold); box-shadow: inset 0 0 0 1px rgba(232, 197, 71, 0.35); }
+.reciterBadge {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background: radial-gradient(circle at 35% 30%, rgba(248, 239, 194, 0.28), rgba(212, 160, 23, 0.35) 65%, rgba(2, 17, 15, 0.9));
+  color: var(--text-gold);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+}
+
+/* --- Compact tafsir panel (landing) --- */
+.tafsirMini {
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-panel);
+}
+.tafsirMiniHead { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
+.tafsirMiniHead strong { color: var(--text-gold); font-family: var(--font-display); font-size: 0.74rem; }
+.tafsirMiniHead select {
+  max-width: 220px;
+  padding: 0.18rem 0.4rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  background: var(--bg-glass-strong);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.58rem;
+}
+.tafsirMiniBody { margin-top: 0.25rem; min-height: 2.2em; }
+.tafsirMiniBody p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+.tafsirMiniLink {
+  display: inline-block;
+  margin-top: 0.2rem;
+  color: var(--text-gold);
+  font-size: 0.6rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* --- Tab-switched auxiliary panels --- */
+.auxBody {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  max-height: 238px;
+  overflow-y: auto;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-panel);
+  scrollbar-width: thin;
+}
+.auxHead { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.auxHead h3 { margin: 0; color: var(--text-gold); font-family: var(--font-display); font-size: 0.82rem; }
+.sourcePicker { display: flex; align-items: center; gap: 0.3rem; color: var(--text-muted); font-size: 0.6rem; }
+.sourcePicker select {
+  max-width: 230px;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  background: var(--bg-glass-strong);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.6rem;
+}
+.auxLink { width: fit-content; color: var(--text-gold); font-size: 0.66rem; text-decoration: underline; text-underline-offset: 2px; }
+.auxBody .tafsirBox { font-size: 0.72rem; line-height: 1.7; padding: 0.5rem 0.6rem; }
+.auxBody .sourceBox { margin-bottom: 0; padding: 0.55rem; }
+.auxBody .sourceBox small { font-size: 0.64rem; }
+.auxBody .translationPicker { width: 100%; margin: 0; font-size: 0.64rem; gap: 0.25rem 0.5rem; }
+.auxBody .translationPicker small { text-align: start; font-size: 0.6rem; }
+.auxBody .translationSelect { width: 100%; margin: 0; font-size: 0.62rem; }
+.auxBody .translationSelect select { flex: 1; max-width: none; }
+
+.memoVerse {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-quran, "Amiri Quran", "Amiri", serif);
+  font-size: 1.05rem;
+  line-height: 2;
+  text-align: center;
+}
+.memoMeta { color: var(--text-muted); font-size: 0.66rem; }
+.memoActions { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.memoActions button {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--border-panel);
+  border-radius: 999px;
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.66rem;
+  cursor: pointer;
+}
+.memoActions button:hover { border-color: var(--border-gold); color: var(--text-gold); }
+.honestNote { margin: 0; color: var(--text-muted); font-size: 0.62rem; line-height: 1.6; }
+.noteField { color: var(--text-gold); font-size: 0.66rem; }
+.auxBody textarea {
+  width: 100%;
+  min-height: 74px;
+  padding: 0.4rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-sm);
+  background: rgba(2, 17, 15, 0.7);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  line-height: 1.7;
+  resize: vertical;
+}
+.tadabburTafsir {
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  border-inline-start: 2px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  background: var(--bg-glass);
+}
+.tadabburTafsir strong { display: block; margin-bottom: 0.2rem; color: var(--text-gold); font-size: 0.64rem; }
+.tadabburTafsir p { margin: 0; color: var(--text-secondary); font-size: 0.7rem; line-height: 1.7; }
+
+.reciterGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 0.35rem; }
+.reciterCard {
+  display: grid;
+  justify-items: center;
+  gap: 0.12rem;
+  padding: 0.4rem 0.3rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.reciterCard strong { color: var(--text-primary); font-size: 0.64rem; text-align: center; }
+.reciterCard small { color: var(--text-muted); font-size: 0.54rem; }
+.reciterCard em { font-style: normal; color: var(--text-gold); font-size: 0.52rem; }
+.reciterCardOn { border-color: var(--border-gold); box-shadow: inset 0 0 0 1px rgba(232, 197, 71, 0.35); }
+
+/* --- Surah index column --- */
+.surahNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: clamp(430px, 62vh, 650px);
+  padding: 0.65rem;
+}
+.surahNav .tabs { margin-bottom: 0.1rem; }
+.surahNav .tabs button { padding: 0.35rem 0.2rem; font-size: 0.68rem; }
+.surahNav .verseSearch { margin-bottom: 0.1rem; gap: 0.2rem; }
+.surahNav .verseSearch label { font-size: 0.6rem; }
+.surahNav .verseSearch input { padding: 0.4rem; font-size: 0.7rem; }
+.surahNav .verseSearch button { padding: 0.3rem 0.5rem; }
+.surahNav .verseResults { margin-bottom: 0.1rem; padding: 0.4rem; }
+.surahNav .verseResults ul { max-height: 210px; }
+.surahNav .verseResults button { padding: 0.35rem; }
+.surahNav .verseResults button span { font-size: 0.68rem; line-height: 1.55; }
+.searchWrap { margin-bottom: 0.15rem; }
+.search { padding: 0.35rem 2rem 0.35rem 0.7rem; font-size: 0.7rem; }
+.surahNav .chapterList {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  display: grid;
+  gap: 0.1rem;
+  align-content: start;
+  scrollbar-width: thin;
+}
+.chapterList li { padding: 0; }
+.surahButton { padding: 0.3rem 0.35rem; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 0.4rem; }
+.surahButton .num { width: 24px; height: 24px; font-size: 0.64rem; }
+.surahNav .surahButton strong { font-size: 0.76rem; }
+.surahNav .surahButton em { font-size: 0.6rem; }
+.surahNav .bookmarkList { max-height: none; flex: 1; min-height: 0; overflow-y: auto; }
+.surahNav .bookmarkList button { padding: 0.4rem 0.5rem; font-size: 0.7rem; }
+
+/* --- Compact footer --- */
+.progress { padding: 0.45rem 1rem; gap: 0.35rem 0.9rem; font-size: 0.68rem; }
+
+/* --- Responsive: no horizontal overflow at 1024 / 768 / 380 --- */
+@media (max-width: 1260px) {
+  .workspace { grid-template-columns: minmax(200px, 13.5rem) minmax(0, 1fr) minmax(230px, 15.5rem); }
+  .inlineVolume { display: none; }
+}
+@media (max-width: 1100px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); padding-inline: 0.8rem; }
+  .reader { order: -1; --mushaf-book-height: clamp(260px, 46vh, 420px); }
+  .leftRail { order: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .surahNav { order: 2; max-height: none; }
+  .surahNav .chapterList { max-height: 420px; }
+  .reader .catalogJump { display: inline-block; }
+  .modeTabs { width: calc(100% - 1.6rem); }
+  .reader [data-visual="quran-mushaf"] > p { display: block; }
+}
+@media (max-width: 900px) {
+  .leftRail { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .heroBand.heroBand section h1 { font-size: 1.7rem; }
+  .modeTabs { border-radius: 16px; padding: 0.25rem; }
+  .modeTab { min-height: 40px; }
+  .sheetTitle { gap: 0.3rem; }
+  .sheetTitle h2 { font-size: 0.9rem; }
+  .sheetPlace { display: none; }
+  .readerBar { flex-wrap: wrap; }
+  .playerMain { flex-wrap: wrap; }
+  .playerCopy { flex-basis: 100%; order: 3; }
+  .inlineAudioControls { flex-wrap: wrap; }
+  .audioLink { display: none; }
+  .auxBody { max-height: none; }
+  .tafsirMiniHead { flex-wrap: wrap; }
+  .tafsirMiniHead select { max-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modeTab, .miniTools button, .helpAction, .railButton, .reciterChip, .memoActions button {
+    transition: none !important;
   }
 }

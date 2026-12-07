@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, ChevronUp, Clock3 } from "lucide-react";
 import { useInstitution, currentLocation } from "@/visual-golden/lib/institution/store";
 import { t } from "@/visual-golden/lib/i18n";
 import {
@@ -41,6 +42,8 @@ export function PrayerObservatory() {
   const [openCalc, setOpenCalc] = useState(false);
   const [openMeta, setOpenMeta] = useState(false);
   const [openNight, setOpenNight] = useState(false);
+  /** The heavy clock/qibla/calculation stack is opt-in so the landing stays one screen. */
+  const [openDetails, setOpenDetails] = useState(false);
   const fired = useRef<string | null>(null);
 
   useEffect(() => {
@@ -137,7 +140,61 @@ export function PrayerObservatory() {
       aria-label={t(lang, "observatory")}
       data-visual="prayer-observatory"
       data-prayer-state={data ? "loaded" : status}
+      className={styles.compactSection}
     >
+      <header className={styles.compactHead}>
+        <div className={styles.compactTitle}>
+          <Clock3 size={16} aria-hidden="true" />
+          <div>
+            <h3>مواقيت الصلاة اليوم</h3>
+            {data ? (
+              <span>
+                {lang === "ar" ? data.location.cityAr : data.location.cityEn}
+                <span aria-hidden="true"> · </span>
+                {data.date.hijriWeekdayAr} {data.date.hijri} {data.date.hijriMonthAr} {data.date.hijriYear} هـ
+              </span>
+            ) : (
+              <span>
+                {status === "loading" ? t(lang, "loading") : status === "offline" ? t(lang, "offline") : t(lang, "unavailable")}
+              </span>
+            )}
+          </div>
+        </div>
+        <div className={styles.compactActions}>
+          {next && data ? (
+            <span className={styles.compactNext}>
+              <small>{lang === "ar" ? "التالي" : "Next"}</small>
+              <b>{lang === "ar" ? next.labelAr : next.labelEn}</b>
+              <span>{next.at}</span>
+            </span>
+          ) : null}
+          <button
+            type="button"
+            className={styles.compactToggle}
+            aria-expanded={openDetails}
+            aria-controls="prayer-details"
+            onClick={() => setOpenDetails((value) => !value)}
+          >
+            {openDetails ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
+            القبلة والحساب
+          </button>
+        </div>
+      </header>
+
+      {data ? (
+        <PrayerCards timings={data.timings} next={next} timezone={data.timezone} lang={lang} />
+      ) : (
+        <p className={styles.status} role="status">
+          {status === "loading" ? t(lang, "loading") : status === "offline" ? t(lang, "offline") : t(lang, "unavailable")}
+        </p>
+      )}
+
+      <p className={styles.compactSource}>
+        المواقيت من مزوّد AlAdhan وفق الموقع والمذهب المختارين — لا تُعرض مواقيت بديلة.
+      </p>
+
+      {openDetails ? (
+        <div id="prayer-details" className={styles.details}>
       <div className={styles.observatory}>
         <div className={styles.clockWrap}>
           {data ? (
@@ -193,8 +250,6 @@ export function PrayerObservatory() {
         </div>
       </div>
 
-      {data ? <PrayerCards timings={data.timings} next={next} timezone={data.timezone} lang={lang} /> : null}
-
       <div className={styles.split}>
         {data ? <QiblaPanel lat={data.meta.latitude} lng={data.meta.longitude} lang={lang} /> : <div className={styles.panel} />}
         <PrayerCalculationSheet
@@ -210,6 +265,8 @@ export function PrayerObservatory() {
           onCalc={setCalc}
         />
       </div>
+        </div>
+      ) : null}
     </section>
   );
 }
