@@ -110,7 +110,7 @@ export default function CinematicHall({
         build(context) {
           const { renderer, invalidate, graphicsTier } = context;
           const scene = new THREE.Scene();
-          scene.background = new THREE.Color("#172748");
+          scene.background = new THREE.Color("#06140f");
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
           renderer.toneMappingExposure = 1.17;
           renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -149,7 +149,7 @@ export default function CinematicHall({
             materials.add(value);
             return value;
           };
-          const blue = material({ color: "#24478a", roughness: .46, metalness: .2 });
+          const hallStone = material({ color: "#14503d", roughness: .46, metalness: .2 });
           const emerald = material({ color: "#175b4d", roughness: .52, metalness: .15 });
           const brass = material({ color: "#e2a64c", roughness: .27, metalness: .74 });
           const rim = material({ color: "#ffdd9b", emissive: "#ff9e24", emissiveIntensity: 1.65 });
@@ -157,10 +157,10 @@ export default function CinematicHall({
           const stone = sample("/visual-golden/art/worlds/quran.webp", .72, .06, .21, .12);
           const lattice = sample("/visual-golden/art/worlds/audio.webp", .082, .595, .105, .17);
           const marble = material({ color: "#ead5b8", map: stone, roughness: .19, metalness: .36 });
-          const alternateTile = material({ color: "#98adc8", map: stone, roughness: .26, metalness: .31 });
-          const velvet = material({ color: "#183574", roughness: .87 });
+          const alternateTile = material({ color: "#b9a98a", map: stone, roughness: .26, metalness: .31 });
+          const velvet = material({ color: "#0f3b31", roughness: .87 });
           const glass = material({ color: "#e7bd70", map: lattice, emissive: "#a76c32", emissiveMap: lattice, emissiveIntensity: .62, roughness: .29 });
-          const led = material({ color: "#254776", emissive: "#204676", emissiveIntensity: .35 });
+          const led = material({ color: "#173f34", emissive: "#1d5747", emissiveIntensity: .35 });
           const wood = material({ color: "#6b3e20", roughness: .53 });
           const page = material({ color: "#ffedc6", roughness: .59 });
           const equipment = material({ color: "#252a38", roughness: .41, metalness: .42 });
@@ -168,8 +168,8 @@ export default function CinematicHall({
           // Live screen light: the picture on stage is a real light source in
           // the hall. Its colour follows the provider player's state.
           const SCREEN_LIGHT: Record<HallScreenState, THREE.Color> = {
-            standby: new THREE.Color("#8ba6e0"),
-            loading: new THREE.Color("#7fa0e6"),
+            standby: new THREE.Color("#c2a06a"),
+            loading: new THREE.Color("#e5bd6f"),
             live: new THREE.Color("#ffc887"),
             fault: new THREE.Color("#c46a52"),
           };
@@ -177,13 +177,13 @@ export default function CinematicHall({
           screenLight.position.set(0, 5.6, -14.2);
           scene.add(screenLight);
           const audiencePalette = [
-            new THREE.Color("#54648f"),
+            new THREE.Color("#6b5a46"),
             new THREE.Color("#6b4a52"),
             new THREE.Color("#43645b"),
             new THREE.Color("#8a6b45"),
-            new THREE.Color("#4c5578"),
+            new THREE.Color("#5e4b3a"),
             new THREE.Color("#70563f"),
-            new THREE.Color("#3e5f6e"),
+            new THREE.Color("#456048"),
           ];
 
           const add = (geometry: THREE.BufferGeometry, finish: THREE.Material, x: number, y: number, z: number) => {
@@ -212,7 +212,7 @@ export default function CinematicHall({
             add(new THREE.TubeGeometry(path, 56, thickness, 7, false), finish, 0, 0, 0);
           };
 
-          const ambient = new THREE.HemisphereLight("#fff2d9", "#426bbb", .92);
+          const ambient = new THREE.HemisphereLight("#fff2d9", "#1e4a3a", .92);
           scene.add(ambient);
           const key = new THREE.DirectionalLight("#ffe2b1", 1.48);
           key.position.set(-7, 14, 10);
@@ -242,8 +242,8 @@ export default function CinematicHall({
               add(tileGeometry, (row + column) % 2 ? alternateTile : marble, column * 3.45, -.079, -16 + row * 3.45);
             }
           }
-          box(30, 14, .6, blue, 0, 7, -19);
-          box(31, .4, 48, blue, 0, 13.1, 3);
+          box(30, 14, .6, hallStone, 0, 7, -19);
+          box(31, .4, 48, hallStone, 0, 13.1, 3);
           const depths = [-16, -8, 1, 10, 21];
           const flute = new THREE.CylinderGeometry(.044, .036, 4.52, 6);
           const flutes = new THREE.InstancedMesh(flute, brass, depths.length * 2 * 12);
@@ -256,7 +256,7 @@ export default function CinematicHall({
             arch(11, 6.1, 5.3, depth, .31, ivory);
             arch(10.78, 5.93, 5.3, depth + .27, .09, brass);
             arch(10.63, 5.8, 5.3, depth + .35, .033, rim);
-            arch(10.27, 5.6, 5.32, depth + .28, .12, blue);
+            arch(10.27, 5.6, 5.32, depth + .28, .12, hallStone);
             arch(10.17, 5.49, 5.32, depth + .37, .047, brass);
             for (const side of [-1, 1]) {
               const x = side * 11;
@@ -293,7 +293,7 @@ export default function CinematicHall({
           flutes.instanceMatrix.needsUpdate = true;
 
           for (const [radius, height, y] of [[7.7, .23, .12], [7.28, .26, .34], [6.78, .31, .61]]) {
-            cylinder(radius, height, blue, 0, y, -8.2).castShadow = true;
+            cylinder(radius, height, hallStone, 0, y, -8.2).castShadow = true;
             cylinder(radius + .018, .043, rim, 0, y + height / 2, -8.2);
           }
           const medallion = add(new THREE.RingGeometry(2.22, 2.28, 48), brass, 0, .78, -8.2);
