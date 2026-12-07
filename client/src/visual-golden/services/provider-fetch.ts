@@ -19,6 +19,19 @@ export class ProviderTimeoutError extends Error {
 }
 
 /**
+ * A 2xx answer that is not JSON (for example a static host returning its
+ * index.html for an unknown API path) must not leak the browser's parser
+ * error into the reading surface. The reader gets one honest Arabic line.
+ */
+export class ProviderResponseError extends Error {
+  readonly code = "PROVIDER_BAD_RESPONSE";
+  constructor(readonly url: string) {
+    super("تعذر قراءة استجابة المصدر؛ لم تصل بيانات صالحة.");
+    this.name = "ProviderResponseError";
+  }
+}
+
+/**
  * Fetch a provider-backed endpoint with a bounded wait.
  *
  * The caller's signal still wins: if the reader leaves the surface, the
@@ -48,7 +61,13 @@ export async function fetchProviderJson<T>(
       const body = (await response.json().catch(() => ({}))) as { message?: string };
       throw new Error(body.message || `HTTP ${response.status}`);
     }
-    return (await response.json()) as T;
+    try {
+      return (await response.json()) as T;
+    } catch (error) {
+      // A caller abort or our own timeout keeps its established meaning.
+      if (controller.signal.aborted) throw error;
+      throw new ProviderResponseError(url);
+    }
   } catch (error) {
     // Only convert our own timeout; a caller abort must stay an abort.
     if (timedOut) throw new ProviderTimeoutError(url, waitMs);

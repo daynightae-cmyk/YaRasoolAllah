@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import {
   fetchProviderJson,
   PROVIDER_WAIT_MS,
+  ProviderResponseError,
   ProviderTimeoutError,
 } from "../client/src/visual-golden/services/provider-fetch";
 
@@ -86,6 +87,27 @@ test("a real answer passes through, and a provider error is surfaced", async () 
       json: async () => ({ message: "المصدر غير متاح." }),
     });
     await assert.rejects(() => fetchProviderJson("https://provider.invalid/down"), /المصدر غير متاح/);
+  } finally {
+    (globalThis as { fetch: unknown }).fetch = original;
+  }
+});
+
+test("an HTML answer never leaks the browser parser error", async () => {
+  const original = globalThis.fetch;
+  try {
+    (globalThis as { fetch: unknown }).fetch = async () => ({
+      ok: true,
+      json: async () => {
+        throw new SyntaxError("Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON");
+      },
+    });
+    await assert.rejects(
+      () => fetchProviderJson("https://provider.invalid/html"),
+      (error: unknown) =>
+        error instanceof ProviderResponseError
+        && /تعذر قراءة استجابة المصدر/.test(error.message)
+        && !/Unexpected token/.test(error.message),
+    );
   } finally {
     (globalThis as { fetch: unknown }).fetch = original;
   }
