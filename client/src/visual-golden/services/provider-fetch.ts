@@ -41,6 +41,7 @@ export async function fetchProviderJson<T>(
   url: string,
   signal?: AbortSignal,
   waitMs: number = PROVIDER_WAIT_MS,
+  init?: RequestInit,
 ): Promise<T> {
   const controller = new AbortController();
   const onAbort = () => controller.abort(signal?.reason);
@@ -56,7 +57,7 @@ export async function fetchProviderJson<T>(
   }, waitMs);
 
   try {
-    const response = await fetch(url, { signal: controller.signal });
+    const response = await fetch(url, { ...init, signal: controller.signal });
     if (!response.ok) {
       const body = (await response.json().catch(() => ({}))) as { message?: string };
       throw new Error(body.message || `HTTP ${response.status}`);

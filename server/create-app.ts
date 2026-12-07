@@ -13,6 +13,7 @@ import { assertRuntimeConfig } from "./env.js";
 import { errorHandler, requestLogging } from "./logging.js";
 import { nativeShellCors } from "./native-shell-cors.js";
 import { registerRoutes } from "./routes.js";
+import { registerAssistantRoutes } from "./assistant.js";
 
 function securityHeaders(req: express.Request, res: express.Response, next: express.NextFunction): void {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -56,6 +57,7 @@ export function createApiApp(): Express {
   registerQuranTafsirRoutes(app);
   registerHadithStatusRoutes(app);
   registerOpenItiReaderRoutes(app);
+  registerAssistantRoutes(app);
   registerAuthRoutes(app);
   registerRoutes(app);
   registerApiNotFound(app);

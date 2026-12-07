@@ -120,6 +120,7 @@ test("every provider-backed client service routes through the bounded helper", (
     "client/src/visual-golden/services/quranenc-translations.ts",
     "client/src/visual-golden/services/quran-recitation.ts",
     "client/src/visual-golden/services/hadith.ts",
+    "client/src/visual-golden/services/assistant.ts",
   ];
   for (const file of services) {
     const source = read(file);

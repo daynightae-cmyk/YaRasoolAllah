@@ -7,6 +7,7 @@ import { registerIiifRoutes } from "./iiif.js";
 import { registerQuranTranslationRoutes } from "./quran-translations.js";
 import { registerQuranTafsirRoutes } from "./quran-tafsir.js";
 import { registerHadithStatusRoutes } from "./hadith.js";
+import { registerAssistantRoutes } from "./assistant.js";
 import { registerApiNotFound } from "./api-not-found.js";
 import { errorHandler, requestLogging } from "./logging.js";
 import { nativeShellCors } from "./native-shell-cors.js";
@@ -40,6 +41,7 @@ export function createPublicContentApp(): Express {
   registerQuranTafsirRoutes(app);
   registerHadithStatusRoutes(app);
   registerOpenItiReaderRoutes(app);
+  registerAssistantRoutes(app);
   // The Islamic content API (Quran, hadith, knowledge, reviews) is public
   // and serves the same URLs in production as on the self-hosted server.
   registerContentRoutes(app);

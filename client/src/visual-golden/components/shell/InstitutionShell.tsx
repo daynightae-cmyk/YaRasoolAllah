@@ -6,6 +6,7 @@ import { MobileNav } from "./MobileNav";
 import { ShellDrawer } from "./ShellDrawer";
 import { InstitutionActivityRail } from "./InstitutionActivityRail";
 import { DiscoveryPalette } from "@/visual-golden/components/present/DiscoveryPalette";
+import { PlatformAssistant } from "@/visual-golden/components/assistant/PlatformAssistant";
 import { Spotlight } from "@/visual-golden/components/present/Spotlight";
 import { ContentLanguageNotice } from "./ContentLanguageNotice";
 import { SplashCeremony } from "@/visual-golden/components/ceremony/SplashCeremony";
@@ -186,6 +187,7 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
       <MobileNav />
       <DiscoveryPalette open={discover} onClose={() => setDiscover(false)} />
       <ShellDrawer />
+      <PlatformAssistant />
       {splash ? (
         <BodyPortal lockScroll>
           <SplashCeremony onDone={closeSplash} reducedMotion={reducedMotion} />
