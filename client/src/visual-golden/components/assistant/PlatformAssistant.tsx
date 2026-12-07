@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
-import { LoaderCircle, Send, Square, Volume2, X } from "lucide-react";
+import { Check, Copy, LoaderCircle, RefreshCw, Send, Square, Trash2, Volume2, X } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { askAssistant, type AssistantMessage } from "@/visual-golden/services/assistant";
 import {
+  ASSISTANT_DESTINATIONS,
   ASSISTANT_PERSONAS,
   resolveAssistantSection,
   type AssistantSection,
 } from "@shared/assistant-persona";
 import { AneesMascot } from "./AneesMascot";
+import { AneesMarkdown } from "./AneesMarkdown";
 import styles from "./PlatformAssistant.module.css";
 
 /** Strings that do not change with the section. */
@@ -21,6 +23,11 @@ const UI = {
     close: "إغلاق المساعد",
     listen: "استمع لردّ أنيس",
     stop: "أوقف الاستماع",
+    copy: "انسخ الردّ",
+    copied: "تم النسخ",
+    retry: "أعد المحاولة",
+    clear: "محادثة جديدة",
+    goto: "خذني إلى",
     voiceUnavailable: "النطق غير متاح في هذا المتصفح، لكن الرد مكتوب أمامك.",
     thinking: "أنيس يفكّر…",
     error: "تعذّر الوصول إلى المساعد الآن. حاول بعد قليل.",
@@ -34,12 +41,61 @@ const UI = {
     close: "Close assistant",
     listen: "Listen to Anees",
     stop: "Stop listening",
+    copy: "Copy reply",
+    copied: "Copied",
+    retry: "Try again",
+    clear: "New conversation",
+    goto: "Take me to",
     voiceUnavailable: "Speech isn't available in this browser, but the reply is written for you.",
     thinking: "Anees is thinking…",
     error: "The assistant is unreachable right now. Please try again shortly.",
     disclaimer: "An educational assistant, not a mufti or an authoritative source — always verify against approved sources.",
   },
 } as const;
+
+const STORE_KEY = "yra-anees-threads-v1";
+const THREAD_CAP = 40;
+
+type Threads = Record<string, AssistantMessage[]>;
+
+function greetingFor(section: AssistantSection, ar: boolean): AssistantMessage {
+  const persona = ASSISTANT_PERSONAS[section];
+  return { role: "assistant", content: ar ? persona.greetingAr : persona.greetingEn };
+}
+
+function readThreads(): Threads {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = window.localStorage.getItem(STORE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    return parsed && typeof parsed === "object" ? (parsed as Threads) : {};
+  } catch {
+    return {};
+  }
+}
+
+function loadThread(section: AssistantSection, ar: boolean): AssistantMessage[] {
+  const saved = readThreads()[section];
+  if (Array.isArray(saved) && saved.length > 1) {
+    return saved.filter(
+      (m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string",
+    );
+  }
+  return [greetingFor(section, ar)];
+}
+
+function saveThread(section: AssistantSection, messages: AssistantMessage[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    const all = readThreads();
+    if (messages.length <= 1) delete all[section];
+    else all[section] = messages.slice(-THREAD_CAP);
+    window.localStorage.setItem(STORE_KEY, JSON.stringify(all));
+  } catch {
+    // Storage may be unavailable (private mode); the conversation still works.
+  }
+}
 
 function speechRateFor(section: AssistantSection): { rate: number; pitch: number } {
   // A touch brighter and slower for the children's world; calm and even elsewhere.
@@ -52,39 +108,43 @@ export function PlatformAssistant() {
   const ui = ar ? UI.ar : UI.en;
   const dir = ar ? "rtl" : "ltr";
 
-  const [pathname] = useLocation();
+  const [pathname, navigate] = useLocation();
   const section = resolveAssistantSection(pathname);
   const persona = ASSISTANT_PERSONAS[section];
   const roleLabel = ar ? persona.roleAr : persona.roleEn;
-  const greeting = ar ? persona.greetingAr : persona.greetingEn;
   const suggestions = ar ? persona.suggestionsAr : persona.suggestionsEn;
+  const destinations = ASSISTANT_DESTINATIONS[section];
+
+  const arRef = useRef(ar);
+  arRef.current = ar;
 
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [speaking, setSpeaking] = useState(false);
-  const [messages, setMessages] = useState<AssistantMessage[]>(() => [
-    { role: "assistant", content: ar ? ASSISTANT_PERSONAS[section].greetingAr : ASSISTANT_PERSONAS[section].greetingEn },
-  ]);
+  const [copied, setCopied] = useState(false);
+  const [messages, setMessages] = useState<AssistantMessage[]>(() => loadThread(section, ar));
 
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const aliveRef = useRef(true);
+  const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     aliveRef.current = true;
     return () => {
       aliveRef.current = false;
       if (typeof window !== "undefined") window.speechSynthesis?.cancel();
+      if (copiedTimer.current) clearTimeout(copiedTimer.current);
     };
   }, []);
 
-  // Keep the opening line in step with the room the visitor is standing in,
-  // as long as the conversation has not started yet.
+  // Each room keeps its own memory: switching sections loads that room's thread.
   useEffect(() => {
-    setMessages((prev) => (prev.length <= 1 ? [{ role: "assistant", content: greeting }] : prev));
-  }, [greeting]);
+    setMessages(loadThread(section, arRef.current));
+    setError("");
+  }, [section]);
 
   useEffect(() => {
     if (!open) return;
@@ -97,9 +157,15 @@ export function PlatformAssistant() {
   }, [messages, busy, open]);
 
   useEffect(() => {
-    if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        return;
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "j") {
+        event.preventDefault();
+        setOpen((value) => !value);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -144,26 +210,66 @@ export function PlatformAssistant() {
     synth.speak(utterance);
   }
 
-  async function send(text: string) {
-    const value = text.trim();
-    if (!value || busy) return;
+  async function run(history: AssistantMessage[]) {
+    if (busy) return;
     setError("");
-    stopSpeaking();
-    const history: AssistantMessage[] = [...messages, { role: "user", content: value }];
-    setMessages(history);
-    setInput("");
     setBusy(true);
     try {
-      const result = await askAssistant(history, ar ? "ar" : "en", section);
+      const result = await askAssistant(history, arRef.current ? "ar" : "en", section);
       if (!aliveRef.current) return;
-      setMessages([...history, { role: "assistant", content: result.reply }]);
+      const next: AssistantMessage[] = [...history, { role: "assistant", content: result.reply }];
+      setMessages(next);
+      saveThread(section, next);
     } catch {
       if (!aliveRef.current) return;
       setError(ui.error);
+      saveThread(section, history);
     } finally {
       if (aliveRef.current) setBusy(false);
     }
   }
+
+  function send(text: string) {
+    const value = text.trim();
+    if (!value || busy) return;
+    stopSpeaking();
+    const history: AssistantMessage[] = [...messages, { role: "user", content: value }];
+    setMessages(history);
+    saveThread(section, history);
+    setInput("");
+    void run(history);
+  }
+
+  function retry() {
+    if (busy) return;
+    const last = messages[messages.length - 1];
+    if (last && last.role === "user") void run(messages);
+  }
+
+  function newChat() {
+    stopSpeaking();
+    const fresh = [greetingFor(section, arRef.current)];
+    setMessages(fresh);
+    saveThread(section, fresh);
+    setError("");
+    setInput("");
+  }
+
+  async function copyLast() {
+    const last = [...messages].reverse().find((message) => message.role === "assistant");
+    if (!last) return;
+    try {
+      await navigator.clipboard?.writeText(last.content);
+      setCopied(true);
+      if (copiedTimer.current) clearTimeout(copiedTimer.current);
+      copiedTimer.current = setTimeout(() => setCopied(false), 1400);
+    } catch {
+      // Clipboard blocked; nothing else to do.
+    }
+  }
+
+  const hasConversation = messages.length > 1;
+  const canRetry = !busy && messages[messages.length - 1]?.role === "user";
 
   return (
     <>
@@ -194,12 +300,22 @@ export function PlatformAssistant() {
         >
           <header className={styles.head}>
             <span className={styles.avatar} aria-hidden="true">
-              <AneesMascot size={34} />
+              <AneesMascot size={34} thinking={busy} />
             </span>
             <div className={styles.identity}>
               <strong>{ui.name}</strong>
-              <small>{roleLabel}</small>
+              <small>{busy ? ui.thinking : roleLabel}</small>
             </div>
+            <button
+              type="button"
+              className={styles.iconBtn}
+              onClick={newChat}
+              aria-label={ui.clear}
+              title={ui.clear}
+              disabled={!hasConversation}
+            >
+              <Trash2 size={16} />
+            </button>
             <button
               type="button"
               className={styles.iconBtn}
@@ -217,14 +333,21 @@ export function PlatformAssistant() {
 
           <div className={styles.list} ref={listRef} aria-live="polite">
             {messages.map((message, index) => (
-              <p key={index} className={message.role === "user" ? styles.msgUser : styles.msgBot}>
-                {message.content}
-              </p>
+              <div
+                key={index}
+                className={message.role === "user" ? `${styles.msg} ${styles.msgUser}` : `${styles.msg} ${styles.msgBot}`}
+              >
+                {message.role === "assistant" ? (
+                  <AneesMarkdown text={message.content} />
+                ) : (
+                  <p>{message.content}</p>
+                )}
+              </div>
             ))}
             {busy ? (
-              <p className={`${styles.msgBot} ${styles.thinking}`}>
+              <div className={`${styles.msg} ${styles.msgBot} ${styles.thinkingRow}`}>
                 <LoaderCircle size={15} className={styles.spin} aria-hidden="true" /> {ui.thinking}
-              </p>
+              </div>
             ) : null}
             {error ? (
               <p className={styles.error} role="alert">
@@ -232,6 +355,21 @@ export function PlatformAssistant() {
               </p>
             ) : null}
           </div>
+
+          {hasConversation && !busy ? (
+            <div className={styles.actions}>
+              <button type="button" onClick={() => void copyLast()}>
+                {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                {copied ? ui.copied : ui.copy}
+              </button>
+              {canRetry ? (
+                <button type="button" onClick={retry}>
+                  <RefreshCw size={14} aria-hidden="true" />
+                  {ui.retry}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
 
           {messages.length <= 1 ? (
             <div className={styles.suggestions}>
@@ -242,6 +380,22 @@ export function PlatformAssistant() {
               ))}
             </div>
           ) : null}
+
+          <nav className={styles.destinations} aria-label={ui.goto}>
+            <span className={styles.destinationsLabel}>{ui.goto}</span>
+            {destinations.map((destination) => (
+              <button
+                key={destination.path}
+                type="button"
+                onClick={() => {
+                  navigate(destination.path);
+                  setOpen(false);
+                }}
+              >
+                {ar ? destination.labelAr : destination.labelEn}
+              </button>
+            ))}
+          </nav>
 
           <form
             className={styles.composer}

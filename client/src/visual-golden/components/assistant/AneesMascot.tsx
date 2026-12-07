@@ -9,6 +9,8 @@ interface Props {
   ariaLabel?: string;
   /** Quieter motion for inline, non-hero placements. */
   calm?: boolean;
+  /** Livelier bob while Anees is thinking/answering. */
+  thinking?: boolean;
 }
 
 /**
@@ -20,7 +22,7 @@ interface Props {
  * animate. It floats, sways, blinks, waves and twinkles — all motion is disabled
  * under `prefers-reduced-motion`.
  */
-export function AneesMascot({ size = 40, className, ariaLabel, calm = false }: Props) {
+export function AneesMascot({ size = 40, className, ariaLabel, calm = false, thinking = false }: Props) {
   const raw = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const glowId = `an-glow-${raw}`;
   const bodyId = `an-body-${raw}`;
@@ -28,7 +30,7 @@ export function AneesMascot({ size = 40, className, ariaLabel, calm = false }: P
 
   return (
     <svg
-      className={[className, calm ? styles.calm : ""].filter(Boolean).join(" ")}
+      className={[className, calm ? styles.calm : "", thinking ? styles.thinking : ""].filter(Boolean).join(" ")}
       width={size}
       height={size}
       viewBox="0 0 64 64"

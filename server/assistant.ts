@@ -17,8 +17,8 @@ const requestSchema = z.object({
   section: z.enum(ASSISTANT_SECTION_KEYS).optional(),
 });
 
-/** Strong, general-purpose NVIDIA model that answers quickly and handles Arabic. */
-const DEFAULT_MODEL = "nvidia/nemotron-3-ultra-550b-a55b";
+/** Fast, fluent Arabic chat model (≈1–2s) — keeps the companion responsive. */
+const DEFAULT_MODEL = "nvidia/nemotron-3.5-bolt-e4b";
 
 const SYSTEM_AR = [
   "أنت «أنيس»، المساعد الودود لمنصّة «يا رسول الله ﷺ — السيرة الحيّة».",

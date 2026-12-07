@@ -44,6 +44,19 @@
   animation: none;
 }
 
+/* Thinking: a quicker, wider bob while Anees composes an answer. */
+.thinking .float {
+  animation-duration: 1.4s;
+}
+
+.thinking .sway {
+  animation-duration: 3s;
+}
+
+.thinking .antenna {
+  animation-duration: 1.1s;
+}
+
 /* Idle hop: a tiny crouch, a little leap, a soft landing. */
 @keyframes aneesHop {
   0%,

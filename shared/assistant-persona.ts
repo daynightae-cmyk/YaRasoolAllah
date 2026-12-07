@@ -215,6 +215,74 @@ export const ASSISTANT_PERSONAS: Record<AssistantSection, AssistantPersona> = {
 };
 
 /**
+ * Real in-platform destinations Anees can walk the visitor to, per section.
+ * Paths are the app's own routes; the labels are UI copy only, no claims.
+ */
+export interface AssistantDestination {
+  path: string;
+  labelAr: string;
+  labelEn: string;
+}
+
+export const ASSISTANT_DESTINATIONS: Record<AssistantSection, readonly AssistantDestination[]> = {
+  home: [
+    { path: "/quran", labelAr: "القرآن الكريم", labelEn: "The Qur'an" },
+    { path: "/hadith", labelAr: "أرشيف الحديث", labelEn: "Hadith archive" },
+    { path: "/seerah", labelAr: "السيرة النبوية", labelEn: "The Seerah" },
+  ],
+  kids: [
+    { path: "/kids", labelAr: "عالم الأطفال", labelEn: "Kids' world" },
+    { path: "/children-tv", labelAr: "قناة الأطفال", labelEn: "Kids' channel" },
+    { path: "/noor", labelAr: "مسرح النور", labelEn: "Noor theatre" },
+  ],
+  quran: [
+    { path: "/quran", labelAr: "المصحف", labelEn: "The mushaf" },
+    { path: "/tafsir", labelAr: "التفسير", labelEn: "Tafsir" },
+    { path: "/audio", labelAr: "التلاوات", labelEn: "Recitations" },
+  ],
+  hadith: [
+    { path: "/hadith", labelAr: "أرشيف الحديث", labelEn: "Hadith archive" },
+    { path: "/library", labelAr: "المكتبة", labelEn: "The library" },
+  ],
+  library: [
+    { path: "/library", labelAr: "المكتبة", labelEn: "The library" },
+    { path: "/sources", labelAr: "خزانة المصادر", labelEn: "Sources vault" },
+  ],
+  seerah: [
+    { path: "/seerah", labelAr: "رحلة السيرة", labelEn: "Seerah journey" },
+    { path: "/atlas", labelAr: "الأطلس التاريخي", labelEn: "Historical atlas" },
+    { path: "/who-is-muhammad", labelAr: "من هو محمد ﷺ", labelEn: "Who is Muhammad ﷺ" },
+  ],
+  atlas: [
+    { path: "/atlas", labelAr: "الأطلس التاريخي", labelEn: "Historical atlas" },
+    { path: "/seerah", labelAr: "رحلة السيرة", labelEn: "Seerah journey" },
+  ],
+  relationships: [
+    { path: "/relationships", labelAr: "العلاقات والعلماء", labelEn: "Relationships & scholars" },
+    { path: "/sources", labelAr: "خزانة المصادر", labelEn: "Sources vault" },
+  ],
+  daily: [
+    { path: "/daily", labelAr: "الهداية اليومية", labelEn: "Daily guidance" },
+    { path: "/prayer-guide", labelAr: "دليل الصلاة", labelEn: "Prayer guide" },
+    { path: "/qibla-compass", labelAr: "بوصلة القبلة", labelEn: "Qibla compass" },
+  ],
+  noor: [
+    { path: "/noor", labelAr: "مسرح النور", labelEn: "Noor theatre" },
+    { path: "/children-tv", labelAr: "قناة الأطفال", labelEn: "Kids' channel" },
+  ],
+  sources: [
+    { path: "/sources", labelAr: "خزانة المصادر", labelEn: "Sources vault" },
+    { path: "/library", labelAr: "المكتبة", labelEn: "The library" },
+  ],
+  general: [
+    { path: "/quran", labelAr: "القرآن الكريم", labelEn: "The Qur'an" },
+    { path: "/hadith", labelAr: "أرشيف الحديث", labelEn: "Hadith archive" },
+    { path: "/library", labelAr: "المكتبة", labelEn: "The library" },
+    { path: "/kids", labelAr: "عالم الأطفال", labelEn: "Kids' world" },
+  ],
+};
+
+/**
  * Map a wouter pathname to the section personality that fits the room the
  * visitor is standing in. More specific prefixes are checked first.
  */
