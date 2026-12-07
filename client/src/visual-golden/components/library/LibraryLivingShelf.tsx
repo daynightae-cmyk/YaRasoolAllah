@@ -5,10 +5,10 @@ import { categoryLabel } from "@/visual-golden/services/library-catalog-presenta
 import {
   displayAuthor,
   displayTitle,
-  hashWorkId,
   canReadTextInside,
   type CatalogWork,
 } from "@/visual-golden/services/catalog-library";
+import { workCoverIdentity } from "./workCoverIdentity";
 import styles from "./LibraryLivingShelf.module.css";
 
 /**
@@ -86,14 +86,14 @@ export function LibraryLivingShelf({ works, onOpen }: Props) {
           title: "كتبٌ من فهرس المؤسسة، كلٌّ منها بنسخة موثقة تُفتح الآن",
           prev: "الكتب السابقة",
           next: "كتب أخرى",
-          note: "ترتيب الواجهة يتغيّر مع كل يوم، والأعمال كلها من فهرس المؤسسة المحمّل: لا عنوان ولا غلاف من عندنا.",
+          note: "يتغيّر ترتيب الرف كل يوم. العناوين من فهرس المؤسسة، والتجليد تصميم رقمي للمكتبة.",
         }
       : {
           eyebrow: "The shelf facade",
           title: "Catalogued works, each opened from a governed version",
           prev: "Previous works",
           next: "More works",
-          note: "The facade order turns with the day. Every work comes from the loaded catalog: no invented title, no invented cover.",
+          note: "The shelf order changes daily. Titles come from the catalog; the bindings are designed for the digital library.",
         };
 
   // `readable` is the honest inventory: works whose governed version the reader
@@ -136,24 +136,32 @@ export function LibraryLivingShelf({ works, onOpen }: Props) {
           {rows.map((row, rowIndex) => (
             <div className={styles.shelfUnit} key={rowIndex} data-shelf-row={rowIndex}>
               <ol className={styles.row}>
-                {row.map((work) => (
-                  <li key={work.id}>
-                    <button
-                      type="button"
-                      className={styles.book}
-                      onClick={() => onOpen(work)}
-                      title={`${displayTitle(work, lang)} — ${displayAuthor(work, lang)}`}
-                    >
-                      <span className={styles.band} aria-hidden="true" />
-                      <strong>{displayTitle(work, lang)}</strong>
-                      <span>{displayAuthor(work, lang)}</span>
-                      <small>
-                        {categoryLabel(work.category, lang)}
-                        {work.deathHijri ? ` · ${work.deathHijri} ھ` : ""}
-                      </small>
-                    </button>
-                  </li>
-                ))}
+                {row.map((work) => {
+                  const identity = workCoverIdentity(work);
+                  return (
+                    <li key={work.id}>
+                      <button
+                        type="button"
+                        className={styles.book}
+                        onClick={() => onOpen(work)}
+                        title={`${displayTitle(work, lang)} — ${displayAuthor(work, lang)}`}
+                        style={{
+                          "--spine": identity.base,
+                          "--spine-deep": identity.deep,
+                          "--spine-gild": identity.gild,
+                        } as CSSProperties}
+                      >
+                        <span className={styles.band} aria-hidden="true" />
+                        <strong>{displayTitle(work, lang)}</strong>
+                        <span>{displayAuthor(work, lang)}</span>
+                        <small>
+                          {categoryLabel(work.category, lang)}
+                          {work.deathHijri ? ` · ${work.deathHijri} ھ` : ""}
+                        </small>
+                      </button>
+                    </li>
+                  );
+                })}
               </ol>
               <div className={styles.ledge} aria-hidden="true" />
             </div>

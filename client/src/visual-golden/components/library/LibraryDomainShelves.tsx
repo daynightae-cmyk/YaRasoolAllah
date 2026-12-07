@@ -7,6 +7,7 @@ import {
   hashWorkId,
   type CatalogWork,
 } from "@/visual-golden/services/catalog-library";
+import { workCoverIdentity } from "./workCoverIdentity";
 import styles from "./LibraryDomainShelves.module.css";
 
 /**
@@ -20,10 +21,6 @@ import styles from "./LibraryDomainShelves.module.css";
  */
 
 const SPINES_PER_DOMAIN = 6;
-const SPINE_COLORS = [
-  "#14372f", "#4a2418", "#192947", "#4a1f2c",
-  "#0e3f35", "#5a3a17", "#28324d", "#3f243f",
-];
 
 export interface DomainGateway {
   category: string;
@@ -123,8 +120,14 @@ export function LibraryDomainShelves({ domains, works, onOpen, onEnterDomain }: 
                   <div className={styles.spines} role="list">
                     {spines.map((work) => {
                       const hash = hashWorkId(work.id);
+                      // The spine wears the same binding as the work's cover,
+                      // so a volume is the same book on the shelf, at the
+                      // opening, and on the reading desk.
+                      const identity = workCoverIdentity(work);
                       const style = {
-                        "--spine": SPINE_COLORS[hash % SPINE_COLORS.length],
+                        "--spine": identity.base,
+                        "--spine-deep": identity.deep,
+                        "--spine-gild": identity.gild,
                         "--height": `${118 + (hash % 34)}px`,
                       } as CSSProperties;
                       return (

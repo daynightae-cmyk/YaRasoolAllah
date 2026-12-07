@@ -115,7 +115,7 @@
   background:
     linear-gradient(90deg, rgba(0, 0, 0, 0.44) 0, rgba(0, 0, 0, 0) 9px, rgba(255, 255, 255, 0.035) 10px, rgba(0, 0, 0, 0) 11px),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.024) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
-    linear-gradient(168deg, rgba(26, 62, 51, 0.95), rgba(7, 21, 18, 0.98));
+    linear-gradient(168deg, var(--spine, #1a3e33), var(--spine-deep, #071512));
   box-shadow:
     inset -10px 0 16px -14px rgba(0, 0, 0, 0.92),
     0 14px 30px -22px rgba(0, 0, 0, 0.85);
@@ -131,7 +131,7 @@
   inset-inline-start: 0.42rem;
   width: 3px;
   border-radius: 999px;
-  background: #e8c547;
+  background: var(--spine-gild, #e8c547);
   opacity: 0.9;
 }
 

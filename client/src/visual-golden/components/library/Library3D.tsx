@@ -27,7 +27,6 @@ import {
   canReadTextInside,
   displayAuthor,
   displayTitle,
-  hashWorkId,
   type CatalogWork,
 } from "@/visual-golden/services/catalog-library";
 import { categoryLabel } from "@/visual-golden/services/library-catalog-presentation";
@@ -51,6 +50,7 @@ import {
   type StackBand,
   type StackHit,
 } from "@/visual-golden/services/library-stacks";
+import { workCoverIdentity } from "./workCoverIdentity";
 import styles from "./Library3D.module.css";
 
 interface Library3DProps {
@@ -820,7 +820,6 @@ function createLibraryScene(
     for (let index = 0; index < count; index += 1) {
       const work = band.works[index];
       const slot = stackSlot(band, index);
-      const seed = hashWorkId(work.id);
 
       stackPosition.set(slot.x, slot.y, slot.z);
       stackScale.set(
@@ -831,18 +830,7 @@ function createLibraryScene(
       stackMatrix.compose(stackPosition, stackQuaternion, stackScale);
       bookMesh.setMatrixAt(index, stackMatrix);
 
-      const color = new THREE.Color();
-      color.setHSL(
-        (seed % 360) / 360,
-        0.32 + ((seed >>> 5) % 22) / 100,
-        0.2 + ((seed >>> 10) % 14) / 100,
-      );
-      color.offsetHSL(0, -0.14, 0);
-      if (index < band.readableCount) {
-        // The readable copy is the same book, lit by the reading room.
-        color.offsetHSL(0, 0.06, 0.16);
-      }
-      bookMesh.setColorAt(index, color);
+      bookMesh.setColorAt(index, new THREE.Color(workCoverIdentity(work).base));
 
       if (index < band.readableCount) {
         stackPosition.set(
@@ -1691,7 +1679,7 @@ export function Library3D({
         {railOpen ? (
           <div className={styles.railTrack}>
             {visibleWorks.map((work) => {
-              const seed = hashWorkId(work.id);
+              const identity = workCoverIdentity(work);
               const readable = canReadTextInside(work);
               return (
                 <button
@@ -1705,7 +1693,8 @@ export function Library3D({
                   }}
                   style={
                     {
-                      "--spine": `hsl(${(seed % 360)}, 26%, ${18 + (seed % 10)}%)`,
+                      "--spine": identity.base,
+                      "--spine-deep": identity.deep,
                     } as CSSProperties
                   }
                 >

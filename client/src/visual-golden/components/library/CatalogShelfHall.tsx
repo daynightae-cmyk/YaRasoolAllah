@@ -11,6 +11,7 @@ import {
   type CatalogPayload,
   type CatalogWork,
 } from "@/visual-golden/services/catalog-library";
+import { workCoverIdentity } from "./workCoverIdentity";
 import styles from "./CatalogShelfHall.module.css";
 
 interface Props {
@@ -26,10 +27,6 @@ interface Props {
 }
 
 const PAGE_SIZE = 96;
-const SPINE_COLORS = [
-  "#14372f", "#4a2418", "#192947", "#4a1f2c",
-  "#0e3f35", "#5a3a17", "#28324d", "#3f243f",
-];
 
 function normalized(value: string) {
   return value
@@ -263,8 +260,11 @@ export function CatalogShelfHall({ query, initialCategory, onOpen, hideDomainGri
             <div className={styles.books} role="list">
               {pageWorks.map((work) => {
                 const hash = hashWorkId(work.id);
+                const identity = workCoverIdentity(work);
                 const style = {
-                  "--spine": SPINE_COLORS[hash % SPINE_COLORS.length],
+                  "--spine": identity.base,
+                  "--spine-deep": identity.deep,
+                  "--spine-gild": identity.gild,
                   "--height": `${142 + (hash % 54)}px`,
                   "--width": `${50 + (hash % 20)}px`,
                 } as CSSProperties;

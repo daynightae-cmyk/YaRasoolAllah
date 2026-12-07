@@ -768,7 +768,7 @@
   flex: 0 0 7px;
   align-self: stretch;
   border-radius: 4px;
-  background: linear-gradient(180deg, var(--spine, #382410), rgba(0, 0, 0, 0.54));
+  background: linear-gradient(180deg, var(--spine, #382410), var(--spine-deep, #20150b));
   box-shadow:
     inset 1px 0 rgba(255, 255, 255, 0.16),
     inset -1px 0 rgba(0, 0, 0, 0.5);

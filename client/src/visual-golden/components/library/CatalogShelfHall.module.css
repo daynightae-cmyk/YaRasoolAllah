@@ -173,7 +173,7 @@
   border-radius: 4px 7px 5px 4px;
   color: var(--ivory-100);
   background:
-    linear-gradient(90deg, rgba(0,0,0,.23), transparent 18%, rgba(255,255,255,.04) 60%, rgba(0,0,0,.14)),
+    linear-gradient(90deg, rgba(0,0,0,.23), transparent 18%, rgba(255,255,255,.04) 60%, var(--spine-deep, rgba(0,0,0,.14)) 100%),
     var(--spine);
   box-shadow: inset 3px 0 rgba(255,255,255,.025), 2px 5px 8px rgba(0,0,0,.28);
   transition: transform 160ms ease, filter 160ms ease;
@@ -185,7 +185,7 @@
   width: 80%;
   height: 2px;
   flex: none;
-  background: rgba(232,197,71,.7);
+  background: var(--spine-gild, #e8c547);
   box-shadow: 0 5px rgba(232,197,71,.23);
 }
 .bookTitle {
