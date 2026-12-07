@@ -640,8 +640,24 @@
   filter: drop-shadow(0 26px 28px rgba(0, 0, 0, 0.34));
 }
 
+/* The leather boards the leaves are sewn into. A sliver of the work's own
+   binding peeks past the pages, so an opened book rests on its cover rather
+   than floating as two loose sheets. */
+.book::before {
+  content: "";
+  position: absolute;
+  inset: -7px -9px -9px;
+  z-index: 0;
+  border-radius: 12px;
+  background: linear-gradient(155deg, var(--cover-base, #1c3b31), var(--cover-deep, #0a1e18) 72%);
+  box-shadow:
+    0 30px 44px -26px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px rgba(232, 197, 71, 0.34);
+}
+
 .bookLeaf {
   position: relative;
+  z-index: 1;
   min-width: 0;
   min-height: 0;
   display: flex;
@@ -674,37 +690,41 @@
   transform-origin: left center;
 }
 
-/* Central binding: the spine shadow where the leaves meet. */
+/* Central binding: the spine where the leaves are sewn, tinted by the work's
+   own cover identity so the open book matches the volume that was opened. */
 .gutter {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  inset-inline-start: calc(50% - 24px);
-  width: 48px;
+  top: 5px;
+  bottom: 5px;
+  inset-inline-start: calc(50% - 9px);
+  width: 18px;
   pointer-events: none;
   z-index: 3;
+  border-radius: 3px;
   background: linear-gradient(
     90deg,
-    transparent,
-    rgba(70, 42, 14, 0.05) 18%,
-    rgba(70, 42, 14, 0.22) 46%,
-    rgba(46, 26, 6, 0.42) 50%,
-    rgba(70, 42, 14, 0.22) 54%,
-    rgba(70, 42, 14, 0.05) 82%,
-    transparent
+    transparent 0,
+    rgba(0, 0, 0, 0.34) 24%,
+    var(--cover-deep, #0a1e18) 42%,
+    var(--cover-base, #1c3b31) 50%,
+    var(--cover-deep, #0a1e18) 58%,
+    rgba(0, 0, 0, 0.34) 76%,
+    transparent 100%
   );
+  box-shadow: inset 0 0 0 1px rgba(232, 197, 71, 0.26);
 }
 
 .leafFolio {
   position: absolute;
-  bottom: 0.5rem;
+  bottom: 0.42rem;
   inset-inline: 0;
   z-index: 2;
   text-align: center;
   font-size: 0.68rem;
   letter-spacing: 0.06em;
-  color: var(--text-secondary);
-  opacity: 0.7;
+  color: #7a6136;
+  opacity: 0.85;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .leafEnd {
@@ -720,22 +740,30 @@
   animation: none;
 }
 
+/* Real paper: aged ivory leaves with a faint fibre grain and dark ink. The
+   reading desk stays dark emerald, so an opened volume reads as a lit book
+   resting on it — not two dark UI cards. */
 .paper {
   position: relative;
   min-height: 480px;
   padding: clamp(1.6rem, 4vw, 3.4rem) clamp(1.2rem, 3.4vw, 2.8rem);
-  border: 1px solid color-mix(in srgb, var(--border-gold) 78%, transparent);
-  border-radius: 7px 14px 14px 7px;
-  color: var(--text-primary);
+  border: 1px solid rgba(151, 112, 48, 0.32);
+  border-radius: 6px 14px 14px 6px;
+  color: #2c2113;
   background:
-    linear-gradient(90deg, rgba(80, 48, 20, 0.1), transparent 8%, transparent 94%, rgba(80, 48, 20, 0.08)),
-    radial-gradient(circle at 30% 15%, rgba(255, 248, 220, 0.25), transparent 28%),
-    var(--bg-card);
-  box-shadow: inset 12px 0 18px -17px rgba(0, 0, 0, 0.9), 0 2px 0 rgba(255, 255, 255, 0.13), 0 5px 0 rgba(97, 65, 31, 0.2), var(--shadow-card), var(--shadow-gold);
+    radial-gradient(circle at 26% 12%, rgba(255, 253, 245, 0.92), transparent 42%),
+    radial-gradient(circle at 82% 90%, rgba(176, 138, 74, 0.12), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(120, 90, 40, 0.03) 0, rgba(120, 90, 40, 0.03) 1px, transparent 1px, transparent 4px),
+    linear-gradient(180deg, #f8f1de 0%, #f1e6c9 58%, #e9d9b4 100%);
+  box-shadow:
+    inset 12px 0 20px -18px rgba(74, 46, 12, 0.6),
+    inset -1px 0 0 rgba(255, 255, 255, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.4),
+    0 8px 16px -12px rgba(0, 0, 0, 0.6);
   line-height: 2.1;
   transform-style: preserve-3d;
   transform-origin: right center;
-  animation: readerPageTurn 420ms cubic-bezier(.2, .72, .22, 1) both;
+  animation: readerPageTurn 460ms cubic-bezier(.2, .72, .22, 1) both;
 }
 .paper[dir="ltr"] {
   border-radius: 14px 7px 7px 14px;
@@ -745,32 +773,39 @@
    are rounded. Right leaf: spine on its left. Left leaf: spine on its right.
    The left leaf never replays the page-turn animation. */
 .leafRight .paper {
-  border-radius: 7px 14px 14px 7px;
+  border-radius: 6px 14px 14px 6px;
+  transform-origin: left center; /* hinge at the central spine */
 }
 .leafLeft .paper {
-  border-radius: 14px 7px 7px 14px;
+  border-radius: 14px 6px 6px 14px;
+  transform-origin: right center; /* hinge at the central spine */
   animation: none;
-  box-shadow: inset -12px 0 18px -17px rgba(0, 0, 0, 0.9), 0 2px 0 rgba(255, 255, 255, 0.13), 0 5px 0 rgba(97, 65, 31, 0.2), var(--shadow-card);
+  box-shadow:
+    inset -12px 0 20px -18px rgba(74, 46, 12, 0.6),
+    inset 1px 0 0 rgba(255, 255, 255, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.4),
+    0 8px 16px -12px rgba(0, 0, 0, 0.6);
 }
 .leafFolio {
   z-index: 2;
 }
 @keyframes readerPageTurn {
-  from { opacity: 0.64; transform: perspective(1200px) rotateY(7deg) translateX(-5px); }
-  to { opacity: 1; transform: perspective(1200px) rotateY(0) translateX(0); }
+  0% { opacity: 0.5; transform: perspective(1600px) rotateY(12deg) translateX(9px); }
+  55% { opacity: 0.96; }
+  100% { opacity: 1; transform: perspective(1600px) rotateY(0deg) translateX(0); }
 }
 .paper h3 {
   margin: 1.8rem 0 0.8rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--border-panel);
-  color: var(--text-primary);
+  border-bottom: 1px solid rgba(151, 112, 48, 0.36);
+  color: #3a2a12;
   font-family: var(--font-display);
   letter-spacing: 0.04em;
 }
 .paper p {
   margin: 0 0 1.1rem;
   white-space: pre-wrap;
-  color: var(--text-secondary);
+  color: #4a3a22;
 }
 .paper > p,
 .paper > h3 {
@@ -838,8 +873,8 @@
 }
 /* --- Search highlight --- */
 .paper mark {
-  background: rgba(212, 160, 23, 0.35);
-  color: var(--text-primary);
+  background: rgba(212, 160, 23, 0.5);
+  color: #2c2113;
   border-radius: 2px;
   padding: 0 0.12rem;
 }

@@ -242,6 +242,14 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
   const favoriteId = `library:${work.id}`;
   const isFavorite = favorites.some((favorite) => favorite.id === favoriteId);
   const workPath = `/library/work/${encodeURIComponent(work.id)}`;
+  // The open book wears the same binding as its cover, so reading a volume is
+  // continuous with the shelf and the opening — one identity, not two.
+  const coverIdentity = workCoverIdentity(work);
+  const bookVars = {
+    "--cover-base": coverIdentity.base,
+    "--cover-deep": coverIdentity.deep,
+    "--cover-gild": coverIdentity.gild,
+  } as CSSProperties;
 
   useEffect(() => {
     // Focus went into the dialog, so it has to come back out. Previously the
@@ -671,7 +679,7 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
                       next page — a real spread, not one scrolling column. In
                       the RTL reading flow the eye starts on the right leaf and
                       continues onto the left. */}
-                  <div className={styles.book} data-visual="reading-book-spread">
+                  <div className={styles.book} data-visual="reading-book-spread" style={bookVars}>
                     <div className={`${styles.bookLeaf} ${styles.leafRight}`}>
                       <article
                         key={currentPage}
