@@ -22,12 +22,10 @@ import {
   ArrowRight,
   RotateCcw,
   BookOpen,
-  ChevronLeft,
   ChevronRight,
   Star,
   GraduationCap,
   Filter,
-  Sparkles,
 } from "lucide-react";
 import { art } from "@/visual-golden/mock/art";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -52,6 +50,7 @@ import {
   type HadithCorpusStatus,
 } from "@/visual-golden/services/hadith";
 import { HadithCollectionHall } from "@/visual-golden/components/hadith/HadithCollectionHall";
+import { CircularShelf } from "@/visual-golden/components/hadith/CircularShelf";
 import styles from "./HadithPage.module.css";
 
 // Three.js stays out of the initial chunk: the archive loads only when the
@@ -114,8 +113,6 @@ function safeReadBookmarks(): string[] {
     return [];
   }
 }
-
-const COLLECTION_ART = [art.books, art.bookStack, art.mushaf, art.lanternGlow, art.archesNight, art.mushafOpen];
 
 function initialHadithSelection() {
   try {
@@ -588,48 +585,19 @@ export function HadithPage() {
       ) : (
         <>
           {/* ============================================================
-              COLLECTIONS GALLERY — beautiful shelf of the six canonical books
+              COLLECTIONS GALLERY — the six canonical books as a radial
+              emerald-and-gold circular shelf (arc on wide screens, an
+              upright stack on narrow screens).
               ============================================================ */}
           <section id="hadith-collections" className={styles.pad} data-visual="hadith-collection-gallery">
             <SectionHead title="كتب السنة الستة" en="The Six Canonical Collections" href="/library" />
-            <div className={styles.collectionShelf} role="list" aria-label="مصنفات السنة">
-              {COLLECTIONS.map((collection, index) => {
-                const localCount = LOCAL_SAMPLES.filter((s) => s.collectionId === collection.id).length;
-                const isAvailable = localCount > 0;
-                return (
-                  <article
-                    key={collection.id}
-                    className={`${styles.collectionCard} ${!isAvailable ? styles.collectionUnavailable : ""}`}
-                    role="listitem"
-                    onClick={() => setOpenHallId(collection.id)}
-                    tabIndex={0}
-                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpenHallId(collection.id); }}}
-                    aria-label={`افتح قاعة ${collection.nameAr}`}
-                  >
-                    <div className={styles.collectionCover}>
-                      <img src={COLLECTION_ART[index % COLLECTION_ART.length]} alt="" loading="lazy" decoding="async" />
-                      <div className={styles.collectionGlow} aria-hidden="true" />
-                      {!isAvailable && (
-                        <span className={styles.comingSoon}>قريباً — لا عينات محلية بعد</span>
-                      )}
-                    </div>
-                    <div className={styles.collectionBody}>
-                      <h3>{collection.nameAr}</h3>
-                      <p className={styles.collectionCompiler}>{collection.compiler} (ت {collection.deathHijri}هـ)</p>
-                      <div className={styles.collectionMeta}>
-                        <span><BookOpen size={13} aria-hidden="true" /> {collection.totalHadithCount.toLocaleString("ar-EG")} حديثاً — عدد ببليوغرافي</span>
-                        <span><Sparkles size={13} aria-hidden="true" /> {localCount} عينات تطوير محلية</span>
-                      </div>
-                      <p className={styles.collectionDesc}>{collection.descriptionAr}</p>
-                      <div className={styles.collectionAction}>
-                        <span>{isAvailable ? "ادخل القاعة" : "متابعة التطور"}</span>
-                        <ChevronLeft size={14} aria-hidden="true" />
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            <CircularShelf
+              collections={COLLECTIONS}
+              localCountFor={(collectionId) =>
+                LOCAL_SAMPLES.filter((sample) => sample.collectionId === collectionId).length
+              }
+              onOpen={(collectionId) => setOpenHallId(collectionId)}
+            />
           </section>
 
           {/* ============================================================

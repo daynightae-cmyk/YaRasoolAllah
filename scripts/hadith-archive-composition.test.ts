@@ -19,6 +19,8 @@ const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 
 const page = read("client/src/visual-golden/pages/HadithPage.tsx");
 const css = read("client/src/visual-golden/pages/HadithPage.module.css");
+const shelf = read("client/src/visual-golden/components/hadith/CircularShelf.tsx");
+const shelfCss = read("client/src/visual-golden/components/hadith/CircularShelf.module.css");
 
 test("the hero ledger is computed, never typed", () => {
   assert.match(page, /data-visual="hadith-archive-hero"/);
@@ -47,34 +49,40 @@ test("scope tabs sit above the full-width search deck", () => {
 test("the six books are clickable shelf cards carrying real counts", () => {
   assert.match(page, /data-visual="hadith-collection-gallery"/);
   assert.match(page, /كتب السنة الستة/);
-  assert.match(page, /collection\.totalHadithCount\.toLocaleString\("ar-EG"\)/);
-  assert.match(page, /setOpenHallId\(collection\.id\)/);
+  // The gallery delegates to the circular shelf with the real registry and an
+  // opener bound to the hall state.
+  assert.match(page, /<CircularShelf/);
+  assert.match(page, /collections=\{COLLECTIONS\}/);
+  assert.match(page, /onOpen=\{\(collectionId\) => setOpenHallId\(collectionId\)\}/);
   // Local availability is derived per collection, not assumed.
+  assert.match(page, /localCountFor=/);
   assert.match(page, /LOCAL_SAMPLES\.filter/);
-  assert.match(page, /s\.collectionId === collection\.id/);
-  assert.match(page, /\)\.length;/);
-  assert.match(page, /قريباً — لا عينات محلية بعد/);
-  assert.match(css, /\.collectionShelf/);
-  assert.match(css, /\.collectionCard/);
+  assert.match(page, /sample\.collectionId === collectionId/);
+  assert.match(page, /\)\.length/);
+  // The shelf renders the real bibliographic count and the honest coming-soon state.
+  assert.match(shelf, /collection\.totalHadithCount\.toLocaleString\("ar-EG"\)/);
+  assert.match(shelf, /قريباً — لا عينات محلية بعد/);
+  assert.match(shelf, /onOpen\(collection\.id\)/);
+  assert.match(shelfCss, /\.stage/);
+  assert.match(shelfCss, /\.book/);
 });
 
 test("the collections gallery shows six canonical books as clickable halls", () => {
   assert.match(page, /data-visual="hadith-collection-gallery"/);
   assert.match(page, /كتب السنة الستة/);
-  assert.match(page, /COLLECTIONS\.map/);
-  assert.match(page, /setOpenHallId\(collection\.id\)/);
-  assert.match(page, /collectionShelf/);
-  assert.match(page, /collectionCard/);
-  assert.match(page, /collectionCover/);
-  assert.match(page, /collectionBody/);
-  assert.match(page, /collectionMeta/);
-  // Local availability derived per collection.
-  assert.match(page, /LOCAL_SAMPLES\.filter/);
-  assert.match(page, /s\.collectionId === collection\.id/);
-  assert.match(page, /collection\.totalHadithCount\.toLocaleString\("ar-EG"\)/);
-  assert.match(css, /\.collectionShelf/);
-  assert.match(css, /\.collectionCard/);
-  assert.match(css, /\.collectionUnavailable/);
+  assert.match(page, /<CircularShelf/);
+  assert.match(page, /COLLECTIONS/);
+  assert.match(page, /setOpenHallId\(collectionId\)/);
+  // The shelf maps the registry, gates by local availability, and carries a cover + meta.
+  assert.match(shelf, /collections\.map\(\(collection, index\) =>/);
+  assert.match(shelf, /localCountFor\(collection\.id\)/);
+  assert.match(shelf, /onOpen\(collection\.id\)/);
+  assert.match(shelf, /collection\.totalHadithCount\.toLocaleString\("ar-EG"\)/);
+  assert.match(shelfCss, /\.stage/);
+  assert.match(shelfCss, /\.book/);
+  assert.match(shelfCss, /\.cover/);
+  assert.match(shelfCss, /\.metaRow/);
+  assert.match(shelfCss, /\.slotUnavailable/);
 });
 
 test("the browse deck has both rails and a feed of real records", () => {
