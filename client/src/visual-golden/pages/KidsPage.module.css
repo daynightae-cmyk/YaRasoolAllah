@@ -86,11 +86,13 @@
   overflow: hidden;
   padding: clamp(1.35rem, 3vw, 2.2rem) 1.3rem 1.15rem;
   color: #173c32;
-  background: radial-gradient(circle at 88% 10%, #e6f3d9 0, transparent 32%),
-    radial-gradient(circle at 10% 85%, #d8eeee 0, transparent 34%),
-    linear-gradient(135deg, #fffdf3, #f5f6e9);
+  background: radial-gradient(circle at 86% 6%, #ffe4ad 0, transparent 34%),
+    radial-gradient(circle at 6% 92%, #c9ece3 0, transparent 38%),
+    linear-gradient(135deg, #fffdf4, #eef5e1);
 }
-/* Cinematic oasis world plate (2026 pack) under the parchment wash. */
+/* Cinematic oasis world plate (2026 pack) under the parchment wash. Kept
+   present enough to read as a living scene (sunlit children, lanterns) rather
+   than a pale fog, while the cream scrim below protects the copy. */
 .gardenWorld {
   position: absolute;
   inset: 0;
@@ -98,8 +100,8 @@
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
-  opacity: 0.28;
-  filter: saturate(0.8) brightness(1.05);
+  opacity: 0.42;
+  filter: saturate(1.08) brightness(1.02) contrast(1.03);
   pointer-events: none;
   z-index: 0;
 }
@@ -449,9 +451,10 @@
   z-index: 0;
   background: linear-gradient(
     270deg,
-    rgba(255, 253, 243, 0.94) 0%,
-    rgba(255, 253, 243, 0.66) 52%,
-    rgba(255, 253, 243, 0.22) 100%
+    rgba(255, 253, 243, 0.95) 0%,
+    rgba(255, 253, 243, 0.82) 36%,
+    rgba(255, 253, 243, 0.44) 66%,
+    rgba(255, 253, 243, 0.16) 100%
   );
   pointer-events: none;
 }
@@ -737,6 +740,16 @@
       "ctas"
       "ledger"
       "tabs";
+  }
+  /* When the hero stacks, the copy spans the full width, so the horizontal
+     scrim no longer protects it — use a top-weighted vertical scrim instead. */
+  .heroShade {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 253, 243, 0.9) 0%,
+      rgba(255, 253, 243, 0.8) 58%,
+      rgba(255, 253, 243, 0.58) 100%
+    );
   }
   .exploreGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .safetyBand { grid-template-columns: minmax(0, 1fr); }
