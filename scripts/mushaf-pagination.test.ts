@@ -68,3 +68,40 @@ test("the page-turn corner never swallows the click of a verse", () => {
   assert.match(bookSource, /const verseAt = \(x: number, y: number\)/);
   assert.match(bookSource, /if \(verse\) \{\s*verse\.click\(\);/);
 });
+
+test("a mushaf page is fitted to the leaf, never hidden behind a scrollbar", () => {
+  // The reader once measured 220px tall with 198px of text inside a 76px
+  // window: verses were cut off and the page became an inner scroll area.
+  // A printed page does not scroll - the text shrinks to fit the leaf.
+  const versesRule = bookCss.match(/\.verses\s*\{([\s\S]*?)\}/);
+  assert.ok(versesRule, "the verse block must be styled");
+  assert.match(versesRule[1], /overflow:\s*hidden/);
+  assert.doesNotMatch(versesRule[1], /overflow:\s*auto/);
+  assert.match(bookSource, /function useLeafFit/);
+  assert.match(bookSource, /box\.clientHeight/);
+  assert.match(bookSource, /box\.scrollHeight/);
+  assert.match(bookSource, /data-mushaf-fit/);
+});
+
+test("a phone shows one whole leaf instead of two clipped halves", () => {
+  assert.match(bookSource, /const SINGLE_LEAF_QUERY = "\(max-width: 640px\)"/);
+  assert.match(bookSource, /const perSpread = singleLeaf \? 1 : 2/);
+  assert.match(bookCss, /\.baseSpread\.singleLeaf\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  // The spread pages and the position index both follow perSpread.
+  assert.match(bookSource, /const currentRight = pageAt\(spreadIndex, 0\)/);
+  assert.doesNotMatch(bookSource, /pages\[spreadIndex \* 2\]/);
+});
+
+test("the phone font rule keeps the fitted scale instead of overriding it", () => {
+  // The mobile rule once set font-size from the reader's scale alone, which
+  // silently discarded the measured fit and clipped every zoomed page.
+  const mobile = bookCss.match(/@media \(max-width: 600px\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(mobile, "the phone typography block must exist");
+  assert.match(mobile[1], /--mushaf-density-fit/);
+});
+
+test("bigger print means fewer verses per page, not smaller text", () => {
+  assert.match(bookSource, /const density = Math\.max\(/);
+  assert.match(bookSource, /\(fontScale \/ 1\) \* \(lineHeight \/ 2\.35\)/);
+  assert.match(bookSource, /budget: Math\.round\(base\.budget \/ density\)/);
+});

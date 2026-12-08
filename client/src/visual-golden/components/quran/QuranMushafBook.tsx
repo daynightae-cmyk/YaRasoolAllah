@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -50,8 +51,136 @@ interface DragState {
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const settle = (value: number) => 1 - Math.pow(1 - value, 3);
 
-function useReducedMotion() {
-  const [systemReduced, setSystemReduced] = useState(() =>
+/** A phone shows one full leaf, not two half columns of clipped text. */
+const SINGLE_LEAF_QUERY = "(max-width: 640px)";
+
+function useSingleLeaf() {
+  const [single, setSingle] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(SINGLE_LEAF_QUERY).matches,
+  );
+  useEffect(() => {
+    const media = window.matchMedia(SINGLE_LEAF_QUERY);
+    const update = () => setSingle(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  return single;
+}
+
+/**
+ * Fit the leaf, never the scrollbar.
+ *
+ * A printed mushaf page does not scroll: the verse block shrinks until every
+ * ayah of the page is visible inside the leaf. The scale is found by binary
+ * search against the real rendered text, so the page fills the leaf without
+ * hiding a verse and without shrinking text further than necessary.
+ */
+function useLeafFit(enabled: boolean, shownText: string) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState(1);
+  const lastFit = useRef(1);
+
+  useLayoutEffect(() => {
+    if (!enabled) return;
+    const box = ref.current;
+    if (!box) return;
+    const paper = box.parentElement;
+    let cancelled = false;
+
+    const apply = (scale: number) => {
+      box.style.setProperty("--mushaf-density-fit", scale.toFixed(3));
+      box.style.setProperty("--mushaf-density-gap", `${Math.max(0.45, 0.9 * scale).toFixed(2)}rem`);
+      // Force a synchronous reflow so the next scrollHeight read describes the
+      // page at this exact scale instead of the previous one.
+      void box.getBoundingClientRect().height;
+      return box.scrollHeight;
+    };
+
+    const measure = () => {
+      if (cancelled || !box.isConnected) return;
+      const available = box.clientHeight;
+      if (available <= 0) return;
+
+      const fits = (scale: number) => apply(scale) <= available + 1;
+
+      // 1. Shrink proportionally until the page fits; this is only a bracket.
+      let scale = 1;
+      let lastOverflow = 1;
+      for (let pass = 0; pass < 8; pass += 1) {
+        const needed = apply(scale);
+        if (needed <= available + 1) break;
+        lastOverflow = scale;
+        scale = Math.max(0.32, scale * ((available - 2) / needed));
+      }
+
+      // 2. Grow back with a binary search so the text is as large as the leaf
+      //    allows: the proportional pass alone left large empty margins.
+      if (scale < lastOverflow) {
+        let low = scale;
+        let high = lastOverflow;
+        if (fits(high)) {
+          low = high;
+        } else {
+          for (let pass = 0; pass < 9; pass += 1) {
+            const mid = (low + high) / 2;
+            if (fits(mid)) low = mid;
+            else high = mid;
+          }
+        }
+        scale = low;
+      }
+
+      // 3. Never leave the last row clipped.
+      for (let pass = 0; pass < 6 && !fits(scale); pass += 1) {
+        scale = Math.max(0.32, scale * 0.97);
+      }
+      apply(scale);
+      if (Math.abs(scale - lastFit.current) > 0.002) {
+        lastFit.current = scale;
+        setFit(scale);
+      }
+    };
+
+    const frame = requestAnimationFrame(measure);
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    observer?.observe(box);
+    if (paper) observer?.observe(paper);
+    // Web fonts land after first paint and reflow the page without resizing any
+    // observed box: measure again when the font set changes, or the fitted page
+    // overflowed its leaf.
+    const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
+    const onFonts = () => {
+      if (!cancelled) requestAnimationFrame(measure);
+    };
+    fonts?.ready.then(onFonts).catch(() => {});
+    fonts?.addEventListener?.("loadingdone", onFonts);
+    // The reader's own zoom/line-height controls restyle the page without
+    // resizing it. Watch the page element only: our own fit is written on the
+    // verse block, so this observer never re-triggers itself.
+    const mutations = typeof MutationObserver !== "undefined" && paper
+      ? new MutationObserver(() => { if (!cancelled) requestAnimationFrame(measure); })
+      : null;
+    if (paper) {
+      mutations?.observe(paper, {
+        attributes: true,
+        attributeFilter: ["style"],
+        subtree: false,
+      });
+    }
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      fonts?.removeEventListener?.("loadingdone", onFonts);
+      mutations?.disconnect();
+    };
+  }, [enabled, shownText, ref]);
+
+  return { ref, fit };
+}
+
+function useReducedMotion() {  const [systemReduced, setSystemReduced] = useState(() =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [userReduced, setUserReduced] = useState(false);
@@ -108,12 +237,14 @@ function PageFace({
   interactive = true,
 }: PageFaceProps) {
   const pageTextLength = page?.verses.reduce((sum, verse) => sum + verse.arabic.length, 0) ?? 0;
-  const densityFit = pageTextLength > 760 ? Math.max(0.64, 760 / pageTextLength) : 1;
+  const { ref: versesRef, fit } = useLeafFit(!back && Boolean(page), page?.verses.map((verse) => verse.arabic).join(" ") ?? "");
   const isOpening = chapterNumber === 1;
   const style = {
     "--mushaf-font-scale": fontScale,
     "--mushaf-line-height": lineHeight,
-    "--mushaf-density-fit": densityFit,
+    "--mushaf-density-fit": fit,
+    "--mushaf-density-gap": `${Math.max(0.45, 0.9 * fit).toFixed(2)}rem`,
+    "--mushaf-page-weight": pageTextLength,
   } as CSSProperties;
 
   return (
@@ -153,8 +284,10 @@ function PageFace({
       </div>
 
       <div
+        ref={versesRef}
         className={`${styles.verses} ${isOpening ? styles.openingVerses : ""}`}
         style={style}
+        data-mushaf-fit={fit.toFixed(3)}
       >
         {page ? page.verses.map((verse) => (
           <button
@@ -201,12 +334,25 @@ export function QuranMushafBook({
   fontScale,
   lineHeight,
 }: QuranMushafBookProps) {
-  const maxVersesPerPage = chapterNumber === 1 ? 4 : 5;
-  const pages = useMemo(
-    () => buildMushafReadingPages(verses, 360, maxVersesPerPage),
-    [verses, maxVersesPerPage],
+  const singleLeaf = useSingleLeaf();
+  const perSpread = singleLeaf ? 1 : 2;
+  // Typography is the reader's choice. Bigger print means fewer verses on a
+  // page, exactly like a printed mushaf — never shrunken text to force a fit.
+  const density = Math.max(
+    0.55,
+    (fontScale / 1) * (lineHeight / 2.35),
   );
-  const spreadCount = Math.max(1, Math.ceil(pages.length / 2));
+  const base = singleLeaf ? { budget: 330, max: 4 } : { budget: 360, max: chapterNumber === 1 ? 4 : 5 };
+  const weights = {
+    budget: Math.round(base.budget / density),
+    max: Math.max(1, Math.min(base.max, Math.round(base.max / density))),
+  };
+  const pages = useMemo(
+    () => buildMushafReadingPages(verses, weights.budget, weights.max),
+    [verses, weights.budget, weights.max],
+  );
+  const pageAt = (spread: number, column: number) => pages[spread * perSpread + column];
+  const spreadCount = Math.max(1, Math.ceil(pages.length / perSpread));
   const [spreadIndex, setSpreadIndex] = useState(() => spreadForAyah(pages, selectedAyah));
   const [turn, setTurn] = useState<TurnState | null>(null);
   const bookRef = useRef<HTMLDivElement>(null);
@@ -220,16 +366,15 @@ export function QuranMushafBook({
   previousChapterRef.current = onPreviousChapter;
   nextChapterRef.current = onNextChapter;
   const { reduced, userReduced, setUserReduced, systemReduced } = useReducedMotion();
-
   const selectSpreadPosition = useCallback((index: number) => {
-    const page = pages[index * 2] ?? pages[index * 2 + 1];
+    const page = pages[index * perSpread] ?? pages[index * perSpread + 1];
     if (page) selectRef.current(page.firstAyah);
-  }, [pages]);
+  }, [pages, perSpread]);
 
   useEffect(() => {
     if (turn) return;
-    setSpreadIndex(Math.min(spreadForAyah(pages, selectedAyah), spreadCount - 1));
-  }, [pages, selectedAyah, spreadCount, turn]);
+    setSpreadIndex(Math.min(spreadForAyah(pages, selectedAyah, perSpread), spreadCount - 1));
+  }, [pages, selectedAyah, spreadCount, turn, perSpread]);
 
   const finishTurn = useCallback((target: number) => {
     setSpreadIndex(target);
@@ -370,10 +515,10 @@ export function QuranMushafBook({
     startTurn(distance > 0 ? 1 : -1);
   };
 
-  const currentRight = pages[spreadIndex * 2];
-  const currentLeft = pages[spreadIndex * 2 + 1];
-  const targetRight = turn ? pages[turn.to * 2] : undefined;
-  const targetLeft = turn ? pages[turn.to * 2 + 1] : undefined;
+  const currentRight = pageAt(spreadIndex, 0);
+  const currentLeft = pageAt(spreadIndex, 1);
+  const targetRight = turn ? pageAt(turn.to, 0) : undefined;
+  const targetLeft = turn ? pageAt(turn.to, 1) : undefined;
   const visualProgress = turn ? (turn.dragging ? turn.progress : settle(turn.progress)) : 0;
   const angle = visualProgress * 180;
   const lift = Math.sin(visualProgress * Math.PI);
@@ -425,11 +570,15 @@ export function QuranMushafBook({
         <div className={styles.pageStack} aria-hidden="true" />
         <div className={styles.cover} aria-hidden="true" />
         <div className={styles.ribbon} aria-hidden="true" />
-        <div className={styles.baseSpread} data-visual="quran-spread">
+        <div
+          className={`${styles.baseSpread} ${singleLeaf ? styles.singleLeaf : ""}`}
+          data-visual="quran-spread"
+          data-leaves={perSpread}
+        >
           <PageFace {...sharedFaceProps} page={baseRight} side="right" />
-          <PageFace {...sharedFaceProps} page={baseLeft} side="left" />
+          {singleLeaf ? null : <PageFace {...sharedFaceProps} page={baseLeft} side="left" />}
         </div>
-        <div className={styles.gutter} aria-hidden="true"><span /></div>
+        {singleLeaf ? null : <div className={styles.gutter} aria-hidden="true"><span /></div>}
 
         {turn ? (
           <>
@@ -512,8 +661,8 @@ export function QuranMushafBook({
             disabled={Boolean(turn)}
           >
             {Array.from({ length: spreadCount }, (_, index) => {
-              const right = pages[index * 2];
-              const left = pages[index * 2 + 1];
+              const right = pageAt(index, 0);
+              const left = pageAt(index, 1);
               return (
                 <option key={index} value={index}>
                   {index + 1} / {spreadCount} · {right?.firstAyah ?? "—"}–{left?.lastAyah ?? right?.lastAyah ?? "—"}

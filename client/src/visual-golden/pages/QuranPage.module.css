@@ -1441,8 +1441,10 @@
 /* --- Reader column --- */
 .reader {
   gap: 0.4rem;
-  --mushaf-book-height: clamp(206px, 22vh, 260px);
-  --mushaf-paper-padding: 0.65rem 1.15rem;
+  /* The mushaf is the desk: it gets a real page height, not a 220px strip.
+     A spread page must hold its verses without an inner scrollbar. */
+  --mushaf-book-height: clamp(340px, 46vh, 520px);
+  --mushaf-paper-padding: 0.8rem 1.35rem 1.1rem;
 }
 .sheetHead { padding: 0.35rem 0.55rem; border-radius: var(--radius-lg); }
 .sheetTitle {

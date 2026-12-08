@@ -51,7 +51,8 @@ export function buildMushafReadingPages<T extends MushafVerseLike>(
 export function spreadForAyah<T extends MushafVerseLike>(
   pages: readonly MushafReadingPage<T>[],
   ayah: number,
+  perSpread = 2,
 ): number {
   const pageIndex = pages.findIndex((page) => page.verses.some((verse) => verse.ayah === ayah));
-  return Math.max(0, Math.floor(Math.max(0, pageIndex) / 2));
+  return Math.max(0, Math.floor(Math.max(0, pageIndex) / Math.max(1, perSpread)));
 }

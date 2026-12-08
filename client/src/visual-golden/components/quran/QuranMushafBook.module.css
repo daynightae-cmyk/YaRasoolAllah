@@ -77,6 +77,14 @@
   overflow: hidden;
   z-index: 1;
 }
+/* One leaf fills the case on a phone: a half-width column would clip every
+   ayah, so the single-leaf spread takes the full opening instead. */
+.baseSpread.singleLeaf {
+  grid-template-columns: minmax(0, 1fr);
+}
+.baseSpread.singleLeaf .paper {
+  border-radius: 1rem;
+}
 
 .binding {
   position: absolute;
@@ -187,7 +195,12 @@
   .book .pageHeading { padding-inline: 0; gap: .2rem; margin-bottom: .5rem; }
   .book .pageHeading span { font-size: .9rem; }
   .book .pageHeading small { font-size: .55rem; }
-  .book .ayah { font-size: calc(1.25rem * var(--mushaf-font-scale, 1)); margin-inline: 0; }
+  .book .ayah {
+    font-size: calc(
+      1.25rem * var(--mushaf-font-scale, 1) * var(--mushaf-density-fit, 1)
+    );
+    margin-inline: 0;
+  }
   .openingCrest { height: 35px; }
 }
 
@@ -227,11 +240,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
+  gap: var(--mushaf-density-gap, 0.9rem);
   flex: 1;
   min-height: 0;
-  overflow: auto;
+  /* A printed page does not scroll: the text is fitted to the leaf instead of
+     hiding verses behind an inner scrollbar. The bottom padding keeps the last
+     line clear of the folio. */
+  overflow: hidden;
   padding-top: 0.4rem;
+  padding-bottom: 1.35rem;
 }
 
 .ayah {
