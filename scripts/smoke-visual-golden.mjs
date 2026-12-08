@@ -475,23 +475,72 @@ try {
       diagnostics.theatreTransport = remoteState;
     }
     if (item.path === "/quran") {
-      await waitFor(session, 'document.querySelectorAll(\'[id^="quran-ayah-1-"]\').length === 7', `${item.name} verified verses`);
+      // The mushaf is a paper book: a phone shows one leaf, a desk shows a
+      // spread, so the DOM holds only the pages currently visible. Gate on the
+      // real contract instead of a hardcoded button count: the surah is fully
+      // paginated, the visible leaf is present, and no verse is clipped.
+      const mushafReady = `(() => {
+        const mushaf = document.querySelector('[data-visual="quran-mushaf"]');
+        if (!mushaf) return false;
+        const leaves = mushaf.querySelectorAll('[data-quran-page]');
+        if (!leaves.length) return false;
+        if (Number(mushaf.getAttribute('data-verse-count')) !== 7) return false;
+        // The verse block is flex:1 with overflow hidden, so scrollHeight is the
+        // padded box and cannot report a clipped page. Compare the rows with the
+        // block's padding box instead; the bottom padding belongs to the folio.
+        const rowsFit = (verses) => {
+          const kids = [...verses.children];
+          if (!kids.length) return false;
+          const box = verses.getBoundingClientRect();
+          const cs = getComputedStyle(verses);
+          const top = box.top + parseFloat(cs.paddingTop || '0');
+          const bottom = box.bottom - parseFloat(cs.paddingBottom || '0');
+          const rows = kids.map((kid) => kid.getBoundingClientRect());
+          return Math.min(...rows.map((row) => row.top)) >= top - 0.5
+            && Math.max(...rows.map((row) => row.bottom)) <= bottom + 0.5;
+        };
+        return [...leaves].every((leaf) => {
+          const verses = leaf.querySelector('[class*="_verses_"]');
+          return verses && verses.querySelectorAll('button').length > 0
+            && verses.hasAttribute('data-mushaf-fit') && rowsFit(verses);
+        });
+      })()`;
+      await waitFor(session, mushafReady, `${item.name} verified verses`);
       const quranGeometry = await evaluate(session, `(() => {
         const reader = document.querySelector('section[aria-label="مصحف القراءة"]');
+        const mushaf = document.querySelector('[data-visual="quran-mushaf"]');
         const catalog = document.getElementById("quran-surah-nav");
         const bounds = reader?.getBoundingClientRect().toJSON();
+        const leaf = mushaf?.querySelector('[data-quran-page]');
+        const verseBlock = leaf?.querySelector('[class*="_verses_"]');
+        const rowsFit = (verses) => {
+          const kids = [...verses.children];
+          if (!kids.length) return false;
+          const box = verses.getBoundingClientRect();
+          const cs = getComputedStyle(verses);
+          const top = box.top + parseFloat(cs.paddingTop || '0');
+          const bottom = box.bottom - parseFloat(cs.paddingBottom || '0');
+          const rows = kids.map((kid) => kid.getBoundingClientRect());
+          return Math.min(...rows.map((row) => row.top)) >= top - 0.5
+            && Math.max(...rows.map((row) => row.bottom)) <= bottom + 0.5;
+        };
         return {
           viewport: innerWidth,
           documentWidth: document.documentElement.scrollWidth,
           reader: bounds,
           catalogTop: catalog?.getBoundingClientRect().top,
-          verseCount: reader?.querySelectorAll('button[id^="quran-ayah-1-"]').length,
+          verseCount: Number(mushaf?.getAttribute('data-verse-count') ?? 0),
+          pageCount: Number(mushaf?.getAttribute('data-page-count') ?? 0),
+          spreadCount: Number(mushaf?.getAttribute('data-spread-count') ?? 0),
+          visibleLeaves: mushaf?.querySelectorAll('[data-quran-page]').length ?? 0,
+          leafClipped: verseBlock ? !rowsFit(verseBlock) : null,
           search: Boolean(document.getElementById("quran-verse-search")),
           theme: document.querySelector(".vg-shell")?.getAttribute("data-theme"),
           lang: document.querySelector(".vg-shell")?.getAttribute("data-lang")
         };
       })()`);
-      if (!quranGeometry.reader || quranGeometry.reader.left < -1 || quranGeometry.reader.right > quranGeometry.viewport + 1 || quranGeometry.documentWidth > quranGeometry.viewport + 1 || quranGeometry.verseCount !== 7 || !quranGeometry.search || quranGeometry.theme !== (item.theme ?? "dark") || quranGeometry.lang !== (item.lang ?? "ar") || (item.width <= 1100 && !(quranGeometry.reader.top < quranGeometry.catalogTop))) {
+      const expectedLeaves = item.width <= 640 ? 1 : 2;
+      if (!quranGeometry.reader || quranGeometry.reader.left < -1 || quranGeometry.reader.right > quranGeometry.viewport + 1 || quranGeometry.documentWidth > quranGeometry.viewport + 1 || quranGeometry.verseCount !== 7 || quranGeometry.spreadCount < 1 || quranGeometry.visibleLeaves !== expectedLeaves || quranGeometry.leafClipped !== false || !quranGeometry.search || quranGeometry.theme !== (item.theme ?? "dark") || quranGeometry.lang !== (item.lang ?? "ar") || (item.width <= 1100 && !(quranGeometry.reader.top < quranGeometry.catalogTop))) {
         throw new Error(`${item.name} Quran reader failed: ${JSON.stringify(quranGeometry)}`);
       }
       diagnostics.geometry = quranGeometry;

@@ -72,14 +72,32 @@ function useSingleLeaf() {
  * Fit the leaf, never the scrollbar.
  *
  * A printed mushaf page does not scroll: the verse block shrinks until every
- * ayah of the page is visible inside the leaf. The scale is found by binary
- * search against the real rendered text, so the page fills the leaf without
- * hiding a verse and without shrinking text further than necessary.
+ * ayah of the page is visible inside the leaf.
+ *
+ * Three rules make this correct, and each one fixes a real past failure:
+ *
+ *  1. This hook is the **only** writer of `--mushaf-density-fit`. React used to
+ *     render it from state too, so the style prop and the measurement overwrote
+ *     each other and every probe read the wrong page.
+ *  2. Only the leaf and the verse block are observed — never the ayahs. The
+ *     block's height comes from the flex column (`flex: 1`), so it does not move
+ *     when the type changes, but an ayah does. Observing ayahs made the hook's
+ *     own write retrigger the fit, and two interleaved searches then chased each
+ *     other's numbers downward instead of settling.
+ *  3. Nothing is believed until it holds still. A probe is accepted only when the
+ *     requested font-size is on screen *and* the measured height is unchanged
+ *     from the previous frame, and an "already fitted" page is accepted only when
+ *     a second frame agrees. Chrome applies `font-size` at once but re-flows
+ *     after the web face swaps, and a stale read of either was enough to lock a
+ *     page in clipped or half-empty for the rest of the visit.
+ *
+ * The search itself bisects *fits / does not fit* over the whole range instead of
+ * dividing. The curve has wrap cliffs — an ayah that re-flows from two lines to
+ * three costs a whole line at once — so the honest answer is the largest scale
+ * that was measured to fit, even when that leaves balanced margins.
  */
-function useLeafFit(enabled: boolean, shownText: string) {
+function useLeafFit(enabled: boolean, textSignature: string) {
   const ref = useRef<HTMLDivElement>(null);
-  const [fit, setFit] = useState(1);
-  const lastFit = useRef(1);
 
   useLayoutEffect(() => {
     if (!enabled) return;
@@ -87,98 +105,287 @@ function useLeafFit(enabled: boolean, shownText: string) {
     if (!box) return;
     const paper = box.parentElement;
     let cancelled = false;
+    let raf = 0;
+    let running = false;
+    let rerun = false;
+
+    const FLOOR = 0.32;
+    const CEILING = 1;
+    // Leave a hair of headroom so rounding at the folio can never clip a line.
+    const HEADROOM = 0.985;
+    // A page whose text fills this much of the leaf is already fitted; the band
+    // is hysteresis, so a page that re-wraps by one line cannot ping-pong.
+    const FILL_MIN = 0.94;
+
+    const firstAyah = () => box.firstElementChild as HTMLElement | null;
+
+    const availableHeight = () => {
+      const cs = getComputedStyle(box);
+      return box.clientHeight - parseFloat(cs.paddingTop || "0") - parseFloat(cs.paddingBottom || "0");
+    };
+
+    /**
+     * Laid-out height of the page.
+     *
+     * Every ayah is `flex-shrink: 0`, so its border box is its real height; the
+     * rows plus the gaps describe the page exactly. `scrollHeight` is not used:
+     * it reports the padded scroll box, where an overfull page looks the same as
+     * one that exactly fits.
+     */
+    const contentHeight = () => {
+      const kids = box.children;
+      if (!kids.length) return 0;
+      const gap = parseFloat(getComputedStyle(box).rowGap || "0") || 0;
+      let sum = 0;
+      for (const kid of kids) sum += (kid as HTMLElement).getBoundingClientRect().height;
+      return sum + gap * Math.max(0, kids.length - 1);
+    };
+
+    const currentFit = () => {
+      const value = Number(box.style.getPropertyValue("--mushaf-density-fit"));
+      return Number.isFinite(value) && value > 0 ? value : 1;
+    };
 
     const apply = (scale: number) => {
       box.style.setProperty("--mushaf-density-fit", scale.toFixed(3));
       box.style.setProperty("--mushaf-density-gap", `${Math.max(0.45, 0.9 * scale).toFixed(2)}rem`);
-      // Force a synchronous reflow so the next scrollHeight read describes the
-      // page at this exact scale instead of the previous one.
-      void box.getBoundingClientRect().height;
-      return box.scrollHeight;
+      box.setAttribute("data-mushaf-fit", scale.toFixed(3));
     };
 
-    const measure = () => {
-      if (cancelled || !box.isConnected) return;
-      const available = box.clientHeight;
-      if (available <= 0) return;
+    /** Type size for the ayah with neither the reader scale nor the fit applied. */
+    let baseType = 0;
+    const readBaseType = () => {
+      const probe = firstAyah();
+      if (!probe) return;
+      const fit = Number(box.style.getPropertyValue("--mushaf-density-fit")) || 1;
+      const px = parseFloat(getComputedStyle(probe).fontSize);
+      if (Number.isFinite(px) && px > 0) baseType = px / fit;
+    };
 
-      const fits = (scale: number) => apply(scale) <= available + 1;
+    /** Height of a verse block (live box or probe clone): rows plus gaps. */
+    const heightOf = (el: HTMLElement) => {
+      const kids = el.children;
+      if (!kids.length) return 0;
+      const gap = parseFloat(getComputedStyle(el).rowGap || "0") || 0;
+      let sum = 0;
+      for (const kid of kids) sum += (kid as HTMLElement).getBoundingClientRect().height;
+      return sum + gap * Math.max(0, kids.length - 1);
+    };
 
-      // 1. Shrink proportionally until the page fits; this is only a bracket.
-      let scale = 1;
-      let lastOverflow = 1;
-      for (let pass = 0; pass < 8; pass += 1) {
-        const needed = apply(scale);
-        if (needed <= available + 1) break;
-        lastOverflow = scale;
-        scale = Math.max(0.32, scale * ((available - 2) / needed));
-      }
+    /**
+     * Build an off-screen copy of the verse block for measuring.
+     *
+     * Probing the live page would make the text visibly jump through every scale
+     * the search tries. The clone sits inside the same leaf at the same width —
+     * so Arabic re-wraps identically — hidden and inert; only its settled height
+     * is read, and it is removed when the search finishes.
+     */
+    const buildProbe = () => {
+      const clone = box.cloneNode(true) as HTMLElement;
+      clone.removeAttribute("id");
+      clone.removeAttribute("data-mushaf-fit");
+      clone.setAttribute("aria-hidden", "true");
+      clone.setAttribute("data-mushaf-probe", "true");
+      clone.style.setProperty("position", "absolute");
+      clone.style.setProperty("inset-inline-start", "0");
+      clone.style.setProperty("top", "0");
+      clone.style.setProperty("width", `${box.clientWidth}px`);
+      clone.style.setProperty("visibility", "hidden");
+      clone.style.setProperty("pointer-events", "none");
+      for (const el of clone.querySelectorAll("[id]")) el.removeAttribute("id");
+      for (const el of clone.querySelectorAll<HTMLElement>("[tabindex]")) el.tabIndex = -1;
+      return clone;
+    };
 
-      // 2. Grow back with a binary search so the text is as large as the leaf
-      //    allows: the proportional pass alone left large empty margins.
-      if (scale < lastOverflow) {
-        let low = scale;
-        let high = lastOverflow;
-        if (fits(high)) {
-          low = high;
-        } else {
-          for (let pass = 0; pass < 9; pass += 1) {
-            const mid = (low + high) / 2;
-            if (fits(mid)) low = mid;
-            else high = mid;
-          }
+    /**
+     * Apply a scale to the clone and report the height the page really has at it.
+     *
+     * `font-size` is applied synchronously, so a matching computed size proves
+     * the scale took effect. The frames after that are for the line boxes to
+     * re-flow — the window where a stale read would otherwise lie.
+     */
+    const probe = (clone: HTMLElement, scale: number, done: (height: number) => void) => {
+      clone.style.setProperty("--mushaf-density-fit", scale.toFixed(3));
+      clone.style.setProperty("--mushaf-density-gap", `${Math.max(0.45, 0.9 * scale).toFixed(2)}rem`);
+      let frames = 0;
+      let previous = -1;
+      const step = () => {
+        if (cancelled) return;
+        frames += 1;
+        const probeAyah = clone.firstElementChild as HTMLElement | null;
+        const px = probeAyah ? parseFloat(getComputedStyle(probeAyah).fontSize) : NaN;
+        const styled = baseType <= 0 || (Number.isFinite(px) && Math.abs(px - baseType * scale) <= 0.2);
+        const height = heightOf(clone);
+        // The height must have stopped moving: a face that swaps mid-search
+        // re-flows the rows a frame later, and a single stable read of that
+        // stale layout is what made a search settle on the wrong scale.
+        const steady = Math.abs(height - previous) <= 0.5;
+        if ((styled && steady && frames >= 3) || frames > 20) {
+          done(height);
+          return;
         }
-        scale = low;
-      }
+        previous = height;
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
 
-      // 3. Never leave the last row clipped.
-      for (let pass = 0; pass < 6 && !fits(scale); pass += 1) {
-        scale = Math.max(0.32, scale * 0.97);
-      }
-      apply(scale);
-      if (Math.abs(scale - lastFit.current) > 0.002) {
-        lastFit.current = scale;
-        setFit(scale);
+    const finish = () => {
+      running = false;
+      if (rerun) {
+        rerun = false;
+        run();
       }
     };
 
-    const frame = requestAnimationFrame(measure);
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
-    observer?.observe(box);
-    if (paper) observer?.observe(paper);
-    // Web fonts land after first paint and reflow the page without resizing any
-    // observed box: measure again when the font set changes, or the fitted page
-    // overflowed its leaf.
-    const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
-    const onFonts = () => {
-      if (!cancelled) requestAnimationFrame(measure);
-    };
-    fonts?.ready.then(onFonts).catch(() => {});
-    fonts?.addEventListener?.("loadingdone", onFonts);
-    // The reader's own zoom/line-height controls restyle the page without
-    // resizing it. Watch the page element only: our own fit is written on the
-    // verse block, so this observer never re-triggers itself.
-    const mutations = typeof MutationObserver !== "undefined" && paper
-      ? new MutationObserver(() => { if (!cancelled) requestAnimationFrame(measure); })
-      : null;
-    if (paper) {
-      mutations?.observe(paper, {
-        attributes: true,
-        attributeFilter: ["style"],
-        subtree: false,
+    /**
+     * Bisect the largest scale the page has been *seen* to fit.
+     *
+     * The scale→height curve is monotone but not proportional — every ayah has a
+     * minimum line box and Arabic re-wraps as the type changes — so a direct
+     * division overshoots and a bracket capped at the estimate under-fills the
+     * leaf. The search therefore spans the full range and only ever accepts a
+     * page it measured as fitting.
+     */
+    const converge = (available: number) => {
+      const clone = buildProbe();
+      (paper ?? box.parentElement)?.appendChild(clone);
+      const settle = (scale: number) => {
+        apply(scale);
+        clone.remove();
+        finish();
+      };
+
+      probe(clone, FLOOR, (floorHeight) => {
+        if (cancelled) return settle(FLOOR);
+        if (floorHeight > available) {
+          // Even the legibility floor overflows: keep it rather than shrink past
+          // the point where the text can still be read.
+          return settle(FLOOR);
+        }
+        probe(clone, CEILING, (fullHeight) => {
+          if (cancelled) return settle(FLOOR);
+          if (fullHeight > 0 && fullHeight <= available) return settle(CEILING);
+
+          let low = FLOOR;
+          let high = CEILING;
+          let steps = 0;
+          const next = () => {
+            if (cancelled) return settle(low);
+            if (steps >= 7 || high - low < 0.008) return settle(low);
+            steps += 1;
+            const mid = (low + high) / 2;
+            probe(clone, mid, (height) => {
+              if (height > 0 && height <= available) low = mid;
+              else high = mid;
+              next();
+            });
+          };
+          next();
+        });
       });
+    };
+
+    /** A page that fills this much of the leaf is fitted well enough to keep. */
+    const inBand = (content: number, available: number) => content <= available && content >= available * FILL_MIN;
+
+    const run = () => {
+      if (cancelled) return;
+      if (running) {
+        rerun = true;
+        return;
+      }
+      running = true;
+
+      readBaseType();
+      const available = availableHeight();
+      const content = contentHeight();
+      if (available <= 0 || content <= 0) return finish();
+
+      // The estimate is safe to paint, but the search must not run while the
+      // Quran face is still loading: fallback metrics are taller, so every probe
+      // would report an overflow the real face does not have, and the page would
+      // settle visibly short. Until the face is in, only the estimate is applied;
+      // `fonts.ready` re-enters here and the search runs for real.
+      const fontsPending = typeof document !== "undefined" && Boolean(document.fonts) && document.fonts.status !== "loaded";
+      if (fontsPending) {
+        const rough = Math.max(FLOOR, Math.min(CEILING, currentFit() * (available / content) * HEADROOM));
+        apply(rough);
+        return finish();
+      }
+
+      // Already fitted for this page and still filling the leaf: keep it — but
+      // only once a second frame agrees. Directly after a zoom or a page mount,
+      // the first layout can be read before the Quran face re-flows the verse
+      // boxes; trusting that stale "fits" left the page clipped for good.
+      if (box.hasAttribute("data-mushaf-fit") && inBand(content, available)) {
+        raf = requestAnimationFrame(() => {
+          if (cancelled) return finish();
+          const settled = contentHeight();
+          const room = availableHeight();
+          if (Math.abs(settled - content) <= 0.5 && inBand(settled, room)) return finish();
+          running = false;
+          run();
+        });
+        return;
+      }
+
+      // First estimate from the untouched layout, applied before the search —
+      // close enough that the page is already near its fit on first paint.
+      const estimate = Math.max(FLOOR, Math.min(CEILING, currentFit() * (available / content) * HEADROOM));
+      apply(estimate);
+      converge(available);
+    };
+
+    /**
+     * Ask for the Quran face by name before the first measurement.
+     *
+     * `document.fonts.ready` resolves as soon as the faces requested so far are
+     * done, usually before the stylesheet that declares the Quran face has been
+     * fetched. Requesting the face by name gives a promise that resolves only
+     * once it can be rendered. Starting the request first is what makes
+     * `document.fonts.status` read `loading` during the initial `run()`, so the
+     * search waits for real metrics instead of bisecting the fallback face.
+     */
+    const fonts = typeof document !== "undefined" ? document.fonts : undefined;
+    const faces = fonts
+      ? ["1em \"Scheherazade New\"", "1em \"Amiri\""].map((spec) => fonts.load(spec).catch(() => []))
+      : [];
+    Promise.all(faces)
+      .then(() => fonts?.ready)
+      .then(() => {
+        if (!cancelled) run();
+      })
+      .catch(() => {});
+
+    // The committed layout is untouched, so this first estimate is accurate and
+    // lands before paint: the reader never sees an overfull page.
+    run();
+
+    /**
+     * Re-measure when the leaf or the block resizes.
+     *
+     * The block's own height is set by the flex column, so the hook's writes do
+     * not move it. Watching the leaf catches a viewport or book-size change; the
+     * ayahs are deliberately not observed (see the header).
+     */
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => run()) : null;
+    if (observer) {
+      observer.observe(box);
+      if (paper) observer.observe(paper);
     }
+
     return () => {
       cancelled = true;
-      cancelAnimationFrame(frame);
+      if (raf) cancelAnimationFrame(raf);
       observer?.disconnect();
-      fonts?.removeEventListener?.("loadingdone", onFonts);
-      mutations?.disconnect();
     };
-  }, [enabled, shownText, ref]);
+  }, [enabled, textSignature]);
 
-  return { ref, fit };
+  return { ref };
 }
+
+export { useLeafFit };
 
 function useReducedMotion() {  const [systemReduced, setSystemReduced] = useState(() =>
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -237,13 +444,18 @@ function PageFace({
   interactive = true,
 }: PageFaceProps) {
   const pageTextLength = page?.verses.reduce((sum, verse) => sum + verse.arabic.length, 0) ?? 0;
-  const { ref: versesRef, fit } = useLeafFit(!back && Boolean(page), page?.verses.map((verse) => verse.arabic).join(" ") ?? "");
+  // The fit depends on the text, the reader's type scale and the leading: any of
+  // them changing means the page must be measured again.
+  const fitSignature = `${fontScale}|${lineHeight}|${page?.verses.map((verse) => verse.arabic).join(" ") ?? ""}`;
+  const { ref: versesRef } = useLeafFit(!back && Boolean(page), fitSignature);
   const isOpening = chapterNumber === 1;
-  const style = {
+  // The fit variables are deliberately absent: `useLeafFit` owns
+  // `--mushaf-density-fit` and `--mushaf-density-gap`, and writes them to the
+  // verse block itself. Rendering them from state here as well is what made two
+  // writers fight over one property.
+  const pageStyle = {
     "--mushaf-font-scale": fontScale,
     "--mushaf-line-height": lineHeight,
-    "--mushaf-density-fit": fit,
-    "--mushaf-density-gap": `${Math.max(0.45, 0.9 * fit).toFixed(2)}rem`,
     "--mushaf-page-weight": pageTextLength,
   } as CSSProperties;
 
@@ -251,7 +463,7 @@ function PageFace({
     <div
       className={`${styles.paper} ${side === "right" ? styles.right : styles.left} ${back ? styles.back : ""} ${isOpening ? styles.openingPage : ""}`}
       data-quran-page={back ? undefined : side}
-      style={style}
+      style={pageStyle}
       aria-label={page ? `${side === "right" ? "الصفحة اليمنى" : "الصفحة اليسرى"}، الآيات ${page.firstAyah} إلى ${page.lastAyah}` : "صفحة ختام السورة"}
     >
       <div className={styles.frame} aria-hidden="true">
@@ -286,8 +498,6 @@ function PageFace({
       <div
         ref={versesRef}
         className={`${styles.verses} ${isOpening ? styles.openingVerses : ""}`}
-        style={style}
-        data-mushaf-fit={fit.toFixed(3)}
       >
         {page ? page.verses.map((verse) => (
           <button
@@ -544,7 +754,9 @@ export function QuranMushafBook({
     <section
       className={`${styles.mushaf} ${chapterNumber === 1 ? styles.fatihaMushaf : ""}`}
       data-visual="quran-mushaf"
-      data-spread-count="1"
+      data-spread-count={spreadCount}
+      data-page-count={pages.length}
+      data-verse-count={verses.length}
       data-surah={chapterNumber}
       data-reduced-motion={reduced ? "true" : "false"}
       aria-label="المصحف — كتاب واحد مفتوح على صفحتين"

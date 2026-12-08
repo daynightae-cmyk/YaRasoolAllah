@@ -240,6 +240,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* `safe center` centres a short page but falls back to start alignment the
+     moment the text is taller than the leaf, so an overfull page can only spill
+     downward — it never floats up over the heading. */
+  justify-content: safe center;
   gap: var(--mushaf-density-gap, 0.9rem);
   flex: 1;
   min-height: 0;

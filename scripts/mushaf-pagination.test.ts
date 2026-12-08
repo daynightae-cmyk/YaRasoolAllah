@@ -79,8 +79,19 @@ test("a mushaf page is fitted to the leaf, never hidden behind a scrollbar", () 
   assert.doesNotMatch(versesRule[1], /overflow:\s*auto/);
   assert.match(bookSource, /function useLeafFit/);
   assert.match(bookSource, /box\.clientHeight/);
-  assert.match(bookSource, /box\.scrollHeight/);
   assert.match(bookSource, /data-mushaf-fit/);
+  // The height is summed from the rows, not read from `scrollHeight`: that box
+  // is the padded scroll area, so an overfull page and an exact fit look alike.
+  assert.doesNotMatch(bookSource, /box\.scrollHeight/);
+  // The fit is searched, not derived from a single ratio: the curve has wrap
+  // cliffs, so only a page that was *measured* as fitting may be accepted.
+  assert.match(bookSource, /const inBand = /);
+  assert.match(bookSource, /data-mushaf-probe/);
+  // And it never bisects the fallback face: the web font must be in first.
+  assert.match(bookSource, /document\.fonts\.status !== "loaded"/);
+  // The fit variables have exactly one writer; rendering them from the style
+  // prop as well is what made every probe measure the previous scale.
+  assert.doesNotMatch(bookSource, /"--mushaf-density-fit":/);
 });
 
 test("a phone shows one whole leaf instead of two clipped halves", () => {
