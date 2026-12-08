@@ -214,8 +214,21 @@ export type WorldLandmarkKind =
   | "waypoint-cairn"
   /** Cluster of date palms. */
   | "palm-grove"
+  /**
+   * The spring pool that makes a grove an oasis: a level sheet of water in a
+   * dug basin, a wet margin, reeds and a ring of stones. A grove of palms on
+   * dry sand is a plantation, not an oasis.
+   */
+  | "oasis-pool"
   /** Mud-brick settlement wall with buttresses and a tower. */
   | "mud-wall"
+  /**
+   * A stone stronghold: battered curtain wall, crenellated parapet, corner
+   * towers with domed caps and a pointed-arch gatehouse. An artistic
+   * reconstruction of the kind of fortification the sources describe — never
+   * a surveyed plan of a named fort.
+   */
+  | "stone-fortress"
   /** Natural rock outcrop. */
   | "rock-outcrop"
   /** Goods laid out in the street: woven rugs, storage jars and cloth bales. */
@@ -235,12 +248,13 @@ export interface WorldLandmarkConfig {
 }
 
 /**
- * An owner-supplied, optimized GLB authored into a world (camel guide or the
- * carved relief-map table). These are environmental props, not historical
- * claims; the camel is a friendly guide and the table's relief map is
- * illustrative, never a surveyed cartographic dataset.
+ * An owner-supplied, optimized GLB authored into a world: the carved
+ * relief-map table or the scanned stone palace used as the oasis
+ * stronghold. These are environmental props, not historical claims — the
+ * table's relief map is illustrative, never a surveyed cartographic
+ * dataset, and no prop depicts a named person.
  */
-export type ImportedPropKind = "camel" | "atlas-table";
+export type ImportedPropKind = "atlas-table" | "oasis-palace";
 
 export interface WorldImportedPropConfig {
   id: string;

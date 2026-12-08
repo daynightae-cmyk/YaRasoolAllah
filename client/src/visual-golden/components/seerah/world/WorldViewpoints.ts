@@ -287,13 +287,16 @@ export function resolveWorldViewpoint(
     const landmark = primaryLandmark(scene);
     if (!landmark) return { ...entryPose, id };
     const nearest = nearestOnPaths(path, landmark.position.x, landmark.position.z);
-    // Stand on the road, a few metres back from the landmark, and face it.
-    const standX = nearest
-      ? nearest.x + (nearest.x - landmark.position.x) * 0.25
-      : landmark.position.x;
-    const standZ = nearest
-      ? nearest.z + (nearest.z - landmark.position.z) * 0.25
-      : landmark.position.z + (landmark.radius ?? 10) + 8;
+    // A landmark has a footprint. Standing on the nearest road point can put
+    // the lens inside a fortress wall, so back off along the road direction
+    // until the whole silhouette fits, then face the centre.
+    const radius = landmark.radius ?? 10;
+    const awayX = nearest ? nearest.x - landmark.position.x : 0;
+    const awayZ = nearest ? nearest.z - landmark.position.z : radius + 18;
+    const awayLength = Math.hypot(awayX, awayZ) || 1;
+    const standDistance = Math.max(awayLength * 1.15, radius + 14);
+    const standX = landmark.position.x + (awayX / awayLength) * standDistance;
+    const standZ = landmark.position.z + (awayZ / awayLength) * standDistance;
     const dx = landmark.position.x - standX;
     const dz = landmark.position.z - standZ;
     return {

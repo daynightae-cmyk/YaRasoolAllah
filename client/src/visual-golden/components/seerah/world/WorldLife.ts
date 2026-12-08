@@ -13,7 +13,7 @@
 
 import * as THREE from "three";
 import type { WorldLifeEntity, WorldGraphicsTier, WorldRuntimeContext, WorldCollisionShape } from "./world-types";
-import { createFrondAlphaTexture } from "./WorldTextures";
+import { createPinnateFrondGeometry, DEFAULT_PALM_FROND } from "./PalmFronds";
 
 /** Animation state for a life entity. */
 interface LifeAnimationState {
@@ -441,15 +441,13 @@ export class WorldLife {
       emissive: 0x24461e,
       emissiveIntensity: 0.95,
       side: THREE.DoubleSide,
+      // The frond geometry carries its own shading: a dark olive spine,
+      // shaded leaflet roots and sunlit tips.
+      vertexColors: true,
     });
-    // A real date-palm frond is feathered, not a solid paddle: the alpha
-    // mask cuts the blade into leaflets so the silhouette reads as a palm.
-    const frondAlpha = createFrondAlphaTexture();
-    if (frondAlpha) {
-      matFrond.alphaMap = frondAlpha;
-      matFrond.alphaTest = 0.42;
-      matFrond.transparent = false;
-    }
+    // The frond is a real pinnate palm leaf: a spine with two ranks of
+    // folded leaflets. An alpha-cut feather looked like wire at the 10–40 m
+    // the player actually sees, and a solid blade looked like a banana leaf.
 
     // Trunk (slightly curved)
     const trunkHeight = 4.5 * scale;
@@ -459,39 +457,33 @@ export class WorldLife {
     trunk.castShadow = true;
     group.add(trunk);
 
-    // Fronds (7) — each blade is baked into an arching, tapering shape that
-    // radiates outward (+Z local) and droops at the tip. The mesh itself is
-    // pre-oriented horizontal, so the sway animation only adds small deltas
-    // around a believable resting pose (the old vertical planes read as
-    // green billboards standing on the trunk).
+    // Fronds — each one is a pinnate leaf (a spine with two ranks of folded
+    // leaflets) that radiates outward (+Z local) and droops at the tip. The
+    // mesh is pre-oriented horizontal, so the sway animation only adds small
+    // deltas around a believable resting pose (the old vertical planes read
+    // as green billboards standing on the trunk).
     const fronds: THREE.Mesh[] = [];
-    const frondGeo = new THREE.PlaneGeometry(1.1 * scale, 3.4 * scale, 3, 10);
-    frondGeo.translate(0, 1.7 * scale, 0); // pivot at the crown
-    {
-      const fp = frondGeo.attributes.position as THREE.BufferAttribute;
-      for (let vi = 0; vi < fp.count; vi++) {
-        const t = fp.getY(vi) / (3.4 * scale); // 0 at crown → 1 at tip
-        // Leaf silhouette: narrow at crown, widest mid-blade, pointed tip.
-        const taper = Math.max(0.1, Math.sin(Math.min(1, t * 1.15) * Math.PI) * 0.9 + 0.15);
-        fp.setX(vi, fp.getX(vi) * taper);
-        // Arch: the frond lifts out of the crown, runs level, then falls.
-        // (After the rotateX below, +Z becomes downward — so the curve is
-        // written with the tip positive to make the leaf droop.)
-        fp.setZ(vi, (t * t * 1.25 - Math.sin(t * Math.PI * 0.5) * 0.45) * scale);
-      }
-      // Lay the blade along +Z, arch becoming vertical relief.
-      frondGeo.rotateX(Math.PI / 2);
-      frondGeo.computeVertexNormals();
-    }
-    for (let i = 0; i < 13; i++) {
-      const angle = (i / 13) * Math.PI * 2 + random() * 0.3;
+    const frondGeo = createPinnateFrondGeometry(DEFAULT_PALM_FROND);
+    // The frond scales with the tree, exactly like the trunk does.
+    frondGeo.scale(scale, scale, scale);
+    const frondCount = 22;
+    for (let i = 0; i < frondCount; i++) {
+      const angle = i * 2.399963 + random() * 0.24;
       // Young fronds stand, mature ones arch, old ones hang. A single flat
       // pitch made the crown read as one green disc from every angle.
-      const tilt = -0.55 + random() * 0.95;
+      const tilt = -0.72 + (i / (frondCount - 1)) * 1.4 + (random() - 0.5) * 0.16;
       const frond = new THREE.Mesh(frondGeo, matFrond);
-      frond.position.set(0, trunkHeight * 0.98, 0);
+      frond.position.set(0, trunkHeight * 0.99, 0);
+      // YXZ: roll around the blade's long axis, then pitch, then yaw. With
+      // the default order every frond ended up in a vertical plane.
+      frond.rotation.order = "YXZ";
       frond.rotation.y = angle;
       frond.rotation.x = tilt;
+      // A palm twists its fronds a little, not halfway onto their edge.
+      frond.rotation.z = (random() - 0.5) * 0.7;
+      // Vary the length so the crown is not a plastic fan.
+      const length = 0.82 + random() * 0.26;
+      frond.scale.set(1, 1, length);
       frond.castShadow = true;
       group.add(frond);
       fronds.push(frond);

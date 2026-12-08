@@ -453,11 +453,18 @@ export function createHorizonMeshes(
   // A handful of buttes close to the play area give the middle distance a
   // readable silhouette instead of one flat wall of rock.
   const mesaCount = graphicsTier === "low" ? 3 : graphicsTier === "high" ? 9 : 6;
-  const mesaGeo = new THREE.CylinderGeometry(1, 1.14, 1, 7);
   const mesaMat = new THREE.MeshStandardMaterial({
-    color: rockColor.clone().lerp(fogColor, 0.22),
-    roughness: 0.95,
+    // Nearly the rock's own colour. The ridge bands behind are already hazed
+    // towards the sky; a butte that is pre-faded as well dissolves into a
+    // pale slab the moment the fog reaches it. Distance does the fading.
+    color: rockColor.clone().lerp(fogColor, 0.05),
+    roughness: 0.96,
     metalness: 0,
+    // The lithology comes from the geometry's own bedding colours.
+    vertexColors: true,
+    // Faceted rock, not a smooth extrusion. The whole world is low-poly;
+    // the buttes have to belong to it.
+    flatShading: true,
   });
 
   for (let i = 0; i < mesaCount; i++) {
@@ -465,9 +472,18 @@ export function createHorizonMeshes(
     const height = 10 + random() * 16;
     const radius = 7 + random() * 11;
     // Keep the whole volume beyond the collision boundary so a distant
-    // silhouette can never engulf the camera at the edge of the world.
-    const distance = playableHalfSize + radius + 16 + random() * 34;
-    const mesh = new THREE.Mesh(mesaGeo, mesaMat);
+    // silhouette can never engulf the camera at the edge of the world. The
+    // margin is measured from the butte's real footprint, not its nominal
+    // radius: the talus apron reaches ~1.8x the scale radius once the
+    // profile (1.42) and the angular wobble are applied, and the horizon
+    // contract requires every vertex to stay at least 12 m outside the
+    // playable half-size. Close enough that the fog has not yet flattened
+    // the bedding into a slab.
+    const distance = playableHalfSize + radius * 1.9 + 14 + random() * 18;
+    // A butte, not a barrel: a talus apron, a weathered face and a broken
+    // rim. The old flat-topped cylinder read as a cardboard box on the
+    // horizon from every viewpoint.
+    const mesh = new THREE.Mesh(createButteGeometry(config.seed + i * 19.7), mesaMat);
     mesh.scale.set(radius, height, radius);
     mesh.position.set(Math.cos(angle) * distance, height * 0.5 - 2, Math.sin(angle) * distance);
     mesh.rotation.y = random() * Math.PI;
@@ -477,6 +493,87 @@ export function createHorizonMeshes(
   }
 
   return group;
+}
+
+/**
+ * One eroded butte, turned on a lathe and then weathered by angle.
+ *
+ * The profile carries the silhouette — apron, steep face, ledge, broken
+ * cap — and the radial harmonics keep every side of the rock different.
+ * The top ring is carved by the same angular phase, so the skyline is a
+ * series of steps rather than the flat disc of a cylinder cap.
+ */
+function createButteGeometry(seed: number): THREE.BufferGeometry {
+  const profile: Array<[number, number]> = [
+    [1.42, 0],
+    [1.26, 0.07],
+    [1.08, 0.18],
+    [1, 0.34],
+    [0.96, 0.52],
+    [0.9, 0.68],
+    [0.92, 0.78],
+    [0.85, 0.9],
+    [0.8, 1],
+    [0, 1.04],
+  ];
+  // Subdivide the profile so the bedding colours have enough rings to
+  // graduate across. Ten rings aliased into hard steps; nineteen read as
+  // stacked beds.
+  const subdivided: Array<[number, number]> = [];
+  for (let p = 0; p + 1 < profile.length; p += 1) {
+    subdivided.push(profile[p]);
+    const [r0, y0] = profile[p];
+    const [r1, y1] = profile[p + 1];
+    subdivided.push([(r0 + r1) / 2, (y0 + y1) / 2]);
+  }
+  subdivided.push(profile[profile.length - 1]);
+  const geometry = new THREE.LatheGeometry(
+    subdivided.map(([r, y]) => new THREE.Vector2(r, y)),
+    11,
+  );
+  const position = geometry.attributes.position as THREE.BufferAttribute;
+  const colors: number[] = [];
+  for (let v = 0; v < position.count; v += 1) {
+    const x = position.getX(v);
+    const z = position.getZ(v);
+    const r = Math.hypot(x, z);
+    if (r < 1e-5) {
+      position.setY(v, 1.04);
+      colors.push(0.98, 0.96, 0.92);
+      continue;
+    }
+    const theta = Math.atan2(z, x);
+    const wobble =
+      1 +
+      0.12 * Math.sin(theta * 3 + seed) +
+      0.07 * Math.sin(theta * 5 - seed * 1.7) +
+      0.045 * Math.sin(theta * 8 + seed * 2.3);
+    // A shallow shelf line cuts around the face where a softer bed eroded.
+    const shelf = 1 + 0.03 * Math.sin(theta * 9 + seed * 3.1);
+    let y = position.getY(v);
+    // Break the rim: a butte cap is a weathered pavement, not a tabletop.
+    if (y > 0.94) {
+      y -= 0.05 * (1 + Math.sin(theta * 2 + seed)) * (0.55 + 0.45 * Math.sin(theta * 6 - seed));
+    }
+    position.setXYZ(v, x * wobble * shelf, y, z * wobble * shelf);
+
+    // Sedimentary bedding. A butte is stacked beds of different hardness,
+    // not one poured slab: the horizontal bands are what tells the eye it is
+    // rock, and they break up the flat beige mass that used to read as a
+    // sand-coloured box floating on the horizon. The contrast is deliberately
+    // strong — at a hundred-plus metres the fog takes a third of it back.
+    const bed = 0.5 + 0.5 * Math.sin(y * 21 + Math.sin(theta * 0.9 + seed) * 1.6);
+    const face = 0.5 + 0.5 * Math.sin(theta * 4 + seed * 1.3);
+    // A darker apron of talus at the foot, and a faintly sunlit cap.
+    const apron = 1 - Math.min(1, y / 0.32);
+    const rawShade = 0.74 + bed * 0.24 + face * 0.13 - apron * 0.2 + (y > 0.94 ? 0.04 : 0);
+    const shade = Math.min(1.08, Math.max(0.52, rawShade));
+    colors.push(shade, shade * 0.985, shade * 0.955);
+  }
+  geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  return geometry;
 }
 
 /**

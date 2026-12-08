@@ -13,6 +13,7 @@
 
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { createPalmCrownGeometry, LOW_DETAIL_PALM_FROND } from "./PalmFronds";
 import type {
   WorldSceneConfig,
   WorldCollisionShape,
@@ -21,6 +22,7 @@ import type {
 } from "./world-types";
 import { normalizeWorldPaths } from "./world-types";
 import { createProceduralTexture, createSandNormalTexture } from "./WorldTextures";
+import { getWorldViewpointIds, resolveWorldViewpoint } from "./WorldViewpoints";
 
 /** Deterministic pseudo-random generator (mulberry32). */
 function mulberry(seed: number) {
@@ -116,9 +118,13 @@ const BIOMES: Record<BiomeType, BiomeConfig> = {
     roughness: 0.4,
     rockDensity: 0.06,
     vegetationDensity: 0.35,
-    colorBase: new THREE.Color("#6d8a5a"),
-    colorRock: new THREE.Color("#4a5d3e"),
-    colorAccent: new THREE.Color("#8fc97a"),
+    // An oasis floor is sand, not meadow. The old palette was green from the
+    // base up, which turned Khaybar into a European park and threw away the
+    // whole Arabian read of the place. The green now survives only as a
+    // flush in the accent blend, where it belongs.
+    colorBase: new THREE.Color("#b89b6d"),
+    colorRock: new THREE.Color("#8b7350"),
+    colorAccent: new THREE.Color("#93a468"),
   },
   "settlement": {
     baseHeight: 0.3,
@@ -141,6 +147,70 @@ const BIOMES: Record<BiomeType, BiomeConfig> = {
     colorAccent: new THREE.Color("#7a6d5c"),
   },
 };
+
+/**
+ * A disc of ground the procedural scatter must leave alone.
+ *
+ * The hand-authored parts of a scene — a grove, a pool, a fortress — own
+ * their footprint, and every vantage point needs open ground in front of the
+ * lens. Without this, seeded scatter palms land two metres from the landmark
+ * camera and the carefully composed view opens against a trunk.
+ */
+interface ClearZone {
+  x: number;
+  z: number;
+  r: number;
+}
+
+/** Every authored footprint plus every authored vantage point. */
+function authoredClearZones(config: WorldSceneConfig): ClearZone[] {
+  const zones: ClearZone[] = [];
+  for (const landmark of config.landmarks ?? []) {
+    // +4 m: a grove's own palms stand at the edge of its radius, and the
+    // scatter must not fill the gap between them.
+    zones.push({
+      x: landmark.position.x,
+      z: landmark.position.z,
+      r: (landmark.radius ?? 10) + 4,
+    });
+  }
+  // The viewpoints are derived from the same authored data, so they cannot
+  // drift out of sync with it.
+  for (const id of getWorldViewpointIds(config)) {
+    const viewpoint = resolveWorldViewpoint(config, id);
+    zones.push({ x: viewpoint.position.x, z: viewpoint.position.z, r: 9 });
+  }
+  return zones;
+}
+
+/**
+ * Nudge a planted position out of every authored clearance disc.
+ *
+ * A push rather than a rejection keeps the population count exact and the
+ * seed sequence intact: the grove still has the same number of trees, they
+ * simply stand beside the composition instead of inside it. Two passes
+ * because pushing out of one disc can push into a neighbouring one.
+ */
+function pushClearOfZones(x: number, z: number, zones: readonly ClearZone[]): { x: number; z: number } {
+  for (let pass = 0; pass < 2; pass += 1) {
+    let moved = false;
+    for (const zone of zones) {
+      const dx = x - zone.x;
+      const dz = z - zone.z;
+      const distance = Math.hypot(dx, dz);
+      if (distance >= zone.r) continue;
+      // A candidate exactly at the centre has no direction of its own; take
+      // one from the zone so the result stays deterministic per seed.
+      const nx = distance > 1e-4 ? dx / distance : Math.cos(zone.x + zone.z);
+      const nz = distance > 1e-4 ? dz / distance : Math.sin(zone.x + zone.z);
+      x = zone.x + nx * (zone.r + 1);
+      z = zone.z + nz * (zone.r + 1);
+      moved = true;
+    }
+    if (!moved) break;
+  }
+  return { x, z };
+}
 
 /** Terrain generation result. */
 export interface WorldTerrainResult {
@@ -553,41 +623,42 @@ export function generateWorldTerrain(
   );
 
   if (vegCount > 0 && biome !== "dunes") {
+    const authored = authoredClearZones(config);
     const vegType = biome === "oasis" ? "palm" : biome === "settlement" ? "mixed" : "bush";
 
     if (vegType === "palm" || vegType === "mixed") {
       const palmCount = vegType === "palm" ? vegCount : Math.floor(vegCount * 0.4);
       const trunkGeo = new THREE.CylinderGeometry(0.15, 0.22, 3.8, 5);
-      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3728, roughness: 1 });
-      // The crown is a fountain of long, narrow fronds that leave the trunk
-      // as a spear, arch over and fall. Flat blades on one pitch read as a
-      // green umbrella, which is what a palm must never look like.
-      const blade = new THREE.PlaneGeometry(0.58, 3.2, 2, 7);
-      blade.translate(0, 1.6, 0);
-      {
-        const bp = blade.attributes.position as THREE.BufferAttribute;
-        for (let vi = 0; vi < bp.count; vi++) {
-          const t = bp.getY(vi) / 3.2;
-          // Leaf silhouette: narrow at crown, widest mid-blade, pointed tip.
-          bp.setX(vi, bp.getX(vi) * Math.max(0.08, Math.sin(Math.min(1, t * 1.18) * Math.PI) * 0.86 + 0.1));
-          bp.setZ(vi, Math.sin(t * Math.PI * 0.5) * 0.34 - t * t * 1.9);
-        }
-        blade.rotateX(Math.PI / 2);
-        blade.computeVertexNormals();
+      // Crown heart: the fibrous knot where the fronds leave the trunk.
+      const heartGeo = new THREE.SphereGeometry(0.3, 7, 5);
+      heartGeo.scale(1, 0.72, 1);
+      heartGeo.translate(0, 1.86, 0);
+      const mergedTrunk = mergeGeometries([trunkGeo, heartGeo]) ?? trunkGeo;
+      if (mergedTrunk !== trunkGeo) {
+        trunkGeo.dispose();
+        heartGeo.dispose();
       }
-      const frondParts: THREE.BufferGeometry[] = [];
-      const frondCount = 11;
-      for (let b = 0; b < frondCount; b++) {
-        const part = blade.clone();
-        const pitch = -0.72 + (b / (frondCount - 1)) * 1.3;
-        part.rotateX(pitch);
-        part.rotateY((b / frondCount) * Math.PI * 2 + Math.sin(b * 1.9) * 0.22);
-        part.rotateZ(Math.sin(b * 2.4) * 0.14);
-        frondParts.push(part);
-      }
-      blade.dispose();
-      const frondGeo = mergeGeometries(frondParts)!;
-      frondParts.forEach((p) => p.dispose());
+      // Bark: the diamond lattice of old frond bases. The scatter palms are
+      // seen from a few metres at most around an oasis, and a plain brown
+      // cylinder at that distance reads as a painted post.
+      const scatterBark = createProceduralTexture("palm-bark", { size: 128, seed: 9137, repeat: 2 });
+      if (scatterBark) scatterBark.repeat.set(1.5, 3);
+      const trunkMat = new THREE.MeshStandardMaterial({
+        // The map carries the colour; the tint only warms it.
+        color: 0xc9b298,
+        roughness: 1,
+        ...(scatterBark ? { map: scatterBark } : {}),
+        emissive: 0x241a10,
+        emissiveIntensity: 0.55,
+      });
+      // The crown is a real pinnate palm: a spine with two ranks of folded
+      // leaflets. The old crown was one wide plane per frond, which read as
+      // a banana leaf and swallowed the grove in green paddles.
+      const frondGeo = createPalmCrownGeometry({
+        fronds: 15,
+        shape: LOW_DETAIL_PALM_FROND,
+        seed: 7041,
+      });
       const frondMat = new THREE.MeshStandardMaterial({
         color: 0x3a6b3c,
         roughness: 0.9,
@@ -596,9 +667,12 @@ export function generateWorldTerrain(
         emissive: 0x0f2611,
         emissiveIntensity: 0.6,
         side: THREE.DoubleSide,
+        // The crown geometry carries its own shading: a dark olive spine,
+        // shaded leaflet roots and sunlit tips.
+        vertexColors: true,
       });
 
-      const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, palmCount);
+      const trunks = new THREE.InstancedMesh(mergedTrunk, trunkMat, palmCount);
       const fronds = new THREE.InstancedMesh(frondGeo, frondMat, palmCount);
 
       for (let i = 0; i < palmCount; i++) {
@@ -631,6 +705,11 @@ export function generateWorldTerrain(
             z += -pfx * t;
           }
         }
+        // ...and out of the authored footprints and vantage points. A scatter
+        // palm that lands on the landmark camera is not a grove: it is a wall.
+        const seated = pushClearOfZones(x, z, authored);
+        x = seated.x;
+        z = seated.z;
         const sampleX = Math.floor((x + worldSize / 2) / segmentSize);
         const sampleZ = Math.floor((z + worldSize / 2) / segmentSize);
         const idx = THREE.MathUtils.clamp(sampleZ * (segments + 1) + sampleX, 0, heightData.length - 1);
@@ -641,7 +720,7 @@ export function generateWorldTerrain(
         quat.setFromEuler(euler);
         const trunkScale = 0.85 + random() * 0.3;
         matrix.compose(
-          new THREE.Vector3(x, y + 1.9, z),
+          new THREE.Vector3(x, y + 1.9 * trunkScale, z),
           quat,
           new THREE.Vector3(1, trunkScale, 1),
         );
@@ -665,8 +744,9 @@ export function generateWorldTerrain(
       instances.push(trunks, fronds);
 
       disposables.push(() => {
-        trunkGeo.dispose();
+        mergedTrunk.dispose();
         trunkMat.dispose();
+        scatterBark?.dispose();
         frondGeo.dispose();
         frondMat.dispose();
       });
@@ -710,6 +790,11 @@ export function generateWorldTerrain(
             z += -bfx * t;
           }
         }
+        // Scrub has the same duty as the palms: never grow inside an authored
+        // footprint or in front of a vantage point.
+        const seatedBush = pushClearOfZones(x, z, authored);
+        x = seatedBush.x;
+        z = seatedBush.z;
         const sampleX = Math.floor((x + worldSize / 2) / segmentSize);
         const sampleZ = Math.floor((z + worldSize / 2) / segmentSize);
         const idx = THREE.MathUtils.clamp(sampleZ * (segments + 1) + sampleX, 0, heightData.length - 1);

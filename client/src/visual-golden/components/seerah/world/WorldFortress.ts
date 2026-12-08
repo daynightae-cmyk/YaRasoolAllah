@@ -342,23 +342,25 @@ export function buildWorldFortress(options: FortressOptions): FortressBuild {
   const bounds = new THREE.Box3().setFromObject(group);
 
   // Scale collision solids into the same local space as the visual group.
-  const scaledCollisions: WorldCollisionShape[] = collisionShapes.map((shape) => {
+  const scaledCollisions: WorldCollisionShape[] = [];
+  for (const shape of collisionShapes) {
     if (shape.type === "box") {
-      return {
+      scaledCollisions.push({
         type: "box",
         center: shape.center.clone().multiplyScalar(scale),
         size: shape.size.clone().multiplyScalar(scale),
         rotation: shape.rotation,
-      };
+      });
+    } else if (shape.type === "cylinder") {
+      scaledCollisions.push({
+        type: "cylinder",
+        center: shape.center.clone().multiplyScalar(scale),
+        radiusTop: shape.radiusTop * scale,
+        radiusBottom: shape.radiusBottom * scale,
+        height: shape.height * scale * SCALE_Y,
+      });
     }
-    return {
-      type: "cylinder",
-      center: shape.center.clone().multiplyScalar(scale),
-      radiusTop: shape.radiusTop * scale,
-      radiusBottom: shape.radiusBottom * scale,
-      height: shape.height * scale * SCALE_Y,
-    };
-  });
+  }
 
   return {
     group,

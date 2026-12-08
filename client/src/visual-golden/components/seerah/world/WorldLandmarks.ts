@@ -14,6 +14,7 @@
 
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { createPalmCrownGeometry, DEFAULT_PALM_FROND } from "./PalmFronds";
 import type {
   WorldCollisionShape,
   WorldGraphicsTier,
@@ -21,7 +22,8 @@ import type {
   WorldSceneConfig,
 } from "./world-types";
 import { sampleTerrainHeight } from "./WorldTerrain";
-import { createFrondAlphaTexture, createProceduralTexture } from "./WorldTextures";
+import { createProceduralTexture } from "./WorldTextures";
+import { buildWorldFortress } from "./WorldFortress";
 
 /** Build result for the landmark layer of one scene. */
 export interface WorldLandmarkBuild {
@@ -165,13 +167,19 @@ function createPalmTrunkGeometry(): THREE.BufferGeometry {
   // the canopy grows out of something instead of floating on a bare pole.
   const collar = new THREE.CylinderGeometry(0.3, 0.21, 0.38, 7, 1);
   collar.translate(0, 4.0, 0);
-  const merged = mergeGeometries([trunk, collar]);
+  // The crown heart: a fibrous mass that hides the point where 26 fronds meet.
+  const heart = new THREE.SphereGeometry(0.34, 7, 5);
+  heart.scale(1, 0.78, 1);
+  heart.translate(0, 4.03, 0);
+  const merged = mergeGeometries([trunk, collar, heart]);
   if (!merged) {
     collar.dispose();
+    heart.dispose();
     return trunk;
   }
   trunk.dispose();
   collar.dispose();
+  heart.dispose();
   return merged;
 }
 
@@ -180,48 +188,251 @@ function createPalmFrondGeometry(): THREE.BufferGeometry {
   // A date palm's frond is long, narrow and hangs: it leaves the crown as a
   // spear, arches over and falls almost to the ground. The old crown was a
   // wide green paddle on a flat pitch, which read as an umbrella.
-  const blade = new THREE.PlaneGeometry(0.62, 3.4, 2, 8);
-  blade.translate(0, 1.7, 0);
-  const bp = blade.attributes.position as THREE.BufferAttribute;
-  for (let i = 0; i < bp.count; i += 1) {
-    const t = bp.getY(i) / 3.4;
-    // The blade is widest a third of the way out and tapers to a point.
-    const width = Math.max(0.05, Math.sin(Math.min(1, t * 1.18) * Math.PI) * 0.86 + 0.1);
-    bp.setX(i, bp.getX(i) * width);
-    // The spine lifts out of the crown, runs out level, then falls away.
-    bp.setZ(i, t * t * 2.05 - Math.sin(t * Math.PI * 0.5) * 0.5);
-  }
-  blade.rotateX(Math.PI / 2);
-  blade.computeVertexNormals();
+  return createPalmCrownGeometry({
+    fronds: 24,
+    shape: DEFAULT_PALM_FROND,
+    seed: 9157,
+    crownHeight: 4.0,
+  });
+}
 
-  const parts: THREE.BufferGeometry[] = [];
-  const frondCount = 13;
-  for (let b = 0; b < frondCount; b += 1) {
-    const part = blade.clone();
-    // Pitch the fronds around the crown: the young ones stand, the mature
-    // ones arch, the oldest hang. One flat pitch reads as a green disc.
-    const pitch = -0.72 + (b / (frondCount - 1)) * 1.34;
-    part.rotateX(pitch);
-    // Every frond hangs to its own side, so the crown never closes into a
-    // symmetrical wheel.
-    part.rotateY((b / frondCount) * Math.PI * 2 + (b % 3) * 0.21 + Math.sin(b * 1.7) * 0.12);
-    // A slight roll along the frond's own axis gives it a twist.
-    part.rotateZ(Math.sin(b * 2.3) * 0.16);
-    part.translate(0, 4.0, 0);
-    parts.push(part);
+/**
+ * The spring pool that makes a grove an oasis.
+ *
+ * Water is level and the ground is not, so the pool is authored against the
+ * terrain rather than dropped into it: the sheet sits just above the highest
+ * ground inside the basin, and the bank that holds it is built to fall
+ * exactly onto the terrain around it. A disc dropped on a slope either
+ * floats over the low side or gets swallowed by the high one.
+ *
+ * Everything here is an artistic reconstruction of the kind of spring Khaybar
+ * is remembered for — it is not a surveyed or hydrological claim.
+ */
+function buildOasisPool(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  shadowsEnabled: boolean,
+  random: () => number,
+): void {
+  const radius = Math.min(6.5, Math.max(3, (landmark.radius ?? 5) * 0.66));
+  const segments = 44;
+  const worldYaw = landmark.yaw ?? 0;
+  const cos = Math.cos(worldYaw);
+  const sin = Math.sin(worldYaw);
+  const originX = landmark.position.x;
+  const originZ = landmark.position.z;
+  const baseY = sampleTerrainHeight(ground, originX, originZ);
+
+  /** Local landmark coordinates to world ground height, relative to the node. */
+  const terrainAt = (lx: number, lz: number): number => {
+    const wx = originX + lx * cos + lz * sin;
+    const wz = originZ - lx * sin + lz * cos;
+    return sampleTerrainHeight(ground, wx, wz) - baseY;
+  };
+
+  // The water has to clear the highest ground inside the basin.
+  let highest = -Infinity;
+  for (let i = 0; i < 12; i += 1) {
+    const angle = (i / 12) * Math.PI * 2;
+    highest = Math.max(highest, terrainAt(Math.cos(angle) * radius, Math.sin(angle) * radius));
   }
-  blade.dispose();
-  const merged = mergeGeometries(parts)!;
-  parts.forEach((p) => p.dispose());
-  return merged;
+  const waterLevel = highest + 0.05;
+
+  // ---- the water ---------------------------------------------------------
+  // A ring grid, not a plain circle: the living environment ripples every
+  // tagged surface, and a single-ring disc has nothing to ripple.
+  const waterGeometry = new THREE.RingGeometry(0.02, radius, segments, 6);
+  {
+    const position = waterGeometry.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < position.count; i += 1) {
+      const x = position.getX(i);
+      const y = position.getY(i);
+      const r = Math.hypot(x, y);
+      if (r < 0.02) continue;
+      const angle = Math.atan2(y, x);
+      // An irregular shoreline. A perfect circle reads as a swimming pool.
+      const wobble =
+        1 +
+        Math.sin(angle * 3 + 0.7) * 0.07 +
+        Math.sin(angle * 5 - 1.3) * 0.045 +
+        Math.sin(angle * 8 + 2.1) * 0.025;
+      position.setXY(i, x * wobble, y * wobble);
+    }
+    position.needsUpdate = true;
+    waterGeometry.computeVertexNormals();
+  }
+  const waterMaterial = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#2c6f74"),
+    roughness: 0.14,
+    metalness: 0,
+    transparent: true,
+    opacity: 0.9,
+    emissive: new THREE.Color("#0c2b2d"),
+    emissiveIntensity: 0.4,
+    side: THREE.DoubleSide,
+  });
+  const water = addMesh(
+    node,
+    waterGeometry,
+    waterMaterial,
+    new THREE.Vector3(0, waterLevel, 0),
+    false,
+  );
+  water.rotation.x = -Math.PI / 2;
+  water.receiveShadow = false;
+  water.castShadow = false;
+  // The living environment ripples every tagged surface with the real wind.
+  water.userData.waterSurface = true;
+  water.userData.waterBase = (waterGeometry.getAttribute("position").array as Float32Array).slice();
+
+  // ---- the basin and its bank -------------------------------------------
+  // Four rings: down into the water, back up through the wet margin, over
+  // the lip, and finally out onto whatever the terrain happens to be doing.
+  const bankGeometry = new THREE.RingGeometry(radius * 0.92, radius * 2.05, segments, 4);
+  {
+    const position = bankGeometry.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < position.count; i += 1) {
+      const x = position.getX(i);
+      const y = position.getY(i);
+      const r = Math.hypot(x, y);
+      const t = THREE.MathUtils.clamp((r - radius * 0.92) / (radius * 1.13), 0, 1);
+      let height: number;
+      if (t < 0.18) {
+        // The basin floor, under the sheet.
+        height = waterLevel - 0.5 + (t / 0.18) * 0.46;
+      } else if (t < 0.42) {
+        // The wet margin, just under the water.
+        height = waterLevel - 0.04 + ((t - 0.18) / 0.24) * 0.1;
+      } else if (t < 0.62) {
+        // The lip of the bank.
+        height = waterLevel + 0.06 + ((t - 0.42) / 0.2) * 0.2;
+      } else {
+        // Out onto the ground, following whatever it does.
+        const groundHeight = terrainAt(x, y);
+        const blend = (t - 0.62) / 0.38;
+        height = THREE.MathUtils.lerp(waterLevel + 0.26, groundHeight - 0.12, blend);
+      }
+      position.setZ(i, height);
+    }
+    position.needsUpdate = true;
+    bankGeometry.computeVertexNormals();
+  }
+  const bankMaterial = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#9d8358"),
+    roughness: 0.98,
+    metalness: 0,
+    side: THREE.DoubleSide,
+  });
+  const bank = addMesh(node, bankGeometry, bankMaterial, new THREE.Vector3(0, 0, 0), shadowsEnabled);
+  bank.rotation.x = -Math.PI / 2;
+  bank.receiveShadow = shadowsEnabled;
+
+  // A darker wet band right at the waterline — the ground the water has
+  // been keeping damp.
+  const marginGeometry = new THREE.RingGeometry(radius * 0.9, radius * 1.16, segments, 1);
+  const marginMaterial = new THREE.MeshStandardMaterial({
+    color: new THREE.Color("#6b5a3c"),
+    roughness: 0.72,
+    metalness: 0,
+    side: THREE.DoubleSide,
+  });
+  const margin = addMesh(
+    node,
+    marginGeometry,
+    marginMaterial,
+    new THREE.Vector3(0, waterLevel - 0.015, 0),
+    false,
+  );
+  margin.rotation.x = -Math.PI / 2;
+  margin.receiveShadow = shadowsEnabled;
+
+  // ---- stones around the rim --------------------------------------------
+  const stoneGeometry = new THREE.DodecahedronGeometry(0.28, 0);
+  const stoneCount = 20;
+  for (let i = 0; i < stoneCount; i += 1) {
+    const angle = (i / stoneCount) * Math.PI * 2 + random() * 0.22;
+    const r = radius * (1.2 + random() * 0.34);
+    const lx = Math.cos(angle) * r;
+    const lz = Math.sin(angle) * r;
+    const stone = addMesh(
+      node,
+      stoneGeometry,
+      random() > 0.5 ? palette.stone : palette.stoneDark,
+      new THREE.Vector3(lx, terrainAt(lx, lz) + 0.06, lz),
+      shadowsEnabled,
+      random() * Math.PI * 2,
+    );
+    const size = 0.55 + random() * 0.7;
+    stone.scale.set(size, size * (0.55 + random() * 0.3), size);
+    stone.rotation.x = (random() - 0.5) * 0.4;
+  }
+
+  // ---- reeds at the waterline -------------------------------------------
+  const reedParts: THREE.BufferGeometry[] = [];
+  const clumps = 7;
+  for (let c = 0; c < clumps; c += 1) {
+    const angle = random() * Math.PI * 2;
+    const r = radius * (1.02 + random() * 0.16);
+    const cx = Math.cos(angle) * r;
+    const cz = Math.sin(angle) * r;
+    const blades = 5 + Math.floor(random() * 4);
+    for (let b = 0; b < blades; b += 1) {
+      const blade = new THREE.ConeGeometry(0.022, 0.62 + random() * 0.55, 3);
+      blade.translate(
+        cx + (random() - 0.5) * 0.42,
+        waterLevel + 0.2 + random() * 0.2,
+        cz + (random() - 0.5) * 0.42,
+      );
+      blade.rotateX((random() - 0.5) * 0.5);
+      blade.rotateZ((random() - 0.5) * 0.5);
+      reedParts.push(blade);
+    }
+  }
+  const reedGeometry = mergeGeometries(reedParts);
+  reedParts.forEach((part) => part.dispose());
+  if (reedGeometry) {
+    const reedMaterial = new THREE.MeshStandardMaterial({
+      color: new THREE.Color("#6f7f42"),
+      roughness: 0.92,
+      metalness: 0,
+    });
+    const reeds = addMesh(node, reedGeometry, reedMaterial, new THREE.Vector3(0, 0, 0), shadowsEnabled);
+    reeds.castShadow = shadowsEnabled;
+  }
+
+  // ---- the spring head ---------------------------------------------------
+  // Where the water comes out of the ground: a low lip of rock with the
+  // sheet spilling from under it.
+  const headAngle = random() * Math.PI * 2;
+  const headX = Math.cos(headAngle) * radius * 0.82;
+  const headZ = Math.sin(headAngle) * radius * 0.82;
+  const headParts: THREE.BufferGeometry[] = [];
+  for (let i = 0; i < 6; i += 1) {
+    const rock = new THREE.DodecahedronGeometry(0.3 + random() * 0.24, 0);
+    rock.scale(1, 0.72 + random() * 0.5, 0.8 + random() * 0.5);
+    rock.translate(
+      headX + (random() - 0.5) * 1.1,
+      waterLevel + 0.05 + random() * 0.22,
+      headZ + (random() - 0.5) * 1.1,
+    );
+    headParts.push(rock);
+  }
+  const headGeometry = mergeGeometries(headParts);
+  headParts.forEach((part) => part.dispose());
+  if (headGeometry) {
+    const head = addMesh(node, headGeometry, palette.stoneDark, new THREE.Vector3(0, 0, 0), shadowsEnabled);
+    head.castShadow = shadowsEnabled;
+    head.receiveShadow = shadowsEnabled;
+  }
 }
 
 /**
  * The date clusters that hang under a palm's crown: three small bunches of
  * amber fruit. They are what tells the eye that this is a date palm and not
  * a spiky tree.
- */
-function createPalmDateGeometry(): THREE.BufferGeometry {
+ */function createPalmDateGeometry(): THREE.BufferGeometry {
   const cluster = new THREE.SphereGeometry(0.16, 6, 5);
   cluster.scale(1, 1.35, 1);
   const parts: THREE.BufferGeometry[] = [];
@@ -290,8 +501,14 @@ export function createWorldLandmarks(
       case "palm-grove":
         buildPalmGrove(node, landmark, palette, ground, graphicsTier, shadowsEnabled, random, disposables);
         break;
+      case "oasis-pool":
+        buildOasisPool(node, landmark, palette, ground, shadowsEnabled, random);
+        break;
       case "mud-wall":
         buildMudWall(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
+        break;
+      case "stone-fortress":
+        buildStoneFortress(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
         break;
       case "rock-outcrop":
         buildRockOutcrop(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
@@ -909,10 +1126,22 @@ function buildPalmGrove(
   const radius = landmark.radius ?? 12;
   const trunkGeometry = createPalmTrunkGeometry();
   const frondGeometry = createPalmFrondGeometry();
+  // Date-palm bark: the diamond lattice of old frond bases. The trunk is the
+  // nearest thing in a grove, so it is the one piece that has to hold up at
+  // arm's length; a flat brown cylinder never does.
+  const barkTexture = createProceduralTexture("palm-bark", { size: 256, seed: 4411, repeat: 2 });
+  if (barkTexture) barkTexture.repeat.set(2, 4);
   const trunkMaterial = new THREE.MeshStandardMaterial({
-    color: new THREE.Color("#5b432c"),
+    // The map carries the colour; the tint only warms it. Multiplying a dark
+    // brown tint over a dark bark map turned every trunk into a black post.
+    color: new THREE.Color("#c9b298"),
     roughness: 1,
     metalness: 0,
+    ...(barkTexture ? { map: barkTexture } : {}),
+    // A little self-illumination keeps a backlit trunk reading as bark rather
+    // than as a silhouette when the sun is behind the grove.
+    emissive: new THREE.Color("#241a10"),
+    emissiveIntensity: 0.55,
   });
   const frondMaterial = new THREE.MeshStandardMaterial({
     color: new THREE.Color("#75975a"),
@@ -922,15 +1151,16 @@ function buildPalmGrove(
     // Keeps the canopy green on the shadow side instead of black cut-outs.
     emissive: 0x24461e,
     emissiveIntensity: 0.95,
+    // The crown geometry carries its own shading: a dark olive spine,
+    // shaded leaflet roots and sunlit tips.
+    vertexColors: true,
   });
   // Feathered leaflets: the frond is cut into real leaflets, so the palm
   // reads as a palm and not as a green paddle.
-  const frondAlpha = createFrondAlphaTexture();
-  if (frondAlpha) {
-    frondMaterial.alphaMap = frondAlpha;
-    frondMaterial.alphaTest = 0.42;
-    frondMaterial.transparent = false;
-  }
+  // (The alpha feather was removed: at the 10–40 m the player actually sees,
+  // alphaTest dissolved the frond into wires. The crown is built from 26
+  // solid, folded blades instead, which reads at every distance and casts a
+  // real palm shadow.)
   const trunks = new THREE.InstancedMesh(trunkGeometry, trunkMaterial, count);
   const fronds = new THREE.InstancedMesh(frondGeometry, frondMaterial, count);
   trunks.castShadow = shadowsEnabled;
@@ -990,9 +1220,9 @@ function buildPalmGrove(
       const dateAngle = (d / 3) * Math.PI * 2 + random() * 0.6;
       const dateMatrix = new THREE.Matrix4();
       const datePosition = new THREE.Vector3(
-        Math.cos(dateAngle) * 0.26 * scale,
-        3.72 * scale,
-        Math.sin(dateAngle) * 0.26 * scale,
+        Math.cos(dateAngle) * 0.3 * scale,
+        3.5 * scale,
+        Math.sin(dateAngle) * 0.3 * scale,
       );
       dateMatrix.compose(
         datePosition,
@@ -1014,7 +1244,7 @@ function buildPalmGrove(
     trunkMaterial.dispose();
     frondMaterial.dispose();
     dateMaterial.dispose();
-    frondAlpha?.dispose();
+    barkTexture?.dispose();
   });
 
   // A low retaining kerb of stones that marks the grove edge.
@@ -1031,6 +1261,97 @@ function buildPalmGrove(
         random() * Math.PI,
       );
     }
+  }
+}
+
+/**
+ * A stone stronghold — the answer to the mud-brick box wall.
+ *
+ * The build reuses the shared fortress author (curtain wall, crenellated
+ * parapet, domed corner towers, pointed-arch gatehouse, arrow slits and
+ * emerald banners) and re-projects its local collision solids into world
+ * space, so the visitor walks around a real silhouette instead of a slab.
+ *
+ * Honesty: this is an artistic reconstruction of the kind of fortification
+ * the sources describe. It is never presented as a surveyed plan of a named
+ * fort, and it carries no inscription, emblem or text.
+ */
+function buildStoneFortress(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  shadowsEnabled: boolean,
+  collisionShapes: WorldCollisionShape[],
+  random: () => number,
+): void {
+  const radius = landmark.radius ?? 14;
+  // The fortress author builds a 22 × 16 m compound at scale 1; the landmark
+  // radius scales it so a wide oasis stronghold does not crowd the road.
+  const scale = Math.max(0.55, Math.min(1.5, radius / 16));
+  const worldYaw = landmark.yaw ?? 0;
+  const cos = Math.cos(worldYaw);
+  const sin = Math.sin(worldYaw);
+  const originX = landmark.position.x;
+  const originZ = landmark.position.z;
+  const baseY = sampleTerrainHeight(ground, originX, originZ);
+
+  const build = buildWorldFortress({
+    materials: {
+      stone: palette.stone,
+      stoneDark: palette.mudDark,
+      wood: palette.wood,
+      cloth: palette.cloth,
+      dark: palette.dark,
+    },
+    scale,
+    detail: "full",
+    shadows: shadowsEnabled,
+  });
+
+  node.add(build.group);
+
+  for (const shape of build.collisionShapes) {
+    if (shape.type === "box") {
+      const local = shape.center;
+      collisionShapes.push({
+        type: "box",
+        center: new THREE.Vector3(
+          originX + local.x * cos + local.z * sin,
+          baseY + local.y,
+          originZ - local.x * sin + local.z * cos,
+        ),
+        size: shape.size.clone(),
+        rotation: new THREE.Euler(0, worldYaw + (shape.rotation?.y ?? 0), 0),
+      });
+    } else if (shape.type === "cylinder") {
+      const local = shape.center;
+      collisionShapes.push({
+        type: "cylinder",
+        center: new THREE.Vector3(
+          originX + local.x * cos + local.z * sin,
+          baseY + local.y,
+          originZ - local.x * sin + local.z * cos,
+        ),
+        radiusTop: shape.radiusTop,
+        radiusBottom: shape.radiusBottom,
+        height: shape.height,
+      });
+    }
+  }
+
+  // Loose masonry at the foot of the walls so the base meets the sand.
+  const rubbleGeo = new THREE.DodecahedronGeometry(0.34, 0);
+  for (let i = 0; i < 12; i += 1) {
+    const angle = (i / 12) * Math.PI * 2 + random() * 0.4;
+    const distance = 9 * scale + random() * 2.4;
+    const rubble = new THREE.Mesh(rubbleGeo, palette.stone);
+    rubble.position.set(Math.cos(angle) * distance, 0.16, Math.sin(angle) * distance * 0.78);
+    rubble.rotation.set(random() * 3, random() * 3, random() * 3);
+    rubble.scale.setScalar(0.6 + random() * 0.7);
+    rubble.castShadow = shadowsEnabled;
+    rubble.receiveShadow = shadowsEnabled;
+    node.add(rubble);
   }
 }
 
@@ -1141,6 +1462,35 @@ function buildMudWall(
   }
 }
 
+/**
+ * A continuous displacement field for rock silhouettes.
+ *
+ * The field is sampled by the *direction* of each vertex, not by its index:
+ * an Icosahedron is a non-indexed mesh, so its shared corners appear several
+ * times in the buffer. Hashing per vertex tears those shared corners apart
+ * and turns the boulder into a pile of flat shards — which is exactly what
+ * the old outcrop looked like. A function of position keeps every duplicate
+ * corner welded and the boulder solid.
+ */
+function rockRadiusAt(x: number, y: number, z: number, seed: number): number {
+  // Ridged octaves carve creases and shoulders; plain sine noise only makes
+  // a potato. The low bands build the mass, the ridged band breaks the face
+  // into planes that catch the sun like real sandstone.
+  const ridge =
+    1 - Math.abs(Math.sin(x * 6.3 + seed * 0.7) * Math.cos(z * 5.1 - seed * 1.1));
+  return (
+    1 +
+    0.14 * Math.sin(x * 3.2 + seed) * Math.cos(z * 2.6 - seed * 1.7) +
+    0.09 * Math.sin(y * 4.7 + x * 3.9 + seed * 0.6) +
+    0.06 * Math.sin(z * 7.9 - y * 6.1 + seed * 1.3) +
+    0.05 * Math.sin((x + y + z) * 13 + seed) +
+    0.05 * ridge * ridge +
+    // Horizontal bedding: thin steps stacked through the rock, the way a
+    // desert butte erodes.
+    0.02 * Math.sin(y * 22 + seed * 2.3)
+  );
+}
+
 /** A natural rock outcrop. */
 function buildRockOutcrop(
   node: THREE.Group,
@@ -1153,33 +1503,49 @@ function buildRockOutcrop(
 ): void {
   const count = Math.max(3, Math.min(12, landmark.count ?? 6));
   const radius = landmark.radius ?? 8;
+  const baseY = sampleTerrainHeight(ground, landmark.position.x, landmark.position.z);
   for (let i = 0; i < count; i += 1) {
-    const angle = (i / count) * Math.PI * 2 + random() * 0.5;
-    const r = radius * (0.2 + random() * 0.6);
-    const size = radius * (0.22 + random() * 0.3);
-    const geo = new THREE.IcosahedronGeometry(size, 1);
+    // A ring of equally-sized boulders reads as a stone circle. One shoulder
+    // of rock dominates, the rest lean against it and step down in size.
+    const angle = (i / count) * Math.PI * 2 + random() * 0.6;
+    const r = radius * (0.06 + Math.pow(random(), 1.5) * 0.55);
+    const size =
+      radius *
+      (0.09 + random() * 0.17) *
+      (i === 0 ? 1.45 : 0.7 + random() * 0.6);
+    const seed = 11.3 + i * 7.7 + random() * 4;
+
+    const geo = new THREE.IcosahedronGeometry(size, 3);
     const gp = geo.attributes.position as THREE.BufferAttribute;
     for (let v = 0; v < gp.count; v += 1) {
-      const s = 0.8 + random() * 0.4;
-      gp.setXYZ(v, gp.getX(v) * s, gp.getY(v) * s * 0.82, gp.getZ(v) * s);
+      const vx = gp.getX(v);
+      const vy = gp.getY(v);
+      const vz = gp.getZ(v);
+      const inv = 1 / size;
+      const n = rockRadiusAt(vx * inv, vy * inv, vz * inv, seed);
+      // Boulders sit wider than they stand, and their base is buried, so the
+      // rock grows out of the sand instead of resting on it like a prop.
+      const py = vy * n * 0.62;
+      gp.setXYZ(v, vx * n, py < 0 ? py * 0.55 : py, vz * n);
     }
     geo.computeVertexNormals();
+
     const lx = Math.cos(angle) * r;
     const lz = Math.sin(angle) * r;
     const worldX = landmark.position.x + lx * Math.cos(landmark.yaw ?? 0) + lz * Math.sin(landmark.yaw ?? 0);
     const worldZ = landmark.position.z - lx * Math.sin(landmark.yaw ?? 0) + lz * Math.cos(landmark.yaw ?? 0);
-    const y = sampleTerrainHeight(ground, worldX, worldZ) - sampleTerrainHeight(ground, landmark.position.x, landmark.position.z);
+    const y = sampleTerrainHeight(ground, worldX, worldZ) - baseY;
     const mesh = addMesh(
       node,
       geo,
       i % 2 === 0 ? palette.stone : palette.stoneDark,
-      new THREE.Vector3(lx, y + size * 0.42, lz),
+      new THREE.Vector3(lx, y + size * 0.3, lz),
       shadowsEnabled,
     );
-    mesh.rotation.set(random() * 0.4, random() * Math.PI, random() * 0.4);
+    mesh.rotation.set((random() - 0.5) * 0.3, random() * Math.PI, (random() - 0.5) * 0.3);
     collisionShapes.push({
       type: "sphere",
-      center: new THREE.Vector3(worldX, y + size * 0.42 + sampleTerrainHeight(ground, landmark.position.x, landmark.position.z), worldZ),
+      center: new THREE.Vector3(worldX, y + size * 0.3 + baseY, worldZ),
       radius: size * 0.8,
     });
   }

@@ -22,7 +22,8 @@ export type ProceduralTextureKind =
   | "stone"
   | "leather"
   | "weathered-wood"
-  | "aged-plaster";
+  | "aged-plaster"
+  | "palm-bark";
 
 export interface ProceduralTextureOptions {
   /** Texture edge length in pixels (power of two keeps mipmaps cheap). */
@@ -138,42 +139,42 @@ export function createFrondAlphaTexture(): THREE.CanvasTexture | null {
 
   // ---- the solid inner blade (the leaf's own body, close to the rib) ----
   const steps = 24;
+  const bladeHalf = (t: number) =>
+    width * 0.5 * (0.085 + 0.115 * Math.sin(Math.min(1, t * 1.05) * Math.PI));
   ctx.beginPath();
   ctx.moveTo(mid, yAt(0));
   for (let i = 0; i <= steps; i += 1) {
     const t = i / steps;
-    const half = width * 0.5 * (0.03 + 0.045 * Math.sin(Math.min(1, t * 1.05) * Math.PI));
-    ctx.lineTo(mid + half, yAt(t));
+    ctx.lineTo(mid + bladeHalf(t), yAt(t));
   }
   for (let i = steps; i >= 0; i -= 1) {
     const t = i / steps;
-    const half = width * 0.5 * (0.03 + 0.045 * Math.sin(Math.min(1, t * 1.05) * Math.PI));
-    ctx.lineTo(mid - half, yAt(t));
+    ctx.lineTo(mid - bladeHalf(t), yAt(t));
   }
   ctx.closePath();
   ctx.fill();
 
   // ---- the rachis: a firm rib running the whole length ----
-  ctx.fillRect(mid - 4, 0, 8, height);
+  ctx.fillRect(mid - 5, 0, 10, height);
 
   // ---- leaflets stepping down both sides ----
   // They stay almost horizontal and well separated, so the frond reads as a
   // feather of individual leaflets rather than as one solid leaf.
-  const pairs = 26;
+  const pairs = 32;
   for (let i = 0; i < pairs; i += 1) {
     const t = i / (pairs - 1);
     const y = yAt(t);
     // Longest in the middle third, short at the crown and at the tip.
-    const reach = width * 0.46 * Math.sin(Math.min(1, t * 1.08) * Math.PI) + width * 0.045;
-    const angle = 0.07 + t * 0.13;
+    const reach = width * 0.47 * Math.sin(Math.min(1, t * 1.08) * Math.PI) + width * 0.05;
+    const angle = 0.08 + t * 0.15;
     const drop = Math.tan(angle);
-    ctx.strokeStyle = `rgba(255,255,255,${0.85 + random() * 0.15})`;
-    ctx.lineWidth = 4 + random() * 3;
+    ctx.strokeStyle = `rgba(255,255,255,${0.9 + random() * 0.1})`;
+    ctx.lineWidth = 6 + random() * 4;
     ctx.lineCap = "round";
     for (const side of [-1, 1]) {
       ctx.beginPath();
-      ctx.moveTo(mid + side * width * 0.06, y);
-      ctx.lineTo(mid + side * reach, y + drop * reach * 0.45);
+      ctx.moveTo(mid + side * width * 0.05, y);
+      ctx.lineTo(mid + side * reach, y + drop * reach * 0.42);
       ctx.stroke();
     }
   }
@@ -517,6 +518,54 @@ export function createProceduralTexture(
       ctx.stroke();
     }
     ctx.putImageData(image, 0, 0);
+  } else if (kind === "palm-bark") {
+    // The diamond lattice of old frond bases is the one thing that makes a
+    // date-palm trunk recognisable at arm's length. Each scar is a low
+    // rhombus with a shadow along its upper edge and a catch-light along its
+    // lower one, so the trunk has real relief instead of a painted pole.
+    ctx.fillStyle = "#7c6951";
+    ctx.fillRect(0, 0, size, size);
+    const rows = 12;
+    const cols = 6;
+    const cellH = size / rows;
+    const cellW = size / cols;
+    for (let row = -1; row <= rows; row += 1) {
+      const y = row * cellH;
+      const offset = row % 2 === 0 ? 0 : cellW / 2;
+      for (let col = -1; col <= cols; col += 1) {
+        const cx = col * cellW + offset + cellW / 2;
+        const cy = y + cellH / 2;
+        const shade = 0.9 + random() * 0.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - cellH * 0.36);
+        ctx.lineTo(cx + cellW * 0.42, cy);
+        ctx.lineTo(cx, cy + cellH * 0.36);
+        ctx.lineTo(cx - cellW * 0.42, cy);
+        ctx.closePath();
+        ctx.fillStyle = `rgb(${Math.round(126 * shade)}, ${Math.round(104 * shade)}, ${Math.round(78 * shade)})`;
+        ctx.fill();
+        // Shadowed upper edge.
+        ctx.strokeStyle = "rgba(46, 34, 22, 0.42)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cx - cellW * 0.42, cy);
+        ctx.lineTo(cx, cy - cellH * 0.36);
+        ctx.lineTo(cx + cellW * 0.42, cy);
+        ctx.stroke();
+        // Fibrous catch-light below.
+        ctx.strokeStyle = "rgba(214, 190, 152, 0.2)";
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(cx - cellW * 0.42, cy);
+        ctx.lineTo(cx, cy + cellH * 0.36);
+        ctx.lineTo(cx + cellW * 0.42, cy);
+        ctx.stroke();
+      }
+    }
+    // Dust and vertical fibre over the lattice.
+    const bark = ctx.getImageData(0, 0, size, size);
+    weatherGrain(bark.data, size, noise, 14, 4, 8, 0.26);
+    ctx.putImageData(bark, 0, 0);
   } else {
     // sand / gravel
     const gravel = kind === "gravel";

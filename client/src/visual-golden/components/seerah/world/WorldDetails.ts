@@ -13,6 +13,7 @@
 
 import * as THREE from "three";
 import type { WorldSceneConfig, WorldGraphicsTier } from "./world-types";
+import { getWorldViewpointIds, resolveWorldViewpoint } from "./WorldViewpoints";
 
 /** Options for the detail scatter. */
 export interface WorldDetailsOptions {
@@ -228,6 +229,10 @@ export function createWorldDetails(options: WorldDetailsOptions): WorldDetails {
     color: new THREE.Color(config.rockColor ?? "#8a755c").lerp(new THREE.Color(config.groundColor), 0.35),
     roughness: 0.96,
     metalness: 0,
+    // A sun-turned pebble has no lit face at all; without a whisper of
+    // self-illumination every backlit stone collapses to a black chip.
+    emissive: new THREE.Color("#33261a"),
+    emissiveIntensity: 0.4,
   });
   const pebbles = new THREE.InstancedMesh(pebbleGeometry, pebbleMaterial, pebbleCount);
   pebbles.name = "world-detail-pebbles";
@@ -261,6 +266,11 @@ export function createWorldDetails(options: WorldDetailsOptions): WorldDetails {
     roughness: 1,
     metalness: 0,
     side: THREE.DoubleSide,
+    // Dry blades are thin enough to glow when the low sun is behind them.
+    // Without a little self-illumination they collapse into black wires
+    // scattered over the sand at every sunset viewpoint.
+    emissive: new THREE.Color("#4a3a1c"),
+    emissiveIntensity: 0.5,
   });
   applyWindSway(tuftMaterial, swayShared, 0.5);
   const tufts = new THREE.InstancedMesh(tuftGeometry, tuftMaterial, tuftCount);
@@ -290,6 +300,23 @@ export function createWorldDetails(options: WorldDetailsOptions): WorldDetails {
   group.add(tufts);
 
   // ---- thorn scrub --------------------------------------------------------
+  // Scrub is the one detail kind big enough to swallow a camera at close
+  // range, so it alone keeps clear of the authored footprints and of every
+  // vantage point. A viewpoint that opens against the shadow side of a bush
+  // three metres away reads as a black boulder parked on the lens; pebbles
+  // and tufts at the feet are ground truth and stay welcome there.
+  const shrubClearZones: Array<{ x: number; z: number; r: number }> = [];
+  for (const landmark of config.landmarks ?? []) {
+    shrubClearZones.push({
+      x: landmark.position.x,
+      z: landmark.position.z,
+      r: (landmark.radius ?? 10) + 3,
+    });
+  }
+  for (const id of getWorldViewpointIds(config)) {
+    const viewpoint = resolveWorldViewpoint(config, id);
+    shrubClearZones.push({ x: viewpoint.position.x, z: viewpoint.position.z, r: 6.5 });
+  }
   const shrubGeometry = new THREE.IcosahedronGeometry(0.42, 0);
   shrubGeometry.scale(1, 0.62, 1);
   const shrubMaterial = new THREE.MeshStandardMaterial({
@@ -297,6 +324,11 @@ export function createWorldDetails(options: WorldDetailsOptions): WorldDetails {
     roughness: 1,
     metalness: 0,
     flatShading: true,
+    // Thorn scrub seen against the sun is mostly shadow side. Without a
+    // little self-illumination it reads at arm's length as a black rock,
+    // not as a bush.
+    emissive: new THREE.Color("#2a3319"),
+    emissiveIntensity: 0.55,
   });
   applyWindSway(shrubMaterial, swayShared, 0.11);
   const shrubs = new THREE.InstancedMesh(shrubGeometry, shrubMaterial, shrubCount);
@@ -309,8 +341,27 @@ export function createWorldDetails(options: WorldDetailsOptions): WorldDetails {
   const shrubPosition = new THREE.Vector3();
   const shrubColor = new THREE.Color();
   for (let i = 0; i < shrubCount; i++) {
-    const x = (random() - 0.5) * 2 * halfW * 0.9;
-    const z = (random() - 0.5) * 2 * halfD * 0.9;
+    let x = (random() - 0.5) * 2 * halfW * 0.9;
+    let z = (random() - 0.5) * 2 * halfD * 0.9;
+    // Push (never reject) out of the authored clearances: the population
+    // count and the seed sequence stay intact, the bush simply grows beside
+    // the composition instead of inside it. Two passes — leaving one disc
+    // can enter the next.
+    for (let pass = 0; pass < 2; pass += 1) {
+      let moved = false;
+      for (const zone of shrubClearZones) {
+        const dx = x - zone.x;
+        const dz = z - zone.z;
+        const distance = Math.hypot(dx, dz);
+        if (distance >= zone.r) continue;
+        const nx = distance > 1e-4 ? dx / distance : Math.cos(zone.x + zone.z);
+        const nz = distance > 1e-4 ? dz / distance : Math.sin(zone.x + zone.z);
+        x = zone.x + nx * (zone.r + 1);
+        z = zone.z + nz * (zone.r + 1);
+        moved = true;
+      }
+      if (!moved) break;
+    }
     const size = 0.5 + random() * 1.0;
     shrubPosition.set(x, sampler(x, z) + 0.16 * size, z);
     shrubQuaternion.setFromEuler(new THREE.Euler(0, random() * Math.PI * 2, 0));

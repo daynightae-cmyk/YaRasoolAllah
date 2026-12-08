@@ -413,15 +413,23 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     const phase = entity.animationPhase + definition.phase;
     const moving = definition.state === "walk" || definition.state === "march";
     const speed = Math.min(1, entity.velocity.length() / Math.max(0.1, definition.speed));
-    for (let i = 0; i < visual.limbs.length; i++) {
-      const limb = visual.limbs[i];
-      const alternating = i % 2 === 0 ? 1 : -1;
-      const pair = Math.floor(i / 2) % 2 === 0 ? 1 : -1;
-      const swing = moving ? Math.sin(phase + i * 0.35) * 0.48 * alternating * pair * speed : 0;
-      limb.rotation.x = swing;
-      if (definition.state === "work" && i === 0) limb.rotation.x = -0.65 + Math.sin(phase * 0.7) * 0.35;
-      if (definition.state === "gesture" && i === 0) limb.rotation.z = -0.35 + Math.sin(phase * 0.4) * 0.12;
-      if (definition.state === "rest") limb.rotation.x = 0.18;
+
+    // A rigged figure owns every joint: a camel paces, a horse nods, a human
+    // swings the opposite arm. The generic limb pass below only drives the
+    // figures that have no rig of their own.
+    if (visual.animate) {
+      visual.animate(phase, speed, definition.state);
+    } else {
+      for (let i = 0; i < visual.limbs.length; i++) {
+        const limb = visual.limbs[i];
+        const alternating = i % 2 === 0 ? 1 : -1;
+        const pair = Math.floor(i / 2) % 2 === 0 ? 1 : -1;
+        const swing = moving ? Math.sin(phase + i * 0.35) * 0.48 * alternating * pair * speed : 0;
+        limb.rotation.x = swing;
+        if (definition.state === "work" && i === 0) limb.rotation.x = -0.65 + Math.sin(phase * 0.7) * 0.35;
+        if (definition.state === "gesture" && i === 0) limb.rotation.z = -0.35 + Math.sin(phase * 0.4) * 0.12;
+        if (definition.state === "rest") limb.rotation.x = 0.18;
+      }
     }
     for (let i = 0; i < visual.wings.length; i++) {
       visual.wings[i].rotation.z = Math.sin(phase * 3 + i * Math.PI) * 0.55;

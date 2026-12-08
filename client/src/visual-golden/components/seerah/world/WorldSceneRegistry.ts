@@ -527,6 +527,12 @@ export const SCENE_BADR_VALLEY: WorldSceneConfig = {
   props: [
     { id: "prop-fire-badr", type: "campfire", position: new THREE.Vector3(-19, 0, -6) },
   ],
+  // The owner's carved relief-map table stands beside the supply camp: the
+  // campaign's living atlas, carrying an illustrative relief map (never a
+  // surveyed chart and never a claim about troop positions).
+  importedProps: [
+    { id: "badr-living-atlas", kind: "atlas-table", position: new THREE.Vector3(-14.5, 2, -9.5), yaw: 0.7 },
+  ],
   particles: [
     createParticles(
       "badr-sand",
@@ -1605,6 +1611,8 @@ interface WalkableWorldArgs {
   nameAr: string;
   descriptionAr: string;
   landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
+  /** Owner-supplied GLB props placed on the terrain (atlas table, oasis palace). */
+  importedProps?: WorldSceneConfig["importedProps"];
   life?: WorldSceneConfig["lifeEntities"];
   canonicalRef: NonNullable<WorldSceneConfig["canonicalRef"]>;
   interactionRef: NonNullable<WorldInteractionPoint["targetRef"]>;
@@ -1650,6 +1658,7 @@ function buildWalkableWorld(args: WalkableWorldArgs): WorldSceneConfig {
       { points: [[0, -24], [38, 0], [66, 12]], width: 3.4 },
     ],
     landmarks: args.landmarks,
+    importedProps: args.importedProps,
     exits: [
       createInteraction(
         `exit-to-reading-${args.id}`,
@@ -1720,6 +1729,7 @@ interface GhazawatWorldArgs {
   id: string;
   eventId: string;
   landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
+  importedProps?: WorldSceneConfig["importedProps"];
   life?: WorldSceneConfig["lifeEntities"];
 }
 
@@ -1768,8 +1778,18 @@ export const SCENE_KHAYBAR_OASIS = buildGhazawatWorld({
   eventId: "khaybar",
   landmarks: [
     { id: "lm-khaybar-grove", kind: "palm-grove", position: new THREE.Vector3(-30, 2, -10), radius: 16, count: 9 },
-    { id: "lm-khaybar-wall", kind: "mud-wall", position: new THREE.Vector3(30, 2, 12), radius: 14 },
+    // The spring the grove is named for: without water, a palm grove on dry
+    // sand is a plantation and not an oasis at all.
+    { id: "lm-khaybar-pool", kind: "oasis-pool", position: new THREE.Vector3(-30, 2, -10), radius: 7 },
+    // The settlement is a stone stronghold now: curtain wall, domed corner
+    // towers and a pointed-arch gatehouse — not a mud-brick slab.
+    { id: "lm-khaybar-wall", kind: "stone-fortress", position: new THREE.Vector3(30, 2, 12), radius: 17, yaw: -0.5 },
     { id: "lm-khaybar-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-42, 2, 40), radius: 8, count: 5 },
+  ],
+  // The owner's stone palace scan stands inside the oasis: real carved
+  // arches, domes and a courtyard fountain, decimated, baked and compressed.
+  importedProps: [
+    { id: "khaybar-oasis-palace", kind: "oasis-palace", position: new THREE.Vector3(52, 2, -24), yaw: 2.35 },
   ],
   life: [
     { id: "khaybar-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },

@@ -48,6 +48,7 @@ import {
   WorldParticleSystem,
 } from "./WorldAtmosphere";
 import { WorldLife } from "./WorldLife";
+import { createWorldImportedProps } from "./WorldImportedProps";
 import { WorldEnvironment, type WorldEnvironmentSnapshot } from "./WorldEnvironment";
 import { WorldVitality, type WorldVitalitySnapshot } from "./WorldVitality";
 import { WorldTouchControls } from "./WorldTouchControls";
@@ -481,6 +482,21 @@ export function LivingSeerahWorld({
     const groundHeightAt = (x: number, z: number) => sampleTerrainHeight(ground, x, z);
     const worldHalfSize = Math.max(config.bounds.width, config.bounds.depth) / 2;
 
+    // ---- IMPORTED PROPS (owner-supplied GLB) ----
+    // The carved atlas table and the scanned oasis palace. They load lazily
+    // and fail safe: if the network or the decoder fails, the procedural
+    // world stays exactly as it is.
+    const importedProps = createWorldImportedProps(config.importedProps ?? [], ground, {
+      shadowsEnabled,
+      onSettled: (stats) => {
+        host.dataset.worldImportedProps = `${stats.loaded}/${stats.requested}`;
+        host.dataset.worldImportedPropsFailed = String(stats.failed);
+      },
+    });
+    scene.add(importedProps.group);
+    host.dataset.worldImportedProps = `0/${importedProps.stats.requested}`;
+    registerDisposable(() => importedProps.dispose());
+
     // ---- PARTICLES ----
     const particleSystems: WorldParticleSystem[] = [];
     for (const pConfig of config.particles) {
@@ -648,7 +664,8 @@ export function LivingSeerahWorld({
     // ---- FIRST PERSON CONTROLLER (new API) ----
     const staticCollisionShapes = collisionShapes
       .concat(landmarks.collisionShapes)
-      .concat(life.getCollisionShapes());
+      .concat(life.getCollisionShapes())
+      .concat(importedProps.collisionShapes);
     const startPos = initialRef.current.position ?? config.entryPosition;
     const startYaw = initialRef.current.yaw ?? config.entryYaw;
     const controller = new FirstPersonController(
@@ -914,6 +931,7 @@ export function LivingSeerahWorld({
         playerPos.copy(state.position);
 
         life.update(delta, elapsed, playerPos);
+        importedProps.update(delta, elapsed);
         ambient.update(delta);
         // The environment owns the clock, the wind and the weather; life, the
         // dust, the cloth and the ground detail all read its wind so every
@@ -1064,6 +1082,7 @@ export function LivingSeerahWorld({
         const reduced = motion === "reduced";
         controller.setReducedMotion(reduced);
         life.setReducedMotion(reduced);
+        importedProps.setReducedMotion(reduced);
         ambient.setReducedMotion(reduced);
         environment.setReducedMotion(reduced);
         vitality.setReducedMotion(reduced);
@@ -1253,7 +1272,7 @@ export function LivingSeerahWorld({
       <div className={styles.disclosure} data-visual="world-disclosure">
         <span>{sceneConfig.disclosureAr}</span>
         <span className={styles.ambientAttribution} data-visual="ambient-development-fallback">
-          الحياة البيئية المجرَّدة: نماذج تطوير إجرائية مجهولة، لا أصول شخصيات نهائية ولا تمثيل لشخصيات محددة.
+          الحياة البيئية المجرَّدة: نماذج إجرائية مجهولة للبيئة، لا تمثّل النبي ﷺ ولا الصحابة رضي الله عنهم، ولا أصول شخصيات نهائية.
         </span>
       </div>
     </section>
