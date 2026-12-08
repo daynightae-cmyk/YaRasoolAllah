@@ -108,6 +108,7 @@ function useLeafFit(enabled: boolean, textSignature: string) {
     let raf = 0;
     let running = false;
     let rerun = false;
+    let searching = false;
 
     const FLOOR = 0.32;
     const CEILING = 1;
@@ -232,10 +233,38 @@ function useLeafFit(enabled: boolean, textSignature: string) {
 
     const finish = () => {
       running = false;
+      searching = false;
       if (rerun) {
         rerun = false;
         run();
       }
+    };
+
+    /**
+     * Confirm on the live page, two frames later, that the applied scale really
+     * fits.
+     *
+     * The search measures a hidden clone, and the geometry it measured can be
+     * one the leaf has already left behind — a mount-time run has seen a taller
+     * leaf than the one that finally settles. Measuring the live page after the
+     * write turns that into a self-healing page instead of a permanently clipped
+     * one. Only overflow re-arms the search, so a page that simply leaves
+     * margins never re-fits itself.
+     */
+    const audit = () => {
+      if (cancelled) return;
+      raf = requestAnimationFrame(() => {
+        if (cancelled) return;
+        raf = requestAnimationFrame(() => {
+          if (cancelled || searching) return;
+          const content = contentHeight();
+          const room = availableHeight();
+          if (content > 0 && room > 0 && content > room + 0.5) {
+            running = false;
+            run();
+          }
+        });
+      });
     };
 
     /**
@@ -248,12 +277,15 @@ function useLeafFit(enabled: boolean, textSignature: string) {
      * page it measured as fitting.
      */
     const converge = (available: number) => {
+      searching = true;
       const clone = buildProbe();
       (paper ?? box.parentElement)?.appendChild(clone);
       const settle = (scale: number) => {
+        searching = false;
         apply(scale);
         clone.remove();
         finish();
+        audit();
       };
 
       probe(clone, FLOOR, (floorHeight) => {
@@ -311,7 +343,11 @@ function useLeafFit(enabled: boolean, textSignature: string) {
       if (fontsPending) {
         const rough = Math.max(FLOOR, Math.min(CEILING, currentFit() * (available / content) * HEADROOM));
         apply(rough);
-        return finish();
+        finish();
+        // The estimate is only as good as the metrics of the face the browser is
+        // currently drawing. Verify it on the live page once the real face is in.
+        audit();
+        return;
       }
 
       // Already fitted for this page and still filling the leaf: keep it — but
