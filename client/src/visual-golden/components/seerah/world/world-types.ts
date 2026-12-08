@@ -234,6 +234,22 @@ export interface WorldLandmarkConfig {
   count?: number;
 }
 
+/**
+ * An owner-supplied, optimized GLB authored into a world (camel guide or the
+ * carved relief-map table). These are environmental props, not historical
+ * claims; the camel is a friendly guide and the table's relief map is
+ * illustrative, never a surveyed cartographic dataset.
+ */
+export type ImportedPropKind = "camel" | "atlas-table";
+
+export interface WorldImportedPropConfig {
+  id: string;
+  kind: ImportedPropKind;
+  position: THREE.Vector3;
+  yaw?: number;
+  scale?: number;
+}
+
 /** Coarse phase of the simulated day in a living world. */
 export type WorldDayPhase = "dawn" | "morning" | "noon" | "afternoon" | "dusk" | "night";
 
@@ -358,6 +374,12 @@ export interface WorldSceneConfig {
    *  cave mouth, palm grove, cairn, settlement wall, rock outcrop).
    *  These are artistic reconstructions, never surveyed archaeology. */
   landmarks?: WorldLandmarkConfig[];
+  /**
+   * Optional owner-supplied GLB props (camel guide, relief-map table). Loaded
+   * lazily and fail-safe: an unavailable file leaves the procedural world
+   * untouched. Positions are authored on the terrain, never surveyed.
+   */
+  importedProps?: WorldImportedPropConfig[];
   /** Exit/transition points to other worlds or pages. */
   exits: WorldInteractionPoint[];
   /** Points of interest in this world. */
