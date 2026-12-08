@@ -112,3 +112,41 @@ audit's own fixes were committed as new commits on `main` (see
 Only this machine's worktree was reachable (`git worktree list --porcelain`,
 one entry). Other clones, if any exist elsewhere, could not be inspected and
 are recorded as unverified rather than claimed absent.
+
+## 7. Re-audit — 2026-12-08 (main `70f0540`)
+
+Re-measured after the mushaf fitting work, with a stricter test than commit
+counting: a branch can only strand work if it carries a path that `main` does
+not have at all.
+
+```text
+git rev-list --count main..<branch>
+git diff --name-status main...<branch>   # "A" rows vs. the working tree
+git stash list ; git worktree list
+```
+
+| Branch | ahead of main | branch-only paths | paths missing from main |
+| --- | ---: | ---: | ---: |
+| `archive/batch1b-pixel-parity` | 0 | 0 | 0 |
+| `archive/batch3-product-completeness` | 1 | 1 | 0 |
+| `feat/batch1-visual-parity` | 0 | 0 | 0 |
+| `feat/batch1b-pixel-parity` | 0 | 0 | 0 |
+| `feat/batch3-product-completeness` | 1 | 1 | 0 |
+| `feat/kids-reading-v2` | 2 | 124 | 0 |
+| `feat/education-modernization` | 0 | 0 | 0 |
+| `feat/kids-story-garden` | 0 | 0 | 0 |
+| `audit/visual-responsive` | 0 | 0 | 0 |
+
+- The single `batch3` path is `scripts/sadi-tafsir-honest-null.test.ts`, which
+  already exists on `main`; its two claimed edits are to the retired
+  `client/src/pages/SeerahPage.tsx` and `client/src/pages/SourcesPage.tsx`, and
+  the live pages already carry the honest null state.
+- All 124 branch-only paths in `feat/kids-reading-v2` exist on `main`; the
+  branch's `KidsPage.tsx`/`StoryTheatre.tsx` are the earlier revisions that
+  `main` later rewrote and grew, so merging it would remove working features.
+- No stashes. Two worktrees: this one and
+  `K:/Knoux Projects/YaRasoolAllah/ya-visual-audit`
+  (`audit/visual-responsive`, merged, clean).
+
+**Conclusion:** no branch holds unique shipping code. Nothing was merged,
+deleted or force-pushed; the branches remain as archaeology.
