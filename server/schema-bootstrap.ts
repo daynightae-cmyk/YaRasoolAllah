@@ -2,7 +2,7 @@
  * Runtime schema bootstrap.
  *
  * The canonical schema lives in `migrations/*.sql` and is applied with
- * `npm run db:migrate` wherever a shell and DATABASE_URL exist. A serverless
+ * `npm run db:migrate` wherever a shell and SUPABASE_DATABASE_URL exist. A serverless
  * deployment has neither, so this module replays the exact same idempotent
  * DDL (CREATE TABLE / CREATE UNIQUE INDEX / ADD COLUMN IF NOT EXISTS) before
  * the first seed. Without it a fresh database answers every content request
@@ -18,7 +18,7 @@
  * unique index in `migrations/` is missing here.
  */
 
-import { neon } from "@neondatabase/serverless";
+import { getDbPool } from "./db.js";
 import { getPersistenceMode } from "./env.js";
 
 export interface BootstrapMigration {
@@ -213,32 +213,38 @@ export function ensureDatabaseSchema(): Promise<void> {
 }
 
 async function runBootstrap(): Promise<void> {
-  const url = process.env.DATABASE_URL?.trim();
-  if (!url) throw new Error("DATABASE_URL is required for postgres persistence.");
+  const pool = getDbPool();
+  const client = await pool.connect();
 
-  const sql = neon(url);
+  try {
+    await client.query("CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamp NOT NULL DEFAULT now())");
 
-  await sql`
-    CREATE TABLE IF NOT EXISTS schema_migrations (
-      name text PRIMARY KEY,
-      applied_at timestamp NOT NULL DEFAULT now()
-    )
-  `;
+    const appliedRows = await client.query<{ name: string }>(
+      "SELECT name FROM schema_migrations",
+    );
+    const applied = new Set(appliedRows.rows.map((row) => String(row.name)));
 
-  const appliedRows = await sql`SELECT name FROM schema_migrations`;
-  const applied = new Set(appliedRows.map((row) => String(row.name)));
+    for (const migration of BOOTSTRAP_MIGRATIONS) {
+      if (applied.has(migration.name)) continue;
 
-  for (const migration of BOOTSTRAP_MIGRATIONS) {
-    if (applied.has(migration.name)) continue;
-    for (const statement of migration.statements) {
       try {
-        await sql(statement);
+        await client.query("BEGIN");
+        for (const statement of migration.statements) {
+          await client.query(statement);
+        }
+        await client.query(
+          "INSERT INTO schema_migrations (name) VALUES ($1) ON CONFLICT (name) DO NOTHING",
+          [migration.name],
+        );
+        await client.query("COMMIT");
+        console.log("[schema] applied " + migration.name);
       } catch (error: unknown) {
+        await client.query("ROLLBACK").catch(() => undefined);
         const detail = error instanceof Error ? error.message : String(error);
-        throw new Error(`schema bootstrap failed in ${migration.name}: ${detail}`);
+        throw new Error("schema bootstrap failed in " + migration.name + ": " + detail);
       }
     }
-    await sql`INSERT INTO schema_migrations (name) VALUES (${migration.name}) ON CONFLICT (name) DO NOTHING`;
-    console.log(`[schema] applied ${migration.name}`);
+  } finally {
+    client.release();
   }
 }

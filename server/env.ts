@@ -40,7 +40,7 @@ export function getJwtSecret(): string {
 export type PersistenceMode = "postgres" | "memory";
 
 export function getPersistenceMode(): PersistenceMode {
-  if (process.env.DATABASE_URL?.trim()) {
+  if (process.env.SUPABASE_DATABASE_URL?.trim()) {
     return "postgres";
   }
 
@@ -49,7 +49,7 @@ export function getPersistenceMode(): PersistenceMode {
 
   if (isProduction() && !explicitCiSmoke) {
     throw new Error(
-      "DATABASE_URL is required in production. Ephemeral persistence is allowed only for an explicit CI smoke run.",
+      "SUPABASE_DATABASE_URL is required in production. Ephemeral persistence is allowed only for an explicit CI smoke run.",
     );
   }
 

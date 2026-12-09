@@ -6,7 +6,7 @@ import type { Express } from "express";
 
 process.env.JWT_SECRET = "ci-test-jwt-secret-key-value-32chars";
 process.env.NODE_ENV = "test";
-delete process.env.DATABASE_URL;
+delete process.env.SUPABASE_DATABASE_URL;
 
 const { createApiApp } = await import("./create-app");
 const { DEMO_ENDPOINT_GONE } = await import("./legacy-endpoints");
@@ -43,8 +43,8 @@ test("production cannot opt into ephemeral persistence", () => {
     process.env.NODE_ENV = "production";
     process.env.ALLOW_EPHEMERAL_PERSISTENCE = "1";
     delete process.env.CI;
-    delete process.env.DATABASE_URL;
-    assert.throws(() => getPersistenceMode(), /DATABASE_URL is required in production/);
+    delete process.env.SUPABASE_DATABASE_URL;
+    assert.throws(() => getPersistenceMode(), /SUPABASE_DATABASE_URL is required in production/);
     process.env.CI = "true";
     assert.equal(getPersistenceMode(), "memory");
   } finally {

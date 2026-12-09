@@ -6,7 +6,7 @@ import type { Express } from "express";
 
 process.env.JWT_SECRET = "ci-test-jwt-secret-key-value-32chars";
 process.env.NODE_ENV = "test";
-delete process.env.DATABASE_URL;
+delete process.env.SUPABASE_DATABASE_URL;
 
 const { createApiApp } = await import("./create-app");
 const { createPublicContentApp } = await import("./create-public-content-app");

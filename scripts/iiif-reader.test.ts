@@ -25,7 +25,8 @@ describe("manuscript source and pagination truth", () => {
     const gallica = MANUSCRIPT_SOURCES.find((source) => source.id === "gallica-btv1b550076223");
     assert.equal(qdl?.state, "provider_blocked");
     assert.equal(qdl?.lastKnownUpstreamStatus, 403);
-    assert.equal(gallica?.state, "live_check_required");
+    assert.equal(gallica?.state, "provider_blocked");
+    assert.equal(gallica?.lastKnownUpstreamStatus, 403);
     assert.doesNotMatch(gallery, /verified_reader|تم التحقق الحي/);
     assert.match(gallery, /Live check on open/);
     assert.match(reader, /IiifServiceError/);

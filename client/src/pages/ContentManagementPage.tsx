@@ -2,7 +2,7 @@
  * Content Management Page — administrative surface for Islamic content.
  *
  * Reads from the real content API (/api/content/*) backed by the database
- * (Postgres when DATABASE_URL is configured; MemStorage in development).
+ * (Postgres when SUPABASE_DATABASE_URL is configured; MemStorage in development).
  * Honestly discloses when production persistence is unavailable.
  */
 import { useEffect, useState } from "react";
@@ -94,7 +94,7 @@ export default function ContentManagementPage() {
           </h1>
           <p className="text-gray-600 dark:text-gray-300">
             لوحة إدارة المحتوى والقراءات والمراجعات. البيانات تُقرأ من قاعدة البيانات
-            الفعلية (PostgreSQL عند توفُّر DATABASE_URL؛ ذاكرة مؤقتة في التطوير).
+            الفعلية (PostgreSQL عند توفُّر SUPABASE_DATABASE_URL؛ ذاكرة مؤقتة في التطوير).
           </p>
           {persistence && (
             <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
@@ -276,7 +276,7 @@ export default function ContentManagementPage() {
           <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
             هذه لوحة إدارة محتوى أولية. العرض يُجرى من واجهة برمجة التطبيقات الحقيقية
             ({persistence === "postgres" ? "قاعدة بيانات Postgres" : "ذاكرة التطوير المؤقتة"}).
-            في بيئة التطوير بدون DATABASE_URL، البيانات تُحفظ في الذاكرة وتُفقد عند إعادة
+            في بيئة التطوير بدون SUPABASE_DATABASE_URL، البيانات تُحفظ في الذاكرة وتُفقد عند إعادة
             التشغيل — هذا ليس عطلاً في المنتج، بل خيار تصميم مقصود حتى تُوفَّر قاعدة بيانات
             إنتاجية.
           </p>

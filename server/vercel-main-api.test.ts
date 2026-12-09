@@ -42,7 +42,7 @@ test("main API handler returns a structured, secret-free 503 when startup config
   try {
     const handler = createMainApiHandler(() => {
       throw new Error(
-        "DATABASE_URL is required in production. JWT_SECRET is required in production.",
+        "SUPABASE_DATABASE_URL is required in production. JWT_SECRET is required in production.",
       );
     });
 
@@ -52,7 +52,7 @@ test("main API handler returns a structured, secret-free 503 when startup config
     assert.match(response.contentType ?? "", /application\/json/);
     assert.deepEqual(response.body, RUNTIME_CONFIG_MISSING);
     const serialized = JSON.stringify(response.body);
-    assert.doesNotMatch(serialized, /DATABASE_URL/);
+    assert.doesNotMatch(serialized, /SUPABASE_DATABASE_URL/);
     assert.doesNotMatch(serialized, /JWT_SECRET/);
   } finally {
     console.error = originalError;
@@ -65,7 +65,7 @@ test("main API handler catches a lazily imported app that throws at module load"
   try {
     const handler = createMainApiHandler(async () => {
       throw new Error(
-        "DATABASE_URL is required in production. Ephemeral persistence is allowed only for an explicit CI smoke run.",
+        "SUPABASE_DATABASE_URL is required in production. Ephemeral persistence is allowed only for an explicit CI smoke run.",
       );
     });
 

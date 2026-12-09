@@ -1,42 +1,41 @@
 /**
- * migrate.mjs — applies the SQL migrations in order.
- *
- * The repository keeps its schema as plain SQL (migrations/*.sql) so the
- * exact DDL that runs against Postgres is reviewable. This runner applies
- * every migration file that has not been applied yet, in filename order,
- * inside a transaction, and records what it applied.
+ * Applies the repository PostgreSQL migrations in order.
  *
  * Usage:
- *   DATABASE_URL=... node scripts/migrate.mjs            # apply pending
- *   DATABASE_URL=... node scripts/migrate.mjs --status   # list only
+ *   SUPABASE_DATABASE_URL=... node scripts/migrate.mjs
+ *   SUPABASE_DATABASE_URL=... node scripts/migrate.mjs --status
  *
- * Nothing is applied without DATABASE_URL, and no secret is ever printed.
+ * Use the Supabase direct connection or session pooler for operator-run
+ * migrations. The application runtime uses the transaction pooler.
+ * Nothing is applied without SUPABASE_DATABASE_URL; credentials are never logged.
  */
+import { Pool } from "pg";
 import { readdir, readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { neon } from "@neondatabase/serverless";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const migrationsDir = join(root, "migrations");
 const statusOnly = process.argv.includes("--status");
+const url = process.env.SUPABASE_DATABASE_URL?.trim();
 
-const url = process.env.DATABASE_URL?.trim();
 if (!url) {
   console.error(
-    "migrate: DATABASE_URL is not set.\n" +
-      "Set it to your Postgres connection string (Neon/Supabase/etc.) and run again.",
+    "migrate: SUPABASE_DATABASE_URL is not set. Set it to the Supabase PostgreSQL connection string.",
   );
   process.exit(2);
 }
 
-const sql = neon(url);
+const pool = new Pool({
+  connectionString: url,
+  max: 1,
+  connectionTimeoutMillis: 10_000,
+  idleTimeoutMillis: 20_000,
+});
 
 /**
- * Split a migration file into single statements. The repository's migrations
- * never put a semicolon or a `--` inside a string literal, which is what makes
- * this simple splitter safe; a future migration that needs one should move to
- * a migration tool instead of loosening this.
+ * The repository migrations avoid semicolons and SQL comments inside quoted
+ * literals. Keep this parser constrained to those reviewed migration files.
  */
 function splitStatements(body) {
   return body
@@ -48,53 +47,73 @@ function splitStatements(body) {
     .filter(Boolean);
 }
 
-const files = (await readdir(migrationsDir))
-  .filter((name) => name.endsWith(".sql"))
-  .sort();
-
-await sql`
-  CREATE TABLE IF NOT EXISTS schema_migrations (
-    name text PRIMARY KEY,
-    applied_at timestamp NOT NULL DEFAULT now()
-  )
-`;
-
-const appliedRows = await sql`SELECT name FROM schema_migrations`;
-const applied = new Set(appliedRows.map((row) => row.name));
-
-let pending = 0;
-for (const name of files) {
-  const state = applied.has(name) ? "applied" : "pending";
-  if (state === "pending") pending += 1;
-  console.log(`${name.padEnd(38)} ${state}`);
-}
-
-if (statusOnly) {
-  console.log(`\n${files.length} migration(s), ${pending} pending.`);
-  process.exit(0);
-}
-
-if (pending === 0) {
-  console.log("\nNothing to apply — the database is already up to date.");
-  process.exit(0);
-}
-
-for (const name of files) {
-  if (applied.has(name)) continue;
-  const body = await readFile(join(migrationsDir, name), "utf8");
-  console.log(`\napplying ${name}…`);
+async function main() {
   try {
-    const statements = splitStatements(body);
-    if (statements.length === 0) throw new Error("migration contains no statements");
-    // One HTTP round trip, one transaction: a migration either lands whole or
-    // not at all.
-    await sql.transaction(statements.map((statement) => sql(statement)));
-    await sql`INSERT INTO schema_migrations (name) VALUES (${name})`;
-    console.log(`applied ${name} (${statements.length} statements)`);
+    const files = (await readdir(migrationsDir))
+      .filter((name) => name.endsWith(".sql"))
+      .sort();
+
+    await pool.query(
+      "CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamp NOT NULL DEFAULT now())",
+    );
+
+    const appliedResult = await pool.query("SELECT name FROM schema_migrations");
+    const applied = new Set(appliedResult.rows.map((row) => String(row.name)));
+
+    let pending = 0;
+    for (const name of files) {
+      const state = applied.has(name) ? "applied" : "pending";
+      if (state === "pending") pending += 1;
+      console.log(name.padEnd(38) + " " + state);
+    }
+
+    if (statusOnly) {
+      console.log("\n" + files.length + " migration(s), " + pending + " pending.");
+      return;
+    }
+
+    if (pending === 0) {
+      console.log("\nNothing to apply — the database is already up to date.");
+      return;
+    }
+
+    const client = await pool.connect();
+    try {
+      for (const name of files) {
+        if (applied.has(name)) continue;
+
+        const body = await readFile(join(migrationsDir, name), "utf8");
+        const statements = splitStatements(body);
+        if (statements.length === 0) throw new Error(name + " contains no statements");
+
+        console.log("\napplying " + name + "…");
+        try {
+          await client.query("BEGIN");
+          for (const statement of statements) await client.query(statement);
+          await client.query(
+            "INSERT INTO schema_migrations (name) VALUES ($1)",
+            [name],
+          );
+          await client.query("COMMIT");
+          console.log("applied " + name + " (" + statements.length + " statements)");
+        } catch (error) {
+          await client.query("ROLLBACK").catch(() => undefined);
+          console.error("FAILED " + name + ":", error?.message ?? error);
+          process.exitCode = 1;
+          return;
+        }
+      }
+
+      console.log("\nAll migrations applied.");
+    } finally {
+      client.release();
+    }
   } catch (error) {
-    console.error(`FAILED ${name}:`, error?.message ?? error);
-    process.exit(1);
+    console.error("migrate failed:", error?.message ?? error);
+    process.exitCode = 1;
+  } finally {
+    await pool.end().catch(() => undefined);
   }
 }
 
-console.log("\nAll migrations applied.");
+await main();

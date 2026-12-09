@@ -114,26 +114,26 @@ describe("schema bootstrap", () => {
   });
 
   it("is a no-op in memory mode and never opens a connection", async () => {
-    const previous = process.env.DATABASE_URL;
-    delete process.env.DATABASE_URL;
+    const previous = process.env.SUPABASE_DATABASE_URL;
+    delete process.env.SUPABASE_DATABASE_URL;
     try {
       await ensureDatabaseSchema();
     } finally {
-      if (previous !== undefined) process.env.DATABASE_URL = previous;
+      if (previous !== undefined) process.env.SUPABASE_DATABASE_URL = previous;
     }
   });
 
   it("fails fast instead of half-seeding when the schema cannot be applied", async () => {
-    // A syntactically valid but unreachable Neon endpoint: the bootstrap must
+    // A syntactically valid but unreachable Supabase PostgreSQL endpoint: the bootstrap must
     // reject, so the content API reports the real cause rather than serving
     // an empty store.
-    const previous = process.env.DATABASE_URL;
-    process.env.DATABASE_URL = "postgresql://user:pass@127.0.0.1:1/none";
+    const previous = process.env.SUPABASE_DATABASE_URL;
+    process.env.SUPABASE_DATABASE_URL = "postgresql://user:pass@127.0.0.1:1/none";
     try {
       await assert.rejects(ensureDatabaseSchema());
     } finally {
-      if (previous === undefined) delete process.env.DATABASE_URL;
-      else process.env.DATABASE_URL = previous;
+      if (previous === undefined) delete process.env.SUPABASE_DATABASE_URL;
+      else process.env.SUPABASE_DATABASE_URL = previous;
     }
   });
 });
