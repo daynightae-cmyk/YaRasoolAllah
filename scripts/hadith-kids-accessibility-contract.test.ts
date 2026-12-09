@@ -16,38 +16,31 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 
 const hadithPage = read("client/src/visual-golden/pages/HadithPage.tsx");
+const hadithShelf = read("client/src/visual-golden/components/hadith/HadithCorpusShelf.tsx");
 const kidsPage = read("client/src/visual-golden/pages/KidsPage.tsx");
 const coloringStudio = read("client/src/visual-golden/components/unique/ColoringStudio.tsx");
 
 const registeredIds = childrenAdaptationRegistry.map((story) => story.adaptationId);
 
-describe("Hadith local search accessibility", () => {
-  it("gives the local-search input and its submit button accessible names", () => {
-    const searchForm = hadithPage.match(
-      /<form className=\{styles\.search\}[\s\S]*?<\/form>/,
-    )?.[0];
-    assert.ok(searchForm, "the Hadith local search form must exist");
-
+describe("Hadith corpus search accessibility", () => {
+  it("gives the in-book search, saved filter and pager accessible names", () => {
+    assert.match(hadithPage, /<HadithCorpusShelf/);
+    // A programmatic label precedes the visible placeholder for both searches.
+    assert.match(hadithShelf, /<span className=\{styles\.srOnly\}>ابحث داخل الكتاب المفتوح<\/span>/);
+    assert.match(hadithShelf, /<span className=\{styles\.srOnly\}>ابحث في أسماء كتب المجموعة<\/span>/);
     assert.match(
-      searchForm,
-      /<label[^>]*htmlFor="hadith-local-search"[^>]*>/,
-      "a programmatic label must be tied to the search input",
-    );
-    assert.match(
-      searchForm,
-      /id="hadith-local-search"[\s\S]{0,180}aria-label="البحث في السجلات المحلية"/,
-      "the search input must expose its local-record scope as an accessible name",
-    );
-    assert.match(
-      searchForm,
-      /<button[^>]*type="submit"[^>]*aria-label="ابحث في السجلات المحلية"/,
-      "the submit control must have an explicit accessible name",
-    );
-    assert.match(
-      searchForm,
-      /placeholder="ابحث في السجلات المحلية: النص، الراوي، الكتاب، الباب، أو رقم الحديث\.\.\."/,
+      hadithShelf,
+      /placeholder="ابحث في نص هذا الكتاب أو رقم الحديث…"/,
       "the visible placeholder must remain useful (incl. reference-number search)",
     );
+    assert.match(
+      hadithShelf,
+      /<button[\s\S]{0,220}aria-pressed=\{savedOnly\}[\s\S]{0,220}المحفوظة في هذا الكتاب/,
+      "the saved filter must expose its pressed state",
+    );
+    assert.match(hadithShelf, /aria-label="مجموعات الحديث"/);
+    assert.match(hadithShelf, /aria-current=\{record\.n === active\?\.n \? "true" : undefined\}/);
+    assert.match(hadithShelf, /aria-live="polite"/);
   });
 });
 

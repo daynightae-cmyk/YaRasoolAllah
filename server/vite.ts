@@ -67,7 +67,12 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  // `redirect: false` is deliberate. Public asset folders sit at the same
+  // paths as live SPA routes (`/kids`, `/hadith`), and express.static would
+  // otherwise answer those routes with a 301 to `/kids/`, which strips the
+  // route from the URL and breaks deep links. Files inside the folders are
+  // still served normally; a bare route falls through to the SPA.
+  app.use(express.static(distPath, { redirect: false }));
 
   // fall through to index.html if the file doesn't exist
   app.use("*", (_req, res) => {

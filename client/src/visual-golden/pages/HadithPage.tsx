@@ -51,6 +51,8 @@ import {
 } from "@/visual-golden/services/hadith";
 import { HadithCollectionHall } from "@/visual-golden/components/hadith/HadithCollectionHall";
 import { CircularShelf } from "@/visual-golden/components/hadith/CircularShelf";
+import { HadithCorpusShelf } from "@/visual-golden/components/hadith/HadithCorpusShelf";
+import { HadithWisdomHall } from "@/visual-golden/components/reference/hadith/HadithWisdomHall";
 import styles from "./HadithPage.module.css";
 
 // Three.js stays out of the initial chunk: the archive loads only when the
@@ -129,21 +131,18 @@ function initialHadithSelection() {
     return {
       activeId: requestedSample?.id ?? LOCAL_SAMPLES[0]?.id ?? "",
       collectionId: requestedSample?.collectionId ?? validRequestedCollection ?? "all",
-      invalidRequestedSample: Boolean(requestedSampleId && !requestedSample),
     };
   } catch {
     return {
       activeId: LOCAL_SAMPLES[0]?.id ?? "",
       collectionId: "all" as const,
-      invalidRequestedSample: false,
     };
   }
 }
 
 export function HadithPage() {
   const initial = useMemo(initialHadithSelection, []);
-  const [q, setQ] = useState("");
-  const [collectionId, setCollectionId] = useState<string | "all">(initial.collectionId);
+  const collectionId = initial.collectionId;
   const [activeId, setActiveId] = useState(initial.activeId);
   const [bookmarks, setBookmarks] = useState<string[]>(() => safeReadBookmarks());
   const [matnCopy, setMatnCopy] = useState<CopyState>("idle");
@@ -164,11 +163,10 @@ export function HadithPage() {
   // Kept mounted at all times so reading progress and note drafts survive the
   // landing's compact composition.
   const [toolsOpen, setToolsOpen] = useState(false);
-  const [feedPage, setFeedPage] = useState(0);
   const recordReadingProgress = useInstitution((state) => state.recordReadingProgress);
   const addNote = useInstitution((state) => state.addNote);
 
-  const results = useMemo(() => searchSamples(q, collectionId), [q, collectionId]);
+  const results = useMemo(() => searchSamples("", collectionId), [collectionId]);
   const active = results.find((sample) => sample.id === activeId) ?? results[0] ?? null;
   const activeCollection = active ? getCollection(active.collectionId) : null;
   const activeBookmarked = active ? bookmarks.includes(active.id) : false;
@@ -185,38 +183,8 @@ export function HadithPage() {
     () => new Set(LOCAL_SAMPLES.map((sample) => sample.narratorAr)).size,
     [],
   );
-  // Local records grouped by their real recorded book (باب/كتاب) — the
-  // "browse by subject" rail shows only what the registry actually holds.
-  const chapterGroups = useMemo(() => {
-    const map = new Map<string, { book: string; count: number; firstId: string }>();
-    for (const sample of results) {
-      const entry = map.get(sample.bookNameAr);
-      if (entry) entry.count += 1;
-      else map.set(sample.bookNameAr, { book: sample.bookNameAr, count: 1, firstId: sample.id });
-    }
-    return [...map.values()];
-  }, [results]);
-  const recordListRef = useRef<HTMLElement | null>(null);
-  const chapterListRef = useRef<HTMLElement | null>(null);
   const studyRef = useRef<HTMLDivElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
-  // Feed filters are derived from real record fields and real local state —
-  // "sahih" reads the recorded grade, "saved" reads the bookmark registry.
-  const [feedFilter, setFeedFilter] = useState<"all" | "sahih" | "saved">("all");
-  const feedResults = useMemo(() => {
-    if (feedFilter === "sahih") return results.filter((sample) => sample.gradeAr.includes("صحيح"));
-    if (feedFilter === "saved") return results.filter((sample) => bookmarks.includes(sample.id));
-    return results;
-  }, [results, feedFilter, bookmarks]);
-  // Pagination over the real filtered records — the landing shows one spread
-  // at a time so the three-column band stays within a single screen.
-  const feedPageSize = 2;
-  const feedPageCount = Math.max(1, Math.ceil(feedResults.length / feedPageSize));
-  const currentFeedPage = Math.min(feedPage, feedPageCount - 1);
-  const feedPageItems = feedResults.slice(
-    currentFeedPage * feedPageSize,
-    currentFeedPage * feedPageSize + feedPageSize,
-  );
 
   // A different record closes any open note draft — notes belong to a record.
   useEffect(() => {
@@ -332,10 +300,17 @@ export function HadithPage() {
     reveal(drawerRef.current);
   };
 
-  const openRecord = (sampleId: string) => {
-    setActiveId(sampleId);
+  const openArchiveSurface = () => {
+    if (archiveAvailable) setArchiveOpen(true);
+    else openStudyTools();
+  };
+
+  const openNotesSurface = () => {
     setToolsOpen(true);
-    reveal(studyRef.current);
+    window.requestAnimationFrame(() => {
+      setNoteOpen(true);
+      studyRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   };
 
   const archiveScene = useMemo(() => getInteriorScene("hadith-archive"), []);
@@ -418,136 +393,21 @@ export function HadithPage() {
             }
           />
         </Suspense>
-      ) : (
-        <section className={`${styles.archiveHero} ${chamber.hadith}`} data-visual="hadith-archive-hero">
-          <img className={`${styles.heroImg} ${chamber.hall}`} src={worldPlateForWing("hadith").plate} alt="" />
-          <div className={chamber.hallShade} aria-hidden="true" />
-          <div className={styles.heroBody}>
-            <div className={styles.heroCopy}>
-              <span className={styles.heroEyebrow}><LibraryBig size={15} aria-hidden="true" /> دار الحديث النبوي</span>
-              <h1>الحديث الشريف</h1>
-              <span className={chamber.subtitle} lang="en">Hadith Wisdom Hall</span>
-              <div className={styles.heroServices}>
-                <span><ShieldCheck size={15} aria-hidden="true" /> كتب السنة المعتمدة بتحقاقات موثقة</span>
-                <span><Users size={15} aria-hidden="true" /> أسانيد ورواة بخرائط مختصرة</span>
-                <span><Search size={15} aria-hidden="true" /> بحث متقدم وفهرسة موضوعية</span>
-              </div>
-              {archiveAvailable ? (
-                <button type="button" className={styles.heroCta} onClick={() => setArchiveOpen(true)}>
-                  <Boxes size={16} aria-hidden="true" /> ادخل دار الحديث ثلاثية الأبعاد
-                </button>
-              ) : null}
-            </div>
-            <div className={styles.heroLedger} aria-label="أعداد الأرشيف">
-              <div>
-                <strong>{bibliographicTotal.toLocaleString("ar-EG")}</strong>
-                <span>حديثًا — عدد ببليوغرافي مجموع</span>
-              </div>
-              <div>
-                <strong>{HADITH_COUNTS.collections.toLocaleString("ar-EG")}</strong>
-                <span>كتب رئيسة</span>
-              </div>
-              <div>
-                <strong>{narratorCount.toLocaleString("ar-EG")}</strong>
-                <span>رواة في السجلات المحلية</span>
-              </div>
-              <div>
-                <strong>{HADITH_COUNTS.localSamples.toLocaleString("ar-EG")}</strong>
-                <span>سجلات محلية قيد المراجعة</span>
-              </div>
-            </div>
-          </div>
-          <p className={styles.heroDesc}>
-            فهرس كتب السنة وشروحها مع أدوات البحث والدراسة. العدد الكلي للمصنف ليس حجم المتن المحلي،
-            وتظهر السجلات المحلية قيد المراجعة في عدد منفصل.
-          </p>
-        </section>
-      )}
-
-      <div id="hadith-search" className={styles.searchDeck} data-visual="hadith-search-deck">
-        <div className={styles.scopeTabs} role="tablist" aria-label="نطاق البحث">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={collectionId === "all"}
-            className={collectionId === "all" ? styles.scopeOn : ""}
-            onClick={() => setCollectionId("all")}
-          >
-            <Search size={14} aria-hidden="true" /> بحث شامل
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={collectionId !== "all"}
-            className={collectionId !== "all" ? styles.scopeOn : ""}
-            onClick={() => setCollectionId(collectionId === "all" ? COLLECTIONS[0].id : collectionId)}
-          >
-            <BookOpen size={14} aria-hidden="true" /> حسب الكتاب
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={false}
-            onClick={() => { setCollectionId("all"); setQ(""); recordListRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
-          >
-            <Users size={14} aria-hidden="true" /> حسب الراوي
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={false}
-            onClick={() => { setCollectionId("all"); setQ(""); chapterListRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
-          >
-            <Tags size={14} aria-hidden="true" /> حسب الموضوع
-          </button>
-        </div>
-        <form className={styles.search} onSubmit={(e) => e.preventDefault()}>
-          <Search size={16} aria-hidden="true" />
-          <label htmlFor="hadith-local-search" style={VISUALLY_HIDDEN_LABEL_STYLE}>
-            البحث في السجلات المحلية
-          </label>
-          <input
-            id="hadith-local-search"
-            aria-label="البحث في السجلات المحلية"
-            value={q}
-            onChange={(e) => { setQ(e.target.value); setFeedPage(0); }}
-            placeholder="ابحث في السجلات المحلية: النص، الراوي، الكتاب، الباب، أو رقم الحديث..."
-          />
-          <button className="btn-gold" type="submit" aria-label="ابحث في السجلات المحلية">
-            بحث
-          </button>
-        </form>
-        <div className={styles.chips}>
-          <button type="button" onClick={() => setCollectionId("all")} className={collectionId === "all" ? styles.on : ""}>
-            كل السجلات المحلية ({HADITH_COUNTS.localSamples})
-          </button>
-          {COLLECTIONS.map((collection) => (
-            <button
-              key={collection.id}
-              type="button"
-              onClick={() => setCollectionId(collection.id)}
-              className={collectionId === collection.id ? styles.on : ""}
-            >
-              {collection.nameAr}
-            </button>
-          ))}
-          {(q || collectionId !== "all") ? (
-            <button type="button" className={styles.resetChip} onClick={() => { setQ(""); setCollectionId("all"); }}>
-              <RotateCcw size={13} aria-hidden="true" /> إعادة تعيين
-            </button>
-          ) : null}
-        </div>
-      </div>
-
-      {initial.invalidRequestedSample ? (
-        <p className="muted" role="status" style={{ margin: "0.8rem 1.3rem 0", fontSize: "0.8rem" }}>
-          السجل المطلوب غير موجود في العينات المحلية الحالية، لذلك عُرض أول سجل متاح دون اختراع بديل.
-        </p>
       ) : null}
 
-      {/* The full archive stays mounted while the 3D study room is open;
-          it is only visually hidden (state, search and notes keep working). */}
+      {/* The approved 04-HADITH-HALL reference composition owns the page:
+          its top bar, sidebar, gate row and action bar are live DOM. The real
+          governed corpus reader is mounted directly below it; the legacy
+          four-sample browse deck was superseded by the full edition shelf. */}
       <div className={showArchive ? styles.archiveHidden : undefined}>
+        <HadithWisdomHall
+          onArchive={openArchiveSurface}
+          onStudyTools={openStudyTools}
+          onNotes={openNotesSurface}
+        >
+          <div className={styles.referenceStage}>
+            <HadithCorpusShelf />
+          </div>
 
       {/* ============================================================
           COLLECTION HALL — dedicated reading hall for a selected book
@@ -568,213 +428,6 @@ export function HadithPage() {
         })()
       ) : (
         <>
-          {/* ============================================================
-              TOP BOOKS — a compact horizontal row of the six canonical
-              collections. Counts are the real bibliographic registry
-              values; local tallies are counted from governed samples.
-              ============================================================ */}
-          <section className={styles.pad} data-visual="hadith-top-books">
-            <SectionHead title="أبرز كتب الحديث" en="Featured collections" href="/library" />
-            <div className={styles.topBookRow}>
-              {COLLECTIONS.map((collection) => {
-                const localCount = LOCAL_SAMPLES.filter((sample) => sample.collectionId === collection.id).length;
-                const available = localCount > 0;
-                return (
-                  <button
-                    key={collection.id}
-                    type="button"
-                    className={styles.topBookCard}
-                    aria-disabled={available ? undefined : true}
-                    onClick={() => { if (available) setOpenHallId(collection.id); }}
-                  >
-                    <span className={styles.topBookSpine} aria-hidden="true" />
-                    <span className={styles.topBookName}>{collection.nameAr}</span>
-                    <span className={styles.topBookCompiler}>{collection.compiler}</span>
-                    <span className={styles.topBookCount}>
-                      <strong>{collection.totalHadithCount.toLocaleString("ar-EG")}</strong> حديثًا ببليوغرافيًا
-                    </span>
-                    <span className={styles.topBookLocal}>
-                      {available
-                        ? `${localCount.toLocaleString("ar-EG")} عينات محلية`
-                        : "قريباً — لا عينات محلية بعد"}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Three-column browsing deck, as in the approved composition:
-              subjects rail · hadith feed · books rail. Every card is a real
-              local record; nothing is padded with invented ahadith. */}
-          <div id="hadith-records" className={styles.browseDeck} data-visual="hadith-browse-deck">
-        <aside className={styles.railPanel} ref={chapterListRef} aria-label="تصفح الأحاديث حسب الموضوع">
-          <SectionHead title="تصفح حسب كتب الأبواب" en="By recorded book" />
-          <div className={styles.railList}>
-            {chapterGroups.map((group) => (
-              <button
-                key={group.book}
-                type="button"
-                onClick={() => openRecord(group.firstId)}
-              >
-                <Tags size={14} aria-hidden="true" />
-                <strong>{group.book}</strong>
-                <small>({group.count.toLocaleString("ar-EG")})</small>
-              </button>
-            ))}
-            {chapterGroups.length === 0 ? <p className="muted">لا أبواب مطابقة للبحث الحالي.</p> : null}
-          </div>
-          <button type="button" className={styles.railAll} onClick={openStudyTools}>
-            عرض جميع الموضوعات <ArrowLeft size={13} aria-hidden="true" />
-          </button>
-          <p className={styles.railNote}>
-            الأعداد هنا للسجلات المحلية فقط — الأبواب الكاملة للمصنفات غير محمّلة بعد.
-          </p>
-        </aside>
-
-        <section className={styles.feed} aria-label="السجلات المحلية" ref={recordListRef}>
-          <div className={styles.feedTabs} role="tablist" aria-label="تصفية السجلات">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={feedFilter === "all"}
-              className={feedFilter === "all" ? styles.feedTabOn : styles.feedTab}
-              onClick={() => { setFeedFilter("all"); setFeedPage(0); }}
-            >
-              <BookOpen size={14} aria-hidden="true" /> أحدث الأحاديث المضافة ({results.length.toLocaleString("ar-EG")})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={feedFilter === "sahih"}
-              className={feedFilter === "sahih" ? styles.feedTabOn : styles.feedTab}
-              onClick={() => { setFeedFilter("sahih"); setFeedPage(0); }}
-            >
-              <ShieldCheck size={14} aria-hidden="true" /> أحاديث صحيحة
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={feedFilter === "saved"}
-              className={feedFilter === "saved" ? styles.feedTabOn : styles.feedTab}
-              onClick={() => { setFeedFilter("saved"); setFeedPage(0); }}
-            >
-              <Bookmark size={14} aria-hidden="true" /> المحفوظة ({results.filter((s) => bookmarks.includes(s.id)).length.toLocaleString("ar-EG")})
-            </button>
-            <span className={styles.feedTabNote}>عينة تطوير — قيد المراجعة التحريرية</span>
-          </div>
-          {feedPageItems.map((sample) => {
-            const collection = getCollection(sample.collectionId);
-            const saved = bookmarks.includes(sample.id);
-            return (
-              <article
-                key={sample.id}
-                className={`${styles.feedCard} ${active?.id === sample.id ? styles.feedCardOn : ""}`}
-                data-hadith-card={sample.id}
-              >
-                <header>
-                  <span className={styles.feedCollection}>{collection?.nameAr}</span>
-                  <span className={styles.feedBook}>{sample.bookNameAr} · {sample.chapterNameAr}</span>
-                  <button
-                    type="button"
-                    className={saved ? styles.feedSaveOn : styles.feedSave}
-                    aria-label={saved ? `إزالة حفظ حديث ${sample.hadithNumber}` : `حفظ حديث ${sample.hadithNumber} محليًا`}
-                    aria-pressed={saved}
-                    onClick={() => {
-                      setActiveId(sample.id);
-                      toggleBookmarkFor(sample.id);
-                    }}
-                  >
-                    {saved ? <BookmarkCheck size={15} aria-hidden="true" /> : <Bookmark size={15} aria-hidden="true" />}
-                  </button>
-                </header>
-                <p className={styles.feedMatn} dir="rtl" lang="ar">{sample.textAr}</p>
-                <footer>
-                  <span><Users size={13} aria-hidden="true" /> الراوي: {sample.narratorAr}</span>
-                  <span><ShieldCheck size={13} aria-hidden="true" /> درجة الحديث: {sample.gradeAr}</span>
-                  <button
-                    type="button"
-                    className={styles.feedOpen}
-                    onClick={() => openRecord(sample.id)}
-                  >
-                    عرض التفاصيل <ArrowLeft size={13} aria-hidden="true" />
-                  </button>
-                </footer>
-              </article>
-            );
-          })}
-          {feedResults.length === 0 ? (
-            <p className={styles.feedEmpty} role="status">
-              {feedFilter === "saved"
-                ? "لا سجلات محفوظة ضمن هذا النطاق بعد — احفظ حديثًا من زر العلامة ليظهر هنا."
-                : "لا نتائج محلية لهذا البحث — جرّب نصًا آخر أو أعد تعيين النطاق."}
-            </p>
-          ) : null}
-        </section>
-
-        <aside className={`${styles.railPanel} ${styles.railChips}`} aria-label="تصفح حسب كتب السنة">
-          <SectionHead title="تصفح حسب كتب السنة" en="The six books" />
-          <div className={styles.railList}>
-            {COLLECTIONS.map((collection) => (
-              <button
-                key={collection.id}
-                type="button"
-                className={collectionId === collection.id ? styles.railOn : ""}
-                onClick={() => setCollectionId(collection.id)}
-              >
-                <BookOpen size={14} aria-hidden="true" />
-                <strong>{collection.nameAr}</strong>
-                <small>({collection.totalHadithCount.toLocaleString("ar-EG")})</small>
-              </button>
-            ))}
-          </div>
-          <button type="button" className={styles.railAll} onClick={() => setCollectionId("all")}>
-            عرض كل السجلات <ArrowLeft size={13} aria-hidden="true" />
-          </button>
-          <p className={styles.railNote}>
-            الأعداد ببليوغرافية معروفة للمصنفات — المتن الكامل غير متاح محليًا.
-          </p>
-        </aside>
-      </div>
-
-      {/* Pagination footer — real page spread over the filtered records. */}
-      <nav className={styles.pagination} aria-label="ترقيم صفحات الأحاديث">
-        <span className={styles.paginationInfo}>
-          عرض {feedResults.length.toLocaleString("ar-EG")} سجلًا محليًا · صفحة {(currentFeedPage + 1).toLocaleString("ar-EG")} من {feedPageCount.toLocaleString("ar-EG")}
-        </span>
-        <div className={styles.paginationControls}>
-          <button
-            type="button"
-            className={styles.pageBtn}
-            aria-label="الصفحة السابقة"
-            disabled={currentFeedPage <= 0}
-            onClick={() => setFeedPage((value) => Math.max(0, Math.min(value, feedPageCount - 1) - 1))}
-          >
-            <ChevronRight size={16} aria-hidden="true" />
-          </button>
-          {Array.from({ length: feedPageCount }, (_, index) => (
-            <button
-              key={index}
-              type="button"
-              className={index === currentFeedPage ? styles.pageBtnOn : styles.pageBtn}
-              aria-current={index === currentFeedPage ? "page" : undefined}
-              onClick={() => setFeedPage(index)}
-            >
-              {(index + 1).toLocaleString("ar-EG")}
-            </button>
-          ))}
-          <button
-            type="button"
-            className={styles.pageBtn}
-            aria-label="الصفحة التالية"
-            disabled={currentFeedPage >= feedPageCount - 1}
-            onClick={() => setFeedPage((value) => Math.min(feedPageCount - 1, Math.max(0, Math.min(value, feedPageCount - 1)) + 1))}
-          >
-            <ChevronLeft size={16} aria-hidden="true" />
-          </button>
-        </div>
-        <span className={styles.paginationPerPage}>سجلان لكل صفحة</span>
-      </nav>
 
       {/* ============================================================
           SECONDARY SURFACE — advanced study tools. Everything that is
@@ -808,26 +461,26 @@ export function HadithPage() {
           ) : null}
 
           <WingStart label="ابدأ الدراسة في دار الحديث" actions={[
-            { title: "ابحث عن حديث", en: "Search hadith", description: "بحث في السجلات المحلية", icon: Search, target: "hadith-search", image: art.arches },
-            { title: "تصفح المصنفات", en: "Hadith collections", description: "فهرس الكتب ومصادرها", icon: LibraryBig, target: "hadith-collections", image: art.shelves },
-            { title: "اقرأ وادرس", en: "Read and study", description: "السجلات المحلية وأدوات الدراسة", icon: BookOpen, target: "hadith-records", image: art.mushafOpen },
+            { title: "ابحث عن حديث", en: "Search hadith", description: "بحث في متن الطبعة الكامل", icon: Search, target: "hadith-corpus-shelf", image: art.arches },
+            { title: "تصفح المصنفات", en: "Hadith collections", description: "ست مجموعات و٣٤٬١٥٣ حديثًا", icon: LibraryBig, target: "hadith-corpus-shelf", image: art.shelves },
+            { title: "اقرأ وادرس", en: "Read and study", description: "المتن الكامل وأدوات الدراسة", icon: BookOpen, target: "hadith-corpus-shelf", image: art.mushafOpen },
             { title: "دار الكتب", en: "Library", description: "تصفح كتالوج المكتبة", icon: LibraryBig, href: "/library", image: art.library },
             { title: "مصادر الحديث", en: "Source archive", description: "فهرس المصادر", icon: ShieldCheck, href: "/sources", image: art.bookStack },
             { title: "أدوات البحث", en: "Research tools", description: "البحث في فهارس المؤسسة", icon: Search, href: "/basirah", image: art.lantern },
           ]} />
           <img className={chamber.desk} src="/visual-golden/art/hadith-reference-desk.webp" alt="" />
           <nav className={styles.actionBand} data-visual="hadith-action-band" aria-label="أدوات الدراسة في دار الحديث">
-            <button type="button" onClick={() => { setCollectionId("all"); setQ(""); document.getElementById("hadith-search")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+            <button type="button" onClick={() => document.getElementById("hadith-corpus-shelf")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
               <BookOpen size={16} aria-hidden="true" />
               <span>استعراض الأحاديث</span>
               <small>Browse Hadiths</small>
             </button>
-            <button type="button" onClick={() => { setCollectionId("all"); document.getElementById("hadith-search")?.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => document.getElementById("hadith-local-search")?.focus(), 450); }}>
+            <button type="button" onClick={() => { document.getElementById("hadith-corpus-shelf")?.scrollIntoView({ behavior: "smooth", block: "start" }); window.dispatchEvent(new Event("yra:hadith-search")); }}>
               <Search size={16} aria-hidden="true" />
               <span>بحث متقدم</span>
               <small>Advanced Search</small>
             </button>
-            <button type="button" onClick={() => { setCollectionId("all"); setQ(""); chapterListRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+            <button type="button" onClick={() => { document.getElementById("hadith-corpus-shelf")?.scrollIntoView({ behavior: "smooth", block: "start" }); window.dispatchEvent(new Event("yra:hadith-books")); }}>
               <Tags size={16} aria-hidden="true" />
               <span>تصفية حسب الموضوع</span>
               <small>Filter by Theme</small>
@@ -837,7 +490,7 @@ export function HadithPage() {
               <span>دراسة الإسناد</span>
               <small>Analyze Isnad</small>
             </button>
-            <button type="button" aria-pressed={feedFilter === "saved"} onClick={() => { setFeedFilter("saved"); recordListRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+            <button type="button" onClick={() => { document.getElementById("hadith-corpus-shelf")?.scrollIntoView({ behavior: "smooth", block: "start" }); window.dispatchEvent(new Event("yra:hadith-bookmarks")); }}>
               <Bookmark size={16} aria-hidden="true" />
               <span>قائمة المفضلة</span>
               <small>My Collection</small>
@@ -876,10 +529,14 @@ export function HadithPage() {
                 <>
                   <p className={styles.scopeSummary}>
                     <strong>{corpusState.payload.localSampleCount}</strong> سجلات محلية · {" "}
-                    <strong>{corpusState.payload.collectionCount}</strong> مصنفات ببليوغرافية · المتن الكامل غير متاح.
+                    <strong>{corpusState.payload.collectionCount}</strong> مصنفات ببليوغرافية ·{" "}
+                    المجموع الببليوغرافي <strong>{bibliographicTotal.toLocaleString("ar-EG")}</strong> ·{" "}
+                    رواة العينات <strong>{narratorCount.toLocaleString("ar-EG")}</strong>
                   </p>
                   <p className={styles.scopeBlocker}>
-                    حالة المتن الكامل: محجوبة حتى تتوفر بيانات الاعتماد، ومراجعة الحقوق، ومراجعة تحريرية.
+                    العدد الكلي للمصنف ليس حجم المتن المحلي؛ فالمجموع الببليوغرافي مجموع أعداد
+                    منشورة، لا حجم ما تملكه المنصة. المتن المتاح فعليًا في رفّ الحديث أعلاه منقول
+                    حرفيًا من طبعة موثّقة، وما لم يُنقل بعد يبقى خارج الرفّ بلا بديل مُختلق.
                   </p>
                   <ul className={styles.providerList} aria-label="حالة مزودي الحديث">
                     {corpusState.payload.providers.map((provider) => (
@@ -1059,6 +716,7 @@ export function HadithPage() {
         </>
       )}
 
+        </HadithWisdomHall>
       </div>
     </div>
   );

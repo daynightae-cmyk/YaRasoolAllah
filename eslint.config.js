@@ -60,4 +60,20 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": "off",
     },
   },
+  {
+    // Playwright parity helpers hand callbacks to `page.evaluate`, where
+    // `document`/`window` are real browser globals even though the file runs
+    // in Node. Enrolling the browser globals here keeps the rest of each
+    // script - including its Node wiring - under the normal lint gate.
+    files: [
+      "scripts/capture-kids-parity.mjs",
+      "scripts/capture-hadith-parity.mjs",
+      "scripts/verify-kids-interactions.mjs",
+    ],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+      },
+    },
+  },
 );
