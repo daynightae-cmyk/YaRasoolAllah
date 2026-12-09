@@ -1,0 +1,263 @@
+{
+  "metrics": {
+    "ar-1672x941": {
+      "lang": "ar",
+      "hero": null,
+      "mushaf": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "sheetHead": null,
+      "readerBar": null,
+      "sheetTitle": "سورة الفاتحة",
+      "player": {
+        "x": 438,
+        "y": 858,
+        "w": 922,
+        "h": 117
+      },
+      "reciterStrip": null,
+      "tafsirPanel": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "queue": {
+        "x": 191,
+        "y": 579,
+        "w": 224,
+        "h": 220
+      },
+      "surahNav": {
+        "x": 1371,
+        "y": 249,
+        "w": 285,
+        "h": 583
+      },
+      "chapterCount": 0,
+      "mushafImgOk": null,
+      "scrollW": 1672,
+      "scrollH": 1258,
+      "viewportW": 1672
+    },
+    "en-1672x941": {
+      "lang": "en",
+      "hero": null,
+      "mushaf": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "sheetHead": null,
+      "readerBar": null,
+      "sheetTitle": "سورة الفاتحة",
+      "player": {
+        "x": 438,
+        "y": 858,
+        "w": 922,
+        "h": 117
+      },
+      "reciterStrip": null,
+      "tafsirPanel": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "queue": {
+        "x": 191,
+        "y": 579,
+        "w": 224,
+        "h": 220
+      },
+      "surahNav": {
+        "x": 1371,
+        "y": 249,
+        "w": 285,
+        "h": 583
+      },
+      "chapterCount": 0,
+      "mushafImgOk": null,
+      "scrollW": 1672,
+      "scrollH": 1258,
+      "viewportW": 1672
+    },
+    "ar-1440x1000": {
+      "lang": "ar",
+      "hero": null,
+      "mushaf": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "sheetHead": null,
+      "readerBar": null,
+      "sheetTitle": "سورة الفاتحة",
+      "player": {
+        "x": 438,
+        "y": 886,
+        "w": 690,
+        "h": 117
+      },
+      "reciterStrip": null,
+      "tafsirPanel": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "queue": {
+        "x": 191,
+        "y": 579,
+        "w": 224,
+        "h": 220
+      },
+      "surahNav": {
+        "x": 1139,
+        "y": 249,
+        "w": 285,
+        "h": 620
+      },
+      "chapterCount": 0,
+      "mushafImgOk": null,
+      "scrollW": 1440,
+      "scrollH": 1285,
+      "viewportW": 1440
+    },
+    "ar-390x844": {
+      "lang": "ar",
+      "hero": null,
+      "mushaf": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "sheetHead": null,
+      "readerBar": null,
+      "sheetTitle": "سورة الفاتحة",
+      "player": {
+        "x": 13,
+        "y": 964,
+        "w": 364,
+        "h": 166
+      },
+      "reciterStrip": null,
+      "tafsirPanel": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "queue": {
+        "x": 24,
+        "y": 1697,
+        "w": 342,
+        "h": 190
+      },
+      "surahNav": {
+        "x": 13,
+        "y": 2149,
+        "w": 364,
+        "h": 680
+      },
+      "chapterCount": 0,
+      "mushafImgOk": null,
+      "scrollW": 390,
+      "scrollH": 844,
+      "viewportW": 390
+    },
+    "en-390x844": {
+      "lang": "en",
+      "hero": null,
+      "mushaf": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "sheetHead": null,
+      "readerBar": null,
+      "sheetTitle": "سورة الفاتحة",
+      "player": {
+        "x": 13,
+        "y": 964,
+        "w": 364,
+        "h": 166
+      },
+      "reciterStrip": null,
+      "tafsirPanel": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "queue": {
+        "x": 24,
+        "y": 1697,
+        "w": 342,
+        "h": 190
+      },
+      "surahNav": {
+        "x": 13,
+        "y": 2149,
+        "w": 364,
+        "h": 680
+      },
+      "chapterCount": 0,
+      "mushafImgOk": null,
+      "scrollW": 390,
+      "scrollH": 844,
+      "viewportW": 390
+    },
+    "ar-1672x941-full": {
+      "lang": "ar",
+      "hero": null,
+      "mushaf": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "sheetHead": null,
+      "readerBar": null,
+      "sheetTitle": "سورة الفاتحة",
+      "player": {
+        "x": 438,
+        "y": 858,
+        "w": 922,
+        "h": 117
+      },
+      "reciterStrip": null,
+      "tafsirPanel": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "queue": {
+        "x": 191,
+        "y": 579,
+        "w": 224,
+        "h": 220
+      },
+      "surahNav": {
+        "x": 1371,
+        "y": 249,
+        "w": 285,
+        "h": 583
+      },
+      "chapterCount": 0,
+      "mushafImgOk": null,
+      "scrollW": 1672,
+      "scrollH": 1257,
+      "viewportW": 1672
+    }
+  },
+  "consoleErrors": []
+}
