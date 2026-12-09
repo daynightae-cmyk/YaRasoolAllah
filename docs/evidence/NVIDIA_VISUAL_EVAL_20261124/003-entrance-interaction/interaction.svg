@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-label="Entrance interaction diagram — DoorPhase state machine, action handlers, accessibility, mobile layout, WebGL fallback for Ya Rasool Allah route /">
+  <defs>
+    <style>
+      .bg{fill:#0a0e0c;}
+      .title{font-family:Cairo,sans-serif;font-size:16px;fill:#e8c547;font-weight:800;letter-spacing:0.06em;}
+      .sub{font-family:Cairo,sans-serif;font-size:11px;fill:rgba(246,239,220,0.7);}
+      .state{fill:#11150f;stroke:#e8c547;stroke-width:2;rx:8;}
+      .state-active{fill:#1a2a1f;stroke:#4ade80;stroke-width:3;}
+      .state-text{font-family:Cairo,sans-serif;font-size:14px;fill:#f6efdc;font-weight:700;}
+      .state-sub{font-family:Cairo,sans-serif;font-size:10px;fill:rgba(246,239,220,0.6);}
+      .trans{fill:none;stroke:#f59e0b;stroke-width:2.5;marker-end:url(#tArrow);}
+      .trans-auto{stroke:#4ade80;stroke-dasharray:6 6;}
+      .trans-key{stroke:#818cf8;stroke-dasharray:4 5;}
+      .trans-fail{stroke:#f87171;stroke-dasharray:3 4;}
+      .tlabel{font-family:Cairo,sans-serif;font-size:10px;fill:#e8c547;font-weight:700;background:#11150f;padding:2px 6px;rx:4;}
+      .box{fill:#0f1a16;stroke:#4ade80;stroke-width:1.5;rx:6;}
+      .box-text{font-family:Cairo,sans-serif;font-size:11px;fill:#bbf7d0;}
+      .box-sub{font-size:9px;fill:rgba(187,247,208,0.55);}
+      .inbox{fill:#1a1f1c;stroke:#818cf8;stroke-width:1.5;rx:6;}
+      .in-text{font-family:Cairo,sans-serif;font-size:11px;fill:#c7d2fe;}
+      .fb{fill:#2a1a1a;stroke:#f87171;stroke-width:1.5;rx:6;}
+      .fb-text{font-family:Cairo,sans-serif;font-size:11px;fill:#fecaca;}
+      .line{stroke:rgba(246,239,220,0.35);stroke-width:1.5;stroke-dasharray:4 4;}
+      .legend{fill:#11150f;stroke:rgba(212,160,23,0.4);stroke-width:1.5;rx:6;}
+      .leg-text{font-family:Cairo,sans-serif;font-size:10px;fill:#f6efdc;}
+    </style>
+    <marker id="tArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L0,10 L10,5 Z" fill="#f59e0b"/></marker>
+  </defs>
+  <rect class="bg" width="1400" height="900"/>
+  <text x="24" y="32" class="title">003-entrance-interaction — Route / · DoorPhase + SplashCeremony + WebGL lifecycle</text>
+  <text x="24" y="48" class="sub">Implemented handlers from actual source code · aliases mapped · not-in-source flagged · no app edits</text>
+
+  <!-- ==================== SPLASH CEREMONY (loading) ==================== -->
+  <g transform="translate(24, 80)">
+    <rect class="legend" x="0" y="0" width="410" height="120"/>
+    <text x="14" y="22" class="tlabel">SPLASH CEREMONY (loading)</text>
+    <text x="14" y="40" class="sub">SplashCeremony.tsx — phases enter → hold → exit</text>
+    <rect x="14" y="52" width="110" height="30" fill="#1a2a1f" stroke="#4ade80" stroke-width="1.5" rx="4"/>
+    <text x="24" y="74" class="box-text">enter (0ms)</text>
+    <text x="14" y="90" class="sub">skip at 1300ms · hold at 1800ms · exit at 4700ms</text>
+    <rect x="144" y="52" width="110" height="30" fill="#1a2a1f" stroke="#f59e0b" stroke-width="1.5" rx="4"/>
+    <text x="154" y="74" class="box-text">hold (1800ms)</text>
+    <rect x="274" y="52" width="110" height="30" fill="#1a2a1f" stroke="#f87171" stroke-width="1.5" rx="4"/>
+    <text x="284" y="74" class="box-text">exit (4700ms)</text>
+    <text x="14" y="108" class="sub">reduced motion: onDone at 350ms (skips ceremony)</text>
+    <line x1="68" y1="67" x2="134" y2="67" class="trans-auto"/>
+    <line x1="198" y1="67" x2="264" y2="67" class="trans"/>
+    <text x="90" y="62" class="tlabel">1800ms</text>
+    <text x="220" y="62" class="tlabel">2900ms</text>
+  </g>
+
+  <!-- ==================== DOORPHASE STATE MACHINE ==================== -->
+  <g transform="translate(460, 80)">
+    <rect class="legend" x="0" y="0" width="410" height="340"/>
+    <text x="14" y="22" class="tlabel">DOORPHASE (DoorSimulation3D.tsx)</text>
+    <text x="14" y="38" class="sub">light → door → opening → exiting → entered</text>
+    <rect x="14" y="52" width="110" height="70" class="state state-active"/>
+    <text x="24" y="72" class="state-text">light</text>
+    <text x="24" y="108" class="state-sub">2300ms → door · lightCaption visible</text>
+    <rect x="154" y="52" width="110" height="70" class="state"/>
+    <text x="164" y="72" class="state-text">door</text>
+    <text x="164" y="108" class="state-sub">primaryButton focused · Enter → opening</text>
+    <rect x="294" y="52" width="110" height="70" class="state"/>
+    <text x="304" y="72" class="state-text">opening</text>
+    <text x="304" y="108" class="state-sub">door rotates 0→1.92rad · 1650ms → exiting</text>
+    <rect x="154" y="152" width="110" height="70" class="state"/>
+    <text x="164" y="172" class="state-text">exiting</text>
+    <text x="164" y="208" class="state-sub">door closes · 730ms → entered</text>
+    <rect x="294" y="152" width="110" height="70" class="state"/>
+    <text x="304" y="172" class="state-text">entered</text>
+    <text x="304" y="208" class="state-sub">component returns null · route mounts</text>
+    <line x1="124" y1="87" x2="144" y2="87" class="trans-auto"/><text x="78" y="82" class="tlabel">2300ms</text>
+    <line x1="264" y1="87" x2="284" y2="87" class="trans"/><text x="208" y="82" class="tlabel">handleOpen / Enter</text>
+    <line x1="349" y1="87" x2="329" y2="122" class="trans-auto"/><text x="358" y="100" class="tlabel">1650ms</text>
+    <line x1="209" y1="167" x2="189" y2="202" class="trans-auto"/><text x="218" y="190" class="tlabel">730ms</text>
+    <line x1="124" y1="222" x2="144" y2="222" class="trans-key"/><text x="78" y="217" class="tlabel">Escape (any phase)</text>
+    <line x1="264" y1="222" x2="284" y2="222" class="trans-key"/><text x="208" y="217" class="tlabel">Escape → exiting</text>
+    <line x1="349" y1="222" x2="369" y2="222" class="trans-fail"/><text x="358" y="217" class="tlabel">no handler (terminal)</text>
+  </g>
+
+  <!-- ==================== ACTION HANDLERS ==================== -->
+  <g transform="translate(24, 220)">
+    <rect class="legend" x="0" y="0" width="410" height="140"/>
+    <text x="14" y="22" class="tlabel">ACTION HANDLERS (implemented → alias)</text>
+    <rect x="14" y="38" width="190" height="55" class="box"/>
+    <text x="24" y="56" class="box-text">handleOpen()</text>
+    <text x="24" y="72" class="box-sub">audio.creak() · setPhase('opening') · schedule threshold() at 1450ms</text>
+    <rect x="224" y="38" width="190" height="55" class="box"/>
+    <text x="234" y="56" class="box-text">handleSkip()</text>
+    <text x="234" y="72" class="box-sub">setPhase('exiting') · schedule onEntered/onCancel at 620ms</text>
+    <rect x="14" y="102" width="190" height="34" class="box"/>
+    <text x="24" y="120" class="box-text">keydown Escape → exiting</text>
+    <rect x="224" y="102" width="190" height="34" class="box"/>
+    <text x="234" y="120" class="box-text">keydown Enter → door (light only)</text>
+  </g>
+
+  <!-- ==================== WEBGL LIFECYCLE ==================== -->
+  <g transform="translate(460, 450)">
+    <rect class="legend" x="0" y="0" width="410" height="200"/>
+    <text x="14" y="22" class="tlabel">THREE.RUNTIME LIFECYCLE (three-runtime.ts)</text>
+    <rect x="14" y="38" width="120" height="40" class="box"/>
+    <text x="24" y="58" class="box-text">idle</text>
+    <rect x="154" y="38" width="120" height="40" class="box"/>
+    <text x="164" y="58" class="box-text">starting</text>
+    <rect x="294" y="38" width="120" height="40" class="box state-active"/>
+    <text x="304" y="58" class="box-text">running</text>
+    <rect x="154" y="98" width="120" height="40" class="fb"/>
+    <text x="164" y="118" class="fb-text">context-lost</text>
+    <rect x="294" y="98" width="120" height="40" class="fb"/>
+    <text x="304" y="118" class="fb-text">fallback</text>
+    <rect x="14" y="98" width="120" height="40" class="box"/>
+    <text x="24" y="118" class="box-text">paused</text>
+    <line x1="134" y1="58" x2="144" y2="58" class="trans"/><text x="100" y="53" class="tlabel">start()</text>
+    <line x1="274" y1="58" x2="284" y2="58" class="trans"/><text x="242" y="53" class="tlabel">build()</text>
+    <line x1="209" y1="98" x2="189" y2="133" class="trans-fail"/><text x="218" y="121" class="tlabel">context lost</text>
+    <line x1="209" y1="178" x2="189" y2="143" class="trans"/><text x="218" y="166" class="tlabel">restored</text>
+    <text x="14" y="180" class="sub">fallback → CSS door illustration (.fallbackWrap/border-radius 52% 52% 0 0 / 34% 34% 0 0)</text>
+    <text x="14" y="196" class="sub">shadows only: motion=full AND tier=high · dust 48/90/140 tier-scaled</text>
+  </g>
+
+  <!-- ==================== INPUTS & A11Y ==================== -->
+  <g transform="translate(890, 80)">
+    <rect class="legend" x="0" y="0" width="480" height="220"/>
+    <text x="14" y="22" class="tlabel">INPUTS · ACCESSIBILITY · RTL · MOBILE</text>
+    <rect x="14" y="38" width="220" height="45" class="inbox"/>
+    <text x="24" y="56" class="in-text">Keyboard</text>
+    <text x="24" y="72" class="box-sub">Escape → exiting · Enter (light) → door · primaryButton auto-focus on door phase</text>
+    <rect x="14" y="92" width="220" height="45" class="inbox"/>
+    <text x="24" y="110" class="in-text">Touch / Click</text>
+    <text x="24" y="126" class="box-sub">primaryButton onClick → handleOpen · handleSkip button · sound toggle button</text>
+    <rect x="254" y="38" width="220" height="45" class="inbox"/>
+    <text x="264" y="56" class="in-text">RTL (dir=ar)</text>
+    <text x="264" y="72" class="box-sub">Arabic labels · doorMeta 'باب المكتبة / one threshold per wing' · hero section dir=rtl</text>
+    <rect x="254" y="92" width="220" height="45" class="inbox"/>
+    <text x="264" y="110" class="in-text">ARIA</text>
+    <text x="264" y="126" class="box-sub">role=region · aria-label door phase · aria-live polite · sr-only status · aria-pressed sound</text>
+    <rect x="14" y="146" width="220" height="60" class="box"/>
+    <text x="24" y="164" class="box-text">Mobile (390×844 / 360×800)</text>
+    <text x="24" y="180" class="box-sub">topBar padding 0.9rem · nameBlock top 5.4rem · doorPrompt bottom 4.2rem · max-height 620px hides doorHint</text>
+    <rect x="254" y="146" width="220" height="60" class="box"/>
+    <text x="264" y="164" class="box-text">Reduced motion</text>
+    <text x="264" y="180" class="box-sub">prefers-reduced-motion: transitions off · animations off · fallbackLeaf 1ms · single Three.js frame</text>
+  </g>
+
+  <!-- ==================== DATA OWNERSHIP ==================== -->
+  <g transform="translate(890, 320)">
+    <rect class="legend" x="0" y="0" width="480" height="120"/>
+    <text x="14" y="22" class="tlabel">DATA OWNERSHIP</text>
+    <rect x="14" y="38" width="220" height="45" class="box"/>
+    <text x="24" y="56" class="box-text">soundOn</text>
+    <text x="24" y="72" class="box-sub">localStorage key 'yra-door-sound-v1' · defaults true · silent fail if unavailable</text>
+    <rect x="254" y="38" width="220" height="45" class="box"/>
+    <text x="264" y="56" class="box-text">phase / doorAngle</text>
+    <text x="264" y="72" class="box-sub">React state only (no persistence) · refs: phaseRef, doorAngleRef, audioRef, timersRef</text>
+    <rect x="14" y="92" width="220" height="45" class="box"/>
+    <text x="24" y="110" class="box-text">onEntered / onCancel</text>
+    <text x="24" y="126" class="box-sub">callbacks from parent · onCancel fallback if onEntered missing</text>
+  </g>
+
+  <!-- ==================== NOT IN SOURCE ==================== -->
+  <g transform="translate(24, 380)">
+    <rect class="legend" x="0" y="0" width="410" height="90"/>
+    <text x="14" y="22" class="tlabel" fill="#f87171">NOT IN SOURCE (do not implement)</text>
+    <text x="14" y="42" class="sub" fill="#fecaca">touch-swipe door drag · WebXR · WebAudio device enumeration · back/forward route integration beyond wouter Link · persistent door phase across sessions</text>
+  </g>
+
+  <!-- Alt text -->
+  <text x="24" y="880" style="font-family:Cairo,sans-serif;font-size:10px;fill:rgba(246,239,220,0.45);font-style:italic;">Alt: Interaction diagram showing SplashCeremony loading (enter→hold→exit, skip 1300ms/hold 1800ms/exit 4700ms, reduced motion 350ms), DoorPhase state machine (light→door→opening→exiting→entered with 2300ms/1650ms/730ms timers, handleOpen/Enter/Escape handlers), Three.js lifecycle (idle→starting→running, context-lost→fallback with CSS illustration), inputs (keyboard/touch/RTL/ARIA/mobile/reduced-motion), data ownership (soundOn localStorage, phase/doorAngle React state, onEntered/onCancel callbacks), and not-in-source items. No depiction of any person.</text>
+</svg>

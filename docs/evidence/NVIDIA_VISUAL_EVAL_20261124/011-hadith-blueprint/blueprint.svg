@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Hadith archive blueprint: /hadith route — DOM vs Three.js boundary, camera, materials, lighting, binding walls, desk, study props, station nodes">
+  <defs>
+    <style>
+      .bg { fill: #0a0e0c; }
+      .zone { fill: none; stroke: rgba(212,160,23,0.35); stroke-width: 2; stroke-dasharray: 6 6; }
+      .zone-fill { fill: rgba(212,160,23,0.06); }
+      .boundary { fill: none; stroke: #d4a017; stroke-width: 3; stroke-linejoin: round; }
+      .boundary-dom { stroke: #4ade80; stroke-width: 2.5; stroke-dasharray: 8 5; }
+      .boundary-three { stroke: #f59e0b; stroke-width: 2.5; stroke-dasharray: 4 6; }
+      .camera { fill: none; stroke: #fff; stroke-width: 2; marker-end: url(#camArrow); }
+      .frustum { fill: none; stroke: rgba(255,255,255,0.35); stroke-width: 1.5; stroke-dasharray: 3 4; }
+      .label { font-family: "Cairo", "Segoe UI", sans-serif; font-size: 13px; fill: #f6efdc; }
+      .label-dom { fill: #4ade80; font-weight: 700; }
+      .label-three { fill: #d4a017; font-weight: 700; }
+      .label-header { font-size: 16px; fill: #d4a017; font-weight: 800; letter-spacing: 0.06em; }
+      .label-sub { font-size: 11px; fill: rgba(246,239,220,0.7); }
+      .pin { fill: #d4a017; stroke: #171006; stroke-width: 1.5; stroke-linejoin: round; }
+      .pin-label { font-size: 10px; fill: #171006; font-weight: 800; text-anchor: middle; dominant-baseline: middle; }
+      .mesh { fill: #2a332c; stroke: #5a3d22; stroke-width: 1.5; }
+      .mesh-rug { fill: #123f33; stroke: #0e2a26; stroke-width: 1.5; }
+      .mesh-desk { fill: #5a3d22; stroke: #2a1a0c; stroke-width: 1.5; }
+      .mesh-book { fill: #f3e9d2; stroke: #d4a017; stroke-width: 1; }
+      .mesh-stone { fill: #0e2a26; stroke: #5a3d22; stroke-width: 1.5; }
+      .mesh-wall { fill: #1c2b2a; stroke: #5a3d22; stroke-width: 1.5; }
+      .callout-line { stroke: #d4a017; stroke-width: 1.5; stroke-dasharray: 4 4; marker-end: url(#calloutArrow); }
+      .legend-box { fill: #11150f; stroke: rgba(212,160,23,0.4); stroke-width: 1.5; rx: 6; }
+      .legend-swatch { stroke-width: 2; stroke-linecap: round; }
+      .alt-text { font-size: 11px; fill: rgba(246,239,220,0.55); font-style: italic; }
+    </style>
+    <marker id="camArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L0,10 L10,5 Z" fill="#fff"/>
+    </marker>
+    <marker id="calloutArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 Z" fill="#d4a017"/>
+    </marker>
+    <linearGradient id="gradWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c2b2a"/>
+      <stop offset="100%" stop-color="#0e2a26"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="bg" width="1600" height="900"/>
+  <text x="24" y="34" class="label-header">011-hadith-blueprint — Route /hadith, /sunnah · Ya Rasool Allah hadith archive</text>
+  <text x="24" y="54" class="label-sub">Source-driven architectural blueprint · DOM vs Three.js boundary · Actual labels from HadithPage.tsx · HadithArchive3D.tsx · InteriorScene3D.tsx · interior-engine.ts · interior-scenes.ts</text>
+
+  <!-- ==================== COMPOSITION ZONES ==================== -->
+  <g id="zones">
+    <rect x="120" y="620" width="560" height="240" class="zone-fill"/>
+    <rect x="120" y="620" width="560" height="240" class="zone"/>
+    <text x="140" y="645" class="label label-dom">Z1 · FOREGROUND</text>
+    <text x="140" y="662" class="label-sub">Study rug · scholar's desk · rehal · blank manuscript · quill/inkwell · magnifier · scroll · audio/record card region</text>
+
+    <rect x="720" y="280" width="460" height="540" class="zone-fill"/>
+    <rect x="720" y="280" width="460" height="540" class="zone"/>
+    <text x="740" y="305" class="label label-three">Z2 · MIDGROUND</text>
+    <text x="740" y="322" class="label-sub">Binding walls both sides · 5 shelves · 72 books/shelf tier-scaled · tufted chair · desk · collection nodes</text>
+
+    <rect x="1220" y="140" width="360" height="680" class="zone-fill"/>
+    <rect x="1220" y="140" width="360" height="680" class="zone"/>
+    <text x="1240" y="165" class="label label-three">Z3 · BACKGROUND</text>
+    <text x="1240" y="182" class="label-sub">Pointed arch opening · mihrab niche · distant courtyard · mosque dome/minaret · warm twilight sky</text>
+  </g>
+
+  <!-- ==================== THREE.JS SCENE (meshes) ==================== -->
+  <g id="three-scene" transform="translate(740, 260)">
+    <!-- Floor -->
+    <rect x="-420" y="460" width="840" height="120" class="mesh mesh-stone"/>
+    <text x="-400" y="478" class="label label-three">floor · PlaneGeometry(26,26) · ROOM=13 half-extent · vertexColors · receiveShadow</text>
+
+    <!-- Study rug -->
+    <rect x="-240" y="460" width="296" height="224" class="mesh mesh-rug" rx="0"/>
+    <text x="-230" y="642" class="label label-three">rug · PlaneGeometry(7.4,5.6) · rotation.x=-π/2 · pos(0,0.02,-2.6) · emeraldMat</text>
+    <rect x="-232" y="468" width="280" height="208" fill="none" stroke="#d4a017" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="-230" y="656" class="label-sub">gold edging slabs on all four sides</text>
+
+    <!-- Scholar's desk -->
+    <rect x="-92" y="466" width="184" height="88" class="mesh mesh-desk"/>
+    <rect x="-86" y="470" width="172" height="4" class="mesh" fill="#d4a017"/>
+    <rect x="-56" y="458" width="88" height="12" class="mesh mesh-desk"/>
+    <rect x="30" y="458" width="88" height="12" class="mesh mesh-desk"/>
+    <rect x="-30" y="470" width="12" height="44" class="mesh mesh-desk"/>
+    <rect x="18" y="470" width="12" height="44" class="mesh mesh-desk"/>
+    <text x="-90" y="488" class="label label-three">desk · addSlab wood w=4.6 d=2.2 h=0.98 · gold apron · 4 legs · emerald writing pad</text>
+    <text x="-90" y="502" class="label-sub">DESK: x=0, z=-3.2 · pos(0, 0.98, -3.2)</text>
+
+    <!-- Blank rehal + manuscript -->
+    <rect x="-68" y="452" width="68" height="8" class="mesh mesh-desk" transform="rotate(-34 -34 456)"/>
+    <rect x="0" y="452" width="68" height="8" class="mesh mesh-desk" transform="rotate(34 34 456)"/>
+    <rect x="-31" y="438" width="62" height="18" class="mesh-book"/>
+    <rect x="0" y="438" width="62" height="18" class="mesh-book"/>
+    <rect x="-4" y="434" width="8" height="46" class="mesh" fill="#d4a017" stroke="#0e2a26" stroke-width="1"/>
+    <text x="-68" y="432" class="label label-three">rehal (blank) · BoxGeometry(1.7,0.1,0.5) ×2 crossed · pages Box(0.78,0.05,1.05) ivory ×2</text>
+    <text x="-68" y="446" class="label-sub">cover Box(1.72,0.06,1.16) emerald · NO TEXT — hadith stays in DOM overlay</text>
+
+    <!-- Inkwell + quill -->
+    <circle cx="-44" cy="444" r="7" fill="#d4a017" stroke="#0e2a26" stroke-width="1.5"/>
+    <rect x="-42" y="430" width="4" height="20" fill="#f3e9d2"/>
+    <text x="-44" y="426" class="label-sub">inkwell CylinderGeometry(0.14,0.18,0.22) · quill ConeGeometry(0.05,0.9,6)</text>
+
+    <!-- Magnifier -->
+    <circle cx="-130" cy="456" r="10" fill="#d4a017" stroke="#0e2a26" stroke-width="1.5"/>
+    <circle cx="-130" cy="456" r="8" fill="#bcd8d2" fill-opacity="0.35"/>
+    <rect x="-140" y="460" width="4" height="22" fill="#5a3d22"/>
+    <text x="-142" y="466" class="label-sub">magnifier · Torus(0.24,0.035) + Circle(0.22) + handle Cylinder</text>
+
+    <!-- Scroll + seal -->
+    <rect x="140" y="450" width="4" height="44" fill="#e2cfa0"/>
+    <rect x="132" y="444" width="8" height="4" fill="#8a1f24"/>
+    <text x="142" y="446" class="label-sub">scroll Cylinder(0.09,0.09,1.1) · seal Cylinder(0.11,0.11,0.04)</text>
+
+    <!-- Tufted chair -->
+    <rect x="-100" y="440" width="52" height="6" class="mesh mesh-desk"/>
+    <rect x="-96" y="434" width="44" height="10" class="mesh mesh-rug"/>
+    <rect x="-100" y="424" width="52" height="14" class="mesh mesh-desk"/>
+    <rect x="-106" y="420" width="6" height="10" class="mesh mesh-desk"/>
+    <rect x="44" y="420" width="6" height="10" class="mesh mesh-desk"/>
+    <circle x="-78" cy="420" r="4" fill="#d4a017"/>
+    <circle x="24" cy="420" r="4" fill="#d4a017"/>
+    <text x="-100" y="416" class="label label-three">chair · seat/cushion/back slabs · 4 legs · gold finials · 12 tufting studs</text>
+
+    <!-- Binding walls (both sides) -->
+    <rect x="-420" y="60" width="22" height="340" class="mesh mesh-wall" fill="url(#gradWall)"/>
+    <rect x="398" y="60" width="22" height="340" class="mesh mesh-wall" fill="url(#gradWall)"/>
+    <text x="-410" y="78" class="label label-three">binding walls · BoxGeometry(0.55,0.1,15) ×5 shelves ×2 sides</text>
+    <text x="-410" y="92" class="label-sub">books per shelf: 40(low)/72(balanced/high) · total 400/720 · InstancedMesh</text>
+    <!-- Shelf levels -->
+    <rect x="-416" y="130" width="14" height="2" fill="#d4a017"/>
+    <rect x="-416" y="168" width="14" height="2" fill="#d4a017"/>
+    <rect x="-416" y="206" width="14" height="2" fill="#d4a017"/>
+    <rect x="-416" y="244" width="14" height="2" fill="#d4a017"/>
+    <rect x="-416" y="282" width="14" height="2" fill="#d4a017"/>
+    <text x="-396" y="125" class="label-sub">shelves at y=0.9, 1.95, 2.95, 3.95, 4.95</text>
+    <rect x="404" y="130" width="14" height="2" fill="#d4a017"/>
+    <rect x="404" y="168" width="14" height="2" fill="#d4a017"/>
+    <rect x="404" y="206" width="14" height="2" fill="#d4a017"/>
+    <rect x="404" y="244" width="14" height="2" fill="#d4a017"/>
+    <rect x="404" y="282" width="14" height="2" fill="#d4a017"/>
+
+    <!-- Book palette swatches -->
+    <rect x="-390" y="320" width="12" height="12" fill="#1d4a3c"/>
+    <rect x="-376" y="320" width="12" height="12" fill="#5a3d22"/>
+    <rect x="-362" y="320" width="12" height="12" fill="#7a1f24"/>
+    <rect x="-348" y="320" width="12" height="12" fill="#274156"/>
+    <rect x="-334" y="320" width="12" height="12" fill="#8a6a10"/>
+    <rect x="-320" y="320" width="12" height="12" fill="#3c2f4a"/>
+    <rect x="-306" y="320" width="12" height="12" fill="#20303a"/>
+    <text x="-388" y="336" class="label-sub">bookPalette (7 colors) · random per book</text>
+
+    <!-- Back wall + mihrab -->
+    <rect x="-420" y="420" width="840" height="40" class="mesh mesh-wall"/>
+    <path d="M-130,380 Q0,320 130,380 Q130,290 0,290 Q-130,290 -130,380 Z" class="mesh" fill="rgba(212,160,23,0.2)" stroke="#d4a017" stroke-width="2"/>
+    <text x="-120" y="284" class="label label-three">mihrab · pointedArchGeometry(4.6,5.4,0.6,0.55) gold frame · niche glow</text>
+    <text x="-120" y="298" class="label-sub">niche CylinderGeometry(1.55,1.55,4.2) · PlaneGeometry(2.6,3.6) windowGlowMat</text>
+
+    <!-- Mashrabiya window -->
+    <rect x="-410" y="140" width="10" height="120" class="mesh mesh-wall"/>
+    <text x="-398" y="160" class="label label-three">mashrabiya · pointedArchGeometry(4.2,4.9,0.35,0.4) · wood lattice bars</text>
+    <text x="-398" y="174" class="label-sub">winGlow Plane(3.6,4.2) · light shaft ConeGeometry(2.6,10)</text>
+
+    <!-- Brass lanterns -->
+    <rect x="-300" y="80" width="12" height="40" class="mesh" fill="#d4a017"/>
+    <circle cx="-294" cy="72" r="8" fill="#ffdba0"/>
+    <rect x="288" y="80" width="12" height="40" class="mesh" fill="#d4a017"/>
+    <circle cx="294" cy="72" r="8" fill="#ffdba0"/>
+    <rect x="-20" y="630" width="16" height="50" class="mesh" fill="#d4a017"/>
+    <circle cx="-12" cy="622" r="10" fill="#ffdba0"/>
+    <text x="-312" y="110" class="label label-three">lanterns · Cylinder(0.26,0.34,0.72,8) + Cone(0.3,0.3,8)</text>
+    <text x="-312" y="124" class="label-sub">positions: hanging + sconces + floor</text>
+
+    <!-- Station beacons (hadith-archive nodes) -->
+    <circle cx="-20" cy="340" r="14" fill="#d4a017" stroke="#0e2a26" stroke-width="2"/>
+    <text x="-20" y="344" class="pin-label">B1</text>
+    <circle cx="-150" cy="300" r="14" fill="#d4a017" stroke="#0e2a26" stroke-width="2"/>
+    <text x="-150" y="304" class="pin-label">B2</text>
+    <circle cx="110" cy="300" r="14" fill="#d4a017" stroke="#0e2a26" stroke-width="2"/>
+    <text x="110" y="304" class="pin-label">B3</text>
+    <circle cx="20" cy="400" r="14" fill="#d4a017" stroke="#0e2a26" stroke-width="2"/>
+    <text x="20" y="404" class="pin-label">B4</text>
+    <text x="-180" y="350" class="label-sub">station beacons · TorusGeometry(0.75,0.05,8,40) + light column</text>
+    <text x="-180" y="364" class="label-sub">nodes: entrance(0,1.7,10.5) · study-desk(0,1.62,0.6) · collection-wall(-7.4,1.7,-1.2) · verification-corner(7.4,1.7,-6.4)</text>
+  </g>
+
+  <!-- ==================== CAMERA & FRUSTUM ==================== -->
+  <g id="camera">
+    <circle cx="960" cy="130" r="14" fill="#fff" stroke="#d4a017" stroke-width="2"/>
+    <text x="960" y="135" class="pin-label">CAM</text>
+    <text x="980" y="120" class="label label-three">Camera · PerspectiveCamera(60, 1, 0.1, 90)</text>
+    <text x="980" y="134" class="label-sub">station-anchored · eye=node.position · lookAt=node.lookAt · yaw/pitch bounded</text>
+    <text x="980" y="148" class="label-sub">drag-to-look: yaw ±, pitch clamped [-1.1, 1.1] · no free flight through walls</text>
+
+    <path d="M960,130 L740,280 L740,740 Z" class="frustum"/>
+    <path d="M960,130 L1180,280 L1180,740 Z" class="frustum"/>
+    <path d="M740,280 L1180,280" class="frustum"/>
+    <path d="M740,740 L1180,740" class="frustum"/>
+    <text x="960" y="260" class="label label-three">View frustum · FOV 60° · near 0.1 · far 90 · Fog(ink, 20, 46)</text>
+
+    <!-- Travel path -->
+    <path d="M-20,340 Q0,300 -150,300" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M-150,300 Q0,260 110,300" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M110,300 Q0,340 20,400" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="980" y="284" class="label-sub">eased node travel (easeInOut t²(3-2t)) · walking bob sin(kπ)·0.22 · reduced-motion: instant jump</text>
+  </g>
+
+  <!-- ==================== LIGHTING ==================== -->
+  <g id="lighting">
+    <circle cx="960" cy="320" r="10" fill="#ffb45e" stroke="#fff" stroke-width="2"/>
+    <text x="975" y="318" class="label label-three">lampLight · PointLight(#ffb45e, 2.4, 24, 1.6) · pos(0,4.0,-2.4)</text>
+    <text x="975" y="332" class="label-sub">lampLevel driven by lampOn prop · glowMat.emissiveIntensity 0.25→1.6</text>
+    <circle cx="960" cy="360" r="10" fill="#ffdba0" stroke="#fff" stroke-width="2"/>
+    <text x="975" y="358" class="label label-three">windowSun · DirectionalLight(#ffdba0, 1.5) · pos(-22,7,-3.4) target(2,0,-2)</text>
+    <circle cx="960" cy="400" r="10" fill="#2a4a42" stroke="#fff" stroke-width="2"/>
+    <text x="975" y="398" class="label label-three">ambient · HemisphereLight(#2a4a42, floorC, 0.5)</text>
+    <text x="960" y="424" class="label label-three">bounce · PointLight(#ffb45e, 0.85, 30, 1.8)</text>
+    <text x="960" y="438" class="label-sub">motes: 60(low)/130(balanced/high) · size 0.035 · additive · drift y·moteSpeed</text>
+  </g>
+
+  <!-- ==================== DOM OVERLAY (React/CSS) ==================== -->
+  <g id="dom-overlay" transform="translate(50, 60)">
+    <rect x="0" y="0" width="1500" height="800" class="zone-fill" opacity="0.3"/>
+    <rect x="0" y="0" width="1500" height="800" class="boundary-dom"/>
+    <text x="20" y="28" class="label label-dom">DOM OVERLAY (React) — HadithPage.tsx · governed hadith text never in scene textures</text>
+
+    <rect x="10" y="40" width="460" height="70" class="legend-box"/>
+    <text x="22" y="62" class="label label-dom">PageHero (wing='hadith', compact)</text>
+    <text x="22" y="78" class="label-sub">title 'دار الحديث النبوي الشريف' · subtitle · description · worldPlateForWing('hadith').plate</text>
+    <text x="22" y="94" class="label-sub">statistic cards: bibliographic total · collections · local records · narrator count</text>
+
+    <rect x="10" y="130" width="460" height="70" class="legend-box"/>
+    <text x="22" y="152" class="label label-dom">Search bar (clean DOM region)</text>
+    <text x="22" y="168" class="label-sub">Input placeholder · search filter q · collectionId filter · feedFilter (all|sahih|saved)</text>
+
+    <rect x="10" y="220" width="460" height="100" class="legend-box"/>
+    <text x="22" y="242" class="label label-dom">Collection cards (COLLECTIONS)</text>
+    <text x="22" y="258" class="label-sub">Each: nameAr/nameEn · totalHadithCount · grade attribution · getCollection(id)</text>
+    <text x="22" y="274" class="label-sub">Chapter groups: bookNameAr · count · firstId · rail shows only what registry holds</text>
+
+    <rect x="10" y="340" width="460" height="120" class="legend-box"/>
+    <text x="22" y="362" class="label label-dom">Hadith record card (dir=rtl, lang=ar)</text>
+    <text x="22" y="378" class="label-sub">matn (governed text) · gradeAr · narratorAr · hadithNumber · bookNameAr</text>
+    <text x="22" y="394" class="label-sub">seerahLinks: establishedSeerahLinks(active.id) · copyMatn · copyLink · saveRecordNote</text>
+    <text x="22" y="410" class="label-sub">bookmark toggle · BOOKMARK_KEY='hadith-sample-bookmarks-v1' · note draft</text>
+
+    <rect x="10" y="480" width="460" height="100" class="legend-box"/>
+    <text x="22" y="502" class="label label-dom">Record reading progress</text>
+    <text x="22" y="518" class="label-sub">recordReadingProgress(id:`hadith:${active.id}`, surface:'hadith', path:`/hadith?sample=...`)</text>
+    <text x="22" y="534" class="label-sub">titleAr 'دار الحديث' · titleEn 'Hadith Hall' · location with book · unit 'سجلًا'/'records'</text>
+
+    <rect x="500" y="40" width="400" height="70" class="legend-box"/>
+    <text x="512" y="62" class="label label-dom">HadithArchive3D (lazy-loaded Three.js)</text>
+    <text x="512" y="78" class="label-sub">InteriorScene3D shell · furnish=furnishArchive · visualId='hadith-archive'</text>
+    <text x="512" y="92" class="label-sub">lampOn prop → setLamp · overlay=DOM record card · onExit/onUnavailable</text>
+
+    <rect x="500" y="130" width="400" height="70" class="legend-box"/>
+    <text x="512" y="152" class="label label-dom">InteriorScene3D HUD</text>
+    <text x="512" y="168" class="label-sub">badge · resetView · exit · overlaySlot (data-interior-overlay) · stationNote</text>
+    <text x="512" y="184" class="label-sub">travelRow: previous/next · node rail (role=tablist) · disclosureAr · hint</text>
+
+    <rect x="500" y="220" width="400" height="70" class="legend-box"/>
+    <text x="512" y="242" class="label label-dom">Keyboard (scene surface only)</text>
+    <text x="512" y="258" class="label-sub">ArrowLeft/Right → goTo(nodeIndex±1) · Home → node 0 · End → last node · Escape → onExit</text>
+    <text x="512" y="274" class="label-sub">Overlay keys pass through (buttons, inputs handle their own)</text>
+  </g>
+
+  <!-- ==================== VIEW STATE ==================== -->
+  <g id="views" transform="translate(940, 420)">
+    <rect class="legend-box" x="0" y="0" width="600" height="140"/>
+    <text x="20" y="28" class="label-dom">Sanctuary lifecycle (HadithPage + InteriorScene3D)</text>
+    <text x="20" y="46" class="label-sub">?archive=1 → archiveOpen → HadithArchive3D inside Suspense</text>
+    <rect x="20" y="60" width="180" height="50" fill="#4ade80" rx="4"/>
+    <text x="110" y="88" class="pin-label" fill="#171006">archiveOpen</text>
+    <text x="20" y="104" class="label-sub">Three.js interior mounts · lampOn drives lighting · overlay shows record card</text>
+    <rect x="220" y="60" width="180" height="50" fill="#c9a227" rx="4"/>
+    <text x="310" y="88" class="pin-label" fill="#171006">archiveFailed</text>
+    <text x="220" y="104" class="label-sub">WebGL unavailable → onUnavailable → fallback to DOM reading surface</text>
+    <rect x="420" y="60" width="180" height="50" fill="#c9a227" rx="4"/>
+    <text x="510" y="88" class="pin-label" fill="#171006">archiveHidden</text>
+    <text x="420" y="104" class="label-sub">reading surface stays mounted · visually hidden</text>
+    <text x="20" y="138" class="label-sub">Hadith record card always mounts · archive is optional immersive surface</text>
+  </g>
+
+  <!-- ==================== RESPONSIVE CONSTRAINTS ==================== -->
+  <g id="responsive" transform="translate(940, 580)">
+    <rect class="legend-box" x="0" y="0" width="600" height="120"/>
+    <text x="20" y="28" class="label-dom">Responsive constraints</text>
+    <rect x="20" y="42" width="260" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="64" class="label-sub">390×844 / 360×800: text regions stack RTL · desk/rug scale to bottom area</text>
+    <rect x="20" y="78" width="260" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="100" class="label-sub">RTL dir='ar': Arabic text regions · record card RTL · collection cards RTL</text>
+    <rect x="20" y="114" width="260" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="136" class="label-sub">Reduced motion: discrete frames · instant node jumps · no eased travel · lamp snap</text>
+  </g>
+
+  <!-- ==================== LEGEND ==================== -->
+  <g id="legend" transform="translate(50, 790)">
+    <rect class="legend-box" x="0" y="0" width="700" height="100"/>
+    <text x="20" y="24" class="label-header">LEGEND</text>
+    <line x1="20" y1="42" x2="60" y2="42" class="legend-swatch" stroke="#d4a017" stroke-width="3"/>
+    <text x="70" y="46" class="label">DOM/CSS boundary (React overlay)</text>
+    <line x1="20" y1="58" x2="60" y2="58" class="legend-swatch" stroke="#f59e0b" stroke-width="3"/>
+    <text x="70" y="62" class="label">Three.js mesh boundary (WebGL canvas)</text>
+    <line x1="20" y1="74" x2="60" y2="74" class="legend-swatch" stroke="rgba(212,160,23,0.35)" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="70" y="78" class="label">Composition zone</text>
+    <line x1="20" y1="90" x2="60" y2="90" class="legend-swatch" stroke="#fff" stroke-width="2" marker-end="url(#camArrow)"/>
+    <text x="70" y="94" class="label">Camera / frustum / travel path</text>
+  </g>
+
+  <text x="24" y="880" class="alt-text">Alt: Hadith archive blueprint showing route /hadith with three composition zones (foreground desk/rug/study props, midground binding walls/chair/desk, background arch/mihrab/courtyard), camera frustum at station-anchored eye level, DOM overlay on left (PageHero, search bar, collection cards, hadith record card, reading progress, HadithArchive3D, InteriorScene3D HUD, keyboard travel), Three.js meshes on right (floor, study rug, desk, blank rehal, manuscript, inkwell/quill, magnifier, scroll/seal, chair, binding walls, shelves, books, back wall, mihrab, mashrabiya, lanterns, station beacons), HALL_Z-style nodes (entrance/study-desk/collection-wall/verification-corner), lighting (lampLight/windowSun/ambient/bounce/motes), sanctuary lifecycle (archiveOpen/archiveFailed/archiveHidden), and responsive constraints (390x844/360x800/RTL/reduced-motion). No depiction of any person. No hadith text in geometry — all text in DOM overlay. All labels sourced from actual code.</text>
+</svg>

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" role="img" aria-label="Atlas interaction diagram: route entry, mode switching, campaign/phase/marker selection, zoom, immersive place, treasury observer, WebGL fallback for Ya Rasool Allah route /atlas">
+  <defs>
+    <style>
+      .bg{fill:#0a0e0c;}
+      .title{font-family:Cairo,sans-serif;font-size:16px;fill:#d4a017;font-weight:800;letter-spacing:0.06em;}
+      .sub{font-family:Cairo,sans-serif;font-size:11px;fill:rgba(246,239,220,0.7);}
+      .state{fill:#11150f;stroke:#d4a017;stroke-width:2;rx:8;}
+      .state-active{fill:#1a2a1f;stroke:#4ade80;stroke-width:3;}
+      .state-text{font-family:Cairo,sans-serif;font-size:14px;fill:#f6efdc;font-weight:700;}
+      .state-sub{font-family:Cairo,sans-serif;font-size:10px;fill:rgba(246,239,220,0.6);}
+      .trans{fill:none;stroke:#f59e0b;stroke-width:2.5;marker-end:url(#tArrow);}
+      .trans-auto{stroke:#4ade80;stroke-dasharray:6 6;}
+      .trans-key{stroke:#818cf8;stroke-dasharray:4 5;}
+      .trans-fail{stroke:#f87171;stroke-dasharray:3 4;}
+      .tlabel{font-family:Cairo,sans-serif;font-size:10px;fill:#d4a017;font-weight:700;background:#11150f;padding:2px 6px;rx:4;}
+      .box{fill:#0f1a16;stroke:#4ade80;stroke-width:1.5;rx:6;}
+      .box-text{font-family:Cairo,sans-serif;font-size:11px;fill:#bbf7d0;}
+      .box-sub{font-size:9px;fill:rgba(187,247,208,0.55);}
+      .inbox{fill:#1a1f1c;stroke:#818cf8;stroke-width:1.5;rx:6;}
+      .in-text{font-family:Cairo,sans-serif;font-size:11px;fill:#c7d2fe;}
+      .fb{fill:#2a1a1a;stroke:#f87171;stroke-width:1.5;rx:6;}
+      .fb-text{font-family:Cairo,sans-serif;font-size:11px;fill:#fecaca;}
+      .line{stroke:rgba(246,239,220,0.35);stroke-width:1.5;stroke-dasharray:4 4;}
+      .legend{fill:#11150f;stroke:rgba(212,160,23,0.4);stroke-width:1.5;rx:6;}
+      .leg-text{font-family:Cairo,sans-serif;font-size:10px;fill:#f6efdc;}
+    </style>
+    <marker id="tArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L0,10 L10,5 Z" fill="#f59e0b"/></marker>
+  </defs>
+  <rect class="bg" width="1500" height="900"/>
+  <text x="24" y="32" class="title">018-atlas-interaction — Route /atlas</text>
+  <text x="24" y="48" class="sub">Implemented handlers from actual source code · aliases mapped · not-in-source flagged · no app edits</text>
+
+  <!-- ==================== ROUTE ENTRY ==================== -->
+  <g transform="translate(24, 80)">
+    <rect class="legend" x="0" y="0" width="410" height="120"/>
+    <text x="14" y="22" class="tlabel">ROUTE ENTRY (/atlas)</text>
+    <text x="14" y="38" class="sub">AtlasPage.tsx — initialPlace from URL ?place=</text>
+    <rect x="14" y="52" width="120" height="40" class="box"/>
+    <text x="24" y="74" class="box-text">Route match</text>
+    <text x="14" y="92" class="sub">App.tsx → VisualAtlasPage</text>
+    <rect x="154" y="52" width="120" height="40" class="box state-active"/>
+    <text x="164" y="74" class="box-text">initialPlace()</text>
+    <text x="154" y="92" class="sub">?place= → findAtlasNodeByQuery → placeId</text>
+    <rect x="294" y="52" width="110" height="40" class="box"/>
+    <text x="304" y="74" class="box-text">Mode resolves</text>
+    <text x="294" y="92" class="sub">linkedPlace ? places : theatre</text>
+    <line x1="134" y1="72" x2="144" y2="72" class="trans"/><text x="98" y="67" class="tlabel">route match</text>
+    <line x1="274" y1="72" x2="284" y2="72" class="trans-auto"/><text x="236" y="67" class="tlabel">mount</text>
+  </g>
+
+  <!-- ==================== MODE SWITCHING ==================== -->
+  <g transform="translate(460, 80)">
+    <rect class="legend" x="0" y="0" width="410" height="120"/>
+    <text x="14" y="22" class="tlabel">MODE SWITCHING</text>
+    <text x="14" y="38" class="sub">theatre ↔ places · setMode()</text>
+    <rect x="14" y="52" width="120" height="45" class="box state-active"/>
+    <text x="24" y="74" class="box-text">theatre</text>
+    <text x="14" y="92" class="sub">LivingTerrainTheatre · campaign phases · markers · overlays</text>
+    <rect x="154" y="52" width="120" height="45" class="box"/>
+    <text x="164" y="74" class="box-text">places</text>
+    <text x="154" y="92" class="sub">ATLAS_NODES · place filter · immersive place view</text>
+    <line x1="134" y1="74" x2="144" y2="74" class="trans-key"/><text x="100" y="69" class="tlabel">setMode('theatre')</text>
+    <line x1="274" y1="74" x2="284" y2="74" class="trans-key"/><text x="230" y="69" class="tlabel">setMode('places')</text>
+    <text x="14" y="120" class="sub">mode buttons: مسرح الغزوات / مواضع السيرة</text>
+    <text x="14" y="134" class="sub">mode change resets phaseIndex=0, zoom=1, observer3D=false (line 353-358)</text>
+  </g>
+
+  <!-- ==================== CAMPAIGN / PHASE / MARKER ==================== -->
+  <g transform="translate(890, 80)">
+    <rect class="legend" x="0" y="0" width="580" height="180"/>
+    <text x="14" y="22" class="tlabel">CAMPAIGN / PHASE / MARKER</text>
+    <text x="14" y="38" class="sub">setCampaignId · setPhaseIndex · setMarkerId · setZoom</text>
+    <rect x="14" y="52" width="180" height="45" class="inbox"/>
+    <text x="24" y="70" class="in-text">setCampaignId(id)</text>
+    <text x="24" y="68" class="box-sub">4 campaigns: بدر / أحد / الخندق / فتح مكة</text>
+    <rect x="224" y="52" width="180" height="45" class="box"/>
+    <text x="234" y="70" class="box-text">setPhaseIndex(n)</text>
+    <text x="234" y="68" class="box-sub">3 phases per campaign · weather/hourLabel/witness change</text>
+    <rect x="14" y="106" width="180" height="45" class="inbox"/>
+    <text x="24" y="124" class="in-text">setMarkerId(id)</text>
+    <text x="24" y="122" class="box-sub">marker click → origin shifts to marker x/y%</text>
+    <rect x="224" y="106" width="180" height="45" class="box"/>
+    <text x="234" y="124" class="box-text">setZoom(n)</text>
+    <text x="234" y="122" class="box-sub">range 1→1.7 · transform-origin at marker</text>
+    <line x1="134" y1="72" x2="144" y2="72" class="trans-key"/><text x="90" y="67" class="tlabel">campaign button</text>
+    <line x1="294" y1="72" x2="304" y2="72" class="trans-key"/><text x="260" y="67" class="tlabel">phase button</text>
+    <line x1="434" y1="72" x2="444" y2="72" class="trans-key"/><text x="390" y="67" class="tlabel">marker click</text>
+    <line x1="434" y1="128" x2="454" y2="128" class="trans-key"/><text x="390" y="123" class="tlabel">zoom in/out/reset</text>
+    <text x="14" y="148" class="sub">ArrowLeft/Right cycle phases (theatre mode only) · Escape closes immersive/stage</text>
+  </g>
+
+  <!-- ==================== TREASURY ==================== -->
+  <g transform="translate(24, 300)">
+    <rect class="legend" x="0" y="0" width="410" height="120"/>
+    <text x="14" y="22" class="tlabel">OBSERVER 3D (TerrainTheatre3D)</text>
+    <text x="14" y="38" class="sub">observer3D · atlasCampaignTerrain(campaign) · observerAvailable</text>
+    <rect x="14" y="52" width="190" height="45" class="inbox"/>
+    <text x="24" y="70" class="in-text">observerEnter button</text>
+    <text x="24" y="68" class="box-sub">setObserver3D(true) · Suspense fallback</text>
+    <rect x="224" y="52" width="190" height="45" class="fb"/>
+    <text x="234" y="70" class="fb-text">onUnavailable → observerFailed</text>
+    <line x1="134" y1="72" x2="144" y2="72" class="trans-key"/><text x="90" y="67" class="tlabel">observer enter</text>
+    <line x1="414" y1="72" x2="424" y2="72" class="trans-fail"/><text x="360" y="67" class="tlabel">WebGL fail</text>
+    <text x="14" y="112" class="sub">observerExit · observerReset · observerLamp</text>
+    <text x="14" y="126" class="sub">Shared InteriorScene3D shell · camera · drag-look · beacons</text>
+  </g>
+
+  <!-- ==================== IMMERSIVE PLACE ==================== -->
+  <g transform="translate(460, 300)">
+    <rect class="legend" x="0" y="0" width="410" height="120"/>
+    <text x="14" y="22" class="tlabel">IMMERSIVE PLACE VIEW</text>
+    <text x="14" y="38" class="sub">?place= or marker click → HIJAZ_PLATE · parallax · wind audio</text>
+    <rect x="14" y="52" width="190" height="45" class="inbox"/>
+    <text x="24" y="70" class="in-text">setImmersivePlaceId(id)</text>
+    <text x="24" y="68" class="box-sub">openImmersive · playPlaceChime(true) · setWind(true)</text>
+    <rect x="224" y="52" width="190" height="45" class="box"/>
+    <text x="234" y="70" class="box-text">closeImmersive()</text>
+    <text x="234" y="68" class="box-sub">playPlaceChime(false) · setImmersivePlaceId(null)</text>
+    <line x1="134" y1="72" x2="144" y2="72" class="trans-key"/><text x="90" y="67" class="tlabel">marker click</text>
+    <line x1="274" y1="72" x2="284" y2="72" class="trans-key"/><text x="230" y="67" class="tlabel">close</text>
+    <text x="14" y="112" class="sub">Immersive card: place.name · mentions · placeSeerah · atlasPlaceDatabaseHref</text>
+    <text x="14" y="126" class="sub">Sound: synthesized desert wind · immersiveSound toggle</text>
+  </g>
+
+  <!-- ==================== WEBGL FALLBACK ==================== -->
+  <g transform="translate(890, 300)">
+    <rect class="legend" x="0" y="0" width="580" height="120"/>
+    <text x="14" y="22" class="tlabel">WEBGL DISABLED OR SLOW</text>
+    <rect x="14" y="38" width="270" height="45" class="box"/>
+    <text x="24" y="56" class="box-text">observer3D=false · places view works without Three.js</text>
+    <rect x="304" y="38" width="270" height="45" class="fb"/>
+    <text x="314" y="56" class="fb-text">ThreeRuntime fallback → observerFailed</text>
+    <text x="14" y="96" class="sub">Reduced motion: instant jumps · no parallax drift</text>
+    <text x="14" y="110" class="sub">context-lost → fallback state · CSS illustration</text>
+  </g>
+
+  <!-- ==================== RTL / A11Y / MOBILE ==================== -->
+  <g transform="translate(24, 440)">
+    <rect class="legend" x="0" y="0" width="410" height="140"/>
+    <text x="14" y="22" class="tlabel">RTL · ACCESSIBILITY · MOBILE</text>
+    <rect x="14" y="38" width="190" height="45" class="inbox"/>
+    <text x="24" y="56" class="in-text">RTL (dir=ar)</text>
+    <text x="24" y="72" class="box-sub">Arabic text regions · era rail vertical · filter chips wrap</text>
+    <rect x="224" y="38" width="190" height="45" class="inbox"/>
+    <text x="234" y="56" class="in-text">ARIA</text>
+    <text x="234" y="72" class="box-sub">role=tab/tablist · aria-pressed · aria-label on marker buttons</text>
+    <rect x="14" y="92" width="190" height="45" class="inbox"/>
+    <text x="24" y="110" class="in-text">Keyboard</text>
+    <text x="24" y="108" class="box-sub">InteriorScene3D: ArrowLeft/Right/Home/End/Escape</text>
+    <rect x="224" y="92" width="190" height="45" class="inbox"/>
+    <text x="234" y="110" class="in-text">Touch</text>
+    <text x="234" y="108" class="box-sub">marker buttons · campaign/phase buttons · zoom controls</text>
+    <text x="14" y="138" class="sub">Mobile 390×844 / 360×800: text stacks RTL · map surface scales as bottom band</text>
+  </g>
+
+  <!-- ==================== DATA OWNERSHIP ==================== -->
+  <g transform="translate(460, 440)">
+    <rect class="legend" x="0" y="0" width="410" height="120"/>
+    <text x="14" y="22" class="tlabel">DATA OWNERSHIP</text>
+    <rect x="14" y="38" width="190" height="45" class="box"/>
+    <text x="24" y="56" class="box-text">mode / campaignId / phaseIndex / markerId / zoom</text>
+    <text x="24" y="72" class="box-sub">React state + URL sync · no persistence</text>
+    <rect x="224" y="38" width="190" height="45" class="box"/>
+    <text x="234" y="56" class="box-text">placeId / immersivePlaceId</text>
+    <text x="234" y="72" class="box-sub">React state + URL ?place= replaceState</text>
+    <rect x="14" y="92" width="190" height="45" class="box"/>
+    <text x="24" y="110" class="box-text">LIVING_CAMPAIGNS / ATLAS_NODES</text>
+    <text x="24" y="108" class="box-sub">living-atlas.ts / atlas.ts · read-only registries · not persisted</text>
+  </g>
+
+  <!-- ==================== NOT IN SOURCE ==================== -->
+  <g transform="translate(24, 580)">
+    <rect class="legend" x="0" y="0" width="410" height="90"/>
+    <text x="14" y="22" class="tlabel" fill="#f87171">NOT IN SOURCE (do not implement)</text>
+    <text x="14" y="42" class="sub" fill="#fecaca">source text rendering in 3D geometry · WebXR · full corpus download · audio source playback · edition comparison UI · offline registry cache · source text in geometry</text>
+  </g>
+
+  <text x="24" y="880" style="font-family:Cairo,sans-serif;font-size:10px;fill:rgba(246,239,220,0.45);font-style:italic;">Alt: Interaction diagram showing route entry (initialPlace from URL ?place=), mode switching (theatre/places), campaign/phase/marker selection, zoom controls, observer 3D treasury, immersive place view (?place= or marker click → full-screen dialog with parallax and synthesized wind), WebGL fallback (observerFailed → DOM only), RTL/accessibility/mobile, data ownership (React state + URL sync + living-atlas.ts registries), and not-in-source items. No depiction of any person. Source/citation text never in 3D geometry — DOM overlay only.</text>
+</svg>
+
+

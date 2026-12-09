@@ -1,0 +1,30 @@
+{
+  "jobId": "002-entrance-blueprint",
+  "state": "REVIEWED",
+  "formatValidated": true,
+  "format": "svg+json+md",
+  "reviewStatus": "REVIEWED",
+  "reviewDefects": [],
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "nextAction": "Continue to job 003-entrance-interaction (locally authored SVG/Mermaid interaction state diagram — no NVIDIA call for architecture facts)",
+  "files": {
+    "blueprint.svg": "Annotated architectural blueprint SVG — DOM vs Three.js boundary, composition zones Z1/Z2/Z3, camera frustum, material IDs, lighting, interaction anchors, responsive constraints, phase state machine, legend, alt text",
+    "component-map.json": "Machine-readable component map — 12 components with path, symbol, kind, events, data, assets, notes, observed/unresolved status, asset inventory, DOM/Three.js/shared boundary map",
+    "implementation-notes.md": "Camera/coordinate system, texture/LOD policy, collision/interaction, fallbacks, acceptance criteria, risks, production asset requirements"
+  },
+  "sourceFiles": [
+    "client/src/visual-golden/pages/HomePage.tsx",
+    "client/src/visual-golden/components/entry/DoorSimulation3D.tsx",
+    "client/src/visual-golden/components/entry/DoorSimulation3D.module.css",
+    "client/src/visual-golden/components/ceremony/SplashCeremony.tsx",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/App.tsx"
+  ],
+  "unresolvedRefs": [
+    "client/src/visual-golden/lib/institution/effective-motion.ts",
+    "client/src/visual-golden/lib/institution/worlds.ts",
+    "client/src/visual-golden/mock/art.ts",
+    "client/src/visual-golden/lib/institution/store.ts",
+    "client/src/visual-golden/lib/institution/reading-progress.ts"
+  ]
+}

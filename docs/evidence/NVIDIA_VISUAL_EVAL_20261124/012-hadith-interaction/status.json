@@ -1,0 +1,26 @@
+{
+  "jobId": "012-hadith-interaction",
+  "state": "REVIEWED",
+  "formatValidated": true,
+  "format": "svg+json+md",
+  "reviewStatus": "REVIEWED",
+  "reviewDefects": [],
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "nextAction": "Continue to job 013-sources-tafsir-visual (next NVIDIA FLUX generation after jobs 001-012; respect 15s minimum interval, one call at a time)",
+  "files": {
+    "interaction.svg": "Interaction diagram SVG — route entry, search & scope, record card, archive, corpus scope, RTL/a11y/mobile, data ownership, not-in-source",
+    "state-machine.json": "Machine-readable state machine — entry flow, search/scope, record card, archive, corpus scope, aliases, not-in-source",
+    "QA.md": "Test scenarios across 5 viewports — route entry, search & scope, feed filter, record card, archive, corpus scope, keyboard/focus/RTL, mobile layout, data ownership, implemented vs proposed, media/auth safety"
+  },
+  "sourceFiles": [
+    "client/src/visual-golden/pages/HadithPage.tsx",
+    "client/src/visual-golden/components/hadith/HadithArchive3D.tsx",
+    "client/src/visual-golden/components/three/InteriorScene3D.tsx",
+    "client/src/visual-golden/components/three/interior-engine.ts",
+    "client/src/visual-golden/services/interior-scenes.ts",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/visual-golden/services/hadith.ts",
+    "client/src/App.tsx"
+  ],
+  "testEvidence": "Not executed — generation-only phase. QA scenarios documented for implementation agent."
+}

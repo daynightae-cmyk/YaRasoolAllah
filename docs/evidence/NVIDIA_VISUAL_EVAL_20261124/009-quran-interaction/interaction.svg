@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" role="img" aria-label="Quran interaction diagram: route entry, surah/ayah navigation, recitation, bookmark, RTL, sanctuary, WebGL fallback for Ya Rasool Allah route /quran">
+  <defs>
+    <style>
+      .bg{fill:#0a0e0c;}
+      .title{font-family:Cairo,sans-serif;font-size:16px;fill:#d4a017;font-weight:800;letter-spacing:0.06em;}
+      .sub{font-family:Cairo,sans-serif;font-size:11px;fill:rgba(246,239,220,0.7);}
+      .state{fill:#11150f;stroke:#d4a017;stroke-width:2;rx:8;}
+      .state-active{fill:#1a2a1f;stroke:#4ade80;stroke-width:3;}
+      .state-text{font-family:Cairo,sans-serif;font-size:14px;fill:#f6efdc;font-weight:700;}
+      .state-sub{font-family:Cairo,sans-serif;font-size:10px;fill:rgba(246,239,220,0.6);}
+      .trans{fill:none;stroke:#f59e0b;stroke-width:2.5;marker-end:url(#tArrow);}
+      .trans-auto{stroke:#4ade80;stroke-dasharray:6 6;}
+      .trans-key{stroke:#818cf8;stroke-dasharray:4 5;}
+      .trans-fail{stroke:#f87171;stroke-dasharray:3 4;}
+      .tlabel{font-family:Cairo,sans-serif;font-size:10px;fill:#d4a017;font-weight:700;background:#11150f;padding:2px 6px;rx:4;}
+      .box{fill:#0f1a16;stroke:#4ade80;stroke-width:1.5;rx:6;}
+      .box-text{font-family:Cairo,sans-serif;font-size:11px;fill:#bbf7d0;}
+      .box-sub{font-size:9px;fill:rgba(187,247,208,0.55);}
+      .inbox{fill:#1a1f1c;stroke:#818cf8;stroke-width:1.5;rx:6;}
+      .in-text{font-family:Cairo,sans-serif;font-size:11px;fill:#c7d2fe;}
+      .fb{fill:#2a1a1a;stroke:#f87171;stroke-width:1.5;rx:6;}
+      .fb-text{font-family:Cairo,sans-serif;font-size:11px;fill:#fecaca;}
+      .line{stroke:rgba(246,239,220,0.35);stroke-width:1.5;stroke-dasharray:4 4;}
+      .legend{fill:#11150f;stroke:rgba(212,160,23,0.4);stroke-width:1.5;rx:6;}
+      .leg-text{font-family:Cairo,sans-serif;font-size:10px;fill:#f6efdc;}
+    </style>
+    <marker id="tArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L0,10 L10,5 Z" fill="#f59e0b"/></marker>
+  </defs>
+  <rect class="bg" width="1500" height="900"/>
+  <text x="24" y="32" class="title">009-quran-interaction — Route /quran</text>
+  <text x="24" y="48" class="sub">Implemented handlers from actual source code · aliases mapped · not-in-source flagged · no app edits</text>
+
+  <!-- ==================== ROUTE ENTRY ==================== -->
+  <g transform="translate(24, 80)">
+    <rect class="legend" x="0" y="0" width="410" height="120"/>
+    <text x="14" y="22" class="tlabel">ROUTE ENTRY (/quran)</text>
+    <text x="14" y="38" class="sub">QuranPage.tsx — initialQuranSelection from URL or CONTINUE_KEY</text>
+    <rect x="14" y="52" width="120" height="40" class="box"/>
+    <text x="24" y="74" class="box-text">Route match</text>
+    <text x="14" y="92" class="sub">App.tsx → VisualQuranPage</text>
+    <rect x="154" y="52" width="120" height="40" class="box state-active"/>
+    <text x="164" y="74" class="box-text">initialQuranSelection()</text>
+    <text x="154" y="92" class="sub">?surah/?ayah or CONTINUE_KEY → default 1:1</text>
+    <rect x="294" y="52" width="110" height="40" class="box"/>
+    <text x="304" y="74" class="box-text">Chapter/verse load</text>
+    <text x="294" y="92" class="sub">getQuranChapters + getQuranChapterVerses</text>
+    <line x1="134" y1="72" x2="144" y2="72" class="trans"/><text x="98" y="67" class="tlabel">route match</text>
+    <line x1="274" y1="72" x2="284" y2="72" class="trans-auto"/><text x="236" y="67" class="tlabel">mount</text>
+  </g>
+
+  <!-- ==================== SURAH/AYAH NAVIGATION ==================== -->
+  <g transform="translate(460, 80)">
+    <rect class="legend" x="0" y="0" width="410" height="220"/>
+    <text x="14" y="22" class="tlabel">SURAH / AYAH NAVIGATION</text>
+    <text x="14" y="38" class="sub">selectSurah(surahNumber, targetAyah) · stepAyah(delta) · moveSurah(delta)</text>
+    <rect x="14" y="52" width="120" height="50" class="box state-active"/>
+    <text x="24" y="72" class="state-text">surah 1-114</text>
+    <text x="24" y="100" class="state-sub">selectSurah(n, 1) resets ayah · autoAdvanceRef=false</text>
+    <rect x="154" y="52" width="120" height="50" class="box"/>
+    <text x="164" y="72" class="state-text">ayah 1-N</text>
+    <text x="164" y="100" class="state-sub">stepAyah(±1) clamps 1..ayahCount · crosses surah boundary</text>
+    <rect x="294" y="52" width="120" height="50" class="box"/>
+    <text x="304" y="72" class="state-text">verse scroll</text>
+    <text x="294" y="100" class="state-sub">document.getElementById('quran-ayah-...').scrollIntoView</text>
+    <rect x="14" y="122" width="120" height="50" class="box"/>
+    <text x="24" y="142" class="state-text">search verses</text>
+    <text x="14" y="160" class="sub">searchVerse(term, 20) · minLength 2 · searchState idle/loading/ready/error</text>
+    <line x1="134" y1="77" x2="144" y2="77" class="trans-key"/><text x="98" y="72" class="tlabel">selectSurah</text>
+    <line x1="274" y1="77" x2="284" y2="77" class="trans-key"/><text x="236" y="72" class="tlabel">stepAyah</text>
+    <line x1="124" y1="122" x2="144" y2="137" class="trans-key"/><text x="88" y="130" class="tlabel">moveSurah</text>
+    <line x1="264" y1="122" x2="284" y2="122" class="trans-key"/><text x="236" y="117" class="tlabel">search</text>
+    <text x="14" y="180" class="sub">URL synced: ?surah={active}&ayah={ayah} · CONTINUE_KEY localStorage</text>
+    <text x="14" y="194" class="sub">verseKey = '${surah}:${ayah}' · bookmarkedEntries from bookmarks[]</text>
+  </g>
+
+  <!-- ==================== RECITATION / AUDIO ==================== -->
+  <g transform="translate(890, 80)">
+    <rect class="legend" x="0" y="0" width="580" height="200"/>
+    <text x="14" y="22" class="tlabel">RECITATION / AUDIO (MP3Quran provider)</text>
+    <text x="14" y="38" class="sub">getQuranRecitations(surah, signal) · audio element · persistence</text>
+    <rect x="14" y="52" width="130" height="45" class="inbox"/>
+    <text x="24" y="70" class="in-text">getQuranRecitations</text>
+    <text x="24" y="86" class="box-sub">per surah · reciters[] (id, moshafId, name, reading, streamUrl)</text>
+    <rect x="164" y="52" width="130" height="45" class="box"/>
+    <text x="174" y="70" class="box-text">chooseReciter(key)</text>
+    <text x="174" y="86" class="box-sub">preferredReciterKey = 'id:moshafId' · localStorage</text>
+    <rect x="314" y="52" width="130" height="45" class="box"/>
+    <text x="324" y="70" class="box-text">toggleAudio()</text>
+    <text x="324" y="86" class="box-sub">audio.play()/pause() · onPlay/onPause/onEnded/onError</text>
+    <rect x="14" y="106" width="130" height="45" class="box"/>
+    <text x="24" y="124" class="box-text">seekAudio(seconds)</text>
+    <text x="24" y="140" class="box-sub">clamps 0..duration · audio.currentTime</text>
+    <rect x="164" y="106" width="130" height="45" class="fb"/>
+    <text x="174" y="124" class="fb-text">handleAudioStreamError()</text>
+    <text x="174" y="140" class="box-sub">MP3Quran stream fail → text/tafsir still available</text>
+    <rect x="314" y="106" width="130" height="45" class="box"/>
+    <text x="324" y="124" class="box-text">autoAdvance (natural end)</text>
+    <text x="324" y="140" class="box-sub">active+1 · same reciter · never manual navigation</text>
+    <line x1="144" y1="74" x2="154" y2="74" class="trans"/><text x="122" y="69" class="tlabel">per surah</text>
+    <line x1="294" y1="74" x2="304" y2="74" class="trans-key"/><text x="270" y="69" class="tlabel">choose</text>
+    <line x1="444" y1="74" x2="454" y2="74" class="trans-key"/><text x="422" y="69" class="tlabel">toggle</text>
+    <line x1="144" y1="128" x2="154" y2="128" class="trans-key"/><text x="122" y="123" class="tlabel">seek</text>
+    <line x1="294" y1="146" x2="464" y2="146" class="trans-auto"/><text x="350" y="141" class="tlabel">handleAudioEnded → autoAdvance</text>
+    <text x="14" y="172" class="sub">volume 0-1 step 0.05 · repeat · queue · formatAudioTime(m:s)</text>
+    <text x="14" y="186" class="sub">LISTENING_KEY localStorage: volume, repeat, reciterKey</text>
+  </g>
+
+  <!-- ==================== BOOKMARKS / NOTES ==================== -->
+  <g transform="translate(24, 300)">
+    <rect class="legend" x="0" y="0" width="410" height="120"/>
+    <text x="14" y="22" class="tlabel">BOOKMARKS / NOTES / COPY / SHARE</text>
+    <rect x="14" y="38" width="190" height="45" class="inbox"/>
+    <text x="24" y="56" class="in-text">toggleBookmark()</text>
+    <text x="24" y="72" class="box-sub">BOOKMARK_KEY localStorage · 'surah:ayah' string[]</text>
+    <rect x="224" y="38" width="190" height="45" class="inbox"/>
+    <text x="234" y="56" class="in-text">saveNote(value)</text>
+    <text x="234" y="72" class="box-sub">NOTE_KEY localStorage · Record<string, string></text>
+    <rect x="14" y="92" width="190" height="45" class="inbox"/>
+    <text x="24" y="110" class="in-text">copySelectedVerse()</text>
+    <text x="24" y="108" class="box-sub">clipboard: {arabic}\n[سورة {name} — الآية {ayah}]</text>
+    <rect x="224" y="92" width="190" height="45" class="inbox"/>
+    <text x="234" y="110" class="in-text">shareSelectedVerse()</text>
+    <text x="234" y="108" class="box-sub">navigator.share or copy fallback</text>
+    <text x="14" y="142" class="sub">bookmarkedEntries: map bookmarks[] → {key, surahNumber, ayahNumber, chapter}</text>
+    <text x="14" y="156" class="sub">selectedBookmarked = bookmarks.includes(selectedKey)</text>
+  </g>
+
+  <!-- ==================== SANCTUARY ==================== -->
+  <g transform="translate(460, 320)">
+    <rect class="legend" x="0" y="0" width="410" height="120"/>
+    <text x="14" y="22" class="tlabel">SANCTUARY (Three.js interior)</text>
+    <text x="14" y="38" class="sub">?sanctuary=1 → Sanctuary3D inside Suspense</text>
+    <rect x="14" y="52" width="120" height="45" class="box"/>
+    <text x="24" y="74" class="box-text">showSanctuary = sanctuaryOpen && sanctuaryAvailable</text>
+    <rect x="154" y="52" width="120" height="45" class="box"/>
+    <text x="164" y="74" class="box-text">lampOn → setLamp()</text>
+    <rect x="294" y="52" width="120" height="45" class="fb"/>
+    <text x="304" y="74" class="fb-text">onUnavailable → sanctuaryFailed</text>
+    <line x1="134" y1="74" x2="144" y2="74" class="trans-key"/><text x="90" y="69" class="tlabel">?sanctuary=1</text>
+    <line x1="274" y1="74" x2="284" y2="74" class="trans-key"/><text x="220" y="69" class="tlabel">lamp toggle</text>
+    <line x1="414" y1="74" x2="424" y2="74" class="trans-fail"/><text x="360" y="69" class="tlabel">WebGL fail</text>
+    <text x="14" y="112" class="sub">Overlay card: verse + stepAyah ±1 · copy · bookmark · exit</text>
+    <text x="14" y="126" class="sub">Reading surface stays mounted (audio continues) · visually hidden</text>
+  </g>
+
+  <!-- ==================== WEBGL FALLBACK ==================== -->
+  <g transform="translate(890, 300)">
+    <rect class="legend" x="0" y="0" width="580" height="120"/>
+    <text x="14" y="22" class="tlabel">WEBGL DISABLED OR SLOW</text>
+    <rect x="14" y="38" width="270" height="45" class="box"/>
+    <text x="24" y="56" class="box-text">sanctuaryAvailable = !!sanctuaryScene && !sanctuaryFailed</text>
+    <rect x="304" y="38" width="270" height="45" class="fb"/>
+    <text x="314" y="56" class="fb-text">ThreeRuntime fallback → onUnavailable</text>
+    <text x="14" y="96" class="sub">sanctuaryOpen=false · sanctuaryFailed=true · reading surface only</text>
+    <text x="14" y="110" class="sub">reducedMotion: InteriorScene3D setMotion('reduced') · instant jumps</text>
+    <text x="14" y="124" class="sub">context-lost → ThreeRuntime fallback state · CSS illustration</text>
+  </g>
+
+  <!-- ==================== RTL / A11Y / MOBILE ==================== -->
+  <g transform="translate(24, 440)">
+    <rect class="legend" x="0" y="0" width="410" height="160"/>
+    <text x="14" y="22" class="tlabel">RTL · ACCESSIBILITY · MOBILE</text>
+    <rect x="14" y="38" width="190" height="45" class="inbox"/>
+    <text x="24" y="56" class="in-text">RTL (dir=ar)</text>
+    <text x="24" y="72" class="box-sub">verse reader sheet dir='rtl' lang='ar' · Arabic labels</text>
+    <rect x="224" y="38" width="190" height="45" class="inbox"/>
+    <text x="234" y="56" class="in-text">ARIA</text>
+    <text x="234" y="72" class="box-sub">aria-pressed on ayah buttons · aria-label on controls · role=region</text>
+    <rect x="14" y="92" width="190" height="45" class="inbox"/>
+    <text x="24" y="110" class="in-text">Keyboard</text>
+    <text x="24" y="108" class="box-sub">InteriorScene3D: ArrowLeft/Right/Home/End/Escape</text>
+    <rect x="224" y="92" width="190" height="45" class="inbox"/>
+    <text x="234" y="110" class="in-text">Touch</text>
+    <text x="234" y="108" class="box-sub">ayah buttons · reciter select · play/pause · volume range</text>
+    <text x="14" y="152" class="sub">Mobile 390×844 / 360×800: text stacks RTL · audio controls at bottom</text>
+  </g>
+
+  <!-- ==================== DATA OWNERSHIP ==================== -->
+  <g transform="translate(460, 460)">
+    <rect class="legend" x="0" y="0" width="410" height="120"/>
+    <text x="14" y="22" class="tlabel">DATA OWNERSHIP</text>
+    <rect x="14" y="38" width="190" height="45" class="box"/>
+    <text x="24" y="56" class="box-text">active / ayah / query</text>
+    <text x="24" y="72" class="box-sub">React state + URL sync · no persistence</text>
+    <rect x="224" y="38" width="190" height="45" class="box"/>
+    <text x="234" y="56" class="box-text">bookmarks / notes / settings</text>
+    <text x="234" y="72" class="box-sub">localStorage keys: BOOKMARK_KEY / NOTE_KEY / READING_SETTINGS_KEY / LISTENING_KEY</text>
+    <rect x="14" y="92" width="190" height="45" class="box"/>
+    <text x="24" y="110" class="box-text">reading progress</text>
+    <text x="24" y="108" class="box-sub">recordReadingProgress via institution store (surface: 'quran')</text>
+    <rect x="224" y="92" width="190" height="45" class="box"/>
+    <text x="234" y="110" class="box-text">audio stream</text>
+    <text x="234" y="108" class="box-sub">MP3Quran.net provider · streamUrl per surah · not persisted</text>
+  </g>
+
+  <!-- ==================== NOT IN SOURCE ==================== -->
+  <g transform="translate(24, 620)">
+    <rect class="legend" x="0" y="0" width="410" height="90"/>
+    <text x="14" y="22" class="tlabel" fill="#f87171">NOT IN SOURCE (do not implement)</text>
+    <text x="14" y="42" class="sub" fill="#fecaca">touch-swipe ayah navigation · WebXR · persistent surah across devices · audio transcription · text-to-speech · offline Quran cache · reciter portraits</text>
+  </g>
+
+  <text x="24" y="880" style="font-family:Cairo,sans-serif;font-size:10px;fill:rgba(246,239,220,0.45);font-style:italic;">Alt: Interaction diagram showing route entry (initialQuranSelection from URL/CONTINUE_KEY), surah/ayah navigation (selectSurah/stepAyah/moveSurah/searchVerse), recitation audio (getQuranRecitations/chooseReciter/toggleAudio/seekAudio/autoAdvance), bookmarks/notes/copy/share (localStorage), sanctuary (?sanctuary=1 → Sanctuary3D → InteriorScene3D), WebGL fallback (sanctuaryFailed → DOM surface), RTL/accessibility/mobile, data ownership (React state + localStorage + MP3Quran stream), and not-in-source items. No depiction of any person. Quran text never in 3D geometry — DOM overlay only.</text>
+</svg>
+
+
+
+

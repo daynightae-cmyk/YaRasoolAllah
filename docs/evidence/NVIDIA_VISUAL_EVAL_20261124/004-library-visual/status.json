@@ -1,0 +1,32 @@
+{
+  "jobId": "004-library-visual",
+  "state": "REVIEWED",
+  "formatValidated": true,
+  "magicBytes": "FFD8FF",
+  "format": "jpeg",
+  "bytes": 297034,
+  "sha256": "fe71d7d2f09ba895569e05805d94096848e721c932976ee5d30d6207af7ff896",
+  "reviewStatus": "REVIEWED",
+  "reviewDefects": [
+    "Rendered Arabic text at top and search bar with 'Modde' buttons violates clean unoccupied text-region requirement",
+    "Garbled/nonsensical Arabic text could be mistaken for fabricated sacred text or branding",
+    "Baked-in UI controls (search bar, mode buttons) rather than clean DOM regions",
+    "No clean empty regions for hero title/subtitle/description/search/mode/domain-gateway DOM overlay",
+    "Text is baked into image rather than left for DOM overlay per LibraryPage.tsx structure"
+  ],
+  "matchingElements": [
+    "Warm library hall with tall bookshelves lining both side walls",
+    "Central reading desk with open manuscript and brass lamp",
+    "Brass reading lamps on tall stands flanking the hall",
+    "Deep green carpet runner down the center matching Library3D carpetMaterial",
+    "Central tall arched opening (mashrabiya screen) with distant courtyard and mosque dome/minaret silhouette",
+    "Stone walls with warm restrained materials matching wallMaterial (0x5c6352) and stoneMaterial (0x73786a)",
+    "One clear centered eye-level camera matching Library3D camera position (0, 1.86, 6.2)",
+    "Warm golden-hour light through the arch matching ACESFilmic tone mapping exposure 1.12",
+    "Blank book covers on shelves (correct — no fake titles)",
+    "16:9 cinematic architectural photography style"
+  ],
+  "elementLevelDifferencesVsApproved": 10,
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "nextAction": "Continue to job 005-library-blueprint (locally authored SVG/Mermaid architectural diagram from source code, no NVIDIA call needed)"
+}

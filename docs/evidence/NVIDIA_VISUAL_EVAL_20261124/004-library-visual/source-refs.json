@@ -1,0 +1,33 @@
+{
+  "jobId": "004-library-visual",
+  "queueFile": "docs/prompts/NVIDIA_VISUAL_FACTORY_20261124/004-library-visual.md",
+  "routes": ["/library", "/library/work/:workId", "/digital-library", "/books"],
+  "components": [
+    "client/src/visual-golden/pages/LibraryPage.tsx",
+    "client/src/visual-golden/components/library/Library3D.tsx",
+    "client/src/visual-golden/components/library/CatalogShelfHall.tsx",
+    "client/src/visual-golden/components/library/ManuscriptGallery.tsx"
+  ],
+  "approvedReference": "YRA_ULTIMATE_MULTIPLATFORM_PACK/YRA_REFERENCE_PACK/01_PRIMARY_UI/02_library.png",
+  "sourceRepo": "K:\\Knoux Projects\\YaRasoolAllah\\Base",
+  "baselineCommit": "eff3a6ebf58499c8233d1baa302e1a69bf5bcadf",
+  "brand": "KNOUX parent · Ya Rasool Allah app",
+  "restrictions": [
+    "No depiction/silhouette/impersonation of Prophet Muhammad ﷺ or companions",
+    "No fabricated sacred text, quotations, maps, or citations",
+    "Internal evaluation only — not for publication or production",
+    "Do not overwrite the 50 verified prior references",
+    "Do not modify application code or git history",
+    "Clean unoccupied text regions — no text rendered in image"
+  ],
+  "visualSpec": {
+    "architecture": "Explorable scholarly library hall, warm bookshelves, reading desk, manuscript gallery, catalog search",
+    "materials": ["beige stone", "dark walnut wood", "brushed brass", "deep green carpet", "mashrabiya screen"],
+    "lighting": "Soft light from above and through central arch, reading lamp glows, readable shadows",
+    "camera": "One clear centered eye-level camera, slight low angle",
+    "layers": "Foreground: reading desk and carpet edge. Midground: bookshelves and reading lamps. Background: tall arched opening with distant courtyard, mosque dome and minaret silhouette, warm sky.",
+    "composition": "16:9 cinematic, architectural photography style, soft depth of field",
+    "textRegions": "Clean unoccupied rectangular regions for Arabic RTL hero title, subtitle, description, search bar, mode buttons, domain gateway labels — no text rendered",
+    "prohibited": ["fake logos", "fake branding", "modern clutter", "device frames", "decorative dashboard", "collage", "depiction of persons", "baked-in numbers", "baked-in UI controls"]
+  }
+}

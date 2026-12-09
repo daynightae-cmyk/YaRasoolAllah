@@ -1,0 +1,3 @@
+015-sources-tafsir-interaction — Routes /sources, /tafsir · Sources & Tafsir interaction and state sheet
+Locally authored SVG + JSON + MD (no NVIDIA call for architecture facts per 00_START_HERE.md).
+Contents: interaction.svg (route entry, source registry search & filters, record drawer, Tafsir interaction, treasury, WebGL fallback, RTL/a11y/mobile, data ownership, not-in-source), state-machine.json (machine-readable state machine with entry flow, source registry browsing, record drawer, Tafsir, treasury, aliases, not-in-source), QA.md (test scenarios at 1672x941, 1440x900, 768x1024, 390x844, 360×800).

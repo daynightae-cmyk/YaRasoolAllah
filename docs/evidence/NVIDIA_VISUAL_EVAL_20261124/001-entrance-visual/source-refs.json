@@ -1,0 +1,31 @@
+{
+  "jobId": "001-entrance-visual",
+  "queueFile": "docs/prompts/NVIDIA_VISUAL_FACTORY_20261124/001-entrance-visual.md",
+  "route": "/",
+  "components": [
+    "client/src/visual-golden/pages/HomePage.tsx",
+    "client/src/visual-golden/components/entry/DoorSimulation3D.tsx",
+    "client/src/visual-golden/components/ceremony/SplashCeremony.tsx"
+  ],
+  "approvedReference": "artifacts/visual-references/approved/01_home_living_seerah.png",
+  "sourceRepo": "K:\\Knoux Projects\\YaRasoolAllah\\Base",
+  "baselineCommit": "eff3a6ebf58499c8233d1baa302e1a69bf5bcadf",
+  "brand": "KNOUX parent · Ya Rasool Allah app",
+  "restrictions": [
+    "No depiction/silhouette/impersonation of Prophet Muhammad ﷺ or companions",
+    "No fabricated sacred text, quotations, maps, or citations",
+    "Internal evaluation only — not for publication or production",
+    "Do not overwrite the 50 verified prior references",
+    "Do not modify application code or git history"
+  ],
+  "visualSpec": {
+    "architecture": "Monumental warm limestone entrance, carved doors, arched stone threshold, quiet courtyard",
+    "materials": ["beige limestone", "carved walnut wood", "brushed brass/gold filigree", "deep green carpet"],
+    "lighting": "Soft golden-hour from above-left, volumetric dust, readable shadows",
+    "camera": "One clear centered eye-level camera, slight low angle",
+    "layers": "Foreground: carved stone threshold and carpet edge. Midground: arched doorway and carved doors opening into warm inner light. Background: quiet courtyard with date palms, distant stone arcade, pale warm sky.",
+    "composition": "16:9 cinematic, architectural photography style, soft depth of field",
+    "textRegions": "Clean unoccupied rectangular regions for Arabic RTL hero title, subtitle, description, navigation labels — no text rendered",
+    "prohibited": ["fake logos", "fake branding", "modern clutter", "device frames", "decorative dashboard", "collage", "depiction of persons"]
+  }
+}

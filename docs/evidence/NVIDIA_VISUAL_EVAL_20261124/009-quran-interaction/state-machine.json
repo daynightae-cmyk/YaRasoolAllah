@@ -1,0 +1,141 @@
+{
+  "jobId": "009-quran-interaction",
+  "route": "/quran",
+  "stateMachine": {
+    "name": "QuranPage interaction",
+    "source": "client/src/visual-golden/pages/QuranPage.tsx",
+    "implemented": true,
+    "entryFlow": [
+      { "step": 1, "action": "Route '/quran' matches", "component": "App.tsx → VisualQuranPage" },
+      { "step": 2, "action": "initialQuranSelection() — URL ?surah/?ayah or CONTINUE_KEY localStorage → default 1:1", "component": "QuranPage" },
+      { "step": 3, "action": "getQuranChapters() loads chapter list", "component": "quranService" },
+      { "step": 4, "action": "getQuranChapterVerses(active) loads verses for selected surah", "component": "quranService" },
+      { "step": 5, "action": "getQuranRecitations(active) loads reciters for audio", "component": "quran-recitation" },
+      { "step": 6, "action": "URL synced: ?surah={active}&ayah={ayah}", "component": "QuranPage (useEffect)" }
+    ],
+    "surahAyahNavigation": {
+      "selectSurah": {
+        "handler": "selectSurah(surahNumber, targetAyah = 1)",
+        "source": "QuranPage.tsx line 600",
+        "actions": ["autoAdvanceRef.current = false", "setActive(surahNumber)", "setAyah(targetAyah)", "setShowNote(false)"],
+        "guard": "1 <= surahNumber <= 114"
+      },
+      "stepAyah": {
+        "handler": "stepAyah(delta: -1 | 1)",
+        "source": "QuranPage.tsx line 609",
+        "actions": ["next = selectedVerse.ayah + delta", "if 1 <= next <= ayahCount: setAyah(next)", "else: cross surah boundary via selectSurah(neighbor.number, ...)"],
+        "guard": "selectedVerse && currentChapter exist"
+      },
+      "moveSurah": {
+        "handler": "moveSurah(delta)",
+        "source": "QuranPage.tsx line 699",
+        "actions": ["next = clamp(1, 114, active + delta)", "selectSurah(next, 1)"],
+        "guard": "none"
+      },
+      "searchVerse": {
+        "handler": "searchVerses(event)",
+        "source": "QuranPage.tsx line 620",
+        "actions": ["term = verseQuery.trim()", "if len < 2: return", "searchVerifiedQuran(term, 20)", "setSearchResults(hits)", "setSearchState('ready')"],
+        "guard": "term.length >= 2"
+      }
+    },
+    "audioRecitation": {
+      "getRecitations": {
+        "handler": "getQuranRecitations(active, controller.signal)",
+        "source": "QuranPage.tsx line 375",
+        "actions": ["setRecitationState('ready', payload)", "find preferred reciter by id:moshafId", "setSelectedReciterKey(chosen.key)", "setAudioPlaying(false)"],
+        "fallback": "setRecitationState('error', message)"
+      },
+      "toggleAudio": {
+        "handler": "toggleAudio()",
+        "source": "QuranPage.tsx line 528",
+        "actions": ["audio.pause() if playing", "audio.play() if not playing", "onPlay → setAudioPlaying(true)", "onError → handleAudioStreamError()"]
+      },
+      "seekAudio": {
+        "handler": "seekAudio(seconds)",
+        "source": "QuranPage.tsx line 503",
+        "actions": ["target = clamp(0, seconds, duration)", "audio.currentTime = target", "setAudioTime(target)"],
+        "guard": "audio.duration > 0 && Number.isFinite(seconds)"
+      },
+      "chooseReciter": {
+        "handler": "chooseReciter(key)",
+        "source": "QuranPage.tsx line 495",
+        "actions": ["preferredReciterKey.current = key", "autoAdvanceRef.current = false", "setSelectedReciterKey(key)"],
+        "note": "Manual choice becomes persistent preference; honored only when available for that surah"
+      },
+      "autoAdvance": {
+        "handler": "handleAudioEnded()",
+        "source": "QuranPage.tsx line 517",
+        "actions": ["setAudioPlaying(false)", "if audioRepeat: return", "if active < 114: selectSurah(active + 1)", "autoAdvanceRef.current = true"],
+        "note": "Never triggered by manual navigation or initial load"
+      }
+    },
+    "bookmarksNotes": {
+      "toggleBookmark": {
+        "handler": "toggleBookmark()",
+        "source": "QuranPage.tsx line 656",
+        "actions": ["selectedKey = verseKey(surah, ayah)", "toggle in bookmarks[]", "safeWriteJson(BOOKMARK_KEY, next)"],
+        "key": "BOOKMARK_KEY = 'quran-bookmarks'"
+      },
+      "saveNote": {
+        "handler": "saveNote(value)",
+        "source": "QuranPage.tsx line 665",
+        "actions": ["selectedKey = verseKey(surah, ayah)", "next = {...notes, [selectedKey]: value}", "if empty: delete next[selectedKey]", "safeWriteJson(NOTE_KEY, next)"],
+        "key": "NOTE_KEY = 'quran-notes-v1'"
+      },
+      "copyShare": {
+        "copySelectedVerse": "clipboard: {arabic}\\n[سورة {name} — الآية {ayah}] · navigator.clipboard.writeText",
+        "shareSelectedVerse": "navigator.share({title: 'القرآن الكريم', text}) or copy fallback"
+      }
+    },
+    "sanctuary": {
+      "open": {
+        "condition": "?sanctuary=1 URL param → sanctuaryOpen=true",
+        "mount": "Sanctuary3D inside Suspense with fallback 'جارٍ تهيئة رواق القراءة ثلاثي الأبعاد…'",
+        "props": ["scene=getInteriorScene('quran-sanctuary')", "lampOn={lamp}", "onExit=() => setSanctuaryOpen(false)", "onUnavailable=() => {setSanctuaryFailed(true); setSanctuaryOpen(false)}", "overlay=<sanctuaryCard>"]
+      },
+      "overlayCard": {
+        "verseDisplay": "currentChapter.arabicName · الآية {ayah}",
+        "nav": ["stepAyah(-1) السابقة · stepAyah(1) التالية", "copySelectedVerse", "toggleBookmark", "exit to full reading"],
+        "text": "نص Tanzil الموثق — يُقرأ هنا حرفياً"
+      },
+      "unavailable": {
+        "handler": "onUnavailable()",
+        "actions": ["setSanctuaryFailed(true)", "setSanctuaryOpen(false)"],
+        "fallback": "DOM reading surface only"
+      }
+    },
+    "readingProgress": {
+      "handler": "useEffect on [active, ayah]",
+      "source": "QuranPage.tsx lines 238-266",
+      "actions": ["recordReadingProgress({id: `quran:${active}`, surface: 'quran', path: `/quran?surah=${active}&ayah=${ayah}`, titleAr, titleEn, locationAr, locationEn, completed: ayah, total: chapter.ayahCount, unitAr: 'آية', unitEn: 'verses'})"],
+      "store": "institution store recordReadingProgress"
+    },
+    "aliases": {
+      "selectSurah": "QuranPage.selectSurah — autoAdvanceRef=false, setActive, setAyah",
+      "stepAyah": "QuranPage.stepAyah — clamp 1..ayahCount, cross surah boundary",
+      "moveSurah": "QuranPage.moveSurah — clamp 1-114, selectSurah(next, 1)",
+      "searchVerse": "QuranPage.searchVerses — searchVerifiedQuran(term, 20), searchState",
+      "toggleAudio": "QuranPage.toggleAudio — audio.play()/pause(), onPlay/onError",
+      "seekAudio": "QuranPage.seekAudio — clamp 0..duration, audio.currentTime",
+      "chooseReciter": "QuranPage.chooseReciter — preferredReciterKey, setSelectedReciterKey",
+      "toggleBookmark": "QuranPage.toggleBookmark — BOOKMARK_KEY localStorage",
+      "saveNote": "QuranPage.saveNote — NOTE_KEY localStorage",
+      "copySelectedVerse": "QuranPage.copySelectedVerse — clipboard write",
+      "shareSelectedVerse": "QuranPage.shareSelectedVerse — navigator.share or copy",
+      "handleAudioEnded": "QuranPage.handleAudioEnded — autoAdvanceRef, active+1",
+      "initialQuranSelection": "QuranPage.initialQuranSelection — URL or CONTINUE_KEY → 1:1 default"
+    },
+    "notInSource": [
+      "touch-swipe ayah navigation",
+      "WebXR",
+      "persistent surayah across devices",
+      "audio transcription",
+      "text-to-speech",
+      "offline Quran cache",
+      "reciter portraits",
+      "haptic feedback on verse selection"
+    ],
+    "rights": "INTERNAL_EVALUATION_ONLY"
+  }
+}

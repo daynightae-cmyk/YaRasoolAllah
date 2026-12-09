@@ -1,0 +1,172 @@
+{
+  "jobId": "005-library-blueprint",
+  "route": "/library; /library/work/:workId; /digital-library; /books",
+  "sourceFiles": [
+    "client/src/visual-golden/pages/LibraryPage.tsx",
+    "client/src/visual-golden/components/library/Library3D.tsx",
+    "client/src/visual-golden/components/library/CatalogShelfHall.tsx",
+    "client/src/visual-golden/components/library/ManuscriptGallery.tsx",
+    "client/src/visual-golden/components/library/LibraryCatalog.tsx",
+    "client/src/visual-golden/components/library/CatalogReadingChamber.tsx",
+    "client/src/visual-golden/components/library/ManuscriptReader.tsx",
+    "client/src/visual-golden/components/library/LibraryDomainShelves.tsx",
+    "client/src/visual-golden/components/library/LibraryLivingShelf.tsx",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/App.tsx"
+  ],
+  "baselineCommit": "eff3a6ebf58499c8233d1baa302e1a69bf5bcadf",
+  "generatedAt": "2026-11-24T08:49:00Z",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "components": [
+    {
+      "path": "client/src/visual-golden/pages/LibraryPage.tsx",
+      "symbol": "LibraryPage",
+      "kind": "React page component",
+      "observed": true,
+      "events": ["enterDomain(category)", "browseFromScene(category)", "openReader(work)", "onSearchChange(value)", "setViewChoice(view)"],
+      "data": ["lang", "hydrated", "motion", "lowCapacity", "query", "viewChoice (library3d|shelves|catalog|auto)", "shelfDomain", "catalogCategory", "openWork", "manuscript", "payload (CatalogPayload)", "catalogError", "capability"],
+      "assets": ["worldPlateForWing('library').plate", "LibraryDomainShelves", "CatalogShelfHall", "Library3D (lazy)", "LibraryCatalog", "CatalogReadingChamber", "ManuscriptGallery", "ManuscriptReader", "LibraryLivingShelf"],
+      "notes": "Three views: library3d/shelves/catalog. autoView = motion==='reduced' || lowCapacity ? 'shelves' : 'library3d'. Loads full library catalog once (10.7 MB payload), keeps in memory. 8 domain gateways. SectionEntry3D wing='library'. Search moves view from library3d to shelves when query.length > 1.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/library/Library3D.tsx",
+      "symbol": "Library3D",
+      "kind": "React + Three.js library hall component",
+      "observed": true,
+      "events": ["onOpenWork(work)", "onBrowseShelves(category)", "book hover/click (raycasting implied by SceneBookHit)", "focusHall(index)", "resetView()"],
+      "data": ["works (CatalogWork[])", "lang", "paused", "scene books with x,y,z,w,h,d hit data"],
+      "assets": ["Procedural textures: wood, stone, plaster, carpet, mashrabiya (CanvasTexture)", "Library3D.module.css", "OrbitControls"],
+      "notes": "Three.js scene. Camera PerspectiveCamera(58,1,0.1,70) pos(0,1.86,6.2). OrbitControls target(0,1.55,-1.8), minDistance 2.1, maxDistance 8.6, enablePan=false. HALL_Z=[-9.6,-4.8,0,4.8,9.6], HALL_X=5.02. BOOKCASE_WIDTH=4.1, BOOKCASE_HEIGHT=4.0, SHELF_LEVELS=[0.4,1.1,1.8,2.5,3.2], BOOKS_PER_SHELF=18. Materials: woodMaterial (0x8a6238), darkWoodMaterial (0x4b3620), goldMaterial (0xc9a227), brassMaterial (0x8f6c2c), wallMaterial (0x5c6352), stoneMaterial (0x73786a), carpetMaterial (0xb8b2a0), bookMaterial (0xffffff). ACESFilmic exposure 1.12, FogExp2(0x070b08,0.017). Floor Plane(12,26), runner Plane(3.5,20.5) pos(0,0.012,0). Walls Plane(26,5.8). Wainscot Box(26,1.22,0.12). Rail Box(26,0.045,0.18). Cornice Box(26,0.16,0.3). Back wall Plane(12,5.8) pos(0,2.9,-12.98). mashrabiyaTexture (radial gradient 8-point star). plaqueTexture with Arabic hall titles (canvas 1024×256). entrancePlaqueTexture (canvas 1024×192).",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/library/CatalogShelfHall.tsx",
+      "symbol": "CatalogShelfHall",
+      "kind": "React catalog shelf hall component",
+      "observed": true,
+      "events": ["setCategory(key)", "setSubcategory(key)", "setPage(n)", "onOpen(work)"],
+      "data": ["payload", "category", "subcategory", "page", "query", "filteredByQuery", "categoryCounts", "categoryWorks", "subcategoryCounts", "visibleWorks", "pageWorks", "readableCount", "totalPages"],
+      "assets": ["LibraryBig icon", "Search icon", "ArrowLeft/ArrowRight", "BookOpen icon", "CatalogShelfHall.module.css", "SPINE_COLORS (8)"],
+      "notes": "PAGE_SIZE=96. SPINE_COLORS=['#14372f','#4a2418','#192947','#4a1f2c','#0e3f35','#5a3a17','#28324d','#3f243f']. Book spine style: --spine=SPINE_COLORS[hash%8], --height=142+hash%54 px, --width=50+hash%20 px. normalized() strips Arabic diacritics, normalizes alef variants, yeh. workMatches searches titleAr/titleEn/authorAr/authorEn/category/subcategory. readableCount via canReadTextInside(work). Domain grid suppressed when hideDomainGrid (page-level shelves already render gateways).",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/library/ManuscriptGallery.tsx",
+      "symbol": "ManuscriptGallery",
+      "kind": "React IIIF manuscript gallery component",
+      "observed": true,
+      "events": ["onOpen(source)", "external sourceUrl link"],
+      "data": ["lang", "MANUSCRIPT_SOURCES (ManuscriptSource[])"],
+      "assets": ["BookImage icon", "ExternalLink icon", "ShieldAlert icon", "ManuscriptGallery.module.css"],
+      "notes": "External IIIF reader — pages stream from holding institutions, nothing copied internally. source.state === 'provider_blocked' shows ShieldAlert + 'HTTP 403' blocked message. Buttons: open/retry + source external link. Arabic: 'قاعة المخطوطات المصورة' (Digitized manuscript gallery), 'فحص مباشر عند الفتح' (Live check on open), 'آخر حالة معروفة: HTTP 403' (Last known status: HTTP 403).",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/services/catalog-library.ts",
+      "symbol": "catalog-library services",
+      "kind": "Service module",
+      "observed": false,
+      "events": [],
+      "data": ["CatalogPayload", "CatalogWork", "canReadTextInside(work)", "loadFullLibraryCatalog()", "catalogCapabilityReport(payload)", "hashWorkId(id)", "displayTitle(work, lang)", "displayAuthor(work, lang)"],
+      "assets": ["client/public/data/library-catalog.v1.json"],
+      "notes": "loadFullLibraryCatalog fetches the 10.7 MB catalog once. canReadTextInside gates whether a work can be read in-app. hashWorkId determines spine color/height/width. Not fully inspected — mark unresolved if path missing.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/services/library-3d.ts",
+      "symbol": "library-3d services",
+      "kind": "Service module",
+      "observed": false,
+      "events": [],
+      "data": ["LibraryHallDefinition", "LibraryHallShelf", "buildLibraryHallShelves()"],
+      "assets": [],
+      "notes": "Builds LibraryHallShelf[] array for Library3D scene. Not inspected — mark unresolved if path missing.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/services/library-catalog-presentation.ts",
+      "symbol": "library-catalog-presentation",
+      "kind": "Service module",
+      "observed": false,
+      "events": [],
+      "data": ["categoryLabel(key, lang)"],
+      "assets": [],
+      "notes": "Category label resolver for domain names. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/services/iiif.ts",
+      "symbol": "iiif services",
+      "kind": "Service module",
+      "observed": false,
+      "events": [],
+      "data": ["MANUSCRIPT_SOURCES", "ManuscriptSource (id, provider, titleAr, titleEn, descriptionAr, descriptionEn, sourceUrl, state)"],
+      "assets": [],
+      "notes": "Manuscript source definitions with provider_blocked state. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/lib/institution/store.ts",
+      "symbol": "useInstitution",
+      "kind": "Institution state store",
+      "observed": false,
+      "events": ["recordReadingProgress()"],
+      "data": ["lang", "hydrated", "recordReadingProgress"],
+      "assets": [],
+      "notes": "Used by LibraryPage for lang, hydrated, recordReadingProgress. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/lib/institution/effective-motion.ts",
+      "symbol": "useEffectiveMotion",
+      "kind": "Motion preference hook",
+      "observed": false,
+      "events": [],
+      "data": ["motion: 'full' | 'reduced'"],
+      "assets": [],
+      "notes": "Used by LibraryPage for autoView decision. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/lib/institution/device-capacity.ts",
+      "symbol": "device-capacity",
+      "kind": "Device capacity detection",
+      "observed": false,
+      "events": [],
+      "data": ["isLowCapacityDevice(signals)", "readDeviceCapacitySignals()"],
+      "assets": [],
+      "notes": "Used by LibraryPage for lowCapacity state. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/components/three/three-runtime.ts",
+      "symbol": "ThreeRuntime",
+      "kind": "Three.js scene lifecycle owner",
+      "observed": true,
+      "events": ["start()", "stop()", "setActive()", "setPaused()", "setMotion()", "invalidate()", "resize()", "context-lost", "context-restored", "fallback"],
+      "data": ["state (idle|starting|running|paused|context-lost|fallback|stopped)", "graphicsTier (low|balanced|high)", "motion (full|reduced)", "inView", "pixelRatio"],
+      "assets": ["WebGLRenderer", "ResizeObserver", "IntersectionObserver"],
+      "notes": "Graphics tier: low (pixelRatio 1, 30fps, shadows off, dust 48), balanced (1.25, 45fps, shadows off, dust 90), high (1.5, 60fps, shadows on, dust 140). Shadows only when motion=full AND tier=high.",
+      "status": "observed"
+    }
+  ],
+  "assetInventory": [
+    {"id": "woodTexture", "kind": "CanvasTexture 512×1024", "source": "Library3D.tsx seededRandom(11), gradient #2a1a0c→#4a3018→#382410→#1b1007", "usage": "bookcases"},
+    {"id": "stoneTexture", "kind": "CanvasTexture 512×512", "source": "Library3D.tsx seededRandom(29), cell 128px 4×4 grid", "usage": "floor, walls"},
+    {"id": "plasterTexture", "kind": "CanvasTexture 512×512", "source": "Library3D.tsx seededRandom(53), #20251c with 1800 speckles", "usage": "wall material"},
+    {"id": "carpetTexture", "kind": "CanvasTexture 512×1024", "source": "Library3D.tsx #09291f fill, gold border strokes, 8-point motifs, repeat(1,4)", "usage": "carpet runner"},
+    {"id": "mashrabiyaTexture", "kind": "CanvasTexture 512×512", "source": "Library3D.tsx radial gradient #f5d489→#160d04, 8-point star grid 74×64 cells", "usage": "arch screen"},
+    {"id": "goldMaterial", "kind": "MeshStandardMaterial", "source": "color 0xc9a227 roughness 0.28 metalness 0.88 emissive 0x2a1b00 intensity 0.45", "usage": "rail, filigree"},
+    {"id": "brassMaterial", "kind": "MeshStandardMaterial", "source": "color 0x8f6c2c roughness 0.38 metalness 0.82", "usage": "lamp accents"},
+    {"id": "bookMaterial", "kind": "MeshStandardMaterial", "source": "color 0xffffff roughness 0.61 metalness 0.07", "usage": "blank book spines"},
+    {"id": "SPINE_COLORS", "kind": "Array[8] hex colors", "source": "CatalogShelfHall.tsx", "usage": "book spine colors by hashWorkId % 8"},
+    {"id": "worldPlateForWing('library').plate", "kind": "Image asset", "source": "client/src/visual-golden/lib/institution/worlds.ts", "usage": "LibraryPage PageHero image", "status": "unresolved"},
+    {"id": "library-catalog.v1.json", "kind": "JSON data (10.7 MB)", "source": "client/public/data/library-catalog.v1.json", "usage": "Catalog payload fetched once by loadFullLibraryCatalog()", "status": "unresolved"}
+  ],
+  "boundary": {
+    "dom": ["PageHero", "search input", "mode switch buttons", "domain gateway buttons", "CatalogShelfHall", "CatalogReadingChamber", "ManuscriptGallery", "ManuscriptReader", "LibraryLivingShelf", "LibraryDomainShelves", "LibraryCatalog"],
+    "threejs": ["floor", "runner carpet", "side walls", "wainscot", "gold rail", "cornice", "ceiling", "back wall", "bookcases", "book spines", "mashrabiya arch", "plaques", "camera", "OrbitControls", "lights"],
+    "shared": ["Library3D (Three.js canvas inside React Suspense)", "SectionEntry3D wing='library' (DOM wrapper for all library content)", "search input (moves view library3d→shelves on query)"]
+  }
+}

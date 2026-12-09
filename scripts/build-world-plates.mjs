@@ -14,6 +14,8 @@
  *
  * Usage: node scripts/build-world-plates.mjs
  * Env:   YRA_REFERENCE_PACK — override the reference pack root directory.
+ *        Default: the pack committed at docs/prompts/OWNER_REFERENCE_PACK_20261120,
+ *        falling back to the owner's external YRA_ULTIMATE_MULTIPLATFORM_PACK copy.
  */
 
 import { createHash } from "node:crypto";
@@ -23,9 +25,12 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const inRepoPack = join(repoRoot, "docs", "prompts", "OWNER_REFERENCE_PACK_20261120");
 const packRoot =
   process.env.YRA_REFERENCE_PACK ??
-  resolve(repoRoot, "..", "YRA_ULTIMATE_MULTIPLATFORM_PACK", "YRA_REFERENCE_PACK");
+  (existsSync(join(inRepoPack, "manifest.json"))
+    ? inRepoPack
+    : resolve(repoRoot, "..", "YRA_ULTIMATE_MULTIPLATFORM_PACK", "YRA_REFERENCE_PACK"));
 
 const outRoot = join(repoRoot, "client", "public", "visual-golden", "art", "worlds");
 

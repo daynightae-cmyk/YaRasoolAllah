@@ -1,0 +1,32 @@
+{
+  "jobId": "007-quran-visual",
+  "state": "REVIEWED",
+  "formatValidated": true,
+  "magicBytes": "FFD8FF",
+  "format": "jpeg",
+  "bytes": 319467,
+  "sha256": "02b86e11c2772df472ec7b960afe7dbdfdfef546970f649a2c5a2b47c94b3385",
+  "reviewStatus": "REVIEWED",
+  "reviewDefects": [
+    "Rendered Arabic calligraphy at top left and smaller text below violates clean unoccupied text-region requirement",
+    "Baked-in UI controls (surah sidebar, audio player with play/pause/seek) rather than clean DOM regions",
+    "No clean empty regions for hero title/subtitle/description/surah navigation/verse reader/audio controls/bookmarks/notes/translation-tafsir DOM overlay",
+    "Text is baked into image rather than left for DOM overlay per QuranPage.tsx structure",
+    "Quran text appears in image — must never be rendered into 3D geometry per Sanctuary3D design principle"
+  ],
+  "matchingElements": [
+    "Pointed-arch riwaq with colonnade and mashrabiya light window",
+    "Carved rehal reading stand with deliberately blank open mushaf (no text)",
+    "Emerald-green prayer rug with geometric border and gold rings",
+    "Brass lanterns flanking the rug",
+    "Book wall on right with instanced bindings (tier-scaled 120/220)",
+    "Pointed arch opening to courtyard with mosque dome and minaret silhouette",
+    "Warm stone walls, dark wood, brushed brass, emerald carpet palette",
+    "One clear centered eye-level camera",
+    "Warm twilight light through arch with lantern glow",
+    "Blank mushaf shape — scripture never painted into scene (DOM overlay only)"
+  ],
+  "elementLevelDifferencesVsApproved": 10,
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "nextAction": "Continue to job 008-quran-blueprint (locally authored SVG/Mermaid architectural diagram from source code, no NVIDIA call needed)"
+}

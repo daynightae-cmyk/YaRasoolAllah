@@ -1,0 +1,154 @@
+{
+  "jobId": "011-hadith-blueprint",
+  "route": "/hadith; /sunnah",
+  "sourceFiles": [
+    "client/src/visual-golden/pages/HadithPage.tsx",
+    "client/src/visual-golden/components/hadith/HadithArchive3D.tsx",
+    "client/src/visual-golden/components/three/InteriorScene3D.tsx",
+    "client/src/visual-golden/components/three/interior-engine.ts",
+    "client/src/visual-golden/services/interior-scenes.ts",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/visual-golden/services/hadith.ts",
+    "client/src/App.tsx"
+  ],
+  "baselineCommit": "eff3a6ebf58499c8233d1baa302e1a69bf5bcadf",
+  "generatedAt": "2026-11-24T09:06:00Z",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "components": [
+    {
+      "path": "client/src/visual-golden/pages/HadithPage.tsx",
+      "symbol": "HadithPage",
+      "kind": "React page component",
+      "observed": true,
+      "events": ["toggleBookmark()", "copyMatn()", "copyLink()", "saveRecordNote()", "setCollectionId()", "setQ()", "setFeedFilter()", "setArchiveOpen()", "setArchiveLamp()"],
+      "data": ["q", "collectionId (string|'all')", "activeId", "bookmarks", "matnCopy", "linkCopy", "corpusState", "noteOpen", "noteDraft", "archiveOpen", "archiveFailed", "archiveLamp", "results", "active", "activeCollection", "activeBookmarked", "seerahLinks", "bibliographicTotal", "narratorCount", "chapterGroups", "feedFilter", "feedResults"],
+      "assets": ["COLLECTION_ART (art.books, art.bookStack, art.mushaf, art.lanternGlow, art.archesNight, art.mushafOpen)", "HadithArchive3D (lazy)", "SectionHead", "IsnadChain"],
+      "notes": "Deep link /hadith?archive=1 opens archive hall directly. /hadith?sample=...&collection=... deep links to a record. COLLECTIONS reduce to bibliographicTotal (published counts, not local corpus size). narratorCount from LOCAL_SAMPLES distinct narrators. chapterGroups grouped by bookNameAr. feedFilter: all/sahih/saved. recordReadingProgress(surface:'hadith').",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/hadith/HadithArchive3D.tsx",
+      "symbol": "HadithArchive3D",
+      "kind": "React + Three.js hadith archive wrapper",
+      "observed": true,
+      "events": ["onExit()", "onUnavailable()"],
+      "data": ["scene (InteriorSceneConfig)", "lampOn (boolean)", "overlay (ReactNode)", "onExit (callback)", "onUnavailable (callback)"],
+      "assets": ["InteriorScene3D", "furnishArchive hook"],
+      "notes": "Thin wing-specific furnishing over InteriorScene3D. visualId='hadith-archive'. Honesty: contemporary artistic study space, not historical reconstruction. No hadith text in geometry/textures; governed records (with grading attribution and development-sample label) stay in caller's DOM record card. Furnishings: study rug, scholar's desk, crossed rehal boards, blank ivory manuscript pages, emerald cover, inkwell, quill, magnifier, rolled scroll with wax seal, tufted chair with gold finials and studs, full-height binding walls both sides, rolled manuscript scrolls.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/three/InteriorScene3D.tsx",
+      "symbol": "InteriorScene3D",
+      "kind": "React Three.js shared interior shell",
+      "observed": true,
+      "events": ["onExit()", "onUnavailable()", "goToNode(index)", "resetView()", "setLamp(on)", "setPlaying(on)", "keydown ArrowLeft/Right/Home/End/Escape"],
+      "data": ["nodeIndex", "traveling", "failed", "motionRef (full|reduced)", "initialLampRef", "engineRef (InteriorEngineHandle)", "runtimeRef (ThreeRuntime)"],
+      "assets": ["ThreeRuntime", "buildInteriorRoom", "InteriorScene3D.module.css", "lucide icons"],
+      "notes": "Shared shell for every wing's 3D interior. HUD: badge, reset/exit, overlay slot, station note, RTL travel rail, Arabic artistic disclosure. Canvas host for Three.js. Keyboard travel only on scene surface. build keyed on config.sceneId only.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/three/interior-engine.ts",
+      "symbol": "interior-engine",
+      "kind": "Three.js interior observer engine",
+      "observed": true,
+      "events": ["onNodeArrive(nodeId)", "onTravelState(traveling)", "goToNode(index)", "resetView()", "setLamp(on)", "setPlaying(on)", "pointerdown/move/up/cancel (drag-look)", "click (beacon raycast travel)"],
+      "data": ["lampLevel", "playbackLevel", "currentIndex", "yaw", "pitch", "travel state", "moteCount", "beacons[]"],
+      "assets": ["Three.js", "ThreeRuntimeContext"],
+      "notes": "Bounded observer contract: station-anchored drag-look (pitch clamped [-1.1,1.1]), eased node travel with walking bob, beacon raycast click travel, reduced-motion instant jumps, caller-driven lamp/playback levels, full disposal. ROOM=13 half-extent, WALL_H=6.4. Camera PerspectiveCamera(60,1,0.1,90). Fog(ink,20,46). Materials: wall, stone, gold, wood, ivory, emerald, glow, windowGlow. Features: colonnade, mashrabiyaWindow, mihrab, entranceArch, ceilingBeams, dustMotes. Lighting: lampLight PointLight, windowSun DirectionalLight, ambient HemisphereLight, bounce PointLight. Motes 60(low)/130(others).",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/services/interior-scenes.ts",
+      "symbol": "interior-scenes",
+      "kind": "Interior scene registry",
+      "observed": true,
+      "events": [],
+      "data": ["INTERIOR_SCENES[]", "getInteriorScene(sceneId)", "listInteriorScenes()"],
+      "assets": [],
+      "notes": "hadith-archive scene: sceneId='hadith-archive', seed=1402, wall='#122421', floor='#221c14', accent='#d4a017', lantern='#ffb45e', ink='#070d0b', ambient='#2e4438'. shell: {mihrab: false, colonnade: true, mashrabiyaWindow: true}. 4 nodes: entrance(0,1.7,10.5), study-desk(0,1.62,0.6), collection-wall(-7.4,1.7,-1.2), verification-corner(7.4,1.7,-6.4). disclosureAr: artistic study space, not historical reconstruction, no hadith text in scene.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/three/three-runtime.ts",
+      "symbol": "ThreeRuntime",
+      "kind": "Three.js scene lifecycle owner",
+      "observed": true,
+      "events": ["start()", "stop()", "setActive()", "setPaused()", "setMotion()", "invalidate()", "resize()", "context-lost", "context-restored", "fallback"],
+      "data": ["state (idle|starting|running|paused|context-lost|fallback|stopped)", "graphicsTier (low|balanced|high)", "motion (full|reduced)", "inView", "pixelRatio"],
+      "assets": ["WebGLRenderer", "ResizeObserver", "IntersectionObserver"],
+      "notes": "Graphics tier: low (pixelRatio 1, 30fps, shadows off), balanced (1.25, 45fps, shadows off), high (1.5, 60fps, shadows on). Shadows only when motion=full AND tier=high. Context loss → fallback state.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/services/hadith.ts",
+      "symbol": "hadith services",
+      "kind": "Hadith data service",
+      "observed": false,
+      "events": [],
+      "data": ["COLLECTIONS[]", "HADITH_COUNTS", "LOCAL_SAMPLES[]", "buildHadithDeepLink(id, collectionId)", "buildHadithShareText(sample, collectionNameAr)", "establishedSeerahLinks(sampleId)", "getCollection(id)", "getHadithCorpusStatus(signal)", "searchSamples(q, collectionId)", "type HadithCorpusStatus"],
+      "assets": [],
+      "notes": "COLLECTIONS: bibliographic counts per collection. LOCAL_SAMPLES: local registry records with gradeAr, narratorAr, bookNameAr, hadithNumber. getHadithCorpusStatus: provider status. searchSamples: local search. Not inspected — mark unresolved if path missing.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/lib/institution/store.ts",
+      "symbol": "useInstitution",
+      "kind": "Institution state store",
+      "observed": false,
+      "events": ["recordReadingProgress()", "addNote()"],
+      "data": ["recordReadingProgress(entry)", "addNote(title, body)"],
+      "assets": [],
+      "notes": "Used by HadithPage for recordReadingProgress and addNote. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/lib/institution/effective-motion.ts",
+      "symbol": "useEffectiveMotion",
+      "kind": "Motion preference hook",
+      "observed": false,
+      "events": [],
+      "data": ["motion: 'full' | 'reduced'"],
+      "assets": [],
+      "notes": "Used by HadithPage (implicitly via InteriorScene3D) and ThreeRuntime. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/mock/art.ts",
+      "symbol": "art",
+      "kind": "Mock art asset registry",
+      "observed": false,
+      "events": [],
+      "data": ["art.books, art.bookStack, art.mushaf, art.lanternGlow, art.archesNight, art.mushafOpen"],
+      "assets": [],
+      "notes": "Used by HadithPage COLLECTION_ART. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/App.tsx",
+      "symbol": "App / AppContent",
+      "kind": "Application router",
+      "observed": true,
+      "events": ["route change"],
+      "data": ["location", "isVisualRoute"],
+      "assets": ["VisualRoute wrapper", "VisualInstitutionShell"],
+      "notes": "Route '/hadith' → VisualRoute<VisualHadithPage>. wouter Switch/Router. Key routing facts observed.",
+      "status": "observed"
+    }
+  ],
+  "assetInventory": [
+    {"id": "art.books", "kind": "Image asset", "source": "client/src/visual-golden/mock/art.ts", "usage": "HadithPage COLLECTION_ART", "status": "unresolved"},
+    {"id": "art.bookStack", "kind": "Image asset", "source": "client/src/visual-golden/mock/art.ts", "usage": "HadithPage COLLECTION_ART", "status": "unresolved"},
+    {"id": "art.mushaf", "kind": "Image asset", "source": "client/src/visual-golden/mock/art.ts", "usage": "HadithPage COLLECTION_ART", "status": "unresolved"},
+    {"id": "art.lanternGlow", "kind": "Image asset", "source": "client/src/visual-golden/mock/art.ts", "usage": "HadithPage COLLECTION_ART", "status": "unresolved"},
+    {"id": "art.archesNight", "kind": "Image asset", "source": "client/src/visual-golden/mock/art.ts", "usage": "HadithPage COLLECTION_ART", "status": "unresolved"},
+    {"id": "art.mushafOpen", "kind": "Image asset", "source": "client/src/visual-golden/mock/art.ts", "usage": "HadithPage COLLECTION_ART", "status": "unresolved"},
+    {"id": "worldPlateForWing('hadith').plate", "kind": "Image asset", "source": "client/src/visual-golden/lib/institution/worlds.ts", "usage": "HadithPage PageHero image", "status": "unresolved"}
+  ],
+  "boundary": {
+    "dom": ["PageHero", "statistic cards", "search bar", "collection cards", "chapter groups", "hadith record card", "copy matn/link", "save note", "bookmark toggle", "feed filter", "HadithArchive3D overlay", "InteriorScene3D HUD (badge/reset/exit/overlaySlot/stationNote/travelRow/disclosure)", "reading modes"],
+    "threejs": ["floor", "study rug", "gold edging", "scholar's desk", "gold apron", "desk legs", "writing pad", "rehal boards", "manuscript pages", "cover", "spine", "inkwell", "quill", "magnifier lens/ring/handle", "scroll", "wax seal", "chair seat/cushion/back", "chair legs", "gold finials", "tufting studs", "binding walls", "shelves", "book spines (InstancedMesh)", "back wall", "mihrab frame", "mihrab niche", "mihrab glow", "mashrabiya frame", "mashrabiya lattice", "light shaft", "brass lanterns", "lamp light", "window sun", "ambient light", "bounce light", "dust motes", "station beacons", "camera", "drag-look", "raycaster"],
+    "shared": ["HadithArchive3D (Three.js canvas inside React Suspense)", "InteriorScene3D (shared shell for all wing interiors)", "overlay slot (DOM card over Three.js canvas)", "lampOn prop (React → Three.js lighting)"]
+  }
+}

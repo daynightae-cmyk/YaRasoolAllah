@@ -1,0 +1,3 @@
+005-library-blueprint — Routes /library, /library/work/:workId, /digital-library, /books · Ya Rasool Allah library blueprint
+Locally authored SVG architectural blueprint (no NVIDIA image generation for architecture facts per 00_START_HERE.md).
+Contents: blueprint.svg (annotated DOM vs Three.js boundary, composition zones Z1/Z2/Z3, camera frustum, material IDs, lighting, shelves, reading desk, interaction anchors, view state machine, responsive constraints, legend), component-map.json (machine-readable component map with observed/unresolved status), implementation-notes.md (camera/coordinates, texture/LOD, view state machine, interaction anchors, fallbacks, acceptance criteria, risks).

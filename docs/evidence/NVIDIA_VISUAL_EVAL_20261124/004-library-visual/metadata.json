@@ -1,0 +1,15 @@
+{
+  "jobId": "004-library-visual",
+  "model": "black-forest-labs/flux-3-image-klein",
+  "endpoint": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux-3-image-klein",
+  "http": 200,
+  "format": "jpg",
+  "bytes": 297034,
+  "sha256": "fe71d7d2f09ba895569e05805d94096848e721c932976ee5d30d6207af7ff896",
+  "path": "K:\\Knoux Projects\\YaRasoolAllah\\YRA_INTERNAL_NVIDIA_EVAL\\004-library-visual\\reference.jpg",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "generatedAt": "2026-11-24T08:47:05Z",
+  "helper": "C:\\Users\\day night\\.config\\opencode\\knoux-visual\\nvidia-mcp.cjs (MCP flux3_generate_reference)",
+  "rateGuard": "one request at a time, minimum 15 seconds between requests",
+  "secretsLogged": false
+}

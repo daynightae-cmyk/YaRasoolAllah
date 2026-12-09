@@ -1,0 +1,59 @@
+{
+  "jobId": "012-hadith-interaction",
+  "model": "local-authorship",
+  "endpoint": "none (no NVIDIA call for architecture facts per 00_START_HERE.md)",
+  "format": "svg+json+md",
+  "bytes": null,
+  "sha256": null,
+  "path": "K:\\Knoux Projects\\YaRasoolAllah\\YRA_INTERNAL_NVIDIA_EVAL\\012-hadith-interaction\\",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "generatedAt": "2026-11-24T09:09:00Z",
+  "files": [
+    "interaction.svg",
+    "state-machine.json",
+    "QA.md",
+    "prompt.txt",
+    "metadata.json",
+    "status.json",
+    "review.md"
+  ],
+  "nvidiaCall": false,
+  "reason": "Interaction/state diagrams authored from actual source code — image generation optional only for supporting art, not architecture facts (00_START_HERE.md)",
+  "testViewports": ["1672x941", "1440x900", "768x1024", "390x844", "360x800"],
+  "aliasesMapped": {
+    "setQ": "HadithPage.setQ — triggers searchSamples memo recompute",
+    "setCollectionId": "HadithPage.setCollectionId — scope tabs + chips",
+    "resetChip": "setQ('') + setCollectionId('all') — shown when q or collectionId !== 'all'",
+    "setFeedFilter": "HadithPage.setFeedFilter — all/sahih/saved",
+    "setActiveId": "HadithPage.setActiveId — URL sync + recordReadingProgress",
+    "toggleBookmark": "HadithPage.toggleBookmark — BOOKMARK_KEY localStorage",
+    "copyMatn": "HadithPage.copyMatn — buildHadithShareText + clipboard",
+    "copyLink": "HadithPage.copyLink — buildHadithDeepLink + clipboard",
+    "saveRecordNote": "HadithPage.saveRecordNote — addNote via institution store",
+    "setArchiveOpen": "HadithPage.setArchiveOpen — ?archive=1 gate",
+    "setArchiveLamp": "HadithPage.setArchiveLamp — archive card lamp toggle",
+    "getHadithCorpusStatus": "hadith.ts — corpusState loading/ready/error"
+  },
+  "notInSource": [
+    "touch-swipe record navigation",
+    "WebXR",
+    "full hadith corpus download",
+    "audio hadith playback",
+    "narrator biographies",
+    "offline archive cache",
+    "hadith text in 3D geometry",
+    "haptic feedback on record selection"
+  ],
+  "routes": ["/hadith", "/sunnah"],
+  "sourceFiles": [
+    "client/src/visual-golden/pages/HadithPage.tsx",
+    "client/src/visual-golden/components/hadith/HadithArchive3D.tsx",
+    "client/src/visual-golden/components/three/InteriorScene3D.tsx",
+    "client/src/visual-golden/components/three/interior-engine.ts",
+    "client/src/visual-golden/services/interior-scenes.ts",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/visual-golden/services/hadith.ts",
+    "client/src/App.tsx"
+  ],
+  "testEvidence": "Not executed — generation-only phase. QA scenarios documented for implementation agent."
+}

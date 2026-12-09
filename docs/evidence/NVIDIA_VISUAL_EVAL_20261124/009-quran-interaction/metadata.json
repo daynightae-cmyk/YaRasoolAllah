@@ -1,0 +1,59 @@
+{
+  "jobId": "009-quran-interaction",
+  "model": "local-authorship",
+  "endpoint": "none (no NVIDIA call for architecture facts per 00_START_HERE.md)",
+  "format": "svg+json+md",
+  "bytes": null,
+  "sha256": null,
+  "path": "K:\\Knoux Projects\\YaRasoolAllah\\YRA_INTERNAL_NVIDIA_EVAL\\009-quran-interaction\\",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "generatedAt": "2026-11-24T09:01:00Z",
+  "files": [
+    "interaction.svg",
+    "state-machine.json",
+    "QA.md",
+    "prompt.txt",
+    "metadata.json",
+    "status.json",
+    "review.md"
+  ],
+  "nvidiaCall": false,
+  "reason": "Interaction/state diagrams authored from actual source code — image generation optional only for supporting art, not architecture facts (00_START_HERE.md)",
+  "testViewports": ["1672x941", "1440x900", "768x1024", "390x844", "360x800"],
+  "aliasesMapped": {
+    "selectSurah": "QuranPage.selectSurah — autoAdvanceRef=false, setActive, setAyah",
+    "stepAyah": "QuranPage.stepAyah — clamp 1..ayahCount, cross surah boundary",
+    "moveSurah": "QuranPage.moveSurah — clamp 1-114, selectSurah(next, 1)",
+    "searchVerse": "QuranPage.searchVerses — searchVerifiedQuran(term, 20), searchState",
+    "toggleAudio": "QuranPage.toggleAudio — audio.play()/pause(), onPlay/onError",
+    "seekAudio": "QuranPage.seekAudio — clamp 0..duration, audio.currentTime",
+    "chooseReciter": "QuranPage.chooseReciter — preferredReciterKey, setSelectedReciterKey",
+    "toggleBookmark": "QuranPage.toggleBookmark — BOOKMARK_KEY localStorage",
+    "saveNote": "QuranPage.saveNote — NOTE_KEY localStorage",
+    "copySelectedVerse": "QuranPage.copySelectedVerse — clipboard write",
+    "shareSelectedVerse": "QuranPage.shareSelectedVerse — navigator.share or copy",
+    "handleAudioEnded": "QuranPage.handleAudioEnded — autoAdvanceRef, active+1",
+    "initialQuranSelection": "QuranPage.initialQuranSelection — URL or CONTINUE_KEY → 1:1 default"
+  },
+  "notInSource": [
+    "touch-swipe ayah navigation",
+    "WebXR",
+    "persistent surah across devices",
+    "audio transcription",
+    "text-to-speech",
+    "offline Quran cache",
+    "reciter portraits",
+    "haptic feedback on verse selection"
+  ],
+  "routes": ["/quran"],
+  "sourceFiles": [
+    "client/src/visual-golden/pages/QuranPage.tsx",
+    "client/src/visual-golden/components/quran/Sanctuary3D.tsx",
+    "client/src/visual-golden/components/three/InteriorScene3D.tsx",
+    "client/src/visual-golden/components/three/interior-engine.ts",
+    "client/src/visual-golden/services/interior-scenes.ts",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/App.tsx"
+  ],
+  "testEvidence": "Not executed — generation-only phase. QA scenarios documented for implementation agent."
+}

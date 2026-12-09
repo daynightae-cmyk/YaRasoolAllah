@@ -8,6 +8,11 @@
 **The authoritative package**
 
 - Location (verified): `K:\Knoux Projects\YaRasoolAllah\YRA_ULTIMATE_MULTIPLATFORM_PACK\YRA_REFERENCE_PACK`
+- **2026-12-09 update:** the pack is now committed verbatim at
+  `docs/prompts/OWNER_REFERENCE_PACK_20261120/` (canonical copy, 50/50 hash-verified;
+  see its `PROVENANCE.md` and `docs/evidence/OWNER_ASSET_ABSORPTION_20261209.md`).
+  `verify-reference-pack` / `build-world-plates` now prefer the in-repo copy; the
+  external folder is a redundant local duplicate, not a source.
 - The literal path given in the directive, `K:\Knoux Projects\YaRasoolAllah\YRA_REFERENCE_PACK`, does not exist.
   The pack is nested one level deeper, under `YRA_ULTIMATE_MULTIPLATFORM_PACK\`.
 - Override for tooling: `YRA_REFERENCE_PACK` environment variable.

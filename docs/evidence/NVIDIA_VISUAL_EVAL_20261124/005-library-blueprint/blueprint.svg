@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Library blueprint: Ya Rasool Allah library route (/library) — DOM vs Three.js boundary, camera, materials, lighting, shelves, reading desk, interaction anchors">
+  <defs>
+    <style>
+      .bg { fill: #0a0e0c; }
+      .zone { fill: none; stroke: rgba(201,162,39,0.35); stroke-width: 2; stroke-dasharray: 6 6; }
+      .zone-fill { fill: rgba(201,162,39,0.06); }
+      .boundary { fill: none; stroke: #c9a227; stroke-width: 3; stroke-linejoin: round; }
+      .boundary-dom { stroke: #4ade80; stroke-width: 2.5; stroke-dasharray: 8 5; }
+      .boundary-three { stroke: #f59e0b; stroke-width: 2.5; stroke-dasharray: 4 6; }
+      .camera { fill: none; stroke: #fff; stroke-width: 2; marker-end: url(#camArrow); }
+      .frustum { fill: none; stroke: rgba(255,255,255,0.35); stroke-width: 1.5; stroke-dasharray: 3 4; }
+      .label { font-family: "Cairo", "Segoe UI", sans-serif; font-size: 13px; fill: #f6efdc; }
+      .label-dom { fill: #4ade80; font-weight: 700; }
+      .label-three { fill: #c9a227; font-weight: 700; }
+      .label-header { font-size: 16px; fill: #c9a227; font-weight: 800; letter-spacing: 0.06em; }
+      .label-sub { font-size: 11px; fill: rgba(246,239,220,0.7); }
+      .pin { fill: #c9a227; stroke: #171006; stroke-width: 1.5; stroke-linejoin: round; }
+      .pin-label { font-size: 10px; fill: #171006; font-weight: 800; text-anchor: middle; dominant-baseline: middle; }
+      .mesh { fill: #2a332c; stroke: #73786a; stroke-width: 1.5; }
+      .mesh-bookcase { fill: #4b3620; stroke: #2a1a0c; stroke-width: 1.5; }
+      .mesh-book { fill: #ffffff; stroke: #d4a017; stroke-width: 1; }
+      .mesh-carpet { fill: #09291f; stroke: #212; stroke-width: 1; }
+      .mesh-stone { fill: #161a13; stroke: #73786a; stroke-width: 1.5; }
+      .mesh-plaster { fill: #20251c; stroke: #5c6352; stroke-width: 1.5; }
+      .callout-line { stroke: #c9a227; stroke-width: 1.5; stroke-dasharray: 4 4; marker-end: url(#calloutArrow); }
+      .legend-box { fill: #11150f; stroke: rgba(201,162,39,0.4); stroke-width: 1.5; rx: 6; }
+      .legend-swatch { stroke-width: 2; stroke-linecap: round; }
+      .alt-text { font-size: 11px; fill: rgba(246,239,220,0.55); font-style: italic; }
+    </style>
+    <marker id="camArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L0,10 L10,5 Z" fill="#fff"/>
+    </marker>
+    <marker id="calloutArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 Z" fill="#c9a227"/>
+    </marker>
+    <linearGradient id="gradStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c6352"/>
+      <stop offset="100%" stop-color="#20251c"/>
+    </linearGradient>
+    <linearGradient id="gradBookcase" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4b3620"/>
+      <stop offset="50%" stop-color="#6a4a28"/>
+      <stop offset="100%" stop-color="#2a1a0c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" width="1600" height="900"/>
+
+  <!-- Title -->
+  <text x="24" y="34" class="label-header">005-library-blueprint — Route /library · Ya Rasool Allah institutional library</text>
+  <text x="24" y="54" class="label-sub">Source-driven architectural blueprint · DOM vs Three.js boundary · Actual labels from Library3D.tsx · LibraryPage.tsx · CatalogShelfHall.tsx · ManuscriptGallery.tsx</text>
+
+  <!-- ==================== COMPOSITION ZONES ==================== -->
+  <g id="zones">
+    <!-- Foreground zone: reading desk + carpet -->
+    <rect x="120" y="620" width="560" height="240" class="zone-fill"/>
+    <rect x="120" y="620" width="560" height="240" class="zone"/>
+    <text x="140" y="645" class="label label-dom">Z1 · FOREGROUND</text>
+    <text x="140" y="662" class="label-sub">Reading desk · open manuscript · brass lamp · carpet runner edge · search input region · mode buttons</text>
+
+    <!-- Midground zone: bookshelves + hall -->
+    <rect x="720" y="280" width="460" height="540" class="zone-fill"/>
+    <rect x="720" y="280" width="460" height="540" class="zone"/>
+    <text x="740" y="305" class="label label-three">Z2 · MIDGROUND</text>
+    <text x="740" y="322" class="label-sub">Bookcases lining walls · 5 shelf levels · 18 books per shelf · brass rail · reading lamps · mashrabiya arch</text>
+
+    <!-- Background zone: arch + courtyard -->
+    <rect x="1220" y="140" width="360" height="680" class="zone-fill"/>
+    <rect x="1220" y="140" width="360" height="680" class="zone"/>
+    <text x="1240" y="165" class="label label-three">Z3 · BACKGROUND</text>
+    <text x="1240" y="182" class="label-sub">Tall arched opening · mashrabiya screen · distant courtyard · mosque dome/minaret silhouette · warm sky</text>
+  </g>
+
+  <!-- ==================== THREE.JS SCENE (meshes) ==================== -->
+  <g id="three-scene" transform="translate(740, 260)">
+    <!-- Floor -->
+    <rect x="-420" y="460" width="840" height="120" class="mesh mesh-stone"/>
+    <text x="-400" y="478" class="label label-three">floor · PlaneGeometry(12,26) · stoneMaterial · receiveShadow</text>
+
+    <!-- Carpet runner -->
+    <rect x="-175" y="490" width="350" height="100" class="mesh mesh-carpet"/>
+    <text x="-165" y="508" class="label label-three">runner · PlaneGeometry(3.5,20.5) · pos(0,0.012,0) · carpetMaterial</text>
+
+    <!-- Side walls -->
+    <rect x="-420" y="60" width="120" height="400" class="mesh mesh-plaster" fill="url(#gradStone)"/>
+    <rect x="300" y="60" width="120" height="400" class="mesh mesh-plaster" fill="url(#gradStone)"/>
+    <text x="-410" y="78" class="label label-three">wall · PlaneGeometry(26,5.8) · rotation.y ±π/2 · pos(±5.98,2.9,0)</text>
+
+    <!-- Wainscot -->
+    <rect x="-410" y="300" width="100" height="30" class="mesh mesh-bookcase"/>
+    <rect x="310" y="300" width="100" height="30" class="mesh mesh-bookcase"/>
+    <text x="-400" y="322" class="label label-three">wainscot · BoxGeometry(26,1.22,0.12) · darkWoodMaterial · pos(±5.88,0.61,0)</text>
+
+    <!-- Gold rail -->
+    <rect x="-408" y="260" width="104" height="4" class="mesh" fill="#c9a227"/>
+    <rect x="304" y="260" width="104" height="4" class="mesh" fill="#c9a227"/>
+    <text x="-390" y="278" class="label label-three">rail · BoxGeometry(26,0.045,0.18) · goldMaterial · pos(±5.8,1.24,0)</text>
+
+    <!-- Cornice -->
+    <rect x="-406" y="50" width="108" height="10" class="mesh mesh-bookcase"/>
+    <rect x="298" y="50" width="108" height="10" class="mesh mesh-bookcase"/>
+    <text x="-395" y="68" class="label label-three">cornice · BoxGeometry(26,0.16,0.3) · darkWoodMaterial · pos(±5.86,5.45,0)</text>
+
+    <!-- Ceiling -->
+    <rect x="-420" y="20" width="840" height="40" fill="#10140e"/>
+    <text x="-400" y="38" class="label label-three">ceiling · PlaneGeometry(12,26) · rotation.x=π/2 · pos.y=5.8</text>
+
+    <!-- Back wall -->
+    <rect x="-420" y="420" width="840" height="60" class="mesh mesh-plaster"/>
+    <text x="-400" y="465" class="label label-three">backWall · PlaneGeometry(12,5.8) · pos(0,2.9,-12.98)</text>
+
+    <!-- Bookcases (left wall) -->
+    <rect x="-380" y="80" width="30" height="240" class="mesh mesh-bookcase"/>
+    <rect x="-340" y="80" width="30" height="240" class="mesh mesh-bookcase"/>
+    <rect x="-300" y="80" width="30" height="240" class="mesh mesh-bookcase"/>
+    <text x="-370" y="340" class="label label-three">bookcase · BoxGeometry(4.1,4.0) · darkWoodMaterial · BOOKS_PER_SHELF=18</text>
+    <!-- Shelf levels -->
+    <rect x="-375" y="130" width="20" height="2" fill="#c9a227"/>
+    <rect x="-375" y="180" width="20" height="2" fill="#c9a227"/>
+    <rect x="-375" y="230" width="20" height="2" fill="#c9a227"/>
+    <rect x="-375" y="280" width="20" height="2" fill="#c9a227"/>
+    <rect x="-375" y="320" width="20" height="2" fill="#c9a227"/>
+    <text x="-355" y="125" class="label-sub">SHELF_LEVELS: 0.4, 1.1, 1.8, 2.5, 3.2</text>
+
+    <!-- Bookcases (right wall) -->
+    <rect x="350" y="80" width="30" height="240" class="mesh mesh-bookcase"/>
+    <rect x="390" y="80" width="30" height="240" class="mesh mesh-bookcase"/>
+    <rect x="430" y="80" width="30" height="240" class="mesh mesh-bookcase"/>
+    <text x="440" y="340" class="label label-three">bookcase · SPINE_COLORS (8) · hashWorkId % 8</text>
+
+    <!-- Books on shelves -->
+    <g fill="#d4a017">
+      <rect x="-372" y="100" width="4" height="24"/>
+      <rect x="-366" y="100" width="4" height="20"/>
+      <rect x="-360" y="100" width="4" height="28"/>
+      <rect x="-372" y="150" width="4" height="22"/>
+      <rect x="-366" y="150" width="4" height="26"/>
+      <rect x="-360" y="150" width="4" height="24"/>
+    </g>
+    <text x="-372" y="92" class="label-sub">blank book spines · bookMaterial 0xffffff · no titles</text>
+
+    <!-- Mashrabiya arch -->
+    <path d="M-160,80 Q0,-40 160,80 Q160,-10 0,-10 Q-160,-10 -160,80 Z" class="mesh" fill="rgba(143,108,44,0.2)" stroke="#8f6c2c" stroke-width="2"/>
+    <text x="-150" y="60" class="label label-three">mashrabiya · mashrabiyaTexture 512×512 · radial gradient 8-point star pattern</text>
+
+    <!-- HALL_Z positions -->
+    <text x="-410" y="400" class="label label-three">HALL_Z = [-9.6, -4.8, 0, 4.8, 9.6]</text>
+    <text x="-410" y="414" class="label-sub">Five depth planes for hall sections</text>
+  </g>
+
+  <!-- ==================== CAMERA & FRUSTUM ==================== -->
+  <g id="camera">
+    <circle cx="960" cy="130" r="14" fill="#fff" stroke="#c9a227" stroke-width="2"/>
+    <text x="960" y="135" class="pin-label">CAM</text>
+    <text x="980" y="120" class="label label-three">Camera · PerspectiveCamera(58, 1, 0.1, 70)</text>
+    <text x="980" y="134" class="label-sub">pos(0, 1.86, 6.2) · eye level 1.86m</text>
+    <text x="980" y="148" class="label-sub">OrbitControls target (0, 1.55, -1.8) · minDistance 2.1 · maxDistance 8.6</text>
+
+    <path d="M960,130 L740,280 L740,740 Z" class="frustum"/>
+    <path d="M960,130 L1180,280 L1180,740 Z" class="frustum"/>
+    <path d="M740,280 L1180,280" class="frustum"/>
+    <path d="M740,740 L1180,740" class="frustum"/>
+    <text x="960" y="260" class="label label-three">View frustum · FOV 58° · near 0.1 · far 70</text>
+    <text x="960" y="274" class="label-sub">controls.enableDamping=!reducedMotion · dampingFactor 0.055 · enablePan=false</text>
+  </g>
+
+  <!-- ==================== LIGHTING ==================== -->
+  <g id="lighting">
+    <text x="740" y="300" class="label label-three">Lighting (from Library3D scene build)</text>
+    <text x="740" y="316" class="label-sub">ACESFilmicToneMapping · exposure 1.12 · FogExp2(0x070b08, 0.017)</text>
+    <text x="740" y="332" class="label-sub">Reading lamps (brass/gold) at shelf positions · warm glow</text>
+    <text x="740" y="348" class="label-sub">Ambient + key light through arch opening · soft directional</text>
+  </g>
+
+  <!-- ==================== DOM OVERLAY (React/CSS) ==================== -->
+  <g id="dom-overlay" transform="translate(50, 60)">
+    <rect x="0" y="0" width="1500" height="800" class="zone-fill" opacity="0.3"/>
+    <rect x="0" y="0" width="1500" height="800" class="boundary-dom"/>
+    <text x="20" y="28" class="label label-dom">DOM OVERLAY (React) — LibraryPage.tsx views + CatalogShelfHall + ManuscriptGallery</text>
+
+    <rect x="10" y="40" width="460" height="70" class="legend-box"/>
+    <text x="22" y="62" class="label label-dom">PageHero (wing='library', compact)</text>
+    <text x="22" y="78" class="label-sub">title 'المكتبة الكبرى / The Grand Library' · subtitle · description · image worldPlateForWing('library').plate</text>
+
+    <rect x="10" y="130" width="460" height="70" class="legend-box"/>
+    <text x="22" y="152" class="label label-dom">Search bar (clean DOM region)</text>
+    <text x="22" y="168" class="label-sub">Input placeholder 'ابحث في كل الكتب والرفوف باسم الكتاب أو المؤلف أو القسم…' · Search icon · aria-label 'Search the complete Library'</text>
+
+    <rect x="10" y="220" width="460" height="120" class="legend-box"/>
+    <text x="22" y="242" class="label label-dom">Mode switch (3 buttons, aria-pressed)</text>
+    <text x="22" y="258" class="label-sub">library3d (3D arcade) · shelves (Library & Shelves) · catalog (Scholarly Catalog)</text>
+    <text x="22" y="274" class="label-sub">auto2d note when reduced motion/low capacity → shelves view</text>
+
+    <rect x="10" y="360" width="460" height="140" class="legend-box"/>
+    <text x="22" y="382" class="label label-dom">Domain gateways (8 categories)</text>
+    <text x="22" y="398" class="label-sub">Qur'an · Tafsir · Hadith · Seerah · Fiqh · Usul · Creed · Arabic language</text>
+    <text x="22" y="414" class="label-sub">Each: titleAr/titleEn · hintAr/hintEn · mark ١-٨ · onEnterDomain → shelves view</text>
+
+    <rect x="10" y="520" width="460" height="100" class="legend-box"/>
+    <text x="22" y="542" class="label label-dom">CatalogShelfHall (shelves view)</text>
+    <text x="22" y="558" class="label-sub">PAGE_SIZE=96 · SPINE_COLORS (8) · category/subcategory filters · readableCount · pagination</text>
+    <text x="22" y="574" class="label-sub">Book spines: hashWorkId % 8 color · height 142+hash%54 · width 50+hash%20</text>
+
+    <rect x="10" y="640" width="460" height="100" class="legend-box"/>
+    <text x="22" y="662" class="label label-dom">ManuscriptGallery (IIIF external reader)</text>
+    <text x="22" y="678" class="label-sub">MANUSCRIPT_SOURCES · provider_blocked (HTTP 403) · live check on open · sourceUrl external link</text>
+
+    <rect x="500" y="40" width="400" height="70" class="legend-box"/>
+    <text x="512" y="62" class="label label-dom">Library3D (3D view, lazy-loaded)</text>
+    <text x="512" y="78" class="label-sub">Three.js scene inside Suspense · works array · onOpenWork · onBrowseShelves</text>
+
+    <rect x="500" y="130" width="400" height="70" class="legend-box"/>
+    <text x="512" y="152" class="label label-dom">CatalogReadingChamber (open work)</text>
+    <text x="512" y="168" class="label-sub">work open → reading chamber · recordReadingProgress (surface: 'library')</text>
+
+    <rect x="500" y="220" width="400" height="70" class="legend-box"/>
+    <text x="512" y="242" class="label label-dom">ManuscriptReader (IIIF source)</text>
+    <text x="512" y="258" class="label-sub">ManuscriptSource open → IIIF reader · no internal copy · no reading record</text>
+  </g>
+
+  <!-- ==================== VIEW STATE MACHINE ==================== -->
+  <g id="views" transform="translate(940, 420)">
+    <rect class="legend-box" x="0" y="0" width="600" height="220"/>
+    <text x="20" y="28" class="label-dom">LibraryView state machine (LibraryPage.tsx)</text>
+    <text x="20" y="46" class="label-sub">auto → library3d | shelves | catalog</text>
+    <rect x="20" y="60" width="180" height="50" fill="#4ade80" rx="4"/>
+    <text x="110" y="88" class="pin-label" fill="#171006">library3d</text>
+    <text x="20" y="104" class="label-sub">Three.js hall · OrbitControls · book selection · reducedMotion → shelves</text>
+    <rect x="220" y="60" width="180" height="50" fill="#c9a227" rx="4"/>
+    <text x="310" y="88" class="pin-label" fill="#171006">shelves</text>
+    <text x="220" y="104" class="label-sub">DOM shelves · CatalogShelfHall · category/subcategory · search results</text>
+    <rect x="420" y="60" width="180" height="50" fill="#f59e0b" rx="4"/>
+    <text x="510" y="88" class="pin-label" fill="#171006">catalog</text>
+    <text x="420" y="104" class="label-sub">LibraryCatalog · tabular researcher view · canReadTextInside gate</text>
+    <rect x="20" y="130" width="180" height="50" fill="#c9a227" rx="4"/>
+    <text x="110" y="158" class="pin-label" fill="#171006">auto (reduced)</text>
+    <text x="20" y="174" class="label-sub">motion=reduced OR lowCapacity → shelves (default)</text>
+    <text x="20" y="194" class="label-sub">initialWorkId → catalog view directly · SectionEntry3D wing='library'</text>
+  </g>
+
+  <!-- ==================== RESPONSIVE CONSTRAINTS ==================== -->
+  <g id="responsive" transform="translate(940, 660)">
+    <rect class="legend-box" x="0" y="0" width="600" height="200"/>
+    <text x="20" y="28" class="label-dom">Responsive constraints (LibraryPage + Library3D)</text>
+    <rect x="20" y="42" width="260" height="30" fill="rgba(201,162,39,0.2)" rx="4"/>
+    <text x="32" y="64" class="label-sub">390×844 / 360×800: text regions stack RTL · carpet scales as bottom band</text>
+    <rect x="20" y="78" width="260" height="30" fill="rgba(201,162,39,0.2)" rx="4"/>
+    <text x="32" y="100" class="label-sub">Reduced motion: shelves view instead of 3D hall · OrbitControls damping off</text>
+    <rect x="20" y="114" width="260" height="30" fill="rgba(201,162,39,0.2)" rx="4"/>
+    <text x="32" y="136" class="label-sub">Low capacity: 3D deferred · catalog search works without Three.js</text>
+    <text x="20" y="162" class="label-sub">RTL dir='ar': Arabic labels · search input RTL · domain gateways RTL</text>
+  </g>
+
+  <!-- ==================== LEGEND ==================== -->
+  <g id="legend" transform="translate(50, 790)">
+    <rect class="legend-box" x="0" y="0" width="700" height="100"/>
+    <text x="20" y="24" class="label-header">LEGEND</text>
+    <line x1="20" y1="42" x2="60" y2="42" class="legend-swatch" stroke="#c9a227" stroke-width="3"/>
+    <text x="70" y="46" class="label">DOM/CSS boundary (React overlay)</text>
+    <line x1="20" y1="58" x2="60" y2="58" class="legend-swatch" stroke="#f59e0b" stroke-width="3"/>
+    <text x="70" y="62" class="label">Three.js mesh boundary (WebGL canvas)</text>
+    <line x1="20" y1="74" x2="60" y2="74" class="legend-swatch" stroke="rgba(201,162,39,0.35)" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="70" y="78" class="label">Composition zone</text>
+    <line x1="20" y1="90" x2="60" y2="90" class="legend-swatch" stroke="#fff" stroke-width="2" marker-end="url(#camArrow)"/>
+    <text x="70" y="94" class="label">Camera / frustum</text>
+  </g>
+
+  <text x="24" y="880" class="alt-text">Alt: Library blueprint showing route /library with three composition zones (foreground reading desk/carpet, midground bookshelves/hall, background arch/courtyard), camera frustum at eye level 1.86m looking toward hall Z -1.8, DOM overlay on left (PageHero, search bar, mode switch, domain gateways, CatalogShelfHall, ManuscriptGallery, Library3D, CatalogReadingChamber, ManuscriptReader), Three.js meshes on right (floor, carpet runner, side walls, wainscot, rail, cornice, ceiling, back wall, bookcases, books, mashrabiya arch), HALL_Z depth planes, view state machine (library3d/shelves/catalog/auto-reduced), and responsive constraints (390x844/360x800/reduced-motion/RTL). No depiction of any person. All labels sourced from actual code.</text>
+</svg>

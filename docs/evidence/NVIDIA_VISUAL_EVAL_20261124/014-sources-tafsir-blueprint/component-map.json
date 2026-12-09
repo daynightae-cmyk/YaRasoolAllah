@@ -1,0 +1,188 @@
+{
+  "jobId": "014-sources-tafsir-blueprint",
+  "route": "/sources; /tafsir",
+  "sourceFiles": [
+    "client/src/visual-golden/pages/TafsirPage.tsx",
+    "client/src/visual-golden/components/sources/SourcesTreasury3D.tsx",
+    "client/src/pages/SourcesPage.tsx",
+    "client/src/pages/SourcesPage.module.css",
+    "client/src/visual-golden/components/three/InteriorScene3D.tsx",
+    "client/src/visual-golden/components/three/interior-engine.ts",
+    "client/src/visual-golden/services/interior-scenes.ts",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/visual-golden/services/tafsir.ts",
+    "client/src/App.tsx"
+  ],
+  "baselineCommit": "eff3a6ebf58499c8233d1baa302e1a69bf5bcadf",
+  "generatedAt": "2026-11-24T09:15:00Z",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "components": [
+    {
+      "path": "client/src/visual-golden/pages/TafsirPage.tsx",
+      "symbol": "TafsirPage",
+      "kind": "React page component",
+      "observed": true,
+      "events": ["selectAyah(value)", "toggleBookmark()", "saveNote(value)", "copyVerse()", "shareVerse()", "setSurah(value)", "setTab(t)", "setSrc(i)"],
+      "data": ["chapters (QuranChapter[])", "verses (QuranVerse[])", "surah (default 2)", "ayah (default 255)", "src (default 0)", "tab (default 'تأمل')", "notes", "bookmarks", "savedFlash", "copied", "loading", "loadError", "focus", "currentChapter", "selectedVerse", "prevVerse", "nextVerse", "activeTafsir", "selectedKey", "selectedNote", "selectedBookmarked"],
+      "assets": ["TAFSIR_WORKS", "worldPlateForWing('quran').plate", "PageHero", "FocusBar", "SectionHead", "lucide icons"],
+      "notes": "Tafsir & reflection page. surah defaults to 2, ayah to 255. selectAyah clamps 1..ayahCount. toggleBookmark/saveNote use localStorage keys 'tafsir-bookmarks-v1' / 'tafsir-user-notes-v1'. copyVerse/shareVerse copy Arabic verse + surah ref. activeTafsir = TAFSIR_WORKS[min(src, length-1)]. Tafsir works show bibliographicStatus, scholarlyReviewStatus, edition review status, reader path, OpenITI versions. No English translation — 'لا تُعرض هنا ترجمة إنجليزية معتمدة'. Key words section: 'معاني المفردات الموثقة غير مربوطة بعد'. Reflection tabs: تأمل/تطبيق/أسئلة/فوائد. Notes: 'ملاحظة شخصية محلية على الآية — ليست تفسيرًا ولا مادة مصدرية'.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/pages/SourcesPage.tsx",
+      "symbol": "SourcesPage",
+      "kind": "React page component",
+      "observed": true,
+      "events": ["setSurah()", "setAyah()", "toggleBookmark()", "copyVerse()", "shareVerse()", "setTab(t)", "setSrc(i)"],
+      "data": ["providerResourceRegistry", "rightsLedger", "sourceRegistry", "digitalVersionRegistry", "getProviderAvailabilityMetrics", "mediaAssetRegistry", "providerPolicyRegistry", "workRegistry", "EVIDENCE_STATUSES", "PROVIDER_RIGHTS_STATE_LABELS", "RIGHTS_DECISION_LABELS"],
+      "assets": ["SourcesTreasury3D (lazy)", "InteriorScene3D", "getInteriorScene('sources-treasury')"],
+      "notes": "RightsDecision vs providerPolicyRegistry.rightsState are different vocabularies sharing some values; labelled from two separate tables. api_only exists in both and means different things. RightsDecision labelled via RIGHTS_DECISION_LABELS. Three.js stays out of initial chunk — treasury loads only when visitor opts in (same lazy pattern as verified wings).",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/sources/SourcesTreasury3D.tsx",
+      "symbol": "SourcesTreasury3D",
+      "kind": "React + Three.js treasury wrapper",
+      "observed": true,
+      "events": ["onExit()", "onUnavailable()"],
+      "data": ["scene (InteriorSceneConfig)", "lampOn (boolean)", "overlay (ReactNode)", "onExit (callback)", "onUnavailable (callback)"],
+      "assets": ["InteriorScene3D", "furnishTreasury hook"],
+      "notes": "Thin wing-specific furnishing over InteriorScene3D. visualId='sources-treasury'. ariaLabelAr='خزانة المصادر ثلاثية الأبعاد — مساحة فنية لتتبّع المصادر والتحقق'. badgeAr='خزانة ثلاثية الأبعاد — فهرسة وتحقق'. exitLabelAr='الخروج إلى خزانة المصادر الكاملة'. Honesty: contemporary artistic treasury, not historical archive reconstruction. No document text in geometry/textures — governed record details stay in caller's DOM record card. Shield is symbol of declared verification states, never scholarly approval claim. Furnishings: card-catalog cabinet wall (left), manuscript-inspection desk (center), verification shield (right), brass armillary. Cabinet: 8 cols × 7 rows drawers (56 total), open slots 8,15 with blank ivory sheets. Desk: w=5.0 d=2.4 h=0.98 at (0, 0.98, -3.0). Manuscript: blank aged sheet + end rolls + wax seal + tassel. Stamp: base disc + handle + knob. Magnifier: brass ring + glass + handle. Inkwell + quill. Stacked bindings (3, emerald/gold). Document bundle (right bench). Verification shield: marble pedestal + glass slab + gold shield outline + check + laurel + shieldLight. Armillary: stone pedestal + 3 gold rings. Lights: shieldLight, catalogLight, catalogFill, cornerLight, deskLight — all lamp-driven.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/three/InteriorScene3D.tsx",
+      "symbol": "InteriorScene3D",
+      "kind": "React Three.js shared interior shell",
+      "observed": true,
+      "events": ["onExit()", "onUnavailable()", "goToNode(index)", "resetView()", "setLamp(on)", "setPlaying(on)", "keydown ArrowLeft/Right/Home/End/Escape"],
+      "data": ["nodeIndex", "traveling", "failed", "motionRef (full|reduced)", "initialLampRef", "engineRef (InteriorEngineHandle)", "runtimeRef (ThreeRuntime)"],
+      "assets": ["ThreeRuntime", "buildInteriorRoom", "InteriorScene3D.module.css", "lucide icons"],
+      "notes": "Shared shell for every wing's 3D interior. HUD: badge, reset/exit, overlay slot, station note, RTL travel rail, Arabic artistic disclosure. Canvas host for Three.js. Keyboard travel only on scene surface. build keyed on config.sceneId only.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/three/interior-engine.ts",
+      "symbol": "interior-engine",
+      "kind": "Three.js interior observer engine",
+      "observed": true,
+      "events": ["onNodeArrive(nodeId)", "onTravelState(traveling)", "goToNode(index)", "resetView()", "setLamp(on)", "setPlaying(on)", "pointerdown/move/up/cancel (drag-look)", "click (beacon raycast travel)"],
+      "data": ["lampLevel", "playbackLevel", "currentIndex", "yaw", "pitch", "travel state", "moteCount", "beacons[]"],
+      "assets": ["Three.js", "ThreeRuntimeContext"],
+      "notes": "Bounded observer contract: station-anchored drag-look (pitch clamped [-1.1,1.1]), eased node travel with walking bob, beacon raycast click travel, reduced-motion instant jumps, caller-driven lamp/playback levels, full disposal. ROOM=13 half-extent, WALL_H=6.4. Camera PerspectiveCamera(60,1,0.1,90). Fog(ink,20,46). Materials: wall, stone, gold, wood, ivory, emerald, glow, windowGlow. Features: colonnade, mashrabiyaWindow, mihrab, entranceArch, ceilingBeams, dustMotes. Lighting: lampLight PointLight, windowSun DirectionalLight, ambient HemisphereLight, bounce PointLight. Motes 60(low)/130(others).",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/services/interior-scenes.ts",
+      "symbol": "interior-scenes",
+      "kind": "Interior scene registry",
+      "observed": true,
+      "events": [],
+      "data": ["INTERIOR_SCENES[]", "getInteriorScene(sceneId)", "listInteriorScenes()"],
+      "assets": [],
+      "notes": "sources-treasury scene: sceneId='sources-treasury', seed=1403, wall='#0d2622', floor='#1a2420', accent='#d4a017', lantern='#ffb45e', ink='#060f0d', ambient='#2c4a3e'. shell: {mihrab: false, colonnade: true, mashrabiyaWindow: true}. disclosureAr: contemporary artistic treasury, not historical archive reconstruction, no document text in scene. Other scenes: quran-sanctuary, hadith-archive, audio-studio.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/three/three-runtime.ts",
+      "symbol": "ThreeRuntime",
+      "kind": "Three.js scene lifecycle owner",
+      "observed": true,
+      "events": ["start()", "stop()", "setActive()", "setPaused()", "setMotion()", "invalidate()", "resize()", "context-lost", "context-restored", "fallback"],
+      "data": ["state (idle|starting|running|paused|context-lost|fallback|stopped)", "graphicsTier (low|balanced|high)", "motion (full|reduced)", "inView", "pixelRatio"],
+      "assets": ["WebGLRenderer", "ResizeObserver", "IntersectionObserver"],
+      "notes": "Graphics tier: low (pixelRatio 1, 30fps, shadows off), balanced (1.25, 45fps, shadows off), high (1.5, 60fps, shadows on). Shadows only when motion=full AND tier=high. Context loss → fallback state.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/services/tafsir.ts",
+      "symbol": "tafsir services",
+      "kind": "Tafsir data service",
+      "observed": false,
+      "events": [],
+      "data": ["TAFSIR_WORKS[]", "TafsirWork (workId, titleAr, authorAr, isReadable, eligibleVersionCount, bibliographicStatus, scholarlyReviewStatus, readerPath, versions[])"],
+      "assets": [],
+      "notes": "Tafsir works registry. isReadable gates internal reading. versions have versionId, sourceUrl, openitiUri. Not inspected — mark unresolved if path missing.",
+      "status": "unresolved"
+    },
+    {
+      "path": "@shared/source-registry",
+      "symbol": "source-registry",
+      "kind": "Shared source registry module",
+      "observed": false,
+      "events": [],
+      "data": ["providerResourceRegistry", "rightsLedger", "sourceRegistry"],
+      "assets": [],
+      "notes": "Used by SourcesPage for provider governance and rights ledger. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "@shared/knowledge-registry",
+      "symbol": "knowledge-registry",
+      "kind": "Shared knowledge registry module",
+      "observed": false,
+      "events": [],
+      "data": ["digitalVersionRegistry", "getProviderAvailabilityMetrics", "mediaAssetRegistry", "providerPolicyRegistry", "workRegistry"],
+      "assets": [],
+      "notes": "Used by SourcesPage for provider availability, media assets, provider policy, work registry. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "@shared/evidence-contract",
+      "symbol": "evidence-contract",
+      "kind": "Shared evidence contract module",
+      "observed": false,
+      "events": [],
+      "data": ["EVIDENCE_STATUSES", "PROVIDER_RIGHTS_STATE_LABELS", "RIGHTS_DECISION_LABELS", "EvidenceStatus type"],
+      "assets": [],
+      "notes": "Used by SourcesPage for evidence statuses, provider rights state labels, rights decision labels. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/services/direct-book-reader",
+      "symbol": "direct-book-reader",
+      "kind": "Direct book reader service",
+      "observed": false,
+      "events": [],
+      "data": ["getEligibleDirectOpenItiVersions()"],
+      "assets": [],
+      "notes": "Used by SourcesPage for eligible OpenITI versions. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/lib/institution/store.ts",
+      "symbol": "useInstitution",
+      "kind": "Institution state store",
+      "observed": false,
+      "events": [],
+      "data": [],
+      "assets": [],
+      "notes": "Referenced but not used directly in TafsirPage (uses safeReadJson/safeWriteJson locally). Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/App.tsx",
+      "symbol": "App / AppContent",
+      "kind": "Application router",
+      "observed": true,
+      "events": ["route change"],
+      "data": ["location", "isVisualRoute"],
+      "assets": ["VisualRoute wrapper", "VisualInstitutionShell"],
+      "notes": "Route '/sources' → VisualRoute<SourcesPage>. Route '/tafsir' → VisualRoute<TafsirPage>. wouter Switch/Router.",
+      "status": "observed"
+    }
+  ],
+  "assetInventory": [
+    {"id": "worldPlateForWing('sources').plate", "kind": "Image asset", "source": "client/src/visual-golden/lib/institution/worlds.ts", "usage": "SourcesPage PageHero image", "status": "unresolved"},
+    {"id": "worldPlateForWing('quran').plate", "kind": "Image asset", "source": "client/src/visual-golden/lib/institution/worlds.ts", "usage": "TafsirPage PageHero image", "status": "unresolved"},
+    {"id": "TAFSIR_WORKS", "kind": "Data array", "source": "client/src/visual-golden/services/tafsir.ts", "usage": "TafsirPage tafsir works tabs", "status": "unresolved"},
+    {"id": "providerResourceRegistry", "kind": "Shared registry", "source": "@shared/source-registry", "usage": "SourcesPage provider governance", "status": "unresolved"},
+    {"id": "rightsLedger", "kind": "Shared registry", "source": "@shared/source-registry", "usage": "SourcesPage rights ledger", "status": "unresolved"},
+    {"id": "sourceRegistry", "kind": "Shared registry", "source": "@shared/source-registry", "usage": "SourcesPage source registry", "status": "unresolved"}
+  ],
+  "boundary": {
+    "dom": ["PageHero", "source registry table", "rights decision labels", "EVIDENCE_STATUSES", "Tafsir verse reader", "surah/ayah selects", "tafsir tabs", "reflection tabs", "notes textarea", "copy/share buttons", "bookmark toggle", "SourcesTreasury3D overlay", "InteriorScene3D HUD", "keyboard travel"],
+    "threejs": ["floor", "card-catalog cabinet", "drawer fronts", "brass labels", "ring pulls", "open slots/blank documents", "manuscript desk", "gold apron", "desk legs", "emerald pad", "blank manuscript sheet", "end rolls", "wax seal", "tassel", "brass stamp", "magnifier", "inkwell", "quill", "stacked bindings", "document bundle", "verification shield", "glass slab", "marble pedestal", "gold shield outline", "check mark", "laurel leaves", "shieldLight", "armillary", "pedestal", "reading lights", "station beacons", "camera", "drag-look", "raycaster"],
+    "shared": ["SourcesTreasury3D (Three.js canvas inside React Suspense)", "InteriorScene3D (shared shell for all wing interiors)", "overlay slot (DOM card over Three.js canvas)", "lampOn prop (React → Three.js lighting)"]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "jobId": "002-entrance-blueprint",
+  "model": "local-authorship",
+  "endpoint": "none (no NVIDIA call for architecture facts per 00_START_HERE.md)",
+  "format": "svg+json+md",
+  "bytes": null,
+  "sha256": null,
+  "path": "K:\\Knoux Projects\\YaRasoolAllah\\YRA_INTERNAL_NVIDIA_EVAL\\002-entrance-blueprint\\",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "generatedAt": "2026-11-24T08:39:00Z",
+  "files": [
+    "blueprint.svg",
+    "component-map.json",
+    "implementation-notes.md",
+    "prompt.txt",
+    "metadata.json",
+    "status.json",
+    "review.md"
+  ],
+  "nvidiaCall": false,
+  "reason": "SVG/Mermaid diagrams written from actual source code labels — image generation optional only for supporting art, not architecture facts (00_START_HERE.md)"
+}

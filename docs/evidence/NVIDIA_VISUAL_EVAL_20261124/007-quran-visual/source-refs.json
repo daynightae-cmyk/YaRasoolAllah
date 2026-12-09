@@ -1,0 +1,32 @@
+{
+  "jobId": "007-quran-visual",
+  "queueFile": "docs/prompts/NVIDIA_VISUAL_FACTORY_20261124/007-quran-visual.md",
+  "route": "/quran",
+  "components": [
+    "client/src/visual-golden/pages/QuranPage.tsx",
+    "client/src/visual-golden/components/quran/Sanctuary3D.tsx"
+  ],
+  "approvedReference": "YRA_ULTIMATE_MULTIPLATFORM_PACK/YRA_REFERENCE_PACK/01_PRIMARY_UI/03_quran.png",
+  "sourceRepo": "K:\\Knoux Projects\\YaRasoolAllah\\Base",
+  "baselineCommit": "eff3a6ebf58499c8233d1baa302e1a69bf5bcadf",
+  "brand": "KNOUX parent · Ya Rasool Allah app",
+  "restrictions": [
+    "No depiction/silhouette/impersonation of Prophet Muhammad ﷺ or companions",
+    "No fabricated sacred text, quotations, maps, or citations",
+    "Internal evaluation only — not for publication or production",
+    "Do not overwrite the 50 verified prior references",
+    "Do not modify application code or git history",
+    "Clean unoccupied text regions — no text rendered in image",
+    "No Quran text rendered into geometry or textures; governed text stays in DOM"
+  ],
+  "visualSpec": {
+    "architecture": "Tranquil reading sanctuary, pointed-arch riwaq, colonnade, mashrabiya light window, mihrab niche, brass lanterns, prayer rug, carved rehal, blank mushaf, book wall",
+    "materials": ["beige stone", "dark wood", "brushed brass", "deep emerald green rug", "ivory page accents"],
+    "lighting": "Soft light through mashrabiya window, brass lantern glow, gentle shadows",
+    "camera": "One clear centered eye-level camera, slight low angle",
+    "layers": "Foreground: prayer rug and blank mushaf on rehal. Midground: colonnade and book wall. Background: pointed arch opening to courtyard with distant mosque dome and minaret, warm twilight sky.",
+    "composition": "16:9 cinematic, architectural photography style, soft depth of field",
+    "textRegions": "Clean unoccupied rectangular regions for Arabic RTL hero title, subtitle, description, surah navigation, verse reader, audio controls, bookmarks, notes, translation/tafsir — no text rendered",
+    "prohibited": ["fake logos", "fake branding", "modern clutter", "device frames", "decorative dashboard", "collage", "depiction of persons", "Quran text in geometry/textures", "baked-in numbers", "baked-in UI controls"]
+  }
+}

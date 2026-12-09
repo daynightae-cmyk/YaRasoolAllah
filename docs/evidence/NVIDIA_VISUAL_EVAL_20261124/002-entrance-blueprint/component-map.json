@@ -1,0 +1,155 @@
+{
+  "jobId": "002-entrance-blueprint",
+  "route": "/",
+  "sourceFiles": [
+    "client/src/visual-golden/pages/HomePage.tsx",
+    "client/src/visual-golden/components/entry/DoorSimulation3D.tsx",
+    "client/src/visual-golden/components/entry/DoorSimulation3D.module.css",
+    "client/src/visual-golden/components/ceremony/SplashCeremony.tsx",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/App.tsx"
+  ],
+  "baselineCommit": "eff3a6ebf58499c8233d1baa302e1a69bf5bcadf",
+  "generatedAt": "2026-11-24T08:39:00Z",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "components": [
+    {
+      "path": "client/src/visual-golden/pages/HomePage.tsx",
+      "symbol": "HomePage",
+      "kind": "React page component",
+      "observed": true,
+      "events": [],
+      "data": ["chapters (QuranChapter[])", "daily (DailyVerse|null)", "reciterCount (number|null)", "facts (discoveryFacts)", "recentAdditions", "recentJourney", "recentFavorites"],
+      "assets": ["art.sceneThreshold", "art.bookStack", "worldPlateForWing(wing).plate for each gateway"],
+      "notes": "Wrapped in SectionEntry3D wing='home'. 9 gateways (seerah, quran, hadith, library, atlas, kids, audio, daily, sources). RTL dir='ar'. ViewSwitcher modes: cards/panorama/path.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/entry/DoorSimulation3D.tsx",
+      "symbol": "DoorSimulation3D",
+      "kind": "React + Three.js threshold component",
+      "observed": true,
+      "events": ["onEntered()", "onCancel()", "handleOpen()", "handleSkip()", "keydown Escape", "keydown Enter (light phase)"],
+      "data": ["phase (DoorPhase: light|door|opening|exiting|entered)", "soundOn (boolean)", "doorAngle (radian)", "webglFailed (boolean)"],
+      "assets": ["Procedural textures: wood, stone, carpet, plaster (CanvasTexture)", "DoorSimulation3D.module.css"],
+      "notes": "ThreeRuntime scene. Camera PerspectiveCamera(42,1,0.1,60) pos(0,1.68,4.35) lookAt(0,1.72,WALL_Z). FogExp2(0x020607,0.028). ACESFilmic tone mapping exposure 1.08. Materials: woodMaterial, darkWoodMaterial, goldMaterial, wallMaterial, stoneMaterial. Geometry: floor Plane(30,30), carpet Plane(3.4,8.5) pos(0,0.012,0.4), threshold Box(3.1,0.14,1.25), wall Extrude with arched opening, jambs, archFrame Torus, door leaf Extrude(archShape(2.2,3.5)), bands, stars, handleRing/Plate, hinges, glow Plane additive, innerLight PointLight, sconces + flames, keyLight DirectionalLight shadows, fillLight PointLight, dust Points tier-scaled count.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/entry/DoorSimulation3D.module.css",
+      "symbol": "DoorSimulation3D styles",
+      "kind": "CSS module",
+      "observed": true,
+      "events": [],
+      "data": [],
+      "assets": [],
+      "notes": ".overlay position fixed z-index 100000 bg #020607. .canvasHost z-index 0. .lightWash z-index 1 radial gradients animated per phase. .vignette z-index 2. .topBar z-index 10 padding clamp(1rem,2.6vw,2rem). .nameBlock top clamp(4.8rem,12vh,8.5rem) z-index 6. .nameAr clamp(2rem,5.2vw,4rem) color #f3df9a glow text-shadow. .doorPrompt bottom clamp(5.5rem,13vh,9.5rem) z-index 8. .primaryButton min-width min(270px,78vw) gradient border-radius 999px. .fallbackFrame border 12px #19120b border-radius 52% 52% 0 0 / 34% 34% 0 0 transform-style preserve-3d. .fallbackLeaf rotateY(0deg) open rotateY(-106deg). Media: max-width 700px, max-height 620px, prefers-reduced-motion.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/ceremony/SplashCeremony.tsx",
+      "symbol": "SplashCeremony",
+      "kind": "React entrance ceremony component",
+      "observed": true,
+      "events": ["onDone()", "skip timer 1300ms", "hold timer 1800ms", "exit timer 4700ms", "finish timer 1350ms"],
+      "data": ["phase ('enter'|'hold'|'exit')", "canSkip (boolean)", "reducedMotion (boolean)"],
+      "assets": ["SVG ribbons (ribbonA/B/C cubic bezier paths)", "CSS: .void, .arch, .silhouette, .lanterns, .floor, .stage"],
+      "notes": "Reduced motion: onDone at 350ms. Full: skip at 1300ms, hold at 1800ms, exit at 4700ms, onDone at 1350ms after exit. Arabic: 'بوابة النور' (Gate of Light), 'يا رسول الله', 'صلى الله عليه وسلم', 'ادخل' (Enter). SKip button appears after 1300ms.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/components/three/three-runtime.ts",
+      "symbol": "ThreeRuntime",
+      "kind": "Three.js scene lifecycle owner",
+      "observed": true,
+      "events": ["start()", "stop()", "setActive()", "setPaused()", "setMotion()", "invalidate()", "resize()", "context-lost", "context-restored", "fallback"],
+      "data": ["state (idle|starting|running|paused|context-lost|fallback|stopped)", "graphicsTier (low|balanced|high)", "motion (full|reduced)", "inView (boolean)", "pixelRatio (1/1.25/1.5)"],
+      "assets": ["WebGLRenderer", "ResizeObserver", "IntersectionObserver"],
+      "notes": "Graphics tier: low (<8 cores or <8GB or reducedMotion or low capacity) → pixelRatio 1, 30fps, shadows off, dust 48. Balanced → pixelRatio 1.25, 45fps, dust 90. High → pixelRatio 1.5, 60fps, shadows on, dust 140. Shadows only when motion=full AND tier=high. Context loss → fallback state, DOM fallback illustration shows.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/App.tsx",
+      "symbol": "App / AppContent",
+      "kind": "Application router",
+      "observed": true,
+      "events": ["route change", "welcome modal show/hide"],
+      "data": ["location (wouter useLocation)", "isVisualRoute (isCanonicalVisualPath)", "showWelcomeModal (boolean)"],
+      "assets": ["Lazy-loaded visual pages via VisualRoute wrapper", "VisualInstitutionShell wrapper"],
+      "notes": "Route '/' → VisualRoute<VisualHomePage>. VisualRoute wraps in VisualInstitutionShell + Suspense fallback 'جاري فتح الباب…'. Non-visual routes render BabAlsamaa shell + FAB + WelcomeModal. wouter Switch/Router. LanguageProvider, ProgressProvider, BabAlsamaaProvider, DepthProvider, ThemeProvider wrappers.",
+      "status": "observed"
+    },
+    {
+      "path": "client/src/visual-golden/lib/institution/effective-motion.ts",
+      "symbol": "useEffectiveMotion",
+      "kind": "Motion preference hook",
+      "observed": false,
+      "events": [],
+      "data": ["motion: 'full' | 'reduced'"],
+      "assets": [],
+      "notes": "Referenced by DoorSimulation3D and ThreeRuntime. Not inspected — mark unresolved if path missing.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/lib/institution/worlds.ts",
+      "symbol": "worldPlateForWing",
+      "kind": "Gateway plate resolver",
+      "observed": false,
+      "events": [],
+      "data": [],
+      "assets": ["wing plate images"],
+      "notes": "Used by HomePage gateways for g.img. Not inspected — mark unresolved if path missing.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/mock/art.ts",
+      "symbol": "art",
+      "kind": "Mock art asset registry",
+      "observed": false,
+      "events": [],
+      "data": [],
+      "assets": ["art.sceneThreshold", "art.bookStack"],
+      "notes": "Used by HomePage for heroBg and continueRow images. Not inspected — mark unresolved if path missing.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/lib/institution/store.ts",
+      "symbol": "useInstitution",
+      "kind": "Institution state store",
+      "observed": false,
+      "events": ["toggleFavorite()"],
+      "data": ["lang", "favorites", "notes", "visits", "journey", "readingProgress"],
+      "assets": [],
+      "notes": "Used by HomePage for favorites, notes, visits, journey, readingProgress, toggleFavorite. Not inspected.",
+      "status": "unresolved"
+    },
+    {
+      "path": "client/src/visual-golden/lib/institution/reading-progress.ts",
+      "symbol": "readingProgressPercent / readingResumeTarget",
+      "kind": "Reading progress helpers",
+      "observed": false,
+      "events": [],
+      "data": ["resumeTarget (path, locationAr/En, titleAr/En)", "resumePercent"],
+      "assets": [],
+      "notes": "Used by HomePage continue row and follow button. Not inspected.",
+      "status": "unresolved"
+    }
+  ],
+  "assetInventory": [
+    {"id": "woodTexture", "kind": "CanvasTexture 512x1024", "source": "DoorSimulation3D.tsx seededRandom(19), gradient #24170c→#3d2915→#2c1c0f→#1a1008", "usage": "door leaves, jambs"},
+    {"id": "stoneTexture", "kind": "CanvasTexture 512x512", "source": "DoorSimulation3D.tsx seededRandom(47), cell 128px 4x4 grid", "usage": "floor, threshold, wall"},
+    {"id": "carpetTexture", "kind": "CanvasTexture 512x1024", "source": "DoorSimulation3D.tsx #0a2b22 fill, gold border strokes, 8-point motifs", "usage": "carpet runner repeat(1,3)"},
+    {"id": "plasterTexture", "kind": "CanvasTexture 512x512", "source": "DoorSimulation3D.tsx seededRandom(83), #1b2019 with speckles", "usage": "wall material"},
+    {"id": "goldMaterial", "kind": "MeshStandardMaterial", "source": "color 0xd4a017 roughness 0.26 metalness 0.9 emissive 0x6b4500 intensity 0.5", "usage": "bands, stars, handle, hinges, filigree, sconces"},
+    {"id": "audio-chime", "kind": "Web Audio oscillator", "source": "ThresholdAudio.chime() frequencies 392, 523.25, 659.25 Hz", "usage": "door phase transitions"},
+    {"id": "audio-creak", "kind": "Web Audio bandpass noise", "source": "ThresholdAudio.creak() 310→82 Hz exponential", "usage": "door opening"},
+    {"id": "audio-threshold", "kind": "Web Audio oscillator chord", "source": "ThresholdAudio.threshold() 261.63, 329.63, 392, 523.25 Hz", "usage": "threshold entry"},
+    {"id": "art.sceneThreshold", "kind": "Image asset", "source": "client/src/visual-golden/mock/art.ts", "usage": "HomePage heroBg", "status": "unresolved"},
+    {"id": "art.bookStack", "kind": "Image asset", "source": "client/src/visual-golden/mock/art.ts", "usage": "HomePage continueRow", "status": "unresolved"}
+  ],
+  "boundary": {
+    "dom": ["overlay", "topBar", "brand", "nameBlock", "lightCaption", "doorPrompt", "primaryButton", "fallbackWrap", "fallbackFrame", "fallbackLeaf", "fallbackHandle", "fallbackGlow", "fallbackNote", "canvasHost"],
+    "threejs": ["floor", "carpet", "threshold", "wall", "archFrame", "door leaf", "bands", "star", "innerStar", "handleRing", "handlePlate", "hinges", "glow", "innerLight", "sconces", "flames", "sconceLights", "ambientLight", "keyLight", "fillLight", "dust", "camera"],
+    "shared": ["canvasHost (DOM container for Three.js canvas)", "primaryButton (triggers handleOpen → Three.js door animation)"]
+  }
+}

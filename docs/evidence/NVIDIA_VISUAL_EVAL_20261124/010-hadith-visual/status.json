@@ -1,0 +1,32 @@
+{
+  "jobId": "010-hadith-visual",
+  "state": "REVIEWED",
+  "formatValidated": true,
+  "magicBytes": "FFD8FF",
+  "format": "jpeg",
+  "bytes": 327473,
+  "sha256": "eb844e740f61703d2228f4543b9992320981a5281ecb77e21d5c123deb2be328",
+  "reviewStatus": "REVIEWED",
+  "reviewDefects": [
+    "Rendered Arabic calligraphy at top, subtitle bar, collection cards, hadith record card on right panel, bottom badge — violates clean unoccupied text-region requirement",
+    "Baked-in UI controls (collection cards, verification badges, hadith record card) rather than clean DOM regions",
+    "No clean empty regions for hero title/subtitle/description/collection cards/hadith record/verification badges DOM overlay",
+    "Text is baked into image rather than left for DOM overlay per HadithPage.tsx structure",
+    "Hadith text appears in image — must never be rendered into 3D geometry per HadithArchive3D design principle"
+  ],
+  "matchingElements": [
+    "Tall wooden binding walls lining both sides with layered book spines",
+    "Brass lanterns",
+    "Tufted scholar's chair",
+    "Carved scholar's desk with open rehal and blank manuscript pages",
+    "Magnifier and rolled scroll on desk",
+    "Emerald-green study rug",
+    "Pointed-arch lattice window with mosque dome and minaret silhouette",
+    "Warm stone walls, dark wood, brushed brass, emerald carpet palette",
+    "One clear centered eye-level camera",
+    "Blank book covers (no fake titles)"
+  ],
+  "elementLevelDifferencesVsApproved": 9,
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "nextAction": "Continue to job 011-hadith-blueprint (locally authored SVG/Mermaid architectural diagram from source code, no NVIDIA call needed)"
+}

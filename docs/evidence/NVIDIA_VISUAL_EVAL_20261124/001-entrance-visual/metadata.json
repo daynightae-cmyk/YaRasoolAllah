@@ -1,0 +1,15 @@
+{
+  "jobId": "001-entrance-visual",
+  "model": "black-forest-labs/flux-3-image-klein",
+  "endpoint": "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux-3-image-klein",
+  "http": 200,
+  "format": "jpg",
+  "bytes": 320444,
+  "sha256": "b86fd4a5a7b1cdfcb54c60f35d801e2ff8e38da5bb481e6fae0d478f2c6c2f51",
+  "path": "K:\\Knoux Projects\\YaRasoolAllah\\YRA_INTERNAL_NVIDIA_EVAL\\001-entrance-visual\\reference.jpg",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "generatedAt": "2026-11-24T08:36:47Z",
+  "helper": "C:\\Users\\day night\\.config\\opencode\\knoux-visual\\nvidia-mcp.cjs (MCP flux3_generate_reference)",
+  "rateGuard": "one request at a time, minimum 15 seconds between requests",
+  "secretsLogged": false
+}

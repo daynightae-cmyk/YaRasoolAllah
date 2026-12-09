@@ -1,0 +1,3 @@
+017-atlas-blueprint — Route /atlas · Ya Rasool Allah historical atlas blueprint
+Locally authored SVG architectural blueprint (no NVIDIA image generation for architecture facts per 00_START_HERE.md).
+Contents: blueprint.svg (annotated DOM vs Three.js boundary, composition zones Z1/Z2/Z3, camera frustum, material IDs, lighting, relief map, markers, overlays, station nodes, view state machine, responsive constraints, legend), component-map.json (machine-readable component map with observed/unresolved status), implementation-notes.md (camera/coordinates, geometry, materials, lighting, furnishings, view state, data model, keyboard, fallbacks, acceptance criteria, risks).

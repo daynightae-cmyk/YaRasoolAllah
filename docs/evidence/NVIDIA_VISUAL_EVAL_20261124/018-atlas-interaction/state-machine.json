@@ -1,0 +1,126 @@
+{
+  "jobId": "018-atlas-interaction",
+  "route": "/atlas",
+  "stateMachine": {
+    "name": "AtlasPage interaction",
+    "source": "client/src/visual-golden/pages/AtlasPage.tsx",
+    "implemented": true,
+    "entryFlow": [
+      { "step": 1, "action": "Route '/atlas' matches", "component": "App.tsx → VisualAtlasPage" },
+      { "step": 2, "action": "initialPlace() — URL ?place= → findAtlasNodeByQuery → placeId", "component": "AtlasPage.tsx lines 85-88" },
+      { "step": 3, "action": "Mode resolves: linkedPlace ? places : theatre", "component": "AtlasPage.tsx line 142" },
+      { "step": 4, "action": "Registries load: LIVING_CAMPAIGNS · ATLAS_NODES · seerahData", "component": "living-atlas.ts / atlas.ts" },
+      { "step": 5, "action": "Mode-dependent content renders: LivingTerrainTheatre or place nodes", "component": "AtlasPage.tsx" }
+    ],
+    "modeSwitching": {
+      "setMode": {
+        "handler": "setMode('theatre' | 'places')",
+        "source": "AtlasPage.tsx lines 642-648",
+        "actions": ["mode = 'theatre' → LivingTerrainTheatre with campaign phases/markers/overlays", "mode = 'places' → LivingTerrainTheatre with ATLAS_NODES markers"],
+        "sideEffects": ["phaseIndex = 0", "zoom = 1", "observer3D = false"],
+        "guard": "none"
+      }
+    },
+    "campaignSelection": {
+      "setCampaignId": {
+        "handler": "setCampaignId(id)",
+        "source": "AtlasPage.tsx lines 651-661",
+        "actions": ["campaignId = id", "campaign = campaignById(id)", "phaseIndex = 0", "zoom = 1", "observer3D = false"],
+        "guard": "id must match LIVING_CAMPAIGNS[].id (بدر / أحد / الخندق / فتح مكة)"
+      }
+    },
+    "phaseSelection": {
+      "setPhaseIndex": {
+        "handler": "setPhaseIndex(n)",
+        "source": "AtlasPage.tsx lines 311, 799-801, 819-826",
+        "actions": ["phaseIndex = clamp(n, 0, campaign.phases.length-1)", "phase = campaign.phases[phaseIndex]", "marker = first activeMarkerIds[0]"],
+        "guard": "none"
+      },
+      "keyboardArrows": {
+        "handler": "ArrowLeft/Right (theatre mode only)",
+        "source": "AtlasPage.tsx lines 378-403",
+        "actions": ["ArrowLeft → phaseIndex+1", "ArrowRight → phaseIndex-1"],
+        "guard": "mode === 'theatre' && !immersivePlaceId"
+      }
+    },
+    "markerSelection": {
+      "setMarkerId": {
+        "handler": "setMarkerId(id)",
+        "source": "LivingTerrainTheatre.tsx onClick → AtlasPage.tsx onSelect",
+        "actions": ["markerId = id", "marker = campaign.markers.find(id)", "origin shifts to marker x/y%"],
+        "guard": "id must match campaign.markers[].id"
+      }
+    },
+    "zoomControl": {
+      "setZoom": {
+        "handler": "setZoom(n)",
+        "source": "AtlasPage.tsx lines 694-701",
+        "actions": ["zoom = clamp(n, 1, 1.7)", "transform-origin = selected.x% selected.y%"],
+        "guard": "none"
+      }
+    },
+    "immersivePlace": {
+      "openImmersive": {
+        "handler": "setImmersivePlaceId(id)",
+        "source": "AtlasPage.tsx lines 281-289",
+        "actions": ["setPlaceId(id)", "setImmersivePlaceId(id)", "playPlaceChime(true)", "setWind(true) if immersiveSound"],
+        "guard": "immersivePlaceId must match ATLAS_NODES[].id"
+      },
+      "closeImmersive": {
+        "handler": "setImmersivePlaceId(null)",
+        "source": "AtlasPage.tsx lines 291-295",
+        "actions": ["playPlaceChime(false)", "setWind(false)", "setImmersivePlaceId(null)"],
+        "guard": "none"
+      },
+      "keyboardEscape": {
+        "handler": "Escape → closeImmersive()",
+        "source": "AtlasPage.tsx lines 381-384",
+        "guard": "immersivePlaceId is truthy"
+      }
+    },
+    "observer3D": {
+      "observerEnter": {
+        "handler": "setObserver3D(true)",
+        "source": "AtlasPage.tsx lines 686-690",
+        "actions": ["TerrainTheatre3D mounts inside Suspense", "observer3D = true"],
+        "guard": "observerAvailable = !!observerTerrain && !observerFailed"
+      },
+      "observerUnavailable": {
+        "handler": "onUnavailable()",
+        "source": "AtlasPage.tsx lines 577-579",
+        "actions": ["observerFailed = true", "observer3D = false"],
+        "guard": "WebGL context lost or build failure"
+      }
+    },
+    "placeFiltering": {
+      "setPlaceFilter": {
+        "handler": "setPlaceFilter('all' | 'battles' | 'journey')",
+        "source": "AtlasPage.tsx lines 664-676",
+        "actions": ["places = filterNodes(filter)", "ATLAS_FILTERS: all/battles/journey"],
+        "guard": "filter must match ATLAS_FILTERS[].id"
+      }
+    },
+    "aliases": {
+      "setMode": "AtlasPage.setMode — theatre ↔ places · resets phaseIndex=0, zoom=1, observer3D=false",
+      "setCampaignId": "AtlasPage.setCampaignId — campaignById(id) · phaseIndex=0 · zoom=1 · observer3D=false",
+      "setPhaseIndex": "AtlasPage.setPhaseIndex — clamp 0..campaign.phases.length-1 · phase = campaign.phases[phaseIndex]",
+      "setMarkerId": "AtlasPage.setMarkerId — marker click → origin shifts to marker x/y%",
+      "setZoom": "AtlasPage.setZoom — clamp 1→1.7 · transform-origin = marker x/y%",
+      "setImmersivePlaceId": "AtlasPage.setImmersivePlaceId — full-screen dialog · playPlaceChime(true) · setWind(true)",
+      "closeImmersive": "AtlasPage.closeImmersive — playPlaceChime(false) · setWind(false) · setImmersivePlaceId(null)",
+      "setObserver3D": "AtlasPage.setObserver3D — TerrainTheatre3D mounts inside Suspense",
+      "setPlaceFilter": "AtlasPage.setPlaceFilter — filterNodes(filter) · ATLAS_NODES filtered",
+      "openImmersive": "AtlasPage.openImmersive — setPlaceId + setImmersivePlaceId + playPlaceChime(true) + setWind(true)"
+    },
+    "notInSource": [
+      "source text rendering in 3D geometry",
+      "WebXR",
+      "full corpus download",
+      "audio source playback",
+      "edition comparison UI",
+      "offline registry cache",
+      "haptic feedback on marker selection"
+    ],
+    "rights": "INTERNAL_EVALUATION_ONLY"
+  }
+}

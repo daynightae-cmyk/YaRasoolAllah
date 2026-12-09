@@ -13,6 +13,11 @@
  * The June-2025 `attached_assets` artwork is deliberately out of scope: it is
  * obsolete historical reference material and must never be substituted here.
  *
+ * The canonical pack now ships with the repository at
+ * docs/prompts/OWNER_REFERENCE_PACK_20261120 (committed 2026-12-09 so a fresh
+ * clone can verify provenance and rebuild plates without the owner's external
+ * YRA_ULTIMATE_MULTIPLATFORM_PACK folder).
+ *
  * Usage:  node scripts/verify-reference-pack.mjs
  * Env:    YRA_REFERENCE_PACK — override the pack root directory.
  *
@@ -29,12 +34,23 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-const DEFAULT_PACK = resolve(
+const IN_REPO_PACK = resolve(
+  repoRoot,
+  "docs",
+  "prompts",
+  "OWNER_REFERENCE_PACK_20261120",
+);
+
+const LEGACY_EXTERNAL_PACK = resolve(
   repoRoot,
   "..",
   "YRA_ULTIMATE_MULTIPLATFORM_PACK",
   "YRA_REFERENCE_PACK",
 );
+
+const DEFAULT_PACK = existsSync(join(IN_REPO_PACK, "manifest.json"))
+  ? IN_REPO_PACK
+  : LEGACY_EXTERNAL_PACK;
 
 const packRoot = process.env.YRA_REFERENCE_PACK
   ? resolve(process.env.YRA_REFERENCE_PACK)
@@ -65,10 +81,9 @@ if (!existsSync(packRoot) || !existsSync(packManifestPath)) {
   console.error(
     `verify-reference-pack: reference pack not found.\n` +
       `  attempted: ${packRoot}\n` +
+      `  canonical in-repo pack: ${IN_REPO_PACK}\n` +
       `  set YRA_REFERENCE_PACK to the pack root (the directory holding manifest.json).\n` +
-      `  The directive's literal path K:\\Knoux Projects\\YaRasoolAllah\\YRA_REFERENCE_PACK\n` +
-      `  is not where this pack lives; the verified location is under the\n` +
-      `  YRA_ULTIMATE_MULTIPLATFORM_PACK folder. No substitute artwork is used.`,
+      `  No substitute artwork is used.`,
   );
   process.exit(2);
 }

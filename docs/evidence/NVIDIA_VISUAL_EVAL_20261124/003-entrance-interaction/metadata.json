@@ -1,0 +1,42 @@
+{
+  "jobId": "003-entrance-interaction",
+  "model": "local-authorship",
+  "endpoint": "none (no NVIDIA call for architecture facts per 00_START_HERE.md)",
+  "format": "svg+json+md",
+  "bytes": null,
+  "sha256": null,
+  "path": "K:\\Knoux Projects\\YaRasoolAllah\\YRA_INTERNAL_NVIDIA_EVAL\\003-entrance-interaction\\",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "generatedAt": "2026-11-24T08:42:00Z",
+  "files": [
+    "interaction.svg",
+    "state-machine.json",
+    "QA.md",
+    "prompt.txt",
+    "metadata.json",
+    "status.json",
+    "review.md"
+  ],
+  "nvidiaCall": false,
+  "reason": "Interaction/state diagrams authored from actual source code — image generation optional only for supporting art, not architecture facts (00_START_HERE.md)",
+  "testViewports": ["1672x941", "1440x900", "768x1024", "390x844", "360x800"],
+  "aliasesMapped": {
+    "handleOpen": "DoorSimulation3D.handleOpen — audio.creak() + setPhase('opening')",
+    "handleSkip": "DoorSimulation3D.handleSkip — setPhase('exiting') + schedule callback",
+    "keydown Escape": "setPhase('exiting') any phase except entered",
+    "keydown Enter": "setPhase('door') light phase only",
+    "onEntered": "callback invoked after exiting→entered (730ms)",
+    "onCancel": "fallback callback if onEntered missing",
+    "primaryButton focus": "auto-focus on door phase via primaryButtonRef",
+    "sound toggle": "localStorage key 'yra-door-sound-v1', Volume2/VolumeX icons"
+  },
+  "notInSource": [
+    "touch-swipe door drag",
+    "WebXR",
+    "WebAudio device enumeration",
+    "back/forward route integration beyond wouter Link",
+    "persistent door phase across sessions",
+    "door collision mesh / physics",
+    "haptic feedback"
+  ]
+}

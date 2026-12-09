@@ -1,0 +1,32 @@
+{
+  "jobId": "013-sources-tafsir-visual",
+  "state": "REVIEWED",
+  "formatValidated": true,
+  "magicBytes": "FFD8FF",
+  "format": "jpeg",
+  "bytes": 308396,
+  "sha256": "e995414079cb3b906245cc6a8eacc73255a7d0f71c92adbaf5bc9370c745d655",
+  "reviewStatus": "REVIEWED",
+  "reviewDefects": [
+    "Rendered Arabic calligraphy title, subtitle, provenance tables, citation panels, rights decision badges — violates clean unoccupied text-region requirement",
+    "Baked-in UI controls (provenance tables, citation panels, rights badges) rather than clean DOM regions",
+    "No clean empty regions for hero title/subtitle/description/source registry/provenance/citation/rights DOM overlay",
+    "Text is baked into image rather than left for DOM overlay per SourcesPage/TafsirPage structure",
+    "Source/citation text appears in image — must never be rendered into 3D geometry"
+  ],
+  "matchingElements": [
+    "Research hall with warm stone walls",
+    "Wooden reading desks with open manuscripts",
+    "Brass lantern on left wall",
+    "Pointed-arch window with mosque dome and minaret silhouette",
+    "Bookshelves in background",
+    "Open manuscript on foreground desk",
+    "Brass desk lamp",
+    "Warm stone/wood/brass/cream/green palette",
+    "One clear centered eye-level camera",
+    "Warm twilight light through arch"
+  ],
+  "elementLevelDifferencesVsApproved": 9,
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "nextAction": "Continue to job 014-sources-tafsir-blueprint (locally authored SVG/Mermaid architectural diagram from source code, no NVIDIA call needed)"
+}

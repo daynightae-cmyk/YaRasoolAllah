@@ -1,0 +1,147 @@
+{
+  "jobId": "015-sources-tafsir-interaction",
+  "route": "/sources; /tafsir",
+  "stateMachine": {
+    "name": "SourcesPage / TafsirPage interaction",
+    "source": "client/src/pages/SourcesPage.tsx · client/src/visual-golden/pages/TafsirPage.tsx",
+    "implemented": true,
+    "entryFlow": [
+      { "step": 1, "action": "Route '/sources' or '/tafsir' matches", "component": "App.tsx → VisualSourcesPage / VisualTafsirPage" },
+      { "step": 2, "action": "initialSourceQuery() / initialSourceId() from URL ?q= / ?source= / ?treasury=1", "component": "SourcesPage" },
+      { "step": 3, "action": "Registries load: sourceRegistry · workRegistry · rightsLedger · digitalVersionRegistry · providerResourceRegistry · providerPolicyRegistry · mediaAssetRegistry", "component": "@shared modules" },
+      { "step": 4, "action": "TafsirPage: getQuranChapters() / getQuranChapterVerses(surah)", "component": "quranService" },
+      { "step": 5, "action": "URL synced: ?source=replaceState on drawer open/close", "component": "SourcesPage (useEffect)" }
+    ],
+    "sourceRegistryBrowsing": {
+      "search": {
+        "handler": "setQuery(value) → normalizedQuery",
+        "source": "SourcesPage.tsx lines 121, 139",
+        "actions": ["sources = sourceRegistry.filter(kind + reviewFilter + includesQuery(normalizedQuery))"],
+        "includesQuery": "source.sourceId / title / provider / kind / version / editorialStatus / notes"
+      },
+      "kindFilter": {
+        "handler": "setKindFilter(kind)",
+        "source": "SourcesPage.tsx line 122",
+        "actions": ["SOURC_KIND_LABELS map: primary_text/translation/commentary/hadith/bibliography/catalog_metadata/audio_recording/geodata/font/provider_policy/media_catalog/educational_adaptation/internal_development_sample"],
+        "guard": "kind must match sourceRegistry[].kind or 'all'"
+      },
+      "reviewFilter": {
+        "handler": "setReviewFilter('all'|'verified'|'pending')",
+        "source": "SourcesPage.tsx line 133",
+        "actions": ["all: all sources", "verified: source.editorialStatus === 'verified'", "pending: editorial_review_pending || rights_review_pending"],
+        "guard": "none"
+      },
+      "pagination": {
+        "handler": "setPage(n)",
+        "source": "SourcesPage.tsx lines 135-139",
+        "actions": ["PAGE_SIZE=10 · pageCount = ceil(sources.length/10) · safePage = min(page, pageCount-1) · pageSources = slice(safePage*PAGE_SIZE, (safePage+1)*PAGE_SIZE)"],
+        "guard": "page clamped to valid range"
+      },
+      "selection": {
+        "handler": "setSelectedId(id) / openDrawer(sourceId)",
+        "source": "SourcesPage.tsx lines 136, 174-183",
+        "actions": ["selectedSource = sources.find(id) ?? pageSources[0] ?? sources[0]", "openDrawer: setOpenSourceId · URL ?source=replaceState · drawerRef.focus()"],
+        "guard": "sourceId must exist in sourceRegistry"
+      }
+    ],
+    "recordDrawer": {
+      "openSource": {
+        "handler": "openSource = sourceRegistry.find(sourceId === openSourceId)",
+        "source": "SourcesPage.tsx lines 141-144",
+        "data": ["openSourceWorks (workRegistry.filter by sourceIds)", "openSourceResources (providerResourceRegistry.filter by sourceId)", "openSourceRights (rightsLedger.filter by sourceId)", "openSourceVersions (digitalVersionRegistry.filter by workIds)"],
+        "guard": "openSourceId must match a registered source"
+      },
+      "closeDrawer": {
+        "handler": "closeDrawer()",
+        "source": "SourcesPage.tsx lines 185-194",
+        "actions": ["setOpenSourceId('') · URL delete source param"],
+        "guard": "none"
+      },
+      "keyboard": {
+        "handler": "Escape → closeDrawer()",
+        "source": "SourcesPage.tsx lines 198-209",
+        "guard": "drawer open AND treasuryOpen === false (treasury owns Escape when open)"
+      },
+      "focus": {
+        "handler": "drawerRef.current?.focus() via requestAnimationFrame",
+        "source": "SourcesPage.tsx line 204",
+        "guard": "drawer open"
+      }
+    ],
+    "tafsir": {
+      "surahAyah": {
+        "handler": "setSurah(value) / setAyah(value) → selectAyah(value)",
+        "source": "TafsirPage.tsx lines 56-58, 122-127",
+        "actions": ["selectAyah: clamped = min(currentChapter.ayahCount, max(1, value)) · setAyah(clamped) · setSavedFlash(false)"],
+        "guard": "currentChapter must exist"
+      },
+      "tafsirWorks": {
+        "handler": "setSrc(i)",
+        "source": "TafsirPage.tsx line 58, 310",
+        "actions": ["activeTafsir = TAFSIR_WORKS[min(src, TAFSIR_WORKS.length - 1)]"],
+        "guard": "src index valid"
+      },
+      "reflectTabs": {
+        "handler": "setTab(t)",
+        "source": "TafsirPage.tsx line 59, 368",
+        "actions": ["tab ∈ {تأمل, تطبيق, أسئلة, فوائد}"],
+        "guard": "none"
+      },
+      "bookmarksNotes": {
+        "toggleBookmark": "BOOKMARK_KEY='tafsir-bookmarks-v1' · localStorage",
+        "saveNote": "NOTE_KEY='tafsir-user-notes-v1' · localStorage · notes[selectedKey]",
+        "copyVerse": "clipboard: ${selectedVerse.arabic}\\n[سورة ${name} — الآية ${ayah}]",
+        "shareVerse": "navigator.share or copy fallback"
+      },
+      "honesty": {
+        "noEnglishTranslation": "'لا تُعرض هنا ترجمة إنجليزية معتمدة — الترجمة الموثقة غير مربوطة بعد بمصدر مرخّص.'",
+        "noKeyWords": "'معاني المفردات الموثقة غير مربوطة بعد بمصدر معتمد في هذا الإصدار — لا تُعرض هنا معانٍ مولّدة أو غير موثقة.'",
+        "notesDisclaimer": "'ملاحظة شخصية محلية على الآية {ayah} — ليست تفسيرًا ولا مادة مصدرية.'"
+      }
+    },
+    "treasury": {
+      "open": {
+        "condition": "?treasury=1 URL param → treasuryOpen=true",
+        "mount": "SourcesTreasury3D inside Suspense",
+        "props": ["scene=getInteriorScene('sources-treasury')", "lampOn={treasuryLamp}", "onExit=() => setTreasuryOpen(false)", "onUnavailable=() => {setTreasuryFailed(true); setTreasuryOpen(false)}"],
+        "lampToggle": "setTreasuryLamp((v) => !v)"
+      },
+      "unavailable": {
+        "handler": "onUnavailable()",
+        "actions": ["setTreasuryFailed(true)", "setTreasuryOpen(false)"],
+        "fallback": "Source registry DOM surface only"
+      }
+    },
+    "aliases": {
+      "setQuery": "SourcesPage.setQuery — normalizedQuery → sources filter recompute",
+      "setKindFilter": "SourcesPage.setKindFilter — source kind tabs",
+      "setReviewFilter": "SourcesPage.setReviewFilter — all/verified/pending",
+      "setPage": "SourcesPage.setPage — PAGE_SIZE=10 pagination",
+      "setSelectedId": "SourcesPage.setSelectedId — record selection",
+      "openDrawer": "SourcesPage.openDrawer — setOpenSourceId + URL ?source= + drawerRef.focus()",
+      "closeDrawer": "SourcesPage.closeDrawer — setOpenSourceId('') + URL delete source",
+      "Escape": "SourcesPage — close drawer unless treasuryOpen",
+      "setSurah": "TafsirPage.setSurah — chapter select + ayah reset to 1",
+      "setAyah": "TafsirPage.setAyah via selectAyah — clamp 1..ayahCount",
+      "setSrc": "TafsirPage.setSrc — tafsir work tab select",
+      "setTab": "TafsirPage.setTab — reflection tab select",
+      "toggleBookmark": "TafsirPage.toggleBookmark — BOOKMARK_KEY localStorage",
+      "saveNote": "TafsirPage.saveNote — NOTE_KEY localStorage",
+      "copyVerse": "TafsirPage.copyVerse — clipboard write",
+      "shareVerse": "TafsirPage.shareVerse — navigator.share or copy fallback",
+      "setTreasuryOpen": "SourcesPage.setTreasuryOpen — ?treasury=1 gate",
+      "setTreasuryLamp": "SourcesPage.setTreasuryLamp — treasury lamp toggle",
+      "openDrawer": "SourcesPage.openDrawer — source record drawer"
+    },
+    "notInSource": [
+      "source text rendering in 3D geometry",
+      "WebXR",
+      "full source corpus download",
+      "audio source playback",
+      "edition comparison UI",
+      "offline registry cache",
+      "haptic feedback on source selection"
+    ],
+    "rights": "INTERNAL_EVALUATION_ONLY"
+  }
+}

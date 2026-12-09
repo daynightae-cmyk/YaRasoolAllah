@@ -1,0 +1,32 @@
+{
+  "jobId": "010-hadith-visual",
+  "queueFile": "docs/prompts/NVIDIA_VISUAL_FACTORY_20261124/010-hadith-visual.md",
+  "routes": ["/hadith", "/sunnah"],
+  "components": [
+    "client/src/visual-golden/pages/HadithPage.tsx",
+    "client/src/visual-golden/components/hadith/HadithArchive3D.tsx"
+  ],
+  "approvedReference": "YRA_ULTIMATE_MULTIPLATFORM_PACK/YRA_REFERENCE_PACK/01_PRIMARY_UI/04_hadith.png",
+  "sourceRepo": "K:\\Knoux Projects\\YaRasoolAllah\\Base",
+  "baselineCommit": "eff3a6ebf58499c8233d1baa302e1a69bf5bcadf",
+  "brand": "KNOUX parent · Ya Rasool Allah app",
+  "restrictions": [
+    "No depiction/silhouette/impersonation of Prophet Muhammad ﷺ or companions",
+    "No fabricated sacred text, quotations, maps, or citations",
+    "Internal evaluation only — not for publication or production",
+    "Do not overwrite the 50 verified prior references",
+    "Do not modify application code or git history",
+    "Clean unoccupied text regions — no text rendered in image",
+    "No hadith text rendered into geometry or textures; governed records stay in DOM"
+  ],
+  "visualSpec": {
+    "architecture": "Dignified archive, layered wooden cabinets, source inspection alcove, verified text rendered by app",
+    "materials": ["beige stone", "dark wood", "brushed brass", "deep emerald green rug", "aged ivory"],
+    "lighting": "Soft light through pointed-arch lattice window, brass lantern glow, gentle shadows",
+    "camera": "One clear centered eye-level camera, slight low angle",
+    "layers": "Foreground: study rug, carved desk with blank rehal and brass lantern. Midground: wooden binding walls with layered book spines. Background: pointed arch opening to courtyard with mosque dome and minaret, warm twilight sky.",
+    "composition": "16:9 cinematic, architectural photography style, soft depth of field",
+    "textRegions": "Clean unoccupied rectangular regions for Arabic RTL hero title, subtitle, description, collection cards, hadith record card, verification badges — no text rendered",
+    "prohibited": ["fake logos", "fake branding", "modern clutter", "device frames", "decorative dashboard", "collage", "depiction of persons", "hadith text in geometry/textures", "baked-in numbers", "baked-in UI controls"]
+  }
+}

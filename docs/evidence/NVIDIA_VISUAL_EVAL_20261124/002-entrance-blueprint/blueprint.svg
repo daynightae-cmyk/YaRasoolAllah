@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Entrance blueprint: Ya Rasool Allah home route (/) — DOM vs Three.js boundary, camera, materials, lighting, interaction anchors">
+  <defs>
+    <style>
+      .bg { fill: #0a0e0c; }
+      .zone { fill: none; stroke: rgba(212,160,23,0.35); stroke-width: 2; stroke-dasharray: 6 6; }
+      .zone-fill { fill: rgba(212,160,23,0.06); }
+      .boundary { fill: none; stroke: #e8c547; stroke-width: 3; stroke-linejoin: round; }
+      .boundary-dom { stroke: #4ade80; stroke-width: 2.5; stroke-dasharray: 8 5; }
+      .boundary-three { stroke: #f59e0b; stroke-width: 2.5; stroke-dasharray: 4 6; }
+      .camera { fill: none; stroke: #fff; stroke-width: 2; marker-end: url(#camArrow); }
+      .frustum { fill: none; stroke: rgba(255,255,255,0.35); stroke-width: 1.5; stroke-dasharray: 3 4; }
+      .label { font-family: "Cairo", "Segoe UI", sans-serif; font-size: 13px; fill: #f6efdc; }
+      .label-dom { fill: #4ade80; font-weight: 700; }
+      .label-three { fill: #f59e0b; font-weight: 700; }
+      .label-header { font-size: 16px; fill: #e8c547; font-weight: 800; letter-spacing: 0.06em; }
+      .label-sub { font-size: 11px; fill: rgba(246,239,220,0.7); }
+      .pin { fill: #e8c547; stroke: #171006; stroke-width: 1.5; stroke-linejoin: round; }
+      .pin-label { font-size: 10px; fill: #171006; font-weight: 800; text-anchor: middle; dominant-baseline: middle; }
+      .mesh { fill: #2a332c; stroke: #5c6157; stroke-width: 1.5; }
+      .mesh-door { fill: #3d2915; stroke: #24170c; stroke-width: 1.5; }
+      .mesh-gold { fill: #d4a017; stroke: #6b4500; stroke-width: 1.5; }
+      .mesh-carpet { fill: #0a2b22; stroke: #212; stroke-width: 1; }
+      .mesh-stone { fill: #1b2019; stroke: #5c6157; stroke-width: 1.5; }
+      .callout-line { stroke: #e8c547; stroke-width: 1.5; stroke-dasharray: 4 4; marker-end: url(#calloutArrow); }
+      .legend-box { fill: #11150f; stroke: rgba(212,160,23,0.4); stroke-width: 1.5; rx: 6; }
+      .legend-swatch { stroke-width: 2; stroke-linecap: round; }
+      .alt-text { font-size: 11px; fill: rgba(246,239,220,0.55); font-style: italic; }
+    </style>
+    <marker id="camArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L0,10 L10,5 Z" fill="#fff"/>
+    </marker>
+    <marker id="calloutArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 Z" fill="#e8c547"/>
+    </marker>
+    <linearGradient id="gradWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#59604f"/>
+      <stop offset="100%" stop-color="#1b2019"/>
+    </linearGradient>
+    <linearGradient id="gradDoor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3d2915"/>
+      <stop offset="50%" stop-color="#5c4a33"/>
+      <stop offset="100%" stop-color="#24170c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" width="1600" height="900"/>
+
+  <!-- Title -->
+  <text x="24" y="34" class="label-header">002-entrance-blueprint — Route / · Ya Rasool Allah institutional threshold</text>
+  <text x="24" y="54" class="label-sub">Source-driven architectural blueprint · DOM vs Three.js boundary · Actual labels from DoorSimulation3D.tsx · HomePage.tsx · SplashCeremony.tsx · three-runtime.ts</text>
+
+  <!-- ==================== COMPOSITION ZONES ==================== -->
+  <g id="zones">
+    <!-- Foreground zone: carpet + threshold -->
+    <rect x="120" y="620" width="520" height="240" class="zone-fill"/>
+    <rect x="120" y="620" width="520" height="240" class="zone"/>
+    <text x="140" y="645" class="label label-dom">Z1 · FOREGROUND</text>
+    <text x="140" y="662" class="label-sub">Carpet runner · stone threshold · door matte overlay · primary button · door hint text</text>
+
+    <!-- Midground zone: arched doorway + doors -->
+    <rect x="680" y="280" width="360" height="460" class="zone-fill"/>
+    <rect x="680" y="280" width="360" height="460" class="zone"/>
+    <text x="700" y="305" class="label label-three">Z2 · MIDGROUND</text>
+    <text x="700" y="322" class="label-sub">Arched stone wall opening · carved door leaves · brass filigree · sconces · arch frame · glow plane</text>
+
+    <!-- Background zone: courtyard + inner light -->
+    <rect x="1080" y="140" width="400" height="620" class="zone-fill"/>
+    <rect x="1080" y="140" width="400" height="620" class="zone"/>
+    <text x="1100" y="165" class="label label-three">Z3 · BACKGROUND</text>
+    <text x="1100" y="182" class="label-sub">Inner glow light · date palms · distant stone arcade · sky · dust particles</text>
+  </g>
+
+  <!-- ==================== THREE.JS SCENE (meshes) ==================== -->
+  <g id="three-scene" transform="translate(700, 260)">
+    <!-- Floor -->
+    <rect x="-360" y="420" width="1080" height="120" class="mesh mesh-stone"/>
+    <text x="-340" y="438" class="label label-three">floor · PlaneGeometry(30,30) · stoneMaterial · receiveShadow</text>
+
+    <!-- Carpet -->
+    <rect x="-170" y="480" width="340" height="120" class="mesh mesh-carpet"/>
+    <text x="-160" y="498" class="label label-three">carpet · PlaneGeometry(3.4,8.5) · pos(0,0.012,0.4) · receiveShadow</text>
+
+    <!-- Threshold -->
+    <rect x="-155" y="432" width="310" height="28" class="mesh mesh-stone"/>
+    <text x="-145" y="450" class="label label-three">threshold · BoxGeometry(3.1,0.14,1.25) · pos(0,0.07,WALL_Z+0.48)</text>
+
+    <!-- Wall with arched opening -->
+    <path d="M-360,420 L-360,60 L-360,10 Q0,-60 360,10 L360,60 L360,420 Z" class="mesh" fill="url(#gradWall)"/>
+    <!-- arched opening cutout -->
+    <path d="M-110,0 Q0,-70 110,0 L110,40 Q0,-30 -110,40 Z" fill="#0a0e0c"/>
+    <text x="-340" y="78" class="label label-three">wall · ExtrudeGeometry depth 0.38 · WALL_Z-0.38 · plasterMaterial</text>
+
+    <!-- Arch frame (torus) -->
+    <path d="M-80,10 Q0,-22 80,10 Q80,-10 0,-10 Q-80,-10 -80,10 Z" class="mesh mesh-gold"/>
+    <text x="-90" y="32" class="label label-three">archFrame · TorusGeometry(R+0.13,0.13) · darkWoodMaterial</text>
+
+    <!-- Door leaves (closed) -->
+    <path d="M-95,0 L-95,360 Q-110,380 -95,390 L-95,390 Q-80,380 -95,360 Z" class="mesh mesh-door"/>
+    <path d="M95,0 L95,360 Q110,380 95,390 L95,390 Q80,380 95,360 Z" class="mesh mesh-door"/>
+    <text x="-110" y="410" class="label label-three">door leaf · ExtrudeGeometry(archShape(2.2,3.5), depth 0.16) · woodMaterial</text>
+
+    <!-- Gold bands on door -->
+    <rect x="-90" y="146" width="194" height="6" class="mesh mesh-gold"/>
+    <rect x="-90" y="230" width="194" height="6" class="mesh mesh-gold"/>
+    <rect x="-90" y="312" width="194" height="6" class="mesh mesh-gold"/>
+    <text x="-90" y="350" class="label label-three">bands · BoxGeometry(1.94,0.032,0.02) at y=0.82,1.62,2.42 · goldMaterial</text>
+
+    <!-- Star inlay -->
+    <path d="M85,248 L88,256 L97,256 L89,261 L91,269 L85,264 L79,269 L81,261 L73,256 L82,256 Z" class="mesh mesh-gold"/>
+    <text x="96" y="245" class="label label-three">star · starShape(0.3,0.13) · goldMaterial · pos(1.1,1.72,0.178)</text>
+
+    <!-- Handle -->
+    <circle cx="190" cy="189" r="10" class="mesh mesh-gold"/>
+    <rect x="188" y="204" width="8" height="7" class="mesh mesh-gold"/>
+    <text x="202" y="185" class="label label-three">handleRing · TorusGeometry(0.105,0.018) · handlePlate · pos(1.92,1.05/1.16,0.26)</text>
+
+    <!-- Hinges -->
+    <rect x="4" y="94" width="9" height="20" class="mesh mesh-gold"/>
+    <rect x="4" y="170" width="9" height="20" class="mesh mesh-gold"/>
+    <rect x="4" y="246" width="9" height="20" class="mesh mesh-gold"/>
+    <text x="16" y="80" class="label label-three">hinges · BoxGeometry(0.09,0.2,0.055) at y=0.52,1.7,2.88</text>
+
+    <!-- Glow plane behind door -->
+    <rect x="-140" y="-20" width="280" height="390" fill="rgba(255,242,200,0.15)"/>
+    <text x="-130" y="0" class="label label-three">glow · PlaneGeometry(2.8,3.9) · MeshBasicMaterial additive · opacity 0→0.9</text>
+
+    <!-- Sconces -->
+    <rect x="-245" y="80" width="16" height="42" class="mesh mesh-gold"/>
+    <circle cx="-237" cy="60" r="7" fill="#ffe1a3"/>
+    <rect x="229" y="80" width="16" height="42" class="mesh mesh-gold"/>
+    <circle cx="237" cy="60" r="7" fill="#ffe1a3"/>
+    <text x="-260" y="110" class="label label-three">sconces · CylinderGeometry(0.09,0.13,0.42) · flame SphereGeometry(0.075)</text>
+  </g>
+
+  <!-- ==================== CAMERA & FRUSTUM ==================== -->
+  <g id="camera">
+    <!-- Camera position -->
+    <circle cx="920" cy="120" r="14" fill="#fff" stroke="#e8c547" stroke-width="2"/>
+    <text x="920" y="125" class="pin-label">CAM</text>
+    <text x="940" y="110" class="label label-three">Camera · PerspectiveCamera(42, 1, 0.1, 60)</text>
+    <text x="940" y="124" class="label-sub">pos(0, 1.68, 4.35) · lookAt(0, 1.72, WALL_Z=-2.65) · eye-level 1.68m</text>
+
+    <!-- Frustum lines -->
+    <path d="M920,120 L700,280 L700,740 Z" class="frustum"/>
+    <path d="M920,120 L1060,280 L1060,740 Z" class="frustum"/>
+    <path d="M700,280 L1060,280" class="frustum"/>
+    <path d="M700,740 L1060,740" class="frustum"/>
+    <text x="920" y="260" class="label label-three">View frustum · FOV 42° · near 0.1 · far 60 · aspect width/height</text>
+
+    <!-- Camera drift path (animation) -->
+    <path d="M920,120 Q940,110 900,130 Q880,120 920,120" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="940" y="140" class="label-sub">Camera drift: x=sin(t*0.18)*0.055, z→4.35/2.9, y=1.68+sin(t*0.24)*0.012</text>
+  </g>
+
+  <!-- ==================== LIGHTING ==================== -->
+  <g id="lighting">
+    <!-- Key light -->
+    <circle cx="1180" cy="80" r="10" fill="#ffe3b0" stroke="#fff" stroke-width="2"/>
+    <text x="1195" y="78" class="label label-three">keyLight · DirectionalLight(0xffe3b0, 2.1)</text>
+    <text x="1195" y="92" class="label-sub">pos(3.5, 5.4, 4.2) · shadows 1024×1024 · tier high only</text>
+
+    <!-- Fill light -->
+    <circle cx="860" cy="200" r="10" fill="#ffd39a" stroke="#fff" stroke-width="2"/>
+    <text x="875" y="198" class="label label-three">fillLight · PointLight(0xffd39a, 7, 12, 2)</text>
+    <text x="875" y="212" class="label-sub">pos(0, 3.2, 2.2)</text>
+
+    <!-- Inner light -->
+    <circle cx="880" cy="340" r="8" fill="#ffe4ad" stroke="#fff" stroke-width="2"/>
+    <text x="892" y="338" class="label label-three">innerLight · PointLight(0xffe4ad, 0.6, 16, 2)</text>
+    <text x="892" y="352" class="label-sub">pos(0, 2.15, WALL_Z-1.4) · intensity 0.6→26.6 on open</text>
+
+    <!-- Ambient -->
+    <text x="700" y="460" class="label label-three">ambientLight · AmbientLight(0xfff4dc, 0.3)</text>
+
+    <!-- Dust -->
+    <text x="700" y="480" class="label label-three">dust · Points 48/90/140 (low/balanced/high) · size 0.018 · additive blending · rotates y</text>
+  </g>
+
+  <!-- ==================== DOM OVERLAY (React/CSS) ==================== -->
+  <g id="dom-overlay" transform="translate(50, 60)">
+    <rect x="0" y="0" width="1500" height="800" class="zone-fill" opacity="0.3"/>
+    <rect x="0" y="0" width="1500" height="800" class="boundary-dom"/>
+    <text x="20" y="28" class="label label-dom">DOM OVERLAY (React) — z-index layers, absolute positioned</text>
+
+    <rect x="10" y="40" width="320" height="70" class="legend-box"/>
+    <text x="22" y="62" class="label label-dom">.topBar (z-index 10)</text>
+    <text x="22" y="78" class="label-sub">brandMark · brandName (يا رسول الله) · brandLatin · iconButton (sound) · quietButton (skip)</text>
+
+    <rect x="10" y="130" width="460" height="100" class="legend-box"/>
+    <text x="22" y="152" class="label label-dom">.nameBlock (z-index 6, top clamp(4.8rem,12vh,8.5rem))</text>
+    <text x="22" y="168" class="label-sub">bismillah · nameAr (clamp 2rem–4rem) · nameEn · ornament (i/i/span)</text>
+
+    <rect x="10" y="250" width="460" height="120" class="legend-box"/>
+    <text x="22" y="272" class="label label-dom">.lightCaption (top calc(34vh + clamp(7rem,16vh,11rem)))</text>
+    <text x="22" y="288" class="label-sub">lightCaptionText "يظهر النور أولًا…" · lightLine animated shimmer</text>
+
+    <rect x="10" y="390" width="460" height="180" class="legend-box"/>
+    <text x="22" y="412" class="label label-dom">.doorPrompt (bottom clamp(5.5rem,13vh,9.5rem), z-index 8)</text>
+    <text x="22" y="428" class="label-sub">doorHint · primaryButton "افتح الباب / Open the Door" · doorMeta · decorativeNote</text>
+    <text x="22" y="444" class="label-sub">primaryButton: min-width min(270px,78vw), gradient #f5e6b8→#e8c547→#c69412, border-radius 999px</text>
+
+    <rect x="10" y="590" width="460" height="90" class="legend-box"/>
+    <text x="22" y="612" class="label label-dom">.fallbackWrap (z-index 3, WebGL context-lost)</text>
+    <text x="22" y="628" class="label-sub">fallbackFrame · fallbackLeaf rotateY(0→-106deg) · fallbackHandle · fallbackGlow</text>
+
+    <rect x="500" y="40" width="400" height="70" class="legend-box"/>
+    <text x="512" y="62" class="label label-dom">.overlay (position fixed, inset 0, z-index 100000)</text>
+    <text x="512" y="78" class="label-sub">background #020607 · opacity transition 720ms · aria-label door phase · dir=rtl</text>
+
+    <rect x="500" y="130" width="400" height="70" class="legend-box"/>
+    <text x="512" y="152" class="label label-dom">.canvasHost (z-index 0, Three.js canvas container)</text>
+    <text x="512" y="168" class="label-sub">canvas width/height 100% · aria-hidden=true</text>
+  </g>
+
+  <!-- ==================== PHASE STATE MACHINE ==================== -->
+  <g id="phases" transform="translate(940, 420)">
+    <rect x="0" y="0" width="600" height="240" class="legend-box"/>
+    <text x="20" y="28" class="label label-dom">DoorPhase state machine (DoorSimulation3D.tsx)</text>
+    <text x="20" y="50" class="label-sub">light → door → opening → exiting → entered</text>
+
+    <rect x="20" y="64" width="120" height="40" fill="#4ade80" rx="4"/>
+    <text x="80" y="88" class="pin-label" fill="#171006">light</text>
+    <text x="20" y="108" class="label-sub">2300ms timer → door · lightCaption visible · doorPrompt hidden</text>
+
+    <rect x="160" y="64" width="120" height="40" fill="#f59e0b" rx="4"/>
+    <text x="220" y="88" class="pin-label" fill="#171006">door</text>
+    <text x="160" y="108" class="label-sub">primaryButton focused · Enter key → opening · handleOpen → creak sound</text>
+
+    <rect x="300" y="64" width="120" height="40" fill="#e8c547" rx="4"/>
+    <text x="360" y="88" class="pin-label" fill="#171006">opening</text>
+    <text x="300" y="108" class="label-sub">door rotates 0→1.92rad · glow opacity ↑ · 1650ms → exiting · threshold sound</text>
+
+    <rect x="20" y="128" width="120" height="40" fill="#f59e0b" rx="4"/>
+    <text x="80" y="152" class="pin-label" fill="#171006">exiting</text>
+    <text x="20" y="172" class="label-sub">door closes · 730ms → entered · onEntered() callback</text>
+
+    <rect x="160" y="128" width="120" height="40" fill="#22c55e" rx="4"/>
+    <text x="220" y="152" class="pin-label" fill="#171006">entered</text>
+    <text x="160" y="172" class="label-sub">component returns null · route content mounts</text>
+
+    <text x="20" y="205" class="label-sub">Escape → exiting (any phase) · reducedMotion: instant transitions, no drift</text>
+  </g>
+
+  <!-- ==================== RESPONSIVE CONSTRAINTS ==================== -->
+  <g id="responsive" transform="translate(940, 680)">
+    <rect x="0" y="0" width="600" height="180" class="legend-box"/>
+    <text x="20" y="28" class="label label-dom">Responsive constraints (DoorSimulation3D.module.css)</text>
+    <rect x="20" y="42" width="180" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="64" class="label-sub">max-width 700px: topBar padding 0.9rem · brand max-width 11rem · nameBlock top 5.4rem · doorPrompt bottom 4.2rem</text>
+    <rect x="20" y="78" width="180" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="100" class="label-sub">max-height 620px: nameBlock top 4.6rem · doorPrompt bottom 1.4rem · doorHint hidden</text>
+    <rect x="20" y="114" width="180" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="136" class="label-sub">prefers-reduced-motion: transitions off · animations off · fallbackLeaf transition 1ms</text>
+    <text x="20" y="162" class="label-sub">Mobile 390×844 / 360×800: text regions stack RTL, carpet scales as bottom band</text>
+  </g>
+
+  <!-- ==================== LEGEND ==================== -->
+  <g id="legend" transform="translate(50, 790)">
+    <rect x="0" y="0" width="700" height="100" class="legend-box"/>
+    <text x="20" y="24" class="label-header">LEGEND</text>
+    <line x1="20" y1="42" x2="60" y2="42" class="legend-swatch" stroke="#e8c547" stroke-width="3"/>
+    <text x="70" y="46" class="label">DOM/CSS boundary (React overlay)</text>
+    <line x1="20" y1="58" x2="60" y2="58" class="legend-swatch" stroke="#f59e0b" stroke-width="3"/>
+    <text x="70" y="62" class="label">Three.js mesh boundary (WebGL canvas)</text>
+    <line x1="20" y1="74" x2="60" y2="74" class="legend-swatch" stroke="rgba(212,160,23,0.35)" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="70" y="78" class="label">Composition zone</text>
+    <line x1="20" y1="90" x2="60" y2="90" class="legend-swatch" stroke="#fff" stroke-width="2" marker-end="url(#camArrow)"/>
+    <text x="70" y="94" class="label">Camera / frustum</text>
+  </g>
+
+  <!-- Alt text / accessibility -->
+  <text x="24" y="880" class="alt-text">Alt: Blueprint showing route / entrance with three composition zones (foreground carpet/threshold, midground arched doorway with carved doors, background courtyard/inner light), camera frustum at eye level 1.68m looking at wall Z -2.65, DOM overlay on left (topBar, nameBlock, lightCaption, doorPrompt, canvasHost, fallbackWrap), Three.js meshes on right (floor, carpet, threshold, wall, arch frame, door leaves, bands, star, handle, hinges, glow, sconces), lighting (key, fill, inner, ambient, dust), DoorPhase state machine (light→door→opening→exiting→entered), and responsive constraints (700px/620px/reduced-motion). No depiction of any person. All labels sourced from actual code.</text>
+</svg>

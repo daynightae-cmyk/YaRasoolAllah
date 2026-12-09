@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" role="img" aria-label="Hadith interaction diagram: route entry, search, collection browsing, record card, archive, bookmark, copy, RTL, accessibility, mobile layout for Ya Rasool Allah routes /hadith, /sunnah">
+  <defs>
+    <style>
+      .bg{fill:#0a0e0c;}
+      .title{font-family:Cairo,sans-serif;font-size:16px;fill:#d4a017;font-weight:800;letter-spacing:0.06em;}
+      .sub{font-family:Cairo,sans-serif;font-size:11px;fill:rgba(246,239,220,0.7);}
+      .state{fill:#11150f;stroke:#d4a017;stroke-width:2;rx:8;}
+      .state-active{fill:#1a2a1f;stroke:#4ade80;stroke-width:3;}
+      .state-text{font-family:Cairo,sans-serif;font-size:14px;fill:#f6efdc;font-weight:700;}
+      .state-sub{font-family:Cairo,sans-serif;font-size:10px;fill:rgba(246,239,220,0.6);}
+      .trans{fill:none;stroke:#f59e0b;stroke-width:2.5;marker-end:url(#tArrow);}
+      .trans-auto{stroke:#4ade80;stroke-dasharray:6 6;}
+      .trans-key{stroke:#818cf8;stroke-dasharray:4 5;}
+      .trans-fail{stroke:#f87171;stroke-dasharray:3 4;}
+      .tlabel{font-family:Cairo,sans-serif;font-size:10px;fill:#d4a017;font-weight:700;background:#11150f;padding:2px 6px;rx:4;}
+      .box{fill:#0f1a16;stroke:#4ade80;stroke-width:1.5;rx:6;}
+      .box-text{font-family:Cairo,sans-serif;font-size:11px;fill:#bbf7d0;}
+      .box-sub{font-size:9px;fill:rgba(187,247,208,0.55);}
+      .inbox{fill:#1a1f1c;stroke:#818cf8;stroke-width:1.5;rx:6;}
+      .in-text{font-family:Cairo,sans-serif;font-size:11px;fill:#c7d2fe;}
+      .fb{fill:#2a1a1a;stroke:#f87171;stroke-width:1.5;rx:6;}
+      .fb-text{font-family:Cairo,sans-serif;font-size:11px;fill:#fecaca;}
+      .line{stroke:rgba(246,239,220,0.35);stroke-width:1.5;stroke-dasharray:4 4;}
+      .legend{fill:#11150f;stroke:rgba(212,160,23,0.4);stroke-width:1.5;rx:6;}
+      .leg-text{font-family:Cairo,sans-serif;font-size:10px;fill:#f6efdc;}
+    </style>
+    <marker id="tArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L0,10 L10,5 Z" fill="#f59e0b"/></marker>
+  </defs>
+  <rect class="bg" width="1500" height="900"/>
+  <text x="24" y="32" class="title">012-hadith-interaction — Routes /hadith, /sunnah</text>
+  <text x="24" y="48" class="sub">Implemented handlers from actual source code · aliases mapped · not-in-source flagged · no app edits</text>
+
+  <!-- ==================== ROUTE ENTRY ==================== -->
+  <g transform="translate(24, 80)">
+    <rect class="legend" x="0" y="0" width="410" height="120"/>
+    <text x="14" y="22" class="tlabel">ROUTE ENTRY (/hadith, /sunnah)</text>
+    <text x="14" y="38" class="sub">HadithPage.tsx — initialHadithSelection from URL ?sample/?collection</text>
+    <rect x="14" y="52" width="120" height="40" class="box"/>
+    <text x="24" y="74" class="box-text">Route match</text>
+    <text x="14" y="92" class="sub">App.tsx → VisualHadithPage</text>
+    <rect x="154" y="52" width="120" height="40" class="box state-active"/>
+    <text x="164" y="74" class="box-text">initialHadithSelection()</text>
+    <text x="154" y="92" class="sub">?sample → LOCAL_SAMPLES · ?collection → valid collection</text>
+    <rect x="294" y="52" width="110" height="40" class="box"/>
+    <text x="304" y="74" class="box-text">Collections + feed load</text>
+    <text x="294" y="92" class="sub">COLLECTIONS · LOCAL_SAMPLES · getHadithCorpusStatus</text>
+    <line x1="134" y1="72" x2="144" y2="72" class="trans"/><text x="98" y="67" class="tlabel">route match</text>
+    <line x1="274" y1="72" x2="284" y2="72" class="trans-auto"/><text x="236" y="67" class="tlabel">mount</text>
+  </g>
+
+  <!-- ==================== SEARCH & SCOPE ==================== -->
+  <g transform="translate(460, 80)">
+    <rect class="legend" x="0" y="0" width="410" height="180"/>
+    <text x="14" y="22" class="tlabel">SEARCH &amp; SCOPE (HadithPage.tsx)</text>
+    <text x="14" y="38" class="sub">Search deck · scope tabs · collection chips · feed filter</text>
+    <rect x="14" y="52" width="190" height="55" class="inbox"/>
+    <text x="24" y="70" class="in-text">Search input (q)</text>
+    <text x="24" y="86" class="box-sub">placeholder: ابحث في السجلات المحلية… · onSubmit prevents default</text>
+    <rect x="224" y="52" width="190" height="55" class="box"/>
+    <text x="234" y="70" class="box-text">setQ(value)</text>
+    <text x="234" y="86" class="box-sub">triggers searchSamples(q, collectionId) via results memo</text>
+    <rect x="14" y="116" width="190" height="55" class="box"/>
+    <text x="24" y="134" class="box-text">setCollectionId(id)</text>
+    <text x="24" y="150" class="box-sub">scope tabs: البحث شامل / حسب الكتاب / حسب الراوي / حسب الموضوع</text>
+    <rect x="224" y="116" width="190" height="55" class="box"/>
+    <text x="234" y="134" class="box-text">setFeedFilter(filter)</text>
+    <text x="234" y="150" class="box-sub">all | sahih (gradeAr.includes 'صحيح') | saved (bookmarks)</text>
+    <text x="14" y="172" class="sub">chips: كل السجلات المحلية({count}) · collection buttons · إعادة تعيين chip</text>
+    <text x="14" y="186" class="sub">results = searchSamples(q, collectionId) · active = results.find(id===activeId)</text>
+  </g>
+
+  <!-- ==================== RECORD CARD ==================== -->
+  <g transform="translate(890, 80)">
+    <rect class="legend" x="0" y="0" width="580" height="180"/>
+    <text x="14" y="22" class="tlabel">HADITH RECORD CARD (DOM, dir=rtl)</text>
+    <text x="14" y="38" class="sub">active record displayed in study panel · governed text only</text>
+    <rect x="14" y="52" width="270" height="45" class="inbox"/>
+    <text x="24" y="70" class="in-text">setActiveId(sample.id)</text>
+    <text x="24" y="86" class="box-sub">from feed card / chapter group / record list tab</text>
+    <rect x="304" y="52" width="270" height="45" class="box"/>
+    <text x="314" y="70" class="box-text">recordReadingProgress()</text>
+    <text x="314" y="86" class="box-sub">surface:'hadith' · path /hadith?sample=… · titleAr دار الحديث</text>
+    <rect x="14" y="106" width="270" height="45" class="box"/>
+    <text x="24" y="124" class="box-text">toggleBookmark()</text>
+    <text x="24" y="140" class="box-sub">BOOKMARK_KEY localStorage · BookmarkCheck on/off</text>
+    <rect x="304" y="106" width="270" height="45" class="box"/>
+    <text x="314" y="124" class="box-text">copyMatn() / copyLink()</text>
+    <text x="314" y="140" class="box-sub">clipboard via buildHadithShareText / buildHadithDeepLink</text>
+    <text x="14" y="160" class="sub">Card shows: textAr · bookNameAr · chapterNameAr · narratorAr · gradeAr · gradeSource · hadithNumber</text>
+    <text x="14" y="174" class="sub">Copy states: idle / copied / error · matnCopy · linkCopy</text>
+  </g>
+
+  <!-- ==================== ARCHIVE ==================== -->
+  <g transform="translate(24, 300)">
+    <rect class="legend" x="0" y="0" width="410" height="140"/>
+    <text x="14" y="22" class="tlabel">ARCHIVE (HadithArchive3D — optional 3D)</text>
+    <text x="14" y="38" class="sub">?archive=1 → archiveOpen → HadithArchive3D inside Suspense</text>
+    <rect x="14" y="52" width="190" height="45" class="inbox"/>
+    <text x="24" y="70" class="in-text">setArchiveOpen(true)</text>
+    <text x="24" y="86" class="box-sub">hero CTA button 'ادخل دار الحديث ثلاثية الأبعاد'</text>
+    <rect x="224" y="52" width="190" height="45" class="box"/>
+    <text x="234" y="70" class="box-text">setArchiveLamp(bool)</text>
+    <text x="234" y="86" class="box-sub">lamp toggle in archive card 'إطفاء المصباح / إضاءة المصباح'</text>
+    <rect x="14" y="106" width="190" height="45" class="fb"/>
+    <text x="24" y="124" class="fb-text">onUnavailable → archiveFailed=true</text>
+    <rect x="224" y="106" width="190" height="45" class="box"/>
+    <text x="234" y="124" class="box-text">onExit → setArchiveOpen(false)</text>
+    <line x1="134" y1="72" x2="144" y2="72" class="trans-key"/><text x="90" y="67" class="tlabel">?archive=1</line>
+    <line x1="274" y1="72" x2="284" y2="72" class="trans-key"/><text x="220" y="67" class="tlabel">lamp toggle</line>
+    <line x1="414" y1="72" x2="424" y2="72" class="trans-fail"/><text x="360" y="67" class="tlabel">WebGL fail</line>
+    <text x="14" y="142" class="sub">Archive card: collection · sample mark 'عينة تطوير — قيد المراجعة التحريرية' · matn · meta · records tablist</text>
+    <text x="14" y="156" class="sub">Tools: bookmark · copy matn · lamp · external 'البحث والتحقق' (dorar.net) · exit</text>
+  </g>
+
+  <!-- ==================== CORPUS SCOPE ==================== -->
+  <g transform="translate(460, 300)">
+    <rect class="legend" x="0" y="0" width="410" height="140"/>
+    <text x="14" y="22" class="tlabel">CORPUS SCOPE (hadith.ts)</text>
+    <text x="14" y="38" class="sub">getHadithCorpusStatus · COLLECTIONS · LOCAL_SAMPLES</text>
+    <rect x="14" y="52" width="190" height="45" class="inbox"/>
+    <text x="24" y="70" class="in-text">getHadithCorpusStatus(signal)</text>
+    <text x="24" y="86" class="box-sub">corpusState: loading / ready(payload) / error</text>
+    <rect x="224" y="52" width="190" height="45" class="box"/>
+    <text x="234" y="70" class="box-text">COLLECTIONS &amp; HADITH_COUNTS</text>
+    <text x="234" y="86" class="box-sub">bibliographicTotal · collections · localSamples · narratorCount</text>
+    <rect x="14" y="106" width="190" height="45" class="box"/>
+    <text x="24" y="124" class="box-text">searchSamples(q, collectionId)</text>
+    <text x="24" y="140" class="box-sub">local text search across sample records</text>
+    <rect x="224" y="106" width="190" height="45" class="fb"/>
+    <text x="234" y="124" class="fb-text">error message shown · local scope preserved</text>
+    <text x="14" y="160" class="sub">Honest ledger: bibliographic sum ≠ local corpus size · full text blocked until credentials/rights/editorial review</text>
+  </g>
+
+  <!-- ==================== RTL / A11Y / MOBILE ==================== -->
+  <g transform="translate(890, 300)">
+    <rect class="legend" x="0" y="0" width="580" height="160"/>
+    <text x="14" y="22" class="tlabel">RTL · ACCESSIBILITY · MOBILE</text>
+    <rect x="14" y="38" width="270" height="45" class="inbox"/>
+    <text x="24" y="56" class="in-text">RTL (dir=ar)</text>
+    <text x="24" y="72" class="box-sub">record card dir='rtl' lang='ar' · matn RTL · Arabic labels throughout</text>
+    <rect x="14" y="92" width="270" height="45" class="inbox"/>
+    <text x="24" y="110" class="in-text">ARIA</text>
+    <text x="24" y="108" class="box-sub">role=tab/tablist · aria-pressed · aria-label · aria-selected on scope tabs</text>
+    <rect x="304" y="38" width="270" height="45" class="inbox"/>
+    <text x="314" y="56" class="in-text">Keyboard</text>
+    <text x="314" y="72" class="box-sub">scope tabs · collection chips · feed tabs · bookmark · copy · archive enter/exit</text>
+    <rect x="304" y="92" width="270" height="45" class="inbox"/>
+    <text x="314" y="110" class="in-text">Touch</text>
+    <text x="314" y="108" class="box-sub">record cards · chapter groups · search input · copy buttons</text>
+    <text x="14" y="150" class="sub">Mobile 390×844 / 360×800: text stacks RTL · three-column deck collapses · search at top</text>
+  </g>
+
+  <!-- ==================== DATA OWNERSHIP ==================== -->
+  <g transform="translate(24, 460)">
+    <rect class="legend" x="0" y="0" width="410" height="100"/>
+    <text x="14" y="22" class="tlabel">DATA OWNERSHIP</text>
+    <rect x="14" y="38" width="190" height="45" class="box"/>
+    <text x="24" y="56" class="box-text">q / collectionId / activeId</text>
+    <text x="24" y="72" class="box-sub">React state + URL sync · no persistence</text>
+    <rect x="224" y="38" width="190" height="45" class="box"/>
+    <text x="234" y="56" class="box-text">bookmarks</text>
+    <text x="234" y="72" class="box-sub">localStorage key 'hadith-sample-bookmarks-v1'</text>
+    <rect x="14" y="92" width="190" height="45" class="box"/>
+    <text x="24" y="110" class="box-text">reading progress</text>
+    <text x="24" y="108" class="box-sub">recordReadingProgress via institution store (surface: 'hadith')</text>
+    <rect x="224" y="92" width="190" height="45" class="box"/>
+    <text x="234" y="110" class="box-text">COLLECTIONS / LOCAL_SAMPLES</text>
+    <text x="234" y="108" class="box-sub">hadith.ts module · local development samples · bibliographic counts separate</text>
+  </g>
+
+  <!-- ==================== NOT IN SOURCE ==================== -->
+  <g transform="translate(24, 580)">
+    <rect class="legend" x="0" y="0" width="410" height="90"/>
+    <text x="14" y="22" class="tlabel" fill="#f87171">NOT IN SOURCE (do not implement)</text>
+    <text x="14" y="42" class="sub" fill="#fecaca">touch-swipe record navigation · WebXR · full hadith corpus download · audio hadith · narrator biographies · offline archive cache · hadith text in 3D geometry</text>
+  </g>
+
+  <text x="24" y="880" style="font-family:Cairo,sans-serif;font-size:10px;fill:rgba(246,239,220,0.45);font-style:italic;">Alt: Interaction diagram showing route entry (initialHadithSelection from URL/CONTINUE_KEY), search & scope (search input, scope tabs, collection chips, feed filter), record card (setActiveId, recordReadingProgress, toggleBookmark, copyMatn/copyLink), archive (?archive=1 → HadithArchive3D, lamp toggle, onUnavailable fallback, onExit), corpus scope (getHadithCorpusStatus, COLLECTIONS, honest ledger), RTL/accessibility/mobile, data ownership (React state + localStorage + hadith.ts), and not-in-source items. No depiction of any person. Hadith text never in 3D geometry — DOM overlay only.</text>
+</svg>
+
+
+
+

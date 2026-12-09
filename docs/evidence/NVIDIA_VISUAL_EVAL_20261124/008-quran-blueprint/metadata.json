@@ -1,0 +1,50 @@
+{
+  "jobId": "008-quran-blueprint",
+  "model": "local-authorship",
+  "endpoint": "none (no NVIDIA call for architecture facts per 00_START_HERE.md)",
+  "format": "svg+json+md",
+  "bytes": null,
+  "sha256": null,
+  "path": "K:\\Knoux Projects\\YaRasoolAllah\\YRA_INTERNAL_NVIDIA_EVAL\\008-quran-blueprint\\",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "generatedAt": "2026-11-24T08:56:00Z",
+  "files": [
+    "blueprint.svg",
+    "component-map.json",
+    "implementation-notes.md",
+    "prompt.txt",
+    "metadata.json",
+    "status.json",
+    "review.md"
+  ],
+  "nvidiaCall": false,
+  "reason": "SVG/Mermaid diagrams written from actual source code labels — image generation optional only for supporting art, not architecture facts (00_START_HERE.md)",
+  "route": "/quran",
+  "sourceFiles": [
+    "client/src/visual-golden/pages/QuranPage.tsx",
+    "client/src/visual-golden/components/quran/Sanctuary3D.tsx",
+    "client/src/visual-golden/components/three/InteriorScene3D.tsx",
+    "client/src/visual-golden/components/three/interior-engine.ts",
+    "client/src/visual-golden/services/interior-scenes.ts",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/App.tsx"
+  ],
+  "unresolvedRefs": [
+    "client/src/visual-golden/services/quran-recitation.ts",
+    "client/src/visual-golden/services/quran-search.ts",
+    "client/src/visual-golden/services/quran-translations.ts",
+    "client/src/visual-golden/services/quran-tafsir.ts",
+    "client/src/visual-golden/services/quranenc-translations.ts",
+    "client/src/visual-golden/services/content-language.ts",
+    "client/src/visual-golden/services/audio.ts",
+    "client/src/visual-golden/lib/institution/store.ts",
+    "client/src/visual-golden/lib/institution/effective-motion.ts",
+    "client/src/visual-golden/mock/art.ts"
+  ],
+  "quranSanctuaryNodes": [
+    {"id": "entrance", "position": [0, 1.7, 10.5], "lookAt": [0, 1.4, -3]},
+    {"id": "rehal", "position": [0, 1.62, 1.6], "lookAt": [0, 1.15, -2.4]},
+    {"id": "light-window", "position": [-7.6, 1.7, -3.4], "lookAt": [-12.6, 3.1, -3.4]},
+    {"id": "mihrab-corner", "position": [7.2, 1.7, -6.6], "lookAt": [0, 2.6, -12.4]}
+  ]
+}

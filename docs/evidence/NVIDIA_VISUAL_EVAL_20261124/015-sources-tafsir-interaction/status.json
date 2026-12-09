@@ -1,0 +1,28 @@
+{
+  "jobId": "015-sources-tafsir-interaction",
+  "state": "REVIEWED",
+  "formatValidated": true,
+  "format": "svg+json+md",
+  "reviewStatus": "REVIEWED",
+  "reviewDefects": [],
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "nextAction": "Continue to job 016-atlas-visual (next NVIDIA FLUX generation after jobs 001-015; respect 15s minimum interval, one call at a time)",
+  "files": {
+    "interaction.svg": "Interaction diagram SVG — route entry, source registry search & filters, record drawer, Tafsir interaction, treasury, WebGL fallback, RTL/a11y/mobile, data ownership, not-in-source",
+    "state-machine.json": "Machine-readable state machine — entry flow, source registry browsing, record drawer, Tafsir, treasury, aliases, not-in-source",
+    "QA.md": "Test scenarios across 5 viewports — route entry, search & filters, record drawer, Tafsir interaction, treasury, keyboard/focus/RTL, mobile layout, WebGL fallback, data ownership, implemented vs proposed, media/auth safety"
+  },
+  "sourceFiles": [
+    "client/src/pages/SourcesPage.tsx",
+    "client/src/pages/SourcesPage.module.css",
+    "client/src/visual-golden/pages/TafsirPage.tsx",
+    "client/src/visual-golden/components/sources/SourcesTreasury3D.tsx",
+    "client/src/visual-golden/components/three/InteriorScene3D.tsx",
+    "client/src/visual-golden/components/three/interior-engine.ts",
+    "client/src/visual-golden/services/interior-scenes.ts",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/visual-golden/services/tafsir.ts",
+    "client/src/App.tsx"
+  ],
+  "testEvidence": "Not executed — generation-only phase. QA scenarios documented for implementation agent."
+}

@@ -1,0 +1,4 @@
+002-entrance-blueprint — Route / · Ya Rasool Allah institutional entrance blueprint
+Locally authored SVG architectural blueprint (no NVIDIA image generation for architecture facts).
+Scope: HomePage.tsx, DoorSimulation3D.tsx, DoorSimulation3D.module.css, SplashCeremony.tsx, three-runtime.ts, App.tsx.
+Contents: blueprint.svg (annotated DOM vs Three.js boundary, composition zones, camera frustum, material IDs, lighting, interaction anchors, responsive constraints, phase state machine), component-map.json (machine-readable component map with observed/unresolved status), implementation-notes.md (camera/coordinates, texture/LOD, collision, fallbacks, acceptance criteria, risks).

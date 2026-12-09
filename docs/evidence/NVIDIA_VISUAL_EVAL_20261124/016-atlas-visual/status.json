@@ -1,0 +1,31 @@
+{
+  "jobId": "016-atlas-visual",
+  "state": "REVIEWED",
+  "formatValidated": true,
+  "magicBytes": "FFD8FF",
+  "format": "jpeg",
+  "bytes": 256651,
+  "sha256": "22b8902ef92aae8d2829f1068aeea71557b702425e08998a564607be3821d361",
+  "reviewStatus": "REVIEWED",
+  "reviewDefects": [
+    "Rendered Arabic title at top center, subtitle lines below, chip labels along top row, campaign card labels in bottom row, legend key text at bottom right — violates clean unoccupied text-region requirement",
+    "Baked-in UI controls (era/chip row, campaign cards, legend key) rather than clean DOM regions",
+    "No clean empty regions for hero title/subtitle/description/era rail/place filter chips/campaign cards/lower deck cards/legend key DOM overlay",
+    "Text is baked into image rather than left for DOM overlay per AtlasPage.tsx structure"
+  ],
+  "matchingElements": [
+    "Raised-relief atlas surface with topographic layers",
+    "Brass/gold marker pins on map surface (blank pins, no labels)",
+    "Brass compass on left desk edge",
+    "Brass magnifying glass rim on right desk edge",
+    "Arched window opening to courtyard with mosque dome silhouette",
+    "Parchment/cream topographic layers with green terrain regions",
+    "One clear centered eye-level camera, slight low angle",
+    "Warm brass lantern glow",
+    "Dark walnut desk edge",
+    "Blank map pins without labels (correct per schematic marker intent)"
+  ],
+  "elementLevelDifferencesVsApproved": 9,
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "nextAction": "Continue to job 017-atlas-blueprint (locally authored SVG/Mermaid architectural diagram from source code, no NVIDIA call needed)"
+}

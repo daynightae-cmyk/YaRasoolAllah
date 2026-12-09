@@ -1,0 +1,140 @@
+{
+  "jobId": "012-hadith-interaction",
+  "route": "/hadith; /sunnah",
+  "stateMachine": {
+    "name": "HadithPage interaction",
+    "source": "client/src/visual-golden/pages/HadithPage.tsx",
+    "implemented": true,
+    "entryFlow": [
+      { "step": 1, "action": "Route '/hadith' matches", "component": "App.tsx → VisualHadithPage" },
+      { "step": 2, "action": "initialHadithSelection() — URL ?sample or ?collection → LOCAL_SAMPLES[0] / 'all'", "component": "HadithPage" },
+      { "step": 3, "action": "COLLECTIONS + LOCAL_SAMPLES load · getHadithCorpusStatus()", "component": "hadith.ts" },
+      { "step": 4, "action": "results = searchSamples(q, collectionId) · active = results.find(id===activeId)", "component": "HadithPage" },
+      { "step": 5, "action": "URL synced: ?sample={id}&collection={id} on active change", "component": "HadithPage (useEffect)" }
+    ],
+    "searchScope": {
+      "searchInput": {
+        "handler": "setQ(e.target.value)",
+        "source": "HadithPage.tsx line 443",
+        "actions": ["results = searchSamples(q, collectionId) memo recomputes"],
+        "guard": "none"
+      },
+      "searchSubmit": {
+        "handler": "form onSubmit → e.preventDefault()",
+        "source": "HadithPage.tsx line 434",
+        "actions": ["prevents page reload · search already memoized on q change"],
+        "guard": "none"
+      },
+      "setCollectionId": {
+        "handler": "setCollectionId(id)",
+        "source": "HadithPage.tsx lines 404, 413, 451, 458, 465",
+        "actions": ["scope tabs: البحث شامل / حسب الكتاب / حسب الراوي / حسب الموضوع", "collection chips toggle", "results memo recomputes with new collectionId"],
+        "guard": "id must match COLLECTIONS[].id or 'all'"
+      },
+      "resetChip": {
+        "handler": "setQ('') · setCollectionId('all')",
+        "source": "HadithPage.tsx lines 464-468",
+        "actions": ["clears search and collection scope", "shows when q or collectionId !== 'all'"],
+        "guard": "q non-empty or collectionId !== 'all'"
+      },
+      "feedFilter": {
+        "handler": "setFeedFilter('all' | 'sahih' | 'saved')",
+        "source": "HadithPage.tsx lines 168-173",
+        "actions": ["all: all results", "sahih: results.filter(sample => sample.gradeAr.includes('صحيح'))", "saved: results.filter(sample => bookmarks.includes(sample.id))"],
+        "guard": "none"
+      }
+    },
+    "recordCard": {
+      "setActiveId": {
+        "handler": "setActiveId(sample.id)",
+        "source": "HadithPage.tsx lines 537, 599-605, 619",
+        "actions": ["active = results.find(id===activeId)", "recordReadingProgress() called in useEffect on [active, activeCollection]", "URL synced ?sample={id}&collection={collectionId}"],
+        "guard": "sample must exist in results"
+      },
+      "toggleBookmark": {
+        "handler": "toggleBookmark()",
+        "source": "HadithPage.tsx lines 223-234",
+        "actions": ["activeBookmarked ? remove id : add id", "localStorage.setItem(BOOKMARK_KEY, JSON.stringify(next))", "BOOKMARK_KEY = 'hadith-sample-bookmarks-v1'"],
+        "guard": "active must exist"
+      },
+      "copyMatn": {
+        "handler": "copyMatn()",
+        "source": "HadithPage.tsx lines 236-241",
+        "actions": ["setMatnCopy('idle')", "ok = copyTextToClipboard(buildHadithShareText(active, activeCollection.nameAr))", "setMatnCopy(ok ? 'copied' : 'error')"],
+        "guard": "active && activeCollection must exist"
+      },
+      "copyLink": {
+        "handler": "copyLink()",
+        "source": "HadithPage.tsx lines 243-254",
+        "actions": ["setLinkCopy('idle')", "absolute = buildHadithDeepLink(active.id, active.collectionId)", "ok = copyTextToClipboard(absolute)", "setLinkCopy(ok ? 'copied' : 'error')"],
+        "guard": "active must exist"
+      },
+      "saveRecordNote": {
+        "handler": "saveRecordNote()",
+        "source": "HadithPage.tsx lines 256-268",
+        "actions": ["body = noteDraft.trim()", "addNote(`${collection.nameAr} · حديث ${hadithNumber}`, `${body}\\n\\n${buildHadithShareText(...)}`)", "setNoteDraft('') · setNoteOpen(false)"],
+        "guard": "active && activeCollection && body non-empty"
+      }
+    },
+    "archive": {
+      "open": {
+        "condition": "?archive=1 URL param → archiveOpen=true",
+        "mount": "HadithArchive3D inside Suspense with fallback 'جارٍ تهيئة دار الحديث ثلاثية الأبعاد…'",
+        "props": ["scene=getInteriorScene('hadith-archive')", "lampOn={archiveLamp}", "onExit=() => setArchiveOpen(false)", "onUnavailable=() => {setArchiveFailed(true); setArchiveOpen(false)}", "overlay=<archiveCard>"],
+        "cta": "hero button 'ادخل دار الحديث ثلاثية الأبعاد — دراسة وتخريج'"
+      },
+      "archiveCard": {
+        "content": ["activeCollection.nameAr · حديث {hadithNumber}", "sample mark 'عينة تطوير — قيد المراجعة التحريرية'", "matn (active.textAr)", "meta: bookNameAr · chapterNameAr · الراوي: narratorAr · الدرجة: gradeAr · المصدر: gradeSource", "records tablist (results.map → getCollection nameAr · hadithNumber)", "tools: bookmark · copyMatn · lamp · external dorar.net link · exit"]},
+      "lampToggle": {
+        "handler": "setArchiveLamp((v) => !v)",
+        "source": "HadithPage.tsx line 331",
+        "actions": ["archiveLamp state toggles · archiveCard tool shows 'إطفاء المصباح' / 'إضاءة المصباح'"]
+      },
+      "unavailable": {
+        "handler": "onUnavailable()",
+        "actions": ["setArchiveFailed(true)", "setArchiveOpen(false)"],
+        "fallback": "DOM record surface only · archiveEnter button hidden when !archiveAvailable"
+      }
+    },
+    "corpusScope": {
+      "getHadithCorpusStatus": {
+        "handler": "getHadithCorpusStatus(controller.signal)",
+        "source": "HadithPage.tsx lines 207-221",
+        "actions": ["success: setCorpusState({state:'ready', payload})", "error: setCorpusState({state:'error', message})"],
+        "guard": "controller.signal not aborted"
+      },
+      "honestLedger": {
+        "bibliographicTotal": "COLLECTIONS.reduce(sum + collection.totalHadithCount) — published count, NOT local corpus size",
+        "localSamples": "HADITH_COUNTS.localSamples — local records under review",
+        "narratorCount": "new Set(LOCAL_SAMPLES.map(s => s.narratorAr)).size",
+        "chapterGroups": "local records grouped by bookNameAr with count and firstId",
+        "blocker": "full text blocked until credentials, rights review, editorial review"
+      }
+    },
+    "aliases": {
+      "setQ": "HadithPage.setQ — triggers searchSamples memo recompute",
+      "setCollectionId": "HadithPage.setCollectionId — scope tabs + chips",
+      "resetChip": "setQ('') + setCollectionId('all') — shown when q or collectionId !== 'all'",
+      "setFeedFilter": "HadithPage.setFeedFilter — all/sahih/saved",
+      "setActiveId": "HadithPage.setActiveId — URL sync + recordReadingProgress",
+      "toggleBookmark": "HadithPage.toggleBookmark — BOOKMARK_KEY localStorage",
+      "copyMatn": "HadithPage.copyMatn — buildHadithShareText + clipboard",
+      "copyLink": "HadithPage.copyLink — buildHadithDeepLink + clipboard",
+      "saveRecordNote": "HadithPage.saveRecordNote — addNote via institution store",
+      "setArchiveOpen": "HadithPage.setArchiveOpen — ?archive=1 gate",
+      "setArchiveLamp": "HadithPage.setArchiveLamp — archive card lamp toggle",
+      "getHadithCorpusStatus": "hadith.ts — corpusState loading/ready/error"
+    },
+    "notInSource": [
+      "touch-swipe record navigation",
+      "WebXR",
+      "full hadith corpus download",
+      "audio hadith playback",
+      "narrator biographies",
+      "offline archive cache",
+      "hadith text in 3D geometry",
+      "haptic feedback on record selection"
+    ],
+    "rights": "INTERNAL_EVALUATION_ONLY"
+  }
+}

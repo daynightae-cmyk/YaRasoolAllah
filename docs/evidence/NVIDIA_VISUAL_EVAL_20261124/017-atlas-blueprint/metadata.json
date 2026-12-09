@@ -1,0 +1,58 @@
+{
+  "jobId": "017-atlas-blueprint",
+  "model": "local-authorship",
+  "endpoint": "none (no NVIDIA call for architecture facts per 00_START_HERE.md)",
+  "format": "svg+json+md",
+  "bytes": null,
+  "sha256": null,
+  "path": "K:\\Knoux Projects\\YaRasoolAllah\\YRA_INTERNAL_NVIDIA_EVAL\\017-atlas-blueprint\\",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "generatedAt": "2026-11-24T09:45:00Z",
+  "files": [
+    "blueprint.svg",
+    "component-map.json",
+    "implementation-notes.md",
+    "prompt.txt",
+    "metadata.json",
+    "status.json",
+    "review.md"
+  ],
+  "nvidiaCall": false,
+  "reason": "SVG/Mermaid diagrams written from actual source code labels — image generation optional only for supporting art, not architecture facts (00_START_HERE.md)",
+  "route": "/atlas",
+  "sourceFiles": [
+    "client/src/visual-golden/pages/AtlasPage.tsx",
+    "client/src/visual-golden/components/atlas/LivingTerrainTheatre.tsx",
+    "client/src/visual-golden/data/living-atlas.ts",
+    "client/src/visual-golden/services/atlas.ts",
+    "client/src/visual-golden/services/atlas-seerah.ts",
+    "client/src/visual-golden/services/atlas-terrain.ts",
+    "client/src/visual-golden/components/three/InteriorScene3D.tsx",
+    "client/src/visual-golden/components/three/interior-engine.ts",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/App.tsx"
+  ],
+  "unresolvedRefs": [
+    "client/src/visual-golden/services/atlas-seerah.ts",
+    "client/src/visual-golden/services/atlas-terrain.ts"
+  ],
+  "atlasNodes": [
+    {"id": "مكة المكرمة", "layout": [44, 78]},
+    {"id": "المدينة المنورة", "layout": [48, 50]},
+    {"id": "بدر", "layout": [34, 60]},
+    {"id": "جبل أحد", "layout": [52, 42]},
+    {"id": "غار حراء", "layout": [56, 82]},
+    {"id": "غار ثور", "layout": [38, 84]},
+    {"id": "قباء", "layout": [54, 56]},
+    {"id": "الأبواء", "layout": [40, 68]},
+    {"id": "جبل الصفا", "layout": [48, 74]}
+  ],
+  "livingCampaigns": [
+    {"id": "badr", "nameAr": "غزوة بدر", "markers": 5, "phases": 3, "overlays": 2},
+    {"id": "uhud", "nameAr": "غزوة أحد", "markers": 4, "phases": 3, "overlays": 2},
+    {"id": "khandaq", "nameAr": "غزوة الخندق", "markers": 5, "phases": 3, "overlays": 3},
+    {"id": "fath", "nameAr": "فتح مكة", "markers": 5, "phases": 3, "overlays": 2}
+  ],
+  "certaintyLevels": ["named-place", "approximate", "disputed", "schematic"],
+  "weatherStates": ["rain-afterglow", "clear-dawn", "dust-afternoon", "granite-shadow", "frost-wind", "night-gale", "lamps-approach", "amnesty-dawn"]
+}

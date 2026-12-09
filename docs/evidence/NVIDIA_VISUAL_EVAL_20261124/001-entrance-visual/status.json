@@ -1,0 +1,29 @@
+{
+  "jobId": "001-entrance-visual",
+  "state": "REVIEWED",
+  "formatValidated": true,
+  "magicBytes": "FFD8FF",
+  "format": "jpeg",
+  "bytes": 320444,
+  "sha256": "b86fd4a5a7b1cdfcb54c60f35d801e2ff8e38da5bb481e6fae0d478f2c6c2f51",
+  "reviewStatus": "REVIEWED",
+  "reviewDefects": [
+    "Rendered Arabic text on left side and bottom carpet violates clean unoccupied text-region requirement",
+    "Garbled/nonsensical Arabic text could be mistaken for fabricated sacred text or branding",
+    "No clean empty regions for hero title/subtitle/description/navigation DOM overlay",
+    "Text is baked into image rather than left for DOM overlay per HomePage.tsx structure"
+  ],
+  "matchingElements": [
+    "Monumental warm limestone entrance with arched stone portal",
+    "Carved wooden double doors with geometric/arabesque carving and brass filigree",
+    "Stone floor with central green carpet runner matching DoorSimulation3D carpetTexture",
+    "Date palms through left archway matching courtyard intent",
+    "Warm golden-hour light with volumetric dust matching key/fill/inner lighting",
+    "One clear centered eye-level camera matching camera.position (0, 1.68, 4.35)",
+    "Three-layer composition: foreground carpet, midground doors, background courtyard arcade",
+    "16:9 cinematic architectural photography style"
+  ],
+  "elementLevelDifferencesVsApproved": 10,
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "nextAction": "Continue to job 002-entrance-blueprint (locally authored SVG/Mermaid architectural diagram from source code, no NVIDIA call needed)"
+}

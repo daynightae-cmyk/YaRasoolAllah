@@ -1,0 +1,23 @@
+{
+  "jobId": "005-library-blueprint",
+  "state": "REVIEWED",
+  "formatValidated": true,
+  "format": "svg+json+md",
+  "reviewStatus": "REVIEWED",
+  "reviewDefects": [],
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "nextAction": "Continue to job 006-library-interaction (locally authored SVG/Mermaid interaction state diagram — no NVIDIA call for architecture facts)",
+  "files": {
+    "blueprint.svg": "Annotated architectural blueprint SVG — DOM vs Three.js boundary, composition zones Z1/Z2/Z3, camera frustum, material IDs, lighting, shelves, reading desk, view state machine, responsive constraints, legend, alt text",
+    "component-map.json": "Machine-readable component map — 12 components with path, symbol, kind, events, data, assets, notes, observed/unresolved status, asset inventory, DOM/Three.js/shared boundary map",
+    "implementation-notes.md": "Camera/coordinate system, texture/LOD policy, view state machine, interaction anchors, fallbacks, acceptance criteria, risks, production asset requirements, unresolved refs"
+  },
+  "sourceFiles": [
+    "client/src/visual-golden/pages/LibraryPage.tsx",
+    "client/src/visual-golden/components/library/Library3D.tsx",
+    "client/src/visual-golden/components/library/CatalogShelfHall.tsx",
+    "client/src/visual-golden/components/library/ManuscriptGallery.tsx",
+    "client/src/visual-golden/components/three/three-runtime.ts"
+  ],
+  "testEvidence": "Not executed — generation-only phase. QA scenarios to be documented in job 006."
+}

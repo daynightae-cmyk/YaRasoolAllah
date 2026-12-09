@@ -1,0 +1,144 @@
+{
+  "jobId": "003-entrance-interaction",
+  "route": "/",
+  "stateMachine": {
+    "name": "DoorPhase",
+    "source": "client/src/visual-golden/components/entry/DoorSimulation3D.tsx",
+    "implemented": true,
+    "states": [
+      {
+        "id": "light",
+        "label": "light",
+        "entry": "component mounts when active && phase !== 'entered'",
+        "exit": "2300ms timer → door",
+        "triggers": [
+          { "on": "timer 2300ms", "to": "door", "action": "setPhase('door')" },
+          { "on": "keydown Enter", "to": "door", "action": "setPhase('door')", "guard": "phase === 'light'" },
+          { "on": "keydown Escape", "to": "exiting", "action": "setPhase('exiting')", "guard": "phase !== 'entered'" }
+        ],
+        "uiVisible": ["nameBlock", "lightCaption"],
+        "uiHidden": ["doorPrompt"],
+        "threejsActive": true
+      },
+      {
+        "id": "door",
+        "label": "door",
+        "entry": "setPhase('door') from light",
+        "exit": "handleOpen() or handleSkip()",
+        "triggers": [
+          { "on": "handleOpen() / click primaryButton", "to": "opening", "action": "audio.creak() · setPhase('opening') · schedule threshold() at 1450ms" },
+          { "on": "handleSkip() / click skip button", "to": "exiting", "action": "setPhase('exiting') · schedule callback at 620ms" },
+          { "on": "keydown Escape", "to": "exiting", "action": "setPhase('exiting')" },
+          { "on": "auto-focus", "to": "door", "action": "primaryButtonRef.current.focus() after 0ms" }
+        ],
+        "uiVisible": ["nameBlock", "doorPrompt", "primaryButton"],
+        "uiHidden": ["lightCaption"],
+        "threejsActive": true
+      },
+      {
+        "id": "opening",
+        "label": "opening",
+        "entry": "setPhase('opening')",
+        "exit": "1650ms timer → exiting",
+        "triggers": [
+          { "on": "timer 1650ms", "to": "exiting", "action": "setPhase('exiting')" },
+          { "on": "keydown Escape", "to": "exiting", "action": "setPhase('exiting')" }
+        ],
+        "doorAnimation": "hinge.rotation.y 0 → 1.92 rad (ease exp(-delta*3.2))",
+        "glowOpacity": "0 → 0.9 (openRatio * 0.9)",
+        "innerLightIntensity": "0.6 → 26.6 (0.6 + openRatio * 26)",
+        "uiVisible": ["doorPrompt fading out"],
+        "threejsActive": true
+      },
+      {
+        "id": "exiting",
+        "label": "exiting",
+        "entry": "setPhase('exiting') from opening or Escape",
+        "exit": "730ms timer → entered",
+        "triggers": [
+          { "on": "timer 730ms", "to": "entered", "action": "setPhase('entered') · enteredRef.current() (onEntered)" },
+          { "on": "guard", "to": "entered", "action": "if already entered, stay entered" }
+        ],
+        "doorAnimation": "hinge.rotation.y 1.92 → 0 rad (close)",
+        "cameraDrift": "z → 4.35 (return)",
+        "uiVisible": ["overlay.exiting (opacity 0, pointer-events none)"],
+        "threejsActive": true
+      },
+      {
+        "id": "entered",
+        "label": "entered",
+        "entry": "setPhase('entered')",
+        "exit": "none (terminal)",
+        "triggers": [],
+        "uiVisible": [],
+        "uiHidden": ["all overlay content — component returns null"],
+        "threejsActive": false,
+        "result": "Route content mounts (HomePage inside VisualInstitutionShell)"
+      }
+    ],
+    "globalTriggers": [
+      { "on": "keydown Escape", "to": "exiting", "guard": "phase !== 'entered'", "appliesTo": ["light", "door", "opening"] }
+    ],
+    "callbacks": {
+      "onEntered": "invoked after exiting→entered (730ms)",
+      "onCancel": "fallback callback if onEntered missing (used when cancel is triggered)"
+    },
+    "audioEvents": {
+      "chime": "ThresholdAudio.chime() — 392, 523.25, 659.25 Hz",
+      "creak": "ThresholdAudio.creak() — bandpass noise 310→82 Hz on handleOpen",
+      "threshold": "ThresholdAudio.threshold() — 261.63, 329.63, 392, 523.25 Hz scheduled at 1450ms"
+    }
+  },
+  "splashCeremony": {
+    "name": "SplashCeremony phase",
+    "source": "client/src/visual-golden/components/ceremony/SplashCeremony.tsx",
+    "implemented": true,
+    "states": [
+      { "id": "enter", "entry": "component mount", "exit": "1800ms → hold", "ui": ["void", "arch", "silhouette", "lanterns", "floor", "ribbons SVG", "stage with 보라빛 노을 / يا رسول الله / صلى الله عليه وسلم / YA RASOOL ALLAH"] },
+      { "id": "hold", "entry": "1800ms from enter", "exit": "4700ms → exit", "ui": "same as enter + skip button appears at 1300ms", "skipAvailable": true },
+      { "id": "exit", "entry": "4700ms from enter or skip button", "exit": "1350ms → onDone()", "ui": "exit animation", "onDoneCallback": "parent unmounts splash, mounts DoorSimulation3D" }
+    ],
+    "timings": { "skipButton": 1300, "holdStart": 1800, "exitStart": 4700, "finishAfterExit": 1350, "reducedMotionFinish": 350 }
+  },
+  "threeJsLifecycle": {
+    "name": "ThreeRuntime state",
+    "source": "client/src/visual-golden/components/three/three-runtime.ts",
+    "implemented": true,
+    "states": [
+      { "id": "idle", "entry": "constructor", "exit": "start() → starting" },
+      { "id": "starting", "entry": "start()", "exit": "build() success → running / fail → fallback" },
+      { "id": "running", "entry": "scene built", "exit": "setActive(false)/setPaused(true) → paused / context lost → context-lost" },
+      { "id": "paused", "entry": "inactive or paused", "exit": "setActive(true)/setPaused(false) → running" },
+      { "id": "context-lost", "entry": "webglcontextlost event", "exit": "webglcontextrestored → controlled state" },
+      { "id": "fallback", "entry": "build/frame error", "exit": "terminal (stopped=true)" },
+      { "id": "stopped", "entry": "stop()", "exit": "none" }
+    ],
+    "graphicsTiers": {
+      "low": { "pixelRatio": 1, "fps": 30, "shadows": false, "dustCount": 48 },
+      "balanced": { "pixelRatio": 1.25, "fps": 45, "shadows": false, "dustCount": 90 },
+      "high": { "pixelRatio": 1.5, "fps": 60, "shadows": true, "dustCount": 140 }
+    },
+    "shadowCondition": "motion === 'full' && graphicsTier === 'high'"
+  },
+  "aliases": {
+    "handleOpen": "DoorSimulation3D.handleOpen — audio.creak() + setPhase('opening')",
+    "handleSkip": "DoorSimulation3D.handleSkip — setPhase('exiting') + schedule callback",
+    "keydown Escape": "setPhase('exiting') any phase except entered",
+    "keydown Enter": "setPhase('door') light phase only",
+    "onEntered": "callback invoked after exiting→entered (730ms)",
+    "onCancel": "fallback callback if onEntered missing",
+    "primaryButton focus": "auto-focus on door phase via primaryButtonRef (0ms timer)",
+    "sound toggle": "localStorage key 'yra-door-sound-v1', Volume2/VolumeX icons",
+    "camera drift": "x=sin(t*0.18)*0.055, z→4.35/2.9, y=1.68+sin(t*0.24)*0.012"
+  },
+  "notInSource": [
+    "touch-swipe door drag",
+    "WebXR",
+    "WebAudio device enumeration",
+    "back/forward route integration beyond wouter Link",
+    "persistent door phase across sessions",
+    "door collision mesh / physics",
+    "haptic feedback"
+  ],
+  "rights": "INTERNAL_EVALUATION_ONLY"
+}

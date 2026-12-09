@@ -1,0 +1,44 @@
+{
+  "jobId": "005-library-blueprint",
+  "model": "local-authorship",
+  "endpoint": "none (no NVIDIA call for architecture facts per 00_START_HERE.md)",
+  "format": "svg+json+md",
+  "bytes": null,
+  "sha256": null,
+  "path": "K:\\Knoux Projects\\YaRasoolAllah\\YRA_INTERNAL_NVIDIA_EVAL\\005-library-blueprint\\",
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "generatedAt": "2026-11-24T08:49:00Z",
+  "files": [
+    "blueprint.svg",
+    "component-map.json",
+    "implementation-notes.md",
+    "prompt.txt",
+    "metadata.json",
+    "status.json",
+    "review.md"
+  ],
+  "nvidiaCall": false,
+  "reason": "SVG/Mermaid diagrams written from actual source code labels — image generation optional only for supporting art, not architecture facts (00_START_HERE.md)",
+  "routes": ["/library", "/library/work/:workId", "/digital-library", "/books"],
+  "sourceFiles": [
+    "client/src/visual-golden/pages/LibraryPage.tsx",
+    "client/src/visual-golden/components/library/Library3D.tsx",
+    "client/src/visual-golden/components/library/CatalogShelfHall.tsx",
+    "client/src/visual-golden/components/library/ManuscriptGallery.tsx",
+    "client/src/visual-golden/components/three/three-runtime.ts"
+  ],
+  "unresolvedRefs": [
+    "client/src/visual-golden/services/library-3d.ts",
+    "client/src/visual-golden/services/catalog-library.ts",
+    "client/src/visual-golden/services/library-catalog-presentation.ts",
+    "client/src/visual-golden/services/iiif.ts",
+    "client/src/visual-golden/lib/institution/store.ts",
+    "client/src/visual-golden/lib/institution/effective-motion.ts",
+    "client/src/visual-golden/lib/institution/device-capacity.ts",
+    "client/src/visual-golden/components/library/LibraryCatalog.tsx",
+    "client/src/visual-golden/components/library/CatalogReadingChamber.tsx",
+    "client/src/visual-golden/components/library/ManuscriptReader.tsx",
+    "client/src/visual-golden/components/library/LibraryDomainShelves.tsx",
+    "client/src/visual-golden/components/library/LibraryLivingShelf.tsx"
+  ]
+}

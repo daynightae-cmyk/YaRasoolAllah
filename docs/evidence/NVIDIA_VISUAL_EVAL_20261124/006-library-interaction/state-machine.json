@@ -1,0 +1,151 @@
+{
+  "jobId": "006-library-interaction",
+  "route": "/library; /library/work/:workId; /digital-library; /books",
+  "stateMachine": {
+    "name": "LibraryView",
+    "source": "client/src/visual-golden/pages/LibraryPage.tsx",
+    "implemented": true,
+    "states": [
+      {
+        "id": "library3d",
+        "label": "library3d",
+        "entry": "viewChoice === 'library3d' || (auto && !reduced && !lowCapacity)",
+        "exit": "viewChoice changes or query.length > 1",
+        "triggers": [
+          { "on": "viewChoice='library3d'", "to": "library3d", "action": "mount Library3D inside Suspense" },
+          { "on": "query.length > 1", "to": "shelves", "action": "setViewChoice('shelves')" },
+          { "on": "viewChoice='shelves'", "to": "shelves", "action": "unmount Library3D, mount CatalogShelfHall" },
+          { "on": "viewChoice='catalog'", "to": "catalog", "action": "mount LibraryCatalog" }
+        ],
+        "uiVisible": ["Library3D (Three.js hall)", "OrbitControls", "mode switch button (pressed)"],
+        "uiHidden": ["CatalogShelfHall", "LibraryCatalog"],
+        "threejsRequired": true,
+        "guard": "motion !== 'reduced' && !lowCapacity"
+      },
+      {
+        "id": "shelves",
+        "label": "shelves",
+        "entry": "viewChoice='shelves' or autoView resolves to shelves",
+        "exit": "viewChoice changes",
+        "triggers": [
+          { "on": "viewChoice='shelves'", "to": "shelves", "action": "mount CatalogShelfHall" },
+          { "on": "enterDomain(category)", "to": "shelves", "action": "setShelfDomain(category) · setCatalogCategory(category)" },
+          { "on": "browseFromScene(category)", "to": "shelves", "action": "from 3D hall → setViewChoice('shelves')" },
+          { "on": "viewChoice='library3d'", "to": "library3d", "action": "mount Library3D" },
+          { "on": "viewChoice='catalog'", "to": "catalog", "action": "mount LibraryCatalog" }
+        ],
+        "uiVisible": ["CatalogShelfHall", "domain gateways", "book spines", "pagination", "search input"],
+        "uiHidden": ["Library3D", "LibraryCatalog"],
+        "threejsRequired": false
+      },
+      {
+        "id": "catalog",
+        "label": "catalog",
+        "entry": "initialWorkId present OR viewChoice='catalog'",
+        "exit": "viewChoice changes",
+        "triggers": [
+          { "on": "initialWorkId", "to": "catalog", "action": "LibraryCatalog with initialWorkId" },
+          { "on": "viewChoice='catalog'", "to": "catalog", "action": "mount LibraryCatalog" },
+          { "on": "openReader(work)", "to": "reader", "action": "setOpenWork(work) · mount CatalogReadingChamber" }
+        ],
+        "uiVisible": ["LibraryCatalog", "tabular researcher view", "canReadTextInside gate"],
+        "uiHidden": ["Library3D", "CatalogShelfHall"],
+        "threejsRequired": false
+      },
+      {
+        "id": "reader",
+        "label": "CatalogReadingChamber",
+        "entry": "openReader(work) from catalog or shelves",
+        "exit": "onClose() → setOpenWork(null)",
+        "triggers": [
+          { "on": "onClose()", "to": "catalog", "action": "setOpenWork(null)" },
+          { "on": "openReader(work)", "to": "reader", "action": "replace openWork" }
+        ],
+        "uiVisible": ["CatalogReadingChamber"],
+        "data": ["recordReadingProgress(surface:'library', path:'/library/work/:id')"],
+        "threejsRequired": false
+      }
+    ],
+    "autoResolution": {
+      "logic": "autoView = motion === 'reduced' || lowCapacity ? 'shelves' : 'library3d'",
+      "trigger": "viewChoice === 'auto'",
+      "result": "reduced motion or low-capacity device → shelves view"
+    },
+    "entryFlow": [
+      { "step": 1, "action": "Route '/library' matches", "component": "LibraryPage" },
+      { "step": 2, "action": "SectionEntry3D wing='library' door threshold animates", "component": "SectionEntry3D" },
+      { "step": 3, "action": "Door completes → libraryContent mounts", "component": "LibraryPage" },
+      { "step": 4, "action": "autoView resolves (reduced/lowCapacity → shelves)", "component": "LibraryPage" },
+      { "step": 5, "action": "Catalog payload loads (10.7 MB, once, in memory)", "component": "loadFullLibraryCatalog()" }
+    ]
+  },
+  "shelfHall": {
+    "name": "CatalogShelfHall",
+    "source": "client/src/visual-golden/components/library/CatalogShelfHall.tsx",
+    "implemented": true,
+    "states": ["loading", "error", "ready"],
+    "transitions": [
+      { "on": "loadFullLibraryCatalog() success", "from": "loading", "to": "ready", "action": "setPayload(data)" },
+      { "on": "loadFullLibraryCatalog() error", "from": "loading", "to": "error", "action": "setError(message)" },
+      { "on": "window.location.reload()", "from": "error", "to": "loading", "action": "retry" },
+      { "on": "setCategory(key)", "from": "ready", "to": "ready", "action": "filter works by category, reset page=1" },
+      { "on": "setSubcategory(key)", "from": "ready", "to": "ready", "action": "filter works by subcategory" },
+      { "on": "setPage(n)", "from": "ready", "to": "ready", "action": "slice pageWorks (PAGE_SIZE=96)" },
+      { "on": "query change", "from": "ready", "to": "ready", "action": "re-filter workMatches, reset page=1" }
+    ],
+    "spineStyle": {
+      "color": "SPINE_COLORS[hashWorkId(work.id) % 8]",
+      "height": "142 + (hash % 54) px",
+      "width": "50 + (hash % 20) px"
+    },
+    "readableCount": "payload.works.filter(canReadTextInside).length"
+  },
+  "manuscriptGallery": {
+    "name": "ManuscriptGallery (IIIF — dirty, protected)",
+    "source": "client/src/visual-golden/components/library/ManuscriptGallery.tsx",
+    "implemented": true,
+    "states": ["idle", "provider_blocked"],
+    "transitions": [
+      { "on": "source.state === 'provider_blocked'", "from": "idle", "to": "provider_blocked", "action": "show ShieldAlert + 'HTTP 403' + retry button" },
+      { "on": "onOpen(source)", "from": "idle", "to": "reader", "action": "open ManuscriptReader (IIIF, no copy, no record)" },
+      { "on": "retry", "from": "provider_blocked", "to": "idle", "action": "recheck availability" }
+    ],
+    "externalLink": "sourceUrl → new tab (ExternalLink icon)",
+    "arabicLabels": { "title": "قاعة المخطوطات المصورة", "live": "فحص مباشر عند الفتح", "blocked": "آخر حالة معروفة: HTTP 403", "open": "افتح وافحص الإتاحة", "retry": "أعد فحص الإتاحة", "source": "المصدر الأصلي" },
+    "protectionStatus": "DIRTY — do not modify"
+  },
+  "readerDeepLink": {
+    "name": "Reader deep link /library/work/:workId",
+    "source": "client/src/visual-golden/pages/LibraryPage.tsx",
+    "implemented": true,
+    "flow": [
+      { "step": "Route /library/work/:workId matches", "component": "LibraryWorkRoute → VisualLibraryPage(initialWorkId)" },
+      { "step": "LibraryPage view='catalog' directly", "component": "LibraryPage" },
+      { "step": "LibraryCatalog renders with initialWorkId", "component": "LibraryCatalog" },
+      { "step": "openReader(work) → setOpenWork(work)", "component": "LibraryPage" },
+      { "step": "recordReadingProgress(surface:'library', path:'/library/work/:id')", "component": "institution store" },
+      { "step": "CatalogReadingChamber mounts", "component": "CatalogReadingChamber" },
+      { "step": "onClose() → setOpenWork(null)", "component": "CatalogReadingChamber" }
+    ]
+  },
+  "aliases": {
+    "openReader": "LibraryPage.openReader — setOpenWork + recordReadingProgress",
+    "enterDomain": "LibraryPage.enterDomain — setShelfDomain + setCatalogCategory + setViewChoice('shelves')",
+    "onSearchChange": "LibraryPage.onSearchChange — setQuery + switch library3d→shelves if len>1",
+    "browseFromScene": "LibraryPage.browseFromScene — from 3D hall → setViewChoice('shelves')",
+    "raycast hit": "Library3D SceneBookHit(work, x, y, z, w, h, d) → onOpenWork(work)",
+    "workMatches": "CatalogShelfHall.workMatches — normalized title/author/category/subcategory search",
+    "canReadTextInside": "catalog-library gate — determines readableCount",
+    "hashWorkId": "catalog-library — determines spine color/height/width"
+  },
+  "notInSource": [
+    "touch-swipe book drag in 3D hall",
+    "WebXR navigation",
+    "persistent library view across sessions",
+    "book collision physics",
+    "haptic feedback",
+    "offline catalog cache",
+    "3D-to-2D drag-and-drop book transfer"
+  ],
+  "rights": "INTERNAL_EVALUATION_ONLY"
+}

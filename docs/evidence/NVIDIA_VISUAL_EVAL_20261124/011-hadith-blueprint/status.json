@@ -1,0 +1,26 @@
+{
+  "jobId": "011-hadith-blueprint",
+  "state": "REVIEWED",
+  "formatValidated": true,
+  "format": "svg+json+md",
+  "reviewStatus": "REVIEWED",
+  "reviewDefects": [],
+  "rights": "INTERNAL_EVALUATION_ONLY",
+  "nextAction": "Continue to job 012-hadith-interaction (locally authored SVG/Mermaid interaction state diagram — no NVIDIA call for architecture facts)",
+  "files": {
+    "blueprint.svg": "Annotated architectural blueprint SVG — DOM vs Three.js boundary, composition zones Z1/Z2/Z3, camera frustum, material IDs, lighting, furnishings (desk, rehal, blank manuscript, inkwell, quill, magnifier, scroll, chair, binding walls), station beacons, lighting, DOM overlay, view lifecycle, responsive constraints, legend, alt text",
+    "component-map.json": "Machine-readable component map — 10 components with path, symbol, kind, events, data, assets, notes, observed/unresolved status, asset inventory, DOM/Three.js/shared boundary map, hadith-archive node positions",
+    "implementation-notes.md": "Camera/coordinate system, scene geometry, materials, lighting, sanctuary furnishings, view state, data model, keyboard, fallbacks, acceptance criteria, risks, production asset requirements"
+  },
+  "sourceFiles": [
+    "client/src/visual-golden/pages/HadithPage.tsx",
+    "client/src/visual-golden/components/hadith/HadithArchive3D.tsx",
+    "client/src/visual-golden/components/three/InteriorScene3D.tsx",
+    "client/src/visual-golden/components/three/interior-engine.ts",
+    "client/src/visual-golden/services/interior-scenes.ts",
+    "client/src/visual-golden/components/three/three-runtime.ts",
+    "client/src/visual-golden/services/hadith.ts",
+    "client/src/App.tsx"
+  ],
+  "testEvidence": "Not executed — generation-only phase. QA scenarios to be documented in job 012."
+}

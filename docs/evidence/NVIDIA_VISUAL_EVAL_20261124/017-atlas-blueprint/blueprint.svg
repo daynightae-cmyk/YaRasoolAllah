@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Atlas blueprint: /atlas route — DOM vs Three.js boundary, camera, materials, lighting, stations, relief map, markers, overlays, overlays SVG, view state machine">
+  <defs>
+    <style>
+      .bg { fill: #0a0e0c; }
+      .zone { fill: none; stroke: rgba(212,160,23,0.35); stroke-width: 2; stroke-dasharray: 6 6; }
+      .zone-fill { fill: rgba(212,160,23,0.06); }
+      .boundary { fill: none; stroke: #d4a017; stroke-width: 3; stroke-linejoin: round; }
+      .boundary-dom { stroke: #4ade80; stroke-width: 2.5; stroke-dasharray: 8 5; }
+      .boundary-three { stroke: #f59e0b; stroke-width: 2.5; stroke-dasharray: 4 6; }
+      .camera { fill: none; stroke: #fff; stroke-width: 2; marker-end: url(#camArrow); }
+      .frustum { fill: none; stroke: rgba(255,255,255,0.35); stroke-width: 1.5; stroke-dasharray: 3 4; }
+      .label { font-family: "Cairo", "Segoe UI", sans-serif; font-size: 13px; fill: #f6efdc; }
+      .label-dom { fill: #4ade80; font-weight: 700; }
+      .label-three { fill: #d4a017; font-weight: 700; }
+      .label-header { font-size: 16px; fill: #d4a017; font-weight: 800; letter-spacing: 0.06em; }
+      .label-sub { font-size: 11px; fill: rgba(246,239,220,0.7); }
+      .pin { fill: #d4a017; stroke: #171006; stroke-width: 1.5; stroke-linejoin: round; }
+      .pin-label { font-size: 10px; fill: #171006; font-weight: 800; text-anchor: middle; dominant-baseline: middle; }
+      .mesh { fill: #2a332c; stroke: #5a3d22; stroke-width: 1.5; }
+      .mesh-relief { fill: #4a5d52; stroke: #2d4038; stroke-width: 1.5; }
+      .mesh-map { fill: #e6d5a8; stroke: #d4a017; stroke-width: 1; }
+      .mesh-marker { fill: #d4a017; stroke: #171006; stroke-width: 1.5; }
+      .mesh-stone { fill: #0e2a26; stroke: #5a3d22; stroke-width: 1.5; }
+      .mesh-wall { fill: #1c2b2a; stroke: #5a3d22; stroke-width: 1.5; }
+      .callout-line { stroke: #d4a017; stroke-width: 1.5; stroke-dasharray: 4 4; marker-end: url(#calloutArrow); }
+      .legend-box { fill: #11150f; stroke: rgba(212,160,23,0.4); stroke-width: 1.5; rx: 6; }
+      .legend-swatch { stroke-width: 2; stroke-linecap: round; }
+      .alt-text { font-size: 11px; fill: rgba(246,239,220,0.55); font-style: italic; }
+    </style>
+    <marker id="camArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L0,10 L10,5 Z" fill="#fff"/>
+    </marker>
+    <marker id="calloutArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 Z" fill="#d4a017"/>
+    </marker>
+    <linearGradient id="gradRelief" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a5d52"/>
+      <stop offset="100%" stop-color="#2d4038"/>
+    </linearGradient>
+    <linearGradient id="gradParchment" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e6d5a8"/>
+      <stop offset="100%" stop-color="#d4c396"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="bg" width="1600" height="900"/>
+  <text x="24" y="34" class="label-header">017-atlas-blueprint — Route /atlas · Ya Rasool Allah historical atlas</text>
+  <text x="24" y="54" class="label-sub">Source-driven architectural blueprint · DOM vs Three.js boundary · Actual labels from AtlasPage.tsx · LivingTerrainTheatre.tsx · living-atlas.ts · atlas.ts · atlas-seerah.ts · interior-engine.ts</text>
+
+  <!-- ==================== COMPOSITION ZONES ==================== -->
+  <g id="zones">
+    <rect x="120" y="620" width="560" height="240" class="zone-fill"/>
+    <rect x="120" y="620" width="560" height="240" class="zone"/>
+    <text x="140" y="645" class="label label-dom">Z1 · FOREGROUND</text>
+    <text x="140" y="662" class="label-sub">Relief map surface · brass pins · compass · magnifier · era rail · place filter chips · lower deck cards</text>
+
+    <rect x="720" y="280" width="460" height="540" class="zone-fill"/>
+    <rect x="720" y="280" width="460" height="540" class="zone"/>
+    <text x="740" y="305" class="label label-three">Z2 · MIDGROUND</text>
+    <text x="740" y="322" class="label-sub">Topographic layers · marker pins · campaign theatre frame · living plate · overlay SVG paths · station beacons</text>
+
+    <rect x="1220" y="140" width="360" height="680" class="zone-fill"/>
+    <rect x="1220" y="140" width="360" height="680" class="zone"/>
+    <text x="1240" y="165" class="label label-three">Z3 · BACKGROUND</text>
+    <text x="1240" y="182" class="label-sub">Arched window · mosque dome silhouette · courtyard · twilight sky · hero plate · hero lead</text>
+  </g>
+
+  <!-- ==================== THREE.JS SCENE (meshes) ==================== -->
+  <g id="three-scene" transform="translate(740, 260)">
+    <!-- Relief map surface -->
+    <path d="M-420,460 Q-200,380 20,420 Q460,380 700,460 Q460,580 20,580 Q-200,580 -420,540 Z" class="mesh mesh-relief"/>
+    <text x="-400" y="478" class="label label-three">relief map · parchment surface · raised-terrain artistic plate · no geographic coordinates</text>
+
+    <!-- Overlay SVG paths (trench/harrah/wadi/basin/ridge) -->
+    <path d="M-300,440 Q-200,400 -100,430 Q0,450 100,440 Q200,420 300,450 Z" fill="none" stroke="#5a3d22" stroke-width="2"/>
+    <text x="-290" y="390" class="label label-three">overlay paths · SVG SVG element inside stage · ridge/wadi/harrah/trench/basin · labelAr text in DOM overlay, not painted</text>
+
+    <!-- Marker pins (blank, no labels painted) -->
+    <g fill="#d4a017">
+      <circle cx="-260" cy="470" r="6"/>
+      <circle cx="-200" cy="490" r="6"/>
+      <circle cx="-140" cy="460" r="6"/>
+      <circle cx="-80" cy="500" r="6"/>
+      <circle cx="-20" cy="480" r="6"/>
+      <circle cx="60" cy="510" r="6"/>
+      <circle cx="140" cy="470" r="6"/>
+      <circle cx="220" cy="495" r="6"/>
+      <circle cx="300" cy="480" r="6"/>
+      <circle cx="380" cy="505" r="6"/>
+    </g>
+    <text x="-260" y="448" class="label-sub">marker pins · blank brass pins · no text painted · certainty label in DOM only</text>
+
+    <!-- Campaign theatre frame -->
+    <rect x="-340" y="280" width="700" height="200" fill="none" stroke="#d4a017" stroke-width="2"/>
+    <text x="-330" y="300" class="label label-three">campaign theatre frame · LivingTerrainTheatre viewport · plate image · grade overlay · contours · weather sheet</text>
+
+    <!-- Side walls -->
+    <rect x="-420" y="60" width="120" height="340" class="mesh mesh-wall" fill="url(#gradRelief)"/>
+    <rect x="300" y="60" width="120" height="340" class="mesh mesh-wall" fill="url(#gradRelief)"/>
+    <text x="-410" y="78" class="label label-three">wall · stone walls at arch sides</text>
+
+    <!-- Arch opening -->
+    <path d="M-300,460 Q0,60 300,460 Q300,380 0,400 Q-300,380 -300,460 Z" class="mesh" fill="rgba(212,160,23,0.15)" stroke="#d4a017" stroke-width="2"/>
+    <text x="-290" y="290" class="label label-three">arched opening · mosque dome silhouette through arch</text>
+    <text x="-290" y="304" class="label-sub">no fabricated coordinates · no invented place names painted</text>
+
+    <!-- Station beacons (atlas nodes) -->
+    <circle cx="-20" cy="340" r="14" fill="#d4a017" stroke="#171006" stroke-width="2"/>
+    <text x="-20" y="344" class="pin-label">N1</text>
+    <circle cx="-150" cy="300" r="14" fill="#d4a017" stroke="#171006" stroke-width="2"/>
+    <text x="-150" y="304" class="pin-label">N2</text>
+    <circle cx="110" cy="300" r="14" fill="#d4a017" stroke="#171006" stroke-width="2"/>
+    <text x="110" y="304" class="pin-label">N3</text>
+    <circle cx="20" cy="400" r="14" fill="#d4a017" stroke="#171006" stroke-width="2"/>
+    <text x="20" y="404" class="pin-label">N4</text>
+    <text x="-410" y="350" class="label-sub">station beacons · atlas nodes from atlas.ts · layout x/y are layout slots, NOT geographic coordinates</text>
+    <text x="-410" y="364" class="label-sub">nodes: مكة المكرمة(44,78) · المدينة المنورة(48,50) · بدر(34,60) · جبل أحد(52,42) · غار حراء(56,82) · غار ثور(38,84) · قباء(54,56) · الأبواء(40,68) · جبل الصفا(48,74)</text>
+  </g>
+
+  <!-- ==================== CAMERA & FRUSTUM ==================== -->
+  <g id="camera">
+    <circle cx="960" cy="130" r="14" fill="#fff" stroke="#d4a017" stroke-width="2"/>
+    <text x="960" y="135" class="pin-label">CAM</text>
+    <text x="980" y="120" class="label label-three">Camera · PerspectiveCamera · station-anchored eye level</text>
+    <text x="980" y="134" class="label-sub">zoom 1→1.7 · origin = selected marker x/y% · scale transform</text>
+    <text x="980" y="148" class="label-sub">no free flight · reduced-motion: instant jumps, discrete frames</text>
+
+    <path d="M960,130 L740,280 L740,740 Z" class="frustum"/>
+    <path d="M960,130 L1180,280 L1180,740 Z" class="frustum"/>
+    <path d="M740,280 L1180,280" class="frustum"/>
+    <path d="M740,740 L1180,740" class="frustum"/>
+    <text x="960" y="260" class="label label-three">View frustum · atlas zoom range 1→1.7 · origin pinned to selected marker</text>
+
+    <!-- Travel path -->
+    <path d="M-20,340 Q0,300 -150,300" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M-150,300 Q0,260 110,300" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M110,300 Q0,340 20,400" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="980" y="284" class="label-sub">marker-to-marker travel · origin shift on select · reduced-motion: instant jump</text>
+  </g>
+
+  <!-- ==================== LIGHTING ==================== -->
+  <g id="lighting">
+    <circle cx="960" cy="320" r="10" fill="#ffb45e" stroke="#fff" stroke-width="2"/>
+    <text x="975" y="318" class="label label-three">lanternLight · PointLight(#ffb45e) · warm brass lantern glow</text>
+    <text x="975" y="332" class="label-sub">lamp-driven intensity · weather-dependent lighting</text>
+    <circle cx="960" cy="360" r="10" fill="#ffdba0" stroke="#fff" stroke-width="2"/>
+    <text x="975" y="358" class="label label-three">windowSun · DirectionalLight(#ffdba0) through arched window</text>
+    <circle cx="960" cy="400" r="10" fill="#2a4a42" stroke="#fff" stroke-width="2"/>
+    <text x="975" y="398" class="label label-three">ambient · HemisphereLight</text>
+    <text x="960" y="424" class="label label-three">weather states: rain-afterglow / clear-dawn / dust-afternoon / granite-shadow / frost-wind / night-gale / lamps-approach / amnesty-dawn</text>
+    <text x="960" y="438" class="label-sub">WEATHER_LABEL per state · weather drives scene mood, not data</text>
+  </g>
+
+  <!-- ==================== DOM OVERLAY (React/CSS) ==================== -->
+  <g id="dom-overlay" transform="translate(50, 60)">
+    <rect x="0" y="0" width="1500" height="800" class="zone-fill" opacity="0.3"/>
+    <rect x="0" y="0" width="1500" height="800" class="boundary-dom"/>
+    <text x="20" y="28" class="label label-dom">DOM OVERLAY (React) — AtlasPage.tsx · governed text never in scene textures</text>
+
+    <rect x="10" y="40" width="460" height="70" class="legend-box"/>
+    <text x="22" y="62" class="label label-dom">PageHero (wing='atlas', compact)</text>
+    <text x="22" y="78" class="label-sub">title 'الأطلس التاريخي الإسلامي' · subtitle · description · ATLAS_WORLD_PLATE /worlds/atlas.webp</text>
+    <text x="22" y="94" class="label-sub">ATLAS_COUNTS.nodes · LIVING_CAMPAIGNS.length · SEERAH_DATABASE_COUNTS.events · eras</text>
+
+    <rect x="10" y="130" width="460" height="70" class="legend-box"/>
+    <text x="22" y="152" class="label label-dom">Era rail (SEERAH_DATABASE.eras)</text>
+    <text x="22" y="168" class="label-sub">eraId · eraPlaying · eraRail with count · setEraId / setEraPlaying · 4000ms interval · reduced-motion disables</text>
+
+    <rect x="10" y="220" width="460" height="70" class="legend-box"/>
+    <text x="22" y="242" class="label label-dom">Place filter chips (ATLAS_FILTERS)</text>
+    <text x="22" y="238" class="label-sub">all / battles / journey · filterNodes(filter) · ATLAS_NODES from SLOTS layout</text>
+    <text x="22" y="254" class="label-sub">placeId · setPlaceId · place · placeSeerah · placeEvents</text>
+
+    <rect x="10" y="310" width="460" height="100" class="legend-box"/>
+    <text x="22" y="332" class="label label-dom">Campaign theatre (LIVING_CAMPAIGNS)</text>
+    <text x="22" y="348" class="label-sub">campaignId · phaseIndex · markerId · zoom · phase · marker · campaignEvent</text>
+    <text x="22" y="364" class="label-sub">campaigns: بدر / أحد / الخندق / فتح مكة · phases with weather/hourLabel/witness</text>
+    <text x="22" y="380" class="label-sub">marker certainty: named-place / approximate / disputed / schematic</text>
+
+    <rect x="10" y="430" width="460" height="100" class="legend-box"/>
+    <text x="22" y="452" class="label label-dom">Immersive place view</text>
+    <text x="22" y="468" class="label-sub">immersivePlaceId · immersivePlace · immersiveSeerah · immersiveEvents</text>
+    <text x="22" y="484" class="label-sub">HIJAZ_PLATE /art/atlas-hero.webp · immersiveRef parallax CSS vars · immersiveSound wind bed</text>
+    <text x="22" y="500" class="label-sub">setImmersivePlaceId · closeImmersive · playPlaceChime · setWind</text>
+
+    <rect x="10" y="550" width="460" height="70" class="legend-box"/>
+    <text x="22" y="572" class="label label-dom">Observer 3D (TerrainTheatre3D)</text>
+    <text x="22" y="588" class="label-sub">observer3D · observerTerrain = atlasCampaignTerrain(campaign) · observerAvailable</text>
+    <text x="22" y="604" class="label-sub">observerEnter button · observerLoading fallback · observerFailed state</text>
+
+    <rect x="500" y="40" width="400" height="70" class="legend-box"/>
+    <text x="512" y="62" class="label label-dom">Lower deck</text>
+    <text x="512" y="78" class="label-sub">latestEvents · FEATURED_CAMPAIGNS · specialGrid (أطلس الغزوات / مواضع الغزوات / مواضع الرحلة / القاعدة الزمنية / فصول السيرة / مصادر الأطلس)</text>
+
+    <rect x="500" y="130" width="400" height="70" class="legend-box"/>
+    <text x="512" y="152" class="label label-dom">Float card (theatre mode)</text>
+    <text x="512" y="168" class="label-sub">marker.labelAr · marker.descriptionAr · witnessKind · witness.cite · campaignEvent · campaignChapterLink · campaignRecordHref</text>
+
+    <rect x="500" y="220" width="400" height="70" class="legend-box"/>
+    <text x="512" y="242" class="label label-dom">Float card (places mode)</text>
+    <text x="512" y="258" class="label-sub">place.name · place.mentions · watchBtn → openImmersive · placeSeerah · atlasPlaceDatabaseHref</text>
+  </g>
+
+  <!-- ==================== VIEW STATE ==================== -->
+  <g id="views" transform="translate(940, 420)">
+    <rect class="legend-box" x="0" y="0" width="600" height="140"/>
+    <text x="20" y="28" class="label-dom">Atlas view state (AtlasPage.tsx)</text>
+    <text x="20" y="46" class="label-sub">mode: theatre | places · campaignId · phaseIndex · markerId · zoom</text>
+    <rect x="20" y="60" width="180" height="50" fill="#4ade80" rx="4"/>
+    <text x="110" y="88" class="pin-label" fill="#171006">theatre</text>
+    <text x="20" y="104" class="label-sub">LivingTerrainTheatre · campaign phases · marker selection · zoom 1→1.7</text>
+    <rect x="220" y="60" width="180" height="50" fill="#c9a227" rx="4"/>
+    <text x="310" y="88" class="pin-label" fill="#171006">places</text>
+    <text x="220" y="104" class="label-sub">ATLAS_NODES · place filter · immersive place view</text>
+    <rect x="420" y="60" width="180" height="50" fill="#c9a227" rx="4"/>
+    <text x="510" y="88" class="pin-label" fill="#171006">immersive</text>
+    <text x="420" y="104" class="label-sub">full-screen place dialog · parallax · synthesized wind · Esc to close</text>
+    <text x="20" y="138" class="label-sub">StagePortal: portal to body fixed layer when stageExpanded · zoom · listener保持</text>
+  </g>
+
+  <!-- ==================== RESPONSIVE CONSTRAINTS ==================== -->
+  <g id="responsive" transform="translate(940, 580)">
+    <rect class="legend-box" x="0" y="0" width="600" height="120"/>
+    <text x="20" y="28" class="label-dom">Responsive constraints</text>
+    <rect x="20" y="42" width="260" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="64" class="label-sub">390×844 / 360×800: text regions stack RTL · map surface scales as bottom band</text>
+    <rect x="20" y="78" width="260" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="100" class="label-sub">RTL dir='ar': Arabic text regions · era rail vertical · filter chips wrap</text>
+    <rect x="20" y="114" width="260" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="136" class="label-sub">Reduced motion: era playing disabled · instant jumps · no parallax drift</text>
+  </g>
+
+  <!-- ==================== LEGEND ==================== -->
+  <g id="legend" transform="translate(50, 790)">
+    <rect class="legend-box" x="0" y="0" width="700" height="100"/>
+    <text x="20" y="24" class="label-header">LEGEND</text>
+    <line x1="20" y1="42" x2="60" y2="42" class="legend-swatch" stroke="#d4a017" stroke-width="3"/>
+    <text x="70" y="46" class="label">DOM/CSS boundary (React overlay)</text>
+    <line x1="20" y1="58" x2="60" y2="58" class="legend-swatch" stroke="#f59e0b" stroke-width="3"/>
+    <text x="70" y="62" class="label">Three.js mesh boundary (WebGL canvas)</text>
+    <line x1="20" y1="74" x2="60" y2="74" class="legend-swatch" stroke="rgba(212,160,23,0.35)" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="70" y="78" class="label">Composition zone</text>
+    <line x1="20" y1="90" x2="60" y2="90" class="legend-swatch" stroke="#fff" stroke-width="2" marker-end="url(#camArrow)"/>
+    <text x="70" y="94" class="label">Camera / frustum / travel path</text>
+  </g>
+
+  <text x="24" y="880" class="alt-text">Alt: Atlas blueprint showing route /atlas with three composition zones (foreground relief map surface/desk edge, midground topographic layers/marker pins/campaign theatre, background arched window/mosque dome/courtyard), camera frustum at station-anchored eye level with zoom 1→1.7, DOM overlay on left (PageHero, era rail, place filter chips, campaign theatre, immersive place view, observer 3D, lower deck, float cards), Three.js meshes on right (relief map surface, overlay SVG paths, marker pins, campaign theatre frame, side walls, arch opening, station beacons), atlas nodes from atlas.ts (مكة المكرمة/المدينة المنورة/بدر/جبل أحد/غار حراء/غار ثور/قباء/الأبواء/جبل الصפה with layout x/y layout slots NOT geographic coordinates), LIVING_CAMPAIGNS (بدر/أحد/الخندق/فتح مكة with phases/markers/overlays), lighting (lanternLight/windowSun/ambient/weather states), treasury lifecycle (theatre/places/immersive), and responsive constraints (390x844/360x800/RTL/reduced-motion). No depiction of any person. No coordinates or place names painted into geometry — all text in DOM overlay. All labels sourced from actual code.</text>
+</svg>

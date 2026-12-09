@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sources & Tafsir blueprint: /sources, /tafsir routes — DOM vs Three.js boundary, camera, materials, lighting, treasury furnishings, station nodes">
+  <defs>
+    <style>
+      .bg { fill: #0a0e0c; }
+      .zone { fill: none; stroke: rgba(212,160,23,0.35); stroke-width: 2; stroke-dasharray: 6 6; }
+      .zone-fill { fill: rgba(212,160,23,0.06); }
+      .boundary { fill: none; stroke: #d4a017; stroke-width: 3; stroke-linejoin: round; }
+      .boundary-dom { stroke: #4ade80; stroke-width: 2.5; stroke-dasharray: 8 5; }
+      .boundary-three { stroke: #f59e0b; stroke-width: 2.5; stroke-dasharray: 4 6; }
+      .camera { fill: none; stroke: #fff; stroke-width: 2; marker-end: url(#camArrow); }
+      .frustum { fill: none; stroke: rgba(255,255,255,0.35); stroke-width: 1.5; stroke-dasharray: 3 4; }
+      .label { font-family: "Cairo", "Segoe UI", sans-serif; font-size: 13px; fill: #f6efdc; }
+      .label-dom { fill: #4ade80; font-weight: 700; }
+      .label-three { fill: #d4a017; font-weight: 700; }
+      .label-header { font-size: 16px; fill: #d4a017; font-weight: 800; letter-spacing: 0.06em; }
+      .label-sub { font-size: 11px; fill: rgba(246,239,220,0.7); }
+      .pin { fill: #d4a017; stroke: #171006; stroke-width: 1.5; stroke-linejoin: round; }
+      .pin-label { font-size: 10px; fill: #171006; font-weight: 800; text-anchor: middle; dominant-baseline: middle; }
+      .mesh { fill: #2a332c; stroke: #5a3d22; stroke-width: 1.5; }
+      .mesh-rug { fill: #123f33; stroke: #0e2a26; stroke-width: 1.5; }
+      .mesh-desk { fill: #6e4e2c; stroke: #5a4026; stroke-width: 1.5; }
+      .mesh-book { fill: #f3e9d2; stroke: #d4a017; stroke-width: 1; }
+      .mesh-stone { fill: #0e2a26; stroke: #5a3d22; stroke-width: 1.5; }
+      .mesh-wall { fill: #1c2b2a; stroke: #5a3d22; stroke-width: 1.5; }
+      .mesh-glass { fill: #9fd8c4; stroke: #2a6a52; stroke-width: 1.5; fill-opacity: 0.22; }
+      .callout-line { stroke: #d4a017; stroke-width: 1.5; stroke-dasharray: 4 4; marker-end: url(#calloutArrow); }
+      .legend-box { fill: #11150f; stroke: rgba(212,160,23,0.4); stroke-width: 1.5; rx: 6; }
+      .legend-swatch { stroke-width: 2; stroke-linecap: round; }
+      .alt-text { font-size: 11px; fill: rgba(246,239,220,0.55); font-style: italic; }
+    </style>
+    <marker id="camArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L0,10 L10,5 Z" fill="#fff"/>
+    </marker>
+    <marker id="calloutArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L0,8 L8,4 Z" fill="#d4a017"/>
+    </marker>
+    <linearGradient id="gradWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c2b2a"/>
+      <stop offset="100%" stop-color="#0e2a26"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="bg" width="1600" height="900"/>
+  <text x="24" y="34" class="label-header">014-sources-tafsir-blueprint — Routes /sources, /tafsir · Ya Rasool Allah sources treasury</text>
+  <text x="24" y="54" class="label-sub">Source-driven architectural blueprint · DOM vs Three.js boundary · Actual labels from TafsirPage.tsx · SourcesPage.tsx · SourcesTreasury3D.tsx · InteriorScene3D.tsx · interior-engine.ts · interior-scenes.ts</text>
+
+  <!-- ==================== COMPOSITION ZONES ==================== -->
+  <g id="zones">
+    <rect x="120" y="620" width="560" height="240" class="zone-fill"/>
+    <rect x="120" y="620" width="560" height="240" class="zone"/>
+    <text x="140" y="645" class="label label-dom">Z1 · FOREGROUND</text>
+    <text x="140" y="662" class="label-sub">Reading desk · manuscript sheet + end rolls · wax seal + tassel · brass stamp · magnifier · inkwell + quill · stacked bindings · document bundle · audio/record card region</text>
+
+    <rect x="720" y="280" width="460" height="540" class="zone-fill"/>
+    <rect x="720" y="280" width="460" height="540" class="zone"/>
+    <text x="740" y="305" class="label label-three">Z2 · MIDGROUND</text>
+    <text x="740" y="322" class="label-sub">Card-catalog cabinet wall · drawer fronts + brass labels + ring pulls · verification shield + glass slab + marble pedestal · armillary · treasury station nodes</text>
+
+    <rect x="1220" y="140" width="360" height="680" class="zone-fill"/>
+    <rect x="1220" y="140" width="360" height="680" class="zone"/>
+    <text x="1240" y="165" class="label label-three">Z3 · BACKGROUND</text>
+    <text x="1240" y="182" class="label-sub">Pointed arch opening · archive shelves · distant courtyard · mosque dome silhouette · warm twilight sky</text>
+  </g>
+
+  <!-- ==================== THREE.JS SCENE (meshes) ==================== -->
+  <g id="three-scene" transform="translate(740, 260)">
+    <!-- Floor -->
+    <rect x="-420" y="460" width="840" height="120" class="mesh mesh-stone"/>
+    <text x="-400" y="478" class="label label-three">floor · PlaneGeometry(26,26) · ROOM=13 half-extent · vertexColors · receiveShadow</text>
+
+    <!-- Card-catalog cabinet wall (left) -->
+    <rect x="-410" y="120" width="15" height="340" class="mesh mesh-desk"/>
+    <rect x="-408" y="100" width="19" height="8" class="mesh" fill="#d4a017"/>
+    <rect x="-412" y="108" width="23" height="6" class="mesh mesh-desk"/>
+    <text x="-400" y="138" class="label label-three">cabinet wall · addSlab wood w=1.1 h=4.4 d=12.4 · gold cornice · crown slab</text>
+    <text x="-400" y="152" class="label-sub">CAB: x=-(ROOM-0.75) z=-1.6 w=1.1 d=12.4 h=4.4</text>
+
+    <!-- Drawer fronts (instanced 8x7=56) -->
+    <rect x="-390" y="150" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-380" y="150" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-370" y="150" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-360" y="150" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-390" y="170" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-380" y="170" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-370" y="170" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-360" y="170" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-390" y="190" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-380" y="190" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-370" y="190" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-360" y="190" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-390" y="210" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-380" y="210" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-370" y="210" width="8" height="14" class="mesh mesh-desk"/>
+    <rect x="-360" y="210" width="8" height="14" class="mesh mesh-desk"/>
+    <text x="-395" y="224" class="label-sub">drawer fronts: BoxGeometry(0.1,0.5,1.16) · 8 cols × 7 rows = 56 drawers</text>
+    <text x="-395" y="238" class="label-sub">open slots 8, 15 → blank ivory sheets peeking out (no text painted)</text>
+
+    <!-- Brass label plates + ring pulls -->
+    <rect x="-382" y="156" width="4" height="2" fill="#d4a017"/>
+    <circle cx="-380" cy="160" r="2" fill="#d4a017"/>
+    <text x="-370" y="226" class="label-sub">label plates BoxGeometry(0.03,0.24,0.66) · ring pulls TorusGeometry(0.07,0.016,6,16)</text>
+
+    <!-- Open slots with blank documents -->
+    <rect x="-392" y="168" width="12" height="4" fill="#e8d9b0"/>
+    <rect x="-392" y="172" width="12" height="4" fill="#e8d9b0"/>
+    <rect x="-392" y="176" width="12" height="4" fill="#e8d9b0"/>
+    <rect x="-392" y="180" width="12" height="4" fill="#e8d9b0"/>
+    <text x="-395" y="200" class="label-sub">blank document sheets · BoxGeometry(0.5,0.015,0.9) · no text painted into scene</text>
+
+    <!-- Manuscript-inspection desk (center) -->
+    <rect x="-100" y="460" width="200" height="70" class="mesh mesh-desk"/>
+    <rect x="-104" y="456" width="208" height="4" class="mesh" fill="#d4a017"/>
+    <rect x="-80" y="452" width="24" height="12" class="mesh mesh-desk"/>
+    <rect x="56" y="452" width="24" height="12" class="mesh mesh-desk"/>
+    <rect x="-40" y="460" width="12" height="34" class="mesh mesh-desk"/>
+    <rect x="28" y="460" width="12" height="34" class="mesh mesh-desk"/>
+    <text x="-90" y="478" class="label label-three">desk · addSlab wood w=5.0 d=2.4 h=0.98 · gold apron · 4 legs · emerald pad</text>
+    <text x="-90" y="492" class="label-sub">DESK: x=0 z=-3.0 w=5.0 d=2.4 h=0.98 · pos(0, 0.98, -3.0)</text>
+
+    <!-- Blank manuscript sheet + end rolls -->
+    <rect x="-140" y="430" width="76" height="4" class="mesh" fill="#e6d5a8"/>
+    <rect x="-140" y="426" width="4" height="48" class="mesh" fill="#e6d5a8"/>
+    <rect x="-132" y="426" width="4" height="48" class="mesh" fill="#e6d5a8"/>
+    <text x="-140" y="424" class="label label-three">manuscript (blank) · BoxGeometry(1.9,0.02,1.15) · aged sheet #e6d5a8</text>
+    <text x="-140" y="438" class="label-sub">rolls CylinderGeometry(0.09,0.09,1.2) ×2 · NO TEXT — DOM record card carries governed text</text>
+
+    <!-- Wax seal + tassel -->
+    <circle cx="-112" cy="448" r="5" fill="#8a1f24"/>
+    <rect x="-108" y="446" width="2" height="8" fill="#d4a017"/>
+    <text x="-108" y="444" class="label-sub">seal CylinderGeometry(0.12,0.13,0.045,14) · tassel ConeGeometry(0.045,0.22,8)</text>
+
+    <!-- Brass stamp -->
+    <circle cx="-78" cy="456" r="6" fill="#d4a017"/>
+    <rect x="-80" y="448" width="4" height="16" fill="#4a2c14"/>
+    <circle cx="-78" cy="444" r="3" fill="#4a2c14"/>
+    <text x="-80" y="452" class="label-sub">stamp: base Cylinder(0.13,0.15,0.06,14) · handle Cylinder(0.05,0.08,0.24,10) · knob Sphere(0.07)</text>
+
+    <!-- Magnifier -->
+    <circle cx="-220" cy="460" r="11" fill="#d4a017"/>
+    <circle cx="-220" cy="460" r="9" fill="#bcd8d2" fill-opacity="0.35"/>
+    <rect x="-228" y="468" width="4" height="24" fill="#5a4026"/>
+    <text x="-232" y="474" class="label-sub">magnifier · Torus(0.26,0.035) + Circle(0.24) glass + handle Cylinder</text>
+
+    <!-- Inkwell + quill -->
+    <circle cx="200" cy="456" r="7" fill="#d4a017"/>
+    <rect x="204" cy="452" width="2" height="14" fill="#f3e9d2"/>
+    <text x="206" y="452" class="label-sub">inkwell Cylinder(0.14,0.18,0.22,10) · quill ConeGeometry(0.05,0.95,6)</text>
+
+    <!-- Stacked bindings -->
+    <rect x="-230" y="430" width="46" height="6" fill="#14453a"/>
+    <rect x="-230" y="436" width="38" height="2" fill="#d4a017"/>
+    <rect x="-230" y="442" width="40" height="6" fill="#5a3d22"/>
+    <rect x="-230" y="448" width="33" height="2" fill="#d4a017"/>
+    <rect x="-230" y="454" width="34" height="6" fill="#7a1f24"/>
+    <rect x="-230" y="460" width="28" height="2" fill="#d4a017"/>
+    <text x="-230" y="468" class="label-sub">stacked bindings · 3 books · emerald/gold like reference art</text>
+
+    <!-- Document bundle (side bench) -->
+    <rect x="280" y="450" width="72" height="8" class="mesh mesh-desk"/>
+    <rect x="284" y="434" width="4" height="28" class="mesh mesh-desk"/>
+    <rect x="348" y="434" width="4" height="28" class="mesh mesh-desk"/>
+    <rect x="290" y="446" width="4" height="12" fill="#e6d5a8"/>
+    <rect x="310" y="446" width="4" height="12" fill="#e6d5a8"/>
+    <rect x="330" y="446" width="4" height="12" fill="#e6d5a8"/>
+    <text x="282" y="472" class="label-sub">document bundle · bench addSlab wood · rolls Cylinder(0.08,0.08,0.95,10) ×3</text>
+
+    <!-- Verification shield: marble pedestal + glass slab + gold shield + check + laurel -->
+    <rect x="380" y="330" width="60" height="40" fill="#123f33"/>
+    <rect x="384" y="326" width="52" height="4" class="mesh" fill="#d4a017"/>
+    <rect x="384" y="366" width="52" height="4" class="mesh" fill="#d4a017"/>
+    <rect x="386" y="362" width="48" height="8" fill="#5a3d22"/>
+    <rect x="390" y="346" width="44" height="24" class="mesh-glass"/>
+    <rect x="392" y="338" width="40" height="4" class="mesh" fill="#d4a017"/>
+    <rect x="392" y="374" width="40" height="4" class="mesh" fill="#d4a017"/>
+    <rect x="386" y="346" width="4" height="24" class="mesh" fill="#d4a017"/>
+    <rect x="426" y="346" width="4" height="24" class="mesh" fill="#d4a017"/>
+    <path d="M410,348 Q414,344 416,342 Q416,350 410,358 Q404,358 406,350 410,348 Z" fill="#d4a017"/>
+    <text x="382" y="334" class="label label-three">verification shield · marble pedestal emerald · glass slab BoxGeometry(1.15,1.35,0.1)</text>
+    <text x="382" y="348" class="label-sub">shield outline ExtrudeGeometry pure geometry · check mark two gold bars · laurel leaves Sphere(0.045)</text>
+    <text x="382" y="362" class="label-sub">shieldLight PointLight(#ffd27a,1.1,7,2) · lamp-driven glow breathe</text>
+
+    <!-- Armillary (pedestal between cabinet and desk) -->
+    <rect x="-340" y="430" width="32" height="44" fill="#5a3d22"/>
+    <rect x="-336" y="426" width="40" height="4" class="mesh" fill="#d4a017"/>
+    <circle cx="-316" cy="424" r="10" fill="#d4a017" fill-opacity="0.3"/>
+    <circle cx="-316" cy="424" r="10" fill="none" stroke="#d4a017" stroke-width="1"/>
+    <text x="-340" y="422" class="label-sub">armillary · stone pedestal · gold rings Torus(0.48,0.028,8,36) ×3 axes · axis Cylinder</text>
+    <text x="-340" y="436" class="label-sub">contemplative motion full-only · rotation.y delta · shield glow breathe</text>
+
+    <!-- Reading lights -->
+    <circle x="382" cy="322" r="8" fill="#ffd27a"/>
+    <text x="390" y="324" class="label-sub">shieldLight · catalogLight · catalogFill · cornerLight · deskLight · all PointLight #ffc27a/#ffd27a</text>
+  </g>
+
+  <!-- ==================== CAMERA & FRUSTUM ==================== -->
+  <g id="camera">
+    <circle cx="960" cy="130" r="14" fill="#fff" stroke="#d4a017" stroke-width="2"/>
+    <text x="960" y="135" class="pin-label">CAM</text>
+    <text x="980" y="120" class="label label-three">Camera · PerspectiveCamera(60, 1, 0.1, 90)</text>
+    <text x="980" y="134" class="label-sub">station-anchored · eye=node.position · lookAt=node.lookAt · yaw/pitch bounded</text>
+    <text x="980" y="148" class="label-sub">drag-to-look: yaw ±, pitch clamped [-1.1, 1.1] · no free flight through walls</text>
+
+    <path d="M960,130 L740,280 L740,740 Z" class="frustum"/>
+    <path d="M960,130 L1180,280 L1180,740 Z" class="frustum"/>
+    <path d="M740,280 L1180,280" class="frustum"/>
+    <path d="M740,740 L1180,740" class="frustum"/>
+    <text x="960" y="260" class="label label-three">View frustum · FOV 60° · near 0.1 · far 90 · Fog(ink, 20, 46)</text>
+
+    <!-- Travel path -->
+    <path d="M-20,340 Q0,300 -150,300" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M-150,300 Q0,260 110,300" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M110,300 Q0,340 20,400" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="980" y="284" class="label-sub">eased node travel (easeInOut t²(3-2t)) · walking bob sin(kπ)·0.22 · reduced-motion: instant jump</text>
+  </g>
+
+  <!-- ==================== LIGHTING ==================== -->
+  <g id="lighting">
+    <circle cx="960" cy="320" r="10" fill="#ffb45e" stroke="#fff" stroke-width="2"/>
+    <text x="975" y="318" class="label label-three">lampLight · PointLight(#ffb45e, 2.4, 24, 1.6) · pos(0,4.0,-2.4)</text>
+    <text x="975" y="332" class="label-sub">lampLevel driven by lampOn prop · shieldLight 1.1 · catalogLight 1.6</text>
+    <circle cx="960" cy="360" r="10" fill="#ffdba0" stroke="#fff" stroke-width="2"/>
+    <text x="975" y="358" class="label label-three">windowSun · DirectionalLight(#ffdba0, 1.5) · pos(-22,7,-3.4) target(2,0,-2)</text>
+    <circle cx="960" cy="400" r="10" fill="#2a4a42" stroke="#fff" stroke-width="2"/>
+    <text x="975" y="398" class="label label-three">ambient · HemisphereLight(#2a4a42, floorC, 0.5)</text>
+    <text x="960" y="424" class="label label-three">bounce · PointLight(#ffb45e, 0.85, 30, 1.8)</text>
+    <text x="960" y="438" class="label-sub">motes: 60(low)/130(balanced/high) · size 0.035 · additive · drift y·moteSpeed</text>
+    <text x="960" y="452" class="label-sub">shieldLight intensity = (0.25 + lampLevel*0.95) · breathe sin(elapsed*0.8)*0.1</text>
+  </g>
+
+  <!-- ==================== DOM OVERLAY (React/CSS) ==================== -->
+  <g id="dom-overlay" transform="translate(50, 60)">
+    <rect x="0" y="0" width="1500" height="800" class="zone-fill" opacity="0.3"/>
+    <rect x="0" y="0" width="1500" height="800" class="boundary-dom"/>
+    <text x="20" y="28" class="label label-dom">DOM OVERLAY (React) — SourcesPage.tsx · TafsirPage.tsx · governed records never in scene textures</text>
+
+    <rect x="10" y="40" width="460" height="70" class="legend-box"/>
+    <text x="22" y="62" class="label label-dom">PageHero (wing='sources', compact)</text>
+    <text x="22" y="78" class="label-sub">title 'المصادر والتحقيق' · subtitle · desc · worldPlateForWing('sources').plate</text>
+
+    <rect x="10" y="130" width="460" height="70" class="legend-box"/>
+    <text x="22" y="152" class="label label-dom">Source registry table</text>
+    <text x="22" y="168" class="label-sub">providerResourceRegistry · rightsLedger · sourceRegistry · mediaAssetRegistry · workRegistry</text>
+    <text x="22" y="184" class="label-sub">digitalVersionRegistry · getProviderAvailabilityMetrics · providerPolicyRegistry</text>
+
+    <rect x="10" y="220" width="460" height="70" class="legend-box"/>
+    <text x="22" y="242" class="label label-dom">Rights decision labels</text>
+    <text x="22" y="258" class="label-sub">RIGHTS_DECISION_LABELS · PROVIDER_RIGHTS_STATE_LABELS · rightsDecisionLabel(value)</text>
+    <text x="22" y="274" class="label-sub">api_only exists in both tables — means different things</text>
+
+    <rect x="10" y="310" width="460" height="100" class="legend-box"/>
+    <text x="22" y="332" class="label label-dom">EVIDENCE_STATUSES</text>
+    <text x="22" y="348" class="label-sub">EvidenceStatus type · availability, certainty + reason · source IDs</text>
+    <text x="22" y="364" class="label-sub">Honest ledger: bibliographic sum ≠ local corpus size · full text blocked until credentials/rights/editorial review</text>
+
+    <rect x="10" y="430" width="460" height="70" class="legend-box"/>
+    <text x="22" y="452" class="label label-dom">Tafsir verse reader (dir=rtl)</text>
+    <text x="22" y="468" class="label-sub">surah/ayah selects · TAFSIR_WORKS tabs · activeTafsir work titleAr/authorAr</text>
+    <text x="22" y="484" class="label-sub">isReadable · eligibleVersionCount · bibliographicStatus · scholarlyReviewStatus</text>
+    <text x="22" y="500" class="label-sub">copyVerse · shareVerse · toggleBookmark · saveNote · NOTE_KEY='tafsir-user-notes-v1' · BOOKMARK_KEY='tafsir-bookmarks-v1'</text>
+
+    <rect x="10" y="540" width="460" height="100" class="legend-box"/>
+    <text x="22" y="562" class="label label-dom">Reflection & notes panels</text>
+    <text x="22" y="578" class="label-sub">reflectTabs: تأمل / تطبيق / أسئلة / فوائد · personal reflection questions</text>
+    <text x="22" y="594" class="label-sub">notes textarea · savedFlash seal 'ختم' · personal note — not tafsir or source material</text>
+
+    <rect x="500" y="40" width="400" height="70" class="legend-box"/>
+    <text x="512" y="62" class="label label-dom">SourcesTreasury3D (lazy-loaded Three.js)</text>
+    <text x="512" y="78" class="label-sub">InteriorScene3D shell · furnish=furnishTreasury · visualId='sources-treasury'</text>
+    <text x="512" y="92" class="label-sub">lampOn prop → setLamp · overlay=DOM record card · onExit/onUnavailable</text>
+
+    <rect x="500" y="130" width="400" height="70" class="legend-box"/>
+    <text x="512" y="152" class="label label-dom">InteriorScene3D HUD</text>
+    <text x="512" y="148" class="label-sub">badge · resetView · exit · overlaySlot (data-interior-overlay) · stationNote</text>
+    <text x="512" y="164" class="label-sub">travelRow: previous/next · node rail (role=tablist) · disclosureAr · hint</text>
+
+    <rect x="500" y="220" width="400" height="70" class="legend-box"/>
+    <text x="512" y="242" class="label label-dom">Keyboard (scene surface only)</text>
+    <text x="512" y="238" class="label-sub">ArrowLeft/Right → goTo(nodeIndex±1) · Home → node 0 · End → last node · Escape → onExit</text>
+    <text x="512" y="254" class="label-sub">Overlay keys pass through (buttons, inputs handle their own)</text>
+  </g>
+
+  <!-- ==================== VIEW STATE ==================== -->
+  <g id="views" transform="translate(940, 420)">
+    <rect class="legend-box" x="0" y="0" width="600" height="140"/>
+    <text x="20" y="28" class="label-dom">Treasury lifecycle (SourcesPage + InteriorScene3D)</text>
+    <text x="20" y="46" class="label-sub">Treasury3D mounts when sources route opts in · InteriorScene3D shared shell</text>
+    <rect x="20" y="60" width="180" height="50" fill="#4ade80" rx="4"/>
+    <text x="110" y="88" class="pin-label" fill="#171006">treasuryOpen</text>
+    <text x="20" y="104" class="label-sub">Three.js interior mounts · lampOn drives shield/catalog/desk lighting</text>
+    <rect x="220" y="60" width="180" height="50" fill="#c9a227" rx="4"/>
+    <text x="310" y="88" class="pin-label" fill="#171006">treasuryFailed</text>
+    <text x="220" y="104" class="label-sub">WebGL unavailable → onUnavailable → fallback to DOM source registry</text>
+    <rect x="420" y="60" width="180" height="50" fill="#c9a227" rx="4"/>
+    <text x="510" y="88" class="pin-label" fill="#171006">treasuryHidden</text>
+    <text x="420" y="104" class="label-sub">source registry stays mounted · visually hidden</text>
+    <text x="20" y="138" class="label-sub">Source registry always mounts · treasury is optional immersive surface</text>
+  </g>
+
+  <!-- ==================== RESPONSIVE CONSTRAINTS ==================== -->
+  <g id="responsive" transform="translate(940, 580)">
+    <rect class="legend-box" x="0" y="0" width="600" height="120"/>
+    <text x="20" y="28" class="label-dom">Responsive constraints</text>
+    <rect x="20" y="42" width="260" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="64" class="label-sub">390×844 / 360×800: text regions stack RTL · desk/shield scale to bottom area</text>
+    <rect x="20" y="78" width="260" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="100" class="label-sub">RTL dir='ar': Arabic text regions · source table RTL · provenance badges RTL</text>
+    <rect x="20" y="114" width="260" height="30" fill="rgba(212,160,23,0.2)" rx="4"/>
+    <text x="32" y="136" class="label-sub">Reduced motion: discrete frames · instant node jumps · no eased travel · lamp snap</text>
+  </g>
+
+  <!-- ==================== LEGEND ==================== -->
+  <g id="legend" transform="translate(50, 790)">
+    <rect class="legend-box" x="0" y="0" width="700" height="100"/>
+    <text x="20" y="24" class="label-header">LEGEND</text>
+    <line x1="20" y1="42" x2="60" y2="42" class="legend-swatch" stroke="#d4a017" stroke-width="3"/>
+    <text x="70" y="46" class="label">DOM/CSS boundary (React overlay)</text>
+    <line x1="20" y1="58" x2="60" y2="58" class="legend-swatch" stroke="#f59e0b" stroke-width="3"/>
+    <text x="70" y="62" class="label">Three.js mesh boundary (WebGL canvas)</text>
+    <line x1="20" y1="74" x2="60" y2="74" class="legend-swatch" stroke="rgba(212,160,23,0.35)" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="70" y="78" class="label">Composition zone</text>
+    <line x1="20" y1="90" x2="60" y2="90" class="legend-swatch" stroke="#fff" stroke-width="2" marker-end="url(#camArrow)"/>
+    <text x="70" y="94" class="label">Camera / frustum / travel path</text>
+  </g>
+
+  <text x="24" y="880" class="alt-text">Alt: Sources & tafsir blueprint showing routes /sources, /tafsir with three composition zones (foreground reading desk/manuscript/study props, midground card-catalog cabinet/verification shield/armillary, background pointed arch/archive shelves/courtyard), camera frustum at station-anchored eye level, DOM overlay on left (PageHero, source registry table, rights decision labels, EVIDENCE_STATUSES, Tafsir verse reader, reflection/notes panels, SourcesTreasury3D, InteriorScene3D HUD, keyboard travel), Three.js meshes on right (floor, card-catalog cabinet, drawer fronts/labels/pulls, open slots/blank documents, manuscript desk, blank sheet/rolls, wax seal/tassel, brass stamp, magnifier, inkwell/quill, stacked bindings, document bundle, verification shield/glass slab/marble pedestal/check/laurel, shieldLight, armillary), station nodes, lighting (lampLight/windowSun/ambient/bounce/motes/shieldLight/catalog lights/deskLight), treasury lifecycle (treasuryOpen/treasuryFailed/treasuryHidden), and responsive constraints (390x844/360x800/RTL/reduced-motion). No depiction of any person. No source/citation text in geometry — all text in DOM overlay. All labels sourced from actual code.</text>
+</svg>
