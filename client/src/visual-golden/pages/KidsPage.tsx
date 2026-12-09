@@ -1149,6 +1149,11 @@ export function KidsPage() {
             </div>
           </header>
           <div className={styles.exploreGrid}>
+            <Link href="/kids/library" className={styles.exploreCard}>
+              <Sparkles size={17} aria-hidden="true" />
+              <strong>حديقة الحكايات</strong>
+              <small>قصص الأطفال المسجّلة في حديقة تفاعلية</small>
+            </Link>
             <Link href="/seerah" className={styles.exploreCard}>
               <Heart size={17} aria-hidden="true" />
               <strong>سيرة النبي صلى الله عليه وسلم</strong>
