@@ -19,15 +19,29 @@ export interface ManuscriptSource {
 
 export const MANUSCRIPT_SOURCES: ManuscriptSource[] = [
   {
+    id: "internet-archive-ms-ara-94",
+    provider: "Internet Archive · BULAC",
+    titleAr: "مصحف مخطوط كامل من مجموعة BULAC",
+    titleEn: "A complete Qur'an manuscript from BULAC",
+    descriptionAr:
+      "نسخة كاملة من المصحف نُسخت سنة 1859م بخط الطاهر بن محمد الصغير بن أبي الهادي الطلحي، ومحفوظة في المكتبة الجامعية للغات والحضارات (BULAC). تُعرض 468 لوحًا عبر IIIF من Internet Archive بوصفها ملكًا عامًا (Public Domain Mark 1.0)، مع بقاء المصدر الأصلي موثقًا.",
+    descriptionEn:
+      "A complete Qur'an copied in 1859 by al-Ṭāhir ibn Muḥammad al-Ṣaghīr ibn Abī al-Hādī al-Ṭalḥī and held by BULAC. Its 468 folios stream through IIIF from the Internet Archive as a Public Domain Mark 1.0 work, with the original source retained.",
+    manifestUrl: "https://iiif.archive.org/iiif/3/MS.ARA.94/manifest.json",
+    sourceUrl: "https://archive.org/details/MS.ARA.94",
+    state: "live_check_required",
+  },
+  {
     id: "gallica-btv1b550076223",
     provider: "BnF Gallica",
     titleAr: "مخطوط مصور من مكتبة غاليكا",
     titleEn: "A digitized manuscript from Gallica",
-    descriptionAr: "بيان IIIF خارجي يُفحص مباشرة عند الفتح؛ لا يُعد متاحًا قبل نجاح الطلب، ولا يضاف إلى فهرس الكتب الداخلي.",
-    descriptionEn: "An external IIIF manifest checked live on open; availability is never assumed and it is not added to the internal book catalog.",
+    descriptionAr: "بيان IIIF خارجي يُفحص مباشرة عند الفتح؛ لا يُعد متاحًا قبل نجاح الطلب، ولا يضاف إلى فهرس الكتب الداخلي. آخر فحص مباشر ردّ بHTTP 403.",
+    descriptionEn: "An external IIIF manifest checked live on open; availability is never assumed and it is not added to the internal book catalog. The last live check returned HTTP 403.",
     manifestUrl: "https://gallica.bnf.fr/iiif/ark:/12148/btv1b550076223/manifest.json",
     sourceUrl: "https://gallica.bnf.fr/ark:/12148/btv1b550076223",
-    state: "live_check_required",
+    state: "provider_blocked",
+    lastKnownUpstreamStatus: 403,
   },
   {
     id: "qdl-qnlhc-12933",
@@ -105,13 +119,13 @@ export function clampManuscriptZoom(value: number): number {
 }
 
 export function manuscriptPageImage(
-  canvas: Pick<IiifCanvas, "imageService" | "imageUrl"> | undefined,
+  canvas: Pick<IiifCanvas, "imageService" | "imageUrl" | "width"> | undefined,
   zoom: number,
 ): string | undefined {
   if (!canvas) return undefined;
   if (!canvas.imageService) return canvas.imageUrl;
   const width = zoom >= 1.7 ? 2400 : zoom >= 1.2 ? 2000 : 1600;
-  return buildIiifImageUrl(canvas.imageService, width);
+  return buildIiifImageUrl(canvas.imageService, width, canvas.width);
 }
 
 export type ManuscriptKeyboardAction = "previous" | "next" | "zoom-in" | "zoom-out" | "zoom-reset";
