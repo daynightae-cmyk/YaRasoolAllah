@@ -41,8 +41,8 @@ export function WingStart({ label, actions }: { label: string; actions: WingStar
           <ArrowLeft className={styles.arrow} size={17} aria-hidden="true" />
         </>;
         return target !== undefined
-          ? <button className={styles.action} type="button" key={target} onClick={() => moveTo(target)}>{content}</button>
-          : <Link className={styles.action} href={href} key={href}>{content}</Link>;
+          ? <button className={styles.action} type="button" key={`${target}-${title}`} onClick={() => moveTo(target)}>{content}</button>
+          : <Link className={styles.action} href={href} key={`${href}-${title}`}>{content}</Link>;
       })}
     </div>
   </nav>;

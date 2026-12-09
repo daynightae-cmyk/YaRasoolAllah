@@ -1,0 +1,751 @@
+/* Hadith Wisdom Hall — the approved 04_hadith_hall composition.
+   Every bar, gate, action and number is live DOM; the room art is a set of
+   clean crops (left column, right shelf, desk) that never carries a control
+   or a caption from the reference render. */
+
+.hall {
+  --gold-200: #f3dda6;
+  --gold-300: #e2bd6c;
+  --gold-400: #c99a3c;
+  --emerald-950: #03120f;
+  position: relative;
+  width: 100%;
+  background: #041713;
+  isolation: isolate;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  min-height: 760px;
+  overflow: hidden;
+  background:
+    radial-gradient(58% 52% at 50% 26%, rgba(24, 84, 68, 0.55), transparent 72%),
+    radial-gradient(120% 90% at 50% 120%, rgba(214, 164, 66, 0.16), transparent 60%),
+    linear-gradient(180deg, #08251f, #04120f 62%, #020b09);
+  color: var(--ivory-100, #f6efdf);
+}
+
+.artLeft,
+.artRight,
+.artDesk {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  object-fit: cover;
+}
+
+.artLeft {
+  left: 9.39%;
+  top: 7.01%;
+  width: 6.76%;
+  height: 81.5%;
+  object-position: top center;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 3%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 3%, #000 94%, transparent 100%);
+}
+
+.artRight {
+  left: 91.75%;
+  top: 7.01%;
+  width: 8.25%;
+  height: 81.5%;
+  object-position: top center;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 3%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 3%, #000 96%, transparent 100%);
+}
+
+.artDesk {
+  left: 9.39%;
+  top: 63.55%;
+  width: 90.61%;
+  height: 24.97%;
+  z-index: 2;
+  object-position: center bottom;
+}
+
+.roomArch {
+  position: absolute;
+  z-index: 0;
+  left: 15%;
+  right: 15%;
+  top: 6.4%;
+  height: 58%;
+  border: 1px solid rgba(226, 189, 108, 0.22);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 26% 26% 0 0;
+  box-shadow: 0 0 90px rgba(226, 189, 108, 0.08) inset;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------- top bar */
+
+.topbar {
+  position: absolute;
+  z-index: 20;
+  inset-inline: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 1.2rem);
+  height: 66px;
+  padding: 0 clamp(0.7rem, 1.1vw, 1.1rem);
+  background: linear-gradient(180deg, rgba(7, 30, 25, 0.96), rgba(5, 24, 20, 0.9));
+  border-bottom: 1px solid rgba(226, 189, 108, 0.34);
+  box-shadow: 0 12px 28px -22px rgba(0, 0, 0, 0.9);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.crest {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 34px;
+}
+
+.crest svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+.brandText {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0 0.32rem;
+  line-height: 1.05;
+}
+
+.brandText strong {
+  font-family: var(--font-display, "Cinzel", "Amiri", serif);
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  color: #f8e9c0;
+  white-space: nowrap;
+}
+
+.sallallahu {
+  color: var(--gold-300);
+  font-size: 1.05rem;
+}
+
+.brandText small {
+  grid-column: 1 / -1;
+  color: rgba(243, 221, 166, 0.62);
+  font-family: var(--font-display, "Cinzel", serif);
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.topNav {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+}
+
+.topLink,
+.topLinkOn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.42rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: rgba(246, 239, 223, 0.78);
+  text-decoration: none;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.topLink span,
+.topLinkOn span {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.topLink span small,
+.topLinkOn span small {
+  color: rgba(226, 189, 108, 0.75);
+  font-size: 0.54rem;
+  letter-spacing: 0.03em;
+}
+
+.topLink:hover {
+  background: rgba(226, 189, 108, 0.08);
+  color: #fdf6e4;
+}
+
+.topLinkOn {
+  border-color: rgba(226, 189, 108, 0.5);
+  background: linear-gradient(180deg, rgba(226, 189, 108, 0.24), rgba(226, 189, 108, 0.08));
+  color: #fff7e4;
+  box-shadow: 0 6px 18px -12px rgba(226, 189, 108, 0.8);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.iconButton,
+.avatar,
+.langButton {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(226, 189, 108, 0.22);
+  border-radius: 999px;
+  background: rgba(3, 18, 15, 0.5);
+  color: rgba(246, 239, 223, 0.82);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.iconButton:hover,
+.avatar:hover,
+.langButton:hover {
+  border-color: rgba(226, 189, 108, 0.55);
+  color: #fff7e4;
+  background: rgba(226, 189, 108, 0.14);
+}
+
+.langButton {
+  width: auto;
+  min-width: 38px;
+  padding: 0 0.45rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------------------------------------------------------------- sidebar */
+
+.sidebar {
+  position: absolute;
+  z-index: 15;
+  top: 66px;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 157px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.7rem 0.55rem 0.5rem;
+  background: linear-gradient(180deg, rgba(8, 34, 28, 0.97), rgba(5, 22, 18, 0.98));
+  border-inline-end: 1px solid rgba(226, 189, 108, 0.32);
+  box-shadow: 14px 0 34px -30px #000;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sideLink,
+.sideLinkOn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.44rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: rgba(246, 239, 223, 0.76);
+  text-decoration: none;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.sideLink svg,
+.sideLinkOn svg {
+  flex-shrink: 0;
+  color: rgba(226, 189, 108, 0.8);
+}
+
+.sideLink:hover {
+  background: rgba(226, 189, 108, 0.08);
+  color: #fdf6e4;
+}
+
+.sideLinkOn {
+  border-color: rgba(226, 189, 108, 0.5);
+  background: linear-gradient(90deg, rgba(226, 189, 108, 0.26), rgba(226, 189, 108, 0.06));
+  color: #fff7e4;
+  box-shadow: 0 6px 16px -14px rgba(226, 189, 108, 0.9);
+}
+
+.sideOrnament {
+  display: grid;
+  place-items: center;
+  opacity: 0.75;
+}
+
+.sideOrnament svg {
+  width: 54px;
+  height: 54px;
+}
+
+/* ------------------------------------------------------------------- hero */
+
+.hero {
+  position: absolute;
+  z-index: 5;
+  inset-inline-start: 9.39%;
+  inset-inline-end: 0;
+  top: 66px;
+  height: 56.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6%;
+  padding-top: 0.6%;
+}
+
+.arch {
+  position: relative;
+  width: 68%;
+  height: 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 2.6% 6% 2.2%;
+  text-align: center;
+  border: 1px solid rgba(226, 189, 108, 0.5);
+  border-radius: 50% 50% 16px 16px / 34% 34% 4% 4%;
+  background:
+    radial-gradient(90% 80% at 50% 10%, rgba(28, 96, 76, 0.55), transparent 70%),
+    linear-gradient(180deg, rgba(6, 34, 28, 0.92), rgba(3, 20, 17, 0.94));
+  box-shadow:
+    0 1px 0 rgba(255, 240, 200, 0.18) inset,
+    0 24px 50px -34px rgba(0, 0, 0, 0.9);
+}
+
+.arch::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(226, 189, 108, 0.24);
+  border-radius: 50% 50% 10px 10px / 34% 34% 3% 3%;
+  pointer-events: none;
+}
+
+.archEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--gold-300);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.arch h1 {
+  margin: 0;
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: clamp(1.9rem, 3.1vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fdf3d7;
+  text-shadow: 0 2px 18px rgba(226, 189, 108, 0.28);
+}
+
+.archSubtitle {
+  color: var(--gold-300);
+  font-family: var(--font-display, "Cinzel", serif);
+  font-size: clamp(0.8rem, 1.2vw, 1.05rem);
+  letter-spacing: 0.06em;
+}
+
+.archTagline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0.35rem 0 0;
+  color: rgba(246, 239, 223, 0.7);
+  font-size: clamp(0.6rem, 0.72vw, 0.78rem);
+  line-height: 1.6;
+}
+
+.archTagline span[lang="en"] {
+  color: rgba(246, 239, 223, 0.45);
+  font-size: 0.62em;
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------------------------------------------ gates */
+
+.gateRow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55%;
+  width: 74%;
+  height: 50%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gateItem {
+  display: flex;
+  min-width: 0;
+}
+
+.gate {
+  --lift: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid rgba(226, 189, 108, 0.42);
+  border-radius: 50% 50% 10px 10px / 22% 22% 3% 3%;
+  background:
+    radial-gradient(80% 46% at 50% 18%, rgba(226, 189, 108, 0.24), transparent 70%),
+    linear-gradient(180deg, rgba(9, 44, 36, 0.9), rgba(3, 20, 17, 0.95));
+  color: #f8eed6;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transform: translateY(var(--lift));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+  box-shadow:
+    0 1px 0 rgba(255, 240, 200, 0.16) inset,
+    0 22px 38px -30px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+}
+
+/* The gate interior is an art tile cropped from the approved hall render —
+   never the whole reference, never a caption. It fades into the live copy. */
+.gateArt {
+  position: absolute;
+  inset: 0;
+  background-color: #04120f;
+  background-size: 100% auto;
+  background-position: top center;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0 38%, transparent 64%);
+  mask-image: linear-gradient(180deg, #000 0 38%, transparent 64%);
+  pointer-events: none;
+}
+
+.gateArt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 20, 17, 0) 30%,
+    rgba(3, 20, 17, 0.28) 54%,
+    rgba(3, 20, 17, 0.82) 76%,
+    rgba(4, 26, 21, 0.97) 92%,
+    rgba(4, 26, 21, 1) 100%
+  );
+}
+
+.gateCopy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0 0.4rem 8%;
+}
+
+.gate::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 6px;
+  border: 1px solid rgba(226, 189, 108, 0.2);
+  border-radius: 50% 50% 7px 7px / 22% 22% 3% 3%;
+  pointer-events: none;
+}
+
+.gate:hover,
+.gate:focus-visible {
+  --lift: -6px;
+  border-color: rgba(243, 221, 166, 0.72);
+  box-shadow:
+    0 1px 0 rgba(255, 240, 200, 0.28) inset,
+    0 26px 42px -26px rgba(226, 189, 108, 0.45);
+  outline: none;
+}
+
+.gateIcon {
+  display: grid;
+  place-items: center;
+  width: clamp(38px, 3.1vw, 54px);
+  height: clamp(38px, 3.1vw, 54px);
+  border: 1px solid rgba(243, 221, 166, 0.55);
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(226, 189, 108, 0.24), rgba(3, 20, 17, 0.2));
+  color: var(--gold-200);
+  box-shadow: 0 0 22px -6px rgba(226, 189, 108, 0.5);
+  flex-shrink: 0;
+}
+
+.gate strong {
+  font-size: clamp(0.6rem, 0.78vw, 0.86rem);
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance;
+  padding: 0 0.1rem;
+}
+
+.gate small {
+  color: rgba(243, 221, 166, 0.55);
+  font-size: clamp(0.48rem, 0.55vw, 0.6rem);
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+/* -------------------------------------------------------------- action bar */
+
+.actionBar {
+  position: absolute;
+  z-index: 12;
+  inset-inline: 9.39% 0;
+  bottom: 0;
+  height: 11.48%;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.2%;
+  padding: 0 0.6% 0;
+  background: linear-gradient(180deg, rgba(4, 22, 18, 0.94), rgba(3, 16, 13, 0.98));
+  border-top: 1px solid rgba(226, 189, 108, 0.34);
+  box-shadow: 0 -14px 30px -24px #000;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: rgba(246, 239, 223, 0.8);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.action svg {
+  flex-shrink: 0;
+  color: var(--gold-300);
+}
+
+.action span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  text-align: start;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.action strong {
+  font-size: clamp(0.54rem, 0.64vw, 0.7rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.action small {
+  color: rgba(243, 221, 166, 0.5);
+  font-size: clamp(0.44rem, 0.5vw, 0.55rem);
+  white-space: nowrap;
+}
+
+.action:hover,
+.action:focus-visible {
+  border-color: rgba(226, 189, 108, 0.4);
+  background: rgba(226, 189, 108, 0.1);
+  color: #fff7e4;
+  outline: none;
+}
+
+/* Everything the page renders below the hall. */
+.stage {
+  position: relative;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------- responsive */
+
+@media (max-width: 1280px) {
+  .topLink span small,
+  .topLinkOn span small {
+    display: none;
+  }
+  .topNav {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topNav::-webkit-scrollbar {
+    display: none;
+  }
+  .brandText small {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .scene {
+    aspect-ratio: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+  }
+  .topbar {
+    position: relative;
+    height: auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.45rem 0.7rem;
+  }
+  .topNav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .brandText strong {
+    font-size: 0.74rem;
+  }
+  .sidebar,
+  .artLeft,
+  .artRight,
+  .roomArch {
+    display: none;
+  }
+  .hero {
+    position: relative;
+    inset: auto;
+    height: auto;
+    padding: 1.1rem 0.9rem 0;
+    gap: 0.9rem;
+  }
+  .arch {
+    width: 100%;
+    height: auto;
+    padding: 1.6rem 1.2rem 1.4rem;
+    border-radius: 120px 120px 18px 18px;
+  }
+  .arch::before {
+    border-radius: 110px 110px 12px 12px;
+  }
+  .gateRow {
+    width: 100%;
+    height: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .gate {
+    min-height: 170px;
+    padding: 1.2rem 0.5rem 1rem;
+    border-radius: 46% 46% 12px 12px / 26% 26% 4% 4%;
+  }
+  .artDesk {
+    position: relative;
+    inset: auto;
+    order: 4;
+    width: 100%;
+    height: auto;
+    margin-top: 0.4rem;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  }
+  .actionBar {
+    position: relative;
+    inset: auto;
+    order: 3;
+    height: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.2rem;
+    padding: 0.5rem 0.6rem;
+  }
+  .action {
+    justify-content: flex-start;
+    padding: 0.5rem 0.45rem;
+  }
+  .action strong,
+  .action small {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 720px) {
+  .gateRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gate {
+    min-height: 150px;
+  }
+  .actionBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .arch h1 {
+    font-size: 1.9rem;
+  }
+  .archTagline span[lang="en"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate,
+  .topLink,
+  .topLinkOn,
+  .sideLink,
+  .sideLinkOn,
+  .action,
+  .iconButton,
+  .avatar,
+  .langButton {
+    transition: none;
+  }
+  .gate:hover,
+  .gate:focus-visible {
+    --lift: 0px;
+  }
+}
+
+@media (forced-colors: active) {
+  .gate,
+  .arch,
+  .actionBar,
+  .topbar,
+  .sidebar {
+    border: 1px solid CanvasText;
+  }
+}

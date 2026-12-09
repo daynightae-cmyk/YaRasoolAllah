@@ -764,7 +764,7 @@ try {
           session,
           `(() => {
             const text = document.querySelector(".vg-shell main")?.textContent || "";
-            return ["نطاق المحتوى الحالي", "Sunnah.com", "Dorar", "المتن الكامل غير متاح"].every((part) => text.includes(part)) ? true : null;
+            return ["نطاق المحتوى الحالي", "Sunnah.com", "Dorar", "العدد الكلي للمصنف ليس حجم المتن المحلي"].every((part) => text.includes(part)) ? true : null;
           })()`,
           `${item.name} Hadith corpus scope panel`,
           100,
@@ -787,7 +787,7 @@ try {
       if (item.path === "/hadith" && (!truthGeometry.text.includes("عينة تطوير") || !truthGeometry.text.includes("قيد المراجعة"))) {
         throw new Error(`${item.name} lost Hadith review boundary`);
       }
-      if (item.path === "/hadith" && (!truthGeometry.text.includes("نطاق المحتوى الحالي") || !truthGeometry.text.includes("Sunnah.com") || !truthGeometry.text.includes("Dorar") || !truthGeometry.text.includes("المتن الكامل غير متاح"))) {
+      if (item.path === "/hadith" && (!truthGeometry.text.includes("نطاق المحتوى الحالي") || !truthGeometry.text.includes("Sunnah.com") || !truthGeometry.text.includes("Dorar") || !truthGeometry.text.includes("العدد الكلي للمصنف ليس حجم المتن المحلي"))) {
         throw new Error(`${item.name} lost Hadith corpus scope boundary`);
       }
       if (item.path === "/basirah" && !truthGeometry.text.includes("ليست مفتي")) {

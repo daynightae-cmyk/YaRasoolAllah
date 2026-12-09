@@ -6,7 +6,34 @@
 
 .page {
   overflow-x: hidden;
+  background: #03100e;
 }
+
+/* The governed corpus continues under the 04-HADITH-HALL reference scene.
+   It keeps the hall's emerald ground so the shelf reads as the same room. */
+.referenceStage {
+  position: relative;
+  padding: 0.2rem 0 2.6rem;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(226, 189, 108, 0.1), transparent 58%),
+    linear-gradient(180deg, #041713 0, #04120f 24%, #03100e 100%);
+}
+
+.referenceStage::before {
+  content: "";
+  position: absolute;
+  inset-inline: 6%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 189, 108, 0.5), transparent);
+}
+
+@media (max-width: 720px) {
+  .referenceStage {
+    padding-bottom: 1.4rem;
+  }
+}
+
 
 /* --- Hero search + collection chips --- */
 /* Full-page archive hero: plate art behind a two-column composition —

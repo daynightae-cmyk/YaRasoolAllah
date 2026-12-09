@@ -23,6 +23,7 @@ describe("hadith archive study tools", () => {
   const css = read("client/src/visual-golden/pages/HadithPage.module.css");
   const hall = read("client/src/visual-golden/components/hadith/HadithCollectionHall.tsx");
   const hallCss = read("client/src/visual-golden/components/hadith/HadithCollectionHall.module.css");
+  const shelf = read("client/src/visual-golden/components/hadith/HadithCorpusShelf.tsx");
 
   it("cross-links derive only from established Seerah hadithRefs", () => {
     // bukhari-1 is cited by a real governed Seerah event.
@@ -80,7 +81,8 @@ describe("hadith archive study tools", () => {
     // A number absent from every record returns nothing — no fabrication.
     const absent = searchSamples("999999", "all");
     assert.equal(absent.length, 0);
-    assert.match(page, /رقم الحديث/);
+    assert.match(shelf, /رقم الحديث/);
+    assert.match(shelf, /Number\(query\.trim\(\)\)/);
   });
 
   it("keeps the development-sample honesty boundary intact", () => {

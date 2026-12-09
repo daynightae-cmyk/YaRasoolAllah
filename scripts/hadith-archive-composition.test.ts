@@ -1,11 +1,11 @@
 /**
- * Hadith archive full-page composition — approved reference 04_hadith.png.
+ * Hadith Wisdom Hall + governed corpus composition — approved 04_hadith_hall.
  *
- * The reference is a whole page: hero with honest ledger, scope tabs above a
- * full-width search, the six books as a clickable shelf with count badges,
- * and a three-column browse deck (recorded books rail · hadith feed · six
- * books rail). Every number and card must derive from the governed local
- * registry — the page may look rich, but it may not invent corpus size.
+ * The reference is the hall (top bar, sidebar, arched hero, six gates, eight
+ * actions). Under it, the real edition shelf is mounted as live DOM:
+ * collection → book → hadith, with the edition's own isnad and recorded grade.
+ * Every number comes from the shipped edition index or the governed registry;
+ * the page may not invent corpus size, grade or narration.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -19,105 +19,85 @@ const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 
 const page = read("client/src/visual-golden/pages/HadithPage.tsx");
 const css = read("client/src/visual-golden/pages/HadithPage.module.css");
-const shelf = read("client/src/visual-golden/components/hadith/CircularShelf.tsx");
-const shelfCss = read("client/src/visual-golden/components/hadith/CircularShelf.module.css");
+const hall = read("client/src/visual-golden/components/reference/hadith/HadithWisdomHall.tsx");
+const hallCss = read("client/src/visual-golden/components/reference/hadith/HadithWisdomHall.module.css");
+const shelf = read("client/src/visual-golden/components/hadith/HadithCorpusShelf.tsx");
+const shelfCss = read("client/src/visual-golden/components/hadith/HadithCorpusShelf.module.css");
+const shelfService = read("client/src/visual-golden/services/hadith-corpus.ts");
+const shell = read("client/src/visual-golden/components/shell/InstitutionShell.tsx");
+const circularShelf = read("client/src/visual-golden/components/hadith/CircularShelf.tsx");
+
+test("the approved hall is the page composition and the shelf sits under it", () => {
+  assert.match(page, /<HadithWisdomHall/);
+  assert.match(page, /<HadithCorpusShelf/);
+  assert.match(page, /styles\.referenceStage/);
+  assert.match(page, /onArchive=\{openArchiveSurface\}/);
+  assert.match(page, /onStudyTools=\{openStudyTools\}/);
+  assert.match(page, /onNotes=\{openNotesSurface\}/);
+  // The hall owns the top bar and sidebar itself, so the shell hides its chrome.
+  assert.match(shell, /\^\\\/\(kids\|hadith\)\\\/\?\$/);
+  assert.match(hall, /data-hadith-reference="04-HADITH-HALL"/);
+  assert.match(hall, /data-hadith-gate=\{gate\.id\}/);
+  assert.match(hall, /data-hadith-action=\{action\.id\}/);
+  assert.match(hallCss, /\.arch/);
+  assert.match(hallCss, /\.gateRow[\s\S]*?grid-template-columns: repeat\(6/);
+  assert.match(hallCss, /\.actionBar[\s\S]*?grid-template-columns: repeat\(8/);
+});
 
 test("the hero ledger is computed, never typed", () => {
-  assert.match(page, /data-visual="hadith-archive-hero"/);
   assert.match(page, /COLLECTIONS\.reduce\(\(sum, collection\) => sum \+ collection\.totalHadithCount, 0\)/);
   assert.match(page, /new Set\(LOCAL_SAMPLES\.map\(\(sample\) => sample\.narratorAr\)\)\.size/);
-  // The sum is explicitly labelled bibliographic, not local corpus.
-  assert.match(page, /عدد ببليوغرافي مجموع/);
+  assert.match(page, /المجموع الببليوغرافي/);
   assert.match(page, /العدد الكلي للمصنف ليس حجم المتن المحلي/);
-  assert.match(css, /\.heroLedger/);
+  assert.match(page, /data-visual="hadith-corpus-scope"/);
+  assert.match(css, /\.referenceStage/);
 });
 
-test("scope tabs sit above the full-width search deck", () => {
-  assert.match(page, /data-visual="hadith-search-deck"/);
-  assert.match(page, /role="tablist" aria-label="نطاق البحث"/);
-  assert.match(page, /بحث شامل/);
-  assert.match(page, /حسب الكتاب/);
-  assert.match(page, /حسب الراوي/);
-  assert.match(page, /حسب الموضوع/);
-  // Reset only appears when a filter is active — real state, not decoration.
-  assert.match(page, /\(q \|\| collectionId !== "all"\)/);
-  assert.match(page, /إعادة تعيين/);
-  assert.match(css, /\.searchDeck/);
-  assert.match(css, /\.scopeTabs/);
+test("the shelf reads collection → book → hadith from the shipped edition", () => {
+  assert.match(shelf, /loadCorpusIndex/);
+  assert.match(shelf, /loadCorpusBook/);
+  assert.match(shelf, /role="tablist" aria-label="مجموعات الحديث"/);
+  assert.match(shelf, /styles\.booksRail/);
+  assert.match(shelf, /styles\.recordList/);
+  assert.match(shelf, /styles\.matn/);
+  assert.match(shelf, /الطبعة/);
+  assert.match(shelf, /الدرجة غير مذكورة في هذه الطبعة؛ لا تُستنتج هنا/);
+  // One index plus one JSON file per book; the reader never fetches the world.
+  assert.match(shelfService, /\/data\/hadith\/index\.json/);
+  assert.match(shelfService, /loadCorpusBook/);
+  assert.match(shelfService, /hadithKey/);
+  assert.match(shelfCss, /\.body[\s\S]*?grid-template-columns:/);
 });
 
-test("the six books are clickable shelf cards carrying real counts", () => {
+test("the six canonical collections are clickable cards with real counts", () => {
   assert.match(page, /data-visual="hadith-collection-gallery"/);
   assert.match(page, /كتب السنة الستة/);
-  // The gallery delegates to the circular shelf with the real registry and an
-  // opener bound to the hall state.
   assert.match(page, /<CircularShelf/);
   assert.match(page, /collections=\{COLLECTIONS\}/);
   assert.match(page, /onOpen=\{\(collectionId\) => setOpenHallId\(collectionId\)\}/);
-  // Local availability is derived per collection, not assumed.
-  assert.match(page, /localCountFor=/);
   assert.match(page, /LOCAL_SAMPLES\.filter/);
-  assert.match(page, /sample\.collectionId === collectionId/);
-  assert.match(page, /\)\.length/);
-  // The shelf renders the real bibliographic count and the honest coming-soon state.
-  assert.match(shelf, /collection\.totalHadithCount\.toLocaleString\("ar-EG"\)/);
-  assert.match(shelf, /قريباً — لا عينات محلية بعد/);
-  assert.match(shelf, /onOpen\(collection\.id\)/);
-  assert.match(shelfCss, /\.stage/);
-  assert.match(shelfCss, /\.book/);
+  assert.match(circularShelf, /collection\.totalHadithCount\.toLocaleString\("ar-EG"\)/);
+  assert.match(circularShelf, /onOpen\(collection\.id\)/);
 });
 
-test("the collections gallery shows six canonical books as clickable halls", () => {
-  assert.match(page, /data-visual="hadith-collection-gallery"/);
-  assert.match(page, /كتب السنة الستة/);
-  assert.match(page, /<CircularShelf/);
-  assert.match(page, /COLLECTIONS/);
-  assert.match(page, /setOpenHallId\(collectionId\)/);
-  // The shelf maps the registry, gates by local availability, and carries a cover + meta.
-  assert.match(shelf, /collections\.map\(\(collection, index\) =>/);
-  assert.match(shelf, /localCountFor\(collection\.id\)/);
-  assert.match(shelf, /onOpen\(collection\.id\)/);
-  assert.match(shelf, /collection\.totalHadithCount\.toLocaleString\("ar-EG"\)/);
-  assert.match(shelfCss, /\.stage/);
-  assert.match(shelfCss, /\.book/);
-  assert.match(shelfCss, /\.cover/);
-  assert.match(shelfCss, /\.metaRow/);
-  assert.match(shelfCss, /\.slotUnavailable/);
-});
-
-test("the browse deck has both rails and a feed of real records", () => {
-  assert.match(page, /data-visual="hadith-browse-deck"/);
-  assert.match(page, /تصفح حسب كتب الأبواب/);
-  assert.match(page, /تصفح حسب كتب السنة/);
-  assert.match(page, /data-hadith-card=\{sample\.id\}/);
-  assert.match(page, /درجة الحديث: \{sample\.gradeAr\}/);
-  // Blocks carry no numbers — the reading-book passage is numeral-free.
-  assert.ok(!page.includes("# رقم الحديث:"));
-  // The subject rail groups by the recorded book field — no invented topics.
-  assert.match(page, /map\.get\(sample\.bookNameAr\)/);
-  assert.match(page, /الأعداد هنا للسجلات المحلية فقط/);
-  assert.match(css, /\.browseDeck/);
-  assert.match(css, /\.railPanel/);
-  assert.match(css, /\.feedCard/);
-});
-
-test("feed filters read real fields and real bookmark state", () => {
-  assert.match(page, /feedFilter === "sahih"\) return results\.filter\(\(sample\) => sample\.gradeAr\.includes\("صحيح"\)\)/);
-  assert.match(page, /feedFilter === "saved"\) return results\.filter\(\(sample\) => bookmarks\.includes\(sample\.id\)\)/);
-  assert.match(page, /أحاديث صحيحة/);
-  assert.match(page, /المحفوظة/);
-  // Saved-empty state explains itself instead of showing a dead list.
-  assert.match(page, /لا سجلات محفوظة ضمن هذا النطاق بعد/);
-  // Every governed sample with a recorded sahih grade must survive the filter.
-  const sahih = LOCAL_SAMPLES.filter((s) => s.gradeAr.includes("صحيح"));
-  assert.ok(sahih.length > 0, "the registry must contain sahih samples for the tab to be meaningful");
-  assert.ok(sahih.length <= LOCAL_SAMPLES.length);
+test("search and saved filters read real Arabic text and real local state", () => {
+  assert.match(shelf, /normalizeArabic/);
+  assert.match(shelf, /savedOnly/);
+  assert.match(shelf, /readHadithProgress/);
+  assert.match(shelf, /toggleHadithBookmark/);
+  assert.match(shelf, /hadithExcerpt/);
+  assert.match(shelf, /ابحث في نص هذا الكتاب أو رقم الحديث/);
+  assert.match(shelf, /لا سجل مطابق في هذا الكتاب/);
 });
 
 test("the composition stays responsive and motion-safe", () => {
-  assert.match(css, /@media \(max-width: 1100px\)[\s\S]*?\.browseDeck \{ grid-template-columns: 1fr; \}/);
-  assert.match(css, /@media \(max-width: 720px\)/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.feedCard/);
+  assert.match(shelfCss, /@media \(max-width: 1180px\)/);
+  assert.match(shelfCss, /@media \(max-width: 760px\)/);
+  assert.match(shelfCss, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(hallCss, /@media \(max-width: 1080px\)/);
+  assert.match(hallCss, /@media \(max-width: 720px\)/);
+  assert.match(hallCss, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(hallCss, /:focus-visible/);
 });
 
 test("bibliographic totals match the governed registry exactly", () => {

@@ -156,10 +156,11 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   // header + sidebar and scrolls inside #main-content like every other wing -
   // clipping it here is what stalled production scrolling.
   const cinema = /^\/(seerah\/terrain|seerah\/world)(\/|$)/.test(pathname);
-  // Reference surface: the approved kids dashboard (REF-05) owns the top bar,
-  // sidebar and dock itself, so the institution chrome would double it. The
-  // shell still owns the scroll container, theme, motion and the assistant.
-  const referenceSurface = /^\/kids\/?$/.test(pathname);
+  // Reference surface: the approved kids dashboard (REF-05) and the Hadith
+  // Wisdom Hall (04_hadith_hall) own the top bar, sidebar and dock themselves,
+  // so the institution chrome would double them. The shell still owns the
+  // scroll container, theme, motion and the assistant.
+  const referenceSurface = /^\/(kids|hadith)\/?$/.test(pathname);
   const referenceNavigation = ["/", "/quran", "/hadith", "/seerah", "/noor", "/atlas", "/sources", "/audio"].includes(pathname);
 
   return (

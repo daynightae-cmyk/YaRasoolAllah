@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -75,4 +75,23 @@ test("the access portal is a canonical public destination that stays outside the
   assert.match(app, /<Route path="\/access">/);
   const header = read("client/src/visual-golden/components/shell/InstitutionHeader.tsx");
   assert.match(header, /href="\/access"/);
+});
+
+test("public asset folders never shadow a live SPA route with a trailing-slash redirect", () => {
+  // /kids and /hadith are real routes AND names of public asset folders. The
+  // production static handler must not answer the bare route with a 301 to
+  // "/kids/": that changes location.pathname and strands deep links.
+  for (const assetDir of ["kids", "hadith"]) {
+    assert.equal(
+      existsSync(join(repoRoot, "client", "public", assetDir)),
+      true,
+      `${assetDir} asset folder is expected to exist; this test guards the collision`,
+    );
+  }
+  const vite = read("server/vite.ts");
+  assert.match(
+    vite,
+    /express\.static\(distPath, \{ redirect: false \}\)/,
+    "express.static must not redirect route paths that collide with asset folders",
+  );
 });

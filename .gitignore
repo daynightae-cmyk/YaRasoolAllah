@@ -19,3 +19,11 @@ artifacts/library-reading-smoke/
 artifacts/visual-golden-smoke/
 dist-desktop/
 data/
+
+# Hadith corpus build cache (regenerate with scripts/build-hadith-corpus.mjs)
+.cache/
+
+# The governed hadith corpus is a shipped static asset: source editions are
+# pinned in index.json, so the built files must travel with the app.
+!client/public/data/
+!client/public/data/hadith/
