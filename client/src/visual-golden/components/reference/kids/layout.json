@@ -1,0 +1,215 @@
+{
+  "generatedBy": "docs/prompts/OWNER_HANDOFF_AUTONOMOUS_BUILD_20261209.md - stage 1 (Kids), measured 2026-12-09",
+  "reference": {
+    "path": "docs/prompts/MISTRAL_REFERENCE_EXECUTION_20261124/references/kids/REF-05-islamic-kids-world.png",
+    "sha256": "db6a92410c285efe37b1e65e5ba6510eb75e5b084556d4bece741af967ad8dc2",
+    "width": 1672,
+    "height": 941
+  },
+  "measuredOn": "2026-12-09",
+  "canvas": {
+    "topbarPx": 66,
+    "sidebarPx": 175,
+    "contentWidthPx": 1497,
+    "contentHeightPx": 875
+  },
+  "topbar": {
+    "logoColumnPx": 175,
+    "brandStartPx": 130,
+    "navStartPx": 425,
+    "navEndPx": 1390,
+    "actionsPx": [
+      1400,
+      1670
+    ],
+    "items": [
+      "home",
+      "library",
+      "kids",
+      "games",
+      "lessons",
+      "activities",
+      "awards"
+    ]
+  },
+  "slots": {
+    "hero": {
+      "leftPct": 0,
+      "topPct": 0,
+      "widthPct": 76.09,
+      "heightPct": 48.91
+    },
+    "rightRail": {
+      "leftPct": 76.09,
+      "topPct": 0,
+      "widthPct": 23.91,
+      "heightPct": 48.91
+    },
+    "journeyCard": {
+      "leftPct": 75.75,
+      "topPct": 3.31,
+      "widthPct": 23.05,
+      "heightPct": 16
+    },
+    "arcadeRow": {
+      "leftPct": 5.54,
+      "topPct": 49.83,
+      "widthPct": 83.23,
+      "heightPct": 14.63,
+      "cards": 8
+    },
+    "sideBloom": {
+      "leftPct": 88.51,
+      "topPct": 49.37,
+      "widthPct": 11.49,
+      "heightPct": 36.57
+    },
+    "bottomRow": {
+      "leftPct": 7.82,
+      "topPct": 66.29,
+      "widthPct": 83.5,
+      "heightPct": 14.17,
+      "cards": 4
+    },
+    "floor": {
+      "leftPct": 0,
+      "topPct": 83.89,
+      "widthPct": 100,
+      "heightPct": 16.11
+    },
+    "dock": {
+      "leftPct": 22.04,
+      "bottomPct": 1.26,
+      "widthPct": 40.08,
+      "items": 5
+    }
+  },
+  "sidebar": {
+    "navStartPct": 16.5,
+    "navItems": 10,
+    "rowPx": 48
+  },
+  "artTiles": {
+    "hero": {
+      "cropPx": [
+        175,
+        66,
+        1139,
+        428
+      ],
+      "file": "/kids/ref/hero.jpg",
+      "note": "Hero artwork only - the painted title, the children, the painted robot and its speech bubble. Every control (cards, journey card, dock, navigation) is live DOM."
+    },
+    "rightRail": {
+      "cropPx": [
+        1314,
+        66,
+        358,
+        428
+      ],
+      "file": "/kids/ref/right-sky.jpg"
+    },
+    "sideBloom": {
+      "cropPx": [
+        1532,
+        500,
+        140,
+        318
+      ],
+      "file": "/kids/ref/side-bloom.jpg"
+    },
+    "floor": {
+      "cropPx": [
+        175,
+        812,
+        1497,
+        129
+      ],
+      "file": "/kids/ref/floor.jpg"
+    },
+    "logoKids": {
+      "cropPx": [
+        34,
+        48,
+        112,
+        102
+      ],
+      "file": "/kids/ref/side-kids.jpg"
+    },
+    "sidebarMosque": {
+      "cropPx": [
+        0,
+        762,
+        175,
+        179
+      ],
+      "file": "/kids/ref/side-mosque.jpg"
+    },
+    "journeyAvatar": {
+      "cropPx": [
+        1553,
+        100,
+        84,
+        64
+      ],
+      "file": "/kids/ref/avatar-kid.jpg"
+    },
+    "arcadeIcons": {
+      "pitchPx": 160.4,
+      "cropPx": "x = 266 + index * 160.4 + 10, y = 510, w = 126, h = 78",
+      "files": [
+        "/kids/ref/icon-quran.jpg",
+        "/kids/ref/icon-prophets.jpg",
+        "/kids/ref/icon-seerah.jpg",
+        "/kids/ref/icon-games.jpg",
+        "/kids/ref/icon-craft.jpg",
+        "/kids/ref/icon-values.jpg",
+        "/kids/ref/icon-nasheed.jpg",
+        "/kids/ref/icon-challenge.jpg"
+      ]
+    },
+    "bottomArt": {
+      "adventure": {
+        "cropPx": [
+          528,
+          658,
+          242,
+          90
+        ],
+        "file": "/kids/ref/s2-adventure.jpg"
+      },
+      "activity": {
+        "cropPx": [
+          925,
+          662,
+          87,
+          104
+        ],
+        "file": "/kids/ref/s2-activity.jpg"
+      },
+      "video": {
+        "cropPx": [
+          1178,
+          668,
+          70,
+          92
+        ],
+        "file": "/kids/ref/s2-video.jpg"
+      },
+      "weekly": {
+        "cropPx": [
+          1458,
+          668,
+          80,
+          92
+        ],
+        "file": "/kids/ref/s2-weekly.jpg"
+      }
+    }
+  },
+  "honesty": {
+    "fullReferenceAsBackground": false,
+    "bakedControls": "none - the baked progress sign is covered by the live journey card",
+    "progress": "measured from localStorage (stories opened, quiz sessions, crafts, challenge streak) - never 72% unless the child actually earned it"
+  }
+}

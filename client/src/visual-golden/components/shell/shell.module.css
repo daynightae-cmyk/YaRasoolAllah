@@ -1421,3 +1421,55 @@
     animation: none;
   }
 }
+
+/* --- Reference surface: an approved full-page reference composition owns the
+   layout (top bar, sidebar, dock). The shell keeps the scroll container, theme,
+   language, motion and the assistant panel, and hides only the duplicate
+   chrome. Unlike cinema the page still scrolls: the dashboard is the first
+   viewport, deeper governed content continues underneath. */
+.shell[data-surface="reference"] > :is(aside, nav, header, [class*="sidebar"], [class*="activityRail"], [class*="launcher"]),
+.shell[data-surface="reference"] .mainArea > header,
+.shell[data-surface="reference"] .mobileNav {
+  display: none !important;
+}
+
+.shell[data-surface="reference"] .mainArea {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100svh;
+}
+
+.shell[data-surface="reference"] .content {
+  padding: 0;
+  background: none;
+  animation: none;
+}
+
+.shell[data-surface="reference"] .content > *,
+.shell[data-surface="reference"] .vg-page-enter {
+  animation: none;
+}
+
+/* The reference surface is edge-to-edge: its content notice floats as a small
+   honest chip instead of pushing the measured composition down. */
+.shell[data-surface="reference"] .mainArea > [class*="contentLanguage"] {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 68;
+  max-width: min(430px, calc(100vw - 24px));
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(4, 24, 22, 0.92);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  font-size: 0.66rem;
+  line-height: 1.5;
+}
+
+.shell[data-surface="reference"] .mainArea > [class*="contentLanguage"] svg {
+  width: 14px;
+  height: 14px;
+}

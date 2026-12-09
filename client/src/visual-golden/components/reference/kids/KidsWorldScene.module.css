@@ -1,0 +1,1778 @@
+/* Kids reference surface - REF-05 "Islamic Kids World".
+ *
+ * Composition, measured from the approved 1672x941 reference:
+ *   66px top bar · 175px kids sidebar · 1497px content column
+ *   hero 76.09% x 48.91% · right sky 23.91% · journey sign at 3.31% top
+ *   arcade row at 5.54% / 49.83% (8 arched portals) · four feature cards
+ *   at 7.82% / 66.29% · carpet at 83.89% · five-medallion dock at 22.04%.
+ *
+ * The hero and sky are clean painted art tiles; every navigation item, card,
+ * progress value and dock medallion is live DOM over them. The painted 72%
+ * sign is covered by the measured journey card, so no fabricated progress is
+ * ever shown.
+ */
+
+.scene {
+  --kids-gold: #f2c66a;
+  --kids-gold-soft: #ffe9b5;
+  --kids-line: rgba(242, 198, 106, 0.42);
+  --kids-ink: #04211d;
+  --kids-mint: #7ef0b2;
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow-x: clip;
+  color: #fdf4dd;
+  font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+  background:
+    radial-gradient(80% 55% at 52% -4%, rgba(105, 68, 190, 0.42), transparent 62%),
+    radial-gradient(60% 45% at 92% 18%, rgba(24, 132, 128, 0.26), transparent 70%),
+    radial-gradient(70% 50% at 8% 30%, rgba(18, 92, 78, 0.28), transparent 72%),
+    linear-gradient(180deg, #0a1233 0%, #082b30 46%, #04211d 100%);
+  isolation: isolate;
+}
+
+/* Faint starfield, one painted layer, no canvas. */
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1.4px 1.4px at 18% 12%, rgba(255, 246, 205, 0.9), transparent 60%),
+    radial-gradient(1.2px 1.2px at 72% 8%, rgba(206, 232, 255, 0.85), transparent 60%),
+    radial-gradient(1.6px 1.6px at 44% 22%, rgba(255, 236, 180, 0.75), transparent 60%),
+    radial-gradient(1.1px 1.1px at 88% 34%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1.3px 1.3px at 28% 48%, rgba(255, 241, 200, 0.6), transparent 60%);
+  background-size: 340px 260px, 300px 220px, 380px 300px, 320px 240px, 280px 200px;
+}
+
+/* The reference frames the whole app with a fine gold rule; the live build
+   keeps that frame around the viewport, above the chrome, inert to pointers. */
+.scene::after {
+  content: "";
+  position: fixed;
+  inset: 5px;
+  z-index: 66;
+  border: 1px solid rgba(242, 198, 106, 0.24);
+  border-radius: 14px;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 66px;
+  padding: 0 16px 0 38px;
+  direction: ltr;
+  background:
+    linear-gradient(180deg, rgba(4, 19, 24, 0.97), rgba(6, 28, 26, 0.92)),
+    radial-gradient(60% 120% at 12% 0%, rgba(242, 198, 106, 0.1), transparent 60%);
+  border-bottom: 1px solid var(--kids-line);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(242, 198, 106, 0.55) 8%,
+    rgba(255, 233, 181, 0.75) 50%,
+    rgba(242, 198, 106, 0.55) 92%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* The golden mosque crown over the 175px logo column. */
+.logoColumn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 96px;
+  height: 66px;
+  text-decoration: none;
+}
+
+.logoCrown {
+  width: 78px;
+  height: 62px;
+  margin-top: 3px;
+  filter: drop-shadow(0 0 10px rgba(242, 198, 106, 0.42)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  min-width: 240px;
+  text-decoration: none;
+  color: var(--kids-gold-soft);
+}
+
+.crest {
+  width: 30px;
+  height: 32px;
+  flex: none;
+  filter: drop-shadow(0 0 8px rgba(242, 198, 106, 0.35));
+}
+
+.brandText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  max-width: 230px;
+  line-height: 1.05;
+}
+
+.brandText strong {
+  font: 700 1rem/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.07em;
+  color: #ffe6a8;
+  text-shadow: 0 1px 0 #6b4a12, 0 0 16px rgba(242, 198, 106, 0.35);
+}
+
+.takbir {
+  font-family: "Amiri", "Noto Naskh Arabic", "Times New Roman", serif;
+  font-size: 1.06rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #f7d98f;
+  opacity: 0.96;
+  text-shadow: 0 0 12px rgba(242, 198, 106, 0.55);
+}
+
+.brandText small {
+  flex-basis: 100%;
+  font: italic 400 0.6rem/1.35 Georgia, serif;
+  letter-spacing: 0.06em;
+  color: rgba(255, 236, 190, 0.72);
+}
+
+.topNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  gap: 2px;
+  max-width: 940px;
+  margin: 0 6px;
+  min-width: 0;
+}
+
+.topLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #ffe9b5;
+  font-size: clamp(0.68rem, 0.85vw, 0.86rem);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  background: none;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.topLink svg {
+  color: #f4cf86;
+  opacity: 0.9;
+}
+
+.topLink:hover {
+  background: rgba(242, 198, 106, 0.1);
+  border-color: rgba(242, 198, 106, 0.35);
+}
+
+.topActive {
+  background: linear-gradient(180deg, #7b5a20, #3b2d10);
+  border-color: #f2c66a;
+  color: #fff6dc;
+  box-shadow: 0 0 14px rgba(242, 198, 106, 0.35), inset 0 1px 0 rgba(255, 240, 190, 0.35);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.iconButton,
+.langButton,
+.avatar,
+.menuButton,
+.moonButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 198, 106, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffe9b5;
+  cursor: pointer;
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.iconButton:hover,
+.langButton:hover,
+.avatar:hover,
+.menuButton:hover,
+.moonButton:hover {
+  background: rgba(242, 198, 106, 0.16);
+  box-shadow: 0 0 12px rgba(242, 198, 106, 0.3);
+}
+
+.moonButton {
+  background: radial-gradient(circle at 50% 30%, rgba(242, 198, 106, 0.34), rgba(8, 30, 26, 0.9) 70%);
+  color: #ffe6a8;
+  box-shadow: 0 0 12px rgba(242, 198, 106, 0.28), inset 0 0 8px rgba(0, 0, 0, 0.4);
+}
+
+.langButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  width: auto;
+  min-width: 44px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.langButton svg {
+  opacity: 0.75;
+}
+
+.avatar {
+  background: radial-gradient(circle at 50% 35%, #1a5246, #082a25);
+}
+
+.bellDot {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff7a9c;
+  box-shadow: 0 0 6px #ff7a9c;
+}
+
+.menuButton {
+  display: none;
+}
+
+/* ------------------------------------------------------------ quick panel */
+
+.panel {
+  position: fixed;
+  top: 74px;
+  right: 16px;
+  z-index: 90;
+  width: min(360px, calc(100vw - 32px));
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--kids-line);
+  background: linear-gradient(180deg, rgba(8, 40, 36, 0.99), rgba(4, 24, 24, 0.99));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 200, 0.12);
+  color: #fdf4dd;
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  color: #ffe9b5;
+}
+
+.panelClose {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 198, 106, 0.35);
+  background: none;
+  color: #ffe9b5;
+  cursor: pointer;
+}
+
+.searchInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(242, 198, 106, 0.4);
+  background: rgba(0, 0, 0, 0.28);
+  color: #fdf4dd;
+  font: inherit;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.searchInput:focus-visible {
+  border-color: #7ef0b2;
+  box-shadow: 0 0 0 3px rgba(126, 240, 178, 0.18);
+}
+
+.searchList {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.searchResult {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  color: #ffeecd;
+  text-decoration: none;
+  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid transparent;
+}
+
+.searchResult:hover {
+  background: rgba(242, 198, 106, 0.12);
+  border-color: rgba(242, 198, 106, 0.35);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 10px;
+  text-align: center;
+  color: rgba(255, 236, 200, 0.78);
+  font-size: 0.78rem;
+  list-style: none;
+}
+
+.emptyState small {
+  font-size: 0.66rem;
+  opacity: 0.75;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------- body frame */
+
+.body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr);
+  align-items: start;
+  direction: ltr;
+}
+
+/* English labels sit on the same measured geometry but read left-to-right. */
+.scene[data-lang="en"] .bottomCopy {
+  direction: ltr;
+  text-align: left;
+}
+
+.scene[data-lang="en"] .bottomCopy strong,
+.scene[data-lang="en"] .bottomCopy small {
+  text-align: left;
+}
+
+.scene[data-lang="en"] .bottomCopy strong {
+  font-size: clamp(0.6rem, 0.8vw, 0.86rem);
+}
+
+.scene[data-lang="en"] .sidebar {
+  dir: ltr;
+}
+
+.scene[data-lang="en"] .sideLink {
+  text-align: left;
+}
+
+.scene[data-lang="en"] .sideActive::after {
+  left: -8px;
+  right: auto;
+  transform: translateY(-50%) rotate(-135deg);
+}
+
+.scene[data-lang="en"] .journeyTop strong {
+  text-align: left;
+}
+
+/* ---------------------------------------------------------------- sidebar */
+
+.sidebar {
+  position: sticky;
+  top: 66px;
+  display: flex;
+  flex-direction: column;
+  width: 175px;
+  height: calc(100svh - 66px);
+  min-height: 700px;
+  padding: 0 7px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(242, 198, 106, 0.12), transparent 58%),
+    linear-gradient(180deg, rgba(7, 52, 40, 0.99), rgba(3, 34, 29, 0.99) 55%, rgba(2, 22, 21, 1));
+  border-right: 1px solid var(--kids-line);
+  box-shadow: inset -1px 0 0 rgba(255, 226, 160, 0.1), 10px 0 34px rgba(0, 0, 0, 0.32);
+  dir: rtl;
+}
+
+.sideLogo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0 20px;
+}
+
+.logoArch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 158px;
+  height: 124px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 8px rgba(242, 198, 106, 0.22));
+}
+
+.logoKids {
+  position: relative;
+  z-index: 1;
+  width: 104px;
+  height: 94px;
+  margin-top: 12px;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 52px 52px 10px 10px / 56px 56px 10px 10px;
+  border: 1.5px solid rgba(255, 214, 138, 0.8);
+  box-shadow:
+    0 0 18px rgba(242, 198, 106, 0.3),
+    0 0 0 3px rgba(4, 32, 26, 0.6),
+    inset 0 0 10px rgba(0, 0, 0, 0.35);
+}
+
+.sideLogo strong {
+  position: relative;
+  z-index: 1;
+  margin-top: 6px;
+  font: 800 0.82rem/1.25 "Cairo", "Tajawal", sans-serif;
+  color: #ffe9b5;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 12px rgba(242, 198, 106, 0.25);
+  white-space: nowrap;
+}
+
+.sideLogo small {
+  position: relative;
+  z-index: 1;
+  font: 600 0.5rem/1.4 Georgia, serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 236, 190, 0.6);
+}
+
+.sideClose {
+  display: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 8px 0 0 auto;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 198, 106, 0.4);
+  background: none;
+  color: #ffe9b5;
+  cursor: pointer;
+}
+
+.sideNav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 auto;
+  padding: 4px 0 6px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+
+.sideLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: #ffe9c4;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: right;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.sideLink svg {
+  flex: none;
+  color: #f4cf86;
+  opacity: 0.85;
+}
+
+.sideLink:hover {
+  background: rgba(242, 198, 106, 0.09);
+  border-color: rgba(242, 198, 106, 0.22);
+}
+
+.sideActive {
+  background: linear-gradient(270deg, #87611f, #46340f);
+  border-color: #f2c66a;
+  color: #fff6dd;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.3), 0 0 14px rgba(242, 198, 106, 0.22);
+}
+
+.sideActive svg {
+  color: #ffe6a4;
+  opacity: 1;
+}
+
+.sideActive::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid #f2c66a;
+  border-right: 2px solid #f2c66a;
+  border-radius: 1px;
+  transform: translateY(-50%) rotate(45deg);
+  filter: drop-shadow(0 0 4px rgba(242, 198, 106, 0.6));
+}
+
+.sideMosque {
+  margin-top: 4px;
+  width: calc(100% + 14px);
+  margin-left: -7px;
+  height: 118px;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.94;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 26%);
+  pointer-events: none;
+}
+
+.scrim {
+  display: none;
+}
+
+/* ----------------------------------------------------------------- canvas */
+
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Deeper governed content under the reference dashboard. It shares the kids
+   chrome (one top bar, one sidebar, one dock) instead of mounting a second
+   shell, so returning to the stage never loses the child's place. */
+.deep {
+  position: relative;
+  z-index: 2;
+  padding: 1rem 1.15rem 2.4rem;
+  background:
+    linear-gradient(180deg, rgba(4, 24, 22, 0) 0, rgba(4, 24, 22, 0.66) 3.5rem, rgba(4, 24, 22, 0.94) 100%);
+}
+
+.deep > * {
+  max-width: 1460px;
+  margin-inline: auto;
+}
+
+.canvas {
+  position: relative;
+  height: calc(100svh - 66px);
+  min-height: 700px;
+  overflow: hidden;
+}
+
+.hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 76.09%;
+  height: 48.91%;
+  overflow: hidden;
+}
+
+.heroArt {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4, 20, 24, 0.05), transparent 52%, rgba(4, 20, 24, 0.26)),
+    linear-gradient(90deg, rgba(4, 20, 24, 0.18), transparent 14%);
+}
+
+.rail {
+  position: absolute;
+  left: 76.09%;
+  top: 0;
+  width: 23.91%;
+  height: 48.91%;
+  overflow: hidden;
+}
+
+.rail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* --------------------------------------------------------------- Anees orb */
+
+.aneesOrb {
+  position: absolute;
+  left: 71.2%;
+  top: 33.2%;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  width: clamp(66px, 5.5%, 82px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1.5px solid rgba(242, 198, 106, 0.72);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(5, 38, 32, 0.9) 0 54%, rgba(5, 38, 32, 0.6) 64%, rgba(5, 38, 32, 0) 74%),
+    radial-gradient(circle at 50% 20%, rgba(126, 240, 178, 0.2), transparent 58%);
+  box-shadow:
+    0 0 26px rgba(52, 211, 153, 0.35),
+    0 0 0 3px rgba(4, 30, 25, 0.45),
+    inset 0 0 18px rgba(52, 211, 153, 0.18);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aneesOrb:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 0 46px rgba(52, 211, 153, 0.46), inset 0 0 26px rgba(52, 211, 153, 0.22);
+}
+
+.aneesTag {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 9px;
+  border: 1px solid rgba(242, 198, 106, 0.6);
+  border-radius: 999px;
+  background: #06251f;
+  color: #ffe9b5;
+  font-size: 0.6rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------------------------------------------------------- journey card */
+
+.journeyCard {
+  /* Sits exactly over the painted hanging sign so the baked 72% is never
+     visible; the wooden surface, gold frame and inner glow are rebuilt here
+     and every number inside comes from measured local state. */
+  position: absolute;
+  left: 75.75%;
+  top: 3.31%;
+  z-index: 9;
+  width: 23.05%;
+  height: 16%;
+  min-height: 120px;
+  padding: 8px 12px 9px;
+  border: 2px solid #e9bd63;
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(93deg, rgba(255, 226, 170, 0.05) 0 2px, transparent 2px 7px),
+    radial-gradient(90% 120% at 18% 0%, rgba(255, 206, 128, 0.22), transparent 58%),
+    linear-gradient(180deg, #7a4a21 0%, #61381a 42%, #472612 76%, #331b0c 100%);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(35, 17, 6, 0.7),
+    0 0 0 4px rgba(242, 198, 106, 0.24),
+    0 0 26px rgba(242, 198, 106, 0.18),
+    inset 0 1px 0 rgba(255, 240, 200, 0.42),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  color: #fdf4dd;
+  overflow: hidden;
+}
+
+.journeyCard::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 218, 148, 0.3);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.journeyCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(8px 8px at 10px 10px, rgba(255, 226, 150, 0.5), transparent 70%),
+    radial-gradient(8px 8px at calc(100% - 10px) 10px, rgba(255, 226, 150, 0.5), transparent 70%),
+    radial-gradient(8px 8px at 10px calc(100% - 10px), rgba(255, 226, 150, 0.4), transparent 70%),
+    radial-gradient(8px 8px at calc(100% - 10px) calc(100% - 10px), rgba(255, 226, 150, 0.4), transparent 70%);
+}
+
+.journeyTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.journeyTop strong {
+  font-size: clamp(0.74rem, 0.96vw, 1rem);
+  color: #ffe9b5;
+  font-weight: 800;
+  line-height: 1.3;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 12px rgba(242, 198, 106, 0.25);
+}
+
+.journeyTop img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 50%;
+  border: 2px solid #f2c66a;
+  background: #0b2b25;
+  box-shadow: 0 0 12px rgba(242, 198, 106, 0.38), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+  flex: none;
+}
+
+.journeyBody {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 3px;
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(#7ef0b2 var(--journey, 0%), rgba(255, 236, 190, 0.34) 0);
+  box-shadow: 0 0 14px rgba(126, 240, 178, 0.3), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #072a25;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.ring b {
+  position: relative;
+  z-index: 1;
+  font-size: 0.62rem;
+  color: #d8ffe9;
+}
+
+.journeyMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.journeyBar {
+  display: block;
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.journeyBar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f2c66a, #7ef0b2);
+  box-shadow: 0 0 8px rgba(126, 240, 178, 0.5);
+  transition: width 0.4s ease;
+}
+
+.journeyMeta small {
+  font-size: clamp(0.5rem, 0.62vw, 0.62rem);
+  color: #ffe9c0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.journeyMeta small b {
+  color: #d8ffe9;
+  font-weight: 700;
+}
+
+.journeyCount {
+  opacity: 0.8;
+}
+
+/* ------------------------------------------------------------ arcade cards */
+
+.arcadeRow {
+  position: absolute;
+  left: 5.54%;
+  top: 49.83%;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.85%;
+  width: 83.23%;
+  height: 14.63%;
+}
+
+/* Arched portal medallions: gold frame, arch crown, star finial, art well and
+   a coloured label band whose colour is measured per portal from the
+   reference. The arch radius is expressed in both axes so the dome keeps its
+   shape across widths. */
+.arcadeCard {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid #e6b45b;
+  border-radius: 46% 46% 13px 13px / 32% 32% 10px 10px;
+  background: linear-gradient(180deg, #0a2c22, #061b16);
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.45),
+    0 0 14px rgba(242, 198, 106, 0.22),
+    inset 0 0 0 1px rgba(255, 240, 200, 0.16),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  color: #ffeec4;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.arcadeCard::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  z-index: 3;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 38%, #fff6cf, #f2c66a 52%, #8a5b12 100%);
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  filter: drop-shadow(0 0 5px rgba(255, 214, 120, 0.9));
+  pointer-events: none;
+}
+
+.arcadeCard:hover {
+  transform: translateY(-3px);
+  border-color: #ffe1a0;
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(242, 198, 106, 0.36),
+    inset 0 0 0 1px rgba(255, 240, 200, 0.24);
+}
+
+.arcadeCard:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+.arcadeArt {
+  position: absolute;
+  inset: 0 0 28% 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #061f1b;
+}
+
+.arcadeArt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  transition: transform 0.3s ease;
+}
+
+.arcadeCard:hover .arcadeArt img {
+  transform: scale(1.07);
+}
+
+.arcadeLabel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  height: 28%;
+  padding: 0 3px 1px;
+  background: linear-gradient(180deg, var(--band-a, #1c5c2f), var(--band-b, #0c3018));
+  border-top: 1px solid rgba(255, 225, 160, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.16), inset 0 -8px 14px rgba(0, 0, 0, 0.32);
+  font-size: clamp(0.6rem, 0.92vw, 0.92rem);
+  font-weight: 800;
+  line-height: 1.08;
+  text-align: center;
+  overflow: hidden;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 8px rgba(0, 0, 0, 0.45);
+}
+
+.arcadeRow > :nth-child(8) .arcadeLabel {
+  font-size: clamp(0.52rem, 0.76vw, 0.78rem);
+  line-height: 1.02;
+  padding-bottom: 2px;
+}
+
+/* ------------------------------------------------------------- side bloom */
+
+.sideBloom {
+  position: absolute;
+  left: 88.51%;
+  top: 49.37%;
+  z-index: 3;
+  width: 11.49%;
+  height: 36.57%;
+  overflow: hidden;
+}
+
+.sideBloom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.96;
+}
+
+/* ----------------------------------------------------------- bottom cards */
+
+.bottomRow {
+  position: absolute;
+  left: 7.82%;
+  top: 66.29%;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 468fr 253fr 230fr 257fr;
+  gap: 0.8%;
+  width: 83.5%;
+  height: 14.17%;
+}
+
+.bottomCard {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  padding: 7px 11px 8px;
+  border: 2px solid #e6b45b;
+  border-radius: 18px;
+  background:
+    radial-gradient(90% 130% at 88% 18%, rgba(255, 198, 106, 0.14), transparent 52%),
+    linear-gradient(100deg, #0a2d2a 0%, #0a312e 48%, #16362e 100%);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.45),
+    0 0 14px rgba(242, 198, 106, 0.18),
+    0 0 0 1px rgba(4, 18, 16, 0.8),
+    inset 0 1px 0 rgba(255, 236, 190, 0.24),
+    inset 0 0 22px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  color: #fdf4dd;
+  font: inherit;
+  text-decoration: none;
+  text-align: right;
+  cursor: pointer;
+  direction: ltr;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.bottomAdventure {
+  background:
+    radial-gradient(80% 140% at 82% 22%, rgba(255, 190, 108, 0.22), transparent 58%),
+    linear-gradient(100deg, #082a28 0%, #0a302d 52%, #1d332a 100%);
+}
+
+.bottomActivity {
+  background:
+    radial-gradient(90% 140% at 82% 20%, rgba(214, 168, 255, 0.3), transparent 60%),
+    linear-gradient(100deg, #221040 0%, #371a5c 54%, #47226b 100%);
+}
+
+.bottomVideo {
+  background:
+    radial-gradient(90% 140% at 84% 20%, rgba(126, 214, 255, 0.26), transparent 58%),
+    linear-gradient(100deg, #061e2e 0%, #0a3047 56%, #103c52 100%);
+}
+
+.bottomWeekly {
+  background:
+    radial-gradient(95% 140% at 84% 20%, rgba(255, 196, 128, 0.26), transparent 58%),
+    linear-gradient(100deg, #380d26 0%, #571435 54%, #781d44 100%);
+}
+
+.bottomCard:hover {
+  transform: translateY(-2px);
+  border-color: #ffe1a0;
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(242, 198, 106, 0.3),
+    inset 0 1px 0 rgba(255, 240, 200, 0.28);
+}
+
+.bottomCopy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 52%;
+  min-width: 0;
+  padding-inline-start: 2px;
+  direction: rtl;
+  text-align: right;
+}
+
+.bottomAdventure .bottomCopy {
+  width: 47%;
+}
+
+.bottomKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: clamp(0.54rem, 0.72vw, 0.7rem);
+  font-weight: 700;
+  color: #f2c66a;
+}
+
+.bottomActivity .bottomKicker {
+  color: #e2c6ff;
+}
+
+.bottomVideo .bottomKicker {
+  color: #a9e6ff;
+}
+
+.bottomWeekly .bottomKicker {
+  color: #ffc0d6;
+}
+
+.bottomCopy strong {
+  font-size: clamp(0.66rem, 0.96vw, 1rem);
+  color: #fff3d2;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.bottomCopy small {
+  font-size: clamp(0.5rem, 0.68vw, 0.66rem);
+  color: #cfe6dc;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bottomCta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: auto;
+  padding: 3px 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe08a, #e2a33a);
+  color: #4a2c05;
+  font-size: clamp(0.52rem, 0.68vw, 0.66rem);
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 #fff3c4;
+  white-space: nowrap;
+}
+
+.bottomVideo .bottomCta {
+  background: linear-gradient(180deg, #b8ecff, #4bb6e8);
+  color: #062b3f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 12px rgba(75, 182, 232, 0.35), inset 0 1px 0 #e8faff;
+}
+
+.bottomWeekly .bottomCta {
+  background: linear-gradient(180deg, #ffb2c6, #e84d81);
+  color: #47071f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 12px rgba(232, 77, 129, 0.35), inset 0 1px 0 #ffe1ea;
+}
+
+.bottomArt {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  bottom: 7px;
+  z-index: 1;
+  width: 45%;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1.5px solid rgba(242, 198, 106, 0.55);
+  box-shadow:
+    inset 0 0 0 1px rgba(3, 16, 14, 0.5),
+    0 0 14px rgba(0, 0, 0, 0.32);
+}
+
+.bottomAdventure .bottomArt {
+  width: 50%;
+}
+
+.bottomArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.98;
+  filter: saturate(1.05) contrast(1.02);
+}
+
+/* ------------------------------------------------------------------ floor */
+
+.floor {
+  position: absolute;
+  left: 0;
+  top: 83.89%;
+  z-index: 1;
+  width: 100%;
+  height: 16.11%;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%);
+}
+
+.floor img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* The carpet tile carries the painted dais under the dock; the veil is light
+   enough that the painted light pool still reads, while the live medallions
+   remain the only readable controls. */
+.floor::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  top: 0;
+  bottom: 0;
+  width: 46%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 60% at 50% 44%, rgba(255, 214, 132, 0.3), transparent 72%),
+    radial-gradient(ellipse 40% 48% at 50% 50%, rgba(88, 196, 255, 0.16), transparent 72%),
+    linear-gradient(180deg, rgba(4, 24, 22, 0.62) 0%, rgba(4, 24, 22, 0.46) 58%, rgba(4, 24, 22, 0.12) 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+/* ------------------------------------------------------------------- dock */
+
+.dock {
+  position: absolute;
+  left: 22.04%;
+  bottom: 1.26%;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6%;
+  width: 40.08%;
+  height: 17.1%;
+  direction: rtl;
+}
+
+/* The painted dais already glows; this bloom ties the live medallions to it. */
+.dock::before {
+  content: "";
+  position: absolute;
+  inset: -16% -9% -8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 58%,
+    rgba(255, 208, 124, 0.32) 0%,
+    rgba(255, 208, 124, 0.14) 34%,
+    rgba(88, 190, 255, 0.1) 52%,
+    transparent 72%
+  );
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.dockItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  height: 62%;
+  min-height: 54px;
+  padding: 0 2px;
+  border: 2px solid #e2b158;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 26%, rgba(78, 52, 28, 0.94), rgba(34, 20, 12, 0.96) 62%, rgba(12, 8, 5, 0.98));
+  color: #ffe9c0;
+  font: inherit;
+  font-size: clamp(0.5rem, 0.64vw, 0.64rem);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.5),
+    0 0 0 3px rgba(12, 8, 6, 0.62),
+    0 0 0 4.5px rgba(242, 198, 106, 0.34),
+    0 0 18px rgba(255, 196, 106, 0.2),
+    inset 0 2px 6px rgba(255, 214, 138, 0.26),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.55);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dockItem svg {
+  width: clamp(17px, 1.5vw, 22px);
+  height: auto;
+  color: #f6cd75;
+  filter: drop-shadow(0 0 6px rgba(242, 198, 106, 0.4));
+}
+
+.dockItem:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(242, 198, 106, 0.34),
+    inset 0 1px 0 rgba(255, 240, 200, 0.32);
+}
+
+.dockPrimary {
+  position: relative;
+  flex: 1.6;
+  height: 100%;
+  border: 2.5px solid #ffd66e;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(56, 214, 176, 0.36), transparent 48%),
+    radial-gradient(circle at 50% 36%, #0f5f59 0%, #0a3b36 52%, #061f1c 100%);
+  box-shadow:
+    0 0 34px rgba(255, 210, 120, 0.44),
+    0 0 64px rgba(52, 211, 153, 0.22),
+    0 12px 26px rgba(0, 0, 0, 0.55),
+    0 0 0 4px rgba(12, 8, 6, 0.62),
+    0 0 0 5.5px rgba(242, 198, 106, 0.38),
+    inset 0 0 22px rgba(126, 240, 178, 0.24);
+  color: #fff6dd;
+  font-size: clamp(0.54rem, 0.7vw, 0.7rem);
+  font-weight: 800;
+}
+
+.dockPrimary svg {
+  filter: drop-shadow(0 0 8px rgba(147, 214, 255, 0.65));
+}
+
+.dockRocket {
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 3vw, 42px);
+  height: clamp(30px, 3vw, 42px);
+  margin-bottom: 1px;
+  border-radius: 50%;
+  border: 1px solid rgba(191, 233, 255, 0.72);
+  background: radial-gradient(circle at 50% 32%, #1b4a76, #0a2436 74%);
+  color: #bfe9ff;
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.55), inset 0 0 8px rgba(191, 233, 255, 0.25);
+}
+
+.dockRocket svg {
+  color: inherit;
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (min-width: 1500px) {
+  .topbar {
+    padding-left: 44px;
+  }
+
+  .brand {
+    min-width: 250px;
+  }
+}
+
+@media (max-width: 1320px) {
+  .topLink {
+    padding: 7px 6px;
+    font-size: 0.7rem;
+  }
+
+  .brand {
+    min-width: 210px;
+  }
+
+  .brandText strong {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .topbar {
+    height: 60px;
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .logoColumn {
+    display: none;
+  }
+
+  .topNav {
+    display: none;
+  }
+
+  .brand {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .menuButton {
+    display: grid;
+  }
+
+  .iconButton,
+  .moonButton {
+    width: 32px;
+    height: 32px;
+  }
+
+  .body {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 95;
+    width: min(86vw, 320px);
+    height: 100svh;
+    min-height: 0;
+    padding-top: 10px;
+    transform: translateX(-102%);
+    transition: transform 0.28s ease;
+    box-shadow: 18px 0 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .sideClose {
+    display: grid;
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 92;
+    display: block;
+    border: 0;
+    background: rgba(2, 12, 12, 0.62);
+    backdrop-filter: blur(2px);
+    cursor: pointer;
+  }
+
+  .canvas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: auto;
+    min-height: 0;
+    padding: 0.7rem 0.8rem 6.4rem;
+    overflow: visible;
+  }
+
+  .hero {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1139 / 428;
+    border: 1px solid rgba(242, 198, 106, 0.45);
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .rail,
+  .sideBloom,
+  .floor,
+  .aneesOrb {
+    display: none;
+  }
+
+  .journeyCard {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    min-height: 96px;
+  }
+
+  .journeyTop strong {
+    font-size: 0.8rem;
+  }
+
+  .arcadeRow {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .arcadeCard {
+    min-height: 124px;
+    border-radius: 46% 46% 12px 12px / 26% 26% 10px 10px;
+  }
+
+  .arcadeLabel {
+    font-size: 0.74rem;
+  }
+
+  .bottomRow {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .bottomCard {
+    min-height: 106px;
+  }
+
+  .bottomCopy {
+    width: 58%;
+  }
+
+  .bottomAdventure .bottomCopy {
+    width: 52%;
+  }
+
+  .bottomCopy strong {
+    font-size: 0.9rem;
+  }
+
+  .bottomCopy small {
+    font-size: 0.64rem;
+  }
+
+  .dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    width: 100%;
+    height: 66px;
+    gap: 2px;
+    padding: 0 0.45rem;
+    background: rgba(4, 22, 20, 0.96);
+    border-top: 1px solid var(--kids-line);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .dockItem {
+    height: 54px;
+    min-height: 0;
+    border-radius: 14px;
+    font-size: 0.54rem;
+  }
+
+  .dockPrimary {
+    border-radius: 16px;
+  }
+
+  .dockRocket {
+    position: relative;
+    top: -9px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .panel {
+    top: 68px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+  }
+
+  .scene::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand {
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .brandText {
+    flex-wrap: nowrap;
+    max-width: none;
+    gap: 0 5px;
+  }
+
+  .brandText small {
+    display: none;
+  }
+
+  .brandText strong {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .takbir {
+    font-size: 0.86rem;
+  }
+
+  .actions {
+    gap: 4px;
+  }
+
+  .iconButton,
+  .langButton,
+  .avatar,
+  .menuButton,
+  .moonButton {
+    width: 30px;
+    height: 30px;
+  }
+
+  .langButton {
+    width: auto;
+    min-width: 38px;
+    padding: 0 5px;
+  }
+
+  .crest {
+    width: 24px;
+    height: 27px;
+  }
+
+  .hero {
+    aspect-ratio: 4 / 3;
+  }
+
+  .arcadeRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arcadeCard {
+    min-height: 118px;
+  }
+
+  .arcadeLabel {
+    font-size: 0.72rem;
+  }
+
+  .journeyBody {
+    gap: 10px;
+  }
+
+  .ring {
+    width: 52px;
+    height: 52px;
+  }
+
+  .bottomCopy {
+    width: 64%;
+  }
+
+  .bottomCta {
+    padding: 4px 12px;
+    font-size: 0.6rem;
+  }
+
+  .dockItem {
+    gap: 1px;
+    font-size: 0.5rem;
+  }
+
+  .dockItem svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .dockRocket {
+    width: 26px;
+    height: 26px;
+  }
+
+  .dockRocket svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Keep the brand whole on a 390px phone: the profile lives in the dock. */
+  .avatar {
+    display: none;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brandText strong {
+    font-size: 0.56rem;
+    letter-spacing: 0;
+  }
+
+  .takbir {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcadeCard,
+  .bottomCard,
+  .dockItem,
+  .aneesOrb,
+  .sidebar,
+  .journeyBar i,
+  .arcadeArt img {
+    transition: none !important;
+  }
+
+  .arcadeCard:hover,
+  .bottomCard:hover,
+  .dockItem:hover,
+  .aneesOrb:hover {
+    transform: none;
+  }
+
+  .arcadeCard:hover .arcadeArt img {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .arcadeCard,
+  .bottomCard,
+  .dockItem,
+  .journeyCard,
+  .topbar,
+  .sidebar {
+    border: 1px solid CanvasText;
+  }
+}

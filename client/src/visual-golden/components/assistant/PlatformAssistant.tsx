@@ -171,6 +171,15 @@ export function PlatformAssistant() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Surfaces that own their own mascot (the kids reference dashboard) open the
+  // same assistant thread instead of mounting a second chat. One listener, one
+  // conversation - the launcher stays hidden on those surfaces.
+  useEffect(() => {
+    const openAssistant = () => setOpen(true);
+    window.addEventListener("yra:assistant-open", openAssistant);
+    return () => window.removeEventListener("yra:assistant-open", openAssistant);
+  }, []);
+
   function stopSpeaking() {
     if (typeof window !== "undefined") window.speechSynthesis?.cancel();
     setSpeaking(false);

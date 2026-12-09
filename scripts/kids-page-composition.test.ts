@@ -1,14 +1,15 @@
 /**
- * Children & family full-page composition — approved reference 08_children.png.
+ * Kids reference surface — approved REF-05 "Islamic Kids World".
  *
- * The reference is a whole page: a hero with identity, declared commitments,
- * two entry CTAs and a four-cell ledger; an interest chip row; a series band;
- * a safety band; and an explore rail. The reference's ambition figures
- * (+1200 stories · +780 lessons · +340 activities · +90 paths) are not this
- * registry, so every displayed number must be measured — and the safety band
- * may only declare design commitments, never a safety certificate.
+ * The approved reference is a whole page: a 66px top bar, a 175px kids
+ * sidebar, a painted hero with a live journey card, eight arcade portals,
+ * four feature cards, one 5-item dock and a decorative floor. The rebuild is
+ * live DOM over clean art tiles — never the reference screenshot as a
+ * background — and every progress figure is measured from the governed
+ * registry plus this device's real local storage.
  */
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -23,36 +24,119 @@ const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 
 const page = read("client/src/visual-golden/pages/KidsPage.tsx");
 const css = read("client/src/visual-golden/pages/KidsPage.module.css");
+const scene = read("client/src/visual-golden/components/reference/kids/KidsWorldScene.tsx");
+const sceneCss = read("client/src/visual-golden/components/reference/kids/KidsWorldScene.module.css");
+const layout = JSON.parse(
+  read("client/src/visual-golden/components/reference/kids/layout.json"),
+) as {
+  reference: { path: string; sha256: string; width: number; height: number };
+  canvas: { topbarPx: number; sidebarPx: number };
+  slots: Record<string, { cards?: number; items?: number; widthPct?: number }>;
+  artTiles: Record<string, { file?: string; files?: string[] }>;
+};
+const referenceHash = createHash("sha256")
+  .update(readFileSync(join(repoRoot, layout.reference.path)))
+  .digest("hex");
 
-test("the hero keeps the plate composition with a measured ledger", () => {
-  assert.match(page, /data-visual="kids-hero"/);
-  assert.match(page, /worldPlateForWing\("kids"\)\.plate/);
-  assert.match(page, /styles\.heroPlate/);
-  assert.match(page, /\{KIDS_COUNTS\.adaptations\}/);
-  assert.match(page, /\{KIDS_VIDEO_CATALOG\.length\}/);
-  assert.match(page, /\{AGE_BANDS\.length\}/);
-  assert.match(page, /\{PARENT_DISCOVERY_SOURCES\.length\}/);
-  assert.match(page, /الحلقات تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي باسم قناتها ورابط مصدرها/);
-  assert.match(css, /\.heroPlate|\.gardenWorld/);
-  assert.match(css, /\.heroPledge/);
-  assert.match(css, /\.heroLedger/);
+test("the dashboard is the approved REF-05 reference and pins its hash", () => {
+  assert.equal(layout.reference.sha256, referenceHash, "the measured reference must be the committed file");
+  assert.equal(layout.reference.width, 1672);
+  assert.equal(layout.reference.height, 941);
+  assert.match(scene, /data-kids-reference="REF-05"/);
+  assert.match(page, /<KidsWorldScene/);
 });
 
-test("the hero never prints the reference's ambition figures", () => {
-  for (const figure of ["1,200", "1200", "+780", "780+", "+340", "340+", "+90", "90+"]) {
-    assert.ok(!page.includes(figure), `page must not print the unmeasurable figure ${figure}`);
+test("the reference is rebuilt from clean art tiles and live DOM, not a screenshot", () => {
+  // The reference screenshot must never ship as a page background or <img>.
+  assert.ok(!scene.includes("REF-05-islamic-kids-world.png"));
+  assert.ok(!sceneCss.includes("url("), "the scene paints no reference background");
+  assert.ok(!sceneCss.includes(".png"), "the scene CSS references no raster page");
+  for (const key of [
+    "hero",
+    "rightRail",
+    "sideBloom",
+    "floor",
+    "logoKids",
+    "sidebarMosque",
+    "journeyAvatar",
+  ]) {
+    assert.ok(layout.artTiles[key], `${key} must be a declared clean art tile`);
+    assert.match(scene, new RegExp(key), `${key} must be mounted`);
   }
+  assert.match(scene, /<svg/, "the crest is drawn, not cropped");
+  assert.match(scene, /layout\.artTiles\.arcadeIcons\.files/);
 });
 
-test("the page keeps a single h1 and real entry CTAs", () => {
-  const h1Count = (page.match(/<h1[ >]/g) ?? []).length;
-  assert.equal(h1Count, 1, "one page-level h1 in the hero only");
-  assert.match(page, /ابدأ الرحلة العائلية/);
-  assert.match(page, /دليل ولي الأمر/);
-  assert.match(page, /document\.getElementById\("kids-adapt-grid"\)\?\.scrollIntoView/);
-  assert.match(page, /document\.getElementById\("parent-sources-title"\)\?\.scrollIntoView/);
-  assert.match(css, /\.heroPrimary/);
-  assert.match(css, /\.heroGhost/);
+test("the dashboard keeps the measured reference geometry", () => {
+  assert.equal(layout.canvas.topbarPx, 66);
+  assert.equal(layout.canvas.sidebarPx, 175);
+  assert.equal(layout.canvas.contentWidthPx, 1497);
+  assert.equal(layout.slots.arcadeRow.cards, 8);
+  assert.equal(layout.slots.bottomRow.cards, 4);
+  assert.equal(layout.slots.dock.items, 5);
+  assert.ok(
+    Math.abs((layout.slots.hero.widthPct ?? 0) + (layout.slots.rightRail.widthPct ?? 0) - 100) < 0.2,
+    "hero + right rail must fill the content width",
+  );
+  // The hero begins after the 175px sidebar, so it takes 1139/1497 of the
+  // remaining column - not the whole viewport.
+  assert.ok(Math.abs((layout.slots.hero.widthPct ?? 0) - 76.09) < 0.02);
+  assert.match(sceneCss, /height:\s*66px/);
+  assert.match(sceneCss, /grid-template-columns:\s*175px minmax\(0, 1fr\)/);
+  assert.match(sceneCss, /width:\s*175px/);
+  assert.match(sceneCss, /width:\s*76\.09%/);
+  assert.match(sceneCss, /left:\s*76\.09%/);
+  assert.match(sceneCss, /left:\s*5\.54%/);
+  assert.match(sceneCss, /left:\s*22\.04%/);
+  assert.match(sceneCss, /top:\s*83\.89%/);
+});
+
+test("eight portals and four feature cards all open a real surface", () => {
+  const arcadeStart = scene.indexOf("const arcade");
+  const arcadeEnd = scene.indexOf("const destinations");
+  assert.ok(arcadeStart > 0 && arcadeEnd > arcadeStart, "the eight portals must exist");
+  const arcade = scene.slice(arcadeStart, arcadeEnd);
+  assert.equal((arcade.match(/id: "/g) ?? []).length, 8, "exactly eight arcade portals");
+  for (const id of ["quran", "prophets", "seerah", "games", "craft", "values", "nasheed", "challenge"]) {
+    assert.match(arcade, new RegExp(`id: "${id}"`), `${id} must be a real portal`);
+  }
+  assert.match(arcade, /href: "\/kids\/library"/);
+  assert.match(arcade, /run: onQuiz/);
+  for (const card of ["adventure", "activity", "video", "weekly"]) {
+    assert.match(scene, new RegExp(`data-kids-card="${card}"`), `${card} card must exist`);
+  }
+  assert.equal((scene.match(/data-kids-dock="/g) ?? []).length, 5, "the dock keeps five items");
+  assert.match(scene, /data-kids-anees="true"/);
+  // The page wires the dashboard to the real handlers, not decorative buttons.
+  assert.match(page, /onStart=\{revealStories\}/);
+  assert.match(page, /onGuide=\{openFamilyGuide\}/);
+  assert.match(page, /onQuiz=\{\(\) => setQuizOpen\(true\)\}/);
+  assert.match(page, /onTool=\{\(tool\) => setActiveLocalTool\(tool\)\}/);
+  assert.match(page, /onAchievements=\{\(\) => openWorld\("achievements"\)\}/);
+  assert.match(page, /onTv=\{openTvRoom\}/);
+});
+
+test("progress is earned from measured state, never the painted 72%", () => {
+  assert.doesNotMatch(scene, /72\s*%/, "the painted reference figure must never be printed");
+  assert.doesNotMatch(sceneCss, /(?:width|--journey)\s*:\s*72%/, "no stylesheet may hard-code 72%");
+  assert.match(scene, /Math\.round\(\(metrics\.opened \/ total\) \* 100\)/);
+  for (const metric of ["opened", "quizSessions", "craftDone", "challengeStreak"]) {
+    assert.match(scene, new RegExp(`metrics\\.${metric}`), `${metric} must drive the surface`);
+  }
+  assert.match(page, /kidsCraftDoneCount\(\)/);
+  assert.match(page, /kidsChallengeStreak\(\)/);
+});
+
+test("the live surface keeps one h1, real landmarks and reduced motion", () => {
+  assert.equal((scene.match(/<h1[ >]/g) ?? []).length, 1, "one page-level h1");
+  assert.equal((page.match(/<h1[ >]/g) ?? []).length, 0, "the scene owns the only h1");
+  assert.match(scene, /<header className=\{styles\.topbar\}/);
+  assert.match(scene, /<aside/);
+  assert.match(scene, /aria-current=\{item\.active \? "page" : undefined\}/);
+  assert.match(scene, /data-kids-reference/);
+  assert.match(sceneCss, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(sceneCss, /@media \(max-width: 1100px\)/);
+  assert.match(sceneCss, /@media \(max-width: 640px\)/);
 });
 
 test("declared commitments stay commitments, never a certificate", () => {
@@ -66,27 +150,26 @@ test("declared commitments stay commitments, never a certificate", () => {
   assert.match(css, /\.safetyList/);
 });
 
-test("the interest rail opens real wings or real in-page sections", () => {
-  assert.match(page, /data-visual="kids-interest-rail"/);
-  assert.match(page, /تصفح حسب الاهتمام/);
-  assert.match(page, /<Link href="\/seerah">سيرة النبي صلى الله عليه وسلم<\/Link>/);
-  assert.match(page, /<Link href="\/quran">لكل الأعمار<\/Link>/);
-  // Every in-page chip target must be a real element id on this page.
-  for (const anchor of ["kids-adapt-grid", "kids-tv-room", "parent-sources-title", "kids-activities"]) {
-    assert.match(page, new RegExp(`id="${anchor}"`), `${anchor} must exist for the rail chips`);
-    assert.match(page, new RegExp(`getElementById\\("${anchor}"\\)`), `${anchor} must be a chip target`);
+test("the hero never prints the reference's ambition figures", () => {
+  for (const figure of ["1,200", "1200", "+780", "780+", "+340", "340+", "+90", "90+"]) {
+    assert.ok(!page.includes(figure), `page must not print the unmeasurable figure ${figure}`);
+    assert.ok(!scene.includes(figure), `scene must not print the unmeasurable figure ${figure}`);
   }
-  assert.match(css, /\.interestChips/);
 });
 
-test("the series band keeps the governed selector contract intact", () => {
+test("the governed shelf, age filter and topic rail still work under the dashboard", () => {
   assert.match(page, /id="kids-adapt-grid"/);
   assert.match(page, /سلسلة تكييفات الأطفال/);
   assert.match(page, /KIDS_COUNTS\.adaptations\} recorded/);
-  // The accessible selector and the age filter remain untouched contracts.
   assert.match(page, /id="kids-adaptation-select"/);
   assert.match(page, /data-visual="kids-age-filter"/);
   assert.match(page, /aria-pressed=\{ageFilter === band\}/);
+  assert.match(page, /data-visual="kids-topic-rail"/);
+  assert.match(page, /KIDS_TOPICS\.map/);
+  // Every former in-page chip target still exists as a real section id.
+  for (const anchor of ["kids-adapt-grid", "kids-tv-room", "parent-sources-title", "kids-activities"]) {
+    assert.match(page, new RegExp(`id="${anchor}"`), `${anchor} must exist`);
+  }
 });
 
 test("the explore rail routes into canonical governed surfaces only", () => {
@@ -119,30 +202,25 @@ test("registry totals used by the composition match the governed data exactly", 
 test("the activities and parent tools are real, working local tools (never dead 'قيد الإعداد')", () => {
   const tools = read("client/src/visual-golden/components/unique/KidsLocalTools.tsx");
   const toolsCss = read("client/src/visual-golden/components/unique/unique.module.css");
-  // The page wires the five formerly-disabled cards to a real, working local tool.
   assert.match(page, /from "@\/visual-golden\/components\/unique\/KidsLocalTools"/);
   assert.match(page, /<KidsLocalTool tool=\{activeLocalTool\}/);
-  // None of the five tool entry points may be left disabled or flagged "not ready".
   assert.doesNotMatch(page, /disabled title="[^"]*(قيد الإعداد|غير متوفرة بعد)/);
   assert.doesNotMatch(page, /قيد الإعداد/);
   assert.doesNotMatch(page, /غير متوفرة بعد/);
-  // Each tool is a real, addressable in-page action with a measured, local footer.
   for (const anchor of ["kids-craft-open", "kids-challenge-open", "kids-tips-open", "kids-family-open", "kids-templates-open"]) {
     assert.match(page, new RegExp(`data-visual="${anchor}"`), `${anchor} must be a working tool entry`);
   }
-  // The tool component is a genuine accessible dialog, not a static placeholder.
   assert.match(tools, /role="dialog"/);
   assert.match(tools, /aria-modal="true"/);
   assert.match(tools, /useDialogFocus|handleKeyDown/);
   assert.match(tools, /localStorage/);
   assert.match(toolsCss, /\.toolBoard/);
   assert.match(toolsCss, /\.challengeCard/);
-  // Footer counts are measured (real localStorage), never hand-typed.
-  assert.match(page, /kidsCraftDoneCount\(\)/);
-  assert.match(page, /kidsChallengeStreak\(\)/);
 });
 
 test("the composition stays responsive and motion-safe", () => {
+  assert.match(sceneCss, /@media \(max-width: 1100px\)[\s\S]*?\.arcadeRow \{[\s\S]*?grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(sceneCss, /@media \(max-width: 640px\)[\s\S]*?\.arcadeRow \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 1000px\)[\s\S]*?\.exploreGrid \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
   assert.match(css, /@media \(max-width: 700px\)[\s\S]*?\.exploreGrid \{ grid-template-columns: 1fr; \}/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);

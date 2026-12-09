@@ -1,0 +1,80 @@
+{
+  "base": "http://localhost:3000",
+  "checks": [
+    {
+      "id": "anees",
+      "ok": true,
+      "detail": "assistant dialog visible after clicking the hero companion"
+    },
+    {
+      "id": "games",
+      "ok": true,
+      "detail": "quiz dialog visible"
+    },
+    {
+      "id": "craft",
+      "ok": true,
+      "detail": "craft tool dialog visible"
+    },
+    {
+      "id": "start-learning",
+      "ok": true,
+      "detail": "governed adaptation shelf is scrolled into view"
+    }
+  ],
+  "hrefs": [
+    {
+      "id": "quran",
+      "href": "/quran",
+      "status": 200
+    },
+    {
+      "id": "prophets",
+      "href": "/kids/library",
+      "status": 200
+    },
+    {
+      "id": "seerah",
+      "href": "/seerah",
+      "status": 200
+    },
+    {
+      "id": "values",
+      "href": "/character",
+      "status": 200
+    },
+    {
+      "id": "nasheed",
+      "href": "/audio",
+      "status": 200
+    },
+    {
+      "id": "adventure",
+      "href": "/seerah/world?scene=badr-valley&view=landmark",
+      "status": 200
+    }
+  ],
+  "dock": [
+    {
+      "id": "rank",
+      "tag": "BUTTON"
+    },
+    {
+      "id": "gifts",
+      "tag": "BUTTON"
+    },
+    {
+      "id": "start",
+      "tag": "BUTTON"
+    },
+    {
+      "id": "library",
+      "tag": "A"
+    },
+    {
+      "id": "badges",
+      "tag": "BUTTON"
+    }
+  ],
+  "consoleErrors": []
+}

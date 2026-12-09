@@ -44,6 +44,7 @@ import {
 } from "@/visual-golden/components/unique/KidsLocalTools";
 import { StoryTheatre } from "@/visual-golden/components/present/StoryTheatre";
 import { KidsTVRoom, type KidsTVRoomHandle } from "@/visual-golden/components/kids-tv/KidsTVRoom";
+import { KidsWorldScene } from "@/visual-golden/components/reference/kids/KidsWorldScene";
 import { KidsFeaturedStories } from "@/visual-golden/components/kids/KidsFeaturedStories";
 import { KidsFamilyActivities } from "@/visual-golden/components/kids/KidsFamilyActivities";
 import { MediaLibrarySection } from "@/visual-golden/components/media/MediaLibrarySection";
@@ -327,6 +328,7 @@ function KidsSafetyBand({ compact = false }: { compact?: boolean }) {
           <li><BadgeCheck size={16} aria-hidden="true" /> بلا تجسيد للنبي صلى الله عليه وسلم ولا للصحابة</li>
           <li><BadgeCheck size={16} aria-hidden="true" /> لا تشغيل تلقائي: الصوت والقراءة الصوتية اختياريان وبصوت الجهاز</li>
           <li><BadgeCheck size={16} aria-hidden="true" /> لا إعلانات ولا تتبّع داخل مسرح الأطفال، واسم القناة ومصدرها ظاهران مع كل فيديو</li>
+          <li><BadgeCheck size={16} aria-hidden="true" /> أفلام السيرة من إنتاج المنصة، والفيديوهات الخارجية باسم قناتها</li>
         </ul>
         <p className={styles.safetyNote}>
           هذه التزامات تصميمية معلنة، وليست شهادة سلامة محتوى. راجعوا كل مادة قبل مشاركتها مع أطفالكم.
@@ -639,147 +641,27 @@ export function KidsPage() {
 
   return (
     <div className={styles.page}>
-      {/* ===================================================================
-          HUB — one landing screen. `.hub[hidden]` hides it while a world is
-          active; the worlds below stay mounted for deep content.
-          =================================================================== */}
+      {/* The approved REF-05 dashboard owns the top bar, sidebar and dock; the
+          deeper hub rows and every in-page world render under it so the child
+          keeps one continuous chrome. Overlays stay outside the scene. */}
+      <KidsWorldScene
+        metrics={{
+          opened: seenCount,
+          total: KIDS_COUNTS.adaptations,
+          quizSessions,
+          craftDone,
+          challengeStreak,
+        }}
+        showStage={world === "hub"}
+        onHome={() => openWorld("hub")}
+        onStart={revealStories}
+        onQuiz={() => setQuizOpen(true)}
+        onTool={(tool) => setActiveLocalTool(tool)}
+        onGuide={openFamilyGuide}
+        onAchievements={() => openWorld("achievements")}
+        onTv={openTvRoom}
+      >
       <div className={styles.hub} hidden={world !== "hub"}>
-        <section className={styles.garden} data-visual="kids-hero" aria-labelledby="kids-hero-title">
-          <JoyfulAmbient reduced={reduced} />
-          <img
-            className={`${styles.gardenWorld} ${styles.heroPlate}`}
-            src={worldPlateForWing("kids").plate}
-            alt=""
-            loading="eager"
-            decoding="async"
-            aria-hidden
-          />
-          <HeroScene reduced={reduced} />
-          <div className={styles.heroShade} aria-hidden="true" />
-          <div className={styles.gardenIntro}>
-            <span className={styles.gardenMark}><Sparkles size={18} aria-hidden="true" /> واحة الأطفال والأسرة</span>
-            <h1 id="kids-hero-title">عالم سحري للأطفال والأسرة</h1>
-            <p className={styles.heroLead}>
-              كل حكاية تفتح بابًا للعجب: تكييفات تعليمية أصلية، ورسومات تتنفس، ومسرح نور يضيء بالحكمة
-              — بلا تجسيد، وكل فيديو خارجي يُعرض باسم قناته الأصلية.
-            </p>
-            <ul className={styles.heroPledge} aria-label="التزامات واحة الأطفال">
-              <li><ShieldCheck size={15} aria-hidden="true" /> بلا تجسيد للنبي صلى الله عليه وسلم ولا للصحابة</li>
-              <li><BadgeCheck size={15} aria-hidden="true" /> لا إعلانات ولا تتبّع داخل مسرح الأطفال</li>
-              <li><Sparkles size={15} aria-hidden="true" /> أفلام السيرة من إنتاج المنصة، والفيديوهات الخارجية باسم قناتها</li>
-            </ul>
-            <div className={styles.gardenPaths} role="list" aria-label="مسارات التعلم">
-              <Link role="listitem" href="/seerah"><Heart size={17} aria-hidden="true" /> سيرة النبي ﷺ</Link>
-              <span role="listitem"><Leaf size={17} aria-hidden="true" /> الأخلاق والآداب</span>
-              <Link role="listitem" href="/quran"><BookOpen size={17} aria-hidden="true" /> القرآن الكريم</Link>
-              <span role="listitem"><Star size={17} aria-hidden="true" /> قصص الأنبياء</span>
-            </div>
-          </div>
-          <div className={styles.heroCtas}>
-            <button
-              type="button"
-              className={styles.heroPrimary}
-              onClick={revealStories}
-            >
-              <GraduationCap size={16} aria-hidden="true" /> ابدأ الرحلة العائلية
-            </button>
-            <button
-              type="button"
-              className={styles.heroGhost}
-              onClick={openFamilyGuide}
-            >
-              <Users size={16} aria-hidden="true" /> دليل ولي الأمر
-            </button>
-            <Link href="/kids/library" className={styles.heroGhost}>
-              <Leaf size={16} aria-hidden="true" /> حديقة الحكايات ثلاثية الأبعاد
-            </Link>
-          </div>
-          <div className={styles.heroLedger}>
-            <dl className={styles.heroStats} aria-label="أعداد واحة الأطفال المسجلة">
-              <div>
-                <dt>تكييفات أصلية مسجلة</dt>
-                <dd>{KIDS_COUNTS.adaptations}</dd>
-              </div>
-              <div>
-                <dt>حلقات فيديو متاحة</dt>
-                <dd>{KIDS_VIDEO_CATALOG.length}</dd>
-              </div>
-              <div>
-                <dt>فئات عمرية مسجلة</dt>
-                <dd>{AGE_BANDS.length}</dd>
-              </div>
-              <div>
-                <dt>موارد استكشاف للأهل</dt>
-                <dd>{PARENT_DISCOVERY_SOURCES.length}</dd>
-              </div>
-            </dl>
-            <p className={styles.heroNote}>
-              الأعداد من الفهرس المحكوم وهذا الجهاز فقط ({seenCount} قصة فُتحت · {quizSessions} جولة ألغاز).
-              الحلقات تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي باسم قناتها ورابط مصدرها.
-            </p>
-          </div>
-        </section>
-
-        {/* Interest rail, as in the approved composition: every chip opens a
-            real wing or switches to a real in-page world/section. */}
-        <nav className={styles.interestRail} data-visual="kids-interest-rail" aria-label="تصفح حسب الاهتمام">
-          <span className={styles.interestLabel}><Star size={15} aria-hidden="true" /> تصفح حسب الاهتمام:</span>
-          <div className={styles.interestChips}>
-            <button
-              type="button"
-              onClick={() => {
-                setAgeFilter("all");
-                revealStories();
-              }}
-            >
-              القصص الإسلامية
-            </button>
-            <button
-              type="button"
-              onClick={revealStories}
-            >
-              القيم والسلوك
-            </button>
-            <button
-              type="button"
-              onClick={openTvRoom}
-            >
-              الحلقات التعليمية
-            </button>
-            <Link href="/seerah">سيرة النبي صلى الله عليه وسلم</Link>
-            <button
-              type="button"
-              onClick={openFamilyGuide}
-            >
-              الأسرة والتربية
-            </button>
-            <button
-              type="button"
-              onClick={openActivities}
-            >
-              أنشطة وتطبيقات
-            </button>
-            <Link href="/quran">لكل الأعمار</Link>
-          </div>
-        </nav>
-
-        {/* Portals — the eight worlds of the children's oasis. */}
-        <section className={styles.portals} aria-labelledby="kids-portals-title">
-          <header className={styles.hubSectionHead}>
-            <span className={styles.hubKicker}><Sparkles size={15} aria-hidden="true" /> بوابات العوالم</span>
-            <h2 id="kids-portals-title">اختر عالمًا لطفلك</h2>
-          </header>
-          <div className={styles.portalGrid}>
-            {portals.map(({ id, label, hint, Icon, onSelect }) => (
-              <button key={id} type="button" className={styles.portalCard} onClick={onSelect}>
-                <span className={styles.portalIcon} aria-hidden="true"><Icon size={20} /></span>
-                <strong>{label}</strong>
-                <small>{hint}</small>
-              </button>
-            ))}
-          </div>
-        </section>
-
         {/* ROW A — featured stories band (real governed adaptations). */}
         <div className={styles.hubBlock}>
           {featuredStory ? (
@@ -1303,6 +1185,7 @@ export function KidsPage() {
           </p>
         </section>
       </section>
+      </KidsWorldScene>
 
       {theatre && current ? (
         <StoryTheatre
