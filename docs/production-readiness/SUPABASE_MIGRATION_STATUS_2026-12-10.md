@@ -77,3 +77,13 @@ This seed is idempotent. It does not recover or migrate historical user accounts
 ## Next safe action
 
 After the database password is reset in Supabase, add the exact Transaction Pooler URI to Vercel Production as SUPABASE_DATABASE_URL. Then the application connection can be verified and the cutover sequence can continue without exposing the credential in chat.
+
+## Follow-up verification — 2026-12-10
+
+- Vercel project ya-rasool-allah now has SUPABASE_DATABASE_URL stored as a sensitive Production-only environment variable. Vercel metadata read-back confirmed key ID FsfaWuW0IW5bysGa, type sensitive, target production. The value was not read back or logged.
+- The value was assembled from the local password file and the exact Transaction Pooler host/port/username shown in Supabase Connect. Reserved characters were URL-encoded.
+- TCP reachability from the workstation to aws-1-ap-northeast-2.pooler.supabase.com:6543 passed.
+- A real pg TLS handshake from the workstation failed with SELF_SIGNED_CERT_IN_CHAIN, including when Node was started with --use-system-ca. This occurs before database authentication; password correctness is therefore not yet proven.
+- No insecure TLS bypass was used. No database queries were completed through this local pg connection, no seed was run, and no application deployment was triggered.
+- The local password file was not tracked. Because it was not ignored initially, its exact path was added to the original Base repository's local .git/info/exclude. The file was kept in place and is now absent from git status.
+- Next gate: obtain the Supabase production root CA certificate from Database Settings → SSL Configuration, configure strict certificate verification (verify-full with that CA), then repeat the pg connection test. Only after that should the production app code be deployed and the account-persistence restart test be run.
