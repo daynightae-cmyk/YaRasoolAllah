@@ -1,8 +1,8 @@
 # YaRasoolAllah — SOURCE REGISTER
 
-**Generated:** 2026-12-09  
-**Auditor:** Main OpenCode Agent  
-**Based on:** `shared/source-registry.ts` (28 sources), `shared/knowledge-registry.ts` (65 works, 158 versions, 22 provider policies), live Jina verification of key providers  
+**Generated:** 2026-12-09
+**Auditor:** Main OpenCode Agent
+**Based on:** `shared/source-registry.ts` (28 sources), `shared/knowledge-registry.ts` (65 works, 158 versions, 22 provider policies), live Jina verification of key providers
 
 ---
 
@@ -401,5 +401,5 @@
 
 ---
 
-**End of Source Register**  
+**End of Source Register**
 *All entries traceable to `shared/source-registry.ts`, `shared/knowledge-registry.ts`, and live Jina verification at 2026-12-09.*

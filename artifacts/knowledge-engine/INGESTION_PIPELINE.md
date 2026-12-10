@@ -1,8 +1,8 @@
 # YaRasoolAllah — INGESTION PIPELINE
 
-**Generated:** 2026-12-09  
-**Auditor:** Main OpenCode Agent  
-**Based on:** `server/seed.ts`, `scripts/ingest-tanzil-quran.ts`, `shared/source-governance.ts`, audit findings  
+**Generated:** 2026-12-09
+**Auditor:** Main OpenCode Agent
+**Based on:** `server/seed.ts`, `scripts/ingest-tanzil-quran.ts`, `shared/source-governance.ts`, audit findings
 
 ---
 
@@ -15,26 +15,26 @@
 async function seedDatabase(store: IStorage): Promise<void> {
   // 1. Build surahs from shared metadata
   const surahs = buildSurahs();           // 114 rows from shared/quranChapters.ts
-  
+
   // 2. Build ayahs from verified Tanzil corpus
   const ayahs = buildAyahs();             // 6,236 rows from client/src/data/quranCorpus.ts
-  
+
   // 3. Build hadith collections (metadata only)
   const collections = buildHadithCollections();  // 6 collections, isAvailable: false
-  
+
   // 4. Build hadith development samples
   const records = buildHadithRecords();   // 4 samples, all development_sample
-  
+
   // 5. Build knowledge entries
   const knowledge = buildKnowledgeEntries();     // ~30 from client/src/data/islamicContent.ts
-  
+
   // 6. Upsert all (idempotent)
   await store.seedQuranSurahs(surahs);
   await store.seedQuranAyahs(ayahs);      // Skips if 6236 already present
   await store.seedHadithCollections(collections);
   await store.seedHadithRecords(records);
   await store.seedKnowledgeEntries(knowledge);
-  
+
   // 7. Self-check: Quran must be complete
   if (surahs.length !== 114 || ayahs.length !== 6236) {
     throw new Error("Quran corpus incomplete — refusing to serve partial mushaf");
@@ -160,22 +160,22 @@ interface ValidationRule {
 const quranValidationRules: ValidationRule[] = [
   { name: "surah_count", severity: "error", check: (_, ctx) => ctx.surahs === 114 },
   { name: "ayah_count", severity: "error", check: (_, ctx) => ctx.ayahs === 6236 },
-  { name: "arabic_exact_match", severity: "error", check: (rec, ctx) => 
+  { name: "arabic_exact_match", severity: "error", check: (rec, ctx) =>
       rec.textArSource === ctx.sourceArtifact[rec.surah][rec.ayah] },
-  { name: "no_missing_verses", severity: "error", check: (_, ctx) => 
+  { name: "no_missing_verses", severity: "error", check: (_, ctx) =>
       ctx.missingVerses.length === 0 },
-  { name: "checksum_verification", severity: "error", check: (rec) => 
+  { name: "checksum_verification", severity: "error", check: (rec) =>
       sha256(rec.textArSource) === rec.contentSha256 },
 ];
 
 const hadithValidationRules: ValidationRule[] = [
-  { name: "grade_attributed", severity: "error", check: (rec) => 
+  { name: "grade_attributed", severity: "error", check: (rec) =>
       rec.gradeSource && rec.gradeSource.length > 0 },
-  { name: "chain_present", severity: "warning", check: (rec) => 
+  { name: "chain_present", severity: "warning", check: (rec) =>
       rec.narratorAr && rec.narratorAr.length > 0 },
-  { name: "collection_exists", severity: "error", check: (rec, ctx) => 
+  { name: "collection_exists", severity: "error", check: (rec, ctx) =>
       ctx.collections.has(rec.collectionId) },
-  { name: "unique_hadith_number", severity: "error", check: (rec, ctx) => 
+  { name: "unique_hadith_number", severity: "error", check: (rec, ctx) =>
       !ctx.seenHas.has(`${rec.collectionId}:${rec.hadithNumber}:${rec.bookNumber}`) },
 ];
 ```
@@ -207,23 +207,23 @@ async function loadRecords<T>(store: IStorage, records: T[], table: string): Pro
 async function canIngestSource(sourceId: string, environment: "development" | "production"): Promise<boolean> {
   const resource = providerResourceRegistry.find(r => r.sourceId === sourceId);
   const rights = rightsLedger.find(r => r.rightsId === resource?.rightsId);
-  
+
   if (!resource || !rights) return false;
-  
+
   // Check usage permission for "full_text" (ingestion = full text access)
   const result = evaluateResourceUsage(resource, rights, "full_text", environment);
-  
+
   if (!result.allowed) {
     console.log(`[ingest] BLOCKED ${sourceId}: ${result.reason}`);
     return false;
   }
-  
+
   // Check credentials
   if (resource.credentialsRequired && !resource.credentialsConfigured) {
     console.log(`[ingest] BLOCKED ${sourceId}: credentials not configured`);
     return false;
   }
-  
+
   return true;
 }
 ```
@@ -261,15 +261,15 @@ async function canIngestSource(sourceId: string, environment: "development" | "p
 async function differentialLoad(sourceId: string): Promise<void> {
   const currentArtifact = await fetchArtifactMetadata(sourceId);
   const storedArtifact = await getStoredArtifactMetadata(sourceId);
-  
+
   if (currentArtifact.sha256 === storedArtifact.sha256) {
     console.log(`[ingest] ${sourceId}: No changes (${currentArtifact.sha256.slice(0,16)}...)`);
     return;
   }
-  
+
   console.log(`[ingest] ${sourceId}: Changes detected — re-ingesting`);
   await fullIngest(sourceId);
-  
+
   // Update stored metadata
   await updateStoredArtifactMetadata(sourceId, currentArtifact);
 }
@@ -370,11 +370,11 @@ async function withIngestionLock<T>(sourceId: string, fn: () => Promise<T>): Pro
   if (existing) {
     throw new Error(`Ingestion already running for ${sourceId}`);
   }
-  
+
   const promise = fn().finally(() => {
     ingestionLocks.delete(sourceId);
   });
-  
+
   ingestionLocks.set(sourceId, promise);
   return promise;
 }
@@ -411,12 +411,12 @@ describe("Quran transform", () => {
     expect(records[0].ayahNumber).toBe(1);
     expect(records[0].textArSource).toBe("بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ");
   });
-  
+
   it("rejects malformed lines", () => {
     const sample = "1|1|text\nmalformed\n2|1|text";
     expect(() => parseTanzil(sample)).toThrow();
   });
-  
+
   it("computes correct SHA-256 per verse", () => {
     const record = { textArSource: "بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ" };
     expect(computeSha256(record.textArSource)).toBe("expected_hash");
@@ -430,11 +430,11 @@ describe("Quran transform", () => {
 // tests/ingest/integration.test.ts
 describe("Ingestion pipeline", () => {
   let store: IStorage;
-  
+
   beforeAll(async () => {
     store = createTestStorage(); // Neon branch or test container
   });
-  
+
   it("ingests Tanzil Quran completely", async () => {
     await ingestSource("src-tanzil-uthmani-min-1-1-acquired", store);
     const surahs = await store.getAllSurahs();
@@ -442,7 +442,7 @@ describe("Ingestion pipeline", () => {
     expect(surahs).toHaveLength(114);
     expect(ayahs).toHaveLength(7);
   });
-  
+
   it("respects rights gate for Sunnah.com", async () => {
     // Without credentials configured
     await expect(ingestSource("src-sunnah-api", store)).rejects.toThrow("credentials not configured");
@@ -460,7 +460,7 @@ describe("Arabic text fidelity", () => {
     { surah: 2, ayah: 255, expected: "اللَّهُ لا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ..." },
     // ... 20 verified verses from Tanzil
   ];
-  
+
   goldenVerses.forEach(({ surah, ayah, expected }) => {
     it(`Surah ${surah}:${ayah} matches golden master`, async () => {
       const ayahRecord = await store.getAyah(surah, ayah);
@@ -478,9 +478,9 @@ describe("Arabic text fidelity", () => {
 
 ```bash
 # 1. Identify last good ingestion_audit record
-SELECT * FROM ingestion_audit 
-WHERE source_id = 'src-tanzil-uthmani-min-1-1-acquired' 
-  AND status = 'success' 
+SELECT * FROM ingestion_audit
+WHERE source_id = 'src-tanzil-uthmani-min-1-1-acquired'
+  AND status = 'success'
 ORDER BY completed_at DESC LIMIT 1;
 
 # 2. Restore from Neon point-in-time (if Postgres)
@@ -571,5 +571,5 @@ ORDER BY completed_at DESC LIMIT 1;
 
 ---
 
-**End of Ingestion Pipeline**  
+**End of Ingestion Pipeline**
 *This pipeline design extends the existing `seed.ts` pattern. All stages respect the source governance registry and rights ledger. No ingestion occurs without explicit rights clearance.*

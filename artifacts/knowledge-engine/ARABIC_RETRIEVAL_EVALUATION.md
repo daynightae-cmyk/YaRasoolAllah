@@ -1,9 +1,9 @@
 # YaRasoolAllah — ARABIC RETRIEVAL EVALUATION
 
-**Generated:** 2026-12-09  
-**Auditor:** Main OpenCode Agent  
-**Status:** **NOT RUN** — No evaluation executed; this document defines the framework and baseline requirements  
-**Based on:** `shared/schema.ts`, `server/storage.ts` (search implementation), `shared/knowledge-registry.ts`, Jina embeddings/reranker capabilities  
+**Generated:** 2026-12-09
+**Auditor:** Main OpenCode Agent
+**Status:** **NOT RUN** — No evaluation executed; this document defines the framework and baseline requirements
+**Based on:** `shared/schema.ts`, `server/storage.ts` (search implementation), `shared/knowledge-registry.ts`, Jina embeddings/reranker capabilities
 
 ---
 
@@ -110,40 +110,40 @@ DECLARE
 BEGIN
   -- NFC normalization
   result := result::TEXT; -- Assume input is already NFC
-  
+
   -- Remove tatweel
   result := regexp_replace(result, 'ـ', '', 'g');
-  
+
   IF strip_diacritics THEN
     -- Remove all Arabic diacritics (tashkeel)
     result := regexp_replace(result, '[\u064B-\u065F\u0670]', '', 'g');
   END IF;
-  
+
   -- Standardize hamza forms (optional - may lose distinction)
   -- result := regexp_replace(result, '[أإآ]', 'ا', 'g');
   -- result := regexp_replace(result, '[ؤئ]', 'ء', 'g');
-  
+
   -- Ya-makhsura to ya
   result := regexp_replace(result, 'ى', 'ي', 'g');
-  
+
   -- Ta-marbuta to ha (optional)
   -- result := regexp_replace(result, 'ة', 'ه', 'g');
-  
+
   -- Arabic-Indic digits to Western
   result := translate(result, '٠١٢٣٤٥٦٧٨٩', '0123456789');
-  
+
   RETURN result;
 END;
 $$ LANGUAGE plpgsql IMMUTABLE;
 
 -- Generated column for search
-ALTER TABLE quran_ayahs ADD COLUMN text_ar_search TEXT 
+ALTER TABLE quran_ayahs ADD COLUMN text_ar_search TEXT
   GENERATED ALWAYS AS (normalize_arabic(text_ar_source, true)) STORED;
 
-ALTER TABLE hadith_records ADD COLUMN text_ar_search TEXT 
+ALTER TABLE hadith_records ADD COLUMN text_ar_search TEXT
   GENERATED ALWAYS AS (normalize_arabic(text_ar_source, true)) STORED;
 
-ALTER TABLE knowledge_entries ADD COLUMN content_ar_search TEXT 
+ALTER TABLE knowledge_entries ADD COLUMN content_ar_search TEXT
   GENERATED ALWAYS AS (normalize_arabic(content_ar_source, true)) STORED;
 
 -- Trigram index for fuzzy search
@@ -171,14 +171,14 @@ CREATE INDEX idx_knowledge_entries_ar_trgm ON knowledge_entries USING gin (conte
 // 1. Offline: Embed all content passages
 async function embedCorpus(store: IStorage): Promise<void> {
   const passages = await getAllSearchablePassages(store);
-  
+
   for (const passage of passages) {
     const embedding = await jinaEmbeddings({
       input: passage.normalizedText,
       model: "jina-embeddings-v3",
       task: "retrieval.passage",
     });
-    
+
     await store.saveEmbedding({
       contentType: passage.contentType,
       contentId: passage.contentId,
@@ -196,10 +196,10 @@ async function semanticSearch(query: string, topK: number = 50): Promise<SearchR
     model: "jina-embeddings-v3",
     task: "retrieval.query",
   });
-  
+
   // Vector similarity search (pgvector or external)
   const candidates = await vectorSearch(queryEmbedding, topK * 3);
-  
+
   // Rerank with cross-encoder
   const reranked = await jinaRerank({
     query,
@@ -207,7 +207,7 @@ async function semanticSearch(query: string, topK: number = 50): Promise<SearchR
     topN: topK,
     model: "jina-reranker-v3.5",
   });
-  
+
   return reranked.map((r, i) => ({
     ...candidates[r.index],
     semanticScore: r.relevanceScore,
@@ -221,7 +221,7 @@ async function hybridSearch(query: string, topK: number = 20): Promise<SearchRes
     lexicalSearch(query, topK * 2),
     semanticSearch(query, topK * 2),
   ]);
-  
+
   // Reciprocal Rank Fusion
   const fused = reciprocalRankFusion([lexical, semantic], 60); // k=60
   return fused.slice(0, topK);
@@ -242,15 +242,15 @@ CREATE TABLE content_embeddings (
   text_hash CHAR(64) NOT NULL,     -- SHA-256 of normalized text
   model_version TEXT NOT NULL DEFAULT 'jina-embeddings-v3',
   created_at TIMESTAMPTZ DEFAULT NOW(),
-  
+
   UNIQUE (content_type, content_id, chunk_id)
 );
 
-CREATE INDEX idx_content_embeddings_vector 
-  ON content_embeddings USING ivfflat (vector vector_cos_ops) 
+CREATE INDEX idx_content_embeddings_vector
+  ON content_embeddings USING ivfflat (vector vector_cos_ops)
   WITH (lists = 100);
 
-CREATE INDEX idx_content_embeddings_type_id 
+CREATE INDEX idx_content_embeddings_type_id
   ON content_embeddings (content_type, content_id);
 ```
 
@@ -327,7 +327,7 @@ async function runEvaluation(
   kValues: number[] = [1, 3, 5, 10, 20]
 ): Promise<EvaluationResult[]> {
   const results: EvaluationResult[] = [];
-  
+
   for (const query of queries) {
     const retrieved = await searchSystem[system](query.arabic, Math.max(...kValues));
     const judged = retrieved.map((r, i) => ({
@@ -335,11 +335,11 @@ async function runEvaluation(
       rank: i + 1,
       relevance: query.judgments[r.contentId] ?? 0,
     }));
-    
+
     const metrics = computeMetrics(judged, query.relevantIds, kValues);
     results.push({ query: query.arabic, queryId: query.id, system, topK: Math.max(...kValues), results: judged, metrics });
   }
-  
+
   return results;
 }
 ```
@@ -495,5 +495,5 @@ curl -X POST https://api.jina.ai/v1/rerank \
 
 ---
 
-**End of Arabic Retrieval Evaluation Framework**  
+**End of Arabic Retrieval Evaluation Framework**
 *This document defines the evaluation methodology. No evaluation has been executed as of 2026-12-09. Gold-standard set creation and reviewer recruitment are prerequisites.*

@@ -1,9 +1,9 @@
 # YaRasoolAllah — DATA COVERAGE REPORT
 
-**Generated:** 2026-12-09  
-**Auditor:** Main OpenCode Agent  
-**Repository SHA:** `4f2e54a`  
-**Based on:** Actual seeded data, `shared/*` registries, `server/seed.ts`, source governance  
+**Generated:** 2026-12-09
+**Auditor:** Main OpenCode Agent
+**Repository SHA:** `4f2e54a`
+**Based on:** Actual seeded data, `shared/*` registries, `server/seed.ts`, source governance
 
 ---
 
@@ -52,7 +52,7 @@
 | `english_rwwad` | English | QuranEnc | ✅ Cacheable | ✅ Allowed |
 | `urdu_junagarhi` | Urdu | QuranEnc | ✅ Cacheable | ✅ Allowed |
 
-**Total distinct translations:** 5 (3 live, 2 cacheable)  
+**Total distinct translations:** 5 (3 live, 2 cacheable)
 **Gap:** No Malay, Indonesian, Turkish, Bengali, Persian, Spanish, German, etc.
 
 ### 2.3 Tafsir
@@ -83,8 +83,8 @@
 | Sunan al-Nasa'i | Al-Nasa'i | 303 | 5,758 | Metadata only |
 | Sunan Ibn Majah | Ibn Majah | 273 | 4,341 | Metadata only |
 
-**Total canonical hadith (approx):** 29,925  
-**Platform records:** 4 development samples  
+**Total canonical hadith (approx):** 29,925
+**Platform records:** 4 development samples
 **Coverage:** 0.013%
 
 ### 3.2 Development Samples (4 Records)
@@ -112,7 +112,7 @@
 | Sunan al-Kubra (Bayhaqi) | `0458Bayhaqi.SunanKubra` | 1 version | Full text cleared |
 | Mishkat al-Masabih | `0741KhatibTabrizi.MishkatMasabih` | 2 versions | Full text cleared |
 
-**Total OpenITI hadith versions:** 26+  
+**Total OpenITI hadith versions:** 26+
 **All carry:** `contentAvailability: full_text_cleared`, `rightsState: cleared_public_domain_openiti_historical_text`
 
 ---
@@ -235,7 +235,7 @@
 | NYPL | ⚠️ Candidate | 10+ | ⚠️ Not tested |
 | Wikimedia Commons | ⚠️ Candidate | 100+ | ⚠️ Not tested |
 
-**Total accessible manuscripts:** 1 (BULAC via Internet Archive)  
+**Total accessible manuscripts:** 1 (BULAC via Internet Archive)
 **Blocked by proxy issues:** 2 major institutions (QDL, Gallica)
 
 ---
@@ -326,5 +326,5 @@
 
 ---
 
-**End of Data Coverage Report**  
+**End of Data Coverage Report**
 *All counts from actual seeded data at SHA `4f2e54a`. No projected or aspirational numbers included.*

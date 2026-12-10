@@ -1,10 +1,10 @@
 # YaRasoolAllah — REALITY AUDIT
 
-**Generated:** 2026-12-09  
-**Auditor:** Main OpenCode Agent (Nemotron 3 Ultra)  
-**Repository SHA:** `4f2e54a0644232a662bf5f6b3c1a00d06cf86f62` (HEAD, main branch, 2 commits ahead of origin/main)  
-**Branch:** main  
-**Origin:** https://github.com/daynightae-cmyk/YaRasoolAllah.git  
+**Generated:** 2026-12-09
+**Auditor:** Main OpenCode Agent (Nemotron 3 Ultra)
+**Repository SHA:** `4f2e54a0644232a662bf5f6b3c1a00d06cf86f62` (HEAD, main branch, 2 commits ahead of origin/main)
+**Branch:** main
+**Origin:** https://github.com/daynightae-cmyk/YaRasoolAllah.git
 
 ---
 
@@ -345,5 +345,5 @@ All samples carry explicit provenance: *"سجل تطوير محلي؛ بيانا
 
 ---
 
-**End of Reality Audit**  
+**End of Reality Audit**
 *All claims traceable to source files in repository at SHA `4f2e54a`. No generated content substituted for evidence.*

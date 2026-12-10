@@ -1,10 +1,10 @@
 # YaRasoolAllah — JINA MCP TOOL INVENTORY
 
-**Generated:** 2026-12-09  
-**Auditor:** Main OpenCode Agent  
-**Session:** OpenCode 2.4.5 with connected `jina-search` MCP server  
-**MCP Endpoint:** `https://mcp.jina.ai/v1?include_tags=search,read,rerank`  
-**Auth:** `Authorization: Bearer {env:JINA_API_KEY}`  
+**Generated:** 2026-12-09
+**Auditor:** Main OpenCode Agent
+**Session:** OpenCode 2.4.5 with connected `jina-search` MCP server
+**MCP Endpoint:** `https://mcp.jina.ai/v1?include_tags=search,read,rerank`
+**Auth:** `Authorization: Bearer {env:JINA_API_KEY}`
 
 ---
 
@@ -35,9 +35,9 @@
 | `sort_by_relevance` | `jina-search` | ✅ **WORKING** | Reranked 2 URLs for "Quran Foundation API authentication" — returned scores 0.362, 0.246 |
 | `deduplicate_strings` | `jina-search` | ⚠️ **NOT TESTED** | Tool present in catalog |
 
-**Total tools exposed:** 9  
-**Tested working:** 3 (`search_web`, `read_url`, `sort_by_relevance`)  
-**Available but untested:** 6  
+**Total tools exposed:** 9
+**Tested working:** 3 (`search_web`, `read_url`, `sort_by_relevance`)
+**Available but untested:** 6
 
 ---
 
@@ -51,16 +51,16 @@
 }
 ```
 **Results:**
-1. **Title:** "Quran Foundation Content API (v4.0.0)"  
-   **URL:** `https://api-docs.quran.foundation/docs/category/content-apis-4.0.0`  
+1. **Title:** "Quran Foundation Content API (v4.0.0)"
+   **URL:** `https://api-docs.quran.foundation/docs/category/content-apis-4.0.0`
    **Snippet:** "Quran Foundation Content APIs offer programmatic access to the Quran's core content like chapters, verses, recitations, translations, and more..."
 
-2. **Title:** "Content APIs \| Quran Foundation Documentation Portal"  
-   **URL:** `https://api-docs.quran.foundation/docs/content_apis_versioned/4.0.0/content-apis`  
+2. **Title:** "Content APIs \| Quran Foundation Documentation Portal"
+   **URL:** `https://api-docs.quran.foundation/docs/content_apis_versioned/4.0.0/content-apis`
    **Snippet:** "Version: v4. Content APIs. Quran Foundation Content APIs offer programmatic access to the Quran's core content..."
 
-3. **Title:** "Quran Foundation Content APIs OAuth2 Quickstart"  
-   **URL:** `https://api-docs.quran.foundation/docs/quickstart`  
+3. **Title:** "Quran Foundation Content APIs OAuth2 Quickstart"
+   **URL:** `https://api-docs.quran.foundation/docs/quickstart`
    **Snippet:** "Fastest way to call Quran Foundation Content APIs with OAuth2 Client Credentials..."
 
 ---
@@ -202,5 +202,5 @@ flowchart TD
 
 ---
 
-**End of Jina Tool Inventory**  
+**End of Jina Tool Inventory**
 *All tests executed in this OpenCode session at 2026-12-09. Results reproducible with same queries.*

@@ -1,8 +1,8 @@
 # YaRasoolAllah — CONTENT PROVENANCE SCHEMA
 
-**Generated:** 2026-12-09  
-**Auditor:** Main OpenCode Agent  
-**Based on:** `shared/schema.ts` (current), `shared/source-registry.ts`, `shared/knowledge-registry.ts`, `shared/source-governance.ts`, audit findings  
+**Generated:** 2026-12-09
+**Auditor:** Main OpenCode Agent
+**Based on:** `shared/schema.ts` (current), `shared/source-registry.ts`, `shared/knowledge-registry.ts`, `shared/source-governance.ts`, audit findings
 
 ---
 
@@ -418,5 +418,5 @@ CREATE INDEX idx_quran_ayahs_normalized ON quran_ayahs USING gin (to_tsvector('a
 
 ---
 
-**End of Content Provenance Schema**  
+**End of Content Provenance Schema**
 *This schema extends (does not replace) the existing Drizzle schema in `shared/schema.ts`. Migration must be idempotent and preserve all existing data.*

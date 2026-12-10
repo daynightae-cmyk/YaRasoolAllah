@@ -1,9 +1,9 @@
 # YaRasoolAllah — RELIGIOUS REVIEW QUEUE
 
-**Generated:** 2026-12-09  
-**Auditor:** Main OpenCode Agent  
-**Status:** **ZERO reviews completed** — All content pending scholarly review  
-**Based on:** `shared/schema.ts` (`content_reviews` table), `shared/source-registry.ts` (editorialStatus), `shared/knowledge-registry.ts` (reviewStatus), `client/src/data/*.ts` (reviewStatus fields)  
+**Generated:** 2026-12-09
+**Auditor:** Main OpenCode Agent
+**Status:** **ZERO reviews completed** — All content pending scholarly review
+**Based on:** `shared/schema.ts` (`content_reviews` table), `shared/source-registry.ts` (editorialStatus), `shared/knowledge-registry.ts` (reviewStatus), `client/src/data/*.ts` (reviewStatus fields)
 
 ---
 
@@ -110,29 +110,29 @@ flowchart TD
 interface ContentReviewDecision {
   // Core decision
   decision: "approved" | "rejected" | "needs_revision" | "insufficient_evidence";
-  
+
   // Granular accuracy flags
   arabicAccuracy: "exact" | "minor_variants" | "significant_divergence" | "not_applicable";
   gradingAccuracy: "correct" | "disputed" | "incorrect" | "not_applicable";
   historicalAccuracy: "sourced" | "disputed" | "unsourced" | "not_applicable";
   translationAccuracy: "faithful" | "acceptable" | "divergent" | "not_applicable";
   attributionAccuracy: "complete" | "partial" | "missing" | "not_applicable";
-  
+
   // Source verification
   sourceVerified: boolean;
   sourceLocationVerified: boolean;  // volume, page, line/byte
   editionVerified: boolean;
-  
+
   // Reviewer metadata
   reviewerQualification: string;    // e.g., "PhD Hadith, Medina University"
   reviewerAffiliation: string;      // e.g., "Dar al-Ifta, Egypt"
   reviewerSanad: string | null;     // Chain of transmission if applicable
-  
+
   // Notes
   decisionNote: string;             // Required for non-approved
   sourceNotes: string;              // Discrepancies found
   variantNotes: string;             // Known variants documented
-  
+
   // Timestamps
   reviewedAt: string;               // ISO 8601
   nextReviewDue: string | null;     // For periodic re-review
@@ -203,7 +203,7 @@ Create a **small, fixed Arabic evaluation set** (10-20 items) with **qualified r
 ```typescript
 function calculateReviewPriority(item: ReviewQueueItem): number {
   let score = 0;
-  
+
   // Content criticality
   if (item.contentType === "quran") score += 100;
   else if (item.contentType === "hadith") score += 80;
@@ -211,19 +211,19 @@ function calculateReviewPriority(item: ReviewQueueItem): number {
   else if (item.contentType === "seerah") score += 60;
   else if (item.contentType === "knowledge") score += 40;
   else if (item.contentType === "children") score += 30;
-  
+
   // Production exposure
   if (item.productionExposed) score += 50;
-  
+
   // Current status
   if (item.reviewStatus === "editorial_review_pending") score += 20;
   if (item.reviewStatus === "scholarly_review_pending") score += 10;
-  
+
   // Risk factors
   if (item.hasGrading) score += 30;      // Grading errors = high risk
   if (item.hasHistoricalClaims) score += 20;
   if (item.isChildrensContent) score += 15; // Depiction policy
-  
+
   return score;
 }
 ```
@@ -337,5 +337,5 @@ function calculateReviewPriority(item: ReviewQueueItem): number {
 
 ---
 
-**End of Religious Review Queue**  
+**End of Religious Review Queue**
 *This queue tracks ALL content requiring scholarly review. No content is marked RELIGIOUSLY REVIEWED without explicit qualified reviewer decision recorded in `content_reviews`. Zero reviews completed as of 2026-12-09.*

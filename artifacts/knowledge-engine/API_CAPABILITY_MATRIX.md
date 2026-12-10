@@ -1,8 +1,8 @@
 # YaRasoolAllah — API CAPABILITY MATRIX
 
-**Generated:** 2026-12-09  
-**Auditor:** Main OpenCode Agent  
-**Sources:** Live Jina verification (2026-12-09), provider documentation, `shared/source-registry.ts`, `shared/knowledge-registry.ts`  
+**Generated:** 2026-12-09
+**Auditor:** Main OpenCode Agent
+**Sources:** Live Jina verification (2026-12-09), provider documentation, `shared/source-registry.ts`, `shared/knowledge-registry.ts`
 
 ---
 
@@ -70,7 +70,7 @@
 | **Rate Limits** | Not published | ❓ Unknown | |
 | **Integration Mode** | `DIRECT_API` (backend proxy) | ✅ **LIVE** | `api_only` — no caching permitted |
 
-**Current Allowlist:** `en.sahih`, `fr.hamidullah`, `ur.jalandhry` only.  
+**Current Allowlist:** `en.sahih`, `fr.hamidullah`, `ur.jalandhry` only.
 **Attribution:** Translator name shown per edition in reader.
 
 ### 2.4 QuranEnc API
@@ -161,7 +161,7 @@
 | **Streaming** | Direct MP3 from provider | ✅ **LIVE** | No re-hosting |
 | **Integration Mode** | `DIRECT_API` (streaming) | ✅ **LIVE** | `streaming_cleared` |
 
-**Attribution:** "Audio stream: MP3Quran.net" shown in player.  
+**Attribution:** "Audio stream: MP3Quran.net" shown in player.
 **No fabricated:** duration, reciter identity, riwayah, local download claims.
 
 ### 5.2 EveryAyah
@@ -281,5 +281,5 @@
 
 ---
 
-**End of API Capability Matrix**  
+**End of API Capability Matrix**
 *All endpoints verified via live Jina `read_url` calls or provider documentation at 2026-12-09. Platform integration status from `server/content-routes.ts`, `server/hadith.ts`, `shared/source-registry.ts`.*
