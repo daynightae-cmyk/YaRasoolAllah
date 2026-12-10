@@ -1500,3 +1500,178 @@
   .exploreGrid { grid-template-columns: minmax(0, 1fr); }
   .bandHead { align-items: start; }
 }
+
+/* ============================
+   TRAVEL PASSPORT — جواز المسافر
+   One honest progress card under the gateway hero: local visited scenes,
+   read chapters, and the eight-chapter path with real enter links.
+   ============================ */
+
+.passport {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 28px clamp(16px, 4vw, 42px) 8px;
+}
+
+.passportHead {
+  margin-bottom: 18px;
+}
+
+.passportKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--text-gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.passportTitle {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+}
+
+.passportNote {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.passportActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.passportPrimary,
+.passportGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.passportPrimary {
+  color: #04231d;
+  background: linear-gradient(135deg, var(--accent-emerald), var(--text-emerald));
+  box-shadow: var(--shadow-gold);
+}
+
+.passportPrimary:hover,
+.passportPrimary:focus-visible {
+  transform: translateY(-1px);
+}
+
+.passportGhost {
+  color: var(--text-secondary);
+  border: 1px solid var(--border-panel);
+  background: var(--bg-card);
+}
+
+.passportGhost:hover,
+.passportGhost:focus-visible {
+  border-color: var(--border-gold);
+}
+
+.passportTimeline {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.passportStop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-panel);
+  border-radius: 14px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.passportOrder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--border-panel);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.passportOrder[data-read="true"],
+.passportOrder[data-toured="true"] {
+  color: #04231d;
+  background: var(--text-emerald);
+  border-color: transparent;
+}
+
+.passportOrder[data-read="true"][data-toured="true"] {
+  background: var(--text-gold);
+}
+
+.passportCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.passportChapter {
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.passportState {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.passportEnter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold);
+  color: var(--text-gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.passportEnter:hover,
+.passportEnter:focus-visible {
+  background: rgba(212, 160, 23, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passportPrimary,
+  .passportGhost {
+    transition: none;
+  }
+}

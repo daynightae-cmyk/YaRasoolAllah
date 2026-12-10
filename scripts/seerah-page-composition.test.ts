@@ -152,3 +152,24 @@ test("the terrain and living-world studios hand the reader back and forth", () =
     assert.ok(terrainPage.includes(event), `terrain needs a world hand-off for ${event}`);
   }
 });
+
+test("the travel passport binds the four seerah gates through the shared ledgers", () => {
+  const passport = read("client/src/visual-golden/components/seerah/SeerahTravelPassport.tsx");
+  // The passport is mounted on the gateway page.
+  assert.match(page, /SeerahTravelPassport/);
+  // It reads the persisted visited-scene ledger owned by WorldTravel.
+  assert.match(passport, /getVisitedScenes/);
+  assert.match(read("client/src/visual-golden/components/seerah/world/WorldTravel.ts"), /seerah\.world\.visited\.v1/);
+  // It reads the read-chapters ledger owned by the page.
+  assert.match(passport, /seerah-read-chapters-v1/);
+  // Continue deep-links to the last visited world scene, not to a generic card.
+  assert.match(passport, /\/seerah\/world\?scene=/);
+  // Chapter enter links reuse the page selection contract.
+  assert.match(passport, /\/seerah\?chapter=/);
+  // The eight chapters and fifteen scenes come from the registries, not literals.
+  assert.match(passport, /CHAPTERS\.map/);
+  assert.match(passport, /WORLD_SCENES\.length/);
+  // The band publishes a stable visual hook and carries its own styles.
+  assert.match(passport, /data-visual="seerah-travel-passport"/);
+  assert.match(css, /\.passport\b/);
+});

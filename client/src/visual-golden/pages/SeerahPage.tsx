@@ -43,6 +43,7 @@ import { SeerahChapterStage } from "@/visual-golden/components/seerah/SeerahChap
 import { ChapterGateway } from "@/visual-golden/components/seerah/ChapterGateway";
 import { SeerahJourneyTheatre } from "@/visual-golden/components/seerah/SeerahJourneyTheatre";
 import { SeerahPortalCrossroads } from "@/visual-golden/components/seerah/SeerahPortalCrossroads";
+import { SeerahTravelPassport } from "@/visual-golden/components/seerah/SeerahTravelPassport";
 import { SEERAH_JOURNEY_STOPS } from "@/visual-golden/services/seerah-journey";
 import {
   SEERAH_GRAPH,
@@ -338,6 +339,11 @@ export function SeerahPage() {
           </p>
         </div>
       </header>
+
+      {/* The travel passport: one honest progress card binding the four
+          seerah gates (reading here, world, evidence room, atlas) through the
+          shared visited-scenes ledger. */}
+      <SeerahTravelPassport />
 
       {/* Governed works behind the material. The registry decides whether a
           digital version exists: a work without a pinned version says so
