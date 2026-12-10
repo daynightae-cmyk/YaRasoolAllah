@@ -29,7 +29,7 @@ const verseSchema = z.object({
   sura: z.coerce.number().int().min(1).max(114),
   aya: z.coerce.number().int().min(1),
   translation: z.string(),
-  footnotes: z.union([z.string(), z.array(z.unknown()), z.record(z.unknown()), z.null()]).optional(),
+  footnotes: z.union([z.string(), z.array(z.unknown()), z.record(z.string(), z.unknown()), z.null()]).optional(),
 }).passthrough();
 
 const responseSchema = z.union([
