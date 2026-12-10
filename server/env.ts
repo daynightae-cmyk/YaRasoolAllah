@@ -39,8 +39,33 @@ export function getJwtSecret(): string {
 
 export type PersistenceMode = "postgres" | "memory";
 
+export type DatabaseProvider = "supabase" | "legacy";
+
+export interface ResolvedDatabaseUrl {
+  url: string;
+  provider: DatabaseProvider;
+}
+
+/**
+ * The Supabase URL is authoritative. The legacy DATABASE_URL is accepted only
+ * as a rollout fallback so an already-deployed environment keeps working until
+ * the operator provisions SUPABASE_DATABASE_URL. Callers still verify TLS; the
+ * provider decides which trust anchor is used.
+ */
+export function resolveDatabaseUrl(
+  env: NodeJS.ProcessEnv = process.env,
+): ResolvedDatabaseUrl | null {
+  const supabaseUrl = env.SUPABASE_DATABASE_URL?.trim();
+  if (supabaseUrl) return { url: supabaseUrl, provider: "supabase" };
+
+  const legacyUrl = env.DATABASE_URL?.trim();
+  if (legacyUrl) return { url: legacyUrl, provider: "legacy" };
+
+  return null;
+}
+
 export function getPersistenceMode(): PersistenceMode {
-  if (process.env.SUPABASE_DATABASE_URL?.trim()) {
+  if (resolveDatabaseUrl()) {
     return "postgres";
   }
 

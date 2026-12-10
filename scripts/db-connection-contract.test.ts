@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { getSupabasePoolOptions } from "../server/db.js";
+import { getDatabasePoolOptions } from "../server/db.js";
 
 const TEST_CA = `-----BEGIN CERTIFICATE-----
 MIIDxDCCAqygAwIBAgIUbLxMod62P2ktCiAkxnKJwtE9VPYwDQYJKoZIhvcNAQEL
@@ -29,24 +29,24 @@ o/bKiIz+Fq8=
 describe("Supabase PostgreSQL TLS configuration", () => {
   it("fails closed when the CA certificate is missing", () => {
     assert.throws(
-      () => getSupabasePoolOptions({ SUPABASE_DATABASE_URL: "postgresql://user:pass@localhost:5432/postgres" }),
+      () => getDatabasePoolOptions({ SUPABASE_DATABASE_URL: "postgresql://user:pass@localhost:5432/postgres" }),
       /SUPABASE_CA_CERT is required/,
     );
   });
 
   it("requires a PostgreSQL URL and a valid CA certificate", () => {
     assert.throws(
-      () => getSupabasePoolOptions({ SUPABASE_DATABASE_URL: "https://example.com", SUPABASE_CA_CERT: TEST_CA }),
+      () => getDatabasePoolOptions({ SUPABASE_DATABASE_URL: "https://example.com", SUPABASE_CA_CERT: TEST_CA }),
       /PostgreSQL protocol/,
     );
     assert.throws(
-      () => getSupabasePoolOptions({ SUPABASE_DATABASE_URL: "postgresql://user:pass@localhost/postgres", SUPABASE_CA_CERT: "not-a-certificate" }),
+      () => getDatabasePoolOptions({ SUPABASE_DATABASE_URL: "postgresql://user:pass@localhost/postgres", SUPABASE_CA_CERT: "not-a-certificate" }),
       /valid CA certificate/,
     );
   });
 
   it("uses the Supabase CA, strict verification, and removes conflicting URL SSL flags", () => {
-    const options = getSupabasePoolOptions({
+    const options = getDatabasePoolOptions({
       SUPABASE_DATABASE_URL: "postgresql://user:pass@pooler.supabase.com:6543/postgres?sslmode=require&sslrootcert=wrong.pem&application_name=yarasoolallah",
       SUPABASE_CA_CERT: TEST_CA,
     });
@@ -58,5 +58,27 @@ describe("Supabase PostgreSQL TLS configuration", () => {
     assert.equal(options.ssl.rejectUnauthorized, true);
     assert.equal(options.ssl.ca, TEST_CA);
     assert.equal(options.max, 1);
+  });
+
+  it("requires a database URL at all", () => {
+    assert.throws(() => getDatabasePoolOptions({}), /SUPABASE_DATABASE_URL is required/);
+  });
+
+  it("prefers SUPABASE_DATABASE_URL over the legacy DATABASE_URL", () => {
+    const options = getDatabasePoolOptions({
+      SUPABASE_DATABASE_URL: "postgresql://user:pass@pooler.supabase.com:6543/postgres",
+      SUPABASE_CA_CERT: TEST_CA,
+      DATABASE_URL: "postgresql://user:pass@legacy.example.com:5432/postgres",
+    });
+    assert.match(options.connectionString, /pooler\.supabase\.com/);
+  });
+
+  it("verifies the legacy DATABASE_URL against the platform trust store without disabling TLS", () => {
+    const options = getDatabasePoolOptions({
+      DATABASE_URL: "postgresql://user:pass@legacy.example.com:5432/postgres?sslmode=require",
+    });
+    const url = new URL(options.connectionString);
+    assert.equal(url.searchParams.has("sslmode"), false);
+    assert.deepEqual(options.ssl, { rejectUnauthorized: true });
   });
 });

@@ -48,7 +48,8 @@ Environment metadata being present would not prove the current Production deploy
 ## Application migration changes in this worktree
 
 - Replaced the Neon HTTP driver with \`pg\` and Drizzle's \`node-postgres\` adapter.
-- Runtime persistence now requires \`SUPABASE_DATABASE_URL\`; Production fails closed instead of silently using memory persistence.
+- Runtime persistence prefers \`SUPABASE_DATABASE_URL\`; TLS is verified in both modes and Production refuses memory persistence. The legacy \`DATABASE_URL\` remains accepted as a rollout fallback, verified against the platform trust store, so an existing deployment keeps working until the operator provisions \`SUPABASE_DATABASE_URL\`. The Supabase path additionally requires \`SUPABASE_CA_CERT\` and validates the Supabase Root CA.
+- The runtime never disables certificate verification. Legacy fallback uses \`rejectUnauthorized: true\` with the platform trust store; the Supabase path uses the explicit CA and hostname verification.
 - The transaction-pooler pool is capped at one connection per warm serverless instance.
 - \`server/db.ts\` requires a valid CA certificate and strict TLS. It does not support \`rejectUnauthorized: false\`.
 - \`scripts/migrate.mjs\` uses the same strict CA-verified PostgreSQL connection and supports migration status inspection.
