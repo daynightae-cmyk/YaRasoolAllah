@@ -10,6 +10,7 @@ import {
   type AssistantSection,
 } from "@shared/assistant-persona";
 import { Anees3D } from "./Anees3D";
+import { AneesCompanion } from "./AneesCompanion";
 import { AneesMarkdown } from "./AneesMarkdown";
 import styles from "./PlatformAssistant.module.css";
 
@@ -282,23 +283,16 @@ export function PlatformAssistant() {
 
   return (
     <>
-      <button
-        type="button"
-        className={styles.launcher}
-        data-open={open ? "true" : "false"}
-        data-section={section}
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        aria-controls="platform-assistant-panel"
-        aria-label={ui.launcher}
-      >
-        {/* «أنيس» — a real, freely-rotating 3D companion (desktop-pet style).
-            It is decorative inside this labelled button; the button is the
-            accessible control. On weak devices / no WebGL it degrades to the
-            2D SVG charm, so the mascot is always present. */}
-        <Anees3D size={92} thinking={busy} className={styles.launcherCharm} />
-        <span className={styles.launcherText}>{ui.launcher}</span>
-      </button>
+      {!/^\/(kids|hadith)\/?$/.test(pathname) ? (
+        <AneesCompanion
+          open={open}
+          busy={busy}
+          ar={ar}
+          section={section}
+          label={ui.launcher}
+          onToggle={() => setOpen((value) => !value)}
+        />
+      ) : null}
 
       {open ? (
         <section

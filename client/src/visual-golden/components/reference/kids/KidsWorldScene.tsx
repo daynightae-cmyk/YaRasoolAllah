@@ -558,7 +558,7 @@ export function KidsWorldScene({
             aria-label={t("تحدث مع أنيس", "Talk to Anees")}
             data-kids-anees="true"
           >
-            <Anees3D size={92} calm ariaLabel={t("أنيس، رفيق التعلم", "Anees, your learning companion")} />
+            <Anees3D size={128} calm ariaLabel={t("أنيس، رفيق التعلم", "Anees, your learning companion")} />
             <span className={styles.aneesTag}>
               <Sparkles size={12} aria-hidden="true" /> {t("أنيس", "Anees")}
             </span>

@@ -1103,7 +1103,12 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { id: "lm-madinah-mosque", kind: "mosque-arcade", position: new THREE.Vector3(-10, 2, 2), radius: 13, yaw: 0 },
     // The market runs down the east side of the main street: a line of
     // canopied stalls parallel to the carriageway, not a blob in its middle.
-    { id: "lm-madinah-market", kind: "market-stalls", position: new THREE.Vector3(9, 2, 36), radius: 7, count: 5, yaw: 1.45 },
+    { id: "lm-madinah-market", kind: "market-stalls", position: new THREE.Vector3(9, 2, 36), radius: 7, count: 10, yaw: 1.45 },
+    { id: "lm-madinah-market-west", kind: "market-stalls", position: new THREE.Vector3(-9, 2, 17), radius: 5.5, count: 6, yaw: 1.55 },
+    // Interpretive reading/writing courts: generic daily-life scenery, not a
+    // claim that a documented library or office stood at either position.
+    { id: "lm-madinah-scribes-east", kind: "library-portico", position: new THREE.Vector3(24, 2, 35), radius: 5.5, count: 3, yaw: -1.45 },
+    { id: "lm-madinah-scribes-west", kind: "library-portico", position: new THREE.Vector3(-24, 2, -4), radius: 5, count: 2, yaw: 1.45 },
     // Goods laid out on the west verge: rugs, jars and cloth bales keep the
     // street's middle ground alive without blocking the walkway.
     { id: "lm-madinah-street-props", kind: "street-props", position: new THREE.Vector3(-4.5, 2, 35), radius: 5.5, count: 4 },
@@ -1268,7 +1273,7 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
       25,
     ),
   ],
-  disclosureAr: "بيئة مدينة أولى ثلاثية الأبعاد تفسيرية ليثرب — بلا قبة خضراء ولا مآذن متأخرة، عمارة عامة غير موثقة، ولا تجسيد للأشخاص.",
+  disclosureAr: "بيئة مدينة أولى ثلاثية الأبعاد تفسيرية ليثرب — بلا قبة خضراء ولا مآذن متأخرة؛ العمارة والأسواق وأركان الكتابة مشاهد فنية عامة غير موثقة، والمارة شخصيات إجرائية مجهولة لا تمثل النبي ﷺ ولا الصحابة ولا أي شخص بعينه.",
   canonicalRef: { chapterId: "establishing-state", eventId: "mosque-building" },
 };
 

@@ -208,6 +208,8 @@ export type WorldLandmarkKind =
   | "mosque-arcade"
   /** Rows of cloth-canopied market stalls. */
   | "market-stalls"
+  /** An interpretive, open scribe/reading court with shelves and low desks. */
+  | "library-portico"
   /** Rock massif with a walkable cave mouth. */
   | "cave-entrance"
   /** Stacked-stone route marker. */

@@ -28,9 +28,9 @@ const DENSITY = {
   // of ten figures is not an army. These are the authored ceilings: the
   // manager builds this layout once, then the active slice shrinks with the
   // device (densityScale) and with the live performance budget.
-  low: { market: 9, camp: 7, caravan: 7, march: 20 },
-  medium: { market: 18, camp: 15, caravan: 15, march: 52 },
-  high: { market: 30, camp: 24, caravan: 22, march: 108 },
+  low: { market: 16, camp: 10, caravan: 10, march: 22 },
+  medium: { market: 38, camp: 22, caravan: 20, march: 56 },
+  high: { market: 66, camp: 36, caravan: 30, march: 116 },
 } as const;
 
 function random(seed: number): () => number {
@@ -90,8 +90,10 @@ function market(count: number, rng: () => number, sceneId: string): AmbientEntit
     const vendorCount = Math.max(4, Math.round(count * 0.58));
     const walkerCount = Math.max(2, Math.round(count * 0.28));
     const animalCount = Math.max(2, count - vendorCount - walkerCount);
-    const zStart = 31;
-    const zStep = 4.7;
+    const zStart = 38;
+    // Denser crowds must fill the same street, not extend it into the desert:
+    // the row tightens as the count grows and never runs past the market gate.
+    const zStep = Math.min(4.7, Math.max(2.0, 46 / Math.max(1, Math.ceil(vendorCount / 2))));
     for (let i = 0; i < vendorCount; i++) {
       const row = i % 2 === 0 ? 1 : -1;
       const x = row * 4.6;
@@ -104,7 +106,7 @@ function market(count: number, rng: () => number, sceneId: string): AmbientEntit
     for (let i = 0; i < walkerCount; i++) {
       const role: AmbientRole = i % 3 === 0 ? "porter" : i % 4 === 0 ? "water_carrier" : "traveler";
       const lane = i % 2 === 0 ? 2.5 : -2.5;
-      const z = 45 - i * 8.5;
+      const z = 40 - (i / Math.max(1, walkerCount - 1)) * 44;
       result.push(definition("market", "human", role, "walk", vendorCount + i,
         [lane, z],
         [[lane, z], [lane, z - 14], [lane + (i % 2 === 0 ? 1.6 : -1.6), z - 26]], rng(),
@@ -116,7 +118,7 @@ function market(count: number, rng: () => number, sceneId: string): AmbientEntit
     for (let i = 0; i < animalCount; i++) {
       const kind: AmbientEntityKind = i % 3 === 1 ? "horse" : "camel";
       result.push(definition("market", kind, "animal", "idle", vendorCount + walkerCount + i,
-        [7.6, 24 - i * 3.3], [], rng(), 0.42));
+        [7.6, 24 - (i / Math.max(1, animalCount - 1)) * 18], [], rng(), 0.42));
     }
     return result;
   }

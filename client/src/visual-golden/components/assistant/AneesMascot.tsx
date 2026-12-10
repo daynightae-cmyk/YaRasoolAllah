@@ -11,6 +11,8 @@ interface Props {
   calm?: boolean;
   /** Livelier bob while Anees is thinking/answering. */
   thinking?: boolean;
+  /** The «نور» form: golden wings and a halo, matching the 3D companion. */
+  winged?: boolean;
 }
 
 /**
@@ -22,7 +24,7 @@ interface Props {
  * animate. It floats, sways, blinks, waves and twinkles — all motion is disabled
  * under `prefers-reduced-motion`.
  */
-export function AneesMascot({ size = 40, className, ariaLabel, calm = false, thinking = false }: Props) {
+export function AneesMascot({ size = 40, className, ariaLabel, calm = false, thinking = false, winged = false }: Props) {
   const raw = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const glowId = `an-glow-${raw}`;
   const bodyId = `an-body-${raw}`;
@@ -61,6 +63,33 @@ export function AneesMascot({ size = 40, className, ariaLabel, calm = false, thi
 
       <g className={styles.float}>
         <g className={styles.sway}>
+          {winged ? (
+            <>
+              {/* halo of light */}
+              <ellipse
+                className={styles.halo}
+                cx="32"
+                cy="4.6"
+                rx="9.4"
+                ry="2.3"
+                fill="none"
+                stroke="#f6d86b"
+                strokeWidth="1.5"
+                strokeOpacity="0.9"
+              />
+              {/* feathered wings — three layered feathers per side */}
+              <g className={styles.wingLeft}>
+                <path d="M14 33 C4 30 0.5 22 1.5 14 C6 18 10 21 13 24 Z" fill="#f6e6a8" fillOpacity="0.95" />
+                <path d="M14.5 34.5 C6.5 33 3 27.5 3.5 21 C7.5 24 11 26.5 14 29 Z" fill={`url(#${goldId})`} />
+                <path d="M15 36 C9 35.5 6.5 31.5 6.5 27 C9.5 29.5 12.5 31.5 14.5 33.5 Z" fill="#fbf7ea" fillOpacity="0.92" />
+              </g>
+              <g className={styles.wingRight}>
+                <path d="M50 33 C60 30 63.5 22 62.5 14 C58 18 54 21 51 24 Z" fill="#f6e6a8" fillOpacity="0.95" />
+                <path d="M49.5 34.5 C57.5 33 61 27.5 60.5 21 C56.5 24 53 26.5 50 29 Z" fill={`url(#${goldId})`} />
+                <path d="M49 36 C55 35.5 57.5 31.5 57.5 27 C54.5 29.5 51.5 31.5 49.5 33.5 Z" fill="#fbf7ea" fillOpacity="0.92" />
+              </g>
+            </>
+          ) : null}
           {/* antenna + crescent spark */}
           <line x1="32" y1="16" x2="32" y2="9" stroke={`url(#${goldId})`} strokeWidth="2" strokeLinecap="round" />
           <path

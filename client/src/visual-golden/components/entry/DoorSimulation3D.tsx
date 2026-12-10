@@ -707,6 +707,30 @@ export function DoorSimulation3D({
     glow.position.set(0, DOOR_HEIGHT / 2, WALL_Z - 0.1);
     scene.add(glow);
 
+    // Two volumetric wedges of warm light. They are physically fake,
+    // deliberately soft and additive: the room should look as if the opened
+    // threshold spills daylight onto the visitor, not as a solid cone.
+    const shaftMaterial = new THREE.MeshBasicMaterial({
+      color: 0xffdf9f,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const shafts = [-0.46, 0.46].map((x) => {
+      const shaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.45, 0.08, 5.3, 28, 1, true),
+        shaftMaterial,
+      );
+      shaft.position.set(x * 0.25, 1.66, WALL_Z + 2.55);
+      shaft.rotation.x = Math.PI / 2;
+      shaft.rotation.z = x * 0.12;
+      shaft.scale.set(0.02, 1, 1);
+      scene.add(shaft);
+      return shaft;
+    });
+
     const innerLight = new THREE.PointLight(0xffe4ad, 0.6, 16, 2);
     innerLight.position.set(0, 2.15, WALL_Z - 1.4);
     scene.add(innerLight);
@@ -781,6 +805,15 @@ export function DoorSimulation3D({
       const openRatio = THREE.MathUtils.clamp(doorAngleRef.current / 1.92, 0, 1);
       glowMaterial.opacity = openRatio * 0.9;
       innerLight.intensity = 0.6 + openRatio * 26;
+      shaftMaterial.opacity = openRatio * 0.055;
+      const shaftWidth = 0.25 + openRatio * 1.55;
+      shafts.forEach((shaft, index) => {
+        shaft.scale.x = shaftWidth;
+        shaft.scale.z = 0.75 + openRatio * 0.35;
+        shaft.rotation.y = reducedMotion ? 0 : Math.sin(time * 0.28 + index * 1.4) * 0.035;
+      });
+      dustMaterial.size = 0.018 + openRatio * 0.013;
+      dustMaterial.opacity = 0.38 + openRatio * 0.34;
 
       if (!reducedMotion) {
         dust.rotation.y = time * 0.014;

@@ -492,6 +492,9 @@ export function createWorldLandmarks(
       case "market-stalls":
         buildMarketStalls(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
         break;
+      case "library-portico":
+        buildLibraryPortico(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
+        break;
       case "cave-entrance":
         buildCaveEntrance(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
         break;
@@ -735,7 +738,7 @@ function buildMarketStalls(
   collisionShapes: WorldCollisionShape[],
   random: () => number,
 ): void {
-  const count = Math.max(2, Math.min(8, landmark.count ?? 4));
+  const count = Math.max(2, Math.min(12, landmark.count ?? 4));
   const spacing = (landmark.radius ?? 8) * 0.9;
   const worldYaw = landmark.yaw ?? 0;
   const cos = Math.cos(worldYaw);
@@ -830,6 +833,132 @@ function buildMarketStalls(
       );
     }
 
+    // A shallow woven basket of dates/fruit: seven pieces share one draw call.
+    // The small, irregular piles and pottery make this a working market rather
+    // than a row of empty tables with repeated boxes.
+    addMesh(
+      stall,
+      new THREE.CylinderGeometry(0.3, 0.23, 0.15, 12, 1, true),
+      palette.wood,
+      new THREE.Vector3(0.48, stallY + 1.12, 0.02),
+      shadowsEnabled,
+    );
+    const produce = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.075, 7, 5),
+      i % 2 === 0 ? palette.mudDark : palette.cloth[0],
+      7,
+    );
+    const piece = new THREE.Object3D();
+    for (let p = 0; p < 7; p += 1) {
+      const angle = (p / 7) * Math.PI * 2;
+      const ring = p === 6 ? 0 : 0.16;
+      piece.position.set(Math.cos(angle) * ring, 0.1 + (p === 6 ? 0.09 : 0), Math.sin(angle) * ring);
+      piece.scale.set(0.85 + random() * 0.3, 0.78 + random() * 0.3, 0.85 + random() * 0.3);
+      piece.updateMatrix();
+      produce.setMatrixAt(p, piece.matrix);
+    }
+    produce.instanceMatrix.needsUpdate = true;
+    produce.position.set(0.48, stallY + 1.12, 0.02);
+    produce.castShadow = shadowsEnabled;
+    stall.add(produce);
+
+    for (const side of [-1, 1]) {
+      const jar = addMesh(
+        stall,
+        new THREE.SphereGeometry(0.15, 9, 7),
+        palette.mudDark,
+        new THREE.Vector3(side * 0.92, stallY + 0.18, 0.48),
+        shadowsEnabled,
+      );
+      jar.scale.set(0.84, 1.25, 0.84);
+      addMesh(
+        stall,
+        new THREE.CylinderGeometry(0.065, 0.08, 0.11, 9),
+        palette.mudDark,
+        new THREE.Vector3(side * 0.92, stallY + 0.36, 0.48),
+        shadowsEnabled,
+      );
+    }
+
+    // ---- Layered wares: the counter at three heights ----------------------
+    // A shallow dish of fruit, a date bunch hung from the beam, a rolled bolt
+    // of cloth, a ground amphora and a grain sack. Each stall already varies
+    // by seed; these add the silhouettes a real market street repeats.
+    const berry = new THREE.Object3D();
+    addMesh(
+      stall,
+      new THREE.CylinderGeometry(0.19, 0.13, 0.07, 10),
+      palette.plaster,
+      new THREE.Vector3(-0.5, stallY + 0.98, -0.14),
+      shadowsEnabled,
+    );
+    const dishFruit = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.05, 6, 4),
+      i % 2 === 0 ? palette.cloth[0] : palette.mudDark,
+      6,
+    );
+    for (let p = 0; p < 6; p += 1) {
+      const angle = (p / 6) * Math.PI * 2;
+      berry.position.set(Math.cos(angle) * 0.085, 0.045, Math.sin(angle) * 0.085);
+      berry.scale.set(0.9 + random() * 0.25, 0.72 + random() * 0.2, 0.9 + random() * 0.25);
+      berry.updateMatrix();
+      dishFruit.setMatrixAt(p, berry.matrix);
+    }
+    dishFruit.instanceMatrix.needsUpdate = true;
+    dishFruit.position.set(-0.5, stallY + 1.01, -0.14);
+    dishFruit.castShadow = shadowsEnabled;
+    stall.add(dishFruit);
+
+    addMesh(
+      stall,
+      new THREE.CylinderGeometry(0.012, 0.012, 0.2, 4),
+      palette.wood,
+      new THREE.Vector3(0.72, stallY + 2.03, 0.06),
+      false,
+    );
+    const bunch = addMesh(
+      stall,
+      new THREE.SphereGeometry(0.12, 8, 6),
+      palette.mudDark,
+      new THREE.Vector3(0.72, stallY + 1.86, 0.06),
+      shadowsEnabled,
+    );
+    bunch.scale.set(0.8, 1.3, 0.8);
+
+    const bolt = addMesh(
+      stall,
+      new THREE.CylinderGeometry(0.065, 0.065, 0.48, 8),
+      palette.cloth[(i + 2) % palette.cloth.length],
+      new THREE.Vector3(0.12, stallY + 1.0, 0.32),
+      shadowsEnabled,
+    );
+    bolt.rotation.z = Math.PI / 2;
+    bolt.rotation.y = (random() - 0.5) * 0.4;
+
+    const amphora = addMesh(
+      stall,
+      new THREE.SphereGeometry(0.18, 9, 7),
+      palette.mudDark,
+      new THREE.Vector3(-1.26, stallY + 0.2, 0.18),
+      shadowsEnabled,
+    );
+    amphora.scale.set(0.78, 1.35, 0.78);
+    addMesh(
+      stall,
+      new THREE.CylinderGeometry(0.055, 0.085, 0.15, 8),
+      palette.mudDark,
+      new THREE.Vector3(-1.26, stallY + 0.43, 0.18),
+      shadowsEnabled,
+    );
+    const sack = addMesh(
+      stall,
+      new THREE.SphereGeometry(0.16, 8, 6),
+      palette.cloth[(i + 1) % palette.cloth.length],
+      new THREE.Vector3(1.2, stallY + 0.11, 0.3),
+      shadowsEnabled,
+    );
+    sack.scale.set(1.05, 0.75, 0.95);
+
     // Collider for the table only — the space under the canopy stays open.
     collisionShapes.push({
       type: "box",
@@ -842,6 +971,174 @@ function buildMarketStalls(
       rotation: new THREE.Euler(0, worldYaw, 0),
     });
   }
+}
+
+/**
+ * An open reading and scribes' court: a shaded wooden bookshelf, unlettered
+ * bindings, low writing desks, parchment and reed pens. It deliberately has
+ * no historical inscription or institutional claim; it is an interpretive
+ * daily-life space that makes learning visible in the living settlement.
+ */
+function buildLibraryPortico(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  shadowsEnabled: boolean,
+  collisionShapes: WorldCollisionShape[],
+  random: () => number,
+): void {
+  const yaw = landmark.yaw ?? 0;
+  const cos = Math.cos(yaw);
+  const sin = Math.sin(yaw);
+  const originX = landmark.position.x;
+  const originZ = landmark.position.z;
+  const baseY = sampleTerrainHeight(ground, originX, originZ);
+  const localHeight = (x: number, z: number) => sampleTerrainHeight(
+    ground,
+    originX + x * cos + z * sin,
+    originZ - x * sin + z * cos,
+  ) - baseY;
+  const addCollider = (x: number, y: number, z: number, sx: number, sy: number, sz: number) => {
+    collisionShapes.push({
+      type: "box",
+      center: new THREE.Vector3(originX + x * cos + z * sin, baseY + y, originZ - x * sin + z * cos),
+      size: new THREE.Vector3(sx, sy, sz),
+      rotation: new THREE.Euler(0, yaw, 0),
+    });
+  };
+
+  // A low worn platform and four slender palm-wood posts define an open room.
+  addMesh(node, new THREE.BoxGeometry(6.4, 0.12, 4.2), palette.mudDark, new THREE.Vector3(0, 0.04, 0), shadowsEnabled);
+  for (const [x, z] of [[-2.9, -1.75], [2.9, -1.75], [-2.9, 1.75], [2.9, 1.75]]) {
+    const y = localHeight(x, z);
+    addMesh(node, new THREE.CylinderGeometry(0.065, 0.09, 2.75, 7), palette.wood, new THREE.Vector3(x, y + 1.37, z), shadowsEnabled);
+  }
+
+  const canopy = new THREE.PlaneGeometry(6.35, 4.15, 10, 6);
+  const positions = canopy.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < positions.count; i += 1) {
+    const x = positions.getX(i) / 3.175;
+    const y = positions.getY(i) / 2.075;
+    positions.setZ(i, -0.17 * (1 - x * x) * (1 - y * y));
+  }
+  canopy.computeVertexNormals();
+  const shade = addMesh(node, canopy, palette.cloth[2], new THREE.Vector3(0, 2.76, 0), shadowsEnabled);
+  shade.rotation.x = -Math.PI / 2;
+
+  // The back shelf is real geometry with a collider; the front stays open.
+  const shelfZ = -1.48;
+  const shelfY = localHeight(0, shelfZ);
+  for (const x of [-2.55, 2.55]) {
+    addMesh(node, new THREE.BoxGeometry(0.14, 2.05, 0.38), palette.wood, new THREE.Vector3(x, shelfY + 1.04, shelfZ), shadowsEnabled);
+  }
+  for (let level = 0; level < 4; level += 1) {
+    addMesh(node, new THREE.BoxGeometry(5.25, 0.1, 0.44), palette.wood, new THREE.Vector3(0, shelfY + 0.26 + level * 0.54, shelfZ), shadowsEnabled);
+  }
+  addCollider(0, shelfY + 1.02, shelfZ, 5.35, 2.05, 0.48);
+
+  // Individually varied blank bindings. No pseudo-Arabic writing or invented
+  // manuscript titles: colour, thickness and wear carry the visual detail.
+  for (let level = 0; level < 3; level += 1) {
+    let cursor = -2.38;
+    let index = 0;
+    while (cursor < 2.25) {
+      const width = 0.13 + random() * 0.12;
+      const height = 0.32 + random() * 0.13;
+      const book = addMesh(
+        node,
+        new THREE.BoxGeometry(width, height, 0.28 + random() * 0.05),
+        palette.cloth[(level * 3 + index) % palette.cloth.length],
+        new THREE.Vector3(cursor + width / 2, shelfY + 0.33 + level * 0.54 + height / 2, shelfZ + 0.02),
+        shadowsEnabled,
+      );
+      book.rotation.z = index % 7 === 6 ? (random() - 0.5) * 0.22 : 0;
+      // A tiny gilt spine band, intentionally blank.
+      addMesh(
+        node,
+        new THREE.BoxGeometry(width * 0.82, 0.018, 0.012),
+        palette.plaster,
+        new THREE.Vector3(cursor + width / 2, shelfY + 0.39 + level * 0.54, shelfZ + 0.19),
+        false,
+      );
+      cursor += width + 0.035;
+      index += 1;
+    }
+  }
+
+  const deskCount = Math.max(2, Math.min(4, landmark.count ?? 3));
+  for (let i = 0; i < deskCount; i += 1) {
+    const x = (i - (deskCount - 1) / 2) * 1.65;
+    const z = 0.62;
+    const y = localHeight(x, z);
+    addMesh(node, new THREE.BoxGeometry(1.35, 0.09, 0.72), palette.wood, new THREE.Vector3(x, y + 0.48, z), shadowsEnabled);
+    for (const side of [-1, 1]) {
+      addMesh(node, new THREE.BoxGeometry(0.09, 0.46, 0.58), palette.wood, new THREE.Vector3(x + side * 0.52, y + 0.23, z), shadowsEnabled);
+    }
+    const parchment = addMesh(node, new THREE.BoxGeometry(0.68, 0.014, 0.43), palette.plaster, new THREE.Vector3(x - 0.08, y + 0.535, z), false);
+    parchment.rotation.y = (random() - 0.5) * 0.18;
+    const scroll = addMesh(node, new THREE.CylinderGeometry(0.035, 0.035, 0.58, 8), palette.plaster, new THREE.Vector3(x + 0.28, y + 0.58, z - 0.2), shadowsEnabled);
+    scroll.rotation.z = Math.PI / 2;
+    addMesh(node, new THREE.CylinderGeometry(0.055, 0.07, 0.11, 8), palette.dark, new THREE.Vector3(x - 0.49, y + 0.585, z - 0.2), shadowsEnabled);
+    const pen = addMesh(node, new THREE.CylinderGeometry(0.008, 0.012, 0.48, 5), palette.wood, new THREE.Vector3(x - 0.37, y + 0.62, z - 0.12), false);
+    pen.rotation.z = 1.18;
+    // A cup of cut reeds beside the inkwell: the writing tools are the point.
+    addMesh(node, new THREE.CylinderGeometry(0.05, 0.04, 0.1, 8), palette.mudDark, new THREE.Vector3(x + 0.44, y + 0.57, z + 0.08), shadowsEnabled);
+    for (let r = 0; r < 3; r += 1) {
+      const reed = addMesh(node, new THREE.CylinderGeometry(0.006, 0.009, 0.32, 4), palette.wood, new THREE.Vector3(x + 0.44 + r * 0.03, y + 0.72, z + 0.08 - r * 0.04), false);
+      reed.rotation.z = 0.14 + r * 0.09;
+    }
+    addCollider(x, y + 0.43, z, 1.38, 0.86, 0.76);
+  }
+
+  // A hanging oil lamp: chain, glass belly and a small brass collar.
+  addMesh(node, new THREE.CylinderGeometry(0.008, 0.008, 0.46, 4), palette.dark, new THREE.Vector3(0, 2.52, 0.2), false);
+  const lamp = addMesh(node, new THREE.SphereGeometry(0.11, 8, 6), palette.plaster, new THREE.Vector3(0, 2.28, 0.2), shadowsEnabled);
+  lamp.scale.set(0.8, 1.2, 0.8);
+  addMesh(node, new THREE.CylinderGeometry(0.03, 0.05, 0.07, 6), palette.dark, new THREE.Vector3(0, 2.16, 0.2), false);
+
+  // Rolled study leaves stacked on the shelf top, waiting to be copied.
+  for (let s = 0; s < 5; s += 1) {
+    const roll = addMesh(node, new THREE.CylinderGeometry(0.042, 0.042, 0.4 + random() * 0.22, 7), palette.plaster, new THREE.Vector3(-1.85 + s * 0.48, shelfY + 1.93, shelfZ + 0.06), false);
+    roll.rotation.z = Math.PI / 2;
+    roll.rotation.y = (random() - 0.5) * 0.25;
+  }
+
+  // A reader's bench along the open side, with two worn cushions.
+  const benchZ = 0.5;
+  const benchX = 2.15;
+  const benchY = localHeight(benchX, benchZ);
+  addMesh(node, new THREE.BoxGeometry(0.5, 0.12, 2.15), palette.wood, new THREE.Vector3(benchX, benchY + 0.32, benchZ), shadowsEnabled);
+  for (const side of [-1, 1]) {
+    addMesh(node, new THREE.BoxGeometry(0.42, 0.28, 0.12), palette.wood, new THREE.Vector3(benchX, benchY + 0.14, benchZ + side * 0.9), shadowsEnabled);
+  }
+  for (const side of [-1, 1]) {
+    const cushion = addMesh(node, new THREE.BoxGeometry(0.42, 0.1, 0.82), palette.cloth[side > 0 ? 0 : 1], new THREE.Vector3(benchX, benchY + 0.43, benchZ + side * 0.52), false);
+    cushion.rotation.y = (random() - 0.5) * 0.1;
+  }
+  addCollider(benchX, benchY + 0.36, benchZ, 0.55, 0.72, 2.2);
+
+  // An easel holding an open, blank leaf: study made visible, no inscription.
+  const easelX = -2.05;
+  const easelZ = 1.1;
+  const easelY = localHeight(easelX, easelZ);
+  const easel = addMesh(node, new THREE.BoxGeometry(0.62, 0.05, 0.5), palette.wood, new THREE.Vector3(easelX, easelY + 0.82, easelZ), shadowsEnabled);
+  easel.rotation.x = -0.5;
+  const leaf = addMesh(node, new THREE.BoxGeometry(0.5, 0.012, 0.38), palette.plaster, new THREE.Vector3(easelX, easelY + 0.86, easelZ + 0.02), false);
+  leaf.rotation.x = -0.5;
+  for (const side of [-1, 1]) {
+    const leg = addMesh(node, new THREE.CylinderGeometry(0.02, 0.025, 0.9, 5), palette.wood, new THREE.Vector3(easelX + side * 0.26, easelY + 0.42, easelZ - 0.1), false);
+    leg.rotation.x = 0.24;
+  }
+
+  // A clay water jar at the entry, for readers and copyists alike.
+  const jarY = localHeight(-1.35, 1.5);
+  const waterJar = addMesh(node, new THREE.SphereGeometry(0.17, 9, 7), palette.mudDark, new THREE.Vector3(-1.35, jarY + 0.17, 1.5), shadowsEnabled);
+  waterJar.scale.set(0.82, 1.2, 0.82);
+  addMesh(node, new THREE.CylinderGeometry(0.06, 0.085, 0.12, 8), palette.mudDark, new THREE.Vector3(-1.35, jarY + 0.37, 1.5), shadowsEnabled);
+
+  // A woven entry runner softens the threshold without blocking it.
+  addMesh(node, new THREE.BoxGeometry(2.25, 0.025, 0.82), palette.cloth[0], new THREE.Vector3(0, localHeight(0, 1.52) + 0.1, 1.52), shadowsEnabled);
 }
 
 /**

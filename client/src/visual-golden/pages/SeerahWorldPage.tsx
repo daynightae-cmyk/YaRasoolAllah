@@ -187,7 +187,7 @@ export function SeerahWorldPage() {
       </Suspense>
 
       {/* Scene selector dock */}
-      <nav className={styles.dock} aria-label="بيئات العالم الحي">
+      <nav className={styles.dock} aria-label="بيئات العالم الحي" data-world-dock="true">
         <div className={styles.dockScenes}>
           {allSceneIds.map((sceneId) => {
             const s = getWorldScene(sceneId);

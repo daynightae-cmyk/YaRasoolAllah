@@ -21,6 +21,10 @@ interface Anees3DProps {
   thinking?: boolean;
   /** Clicking the charm (a desktop-pet interaction) opens the chat. */
   onActivate?: () => void;
+  /** Golden feathered wings + halo + orbiting light motes (the «نور» form). */
+  winged?: boolean;
+  /** Short celebration: faster wing beats, a happy spin and a brighter spark. */
+  celebrating?: boolean;
 }
 
 interface AneesParts {
@@ -57,13 +61,17 @@ export function Anees3D({
   calm = false,
   thinking = false,
   onActivate,
+  winged = true,
+  celebrating = false,
 }: Anees3DProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const runtimeRef = useRef<ThreeRuntime | null>(null);
   const effectiveMotion = useEffectiveMotion();
   const [webglFailed, setWebglFailed] = useState(false);
-  const moodRef = useRef<{ thinking: boolean; calm: boolean }>({ thinking, calm });
-  moodRef.current = { thinking, calm };
+  // Wings need room to read; the tiny inline avatars keep the classic silhouette.
+  const showWings = winged && size >= 64;
+  const moodRef = useRef<{ thinking: boolean; calm: boolean; celebrating: boolean }>({ thinking, calm, celebrating });
+  moodRef.current = { thinking, calm, celebrating };
 
   useEffect(() => {
     const host = hostRef.current;
@@ -82,7 +90,7 @@ export function Anees3D({
       pixelRatioCap: 1.5,
       motion: effectiveMotion,
       adapter: {
-        build: (context: ThreeRuntimeContext) => buildAnees(context, moodRef),
+        build: (context: ThreeRuntimeContext) => buildAnees(context, moodRef, { winged: showWings }),
       },
       onStateChange: (state) => {
         if (state === "running" || state === "paused") setWebglFailed(false);
@@ -98,7 +106,7 @@ export function Anees3D({
       runtime?.stop();
       runtimeRef.current = null;
     };
-  }, [effectiveMotion]);
+  }, [effectiveMotion, showWings]);
 
   const interactive = Boolean(onActivate);
   return (
@@ -124,16 +132,37 @@ export function Anees3D({
       <div ref={hostRef} className={styles.canvasHost} aria-hidden="true" />
       {webglFailed ? (
         <span className={styles.fallback} aria-hidden="true">
-          <AneesMascot size={Math.round(size * 0.92)} thinking={thinking} calm={calm} />
+          <AneesMascot size={Math.round(size * 0.92)} thinking={thinking} calm={calm} winged={showWings} />
         </span>
       ) : null}
     </span>
   );
 }
 
+/** A single tapered, gently curved feather, reused for every wing feather. */
+function createFeatherGeometry(): THREE.BufferGeometry {
+  const shape = new THREE.Shape();
+  shape.moveTo(0, 0);
+  shape.bezierCurveTo(0.15, 0.07, 0.23, 0.34, 0.16, 0.7);
+  shape.bezierCurveTo(0.12, 0.92, 0.05, 1.02, 0, 1.06);
+  shape.bezierCurveTo(-0.05, 0.95, -0.1, 0.74, -0.1, 0.5);
+  shape.bezierCurveTo(-0.1, 0.26, -0.06, 0.08, 0, 0);
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.016,
+    bevelEnabled: true,
+    bevelThickness: 0.005,
+    bevelSize: 0.007,
+    bevelSegments: 2,
+    curveSegments: 12,
+  });
+  geometry.translate(0, 0, -0.008);
+  return geometry;
+}
+
 function buildAnees(
   context: ThreeRuntimeContext,
-  mood: { current: { thinking: boolean; calm: boolean } },
+  mood: { current: { thinking: boolean; calm: boolean; celebrating: boolean } },
+  options: { winged: boolean } = { winged: false },
 ): ThreeSceneHandle {
   let reducedMotion = context.motion === "reduced";
   const { renderer } = context;
@@ -302,6 +331,69 @@ function buildAnees(
     sway.add(foot);
   }
 
+  // «نور» form: feathered wings, a floating halo and orbiting light motes ----
+  const wings: THREE.Group[] = [];
+  const motes: THREE.Mesh[] = [];
+  let halo: THREE.Mesh | null = null;
+  if (options.winged) {
+    const featherGeometry = createFeatherGeometry();
+    const goldFeather = new THREE.MeshStandardMaterial({
+      color: 0xf3d87e,
+      roughness: 0.28,
+      metalness: 0.72,
+      emissive: 0x8a5f14,
+      emissiveIntensity: 0.42,
+      side: THREE.DoubleSide,
+    });
+    const ivoryFeather = new THREE.MeshStandardMaterial({
+      color: 0xfdf6e2,
+      roughness: 0.42,
+      metalness: 0.22,
+      emissive: 0x6b5a2a,
+      emissiveIntensity: 0.28,
+      side: THREE.DoubleSide,
+    });
+
+    for (const side of [-1, 1]) {
+      const wing = new THREE.Group();
+      wing.position.set(0.3, 0.02, -0.26);
+      wing.scale.x = side;
+      const featherCount = 6;
+      for (let i = 0; i < featherCount; i += 1) {
+        const t = i / (featherCount - 1);
+        const feather = new THREE.Mesh(featherGeometry, i % 2 === 0 ? ivoryFeather : goldFeather);
+        feather.scale.set(0.5 + t * 0.28, 0.44 + t * 0.42, 0.6);
+        feather.position.set(0.02 + t * 0.1, -0.04 + t * 0.05, -0.012 * i);
+        feather.rotation.z = -(0.28 + t * 0.95);
+        feather.rotation.y = 0.22;
+        wing.add(feather);
+      }
+      sway.add(wing);
+      wings.push(wing);
+    }
+
+    halo = new THREE.Mesh(
+      new THREE.TorusGeometry(0.3, 0.011, 8, 48),
+      new THREE.MeshStandardMaterial({
+        color: 0xfbe9a2,
+        roughness: 0.18,
+        metalness: 0.85,
+        emissive: 0xf6d86b,
+        emissiveIntensity: 1.15,
+      }),
+    );
+    halo.position.set(0, 1.44, 0);
+    halo.rotation.x = Math.PI / 2.1;
+    sway.add(halo);
+
+    const moteGeometry = new THREE.IcosahedronGeometry(0.026, 0);
+    for (let i = 0; i < 7; i += 1) {
+      const mote = new THREE.Mesh(moteGeometry, sparkMaterial);
+      root.add(mote);
+      motes.push(mote);
+    }
+  }
+
   // Lighting ----------------------------------------------------------------
   scene.add(new THREE.AmbientLight(0xfff4dc, 0.55));
   const keyLight = new THREE.DirectionalLight(0xffe3b0, 1.7);
@@ -344,10 +436,11 @@ function buildAnees(
     leftArm,
   };
 
+  let celebrationSpin = 0;
   const frame = (delta: number, time: number) => {
-    const { thinking, calm } = mood.current;
-    const excited = thinking ? 1.85 : 1;
-    const gentle = calm ? 0.5 : 1;
+    const { thinking, calm, celebrating } = mood.current;
+    const excited = celebrating ? 2.4 : thinking ? 1.85 : 1;
+    const gentle = calm && !celebrating ? 0.5 : 1;
     const motion = reducedMotion ? 0 : 1;
 
     // Idle hop: a soft vertical bob plus a subtle squash at the feet.
@@ -385,9 +478,41 @@ function buildAnees(
     const sparkScale = 1 + motion * Math.sin(time * (thinking ? 9 : 3)) * 0.08;
     parts.spark.scale.setScalar(sparkScale);
 
+    // Wing beats: the two wings mirror each other, and a celebration makes
+    // Anees flutter like a little lantern-bird instead of a hovering robot.
+    if (wings.length === 2) {
+      const beat = Math.sin(time * (celebrating ? 11 : thinking ? 6.5 : 3.1));
+      const lift = Math.cos(time * (celebrating ? 11 : thinking ? 6.5 : 3.1));
+      const amplitude = celebrating ? 0.62 : thinking ? 0.42 : 0.3;
+      wings.forEach((wing, index) => {
+        const side = index === 0 ? -1 : 1;
+        const flap = reducedMotion ? 0 : beat * amplitude;
+        wing.rotation.y = side * (0.18 + flap);
+        wing.rotation.z = side * (0.06 + (reducedMotion ? 0 : lift * 0.12));
+      });
+    }
+
+    if (halo) {
+      halo.rotation.z = reducedMotion ? 0 : time * 0.35;
+      halo.position.y = 1.44 + motion * Math.sin(time * 1.6) * 0.02;
+    }
+
+    motes.forEach((mote, index) => {
+      const angle = (reducedMotion ? 0 : time * (celebrating ? 1.9 : 0.75)) + (index * Math.PI * 2) / motes.length;
+      const radius = 0.92 + Math.sin(time * 0.9 + index) * 0.06;
+      mote.position.set(
+        Math.cos(angle) * radius,
+        0.24 + Math.sin(angle * 1.4 + index) * 0.42,
+        Math.sin(angle) * radius * 0.55,
+      );
+      mote.scale.setScalar(0.7 + (Math.sin(time * 2.4 + index) * 0.5 + 0.5) * (celebrating ? 1.1 : 0.6));
+    });
+
     // A very slow, free turn so the charm reads as a real 3D object, not a
     // flat icon. It never stops (hence "freely rotating") but stays subtle.
-    if (!reducedMotion) root.rotation.y = Math.sin(time * 0.35) * 0.32;
+    if (celebrating && !reducedMotion) celebrationSpin += delta * 5.2;
+    else celebrationSpin *= Math.max(0, 1 - delta * 2.4);
+    if (!reducedMotion) root.rotation.y = Math.sin(time * 0.35) * 0.32 + celebrationSpin;
     else root.rotation.y = 0;
 
     void delta;

@@ -1,7 +1,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 2000;
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 20%, #0f1626 0%, #060910 55%, #020408 100%);
   opacity: 0;
@@ -34,6 +34,18 @@
   transform: scale3d(1.22, 1.22, 1) translatey(-6%);
   filter: brightness(1.15);
 }
+/* The camera zooms in around the doorway itself, so the door stays centred
+   under the (static) enter button while the sky and floor rush past. */
+.overlay[data-phase="opening"] .scene,
+.overlay[data-phase="leaving"] .scene {
+  transform-origin: 56% 50%;
+}
+[dir="rtl"] .overlay[data-phase="opening"] .scene,
+[dir="rtl"] .overlay[data-phase="leaving"] .scene {
+  transform-origin: 34% 50%;
+}
+/* The scene wrapper carries the camera move. Portal children stay outside it
+   so the nav, title and button hold steady while the world leans in. */
 
 /* Sky: night, moon, stars, mountains, distant town */
 .sky {
@@ -44,10 +56,17 @@
   overflow: hidden;
 }
 .star {
-  position: absolute;
-  border-radius: 50%;
-  background: #dfe8ff;
-  box-shadow: 0 0 6px #dfe8ff;
+  fill: #dfe8ff;
+  filter: drop-shadow(0 0 3px #dfe8ff);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: thresholdStar 3.8s ease-in-out infinite alternate;
+}
+.star:nth-of-type(3n) { animation-delay: -1.7s; }
+.star:nth-of-type(4n) { animation-delay: -2.8s; }
+@keyframes thresholdStar {
+  from { opacity: 0.35; transform: scale(0.82); }
+  to { opacity: 0.95; transform: scale(1.12); }
 }
 .moon {
   position: absolute;
@@ -76,13 +95,78 @@
   opacity: 0.85;
   box-shadow: 0 0 8px #ffca7a;
 }
+/* Celestial instrument: concentric geometric orbits, centred on the doorway
+   and quietly parallaxing with the scene. It is decorative only. */
+.celestial {
+  position: absolute;
+  left: 56%;
+  top: 50%;
+  z-index: 45;
+  width: min(780px, 92vw);
+  height: min(92vh, 960px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.8;
+  animation: celestialBreathe 8s ease-in-out infinite;
+}
+.celestial i {
+  position: absolute;
+  inset: 6%;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 50%;
+  box-shadow: inset 0 0 42px rgba(212, 175, 55, 0.03);
+  animation: celestialTurn 52s linear infinite;
+}
+.celestial i:nth-child(2) {
+  inset: 15%;
+  border-style: dashed;
+  border-color: rgba(126, 198, 168, 0.15);
+  animation-direction: reverse;
+  animation-duration: 38s;
+}
+.celestial i:nth-child(3) {
+  inset: 24%;
+  border-color: rgba(243, 227, 168, 0.12);
+  animation-duration: 27s;
+}
+.celestial span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px;
+  border-radius: 50%;
+  background: #f3e3a8;
+  box-shadow: 0 0 8px 2px rgba(243, 227, 168, 0.58);
+  transform: rotate(calc(var(--mote) * 20deg)) translateX(min(34vw, 350px));
+  animation: celestialMote 7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--mote) * -0.37s);
+}
+.overlay[data-phase="opening"] .celestial {
+  opacity: 1;
+  filter: brightness(1.35);
+  transition: opacity 900ms ease, filter 900ms ease;
+}
+@keyframes celestialTurn { to { transform: rotate(360deg); } }
+@keyframes celestialBreathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.88; }
+}
+@keyframes celestialMote {
+  from { opacity: 0.25; box-shadow: 0 0 5px rgba(243, 227, 168, 0.35); }
+  to { opacity: 1; box-shadow: 0 0 13px 3px rgba(243, 227, 168, 0.68); }
+}
+
 .floor {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
   height: 28%;
-  background: radial-gradient(ellipse at 50% 0%, #162036 0%, #0a0e18 65%, #04060d 100%);
+  background:
+    linear-gradient(180deg, rgba(10, 14, 24, 0) 0%, rgba(12, 17, 30, 0.55) 18%, rgba(10, 14, 24, 0.92) 42%),
+    radial-gradient(ellipse at 50% 0%, #162036 0%, #0a0e18 65%, #04060d 100%);
 }
 .floorLine {
   position: absolute;
@@ -150,17 +234,32 @@
   text-transform: uppercase;
   color: #b9c6d9;
 }
-.navLinks a {
+.navLink {
+  position: relative;
   color: inherit;
   text-decoration: none;
-  padding: 6px 10px;
-  border-radius: 6px;
-  transition: color 180ms, background 180ms;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: color 220ms, background 220ms, border-color 220ms, transform 220ms;
 }
-.navLinks a:focus-visible, .navLinks a:hover {
+.navLink::after {
+  content: "";
+  position: absolute;
+  inset-inline: 28%;
+  bottom: 2px;
+  height: 1px;
+  background: #e8c547;
+  transform: scaleX(0);
+  transition: transform 240ms var(--ease-smooth, ease);
+}
+.navLink:focus-visible, .navLink:hover {
   color: #f3e3a8;
-  background: rgba(255, 222, 145, 0.12);
+  border-color: rgba(232, 197, 71, 0.22);
+  background: rgba(255, 222, 145, 0.09);
+  transform: translateY(-1px);
 }
+.navLink:hover::after, .navLink:focus-visible::after { transform: scaleX(1); }
 .libraryButton {
   margin-inline-start: auto;
   padding: 8px 18px;
@@ -253,15 +352,25 @@
   height: min(74vh, 820px);
   z-index: 50;
 }
+.doorwayRtl {
+  /* Arabic title occupies the inline-start (right) column, so the door steps
+     to the left at desktop size instead of shrinking to a mobile plate. */
+  top: 51%;
+  left: 34%;
+  width: min(460px, 34vw);
+  height: min(72vh, 760px);
+}
 .doorwayMobile {
   top: 44%;
   left: 50%;
   width: min(90vw, 520px);
   height: min(46vh, 620px);
 }
+/* NOTE: physical left (not inset-inline) on purpose — with both inset-inline
+   sides set plus an explicit width, RTL resolves by dropping `left` entirely
+   and the pool slides 115px off-centre under the door. */
 .floorPool {
   position: absolute;
-  inset-inline: 0;
   bottom: -14%;
   left: 50%;
   transform: translatex(-50%);
@@ -272,7 +381,7 @@
   opacity: 0.55;
   transition: opacity 1800ms ease, transform 2200ms ease;
 }
-.opening .floorPool {
+.overlay[data-phase="opening"] .floorPool {
   opacity: 0.95;
   transform: translatex(-50%) scale(1.35);
 }
@@ -281,26 +390,36 @@
   inset-inline: 50%;
   top: 0;
   bottom: 0;
-  width: 6px;
+  width: 3px;
   transform: translatex(-50%);
-  background: linear-gradient(180deg, #ffd98a 0%, #ffa733 60%, #b97a1e 100%);
-  filter: blur(2px) brightness(1.15);
-  box-shadow: 0 0 22px 10px rgba(255, 196, 122, 0.75), 0 0 8px 2px rgba(185, 122, 30, 0.6);
-  opacity: 0.9;
+  background: linear-gradient(180deg, rgba(255, 217, 138, 0.1) 0%, #ffd98a 14%, #ffa733 60%, rgba(185, 122, 30, 0.2) 100%);
+  filter: blur(1.5px) brightness(1.05);
+  box-shadow: 0 0 14px 4px rgba(255, 196, 122, 0.45), 0 0 5px 1px rgba(185, 122, 30, 0.4);
+  opacity: 0.62;
+  transition: opacity 1000ms ease 200ms;
   z-index: 6;
 }
+/* Warm light escaping the opened leaves: a soft bloom that bleeds past the
+   jamb instead of a hard-edged polygon (which read as a stray trapezoid). */
 .spill {
   position: absolute;
-  inset-inline: 0;
-  top: 18%;
-  bottom: 34%;
-  background: conic-gradient(from 210deg at 7% 50%, transparent 0%, rgba(255, 205, 122, 0.72) 18%, rgba(255, 148, 55, 0.5) 45%, transparent 68%);
-  clip-path: polygon(0 0, 94% 0, 100% 50%, 94% 100%, 0 100%);
+  inset-inline: -18%;
+  top: 14%;
+  bottom: 28%;
+  background: radial-gradient(ellipse 62% 58% at 50% 52%, rgba(255, 205, 122, 0.5) 0%, rgba(255, 160, 70, 0.26) 45%, transparent 72%);
+  filter: blur(18px);
   opacity: 0;
+  z-index: 2;
+  pointer-events: none;
   transition: opacity 2000ms ease;
 }
-.opening .spill {
+.overlay[data-phase="opening"] .spill {
   opacity: 1;
+}
+/* Once the leaves are off the jamb the crack no longer exists, so the seam
+   glow fades fully: the light that remains belongs to the room itself. */
+.overlay[data-phase="opening"] .seam {
+  opacity: 0;
 }
 
 /* Arch frame */
@@ -319,10 +438,57 @@
 /* Door leaves */
 .doorInner {
   position: absolute;
-  inset-inline: 17%;
-  top: 15%;
+  inset-inline: 20.3%;
+  top: 18.8%;
   bottom: 3%;
   perspective: 1400px;
+}
+/* What lies beyond the threshold. Without this plane the opened doors reveal
+   only the night backdrop, so the act of entering has no destination. The
+   layering reads as a room in lantern light: a ceiling in shadow above, the
+   warm body of the room, and a bright pool where the light meets the floor. */
+.beyond {
+  position: absolute;
+  inset: 0;
+  border-radius: 48% 48% 0 0 / 18% 18% 0 0;
+  background:
+    radial-gradient(ellipse 90% 34% at 50% 102%, rgba(255, 238, 196, 0.9) 0%, rgba(255, 196, 120, 0.32) 52%, transparent 80%),
+    radial-gradient(ellipse 115% 64% at 50% 80%, #fff3cf 0%, #f4c877 30%, #c98a3e 54%, #7a4a1e 76%, #241408 100%),
+    linear-gradient(180deg, #0d0803 0%, rgba(13, 8, 3, 0.45) 22%, rgba(13, 8, 3, 0) 42%);
+  box-shadow:
+    inset 0 0 95px 26px rgba(24, 10, 2, 0.82),
+    inset 0 -48px 70px rgba(16, 6, 0, 0.55);
+  opacity: 0;
+  transition: opacity 1500ms ease 220ms;
+}
+/* A faint deeper arch at the far end of the light: the room continues past
+   the threshold, a second doorway seen through the glow. */
+.beyond::after {
+  content: "";
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 34%;
+  bottom: 6%;
+  border-radius: 50% 50% 0 0 / 62% 62% 0 0;
+  background: linear-gradient(180deg, rgba(45, 22, 6, 0.5) 0%, rgba(120, 66, 22, 0.22) 55%, rgba(255, 224, 168, 0.3) 100%);
+  filter: blur(2px);
+  opacity: 0.75;
+}
+/* A faint floor line inside the light: depth, and a hint that the room
+   continues past the threshold. */
+.beyond::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 70%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 226, 160, 0.38) 30%, rgba(255, 226, 160, 0.38) 70%, transparent);
+  filter: blur(1px);
+}
+.overlay[data-phase="opening"] .beyond {
+  opacity: 1;
 }
 .leaf {
   position: absolute;
@@ -336,6 +502,18 @@
   transition: transform 2200ms cubic-bezier(0.25, 1, 0.35, 1);
   will-change: transform;
 }
+/* A carved inner border gives each leaf a frame instead of reading as a flat
+   panel. It is decoration only and disappears with the leaf when it swings. */
+.leaf::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(232, 197, 71, 0.32);
+  box-shadow:
+    inset 0 0 0 5px rgba(0, 0, 0, 0.16),
+    0 0 0 1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
 .leafL {
   left: 0;
   transform-origin: left center;
@@ -345,11 +523,11 @@
   transform-origin: right center;
   transform: rotatey(16deg);
 }
-.opening .leafL {
-  transform: rotatey(-106deg);
+.overlay[data-phase="opening"] .leafL {
+  transform: rotatey(-82deg);
 }
-.opening .leafR {
-  transform: rotatey(108deg);
+.overlay[data-phase="opening"] .leafR {
+  transform: rotatey(84deg);
 }
 .leafFace {
   width: 100%;
@@ -360,9 +538,9 @@
   position: absolute;
   inset: 0;
   background-image:
-    repeating-linear-gradient(0deg, rgba(150, 118, 78, 0.35) 0, rgba(150, 118, 78, 0.35) 1px, transparent 1px, transparent 14px),
-    repeating-linear-gradient(90deg, rgba(110, 85, 58, 0.28) 0, rgba(110, 85, 58, 0.28) 1px, transparent 1px, transparent 10px),
-    radial-gradient(circle at 78% 30%, rgba(230, 200, 120, 0.25) 0, transparent 42%);
+    repeating-linear-gradient(0deg, rgba(150, 118, 78, 0.16) 0, rgba(150, 118, 78, 0.16) 1px, transparent 1px, transparent 22px),
+    repeating-linear-gradient(90deg, rgba(110, 85, 58, 0.14) 0, rgba(110, 85, 58, 0.14) 1px, transparent 1px, transparent 16px),
+    radial-gradient(circle at 78% 30%, rgba(230, 200, 120, 0.18) 0, transparent 44%);
 }
 .studs {
   position: absolute;
@@ -407,18 +585,47 @@
   background: radial-gradient(circle at 35% 35%, #e8d9a4, transparent 60%);
   box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.5), 0 2px 4px rgba(0, 0, 0, 0.5);
 }
-.handleR {
-  right: 14px;
+/* Handles sit on the seam side of each leaf, as on a real double door. */
+.handleL {
+  right: 16px;
   top: 50%;
-  transform: translatey(-50%) rotatey(180deg);
+  transform: translatey(-50%);
+}
+.handleR {
+  left: 16px;
+  top: 50%;
+  transform: translatey(-50%);
 }
 
 /* Lanterns */
 .lanternWrap {
   position: absolute;
-  width: 46px;
+  width: 40px;
   top: 28%;
   z-index: 55;
+}
+/* A visible suspension chain explains why the lantern floats. */
+.lanternWrap::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -52px;
+  width: 2px;
+  height: 52px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(201, 162, 39, 0.08), rgba(201, 162, 39, 0.65));
+}
+.lanternWrap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: 14px;
+  height: 9px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 2px 2px;
+  background: linear-gradient(180deg, #c9a227, #7a5c14);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
 }
 .lanternL { inset-inline-start: -6%; }
 .lanternR { inset-inline-end: -6%; }
@@ -485,11 +692,13 @@
 /* Enter button */
 .enterWrap {
   position: absolute;
-  inset-inline: 50%;
+  left: 56%;
+  right: auto;
   bottom: 4%;
-  transform: translatex(-50%);
+  transform: translateX(-50%);
   z-index: 100;
 }
+[dir="rtl"] .enterWrap { left: 34%; }
 .enterBtn {
   position: relative;
   padding: 14px 48px;
@@ -554,6 +763,9 @@
 /* RTL top bar adjustment */
 [dir="rtl"] .enterWrap { transform: translatex(-50%); }
 [dir="rtl"] .navLinks { gap: 18px; }
+/* The celestial instrument orbits the doorway: at 56% for LTR, and stepped
+   to 34% to stay centred on the RTL door position. */
+[dir="rtl"] .celestial { left: 34%; }
 
 @media (max-width: 700px) {
   .topBar { padding: 12px 20px; gap: 12px; }
@@ -562,14 +774,16 @@
   .titleBlock { inset-inline-start: 4%; inset-inline-end: 4%; top: 58%; transform: translatey(-50%); text-align: center; margin-inline: auto; }
   .titleKick, .titleEn { text-align: center; border-left: none; border-right: none; padding-left: 0; padding-right: 0; }
   .doorway { top: 44%; left: 50%; width: min(90vw, 520px); height: min(44vh, 620px); }
-  .enterWrap { bottom: 3%; }
+  [dir="rtl"] .doorwayRtl { top: 44%; left: 50%; width: min(90vw, 520px); height: min(44vh, 620px); }
+  .enterWrap { left: 50%; bottom: 3%; }
+  [dir="rtl"] .enterWrap { left: 50%; }
   .enterBtn { width: min(290px, 84vw); padding: 13px 34px; }
   .skip { top: 14px; inset-inline-end: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .star, .flame, .glow, .pulse { animation: none !important; }
-  .leaf, .floorPool, .spill, .scene, .overlay { transition-duration: 0.01ms !important; }
+  .star, .flame, .glow, .pulse, .celestial, .celestial i, .celestial span { animation: none !important; }
+  .leaf, .seam, .floorPool, .spill, .scene, .overlay, .doorway { transition-duration: 0.01ms !important; }
 }
 
 /* Accessibility */

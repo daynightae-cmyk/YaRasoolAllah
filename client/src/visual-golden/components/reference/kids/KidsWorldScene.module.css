@@ -705,7 +705,7 @@
   z-index: 8;
   display: grid;
   place-items: center;
-  width: clamp(66px, 5.5%, 82px);
+  width: clamp(96px, 8%, 124px);
   aspect-ratio: 1;
   padding: 0;
   border: 1.5px solid rgba(242, 198, 106, 0.72);
@@ -1505,9 +1505,22 @@
 
   .rail,
   .sideBloom,
-  .floor,
-  .aneesOrb {
+  .floor {
     display: none;
+  }
+
+  /* The reference orb remains available on touch screens; the global launcher
+     is intentionally hidden on this surface, so hiding both would strand the
+     assistant. It becomes a reachable floating, winged companion instead. */
+  .aneesOrb {
+    position: fixed;
+    left: auto;
+    right: 1rem;
+    top: auto;
+    bottom: 5rem;
+    z-index: 80;
+    display: grid;
+    width: 96px;
   }
 
   .journeyCard {

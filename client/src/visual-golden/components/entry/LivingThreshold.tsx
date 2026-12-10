@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "wouter";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -148,6 +148,7 @@ export function LivingThreshold({
         isRtl ? "باب الدخول إلى السيرة النبوية" : "Entrance to the Living Seerah"
       }
     >
+      <div className={styles.scene}>
       <svg className={styles.sky} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="yraSkyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -218,10 +219,20 @@ export function LivingThreshold({
         <g>{PALM_FRONDS}</g>
       </svg>
 
+      {/* A restrained celestial instrument around the threshold: layered
+          eight-point geometry and drifting motes, not a flat backdrop. */}
+      <div className={styles.celestial} aria-hidden="true">
+        <i /><i /><i />
+        {Array.from({ length: 18 }, (_, index) => (
+          <span key={index} style={{ "--mote": index } as CSSProperties} />
+        ))}
+      </div>
+
       {/* Floor + far horizon lines */}
       <div className={styles.floor} />
       <div className={styles.floorLine}>
         <span style={{ transform: "translatex(-50%) rotatex(42deg)" }} />
+      </div>
       </div>
 
       {/* Top navigation bar */}
@@ -231,8 +242,8 @@ export function LivingThreshold({
         </div>
         <nav className={styles.navLinks}>
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className={styles.navLinks}>
-              {item.label}
+            <Link key={item.href} href={item.href} className={styles.navLink}>
+              <span>{item.label}</span>
             </Link>
           ))}
         </nav>
@@ -271,7 +282,7 @@ export function LivingThreshold({
 
       {/* Doorway */}
       <div
-        className={`${styles.doorway} ${isRtl ? styles.doorwayMobile : ""}`}
+        className={`${styles.doorway} ${isRtl ? styles.doorwayRtl : ""}`}
         data-visual="threshold-doorway"
       >
         <div className={styles.floorPool} />
@@ -297,13 +308,29 @@ export function LivingThreshold({
             />
             {/* Carved arabesque band along the arch crown */}
             <path
-              d="M40 260 Q40 140 320 80 Q600 140 600 260 L600 330 Q600 400 320 470 Q40 400 40 330 Z"
+              d="M40 260 Q40 140 320 80 Q600 140 600 260 L600 292 Q600 330 320 372 Q40 330 40 292 Z"
               fill="url(#yraArabesque)"
-              fillOpacity="0.5"
+              fillOpacity="0.34"
+            />
+            {/* Golden inner rim of the opening: separates the carved frame
+                from the warm light beyond and reads as inlaid metal. */}
+            <path
+              d="M130 800 L130 330 Q130 200 320 150 Q510 200 510 330 L510 800"
+              fill="none"
+              stroke="#c9a227"
+              strokeWidth="2.5"
+              opacity="0.8"
             />
             {/* Columns */}
             <rect x="44" y="310" width="86" height="490" fill="url(#yraStoneGrad)" stroke="#4a5470" strokeWidth="1.5" />
             <rect x="510" y="310" width="86" height="490" fill="url(#yraStoneGrad)" stroke="#4a5470" strokeWidth="1.5" />
+            {/* Stone courses break the flat panel into worked masonry */}
+            {[386, 462, 538, 614, 690, 766].map((y) => (
+              <g key={`course-${y}`} stroke="#161d2c" strokeWidth="1.2" opacity="0.6">
+                <line x1="48" y1={y} x2="126" y2={y} />
+                <line x1="514" y1={y} x2="592" y2={y} />
+              </g>
+            ))}
             <line x1="72" y1="320" x2="72" y2="790" stroke="#5a657e" strokeWidth="1.2" opacity="0.6" />
             <line x1="538" y1="320" x2="538" y2="790" stroke="#5a657e" strokeWidth="1.2" opacity="0.6" />
             {/* Keystone star */}
@@ -315,6 +342,7 @@ export function LivingThreshold({
         </div>
 
         <div className={styles.doorInner}>
+          <div className={styles.beyond} aria-hidden="true" />
           <div className={`${styles.leaf} ${styles.leafL}`} data-visual="threshold-door-left">
             <div className={styles.leafFace}>
               <div className={styles.leafTexture} />
@@ -331,6 +359,7 @@ export function LivingThreshold({
                   ★
                 </div>
               </div>
+              <div className={`${styles.handle} ${styles.handleL}`} />
             </div>
           </div>
           <div className={`${styles.leaf} ${styles.leafR}`} data-visual="threshold-door-right">
@@ -346,7 +375,7 @@ export function LivingThreshold({
               </div>
               <div className={styles.medallionWrap}>
                 <div className={styles.medallion} aria-hidden="true">
-                  ☪
+                  ✦
                 </div>
               </div>
               <div className={`${styles.handle} ${styles.handleR}`} />

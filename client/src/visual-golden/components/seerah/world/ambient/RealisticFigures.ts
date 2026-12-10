@@ -897,9 +897,11 @@ function buildHorse(
   body.name = "figure-horse-body";
   root.add(body);
 
-  const coatMaterial = material(coat, { roughness: 0.9 });
-  const coatDark = material(new THREE.Color(coat).multiplyScalar(0.72).getHex(), { roughness: 0.92 });
-  const mane = material(accent, { roughness: 0.88 });
+  // A horse's coat has a soft directional sheen, unlike dry camel hair. Keep
+  // it non-metallic: the highlight comes from roughness, not a plastic shell.
+  const coatMaterial = material(coat, { roughness: 0.58, metalness: 0 });
+  const coatDark = material(new THREE.Color(coat).multiplyScalar(0.72).getHex(), { roughness: 0.7, metalness: 0 });
+  const mane = material(accent, { roughness: 0.82, metalness: 0 });
   const skin = material(new THREE.Color(coat).multiplyScalar(0.55).getHex(), { roughness: 0.85 });
   const dark = material(new THREE.Color(coat).multiplyScalar(0.3).getHex(), { roughness: 0.9 });
 
@@ -919,7 +921,7 @@ function buildHorse(
     { z: 0.56, y: 0.05, rx: 0.18, ry: 0.22 },
     { z: 0.68, y: 0.1, rx: 0.12, ry: 0.16 },
     { z: 0.75, y: 0.13, rx: 0.02, ry: 0.02 },
-  ]);
+  ], 20);
   const bodyMesh = new THREE.Mesh(barrel, coatMaterial);
   bodyMesh.receiveShadow = true;
   torsoJoint.group.add(bodyMesh);
@@ -1018,16 +1020,17 @@ function buildHorse(
       [
         [0, 0, 0],
         [0, -0.2, -0.05],
-        [0, -0.45, -0.08],
+        [0, -0.5, -0.11],
+        [0, -0.8, -0.03],
       ],
-      [0.035, 0.028, 0.02],
-      7,
+      [0.042, 0.052, 0.046, 0.014],
+      9,
     ),
     mane,
   );
   tailJoint.group.add(tailMesh);
   const tailTuft = new THREE.Mesh(
-    mergeAndDispose([mass(0.045, [0.65, 1.7, 0.65], [0, -0.5, -0.085], 7, 5)]),
+    mergeAndDispose([mass(0.052, [0.72, 2.1, 0.72], [0, -0.72, -0.06], 8, 6)]),
     dark,
   );
   tailJoint.group.add(tailTuft);
@@ -1064,7 +1067,10 @@ function buildHorse(
     knee.group.add(lower);
     const fetlock = joint(knee.group, [0, -lowerLength, 0]);
     const hoof = new THREE.Mesh(
-      mergeAndDispose([post(0.04, 0.058, 0.12, [0, -0.06, 0.012], 8)]),
+      mergeAndDispose([
+        post(0.043, 0.062, 0.105, [0, -0.052, 0.012], 9),
+        mass(0.063, [0.9, 0.34, 1.25], [0, -0.105, 0.026], 9, 5),
+      ]),
       skin,
     );
     fetlock.group.add(hoof);
@@ -1242,11 +1248,13 @@ function animateHorse(rig: QuadrupedRig, phase: number, speed: number, state: Re
   rig.tail.group.rotation.z = rig.tail.rest.z + Math.sin(phase * 0.8) * 0.14;
 
   if (state === "rest") {
-    for (const leg of rig.legs) {
-      leg.hip.group.rotation.x = leg.hip.rest.x - 1.0;
-      leg.knee.group.rotation.x = leg.knee.rest.x + 1.6;
-    }
-    rig.neck.group.rotation.x = rig.neck.rest.x + 0.55;
+    // Horses ordinarily doze standing: shift weight, relax one hind leg and
+    // lower the neck. Folding all four legs like a resting camel breaks both
+    // the silhouette and the animal's actual anatomy.
+    rig.legs[2].hip.group.rotation.x = rig.legs[2].hip.rest.x - 0.12;
+    rig.legs[2].knee.group.rotation.x = rig.legs[2].knee.rest.x + 0.28;
+    rig.legs[2].fetlock.group.rotation.x = rig.legs[2].fetlock.rest.x - 0.18;
+    rig.neck.group.rotation.x = rig.neck.rest.x + 0.18;
   }
 }
 
