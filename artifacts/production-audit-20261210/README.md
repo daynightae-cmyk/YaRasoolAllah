@@ -1,5 +1,11 @@
 # Ya Rasool Allah ﷺ — Deep Production Audit + Agent Execution Contract
 
+> **البرومبت التنفيذي النهائي المعتمد:** [`AGENT_EXECUTION_PROMPT_FINAL.md`](./AGENT_EXECUTION_PROMPT_FINAL.md)
+> — النسخة التي يقرأها الوكيل القادم: القانون الأعلى للتسليم المُدمج في `origin/main`، الاعتماديات،
+> 10 مجالات هندسية، الخريطة الكودية، **عقد المطابقة البصرية مع مرجع كل قسم**، الأعمال الكبرى
+> (العالم الحي، السيرة/مشكاة النور، المكتبة، الألعاب)، خارطة P0→P3، بوابات الجودة، الأدلة، والممنوعات.
+> `00_AGENT_EXECUTION_PROMPT_COMPREHENSIVE.md` نسخة أقدم محفوظة كمرجع تاريخي.
+
 **تاريخ القياس:** 2026-12-10 (Asia/Dubai / +04:00)
 **نقطة القياس:** `main = origin/main = 9e9f42d42a5cd3bde3ea30f1413990c9b6311ad6`
 **الغرفة:** `K:\Knoux Projects\YaRasoolAllah\Base`
