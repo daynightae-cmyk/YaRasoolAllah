@@ -110,30 +110,30 @@ async function findOrCreateUser(args: {
   providerAccountId: string;
 }): Promise<{ user: { id: number; username: string; email: string }; identity: AuthIdentity; created: boolean }> {
   const identities = getIdentityStore();
-  const existing = identities.findByProviderAccount(args.provider, args.providerAccountId);
+  const existing = await identities.findByProviderAccount(args.provider, args.providerAccountId);
   if (existing) {
     const user = await storage.getUser(existing.userId);
     if (user) return { user, identity: existing, created: false };
   }
   if (args.email) {
     const byEmail = await storage.getUserByEmail(args.email);
-    const linked = identities.findByEmail(args.email);
+    const linked = await identities.findByEmail(args.email);
     if (byEmail) {
       const identity =
         linked ??
-        identities.add({
+        (await identities.add({
           provider: args.provider,
           providerAccountId: args.providerAccountId,
           userId: byEmail.id,
           email: args.email,
           phone: args.phone,
           displayName: args.displayName,
-        });
+        }));
       return { user: byEmail, identity, created: false };
     }
   }
   if (args.phone) {
-    const linked = identities.findByPhone(args.phone);
+    const linked = await identities.findByPhone(args.phone);
     if (linked) {
       const user = await storage.getUser(linked.userId);
       if (user) return { user, identity: linked, created: false };
@@ -148,7 +148,7 @@ async function findOrCreateUser(args: {
     email,
     password: await hashPassword(randomBytes(24).toString("hex")),
   });
-  const identity = identities.add({
+  const identity = await identities.add({
     provider: args.provider,
     providerAccountId: args.providerAccountId,
     userId: user.id,
@@ -198,9 +198,7 @@ export function registerAuthRoutes(app: Express): void {
     // linked method once, in link order.
     const providers = [
       ...new Set(
-        getIdentityStore()
-          .listForUser(user.id)
-          .map((identity) => identity.provider),
+        (await getIdentityStore().listForUser(user.id)).map((identity) => identity.provider),
       ),
     ];
     res.json({ user: { ...publicUser(user), providers } });
@@ -294,7 +292,9 @@ export function registerAuthRoutes(app: Express): void {
       const rpID = webauthnRpId(req);
       const identities = getIdentityStore();
       const exclude = session
-        ? identities.listForUser(session.userId).filter((i) => i.provider === "passkey").map((i) => i.providerAccountId)
+        ? (await identities.listForUser(session.userId))
+            .filter((i) => i.provider === "passkey")
+            .map((i) => i.providerAccountId)
         : [];
       const resolvedName = displayName || `ضيف ${randomBytes(2).toString("hex")}`;
       const options = await buildRegistrationOptions({
@@ -362,13 +362,13 @@ export function registerAuthRoutes(app: Express): void {
         displayName = displayName || user.username;
       }
       const identities = getIdentityStore();
-      const existing = identities.findByProviderAccount("passkey", credential.id);
+      const existing = await identities.findByProviderAccount("passkey", credential.id);
       if (existing && existing.userId !== userId) {
         res.status(409).json({ message: "credential_already_linked" });
         return;
       }
       if (!existing) {
-        identities.add({
+        await identities.add({
           provider: "passkey",
           providerAccountId: credential.id,
           userId,
@@ -376,7 +376,7 @@ export function registerAuthRoutes(app: Express): void {
           credential,
         });
       } else {
-        identities.attachCredential(credential.id, credential);
+        await identities.attachCredential(credential.id, credential);
       }
       const user = await storage.getUser(userId);
       if (!user) {
@@ -418,7 +418,7 @@ export function registerAuthRoutes(app: Express): void {
         return;
       }
       const identities = getIdentityStore();
-      const identity = identities.findByProviderAccount("passkey", response.id);
+      const identity = await identities.findByProviderAccount("passkey", response.id);
       if (!identity?.credential) {
         res.status(404).json({ message: "unknown_credential" });
         return;
@@ -433,7 +433,7 @@ export function registerAuthRoutes(app: Express): void {
         requireUserVerification: mode === "biometric",
         credential: identity.credential,
       });
-      identities.touchCredential(response.id, verification.authenticationInfo.newCounter);
+      await identities.touchCredential(response.id, verification.authenticationInfo.newCounter);
       const user = await storage.getUser(identity.userId);
       if (!user) {
         res.status(404).json({ message: "user_not_found" });

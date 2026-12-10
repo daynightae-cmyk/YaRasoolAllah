@@ -6,6 +6,8 @@ import {
   boolean,
   timestamp,
   jsonb,
+  index,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -19,6 +21,33 @@ export const users = pgTable("users", {
   theme: text("theme").default("light"),
   createdAt: timestamp("created_at").defaultNow(),
 });
+
+/**
+ * External identity links (P0-03): Google `sub`, E.164 phone, or WebAuthn
+ * credential id -> local user. Passkey credential material is stored as the
+ * `PasskeyCredential` shape from server/auth-identities.ts.
+ */
+export const authIdentities = pgTable(
+  "auth_identities",
+  {
+    id: serial("id").primaryKey(),
+    provider: text("provider").notNull(),
+    providerAccountId: text("provider_account_id").notNull(),
+    userId: integer("user_id")
+      .references(() => users.id)
+      .notNull(),
+    email: text("email"),
+    phone: text("phone"),
+    displayName: text("display_name"),
+    credential: jsonb("credential"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("auth_identities_provider_account_idx").on(table.provider, table.providerAccountId),
+    index("auth_identities_user_idx").on(table.userId),
+    index("auth_identities_phone_idx").on(table.phone),
+  ],
+);
 
 export const progress = pgTable("progress", {
   id: serial("id").primaryKey(),

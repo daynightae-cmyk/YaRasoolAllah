@@ -142,8 +142,8 @@ test("linked providers are a distinct set, never one row per credential", async 
     // point at the same account, but the linked-methods list is a set of
     // provider *types* — passkey must appear exactly once.
     const identities = getIdentityStore();
-    identities.add({ provider: "passkey", providerAccountId: `cred-a-${unique}`, userId: user.id });
-    identities.add({ provider: "passkey", providerAccountId: `cred-b-${unique}`, userId: user.id });
+    await identities.add({ provider: "passkey", providerAccountId: `cred-a-${unique}`, userId: user.id });
+    await identities.add({ provider: "passkey", providerAccountId: `cred-b-${unique}`, userId: user.id });
 
     const me = await fetch(`${base}/api/auth/me`, { headers: { cookie } });
     assert.equal(me.status, 200);

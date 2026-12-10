@@ -238,6 +238,32 @@ export const BOOTSTRAP_MIGRATIONS: BootstrapMigration[] = [
       `REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM anon, authenticated`,
     ],
   },
+  {
+    name: "0007_auth_identities.sql",
+    statements: [
+      `CREATE TABLE IF NOT EXISTS auth_identities (
+        id serial PRIMARY KEY,
+        provider text NOT NULL,
+        provider_account_id text NOT NULL,
+        user_id integer NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        email text,
+        phone text,
+        display_name text,
+        credential jsonb,
+        created_at timestamp NOT NULL DEFAULT now()
+      )`,
+      `CREATE UNIQUE INDEX IF NOT EXISTS auth_identities_provider_account_idx
+        ON auth_identities (provider, provider_account_id)`,
+      `CREATE INDEX IF NOT EXISTS auth_identities_user_idx
+        ON auth_identities (user_id)`,
+      `CREATE INDEX IF NOT EXISTS auth_identities_email_idx
+        ON auth_identities (lower(email))`,
+      `CREATE INDEX IF NOT EXISTS auth_identities_phone_idx
+        ON auth_identities (phone)`,
+      `ALTER TABLE public.auth_identities ENABLE ROW LEVEL SECURITY`,
+      `REVOKE ALL PRIVILEGES ON TABLE public.auth_identities FROM anon, authenticated`,
+    ],
+  },
 ];
 
 let bootstrapPromise: Promise<void> | null = null;

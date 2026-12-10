@@ -6,12 +6,20 @@
  * production, memory in dev/CI). This store only keeps the *links* between an
  * external identity (Google `sub`, E.164 phone, WebAuthn credential ID) and a
  * local user id, plus the passkey credential material needed to verify
- * assertions. It persists to a JSON file outside git (`data/`) so passkeys and
- * phone links survive restarts in dev/self-hosted deployments.
+ * assertions.
+ *
+ * P0-03: the store contract is fully async and has two implementations —
+ * `JsonIdentityStore` (dev/self-hosted file persistence) and `PgIdentityStore`
+ * (PostgreSQL, the production source of truth). `getIdentityStore()` picks the
+ * PostgreSQL store whenever the process runs in postgres persistence mode and
+ * never falls back to JSON when a database operation fails.
  */
 import { createHash, randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+
+import { PgIdentityStore } from "./pg-identity-store.js";
+import { getPersistenceMode } from "./env.js";
 
 export type PasskeyCredential = {
   /** base64url credential id */
@@ -38,9 +46,20 @@ export type AuthIdentity = {
   createdAt: string;
 };
 
+/** Async identity-store contract shared by every implementation. */
+export interface IdentityStore {
+  findByProviderAccount(provider: AuthIdentity["provider"], accountId: string): Promise<AuthIdentity | undefined>;
+  findByEmail(email: string): Promise<AuthIdentity | undefined>;
+  findByPhone(phone: string): Promise<AuthIdentity | undefined>;
+  listForUser(userId: number): Promise<AuthIdentity[]>;
+  add(identity: Omit<AuthIdentity, "createdAt">): Promise<AuthIdentity>;
+  attachCredential(providerAccountId: string, credential: PasskeyCredential): Promise<AuthIdentity | undefined>;
+  touchCredential(providerAccountId: string, counter: number): Promise<void>;
+}
+
 type PersistedShape = { identities: AuthIdentity[] };
 
-export class IdentityStore {
+export class JsonIdentityStore implements IdentityStore {
   private identities: AuthIdentity[] = [];
   private readonly filePath: string | null;
 
@@ -69,34 +88,36 @@ export class IdentityStore {
     }
   }
 
-  findByProviderAccount(provider: AuthIdentity["provider"], accountId: string): AuthIdentity | undefined {
+  async findByProviderAccount(provider: AuthIdentity["provider"], accountId: string): Promise<AuthIdentity | undefined> {
     return this.identities.find(
       (identity) => identity.provider === provider && identity.providerAccountId === accountId,
     );
   }
 
-  findByEmail(email: string): AuthIdentity | undefined {
+  async findByEmail(email: string): Promise<AuthIdentity | undefined> {
     const needle = email.trim().toLowerCase();
     return this.identities.find((identity) => identity.email?.toLowerCase() === needle);
   }
 
-  findByPhone(phone: string): AuthIdentity | undefined {
+  async findByPhone(phone: string): Promise<AuthIdentity | undefined> {
     return this.identities.find((identity) => identity.phone === phone);
   }
 
-  listForUser(userId: number): AuthIdentity[] {
+  async listForUser(userId: number): Promise<AuthIdentity[]> {
     return this.identities.filter((identity) => identity.userId === userId);
   }
 
-  add(identity: Omit<AuthIdentity, "createdAt">): AuthIdentity {
+  async add(identity: Omit<AuthIdentity, "createdAt">): Promise<AuthIdentity> {
     const record: AuthIdentity = { ...identity, createdAt: new Date().toISOString() };
     this.identities.push(record);
     this.persist();
     return record;
   }
 
-  attachCredential(providerAccountId: string, credential: PasskeyCredential): AuthIdentity | undefined {
-    const identity = this.findByProviderAccount("passkey", providerAccountId);
+  async attachCredential(providerAccountId: string, credential: PasskeyCredential): Promise<AuthIdentity | undefined> {
+    const identity = this.identities.find(
+      (candidate) => candidate.provider === "passkey" && candidate.providerAccountId === providerAccountId,
+    );
     if (identity) {
       identity.credential = credential;
       this.persist();
@@ -104,8 +125,10 @@ export class IdentityStore {
     return identity;
   }
 
-  touchCredential(providerAccountId: string, counter: number): void {
-    const identity = this.findByProviderAccount("passkey", providerAccountId);
+  async touchCredential(providerAccountId: string, counter: number): Promise<void> {
+    const identity = this.identities.find(
+      (candidate) => candidate.provider === "passkey" && candidate.providerAccountId === providerAccountId,
+    );
     if (identity?.credential) {
       identity.credential.counter = counter;
       identity.credential.lastUsedAt = new Date().toISOString();
@@ -117,18 +140,25 @@ export class IdentityStore {
 let singleton: IdentityStore | undefined;
 
 /**
- * Process-wide store. `AUTH_IDENTITY_FILE` overrides the default location;
- * tests can inject an isolated store via `setIdentityStore()`.
+ * Process-wide store. In postgres persistence mode the identity links live in
+ * the `auth_identities` table (fail-closed: a database failure surfaces as an
+ * auth error, never as a JSON-file fallback). Otherwise the JSON file keeps
+ * dev/self-hosted deployments working; `AUTH_IDENTITY_FILE` overrides its
+ * location. Tests can inject an isolated store via `setIdentityStore()`.
  */
 export function getIdentityStore(): IdentityStore {
   if (!singleton) {
-    const file = process.env.AUTH_IDENTITY_FILE?.trim() || path.resolve(process.cwd(), "data", "auth-identities.json");
-    singleton = new IdentityStore(file);
+    if (getPersistenceMode() === "postgres") {
+      singleton = new PgIdentityStore();
+    } else {
+      const file = process.env.AUTH_IDENTITY_FILE?.trim() || path.resolve(process.cwd(), "data", "auth-identities.json");
+      singleton = new JsonIdentityStore(file);
+    }
   }
   return singleton;
 }
 
-export function setIdentityStore(store: IdentityStore): void {
+export function setIdentityStore(store: IdentityStore | undefined): void {
   singleton = store;
 }
 
