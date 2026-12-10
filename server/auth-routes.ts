@@ -226,7 +226,11 @@ export function registerAuthRoutes(app: Express): void {
   /* ------------------------------ Google OAuth ----------------------------- */
 
   app.get("/api/auth/google/start", (req, res) => {
-    const config = loadGoogleClientConfig({ host: req.get("host"), protocol: req.protocol });
+    const config = loadGoogleClientConfig({
+      host: req.get("host"),
+      protocol: req.protocol,
+      forwardedProto: req.get("x-forwarded-proto"),
+    });
     if (!config) {
       res.status(501).json({
         configured: false,
@@ -242,7 +246,11 @@ export function registerAuthRoutes(app: Express): void {
 
   app.get("/api/auth/google/callback", async (req, res) => {
     const fail = (code: string) => res.redirect(302, `/access?auth_error=${encodeURIComponent(code)}`);
-    const config = loadGoogleClientConfig({ host: req.get("host"), protocol: req.protocol });
+    const config = loadGoogleClientConfig({
+      host: req.get("host"),
+      protocol: req.protocol,
+      forwardedProto: req.get("x-forwarded-proto"),
+    });
     if (!config) return fail("google_not_configured");
     const code = typeof req.query.code === "string" ? req.query.code : "";
     const stateParam = typeof req.query.state === "string" ? req.query.state : "";

@@ -36,7 +36,7 @@ process.env.AUTH_IDENTITY_FILE = join(tmpdir(), `yra-auth-identities-${process.p
 const { createApiApp } = await import("./create-app");
 const { getIdentityStore } = await import("./auth-identities");
 const { ChallengeStore } = await import("./auth-passkey");
-const { safeRedirectPath } = await import("./auth-google");
+const { safeRedirectPath, loadGoogleClientConfig } = await import("./auth-google");
 const { normalizePhone, OtpStore } = await import("./auth-phone");
 const { SESSION_COOKIE } = await import("./cookies");
 
@@ -293,6 +293,55 @@ test("Google start redirects to the authorize endpoint with state + loopback cal
     for (const [key, value] of [
       ["GOOGLE_CLIENT_ID", previous.id],
       ["GOOGLE_CLIENT_SECRET", previous.secret],
+    ] as const) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+});
+
+test("Google OAuth default redirect keeps the public origin and never invents a port", () => {
+  const previous = {
+    id: process.env.GOOGLE_CLIENT_ID,
+    secret: process.env.GOOGLE_CLIENT_SECRET,
+    redirect: process.env.GOOGLE_REDIRECT_URI,
+    appDomain: process.env.APP_DOMAIN,
+    port: process.env.PORT,
+  };
+  process.env.GOOGLE_CLIENT_ID = "test-client-id.apps.googleusercontent.com";
+  process.env.GOOGLE_CLIENT_SECRET = "test-client-secret";
+  delete process.env.GOOGLE_REDIRECT_URI;
+  delete process.env.APP_DOMAIN;
+  delete process.env.PORT;
+  try {
+    // Vercel terminates TLS at the proxy: req.protocol is http, the forwarded
+    // header is https, and the host must not inherit the local dev port.
+    const proxied = loadGoogleClientConfig({
+      host: "ya-rasool-allah.vercel.app",
+      protocol: "http",
+      forwardedProto: "https",
+    });
+    assert.equal(
+      proxied?.redirectUri,
+      "https://ya-rasool-allah.vercel.app/api/auth/google/callback",
+    );
+
+    const explicitPort = loadGoogleClientConfig({ host: "example.com:8443", protocol: "https" });
+    assert.equal(explicitPort?.redirectUri, "https://example.com:8443/api/auth/google/callback");
+
+    const local = loadGoogleClientConfig({ host: "localhost", protocol: "http" });
+    assert.equal(local?.redirectUri, "http://localhost:3000/api/auth/google/callback");
+
+    process.env.GOOGLE_REDIRECT_URI = "https://app.example/api/auth/google/callback";
+    const overridden = loadGoogleClientConfig({ host: "ignored.example", protocol: "http" });
+    assert.equal(overridden?.redirectUri, "https://app.example/api/auth/google/callback");
+  } finally {
+    for (const [key, value] of [
+      ["GOOGLE_CLIENT_ID", previous.id],
+      ["GOOGLE_CLIENT_SECRET", previous.secret],
+      ["GOOGLE_REDIRECT_URI", previous.redirect],
+      ["APP_DOMAIN", previous.appDomain],
+      ["PORT", previous.port],
     ] as const) {
       if (value === undefined) delete process.env[key];
       else process.env[key] = value;
