@@ -264,3 +264,34 @@ curl -sS -D - https://www.yarasoolallah.it.com/data/library-catalog.v1.json -o N
 | E-120 | `git rev-parse HEAD origin/main` | متطابقان `b7a202048928c58914dc510a450426445d08f676` |
 | E-121 | `git stash list` · `git branch -a` | 0 stashes · `main` + فرعان ريموتان قديمان |
 | E-122 | SHA النشر على Vercel | **BLOCKED_VERIFICATION** — لا `VERCEL_TOKEN`؛ السلوك مُثبت بالـcurl، لا الـSHA |
+
+## P. جلسة الإكمال 2026-12-11 (P0-03 / Sprint B / P0-08 / P0-09 / P0-10)
+
+| ID | الأمر / المسبار | النتيجة المسجلة |
+|---|---|---|
+| E-123 | `mcp supabase apply_migration 0007_auth_identities` على مشروع `vlecleuquyblgyjzspqj` | `success: true` — جدول + 4 فهارس + RLS + REVOKE |
+| E-124 | `pg_class/relrowsecurity` + `pg_indexes` (قاعدة حقيقية) | `auth_identities` RLS=true · 5 فهارس (pkey + provider_account_idx unique + user/email/phone) |
+| E-125 | `information_schema.role_table_grants` (anon/authenticated) | **[] صفر صلاحيات** — قفل 0006 مُحترم |
+| E-126 | DO-block probe: INSERT + unique_violation + cascade + ROLLBACK | نجح بلا استثناء؛ `leftover_users=0` · `total_identities=0` |
+| E-127 | `npm run test:p0` على `5b0638e1` | **1134/1134** (6 اختبارات عقد IdentityStore الجديدة) |
+| E-128 | `npm run check` · `lint` · `build` | 0 · 0 · exit 0 |
+| E-129 | Commit + push P0-03 | `5b0638e138b4c196457ed6a032b1898a2a140898` على `origin/main` |
+| E-130 | Branch protection على `main` | **BLOCKED_OWNER** — `gh auth status`: «not logged into any GitHub hosts»؛ المطلوب: صلاحية مالك + `gh api -X PUT /repos/daynightae-cmyk/YaRasoolAllah/branches/main/protection` بـ required checks `Quality Gates` + `Visual Golden Verify` |
+| E-131 | Vercel deployment SHA | **BLOCKED_VERIFICATION** — لا `VERCEL_TOKEN` ولا `vercel` CLI؛ سلوك الكاش/الأصول مُثبت بالـcurl فقط |
+| E-132 | `curl -H "Accept-Encoding: br,gzip" /assets/review-gates-CBJ5B0Af.js` (إنتاج بعد النشر) | **200** · `Cache-Control: public, max-age=31536000, immutable` · `Content-Encoding: br` |
+| E-133 | `curl /assets/3d/seerah/atlas-table.glb` + `/assets/3d/living-world/manifest.json` (إنتاج) | **200** · `Cache-Control: public, max-age=3600, must-revalidate` — GLB غير المهشّر لا يأخذ immutable |
+| E-134 | `curl /assets/3d/living-world/nature/date-palm.glb` (إنتاج) | **200** · 308,896B = حجم الmanifest بالضبط |
+| E-135 | `curl /api/auth/methods` (إنتاج) | `phone.enabled=false` (`smsProvider=none`) · `google.enabled=false` — صدق الطرق مستمر |
+| E-136 | `curl /api/health` (إنتاج) | `persistence: postgres` → `getIdentityStore()` يعيد `PgIdentityStore` في الإنتاج (عقد الاختيار E-127) |
+| E-137 | SHA-256 × 7 (staging sources) | مطابقة حرفيًا لعقد `07_LIVING_WORLD_ASSET_CONTRACT.md` §1 |
+| E-138 | `gltf-transform optimize` × 7 (meshopt + webp 1024, simplify=false) | 11,497,324B → **985,544B**؛ triangles محفوظة 100% (8028/8264/5923/4977/9316/6637/27875) |
+| E-139 | `scripts/world-assets.test.ts` | 9/9 — sha256 + glTF magic + 0 animations/skins + budgets + scenes ⊆ registry |
+| E-140 | Commit + push P0-08 | `4cc181e2b91fe172e277bd828a9abae029f590f8` |
+| E-141 | `scripts/seerah-page-composition.test.ts` (+passport test) | 20/20 — جواز المسافر يقرأ `seerah.world.visited.v1` + `seerah-read-chapters-v1` |
+| E-142 | Commit + push P0-09 | `0841fb2cc780f97774570c3af26794532edee44a` |
+| E-143 | `scripts/kids-games.test.ts` + `scripts/mishkat-noor.test.ts` | 7/7 + 6/6 — ثلاث ألعاب بحالة فوز حقيقية + مشكاة النور |
+| E-144 | Commit + push P0-10 | `6b97f537` (ألعاب + معاينة الكتب) · `6e2a5842` (مشكاة النور) |
+| E-145 | `npm run test:p0` على `6e2a5842` | **1166/1166** |
+| E-146 | CI على `6e2a5842f6fff8ec70e8adff15afc63d0750dee7` | `Quality Gates` = **success** · `Visual Golden Verify` = **success** |
+| E-147 | `npm run validate:sources` | PASS (21 sources, 45 children adaptations, 59 works) |
+| E-148 | `git rev-parse HEAD origin/main` | متطابقان `6e2a5842f6fff8ec70e8adff15afc63d0750dee7` · 0 stashes |
