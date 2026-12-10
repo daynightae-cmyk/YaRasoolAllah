@@ -1,14 +1,10 @@
 /**
  * Applies the repository PostgreSQL migrations in order.
  *
- * Usage:
- *   SUPABASE_DATABASE_URL=... node scripts/migrate.mjs
- *   SUPABASE_DATABASE_URL=... node scripts/migrate.mjs --status
- *
- * Use the Supabase direct connection or session pooler for operator-run
- * migrations. The application runtime uses the transaction pooler.
- * Nothing is applied without SUPABASE_DATABASE_URL; credentials are never logged.
+ * Uses Supabase CA-verified TLS. SUPABASE_DATABASE_URL and SUPABASE_CA_CERT
+ * must be present; never falls back to unverified SSL or prints credentials.
  */
+import { X509Certificate } from "node:crypto";
 import { Pool } from "pg";
 import { readdir, readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
@@ -17,17 +13,41 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const migrationsDir = join(root, "migrations");
 const statusOnly = process.argv.includes("--status");
-const url = process.env.SUPABASE_DATABASE_URL?.trim();
+const rawUrl = process.env.SUPABASE_DATABASE_URL?.trim();
+const rawCa = process.env.SUPABASE_CA_CERT?.trim();
 
-if (!url) {
-  console.error(
-    "migrate: SUPABASE_DATABASE_URL is not set. Set it to the Supabase PostgreSQL connection string.",
-  );
+if (!rawUrl || !rawCa) {
+  console.error("migrate: SUPABASE_DATABASE_URL and SUPABASE_CA_CERT are required.");
   process.exit(2);
 }
 
+let ca;
+try {
+  ca = rawCa.replaceAll("\\n", "\n");
+  if (!new X509Certificate(ca).ca) throw new Error("not a CA certificate");
+} catch {
+  console.error("migrate: SUPABASE_CA_CERT must contain a valid CA certificate in PEM format.");
+  process.exit(2);
+}
+
+let parsedUrl;
+try {
+  parsedUrl = new URL(rawUrl);
+  if (!["postgres:", "postgresql:"].includes(parsedUrl.protocol)) {
+    throw new Error("unsupported protocol");
+  }
+} catch {
+  console.error("migrate: SUPABASE_DATABASE_URL must be a valid PostgreSQL URL.");
+  process.exit(2);
+}
+
+for (const key of ["sslmode", "sslrootcert", "sslcert", "sslkey", "sslpassword"]) {
+  parsedUrl.searchParams.delete(key);
+}
+
 const pool = new Pool({
-  connectionString: url,
+  connectionString: parsedUrl.toString(),
+  ssl: { ca, rejectUnauthorized: true },
   max: 1,
   connectionTimeoutMillis: 10_000,
   idleTimeoutMillis: 20_000,
@@ -54,10 +74,10 @@ async function main() {
       .sort();
 
     await pool.query(
-      "CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamp NOT NULL DEFAULT now())",
+      "CREATE TABLE IF NOT EXISTS public.schema_migrations (name text PRIMARY KEY, applied_at timestamp NOT NULL DEFAULT now())",
     );
 
-    const appliedResult = await pool.query("SELECT name FROM schema_migrations");
+    const appliedResult = await pool.query("SELECT name FROM public.schema_migrations");
     const applied = new Set(appliedResult.rows.map((row) => String(row.name)));
 
     let pending = 0;
@@ -91,7 +111,7 @@ async function main() {
           await client.query("BEGIN");
           for (const statement of statements) await client.query(statement);
           await client.query(
-            "INSERT INTO schema_migrations (name) VALUES ($1)",
+            "INSERT INTO public.schema_migrations (name) VALUES ($1)",
             [name],
           );
           await client.query("COMMIT");
