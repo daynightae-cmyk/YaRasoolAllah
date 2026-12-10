@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import {
   Puzzle,
@@ -43,11 +43,10 @@ import {
   type KidsLocalToolId,
 } from "@/visual-golden/components/unique/KidsLocalTools";
 import { StoryTheatre } from "@/visual-golden/components/present/StoryTheatre";
-import { KidsTVRoom, type KidsTVRoomHandle } from "@/visual-golden/components/kids-tv/KidsTVRoom";
+import type { KidsTVRoomHandle } from "@/visual-golden/components/kids-tv/KidsTVRoom";
 import { KidsWorldScene } from "@/visual-golden/components/reference/kids/KidsWorldScene";
 import { KidsFeaturedStories } from "@/visual-golden/components/kids/KidsFeaturedStories";
 import { KidsFamilyActivities } from "@/visual-golden/components/kids/KidsFamilyActivities";
-import { MediaLibrarySection } from "@/visual-golden/components/media/MediaLibrarySection";
 import {
   KIDS_COUNTS,
   KIDS_STORIES,
@@ -62,12 +61,34 @@ import {
   type KidsStory,
   type KidsTopicId,
 } from "@/visual-golden/services/kids";
-import { KIDS_VIDEO_CATALOG } from "@/visual-golden/services/kids-media/catalog";
+import { KIDS_VIDEO_COUNT } from "@/visual-golden/services/kids-media/catalog-count.generated";
 import styles from "./KidsPage.module.css";
 import { PARENT_DISCOVERY_SOURCES } from "@shared/kids-media-governance";
 
 const SEEN_KEY = "kids-seen-adaptations-v1";
 const QUIZ_KEY = "kids-quiz-sessions-v1";
+
+/**
+ * The reviewed-media catalog is a 13MB generated module. It must never ride
+ * along with the children's landing route, so the shelf is code-split and
+ * mounted only after the visitor explicitly opens it.
+ */
+const MediaLibrarySection = lazy(() =>
+  import("@/visual-golden/components/media/MediaLibrarySection").then((module) => ({
+    default: module.MediaLibrarySection,
+  })),
+);
+
+/**
+ * The TV owns the playable catalog (~670KB of generated data). It mounts only
+ * when the visitor opens the stories world, so the landing route stays light.
+ */
+const KidsTVRoom = lazy(() =>
+  import("@/visual-golden/components/kids-tv/KidsTVRoom").then((module) => ({
+    default: module.KidsTVRoom,
+  })),
+);
+
 const AGE_BANDS = ["6-8", "9-12", "13-15"] as const;
 type AgeBandFilter = "all" | (typeof AGE_BANDS)[number];
 
@@ -345,6 +366,7 @@ export function KidsPage() {
   const effectiveMotion = useEffectiveMotion();
   const reduced = effectiveMotion === "reduced";
   const [world, setWorld] = useState<KidsWorld>("hub");
+  const [mediaShelfOpen, setMediaShelfOpen] = useState(false);
   const [theatre, setTheatre] = useState(false);
   const [coloring, setColoring] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
@@ -619,7 +641,7 @@ export function KidsPage() {
     {
       id: "video",
       label: "مكتبة الفيديو",
-      hint: `${KIDS_VIDEO_CATALOG.length} حلقة متاحة`,
+      hint: `${KIDS_VIDEO_COUNT} حلقة متاحة`,
       Icon: Film,
       onSelect: openTvRoom,
     },
@@ -933,19 +955,60 @@ export function KidsPage() {
           </div>
         </section>
 
-        {/* The TV stays mounted for the whole page so the library's in-platform
-            play button always has a live target; it is shown in this world. */}
+        {/* The TV owns the playable catalog, so it mounts when the stories
+            world opens; the anchor stays in the DOM for openTvRoom scrolling. */}
         <div id="kids-tv-room" hidden={world !== "stories"}>
-          <KidsTVRoom ref={tvRoomRef} onReadStory={current ? openCurrentStory : undefined} />
+          {world === "stories" ? (
+            <Suspense
+              fallback={
+                <div className={styles.mediaGateLoading} role="status">
+                  يُحمَّل مسرح النور…
+                </div>
+              }
+            >
+              <KidsTVRoom ref={tvRoomRef} onReadStory={current ? openCurrentStory : undefined} />
+            </Suspense>
+          ) : null}
         </div>
 
-        <MediaLibrarySection
-          kind="kids"
-          title="مكتبة نور للأطفال"
-          subtitle="فيديوهات من قنواتها الأصلية؛ تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي، مع اسم القناة ورابط المصدر."
-          showReviewGates={false}
-          onPlayInPlatform={playFromGrid}
-        />
+        {!mediaShelfOpen ? (
+          <section className={styles.mediaGate} data-visual="kids-media-gate">
+            <div className={styles.mediaGateIcon} aria-hidden>
+              <Film size={22} />
+            </div>
+            <div className={styles.mediaGateBody}>
+              <h3>مكتبة نور للأطفال</h3>
+              <p>
+                فيديوهات من قنواتها الأصلية، تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي،
+                مع اسم القناة ورابط المصدر. تُفتح عند الطلب حتى تبقى الصفحة خفيفة.
+              </p>
+            </div>
+            <button
+              type="button"
+              className={styles.mediaGateButton}
+              onClick={() => setMediaShelfOpen(true)}
+              data-visual="kids-media-open"
+            >
+              افتح المكتبة
+            </button>
+          </section>
+        ) : (
+          <Suspense
+            fallback={
+              <div className={styles.mediaGateLoading} role="status">
+                تُحمَّل مكتبة الفيديوهات…
+              </div>
+            }
+          >
+            <MediaLibrarySection
+              kind="kids"
+              title="مكتبة نور للأطفال"
+              subtitle="فيديوهات من قنواتها الأصلية؛ تُشغَّل داخل المنصة عبر مشغّل يوتيوب الرسمي، مع اسم القناة ورابط المصدر."
+              showReviewGates={false}
+              onPlayInPlatform={playFromGrid}
+            />
+          </Suspense>
+        )}
       </section>
 
       {/* ===================================================================
@@ -1012,7 +1075,7 @@ export function KidsPage() {
               <h2 id="parent-sources-title">مصادر الرسوم من الناشرين</h2>
               <p>صفحات ناشرين ليراجعها الأهل. أما الحلقات المتاحة فتُشغَّل داخل مسرح النور باسم قناتها الأصلية.</p>
             </div>
-            <span className={styles.mediaState}>حلقات المسرح المتاحة: {KIDS_VIDEO_CATALOG.length}</span>
+            <span className={styles.mediaState}>حلقات المسرح المتاحة: {KIDS_VIDEO_COUNT}</span>
           </div>
           <div className={styles.sourceGrid}>
             {PARENT_DISCOVERY_SOURCES.map((source, index) => (
@@ -1122,7 +1185,7 @@ export function KidsPage() {
             <b>{KIDS_COUNTS.adaptations}</b> تكييفات مسجلة في الفهرس
           </span>
           <span>
-            <b>{KIDS_VIDEO_CATALOG.length}</b> حلقات فيديو متاحة
+            <b>{KIDS_VIDEO_COUNT}</b> حلقات فيديو متاحة
           </span>
           <span>
             <b>{seenCount}</b> قصص فُتحت على هذا الجهاز

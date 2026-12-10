@@ -1986,3 +1986,82 @@
     font-size: 0.72rem;
   }
 }
+
+/* Kids media shelf gate — the 13MB reviewed-media catalog is code-split and
+   mounted only after this explicit action, so /kids stays light. */
+.mediaGate {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+  margin-block: 1.1rem 0.4rem;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.38), rgba(2, 10, 12, 0.5));
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.mediaGateIcon {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 14px;
+  color: var(--gold-300);
+  background: rgba(232, 197, 71, 0.1);
+  border: 1px solid rgba(232, 197, 71, 0.28);
+}
+.mediaGateBody h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+.mediaGateBody p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+.mediaGateButton {
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgba(232, 197, 71, 0.42);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-700));
+  color: #0b1220;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-smooth), box-shadow 180ms var(--ease-smooth);
+}
+.mediaGateButton:hover,
+.mediaGateButton:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(212, 160, 23, 0.28);
+}
+.mediaGateLoading {
+  margin-block: 1.1rem 0.4rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-xl);
+  border: 1px dashed var(--border-panel);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+@media (max-width: 700px) {
+  .mediaGate {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .mediaGateButton {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mediaGateButton {
+    transition: none;
+  }
+}

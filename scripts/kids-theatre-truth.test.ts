@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   KIDS_VIDEO_CATALOG,
+  KIDS_VIDEO_COUNT,
   KIDS_YOUTUBE_CHANNEL_VIDEOS,
 } from "../client/src/visual-golden/services/kids-media/catalog";
 import { DISCOVERED_KIDS_VIDEOS } from "../client/src/visual-golden/data/kids-youtube-discovered.generated";
@@ -215,7 +216,13 @@ describe("the reader is told the truth about what exists", () => {
   });
 
   it("shows the available count from the catalogue, not a hardcoded number", () => {
-    assert.match(kidsPage, /KIDS_VIDEO_CATALOG\.length/);
+    assert.match(kidsPage, /KIDS_VIDEO_COUNT/);
+    assert.match(kidsPage, /catalog-count\.generated/);
+    assert.equal(
+      KIDS_VIDEO_COUNT,
+      KIDS_VIDEO_CATALOG.length,
+      "the generated count must equal the generated catalogue length",
+    );
     const interfaceOnly = kidsPage
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/^[ \t]*\/\/.*$/gm, "");
