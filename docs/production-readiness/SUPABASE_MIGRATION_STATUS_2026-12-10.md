@@ -2,7 +2,7 @@
 
 ## Release state
 
-**DATABASE MIGRATED + SEEDED; RLS LOCKDOWN REPRODUCIBLE AND FRESH-DATABASE TESTED; PR #137 OPEN; PRODUCTION NOT YET HEALTHY.**
+**DATABASE MIGRATED + SEEDED; LIVE RLS VERIFIED (0006 APPLIED, 8/8 CHECKS); PR #137 MERGED; PRODUCTION CONTENT HEALTHY; MAIN API STILL 503 (JWT_SECRET); NESTED-API ROUTING FIX AWAITING DEPLOY.**
 
 This is an evidence record for the isolated worktree only. It is not a Production release certificate.
 
@@ -74,10 +74,11 @@ The repository's five original application migrations are registered in \`public
 | \`0003_content_keys.sql\` | applied |
 | \`0004_seed_conflict_targets.sql\` | applied |
 | \`0005_content_key_arbiter.sql\` | applied |
+| \`0006_rls_lockdown.sql\` | applied + verified live (\`db:verify-rls\`, 8/8) |
 
-Live migration status returned **5 migrations, 0 pending** at that time.
+Live migration status returned **6 migrations, 0 pending** when read directly from \`public.schema_migrations\` over the verified TLS connection, and all eleven application tables report \`relrowsecurity = true\`.
 
-\`0006_rls_lockdown.sql\` was added afterwards. It is **not yet recorded as applied on the live project**: the locally available environment does not contain \`SUPABASE_DATABASE_URL\` or \`SUPABASE_CA_CERT\`, so live application and live verification remain owner-gated. The migration is reproducible and was executed against a fresh PostgreSQL 19 instance (see below).
+\`0006_rls_lockdown.sql\` **is applied on the live project and was verified live**, not inferred from the fresh-database run: \`npm run db:verify-rls\` connected to the Supabase pooler with the Supabase CA and passed all eight checks, including \`SET ROLE anon\` denial probes returning \`42501\` for both \`SELECT\` and \`INSERT\` on \`users\` (report: \`artifacts/rls-verification/report.json\`). The migration remains reproducible and also passes against a fresh PostgreSQL 19 instance (see below).
 
 The database schema was already present and matched the repository's migration contract when inspected. The five historical application migration names were registered after that schema was checked; the bootstrap will therefore not replay DDL already present on the target.
 
@@ -134,7 +135,7 @@ Fresh-database evidence (PostgreSQL 19.0, Windows):
 | bootstrap path: 6 migrations replayed twice | passed (idempotent) |
 | bootstrap path: RLS 11/11, 0 policies, no anon access | passed |
 
-Evidence files: \`artifacts/rls-verification/fresh-db-report.json\` and \`artifacts/rls-verification/bootstrap-fresh-report.json\`. Live application of \`0006\` and the live \`verify-rls.mjs\` run remain pending owner-provided database credentials; the live project was previously observed with RLS enabled and zero policies, but that observation predates this migration.
+Evidence files: \`artifacts/rls-verification/fresh-db-report.json\`, \`artifacts/rls-verification/bootstrap-fresh-report.json\`, and the live run \`artifacts/rls-verification/report.json\`. The live run used the repository verifier unmodified against project \`vlecleuquyblgyjzspqj\` through the transaction pooler with \`rejectUnauthorized: true\` and the Supabase CA chain; it printed no connection string or secret.
 
 ## Verification evidence on the current isolated worktree
 
@@ -162,20 +163,20 @@ The production build still emits non-fatal warnings for large existing chunks (i
 
 ## Deployment and integration state
 
-- The branch is pushed to \`origin\` with upstream tracking; Pull Request **#137** is open.
-- CI on the branch: \`verify-public-contracts\` passed, the Vercel Preview deployment passed. \`quality\` and \`verify\` failed on trailing whitespace in the knowledge-engine evidence committed earlier; \`quality\` also caught the Playwright capture scripts' browser globals. Both failures are fixed on the branch and a final CI run is required on the exact head commit.
-- Production has not received this code. The live deployment was re-probed and still returns \`503 RUNTIME_CONFIG_MISSING\` on \`/api/health\`; content GET endpoints were previously observed returning 200.
-- The Vercel project \`ya-rasool-allah\` belongs to team \`team_3NVjtGeNklTAVRYp4pXxBAYS\` (slug \`knuux7-3141\`). The authenticated CLI account cannot access that team (\`Not authorized\`), so Production environment variables and deployment SHAs cannot be read or changed from this workstation.
-- The PR Preview URL is protected by Vercel Authentication and returns 401 JSON to unauthenticated probes; preview runtime verification is therefore inconclusive.
-- No Neon integration variables have been deleted and no Production data has been modified.
-- Original Base tree changes and evidence are preserved; the feature branch contains the Base tree's unique SEC-1 content-review protection and its five-case integration test.
+- Pull Request **#137** is merged into \`main\`; \`main\` is \`703ef6e\`, the working tree is clean, and the branch carried no commits that the merge did not contain.
+- CI on the merged head was green (\`Quality Gates\`, \`Provider Verification\`, \`Visual Golden Verify\`), and the Vercel GitHub deployment for \`703ef6e\` reported success to Production.
+- Live production probes on 2026-12-10 (after the merge): \`GET /api/content/surahs\`, \`/api/content/hadith/status\`, \`/api/content/knowledge\`, and \`/api/content/surahs/1/ayahs\` return 200 with seeded data; unauthenticated \`POST /api/content/reviews\` returns 401 and a forged bearer token returns 403. The main API is still unavailable: \`GET /api/health\` and \`POST /api/register\` return \`503 RUNTIME_CONFIG_MISSING\`.
+- A second production defect was found and reproduced from the edge: **nested main-API paths never reach the function.** \`/api/zzz-not-a-route\` (one segment) reaches the handler and returns the structured 503, while \`/api/auth/methods\`, \`/api/user/profile\`, \`/api/a/b\`, and \`/api/health/\` return the Vercel platform 404 (\`text/plain\`, \`NOT_FOUND\`). A plain \`api/\` directory has no Next-style catch-all routing, so the bracketed \`api/[...path].ts\` only answered single-segment paths. The repository now routes \`/api/:path*\` to a fixed \`api/gateway\` entry ahead of the SPA fallback, with the rewrite order pinned by tests; **this fix is not yet deployed.**
+- The Vercel project \`ya-rasool-allah\` belongs to team \`team_3NVjtGeNklTAVRYp4pXxBAYS\` (slug \`knuux7-3141\`). The authenticated CLI account cannot access that team (\`Not authorized\`), so Production environment variables cannot be read or changed from this workstation. The canonical deployment URLs are additionally protected by Vercel Authentication (302), so only the public alias can be probed.
+- The public-content function proves the Production database path works end to end: it connects with the CA chain, seeds idempotently, and reports the Supabase counts below. Because that function does not call \`getJwtSecret()\`, the main app's 503 is attributed to \`JWT_SECRET\` (absent, shorter than 32 characters, or the forbidden legacy value), not to the database URL.
+- No Neon integration variables have been deleted and no Production user data has been modified.
+- Original Base tree changes and evidence are preserved; the merged branch carries the Base tree's unique SEC-1 content-review protection and its five-case integration test.
 
 ## Remaining release gates
 
-1. Get \`quality\` and \`verify\` green on the final PR head, then merge PR #137 into \`main\`.
-2. Owner access or action is required in Vercel: provision \`JWT_SECRET\` (at least 32 characters), \`SUPABASE_DATABASE_URL\`, and \`SUPABASE_CA_CERT\` for Production, or grant the CLI account access to team \`knuux7-3141\`.
-3. After credentials are available, apply \`0006_rls_lockdown.sql\` to the live project and run \`npm run db:verify-rls\` (read-only). Do not record live RLS PASS from the fresh-database run alone.
-4. Historical Neon → Supabase user-data migration remains **blocked**: no Neon credentials, connection string, or backup was found on this workstation. Neon must stay in place until an authorized export is obtained and counts are reconciled.
-5. Runtime persistence across a real server restart still needs the owner-approved \`scripts/verify-db-persistence.mjs\` run, including deletion of the uniquely named temporary user.
-6. After deployment, verify Production \`/api/health\`, authentication, content GET endpoints, seed row counts, durable account persistence, and an unauthenticated \`POST /api/content/reviews\` returning 401.
-7. Only after the Supabase cutover is proven in Production should old Neon environment variables be considered for removal.
+1. Owner access or action is required in Vercel: provision \`JWT_SECRET\` (at least 32 characters, not a historical fallback) for Production, or grant the CLI account access to team \`knuux7-3141\`. \`SUPABASE_DATABASE_URL\` and \`SUPABASE_CA_CERT\` are evidently already provisioned, because the public-content function connects and seeds.
+2. Deploy the nested-API routing fix and prove it from the edge: after deployment, \`/api/auth/methods\` must stop returning the platform 404 and answer from the application (503 until gate 1 is closed, then 200/401 as designed).
+3. Historical Neon → Supabase user-data migration remains **blocked**: no Neon credentials, connection string, or backup was found on this workstation. Neon must stay in place until an authorized export is obtained and counts are reconciled.
+4. Runtime persistence across a real server restart still needs the owner-approved \`scripts/verify-db-persistence.mjs\` run, including deletion of the uniquely named temporary user.
+5. After deployment, verify Production \`/api/health\`, authentication, content GET endpoints, seed row counts, durable account persistence, a nested authenticated route (\`GET /api/auth/me\`), and an unauthenticated \`POST /api/content/reviews\` returning 401.
+6. Only after the Supabase cutover is proven in Production should old Neon environment variables be considered for removal.

@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-10T04:19:47.138Z",
+  "host": "aws-1-ap-northeast-2.pooler.supabase.com",
+  "database": "postgres",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "all public tables have RLS enabled",
+      "ok": true,
+      "detail": "11/11"
+    },
+    {
+      "name": "no permissive policies exist (explicit deny-all)",
+      "ok": true,
+      "detail": "policies=0"
+    },
+    {
+      "name": "anon/authenticated cannot read identity or personal state",
+      "ok": true,
+      "detail": "{\"anon_users_select\":false,\"anon_users_insert\":false,\"anon_users_update\":false,\"anon_users_delete\":false,\"auth_users_select\":false,\"auth_progress_select\":false,\"anon_reviews_select\":false,\"anon_migrations_select\":false}"
+    },
+    {
+      "name": "anon cannot write identity rows",
+      "ok": true,
+      "detail": "insert=false update=false delete=false"
+    },
+    {
+      "name": "anon cannot write public content",
+      "ok": true,
+      "detail": "5/5"
+    },
+    {
+      "name": "owner connection reads the seeded content",
+      "ok": true,
+      "detail": "role=postgres surahs=114"
+    },
+    {
+      "name": "SET ROLE anon cannot read users",
+      "ok": true,
+      "detail": "42501"
+    },
+    {
+      "name": "SET ROLE anon cannot insert users",
+      "ok": true,
+      "detail": "42501"
+    }
+  ]
+}
