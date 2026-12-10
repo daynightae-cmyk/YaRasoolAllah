@@ -175,3 +175,19 @@
 | **B-05** | فحص تاريخ الأسرار | 🟡 جزئي (فحص يدوي فقط) | gitleaks غير مثبت. تم العثور على `JINA_API_KEY` ظاهر نصيًا في `REALITY_AUDIT.md:242` (ملف غير متعقب). | تثبيت gitleaks → فحص تاريخ كامل → إبطال أي مفتاح → تدوير JINA_API_KEY |
 
 **ملحوظة:** لا يوجد بند أُغلق بالكامل حتى النشر، لأن `git push origin main` محظور بـ 403 (G-27) وأسرار الإنتاج غير مضبوطة (G-01). كل التحسينات موجودة على `main` المحلية (ahead 3) وتجتاز tsc + build + P0.
+
+---
+
+## تحديث 2026-12-10 — بوابة توحيد الرأس والتحقق الحالي
+
+| البند | الحالة الآن (متحقق) | الدليل |
+|---|---|---|
+| **unification** | ✅ `main == origin/main == 73f46fc`، شجرة نظيفة، worktree واحد، لا stash | push ناجح `6696713..999be71` ثم `999be71..73f46fc` |
+| **B-00** | ✅ مُغلق: لا مانع push. P0 الأخضر | `npm run test:p0` → **1115/1115 ناجح، 0 فشل**؛ `npm run check` (tsc) exit 0 |
+| **B-02 (SEC-1)** | ✅ منشور ومُتحقق باختبارات | P0 يشمل `server/content-routes-auth.test.ts`: 401 بدون مصادقة، reviewerId من العميل يُتجاهل، GET عام 200، JWT باطل 403 |
+| **B-03** | ✅ تبعيات الإنتاج نظيفة | `npm audit --omit=dev` → **0 vulnerabilities**. dev-only: 25 (23 moderate، 2 high) كلها أدوات بناء (tar عبر electron-builder)؛ لم تُرقَّ تجنبًا لكسر toolchain وتُوثّق كاستثناء |
+| **B-01** | ⛔ ما زال محجوبًا بمالك | `GET https://www.yarasoolallah.it.com/api/health` = **503** (مُتحقق الآن). `DATABASE_URL`/`JWT_SECRET` غير مضبوطين على Vercel |
+| **B-04** | ⚪ إعداد بعيد | حماية main لم تمنع push المباشر أعلاه → ruleset (PR + checks + منع force-push) إجراء إعدادات |
+| **B-05** | ⛔ محجوب بمالك | `gitleaks` **غير مثبت** على الجهاز (مُتحقق الآن) → تثبيت ثم فحص كل التاريخ ثم تدوير `JINA_API_KEY` |
+| **Session recovery** | ⛔ BLOCKED على هذا الجهاز | `ses_da411a3b7ffejPwDS9aGztYMNa` و`ses_da44e1fc5ffeyBvd8yzhyOncB` غير موجودتين في مخزن الجلسات → لا مراجعة أصلية، ولا يُدّعى غير ذلك |
+| **مخلفات Git** | ✅ نُظّفت بدليل | stash قديم (HEAD أحدث منه بالكامل) حُذف؛ `checkpoint/base-pre-fast-forward` وworktree/فرع `supabase-postgres` مدمجان بالكامل فأُزيلا؛ `origin/feat/supabase-postgres` باقٍ على البعيد (مدمج، يحتاج إذنًا للحذف البعيد) |
