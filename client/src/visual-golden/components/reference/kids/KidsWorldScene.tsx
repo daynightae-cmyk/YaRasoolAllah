@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "wouter";
 import {
   Bell,
@@ -26,10 +26,45 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { Anees3D } from "@/visual-golden/components/assistant/Anees3D";
+import { AneesMascot } from "@/visual-golden/components/assistant/AneesMascot";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import layout from "./layout.json";
 import styles from "./KidsWorldScene.module.css";
+
+const Anees3D = lazy(() =>
+  import("@/visual-golden/components/assistant/Anees3D").then((module) => ({ default: module.Anees3D })),
+);
+
+/**
+ * The world companion is a progressive upgrade: the 2D mascot is the same
+ * character and is on screen immediately, and the WebGL charm replaces it only
+ * once the visitor has actually used the companion. Opening the children's
+ * world therefore never waits on — or pays for — the Three.js engine, which is
+ * by far the largest asset this route could pull.
+ *
+ * The upgrade is deliberately never triggered from a pointer-down: swapping the
+ * element mid-press cancels the browser's click, which would swallow the very
+ * tap that opens the assistant.
+ */
+function DeferredAnees3D({ size, calm, ariaLabel }: { size: number; calm?: boolean; ariaLabel?: string }) {
+  const [upgrade, setUpgrade] = useState(false);
+
+  const mascot = (
+    <AneesMascot size={Math.round(size * 0.92)} calm={calm} winged={size >= 64} ariaLabel={ariaLabel} />
+  );
+
+  return (
+    <span onClick={() => setUpgrade(true)} onFocus={() => setUpgrade(true)} style={{ display: "contents" }}>
+      {upgrade ? (
+        <Suspense fallback={mascot}>
+          <Anees3D size={size} calm={calm} ariaLabel={ariaLabel} />
+        </Suspense>
+      ) : (
+        mascot
+      )}
+    </span>
+  );
+}
 
 type KidsToolId = "craft" | "challenge";
 
@@ -558,7 +593,7 @@ export function KidsWorldScene({
             aria-label={t("تحدث مع أنيس", "Talk to Anees")}
             data-kids-anees="true"
           >
-            <Anees3D size={128} calm ariaLabel={t("أنيس، رفيق التعلم", "Anees, your learning companion")} />
+            <DeferredAnees3D size={128} calm ariaLabel={t("أنيس، رفيق التعلم", "Anees, your learning companion")} />
             <span className={styles.aneesTag}>
               <Sparkles size={12} aria-hidden="true" /> {t("أنيس", "Anees")}
             </span>

@@ -1,8 +1,13 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { Sparkles, MessageCircleHeart, X } from "lucide-react";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
-import { Anees3D } from "./Anees3D";
+import { AneesMascot } from "./AneesMascot";
 import styles from "./AneesCompanion.module.css";
+
+// The WebGL charm is a progressive upgrade: the 2D mascot is the same companion
+// and stays on screen until the engine chunk arrives, so no route pays for
+// Three.js in the shell bundle just because the companion exists.
+const Anees3D = lazy(() => import("./Anees3D").then((module) => ({ default: module.Anees3D })));
 
 interface AneesCompanionProps {
   open: boolean;
@@ -334,7 +339,18 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
             onToggle();
           }}
         >
-          <Anees3D size={size} thinking={busy} celebrating={celebrating} className={styles.mesh} />
+          <Suspense
+            fallback={
+              <AneesMascot
+                size={Math.round(size * 0.92)}
+                thinking={busy}
+                winged={size >= 64}
+                className={styles.mesh}
+              />
+            }
+          >
+            <Anees3D size={size} thinking={busy} celebrating={celebrating} className={styles.mesh} />
+          </Suspense>
           <span className={styles.hint} aria-hidden="true">
             <Sparkles size={11} /> {ar ? "المسني" : "Touch me"}
           </span>

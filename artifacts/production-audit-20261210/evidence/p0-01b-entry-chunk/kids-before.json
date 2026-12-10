@@ -1,0 +1,322 @@
+{
+  "route": "/kids",
+  "base": "http://127.0.0.1:3000",
+  "measuredAt": "2026-12-10T20:25:14.383Z",
+  "loadMs": 4254,
+  "resourceCount": 65,
+  "scriptCount": 32,
+  "jsDecodedBytes": 1890740,
+  "jsGzipBytes": 533424,
+  "largestChunks": [
+    {
+      "file": "index-D2IDYLly.js",
+      "url": "http://127.0.0.1:3000/assets/index-D2IDYLly.js",
+      "decodedBytes": 1380949,
+      "diskBytes": 1380949,
+      "gzipBytes": 380187
+    },
+    {
+      "file": "vendor-react-C6cnh3pn.js",
+      "url": "http://127.0.0.1:3000/assets/vendor-react-C6cnh3pn.js",
+      "decodedBytes": 133966,
+      "diskBytes": 133966,
+      "gzipBytes": 43088
+    },
+    {
+      "file": "kids-CMDIWvPb.js",
+      "url": "http://127.0.0.1:3000/assets/kids-CMDIWvPb.js",
+      "decodedBytes": 167737,
+      "diskBytes": 167737,
+      "gzipBytes": 42532
+    },
+    {
+      "file": "KidsPage-C-ioAnFs.js",
+      "url": "http://127.0.0.1:3000/assets/KidsPage-C-ioAnFs.js",
+      "decodedBytes": 83437,
+      "diskBytes": 83437,
+      "gzipBytes": 24698
+    },
+    {
+      "file": "StoryTheatre-49zb0gXs.js",
+      "url": "http://127.0.0.1:3000/assets/StoryTheatre-49zb0gXs.js",
+      "decodedBytes": 44926,
+      "diskBytes": 44926,
+      "gzipBytes": 14923
+    },
+    {
+      "file": "vendor-query-Da6fSt7V.js",
+      "url": "http://127.0.0.1:3000/assets/vendor-query-Da6fSt7V.js",
+      "decodedBytes": 44361,
+      "diskBytes": 44361,
+      "gzipBytes": 13693
+    },
+    {
+      "file": "quranService-CpYLf4C8.js",
+      "url": "http://127.0.0.1:3000/assets/quranService-CpYLf4C8.js",
+      "decodedBytes": 22928,
+      "diskBytes": 22928,
+      "gzipBytes": 6327
+    },
+    {
+      "file": "unique.module-D5MKnxxv.js",
+      "url": "http://127.0.0.1:3000/assets/unique.module-D5MKnxxv.js",
+      "decodedBytes": 1586,
+      "diskBytes": 1586,
+      "gzipBytes": 668
+    },
+    {
+      "file": "rocket-BZQXCmd2.js",
+      "url": "http://127.0.0.1:3000/assets/rocket-BZQXCmd2.js",
+      "decodedBytes": 621,
+      "diskBytes": 621,
+      "gzipBytes": 412
+    },
+    {
+      "file": "list-checks-Dv2Ssqd-.js",
+      "url": "http://127.0.0.1:3000/assets/list-checks-Dv2Ssqd-.js",
+      "decodedBytes": 848,
+      "diskBytes": 848,
+      "gzipBytes": 407
+    },
+    {
+      "file": "volume-x-Dz9PSq_2.js",
+      "url": "http://127.0.0.1:3000/assets/volume-x-Dz9PSq_2.js",
+      "decodedBytes": 558,
+      "diskBytes": 558,
+      "gzipBytes": 378
+    },
+    {
+      "file": "graduation-cap-B7eQI4ON.js",
+      "url": "http://127.0.0.1:3000/assets/graduation-cap-B7eQI4ON.js",
+      "decodedBytes": 500,
+      "diskBytes": 500,
+      "gzipBytes": 349
+    }
+  ],
+  "scripts": [
+    {
+      "file": "index-D2IDYLly.js",
+      "url": "http://127.0.0.1:3000/assets/index-D2IDYLly.js",
+      "decodedBytes": 1380949,
+      "diskBytes": 1380949,
+      "gzipBytes": 380187
+    },
+    {
+      "file": "vendor-react-C6cnh3pn.js",
+      "url": "http://127.0.0.1:3000/assets/vendor-react-C6cnh3pn.js",
+      "decodedBytes": 133966,
+      "diskBytes": 133966,
+      "gzipBytes": 43088
+    },
+    {
+      "file": "kids-CMDIWvPb.js",
+      "url": "http://127.0.0.1:3000/assets/kids-CMDIWvPb.js",
+      "decodedBytes": 167737,
+      "diskBytes": 167737,
+      "gzipBytes": 42532
+    },
+    {
+      "file": "KidsPage-C-ioAnFs.js",
+      "url": "http://127.0.0.1:3000/assets/KidsPage-C-ioAnFs.js",
+      "decodedBytes": 83437,
+      "diskBytes": 83437,
+      "gzipBytes": 24698
+    },
+    {
+      "file": "StoryTheatre-49zb0gXs.js",
+      "url": "http://127.0.0.1:3000/assets/StoryTheatre-49zb0gXs.js",
+      "decodedBytes": 44926,
+      "diskBytes": 44926,
+      "gzipBytes": 14923
+    },
+    {
+      "file": "vendor-query-Da6fSt7V.js",
+      "url": "http://127.0.0.1:3000/assets/vendor-query-Da6fSt7V.js",
+      "decodedBytes": 44361,
+      "diskBytes": 44361,
+      "gzipBytes": 13693
+    },
+    {
+      "file": "quranService-CpYLf4C8.js",
+      "url": "http://127.0.0.1:3000/assets/quranService-CpYLf4C8.js",
+      "decodedBytes": 22928,
+      "diskBytes": 22928,
+      "gzipBytes": 6327
+    },
+    {
+      "file": "unique.module-D5MKnxxv.js",
+      "url": "http://127.0.0.1:3000/assets/unique.module-D5MKnxxv.js",
+      "decodedBytes": 1586,
+      "diskBytes": 1586,
+      "gzipBytes": 668
+    },
+    {
+      "file": "rocket-BZQXCmd2.js",
+      "url": "http://127.0.0.1:3000/assets/rocket-BZQXCmd2.js",
+      "decodedBytes": 621,
+      "diskBytes": 621,
+      "gzipBytes": 412
+    },
+    {
+      "file": "list-checks-Dv2Ssqd-.js",
+      "url": "http://127.0.0.1:3000/assets/list-checks-Dv2Ssqd-.js",
+      "decodedBytes": 848,
+      "diskBytes": 848,
+      "gzipBytes": 407
+    },
+    {
+      "file": "volume-x-Dz9PSq_2.js",
+      "url": "http://127.0.0.1:3000/assets/volume-x-Dz9PSq_2.js",
+      "decodedBytes": 558,
+      "diskBytes": 558,
+      "gzipBytes": 378
+    },
+    {
+      "file": "graduation-cap-B7eQI4ON.js",
+      "url": "http://127.0.0.1:3000/assets/graduation-cap-B7eQI4ON.js",
+      "decodedBytes": 500,
+      "diskBytes": 500,
+      "gzipBytes": 349
+    },
+    {
+      "file": "film-DlukWGzT.js",
+      "url": "http://127.0.0.1:3000/assets/film-DlukWGzT.js",
+      "decodedBytes": 576,
+      "diskBytes": 576,
+      "gzipBytes": 343
+    },
+    {
+      "file": "scale-dygq-nO7.js",
+      "url": "http://127.0.0.1:3000/assets/scale-dygq-nO7.js",
+      "decodedBytes": 532,
+      "diskBytes": 532,
+      "gzipBytes": 336
+    },
+    {
+      "file": "SectionHead-BojvC_2P.js",
+      "url": "http://127.0.0.1:3000/assets/SectionHead-BojvC_2P.js",
+      "decodedBytes": 526,
+      "diskBytes": 526,
+      "gzipBytes": 333
+    },
+    {
+      "file": "file-text-DAMU_oEj.js",
+      "url": "http://127.0.0.1:3000/assets/file-text-DAMU_oEj.js",
+      "decodedBytes": 501,
+      "diskBytes": 501,
+      "gzipBytes": 318
+    },
+    {
+      "file": "badge-check-vfp9EVzB.js",
+      "url": "http://127.0.0.1:3000/assets/badge-check-vfp9EVzB.js",
+      "decodedBytes": 484,
+      "diskBytes": 484,
+      "gzipBytes": 314
+    },
+    {
+      "file": "link-2-CqC7FGZD.js",
+      "url": "http://127.0.0.1:3000/assets/link-2-CqC7FGZD.js",
+      "decodedBytes": 410,
+      "diskBytes": 410,
+      "gzipBytes": 307
+    },
+    {
+      "file": "external-link-Bts4bsVT.js",
+      "url": "http://127.0.0.1:3000/assets/external-link-Bts4bsVT.js",
+      "decodedBytes": 419,
+      "diskBytes": 419,
+      "gzipBytes": 300
+    },
+    {
+      "file": "shared.module-D18OiX8V.js",
+      "url": "http://127.0.0.1:3000/assets/shared.module-D18OiX8V.js",
+      "decodedBytes": 564,
+      "diskBytes": 564,
+      "gzipBytes": 292
+    },
+    {
+      "file": "star-BBOjU3Ht.js",
+      "url": "http://127.0.0.1:3000/assets/star-BBOjU3Ht.js",
+      "decodedBytes": 379,
+      "diskBytes": 379,
+      "gzipBytes": 288
+    },
+    {
+      "file": "bookmark-check-Br1x0KOg.js",
+      "url": "http://127.0.0.1:3000/assets/bookmark-check-Br1x0KOg.js",
+      "decodedBytes": 376,
+      "diskBytes": 376,
+      "gzipBytes": 287
+    },
+    {
+      "file": "rotate-ccw-C_tIWJFr.js",
+      "url": "http://127.0.0.1:3000/assets/rotate-ccw-C_tIWJFr.js",
+      "decodedBytes": 368,
+      "diskBytes": 368,
+      "gzipBytes": 285
+    },
+    {
+      "file": "moon-star-DXuu1An-.js",
+      "url": "http://127.0.0.1:3000/assets/moon-star-DXuu1An-.js",
+      "decodedBytes": 387,
+      "diskBytes": 387,
+      "gzipBytes": 281
+    },
+    {
+      "file": "plus-Tm4HI70K.js",
+      "url": "http://127.0.0.1:3000/assets/plus-Tm4HI70K.js",
+      "decodedBytes": 559,
+      "diskBytes": 559,
+      "gzipBytes": 272
+    },
+    {
+      "file": "clock-B9Rm7XQW.js",
+      "url": "http://127.0.0.1:3000/assets/clock-B9Rm7XQW.js",
+      "decodedBytes": 347,
+      "diskBytes": 347,
+      "gzipBytes": 271
+    },
+    {
+      "file": "bookmark-i9GesOJD.js",
+      "url": "http://127.0.0.1:3000/assets/bookmark-i9GesOJD.js",
+      "decodedBytes": 332,
+      "diskBytes": 332,
+      "gzipBytes": 266
+    },
+    {
+      "file": "arrow-left-BiP4ALOI.js",
+      "url": "http://127.0.0.1:3000/assets/arrow-left-BiP4ALOI.js",
+      "decodedBytes": 333,
+      "diskBytes": 333,
+      "gzipBytes": 265
+    },
+    {
+      "file": "arrow-right-72xBsotB.js",
+      "url": "http://127.0.0.1:3000/assets/arrow-right-72xBsotB.js",
+      "decodedBytes": 333,
+      "diskBytes": 333,
+      "gzipBytes": 264
+    },
+    {
+      "file": "chevron-left-DoEPSiel.js",
+      "url": "http://127.0.0.1:3000/assets/chevron-left-DoEPSiel.js",
+      "decodedBytes": 298,
+      "diskBytes": 298,
+      "gzipBytes": 247
+    },
+    {
+      "file": "play-BODByCt6.js",
+      "url": "http://127.0.0.1:3000/assets/play-BODByCt6.js",
+      "decodedBytes": 303,
+      "diskBytes": 303,
+      "gzipBytes": 247
+    },
+    {
+      "file": "chevron-up-DSvlVAwl.js",
+      "url": "http://127.0.0.1:3000/assets/chevron-up-DSvlVAwl.js",
+      "decodedBytes": 296,
+      "diskBytes": 296,
+      "gzipBytes": 246
+    }
+  ]
+}

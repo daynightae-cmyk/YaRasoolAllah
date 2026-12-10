@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { Check, Copy, LoaderCircle, RefreshCw, Send, Square, Trash2, Volume2, X } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -9,10 +9,14 @@ import {
   resolveAssistantSection,
   type AssistantSection,
 } from "@shared/assistant-persona";
-import { Anees3D } from "./Anees3D";
+import { AneesMascot } from "./AneesMascot";
 import { AneesCompanion } from "./AneesCompanion";
 import { AneesMarkdown } from "./AneesMarkdown";
 import styles from "./PlatformAssistant.module.css";
+
+// The panel avatar upgrades from the 2D mascot to the WebGL charm once its
+// chunk is in, so opening the assistant never blocks on the engine download.
+const Anees3D = lazy(() => import("./Anees3D").then((module) => ({ default: module.Anees3D })));
 
 /** Strings that do not change with the section. */
 const UI = {
@@ -305,7 +309,9 @@ export function PlatformAssistant() {
         >
           <header className={styles.head}>
             <span className={styles.avatar} aria-hidden="true">
-              <Anees3D size={44} thinking={busy} />
+              <Suspense fallback={<AneesMascot size={44} thinking={busy} />}>
+                <Anees3D size={44} thinking={busy} />
+              </Suspense>
             </span>
             <div className={styles.identity}>
               <strong>{ui.name}</strong>

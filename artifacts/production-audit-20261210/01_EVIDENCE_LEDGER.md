@@ -194,3 +194,22 @@ curl -sS -D - https://www.yarasoolallah.it.com/data/library-catalog.v1.json -o N
 
 > عند إعادة القياس: سجّل الوقت وSHA والجهاز، ولا تحوّل فرق LCP الطبيعي إلى «تحسن»
 > أو «تدهور» بلا عتبة معلنة.
+
+---
+
+## L. جلسة الإغلاق 2026-12-11 (P0-01b)
+
+**الأساس:** `main = origin/main = bd8a7b713cce03e3d3da6e2f4c410aeb9386fed5` · شجرة نظيفة · 0 stashes.
+
+| ID | الأمر / المسبار | النتيجة المسجلة |
+|---|---|---|
+| E-90 | `git rev-parse HEAD origin/main` | متطابقان `bd8a7b7` · `git status --short` فارغ · 0 stashes |
+| E-91 | `curl -H "Accept-Encoding: br,gzip" /data/library-catalog.v1.json` (إنتاج) | **200 · `Content-Encoding: br` · 899,160B · 1.00s** — وتصحيح لـE-52/E-53: الإنتاج يضغط الآن؛ يبقى `Cache-Control: public, max-age=0, must-revalidate` |
+| E-92 | `curl -H "Accept-Encoding: identity"` لنفس الملف | 10,775,801B · 3.76s |
+| E-93 | sourcemap الـentry قبل التغيير | `three` = **748,290B** من 1,323,377B (56% من الحزمة) |
+| E-94 | `/kids` قبل التغيير (build + Chromium) | entry **380,187B gzip** · إجمالي JS **533,424B gzip** · 1,890,740B decoded |
+| E-95 | `/kids` بعد التغيير | entry **181,775B gzip** · إجمالي JS **335,200B gzip** · 1,120,682B decoded · `three-runtime` غير محمّل |
+| E-96 | `npm run check` / `lint` / `test:p0` / `build` / `validate:sources` | exit 0 · 0 أخطاء · **1120/1120** · exit 0 · PASS |
+| E-97 | نقرة `[data-kids-anees]` بعد الترقية التدريجية | `yra:assistant-open` + لوحة المساعد ظاهرة · صفر أخطاء صفحة |
+
+التفاصيل: `evidence/p0-01b-entry-chunk/README.md` + `kids-before.json` + `kids-after.json`.
