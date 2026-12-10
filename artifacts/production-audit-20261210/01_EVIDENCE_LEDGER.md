@@ -213,3 +213,25 @@ curl -sS -D - https://www.yarasoolallah.it.com/data/library-catalog.v1.json -o N
 | E-97 | نقرة `[data-kids-anees]` بعد الترقية التدريجية | `yra:assistant-open` + لوحة المساعد ظاهرة · صفر أخطاء صفحة |
 
 التفاصيل: `evidence/p0-01b-entry-chunk/README.md` + `kids-before.json` + `kids-after.json`.
+
+---
+
+## M. جلسة الإغلاق 2026-12-11 (P0-02 / P0-04 / P0-05 / P0-06 / P0-07)
+
+**الأساس:** `df454e7bbd761d6771d00abfc73fb24ee9771a5e` (بعد P0-01b) · شجرة نظيفة.
+
+| ID | الأمر / المسبار | النتيجة المسجلة |
+|---|---|---|
+| E-100 | `curl` الإنتاج للكتالوج بـ`Accept-Encoding: br` | 200 · `Content-Encoding: br` · 899,160B · `Cache-Control: public, max-age=0, must-revalidate` |
+| E-101 | `vercel.json` `headers` | `/data/(.*)` ⇒ `public, max-age=3600, stale-while-revalidate=86400` (الـrewrites لم تُمسّ) |
+| E-102 | `server/public-route-contract.ts` (جديد) | المصنعان يستدعيان `registerPublicContentRoutes` · `create-app` يمرّر `contentRoutes: false` |
+| E-103 | `server/public-route-contract.test.ts` (جديد، ضمن `test:p0`) | 8 مسارات عامة غير 404 على المصنعين · تطابق الحالة بين المصنعين · `/api/content/quran/translation` = 400 بالرسالة العربية |
+| E-104 | probe محلي على `createPublicContentApp()` | `?sura=1&translation=english_rwwad` ⇒ **200** · `provider: QuranEnc.com` (البيئة المضيفة فيها `NODE_TLS_REJECT_UNAUTHORIZED=0`) |
+| E-105 | `server/auth-routes.ts` `/api/auth/methods` | `phone.enabled = smsProvider !== "none"` · اختبار الإنتاج يؤكد `enabled: false` مع `smsProvider: "none"` |
+| E-106 | `client/public/sitemap.xml` + `robots.txt` | 30 مسارًا عامًا · `Sitemap:` في robots · `scripts/sitemap-contract.test.ts` يتحقق أن كل مسار معلَن في `App.tsx` |
+| E-107 | بوابات الجودة بعد التغيير | `check` exit 0 · `lint` 0 أخطاء · `test:p0` **1128/1128** · `build` exit 0 · `validate:sources` PASS |
+| E-108 | `gh api .../branches/main/protection` | **BLOCKED_OWNER** — `gh` غير مُصادق في هذه البيئة |
+| E-109 | `vercel inspect` | **BLOCKED_VERIFICATION** — لا `VERCEL_TOKEN` |
+
+التفاصيل: `evidence/p0-02-library-catalog/` · `evidence/p0-04-auth-methods/` ·
+`evidence/p0-05-06-route-contract/` · `evidence/p0-07-sitemap/`.

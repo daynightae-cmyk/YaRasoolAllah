@@ -229,6 +229,12 @@ test("production refuses to issue OTPs without a real SMS provider", async () =>
 
       const dev = await fetch(`${base}/api/auth/phone/dev-code?phone=${encodeURIComponent(phone)}`);
       assert.equal(dev.status, 404);
+
+      // The visible button must not promise what the server refuses to deliver.
+      const methods = await fetch(`${base}/api/auth/methods`);
+      const methodsBody = await methods.json() as { phone: { enabled: boolean; smsProvider: string } };
+      assert.equal(methodsBody.phone.smsProvider, "none");
+      assert.equal(methodsBody.phone.enabled, false);
     } finally {
       process.env.NODE_ENV = previous;
     }

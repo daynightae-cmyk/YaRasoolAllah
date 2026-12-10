@@ -167,11 +167,16 @@ const verifyBodySchema = z.object({ phone: z.string().min(6).max(20), code: z.st
 
 export function registerAuthRoutes(app: Express): void {
   app.get("/api/auth/methods", (req, res) => {
+    // A visible button must work: the phone tab is only advertised when an SMS
+    // provider can actually deliver the code. In production without Twilio the
+    // provider resolves to "none" and `/api/auth/phone/send` answers 503, so
+    // advertising `enabled: true` there would be a promise the server cannot keep.
+    const smsProvider = smsProviderName();
     res.json({
       passkey: { enabled: true, rpID: webauthnRpId(req) },
       biometric: { enabled: true },
       google: { enabled: isGoogleConfigured({ host: req.get("host"), protocol: req.protocol }) },
-      phone: { enabled: true, smsProvider: smsProviderName() },
+      phone: { enabled: smsProvider !== "none", smsProvider },
       password: true,
     });
   });

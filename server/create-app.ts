@@ -1,19 +1,12 @@
 import express, { type Express } from "express";
-import { registerMp3QuranCatalogRoutes } from "./mp3quran-catalog.js";
-import { registerQuranTranslationRoutes } from "./quran-translations.js";
-import { registerQuranTafsirRoutes } from "./quran-tafsir.js";
-import { registerHadithStatusRoutes } from "./hadith.js";
 import { registerAuthRoutes } from "./auth-routes.js";
-import { registerOpenItiReaderRoutes } from "./openiti-reader.js";
-import { registerOpenLibraryRoutes } from "./open-library.js";
-import { registerIiifRoutes } from "./iiif.js";
-import { registerQuranEncTranslationRoutes } from "./quranenc-translations.js";
 import { registerApiNotFound } from "./api-not-found.js";
+import { authenticateToken } from "./auth.js";
 import { assertRuntimeConfig } from "./env.js";
 import { errorHandler, requestLogging } from "./logging.js";
 import { nativeShellCors } from "./native-shell-cors.js";
+import { registerPublicContentRoutes } from "./public-route-contract.js";
 import { registerRoutes } from "./routes.js";
-import { registerAssistantRoutes } from "./assistant.js";
 
 function securityHeaders(req: express.Request, res: express.Response, next: express.NextFunction): void {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -49,15 +42,9 @@ export function createApiApp(): Express {
   app.use(nativeShellCors);
   app.use(requestLogging);
 
-  registerOpenLibraryRoutes(app);
-  registerIiifRoutes(app);
-  registerMp3QuranCatalogRoutes(app);
-  registerQuranTranslationRoutes(app);
-  registerQuranEncTranslationRoutes(app);
-  registerQuranTafsirRoutes(app);
-  registerHadithStatusRoutes(app);
-  registerOpenItiReaderRoutes(app);
-  registerAssistantRoutes(app);
+  // Shared public content contract. `registerRoutes` mounts the content routes
+  // for this app, so the contract only adds the provider routes here.
+  registerPublicContentRoutes(app, { requireAuth: authenticateToken, contentRoutes: false });
   registerAuthRoutes(app);
   registerRoutes(app);
   registerApiNotFound(app);
