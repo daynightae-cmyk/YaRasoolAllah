@@ -1,0 +1,1 @@
+gh api repos/daynightae-cmyk/YaRasoolAllah/branches/main/protection

@@ -1,0 +1,5 @@
+branch=main
+head=046294f9e92508722e3347cf38f36627f4f05dfb
+origin/main=046294f9e92508722e3347cf38f36627f4f05dfb
+status=## main...origin/main ?? SCORECARD-living-k-20261210-clean.md ?? knoux-vision/
+stash=[]

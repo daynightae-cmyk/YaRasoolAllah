@@ -1,0 +1,1 @@
+gh api repos/daynightae-cmyk/YaRasoolAllah/commits/046294f9e92508722e3347cf38f36627f4f05dfb/check-runs

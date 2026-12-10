@@ -1,0 +1,3 @@
+verify	completed	success
+quality	completed	success
+

@@ -295,3 +295,14 @@ curl -sS -D - https://www.yarasoolallah.it.com/data/library-catalog.v1.json -o N
 | E-146 | CI على `6e2a5842f6fff8ec70e8adff15afc63d0750dee7` | `Quality Gates` = **success** · `Visual Golden Verify` = **success** |
 | E-147 | `npm run validate:sources` | PASS (21 sources, 45 children adaptations, 59 works) |
 | E-148 | `git rev-parse HEAD origin/main` | متطابقان `6e2a5842f6fff8ec70e8adff15afc63d0750dee7` · 0 stashes |
+
+## Q. Branch protection — جلسة 2026-12-11 (بعد مصادقة المالك)
+
+| ID | الأمر / المسبار | النتيجة المسجلة |
+|---|---|---|
+| E-149 | الأساس الجنائي (`git rev-parse/fetch/status/stash`) | `main == origin/main == 046294f9e92508722e3347cf38f36627f4f05dfb` · 0 stashes · غير متعقّب فقط: `SCORECARD-living-k-20261210-clean.md` و`knoux-vision/` (محفوظان، PRESERVED) |
+| E-150 | `gh api .../commits/046294f9…/check-runs` (مُصادق) | أسماء فحوصات CI الفعلية: `quality` = success · `verify` = success — «Quality Gates» و«Visual Golden Verify» أسماء workflows، وسياقات الحماية يجب أن تكون أسماء الjobs: `quality` + `verify` |
+| E-151 | `gh api -X PUT .../branches/main/protection` (مُصادق، gho_ token بنطاقات repo/workflow) | نجح — API أعاد العقد: `required_status_checks.contexts=["quality","verify"]` · `strict=false` · `enforce_admins=false` · `allow_force_pushes=false` · `allow_deletions=false` · بلا مراجعات PR · supersedes E-130 (كان BLOCKED_OWNER) |
+| E-152 | `gh api .../branches/main/protection` (GET مستقل بعد التطبيق) | مُعاد قياسه حديثًا: `contexts=[quality, verify]` · `strict=false` · `enforce_admins=false` · `allow_force_pushes=false` · `allow_deletions=false` — الحماية نشطة فعليًا |
+
+الأدلة: `evidence/branch-protection/E-149..E-152-{command,output}.txt`.
