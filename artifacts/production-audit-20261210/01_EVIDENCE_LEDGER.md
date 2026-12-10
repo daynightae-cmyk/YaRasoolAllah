@@ -235,3 +235,18 @@ curl -sS -D - https://www.yarasoolallah.it.com/data/library-catalog.v1.json -o N
 
 التفاصيل: `evidence/p0-02-library-catalog/` · `evidence/p0-04-auth-methods/` ·
 `evidence/p0-05-06-route-contract/` · `evidence/p0-07-sitemap/`.
+
+---
+
+## N. CI — Visual Golden Verify
+
+| ID | الأمر / المسبار | النتيجة المسجلة |
+|---|---|---|
+| E-110 | `GET /repos/.../actions/runs` (مستودع عام، بلا مصادقة) | `Visual Golden Verify` = success حتى `a0cb18e4`، ثم **failure** على `017aea31` · `bd8a7b71` · `df454e7b` · `3395dfae` |
+| E-111 | الخطوة الفاشلة | `Capture live visual golden screenshots` |
+| E-112 | إعادة إنتاج محلية قبل الإصلاح | `Error: Timed out waiting for kids-transport-1440-rtl theatre remote` |
+| E-113 | السبب | `017aea31` جعل `KidsTVRoom` يُركَّب عند فتح عالم القصص فقط، والحالة كانت تنتظر الريموت مباشرة بعد فتح `/kids` |
+| E-114 | الإصلاح | `scripts/smoke-visual-golden.mjs`: `openTvRoom: true` ينقر `[data-kids-card="video"]` قبل فحص الريموت |
+| E-115 | تحقق محلي | حالة واحدة `{"ok":true,"captured":1}` · المجموعة الكاملة `{"ok":true,"captured":44}` |
+
+التفاصيل: `evidence/ci-visual-golden/README.md`.

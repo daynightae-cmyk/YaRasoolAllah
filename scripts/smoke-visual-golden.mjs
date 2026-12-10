@@ -42,7 +42,7 @@ const cases = [
   { name: "who-1440-rtl", path: "/who-is-muhammad", width: 1440, height: 1000 },
   { name: "who-390-rtl", path: "/who-is-muhammad", width: 390, height: 844 },
   { name: "kids-360-rtl", path: "/kids", width: 360, height: 844 },
-  { name: "kids-transport-1440-rtl", path: "/kids", width: 1440, height: 1000, assertTransportEnabled: true },
+  { name: "kids-transport-1440-rtl", path: "/kids", width: 1440, height: 1000, openTvRoom: true, assertTransportEnabled: true },
   { name: "hadith-1440-rtl", path: "/hadith", width: 1440, height: 1000 },
   { name: "hadith-390-rtl", path: "/hadith", width: 390, height: 844 },
   { name: "daily-1440-rtl", path: "/daily", width: 1440, height: 1000 },
@@ -382,7 +382,20 @@ try {
         throw new Error(`${item.name} reading chamber does not state the format in a readable form: ${JSON.stringify(readerGate)}`);
       }
       diagnostics.readingChamber = readerGate;
-    }    if (item.assertTransportLocked) {
+    }    if (item.openTvRoom) {
+      // P0-01 stopped shipping the playable catalog with the children's landing
+      // route: the TV room mounts only when the stories world opens. The smoke
+      // therefore has to open the theatre the way a visitor does — through the
+      // hub's own video portal — before it can judge the transport controls.
+      await waitFor(
+        session,
+        'document.querySelector(\'[data-kids-card="video"]\') !== null',
+        `${item.name} video portal`,
+        200,
+      );
+      await evaluate(session, 'document.querySelector(\'[data-kids-card="video"]\').click(); true');
+    }
+    if (item.assertTransportLocked) {
       // No episode is cleared for playback, so every control that can only act
       // on a video must be disabled and must say why. An enabled "play" on an
       // empty shelf is a promise the product cannot keep.
