@@ -54,9 +54,12 @@ jobs:
       - name: Library reading + audiobook gate browser smoke
         shell: bash
         env:
-          JWT_SECRET: ci-ephemeral-jwt-secret-key-32ch
           ALLOW_EPHEMERAL_PERSISTENCE: "1"
         run: |
+          # A CI smoke server only needs a throwaway signing key. Generate it
+          # per run instead of committing a literal value to the repository.
+          JWT_SECRET="$(openssl rand -hex 32)"
+          export JWT_SECRET
           npm start > /tmp/yra-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
