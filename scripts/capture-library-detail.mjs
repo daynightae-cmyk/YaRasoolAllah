@@ -1,3 +1,4 @@
+/* global document, location */
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";

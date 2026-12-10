@@ -1,3 +1,4 @@
+/* global document, window */
 /**
  * Quran REF-03 / REF-63 parity capture (corrected selectors).
  */

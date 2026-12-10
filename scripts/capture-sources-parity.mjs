@@ -1,3 +1,4 @@
+/* global document, window */
 /**
  * Sources REF-02 / REF-21 parity capture.
  *

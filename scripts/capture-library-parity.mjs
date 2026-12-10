@@ -1,3 +1,4 @@
+/* global document, window */
 /**
  * Library REF-01 / REF-68 parity capture.
  *
