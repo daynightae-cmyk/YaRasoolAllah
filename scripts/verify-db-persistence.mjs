@@ -12,7 +12,8 @@
  *    CI-safe: absence of an authorized production connection is a known state,
  *    not a failure. It NEVER fabricates a pass.
  *  - With both set it starts the production server, registers a reader, restarts
- *    the server, and asserts the same reader resolves from the database.
+ *    the server, asserts the same reader resolves from the database, and deletes
+ *    only that exact reader row before writing the report.
  *
  * Secrets are never printed; only "present"/"absent" is recorded.
  */
@@ -161,11 +162,37 @@ async function main() {
     const persisted = me.status === 200 && Boolean(meBody?.user ?? meBody?.username);
     step("user survives restart", persisted, `status=${me.status}`);
 
-    report.status = persisted ? "pass" : "fail";
+    /**
+     * The probe must not leave an account behind. Deleting only the exact
+     * unique username created above keeps the target database in the same
+     * state the report claims, and the evidence records the row count.
+     */
+    const ca = process.env.SUPABASE_CA_CERT?.replaceAll("\\n", "\n").trim();
+    if (!ca) throw new Error("SUPABASE_CA_CERT is required to remove the temporary user");
+    const { Client } = await import("pg");
+    const cleanup = new Client({
+      connectionString: databaseUrl,
+      ssl: { ca, rejectUnauthorized: true },
+      connectionTimeoutMillis: 15_000,
+    });
+    await cleanup.connect();
+    let removed = 0;
+    try {
+      const deleted = await cleanup.query(
+        "delete from public.users where username = $1 returning id",
+        [unique],
+      );
+      removed = deleted.rowCount ?? 0;
+    } finally {
+      await cleanup.end().catch(() => undefined);
+    }
+    step("temporary user removed", removed === 1, `deleted=${removed}`);
+
+    report.status = persisted && removed === 1 ? "pass" : "fail";
     writeReport();
     await stopServer(server);
     console.log(`\nDB persistence verify: ${report.status.toUpperCase()}`);
-    process.exit(persisted ? 0 : 1);
+    process.exit(report.status === "pass" ? 0 : 1);
   } catch (error) {
     report.status = "fail";
     report.reason = error instanceof Error ? error.message : String(error);

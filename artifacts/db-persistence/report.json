@@ -1,16 +1,40 @@
 {
-  "startedAt": "2026-12-06T23:52:37.976Z",
-  "databaseUrl": "absent",
-  "jwtSecret": "absent",
-  "status": "blocked",
+  "startedAt": "2026-12-10T04:41:37.453Z",
+  "databaseUrl": "present",
+  "jwtSecret": "present",
+  "status": "pass",
   "steps": [
     {
       "name": "config present",
-      "ok": null,
-      "detail": "DATABASE_URL/JWT_SECRET absent — BLOCKED"
+      "ok": true,
+      "detail": "SUPABASE_DATABASE_URL and JWT_SECRET set"
+    },
+    {
+      "name": "boot 1 health",
+      "ok": true,
+      "detail": "persistence=postgres"
+    },
+    {
+      "name": "register",
+      "ok": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "boot 2 health",
+      "ok": true,
+      "detail": "persistence=postgres"
+    },
+    {
+      "name": "user survives restart",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "temporary user removed",
+      "ok": true,
+      "detail": "deleted=1"
     }
   ],
   "runtimeErrors": [],
-  "reason": "DATABASE_URL and/or JWT_SECRET are absent. No authorized production connection is available, so durable persistence cannot be exercised. Production keeps failing closed (RUNTIME_CONFIG_MISSING).",
-  "finishedAt": "2026-12-06T23:52:37.977Z"
+  "finishedAt": "2026-12-10T04:41:57.743Z"
 }
