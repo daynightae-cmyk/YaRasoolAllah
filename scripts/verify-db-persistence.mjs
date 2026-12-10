@@ -29,6 +29,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
 const databaseUrl = process.env.SUPABASE_DATABASE_URL?.trim() ?? "";
 const jwtSecret = process.env.JWT_SECRET?.trim() ?? "";
+const caCert = process.env.SUPABASE_CA_CERT?.replaceAll("\\n", "\n").trim() ?? "";
 
 const report = {
   startedAt: new Date().toISOString(),
@@ -75,6 +76,7 @@ function startServer() {
       ...process.env,
       NODE_ENV: "production",
       SUPABASE_DATABASE_URL: databaseUrl,
+      SUPABASE_CA_CERT: caCert,
       JWT_SECRET: jwtSecret,
       PORT: String(PORT),
     },
@@ -102,23 +104,23 @@ function stopServer(child) {
 }
 
 async function main() {
-  if (!databaseUrl || !jwtSecret) {
+  if (!databaseUrl || !jwtSecret || !caCert) {
     report.status = "blocked";
     report.reason =
-      "SUPABASE_DATABASE_URL and/or JWT_SECRET are absent. No authorized production " +
-      "connection is available, so durable persistence cannot be exercised. " +
-      "Production keeps failing closed (RUNTIME_CONFIG_MISSING).";
+      "SUPABASE_DATABASE_URL, JWT_SECRET, and/or SUPABASE_CA_CERT are absent. No authorized " +
+      "verified-TLS production connection is available, so durable persistence cannot be " +
+      "exercised. Production keeps failing closed (RUNTIME_CONFIG_MISSING).";
     report.steps.push({
       name: "config present",
       ok: null,
-      detail: "SUPABASE_DATABASE_URL/JWT_SECRET absent — BLOCKED",
+      detail: "SUPABASE_DATABASE_URL/JWT_SECRET/SUPABASE_CA_CERT absent - BLOCKED",
     });
     writeReport();
     console.log(`\nDB persistence verify: BLOCKED — ${report.reason}`);
     process.exit(0);
   }
 
-  step("config present", true, "SUPABASE_DATABASE_URL and JWT_SECRET set");
+  step("config present", true, "SUPABASE_DATABASE_URL, SUPABASE_CA_CERT, and JWT_SECRET set");
 
   let server = startServer();
   try {
@@ -167,8 +169,7 @@ async function main() {
      * unique username created above keeps the target database in the same
      * state the report claims, and the evidence records the row count.
      */
-    const ca = process.env.SUPABASE_CA_CERT?.replaceAll("\\n", "\n").trim();
-    if (!ca) throw new Error("SUPABASE_CA_CERT is required to remove the temporary user");
+    const ca = caCert;
     const { Client } = await import("pg");
     const cleanup = new Client({
       connectionString: databaseUrl,
