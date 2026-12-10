@@ -111,3 +111,21 @@
 المستودع سليم ومتزامن هيكليًا. HEAD محلي يتقدم بـ3 commits عن origin، وكلها technically سليمة (tsc exit 0، build ناجح، p0 1098/1098) لكنها **غير منشورة** بسبب مانع حساب GitHub. لا عمل فريد معرض للخطر؛ كل شيء موجود على القرص وعلى `main` المحلية. 유일한 السمة الناقصة هي النشر إلى البعيد، وهو يتطلب تدخل المالك (تأكيد البريد).
 
 ---
+
+## 9. تحديث تنفيذ 2026-12-10 (Head Unification Gate)
+
+| البند | النتيجة |
+|---|---|
+| HEAD النهائي | `999be71f11ab5d5cd1acb4692acb21c3d6c50254` — `feat(visual): living threshold, Anees companion, living Madinah world` |
+| origin/main | `999be71` — **الدفع نجح** (`6696713..999be71 main -> main`)؛ مانع 403 لم يعد قائمًا |
+| الشجرة | نظيفة: `git status --short --branch` → `## main...origin/main` |
+| 19 ملف عمل بصري | كانت غير محفوظة → أُدمجت في `999be71` بعد نجاح `npm run check` و`npm run test:p0` (1115/1115، 0 فشل) |
+| stash `base-local-pre-fast-forward` | قورن بـHEAD: HEAD أحدث في كل ملف (zod v4، pg، fail-closed مع اختبارات `content-routes-auth`) → حُذف بدليل موثّق |
+| `checkpoint/base-pre-fast-forward` (`4504093`) | مدمج بالكامل (ancestor من main) → حُذف المؤشر فقط |
+| worktree/فرع `supabase-postgres` | مدمج بالكامل في main (0 commits فريدة، لا فرق في الملفات) → أُزيل الـworktree والفرع المحلي |
+| فرع بعيد متبقٍ | `origin/feat/supabase-postgres` (`6f17982`) — مدمج بالكامل؛ حذفه إجراء بعيد يحتاج إذنًا/صلاحية |
+| الحالة الحالية | worktree واحد (`Base` على main)، فرع محلي واحد، لا stash |
+
+الخلاصة: لا يوجد عمل فريد خارج `main`، والرأس موحّد محليًا وبعيدًا. يتبقى فقط الحذف البعيد لفرع مدمج إن أراده المالك.
+
+---
