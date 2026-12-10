@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-12-10T02:51:51.466Z",
+  "database": "bootstrap_test",
+  "bootstrapMigrations": [
+    "0001_identity.sql",
+    "0002_islamic_content.sql",
+    "0003_content_keys.sql",
+    "0004_seed_conflict_targets.sql",
+    "0005_content_key_arbiter.sql",
+    "0006_rls_lockdown.sql"
+  ],
+  "status": "passed",
+  "checks": [
+    {
+      "name": "bootstrap replays idempotently",
+      "ok": true,
+      "detail": "12 statement batches"
+    },
+    {
+      "name": "bootstrap enables RLS on every table",
+      "ok": true,
+      "detail": "11/11"
+    },
+    {
+      "name": "bootstrap creates zero permissive policies",
+      "ok": true,
+      "detail": "policies=0"
+    },
+    {
+      "name": "bootstrap leaves no anon/authenticated access",
+      "ok": true,
+      "detail": "{\"anon_users_select\":false,\"anon_users_insert\":false,\"auth_progress_select\":false,\"anon_quran_insert\":false}"
+    },
+    {
+      "name": "bootstrap leaves the content store empty for seeding",
+      "ok": true,
+      "detail": "rows=0"
+    }
+  ]
+}

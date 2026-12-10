@@ -9,6 +9,7 @@ import { Pool } from "pg";
 import { readdir, readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { splitSqlStatements } from "./sql-statements.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const migrationsDir = join(root, "migrations");
@@ -53,20 +54,6 @@ const pool = new Pool({
   idleTimeoutMillis: 20_000,
 });
 
-/**
- * The repository migrations avoid semicolons and SQL comments inside quoted
- * literals. Keep this parser constrained to those reviewed migration files.
- */
-function splitStatements(body) {
-  return body
-    .split("\n")
-    .map((line) => line.replace(/--.*$/, ""))
-    .join("\n")
-    .split(";")
-    .map((statement) => statement.trim())
-    .filter(Boolean);
-}
-
 async function main() {
   try {
     const files = (await readdir(migrationsDir))
@@ -103,7 +90,7 @@ async function main() {
         if (applied.has(name)) continue;
 
         const body = await readFile(join(migrationsDir, name), "utf8");
-        const statements = splitStatements(body);
+        const statements = splitSqlStatements(body);
         if (statements.length === 0) throw new Error(name + " contains no statements");
 
         console.log("\napplying " + name + "…");

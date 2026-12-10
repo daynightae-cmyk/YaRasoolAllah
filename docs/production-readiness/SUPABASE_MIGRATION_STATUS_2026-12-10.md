@@ -2,7 +2,7 @@
 
 ## Release state
 
-**DATABASE MIGRATED + SEEDED; APPLICATION RESTART-PERSISTENCE VERIFICATION PENDING; NOT DEPLOYED.**
+**DATABASE MIGRATED + SEEDED; RLS LOCKDOWN REPRODUCIBLE AND FRESH-DATABASE TESTED; PR #137 OPEN; PRODUCTION NOT YET HEALTHY.**
 
 This is an evidence record for the isolated worktree only. It is not a Production release certificate.
 
@@ -14,8 +14,8 @@ This is an evidence record for the isolated worktree only. It is not a Productio
 - Branch: \`feat/supabase-postgres\`
 - Worktree base: \`4504093acd52314ed7d827cef44cd1c51343a0b4\`
 - Observed \`origin/main\`: \`321ff6f0fa597d51a26548b9f5cc6cbc0f48a4e8\`
-- Latest committed worktree HEAD before this uncommitted follow-up: \`c14cdc6126cbfd8234bfc31e890b1030b23f9f52\`
-- The branch contains five commits ahead of the currently observed \`origin/main\` ancestry. No push, PR, merge, or deployment has been performed.
+- Latest committed worktree HEAD before the PR follow-up: see \`git log origin/main..HEAD\`.
+- The branch is pushed to \`origin\` and tracked by Pull Request #137: \`https://github.com/daynightae-cmyk/YaRasoolAllah/pull/137\`. No merge or Production promotion has been performed.
 - The original Base tree's unrelated/uncommitted work remains preserved and untouched. It includes prior Sprint 0/Sprint 0.1 security changes, forensic audit reports, the knowledge-engine reports, and a library evidence script.
 - A copy of 49 protected files (the forensic-audit tree, knowledge-engine tree, and \`scripts/capture-library-detail.mjs\`) was added to this isolated worktree. Every file was compared by SHA-256 after copying: 49 copied, 0 conflicting overwrites, 49 post-copy matches. The original Base copies were not modified or deleted.
 - The local PostgreSQL password file remains outside Git and locally excluded via Base's \`.git/info/exclude\`. Its value is never included in this report.
@@ -63,9 +63,9 @@ Environment metadata being present would not prove the current Production deploy
 - Integrated the five-case HTTP integration test \`server/content-routes-auth.test.ts\` into \`test:p0\`.
 - Matched the Gallica IIIF test assertion to its observed provider-blocked state (HTTP 403), rather than claiming a verified live reader.
 
-## Database migrations — verified against the live Supabase project
+## Database migrations — live state at the time of inspection
 
-The repository's five application migrations are registered in \`public.schema_migrations\`:
+The repository's five original application migrations are registered in \`public.schema_migrations\`:
 
 | Migration | Live status |
 |---|---|
@@ -75,7 +75,9 @@ The repository's five application migrations are registered in \`public.schema_m
 | \`0004_seed_conflict_targets.sql\` | applied |
 | \`0005_content_key_arbiter.sql\` | applied |
 
-Live migration status returned **5 migrations, 0 pending**.
+Live migration status returned **5 migrations, 0 pending** at that time.
+
+\`0006_rls_lockdown.sql\` was added afterwards. It is **not yet recorded as applied on the live project**: the locally available environment does not contain \`SUPABASE_DATABASE_URL\` or \`SUPABASE_CA_CERT\`, so live application and live verification remain owner-gated. The migration is reproducible and was executed against a fresh PostgreSQL 19 instance (see below).
 
 The database schema was already present and matched the repository's migration contract when inspected. The five historical application migration names were registered after that schema was checked; the bootstrap will therefore not replay DDL already present on the target.
 
@@ -107,6 +109,33 @@ Additional safety assertions returned:
 
 This is repository-sourced content seeding, not recovery of historical user data. No old Neon database backup or authoritative legacy PostgreSQL connection was recovered. Historical accounts, bookmarks, progress, prayer settings, and content-review records have **not** been migrated; the corresponding target tables currently contain zero rows.
 
+## Row Level Security lockdown
+
+The RLS posture is an explicit deny-all: RLS is enabled on all 11 public tables and **no policies are created**. The application connects as the table owner, which bypasses RLS, and the product does not use PostgREST or \`supabase-js\`; a permissive policy would only widen exposure.
+
+- \`migrations/0006_rls_lockdown.sql\` enables RLS on \`users\`, \`progress\`, \`bookmarks\`, \`prayer_times\`, \`quran_surahs\`, \`quran_ayahs\`, \`hadith_collections\`, \`hadith_records\`, \`knowledge_entries\`, \`content_reviews\`, and \`schema_migrations\`.
+- anon/authenticated lose every privilege on identity/state tables and \`schema_migrations\`, lose INSERT/UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER on content tables, and lose sequence usage.
+- A guarded \`DO $$ ... $$\` block creates \`anon\` and \`authenticated\` **only when missing**, so the lockdown is reproducible on plain PostgreSQL as well as Supabase.
+- The same statements are mirrored in \`server/schema-bootstrap.ts\`, which is the path a serverless deployment replays. \`scripts/schema-bootstrap-contract.test.ts\` fails if the migration and the bootstrap diverge.
+- \`scripts/verify-rls.mjs\` is the read-only live verifier (catalog plus \`SET ROLE\` denial probes). \`scripts/verify-rls-fresh.mjs\` and \`scripts/verify-schema-bootstrap-fresh.ts\` run the migration/bootstrap paths against an empty database.
+
+A real defect was found and fixed while testing on a fresh database: the migration runner stripped SQL comments line-by-line, but CRLF line endings kept the trailing \`\\r\`, so comment removal failed and a semicolon inside a comment split a statement. \`scripts/sql-statements.mjs\` now normalizes line endings and tokenizes comments, quoted literals, and dollar-quoted blocks. \`0003_content_keys.sql\` now applies cleanly on a fresh database.
+
+Fresh-database evidence (PostgreSQL 19.0, Windows):
+
+| Verification | Result |
+|---|---|
+| \`verify-rls-fresh.mjs\`: all six migrations applied + 8 checks | passed |
+| RLS enabled on 11/11 tables, 0 policies | passed |
+| anon/authenticated identity privileges | denied |
+| anon content writes (5/5 tables) | denied |
+| \`SET ROLE anon\` SELECT/INSERT on \`users\` | denied with SQLSTATE 42501 |
+| owner write access inside a rolled-back transaction | passed |
+| bootstrap path: 6 migrations replayed twice | passed (idempotent) |
+| bootstrap path: RLS 11/11, 0 policies, no anon access | passed |
+
+Evidence files: \`artifacts/rls-verification/fresh-db-report.json\` and \`artifacts/rls-verification/bootstrap-fresh-report.json\`. Live application of \`0006\` and the live \`verify-rls.mjs\` run remain pending owner-provided database credentials; the live project was previously observed with RLS enabled and zero policies, but that observation predates this migration.
+
 ## Verification evidence on the current isolated worktree
 
 | Check | Result |
@@ -119,8 +148,10 @@ This is repository-sourced content seeding, not recovery of historical user data
 | Resolved \`cross-spawn\` | 7.1.2 |
 | Resolved \`zod\` | 4.6.7 |
 | Zod 4 TypeScript check (\`npm run check\`) | exit 0 |
-| P0 suite (\`npm run test:p0\`) | 1,103 passed / 0 failed / 0 skipped / 138 suites |
+| P0 suite (\`npm run test:p0\`) | 1,109 passed / 0 failed / 0 skipped / 138 suites |
 | Production build (\`npm run build\`) | exit 0 |
+| ESLint (\`npm run lint\`) | exit 0 (one pre-existing warning) |
+| Fresh-database RLS and bootstrap checks | 13 checks passed across both paths |
 | \`node --check scripts/migrate.mjs\` | passed |
 | \`node --check scripts/verify-db-persistence.mjs\` | passed |
 | \`git diff --check\` | passed |
@@ -131,22 +162,20 @@ The production build still emits non-fatal warnings for large existing chunks (i
 
 ## Deployment and integration state
 
-- No Git push.
-- No Pull Request created.
-- No merge into \`main\`.
-- No Vercel Production deployment triggered.
-- No production application runtime verification.
-- No deletion of Neon integration variables.
-- Original Base tree changes and evidence are still preserved.
-- The new feature branch includes the Base tree's unique SEC-1 content-review protection and five-case integration test, but still needs an ancestry-aware integration review because it is based on local \`main\` ancestry that is three commits ahead of public \`origin/main\`.
-- The production site therefore remains on its existing deployment until code is safely integrated, CI is run on the final PR/commit, and Vercel deployment is deliberately verified.
+- The branch is pushed to \`origin\` with upstream tracking; Pull Request **#137** is open.
+- CI on the branch: \`verify-public-contracts\` passed, the Vercel Preview deployment passed. \`quality\` and \`verify\` failed on trailing whitespace in the knowledge-engine evidence committed earlier; \`quality\` also caught the Playwright capture scripts' browser globals. Both failures are fixed on the branch and a final CI run is required on the exact head commit.
+- Production has not received this code. The live deployment was re-probed and still returns \`503 RUNTIME_CONFIG_MISSING\` on \`/api/health\`; content GET endpoints were previously observed returning 200.
+- The Vercel project \`ya-rasool-allah\` belongs to team \`team_3NVjtGeNklTAVRYp4pXxBAYS\` (slug \`knuux7-3141\`). The authenticated CLI account cannot access that team (\`Not authorized\`), so Production environment variables and deployment SHAs cannot be read or changed from this workstation.
+- The PR Preview URL is protected by Vercel Authentication and returns 401 JSON to unauthenticated probes; preview runtime verification is therefore inconclusive.
+- No Neon integration variables have been deleted and no Production data has been modified.
+- Original Base tree changes and evidence are preserved; the feature branch contains the Base tree's unique SEC-1 content-review protection and its five-case integration test.
 
 ## Remaining release gates
 
-1. Read the result of the approved live account-persistence/restart verification and confirm its uniquely named temporary user was deleted.
-2. Reconcile the feature branch's five-commit ancestry with GitHub without losing the three local commits absent from \`origin/main\`.
-3. Preserve and include the remaining unique Base Sprint 0/Sprint 0.1 work; do not replace or reset the original Base tree.
-4. Review the final combined diff, then run the required CI checks on the exact commit intended for the PR.
-5. Open a reviewable PR; do not merge or deploy until the final ancestry, code review, CI, and owner approval are satisfied.
-6. After a reviewed deployment, verify Production \`/api/health\`, real authentication, content GET endpoints, seeding/row counts, and durable account persistence in deployed runtime.
+1. Get \`quality\` and \`verify\` green on the final PR head, then merge PR #137 into \`main\`.
+2. Owner access or action is required in Vercel: provision \`JWT_SECRET\` (at least 32 characters), \`SUPABASE_DATABASE_URL\`, and \`SUPABASE_CA_CERT\` for Production, or grant the CLI account access to team \`knuux7-3141\`.
+3. After credentials are available, apply \`0006_rls_lockdown.sql\` to the live project and run \`npm run db:verify-rls\` (read-only). Do not record live RLS PASS from the fresh-database run alone.
+4. Historical Neon → Supabase user-data migration remains **blocked**: no Neon credentials, connection string, or backup was found on this workstation. Neon must stay in place until an authorized export is obtained and counts are reconciled.
+5. Runtime persistence across a real server restart still needs the owner-approved \`scripts/verify-db-persistence.mjs\` run, including deletion of the uniquely named temporary user.
+6. After deployment, verify Production \`/api/health\`, authentication, content GET endpoints, seed row counts, durable account persistence, and an unauthenticated \`POST /api/content/reviews\` returning 401.
 7. Only after the Supabase cutover is proven in Production should old Neon environment variables be considered for removal.

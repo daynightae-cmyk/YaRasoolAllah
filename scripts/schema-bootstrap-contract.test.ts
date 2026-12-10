@@ -95,6 +95,26 @@ describe("schema bootstrap", () => {
     }
   });
 
+  it("bootstraps the same RLS lockdown the migrations declare", () => {
+    const rlsTables = new Set<string>();
+    for (const file of migrationFiles) {
+      const sql = readFileSync(join(migrationsDir, file), "utf8");
+      for (const table of namesIn(sql, /ALTER TABLE\s+public\.([a-z_]+)\s+ENABLE ROW LEVEL SECURITY/g)) {
+        rlsTables.add(table);
+      }
+    }
+    assert.ok(rlsTables.size >= 11, `expected at least 11 RLS tables, found ${rlsTables.size}`);
+    for (const table of rlsTables) {
+      assert.match(
+        bootstrapSql,
+        new RegExp(`ALTER TABLE public\\.${table} ENABLE ROW LEVEL SECURITY`),
+        `bootstrap is missing the RLS lockdown for ${table}`,
+      );
+    }
+    assert.match(bootstrapSql, /REVOKE ALL PRIVILEGES ON TABLE[\s\S]*public\.users/);
+    assert.match(bootstrapSql, /REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public/);
+  });
+
   it("keeps every statement idempotent", () => {
     for (const migration of BOOTSTRAP_MIGRATIONS) {
       for (const statement of migration.statements) {
@@ -104,7 +124,10 @@ describe("schema bootstrap", () => {
           normalized.startsWith("CREATE INDEX IF NOT EXISTS") ||
           normalized.startsWith("CREATE UNIQUE INDEX IF NOT EXISTS") ||
           normalized.startsWith("DROP INDEX IF EXISTS") ||
-          normalized.startsWith("ALTER TABLE") && normalized.includes("ADD COLUMN IF NOT EXISTS");
+          normalized.startsWith("DO $$") ||
+          normalized.startsWith("REVOKE ") ||
+          normalized.startsWith("ALTER TABLE") && normalized.includes("ADD COLUMN IF NOT EXISTS") ||
+          normalized.startsWith("ALTER TABLE") && normalized.includes("ENABLE ROW LEVEL SECURITY");
         assert.ok(
           guarded,
           `${migration.name} contains a non-idempotent statement: ${statement.slice(0, 80)}`,

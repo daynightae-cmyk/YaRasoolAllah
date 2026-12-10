@@ -192,6 +192,52 @@ export const BOOTSTRAP_MIGRATIONS: BootstrapMigration[] = [
         ON knowledge_entries (content_key)`,
     ],
   },
+  {
+    name: "0006_rls_lockdown.sql",
+    statements: [
+      // Supabase provisions anon/authenticated; a plain PostgreSQL does not.
+      // CREATE ROLE has no IF NOT EXISTS, so guard it in a DO block.
+      `DO $$
+       BEGIN
+         IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+           CREATE ROLE anon NOLOGIN;
+         END IF;
+         IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+           CREATE ROLE authenticated NOLOGIN;
+         END IF;
+       END
+       $$`,
+      // Deny-all posture: RLS enabled with no policies. The application
+      // connects as the table owner and bypasses RLS.
+      `ALTER TABLE public.users ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.progress ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.bookmarks ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.prayer_times ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.quran_surahs ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.quran_ayahs ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.hadith_collections ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.hadith_records ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.knowledge_entries ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.content_reviews ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.schema_migrations ENABLE ROW LEVEL SECURITY`,
+      `REVOKE ALL PRIVILEGES ON TABLE
+         public.users,
+         public.progress,
+         public.bookmarks,
+         public.prayer_times,
+         public.content_reviews,
+         public.schema_migrations
+       FROM anon, authenticated`,
+      `REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON TABLE
+         public.quran_surahs,
+         public.quran_ayahs,
+         public.hadith_collections,
+         public.hadith_records,
+         public.knowledge_entries
+       FROM anon, authenticated`,
+      `REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM anon, authenticated`,
+    ],
+  },
 ];
 
 let bootstrapPromise: Promise<void> | null = null;

@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-10T02:43:18.884Z",
+  "database": "rls_test",
+  "migrationsApplied": 6,
+  "migrationsTotal": 6,
+  "status": "passed",
+  "checks": [
+    {
+      "name": "fresh database: every public table has RLS enabled",
+      "ok": true,
+      "detail": "11/11"
+    },
+    {
+      "name": "fresh database: zero permissive policies",
+      "ok": true,
+      "detail": "policies=0"
+    },
+    {
+      "name": "fresh database: anon/authenticated have no identity privileges",
+      "ok": true,
+      "detail": "{\"anon_users_select\":false,\"anon_users_insert\":false,\"auth_users_select\":false,\"auth_progress_insert\":false,\"anon_reviews_select\":false,\"anon_migrations_select\":false}"
+    },
+    {
+      "name": "fresh database: anon cannot write content",
+      "ok": true,
+      "detail": "5/5"
+    },
+    {
+      "name": "fresh database: anon SELECT on users is denied",
+      "ok": true,
+      "detail": "42501"
+    },
+    {
+      "name": "fresh database: anon INSERT into users is denied",
+      "ok": true,
+      "detail": "42501"
+    },
+    {
+      "name": "fresh database: anon read of content is fail-closed",
+      "ok": true,
+      "detail": "state=42501"
+    },
+    {
+      "name": "fresh database: table owner keeps write access (rolled back)",
+      "ok": true,
+      "detail": "id=1"
+    }
+  ]
+}
