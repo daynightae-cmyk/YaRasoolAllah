@@ -19,6 +19,7 @@ import { worldPlateForWing } from "@/visual-golden/lib/institution/worlds";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
 import { WHO_IS_MUHAMMAD_CHAPTERS, type HumanityChapter } from "@/data/whoIsMuhammadData";
 import { searchBasirah, buildLocalIndex, type BasirahRecord } from "@/visual-golden/services/basirah";
+import { MishkatNoor } from "@/visual-golden/components/who-is-muhammad/MishkatNoor";
 import styles from "./WhoIsMuhammadPage.module.css";
 
 export function WhoIsMuhammadPage({ defaultChapterId }: { defaultChapterId?: string } = {}) {
@@ -84,6 +85,14 @@ export function WhoIsMuhammadPage({ defaultChapterId }: { defaultChapterId?: str
           <div className={styles.heroShade} />
         </div>
       </header>
+
+      {/* «مشكاة النور»: the alcove walk over the same twelve governed
+          chapters — light as the metaphor, no depiction, no invented text. */}
+      <MishkatNoor
+        chapters={WHO_IS_MUHAMMAD_CHAPTERS}
+        activeChapter={activeChapter}
+        readChapters={readChapters}
+      />
 
       <main className={styles.main}>
         <div className={styles.layout}>
