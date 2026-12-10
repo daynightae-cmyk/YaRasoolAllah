@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { createServer } from "node:http";
+import { dirname, resolve } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
 import express from "express";
 import { createMainApiHandler, RUNTIME_CONFIG_MISSING } from "./vercel-main-api.js";
 
@@ -89,4 +93,42 @@ test("main API handler delegates to a healthy app without changing the response"
 
   assert.equal(response.status, 200);
   assert.deepEqual(response.body, { ok: true, persistence: "memory" });
+});
+
+test("Vercel API entry emits Node ESM-resolvable relative imports", async () => {
+  const entryPath = fileURLToPath(new URL("./vercel-main-api-entry.ts", import.meta.url));
+  const result = await build({
+    absWorkingDir: dirname(dirname(entryPath)),
+    entryPoints: [entryPath],
+    bundle: false,
+    write: false,
+    platform: "node",
+    format: "esm",
+    target: "node20",
+    logLevel: "silent",
+  });
+
+  const code = result.outputFiles[0].text;
+  const specifiers = [...code.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)["'](\.{1,2}\/[^"']+)["']/g)]
+    .map((match) => match[1]);
+
+  assert.ok(specifiers.length > 0, "entry should have relative imports");
+  assert.match(code, /import\(\s*["']\.\/create-app\.js["']\s*\)/);
+
+  for (const specifier of specifiers) {
+    assert.match(
+      specifier,
+      /\.(?:js|mjs|cjs|json)$/,
+      `Vercel ESM cannot resolve an extensionless relative import: ${specifier}`,
+    );
+
+    const emittedPath = resolve(dirname(entryPath), specifier);
+    const sourcePath = emittedPath.endsWith(".js")
+      ? emittedPath.replace(/\.js$/, ".ts")
+      : emittedPath;
+    assert.ok(
+      existsSync(sourcePath),
+      `compiled import target does not exist in source: ${specifier} -> ${sourcePath}`,
+    );
+  }
 });

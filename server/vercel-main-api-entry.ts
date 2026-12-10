@@ -13,6 +13,9 @@ import { createMainApiHandler } from "./vercel-main-api.js";
  * requests keep working even if the rewrite is ever reordered.
  */
 export default createMainApiHandler(async () => {
-  const { createApiApp } = await import("./create-app");
+  // Vercel runs this file as native ESM. The specifier must be fully
+  // resolvable at runtime; an extensionless "./create-app" fails with
+  // ERR_MODULE_NOT_FOUND before the lazy 503 wrapper can start the app.
+  const { createApiApp } = await import("./create-app.js");
   return createApiApp();
 });
