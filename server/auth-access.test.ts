@@ -21,7 +21,7 @@ import type { Express } from "express";
 
 process.env.JWT_SECRET = "ci-test-jwt-secret-key-value-32chars";
 process.env.NODE_ENV = "test";
-delete process.env.DATABASE_URL;
+delete process.env.SUPABASE_DATABASE_URL;
 delete process.env.GOOGLE_CLIENT_ID;
 delete process.env.GOOGLE_CLIENT_SECRET;
 delete process.env.KNOUX_GOOGLE_OAUTH_CLIENT_PATH;

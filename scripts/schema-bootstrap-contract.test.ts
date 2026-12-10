@@ -95,6 +95,26 @@ describe("schema bootstrap", () => {
     }
   });
 
+  it("bootstraps the same RLS lockdown the migrations declare", () => {
+    const rlsTables = new Set<string>();
+    for (const file of migrationFiles) {
+      const sql = readFileSync(join(migrationsDir, file), "utf8");
+      for (const table of namesIn(sql, /ALTER TABLE\s+public\.([a-z_]+)\s+ENABLE ROW LEVEL SECURITY/g)) {
+        rlsTables.add(table);
+      }
+    }
+    assert.ok(rlsTables.size >= 11, `expected at least 11 RLS tables, found ${rlsTables.size}`);
+    for (const table of rlsTables) {
+      assert.match(
+        bootstrapSql,
+        new RegExp(`ALTER TABLE public\\.${table} ENABLE ROW LEVEL SECURITY`),
+        `bootstrap is missing the RLS lockdown for ${table}`,
+      );
+    }
+    assert.match(bootstrapSql, /REVOKE ALL PRIVILEGES ON TABLE[\s\S]*public\.users/);
+    assert.match(bootstrapSql, /REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public/);
+  });
+
   it("keeps every statement idempotent", () => {
     for (const migration of BOOTSTRAP_MIGRATIONS) {
       for (const statement of migration.statements) {
@@ -104,7 +124,10 @@ describe("schema bootstrap", () => {
           normalized.startsWith("CREATE INDEX IF NOT EXISTS") ||
           normalized.startsWith("CREATE UNIQUE INDEX IF NOT EXISTS") ||
           normalized.startsWith("DROP INDEX IF EXISTS") ||
-          normalized.startsWith("ALTER TABLE") && normalized.includes("ADD COLUMN IF NOT EXISTS");
+          normalized.startsWith("DO $$") ||
+          normalized.startsWith("REVOKE ") ||
+          normalized.startsWith("ALTER TABLE") && normalized.includes("ADD COLUMN IF NOT EXISTS") ||
+          normalized.startsWith("ALTER TABLE") && normalized.includes("ENABLE ROW LEVEL SECURITY");
         assert.ok(
           guarded,
           `${migration.name} contains a non-idempotent statement: ${statement.slice(0, 80)}`,
@@ -114,26 +137,26 @@ describe("schema bootstrap", () => {
   });
 
   it("is a no-op in memory mode and never opens a connection", async () => {
-    const previous = process.env.DATABASE_URL;
-    delete process.env.DATABASE_URL;
+    const previous = process.env.SUPABASE_DATABASE_URL;
+    delete process.env.SUPABASE_DATABASE_URL;
     try {
       await ensureDatabaseSchema();
     } finally {
-      if (previous !== undefined) process.env.DATABASE_URL = previous;
+      if (previous !== undefined) process.env.SUPABASE_DATABASE_URL = previous;
     }
   });
 
   it("fails fast instead of half-seeding when the schema cannot be applied", async () => {
-    // A syntactically valid but unreachable Neon endpoint: the bootstrap must
+    // A syntactically valid but unreachable Supabase PostgreSQL endpoint: the bootstrap must
     // reject, so the content API reports the real cause rather than serving
     // an empty store.
-    const previous = process.env.DATABASE_URL;
-    process.env.DATABASE_URL = "postgresql://user:pass@127.0.0.1:1/none";
+    const previous = process.env.SUPABASE_DATABASE_URL;
+    process.env.SUPABASE_DATABASE_URL = "postgresql://user:pass@127.0.0.1:1/none";
     try {
       await assert.rejects(ensureDatabaseSchema());
     } finally {
-      if (previous === undefined) delete process.env.DATABASE_URL;
-      else process.env.DATABASE_URL = previous;
+      if (previous === undefined) delete process.env.SUPABASE_DATABASE_URL;
+      else process.env.SUPABASE_DATABASE_URL = previous;
     }
   });
 });

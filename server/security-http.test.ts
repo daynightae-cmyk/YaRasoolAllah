@@ -6,7 +6,7 @@ import type { Express } from "express";
 
 process.env.JWT_SECRET = "ci-test-jwt-secret-key-value-32chars";
 process.env.NODE_ENV = "test";
-delete process.env.DATABASE_URL;
+delete process.env.SUPABASE_DATABASE_URL;
 
 const { createApiApp } = await import("./create-app");
 const { DEMO_ENDPOINT_GONE } = await import("./legacy-endpoints");
@@ -39,12 +39,14 @@ test("production cannot opt into ephemeral persistence", () => {
   const previousNodeEnv = process.env.NODE_ENV;
   const previousOverride = process.env.ALLOW_EPHEMERAL_PERSISTENCE;
   const previousCi = process.env.CI;
+  const previousDatabaseUrl = process.env.DATABASE_URL;
   try {
     process.env.NODE_ENV = "production";
     process.env.ALLOW_EPHEMERAL_PERSISTENCE = "1";
     delete process.env.CI;
+    delete process.env.SUPABASE_DATABASE_URL;
     delete process.env.DATABASE_URL;
-    assert.throws(() => getPersistenceMode(), /DATABASE_URL is required in production/);
+    assert.throws(() => getPersistenceMode(), /SUPABASE_DATABASE_URL is required in production/);
     process.env.CI = "true";
     assert.equal(getPersistenceMode(), "memory");
   } finally {
@@ -53,6 +55,8 @@ test("production cannot opt into ephemeral persistence", () => {
     else process.env.ALLOW_EPHEMERAL_PERSISTENCE = previousOverride;
     if (previousCi === undefined) delete process.env.CI;
     else process.env.CI = previousCi;
+    if (previousDatabaseUrl === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = previousDatabaseUrl;
   }
 });
 

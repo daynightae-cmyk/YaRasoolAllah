@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /**
- * A bare `.env` holding DATABASE_URL/JWT_SECRET must never be committable.
+ * A bare `.env` holding SUPABASE_DATABASE_URL/JWT_SECRET must never be committable.
  * `git check-ignore` reports the real rule git would apply (it does not need the
  * file to exist), so this proves the boundary rather than just the text.
  */

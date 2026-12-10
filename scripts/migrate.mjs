@@ -1,100 +1,126 @@
 /**
- * migrate.mjs — applies the SQL migrations in order.
+ * Applies the repository PostgreSQL migrations in order.
  *
- * The repository keeps its schema as plain SQL (migrations/*.sql) so the
- * exact DDL that runs against Postgres is reviewable. This runner applies
- * every migration file that has not been applied yet, in filename order,
- * inside a transaction, and records what it applied.
- *
- * Usage:
- *   DATABASE_URL=... node scripts/migrate.mjs            # apply pending
- *   DATABASE_URL=... node scripts/migrate.mjs --status   # list only
- *
- * Nothing is applied without DATABASE_URL, and no secret is ever printed.
+ * Uses Supabase CA-verified TLS. SUPABASE_DATABASE_URL and SUPABASE_CA_CERT
+ * must be present; never falls back to unverified SSL or prints credentials.
  */
+import { X509Certificate } from "node:crypto";
+import { Pool } from "pg";
 import { readdir, readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { neon } from "@neondatabase/serverless";
+import { splitSqlStatements } from "./sql-statements.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const migrationsDir = join(root, "migrations");
 const statusOnly = process.argv.includes("--status");
+const rawUrl = process.env.SUPABASE_DATABASE_URL?.trim();
+const rawCa = process.env.SUPABASE_CA_CERT?.trim();
 
-const url = process.env.DATABASE_URL?.trim();
-if (!url) {
-  console.error(
-    "migrate: DATABASE_URL is not set.\n" +
-      "Set it to your Postgres connection string (Neon/Supabase/etc.) and run again.",
-  );
+if (!rawUrl || !rawCa) {
+  console.error("migrate: SUPABASE_DATABASE_URL and SUPABASE_CA_CERT are required.");
   process.exit(2);
 }
 
-const sql = neon(url);
-
-/**
- * Split a migration file into single statements. The repository's migrations
- * never put a semicolon or a `--` inside a string literal, which is what makes
- * this simple splitter safe; a future migration that needs one should move to
- * a migration tool instead of loosening this.
- */
-function splitStatements(body) {
-  return body
-    .split("\n")
-    .map((line) => line.replace(/--.*$/, ""))
-    .join("\n")
-    .split(";")
-    .map((statement) => statement.trim())
-    .filter(Boolean);
+let ca;
+try {
+  ca = rawCa.replaceAll("\\n", "\n");
+  if (!new X509Certificate(ca).ca) throw new Error("not a CA certificate");
+} catch {
+  console.error("migrate: SUPABASE_CA_CERT must contain a valid CA certificate in PEM format.");
+  process.exit(2);
 }
 
-const files = (await readdir(migrationsDir))
-  .filter((name) => name.endsWith(".sql"))
-  .sort();
-
-await sql`
-  CREATE TABLE IF NOT EXISTS schema_migrations (
-    name text PRIMARY KEY,
-    applied_at timestamp NOT NULL DEFAULT now()
-  )
-`;
-
-const appliedRows = await sql`SELECT name FROM schema_migrations`;
-const applied = new Set(appliedRows.map((row) => row.name));
-
-let pending = 0;
-for (const name of files) {
-  const state = applied.has(name) ? "applied" : "pending";
-  if (state === "pending") pending += 1;
-  console.log(`${name.padEnd(38)} ${state}`);
+let parsedUrl;
+try {
+  parsedUrl = new URL(rawUrl);
+  if (!["postgres:", "postgresql:"].includes(parsedUrl.protocol)) {
+    throw new Error("unsupported protocol");
+  }
+} catch {
+  console.error("migrate: SUPABASE_DATABASE_URL must be a valid PostgreSQL URL.");
+  process.exit(2);
 }
 
-if (statusOnly) {
-  console.log(`\n${files.length} migration(s), ${pending} pending.`);
-  process.exit(0);
+for (const key of ["sslmode", "sslrootcert", "sslcert", "sslkey", "sslpassword"]) {
+  parsedUrl.searchParams.delete(key);
 }
 
-if (pending === 0) {
-  console.log("\nNothing to apply — the database is already up to date.");
-  process.exit(0);
-}
+const pool = new Pool({
+  connectionString: parsedUrl.toString(),
+  ssl: { ca, rejectUnauthorized: true },
+  max: 1,
+  connectionTimeoutMillis: 10_000,
+  idleTimeoutMillis: 20_000,
+});
 
-for (const name of files) {
-  if (applied.has(name)) continue;
-  const body = await readFile(join(migrationsDir, name), "utf8");
-  console.log(`\napplying ${name}…`);
+async function main() {
   try {
-    const statements = splitStatements(body);
-    if (statements.length === 0) throw new Error("migration contains no statements");
-    // One HTTP round trip, one transaction: a migration either lands whole or
-    // not at all.
-    await sql.transaction(statements.map((statement) => sql(statement)));
-    await sql`INSERT INTO schema_migrations (name) VALUES (${name})`;
-    console.log(`applied ${name} (${statements.length} statements)`);
+    const files = (await readdir(migrationsDir))
+      .filter((name) => name.endsWith(".sql"))
+      .sort();
+
+    await pool.query(
+      "CREATE TABLE IF NOT EXISTS public.schema_migrations (name text PRIMARY KEY, applied_at timestamp NOT NULL DEFAULT now())",
+    );
+
+    const appliedResult = await pool.query("SELECT name FROM public.schema_migrations");
+    const applied = new Set(appliedResult.rows.map((row) => String(row.name)));
+
+    let pending = 0;
+    for (const name of files) {
+      const state = applied.has(name) ? "applied" : "pending";
+      if (state === "pending") pending += 1;
+      console.log(name.padEnd(38) + " " + state);
+    }
+
+    if (statusOnly) {
+      console.log("\n" + files.length + " migration(s), " + pending + " pending.");
+      return;
+    }
+
+    if (pending === 0) {
+      console.log("\nNothing to apply — the database is already up to date.");
+      return;
+    }
+
+    const client = await pool.connect();
+    try {
+      for (const name of files) {
+        if (applied.has(name)) continue;
+
+        const body = await readFile(join(migrationsDir, name), "utf8");
+        const statements = splitSqlStatements(body);
+        if (statements.length === 0) throw new Error(name + " contains no statements");
+
+        console.log("\napplying " + name + "…");
+        try {
+          await client.query("BEGIN");
+          for (const statement of statements) await client.query(statement);
+          await client.query(
+            "INSERT INTO public.schema_migrations (name) VALUES ($1)",
+            [name],
+          );
+          await client.query("COMMIT");
+          console.log("applied " + name + " (" + statements.length + " statements)");
+        } catch (error) {
+          await client.query("ROLLBACK").catch(() => undefined);
+          console.error("FAILED " + name + ":", error?.message ?? error);
+          process.exitCode = 1;
+          return;
+        }
+      }
+
+      console.log("\nAll migrations applied.");
+    } finally {
+      client.release();
+    }
   } catch (error) {
-    console.error(`FAILED ${name}:`, error?.message ?? error);
-    process.exit(1);
+    console.error("migrate failed:", error?.message ?? error);
+    process.exitCode = 1;
+  } finally {
+    await pool.end().catch(() => undefined);
   }
 }
 
-console.log("\nAll migrations applied.");
+await main();

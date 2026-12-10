@@ -65,6 +65,10 @@ describe("IIIF URL and upstream resource policy", () => {
   it("accepts only exact HTTPS provider hosts without credentials or custom ports", () => {
     assert.equal(validatedIiifSource(GALLICA_MANIFEST)?.provider, "BnF Gallica");
     assert.equal(validatedIiifSource(QDL_MANIFEST)?.provider, "Qatar Digital Library");
+    assert.equal(
+      validatedIiifSource("https://iiif.archive.org/iiif/3/MS.ARA.94/manifest.json")?.provider,
+      "Internet Archive",
+    );
     for (const rejected of [
       "http://gallica.bnf.fr/manifest",
       "https://gallica.bnf.fr.evil.example/manifest",
@@ -81,10 +85,18 @@ describe("IIIF URL and upstream resource policy", () => {
     const manifest = normalizeIiifManifest(payload());
     assert.equal(validateIiifManifestResources(manifest, source), manifest);
 
+    // The Internet Archive publishes its Public Domain Mark over plain HTTP;
+    // known rights hosts are accepted and upgraded, while image URLs never are.
+    const upgraded = validateIiifManifestResources(
+      { ...manifest, rights: "http://creativecommons.org/publicdomain/mark/1.0/" },
+      source,
+    );
+    assert.equal(upgraded.rights, "http://creativecommons.org/publicdomain/mark/1.0/");
+
     for (const unsafe of [
       { ...manifest, canvases: [{ ...manifest.canvases[0], imageService: "http://gallica.bnf.fr/iiif/image-1" }] },
       { ...manifest, canvases: [{ ...manifest.canvases[0], imageUrl: "https://evil.example/image.jpg" }] },
-      { ...manifest, rights: "http://creativecommons.org/publicdomain/mark/1.0/" },
+      { ...manifest, rights: "http://evil.example/license" },
       { ...manifest, rights: "https://evil.example/license" },
     ]) {
       assert.throws(

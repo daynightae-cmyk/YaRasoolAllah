@@ -8,7 +8,7 @@
  *   node scripts/verify-db-persistence.mjs
  *
  * Behaviour:
- *  - With no DATABASE_URL / JWT_SECRET it reports BLOCKED and exits 0, so it is
+ *  - With no SUPABASE_DATABASE_URL / JWT_SECRET it reports BLOCKED and exits 0, so it is
  *    CI-safe: absence of an authorized production connection is a known state,
  *    not a failure. It NEVER fabricates a pass.
  *  - With both set it starts the production server, registers a reader, restarts
@@ -26,7 +26,7 @@ const evidenceDir = join(repoRoot, "artifacts", "db-persistence");
 const PORT = Number(process.env.VERIFY_PORT ?? 3210);
 const BASE = `http://127.0.0.1:${PORT}`;
 
-const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
+const databaseUrl = process.env.SUPABASE_DATABASE_URL?.trim() ?? "";
 const jwtSecret = process.env.JWT_SECRET?.trim() ?? "";
 
 const report = {
@@ -73,7 +73,7 @@ function startServer() {
     env: {
       ...process.env,
       NODE_ENV: "production",
-      DATABASE_URL: databaseUrl,
+      SUPABASE_DATABASE_URL: databaseUrl,
       JWT_SECRET: jwtSecret,
       PORT: String(PORT),
     },
@@ -104,20 +104,20 @@ async function main() {
   if (!databaseUrl || !jwtSecret) {
     report.status = "blocked";
     report.reason =
-      "DATABASE_URL and/or JWT_SECRET are absent. No authorized production " +
+      "SUPABASE_DATABASE_URL and/or JWT_SECRET are absent. No authorized production " +
       "connection is available, so durable persistence cannot be exercised. " +
       "Production keeps failing closed (RUNTIME_CONFIG_MISSING).";
     report.steps.push({
       name: "config present",
       ok: null,
-      detail: "DATABASE_URL/JWT_SECRET absent — BLOCKED",
+      detail: "SUPABASE_DATABASE_URL/JWT_SECRET absent — BLOCKED",
     });
     writeReport();
     console.log(`\nDB persistence verify: BLOCKED — ${report.reason}`);
     process.exit(0);
   }
 
-  step("config present", true, "DATABASE_URL and JWT_SECRET set");
+  step("config present", true, "SUPABASE_DATABASE_URL and JWT_SECRET set");
 
   let server = startServer();
   try {
@@ -127,7 +127,10 @@ async function main() {
     step("boot 1 health", mode === "postgres", `persistence=${mode}`);
     if (mode !== "postgres") throw new Error(`expected postgres, got ${mode}`);
 
-    const unique = `reader-${Date.now()}`;
+    const unique = process.env.VERIFY_USERNAME?.trim() || `reader-${Date.now()}`;
+    if (!/^[a-zA-Z0-9._-]{3,40}$/.test(unique)) {
+      throw new Error("VERIFY_USERNAME must be 3-40 safe ASCII characters.");
+    }
     const registered = await fetch(`${BASE}/api/register`, {
       method: "POST",
       headers: { "content-type": "application/json" },

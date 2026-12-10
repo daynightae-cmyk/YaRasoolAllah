@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { Link } from "wouter";
 import { LibraryBig, LoaderCircle } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { LibraryHub } from "@/visual-golden/components/library/LibraryHub";
@@ -6,6 +7,7 @@ import { CatalogShelfHall } from "@/visual-golden/components/library/CatalogShel
 import { LibraryCatalog } from "@/visual-golden/components/library/LibraryCatalog";
 import { CatalogReadingChamber } from "@/visual-golden/components/library/CatalogReadingChamber";
 import { LibraryLivingShelf } from "@/visual-golden/components/library/LibraryLivingShelf";
+import { LibraryWorkDetail } from "@/visual-golden/components/library/LibraryWorkDetail";
 import {
   LibraryCategoryChips,
   type LibraryCategoryChip,
@@ -462,6 +464,75 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
       onOpenReader={(work) => openReader(work as CatalogWork)}
     />
   );
+
+  // A deep link resolves the record against the same loaded catalog the
+  // shelves use. Exact ids win; an OpenITI URI or a digital-version id is
+  // accepted as the same work so old links keep working.
+  const routeWork = useMemo(() => {
+    if (!initialWorkId || !payload) return null;
+    const needle = initialWorkId.trim();
+    return payload.works.find((work) =>
+      work.id === needle
+      || work.openitiUri === needle
+      || work.digital?.id === needle
+    ) ?? null;
+  }, [initialWorkId, payload]);
+
+  // Related works are real catalog neighbours in the same subject. Governed
+  // reading copies come first, then the remaining records by title; nothing is
+  // generated and the current record never links to itself.
+  const relatedWorks = useMemo(() => {
+    if (!routeWork || !payload) return [];
+    const locale = lang === "ar" ? "ar" : "en";
+    return payload.works
+      .filter((candidate) =>
+        candidate.id !== routeWork.id
+        && candidate.category === routeWork.category
+        && (candidate.titleAr || candidate.titleEn)
+      )
+      .sort((left, right) => {
+        const leftReadable = canReadTextInside(left) ? 1 : 0;
+        const rightReadable = canReadTextInside(right) ? 1 : 0;
+        if (leftReadable !== rightReadable) return rightReadable - leftReadable;
+        return (left.titleAr || left.titleEn || "").localeCompare(
+          right.titleAr || right.titleEn || "",
+          locale,
+        );
+      })
+      .slice(0, 6);
+  }, [lang, payload, routeWork]);
+
+  const workDetailContent = initialWorkId ? (
+    payload ? (
+      routeWork ? (
+        <LibraryWorkDetail
+          work={routeWork}
+          payload={payload}
+          related={relatedWorks}
+          onOpenReader={openReader}
+        />
+      ) : (
+        <section className={styles.catalogState} role="alert">
+          <LibraryBig size={26} aria-hidden="true" />
+          <h2>{lang === "ar" ? "السجل غير موجود" : "Record not found"}</h2>
+          <p>
+            {lang === "ar"
+              ? "لا يوجد عمل بهذا المعرّف في إصدار الفهرس الحالي."
+              : "No work with this identifier exists in the current catalog release."}
+          </p>
+          <Link href="/library" className={styles.retryLink}>
+            {lang === "ar" ? "العودة إلى المكتبة" : "Back to Library"}
+          </Link>
+        </section>
+      )
+    ) : (
+      <section className={styles.catalogState} role="status">
+        <LoaderCircle className={styles.spinner} size={26} aria-hidden="true" />
+        <h2>{labels.loading}</h2>
+        <p>{labels.loadingHint}</p>
+      </section>
+    )
+  ) : null;
 
   const libraryContent = (
     <div className={styles.page}>

@@ -17,7 +17,7 @@ type MainApiHandler = (
 /**
  * Vercel evaluates the API entry at module load. Importing the main app pulls
  * in storage initialization, which throws in production when `JWT_SECRET` or
- * `DATABASE_URL` is absent. Without this wrapper, every request becomes an
+ * `SUPABASE_DATABASE_URL` is absent. Without this wrapper, every request becomes an
  * opaque `FUNCTION_INVOCATION_FAILED` 500.
  *
  * The factory is therefore resolved lazily and failures are cached. A missing

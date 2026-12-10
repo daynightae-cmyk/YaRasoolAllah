@@ -1,0 +1,299 @@
+{
+  "metrics": {
+    "ar-1672x941": {
+      "lang": "ar",
+      "hub": {
+        "x": 280,
+        "y": 101,
+        "w": 1178,
+        "h": 643
+      },
+      "plaque": {
+        "x": 618,
+        "y": 123,
+        "w": 820,
+        "h": 283
+      },
+      "search": {
+        "x": 618,
+        "y": 424,
+        "w": 820,
+        "h": 57
+      },
+      "portals": {
+        "x": 618,
+        "y": 499,
+        "w": 820,
+        "h": 162
+      },
+      "portalCount": 8,
+      "rail": {
+        "x": 299,
+        "y": 123,
+        "w": 300,
+        "h": 369
+      },
+      "actions": {
+        "x": 299,
+        "y": 680,
+        "w": 1139,
+        "h": 64
+      },
+      "title": "المكتبة الإسلامية الرقمية",
+      "scrollW": 1672,
+      "scrollH": 4202,
+      "viewportW": 1672
+    },
+    "en-1672x941": {
+      "lang": "en",
+      "hub": {
+        "x": 280,
+        "y": 197,
+        "w": 1178,
+        "h": 643
+      },
+      "plaque": {
+        "x": 299,
+        "y": 219,
+        "w": 820,
+        "h": 283
+      },
+      "search": {
+        "x": 299,
+        "y": 520,
+        "w": 820,
+        "h": 57
+      },
+      "portals": {
+        "x": 299,
+        "y": 595,
+        "w": 820,
+        "h": 162
+      },
+      "portalCount": 8,
+      "rail": {
+        "x": 1138,
+        "y": 219,
+        "w": 300,
+        "h": 389
+      },
+      "actions": {
+        "x": 299,
+        "y": 776,
+        "w": 1139,
+        "h": 64
+      },
+      "title": "The Islamic Digital Library",
+      "scrollW": 1672,
+      "scrollH": 4390,
+      "viewportW": 1672
+    },
+    "ar-1440x1000": {
+      "lang": "ar",
+      "hub": {
+        "x": 280,
+        "y": 101,
+        "w": 946,
+        "h": 625
+      },
+      "plaque": {
+        "x": 618,
+        "y": 123,
+        "w": 588,
+        "h": 283
+      },
+      "search": {
+        "x": 618,
+        "y": 424,
+        "w": 588,
+        "h": 57
+      },
+      "portals": {
+        "x": 618,
+        "y": 499,
+        "w": 588,
+        "h": 144
+      },
+      "portalCount": 8,
+      "rail": {
+        "x": 299,
+        "y": 123,
+        "w": 300,
+        "h": 369
+      },
+      "actions": {
+        "x": 299,
+        "y": 663,
+        "w": 907,
+        "h": 64
+      },
+      "title": "المكتبة الإسلامية الرقمية",
+      "scrollW": 1440,
+      "scrollH": 4326,
+      "viewportW": 1440
+    },
+    "ar-390x844": {
+      "lang": "ar",
+      "hub": {
+        "x": 0,
+        "y": 101,
+        "w": 390,
+        "h": 1839
+      },
+      "plaque": {
+        "x": 9,
+        "y": 112,
+        "w": 372,
+        "h": 229
+      },
+      "search": {
+        "x": 9,
+        "y": 353,
+        "w": 372,
+        "h": 57
+      },
+      "portals": {
+        "x": 9,
+        "y": 421,
+        "w": 372,
+        "h": 1031
+      },
+      "portalCount": 8,
+      "rail": {
+        "x": 9,
+        "y": 1463,
+        "w": 372,
+        "h": 361
+      },
+      "actions": {
+        "x": 9,
+        "y": 1835,
+        "w": 372,
+        "h": 105
+      },
+      "title": "المكتبة الإسلامية الرقمية",
+      "scrollW": 390,
+      "scrollH": 844,
+      "viewportW": 390
+    },
+    "en-390x844": {
+      "lang": "en",
+      "hub": {
+        "x": 0,
+        "y": 318,
+        "w": 390,
+        "h": 1861
+      },
+      "plaque": {
+        "x": 9,
+        "y": 329,
+        "w": 372,
+        "h": 251
+      },
+      "search": {
+        "x": 9,
+        "y": 591,
+        "w": 372,
+        "h": 57
+      },
+      "portals": {
+        "x": 9,
+        "y": 660,
+        "w": 372,
+        "h": 1031
+      },
+      "portalCount": 8,
+      "rail": {
+        "x": 9,
+        "y": 1702,
+        "w": 372,
+        "h": 361
+      },
+      "actions": {
+        "x": 9,
+        "y": 2074,
+        "w": 372,
+        "h": 105
+      },
+      "title": "The Islamic Digital Library",
+      "scrollW": 390,
+      "scrollH": 844,
+      "viewportW": 390
+    },
+    "ar-1672x941-full": {
+      "lang": "ar",
+      "hub": {
+        "x": 280,
+        "y": 101,
+        "w": 1178,
+        "h": 643
+      },
+      "plaque": {
+        "x": 618,
+        "y": 123,
+        "w": 820,
+        "h": 283
+      },
+      "search": {
+        "x": 618,
+        "y": 424,
+        "w": 820,
+        "h": 57
+      },
+      "portals": {
+        "x": 618,
+        "y": 499,
+        "w": 820,
+        "h": 162
+      },
+      "portalCount": 8,
+      "rail": {
+        "x": 299,
+        "y": 123,
+        "w": 300,
+        "h": 369
+      },
+      "actions": {
+        "x": 299,
+        "y": 680,
+        "w": 1139,
+        "h": 64
+      },
+      "title": "المكتبة الإسلامية الرقمية",
+      "scrollW": 1672,
+      "scrollH": 4202,
+      "viewportW": 1672
+    },
+    "gallery-ar-1672x941": {
+      "cards": 3,
+      "providers": [
+        {
+          "provider": "Internet Archive · BULAC",
+          "title": "مصحف مخطوط كامل من مجموعة BULAC",
+          "state": "فحص مباشر عند الفتح"
+        },
+        {
+          "provider": "BnF Gallica",
+          "title": "مخطوط مصور من مكتبة غاليكا",
+          "state": "آخر حالة معروفة: HTTP 403"
+        },
+        {
+          "provider": "Qatar Digital Library",
+          "title": "مخطوط من مكتبة قطر الرقمية",
+          "state": "آخر حالة معروفة: HTTP 403"
+        }
+      ]
+    },
+    "reader-ar-1672x941": {
+      "opened": true,
+      "title": "قرآن Coran",
+      "imageSrc": "https://iiif.archive.org/image/iiif/3/MS.ARA.94%2FBULAC_MS_ARA_94_jp2.zip%2FBULAC_MS_ARA_94_jp2%2FBULAC_MS_ARA_94_0000.jp2/full/899,/0/default.jpg",
+      "imageLoaded": false,
+      "naturalWidth": 0,
+      "pageLabel": null,
+      "status": "جارٍ تحميل صورة الصفحة من المزود…",
+      "buttons": 3
+    }
+  },
+  "consoleErrors": []
+}

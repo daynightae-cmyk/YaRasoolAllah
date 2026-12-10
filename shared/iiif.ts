@@ -71,10 +71,16 @@ function serviceId(value: unknown): string | undefined {
     ?? serviceId(object.service);
 }
 
-export function buildIiifImageUrl(imageService: string, width = 1600): string {
+export function buildIiifImageUrl(imageService: string, width = 1600, nativeWidth?: number): string {
   const service = imageService.trim().replace(/\/+$/, "").replace(/\/info\.json$/, "");
   const requestedWidth = Number.isFinite(width) ? Math.round(width) : 1600;
-  const safeWidth = Math.min(4096, Math.max(64, requestedWidth));
+  let safeWidth = Math.min(4096, Math.max(64, requestedWidth));
+  // IIIF Image API v3 requires a ^ prefix for any scale above 100%. Requesting
+  // a width larger than the source is both wasteful and a 400 on compliant
+  // servers (the Internet Archive returns 899×3839 folios), so cap at native.
+  if (Number.isFinite(nativeWidth) && (nativeWidth as number) > 0) {
+    safeWidth = Math.min(safeWidth, Math.floor(nativeWidth as number));
+  }
   return `${service}/full/${safeWidth},/0/default.jpg`;
 }
 
@@ -95,13 +101,14 @@ function normalizeV2Canvas(raw: unknown, index: number): IiifCanvas | null {
     const imageService = serviceId(resource.service);
     const resourceUrl = stringValue(resource["@id"]) ?? stringValue(resource.id);
     if (!imageService && !resourceUrl) continue;
+    const width = positiveDimension(canvas.width);
     return {
       id: stringValue(canvas["@id"]) ?? stringValue(canvas.id) ?? `iiif-canvas-v2-${index + 1}`,
       label: firstString(canvas.label) ?? `Page ${index + 1}`,
-      width: positiveDimension(canvas.width),
+      width,
       height: positiveDimension(canvas.height),
       imageService,
-      imageUrl: imageService ? buildIiifImageUrl(imageService) : resourceUrl,
+      imageUrl: imageService ? buildIiifImageUrl(imageService, 1600, width) : resourceUrl,
     };
   }
   return null;
@@ -132,13 +139,14 @@ function normalizeV3Canvas(raw: unknown, index: number): IiifCanvas | null {
         const imageService = serviceId(body.service);
         const bodyUrl = stringValue(body.id) ?? stringValue(body["@id"]);
         if (!imageService && !bodyUrl) continue;
+        const width = positiveDimension(canvas.width);
         return {
           id: stringValue(canvas.id) ?? stringValue(canvas["@id"]) ?? `iiif-canvas-v3-${index + 1}`,
           label: firstString(canvas.label) ?? `Page ${index + 1}`,
-          width: positiveDimension(canvas.width),
+          width,
           height: positiveDimension(canvas.height),
           imageService,
-          imageUrl: imageService ? buildIiifImageUrl(imageService) : bodyUrl,
+          imageUrl: imageService ? buildIiifImageUrl(imageService, 1600, width) : bodyUrl,
         };
       }
     }

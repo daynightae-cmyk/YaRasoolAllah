@@ -2,7 +2,7 @@
  * Runtime schema bootstrap.
  *
  * The canonical schema lives in `migrations/*.sql` and is applied with
- * `npm run db:migrate` wherever a shell and DATABASE_URL exist. A serverless
+ * `npm run db:migrate` wherever a shell and SUPABASE_DATABASE_URL exist. A serverless
  * deployment has neither, so this module replays the exact same idempotent
  * DDL (CREATE TABLE / CREATE UNIQUE INDEX / ADD COLUMN IF NOT EXISTS) before
  * the first seed. Without it a fresh database answers every content request
@@ -18,7 +18,7 @@
  * unique index in `migrations/` is missing here.
  */
 
-import { neon } from "@neondatabase/serverless";
+import { getDbPool } from "./db.js";
 import { getPersistenceMode } from "./env.js";
 
 export interface BootstrapMigration {
@@ -192,6 +192,52 @@ export const BOOTSTRAP_MIGRATIONS: BootstrapMigration[] = [
         ON knowledge_entries (content_key)`,
     ],
   },
+  {
+    name: "0006_rls_lockdown.sql",
+    statements: [
+      // Supabase provisions anon/authenticated; a plain PostgreSQL does not.
+      // CREATE ROLE has no IF NOT EXISTS, so guard it in a DO block.
+      `DO $$
+       BEGIN
+         IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+           CREATE ROLE anon NOLOGIN;
+         END IF;
+         IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+           CREATE ROLE authenticated NOLOGIN;
+         END IF;
+       END
+       $$`,
+      // Deny-all posture: RLS enabled with no policies. The application
+      // connects as the table owner and bypasses RLS.
+      `ALTER TABLE public.users ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.progress ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.bookmarks ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.prayer_times ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.quran_surahs ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.quran_ayahs ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.hadith_collections ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.hadith_records ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.knowledge_entries ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.content_reviews ENABLE ROW LEVEL SECURITY`,
+      `ALTER TABLE public.schema_migrations ENABLE ROW LEVEL SECURITY`,
+      `REVOKE ALL PRIVILEGES ON TABLE
+         public.users,
+         public.progress,
+         public.bookmarks,
+         public.prayer_times,
+         public.content_reviews,
+         public.schema_migrations
+       FROM anon, authenticated`,
+      `REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON TABLE
+         public.quran_surahs,
+         public.quran_ayahs,
+         public.hadith_collections,
+         public.hadith_records,
+         public.knowledge_entries
+       FROM anon, authenticated`,
+      `REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM anon, authenticated`,
+    ],
+  },
 ];
 
 let bootstrapPromise: Promise<void> | null = null;
@@ -213,32 +259,38 @@ export function ensureDatabaseSchema(): Promise<void> {
 }
 
 async function runBootstrap(): Promise<void> {
-  const url = process.env.DATABASE_URL?.trim();
-  if (!url) throw new Error("DATABASE_URL is required for postgres persistence.");
+  const pool = getDbPool();
+  const client = await pool.connect();
 
-  const sql = neon(url);
+  try {
+    await client.query("CREATE TABLE IF NOT EXISTS schema_migrations (name text PRIMARY KEY, applied_at timestamp NOT NULL DEFAULT now())");
 
-  await sql`
-    CREATE TABLE IF NOT EXISTS schema_migrations (
-      name text PRIMARY KEY,
-      applied_at timestamp NOT NULL DEFAULT now()
-    )
-  `;
+    const appliedRows = await client.query<{ name: string }>(
+      "SELECT name FROM schema_migrations",
+    );
+    const applied = new Set(appliedRows.rows.map((row) => String(row.name)));
 
-  const appliedRows = await sql`SELECT name FROM schema_migrations`;
-  const applied = new Set(appliedRows.map((row) => String(row.name)));
+    for (const migration of BOOTSTRAP_MIGRATIONS) {
+      if (applied.has(migration.name)) continue;
 
-  for (const migration of BOOTSTRAP_MIGRATIONS) {
-    if (applied.has(migration.name)) continue;
-    for (const statement of migration.statements) {
       try {
-        await sql(statement);
+        await client.query("BEGIN");
+        for (const statement of migration.statements) {
+          await client.query(statement);
+        }
+        await client.query(
+          "INSERT INTO schema_migrations (name) VALUES ($1) ON CONFLICT (name) DO NOTHING",
+          [migration.name],
+        );
+        await client.query("COMMIT");
+        console.log("[schema] applied " + migration.name);
       } catch (error: unknown) {
+        await client.query("ROLLBACK").catch(() => undefined);
         const detail = error instanceof Error ? error.message : String(error);
-        throw new Error(`schema bootstrap failed in ${migration.name}: ${detail}`);
+        throw new Error("schema bootstrap failed in " + migration.name + ": " + detail);
       }
     }
-    await sql`INSERT INTO schema_migrations (name) VALUES (${migration.name}) ON CONFLICT (name) DO NOTHING`;
-    console.log(`[schema] applied ${migration.name}`);
+  } finally {
+    client.release();
   }
 }

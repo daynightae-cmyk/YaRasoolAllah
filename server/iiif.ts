@@ -6,6 +6,7 @@ const manifestUrlSchema = z.string().url().max(800);
 const PROVIDERS = new Map<string, string>([
   ["gallica.bnf.fr", "BnF Gallica"],
   ["www.qdl.qa", "Qatar Digital Library"],
+  ["iiif.archive.org", "Internet Archive"],
 ]);
 const RIGHTS_HOSTS = new Set([
   "creativecommons.org",
@@ -33,10 +34,20 @@ export class IiifRequestError extends Error {
   }
 }
 
-function httpsUrl(raw: string, maxLength: number): URL | null {
+function httpsUrl(
+  raw: string,
+  maxLength: number,
+  allowInsecureRights = false,
+): URL | null {
   if (!raw || raw.length > maxLength) return null;
   try {
     const url = new URL(raw);
+    // Rights statements are frequently published over plain HTTP (the
+    // Internet Archive manifest does exactly this). Only the known rights
+    // hosts may be upgraded; everything the browser later loads stays HTTPS.
+    if (url.protocol === "http:" && allowInsecureRights) {
+      url.protocol = "https:";
+    }
     if (url.protocol !== "https:" || url.username || url.password) return null;
     if (url.port && url.port !== "443") return null;
     url.hash = "";
@@ -55,7 +66,7 @@ export function validatedIiifSource(raw: string): IiifSource | null {
 }
 
 function resourceUrl(raw: string, source: IiifSource, rights = false): URL | null {
-  const url = httpsUrl(raw, 4096);
+  const url = httpsUrl(raw, 4096, rights);
   if (!url) return null;
   const host = url.hostname.toLowerCase();
   if (PROVIDERS.get(host) === source.provider) return url;
