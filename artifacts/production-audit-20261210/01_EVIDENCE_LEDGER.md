@@ -250,3 +250,17 @@ curl -sS -D - https://www.yarasoolallah.it.com/data/library-catalog.v1.json -o N
 | E-115 | تحقق محلي | حالة واحدة `{"ok":true,"captured":1}` · المجموعة الكاملة `{"ok":true,"captured":44}` |
 
 التفاصيل: `evidence/ci-visual-golden/README.md`.
+
+---
+
+## O. إثبات الإغلاق على `b7a20204`
+
+| ID | الأمر / المسبار | النتيجة المسجلة |
+|---|---|---|
+| E-116 | `GET /repos/.../actions/runs?head_sha=b7a20204…` | `Quality Gates` = **success** · `Visual Golden Verify` = **success** (أول أخضر منذ `a0cb18e4`) |
+| E-117 | `curl /sitemap.xml` (إنتاج) | **200** · 3,798B |
+| E-118 | `curl -H "Accept-Encoding: br, gzip" /data/library-catalog.v1.json` (إنتاج) | 200 · `Content-Encoding: br` · **`Cache-Control: public, max-age=3600, stale-while-revalidate=86400`** |
+| E-119 | `curl /api/content/quran/translation?sura=1&translation=english_rwwad` (إنتاج) | **200** — عقد QuranEnc يعمل على دالة المحتوى العامة |
+| E-120 | `git rev-parse HEAD origin/main` | متطابقان `b7a202048928c58914dc510a450426445d08f676` |
+| E-121 | `git stash list` · `git branch -a` | 0 stashes · `main` + فرعان ريموتان قديمان |
+| E-122 | SHA النشر على Vercel | **BLOCKED_VERIFICATION** — لا `VERCEL_TOKEN`؛ السلوك مُثبت بالـcurl، لا الـSHA |
