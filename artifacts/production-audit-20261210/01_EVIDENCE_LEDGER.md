@@ -1,0 +1,196 @@
+# 01 — سجل الأدلة (Evidence Ledger)
+
+**القاعدة:** كل سطر هنا قابل لإعادة الإنتاج. لا يوجد في هذا الملف أي قيمة سرية.
+**نافذة القياس:** 2026-12-10 · 19:36–20:10 (+04).
+
+---
+
+## A. Git والحوكمة
+
+| ID | الأمر / المسبار | النتيجة المسجلة |
+|---|---|---|
+| E-01 | `git rev-parse HEAD main origin/main` | الثلاثة = `9e9f42d42a5cd3bde3ea30f1413990c9b6311ad6` |
+| E-02 | `git status --porcelain=v1 -b` | `## main...origin/main` — نظيف |
+| E-03 | `git worktree list` | worktree واحد: `K:/Knoux Projects/YaRasoolAllah/Base 9e9f42d4 [main]` |
+| E-04 | `git stash list` | فارغ |
+| E-05 | `git branch -avv` | `main` + فرعان ريموتان: `fix/google-oauth-default-redirect` (5b84378c)، `fix/vercel-api-entry-extension` (74d35743) |
+| E-06 | `git cherry main <branch>` | `-` للفرعين ⇒ **patch-equivalent**، لا عمل فريد |
+| E-07 | `git merge-base main <branch>` | `8418b0db` و`6e2b3982`؛ `main` يتقدم بـPR #138/#139 |
+| E-08 | `gh pr list --state open` | `[]` |
+| E-09 | `gh run list --limit 8` | Quality Gates + Visual Golden Verify = **success** على `9e9f42d4` (run 48545664019 / 48545663979) |
+| E-10 | `gh api repos/.../branches/main/protection` | **404 — Branch not protected** |
+
+---
+
+## B. بوابات الجودة المحلية
+
+| ID | الأمر | النتيجة |
+|---|---|---|
+| E-11 | `npm run check` | exit 0 |
+| E-12 | `npm run lint` | exit 0 · 0 أخطاء · 1 تحذير (`scripts/capture-library-parity.mjs:20 MANIFEST` غير مستخدم) |
+| E-13 | `npm run test:p0` | **1117 tests · 1117 pass · 0 fail** |
+| E-14 | `npm run build` | exit 0 · ~1m · server `dist/index.js` 3.6MB |
+| E-15 | `npm audit --omit=dev --json` | `critical=0 high=0 moderate=0 low=0` · 375 prod deps |
+| E-16 | `npm run test:mushaf` (عبر CI) | success على نفس SHA |
+| E-17 | `npm run validate:sources` | PASS: 21 source · 13 rights · 12 provider resources · 59 works · 150 digital versions · 20 provider policies · **0 rights-cleared audiobooks** · 45 children adaptations · **4 review-pending hadith samples** · **0 cleared media assets** |
+| E-18 | `npm run review:seerah` | **206 records** (101 event/58 people/32 places/15 sources) · **0/206 human signed** · technical verified 1527 · open 459 · N/A 116 · 47 records بعناصر تقنية مفتوحة |
+
+---
+
+## C. بناء الحزم (dist)
+
+| ID | القياس | النتيجة |
+|---|---|---|
+| E-19 | أكبر chunks | `review-gates` **10,540.62KB** (gzip 805.61KB) · `index` **1,335.22KB** (381.16KB) · `quranCorpus` **668.14KB** (266.63KB) · `LivingSeerahWorld` 348.58KB (112.53KB) · `KidsPage` 164.13KB (47.54KB) · CSS 321.10KB |
+| E-20 | تحذير Vite | chunks > 500KB بعد minification |
+| E-21 | سبب `review-gates` | `KidsPage` → `MediaLibrarySection` → `DISCOVERED_MEDIA_CATALOG` من `media-discovery.generated.ts` (**13,143,281 bytes** مصدر TS) |
+| E-22 | سبب `quranCorpus` | `seerah-database.ts` يستورد `UTHMANI_VERSES` من `quranCorpus.ts` (1,222,442 bytes)؛ و`atlas-seerah.ts` يستورد `SEERAH_DATABASE` ⇒ الأطلس/السيرة يجذبانه |
+| E-23 | تحميل فعلي | المتصفح على `/kids` سجّل `review-gates` بـ**12,033KB decoded** |
+
+---
+
+## D. أصول العميل
+
+| ID | القياس | النتيجة |
+|---|---|---|
+| E-24 | حجم `client/public` | **208.82MB** |
+| E-25 | توزيع المجلدات | `visual-golden` **155.08MB** · `data` **48.68MB** · `assets` 2.66MB · `draco` 1.02MB · `kids` 0.72MB · `hadith` 0.67MB |
+| E-26 | أكبر ملف | `client/public/data/library-catalog.v1.json` = **10.28MB** |
+| E-27 | أكبر الصور | 20 صورة PNG في `rar-living-gallery` بين **3.21–3.50MB** لكل صورة |
+| E-28 | GLB متعقّب في Base | `client/public/assets/3d/seerah/atlas-table.glb` · `oasis-palace.glb` |
+| E-29 | staging | `K:\Knoux Projects\YaRasoolAllah\_world-experience-staging` = 61 ملفًا · **39.62MB** · 7 GLB (1.38–2.29MB) · 20 JPG · 5 PNG · 14 JSON — **خارج Base** |
+| E-29b | جرد 7 GLB | **11,497,324B** · **71,020 triangles** · 7 مواد و7 textures · **0 animations · 0 skins** · SHA256 الكامل في `07_LIVING_WORLD_ASSET_CONTRACT.md` §1 |
+
+---
+
+## E. الإنتاج (HTTP)
+
+| ID | المسار | النتيجة |
+|---|---|---|
+| E-30 | `/api/health` | 200 · `{"ok":true,"persistence":"postgres","auth":"jwt-hs256","demoEndpoints":"quarantined"}` |
+| E-31 | `/api/content/surahs` | 200 · 24,508B · 114 سورة |
+| E-32 | `/api/content/hadith/collections` | 200 · 3,475B |
+| E-33 | `/api/content/hadith/bukhari/records?limit=1` | 200 · 1,993B |
+| E-34 | `/api/content/hadith/muslim/records?limit=1` | 200 · 1,099B |
+| E-35 | `/api/content/hadith/search?q=الله` | 200 · **4,224B** (نتائج) |
+| E-36 | `/api/content/hadith/search?q=رسول` | 200 · 1,144B (نتائج) |
+| E-37 | `/api/content/hadith/search?q=النبي` | 200 · 1,099B (نتائج) |
+| E-38 | `/api/content/hadith/search?q=صلاة` | 200 · **2B = `[]`** |
+| E-39 | `/api/content/hadith/search?q=محمد` | 200 · 2B = `[]` |
+| E-40 | `/api/content/quran/translation?sura=1&translation=en` | **404** |
+| E-41 | `/api/content/quran/translations?surah=1&language=en` | 200 · 818B |
+| E-42 | `/api/content/quran/tafsir?surah=1` | 200 · 4,502B |
+| E-43 | `/api/content/library/search?q=fiqh` | 200 · 1,384B |
+| E-44 | `/api/content/knowledge` | 200 · 12,345B |
+| E-45 | `/api/auth/methods` | 200 · passkey true · biometric true · **google false** · phone true · **smsProvider none** · password true |
+| E-46 | `/api/auth/google/start` | **501 Not Implemented** |
+| E-47 | `/api/auth/google/callback` | **302** (إلى خطأ عدم التهيئة) |
+| E-48 | `/api/prayer-times/Cairo` · `/api/daily-verse` | **410 Gone** (عزل legacy مقصود) |
+| E-49 | `/robots.txt` | 200 · 23B (`User-agent: * / Allow: /`) |
+| E-50 | `/sitemap.xml` | **404** |
+| E-51 | `/manifest.webmanifest` | 200 · 745B |
+
+---
+
+## F. الأداء والكاش
+
+| ID | القياس | النتيجة |
+|---|---|---|
+| E-52 | `/data/library-catalog.v1.json` | 200 · **10,775,801B** · بلا `Content-Encoding` · `Cache-Control: public, must-revalidate, max-age=0` · 2,000–2,475ms |
+| E-53 | طلب gzip صريح للكتالوج | لا `Content-Encoding`؛ نفس الحجم |
+| E-54 | `/assets/index-CIgnwSGI.js` | 200 · `max-age=0, must-revalidate` (لا immutable للحزم المهشّرة) |
+| E-55 | `/visual-golden/art/logo.webp` | 200 · 29,826B · `max-age=0` |
+| E-56 | HTML `/` | HSTS `max-age=63072000` · لا CSP على HTML · خطوط Google Fonts خارجية (5 عائلات) |
+| E-57 | مسبار دافئ | `/api/health` 1769→613→499ms · `/api/content/surahs` 5126→1048→813ms · `/api/content/knowledge` 710–830ms · الكتالوج 2000–2475ms |
+
+---
+
+## G. المتصفح الحقيقي (Chromium، desktop، cache-disabled)
+
+| ID | المسار | LCP | CLS | DOM | نقل | فك تشفير | ملاحظة |
+|---|---|---:|---:|---:|---:|---:|---|
+| E-58 | `/` | **4,156ms** (IMG 530,720px²) | 0 | 871 | 511KB | 6,275KB | `index` 1,348KB + `quranCorpus` 1,169KB |
+| E-59 | `/kids` | **4,264ms** (IMG 347,823px²) | 0 | 3,546 | 517KB | **17,057KB** | `review-gates` 12,033KB |
+| E-60 | `/atlas` | **2,404ms** | 0 | 1,178 | 511KB | 5,079KB | `quranCorpus` 1,169KB + صور atlas |
+| E-61 | `/seerah/world?scene=madinah-walk&view=entry` | **3,124ms** (SPAN) | 0 | 542 | 504KB | 2,629KB | canvas 1000×700 + 132×132 |
+| E-62 | أخطاء console | **0** على المسارات الأربعة | — | — | — | — | لا أخطاء JS ظاهرة |
+
+> قياس LCP يختلف بين تشغيل وآخر (شبكة/CDN). القيمة أعلاه من إعادة تحميل
+> `ignoreCache` وليست benchmark معياريًا. الاتجاه واضح: 2.4–4.3s على desktop،
+> وأسوأ على mobile.
+
+---
+
+## H. البيانات والمحتوى
+
+| ID | القياس | النتيجة |
+|---|---|---|
+| E-63 | جداول DB | 19 جدولًا (`users`, `progress`, `quranSurahs`, `quranAyahs`, `hadithCollections`, `hadithRecords`, `knowledgeEntries`, `contentReviews`, …) |
+| E-64 | migrations | 6 ملفات (`0002`–`0006` ظاهرة) |
+| E-65 | عينات الحديث في DB | **4 سجلات** (بحسب `validate:sources`: `review-pending hadith samples`) |
+| E-66 | فهرس الحديث في العميل | **34,153** حديثًا (`client/public/data/hadith/index.json` → `totals.hadiths`) · `sourceHadiths` 34,532 · `blankHadiths` 379 · 6 مجموعات |
+| E-67 | كتالوج المكتبة | **9,129** عملًا · **9,106** رقمي (OpenITI) · **23** غير متحقق · **8,755** عربي · **351** فارسي · **4,898** غير مصنّف |
+| E-68 | حقول الغلاف | لا `coverUrl`/`thumbnail` في الكتالوج؛ الغلاف يُولَّد زخرفيًا (`WorkCover` + `CoverOrnament`) |
+| E-69 | توقيع السيرة | **0/206** |
+| E-70 | kids | **45** تكييفًا مسجلًا (source governance) |
+| E-71 | صفحات/مسارات | 50 `<Route>` · 29 صفحة visual-golden · 17 صفحة legacy |
+| E-72 | API | 58 تسجيل route في 15 ملف server · 3 مداخل Vercel |
+
+---
+
+## I. الأمان والأسرار
+
+| ID | القياس | النتيجة |
+|---|---|---|
+| E-73 | Gitleaks (سابق، محفوظ) | `D:\Temp\opencode\gitleaks\audit-20261210.json` · 202 finding تاريخي · 12 في الشجرة · **قيم محجوبة** |
+| E-74 | `.env` في Git | غير متعقّب؛ `.gitignore` يغطيه؛ `.env.example` فقط متعقّب |
+| E-75 | `K:\all keys.txt` (أسماء فقط) | يحتوي ذكر `SUPABASE` و`SERVICE_ROLE`؛ **لا** `GOOGLE_CLIENT_ID` ولا `VERCEL` ولا `JWT_SECRET` ولا `DATABASE_URL` |
+| E-76 | هوية الدخول | `getIdentityStore()` يحفظ إلى `data/auth-identities.json` أو `AUTH_IDENTITY_FILE`؛ الكتابة best-effort |
+| E-77 | knex/`app` registrations | `create-app.ts` يسجّل quranenc + auth؛ `create-public-content-app.ts` **لا** يسجّل quranenc ولا auth routes |
+| E-78 | bootstrap | `api/public.ts` يشغّل `ensureDatabaseSchema()` + `seedDatabase()` عند كل cold start |
+
+---
+
+## J. البصريات
+
+| ID | القياس | النتيجة |
+|---|---|---|
+| E-79 | مراجع معتمدة | 11 صورة في `artifacts/visual-references/approved` (1672×941 غالبًا) |
+| E-80 | verdicts | 5 فقط: `hadith`, `kids`, `library`, `quran`, `sources` |
+| E-81 | parity المقيس | 12 مسارًا: 68.3–81.9 على مقياس مركّب؛ سيرة 68.3–72.6؛ أطلس 77.2؛ أطفال composition PASS/material OPEN |
+| E-82 | reference-only | 10 أهداف بلا سطح منفذ |
+| E-83 | `artifacts/visual-parity/report.json` | `generatedAt=2026-12-06T22:05:54Z` · **entries=0** (بنية التقرير لا تطابق التوقع) |
+| E-84 | الأطلس | `/atlas` → `AtlasPage` + `AtlasReferenceStage` + `LivingTerrainTheatre` (3D terrain) — لا first-person walk مستقل |
+| E-85 | العالم الحي | `LivingSeerahWorld` + `FirstPersonController` + `WorldTravel` + 15 scene — موجود لكنه غير موصول بتجربة أطلس موحّدة |
+| E-86 | من هو محمد | 12 فصلًا · 52,793B بيانات · صفحة قراءة بتقدم، لا تجربة سينمائية |
+
+---
+
+## K. إعادة إنتاج سريعة
+
+```powershell
+# حالة Git
+git rev-parse HEAD main origin/main
+git status --porcelain=v1 -b
+git cherry main origin/fix/google-oauth-default-redirect
+git cherry main origin/fix/vercel-api-entry-extension
+gh api repos/daynightae-cmyk/YaRasoolAllah/branches/main/protection
+
+# بوابات
+npm run check
+npm run lint
+npm run test:p0
+npm run build
+npm run validate:sources
+npm run review:seerah
+npm audit --omit=dev --json
+
+# إنتاج (بدون أسرار)
+curl -sS -D - https://www.yarasoolallah.it.com/api/health
+curl -sS -D - "https://www.yarasoolallah.it.com/api/content/hadith/search?q=%D8%A7%D9%84%D9%84%D9%87"
+curl -sS -D - "https://www.yarasoolallah.it.com/api/content/quran/translation?sura=1&translation=en"
+curl -sS -D - https://www.yarasoolallah.it.com/data/library-catalog.v1.json -o NUL
+```
+
+> عند إعادة القياس: سجّل الوقت وSHA والجهاز، ولا تحوّل فرق LCP الطبيعي إلى «تحسن»
+> أو «تدهور» بلا عتبة معلنة.
