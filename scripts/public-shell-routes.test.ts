@@ -91,7 +91,7 @@ test("public asset folders never shadow a live SPA route with a trailing-slash r
   const vite = read("server/vite.ts");
   assert.match(
     vite,
-    /express\.static\(distPath, \{ redirect: false \}\)/,
+    /express\.static\(distPath, \{\s*redirect: false,/,
     "express.static must not redirect route paths that collide with asset folders",
   );
 });

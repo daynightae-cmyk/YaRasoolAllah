@@ -49,6 +49,7 @@ import {
 } from "./WorldAtmosphere";
 import { WorldLife } from "./WorldLife";
 import { createWorldImportedProps } from "./WorldImportedProps";
+import { createWorldLivingProps } from "./WorldLivingProps";
 import { WorldEnvironment, type WorldEnvironmentSnapshot } from "./WorldEnvironment";
 import { WorldVitality, type WorldVitalitySnapshot } from "./WorldVitality";
 import { WorldTouchControls } from "./WorldTouchControls";
@@ -497,6 +498,20 @@ export function LivingSeerahWorld({
     host.dataset.worldImportedProps = `0/${importedProps.stats.requested}`;
     registerDisposable(() => importedProps.dispose());
 
+    // ---- LIVING PROPS (static GLB animals & palms) ----
+    // Manifest-verified static meshes loaded lazily; a failed download leaves
+    // the procedural world untouched.
+    const livingProps = createWorldLivingProps(config.livingProps ?? [], ground, {
+      shadowsEnabled,
+      onSettled: (stats) => {
+        host.dataset.worldLivingProps = `${stats.loaded}/${stats.requested}`;
+        host.dataset.worldLivingPropsFailed = String(stats.failed);
+      },
+    });
+    scene.add(livingProps.group);
+    host.dataset.worldLivingProps = `0/${livingProps.stats.requested}`;
+    registerDisposable(() => livingProps.dispose());
+
     // ---- PARTICLES ----
     const particleSystems: WorldParticleSystem[] = [];
     for (const pConfig of config.particles) {
@@ -665,7 +680,8 @@ export function LivingSeerahWorld({
     const staticCollisionShapes = collisionShapes
       .concat(landmarks.collisionShapes)
       .concat(life.getCollisionShapes())
-      .concat(importedProps.collisionShapes);
+      .concat(importedProps.collisionShapes)
+      .concat(livingProps.collisionShapes);
     const startPos = initialRef.current.position ?? config.entryPosition;
     const startYaw = initialRef.current.yaw ?? config.entryYaw;
     const controller = new FirstPersonController(
@@ -932,6 +948,7 @@ export function LivingSeerahWorld({
 
         life.update(delta, elapsed, playerPos);
         importedProps.update(delta, elapsed);
+        livingProps.update(delta, elapsed);
         ambient.update(delta);
         // The environment owns the clock, the wind and the weather; life, the
         // dust, the cloth and the ground detail all read its wind so every
@@ -1083,6 +1100,7 @@ export function LivingSeerahWorld({
         controller.setReducedMotion(reduced);
         life.setReducedMotion(reduced);
         importedProps.setReducedMotion(reduced);
+        livingProps.setReducedMotion(reduced);
         ambient.setReducedMotion(reduced);
         environment.setReducedMotion(reduced);
         vitality.setReducedMotion(reduced);

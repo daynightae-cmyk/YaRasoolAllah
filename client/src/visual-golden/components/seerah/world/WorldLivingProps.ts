@@ -1,0 +1,156 @@
+/**
+ * WorldLivingProps — static GLB animals and palms inside the living worlds.
+ *
+ * Seven manifest-verified static meshes from `client/public/assets/3d/living-world`
+ * (see that folder's README for provenance and rights). Integration rules from
+ * the Living World Asset Contract:
+ *
+ * - Static props only: the GLBs carry 0 animations and 0 skins, and this module
+ *   never creates an AnimationMixer. The only motion is the same shallow
+ *   breathing lift WorldImportedProps uses, suppressed under reduced motion.
+ * - Loading is lazy, optional and fail-safe: if a file or the meshopt decoder
+ *   is unavailable, the procedural world stays exactly as it was.
+ * - `?worldProps=off` (query or localStorage) skips the module entirely.
+ * - Colliders: none — every placement sits off the walking paths and far from
+ *   interaction anchors, so a prop can never trap the first-person controller.
+ */
+import * as THREE from "three";
+import type { WorldCollisionShape, WorldLivingPropConfig } from "./world-types";
+import { sampleTerrainHeight } from "./WorldTerrain";
+import {
+  loadWorldAssetManifest,
+  manifestEntry,
+  loadWorldAssetPrototype,
+  worldPropsDisabled,
+} from "../../../services/world-assets";
+
+export interface WorldLivingPropsStats {
+  requested: number;
+  loaded: number;
+  failed: number;
+}
+
+export interface WorldLivingPropsBuild {
+  group: THREE.Group;
+  collisionShapes: WorldCollisionShape[];
+  stats: WorldLivingPropsStats;
+  update(delta: number, elapsed: number): void;
+  setReducedMotion(reduced: boolean): void;
+  dispose(): void;
+}
+
+export interface WorldLivingPropsOptions {
+  shadowsEnabled: boolean;
+  onSettled?: (stats: WorldLivingPropsStats) => void;
+}
+
+interface PropMotion {
+  anchor: THREE.Group;
+  baseY: number;
+  phase: number;
+}
+
+export function createWorldLivingProps(
+  configs: readonly WorldLivingPropConfig[],
+  ground: THREE.Mesh,
+  options: WorldLivingPropsOptions,
+): WorldLivingPropsBuild {
+  const group = new THREE.Group();
+  group.name = "world-living-props";
+  const collisionShapes: WorldCollisionShape[] = [];
+  const motions: PropMotion[] = [];
+  const stats: WorldLivingPropsStats = {
+    requested: worldPropsDisabled() ? 0 : configs.length,
+    loaded: 0,
+    failed: 0,
+  };
+
+  let reducedMotion = false;
+  let disposed = false;
+
+  if (!worldPropsDisabled() && configs.length > 0) {
+    void loadWorldAssetManifest()
+      .then((manifest) => {
+        if (disposed) return;
+        for (const config of configs) {
+          const asset = manifestEntry(manifest, config.kind);
+          if (!asset || !asset.static || asset.animations !== 0 || asset.skins !== 0) {
+            // A manifest without the static marker is a broken manifest: skip
+            // rather than risk animating what the contract froze.
+            stats.failed += 1;
+            options.onSettled?.({ ...stats });
+            continue;
+          }
+          const x = config.position.x;
+          const z = config.position.z;
+          const baseY = sampleTerrainHeight(ground, x, z);
+          const anchor = new THREE.Group();
+          anchor.name = `living-prop-${config.id}`;
+          anchor.position.set(x, baseY, z);
+          anchor.rotation.y = config.yaw ?? 0;
+          group.add(anchor);
+          motions.push({ anchor, baseY, phase: x * 0.41 + z * 0.13 });
+
+          loadWorldAssetPrototype(asset)
+            .then((prototype) => {
+              if (disposed) return;
+              const instance = prototype.clone(true);
+              // Normalize every model to a real-world height from the manifest.
+              const box = new THREE.Box3().setFromObject(instance);
+              const height = box.isEmpty() ? 1 : box.max.y - box.min.y;
+              const scale = height > 0 ? asset.targetHeight / height : 1;
+              instance.scale.setScalar(scale);
+              instance.name = `living-${config.id}`;
+              instance.traverse((object) => {
+                if (object instanceof THREE.Mesh) {
+                  object.castShadow = options.shadowsEnabled;
+                  object.receiveShadow = true;
+                  object.frustumCulled = true;
+                }
+              });
+              anchor.add(instance);
+              stats.loaded += 1;
+              options.onSettled?.({ ...stats });
+            })
+            .catch((error: unknown) => {
+              if (disposed) return;
+              anchor.removeFromParent();
+              stats.failed += 1;
+              options.onSettled?.({ ...stats });
+              // A missing prop is never fatal: the procedural scene remains the truth.
+              console.warn(`[world] living prop "${config.id}" unavailable`, error);
+            });
+        }
+      })
+      .catch((error: unknown) => {
+        if (disposed) return;
+        console.warn("[world] living-world manifest unavailable", error);
+        options.onSettled?.({ ...stats });
+      });
+  }
+
+  return {
+    group,
+    collisionShapes,
+    stats,
+    update(_delta: number, elapsed: number) {
+      if (disposed || reducedMotion) return;
+      for (const motion of motions) {
+        motion.anchor.position.y = motion.baseY + Math.sin(elapsed * 0.5 + motion.phase) * 0.005;
+      }
+    },
+    setReducedMotion(reduced: boolean) {
+      reducedMotion = reduced;
+      if (!reduced) return;
+      for (const motion of motions) {
+        motion.anchor.position.y = motion.baseY;
+      }
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      group.removeFromParent();
+      group.clear();
+    },
+  };
+}

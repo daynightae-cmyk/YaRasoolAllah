@@ -119,6 +119,16 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
     { id: "prop-well-camp", type: "well", position: new THREE.Vector3(12, 2, 8) },
     { id: "prop-fire-camp", type: "campfire", position: new THREE.Vector3(2, 2, 16) },
   ],
+  // Static manifest-verified living props beside the caravan track — never on
+  // the roads, never at an interaction anchor (collider: none by contract).
+  livingProps: [
+    { id: "lp-camp-camel", kind: "camel-dromedary", position: new THREE.Vector3(16, 2, -6), yaw: 2.1 },
+    { id: "lp-camp-sheep-1", kind: "sheep", position: new THREE.Vector3(21, 2, -21), yaw: 0.8 },
+    { id: "lp-camp-sheep-2", kind: "sheep", position: new THREE.Vector3(-27, 2, 25), yaw: 2.9 },
+    { id: "lp-camp-goat", kind: "goat", position: new THREE.Vector3(-31, 2, 31), yaw: 1.2 },
+    { id: "lp-camp-palm-1", kind: "date-palm", position: new THREE.Vector3(25, 2, -13), yaw: 0.4 },
+    { id: "lp-camp-palm-2", kind: "date-palm", position: new THREE.Vector3(31, 2, -21), yaw: 2.6 },
+  ],
   exits: [
     createInteraction(
       "exit-to-reading",
@@ -532,6 +542,12 @@ export const SCENE_BADR_VALLEY: WorldSceneConfig = {
   // surveyed chart and never a claim about troop positions).
   importedProps: [
     { id: "badr-living-atlas", kind: "atlas-table", position: new THREE.Vector3(-14.5, 2, -9.5), yaw: 0.7 },
+  ],
+  // Distant background animals per the asset contract — far from the camp,
+  // far from the road, and never depicting the battle itself.
+  livingProps: [
+    { id: "lp-badr-horse", kind: "arabian-horse", position: new THREE.Vector3(-24, 2, 16), yaw: 1.1 },
+    { id: "lp-badr-camel", kind: "camel-dromedary", position: new THREE.Vector3(18, 2, -14), yaw: 2.8 },
   ],
   particles: [
     createParticles(
@@ -1149,6 +1165,14 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
   entryYaw: 0, // face -Z: toward the scene centre from the +Z spawn point
   // The palm road is the authored vista: keep it flat and clear.
   vistaCorridor: { halfWidth: 7, length: 120 },
+  // Static animals and palms beside the boulevard — off the vista corridor.
+  livingProps: [
+    { id: "lp-madinah-sheep-1", kind: "sheep", position: new THREE.Vector3(14, 2, 38), yaw: 1.4 },
+    { id: "lp-madinah-sheep-2", kind: "sheep", position: new THREE.Vector3(-16, 2, 30), yaw: 2.7 },
+    { id: "lp-madinah-horse", kind: "arabian-horse", position: new THREE.Vector3(-20, 2, 44), yaw: 1.9 },
+    { id: "lp-madinah-palm-1", kind: "date-palm", position: new THREE.Vector3(18, 2, -26), yaw: 0.5 },
+    { id: "lp-madinah-palm-2", kind: "date-palm", position: new THREE.Vector3(-24, 2, -32), yaw: 2.3 },
+  ],
   exits: [
     createInteraction(
       "exit-to-reading",
@@ -1466,6 +1490,13 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
   props: [
     { id: "prop-rest-fire", type: "campfire", position: new THREE.Vector3(-8, 2, 50) },
   ],
+  // Resting animals beside the road halts — the grove flanks, never the
+  // carriageway (the road corridor keeps halfWidth 9 around x≈0).
+  livingProps: [
+    { id: "lp-hijrah-camel", kind: "camel-dromedary", position: new THREE.Vector3(14, 2, 84), yaw: 2.4 },
+    { id: "lp-hijrah-horse", kind: "arabian-horse", position: new THREE.Vector3(-16, 2, 40), yaw: 1.6 },
+    { id: "lp-hijrah-palm", kind: "date-palm", position: new THREE.Vector3(24, 2, 104), yaw: 0.7 },
+  ],
   exits: [
     createInteraction(
       "exit-to-reading",
@@ -1618,6 +1649,8 @@ interface WalkableWorldArgs {
   landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
   /** Owner-supplied GLB props placed on the terrain (atlas table, oasis palace). */
   importedProps?: WorldSceneConfig["importedProps"];
+  /** Static manifest-verified living props (animals, palms) placed off-path. */
+  livingProps?: WorldSceneConfig["livingProps"];
   life?: WorldSceneConfig["lifeEntities"];
   canonicalRef: NonNullable<WorldSceneConfig["canonicalRef"]>;
   interactionRef: NonNullable<WorldInteractionPoint["targetRef"]>;
@@ -1664,6 +1697,7 @@ function buildWalkableWorld(args: WalkableWorldArgs): WorldSceneConfig {
     ],
     landmarks: args.landmarks,
     importedProps: args.importedProps,
+    livingProps: args.livingProps,
     exits: [
       createInteraction(
         `exit-to-reading-${args.id}`,
@@ -1735,6 +1769,7 @@ interface GhazawatWorldArgs {
   eventId: string;
   landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
   importedProps?: WorldSceneConfig["importedProps"];
+  livingProps?: WorldSceneConfig["livingProps"];
   life?: WorldSceneConfig["lifeEntities"];
 }
 
@@ -1759,6 +1794,7 @@ function buildChapterWorld(args: {
   eventId: string;
   chapterId: string;
   landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
+  livingProps?: WorldSceneConfig["livingProps"];
   life?: WorldSceneConfig["lifeEntities"];
 }): WorldSceneConfig {
   const terrain = getTerrainScene(args.eventId);
@@ -1769,6 +1805,7 @@ function buildChapterWorld(args: {
     id: args.id,
     eventId: args.eventId,
     landmarks: args.landmarks,
+    livingProps: args.livingProps,
     life: args.life,
     nameAr: terrain.titleAr,
     descriptionAr: `${terrain.titleAr} — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الفصل نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية.`,
@@ -1795,6 +1832,13 @@ export const SCENE_KHAYBAR_OASIS = buildGhazawatWorld({
   // arches, domes and a courtyard fountain, decimated, baked and compressed.
   importedProps: [
     { id: "khaybar-oasis-palace", kind: "oasis-palace", position: new THREE.Vector3(52, 2, -24), yaw: 2.35 },
+  ],
+  // Palms, a donkey and goats resting between the grove and the spring.
+  livingProps: [
+    { id: "lp-khaybar-palm-1", kind: "date-palm", position: new THREE.Vector3(-36, 2, -14), yaw: 1.5 },
+    { id: "lp-khaybar-palm-2", kind: "date-palm", position: new THREE.Vector3(-26, 2, -2), yaw: 2.9 },
+    { id: "lp-khaybar-donkey", kind: "donkey", position: new THREE.Vector3(-24, 2, 18), yaw: 0.9 },
+    { id: "lp-khaybar-goat", kind: "goat", position: new THREE.Vector3(-35, 2, 27), yaw: 1.8 },
   ],
   life: [
     { id: "khaybar-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1873,6 +1917,11 @@ export const SCENE_ARAFAT_PLAIN = buildChapterWorld({
     { id: "lm-arafat-cairn", kind: "waypoint-cairn", position: new THREE.Vector3(2, 2, -4), radius: 1.2 },
     { id: "lm-arafat-grove", kind: "palm-grove", position: new THREE.Vector3(34, 2, -22), radius: 11, count: 5 },
   ],
+  // Quiet grazing flocks for the plain — deliberately peaceful.
+  livingProps: [
+    { id: "lp-arafat-sheep", kind: "sheep", position: new THREE.Vector3(28, 2, 14), yaw: 1.4 },
+    { id: "lp-arafat-goat", kind: "goat", position: new THREE.Vector3(-28, 2, 18), yaw: 2.2 },
+  ],
 });
 
 export const SCENE_MADINAH_CLOSING = buildChapterWorld({
@@ -1883,6 +1932,11 @@ export const SCENE_MADINAH_CLOSING = buildChapterWorld({
     { id: "lm-closing-wall", kind: "mud-wall", position: new THREE.Vector3(-30, 2, 0), radius: 15 },
     { id: "lm-closing-arcade", kind: "mosque-arcade", position: new THREE.Vector3(26, 2, 12), radius: 9 },
     { id: "lm-closing-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(32, 2, -30), radius: 8, count: 5 },
+  ],
+  // A foal grazing near the palms on the settlement's quiet edge.
+  livingProps: [
+    { id: "lp-closing-palm", kind: "date-palm", position: new THREE.Vector3(34, 2, 26), yaw: 2.0 },
+    { id: "lp-closing-foal", kind: "horse-foal", position: new THREE.Vector3(-36, 2, 30), yaw: 1.1 },
   ],
   life: [
     { id: "closing-palm-1", animationType: "sway", animationSpeed: 0.24, cullDistance: 100 },

@@ -266,6 +266,28 @@ export interface WorldImportedPropConfig {
   scale?: number;
 }
 
+/**
+ * Living-world GLB prop kinds — the seven static animal/nature models shipped
+ * under `/assets/3d/living-world/` (manifest-verified by
+ * scripts/world-assets.test.ts). All are STATIC meshes: 0 animations, 0 skins.
+ * They are environmental props only and never depict a person.
+ */
+export type LivingPropKind =
+  | "arabian-horse"
+  | "horse-foal"
+  | "camel-dromedary"
+  | "donkey"
+  | "goat"
+  | "sheep"
+  | "date-palm";
+
+export interface WorldLivingPropConfig {
+  id: string;
+  kind: LivingPropKind;
+  position: THREE.Vector3;
+  yaw?: number;
+}
+
 /** Coarse phase of the simulated day in a living world. */
 export type WorldDayPhase = "dawn" | "morning" | "noon" | "afternoon" | "dusk" | "night";
 
@@ -396,6 +418,7 @@ export interface WorldSceneConfig {
    * untouched. Positions are authored on the terrain, never surveyed.
    */
   importedProps?: WorldImportedPropConfig[];
+  livingProps?: WorldLivingPropConfig[];
   /** Exit/transition points to other worlds or pages. */
   exits: WorldInteractionPoint[];
   /** Points of interest in this world. */
