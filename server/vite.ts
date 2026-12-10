@@ -58,6 +58,30 @@ export async function setupVite(app: Express, server: Server) {
   });
 }
 
+/**
+ * Cache policy for files served from the build output (P0 immutable-caching).
+ *
+ * `immutable` is reserved for files whose name carries a real content hash —
+ * Vite emits them flat under /assets/ as `<name>-<8 chars>.<ext>`. Everything
+ * else (GLB models, knowledge markdown, index.html, manifests) is mutable:
+ * one hour with must-revalidate and the usual ETag revalidation. Never derive
+ * policy from the folder alone: /assets/ mixes hashed and unhashed files.
+ */
+const HASHED_FILENAME = /[A-Za-z0-9_-]+-[A-Za-z0-9_-]{8}\.(?:js|mjs|css|map|woff2?|ttf|otf|png|jpe?g|svg|webp|avif|gif|ico|json)$/;
+
+const MUTABLE_ENTRYPOINT = /(?:^|\/)(?:index\.html|sw\.js|manifest\.webmanifest|manus-routes\.json)$/;
+
+export function assetCachePolicy(filePath: string): string | undefined {
+  const normalized = filePath.replace(/\\/g, "/");
+  if (MUTABLE_ENTRYPOINT.test(normalized)) {
+    return "no-cache";
+  }
+  if (HASHED_FILENAME.test(normalized)) {
+    return "public, max-age=31536000, immutable";
+  }
+  return "public, max-age=3600, must-revalidate";
+}
+
 export function serveStatic(app: Express) {
   const distPath = path.resolve(import.meta.dirname, "public");
 
@@ -72,7 +96,12 @@ export function serveStatic(app: Express) {
   // otherwise answer those routes with a 301 to `/kids/`, which strips the
   // route from the URL and breaks deep links. Files inside the folders are
   // still served normally; a bare route falls through to the SPA.
-  app.use(express.static(distPath, { redirect: false }));
+  app.use(express.static(distPath, {
+    redirect: false,
+    setHeaders: (res, filePath) => {
+      res.setHeader("Cache-Control", assetCachePolicy(filePath) ?? "no-cache");
+    },
+  }));
 
   // fall through to index.html if the file doesn't exist
   app.use("*", (_req, res) => {
