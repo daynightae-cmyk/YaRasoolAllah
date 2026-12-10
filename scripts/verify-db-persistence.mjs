@@ -127,7 +127,10 @@ async function main() {
     step("boot 1 health", mode === "postgres", `persistence=${mode}`);
     if (mode !== "postgres") throw new Error(`expected postgres, got ${mode}`);
 
-    const unique = `reader-${Date.now()}`;
+    const unique = process.env.VERIFY_USERNAME?.trim() || `reader-${Date.now()}`;
+    if (!/^[a-zA-Z0-9._-]{3,40}$/.test(unique)) {
+      throw new Error("VERIFY_USERNAME must be 3-40 safe ASCII characters.");
+    }
     const registered = await fetch(`${BASE}/api/register`, {
       method: "POST",
       headers: { "content-type": "application/json" },
