@@ -29,6 +29,7 @@ import {
   Wand2,
   Flower,
   Wind,
+  Compass,
 } from "lucide-react";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -36,6 +37,11 @@ import { worldPlateForWing } from "@/visual-golden/lib/institution/worlds";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
 import { ColoringStudio } from "@/visual-golden/components/unique/ColoringStudio";
 import { KidsQuizGarden } from "@/visual-golden/components/unique/KidsQuizGarden";
+import {
+  KidsLightCaravan,
+  KidsValuesGarden,
+  KidsWisdomHouse,
+} from "@/visual-golden/components/unique/KidsGames";
 import {
   KidsLocalTool,
   kidsChallengeStreak,
@@ -370,6 +376,9 @@ export function KidsPage() {
   const [theatre, setTheatre] = useState(false);
   const [coloring, setColoring] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
+  const [caravanOpen, setCaravanOpen] = useState(false);
+  const [gardenOpen, setGardenOpen] = useState(false);
+  const [wisdomOpen, setWisdomOpen] = useState(false);
   const [quizSessions, setQuizSessions] = useState(() => safeReadQuizSessions());
   const [seen, setSeen] = useState<string[]>(() => safeReadSeen());
   const [colorSessions, setColorSessions] = useState(0);
@@ -1049,6 +1058,21 @@ export function KidsPage() {
                 <strong>تحديات يومية</strong>
                 <span>تحدٍّ واحد كل يوم</span>
               </button>
+              <button type="button" onClick={() => setCaravanOpen(true)} data-visual="kids-caravan-open">
+                <Compass size={18} />
+                <strong>قافلة النور</strong>
+                <span>لعبة مسار بثلاث محطات قيم</span>
+              </button>
+              <button type="button" onClick={() => setGardenOpen(true)} data-visual="kids-garden-open">
+                <Flower size={18} />
+                <strong>حديقة القيم</strong>
+                <span>لعبة ذاكرة بأزواج القيم</span>
+              </button>
+              <button type="button" onClick={() => setWisdomOpen(true)} data-visual="kids-wisdom-open">
+                <Puzzle size={18} />
+                <strong>بيت الحكمة</strong>
+                <span>تركيب زخارف بلا أي صورة لأشخاص</span>
+              </button>
             </div>
           </section>
         </div>
@@ -1288,6 +1312,9 @@ export function KidsPage() {
           onSessionComplete={recordQuizSession}
         />
       ) : null}
+      {caravanOpen ? <KidsLightCaravan onClose={() => setCaravanOpen(false)} /> : null}
+      {gardenOpen ? <KidsValuesGarden onClose={() => setGardenOpen(false)} /> : null}
+      {wisdomOpen ? <KidsWisdomHouse onClose={() => setWisdomOpen(false)} /> : null}
       {activeLocalTool ? (
         <KidsLocalTool tool={activeLocalTool} onClose={() => setActiveLocalTool(null)} />
       ) : null}

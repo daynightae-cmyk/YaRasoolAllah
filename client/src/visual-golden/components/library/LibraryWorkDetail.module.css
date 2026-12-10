@@ -689,3 +689,47 @@
     transform: none;
   }
 }
+
+/* In-page text preview (P0-10): the first governed segments, styled as a
+   quieter sibling of the record panel. */
+.preview {
+  max-width: 860px;
+  margin: 0 auto 32px;
+  padding: 22px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(4, 30, 26, 0.5);
+}
+
+.preview header h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.preview header p {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  opacity: 0.72;
+  line-height: 1.7;
+}
+
+.previewBody {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.28);
+  line-height: 2;
+  font-size: 0.95rem;
+}
+
+.previewBody p {
+  margin: 0 0 12px;
+}
+
+.previewBody small {
+  display: block;
+  margin-top: 10px;
+  opacity: 0.6;
+  font-size: 0.72rem;
+}

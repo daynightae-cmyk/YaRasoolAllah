@@ -26,6 +26,10 @@ import {
 } from "@/visual-golden/services/library-catalog-presentation";
 import { CoverOrnament } from "./CoverOrnament";
 import { workCoverIdentity } from "./workCoverIdentity";
+import {
+  loadDirectBookPage,
+  type DirectReaderPayload,
+} from "@/visual-golden/services/direct-book-reader";
 import styles from "./LibraryWorkDetail.module.css";
 
 interface Props {
@@ -48,6 +52,13 @@ const copy = {
     noReader:
       "لا توجد نسخة رقمية اجتازت مراجعة النسخة والحقوق لهذا العمل؛ السجل متاح للتوثيق فقط، ولم نضف نسخة غير موثقة.",
     lendingNote: "قراءة داخلية داخل المنصة فقط؛ لا توجد إعارة رقمية أو نسخ مصطنعة.",
+    previewTitle: "معاينة داخل الصفحة",
+    previewBody: "أول مقطعين من النسخة المحكومة نفسها التي تفتحها غرفة القراءة — لا نص بديل ولا مُولّد.",
+    previewAction: "اعرض المعاينة",
+    previewLoading: "جارٍ تحميل المعاينة…",
+    previewError: "تعذّر تحميل المعاينة الآن. غرفة القراءة تبقى الخيار الكامل.",
+    previewSegments: "مقطع",
+    editorialCover: "غلاف تحريري — لا يوجد غلاف مرقّمن لهذا العمل",
     factsTitle: "بيانات العمل",
     category: "القسم",
     subcategory: "القسم الفرعي",
@@ -94,6 +105,13 @@ const copy = {
     noReader:
       "No digital copy has cleared version and rights review for this work. The record is documentation only; no unverified copy was attached.",
     lendingNote: "In-platform reading only; no digital lending and no fabricated copies.",
+    previewTitle: "Preview on this page",
+    previewBody: "The first two segments of the same governed copy the reading chamber opens — no substitute or generated text.",
+    previewAction: "Show preview",
+    previewLoading: "Loading preview…",
+    previewError: "The preview could not load right now. The reading chamber remains the full option.",
+    previewSegments: "segment",
+    editorialCover: "Editorial cover — no digitized cover exists for this work",
     factsTitle: "Work facts",
     category: "Subject",
     subcategory: "Subcategory",
@@ -194,6 +212,31 @@ export function LibraryWorkDetail({ work, payload, related, onOpenReader }: Prop
   const number = useMemo(() => new Intl.NumberFormat(uiLang === "ar" ? "ar-EG" : "en-US"), [uiLang]);
   const sourceLink = work.digital?.itemUrl ?? work.sourceUrl;
 
+  // In-page preview (P0-10 §5.2): the first two segments of the governed
+  // copy, fetched on demand. Every record already shows its full card
+  // (facts + provenance), so the "no empty book" contract is met for the
+  // non-governed works without inventing content for them.
+  const [preview, setPreview] = useState<DirectReaderPayload | null>(null);
+  const [previewState, setPreviewState] = useState<"idle" | "loading" | "error">("idle");
+
+  useEffect(() => {
+    setPreview(null);
+    setPreviewState("idle");
+  }, [work.id]);
+
+  const openPreview = async () => {
+    if (previewState === "loading") return;
+    setPreviewState("loading");
+    try {
+      const payload = await loadDirectBookPage({ workId: work.id, limit: 2 });
+      setPreview(payload);
+      setPreviewState("idle");
+    } catch {
+      setPreview(null);
+      setPreviewState("error");
+    }
+  };
+
   useEffect(() => {
     setTab("record");
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -217,7 +260,7 @@ export function LibraryWorkDetail({ work, payload, related, onOpenReader }: Prop
         <div className={styles.coverStage}>
           <WorkCover work={work} lang={uiLang} size="hero" />
           <p className={styles.coverCaption}>
-            <Sparkles size={14} aria-hidden /> {c.recordEyebrow}
+            <Sparkles size={14} aria-hidden /> {c.editorialCover}
           </p>
         </div>
 
@@ -371,6 +414,36 @@ export function LibraryWorkDetail({ work, payload, related, onOpenReader }: Prop
           </div>
         )}
       </section>
+
+      {/* In-page preview: real governed text for the works that carry it, and
+          nothing invented for those that do not. */}
+      {governed ? (
+        <section className={styles.preview} data-visual="library-work-preview" aria-labelledby="work-preview-title">
+          <header>
+            <h2 id="work-preview-title">{c.previewTitle}</h2>
+            <p>{c.previewBody}</p>
+          </header>
+          {preview ? (
+            <div className={styles.previewBody} lang="ar" dir="rtl">
+              {preview.reader.segments.map((segment) => (
+                <p key={segment.index}>{segment.text}</p>
+              ))}
+              <small>
+                {preview.reader.segments.length} {c.previewSegments} ·{" "}
+                {number.format(preview.reader.totalSegments)} · {preview.version.versionId}
+              </small>
+            </div>
+          ) : previewState === "loading" ? (
+            <p role="status">{c.previewLoading}</p>
+          ) : previewState === "error" ? (
+            <p role="status">{c.previewError}</p>
+          ) : (
+            <button type="button" className={styles.secondary} onClick={() => void openPreview()}>
+              <FileText size={15} aria-hidden /> {c.previewAction}
+            </button>
+          )}
+        </section>
+      ) : null}
 
       {related.length > 0 ? (
         <section className={styles.related} aria-labelledby="work-related-title">
