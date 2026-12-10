@@ -28,21 +28,72 @@ type ClientFileShape = {
   installed?: { client_id?: string; client_secret?: string; auth_uri?: string; token_uri?: string; redirect_uris?: string[] };
 };
 
-function defaultRedirectUri(reqHost: string | undefined, protocol: string): string {
-  if (!reqHost) return `${protocol}://localhost:${process.env.PORT || "3000"}/api/auth/google/callback`;
-  const host = reqHost.includes(":") ? reqHost : `${reqHost}:${process.env.PORT || "3000"}`;
-  return `${protocol}://${host}/api/auth/google/callback`;
+function isLoopbackHostname(hostname: string): boolean {
+  const normalized = hostname.toLowerCase();
+  return (
+    normalized === "localhost" ||
+    normalized === "127.0.0.1" ||
+    normalized === "::1" ||
+    normalized === "[::1]"
+  );
 }
 
-export function loadGoogleClientConfig(req?: { host?: string; protocol?: string }): GoogleClientConfig | null {
+/**
+ * Resolve the browser-facing scheme. Vercel terminates TLS at its proxy, so
+ * `req.protocol` is "http" unless Express trusts the proxy; the forwarded
+ * header is the source of truth there. A forged header cannot open a redirect
+ * because Google only accepts exactly registered callback URIs.
+ */
+export function resolveRequestProtocol(req?: { protocol?: string; forwardedProto?: string }): string {
+  const forwarded = req?.forwardedProto?.split(",")[0]?.trim().toLowerCase();
+  if (forwarded === "https" || forwarded === "http") return forwarded;
+  if (req?.protocol === "https" || process.env.APP_DOMAIN?.startsWith("https")) return "https";
+  return "http";
+}
+
+function defaultRedirectUri(
+  reqHost: string | undefined,
+  protocol: string,
+  forwardedProto?: string,
+): string {
+  const effectiveProtocol = resolveRequestProtocol({ protocol, forwardedProto });
+  if (!reqHost) {
+    return `${effectiveProtocol}://localhost:${process.env.PORT || "3000"}/api/auth/google/callback`;
+  }
+
+  let hostname = reqHost;
+  let explicitPort = "";
+  try {
+    const parsed = new URL(`${effectiveProtocol}://${reqHost}`);
+    hostname = parsed.hostname;
+    explicitPort = parsed.port;
+  } catch {
+    // Keep the raw host; the authorize endpoint will reject a malformed value.
+  }
+
+  // Installed OAuth clients may return to any loopback port. A public host has
+  // no such privilege: never invent :3000 for it, and preserve its real port.
+  if (isLoopbackHostname(hostname)) {
+    return `${effectiveProtocol}://${hostname}:${explicitPort || process.env.PORT || "3000"}/api/auth/google/callback`;
+  }
+  return `${effectiveProtocol}://${reqHost}/api/auth/google/callback`;
+}
+
+export function loadGoogleClientConfig(req?: {
+  host?: string;
+  protocol?: string;
+  forwardedProto?: string;
+}): GoogleClientConfig | null {
   const envId = process.env.GOOGLE_CLIENT_ID?.trim();
   const envSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
-  const protocol = req?.protocol === "https" || process.env.APP_DOMAIN?.startsWith("https") ? "https" : "http";
+  const protocol = resolveRequestProtocol(req);
   if (envId && envSecret) {
     return {
       clientId: envId,
       clientSecret: envSecret,
-      redirectUri: process.env.GOOGLE_REDIRECT_URI?.trim() || defaultRedirectUri(req?.host, protocol),
+      redirectUri:
+        process.env.GOOGLE_REDIRECT_URI?.trim() ||
+        defaultRedirectUri(req?.host, protocol, req?.forwardedProto),
       authUri: "https://accounts.google.com/o/oauth2/auth",
       tokenUri: "https://oauth2.googleapis.com/token",
     };
@@ -64,7 +115,7 @@ export function loadGoogleClientConfig(req?: { host?: string; protocol?: string 
       if (parsed.web && listed.length > 0) {
         redirectUri = listed.find((uri) => uri.includes("/api/auth/google/callback")) ?? listed[0];
       } else {
-        redirectUri = defaultRedirectUri(req?.host, protocol);
+        redirectUri = defaultRedirectUri(req?.host, protocol, req?.forwardedProto);
       }
     }
     return {
