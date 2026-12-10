@@ -17,7 +17,11 @@ import { insertContentReviewSchema } from "../shared/schema.js";
 export function registerContentRoutes(app: Express, options?: { requireAuth?: (req: Request, res: Response, next: () => void) => void }): void {
   const authenticateToken =
     options?.requireAuth ??
-    ((_req: Request, _res: Response, next: () => void) => next());
+    ((_req: Request, _res: Response, _next: () => void) => {
+      // Fail-closed: a route registry without explicit auth must never
+      // accidentally allow unauthenticated content writes.
+      _res.status(401).json({ message: "authentication required", requestId: _req.requestId });
+    });
 
   /* ---- Quran ---- */
   app.get("/api/content/surahs", async (req, res) => {
@@ -136,10 +140,11 @@ export function registerContentRoutes(app: Express, options?: { requireAuth?: (r
 
   app.post("/api/content/reviews", authenticateToken, async (req: Request, res: Response) => {
     try {
-      const body = req.body as { reviewerId?: number };
+      const authedReq = req as Request & { user?: { userId: number; username: string } };
+      const reviewerId = authedReq.user?.userId ?? null;
       const reviewData = insertContentReviewSchema.parse({
         ...req.body,
-        reviewerId: body.reviewerId ?? null,
+        reviewerId,
       });
       const review = await storage.createContentReview(reviewData);
       res.status(201).json(review);

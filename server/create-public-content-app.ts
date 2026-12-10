@@ -1,5 +1,6 @@
 import express, { type Express } from "express";
 import { registerContentRoutes } from "./content-routes.js";
+import { authenticateToken } from "./auth.js";
 import { registerMp3QuranCatalogRoutes } from "./mp3quran-catalog.js";
 import { registerOpenItiReaderRoutes } from "./openiti-reader.js";
 import { registerOpenLibraryRoutes } from "./open-library.js";
@@ -42,9 +43,9 @@ export function createPublicContentApp(): Express {
   registerHadithStatusRoutes(app);
   registerOpenItiReaderRoutes(app);
   registerAssistantRoutes(app);
-  // The Islamic content API (Quran, hadith, knowledge, reviews) is public
-  // and serves the same URLs in production as on the self-hosted server.
-  registerContentRoutes(app);
+  // Islamic content reads remain public. Review writes must authenticate
+  // in the Vercel content function exactly as they do in the self-hosted API.
+  registerContentRoutes(app, { requireAuth: authenticateToken });
   registerApiNotFound(app);
 
   app.use(errorHandler);
