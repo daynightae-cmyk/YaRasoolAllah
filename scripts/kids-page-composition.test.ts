@@ -245,9 +245,49 @@ test("the activities and parent tools are real, working local tools (never dead 
   assert.match(toolsCss, /\.challengeCard/);
 });
 
+test("the hub is exactly one viewport block at every size - it never scrolls", () => {
+  // Compact stages are pinned to the live top bar and dock, and clip (never
+  // scroll) any overflow: the reference is one in-viewport block.
+  const compact = sceneCss.slice(sceneCss.indexOf("@media (max-width: 1100px)"));
+  const ruleBody = (text: string, selector: string) => {
+    const start = text.indexOf(`${selector} {`);
+    assert.ok(start >= 0, `${selector} must exist in the compact stage`);
+    const open = text.indexOf("{", start);
+    const close = text.indexOf("}", open);
+    return text.slice(open + 1, close);
+  };
+  const canvas = ruleBody(compact, ".canvas");
+  assert.match(canvas, /height: calc\(100svh - 60px - 66px\)/, "the compact hub fills the gap between the live bar and dock");
+  assert.match(canvas, /overflow: hidden/, "the compact hub clips overflow instead of scrolling");
+  assert.doesNotMatch(canvas, /height: auto/, "the compact canvas never grows past the viewport");
+  const hero = ruleBody(compact, ".hero");
+  assert.match(hero, /flex: 1 1 auto/, "the hero absorbs the remaining height instead of forcing a scroll");
+  assert.match(hero, /min-height: 96px/);
+  const arcade = ruleBody(compact, ".arcadeRow");
+  assert.match(arcade, /height: clamp\(150px, 22vh, 190px\)/, "the eight portals stay a fixed-height grid");
+  assert.match(arcade, /grid-template-rows: repeat\(2, minmax\(0, 1fr\)\)/, "the eight portals stay a 4x2 grid");
+  const bottom = ruleBody(compact, ".bottomRow");
+  assert.match(bottom, /height: 96px/, "the four feature cards stay a fixed-height row");
+  assert.match(bottom, /grid-template-rows: 1fr/);
+  const dock = ruleBody(compact, ".dock");
+  assert.match(dock, /position: fixed/, "the dock stays live and fixed");
+  assert.match(dock, /height: 66px/);
+  assert.match(
+    sceneCss,
+    /@media \(max-width: 1100px\), \(max-height: 760px\)/,
+    "short laptops and narrow screens use the same one-block stage",
+  );
+  assert.match(
+    sceneCss,
+    /@media \(max-height: 560px\) and \(min-width: 640px\)[\s\S]*?\.canvas \{[\s\S]*?display: grid[\s\S]*?height: calc\(100svh - 60px - 66px\)/,
+    "landscape phones use a two-column stage that still fills exactly one viewport",
+  );
+});
+
 test("the composition stays responsive and motion-safe", () => {
   assert.match(sceneCss, /@media \(max-width: 1100px\)[\s\S]*?\.arcadeRow \{[\s\S]*?grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
-  assert.match(sceneCss, /@media \(max-width: 640px\)[\s\S]*?\.arcadeRow \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(sceneCss, /@media \(max-width: 640px\)[\s\S]*?\.arcadeRow \{[\s\S]*?grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(sceneCss, /@media \(max-width: 720px\)[\s\S]*?\.bottomRow \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/, "phones read the four cards as a 2x2, not a third row");
   assert.match(css, /@media \(max-width: 1000px\)[\s\S]*?\.exploreGrid \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
   assert.match(css, /@media \(max-width: 700px\)[\s\S]*?\.exploreGrid \{ grid-template-columns: 1fr; \}/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
