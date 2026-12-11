@@ -1,0 +1,7 @@
+curl.exe -s -o NUL -D - https://www.yarasoolallah.it.com/api/health
+---- body ----
+{"ok":true,"service":"ya-rasool-allah","persistence":"postgres","auth":"jwt-hs256","demoEndpoints":"quarantined"}
+routes: / 200 /kids 200 /seerah 200 /library 200
+/api/content/surahs -> 114 rows; surahs/1/ayahs -> ayah 1 textAr present; hadith/collections -> 6; knowledge -> 11
+/api/auth/methods -> {"passkey":{...},"google":{"enabled":false},"phone":{"enabled":false,"smsProvider":"none"},"password":true}
+/api/auth/google/start -> 501 Not Implemented

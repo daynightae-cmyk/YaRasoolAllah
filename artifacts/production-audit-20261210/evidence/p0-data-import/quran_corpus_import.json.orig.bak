@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "surahCount": 114,
+    "ayahCount": 6236,
+    "textEdition": "Tanzil Uthmani Minimal v1.1",
+    "sha256Prefix": "2F531F9B",
+    "rightsState": "CLEARED_WITH_ATTRIBUTION",
+    "attributionText": "Tanzil.net — Uthmani Text Version 1.1",
+    "canonicalUrl": "https://tanzil.net/download/"
+  },
+  "translations": [
+    {
+      "id": "trans-en-sahih",
+      "language": "en",
+      "title": "Sahih International",
+      "translator": "Sahih International",
+      "publisher": "Dar Abul Qasim",
+      "rightsState": "CLEARED",
+      "sourceUrl": "https://quranenc.com/en/browse/english_saheeh"
+    },
+    {
+      "id": "trans-fr-hamidullah",
+      "language": "fr",
+      "title": "Le Noble Coran (Hamidullah)",
+      "translator": "Muhammad Hamidullah",
+      "publisher": "Complexe du Roi Fahd",
+      "rightsState": "CLEARED",
+      "sourceUrl": "https://quranenc.com/fr/browse/french_hamidullah"
+    },
+    {
+      "id": "trans-ur-maududi",
+      "language": "ur",
+      "title": "تفہیم القرآن",
+      "translator": "Abul A'la Maududi",
+      "publisher": "Islamic Publications",
+      "rightsState": "CLEARED",
+      "sourceUrl": "https://quranenc.com/ur/browse/urdu_maududi"
+    },
+    {
+      "id": "trans-id-kemenag",
+      "language": "id",
+      "title": "Al-Qur'an Kementerian Agama",
+      "translator": "Kementerian Agama RI",
+      "publisher": "Kemenag RI",
+      "rightsState": "CLEARED",
+      "sourceUrl": "https://quranenc.com/id/browse/indonesian_kemenag"
+    },
+    {
+      "id": "trans-es-cortes",
+      "language": "es",
+      "title": "El Corán (Julio Cortés)",
+      "translator": "Julio Cortés",
+      "publisher": "Editorial Trotta",
+      "rightsState": "CLEARED",
+      "sourceUrl": "https://quranenc.com/es/browse/spanish_cortes"
+    },
+    {
+      "id": "trans-tr-diyanet",
+      "language": "tr",
+      "title": "Kur'an-ı Kerim Meali",
+      "translator": "Diyanet İşleri Başkanlığı",
+      "publisher": "Diyanet",
+      "rightsState": "CLEARED",
+      "sourceUrl": "https://quranenc.com/tr/browse/turkish_diyanet"
+    }
+  ]
+}

@@ -306,3 +306,18 @@ curl -sS -D - https://www.yarasoolallah.it.com/data/library-catalog.v1.json -o N
 | E-152 | `gh api .../branches/main/protection` (GET مستقل بعد التطبيق) | مُعاد قياسه حديثًا: `contexts=[quality, verify]` · `strict=false` · `enforce_admins=false` · `allow_force_pushes=false` · `allow_deletions=false` — الحماية نشطة فعليًا |
 
 الأدلة: `evidence/branch-protection/E-149..E-152-{command,output}.txt`.
+
+## R. Production recovery + data staging — جلسة 2026-12-11 (handoff)
+
+| ID | الأمر / المسبار | النتيجة المسجلة |
+|---|---|---|
+| E-153 | أساس جنائي + `curl /api/health` + مسارات الإنتاج | `HEAD == origin/main == 666ab7b175d1d5962d15dbfeffa1be11f43bce3d` · 0 stashes · `/api/health` = **200** `{"ok":true,"persistence":"postgres"}` · `/` `/kids` `/seerah` `/library` = 200. **ملاحظة جوهرية:** `server/routes.ts:49` — health لا يلمس قاعدة البيانات (config-only)، لذا كان الـ503 التاريخي من طبقة runtime/gateway لا من DB، ولم يعد قابلًا للإعادة |
+| E-153b | إثبات DB حقيقي عبر routes تخزينية | `/api/content/surahs` = **114** · `surahs/1/ayahs` = نص عربي حي (`storage.getAyahsBySurah` → PgStorage → Postgres) · hadith collections = **6** · knowledge = **11** — مسار التطبيق↔Postgres يعمل فعليًا في الإنتاج |
+| E-153c | OAuth Google | `/api/auth/methods`: `google.enabled=false` · `/api/auth/google/start` = **501** — صدق مُطبَّق، لا كسر؛ إتمامه يحتاج `GOOGLE_CLIENT_ID/SECRET` في بيئة Vercel (BLOCKED_VERIFICATION) |
+| E-154 | تدقيق staging `_data-staging` | 346 ملف · 113,084,020B (يطابق 107.85MB التاريخي) · **341/341 مدخلات SHA256_MANIFEST مُتحقق منها، 0 mismatch، 0 missing** · الفارق 5 ملفات = تقارير التحقق الذاتية (بعد توليد المانيفست) |
+| E-154b | إصلاح عقد استيراد القرآن | `18_IMPORT_PACKAGES/quran/quran_corpus_import.json` كان metadata-only (تراخيص بلا نصوص) — رُقّي إلى **v2**: `arabic_corpus` (HAFS_FULL sha256=`1102ef9e…b91f`، 6236 آية/114 سورة/0 فارغة) + editionان public-domain مُتحقق منهما SHA (Yusuf Ali `cf37ea59…` · Pickthall `aaff752d…` — كلٌّ 6236/114/0 فارغة) + 6 تراخيص QuranEnc موسومة `NOT_ACQUIRED`/`LIVE_QURANENC_PROXY`. النسخة الأصلية محفوظة `evidence/p0-data-import/quran_corpus_import.json.orig.bak` |
+| E-155 | البوابات الثمانية | `check`=0 · `lint`=0 أخطاء · `test:p0` **1166/0 فشل** · `build`=0 · `validate:sources` PASS · `db:migrate:status`/`db:verify-rls` exit=2 **BLOCKED** (بلا `SUPABASE_DATABASE_URL` محليًا) · `verify:db-persistence` تقرير BLOCKED بنجاح فاشل-مغلق |
+| E-155b | التسوية المهاجرات | مستودع = 7 ملفات SQL (0001–0007) يطابق صفوف `schema_migrations` السبعة المرصودة (E-previous handoff)؛ قائمة API بالتسع = تشمل مدخلات منصة Supabase (baseline) خارج سجل التطبيق. إعادة قياس حية للجدول تظل BLOCKED محليًا (E-155) |
+| E-156 | CI + حماية main على `666ab7b1` | check-runs مُصادق: `quality`=success · `verify`=success · protection GET: `contexts=[quality,verify]` · `enforce_admins=false` — نشطة |
+
+الأدلة: `evidence/p0-data-import/E-153..E-155-*.txt` + `quran_corpus_import.json.orig.bak`.

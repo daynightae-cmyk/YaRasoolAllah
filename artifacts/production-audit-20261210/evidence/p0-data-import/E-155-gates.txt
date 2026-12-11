@@ -1,0 +1,11 @@
+gates (2026-12-11, HEAD 666ab7b1):
+  npm run check exit=0
+  npm run lint exit=0 (0 errors, 1 warning)
+  npm run test:p0 exit=0 -> 1166 tests, fail 0
+  npm run build exit=0 (built in 1m18s)
+  npm run validate:sources exit=0 PASS
+  npm run db:migrate:status exit=2 BLOCKED (no SUPABASE_DATABASE_URL/CA locally)
+  npm run db:verify-rls exit=2 BLOCKED (same)
+  npm run verify:db-persistence exit=0 BLOCKED report (fail-closed as designed)
+CI on HEAD: quality=completed success, verify=completed success
+protection GET: contexts=[quality,verify] enforce_admins=false
