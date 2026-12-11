@@ -890,8 +890,8 @@
   .hero { grid-template-columns: 1fr; min-height: 18rem; }
   .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .statsRow { grid-template-columns: 1fr; }
+  .browseDeck { grid-template-columns: 1fr; }
   .browseDeck {
-    grid-template-columns: 1fr;
     grid-template-areas: "table" "detail" "govern";
     grid-template-rows: none;
     height: auto;
@@ -929,7 +929,9 @@
 }
 
 @media (max-width: 780px) {
-  .page { padding: .75rem .75rem 6rem; }  .hero { min-height: 0; padding: 1.25rem; }
+  .page { padding: .75rem .75rem 6rem; }
+  .searchDeck { position: static; }
+  .hero { min-height: 0; padding: 1.25rem; }
   .ledger,
   .summary,
   .grid2,
