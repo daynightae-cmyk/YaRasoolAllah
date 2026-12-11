@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
-import { LibraryBig, LoaderCircle } from "lucide-react";
+import { Boxes, LibraryBig, LoaderCircle, X } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { LibraryHub } from "@/visual-golden/components/library/LibraryHub";
 import { CatalogShelfHall } from "@/visual-golden/components/library/CatalogShelfHall";
@@ -136,6 +136,9 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
         : "auto",
   );
   const [shelfDomain, setShelfDomain] = useState<string | undefined>();
+  // The approved composition is one viewport. The 3D hall, the domain shelves
+  // and the manuscript gallery open inside it as panels, never below it.
+  const [deepPanel, setDeepPanel] = useState<null | "hall" | "domains" | "manuscripts">(null);
   const [catalogCategory, setCatalogCategory] = useState<string | undefined>();
   const [openWork, setOpenWork] = useState<CatalogWork | null>(null);
   const [manuscript, setManuscript] = useState<ManuscriptSource | null>(null);
@@ -536,6 +539,8 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
 
   const libraryContent = (
     <div className={styles.page}>
+
+      <span className={styles.aneesSeat} data-anees-park="" aria-hidden="true" />
       <LibraryHub
         lang={hubLang}
         query={query}
@@ -589,10 +594,37 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
           ) : null}
 
           {view === "catalog" ? catalogContent : (
-            <>
-              {payload ? (
-                <LibraryLivingShelf works={payload.works} onOpen={openReader} />
-              ) : null}
+            payload ? (
+              <LibraryLivingShelf works={payload.works} onOpen={openReader} />
+            ) : null
+          )}
+
+          <nav className={styles.panelTriggers} aria-label="أقسام المكتبة">
+            <button type="button" onClick={() => setDeepPanel("hall")} aria-pressed={deepPanel === "hall"}>
+              <Boxes size={15} aria-hidden="true" />
+              <strong>قاعة المكتبة</strong>
+              <small>الجولة ثلاثية الأبعاد والأرفف</small>
+            </button>
+            <button type="button" onClick={() => setDeepPanel("domains")} aria-pressed={deepPanel === "domains"}>
+              <LibraryBig size={15} aria-hidden="true" />
+              <strong>أرفف Domains</strong>
+              <small>الكتب حسب المجال</small>
+            </button>
+            <button type="button" onClick={() => setDeepPanel("manuscripts")} aria-pressed={deepPanel === "manuscripts"}>
+              <Boxes size={15} aria-hidden="true" />
+              <strong>معرض المخطوطات</strong>
+              <small>المصادر المصوّرة</small>
+            </button>
+          </nav>
+
+          {deepPanel === "hall" ? (
+            <div className={styles.deepPanel} role="dialog" aria-label="قاعة المكتبة">
+              <header className={styles.deepHead}>
+                <h2>قاعة المكتبة</h2>
+                <button type="button" onClick={() => setDeepPanel(null)} aria-label="إغلاق">
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </header>
               {view === "library3d" ? (
                 scenePanel
               ) : (
@@ -604,11 +636,32 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
                   hideDomainGrid
                 />
               )}
-            </>
-          )}
+            </div>
+          ) : null}
 
-          {gateways}
-          <ManuscriptGallery onOpen={setManuscript} />
+          {deepPanel === "domains" ? (
+            <div className={styles.deepPanel} role="dialog" aria-label="أرفف Domains">
+              <header className={styles.deepHead}>
+                <h2>أرفف Domains</h2>
+                <button type="button" onClick={() => setDeepPanel(null)} aria-label="إغلاق">
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </header>
+              {gateways}
+            </div>
+          ) : null}
+
+          {deepPanel === "manuscripts" ? (
+            <div className={styles.deepPanel} role="dialog" aria-label="معرض المخطوطات">
+              <header className={styles.deepHead}>
+                <h2>معرض المخطوطات</h2>
+                <button type="button" onClick={() => setDeepPanel(null)} aria-label="إغلاق">
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </header>
+              <ManuscriptGallery onOpen={setManuscript} />
+            </div>
+          ) : null}
         </>
       ) : (
         catalogContent

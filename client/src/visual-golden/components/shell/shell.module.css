@@ -6,8 +6,9 @@
   .shell[data-reference-nav] .sidebar { top: 68px; height: calc(100vh - 68px); }
   .shell[data-reference-nav] .logoArea { display: none; }
   .shell[data-reference-nav] .sidebar .currentWing { display: none; }
-  .shell[data-reference-nav] .nav { padding: 1rem .4rem; }
-  .shell[data-reference-nav] .navItem { min-height: 48px; padding: .5rem .6rem; border-bottom: 1px solid #b68e4160; border-radius: 0; gap: .5rem; }
+  .shell[data-reference-nav] .nav { padding: .7rem .4rem; gap: 1px; }
+  .shell[data-reference-nav] .navBottom { gap: 1px; padding: .35rem .55rem .4rem; }
+  .shell[data-reference-nav] .navItem { min-height: 44px; padding: .3rem .6rem; border-bottom: 1px solid #b68e4160; border-radius: 0; gap: .5rem; }
   .shell[data-reference-nav] .navEn { display: none; }
   .shell[data-reference-nav] .navAr { font-size: .82rem; }
   .shell[data-reference-nav] .header { margin-left: -164px; width: calc(100% + 164px); z-index: 110; }
@@ -25,6 +26,21 @@
   .referenceNav .referenceBrand { flex-direction: column; gap: 0; font: 1.2rem Georgia, serif; color: #f6d589; }
   .referenceNav .referenceBrand small { font-size: 1rem; }
   .shell[data-reference-nav] .activityRail { display: none; }
+}
+
+/* Short viewports: the wing list must still reach the bottom of the rail, so
+   the rail compacts by height instead of pushing its last block out of view. */
+@media (min-width: 1200px) and (max-height: 900px) {
+  .shell[data-reference-nav] .nav { padding: .5rem .4rem; }
+  .shell[data-reference-nav] .navItem { min-height: 40px; }
+}
+@media (min-width: 1200px) and (max-height: 800px) {
+  .shell[data-reference-nav] .navItem { min-height: 38px; }
+  .shell[data-reference-nav] .localScope,
+  .shell[data-reference-nav] .journeyCard { display: none; }
+}
+@media (min-width: 1200px) and (max-height: 740px) {
+  .shell[data-reference-nav] .navItem { min-height: 36px; }
 }
 
 .shell {
@@ -144,6 +160,59 @@
   background:
     radial-gradient(ellipse at 50% 0%, rgba(212, 160, 23, 0.13), transparent 44%),
     radial-gradient(ellipse at 100% 55%, rgba(15, 76, 92, 0.16), transparent 46%);
+}
+
+/* The home wing is the approved 01_home composition in a single viewport: the
+   content area is exactly the viewport height, so the page never scrolls and
+   every secondary block opens inside the composition instead of below it. */
+.shell[data-wing="home"] .mainArea {
+  height: 100svh;
+}
+
+.shell[data-wing="home"] .content {
+  height: 100%;
+  overflow: hidden;
+}
+
+.shell[data-wing="home"] .content > *,
+.shell[data-wing="home"] .vg-page-enter,
+.shell[data-wing="home"] :global(.sectionEntry3DWrapper),
+.shell[data-wing="home"] :global(.sectionEntry3DContent) {
+  height: 100%;
+}
+
+/* The sources wing is the approved 05_sources composition in a single
+   viewport, under the same rule. */
+.shell[data-wing="sources"] .mainArea {
+  height: 100svh;
+}
+
+.shell[data-wing="sources"] .content {
+  height: 100%;
+  overflow: hidden;
+}
+
+.shell[data-wing="sources"] .content > *,
+.shell[data-wing="sources"] .vg-page-enter {
+  height: 100%;
+}
+
+/* The library wing is the approved 02_library composition in a single
+   viewport, under the same rule. */
+.shell[data-wing="library"] .mainArea {
+  height: 100svh;
+}
+
+.shell[data-wing="library"] .content {
+  height: 100%;
+  overflow: hidden;
+}
+
+.shell[data-wing="library"] .content > *,
+.shell[data-wing="library"] .vg-page-enter,
+.shell[data-wing="library"] :global(.sectionEntry3DWrapper),
+.shell[data-wing="library"] :global(.sectionEntry3DContent) {
+  height: 100%;
 }
 
 .sidebar {

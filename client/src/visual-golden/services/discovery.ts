@@ -101,6 +101,8 @@ export function recentCatalogAdditions(limit = 4) {
         titleAr: work?.titleAr ?? version.openitiUri,
         titleEn: work?.titleEn ?? version.openitiUri,
         authorAr: work?.authorAr ?? "",
+        category: work?.category ?? null,
+        contentAvailability: version.contentAvailability,
         checkedAt: version.checkedAt,
         path: `/library/work/${encodeURIComponent(version.workId)}`,
       };

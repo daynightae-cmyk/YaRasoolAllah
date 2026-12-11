@@ -106,3 +106,38 @@
     transition: none;
   }
 }
+/* The library composition renders the chips as its 44px filter row. */
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  height: 100%;
+  min-height: 0;
+}
+.head { flex: 0 0 auto; font-size: 0.6rem; }
+.chips {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.64rem;
+  min-block-size: 28px !important;
+  min-inline-size: 28px !important;
+}
+/* Second pass: the filter row wraps to two 20px lines instead of scrolling. */
+.chips { flex-wrap: wrap; gap: 0.2rem 0.25rem; overflow: hidden; }
+.chip {
+  min-block-size: 20px !important;
+  min-inline-size: 20px !important;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.58rem;
+}
+.count { display: none; }

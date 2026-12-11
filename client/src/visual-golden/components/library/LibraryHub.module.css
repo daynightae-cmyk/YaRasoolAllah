@@ -763,3 +763,82 @@
     opacity: 0.28;
   }
 }
+
+/* ========================================================================
+   The approved 02_library composition is one viewport. The hub is its hero
+   band (~330px): plaque + search + the stat aside + the domain portals row.
+   ======================================================================== */
+.hub {
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 250px);
+  gap: 0.6rem;
+  align-items: stretch;
+  padding: 0;
+  height: 100%;
+  min-height: 0;
+}
+.hubMain { gap: 0.4rem; align-content: start; min-height: 0; }
+.plaque {
+  padding: 0.7rem 1rem 0.5rem;
+  border-radius: 46px 46px 18px 18px;
+}
+.plaqueTitle { font-size: clamp(1.05rem, 1.7vw, 1.5rem); line-height: 1.3; }
+.plaqueEn { font-size: 0.6rem; letter-spacing: 0.16em; }
+.plaqueSub { font-size: 0.66rem; line-height: 1.5; margin: 0.2rem 0 0; }
+.sconceLeft, .sconceRight { display: none; }
+.searchBar { padding: 0.25rem 0.4rem 0.25rem 0.8rem; }
+.searchGo { min-block-size: 30px; padding: 0.2rem 0.8rem; font-size: 0.7rem; }
+.searchHint { display: none; }
+.panel { padding: 0.5rem 0.6rem; gap: 0.3rem; }
+.panelTitle { font-size: 0.66rem; }
+.metrics { gap: 0.3rem; }
+.metricValue { font-size: 0.95rem; }
+.metricLabel { font-size: 0.56rem; }
+.metricIcon { width: 16px; height: 16px; }
+.portals { gap: 0.35rem; }
+.portal { padding: 0.3rem 0.45rem; }
+.portalName { font-size: 0.64rem; }
+.portalCount { font-size: 0.56rem; }
+.recentList { gap: 0.2rem; }
+.recentLink { padding: 0.15rem 0.35rem; font-size: 0.62rem; }
+.recentMeta { font-size: 0.55rem; }
+.hall { inset: 0; border-radius: 20px; }
+
+/* Second pass: the plaque, the stat aside and the portals row share one
+   330px band, so none of them may keep its tall-form metrics. */
+.hub { gap: 0.5rem; }
+.hubMain { gap: 0.3rem; }
+.plaque { padding: 0.45rem 0.9rem 0.35rem; border-radius: 34px 34px 14px 14px; }
+.plaqueTitle { font-size: clamp(0.98rem, 1.35vw, 1.25rem); line-height: 1.25; }
+.plaqueSub { display: none; }
+.rule { display: none; }
+.searchBar { padding: 0.2rem 0.35rem 0.2rem 0.7rem; }
+.searchIcon { width: 15px; height: 15px; }
+.panel { padding: 0.4rem 0.5rem; gap: 0.25rem; }
+.metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem; }
+.metricValue { font-size: 0.86rem; }
+.recentList { display: none; }
+.recentTitle { display: none; }
+.portals { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; }
+.portal { padding: 0.2rem 0.3rem; border-radius: 10px; }
+.portalArch, .portalHalo, .portalLedge, .portalShelf { display: none; }
+.portalMark { width: 14px; height: 14px; }
+.portalName { font-size: 0.6rem; }
+.portalCount { font-size: 0.52rem; }
+
+/* Third pass: the portals row is the last 56px of the hero band, so each
+   portal is a single line of name + count instead of a stacked card. */
+.portals { gap: 0.25rem; }
+.portal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  min-height: 0;
+  padding: 0.15rem 0.4rem;
+  border-radius: 8px;
+}
+.portalName { font-size: 0.58rem; line-height: 1.2; }
+.portalCount { font-size: 0.5rem; line-height: 1.2; }
+/* Fourth pass: the empty recent-reads panel is dropped, and its place in the
+   rail becomes the companion's seat, so the orb never floats over the shelf. */
+.rail > .panel + .panel { display: none; }

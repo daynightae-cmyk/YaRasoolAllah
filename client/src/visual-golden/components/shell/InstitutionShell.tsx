@@ -161,7 +161,7 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   // so the institution chrome would double them. The shell still owns the
   // scroll container, theme, motion and the assistant.
   const referenceSurface = /^\/(kids|hadith)\/?$/.test(pathname);
-  const referenceNavigation = ["/", "/quran", "/hadith", "/seerah", "/noor", "/atlas", "/sources", "/audio"].includes(pathname);
+  const referenceNavigation = ["/", "/quran", "/hadith", "/seerah", "/noor", "/atlas", "/sources", "/audio", "/library"].includes(pathname);
 
   return (
     <div

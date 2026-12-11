@@ -154,3 +154,51 @@
     transform: none;
   }
 }
+/* The library composition renders the collections as one 132px row of cards. */
+.section, .wrap {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.25rem;
+}
+.header, .head { padding: 0; gap: 0.3rem; }
+.title, .head h2, .head h3 { font-size: 0.8rem; }
+.body, .eyebrow { display: none; }
+.list, .grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.4rem;
+  min-height: 0;
+  overflow: hidden;
+}
+.card { padding: 0.4rem 0.5rem; gap: 0.15rem; min-height: 0; overflow: hidden; }
+/* Second pass: the cards are 94px tall, so the name clamps to two lines and
+   the parent label to one. */
+.card { padding: 0.35rem 0.45rem; gap: 0.1rem; }
+.cardTop { gap: 0.25rem; }
+.name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+.arrow { width: 12px; height: 12px; flex: 0 0 auto; }
+.count { font-size: 0.6rem; line-height: 1.2; }
+.parent {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  font-size: 0.55rem;
+  line-height: 1.2;
+}
+/* Third pass: name + count only, so the card never exceeds its 94px row. */
+.parent { display: none; }
+.card { padding: 0.28rem 0.45rem; gap: 0.08rem; }
+.name { font-size: 0.64rem; line-height: 1.15; }
+.count { font-size: 0.58rem; line-height: 1.1; }

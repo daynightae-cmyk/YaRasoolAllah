@@ -523,10 +523,15 @@ export function KidsPage() {
     setTheatre(true);
   };
 
-  /** Switch to a world (top of page) — the hub "tile opens another world". */
+  /** Switch to a world (top of the panel) — the hub "tile opens another world". */
   const openWorld = useCallback((next: KidsWorld) => {
     setWorld(next);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // The section itself never scrolls: only the in-stage panel does, so a new
+    // world always starts at its own top.
+    requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>('[data-kids-panel="deep"]')?.scrollTo({ top: 0 });
+      window.scrollTo({ top: 0 });
+    });
   }, []);
 
   /**
@@ -672,9 +677,9 @@ export function KidsPage() {
 
   return (
     <div className={styles.page}>
-      {/* The approved REF-05 dashboard owns the top bar, sidebar and dock; the
-          deeper hub rows and every in-page world render under it so the child
-          keeps one continuous chrome. Overlays stay outside the scene. */}
+      {/* The approved REF-05 dashboard owns the top bar, sidebar and dock and is
+          the whole section: it never scrolls. Every in-page world opens inside
+          it as an overlay panel, so the child keeps one continuous chrome. */}
       <KidsWorldScene
         metrics={{
           opened: seenCount,
@@ -683,7 +688,7 @@ export function KidsPage() {
           craftDone,
           challengeStreak,
         }}
-        showStage={world === "hub"}
+        deepOpen={world !== "hub"}
         onHome={() => openWorld("hub")}
         onStart={revealStories}
         onQuiz={() => setQuizOpen(true)}
@@ -692,48 +697,6 @@ export function KidsPage() {
         onAchievements={() => openWorld("achievements")}
         onTv={openTvRoom}
       >
-      <div className={styles.hub} hidden={world !== "hub"}>
-        {/* ROW A — featured stories band (real governed adaptations). */}
-        <div className={styles.hubBlock}>
-          {featuredStory ? (
-            <KidsFeaturedStories
-              featured={featuredStory}
-              highlights={highlightStories}
-              onOpen={openStory}
-              onExploreAll={revealStories}
-              compact
-            />
-          ) : null}
-        </div>
-
-        {/* ROW B — safety commitments + suggested family activities. */}
-        <div className={styles.hubRow}>
-          <KidsSafetyBand compact />
-          <KidsFamilyActivities onOpenFamily={() => setActiveLocalTool("family")} compact />
-        </div>
-
-        {/* ROW C — learning paths entry + favourite governed series. */}
-        <div className={styles.hubRow}>
-          <section className={styles.hubCard} aria-labelledby="kids-hub-paths-title">
-            <span className={styles.hubCardKicker}><GraduationCap size={15} aria-hidden="true" /> مسارات وإنجازات</span>
-            <h2 id="kids-hub-paths-title">مسارات التعلم للأطفال</h2>
-            <p>رحلة شارات محلية على هذا الجهاز: القصص، التلوين، الألغاز، والأفكار اليدوية.</p>
-            <button type="button" className={styles.hubCardCta} onClick={() => openWorld("achievements")}>
-              افتح الإنجازات
-            </button>
-          </section>
-          <section className={styles.hubCard} aria-labelledby="kids-hub-series-title">
-            <span className={styles.hubCardKicker}><Star size={15} aria-hidden="true" /> سلاسل مفضلة</span>
-            <h2 id="kids-hub-series-title">سلاسل مفضلة</h2>
-            <p>بوابات محكومة داخل المنصة فقط.</p>
-            <div className={styles.seriesLinks}>
-              <Link href="/seerah">السيرة النبوية</Link>
-              <Link href="/quran">القرآن الكريم</Link>
-              <Link href="/hadith">الحديث الشريف</Link>
-            </div>
-          </section>
-        </div>
-      </div>
 
       {/* ===================================================================
           WORLD "stories" — featured band + full shelf + TV room + library.
