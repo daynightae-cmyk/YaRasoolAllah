@@ -1,0 +1,36 @@
+PASS arabic count=6236 n=6236
+PASS arabic no duplicate identifiers dups=0
+PASS arabic no empty text 
+PASS arabic identifiers in range 
+PASS yusuf count=6236 n=6236
+PASS yusuf no duplicate identifiers dups=0
+PASS yusuf no empty text 
+PASS yusuf identifiers in range 
+PASS pickthall count=6236 n=6236
+PASS pickthall no duplicate identifiers dups=0
+PASS pickthall no empty text 
+PASS pickthall identifiers in range 
+PASS arabic==yusuf identifier set a-y=0 y-a=0
+PASS arabic==pickthall identifier set a-p=0
+PASS all three sets identical sizes=6236/6236/6236
+PASS per-surah verse counts match canonical metadata (all 3 corpora) mismatchedSurahs=0
+PASS arabic sequence strictly canonical 
+PASS yusuf sequence strictly canonical 
+PASS pickthall sequence strictly canonical 
+PASS bundled seed corpus count=6236 n=6236
+PASS bundled identifiers == staging arabic identifiers b-s=0 s-b=0
+[seed] memory: 114 surahs (114 new), 6236 verses (6236 new, 0 already present), 6 hadith collections, 4 development samples, 11 knowledge entries (11 new)
+PASS dry-run surahs=114 n=114
+PASS dry-run ayahs(surah 114) matches metadata n=6
+PASS dry-run hadith collections=6 n=6
+PASS dry-run knowledge entries=11 n=11
+PASS dry-run total ayahs=6236 n=6236
+[seed] memory: 114 surahs (0 new), 6236 verses (0 new, 6236 already present), 6 hadith collections, 4 development samples, 11 knowledge entries (0 new)
+PASS idempotent: surahs still 114 n=114
+PASS idempotent: ayahs(surah 114) unchanged n=6
+PASS idempotent: collections still 6 n=6
+PASS idempotent: knowledge still 11 n=11
+PASS arabic 1:1 is Basmala ╪¿┘É╪│█í┘à┘É ┘▒┘ä┘ä┘Ä┘æ┘ç┘É ┘▒┘ä╪▒┘Ä┘æ╪¡█í┘à┘Ä┘░┘å┘É ┘▒┘ä
+PASS yusuf 1:1 basmala english In the name of Allah, Most Gracious, Most Merciful
+
+ALL VALIDATIONS PASSED

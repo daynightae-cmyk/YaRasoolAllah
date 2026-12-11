@@ -1,0 +1,16 @@
+{
+  "startedAt": "2026-12-11T00:37:04.749Z",
+  "databaseUrl": "absent",
+  "jwtSecret": "absent",
+  "status": "blocked",
+  "steps": [
+    {
+      "name": "config present",
+      "ok": null,
+      "detail": "SUPABASE_DATABASE_URL/JWT_SECRET/SUPABASE_CA_CERT absent - BLOCKED"
+    }
+  ],
+  "runtimeErrors": [],
+  "reason": "SUPABASE_DATABASE_URL, JWT_SECRET, and/or SUPABASE_CA_CERT are absent. No authorized verified-TLS production connection is available, so durable persistence cannot be exercised. Production keeps failing closed (RUNTIME_CONFIG_MISSING).",
+  "finishedAt": "2026-12-11T00:37:04.750Z"
+}

@@ -321,3 +321,17 @@ curl -sS -D - https://www.yarasoolallah.it.com/data/library-catalog.v1.json -o N
 | E-156 | CI + حماية main على `666ab7b1` | check-runs مُصادق: `quality`=success · `verify`=success · protection GET: `contexts=[quality,verify]` · `enforce_admins=false` — نشطة |
 
 الأدلة: `evidence/p0-data-import/E-153..E-155-*.txt` + `quran_corpus_import.json.orig.bak`.
+
+## S. تنفيذ التوجيه — حماية الأدلة وتعميق التحقق (2026-12-11)
+
+| ID | الأمر / المسبار | النتيجة المسجلة |
+|---|---|---|
+| E-156b | `gh api …/commits/f924b259…/check-runs` (gh keyring، بلا استخراج توكن) | `quality`=completed success · `verify`=completed success على `f924b2597a2f77d1157fede32ce86dde20fa780b` (الليدجر E-153..E-156) |
+| E-157 | تقارير persistence — **الاثنان محفوظان** | (1) التقرير المتعقّب PASS بقيامته: commit `98f66d18` — restart-persistence كامل (register 201 → إعادة تشغيل → 200 → حذف) على 2026-12-10 بإنتاج Supabase — مُستعاد كما هو دون أي تعديل؛ (2) نتيجة BLOCKED المحلية لهذه البيئة حفُظت كأثر تدقيق منفصل: `evidence/p0-data-import/persistence-report.local-blocked-20261211.json` — تعني غياب متطلبات التحقق محليًا ولا تلغي ولا تستبدل الدليل الإنتاجي التاريخي |
+| E-157b | تحقق عميق لعقد الاستيراد المُصلَح — **31/31 PASS** (`E-157-quran-deep-validation.txt`) | تطابق مجموعات المعرفات `chapter:verse` عبر الثلاث corpora (عربي/Yusuf/Pickthall = 6236/6236/6236، صفر تكرار، صفر نص فارغ) · مطابقة عدد آيات كل سورة للبيانات الكنسية (0 mismatch) · التسلسل في الملفات الثلاثة **canonically ordered** (لا انزياح) · معرفات corpus المُدمج في المستورد (UTHMANI_VERSES) == staging (فرق 0/0) |
+| E-157c | Importer dry-run + idempotency | `seedDatabase` على `MemStorage`: 114 surahs · 6236 ayahs · 6 collections · 11 knowledge · تشغيل ثانٍ = **0 صفوف جديدة** (idempotent كما صُمم في `server/seed.ts`) |
+| E-157d | الحقوق والتوزيع | عربي Tanzil: `CLEARED_WITH_ATTRIBUTION` (عرض+كاش مع نسبة؛ **redistribution=false** وفق `16_RIGHTS_LEDGER`) · Editionان الإنتاج العام (Yusuf Ali 1934، Pickthall 1930 — المصدر وأساس الحق في `TRANSLATIONS_MANIFEST_20261210`) · **لا ت訳 NEEDS_REVIEW (مثل Khattab) داخل العقد** · الست QuranEnc تبقى `NOT_ACQUIRED`/proxy — لا ادعاء تخلص غير مثبت |
+| E-157e | مسار IdentityStore الإنتاجي | `/api/login` ببيانات غير موجودة = **401** (استعلام `PgStorage.getUserByEmail` على Postgres فعلي، بدون كتابة) + `persistence: postgres` ⇒ مسار الإنتاج يعمل على PgIdentityStore وفق العقد المدموج (`5b0638e1`) |
+| E-157f | الملفات غير المتعقّبة | `.qoder-input-files/` ظهرت في الجلسة — ليست من عملي، PRESERVED دون مساس (كما `SCORECARD…` و`knoux-vision/`) |
+
+الأدلة: `evidence/p0-data-import/E-157-quran-deep-validation.txt` · `persistence-report.local-blocked-20261211.json`.
