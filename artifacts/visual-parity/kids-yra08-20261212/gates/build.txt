@@ -18,7 +18,7 @@ node_modules/zod/v4/core/util.js (400:0): A comment
 in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
 [32mΓ£ô[39m 2596 modules transformed.
 rendering chunks...
-[plugin:vite:reporter] [plugin vite:reporter] 
+[plugin:vite:reporter] [plugin vite:reporter]
 (!) K:/Knoux Projects/YaRasoolAllah/Base/node_modules/three/examples/jsm/loaders/GLTFLoader.js is dynamically imported by K:/Knoux Projects/YaRasoolAllah/Base/client/src/visual-golden/components/seerah/world/ambient/AmbientAssetLoader.ts, K:/Knoux Projects/YaRasoolAllah/Base/client/src/visual-golden/services/world-assets.ts but also statically imported by K:/Knoux Projects/YaRasoolAllah/Base/client/src/visual-golden/components/seerah/world/WorldImportedProps.ts, dynamic import will not move module into another chunk.
 
 computing gzip size...

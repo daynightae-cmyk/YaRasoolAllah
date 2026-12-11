@@ -122,4 +122,3 @@ Artifacts: `inline/parity-side-by-side-1672.jpg`, `inline/parity-overlay-50-1672
 - No merge, no deployment, no production SHA proof. Production is still the old deployment seen at `ya-rasool-allah.vercel.app` until the owner approves a release.
 - The live page is not claimed to be pixel-identical to YRA 08; the measured differences are documented in section 5.
 - Seerah sign-off, media rights, production Vercel project proof and PAT rotation remain owner-level blockers outside this visual slice.
-
