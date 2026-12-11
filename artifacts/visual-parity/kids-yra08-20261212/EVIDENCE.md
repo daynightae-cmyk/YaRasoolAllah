@@ -110,15 +110,24 @@ Artifacts: `inline/parity-side-by-side-1672.jpg`, `inline/parity-overlay-50-1672
 | `npm run validate:sources` | **PASS** — 21 sources, 13 rights records, 12 provider resources, 59 works, 150 digital versions, 20 provider policies, 45 children adaptations, 0 rights-cleared audiobooks, 0 cleared media assets | `gates/validate-sources.txt` |
 | `npm run review:seerah` | **RUNS CLEAN, scholarliness remains open** — 206 records, human review 0/206; technical 1527 verified, 459 open, 47 records with open non-human items | `gates/review-seerah.txt` |
 
-## 8. Git state
+## 8. Git & PR state
 
 - Implementation commit: `3668633112e4648d2b1d58f3b5b746d91762b89d` — `fix(kids): keep the YRA 08 hub one viewport with zero scroll` (`KidsWorldScene.module.css`, `scripts/kids-page-composition.test.ts`).
 - Previous slice: `d82e0ba03ef0f202c30c5afd466ad383d8a979a7` — in-stage worlds, panel-only scrolling, reference parity.
-- Base `main` and `origin/main` remain `6654aa3b972933a1479f4528b939a9595525b297`; this branch is 2 ahead / 0 behind so far.
-- Evidence commit follows this note. No merge to `main`, no deploy, no production claim.
+- Evidence commit: `51cc265ba6e3ba9c25be6ee67c2ac14d0004dbac`; diff-hygiene commit `728f17e358299825f2af612b43299c0cd43bcbd1`.
+- Branch `feat/kids-yra08-noscroll-20261212` is pushed to `origin`; **PR #140** is open against `main` (head `728f17e3`, mergeable): https://github.com/daynightae-cmyk/YaRasoolAllah/pull/140
+- Base `main` and `origin/main` remain `6654aa3b972933a1479f4528b939a9595525b297`. **No merge, no production deploy.**
 
-## 9. Not claimed
+## 9. CI & preview
 
-- No merge, no deployment, no production SHA proof. Production is still the old deployment seen at `ya-rasool-allah.vercel.app` until the owner approves a release.
+- GitHub Actions `quality` — **PASS** (3m48s): https://github.com/daynightae-cmyk/YaRasoolAllah/actions/runs/48891041532
+- GitHub Actions `verify` — **PASS** (3m43s): https://github.com/daynightae-cmyk/YaRasoolAllah/actions/runs/48891041467
+- Vercel preview deployment for head `728f17e3` completed (`dpl_5LX4c7X9U8io8DqBLf5ZHrafYtXy`, team `knuux7-3141`, project `ya-rasool-allah`). This is a **preview**, not production proof.
+- Preview runtime re-check was attempted and is **not claimed**: deployment protection returned `403` and third-party requests failed, so the `/kids` surface never reached `REF-05` in that context. Local Playwright evidence above remains the verified runtime evidence.
+- Production `ya-rasool-allah.vercel.app` still serves the old build; production READY state, source SHA and aliases are not verified (no Vercel token/project link in the repo).
+
+## 10. Not claimed
+
+- No merge, no production deployment, no production SHA proof. Production is still the old deployment until the owner approves a release.
 - The live page is not claimed to be pixel-identical to YRA 08; the measured differences are documented in section 5.
 - Seerah sign-off, media rights, production Vercel project proof and PAT rotation remain owner-level blockers outside this visual slice.
