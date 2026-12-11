@@ -390,6 +390,9 @@ export function KidsPage() {
   const [craftDone, setCraftDone] = useState(() => kidsCraftDoneCount());
   const [challengeStreak, setChallengeStreak] = useState(() => kidsChallengeStreak());
   const tvRoomRef = useRef<KidsTVRoomHandle>(null);
+  // Each deep-link scroll gets a token so an older pending alignment can never
+  // fight a newer navigation.
+  const panelScrollSession = useRef(0);
   const [activeFilmId, setActiveFilmId] = useState("");
   const [ageFilter, setAgeFilter] = useState<AgeBandFilter>("all");
   const [topicFilter, setTopicFilter] = useState<KidsTopicId | "all">("all");
@@ -523,24 +526,66 @@ export function KidsPage() {
     setTheatre(true);
   };
 
-  /** Switch to a world (top of page) — the hub "tile opens another world". */
+  /**
+   * Scroll a section that lives inside the in-stage panel. The page itself
+   * never moves: the target position is measured against the panel and the
+   * panel owns the scroll, so the live top bar and dock stay in place.
+   */
+  const scrollPanelTo = useCallback((id: string, offset = 84) => {
+    const session = ++panelScrollSession.current;
+    const align = () => {
+      if (panelScrollSession.current !== session) return;
+      const panel = document.querySelector<HTMLElement>('[data-kids-panel="deep"]');
+      const target = document.getElementById(id);
+      if (!panel || !target || panel.hidden) return;
+      if (!target.getClientRects().length) return;
+      const delta = target.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+      // An instant alignment is deliberate: the target world can keep growing
+      // as its media mounts, and a long smooth scroll would be interrupted by
+      // that layout work. A second pass catches the settled geometry.
+      panel.scrollTop = Math.max(0, panel.scrollTop + delta - offset);
+    };
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        align();
+        window.setTimeout(align, 260);
+        window.setTimeout(align, 820);
+        window.setTimeout(align, 1600);
+      });
+    });
+  }, []);
+
+  // Every world opens at its own top. A later deep link may scroll the panel,
+  // but only after this reset, and never the document.
+  useEffect(() => {
+    const panel = document.querySelector<HTMLElement>('[data-kids-panel="deep"]');
+    if (panel) panel.scrollTop = 0;
+  }, [world]);
+
+  /** Switch to a world - the hub "tile opens another world". */
   const openWorld = useCallback((next: KidsWorld) => {
     setWorld(next);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   /**
-   * Reveal the stories shelf: switch to the stories world, open the drawer, and
-   * bring the shelf into view. The shelf section is always mounted (hidden via
-   * `hidden`), so the scroll target exists even before the drawer expands.
+   * Start learning opens the stories world at its own top, with the shelf
+   * drawer ready. Nothing jumps ahead of the child: the world header and its
+   * back control are the first thing on screen.
    */
   const revealStories = useCallback(() => {
     setWorld("stories");
     setStoriesOpen(true);
-    requestAnimationFrame(() => {
-      document.getElementById("kids-adapt-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
   }, []);
+
+  /**
+   * "Explore all stories" from the featured band is a direct request for the
+   * shelf, so it scrolls inside the panel - never the page.
+   */
+  const exploreStories = useCallback(() => {
+    setWorld("stories");
+    setStoriesOpen(true);
+    scrollPanelTo("kids-adapt-grid");
+  }, [scrollPanelTo]);
 
   /** Open the stories world pre-filtered to one governed topic. */
   const openStoriesForTopic = useCallback((topicId: KidsTopicId) => {
@@ -548,34 +593,26 @@ export function KidsPage() {
     setTopicFilter(topicId);
     setAgeFilter("all");
     setStoriesOpen(true);
-    requestAnimationFrame(() => {
-      document.getElementById("kids-adapt-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }, []);
+    scrollPanelTo("kids-adapt-grid");
+  }, [scrollPanelTo]);
 
   /** The parent guide lives in the family world. */
   const openFamilyGuide = useCallback(() => {
     setWorld("family");
-    requestAnimationFrame(() => {
-      document.getElementById("parent-sources-title")?.scrollIntoView({ behavior: "smooth" });
-    });
-  }, []);
+    scrollPanelTo("parent-sources-title");
+  }, [scrollPanelTo]);
 
   /** The local activities live in the games world. */
   const openActivities = useCallback(() => {
     setWorld("games");
-    requestAnimationFrame(() => {
-      document.getElementById("kids-activities")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }, []);
+    scrollPanelTo("kids-activities");
+  }, [scrollPanelTo]);
 
   /** The TV room is in the stories world; keep the library's play target live. */
   const openTvRoom = useCallback(() => {
     setWorld("stories");
-    requestAnimationFrame(() => {
-      document.getElementById("kids-tv-room")?.scrollIntoView({ behavior: "smooth" });
-    });
-  }, []);
+    scrollPanelTo("kids-tv-room");
+  }, [scrollPanelTo]);
 
   /**
    * In-platform playback entry point for the discovery library: load the
@@ -672,9 +709,9 @@ export function KidsPage() {
 
   return (
     <div className={styles.page}>
-      {/* The approved REF-05 dashboard owns the top bar, sidebar and dock; the
-          deeper hub rows and every in-page world render under it so the child
-          keeps one continuous chrome. Overlays stay outside the scene. */}
+      {/* The approved REF-05 dashboard owns the top bar, sidebar and dock and is
+          the whole section: it never scrolls. Every in-page world opens inside
+          it as an overlay panel, so the child keeps one continuous chrome. */}
       <KidsWorldScene
         metrics={{
           opened: seenCount,
@@ -683,7 +720,7 @@ export function KidsPage() {
           craftDone,
           challengeStreak,
         }}
-        showStage={world === "hub"}
+        deepOpen={world !== "hub"}
         onHome={() => openWorld("hub")}
         onStart={revealStories}
         onQuiz={() => setQuizOpen(true)}
@@ -692,48 +729,6 @@ export function KidsPage() {
         onAchievements={() => openWorld("achievements")}
         onTv={openTvRoom}
       >
-      <div className={styles.hub} hidden={world !== "hub"}>
-        {/* ROW A — featured stories band (real governed adaptations). */}
-        <div className={styles.hubBlock}>
-          {featuredStory ? (
-            <KidsFeaturedStories
-              featured={featuredStory}
-              highlights={highlightStories}
-              onOpen={openStory}
-              onExploreAll={revealStories}
-              compact
-            />
-          ) : null}
-        </div>
-
-        {/* ROW B — safety commitments + suggested family activities. */}
-        <div className={styles.hubRow}>
-          <KidsSafetyBand compact />
-          <KidsFamilyActivities onOpenFamily={() => setActiveLocalTool("family")} compact />
-        </div>
-
-        {/* ROW C — learning paths entry + favourite governed series. */}
-        <div className={styles.hubRow}>
-          <section className={styles.hubCard} aria-labelledby="kids-hub-paths-title">
-            <span className={styles.hubCardKicker}><GraduationCap size={15} aria-hidden="true" /> مسارات وإنجازات</span>
-            <h2 id="kids-hub-paths-title">مسارات التعلم للأطفال</h2>
-            <p>رحلة شارات محلية على هذا الجهاز: القصص، التلوين، الألغاز، والأفكار اليدوية.</p>
-            <button type="button" className={styles.hubCardCta} onClick={() => openWorld("achievements")}>
-              افتح الإنجازات
-            </button>
-          </section>
-          <section className={styles.hubCard} aria-labelledby="kids-hub-series-title">
-            <span className={styles.hubCardKicker}><Star size={15} aria-hidden="true" /> سلاسل مفضلة</span>
-            <h2 id="kids-hub-series-title">سلاسل مفضلة</h2>
-            <p>بوابات محكومة داخل المنصة فقط.</p>
-            <div className={styles.seriesLinks}>
-              <Link href="/seerah">السيرة النبوية</Link>
-              <Link href="/quran">القرآن الكريم</Link>
-              <Link href="/hadith">الحديث الشريف</Link>
-            </div>
-          </section>
-        </div>
-      </div>
 
       {/* ===================================================================
           WORLD "stories" — featured band + full shelf + TV room + library.
@@ -755,7 +750,7 @@ export function KidsPage() {
               featured={featuredStory}
               highlights={highlightStories}
               onOpen={openStory}
-              onExploreAll={revealStories}
+              onExploreAll={exploreStories}
               headingId="kids-featured-stories-world-title"
             />
           ) : null}

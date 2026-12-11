@@ -625,20 +625,49 @@
 /* ----------------------------------------------------------------- canvas */
 
 .mainCol {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-/* Deeper governed content under the reference dashboard. It shares the kids
-   chrome (one top bar, one sidebar, one dock) instead of mounting a second
-   shell, so returning to the stage never loses the child's place. */
+/* Deeper governed content opens INSIDE the stage as an overlay panel: the
+   approved reference stays the whole section, the page never scrolls, and the
+   live dock keeps working above the panel. The panel shares the kids chrome
+   (one top bar, one sidebar, one dock) instead of mounting a second shell, so
+   returning to the stage never loses the child's place. */
 .deep {
-  position: relative;
-  z-index: 2;
-  padding: 1rem 1.15rem 2.4rem;
-  background:
-    linear-gradient(180deg, rgba(4, 24, 22, 0) 0, rgba(4, 24, 22, 0.66) 3.5rem, rgba(4, 24, 22, 0.94) 100%);
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 1.15rem 12rem;
+  background: linear-gradient(180deg, rgba(4, 22, 20, 0.97) 0, rgba(4, 22, 20, 0.985) 100%);
+}
+
+.deep[hidden] {
+  display: none;
+}
+
+/* The live dock floats above the open panel; this solid shelf behind it keeps
+   panel content from sliding under the medallions. */
+.mainCol[data-panel="open"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 196px;
+  z-index: 31;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(4, 22, 20, 0.96) 0%,
+    rgba(4, 22, 20, 0.88) 42%,
+    rgba(4, 22, 20, 0.35) 74%,
+    rgba(4, 22, 20, 0) 100%
+  );
 }
 
 .deep > * {
@@ -1272,7 +1301,7 @@
   position: absolute;
   left: 22.04%;
   bottom: 1.26%;
-  z-index: 9;
+  z-index: 40;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1511,16 +1540,24 @@
 
   /* The reference orb remains available on touch screens; the global launcher
      is intentionally hidden on this surface, so hiding both would strand the
-     assistant. It becomes a reachable floating, winged companion instead. */
+     assistant. It stays inside the hero plate (top right) instead of floating
+     over the portal grid, so it never covers a real destination while the
+     section adapts to a narrower viewport. */
   .aneesOrb {
-    position: fixed;
+    position: absolute;
     left: auto;
-    right: 1rem;
-    top: auto;
-    bottom: 5rem;
-    z-index: 80;
+    right: 0.7rem;
+    top: 0.7rem;
+    bottom: auto;
+    z-index: 8;
     display: grid;
-    width: 96px;
+    width: 68px;
+  }
+
+  .aneesTag {
+    bottom: -5px;
+    padding: 1px 7px;
+    font-size: 0.52rem;
   }
 
   .journeyCard {
@@ -1626,12 +1663,38 @@
     width: auto;
   }
 
+  /* A deeper world is a sheet between the live top bar and the live dock. It
+     owns its scroll, so the page itself never moves and the dock keeps
+     working while a child reads. */
+  .deep {
+    position: fixed;
+    top: 60px;
+    right: 0;
+    bottom: 66px;
+    left: 0;
+    z-index: 60;
+    height: auto;
+    padding: 0.85rem 0.9rem 1.35rem;
+    border-top: 1px solid var(--kids-line);
+  }
+
+  .mainCol[data-panel="open"]::after {
+    display: none;
+  }
+
   .scene::after {
     display: none;
   }
 }
 
 @media (max-width: 640px) {
+  /* On a phone the centred hero title reaches the right edge, so the companion
+     moves to the open corner of the tree instead of covering a word. */
+  .aneesOrb {
+    left: 0.7rem;
+    right: auto;
+  }
+
   .brand {
     gap: 8px;
     overflow: hidden;

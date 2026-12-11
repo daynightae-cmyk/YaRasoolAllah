@@ -1,12 +1,17 @@
 /**
- * Kids reference surface — approved REF-05 "Islamic Kids World".
+ * Kids reference surface - owner reference YRA 08 "Islamic Kids World",
+ * committed as REF-05 (the two files are pixel-identical; see
+ * layout.json.ownerAuthority for both hashes).
  *
  * The approved reference is a whole page: a 66px top bar, a 175px kids
  * sidebar, a painted hero with a live journey card, eight arcade portals,
  * four feature cards, one 5-item dock and a decorative floor. The rebuild is
- * live DOM over clean art tiles — never the reference screenshot as a
- * background — and every progress figure is measured from the governed
+ * live DOM over clean art tiles - never the reference screenshot as a
+ * background - and every progress figure is measured from the governed
  * registry plus this device's real local storage.
+ *
+ * The section itself is viewport-sized: a deeper world opens in an in-stage
+ * panel that owns its own scroll, while the live top bar and dock stay put.
  */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -30,6 +35,7 @@ const layout = JSON.parse(
   read("client/src/visual-golden/components/reference/kids/layout.json"),
 ) as {
   reference: { path: string; sha256: string; width: number; height: number };
+  ownerAuthority: { id: string; sha256: string; width: number; height: number };
   canvas: { topbarPx: number; sidebarPx: number };
   slots: Record<string, { cards?: number; items?: number; widthPct?: number }>;
   artTiles: Record<string, { file?: string; files?: string[] }>;
@@ -38,12 +44,33 @@ const referenceHash = createHash("sha256")
   .update(readFileSync(join(repoRoot, layout.reference.path)))
   .digest("hex");
 
-test("the dashboard is the approved REF-05 reference and pins its hash", () => {
+test("the dashboard is the approved YRA 08 / REF-05 reference and pins its hash", () => {
   assert.equal(layout.reference.sha256, referenceHash, "the measured reference must be the committed file");
   assert.equal(layout.reference.width, 1672);
   assert.equal(layout.reference.height, 941);
+  assert.equal(layout.ownerAuthority.id, "YRA 08");
+  assert.equal(layout.ownerAuthority.sha256, "d4a335439e23b26f24b83219d67ea4feed7ee6e289a732260c459ad4dce259df");
+  assert.equal(layout.ownerAuthority.width, 1672);
+  assert.equal(layout.ownerAuthority.height, 941);
   assert.match(scene, /data-kids-reference="REF-05"/);
   assert.match(page, /<KidsWorldScene/);
+});
+
+test("the section fits the viewport and opens deeper worlds in a scrolling panel", () => {
+  assert.match(scene, /data-kids-panel="deep"/);
+  assert.match(scene, /hidden=\{!deepOpen\}/);
+  assert.match(sceneCss, /\.deep \{[\s\S]*?overflow-y: auto/);
+  assert.match(sceneCss, /\.deep\[hidden\] \{\s*display: none/);
+  assert.match(sceneCss, /\.mainCol\[data-panel="open"\]::after/);
+  assert.match(
+    sceneCss,
+    /@media \(max-width: 1100px\)[\s\S]*?\.deep \{[\s\S]*?position: fixed[\s\S]*?bottom: 66px/,
+    "a narrower viewport opens a sheet between the live top bar and dock",
+  );
+  // The page never scrolls the document; deep links move the panel only.
+  assert.doesNotMatch(page, /scrollIntoView/, "no world may scroll the document or an ancestor");
+  assert.match(page, /\[data-kids-panel="deep"\]/);
+  assert.match(page, /panel\.scrollTop/);
 });
 
 test("the reference is rebuilt from clean art tiles and live DOM, not a screenshot", () => {
