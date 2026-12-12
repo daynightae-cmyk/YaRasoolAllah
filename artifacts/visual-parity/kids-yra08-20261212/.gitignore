@@ -1,0 +1,4 @@
+# Raw Playwright captures and one-off probes stay on this machine (~148MB).
+# Only the lightweight inline JPEG set, reports, gate logs and EVIDENCE.md ship.
+*.png
+*.mjs

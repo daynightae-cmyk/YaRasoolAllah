@@ -1,5 +1,6 @@
 import type { KeyboardEvent } from "react";
 import type { KidsVideo } from "@/visual-golden/services/kids-media/types";
+import { KIDS_SOURCE_COPYRIGHT, kidsVideoLanguage } from "@/visual-golden/services/kids-media/attribution";
 import styles from "./KidsTVRoom.module.css";
 
 type Props = {
@@ -14,6 +15,13 @@ type Props = {
    */
   bare?: boolean;
 };
+
+function formatDuration(seconds?: number) {
+  if (!seconds || seconds <= 0) return "";
+  const minutes = Math.floor(seconds / 60);
+  const rest = Math.floor(seconds % 60);
+  return `${minutes}:${String(rest).padStart(2, "0")}`;
+}
 
 export function KidsVideoRow({ title, videos, selectedId, onSelect, bare = false }: Props) {
   const onCardKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -33,27 +41,44 @@ export function KidsVideoRow({ title, videos, selectedId, onSelect, bare = false
   // grid role here would only produce invalid-structure violations.
   const rail = (
     <div className={styles.videoRail} aria-label={title}>
-      {videos.map((video, index) => (
-        <button
-          key={video.id}
-          type="button"
-          data-video-card
-          className={video.id === selectedId ? styles.videoCardSelected : styles.videoCard}
-          onClick={() => onSelect(video)}
-          onKeyDown={(event) => onCardKeyDown(event, index)}
-          aria-pressed={video.id === selectedId}
-          aria-label={`تشغيل ${video.titleAr} من قناة ${video.publisherName}`}
-        >
-          <span className={styles.videoThumb}>
-            <img src={video.thumbnailUrl} alt="" loading="lazy" />
-            {video.episode ? <b>الحلقة {video.episode}</b> : null}
-          </span>
-          <span className={styles.videoCardBody}>
-            <strong>{video.titleAr}</strong>
-            <small>{video.series ? `${video.series} · ` : ""}من قناة {video.publisherName}</small>
-          </span>
-        </button>
-      ))}
+      {videos.map((video, index) => {
+        const duration = formatDuration(video.durationSeconds);
+        const language = kidsVideoLanguage(video);
+        return (
+          <button
+            key={video.id}
+            type="button"
+            data-video-card
+            data-topic={video.topic}
+            data-language={language}
+            className={video.id === selectedId ? styles.videoCardSelected : styles.videoCard}
+            onClick={() => onSelect(video)}
+            onKeyDown={(event) => onCardKeyDown(event, index)}
+            aria-pressed={video.id === selectedId}
+            aria-label={`تشغيل ${video.titleAr} من قناة ${video.publisherName}`}
+          >
+            <span className={styles.videoThumb}>
+              <img src={video.thumbnailUrl} alt="" loading="lazy" />
+              <span className={styles.thumbGlow} aria-hidden="true" />
+              <span className={styles.thumbBadges}>
+                {video.episode ? <b>الحلقة {video.episode}</b> : null}
+                {duration ? <em>{duration}</em> : null}
+              </span>
+              <span className={styles.thumbLanguage} data-language={language}>
+                {language === "ar" ? "عربي" : "EN"}
+              </span>
+              <span className={styles.cardPlay} aria-hidden="true">
+                ▶
+              </span>
+            </span>
+            <span className={styles.videoCardBody}>
+              <strong>{video.titleAr}</strong>
+              <small>{video.series ? `${video.series} · ` : ""}من قناة {video.publisherName}</small>
+              <span className={styles.videoCredit}>{KIDS_SOURCE_COPYRIGHT}</span>
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 

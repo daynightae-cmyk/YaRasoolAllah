@@ -7,8 +7,10 @@ export type KidsVideoTopic =
   | "sahaba"
   | "prophets"
   | "quran"
+  | "worship"
   | "adhkar"
   | "manners"
+  | "nasheed"
   | "arabic"
   | "family";
 

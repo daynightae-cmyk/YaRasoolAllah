@@ -1,0 +1,244 @@
+{
+  "capturedAt": "2026-12-12T00:58:57.112Z",
+  "base": "http://127.0.0.1:3000",
+  "results": [
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1497,
+        "height": 875
+      },
+      "beforePlay": {
+        "playerActive": false,
+        "live": false,
+        "iframes": [
+          "https://www.youtube-nocookie.com/embed/uJZfzr5pBig?enablejsapi=1&playsinline=1&rel=0&controls=1&cc_load_policy=1&origin=http%3A%2F%2F127.0.0.1%3A3000&widgetid=1&forigin=http%3A%2F%2F127.0.0.1%3A3000%2Fkids&aoriginsup=1&vf=1"
+        ],
+        "panelOverflowX": 0,
+        "documentOverflowX": 0
+      },
+      "arabicMetrics": {
+        "cards": 46,
+        "everyCardHasCopyright": true,
+        "starterCards": 3,
+        "everyStarterHasCopyright": true,
+        "firstCardLabel": "تشغيل قصة أصحاب الفيل من قناة BelarabyApps - بالعربى نتعلم",
+        "languages": [
+          {
+            "text": "العربية 49",
+            "pressed": "true"
+          },
+          {
+            "text": "English اختياري 602",
+            "pressed": "false"
+          },
+          {
+            "text": "الكل 651",
+            "pressed": "false"
+          }
+        ],
+        "heading": "عالم عربي يُحكى بالضوء",
+        "note": "مكتبة عربية أولًا: كل حلقة منشورة من قناتها الأصلية، وتُعرض داخل المنصة من المصدر نفسه دون إعادة رفع."
+      },
+      "selectedId": "SMDEeb5qhBc",
+      "selectedTitle": "قصة أصحاب الفيل",
+      "playback": {
+        "active": "true",
+        "live": true,
+        "iframeSrc": "https://www.youtube-nocookie.com/embed/uJZfzr5pBig?enablejsapi=1&playsinline=1&rel=0&controls=1&cc_load_policy=1&origin=http%3A%2F%2F127.0.0.1%3A3000&widgetid=1&forigin=http%3A%2F%2F127.0.0.1%3A3000%2Fkids&aoriginsup=1&vf=1",
+        "errorState": false,
+        "nowPlayingTitle": "قصة أصحاب الفيل"
+      },
+      "selectionReflectedInNowPlaying": true,
+      "englishMetrics": {
+        "cards": 61,
+        "topics": [
+          "quran",
+          "seerah",
+          "prophetic-character",
+          "hadith-stories",
+          "adhkar",
+          "manners",
+          "arabic",
+          "family"
+        ],
+        "heading": "الرفّ الإنجليزي الاختياري",
+        "note": "هذا القسم الإنجليزي اختياري. المكتبة العربية هي الافتراضية، وكل حلقة تظل منشورة من قناتها الأصلية.",
+        "pressed": [
+          {
+            "text": "العربية 49",
+            "pressed": "false"
+          },
+          {
+            "text": "English اختياري 602",
+            "pressed": "true"
+          },
+          {
+            "text": "الكل 651",
+            "pressed": "false"
+          }
+        ],
+        "everyCardHasCopyright": true
+      }
+    },
+    {
+      "viewport": {
+        "name": "tablet",
+        "width": 1024,
+        "height": 768
+      },
+      "beforePlay": {
+        "playerActive": false,
+        "live": false,
+        "iframes": [
+          "https://www.youtube-nocookie.com/embed/uJZfzr5pBig?enablejsapi=1&playsinline=1&rel=0&controls=1&cc_load_policy=1&origin=http%3A%2F%2F127.0.0.1%3A3000&widgetid=1&forigin=http%3A%2F%2F127.0.0.1%3A3000%2Fkids&aoriginsup=1&vf=1"
+        ],
+        "panelOverflowX": 0,
+        "documentOverflowX": 0
+      },
+      "arabicMetrics": {
+        "cards": 46,
+        "everyCardHasCopyright": true,
+        "starterCards": 3,
+        "everyStarterHasCopyright": true,
+        "firstCardLabel": "تشغيل قصة أصحاب الفيل من قناة BelarabyApps - بالعربى نتعلم",
+        "languages": [
+          {
+            "text": "العربية 49",
+            "pressed": "true"
+          },
+          {
+            "text": "English اختياري 602",
+            "pressed": "false"
+          },
+          {
+            "text": "الكل 651",
+            "pressed": "false"
+          }
+        ],
+        "heading": "عالم عربي يُحكى بالضوء",
+        "note": "مكتبة عربية أولًا: كل حلقة منشورة من قناتها الأصلية، وتُعرض داخل المنصة من المصدر نفسه دون إعادة رفع."
+      },
+      "selectedId": "SMDEeb5qhBc",
+      "selectedTitle": "قصة أصحاب الفيل",
+      "playback": {
+        "active": "true",
+        "live": true,
+        "iframeSrc": "https://www.youtube-nocookie.com/embed/uJZfzr5pBig?enablejsapi=1&playsinline=1&rel=0&controls=1&cc_load_policy=1&origin=http%3A%2F%2F127.0.0.1%3A3000&widgetid=1&forigin=http%3A%2F%2F127.0.0.1%3A3000%2Fkids&aoriginsup=1&vf=1",
+        "errorState": false,
+        "nowPlayingTitle": "قصة أصحاب الفيل"
+      },
+      "selectionReflectedInNowPlaying": true,
+      "englishMetrics": {
+        "cards": 61,
+        "topics": [
+          "quran",
+          "seerah",
+          "prophetic-character",
+          "hadith-stories",
+          "adhkar",
+          "manners",
+          "arabic",
+          "family"
+        ],
+        "heading": "الرفّ الإنجليزي الاختياري",
+        "note": "هذا القسم الإنجليزي اختياري. المكتبة العربية هي الافتراضية، وكل حلقة تظل منشورة من قناتها الأصلية.",
+        "pressed": [
+          {
+            "text": "العربية 49",
+            "pressed": "false"
+          },
+          {
+            "text": "English اختياري 602",
+            "pressed": "true"
+          },
+          {
+            "text": "الكل 651",
+            "pressed": "false"
+          }
+        ],
+        "everyCardHasCopyright": true
+      }
+    },
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "beforePlay": {
+        "playerActive": false,
+        "live": false,
+        "iframes": [
+          "https://www.youtube-nocookie.com/embed/uJZfzr5pBig?enablejsapi=1&playsinline=1&rel=0&controls=1&cc_load_policy=1&origin=http%3A%2F%2F127.0.0.1%3A3000&widgetid=1&forigin=http%3A%2F%2F127.0.0.1%3A3000%2Fkids&aoriginsup=1&vf=1"
+        ],
+        "panelOverflowX": 0,
+        "documentOverflowX": 0
+      },
+      "arabicMetrics": {
+        "cards": 46,
+        "everyCardHasCopyright": true,
+        "starterCards": 3,
+        "everyStarterHasCopyright": true,
+        "firstCardLabel": "تشغيل قصة أصحاب الفيل من قناة BelarabyApps - بالعربى نتعلم",
+        "languages": [
+          {
+            "text": "العربية 49",
+            "pressed": "true"
+          },
+          {
+            "text": "English اختياري 602",
+            "pressed": "false"
+          },
+          {
+            "text": "الكل 651",
+            "pressed": "false"
+          }
+        ],
+        "heading": "عالم عربي يُحكى بالضوء",
+        "note": "مكتبة عربية أولًا: كل حلقة منشورة من قناتها الأصلية، وتُعرض داخل المنصة من المصدر نفسه دون إعادة رفع."
+      },
+      "selectedId": "SMDEeb5qhBc",
+      "selectedTitle": "قصة أصحاب الفيل",
+      "playback": {
+        "active": "true",
+        "live": true,
+        "iframeSrc": "https://www.youtube-nocookie.com/embed/uJZfzr5pBig?enablejsapi=1&playsinline=1&rel=0&controls=1&cc_load_policy=1&origin=http%3A%2F%2F127.0.0.1%3A3000&widgetid=1&forigin=http%3A%2F%2F127.0.0.1%3A3000%2Fkids&aoriginsup=1&vf=1",
+        "errorState": false,
+        "nowPlayingTitle": "قصة أصحاب الفيل"
+      },
+      "selectionReflectedInNowPlaying": true,
+      "englishMetrics": {
+        "cards": 61,
+        "topics": [
+          "quran",
+          "seerah",
+          "prophetic-character",
+          "hadith-stories",
+          "adhkar",
+          "manners",
+          "arabic",
+          "family"
+        ],
+        "heading": "الرفّ الإنجليزي الاختياري",
+        "note": "هذا القسم الإنجليزي اختياري. المكتبة العربية هي الافتراضية، وكل حلقة تظل منشورة من قناتها الأصلية.",
+        "pressed": [
+          {
+            "text": "العربية 49",
+            "pressed": "false"
+          },
+          {
+            "text": "English اختياري 602",
+            "pressed": "true"
+          },
+          {
+            "text": "الكل 651",
+            "pressed": "false"
+          }
+        ],
+        "everyCardHasCopyright": true
+      }
+    }
+  ],
+  "errors": []
+}

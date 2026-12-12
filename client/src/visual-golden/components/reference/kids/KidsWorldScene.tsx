@@ -85,6 +85,12 @@ interface KidsWorldSceneProps {
   metrics: KidsWorldMetrics;
   /** The reference dashboard is the hub; deeper worlds reuse the same chrome. */
   showStage?: boolean;
+  /**
+   * The deeper content opens inside the stage as an overlay panel. When false
+   * the panel is unmounted from the layout, so the approved reference stays
+   * the whole section and the page never scrolls.
+   */
+  deepOpen?: boolean;
   /** Deeper hub sections and in-page worlds render under the dashboard. */
   children?: ReactNode;
   onHome: () => void;
@@ -185,6 +191,7 @@ function JourneyRing({ percent }: { percent: number }) {
 export function KidsWorldScene({
   metrics,
   showStage = true,
+  deepOpen = true,
   children,
   onHome,
   onStart,
@@ -574,7 +581,7 @@ export function KidsWorldScene({
 
         {sidebarOpen ? <button type="button" className={styles.scrim} aria-label={t("إغلاق القائمة", "Close menu")} onClick={() => setSidebarOpen(false)} /> : null}
 
-        <div className={styles.mainCol}>
+        <div className={styles.mainCol} data-panel={deepOpen ? "open" : "closed"}>
           {showStage ? (
           <div className={styles.canvas}>
           <div className={styles.hero}>
@@ -753,7 +760,11 @@ export function KidsWorldScene({
 
           </div>
           ) : null}
-          {children ? <div className={styles.deep}>{children}</div> : null}
+          {children ? (
+            <div className={styles.deep} data-kids-panel="deep" hidden={!deepOpen}>
+              {children}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

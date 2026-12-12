@@ -1,0 +1,11 @@
+
+> ya-rasool-allah-platform@0.1.0 review:seerah
+> tsx scripts/seerah-review-checklist.ts
+
+Seerah review checklist 2026-11-20
+Records: 206 (events 101, people 58, places 32, sources 15)
+Human review signed: 0 / required 206
+Technical checks: verified 1527, open 459, not applicable 116
+Records with open non-human technical items: 47
+Written: K:\Knoux Projects\YaRasoolAllah\Base\artifacts\seerah\review-checklist.json
+Written: K:\Knoux Projects\YaRasoolAllah\Base\artifacts\seerah\review-checklist-summary.md
