@@ -6,9 +6,99 @@
    they replaced is gone, not parked here.
    ========================================================================== */
 
+/* The approved 02_library composition is one viewport: hero · filter chips ·
+   collections · the shelf of books · the section triggers. Nothing renders
+   below it; the 3D hall, the domain shelves and the manuscript gallery open
+   inside it as panels. */
 .page {
-  overflow-x: hidden;
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 352px) minmax(0, 48px) minmax(0, 132px) minmax(0, 1fr) minmax(0, 62px);
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  padding: 10px 14px 12px;
+  overflow: hidden;
 }
+.page > * {
+  min-height: 0;
+  min-width: 0;
+}
+
+/* The section triggers are the last band of the composition. */
+.panelTriggers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 0;
+}
+.panelTriggers button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  background: rgba(6, 30, 26, 0.72);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  overflow: hidden;
+}
+.panelTriggers button:hover,
+.panelTriggers button:focus-visible {
+  border-color: #ffe1a0;
+  background: rgba(212, 160, 23, 0.12);
+}
+.panelTriggers button[aria-pressed="true"] {
+  border-color: rgba(232, 197, 71, 0.85);
+  background: linear-gradient(145deg, rgba(212, 160, 23, 0.26), rgba(212, 160, 23, 0.1));
+}
+.panelTriggers svg { grid-row: 1 / span 2; color: var(--text-gold); }
+.panelTriggers strong { font-size: 0.78rem; }
+.panelTriggers small { font-size: 0.62rem; color: var(--text-muted); }
+
+/* Deep panels: the surfaces that do not belong to the composition's bands. */
+.deepPanel {
+  position: absolute;
+  inset: 10px 14px 12px;
+  z-index: 30;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-gold);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--bg-primary) 96%, transparent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.deepPanel > * { min-height: 0; }
+.deepPanel > :last-child { overflow-y: auto; }
+.deepHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-gold);
+}
+.deepHead h2 { margin: 0; font-size: 1rem; color: var(--text-gold); }
+.deepHead button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-panel);
+  border-radius: 50%;
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.deepHead button:hover { border-color: var(--border-gold); color: var(--text-primary); }
 
 /* --- Catalog loading / failure state inside the arcade ------------------ */
 .catalogState {
@@ -242,4 +332,14 @@
   .spinner {
     animation: none;
   }
+}
+
+/* The companion's seat: the space the rail frees under its stats panel. */
+.aneesSeat {
+  position: absolute;
+  left: 14px;
+  top: 222px;
+  width: 76px;
+  height: 76px;
+  pointer-events: none;
 }

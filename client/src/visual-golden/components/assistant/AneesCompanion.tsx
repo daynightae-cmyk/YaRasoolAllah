@@ -63,7 +63,7 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
   const followUntilRef = useRef(0);
   const dragRef = useRef<{ id: number; dx: number; dy: number; moved: boolean } | null>(null);
   const suppressClickRef = useRef(false);
-  const homeRef = useRef({ x: 0, y: 0 });
+  const homeRef = useRef({ x: 0, y: 0, scale: 1 });
 
   const [celebrating, setCelebrating] = useState(false);
   const [bubble, setBubble] = useState(false);
@@ -77,6 +77,23 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
 
   const measureHome = useCallback(() => {
     if (typeof window === "undefined") return;
+    // A surface may declare where the companion belongs: a zone of pure
+    // artwork that carries no control and no text. Parking there keeps the
+    // full-viewport compositions free of a floating overlay on their content.
+    // A seat smaller than the companion shrinks it rather than spilling over.
+    const seat = document.querySelector("[data-anees-park]");
+    if (seat instanceof HTMLElement) {
+      const rect = seat.getBoundingClientRect();
+      if (rect.width >= 60 && rect.height >= 60) {
+        const scale = Math.max(0.55, Math.min(1, rect.width / size, rect.height / size));
+        homeRef.current = {
+          x: Math.round(rect.left + rect.width / 2 - (size * scale) / 2),
+          y: Math.round(rect.top + rect.height / 2 - (size * scale) / 2),
+          scale,
+        };
+        return;
+      }
+    }
     const mobile = window.innerWidth < 720;
     // The Seerah world owns a tall bottom dock. Park above it rather than
     // letting the companion sit on top of the visitor's controls.
@@ -90,6 +107,7 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
     homeRef.current = {
       x: window.innerWidth - (mobile ? 104 : size) - (mobile ? 14 : 26),
       y: Math.max(12, safeBottom - (mobile ? 106 : size)),
+      scale: 1,
     };
   }, [size]);
 
@@ -149,7 +167,7 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
       const node = nodeRef.current;
       if (node) {
         const tilt = Math.max(-9, Math.min(9, (targetRef.current.x - posRef.current.x) * 0.06));
-        node.style.transform = `translate3d(${posRef.current.x.toFixed(2)}px, ${posRef.current.y.toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+        node.style.transform = `translate3d(${posRef.current.x.toFixed(2)}px, ${posRef.current.y.toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${homeRef.current.scale})`;
       }
       raf = requestAnimationFrame(tick);
     };
@@ -172,6 +190,20 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
       measureHome();
       targetRef.current = clampTarget(targetRef.current.x, targetRef.current.y);
     }, 450);
+    // Routes are lazy: a surface may publish its parking seat long after the
+    // shell mounted, and may remove it again on navigation. Watch for both.
+    let remeasureTimer: number | null = null;
+    const remeasure = () => {
+      if (remeasureTimer !== null) window.clearTimeout(remeasureTimer);
+      remeasureTimer = window.setTimeout(() => {
+        measureHome();
+        targetRef.current = clampTarget(targetRef.current.x, targetRef.current.y);
+      }, 140);
+    };
+    const domObserver = typeof MutationObserver !== "undefined"
+      ? new MutationObserver(remeasure)
+      : null;
+    domObserver?.observe(document.body, { childList: true, subtree: true });
     const dock = document.querySelector("[data-world-dock]");
     const dockObserver = dock instanceof HTMLElement && typeof ResizeObserver !== "undefined"
       ? new ResizeObserver(() => {
@@ -186,6 +218,8 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
       running = false;
       cancelAnimationFrame(raf);
       window.clearTimeout(settleTimer);
+      if (remeasureTimer !== null) window.clearTimeout(remeasureTimer);
+      domObserver?.disconnect();
       dockObserver?.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
@@ -202,12 +236,19 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
       posRef.current = { ...homeRef.current };
       const node = nodeRef.current;
       if (node) {
-        node.style.transform = `translate3d(${posRef.current.x.toFixed(2)}px, ${posRef.current.y.toFixed(2)}px, 0)`;
+        node.style.transform = `translate3d(${posRef.current.x.toFixed(2)}px, ${posRef.current.y.toFixed(2)}px, 0) scale(${homeRef.current.scale})`;
       }
     };
     place();
     window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
+    const domObserver = typeof MutationObserver !== "undefined"
+      ? new MutationObserver(place)
+      : null;
+    domObserver?.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      window.removeEventListener("resize", place);
+      domObserver?.disconnect();
+    };
   }, [reduced, measureHome]);
 
   useEffect(() => {
@@ -275,7 +316,7 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
       followUntilRef.current = performance.now() + 1200;
       // Under reduced motion there is no flight loop, so apply it directly.
       if (reduced && nodeRef.current) {
-        nodeRef.current.style.transform = `translate3d(${next.x.toFixed(2)}px, ${next.y.toFixed(2)}px, 0)`;
+        nodeRef.current.style.transform = `translate3d(${next.x.toFixed(2)}px, ${next.y.toFixed(2)}px, 0) scale(${homeRef.current.scale})`;
       }
     }
   };
