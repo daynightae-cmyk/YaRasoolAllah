@@ -4,7 +4,6 @@ import { InstitutionSidebar } from "./InstitutionSidebar";
 import { InstitutionHeader } from "./InstitutionHeader";
 import { MobileNav } from "./MobileNav";
 import { ShellDrawer } from "./ShellDrawer";
-import { InstitutionActivityRail } from "./InstitutionActivityRail";
 import { DiscoveryPalette } from "@/visual-golden/components/present/DiscoveryPalette";
 import { PlatformAssistant } from "@/visual-golden/components/assistant/PlatformAssistant";
 import { Spotlight } from "@/visual-golden/components/present/Spotlight";
@@ -149,19 +148,11 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
     setSidebarOpen(false);
   }, [pathname]);
 
-  // Cinema surface: full-viewport experiences (the terrain studio) own the
-  // whole layout. Navigation chrome hides but the shell, theme, motion and
-  // a11y landmarks stay mounted, so the reader is never trapped. /library is
-  // deliberately NOT cinema: the approved hub (REF-01) keeps the institution
-  // header + sidebar and scrolls inside #main-content like every other wing -
-  // clipping it here is what stalled production scrolling.
-  const cinema = /^\/(seerah\/terrain|seerah\/world)(\/|$)/.test(pathname);
-  // Reference surface: the approved kids dashboard (REF-05) and the Hadith
-  // Wisdom Hall (04_hadith_hall) own the top bar, sidebar and dock themselves,
-  // so the institution chrome would double them. The shell still owns the
-  // scroll container, theme, motion and the assistant.
-  const referenceSurface = /^\/(kids|hadith)\/?$/.test(pathname);
-  const referenceNavigation = ["/", "/quran", "/hadith", "/seerah", "/noor", "/atlas", "/sources", "/audio"].includes(pathname);
+  // One institution shell owns every route. The sidebar, header and main
+  // boundary never change with the pathname: a wing may style its own content,
+  // but the institutional entrance stays exactly where the reader left it.
+  // Immersive stages (/seerah/world, /seerah/terrain) fill the content area
+  // instead of hiding the navigation, so the reader is never trapped.
 
   return (
     <div
@@ -170,8 +161,6 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
       data-wing={workspace.wing.id}
       data-lang={lang}
       data-motion={reducedMotion ? "reduced" : "full"}
-      data-surface={cinema ? "cinema" : referenceSurface ? "reference" : "institution"}
-      data-reference-nav={referenceNavigation ? "" : undefined}
       dir={lang === "ar" || lang === "ur" ? "rtl" : "ltr"}
     >
       <WorldBackdrop wing={workspace.wing.id} />
@@ -182,13 +171,12 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
       <AmbientSound />
       <InstitutionSidebar open={sidebarOpen} onClose={closeSidebar} onReplaySplash={openSplash} />
       <div className={styles.mainArea}>
-        <InstitutionHeader onMenuClick={openMenu} onSearch={openDiscover} referenceNavigation={referenceNavigation} />
+        <InstitutionHeader onMenuClick={openMenu} onSearch={openDiscover} />
         <ContentLanguageNotice pathname={pathname}/>
         <main ref={contentRef} id="main-content" className={styles.content}>
           <div key={pathname} className="vg-page-enter">{children}</div>
         </main>
       </div>
-      <InstitutionActivityRail />
       <MobileNav />
       <DiscoveryPalette open={discover} onClose={() => setDiscover(false)} />
       <ShellDrawer />

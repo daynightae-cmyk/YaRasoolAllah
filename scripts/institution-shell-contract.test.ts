@@ -285,3 +285,38 @@ describe("institution shell source contracts", () => {
     assert.match(contentLanguage, /src-tanzil-uthmani-min-1-1-acquired/);
   });
 });
+
+describe("one institution shell, one geometry, every route", () => {
+  it("mounts the same sidebar, header and main boundary on every route", () => {
+    // Navigation lives in the sidebar; the header carries identity, search and
+    // tools. Neither may be swapped per pathname, and no page may mount a
+    // second navigation rail next to the shell.
+    assert.match(shell, /<InstitutionSidebar\b/);
+    assert.match(shell, /<InstitutionHeader\b/);
+    assert.match(shell, /styles\.mainArea/);
+    assert.match(shell, /<main\b[\s\S]*?id="main-content"/);
+    assert.doesNotMatch(shell, /InstitutionActivityRail/, "the fixed activity rail is retired");
+    assert.doesNotMatch(shell, /data-reference-nav/, "no reference nav mode may return");
+  });
+
+  it("keeps a single sidebar width and header height across breakpoints", () => {
+    const base = read("client/src/visual-golden/visual-base.css");
+    assert.match(base, /--sidebar-width:\s*256px/);
+    assert.match(base, /--header-height:\s*68px/);
+    // One breakpoint governs the fixed sidebar; nothing switches a second nav
+    // geometry above or below it.
+    assert.match(shellCss, /@media \(min-width: 1280px\)/);
+    assert.doesNotMatch(shellCss, /--sidebar-width:\s*280px/);
+    assert.doesNotMatch(shellCss, /--sidebar-width:\s*164px/);
+    assert.doesNotMatch(shellCss, /\.referenceNav/);
+    assert.doesNotMatch(shellCss, /\.activityRail/);
+  });
+
+  it("keeps saved reading positions in the journey drawer, not a fixed rail", () => {
+    const drawer = read("client/src/visual-golden/components/shell/ShellDrawer.tsx");
+    assert.match(drawer, /readingResumeTarget/);
+    assert.match(drawer, /readingProgress/);
+    assert.match(shellCss, /\.readingBlock/);
+    assert.match(shellCss, /\.readingResume/);
+  });
+});
