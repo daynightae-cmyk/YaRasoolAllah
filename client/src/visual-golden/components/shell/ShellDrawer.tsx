@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
-import { BellRing, X } from "lucide-react";
+import { BellRing, Clock3, X } from "lucide-react";
 import { useInstitution, type ShellPanel } from "@/visual-golden/lib/institution/store";
+import { readingResumeTarget } from "@/visual-golden/lib/institution/reading-progress";
 import { t } from "@/visual-golden/lib/i18n";
 import { InstitutionStatusCenter } from "./InstitutionStatusCenter";
 import styles from "./shell.module.css";
@@ -15,6 +16,7 @@ export function ShellDrawer() {
   const favorites = useInstitution((state) => state.favorites);
   const notes = useInstitution((state) => state.notes);
   const journey = useInstitution((state) => state.journey);
+  const readingProgress = useInstitution((state) => state.readingProgress);
   const addNote = useInstitution((state) => state.addNote);
   const removeNote = useInstitution((state) => state.removeNote);
   const notifyLeadMin = useInstitution((state) => state.notifyLeadMin);
@@ -70,6 +72,10 @@ export function ShellDrawer() {
   if (!panel) return null;
 
   const title = drawerTitle(panel, lang);
+  const resumeTarget = readingResumeTarget(readingProgress);
+  const recentReading = [...readingProgress]
+    .sort((left, right) => right.updatedAt - left.updatedAt)
+    .slice(0, 4);
 
   return (
     <div className={styles.drawerScrim} onClick={() => setPanel(null)} role="presentation">
@@ -138,20 +144,52 @@ export function ShellDrawer() {
         ) : null}
 
         {panel === "journey" ? (
-          <ul className={styles.drawerList}>
-            <li className="muted">
-              {lang === "ar"
-                ? "سجل تعلّم محايد: زيارات، محفوظات، ملاحظات. ليس تقييمًا للعبادة."
-                : "A neutral learning log: visits, bookmarks, notes. Not a piety score."}
-            </li>
-            {journey.map((event) => (
-              <li key={event.id}>
-                <small>{journeyKind(event.kind, lang)}</small> {event.label}
-                {event.path ? <Link href={event.path} onClick={() => setPanel(null)}>{lang === "ar" ? "فتح" : "Open"}</Link> : null}
+          <>
+            <section className={styles.readingBlock} aria-label={lang === "ar" ? "مواضع القراءة المحفوظة" : "Local reading positions"}>
+              <div className={styles.readingHead}>
+                <Clock3 size={15} aria-hidden="true" />
+                <strong>{lang === "ar" ? "آخر مواضع القراءة" : "Recent reading positions"}</strong>
+              </div>
+              {resumeTarget ? (
+                <Link href={resumeTarget.path} className={styles.readingResume} onClick={() => setPanel(null)}>
+                  <small>{lang === "ar" ? "متابعة من حيث توقفت" : "Continue where you left off"}</small>
+                  <b>{lang === "ar" ? resumeTarget.titleAr : resumeTarget.titleEn}</b>
+                  <span>{lang === "ar" ? resumeTarget.locationAr : resumeTarget.locationEn}</span>
+                </Link>
+              ) : (
+                <p className={styles.drawerScope}>{lang === "ar" ? "لا يوجد موضع قراءة محفوظ بعد." : "No saved reading position yet."}</p>
+              )}
+              {recentReading.length > 1 ? (
+                <ul className={styles.readingList}>
+                  {recentReading.map((entry) => (
+                    <li key={entry.id}>
+                      <Link href={entry.path} onClick={() => setPanel(null)}>
+                        <Clock3 size={12} aria-hidden="true" />
+                        <span>{lang === "ar" ? entry.titleAr : entry.titleEn}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <p className={styles.drawerScope}>
+                {lang === "ar" ? "محفوظ على هذا الجهاز فقط، بلا حساب أو مزامنة." : "Stored on this device only; no account or sync."}
+              </p>
+            </section>
+            <ul className={styles.drawerList}>
+              <li className="muted">
+                {lang === "ar"
+                  ? "سجل تعلّم محايد: زيارات، محفوظات، ملاحظات. ليس تقييمًا للعبادة."
+                  : "A neutral learning log: visits, bookmarks, notes. Not a piety score."}
               </li>
-            ))}
-            <li className={styles.drawerScope}>{lang === "ar" ? "سجل محلي على هذا الجهاز." : "Local log on this device."}</li>
-          </ul>
+              {journey.map((event) => (
+                <li key={event.id}>
+                  <small>{journeyKind(event.kind, lang)}</small> {event.label}
+                  {event.path ? <Link href={event.path} onClick={() => setPanel(null)}>{lang === "ar" ? "فتح" : "Open"}</Link> : null}
+                </li>
+              ))}
+              <li className={styles.drawerScope}>{lang === "ar" ? "سجل محلي على هذا الجهاز." : "Local log on this device."}</li>
+            </ul>
+          </>
         ) : null}
 
         {panel === "status" ? (

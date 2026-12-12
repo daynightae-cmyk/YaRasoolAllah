@@ -34,8 +34,15 @@ test("the approved hall is the page composition and the shelf sits under it", ()
   assert.match(page, /onArchive=\{openArchiveSurface\}/);
   assert.match(page, /onStudyTools=\{openStudyTools\}/);
   assert.match(page, /onNotes=\{openNotesSurface\}/);
-  // The hall owns the top bar and sidebar itself, so the shell hides its chrome.
-  assert.match(shell, /\^\\\/\(kids\|hadith\)\\\/\?\$/);
+  // One shell owns navigation on every route: the hall no longer mounts its own
+  // top bar or sidebar, and the shell never hides its chrome per pathname.
+  assert.doesNotMatch(
+    shell,
+    /\^\\\/\(kids\|hadith\)\\\/\?\$/,
+    "the shell must not hide its chrome per route",
+  );
+  assert.doesNotMatch(hall, /styles\.topbar/);
+  assert.doesNotMatch(hall, /<aside/);
   assert.match(hall, /data-hadith-reference="04-HADITH-HALL"/);
   assert.match(hall, /data-hadith-gate=\{gate\.id\}/);
   assert.match(hall, /data-hadith-action=\{action\.id\}/);

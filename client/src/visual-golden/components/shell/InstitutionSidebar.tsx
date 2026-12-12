@@ -24,11 +24,9 @@ import {
   INSTITUTION_NAVIGATION_WINGS,
   INSTITUTION_WINGS,
   isNavigationWingActive,
-  workspaceContext,
   type InstitutionWingId,
 } from "@/visual-golden/lib/institution/workspace";
 import { t } from "@/visual-golden/lib/i18n";
-import { WING_STATE_CLASS } from "./shell-state";
 import styles from "./shell.module.css";
 
 const WING_ICONS: Record<InstitutionWingId, LucideIcon> = {
@@ -61,7 +59,6 @@ export function InstitutionSidebar({ open, onClose, onReplaySplash }: Props) {
   const [pathname] = useLocation();
   const lang = useInstitution((state) => state.lang);
   const setPanel = useInstitution((state) => state.setPanel);
-  const workspace = workspaceContext(pathname);
   const sidebarRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -110,25 +107,26 @@ export function InstitutionSidebar({ open, onClose, onReplaySplash }: Props) {
         aria-modal={open ? true : undefined}
       >
         <div className={styles.logoArea}>
-          <button type="button" className={styles.logoBtn} onClick={onReplaySplash} aria-label="افتتاح المؤسسة">
+          <button
+            type="button"
+            className={styles.logoBtn}
+            onClick={onReplaySplash}
+            aria-label={lang === "ar" ? "إعادة افتتاح المؤسسة" : "Replay the institution entrance"}
+          >
             <img src="/visual-golden/art/logo.webp" alt="" className={styles.logoImg} />
           </button>
           <div className={styles.logoText}>
-            <span className={styles.brandAr}>{lang === "ar" ? "بوابة النور" : "Gateway of Light"}</span>
-            <span className={styles.brandEn}>GATEWAY OF LIGHT</span>
+            <span className={styles.brandAr}>{lang === "ar" ? "يا رسول الله ﷺ" : "Ya Rasool Allah ﷺ"}</span>
+            <span className={styles.brandEn}>THE LIVING SEERAH</span>
           </div>
           <button ref={closeButtonRef} type="button" className={styles.closeBtn} onClick={onClose} aria-label={lang === "ar" ? "إغلاق القائمة" : "Close menu"}>
             <X size={20} />
           </button>
         </div>
 
-        <div className={styles.currentWing} aria-current="location">
-          <span className={`${styles.stateDot} ${WING_STATE_CLASS[workspace.wing.state]}`} aria-hidden="true" />
-          <span>
-            <small>{lang === "ar" ? "الجناح الحالي" : "Current wing"}</small>
-            <strong>{lang === "ar" ? workspace.wing.labelAr : workspace.wing.labelEn}</strong>
-          </span>
-          <em>{lang === "ar" ? workspace.wing.stateLabelAr : workspace.wing.stateLabelEn}</em>
+        <div className={styles.navSection} aria-hidden="true">
+          <span>{lang === "ar" ? "أجنحة المؤسسة" : "Institution wings"}</span>
+          <small>WINGS</small>
         </div>
 
         <nav className={styles.nav} aria-label={lang === "ar" ? "التنقل بين الأجنحة" : "Wing navigation"}>
