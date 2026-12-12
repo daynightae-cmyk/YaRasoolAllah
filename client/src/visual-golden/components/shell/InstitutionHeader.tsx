@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { Home, Library, ScrollText, Map, BookOpen, Compass, Clapperboard, Headphones, Users } from "lucide-react";
-import { Search, Bell, Menu, Sun, Moon, Globe, Contrast, ChevronDown, Activity, LogOut, UserRound } from "lucide-react";
+import { Search, Bell, Menu, Sun, Moon, Globe, Contrast, ChevronDown, LogOut, UserRound } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { friendlyName, providerLabels } from "@/lib/auth-display";
 import { useInstitution, type MotionPreference, type ThemeMode } from "@/visual-golden/lib/institution/store";
@@ -13,27 +12,7 @@ import styles from "./shell.module.css";
 interface Props {
   onMenuClick: () => void;
   onSearch: () => void;
-  referenceNavigation?: boolean;
 }
-
-const REFERENCE_NAVIGATION = [
-  { href: "/", ar: "الرئيسية", en: "Home", icon: Home },
-  { href: "/library", ar: "المكتبة", en: "The Library", icon: Library },
-  { href: "/quran", ar: "القرآن الكريم", en: "Qur’an", icon: BookOpen },
-  { href: "/hadith", ar: "الحديث الشريف", en: "Hadith", icon: ScrollText },
-  { href: "/seerah", ar: "السيرة النبوية", en: "Seerah", icon: Compass },
-  { href: "/atlas", ar: "الأطلس التفاعلي", en: "Interactive Atlas", icon: Map },
-  { href: "/kids", ar: "الأطفال والعائلة", en: "Children and Family", icon: Users },
-];
-
-const THEATRE_NAVIGATION = [
-  REFERENCE_NAVIGATION[0],
-  REFERENCE_NAVIGATION[1],
-  { href: "/noor", ar: "مسرح النور", en: "Noor Media Theatre", icon: Clapperboard },
-  { href: "/audio", ar: "الصوتيات", en: "Audio and recitations", icon: Headphones },
-  REFERENCE_NAVIGATION[4],
-  REFERENCE_NAVIGATION[5],
-];
 
 const THEME_OPTIONS: { id: ThemeMode; labelAr: string; labelEn: string }[] = [
   { id: "dark", labelAr: "العتمة الهادئة", labelEn: "Dark sanctuary" },
@@ -47,7 +26,7 @@ const MOTION_OPTIONS: { id: MotionPreference; labelAr: string; labelEn: string }
   { id: "full", labelAr: "حركة كاملة", labelEn: "Full" },
 ];
 
-export function InstitutionHeader({ onMenuClick, onSearch, referenceNavigation }: Props) {
+export function InstitutionHeader({ onMenuClick, onSearch }: Props) {
   const theme = useInstitution((state) => state.theme);
   const lang = useInstitution((state) => state.lang);
   const motion = useInstitution((state) => state.motion);
@@ -56,9 +35,8 @@ export function InstitutionHeader({ onMenuClick, onSearch, referenceNavigation }
   const setMotion = useInstitution((state) => state.setMotion);
   const setPanel = useInstitution((state) => state.setPanel);
   const [pathname] = useLocation();
-  const { user, signOut } = useAuth();
-  const navigationLinks = pathname === "/noor" ? THEATRE_NAVIGATION : REFERENCE_NAVIGATION;
   const workspace = workspaceContext(pathname);
+  const { user, signOut } = useAuth();
   const preferencesRef = useRef<HTMLDetailsElement>(null);
 
   const closePreferences = () => preferencesRef.current?.removeAttribute("open");
@@ -66,20 +44,11 @@ export function InstitutionHeader({ onMenuClick, onSearch, referenceNavigation }
   return (
     <header className={styles.header}>
       <div className={styles.headerPrimary}>
-        {referenceNavigation ? <nav className={styles.referenceNav} aria-label={lang === "ar" ? "أقسام المؤسسة" : "Institution sections"}>
-          <Link href="/" className={styles.referenceBrand}><span>YA RASOUL ALLAH ﷺ</span><small>— The Living Seerah —</small></Link>
-          {navigationLinks.map(({ href, ar, en, icon: Icon }) => (
-            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
-              <Icon size={20} aria-hidden="true" />
-              <span><span lang="ar">{ar}</span><small lang="en">{en}</small></span>
-            </Link>
-          ))}
-        </nav> : null}
         <button type="button" className={styles.menuBtn} onClick={onMenuClick} aria-label={t(lang, "menu")}>
           <Menu size={22} aria-hidden="true" />
         </button>
 
-        <div className={styles.wingIdentity}>
+        <div className={styles.wingIdentity} aria-current="location">
           <span className={`${styles.stateDot} ${WING_STATE_CLASS[workspace.wing.state]}`} aria-hidden="true" />
           <span>
             <small>{lang === "ar" ? "الجناح الحالي" : "Current wing"}</small>
@@ -179,21 +148,6 @@ export function InstitutionHeader({ onMenuClick, onSearch, referenceNavigation }
           </div>
         </div>
       </div>
-
-      <nav className={styles.breadcrumb} aria-label={lang === "ar" ? "المسار المكاني" : "Spatial breadcrumb"}>
-        <Activity size={13} aria-hidden="true" />
-        <span>{lang === "ar" ? "المؤسسة" : "Institution"}</span>
-        <i aria-hidden="true">‹</i>
-        <span>{lang === "ar" ? workspace.wing.labelAr : workspace.wing.labelEn}</span>
-        <i aria-hidden="true">‹</i>
-        <span>{lang === "ar" ? workspace.roomAr : workspace.roomEn}</span>
-        {workspace.documentAr || workspace.documentEn ? (
-          <>
-            <i aria-hidden="true">‹</i>
-            <span>{lang === "ar" ? workspace.documentAr : workspace.documentEn}</span>
-          </>
-        ) : null}
-      </nav>
     </header>
   );
 }

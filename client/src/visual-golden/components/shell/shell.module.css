@@ -1,32 +1,4 @@
-.referenceNav { display: none; }
-@media (min-width: 1200px) {
-  .shell[data-reference-nav] { --sidebar-width: 164px; }
-  .shell[data-reference-nav] .mainArea { overflow: visible; }
-  .shell[data-reference-nav] .content { padding-right: 0; }
-  .shell[data-reference-nav] .sidebar { top: 68px; height: calc(100vh - 68px); }
-  .shell[data-reference-nav] .logoArea { display: none; }
-  .shell[data-reference-nav] .sidebar .currentWing { display: none; }
-  .shell[data-reference-nav] .nav { padding: 1rem .4rem; }
-  .shell[data-reference-nav] .navItem { min-height: 48px; padding: .5rem .6rem; border-bottom: 1px solid #b68e4160; border-radius: 0; gap: .5rem; }
-  .shell[data-reference-nav] .navEn { display: none; }
-  .shell[data-reference-nav] .navAr { font-size: .82rem; }
-  .shell[data-reference-nav] .header { margin-left: -164px; width: calc(100% + 164px); z-index: 110; }
-  .shell[data-reference-nav] .headerPrimary { min-height: 68px; padding: .35rem 1rem; gap: .65rem; direction: ltr; }
-  .shell[data-reference-nav] .headerPrimary > .wingIdentity,
-
-  .shell[data-reference-nav] .userChip,
-  .shell[data-reference-nav] .breadcrumb { display: none; }
-  .shell[data-reference-nav] .searchWrap { flex: 0 0 44px; min-width: 44px; min-height: 44px; padding: .35rem; justify-content: center; }
-  .shell[data-reference-nav] .searchInput, .shell[data-reference-nav] .searchFilter { display: none; }
-  .shell[data-reference-nav] .referenceNav { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: .5rem; min-width: 0; }
-  .referenceNav a { display: flex; align-items: center; gap: .4rem; color: #f8e4b5; padding: .35rem .4rem; font-size: clamp(.74rem, .88vw, .95rem); border: 1px solid transparent; border-radius: 14px; white-space: nowrap; }
-  .referenceNav a[aria-current="page"]:not(.referenceBrand) { border-color: #f2c368; background: linear-gradient(#6d5327, #3c3216); box-shadow: 0 0 12px #e9b64e60; }
-  .referenceNav small { display: block; font: .73rem Georgia, serif; margin-top: .15rem; }
-  .referenceNav .referenceBrand { flex-direction: column; gap: 0; font: 1.2rem Georgia, serif; color: #f6d589; }
-  .referenceNav .referenceBrand small { font-size: 1rem; }
-  .shell[data-reference-nav] .activityRail { display: none; }
-}
-
+/* One institution shell. Geometry is defined once here and never changes by route. */
 .shell {
   display: flex;
   min-height: 100vh;
@@ -166,114 +138,177 @@
   direction: rtl;
 }
 
+/* --- The institutional entrance ------------------------------------------
+   One architectural sidebar at every route: the official seal inside a quiet
+   mihrab frame, the current wing, the twelve wings, the personal shelf and the
+   journey card. Geometry never changes per route; only the wing does. */
 .logoArea {
-  padding: 1.15rem 0.7rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
-  border-bottom: 1px solid rgba(212, 160, 23, 0.28);
-  text-align: center;
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.8rem 0.85rem 0.75rem;
+  border-bottom: 1px solid rgba(212, 160, 23, 0.22);
+  overflow: hidden;
+  background:
+    radial-gradient(140% 120% at 50% -30%, rgba(232, 197, 71, 0.15), transparent 62%),
+    linear-gradient(180deg, rgba(6, 51, 42, 0.5), rgba(3, 21, 28, 0.12));
+}
+
+/* A restrained geometric lattice, not wallpaper. */
+.logoArea::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(60deg, rgba(232, 197, 71, 0.05) 0 1px, transparent 1px 15px),
+    repeating-linear-gradient(-60deg, rgba(232, 197, 71, 0.05) 0 1px, transparent 1px 15px);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 88%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 88%);
+  pointer-events: none;
 }
 
 .logoBtn {
+  position: relative;
+  flex: none;
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
-  border-radius: 50%;
+  border-radius: 48% 48% 12px 12px / 58% 58% 10px 10px;
+  isolation: isolate;
 }
-.logoBtn:hover .logoImg {
-  box-shadow: 0 0 28px rgba(232, 197, 71, 0.75);
+
+/* The mihrab frame: an arch, not a badge. */
+.logoBtn::before {
+  content: "";
+  position: absolute;
+  inset: -6px -6px -4px;
+  border: 1px solid rgba(232, 197, 71, 0.52);
+  border-bottom-color: rgba(232, 197, 71, 0.22);
+  border-radius: 48% 48% 10px 10px / 56% 56% 10px 10px;
+  box-shadow:
+    0 0 26px -12px rgba(232, 197, 71, 0.7),
+    inset 0 0 16px -10px rgba(232, 197, 71, 0.85);
+  pointer-events: none;
 }
 
 .logoImg {
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
+  display: block;
+  width: 66px;
+  height: 66px;
+  border-radius: 48% 48% 10px 10px / 56% 56% 10px 10px;
   object-fit: cover;
-  flex-shrink: 0;
-  box-shadow: 0 0 22px rgba(212, 160, 23, 0.55);
-  border: 3px solid var(--gold-500);
-  animation: goldPulse 3.6s ease-in-out infinite;
   background: #041f1a;
+  box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.95);
+  transition: filter 240ms ease, box-shadow 240ms ease;
+}
+
+.logoBtn:hover .logoImg,
+.logoBtn:focus-visible .logoImg {
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 24px rgba(232, 197, 71, 0.42),
+    0 12px 26px -16px rgba(0, 0, 0, 0.95);
 }
 
 .logoText {
   display: flex;
   flex-direction: column;
+  gap: 0.14rem;
   min-width: 0;
 }
 
 .brandAr {
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  color: var(--gold-400);
+  font-size: 0.98rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
+  color: var(--gold-300);
 }
 
 .brandEn {
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
-  color: var(--text-muted);
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  color: rgba(240, 229, 200, 0.55);
   font-family: var(--font-latin);
-}
-
-.currentWing {
-  margin: 0.65rem 0.65rem 0;
-  padding: 0.62rem 0.7rem;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.3rem 0.55rem;
-  border: 1px solid var(--border-panel);
-  border-radius: var(--radius-md);
-  background: rgba(0, 0, 0, 0.14);
-}
-
-.currentWing > span:nth-child(2) {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.currentWing em {
-  grid-column: 2;
-  max-width: 100%;
 }
 
 .closeBtn {
   display: none;
   position: absolute;
   left: 0.65rem;
-  top: 1.3rem;
+  top: 1.15rem;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
   color: var(--text-muted);
 }
 
+.navSection {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0.85rem 0.9rem 0.3rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(232, 197, 71, 0.14);
+}
+
+.navSection span {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232, 197, 71, 0.66);
+  white-space: nowrap;
+}
+
+.navSection small {
+  font: 0.5rem var(--font-latin);
+  letter-spacing: 0.18em;
+  color: rgba(240, 229, 200, 0.34);
+}
+
+/* The wings scroll; the personal shelf and the journey card stay pinned. */
 .nav {
-  padding: 0.7rem 0.55rem;
+  padding: 0.3rem 0.6rem 0.4rem;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 197, 71, 0.28) transparent;
+}
+
+.nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nav::-webkit-scrollbar-thumb {
+  background: rgba(232, 197, 71, 0.24);
+  border-radius: 999px;
 }
 
 .navItem {
   position: relative;
+  flex: none;
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.58rem 0.8rem;
-  border-radius: 12px;
+  gap: 0.62rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 11px;
   border: 1px solid transparent;
   color: var(--ivory-200);
   transition-property: background-color, color, transform, box-shadow, border-color;
   transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.3;
 }
 
 /* A hairline that grows out of the leading edge on hover. In RTL the inline
@@ -282,8 +317,8 @@
   content: "";
   position: absolute;
   inset-inline-start: 0;
-  top: 22%;
-  bottom: 22%;
+  top: 24%;
+  bottom: 24%;
   width: 2px;
   border-radius: 2px;
   background: linear-gradient(180deg, rgba(232, 197, 71, 0), rgba(232, 197, 71, 0.9), rgba(232, 197, 71, 0));
@@ -299,9 +334,9 @@
 }
 
 .navItem:hover {
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(16, 185, 129, 0.1);
   color: var(--ivory-50);
-  border-color: rgba(126, 198, 168, 0.14);
+  border-color: rgba(126, 198, 168, 0.12);
   transform: translateX(3px);
 }
 
@@ -313,7 +348,7 @@
 
 .navItem:hover svg,
 .navItem:focus-visible svg {
-  transform: translateY(-1px) scale(1.08);
+  transform: translateY(-1px) scale(1.07);
   color: var(--gold-300);
 }
 
@@ -323,9 +358,12 @@
 }
 
 .navActive {
-  background: linear-gradient(90deg, rgba(232, 197, 71, 0.22), rgba(6, 95, 70, 0.35));
+  background: linear-gradient(90deg, rgba(232, 197, 71, 0.2), rgba(6, 95, 70, 0.34) 62%, rgba(6, 95, 70, 0.12));
   color: var(--gold-300);
-  box-shadow: inset 0 0 0 1px rgba(232, 197, 71, 0.35), 0 1px 14px rgba(232, 197, 71, 0.08);
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 197, 71, 0.32),
+    inset 0 1px 0 rgba(255, 244, 214, 0.1),
+    0 8px 22px -18px rgba(0, 0, 0, 0.9);
   position: relative;
   overflow: hidden;
 }
@@ -337,6 +375,7 @@
 
 .navActive svg {
   color: var(--gold-300);
+  filter: drop-shadow(0 0 6px rgba(232, 197, 71, 0.4));
 }
 
 .navActive::after {
@@ -346,41 +385,53 @@
   background: linear-gradient(
     110deg,
     transparent 30%,
-    rgba(255, 244, 196, 0.11) 50%,
+    rgba(255, 244, 196, 0.1) 50%,
     transparent 70%
   );
   transform: translateX(-120%);
-  animation: shineSweep 7s ease-in-out 1.2s infinite;
+  animation: shineSweep 8s ease-in-out 1.4s infinite;
   pointer-events: none;
 }
 
 .navLabel {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  line-height: 1.24;
+  min-width: 0;
 }
 
 .navAr {
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .navEn {
-  font-size: 0.62rem;
+  font-size: 0.56rem;
+  letter-spacing: 0.02em;
   color: var(--text-muted);
   font-family: var(--font-latin);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navActive .navEn {
+  color: rgba(246, 213, 137, 0.72);
 }
 
 .navDivider {
   height: 1px;
-  background: rgba(212, 160, 23, 0.25);
-  margin: 0.35rem 0.8rem;
+  background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.32), transparent);
+  margin: 0.3rem 0.8rem;
+  flex: none;
 }
 
 .navBottom {
-  padding: 0.35rem 0.55rem 0.6rem;
+  padding: 0.2rem 0.6rem 0.4rem;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
+  flex: none;
 }
 
 .navItemBtn {
@@ -393,37 +444,62 @@
 }
 
 .localScope {
-  margin: 0.25rem 0.8rem 0;
-  padding: 0.45rem 0.55rem;
+  margin: 0.15rem 0.85rem 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.08rem;
+  gap: 0.05rem;
   color: var(--text-muted);
-  font-size: 0.66rem;
+  font-size: 0.58rem;
   line-height: 1.45;
 }
 
-.localScope small { font-size: 0.6rem; opacity: 0.82; }
+.localScope small {
+  font-size: 0.54rem;
+  opacity: 0.78;
+}
 
 .journeyCard {
-  margin: 0.5rem 0.7rem 1rem;
+  position: relative;
+  margin: 0.55rem 0.7rem 0.9rem;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.85rem 0.9rem;
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(212, 160, 23, 0.22), rgba(6, 78, 59, 0.45));
-  border: 1px solid rgba(232, 197, 71, 0.4);
+  gap: 0.12rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 140% at 50% 130%, rgba(232, 197, 71, 0.16), transparent 60%),
+    linear-gradient(135deg, rgba(212, 160, 23, 0.18), rgba(6, 78, 59, 0.42));
+  border: 1px solid rgba(232, 197, 71, 0.36);
   color: var(--gold-300);
   font-weight: 700;
-}
-.journeyEn {
-  font-size: 0.65rem;
-  font-weight: 500;
-  color: var(--ivory-200);
-  font-family: var(--font-latin);
+  font-size: 0.84rem;
+  flex: none;
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
+.journeyCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(232, 197, 71, 0.05) 0 1px, transparent 1px 12px);
+  pointer-events: none;
+}
+
+.journeyCard:hover {
+  border-color: rgba(232, 197, 71, 0.6);
+  box-shadow: 0 10px 26px -20px rgba(232, 197, 71, 0.8);
+}
+
+.journeyEn {
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(240, 229, 200, 0.72);
+  font-family: var(--font-latin);
+}
 .header {
   min-height: var(--header-height);
   display: flex;
@@ -442,8 +518,9 @@
   min-height: var(--header-height);
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0 1.1rem;
+  gap: 0.55rem;
+  padding: 0 1rem;
+  direction: ltr;
 }
 
 .menuBtn {
@@ -455,6 +532,11 @@
   color: var(--ivory-100);
   align-items: center;
   justify-content: center;
+}
+
+.shell[data-lang="ar"] .wingIdentity,
+.shell[data-lang="ar"] .userInfo {
+  direction: rtl;
 }
 
 .wingIdentity {
@@ -474,14 +556,12 @@
   line-height: 1.25;
 }
 
-.wingIdentity small,
-.currentWing small {
+.wingIdentity small {
   color: var(--text-muted);
   font-size: 0.63rem;
 }
 
-.wingIdentity strong,
-.currentWing strong {
+.wingIdentity strong {
   color: var(--text-primary);
   font-size: 0.8rem;
   white-space: nowrap;
@@ -489,8 +569,7 @@
   text-overflow: ellipsis;
 }
 
-.wingIdentity em,
-.currentWing em {
+.wingIdentity em {
   color: var(--text-muted);
   font-size: 0.63rem;
   font-style: normal;
@@ -844,99 +923,62 @@
   animation-delay: 2.2s;
 }
 
-.activityRail {
-  display: none;
-  position: fixed;
-  top: calc(var(--header-height) + 2.4rem);
-  right: 0.8rem;
-  width: 12.5rem;
-  max-height: calc(100dvh - var(--header-height) - 3.5rem);
-  padding: 0.8rem;
-  overflow-y: auto;
-  background: var(--surface-portal);
-  border: 1px solid var(--border-panel);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-panel);
-  backdrop-filter: blur(16px);
-  z-index: 35;
-}
-
-.railHead {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--text-gold);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.railHead svg { flex: none; }
-
-.lastActivity {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  margin-top: 0.65rem;
-  padding: 0.6rem;
+/* Reading positions live inside the journey drawer. A fixed rail would take
+   width from every page and sit over each wing's own composition. */
+.readingBlock {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
   border: 1px solid var(--border-gold);
   border-radius: var(--radius-md);
   background: var(--bg-glass);
 }
 
-.lastActivity small { color: var(--text-muted); font-size: 0.61rem; }
-.lastActivity strong { color: var(--text-primary); font-size: 0.78rem; }
-.lastActivity span { color: var(--text-secondary); font-size: 0.66rem; }
-
-.railList {
-  list-style: none;
-  margin: 0.6rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.22rem;
-}
-
-.railList a {
+.readingHead {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
+  color: var(--text-gold);
+  font-size: 0.74rem;
+}
+
+.readingHead svg { flex: none; }
+
+.readingResume {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--border-panel);
+  border-radius: var(--radius-sm);
+  background: var(--bg-glass-strong);
+}
+
+.readingResume small { color: var(--text-muted); font-size: 0.64rem; }
+.readingResume b { color: var(--text-primary); font-size: 0.8rem; }
+.readingResume span { color: var(--text-secondary); font-size: 0.68rem; }
+.readingResume:hover { border-color: var(--border-gold); }
+
+.readingList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.readingList a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   min-height: 34px;
-  padding: 0.35rem 0.45rem;
+  padding: 0.3rem 0.45rem;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
 }
 
-.railList a:hover { background: var(--bg-glass-strong); color: var(--text-primary); }
-.railList svg { flex: none; color: var(--text-muted); }
-
-.railEmpty {
-  margin: 0.65rem 0 0;
-  color: var(--text-muted);
-  font-size: 0.68rem;
-}
-
-.railButton {
-  width: 100%;
-  min-height: 38px;
-  margin-top: 0.65rem;
-  padding: 0.4rem 0.55rem;
-  border: 1px solid var(--border-gold);
-  border-radius: var(--radius-full);
-  color: var(--text-gold);
-  font-size: 0.68rem;
-}
-
-.railScope {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.35rem;
-  margin: 0.65rem 0 0;
-  color: var(--text-muted);
-  font-size: 0.61rem;
-  line-height: 1.5;
-}
-
-.railScope svg { flex: none; margin-top: 0.12rem; }
+.readingList a:hover { background: var(--bg-glass-strong); color: var(--text-primary); }
+.readingList svg { flex: none; color: var(--text-muted); }
 
 .mobileNav {
   display: none;
@@ -1292,21 +1334,30 @@
 }
 
 @media (min-width: 1280px) {
-  .activityRail {
-    display: block;
-  }
-
-  .content {
-    padding-right: 13.4rem;
-  }
-}
-
-@media (min-width: 1025px) {
   .sidebar {
     transform: none;
   }
   .overlay {
     display: none;
+  }
+  .menuBtn {
+    display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .menuBtn {
+    display: flex;
+  }
+  .closeBtn {
+    display: flex;
+  }
+  .sidebar:not(.sidebarOpen) {
+    visibility: hidden;
+  }
+  .sidebarOpen {
+    transform: translateX(0);
+    visibility: visible;
   }
 }
 
@@ -1322,19 +1373,6 @@
     height: calc(100dvh - 64px - env(safe-area-inset-bottom, 0px));
     min-height: 0;
   }
-  .sidebarOpen {
-    transform: translateX(0);
-    visibility: visible;
-  }
-  .sidebar:not(.sidebarOpen) {
-    visibility: hidden;
-  }
-  .closeBtn {
-    display: block;
-  }
-  .menuBtn {
-    display: flex;
-  }
   .mobileNav {
     display: flex;
   }
@@ -1345,6 +1383,13 @@
     display: none;
   }
   .searchFilter {
+    display: none;
+  }
+  .wingIdentity {
+    max-width: 12rem;
+  }
+  .wingIdentity small,
+  .wingIdentity em {
     display: none;
   }
   .ambient span:nth-child(1),
@@ -1416,111 +1461,4 @@
   .ambient span {
     animation: none !important;
   }
-}
-
-/* --- Cinema surface: a full-viewport experience owns the layout. ---
-   Used by /seerah/terrain, /seerah/world and the Library. Navigation chrome
-   collapses but stays mounted for a11y; a slim exit bar inside the page
-   returns the reader. The header lives inside .mainArea, so it is selected
-   explicitly — the direct-child selector alone never reached it. */
-.shell[data-surface="cinema"] > :is(aside, nav, header, [class*="sidebar"], [class*="activityRail"]),
-.shell[data-surface="cinema"] .mainArea > header {
-  display: none !important;
-}
-
-/* Immersive reading hides navigation chrome, never the reader's disclosure.
-   Keep translated-content caveats visible and scrollable above the stage. */
-.shell[data-surface="cinema"] .mainArea > [class*="contentLanguage"] {
-  display: flex;
-  flex: 0 0 auto;
-  min-width: 0;
-  max-height: 7.5rem;
-  margin: .45rem .75rem 0;
-  overflow: auto;
-  position: relative;
-  z-index: 4;
-}
-.shell[data-surface="cinema"] .content {
-  min-height: 0;
-}
-
-.shell[data-surface="cinema"] .mainArea {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  width: 100vw;
-  max-width: 100vw;
-  height: 100svh;
-  overflow: hidden;
-}
-
-.shell[data-surface="cinema"] .content {
-  overflow: hidden;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.shell[data-surface="cinema"] .content > *,
-.shell[data-surface="cinema"] .vg-page-enter {
-  flex: 1;
-  min-height: 0;
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shell[data-surface="cinema"] .content > * {
-    animation: none;
-  }
-}
-
-/* --- Reference surface: an approved full-page reference composition owns the
-   layout (top bar, sidebar, dock). The shell keeps the scroll container, theme,
-   language, motion and the assistant panel, and hides only the duplicate
-   chrome. Unlike cinema the page still scrolls: the dashboard is the first
-   viewport, deeper governed content continues underneath. */
-.shell[data-surface="reference"] > :is(aside, nav, header, [class*="sidebar"], [class*="activityRail"], [class*="launcher"]),
-.shell[data-surface="reference"] .mainArea > header,
-.shell[data-surface="reference"] .mobileNav {
-  display: none !important;
-}
-
-.shell[data-surface="reference"] .mainArea {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  width: 100%;
-  max-width: 100%;
-  min-height: 100svh;
-}
-
-.shell[data-surface="reference"] .content {
-  padding: 0;
-  background: none;
-  animation: none;
-}
-
-.shell[data-surface="reference"] .content > *,
-.shell[data-surface="reference"] .vg-page-enter {
-  animation: none;
-}
-
-/* The reference surface is edge-to-edge: its content notice floats as a small
-   honest chip instead of pushing the measured composition down. */
-.shell[data-surface="reference"] .mainArea > [class*="contentLanguage"] {
-  position: fixed;
-  left: 12px;
-  bottom: 12px;
-  z-index: 68;
-  max-width: min(430px, calc(100vw - 24px));
-  margin: 0;
-  padding: 0.3rem 0.6rem;
-  border-radius: 999px;
-  background: rgba(4, 24, 22, 0.92);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
-  font-size: 0.66rem;
-  line-height: 1.5;
-}
-
-.shell[data-surface="reference"] .mainArea > [class*="contentLanguage"] svg {
-  width: 14px;
-  height: 14px;
 }

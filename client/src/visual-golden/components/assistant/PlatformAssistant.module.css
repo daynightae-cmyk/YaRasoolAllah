@@ -436,6 +436,16 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .launcher {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 0.9rem);
+  }
+
+  .panel {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 4.6rem);
+  }
+}
+
 @media (max-width: 640px) {
   .launcher {
     bottom: 4.75rem;
