@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { KIDS_VIDEO_CATALOG, KIDS_YOUTUBE_CHANNEL_VIDEOS } from "../client/src/visual-golden/services/kids-media/catalog";
+import { kidsVideoLanguage } from "../client/src/visual-golden/services/kids-media/attribution";
 import { INSTITUTION_WINGS } from "../client/src/visual-golden/lib/institution/workspace";
 import {
   childrenAdaptationRegistry,
@@ -161,6 +162,25 @@ describe("Kids channel attribution is verifiable or absent", () => {
       assert.equal(video.embeddable, true, `${video.id} must be playable`);
       assert.match(video.sourceUrl, /^https:\/\/www\.youtube\.com\/watch\?v=/);
     }
+  });
+
+  it("keeps a mislabelled English nasheed out of the Arabic-first pool", () => {
+    // The discovery ledger tagged this One4kids nasheed as Arabic; its public
+    // title and channel are English, so the catalogue must place it on the
+    // optional English shelf. The generated data must carry the correction.
+    const song = KIDS_VIDEO_CATALOG.find(
+      (video) => video.providerVideoId === "Jv6tcUDR2oU",
+    );
+    assert.ok(song, "the English nasheed should still be available");
+    assert.equal(kidsVideoLanguage(song), "en");
+    assert.equal(
+      KIDS_VIDEO_CATALOG.some(
+        (video) =>
+          video.providerVideoId === "Jv6tcUDR2oU" && kidsVideoLanguage(video) === "ar",
+      ),
+      false,
+      "an English nasheed must not appear in the Arabic pool",
+    );
   });
 
   it("keeps the hand-recovered channel videos on their exact source pages", () => {

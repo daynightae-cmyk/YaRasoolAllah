@@ -11,6 +11,9 @@ import {
 import { DISCOVERED_KIDS_VIDEOS } from "../client/src/visual-golden/data/kids-youtube-discovered.generated";
 import { DISCOVERED_MEDIA_CATALOG } from "../client/src/visual-golden/data/media-discovery.generated";
 import { KIDS_EMBED_VERDICTS } from "../client/src/visual-golden/data/kids-embed-verdicts.generated";
+import { KIDS_ARABIC_CURATED_VIDEOS } from "../client/src/visual-golden/services/kids-media/curated-arabic";
+import { isKidsVideoReligiouslyBlocked } from "../client/src/visual-golden/services/kids-media/religious-safety";
+import { mapKidsVideoTopic } from "../client/src/visual-golden/services/kids-media/topic-map";
 import { childrenAdaptationRegistry, mediaAssetRegistry } from "../shared/knowledge-registry";
 import { mayPublishKidsMedia } from "../shared/kids-media-governance";
 
@@ -31,17 +34,39 @@ const EMBEDDABLE_IDS = new Set(
 
 /**
  * Independently derive the expected playable catalogue size: the union, by
- * provider id, of (a) the hand-recovered channel videos and (b) every kids
- * discovery record the provider confirmed embeddable. This mirrors the
- * catalogue's own dedup so the test asserts *what the provider verified*,
- * not a hand-typed number.
+ * provider id, of (a) the Arabic shelf verified with live oEmbed + watch-page
+ * probes, (b) the hand-recovered channel videos and (c) every kids discovery
+ * record the provider confirmed embeddable — minus the religious-safety
+ * exclusions, which are subtracted from the same shared list the catalogue
+ * itself applies. This mirrors the catalogue's own dedup so the test asserts
+ * *what the provider verified and the platform is willing to publish*, not a
+ * hand-typed number.
  */
 function expectedPlayCount(): number {
-  const ids = new Set<string>(KIDS_YOUTUBE_CHANNEL_VIDEOS.map((video) => video.providerVideoId));
+  const ids = new Set<string>(KIDS_ARABIC_CURATED_VIDEOS.map((video) => video.providerVideoId));
+  for (const video of KIDS_YOUTUBE_CHANNEL_VIDEOS) {
+    if (isKidsVideoReligiouslyBlocked(video)) continue;
+    ids.add(video.providerVideoId);
+  }
   for (const record of DISCOVERED_MEDIA_CATALOG) {
     if (!KIDS_CATEGORIES.has(record.category ?? "")) continue;
     const id = record.video_id;
     if (!id || !EMBEDDABLE_IDS.has(id)) continue;
+    const topic = mapKidsVideoTopic({
+      subcategory: record.subcategory,
+      titleAr: record.title_ar,
+      series: record.series_name,
+      titleOriginal: record.title_original,
+    });
+    if (
+      isKidsVideoReligiouslyBlocked({
+        providerVideoId: id,
+        publisherName: record.channel_name ?? "",
+        topic,
+      })
+    ) {
+      continue;
+    }
     ids.add(id);
   }
   return ids.size;
@@ -52,7 +77,7 @@ describe("what the Kids theatre can actually play, measured", () => {
     const expected = expectedPlayCount();
     // The discovery kids set is large (hundreds of channels) and every video
     // the catalogue exposes must be one the provider confirmed embeddable.
-    assert.ok(expected >= 800, `expected a large verified catalogue, got ${expected}`);
+    assert.ok(expected >= 600, `expected a large verified catalogue, got ${expected}`);
     assert.equal(
       playableCatalog.length,
       expected,

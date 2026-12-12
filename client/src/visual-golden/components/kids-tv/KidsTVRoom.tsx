@@ -1,6 +1,11 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { BookOpen, ChevronDown, Info, Radio, Tv } from "lucide-react";
 import { KIDS_TOPIC_LABELS, KIDS_VIDEO_CATALOG, buildKidsVideoRows } from "@/visual-golden/services/kids-media/catalog";
+import {
+  KIDS_SOURCE_COPYRIGHT,
+  kidsVideoLanguage,
+  type KidsLibraryLanguage,
+} from "@/visual-golden/services/kids-media/attribution";
 import { getContinueWatchingIds, readKidsProgress, writeKidsProgress } from "@/visual-golden/services/kids-media/progress";
 import type {
   KidsPlayerHandle,
@@ -10,6 +15,7 @@ import type {
   KidsVideoTopic,
 } from "@/visual-golden/services/kids-media/types";
 import { KidsCurtains } from "./KidsCurtains";
+import { KidsLibraryIntro } from "./KidsLibraryIntro";
 import { KidsLibraryToolbar } from "./KidsLibraryToolbar";
 import { KidsRemote, type KidsRemoteCommand } from "./KidsRemote";
 import { KidsVideoRow } from "./KidsVideoRow";
@@ -32,6 +38,13 @@ export interface KidsTVRoomHandle {
 
 const PLAYER_ACTIVE_STATES: KidsTVState[] = ["playing", "paused", "loading", "ended"];
 
+function formatDuration(seconds?: number) {
+  if (!seconds || seconds <= 0) return "";
+  const minutes = Math.floor(seconds / 60);
+  const rest = Math.floor(seconds % 60);
+  return `${minutes}:${String(rest).padStart(2, "0")}`;
+}
+
 /**
  * Per-topic rows are windowed: the first N cards render immediately, the rest
  * behind «عرض المزيد». This keeps a 800+ catalogue fast to render and read,
@@ -50,7 +63,13 @@ export const KidsTVRoom = forwardRef<KidsTVRoomHandle, Props>(function KidsTVRoo
   // catalogue is genuinely empty, never because of a hidden review gate.
   const nothingPlayable = playable.length === 0;
   const transportReason = "لا توجد حلقات متاحة الآن";
-  const [currentId, setCurrentId] = useState(playable[0]?.id ?? "");
+  // Arabic is the default library language, so the first item on the TV is the
+  // first verified Arabic entry — never an English one.
+  const firstArabic = useMemo(
+    () => playable.find((video) => kidsVideoLanguage(video) === "ar") ?? playable[0],
+    [playable],
+  );
+  const [currentId, setCurrentId] = useState(firstArabic?.id ?? "");
   const current = playable.find((video) => video.id === currentId) ?? playable[0];
   const [tvState, setTvState] = useState<KidsTVState>("idle");
   const [playerState, setPlayerState] = useState<KidsPlayerState>("idle");
@@ -62,6 +81,7 @@ export const KidsTVRoom = forwardRef<KidsTVRoomHandle, Props>(function KidsTVRoo
   const [progressRevision, setProgressRevision] = useState(0);
   const [friendlyError, setFriendlyError] = useState("");
   const [libraryQuery, setLibraryQuery] = useState("");
+  const [activeLanguage, setActiveLanguage] = useState<KidsLibraryLanguage>("ar");
   const [activeTopic, setActiveTopic] = useState<KidsVideoTopic | "all">("all");
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
 
@@ -406,14 +426,40 @@ export const KidsTVRoom = forwardRef<KidsTVRoomHandle, Props>(function KidsTVRoo
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [handleCommand]);
 
+  const languageCounts = useMemo<Record<KidsLibraryLanguage, number>>(() => {
+    let ar = 0;
+    let en = 0;
+    for (const video of playable) {
+      if (kidsVideoLanguage(video) === "ar") ar += 1;
+      else en += 1;
+    }
+    return { ar, en, all: playable.length };
+  }, [playable]);
+
+  // The language switch scopes the *library*; the video already on the TV keeps
+  // playing so changing a filter never interrupts a child mid-story.
+  const languagePool = useMemo(
+    () =>
+      activeLanguage === "all"
+        ? playable
+        : playable.filter((video) => kidsVideoLanguage(video) === activeLanguage),
+    [activeLanguage, playable],
+  );
+
+  const changeLanguage = useCallback((next: KidsLibraryLanguage) => {
+    setActiveLanguage(next);
+    setActiveTopic("all");
+    setExpandedRows(new Set());
+  }, []);
+
   const availableTopics = useMemo(
-    () => [...new Set(playable.map((video) => video.topic))],
-    [playable],
+    () => [...new Set(languagePool.map((video) => video.topic))],
+    [languagePool],
   );
 
   const filteredVideos = useMemo(() => {
     const normalized = libraryQuery.trim().toLocaleLowerCase("ar");
-    return playable.filter((video) => {
+    return languagePool.filter((video) => {
       if (activeTopic !== "all" && video.topic !== activeTopic) return false;
       if (!normalized) return true;
       const haystack = [
@@ -429,15 +475,53 @@ export const KidsTVRoom = forwardRef<KidsTVRoomHandle, Props>(function KidsTVRoo
         .toLocaleLowerCase("ar");
       return haystack.includes(normalized);
     });
-  }, [activeTopic, libraryQuery, playable]);
+  }, [activeTopic, languagePool, libraryQuery]);
 
   const baseRows = useMemo(() => buildKidsVideoRows(filteredVideos), [filteredVideos]);
   const continueWatching = useMemo(() => {
     const ids = getContinueWatchingIds();
     return ids
-      .map((id) => playable.find((video) => video.id === id))
+      .map((id) => languagePool.find((video) => video.id === id))
       .filter((video): video is KidsVideo => Boolean(video));
-  }, [playable, progressRevision]);
+  }, [languagePool, progressRevision]);
+
+  const channelCount = useMemo(
+    () => new Set(languagePool.map((video) => video.publisherName).filter(Boolean)).size,
+    [languagePool],
+  );
+
+  const starterPicks = useMemo(() => {
+    // Curate the three "ابدأ من هنا" picks across different topics instead of
+    // taking the first three catalogue entries (which put two different
+    // retellings of the Year of the Elephant side by side).
+    const preferredTopics = ["quran", "worship", "manners", "nasheed", "adhkar", "seerah", "family"];
+    const picks: KidsVideo[] = [];
+    const used = new Set<string>();
+    for (const topic of preferredTopics) {
+      const video = languagePool.find((candidate) => candidate.topic === topic && !used.has(candidate.id));
+      if (!video) continue;
+      used.add(video.id);
+      picks.push(video);
+      if (picks.length === 3) break;
+    }
+    if (picks.length < 3) {
+      for (const video of languagePool) {
+        if (used.has(video.id)) continue;
+        used.add(video.id);
+        picks.push(video);
+        if (picks.length === 3) break;
+      }
+    }
+    return picks;
+  }, [languagePool]);
+
+  const pickStarter = useCallback(
+    (video: KidsVideo) => {
+      switchTo(video, false);
+      screenRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    },
+    [switchTo],
+  );
 
   const watchNext = useMemo(() => {
     if (!current) return [];
@@ -457,7 +541,10 @@ export const KidsTVRoom = forwardRef<KidsTVRoomHandle, Props>(function KidsTVRoo
         <header className={styles.roomIntro}>
           <p><Radio size={16} aria-hidden="true" /> واحة الأطفال</p>
           <h2 id="kids-tv-title">مسرح النور</h2>
-          <span>اختر الحلقة، اضغط OK، ثم شاهد داخل مشغّل يوتيوب. كل حلقة تظهر باسم قناتها الأصلية.</span>
+          <span>
+            حكايات عربية من قنوات ناشريها الأصليين. اختر الحلقة، اضغط OK، ثم شاهد داخل مشغّل يوتيوب.
+            كل حلقة تظهر باسم قناتها ومصدرها، ولا يوجد تشغيل تلقائي.
+          </span>
         </header>
 
         <div className={styles.stage}>
@@ -515,7 +602,10 @@ export const KidsTVRoom = forwardRef<KidsTVRoomHandle, Props>(function KidsTVRoo
       <header className={styles.roomIntro}>
         <p><Radio size={16} aria-hidden="true" /> واحة الأطفال</p>
         <h2 id="kids-tv-title">مسرح النور</h2>
-        <span>اختر الحلقة، اضغط OK، ثم شاهد داخل مشغّل يوتيوب. كل حلقة تظهر باسم قناتها الأصلية.</span>
+        <span>
+          حكايات عربية من قنوات ناشريها الأصليين. اختر الحلقة، اضغط OK، ثم شاهد داخل مشغّل يوتيوب.
+          كل حلقة تظهر باسم قناتها ومصدرها، ولا يوجد تشغيل تلقائي.
+        </span>
       </header>
 
       <div className={styles.stage}>
@@ -573,8 +663,17 @@ export const KidsTVRoom = forwardRef<KidsTVRoomHandle, Props>(function KidsTVRoo
           />
 
           <div className={styles.nowPlaying}>
-            <div>
-              <span>{tvState === "ended" ? "انتهت الحلقة" : "يعرض الآن"}</span>
+            <div className={styles.nowPlayingBody}>
+              <div className={styles.nowPlayingFlags}>
+                <span className={styles.liveFlag} data-live={isPlaying}>
+                  <i aria-hidden="true" />
+                  {tvState === "ended" ? "انتهت الحلقة" : "يعرض الآن"}
+                </span>
+                <span className={styles.sourceFlag}>من المصدر الأصلي</span>
+                {formatDuration(current.durationSeconds) ? (
+                  <span className={styles.durationFlag}>{formatDuration(current.durationSeconds)}</span>
+                ) : null}
+              </div>
               <h3>{current.titleAr}</h3>
               <p className={styles.channelLine}>
                 من قناة{" "}
@@ -587,7 +686,13 @@ export const KidsTVRoom = forwardRef<KidsTVRoomHandle, Props>(function KidsTVRoo
                 )}
                 {" "}على يوتيوب
               </p>
-              <p>{current.description}</p>
+              <p className={styles.descriptionLine}>{current.description}</p>
+              <p className={styles.copyrightLine}>
+                {KIDS_SOURCE_COPYRIGHT}{" "}
+                <a href={current.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  المصدر الأصلي
+                </a>
+              </p>
             </div>
             <div className={styles.infoActions}>
               {onReadStory ? (
@@ -649,6 +754,15 @@ export const KidsTVRoom = forwardRef<KidsTVRoomHandle, Props>(function KidsTVRoo
       ) : null}
 
       <div className={styles.library}>
+        <KidsLibraryIntro
+          language={activeLanguage}
+          libraryCount={languagePool.length}
+          topicCount={availableTopics.length}
+          channelCount={channelCount}
+          picks={starterPicks}
+          onPick={pickStarter}
+        />
+
         <KidsLibraryToolbar
           query={libraryQuery}
           onQueryChange={setLibraryQuery}
@@ -656,6 +770,9 @@ export const KidsTVRoom = forwardRef<KidsTVRoomHandle, Props>(function KidsTVRoo
           availableTopics={availableTopics}
           onTopicChange={setActiveTopic}
           resultCount={filteredVideos.length}
+          language={activeLanguage}
+          onLanguageChange={changeLanguage}
+          counts={languageCounts}
         />
 
         {continueWatching.length && !libraryQuery && activeTopic === "all" ? (
