@@ -13,6 +13,8 @@ import { Link, useLocation, useSearch } from "wouter";
 import { ArrowRight, Compass, Mountain, RotateCcw } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { LivingSeerahWorld } from "@/visual-golden/components/seerah/world/LivingSeerahWorld";
+import { SeerahStopStage } from "@/visual-golden/components/seerah/SeerahStopStage";
+import { liveStageById } from "@/visual-golden/services/seerah-live";
 import { getWorldScene, listWorldSceneIds, DEFAULT_WORLD_SCENE } from "@/visual-golden/components/seerah/world/WorldSceneRegistry";
 import {
   WORLD_VIEWPOINT_LABELS_AR,
@@ -156,6 +158,33 @@ export function SeerahWorldPage() {
   const handleSceneVisited = useCallback((sceneId: string) => {
     markSceneVisited(sceneId);
   }, []);
+
+  /**
+   * Curated journey stop: /seerah/world?stop=<id>. It opens the stop's real
+   * scene with the stage presentation and cinematic chrome, reusing the same
+   * engine and the existing deep-link route instead of a competing surface.
+   */
+  const stage = useMemo(() => liveStageById(new URLSearchParams(search).get("stop")), [search]);
+  if (stage) {
+    return (
+      <main
+        className={styles.page}
+        data-visual="seerah-world-page"
+        data-scene={stage.sceneId}
+        data-stage={stage.stop.id}
+        dir="rtl"
+        lang="ar"
+      >
+        <div className={styles.stage} aria-hidden="true" />
+        {createPortal(
+          <div className={styles.worldLayer} data-visual="seerah-world-layer">
+            <SeerahStopStage stage={stage} />
+          </div>,
+          document.body,
+        )}
+      </main>
+    );
+  }
 
   // The world's canvas + HUD are a fixed viewport layer; the page chrome
   // (dock, exit) must share that layer so it stacks ABOVE the world instead

@@ -163,7 +163,9 @@ export function SeerahJourneyTheatre({ initialIndex = 0 }: SeerahJourneyTheatreP
             className={`${styles.railStop} ${candidateIndex === index ? styles.railStopOn : ""}`}
             onClick={() => goTo(candidateIndex)}
           >
-            <img src={journeyStopPlate(candidate)} alt="" loading="lazy" decoding="async" />
+            <span className={styles.railThumb} aria-hidden>
+              <img src={journeyStopPlate(candidate)} alt="" loading="lazy" decoding="async" />
+            </span>
             <span>
               <b>{candidate.titleAr}</b>
               <small>{candidate.eraAr}</small>

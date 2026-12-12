@@ -237,12 +237,22 @@
   box-shadow: 0 0 0 1px rgba(232, 197, 71, 0.35), 0 8px 22px -10px rgba(212, 160, 23, 0.5);
 }
 
-.railStop img {
+.railThumb {
+  position: relative;
+  flex: none;
   width: 84px;
   height: 52px;
-  object-fit: cover;
   border-radius: 9px;
   border: 1px solid rgba(212, 160, 23, 0.3);
+  overflow: hidden;
+}
+
+/* Center crop: plates carry a retired chrome at their edges. */
+.railThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(2.1);
 }
 
 .railStop span {
@@ -280,16 +290,21 @@
 
 @keyframes jtDrift {
   from {
-    transform: scale(1.03);
+    transform: scale(2.18);
   }
   to {
-    transform: scale(1.1) translateY(-1.5%);
+    transform: scale(2.28) translateY(-1.5%);
   }
 }
 
 .theatre[data-motion="reduced"] .plate,
 .theatre[data-motion="reduced"] .stage {
   animation: none !important;
+}
+
+/* Reduced motion keeps the base center crop, only the drift is removed. */
+.theatre[data-motion="reduced"] .plate {
+  transform: scale(2.2);
 }
 
 @media (max-width: 768px) {

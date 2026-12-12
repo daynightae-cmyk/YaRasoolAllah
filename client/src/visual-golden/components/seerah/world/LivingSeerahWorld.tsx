@@ -19,7 +19,7 @@
  * disclosure and links only to governed Seerah records.
  */
 
-import { useCallback, useEffect, useRef, useState, useMemo, Suspense, lazy } from "react";
+import { useCallback, useEffect, useRef, useState, useMemo, Suspense, lazy, type ReactNode } from "react";
 import * as THREE from "three";
 import { ThreeRuntime, detectGraphicsTier, type ThreeRuntimeContext, type ThreeSceneAdapter } from "@/visual-golden/components/three/three-runtime";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
@@ -57,6 +57,7 @@ import { createWorldDetails } from "./WorldDetails";
 import { WorldAudio } from "./WorldAudio";
 import { WorldInteraction, type InteractionPrompt } from "./WorldInteraction.tsx";
 import { getWorldScene, DEFAULT_WORLD_SCENE } from "./WorldSceneRegistry";
+import { applyWorldPresentation, type WorldPresentation } from "./world-presentation";
 import { AmbientCrowdManager } from "./ambient/AmbientCrowdManager";
 import { AMBIENT_SCENE_PRESETS } from "./ambient/AmbientPresetRegistry";
 import type { AmbientPresetName, AmbientQualityTier } from "./ambient/AmbientTypes";
@@ -66,9 +67,43 @@ import styles from "./LivingSeerahWorld.module.css";
 // Lazy-load HUD to reduce initial bundle.
 const WorldHUDComponent = lazy(() => import("./WorldHUD").then((m) => ({ default: m.WorldHUD })));
 
+/** Live state handed to an optional custom HUD/chrome renderer. */
+export interface WorldChromeContext {
+  playerState: WorldPlayerState;
+  graphicsTier: WorldGraphicsTier;
+  reducedMotion: boolean;
+  prompt: InteractionPrompt | null;
+  audio: { muted: boolean; volume: number } | null;
+  worldNameAr: string;
+  heading: number;
+  environment: WorldEnvironmentSnapshot | null;
+  vitality: WorldVitalitySnapshot | null;
+  currentSceneId: string;
+  onNavigate?: (url: string) => void;
+  onExit: () => void;
+  onToggleMute: () => void;
+  onInteract: () => void;
+}
+
 interface LivingSeerahWorldProps {
   /** Scene ID to load (defaults to desert-camp). */
   sceneId?: string;
+  /**
+   * Optional lighting/atmosphere presentation applied to the scene without
+   * cloning it. Stable object identity per stage is expected.
+   */
+  presentation?: WorldPresentation;
+  /**
+   * Optional custom HUD. When supplied it replaces the default WorldHUD and
+   * receives live, throttled world state (the world engine is unchanged).
+   */
+  renderChrome?: (context: WorldChromeContext) => ReactNode;
+  /** Hide the built-in reconstruction plaque (custom chrome owns it). */
+  hideDisclosure?: boolean;
+  /** Skip the built-in golden title card (custom chrome owns the reveal). */
+  hideEntrance?: boolean;
+  /** Stage identifier published for evidence (never used by the engine). */
+  stageId?: string;
   /** Callback when user exits the world. */
   onExit: () => void;
   /** Callback when WebGL is unavailable. */
@@ -191,6 +226,11 @@ const EMPTY_PLAYER_STATE: WorldPlayerState = {
 
 export function LivingSeerahWorld({
   sceneId = "desert-camp",
+  presentation,
+  renderChrome,
+  hideDisclosure = false,
+  hideEntrance = false,
+  stageId,
   onExit,
   onUnavailable,
   onNavigate,
@@ -250,8 +290,15 @@ export function LivingSeerahWorld({
     return () => clearTimeout(timer);
   }, [travelFromAr, reducedMotion]);
 
-  // Scene config (stable per sceneId).
-  const sceneConfig = useMemo(() => getWorldScene(sceneId) ?? DEFAULT_WORLD_SCENE, [sceneId]);
+  // Scene config (stable per sceneId + presentation).
+  const baseSceneConfig = useMemo(
+    () => getWorldScene(sceneId) ?? DEFAULT_WORLD_SCENE,
+    [sceneId],
+  );
+  const sceneConfig = useMemo(
+    () => applyWorldPresentation(baseSceneConfig, presentation),
+    [baseSceneConfig, presentation],
+  );
 
   // Live refs so the adapter never depends on changing callbacks/state.
   const callbacksRef = useRef({ onExit, onUnavailable, onNavigate, onSceneVisited, onReady, onEntryFlightStart, onEntryFlightComplete });
@@ -369,7 +416,7 @@ export function LivingSeerahWorld({
     const prevToneMapping = renderer.toneMapping;
     const prevExposure = renderer.toneMappingExposure;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = presentation?.exposure ?? 1.15;
     registerDisposable(() => {
       renderer.toneMapping = prevToneMapping;
       renderer.toneMappingExposure = prevExposure;
@@ -479,6 +526,8 @@ export function LivingSeerahWorld({
     host.dataset.worldLandmarkCount = String(landmarks.group.children.length);
     // The vantage point this world was opened at — published for evidence.
     host.dataset.worldViewpoint = viewpointRef.current;
+    host.dataset.worldStage = stageId ?? "";
+    host.dataset.worldExposure = (presentation?.exposure ?? 1.15).toFixed(2);
 
     const groundHeightAt = (x: number, z: number) => sampleTerrainHeight(ground, x, z);
     const worldHalfSize = Math.max(config.bounds.width, config.bounds.depth) / 2;
@@ -1116,7 +1165,7 @@ export function LivingSeerahWorld({
       setPlayerPosition: (pos: THREE.Vector3, yaw?: number) => controller.teleport(pos, yaw),
       setInputEnabled: (enabled: boolean) => controller.setInputEnabled(enabled),
     };
-  }, [sceneConfig]);
+  }, [sceneConfig, presentation, stageId]);
 
   // Stable adapter — rebuilds only when the scene itself changes.
   const adapter = useMemo<ThreeSceneAdapter>(() => ({
@@ -1208,6 +1257,7 @@ export function LivingSeerahWorld({
       className={`${styles.world} ${immersive ? styles.immersive : ""} ${reducedMotion ? styles.reducedMotion : ""}`}
       data-visual="living-seerah-world"
       data-scene={sceneConfig.id}
+      data-stage={stageId ?? undefined}
       data-tier={graphicsTier}
       data-motion={reducedMotion ? "reduced" : "full"}
       aria-label={`العالم الحي: ${sceneConfig.nameAr}`}
@@ -1227,27 +1277,50 @@ export function LivingSeerahWorld({
         />
       ) : null}
 
-      {/* HUD Overlay */}
-      <div className={styles.hudOverlay}>
-        <Suspense fallback={<div className={styles.hudLoading} aria-hidden="true" />}>
-          <WorldHUDComponent
-            playerState={playerState}
-            graphicsTier={graphicsTier}
-            reducedMotion={reducedMotion}
-            prompt={currentPrompt}
-            audio={audioState}
-            worldNameAr={worldNameAr}
-            heading={playerState.yaw}
-            environment={environmentSnapshot}
-            vitality={vitalitySnapshot}
-            currentSceneId={sceneConfig.id}
-            onNavigate={onNavigate}
-            onExit={onExit}
-            onToggleMute={toggleMute}
-            onInteract={() => interactionRef.current?.handleTouchInteraction()}
-          />
-        </Suspense>
-      </div>
+      {/* HUD Overlay — the default world HUD, or a custom stage chrome. */}
+      {renderChrome ? (
+        <div className={styles.hudOverlay}>
+          <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+            {renderChrome({
+              playerState,
+              graphicsTier,
+              reducedMotion,
+              prompt: currentPrompt,
+              audio: audioState,
+              worldNameAr,
+              heading: playerState.yaw,
+              environment: environmentSnapshot,
+              vitality: vitalitySnapshot,
+              currentSceneId: sceneConfig.id,
+              onNavigate,
+              onExit,
+              onToggleMute: toggleMute,
+              onInteract: () => interactionRef.current?.handleTouchInteraction(),
+            })}
+          </div>
+        </div>
+      ) : (
+        <div className={styles.hudOverlay}>
+          <Suspense fallback={<div className={styles.hudLoading} aria-hidden="true" />}>
+            <WorldHUDComponent
+              playerState={playerState}
+              graphicsTier={graphicsTier}
+              reducedMotion={reducedMotion}
+              prompt={currentPrompt}
+              audio={audioState}
+              worldNameAr={worldNameAr}
+              heading={playerState.yaw}
+              environment={environmentSnapshot}
+              vitality={vitalitySnapshot}
+              currentSceneId={sceneConfig.id}
+              onNavigate={onNavigate}
+              onExit={onExit}
+              onToggleMute={toggleMute}
+              onInteract={() => interactionRef.current?.handleTouchInteraction()}
+            />
+          </Suspense>
+        </div>
+      )}
 
       {/* Loading Screen */}
       {loading && (
@@ -1259,7 +1332,7 @@ export function LivingSeerahWorld({
       )}
 
       {/* Cinematic entrance overlay — golden title card that fades away */}
-      {!loading && !entranceGone && !travelVeil && (
+      {!hideEntrance && !loading && !entranceGone && !travelVeil && (
         <div
           className={`${styles.entranceOverlay} ${entered ? styles.entranceOut : ""}`}
           data-visual="world-entrance"
@@ -1286,13 +1359,15 @@ export function LivingSeerahWorld({
         </div>
       )}
 
-      {/* Reconstruction disclosure (always visible) */}
-      <div className={styles.disclosure} data-visual="world-disclosure">
-        <span>{sceneConfig.disclosureAr}</span>
-        <span className={styles.ambientAttribution} data-visual="ambient-development-fallback">
-          الحياة البيئية المجرَّدة: نماذج إجرائية مجهولة للبيئة، لا تمثّل النبي ﷺ ولا الصحابة رضي الله عنهم، ولا أصول شخصيات نهائية.
-        </span>
-      </div>
+      {/* Reconstruction disclosure (always visible unless custom chrome owns it) */}
+      {!hideDisclosure && (
+        <div className={styles.disclosure} data-visual="world-disclosure">
+          <span>{sceneConfig.disclosureAr}</span>
+          <span className={styles.ambientAttribution} data-visual="ambient-development-fallback">
+            الحياة البيئية المجرَّدة: نماذج إجرائية مجهولة للبيئة، لا تمثّل النبي ﷺ ولا الصحابة رضي الله عنهم، ولا أصول شخصيات نهائية.
+          </span>
+        </div>
+      )}
     </section>
   );
 }
