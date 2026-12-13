@@ -24,7 +24,7 @@ export function registerContentRoutes(app: Express, options?: { requireAuth?: (r
     });
 
   /* ---- Quran ---- */
-  app.get("/api/content/surahs", async (req, res) => {
+  const listSurahs = async (req: Request, res: Response) => {
     try {
       const surahs = await storage.getAllSurahs();
       res.json(surahs);
@@ -32,9 +32,9 @@ export function registerContentRoutes(app: Express, options?: { requireAuth?: (r
       const message = error instanceof Error ? error.message : "Failed to load surahs";
       res.status(500).json({ message, requestId: req.requestId });
     }
-  });
+  };
 
-  app.get("/api/content/surahs/:number/ayahs", async (req, res) => {
+  const listAyahs = async (req: Request, res: Response) => {
     try {
       const surahNumber = parseInt(req.params.number, 10);
       if (!surahNumber) {
@@ -47,7 +47,15 @@ export function registerContentRoutes(app: Express, options?: { requireAuth?: (r
       const message = error instanceof Error ? error.message : "Failed to load ayahs";
       res.status(500).json({ message, requestId: req.requestId });
     }
-  });
+  };
+
+  // `/quran/surahs` is the namespaced, client-facing Quran route. The older
+  // flat URLs stay mounted because published deep links, the production probe
+  // and third-party readers already depend on them.
+  app.get("/api/content/surahs", listSurahs);
+  app.get("/api/content/quran/surahs", listSurahs);
+  app.get("/api/content/surahs/:number/ayahs", listAyahs);
+  app.get("/api/content/quran/surahs/:number/ayahs", listAyahs);
 
   /* ---- Hadith ---- */
   app.get("/api/content/hadith/collections", async (req, res) => {

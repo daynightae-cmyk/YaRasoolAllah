@@ -1,0 +1,20 @@
+import { chromium } from "playwright";
+import { mkdirSync } from "node:fs";
+mkdirSync("artifacts/home-workspace-20261213/crops", { recursive: true });
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+await page.addInitScript(() => { try { localStorage.setItem("yra-portal-seen-v1","1"); sessionStorage.setItem("yra-splash","1"); } catch {} });
+await page.goto("http://127.0.0.1:3200/?door=0", { waitUntil: "networkidle" });
+await page.waitForSelector('[data-visual="home-gateway"]');
+await page.waitForTimeout(800);
+const info = await page.evaluate(() => {
+  const footer = document.querySelector('main#main-content')?.parentElement?.querySelector(':scope > footer');
+  const brand = footer?.querySelector('p');
+  const link = footer?.querySelector('a');
+  const cs = (el) => el ? { color:getComputedStyle(el).color, fontSize:getComputedStyle(el).fontSize, display:getComputedStyle(el).display, opacity:getComputedStyle(el).opacity, visibility:getComputedStyle(el).visibility } : null;
+  const f = footer?.getBoundingClientRect();
+  return { footerRect: f ? {x:Math.round(f.x),y:Math.round(f.y),w:Math.round(f.width),h:Math.round(f.height)} : null, brand: cs(brand), link: cs(link), footerStyle: footer ? { bg:getComputedStyle(footer).backgroundColor, overflow:getComputedStyle(footer).overflow, position:getComputedStyle(footer).position, z:getComputedStyle(footer).zIndex } : null };
+});
+console.log(JSON.stringify(info, null, 2));
+await page.screenshot({ path: "artifacts/home-workspace-20261213/crops/footer-360.png", clip: { x: 0, y: 620, width: 360, height: 130 } });
+await browser.close();

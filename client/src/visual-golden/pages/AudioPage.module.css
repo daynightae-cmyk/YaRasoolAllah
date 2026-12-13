@@ -557,6 +557,120 @@
 }
 .rightsLine a:hover { color: var(--accent-gold-soft); }
 
+/* Segment loop + speed: real controls bound to the audio element. */
+.segmentBar {
+  position: relative;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.segmentRange {
+  position: absolute;
+  inset-block: 0;
+  background: linear-gradient(90deg, rgba(212, 160, 23, 0.6), rgba(126, 198, 168, 0.5));
+  pointer-events: none;
+}
+.segmentMark {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  transform: translateX(-1px);
+  background: var(--gold-300);
+  box-shadow: 0 0 6px rgba(232, 197, 71, 0.85);
+  pointer-events: none;
+}
+.segmentMarkEnd {
+  background: var(--accent-emerald);
+  box-shadow: 0 0 6px rgba(126, 198, 168, 0.85);
+}
+.segmentRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.segmentBtn,
+.segmentClear {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 30px;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+.segmentBtn:hover:not(:disabled),
+.segmentClear:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--accent-gold);
+}
+.segmentBtn:focus-visible,
+.segmentClear:focus-visible,
+.speed select:focus-visible,
+.readingFilter select:focus-visible {
+  outline: 2px solid var(--border-gold);
+  outline-offset: 2px;
+}
+.segmentBtnOn {
+  background: rgba(212, 160, 23, 0.18);
+  color: var(--text-gold);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 12px -6px rgba(232, 197, 71, 0.9);
+}
+.segmentBtn:disabled,
+.segmentClear:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.segmentClear {
+  border-color: transparent;
+  background: none;
+  color: var(--text-muted);
+}
+.speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+.speed select,
+.readingFilter select {
+  min-height: 30px;
+  padding: 0.1rem 0.4rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  font: inherit;
+}
+.readingFilter {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border-panel);
+  border-radius: 12px;
+  background: rgba(2, 16, 14, 0.4);
+}
+.readingFilter label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.readingFilter small {
+  color: var(--text-muted);
+  font-size: 0.67rem;
+  line-height: 1.7;
+}
+
 @media (max-width: 1050px) {
   .streamReciters { grid-template-columns: repeat(3, minmax(0,1fr)); }
 }

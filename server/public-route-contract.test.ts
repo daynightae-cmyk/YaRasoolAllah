@@ -27,7 +27,9 @@ async function withServer(app: Express, run: (base: string) => Promise<void>): P
  * depends on an upstream provider being reachable.
  */
 const PUBLIC_ROUTE_PROBES = [
+  { method: "GET", path: "/api/content/status" },
   { method: "GET", path: "/api/content/surahs" },
+  { method: "GET", path: "/api/content/quran/surahs" },
   { method: "GET", path: "/api/content/hadith/collections" },
   { method: "GET", path: "/api/content/knowledge" },
   { method: "GET", path: "/api/content/hadith/status" },
@@ -68,6 +70,26 @@ async function assertContract(base: string, label: string): Promise<void> {
   assert.match(translation.headers.get("content-type") ?? "", /application\/json/);
   const body = (await translation.json()) as { message: string };
   assert.equal(body.message, "حدد سورة من 1 إلى 114 وترجمة معتمدة داخل المنصة.");
+
+  const status = await fetch(`${base}/api/content/status`);
+  assert.equal(status.status, 200, `${label}: content status answers 200`);
+  const statusBody = (await status.json()) as {
+    scope?: string;
+    quran?: { source?: string; complete?: boolean; ayahCount?: number };
+    hadith?: { fullCorpusAvailable?: boolean };
+    audio?: { provider?: string };
+  };
+  assert.equal(statusBody.scope, "governed_public_content");
+  assert.equal(statusBody.quran?.source, "tanzil");
+  assert.equal(typeof statusBody.quran?.complete, "boolean");
+  assert.equal(typeof statusBody.quran?.ayahCount, "number");
+  assert.equal(statusBody.hadith?.fullCorpusAvailable, false);
+  assert.equal(statusBody.audio?.provider, "MP3Quran.net");
+
+  const flat = await fetch(`${base}/api/content/surahs`);
+  const namespaced = await fetch(`${base}/api/content/quran/surahs`);
+  assert.equal(namespaced.status, 200, `${label}: namespaced Quran surahs answer 200`);
+  assert.deepEqual(await namespaced.json(), await flat.json());
 }
 
 test("the public route contract is mounted on the application server", async () => {

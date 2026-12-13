@@ -114,7 +114,10 @@ export function registerMp3QuranCatalogRoutes(app: Express) {
           streamUrl,
           attribution: "MP3Quran.net" as const,
         }];
-      }).slice(0, 40);
+      });
+      // No artificial reciter cap: every provider-declared reading that
+      // actually serves the requested surah is surfaced, so a listener can
+      // reach all riwayat instead of the first 40 catalog rows.
 
       cache.set(sura.data, { reciters, expiresAt: Date.now() + 60 * 60_000 });
       return res.json({

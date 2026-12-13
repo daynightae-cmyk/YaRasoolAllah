@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-12-13T09:22:48.311Z",
+  "origin": "http://127.0.0.1:3300",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "ttfbMs": 5,
+      "domContentLoadedMs": 542,
+      "loadMs": 548,
+      "lcpMs": 2280,
+      "cls": 0.036,
+      "jsTransferKB": 1612,
+      "jsDecodedKB": 2775,
+      "resourceCount": 55
+    },
+    {
+      "viewport": "390x844",
+      "ttfbMs": 3,
+      "domContentLoadedMs": 465,
+      "loadMs": 470,
+      "lcpMs": 1568,
+      "cls": 0.003,
+      "jsTransferKB": 1612,
+      "jsDecodedKB": 2775,
+      "resourceCount": 55
+    }
+  ]
+}

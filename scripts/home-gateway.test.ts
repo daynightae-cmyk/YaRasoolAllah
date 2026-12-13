@@ -93,4 +93,27 @@ describe("home gateway wing", () => {
     assert.match(home, /favorites/);
     assert.match(home, /notes/);
   });
+
+  describe("contained workspace architecture (no page-level scroll)", () => {
+    it("measures --home-available from real shell boundaries", () => {
+      assert.match(homeCss, /--home-available/);
+    });
+
+    it("marks page and workspace as contained blocks", () => {
+      assert.match(home, /data-home-page="1"/);
+      assert.match(home, /data-home-workspace="1"/);
+    });
+
+    it("keeps overflow inside each block, never on the document", () => {
+      assert.match(homeCss, /\.verseBody[^{]*\{[^}]*overflow/);
+      assert.match(homeCss, /\.wingsViewport[^{]*\{[^}]*overflow/);
+      assert.match(homeCss, /\.additions[^{]*\{[^}]*overflow/);
+      assert.match(homeCss, /\.journeyList[^{]*\{[^}]*overflow/);
+    });
+
+    it("honors the locked tokens and avoids forbidden patterns", () => {
+      assert.doesNotMatch(homeCss, /width:\s*42%/);
+      assert.doesNotMatch(home, /continueSignals/);
+    });
+  });
 });
