@@ -26,7 +26,7 @@ const ROUTES = [
   "/api/content/status",
   "/api/content/quran/surahs",
   "/api/content/hadith/status",
-  "/api/content/audio/reciters",
+  "/api/content/audio/reciters?sura=1",
 ];
 
 function describeBody(text, contentType) {

@@ -85,12 +85,14 @@ function safeWriteJson(key: string, value: unknown) {
   }
 }
 
-/** Fail-closed listening preferences: volume, repeat, stable reciter identity. */
+/** Fail-closed listening preferences: volume, repeat, speed, stable identity. */
 function readStudioSettings() {
-  const settings = safeReadJson<{ volume?: number; repeat?: boolean; reciterKey?: string }>(STUDIO_SETTINGS_KEY, {});
+  const settings = safeReadJson<{ volume?: number; repeat?: boolean; reciterKey?: string; speed?: number }>(STUDIO_SETTINGS_KEY, {});
+  const rawSpeed = Number(settings.speed);
   return {
     volume: Number.isFinite(settings.volume) ? Math.min(1, Math.max(0, settings.volume!)) : 0.78,
     repeat: settings.repeat === true,
+    speed: Number.isFinite(rawSpeed) ? Math.min(2, Math.max(0.5, Math.round(rawSpeed * 100) / 100)) : 1,
     reciterKey: typeof settings.reciterKey === "string" ? settings.reciterKey : null,
   };
 }
@@ -136,6 +138,10 @@ export function AudioPage() {
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(initialSettings.volume);
   const [repeat, setRepeat] = useState(initialSettings.repeat);
+  const [speed, setSpeed] = useState(initialSettings.speed);
+  const [readingFilter, setReadingFilter] = useState("all");
+  const [segment, setSegment] = useState<{ start: number | null; end: number | null }>({ start: null, end: null });
+  const [segmentLoop, setSegmentLoop] = useState(false);
   const requestRef = useRef<AbortController | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   // Stable provider identity ("id:moshafId") preferred across surahs/reloads,
@@ -188,6 +194,9 @@ export function AudioPage() {
     setPlaying(false);
     setCurrentTime(0);
     setDuration(0);
+    setReadingFilter("all");
+    setSegment({ start: null, end: null });
+    setSegmentLoop(false);
 
     fetch(apiUrl(`/api/content/audio/reciters?sura=${active}`), { signal: controller.signal })
       .then(async (response) => {
@@ -239,6 +248,21 @@ export function AudioPage() {
     return reciters.items.find((item) => item.id === selectedReciterId) ?? reciters.items[0] ?? null;
   }, [reciters, selectedReciterId]);
 
+  // Riwayah grouping is derived from the provider-declared moshaf name; the
+  // interface never renames a reading, only groups what MP3Quran returns.
+  const readings = useMemo(() => {
+    if (reciters.state !== "ready") return [];
+    const counts = new Map<string, number>();
+    for (const item of reciters.items) counts.set(item.reading, (counts.get(item.reading) ?? 0) + 1);
+    return Array.from(counts.entries()).sort(([a], [b]) => a.localeCompare(b, "ar"));
+  }, [reciters]);
+  const filteredReciters = useMemo(() => {
+    if (reciters.state !== "ready") return [];
+    return readingFilter === "all"
+      ? reciters.items
+      : reciters.items.filter((item) => item.reading === readingFilter);
+  }, [reciters, readingFilter]);
+
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -248,6 +272,8 @@ export function AudioPage() {
     setStreamError(null);
     setCurrentTime(0);
     setDuration(0);
+    setSegment({ start: null, end: null });
+    setSegmentLoop(false);
   }, [selectedReciter?.streamUrl]);
 
   useEffect(() => {
@@ -255,11 +281,18 @@ export function AudioPage() {
     safeWriteJson(STUDIO_SETTINGS_KEY, {
       volume,
       repeat,
+      speed,
       reciterKey: selectedReciter
         ? `${selectedReciter.id}:${selectedReciter.moshafId}`
         : preferredReciterKey.current,
     });
-  }, [volume, repeat, selectedReciter]);
+  }, [volume, repeat, speed, selectedReciter]);
+
+  // Playback rate is a first-class preference: applied to the real element and
+  // restored with the other listening settings.
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.playbackRate = speed;
+  }, [speed, selectedReciter?.streamUrl]);
 
   // Persist the listening position (throttled by timeupdate ~4Hz) so a
   // restart resumes the exact same surah + reciter + position.
@@ -276,6 +309,7 @@ export function AudioPage() {
   const handleLoadedMetadata = (event: SyntheticEvent<HTMLAudioElement>) => {
     const audio = event.currentTarget;
     setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
+    audio.playbackRate = speed;
     const resume = pendingResume.current;
     if (
       resume
@@ -342,7 +376,7 @@ export function AudioPage() {
       if (Number.isFinite(duration) && duration > 0 && "setPositionState" in navigator.mediaSession) {
         navigator.mediaSession.setPositionState({
           duration,
-          playbackRate: 1,
+          playbackRate: speed,
           position: Math.min(currentTime, duration),
         });
       }
@@ -691,7 +725,20 @@ export function AudioPage() {
             src={selectedReciter?.streamUrl}
             preload="metadata"
             loop={repeat}
-            onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+            onTimeUpdate={(event) => {
+              const audio = event.currentTarget;
+              setCurrentTime(audio.currentTime);
+              if (
+                segmentLoop
+                && segment.start != null
+                && segment.end != null
+                && segment.end > segment.start
+                && audio.currentTime >= segment.end
+              ) {
+                audio.currentTime = segment.start;
+                setCurrentTime(segment.start);
+              }
+            }}
             onLoadedMetadata={handleLoadedMetadata}
             onPause={() => setPlaying(false)}
             onPlay={() => { setPlaying(true); setStreamError(null); }}
@@ -761,8 +808,73 @@ export function AudioPage() {
             <strong>{selectedReciter?.name ?? (reciters.state === "loading" ? "جارٍ جلب القراء…" : "لا توجد تلاوة متاحة")}</strong>
             {streamError ? <span role="alert" className={styles.streamError}>{streamError}</span> : null}
             <span className={styles.resumeNote}>
-              يُحفظ موضع الاستماع محليًا ويُستأنف عند العودة لنفس السورة والقارئ. عند انتهاء السورة تُتلى التالية تلقائيًا ما لم يكن التكرار مفعّلًا — لا تشغيل تلقائي عند التصفح اليدوي.
+              يُحفظ موضع الاستماع محليًا ويُستأنف عند العودة لنفس السورة والقارئ. «تكرار المقطع» يكرّر مقطعًا زمنيًا داخل تسجيل السورة (أ ثم ب) ولا يدّعي محاذاة الآيات. عند انتهاء السورة تُتلى التالية تلقائيًا ما لم يكن التكرار مفعّلًا.
             </span>
+            <div className={styles.segmentRow} data-visual="audio-segment">
+              <button
+                type="button"
+                className={`${styles.segmentBtn} ${segment.start != null ? styles.segmentBtnOn : ""}`}
+                onClick={() => {
+                  const start = Math.max(0, Math.min(currentTime, duration || currentTime));
+                  setSegment((value) => ({
+                    start,
+                    end: value.end != null && value.end > start ? value.end : null,
+                  }));
+                  setSegmentLoop(false);
+                }}
+                disabled={!selectedReciter || !duration}
+                aria-label="تعيين بداية مقطع الحفظ عند الموضع الحالي"
+              >
+                أ · {segment.start != null ? formatTime(segment.start) : "البداية"}
+              </button>
+              <button
+                type="button"
+                className={`${styles.segmentBtn} ${segment.end != null ? styles.segmentBtnOn : ""}`}
+                onClick={() => {
+                  if (segment.start == null || currentTime <= segment.start) return;
+                  setSegment((value) => ({ ...value, end: currentTime }));
+                  setSegmentLoop(false);
+                }}
+                disabled={!selectedReciter || !duration || segment.start == null || currentTime <= segment.start}
+                aria-label="تعيين نهاية مقطع الحفظ عند الموضع الحالي"
+              >
+                ب · {segment.end != null ? formatTime(segment.end) : "النهاية"}
+              </button>
+              <button
+                type="button"
+                className={`${styles.segmentBtn} ${segmentLoop ? styles.segmentBtnOn : ""}`}
+                onClick={() => setSegmentLoop((value) => !value)}
+                disabled={segment.start == null || segment.end == null}
+                aria-pressed={segmentLoop}
+                aria-label={segmentLoop ? "إيقاف تكرار المقطع" : "تكرار المقطع المحدد"}
+              >
+                <Repeat size={13} aria-hidden="true" /> {segmentLoop ? "تكرار المقطع مفعّل" : "تكرار المقطع"}
+              </button>
+              <button
+                type="button"
+                className={styles.segmentClear}
+                onClick={() => {
+                  setSegment({ start: null, end: null });
+                  setSegmentLoop(false);
+                }}
+                disabled={segment.start == null && segment.end == null}
+                aria-label="مسح مقطع الحفظ"
+              >
+                مسح
+              </button>
+              <label className={styles.speed}>
+                <span>السرعة</span>
+                <select
+                  value={speed}
+                  onChange={(event) => setSpeed(Number(event.target.value))}
+                  aria-label="سرعة التلاوة"
+                >
+                  {[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((rate) => (
+                    <option key={rate} value={rate}>{rate}×</option>
+                  ))}
+                </select>
+              </label>
+            </div>
           </div>
 
           <button type="button" className={styles.playerIconButton} onClick={() => changeSurah(active + 1)} disabled={active >= 114} aria-label="السورة التالية">
@@ -804,8 +916,31 @@ export function AudioPage() {
           {reciters.state === "ready" && !reciters.items.length ? <p role="status">لا توجد تلاوة في استجابة المزوّد لهذه السورة الآن.</p> : null}
 
           {reciters.state === "ready" && reciters.items.length ? (
+            <div className={styles.readingFilter}>
+              <label htmlFor="audio-reading-filter">الرواية كما يعلنها المزوّد</label>
+              <select
+                id="audio-reading-filter"
+                value={readingFilter}
+                onChange={(event) => setReadingFilter(event.target.value)}
+              >
+                <option value="all">كل الروايات ({reciters.items.length})</option>
+                {readings.map(([reading, count]) => (
+                  <option key={reading} value={reading}>{reading} ({count})</option>
+                ))}
+              </select>
+              <small role="note">
+                التصنيف نصّي كما يرد من MP3Quran؛ لا نعيد تسمية الرواية ولم نُجرِ تحققًا تسجيليًا مستقلًا من كل تلاوة. التصفية لا تغيّر القارئ المحدد.
+              </small>
+            </div>
+          ) : null}
+
+          {reciters.state === "ready" && reciters.items.length > 0 && !filteredReciters.length ? (
+            <p role="status">لا يوجد قارئ مطابق لهذه الرواية في هذه السورة.</p>
+          ) : null}
+
+          {reciters.state === "ready" && filteredReciters.length ? (
             <div className={styles.streamReciters}>
-              {reciters.items.map((item) => (
+              {filteredReciters.map((item) => (
                 <button
                   key={`${item.id}-${item.moshafId}`}
                   type="button"

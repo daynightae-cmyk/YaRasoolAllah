@@ -61,7 +61,7 @@ export function InstitutionHeader({ onMenuClick, onSearch }: Props) {
           type="button"
           className={styles.searchWrap}
           onClick={onSearch}
-          aria-label={`${t(lang, "searchPh")} — ${lang === "ar" ? "فتح مركز البحث والأوامر" : "Open search and command center"}`}
+          aria-label={`${t(lang, "searchPh")} Ctrl K — ${lang === "ar" ? "فتح مركز البحث والأوامر" : "Open search and command center"}`}
         >
           <Search size={16} className={styles.searchIcon} aria-hidden="true" />
           <span className={styles.searchInput}>{t(lang, "searchPh")}</span>

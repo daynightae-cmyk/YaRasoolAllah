@@ -254,7 +254,7 @@ describe("institution shell source contracts", () => {
   });
 
   it("keeps visible control labels inside their accessible names", () => {
-    assert.ok(header.includes('aria-label={`${t(lang, "searchPh")} —'));
+    assert.ok(header.includes('aria-label={`${t(lang, "searchPh")} Ctrl K'));
     assert.ok(header.includes('aria-describedby="institution-language-action"'));
     assert.ok(header.includes('id="institution-language-action"'));
   });

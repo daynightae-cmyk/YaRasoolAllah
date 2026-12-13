@@ -1,0 +1,28 @@
+name: Production Content Probe
+
+# The HTML shell can answer 200 while every governed content read is broken.
+# This probe asks the canonical origin for the real read-only routes, so a
+# content outage is visible without waiting for a visitor to report it.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Probe canonical production content API
+        run: node scripts/prod-content-probe.mjs

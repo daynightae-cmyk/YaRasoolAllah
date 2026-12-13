@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
+  ArrowLeft,
   BookMarked,
+  BookOpen,
   Moon,
   Sparkles,
   Calendar,
@@ -24,8 +26,6 @@ import {
   readingProgressPercent,
   readingResumeTarget,
 } from "@/visual-golden/lib/institution/reading-progress";
-import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
-import { HomeReferencePortals } from "@/visual-golden/components/shared/HomeReferencePortals";
 import { ViewSwitcher, type ViewMode } from "@/visual-golden/components/present/ViewSwitcher";
 import {
   getDailyVerse,
@@ -36,7 +36,6 @@ import {
 import { discoveryFacts, recentCatalogAdditions } from "@/visual-golden/services/discovery";
 import { SEERAH_COUNTS } from "@/visual-golden/services/seerah";
 import { worldPlateForWing } from "@/visual-golden/lib/institution/worlds";
-import p from "@/visual-golden/components/present/present.module.css";
 import styles from "./HomePage.module.css";
 
 const gateways = [
@@ -143,8 +142,18 @@ const quick = [
   { to: "/hadith" as const, label: "الحديث", en: "Hadith", icon: BookMarked },
 ];
 
+type DeckView = "home" | "wings" | "today" | "ledger";
+
+const decks: { id: DeckView; ar: string; en: string }[] = [
+  { id: "home", ar: "الدار", en: "Home" },
+  { id: "wings", ar: "الأجنحة", en: "Wings" },
+  { id: "today", ar: "اليوم", en: "Today" },
+  { id: "ledger", ar: "سجلّي", en: "Journal" },
+];
+
 export function HomePage() {
   const [mode, setMode] = useState<ViewMode>("cards");
+  const [deck, setDeck] = useState<DeckView>("home");
   const [, navigate] = useLocation();
   const [heroQ, setHeroQ] = useState("");
   const [chapters, setChapters] = useState<QuranChapter[]>([]);
@@ -213,23 +222,49 @@ export function HomePage() {
     };
   }, []);
 
-  // Reveal cards on scroll: add .is-visible when each gate card enters the viewport.
-  const cardsRef = useRef<HTMLDivElement[]>([]);
-  useEffect(() => {
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -80px 0px" },
-    );
-    cardsRef.current.forEach((card) => card && observer.observe(card));
-    return () => observer.disconnect();
+  // The home is one contained workspace: it must occupy exactly the space the
+  // shell leaves between the rendered header, language notice and footer.
+  // A static 100dvh calc drifts by a few pixels (font metrics, notice, footer
+  // wrapping), which is enough to bring document scroll back. Measured once,
+  // then kept honest through ResizeObserver.
+  const pageRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = pageRef.current;
+    if (!el) return;
+    const main = el.closest("main");
+    const area = main?.parentElement;
+    if (!main || !area) return;
+    const header = area.querySelector(":scope > header");
+    const footer = area.querySelector(":scope > footer");
+    const sibling = main.previousElementSibling;
+    const notice = sibling instanceof HTMLElement && sibling !== header ? sibling : null;
+    let raf = 0;
+    const apply = () => {
+      // At ≤1024 the shell owns a fixed mainArea height; above it the viewport
+      // itself is the frame. Both paths subtract the real chrome, never a guess.
+      const fixedShell = window.matchMedia("(max-width: 1024px)").matches;
+      const base = fixedShell ? area.getBoundingClientRect().height : window.innerHeight;
+      const available = base
+        - (header?.getBoundingClientRect().height ?? 0)
+        - (footer?.getBoundingClientRect().height ?? 0)
+        - (notice?.getBoundingClientRect().height ?? 0);
+      if (available > 240) {
+        el.style.setProperty("--home-available", `${Math.floor(available) - 1}px`);
+      }
+    };
+    const schedule = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(apply);
+    };
+    apply();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    [header, footer, notice].forEach((node) => node && observer?.observe(node));
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(raf);
+      observer?.disconnect();
+      window.removeEventListener("resize", schedule);
+    };
   }, []);
 
   const facts = discoveryFacts(chapters);
@@ -262,383 +297,464 @@ export function HomePage() {
     return undefined;
   };
 
+  const revealWings = () => {
+    setDeck("wings");
+    window.setTimeout(() => {
+      document.getElementById("home-wings-title")?.focus({ preventScroll: true });
+    }, 30);
+  };
+
   return (
     <SectionEntry3D wing="home" variant="threshold">
-    <div className={styles.page}>
-      <section className={`${styles.hero} ${styles.referenceHero}`} data-visual="home-gateway" dir="rtl" lang="ar">
-        <img className={styles.heroBg} src={worldPlateForWing("home").plate} alt="" />
-        <img className={styles.referenceArch} src="/visual-golden/art/home-reference-arch.webp" alt="" />
-        <img className={styles.referenceForeground} src="/visual-golden/art/home-reference-foreground.webp" alt="" />
-        <div className={styles.heroOrnament} />
-        <div className={styles.heroBloom} aria-hidden />
-        <div className={styles.heroVeil} />
-        <div className={styles.heroIllumination} />
-        <div className={styles.heroCopy}>
-          <p className={styles.heroKicker}>
-            <span className={styles.kickerRule} aria-hidden />
-            الموسوعة الحية للسيرة النبوية
-            <span className={styles.kickerRule} aria-hidden />
-          </p>
-          <h1 className="calligraphy">
-            يا رسول الله <span className={styles.heroSalat}>ﷺ</span>
-          </h1>
-          <p className={styles.heroLatin}>YA RASOUL ALLAH ﷺ<span>The Living Seerah</span></p>
-          <p className={styles.heroSub}>
-            رحلة تفاعلية شاملة في السيرة النبوية، نستكشف فيها حياة النبي ﷺ، وأحداثها، ومعالمها، ودروسها الخالدة.
-          </p>
-          <p className={styles.heroDesc} lang="en" dir="ltr">
-            An immersive journey through the Seerah, exploring its events, key places, and timeless lessons.
-          </p>
-          <div className={styles.heroActions}>
-            <Link href="/seerah" className={styles.heroPrimary}>
-              ابدأ الرحلة <span aria-hidden>◀</span>
-            </Link>
-            <a href="#knowledge-wings" className={styles.heroSecondary}>
-              <Compass size={20} aria-hidden="true" /> اكتشف المحتوى
-            </a>
-          </div>
-          <form
-            className={styles.heroSearch}
-            onSubmit={(e) => {
-              e.preventDefault();
-              navigate(heroQ.trim() ? `/basirah?q=${encodeURIComponent(heroQ.trim())}` : "/basirah");
-            }}
+    <div className={styles.page} ref={pageRef} data-home-page="1">
+      <nav className={styles.deckNav} aria-label={lang === "ar" ? "أقسام الصفحة الرئيسية" : "Home sections"}>
+        {decks.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={deck === item.id ? `${styles.deckTab} ${styles.deckTabOn}` : styles.deckTab}
+            aria-pressed={deck === item.id}
+            onClick={() => setDeck(item.id)}
           >
-            <Search size={15} className="sr-only" />
-            <span className="sr-only">بحث</span>
-            <input
-              value={heroQ}
-              onChange={(e) => setHeroQ(e.target.value)}
-              placeholder="ابحث في بصيرة: حدث، موضع، أو مصدر…"
-              aria-label="البحث في بصيرة"
-            />
-            <button type="submit">بحث</button>
-          </form>
-        </div>
-        <div className={styles.heroFooter}>
-          <p>
-            <strong>{SEERAH_COUNTS.chapters}</strong> فصول
-            <span aria-hidden>·</span>
-            <strong>{SEERAH_COUNTS.timelineEvents}</strong> محطة
-            <span aria-hidden>·</span>
-            <strong>{SEERAH_COUNTS.categories}</strong> مراحل سردية
-          </p>
-          <a href="#knowledge-wings" className={styles.heroScroll}>
-            اكتشف الأجنحة <span aria-hidden>↓</span>
-          </a>
-        </div>
-        <HomeReferencePortals />
-      </section>
+            {lang === "ar" ? item.ar : item.en}
+          </button>
+        ))}
+      </nav>
 
-      <section className={styles.section} id="knowledge-wings">
-        <div className={styles.headRow}>
-          <div>
-            <p className={styles.wingEyebrow}>
-              {lang === "ar" ? "خريطة المؤسسة" : "INSTITUTION MAP"}
+      <div className={styles.workspace} data-deck={deck} data-home-workspace="1">
+        {/* The gateway: identity, entrance actions and the live registry ticker
+            share one framed block rather than a full-height standalone hero. */}
+        <section
+          className={`${styles.block} ${styles.gateway}`}
+          data-visual="home-gateway"
+          dir="rtl"
+          lang="ar"
+          aria-labelledby="home-hero-title"
+        >
+          <img className={styles.gatewayBg} src={worldPlateForWing("home").plate} alt="" />
+          <img className={styles.gatewayArch} src="/visual-golden/art/home-reference-arch.webp" alt="" />
+          <img className={styles.gatewayForeground} src="/visual-golden/art/home-reference-foreground.webp" alt="" />
+          {/* The companion parks on the gateway's foreground art, not over a
+              card or control. The span is a measurement seat only. */}
+          <span className={styles.aneesSeat} data-anees-park="" aria-hidden="true" />
+          <div className={styles.gatewayVeil} aria-hidden />
+          <div className={styles.gatewayCopy}>
+            <p className={styles.gatewayKicker}>
+              <span className={styles.gatewayRule} aria-hidden />
+              الموسوعة الحية للسيرة النبوية
+              <span className={styles.gatewayRule} aria-hidden />
             </p>
-            <SectionHead
-              title={lang === "ar" ? "أجنحة المعرفة" : "Knowledge Wings"}
-              en="Nine distinct ways to explore the message"
-            />
-          </div>
-          <ViewSwitcher value={mode} onChange={setMode} lang={lang} />
-        </div>
-
-        {mode === "cards" ? (
-          <nav className={styles.gateGrid} aria-label={lang === "ar" ? "أجنحة المعرفة" : "Knowledge wings"}>
-            {gateways.map((g, i) => (
-              <Link
-                key={g.to}
-                href={g.to}
-                className={styles.gateCard}
-                ref={(el) => {
-                  cardsRef.current[i] = el as unknown as HTMLDivElement;
-                }}
-              >
-                <img src={g.img} alt="" />
-                <div className={styles.gateBody}>
-                  <span className={styles.gateIndex}>{String(i + 1).padStart(2, "0")} / {String(gateways.length).padStart(2, "0")}</span>
-                  <h3>{lang === "ar" ? g.title : g.en}</h3>
-                  <span className={styles.gateSecondary}>
-                    {lang === "ar" ? g.en : g.title}
-                  </span>
-                  <p>{lang === "ar" ? g.desc : g.enDesc}</p>
-                  {previewFor(g.to) ? (
-                    <small className={styles.gatePreview}>{previewFor(g.to)}</small>
-                  ) : null}
-                </div>
-                <i className={styles.gateGo} aria-hidden="true">
-                  ←
-                </i>
+            <h1 id="home-hero-title" className={`${styles.gatewayTitle} calligraphy`}>
+              يا رسول الله <span className={styles.gatewaySalat}>ﷺ</span>
+            </h1>
+            <p className={styles.gatewayLatin}>
+              YA RASOUL ALLAH ﷺ<span>The Living Seerah</span>
+            </p>
+            <p className={styles.gatewaySub}>
+              رحلة تفاعلية شاملة في السيرة النبوية، نستكشف فيها حياة النبي ﷺ، وأحداثها، ومعالمها، ودروسها الخالدة.
+            </p>
+            <p className={styles.gatewayDesc} lang="en" dir="ltr">
+              An immersive journey through the Seerah: its events, key places and timeless lessons.
+            </p>
+            <div className={styles.gatewayActions}>
+              <Link href="/seerah" className={styles.gatewayPrimary}>
+                ابدأ الرحلة <span aria-hidden>◀</span>
               </Link>
-            ))}
-          </nav>
-        ) : null}
-
-        {mode === "panorama" ? (
-          <div className={p.panorama}>
-            {gateways.map((g, i) => (
-              <Link key={g.title} href={g.to} className={styles.gateCard}>
-                <img src={g.img} alt="" />
-                <div className={styles.gateBody}>
-                  <span className={styles.gateIndex}>{String(i + 1).padStart(2, "0")} / {String(gateways.length).padStart(2, "0")}</span>
-                  <h3>{lang === "ar" ? g.title : g.en}</h3>
-                  <span className={styles.gateSecondary}>
-                    {lang === "ar" ? g.en : g.title}
-                  </span>
-                  <p>{lang === "ar" ? g.desc : g.enDesc}</p>
-                  {previewFor(g.to) ? (
-                    <small className={styles.gatePreview}>{previewFor(g.to)}</small>
-                  ) : null}
-                </div>
-                <i className={styles.gateGo} aria-hidden="true">
-                  ←
-                </i>
-              </Link>
-            ))}
+              <button type="button" className={styles.gatewaySecondary} onClick={revealWings}>
+                <Compass size={18} aria-hidden="true" /> اكتشف المحتوى
+              </button>
+            </div>
+            <form
+              className={styles.gatewaySearch}
+              onSubmit={(e) => {
+                e.preventDefault();
+                navigate(heroQ.trim() ? `/basirah?q=${encodeURIComponent(heroQ.trim())}` : "/basirah");
+              }}
+            >
+              <Search size={15} aria-hidden="true" />
+              <input
+                value={heroQ}
+                onChange={(e) => setHeroQ(e.target.value)}
+                placeholder="ابحث في بصيرة: حدث، موضع، أو مصدر…"
+                aria-label="البحث في بصيرة"
+              />
+              <button type="submit">بحث</button>
+            </form>
+            <p className={styles.gatewayStats}>
+              <span><strong>{SEERAH_COUNTS.chapters}</strong> فصول</span>
+              <span aria-hidden>·</span>
+              <span><strong>{SEERAH_COUNTS.timelineEvents}</strong> محطة</span>
+              <span aria-hidden>·</span>
+              <span><strong>{SEERAH_COUNTS.categories}</strong> مراحل سردية</span>
+            </p>
           </div>
-        ) : null}
+        </section>
 
-        {mode === "path" ? (
-          <div className={p.path}>
-            {gateways.map((g, i) => (
-              <div key={g.title} className={p.pathStep}>
-                {i < gateways.length - 1 ? <span className={p.pathLine} /> : null}
-                <span className={p.pathNum}>{i + 1}</span>
-                <Link href={g.to} className={p.pathCard}>
-                  <img src={g.img} alt="" />
-                  <div>
-                    <h3>{lang === "ar" ? g.title : g.en}</h3>
-                  </div>
+        {/* Verse of the day — its own block, long verses scroll inside it. */}
+        <article
+          className={`${styles.block} ${styles.verseBlock}`}
+          data-visual="home-daily-verse"
+          aria-labelledby="home-verse-title"
+        >
+          <img className={styles.verseArt} src={worldPlateForWing("home").plate} alt="" />
+          <div className={styles.verseInner}>
+            <header className={styles.blockHead}>
+              <h2 id="home-verse-title" className={styles.blockTitle}>
+                {lang === "ar" ? "آية اليوم" : "Verse of the day"}
+                <span className={styles.blockTitleEn}>{lang === "ar" ? "Verse of the day" : "آية اليوم"}</span>
+              </h2>
+              <span className={styles.blockTag}>{lang === "ar" ? "تدوير يومي" : "Daily"}</span>
+            </header>
+            <div className={styles.verseBody}>
+              {daily ? (
+                <>
+                  <blockquote dir="rtl" lang="ar">{daily.arabic}</blockquote>
+                  <p className={styles.verseRef}>
+                    سورة {daily.surahName} · الآية {daily.ayah}
+                  </p>
+                </>
+              ) : (
+                <p className={styles.verseEmpty}>
+                  {lang === "ar" ? "جارٍ تحميل آية اليوم من المصحف المحلي…" : "Loading today's verse from the local mushaf…"}
+                </p>
+              )}
+            </div>
+            {daily ? (
+              <div className={styles.verseActions}>
+                <Link href={`/tafsir?surah=${daily.surah}&ayah=${daily.ayah}`} className={styles.verseAction}>
+                  <BookOpen size={13} aria-hidden="true" /> {lang === "ar" ? "التفسير" : "Tafsir"}
+                </Link>
+                <Link href={`/audio?surah=${daily.surah}`} className={styles.verseAction}>
+                  <Headphones size={13} aria-hidden="true" /> {lang === "ar" ? "تلاوة السورة" : "Surah audio"}
+                </Link>
+                <Link href={`/quran?surah=${daily.surah}&ayah=${daily.ayah}`} className={styles.verseAction}>
+                  <BookMarked size={13} aria-hidden="true" /> {lang === "ar" ? "المصحف" : "Mushaf"}
                 </Link>
               </div>
-            ))}
+            ) : null}
           </div>
-        ) : null}
-      </section>
-
-      <section className={styles.section}>
-        <SectionHead title="حقائق السجل الموثق" en="Registry-derived facts" />
-        <div className={styles.facts}>
-          <div className={styles.fact}>
-            <strong>{facts.surahs || "—"}</strong>
-            <span>سورة قرآنية</span>
-          </div>
-          <div className={styles.fact}>
-            <strong>{facts.ayahs || "—"}</strong>
-            <span>آية عربية موثقة</span>
-          </div>
-          <div className={styles.fact}>
-            <strong>{facts.works}</strong>
-            <span>عملًا مسجلًا</span>
-          </div>
-          <div className={styles.fact}>
-            <strong>{facts.readableVersions}</strong>
-            <span>نسخة قابلة للقراءة</span>
-          </div>
-          <div className={styles.fact}>
-            <strong>{facts.seerahChapters}</strong>
-            <span>فصول سيرة</span>
-          </div>
-          <div className={styles.fact}>
-            <strong>{facts.hadithSamples}</strong>
-            <span>سجلات حديث محلية</span>
-          </div>
-          <div className={styles.fact}>
-            <strong>{reciterCount ?? "—"}</strong>
-            <span>تلاوة متاحة من المزوّد</span>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.bottomGrid}>
-        <article className={styles.panel}>
-          <SectionHead
-            title="مواصلة محلية"
-            en="Local reading progress"
-            href={resumeTarget?.path ?? "/seerah"}
-          />
-          <div className={styles.continueRow}>
-            <img src={art.bookStack} alt="" />
-            <div className={styles.continueMeta}>
-              <strong>{lang === "ar" ? "نشاط القراءة على هذا الجهاز" : "Reading activity on this device"}</strong>
-              <p>
-                {lang === "ar"
-                  ? seerahProgress?.completed !== null && seerahProgress?.completed !== undefined
-                    ? `السيرة: ${seerahProgress.completed} من ${seerahProgress.total ?? "—"} فصلًا`
-                    : "لا يوجد عدد مقروء مسجل في السيرة"
-                  : seerahProgress?.completed !== null && seerahProgress?.completed !== undefined
-                    ? `Seerah: ${seerahProgress.completed} of ${seerahProgress.total ?? "—"} chapters`
-                    : "No read-chapter count is recorded for Seerah"}
-              </p>
-              <p className="muted">
-                {resumeTarget
-                  ? lang === "ar"
-                    ? `آخر موضع: ${resumeTarget.locationAr || resumeTarget.titleAr}`
-                    : `Last position: ${resumeTarget.locationEn || resumeTarget.titleEn}`
-                  : lang === "ar"
-                    ? "لا يوجد موضع قراءة محفوظ بعد."
-                    : "No saved reading position yet."}
-              </p>
-              {resumePercent !== null ? (
-                <div
-                  className={styles.progressBar}
-                  role="progressbar"
-                  aria-label={lang === "ar" ? "تقدم القراءة المحلي" : "Local reading progress"}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={resumePercent}
-                >
-                  <div style={{ width: `${resumePercent}%` }} />
-                </div>
-              ) : null}
-              <span className={styles.pct}>
-                {resumePercent !== null
-                  ? lang === "ar"
-                    ? `${resumePercent}% من الموضع المسجل`
-                    : `${resumePercent}% of the recorded position`
-                  : lang === "ar"
-                    ? "موضع محفوظ محليًا — لا نسبة تقديرية"
-                    : "Saved local position — no estimated percentage"}
-              </span>
-            </div>
-          </div>
-          {recentFavorites.length > 0 ? (
-            <ul style={{ listStyle: "none", margin: "0.7rem 0 0", padding: 0, display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-              {recentFavorites.map((fav) => (
-                <li key={fav.id} style={{ display: "flex", alignItems: "center", gap: "0.4rem", fontSize: "0.8rem" }}>
-                  <button
-                    type="button"
-                    aria-label="إزالة من المفضلة"
-                    onClick={() => toggleFavorite({ id: fav.id, title: fav.title, path: fav.path })}
-                  >
-                    <Bookmark size={14} fill="currentColor" />
-                  </button>
-                  <Link href={fav.path}>{fav.title}</Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted" style={{ fontSize: "0.8rem" }}>
-              لا محفوظات بعد — احفظ من أي جناح لتظهر هنا.
-            </p>
-          )}
-          <Link href={resumeTarget?.path ?? "/seerah"} className={styles.followBtn}>
-            {resumeTarget
-              ? lang === "ar"
-                ? "متابعة من الموضع المحفوظ ←"
-                : "Continue from the saved position ←"
-              : lang === "ar"
-                ? "ابدأ رحلة السيرة ←"
-                : "Begin the Seerah journey ←"}
-          </Link>
         </article>
 
-        <article className={styles.inspire}>
-          <img src={worldPlateForWing("home").plate} alt="" />
-          <div className={styles.inspireInner}>
-            <SectionHead title="إلهام اليوم" en="Daily Inspiration" />
-            <p className={styles.hadithLabel}>آية اليوم — تدوير يومي على المصحف الكامل</p>
-            {daily ? (
-              <>
-                <blockquote dir="rtl" lang="ar">{daily.arabic}</blockquote>
-                <p className="muted">
-                  سورة {daily.surahName} · الآية {daily.ayah}
+        {/* Local reading progress and saved pages. */}
+        <article className={`${styles.block} ${styles.continueBlock}`} aria-labelledby="home-continue-title">
+          <header className={styles.blockHead}>
+            <h2 id="home-continue-title" className={styles.blockTitle}>
+              {lang === "ar" ? "مواصلة القراءة" : "Continue reading"}
+              <span className={styles.blockTitleEn}>{lang === "ar" ? "On this device" : "على هذا الجهاز"}</span>
+            </h2>
+            <Link href={resumeTarget?.path ?? "/seerah"} className={styles.blockLink}>
+              {lang === "ar" ? "السيرة" : "Seerah"} <ArrowLeft size={12} aria-hidden="true" />
+            </Link>
+          </header>
+          <div className={styles.continueBody}>
+            <Link href={resumeTarget?.path ?? "/seerah"} className={styles.followBtn}>
+              {resumeTarget
+                ? lang === "ar"
+                  ? "متابعة من الموضع المحفوظ ←"
+                  : "Continue from the saved position ←"
+                : lang === "ar"
+                  ? "ابدأ رحلة السيرة ←"
+                  : "Begin the Seerah journey ←"}
+            </Link>
+            <div className={styles.continueMeta}>
+              <img src={art.bookStack} alt="" />
+              <div>
+                <strong>{lang === "ar" ? "نشاط القراءة على هذا الجهاز" : "Reading activity on this device"}</strong>
+                <p>
+                  {lang === "ar"
+                    ? seerahProgress?.completed !== null && seerahProgress?.completed !== undefined
+                      ? `السيرة: ${seerahProgress.completed} من ${seerahProgress.total ?? "—"} فصلًا`
+                      : "لا يوجد عدد مقروء مسجل في السيرة"
+                    : seerahProgress?.completed !== null && seerahProgress?.completed !== undefined
+                      ? `Seerah: ${seerahProgress.completed} of ${seerahProgress.total ?? "—"} chapters`
+                      : "No read-chapter count is recorded for Seerah"}
                 </p>
-              </>
+                <p className="muted">
+                  {resumeTarget
+                    ? lang === "ar"
+                      ? `آخر موضع: ${resumeTarget.locationAr || resumeTarget.titleAr}`
+                      : `Last position: ${resumeTarget.locationEn || resumeTarget.titleEn}`
+                    : lang === "ar"
+                      ? "لا يوجد موضع قراءة محفوظ بعد."
+                      : "No saved reading position yet."}
+                </p>
+              </div>
+            </div>
+            {resumePercent !== null ? (
+              <div
+                className={styles.progressBar}
+                role="progressbar"
+                aria-label={lang === "ar" ? "تقدم القراءة المحلي" : "Local reading progress"}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={resumePercent}
+              >
+                <div style={{ width: `${resumePercent}%` }} />
+              </div>
+            ) : null}
+            <span className={styles.pct}>
+              {resumePercent !== null
+                ? lang === "ar"
+                  ? `${resumePercent}% من الموضع المسجل`
+                  : `${resumePercent}% of the recorded position`
+                : lang === "ar"
+                  ? "موضع محفوظ محليًا — لا نسبة تقديرية"
+                  : "Saved local position — no estimated percentage"}
+            </span>
+            {recentFavorites.length > 0 ? (
+              <ul className={styles.favorites}>
+                {recentFavorites.map((fav) => (
+                  <li key={fav.id} className={styles.favoriteItem}>
+                    <button
+                      type="button"
+                      aria-label={lang === "ar" ? "إزالة من المفضلة" : "Remove from saved"}
+                      onClick={() => toggleFavorite({ id: fav.id, title: fav.title, path: fav.path })}
+                    >
+                      <Bookmark size={13} fill="currentColor" aria-hidden="true" />
+                    </button>
+                    <Link href={fav.path}>{fav.title}</Link>
+                  </li>
+                ))}
+              </ul>
             ) : (
-              <p className="muted">جارٍ تحميل آية اليوم من المصحف المحلي…</p>
+              <p className={styles.continueEmpty}>
+                {lang === "ar" ? "لا محفوظات بعد — احفظ من أي جناح لتظهر هنا." : "Nothing saved yet — save from any wing to see it here."}
+              </p>
             )}
           </div>
         </article>
 
-        <article className={styles.panel}>
-          <div className={styles.quickHead}>
-            <SectionHead title="وصول سريع" en="Quick Access" />
+        {/* Nine governed wings, one framed rail with internal scrolling. */}
+        <section
+          className={`${styles.block} ${styles.wingsBlock}`}
+          id="knowledge-wings"
+          aria-labelledby="home-wings-title"
+        >
+          <header className={styles.blockHead}>
+            <div className={styles.wingsHeadText}>
+              <h2 id="home-wings-title" className={styles.blockTitle} tabIndex={-1}>
+                {lang === "ar" ? "أجنحة المعرفة" : "Knowledge wings"}
+                <span className={styles.blockTitleEn}>{lang === "ar" ? "Nine doors" : "تسعة أبواب"}</span>
+              </h2>
+              <p className={styles.blockLead}>
+                {lang === "ar"
+                  ? `${facts.surahs} سورة · ${facts.ayahs} آية · ${facts.works} عملًا · ${reciterCount ?? "—"} تلاوة من المزوّد`
+                  : `${facts.surahs} chapters · ${facts.ayahs} verses · ${facts.works} works · ${reciterCount ?? "—"} provider recitations`}
+              </p>
+            </div>
+            <ViewSwitcher value={mode} onChange={setMode} lang={lang} />
+          </header>
+
+          <div className={styles.wingsViewport}>
+            {mode === "cards" ? (
+              <nav className={styles.wingRail} aria-label={lang === "ar" ? "أجنحة المعرفة" : "Knowledge wings"}>
+                {gateways.map((g, i) => (
+                  <Link key={g.to} href={g.to} className={styles.wingTile}>
+                    <img src={g.img} alt="" />
+                    <span className={styles.wingShade} aria-hidden="true" />
+                    <span className={styles.wingIndex}>
+                      {String(i + 1).padStart(2, "0")}/{String(gateways.length).padStart(2, "0")}
+                    </span>
+                    <span className={styles.wingText}>
+                      <strong>{lang === "ar" ? g.title : g.en}</strong>
+                      <small lang={lang === "ar" ? "en" : "ar"}>{lang === "ar" ? g.en : g.title}</small>
+                      {previewFor(g.to) ? <em className={styles.wingPreview}>{previewFor(g.to)}</em> : null}
+                    </span>
+                  </Link>
+                ))}
+              </nav>
+            ) : null}
+
+            {mode === "panorama" ? (
+              <div className={`${styles.wingRail} ${styles.wingRailScroll}`}>
+                {gateways.map((g, i) => (
+                  <Link key={g.to} href={g.to} className={`${styles.wingTile} ${styles.wingTileWide}`}>
+                    <img src={g.img} alt="" />
+                    <span className={styles.wingShade} aria-hidden="true" />
+                    <span className={styles.wingIndex}>
+                      {String(i + 1).padStart(2, "0")}/{String(gateways.length).padStart(2, "0")}
+                    </span>
+                    <span className={styles.wingText}>
+                      <strong>{lang === "ar" ? g.title : g.en}</strong>
+                      <small lang={lang === "ar" ? "en" : "ar"}>{lang === "ar" ? g.en : g.title}</small>
+                      {previewFor(g.to) ? <em className={styles.wingPreview}>{previewFor(g.to)}</em> : null}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+
+            {mode === "path" ? (
+              <ol className={styles.pathRail}>
+                {gateways.map((g, i) => (
+                  <li key={g.to} className={styles.pathStep}>
+                    <span className={styles.pathNum}>{i + 1}</span>
+                    <Link href={g.to} className={styles.pathCard}>
+                      <img src={g.img} alt="" />
+                      <span className={styles.pathShade} aria-hidden="true" />
+                      <span className={styles.pathName}>{lang === "ar" ? g.title : g.en}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
           </div>
-          <div className={`${styles.quickGrid} stagger`}>
+        </section>
+
+        {/* Four real doors plus the legacy quick links, contained in one block. */}
+        <section
+          className={`${styles.block} ${styles.discoverBlock}`}
+          data-visual="home-discover"
+          aria-labelledby="home-discover-title"
+        >
+          <header className={styles.blockHead}>
+            <h2 id="home-discover-title" className={styles.blockTitle}>
+              {lang === "ar" ? "اكتشف" : "Discover"}
+              <span className={styles.blockTitleEn}>{lang === "ar" ? "Discover" : "اكتشف"}</span>
+            </h2>
+            <Link href="/basirah" className={styles.blockLink}>
+              {lang === "ar" ? "بصيرة" : "Basirah"} <ArrowLeft size={12} aria-hidden="true" />
+            </Link>
+          </header>
+          <div className={styles.discoverGrid}>
+            <Link
+              href={daily ? `/quran?surah=${daily.surah}&ayah=${daily.ayah}` : "/quran"}
+              className={`${styles.discoverCard} ${styles.discoverGold}`}
+            >
+              <BookOpen size={16} className={styles.discoverIcon} aria-hidden="true" />
+              <span>
+                <strong>{lang === "ar" ? "آية اليوم" : "Today's verse"}</strong>
+                <small>
+                  {daily
+                    ? `${daily.surahName} · ${daily.ayah}`
+                    : lang === "ar"
+                      ? "المصحف الموثّق"
+                      : "Verified mushaf"}
+                </small>
+              </span>
+            </Link>
+            <Link href="/hadith" className={styles.discoverCard}>
+              <Feather size={16} className={styles.discoverIcon} aria-hidden="true" />
+              <span>
+                <strong>{lang === "ar" ? "من السنة" : "From the Sunnah"}</strong>
+                <small>
+                  {lang === "ar" ? `${facts.hadithSamples} عينات محلية` : `${facts.hadithSamples} local samples`}
+                </small>
+              </span>
+            </Link>
+            <Link href="/seerah" className={styles.discoverCard}>
+              <Compass size={16} className={styles.discoverIcon} aria-hidden="true" />
+              <span>
+                <strong>{lang === "ar" ? "في السيرة" : "In the Seerah"}</strong>
+                <small>
+                  {lang === "ar" ? `${SEERAH_COUNTS.chapters} فصلًا` : `${SEERAH_COUNTS.chapters} chapters`}
+                </small>
+              </span>
+            </Link>
+            <Link href="/library" className={styles.discoverCard}>
+              <Library size={16} className={styles.discoverIcon} aria-hidden="true" />
+              <span>
+                <strong>{lang === "ar" ? "في المكتبة" : "On the shelves"}</strong>
+                <small>
+                  {lang === "ar" ? `${facts.works} عملًا` : `${facts.works} works`}
+                </small>
+              </span>
+            </Link>
+          </div>
+          <nav className={styles.quickRail} aria-label={lang === "ar" ? "وصول سريع" : "Quick access"}>
             {quick.map((q) => (
-              <Link key={q.label} href={q.to}>
-                <q.icon size={17} />
+              <Link key={`${q.to}-${q.label}`} href={q.to} className={styles.quickChip}>
+                <q.icon size={11} aria-hidden="true" />
                 {lang === "ar" ? q.label : q.en}
               </Link>
             ))}
-          </div>
-        </article>
-      </section>
+          </nav>
+        </section>
 
-      <section className={styles.section}>
-        <div className={styles.headRow}>
-          <SectionHead
-            title={lang === "ar" ? "أحدث الإضافات الموثقة" : "Latest verified additions"}
-            en="Derived from the digital edition registry — verification dates, not invented publication dates"
-            href="/library"
-          />
-        </div>
-        <ul className={styles.additions} data-visual="home-recent-additions">
-          {recentAdditions.map((item) => (
-            <li key={item.versionId}>
-              <Link href={item.path}>
-                <strong>{lang === "ar" ? item.titleAr : item.titleEn}</strong>
-                <span>{lang === "ar" ? item.authorAr : item.titleEn}</span>
-                <small>
-                  {lang === "ar" ? "توثيق السجل: " : "Registry check: "}
-                  {new Date(item.checkedAt).toLocaleDateString(lang === "ar" ? "ar" : "en-GB", {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                  })}
-                </small>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {recentJourney.length > 0 ? (
-        <section className={styles.section}>
-          <SectionHead
-            title={lang === "ar" ? "مسار تعلّمك" : "Your learning journey"}
-            en="Recent activity on this device — private, never a piety score"
-          />
-          <ol className={styles.journeyList} data-visual="home-learning-journey">
-            {recentJourney.map((event) => (
-              <li key={event.id}>
-                {event.path ? (
-                  <Link href={event.path}>{event.label}</Link>
-                ) : (
-                  <span>{event.label}</span>
-                )}
-                <small>
-                  {event.kind === "visit"
-                    ? lang === "ar" ? "زيارة" : "Visit"
-                    : event.kind === "bookmark"
-                      ? lang === "ar" ? "حفظ" : "Saved"
-                      : lang === "ar" ? "ملاحظة" : "Note"}
-                </small>
+        {/* Registry additions — the list is the scroll region, never the page. */}
+        <section className={`${styles.block} ${styles.additionsBlock}`} aria-labelledby="home-additions-title">
+          <header className={styles.blockHead}>
+            <h2 id="home-additions-title" className={styles.blockTitle}>
+              {lang === "ar" ? "أحدث الإضافات" : "Latest additions"}
+              <span className={styles.blockTitleEn}>{lang === "ar" ? "Verified" : "موثّقة"}</span>
+            </h2>
+            <Link href="/library" className={styles.blockLink}>
+              {lang === "ar" ? "المكتبة" : "Library"} <ArrowLeft size={12} aria-hidden="true" />
+            </Link>
+          </header>
+          <ul className={styles.additions} data-visual="home-recent-additions">
+            {recentAdditions.map((item) => (
+              <li key={item.versionId}>
+                <Link href={item.path}>
+                  <strong>{lang === "ar" ? item.titleAr : item.titleEn}</strong>
+                  <span>{lang === "ar" ? item.authorAr : item.titleEn}</span>
+                  <small>
+                    {lang === "ar" ? "توثيق السجل: " : "Registry check: "}
+                    {new Date(item.checkedAt).toLocaleDateString(lang === "ar" ? "ar" : "en-GB", {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </small>
+                </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
-      ) : null}
 
-      <footer className={styles.statsBar}>
-        <div className={styles.stat}>
-          <strong>{Object.keys(visits).length}</strong>
-          <span>{lang === "ar" ? "أبواب زرتها" : "Wings visited"}</span>
-        </div>
-        <div className={styles.stat}>
-          <strong>{favorites.length}</strong>
-          <span>{lang === "ar" ? "محفوظات" : "Saved"}</span>
-        </div>
-        <div className={styles.stat}>
-          <strong>{notes.length}</strong>
-          <span>{lang === "ar" ? "ملاحظات" : "Notes"}</span>
-        </div>
-        <span className={styles.quote}>
-          {lang === "ar" ? "مسار تعلّم محايد على هذا الجهاز — ليس تقييمًا للعبادة" : "A neutral learning path on this device — not a piety score"}
-        </span>
-      </footer>
+        {/* Private, on-device ledger — never a piety score. */}
+        <section
+          className={`${styles.block} ${styles.journeyBlock}`}
+          data-visual="home-learning-journey"
+          aria-labelledby="home-journey-title"
+        >
+          <header className={styles.blockHead}>
+            <h2 id="home-journey-title" className={styles.blockTitle}>
+              {lang === "ar" ? "سجلّك" : "Your journal"}
+              <span className={styles.blockTitleEn}>{lang === "ar" ? "Private" : "خاص"}</span>
+            </h2>
+          </header>
+          <div className={styles.journeyStats}>
+            <div>
+              <strong>{Object.keys(visits).length}</strong>
+              <span>{lang === "ar" ? "أبواب زرتها" : "Wings visited"}</span>
+            </div>
+            <div>
+              <strong>{favorites.length}</strong>
+              <span>{lang === "ar" ? "محفوظات" : "Saved"}</span>
+            </div>
+            <div>
+              <strong>{notes.length}</strong>
+              <span>{lang === "ar" ? "ملاحظات" : "Notes"}</span>
+            </div>
+          </div>
+          {recentJourney.length > 0 ? (
+            <ol className={styles.journeyList}>
+              {recentJourney.map((event) => (
+                <li key={event.id}>
+                  {event.path ? <Link href={event.path}>{event.label}</Link> : <span>{event.label}</span>}
+                  <small>
+                    {event.kind === "visit"
+                      ? lang === "ar" ? "زيارة" : "Visit"
+                      : event.kind === "bookmark"
+                        ? lang === "ar" ? "حفظ" : "Saved"
+                        : lang === "ar" ? "ملاحظة" : "Note"}
+                  </small>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className={styles.journeyEmpty}>
+              {lang === "ar" ? "لا نشاط مسجل بعد — زياراتك وحفظك يظهران هنا." : "No activity yet — visits and saves appear here."}
+            </p>
+          )}
+          <p className={styles.journeyQuote}>
+            {lang === "ar"
+              ? "مسار تعلّم محايد على هذا الجهاز — ليس تقييمًا للعبادة"
+              : "A neutral learning path on this device — not a piety score"}
+          </p>
+        </section>
+      </div>
     </div>
     </SectionEntry3D>
   );
