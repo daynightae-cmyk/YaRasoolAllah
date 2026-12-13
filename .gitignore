@@ -27,3 +27,11 @@ data/
 # pinned in index.json, so the built files must travel with the app.
 !client/public/data/
 !client/public/data/hadith/
+
+# Local-only credentials and secret notes: never commit these, even though the
+# real values live in the environment. The committed rule keeps a fresh clone
+# safe when the local-only .git/info/exclude is absent.
+*PostgreSQL*.txt
+*كلمة*.txt
+*.pem
+*.p12
