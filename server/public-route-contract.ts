@@ -13,7 +13,7 @@
 import type { Express, Request, Response } from "express";
 import { registerAssistantRoutes } from "./assistant.js";
 import { registerContentRoutes } from "./content-routes.js";
-import { registerContentStatusRoutes } from "./content-status.js";
+import { registerContentStatusRoutes } from "./content-status.ts";
 import { registerHadithStatusRoutes } from "./hadith.js";
 import { registerIiifRoutes } from "./iiif.js";
 import { registerMp3QuranCatalogRoutes } from "./mp3quran-catalog.js";
