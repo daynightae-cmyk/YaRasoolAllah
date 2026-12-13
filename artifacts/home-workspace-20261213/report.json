@@ -1,0 +1,2834 @@
+[
+  {
+    "viewport": "desktop-1920x1080",
+    "home": {
+      "url": "http://127.0.0.1:3200/?door=0",
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "document": {
+        "scrollH": 1080,
+        "clientH": 1080,
+        "scrollW": 1920,
+        "clientW": 1920
+      },
+      "body": {
+        "scrollH": 1080,
+        "scrollW": 1920
+      },
+      "main": {
+        "scrollH": 974,
+        "clientH": 974,
+        "scrollW": 1664,
+        "clientW": 1664
+      },
+      "page": {
+        "rect": {
+          "x": 256,
+          "y": 69,
+          "w": 1664,
+          "h": 972
+        },
+        "box": {
+          "scrollH": 972,
+          "clientH": 972,
+          "scrollW": 1664,
+          "clientW": 1664
+        }
+      },
+      "h1Size": "52px",
+      "discover": {
+        "block": {
+          "x": 1232,
+          "y": 872,
+          "w": 674,
+          "h": 155
+        },
+        "gridCols": "159.516px 159.516px 159.516px 159.531px",
+        "cards": [
+          {
+            "x": 1734,
+            "y": 911,
+            "w": 160,
+            "h": 77
+          },
+          {
+            "x": 1571,
+            "y": 911,
+            "w": 160,
+            "h": 77
+          },
+          {
+            "x": 1407,
+            "y": 911,
+            "w": 160,
+            "h": 77
+          },
+          {
+            "x": 1244,
+            "y": 911,
+            "w": 160,
+            "h": 77
+          }
+        ]
+      },
+      "companion": {
+        "x": 1746,
+        "y": 603,
+        "w": 121,
+        "h": 121,
+        "insideGateway": false,
+        "hitsCard": false
+      },
+      "workspace": {
+        "rect": {
+          "x": 270,
+          "y": 83,
+          "w": 1636,
+          "h": 944
+        },
+        "box": {
+          "scrollH": 944,
+          "clientH": 944,
+          "scrollW": 1636,
+          "clientW": 1636
+        },
+        "deck": "home"
+      },
+      "deckNav": {
+        "visible": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "blocks": {
+        "gateway": {
+          "rect": {
+            "x": 820,
+            "y": 83,
+            "w": 1086,
+            "h": 464
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 462,
+            "clientH": 462,
+            "scrollW": 1084,
+            "clientW": 1084
+          }
+        },
+        "verse": {
+          "rect": {
+            "x": 270,
+            "y": 83,
+            "w": 537,
+            "h": 276
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 274,
+            "clientH": 274,
+            "scrollW": 535,
+            "clientW": 535
+          }
+        },
+        "continue": {
+          "rect": {
+            "x": 270,
+            "y": 372,
+            "w": 537,
+            "h": 175
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 173,
+            "clientH": 173,
+            "scrollW": 535,
+            "clientW": 535
+          }
+        },
+        "wings": {
+          "rect": {
+            "x": 270,
+            "y": 560,
+            "w": 1636,
+            "h": 299
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 297,
+            "clientH": 297,
+            "scrollW": 1634,
+            "clientW": 1634
+          }
+        },
+        "discover": {
+          "rect": {
+            "x": 1232,
+            "y": 872,
+            "w": 674,
+            "h": 155
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 153,
+            "clientH": 153,
+            "scrollW": 672,
+            "clientW": 672
+          }
+        },
+        "additions": {
+          "rect": {
+            "x": 820,
+            "y": 872,
+            "w": 399,
+            "h": 155
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 153,
+            "clientH": 153,
+            "scrollW": 397,
+            "clientW": 397
+          }
+        },
+        "journey": {
+          "rect": {
+            "x": 270,
+            "y": 872,
+            "w": 537,
+            "h": 155
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 153,
+            "clientH": 153,
+            "scrollW": 535,
+            "clientW": 535
+          }
+        }
+      },
+      "internalScrollers": [
+        {
+          "cls": "_verseBody_561wx_129",
+          "scrollH": 189,
+          "clientH": 189,
+          "scrollW": 509,
+          "clientW": 509
+        },
+        {
+          "cls": "_continueBody_561wx_115",
+          "scrollH": 123,
+          "clientH": 123,
+          "scrollW": 511,
+          "clientW": 511
+        },
+        {
+          "cls": "_wingsViewport_561wx_116",
+          "scrollH": 213,
+          "clientH": 213,
+          "scrollW": 1608,
+          "clientW": 1608
+        },
+        {
+          "cls": "_block_561wx_88._additionsBlock_561wx_952",
+          "scrollH": 153,
+          "clientH": 153,
+          "scrollW": 397,
+          "clientW": 397
+        },
+        {
+          "cls": "_additions_561wx_119",
+          "scrollH": 175,
+          "clientH": 106,
+          "scrollW": 375,
+          "clientW": 375
+        },
+        {
+          "cls": "_journeyList_561wx_121",
+          "scrollH": 51,
+          "clientH": 51,
+          "scrollW": 513,
+          "clientW": 513
+        }
+      ]
+    },
+    "interactions": {
+      "panorama": {
+        "rect": {
+          "x": 270,
+          "y": 560,
+          "w": 1636,
+          "h": 299
+        },
+        "display": "flex",
+        "box": {
+          "scrollH": 297,
+          "clientH": 297,
+          "scrollW": 1634,
+          "clientW": 1634
+        }
+      },
+      "path": {
+        "rect": {
+          "x": 270,
+          "y": 560,
+          "w": 1636,
+          "h": 299
+        },
+        "display": "flex",
+        "box": {
+          "scrollH": 297,
+          "clientH": 297,
+          "scrollW": 1634,
+          "clientW": 1634
+        }
+      }
+    },
+    "consoleErrors": []
+  },
+  {
+    "viewport": "desktop-1440x900",
+    "home": {
+      "url": "http://127.0.0.1:3200/?door=0",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "document": {
+        "scrollH": 900,
+        "clientH": 900,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "body": {
+        "scrollH": 900,
+        "scrollW": 1440
+      },
+      "main": {
+        "scrollH": 794,
+        "clientH": 794,
+        "scrollW": 1184,
+        "clientW": 1184
+      },
+      "page": {
+        "rect": {
+          "x": 256,
+          "y": 69,
+          "w": 1184,
+          "h": 792
+        },
+        "box": {
+          "scrollH": 792,
+          "clientH": 792,
+          "scrollW": 1184,
+          "clientW": 1184
+        }
+      },
+      "h1Size": "51.84px",
+      "discover": {
+        "block": {
+          "x": 951,
+          "y": 722,
+          "w": 476,
+          "h": 126
+        },
+        "gridCols": "110.219px 110.219px 110.219px 110.234px",
+        "cards": [
+          {
+            "x": 1305,
+            "y": 758,
+            "w": 110,
+            "h": 51
+          },
+          {
+            "x": 1191,
+            "y": 758,
+            "w": 110,
+            "h": 51
+          },
+          {
+            "x": 1077,
+            "y": 758,
+            "w": 110,
+            "h": 51
+          },
+          {
+            "x": 962,
+            "y": 758,
+            "w": 110,
+            "h": 51
+          }
+        ]
+      },
+      "companion": {
+        "x": 1274,
+        "y": 318,
+        "w": 99,
+        "h": 99,
+        "insideGateway": true,
+        "hitsCard": false
+      },
+      "workspace": {
+        "rect": {
+          "x": 269,
+          "y": 82,
+          "w": 1158,
+          "h": 766
+        },
+        "box": {
+          "scrollH": 766,
+          "clientH": 766,
+          "scrollW": 1158,
+          "clientW": 1158
+        },
+        "deck": "home"
+      },
+      "deckNav": {
+        "visible": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "blocks": {
+        "gateway": {
+          "rect": {
+            "x": 658,
+            "y": 82,
+            "w": 769,
+            "h": 377
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 375,
+            "clientH": 375,
+            "scrollW": 767,
+            "clientW": 767
+          }
+        },
+        "verse": {
+          "rect": {
+            "x": 269,
+            "y": 82,
+            "w": 379,
+            "h": 224
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 222,
+            "clientH": 222,
+            "scrollW": 377,
+            "clientW": 377
+          }
+        },
+        "continue": {
+          "rect": {
+            "x": 269,
+            "y": 317,
+            "w": 379,
+            "h": 142
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 140,
+            "clientH": 140,
+            "scrollW": 377,
+            "clientW": 377
+          }
+        },
+        "wings": {
+          "rect": {
+            "x": 269,
+            "y": 469,
+            "w": 1158,
+            "h": 243
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 241,
+            "clientH": 241,
+            "scrollW": 1156,
+            "clientW": 1156
+          }
+        },
+        "discover": {
+          "rect": {
+            "x": 951,
+            "y": 722,
+            "w": 476,
+            "h": 126
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 124,
+            "clientH": 124,
+            "scrollW": 474,
+            "clientW": 474
+          }
+        },
+        "additions": {
+          "rect": {
+            "x": 658,
+            "y": 722,
+            "w": 282,
+            "h": 126
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 124,
+            "clientH": 124,
+            "scrollW": 280,
+            "clientW": 280
+          }
+        },
+        "journey": {
+          "rect": {
+            "x": 269,
+            "y": 722,
+            "w": 379,
+            "h": 126
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 124,
+            "clientH": 124,
+            "scrollW": 377,
+            "clientW": 377
+          }
+        }
+      },
+      "internalScrollers": [
+        {
+          "cls": "_verseBody_561wx_129",
+          "scrollH": 140,
+          "clientH": 140,
+          "scrollW": 353,
+          "clientW": 353
+        },
+        {
+          "cls": "_continueBody_561wx_115",
+          "scrollH": 111,
+          "clientH": 94,
+          "scrollW": 354,
+          "clientW": 354
+        },
+        {
+          "cls": "_wingsViewport_561wx_116",
+          "scrollH": 158,
+          "clientH": 158,
+          "scrollW": 1132,
+          "clientW": 1132
+        },
+        {
+          "cls": "_block_561wx_88._additionsBlock_561wx_952",
+          "scrollH": 124,
+          "clientH": 124,
+          "scrollW": 280,
+          "clientW": 280
+        },
+        {
+          "cls": "_additions_561wx_119",
+          "scrollH": 175,
+          "clientH": 80,
+          "scrollW": 258,
+          "clientW": 258
+        },
+        {
+          "cls": "_journeyList_561wx_121",
+          "scrollH": 25,
+          "clientH": 25,
+          "scrollW": 356,
+          "clientW": 356
+        }
+      ]
+    },
+    "interactions": {
+      "panorama": {
+        "rect": {
+          "x": 269,
+          "y": 469,
+          "w": 1158,
+          "h": 243
+        },
+        "display": "flex",
+        "box": {
+          "scrollH": 241,
+          "clientH": 241,
+          "scrollW": 1156,
+          "clientW": 1156
+        }
+      },
+      "path": {
+        "rect": {
+          "x": 269,
+          "y": 469,
+          "w": 1158,
+          "h": 243
+        },
+        "display": "flex",
+        "box": {
+          "scrollH": 241,
+          "clientH": 241,
+          "scrollW": 1156,
+          "clientW": 1156
+        }
+      }
+    },
+    "consoleErrors": []
+  },
+  {
+    "viewport": "desktop-1440x800",
+    "home": {
+      "url": "http://127.0.0.1:3200/?door=0",
+      "viewport": {
+        "w": 1440,
+        "h": 800
+      },
+      "document": {
+        "scrollH": 800,
+        "clientH": 800,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "body": {
+        "scrollH": 800,
+        "scrollW": 1440
+      },
+      "main": {
+        "scrollH": 694,
+        "clientH": 694,
+        "scrollW": 1184,
+        "clientW": 1184
+      },
+      "page": {
+        "rect": {
+          "x": 256,
+          "y": 69,
+          "w": 1184,
+          "h": 692
+        },
+        "box": {
+          "scrollH": 692,
+          "clientH": 692,
+          "scrollW": 1184,
+          "clientW": 1184
+        }
+      },
+      "h1Size": "51.84px",
+      "discover": {
+        "block": {
+          "x": 951,
+          "y": 639,
+          "w": 476,
+          "h": 109
+        },
+        "gridCols": "110.219px 110.219px 110.219px 110.234px",
+        "cards": [
+          {
+            "x": 1305,
+            "y": 675,
+            "w": 110,
+            "h": 34
+          },
+          {
+            "x": 1191,
+            "y": 675,
+            "w": 110,
+            "h": 34
+          },
+          {
+            "x": 1077,
+            "y": 675,
+            "w": 110,
+            "h": 34
+          },
+          {
+            "x": 962,
+            "y": 675,
+            "w": 110,
+            "h": 34
+          }
+        ]
+      },
+      "companion": {
+        "x": 1277,
+        "y": 276,
+        "w": 88,
+        "h": 88,
+        "insideGateway": true,
+        "hitsCard": false
+      },
+      "workspace": {
+        "rect": {
+          "x": 269,
+          "y": 82,
+          "w": 1158,
+          "h": 666
+        },
+        "box": {
+          "scrollH": 666,
+          "clientH": 666,
+          "scrollW": 1158,
+          "clientW": 1158
+        },
+        "deck": "home"
+      },
+      "deckNav": {
+        "visible": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      },
+      "blocks": {
+        "gateway": {
+          "rect": {
+            "x": 658,
+            "y": 82,
+            "w": 769,
+            "h": 327
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 325,
+            "clientH": 325,
+            "scrollW": 767,
+            "clientW": 767
+          }
+        },
+        "verse": {
+          "rect": {
+            "x": 269,
+            "y": 82,
+            "w": 379,
+            "h": 194
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 192,
+            "clientH": 192,
+            "scrollW": 377,
+            "clientW": 377
+          }
+        },
+        "continue": {
+          "rect": {
+            "x": 269,
+            "y": 286,
+            "w": 379,
+            "h": 123
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 121,
+            "clientH": 121,
+            "scrollW": 377,
+            "clientW": 377
+          }
+        },
+        "wings": {
+          "rect": {
+            "x": 269,
+            "y": 419,
+            "w": 1158,
+            "h": 210
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 208,
+            "clientH": 208,
+            "scrollW": 1156,
+            "clientW": 1156
+          }
+        },
+        "discover": {
+          "rect": {
+            "x": 951,
+            "y": 639,
+            "w": 476,
+            "h": 109
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 107,
+            "clientH": 107,
+            "scrollW": 474,
+            "clientW": 474
+          }
+        },
+        "additions": {
+          "rect": {
+            "x": 658,
+            "y": 639,
+            "w": 282,
+            "h": 109
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 107,
+            "clientH": 107,
+            "scrollW": 280,
+            "clientW": 280
+          }
+        },
+        "journey": {
+          "rect": {
+            "x": 269,
+            "y": 639,
+            "w": 379,
+            "h": 109
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 107,
+            "clientH": 107,
+            "scrollW": 377,
+            "clientW": 377
+          }
+        }
+      },
+      "internalScrollers": [
+        {
+          "cls": "_verseBody_561wx_129",
+          "scrollH": 109,
+          "clientH": 109,
+          "scrollW": 353,
+          "clientW": 353
+        },
+        {
+          "cls": "_continueBody_561wx_115",
+          "scrollH": 111,
+          "clientH": 75,
+          "scrollW": 354,
+          "clientW": 354
+        },
+        {
+          "cls": "_wingsViewport_561wx_116",
+          "scrollH": 125,
+          "clientH": 125,
+          "scrollW": 1132,
+          "clientW": 1132
+        },
+        {
+          "cls": "_block_561wx_88._additionsBlock_561wx_952",
+          "scrollH": 107,
+          "clientH": 107,
+          "scrollW": 280,
+          "clientW": 280
+        },
+        {
+          "cls": "_additions_561wx_119",
+          "scrollH": 175,
+          "clientH": 63,
+          "scrollW": 258,
+          "clientW": 258
+        },
+        {
+          "cls": "_journeyList_561wx_121",
+          "scrollH": 16,
+          "clientH": 8,
+          "scrollW": 356,
+          "clientW": 356
+        }
+      ]
+    },
+    "interactions": {
+      "panorama": {
+        "rect": {
+          "x": 269,
+          "y": 419,
+          "w": 1158,
+          "h": 210
+        },
+        "display": "flex",
+        "box": {
+          "scrollH": 208,
+          "clientH": 208,
+          "scrollW": 1156,
+          "clientW": 1156
+        }
+      },
+      "path": {
+        "rect": {
+          "x": 269,
+          "y": 419,
+          "w": 1158,
+          "h": 210
+        },
+        "display": "flex",
+        "box": {
+          "scrollH": 208,
+          "clientH": 208,
+          "scrollW": 1156,
+          "clientW": 1156
+        }
+      }
+    },
+    "consoleErrors": []
+  },
+  {
+    "viewport": "laptop-1366x768",
+    "home": {
+      "url": "http://127.0.0.1:3200/?door=0",
+      "viewport": {
+        "w": 1366,
+        "h": 768
+      },
+      "document": {
+        "scrollH": 768,
+        "clientH": 768,
+        "scrollW": 1366,
+        "clientW": 1366
+      },
+      "body": {
+        "scrollH": 768,
+        "scrollW": 1366
+      },
+      "main": {
+        "scrollH": 662,
+        "clientH": 662,
+        "scrollW": 1110,
+        "clientW": 1110
+      },
+      "page": {
+        "rect": {
+          "x": 256,
+          "y": 69,
+          "w": 1110,
+          "h": 660
+        },
+        "box": {
+          "scrollH": 660,
+          "clientH": 660,
+          "scrollW": 1110,
+          "clientW": 1110
+        }
+      },
+      "h1Size": "49.176px",
+      "discover": {
+        "block": {
+          "x": 268,
+          "y": 614,
+          "w": 1085,
+          "h": 102
+        },
+        "gridCols": "262.734px 262.75px 262.734px 262.75px",
+        "cards": [
+          {
+            "x": 1080,
+            "y": 649,
+            "w": 263,
+            "h": 56
+          },
+          {
+            "x": 813,
+            "y": 649,
+            "w": 263,
+            "h": 56
+          },
+          {
+            "x": 546,
+            "y": 649,
+            "w": 263,
+            "h": 56
+          },
+          {
+            "x": 280,
+            "y": 649,
+            "w": 263,
+            "h": 56
+          }
+        ]
+      },
+      "companion": {
+        "x": 1226,
+        "y": 516,
+        "w": 84,
+        "h": 84,
+        "insideGateway": true,
+        "hitsCard": false
+      },
+      "workspace": {
+        "rect": {
+          "x": 268,
+          "y": 139,
+          "w": 1085,
+          "h": 577
+        },
+        "box": {
+          "scrollH": 577,
+          "clientH": 577,
+          "scrollW": 1085,
+          "clientW": 1085
+        },
+        "deck": "home"
+      },
+      "deckNav": {
+        "visible": "flex",
+        "rect": {
+          "x": 268,
+          "y": 81,
+          "w": 1085,
+          "h": 52
+        }
+      },
+      "blocks": {
+        "gateway": {
+          "rect": {
+            "x": 268,
+            "y": 139,
+            "w": 1085,
+            "h": 468
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 466,
+            "clientH": 466,
+            "scrollW": 1083,
+            "clientW": 1083
+          }
+        },
+        "verse": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "continue": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "wings": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "discover": {
+          "rect": {
+            "x": 268,
+            "y": 614,
+            "w": 1085,
+            "h": 102
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 100,
+            "clientH": 100,
+            "scrollW": 1083,
+            "clientW": 1083
+          }
+        },
+        "additions": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "journey": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        }
+      },
+      "internalScrollers": [
+        {
+          "cls": "_verseBody_561wx_129",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_continueBody_561wx_115",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_wingsViewport_561wx_116",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_block_561wx_88._additionsBlock_561wx_952",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_additions_561wx_119",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_journeyList_561wx_121",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        }
+      ]
+    },
+    "interactions": {
+      "الأجنحة": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 768,
+          "clientH": 768,
+          "scrollW": 1366,
+          "clientW": 1366
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": true,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "اليوم": {
+        "deck": "today",
+        "document": {
+          "scrollH": 768,
+          "clientH": 768,
+          "scrollW": 1366,
+          "clientW": 1366
+        },
+        "visible": {
+          "gateway": false,
+          "verse": true,
+          "continue": true,
+          "wings": false,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "سجلّي": {
+        "deck": "ledger",
+        "document": {
+          "scrollH": 768,
+          "clientH": 768,
+          "scrollW": 1366,
+          "clientW": 1366
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": false,
+          "discover": false,
+          "additions": true,
+          "journey": true
+        }
+      },
+      "cta": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 768,
+          "clientH": 768,
+          "scrollW": 1366,
+          "clientW": 1366
+        },
+        "wingsVisible": true
+      }
+    },
+    "consoleErrors": []
+  },
+  {
+    "viewport": "laptop-1280x800",
+    "home": {
+      "url": "http://127.0.0.1:3200/?door=0",
+      "viewport": {
+        "w": 1280,
+        "h": 800
+      },
+      "document": {
+        "scrollH": 800,
+        "clientH": 800,
+        "scrollW": 1280,
+        "clientW": 1280
+      },
+      "body": {
+        "scrollH": 800,
+        "scrollW": 1280
+      },
+      "main": {
+        "scrollH": 694,
+        "clientH": 694,
+        "scrollW": 1024,
+        "clientW": 1024
+      },
+      "page": {
+        "rect": {
+          "x": 256,
+          "y": 69,
+          "w": 1024,
+          "h": 692
+        },
+        "box": {
+          "scrollH": 692,
+          "clientH": 692,
+          "scrollW": 1024,
+          "clientW": 1024
+        }
+      },
+      "h1Size": "46.08px",
+      "discover": {
+        "block": {
+          "x": 268,
+          "y": 648,
+          "w": 1001,
+          "h": 101
+        },
+        "gridCols": "241.938px 241.953px 241.938px 241.953px",
+        "cards": [
+          {
+            "x": 1016,
+            "y": 683,
+            "w": 242,
+            "h": 56
+          },
+          {
+            "x": 770,
+            "y": 683,
+            "w": 242,
+            "h": 56
+          },
+          {
+            "x": 524,
+            "y": 683,
+            "w": 242,
+            "h": 56
+          },
+          {
+            "x": 278,
+            "y": 683,
+            "w": 242,
+            "h": 56
+          }
+        ]
+      },
+      "companion": {
+        "x": 1140,
+        "y": 513,
+        "w": 88,
+        "h": 88,
+        "insideGateway": true,
+        "hitsCard": false
+      },
+      "workspace": {
+        "rect": {
+          "x": 268,
+          "y": 139,
+          "w": 1001,
+          "h": 611
+        },
+        "box": {
+          "scrollH": 611,
+          "clientH": 611,
+          "scrollW": 1001,
+          "clientW": 1001
+        },
+        "deck": "home"
+      },
+      "deckNav": {
+        "visible": "flex",
+        "rect": {
+          "x": 268,
+          "y": 81,
+          "w": 1001,
+          "h": 52
+        }
+      },
+      "blocks": {
+        "gateway": {
+          "rect": {
+            "x": 268,
+            "y": 139,
+            "w": 1001,
+            "h": 503
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 501,
+            "clientH": 501,
+            "scrollW": 999,
+            "clientW": 999
+          }
+        },
+        "verse": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "continue": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "wings": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "discover": {
+          "rect": {
+            "x": 268,
+            "y": 648,
+            "w": 1001,
+            "h": 101
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 99,
+            "clientH": 99,
+            "scrollW": 999,
+            "clientW": 999
+          }
+        },
+        "additions": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "journey": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        }
+      },
+      "internalScrollers": [
+        {
+          "cls": "_verseBody_561wx_129",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_continueBody_561wx_115",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_wingsViewport_561wx_116",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_block_561wx_88._additionsBlock_561wx_952",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_additions_561wx_119",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_journeyList_561wx_121",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        }
+      ]
+    },
+    "interactions": {
+      "الأجنحة": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 800,
+          "clientH": 800,
+          "scrollW": 1280,
+          "clientW": 1280
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": true,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "اليوم": {
+        "deck": "today",
+        "document": {
+          "scrollH": 800,
+          "clientH": 800,
+          "scrollW": 1280,
+          "clientW": 1280
+        },
+        "visible": {
+          "gateway": false,
+          "verse": true,
+          "continue": true,
+          "wings": false,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "سجلّي": {
+        "deck": "ledger",
+        "document": {
+          "scrollH": 800,
+          "clientH": 800,
+          "scrollW": 1280,
+          "clientW": 1280
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": false,
+          "discover": false,
+          "additions": true,
+          "journey": true
+        }
+      },
+      "cta": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 800,
+          "clientH": 800,
+          "scrollW": 1280,
+          "clientW": 1280
+        },
+        "wingsVisible": true
+      }
+    },
+    "consoleErrors": []
+  },
+  {
+    "viewport": "tablet-1024x768",
+    "home": {
+      "url": "http://127.0.0.1:3200/?door=0",
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "document": {
+        "scrollH": 768,
+        "clientH": 768,
+        "scrollW": 1024,
+        "clientW": 1024
+      },
+      "body": {
+        "scrollH": 768,
+        "scrollW": 1024
+      },
+      "main": {
+        "scrollH": 598,
+        "clientH": 598,
+        "scrollW": 1024,
+        "clientW": 1024
+      },
+      "page": {
+        "rect": {
+          "x": 0,
+          "y": 69,
+          "w": 1024,
+          "h": 596
+        },
+        "box": {
+          "scrollH": 596,
+          "clientH": 596,
+          "scrollW": 1024,
+          "clientW": 1024
+        }
+      },
+      "h1Size": "36.864px",
+      "discover": {
+        "block": {
+          "x": 9,
+          "y": 558,
+          "w": 1006,
+          "h": 97
+        },
+        "gridCols": "244.062px 244.062px 244.062px 244.062px",
+        "cards": [
+          {
+            "x": 762,
+            "y": 591,
+            "w": 244,
+            "h": 56
+          },
+          {
+            "x": 514,
+            "y": 591,
+            "w": 244,
+            "h": 56
+          },
+          {
+            "x": 266,
+            "y": 591,
+            "w": 244,
+            "h": 56
+          },
+          {
+            "x": 18,
+            "y": 591,
+            "w": 244,
+            "h": 56
+          }
+        ]
+      },
+      "companion": {
+        "x": 884,
+        "y": 476,
+        "w": 73,
+        "h": 73,
+        "insideGateway": true,
+        "hitsCard": false
+      },
+      "workspace": {
+        "rect": {
+          "x": 9,
+          "y": 136,
+          "w": 1006,
+          "h": 520
+        },
+        "box": {
+          "scrollH": 520,
+          "clientH": 520,
+          "scrollW": 1006,
+          "clientW": 1006
+        },
+        "deck": "home"
+      },
+      "deckNav": {
+        "visible": "flex",
+        "rect": {
+          "x": 9,
+          "y": 78,
+          "w": 1006,
+          "h": 52
+        }
+      },
+      "blocks": {
+        "gateway": {
+          "rect": {
+            "x": 9,
+            "y": 136,
+            "w": 1006,
+            "h": 415
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 413,
+            "clientH": 413,
+            "scrollW": 1004,
+            "clientW": 1004
+          }
+        },
+        "verse": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "continue": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "wings": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "discover": {
+          "rect": {
+            "x": 9,
+            "y": 558,
+            "w": 1006,
+            "h": 97
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 95,
+            "clientH": 95,
+            "scrollW": 1004,
+            "clientW": 1004
+          }
+        },
+        "additions": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "journey": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        }
+      },
+      "internalScrollers": [
+        {
+          "cls": "_verseBody_561wx_129",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_continueBody_561wx_115",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_wingsViewport_561wx_116",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_block_561wx_88._additionsBlock_561wx_952",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_additions_561wx_119",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_journeyList_561wx_121",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        }
+      ]
+    },
+    "interactions": {
+      "الأجنحة": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 768,
+          "clientH": 768,
+          "scrollW": 1024,
+          "clientW": 1024
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": true,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "اليوم": {
+        "deck": "today",
+        "document": {
+          "scrollH": 768,
+          "clientH": 768,
+          "scrollW": 1024,
+          "clientW": 1024
+        },
+        "visible": {
+          "gateway": false,
+          "verse": true,
+          "continue": true,
+          "wings": false,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "سجلّي": {
+        "deck": "ledger",
+        "document": {
+          "scrollH": 768,
+          "clientH": 768,
+          "scrollW": 1024,
+          "clientW": 1024
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": false,
+          "discover": false,
+          "additions": true,
+          "journey": true
+        }
+      },
+      "cta": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 768,
+          "clientH": 768,
+          "scrollW": 1024,
+          "clientW": 1024
+        },
+        "wingsVisible": true
+      }
+    },
+    "consoleErrors": []
+  },
+  {
+    "viewport": "tablet-768x1024",
+    "home": {
+      "url": "http://127.0.0.1:3200/?door=0",
+      "viewport": {
+        "w": 768,
+        "h": 1024
+      },
+      "document": {
+        "scrollH": 1024,
+        "clientH": 1024,
+        "scrollW": 768,
+        "clientW": 768
+      },
+      "body": {
+        "scrollH": 1024,
+        "scrollW": 768
+      },
+      "main": {
+        "scrollH": 854,
+        "clientH": 854,
+        "scrollW": 768,
+        "clientW": 768
+      },
+      "page": {
+        "rect": {
+          "x": 0,
+          "y": 69,
+          "w": 768,
+          "h": 852
+        },
+        "box": {
+          "scrollH": 852,
+          "clientH": 852,
+          "scrollW": 768,
+          "clientW": 768
+        }
+      },
+      "h1Size": "29.6px",
+      "discover": {
+        "block": {
+          "x": 7,
+          "y": 818,
+          "w": 754,
+          "h": 96
+        },
+        "gridCols": "181.547px 181.547px 181.547px 181.547px",
+        "cards": [
+          {
+            "x": 572,
+            "y": 850,
+            "w": 182,
+            "h": 56
+          },
+          {
+            "x": 386,
+            "y": 850,
+            "w": 182,
+            "h": 56
+          },
+          {
+            "x": 200,
+            "y": 850,
+            "w": 182,
+            "h": 56
+          },
+          {
+            "x": 15,
+            "y": 850,
+            "w": 182,
+            "h": 56
+          }
+        ]
+      },
+      "companion": {
+        "x": 628,
+        "y": 701,
+        "w": 73,
+        "h": 73,
+        "insideGateway": true,
+        "hitsCard": false
+      },
+      "workspace": {
+        "rect": {
+          "x": 7,
+          "y": 134,
+          "w": 754,
+          "h": 780
+        },
+        "box": {
+          "scrollH": 780,
+          "clientH": 780,
+          "scrollW": 754,
+          "clientW": 754
+        },
+        "deck": "home"
+      },
+      "deckNav": {
+        "visible": "flex",
+        "rect": {
+          "x": 7,
+          "y": 76,
+          "w": 754,
+          "h": 52
+        }
+      },
+      "blocks": {
+        "gateway": {
+          "rect": {
+            "x": 7,
+            "y": 134,
+            "w": 754,
+            "h": 677
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 675,
+            "clientH": 675,
+            "scrollW": 752,
+            "clientW": 752
+          }
+        },
+        "verse": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "continue": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "wings": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "discover": {
+          "rect": {
+            "x": 7,
+            "y": 818,
+            "w": 754,
+            "h": 96
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 94,
+            "clientH": 94,
+            "scrollW": 752,
+            "clientW": 752
+          }
+        },
+        "additions": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "journey": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        }
+      },
+      "internalScrollers": [
+        {
+          "cls": "_verseBody_561wx_129",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_continueBody_561wx_115",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_wingsViewport_561wx_116",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_block_561wx_88._additionsBlock_561wx_952",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_additions_561wx_119",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_journeyList_561wx_121",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        }
+      ]
+    },
+    "interactions": {
+      "الأجنحة": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 1024,
+          "clientH": 1024,
+          "scrollW": 768,
+          "clientW": 768
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": true,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "اليوم": {
+        "deck": "today",
+        "document": {
+          "scrollH": 1024,
+          "clientH": 1024,
+          "scrollW": 768,
+          "clientW": 768
+        },
+        "visible": {
+          "gateway": false,
+          "verse": true,
+          "continue": true,
+          "wings": false,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "سجلّي": {
+        "deck": "ledger",
+        "document": {
+          "scrollH": 1024,
+          "clientH": 1024,
+          "scrollW": 768,
+          "clientW": 768
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": false,
+          "discover": false,
+          "additions": true,
+          "journey": true
+        }
+      },
+      "cta": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 1024,
+          "clientH": 1024,
+          "scrollW": 768,
+          "clientW": 768
+        },
+        "wingsVisible": true
+      }
+    },
+    "consoleErrors": []
+  },
+  {
+    "viewport": "phone-390x844",
+    "home": {
+      "url": "http://127.0.0.1:3200/?door=0",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "document": {
+        "scrollH": 844,
+        "clientH": 844,
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "body": {
+        "scrollH": 844,
+        "scrollW": 390
+      },
+      "main": {
+        "scrollH": 626,
+        "clientH": 626,
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "page": {
+        "rect": {
+          "x": 0,
+          "y": 69,
+          "w": 390,
+          "h": 624
+        },
+        "box": {
+          "scrollH": 624,
+          "clientH": 624,
+          "scrollW": 390,
+          "clientW": 390
+        }
+      },
+      "h1Size": "31.98px",
+      "discover": {
+        "block": {
+          "x": 5,
+          "y": 542,
+          "w": 380,
+          "h": 146
+        },
+        "gridCols": "180.5px 180.5px",
+        "cards": [
+          {
+            "x": 197,
+            "y": 573,
+            "w": 181,
+            "h": 52
+          },
+          {
+            "x": 13,
+            "y": 573,
+            "w": 181,
+            "h": 52
+          },
+          {
+            "x": 197,
+            "y": 628,
+            "w": 181,
+            "h": 52
+          },
+          {
+            "x": 13,
+            "y": 628,
+            "w": 181,
+            "h": 52
+          }
+        ]
+      },
+      "companion": {
+        "x": 265,
+        "y": 470,
+        "w": 58,
+        "h": 58,
+        "insideGateway": true,
+        "hitsCard": false
+      },
+      "workspace": {
+        "rect": {
+          "x": 5,
+          "y": 129,
+          "w": 380,
+          "h": 559
+        },
+        "box": {
+          "scrollH": 559,
+          "clientH": 559,
+          "scrollW": 380,
+          "clientW": 380
+        },
+        "deck": "home"
+      },
+      "deckNav": {
+        "visible": "flex",
+        "rect": {
+          "x": 5,
+          "y": 74,
+          "w": 380,
+          "h": 50
+        }
+      },
+      "blocks": {
+        "gateway": {
+          "rect": {
+            "x": 5,
+            "y": 129,
+            "w": 380,
+            "h": 408
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 406,
+            "clientH": 406,
+            "scrollW": 378,
+            "clientW": 378
+          }
+        },
+        "verse": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "continue": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "wings": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "discover": {
+          "rect": {
+            "x": 5,
+            "y": 542,
+            "w": 380,
+            "h": 146
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 144,
+            "clientH": 144,
+            "scrollW": 378,
+            "clientW": 378
+          }
+        },
+        "additions": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "journey": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        }
+      },
+      "internalScrollers": [
+        {
+          "cls": "_verseBody_561wx_129",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_continueBody_561wx_115",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_wingsViewport_561wx_116",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_block_561wx_88._additionsBlock_561wx_952",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_additions_561wx_119",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_journeyList_561wx_121",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        }
+      ]
+    },
+    "interactions": {
+      "الأجنحة": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 844,
+          "clientH": 844,
+          "scrollW": 390,
+          "clientW": 390
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": true,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "اليوم": {
+        "deck": "today",
+        "document": {
+          "scrollH": 844,
+          "clientH": 844,
+          "scrollW": 390,
+          "clientW": 390
+        },
+        "visible": {
+          "gateway": false,
+          "verse": true,
+          "continue": true,
+          "wings": false,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "سجلّي": {
+        "deck": "ledger",
+        "document": {
+          "scrollH": 844,
+          "clientH": 844,
+          "scrollW": 390,
+          "clientW": 390
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": false,
+          "discover": false,
+          "additions": true,
+          "journey": true
+        }
+      },
+      "cta": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 844,
+          "clientH": 844,
+          "scrollW": 390,
+          "clientW": 390
+        },
+        "wingsVisible": true
+      }
+    },
+    "consoleErrors": []
+  },
+  {
+    "viewport": "phone-360x800",
+    "home": {
+      "url": "http://127.0.0.1:3200/?door=0",
+      "viewport": {
+        "w": 360,
+        "h": 800
+      },
+      "document": {
+        "scrollH": 800,
+        "clientH": 800,
+        "scrollW": 360,
+        "clientW": 360
+      },
+      "body": {
+        "scrollH": 800,
+        "scrollW": 360
+      },
+      "main": {
+        "scrollH": 582,
+        "clientH": 582,
+        "scrollW": 360,
+        "clientW": 360
+      },
+      "page": {
+        "rect": {
+          "x": 0,
+          "y": 69,
+          "w": 360,
+          "h": 580
+        },
+        "box": {
+          "scrollH": 580,
+          "clientH": 580,
+          "scrollW": 360,
+          "clientW": 360
+        }
+      },
+      "h1Size": "29.6px",
+      "discover": {
+        "block": {
+          "x": 5,
+          "y": 498,
+          "w": 350,
+          "h": 146
+        },
+        "gridCols": "165.5px 165.5px",
+        "cards": [
+          {
+            "x": 182,
+            "y": 529,
+            "w": 166,
+            "h": 52
+          },
+          {
+            "x": 13,
+            "y": 529,
+            "w": 166,
+            "h": 52
+          },
+          {
+            "x": 182,
+            "y": 584,
+            "w": 166,
+            "h": 52
+          },
+          {
+            "x": 13,
+            "y": 584,
+            "w": 166,
+            "h": 52
+          }
+        ]
+      },
+      "companion": {
+        "x": 235,
+        "y": 425,
+        "w": 58,
+        "h": 58,
+        "insideGateway": true,
+        "hitsCard": false
+      },
+      "workspace": {
+        "rect": {
+          "x": 5,
+          "y": 129,
+          "w": 350,
+          "h": 515
+        },
+        "box": {
+          "scrollH": 515,
+          "clientH": 515,
+          "scrollW": 350,
+          "clientW": 350
+        },
+        "deck": "home"
+      },
+      "deckNav": {
+        "visible": "flex",
+        "rect": {
+          "x": 5,
+          "y": 74,
+          "w": 350,
+          "h": 50
+        }
+      },
+      "blocks": {
+        "gateway": {
+          "rect": {
+            "x": 5,
+            "y": 129,
+            "w": 350,
+            "h": 364
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 362,
+            "clientH": 362,
+            "scrollW": 348,
+            "clientW": 348
+          }
+        },
+        "verse": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "continue": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "wings": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "discover": {
+          "rect": {
+            "x": 5,
+            "y": 498,
+            "w": 350,
+            "h": 146
+          },
+          "display": "flex",
+          "box": {
+            "scrollH": 144,
+            "clientH": 144,
+            "scrollW": 348,
+            "clientW": 348
+          }
+        },
+        "additions": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        },
+        "journey": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "display": "none",
+          "box": {
+            "scrollH": 0,
+            "clientH": 0,
+            "scrollW": 0,
+            "clientW": 0
+          }
+        }
+      },
+      "internalScrollers": [
+        {
+          "cls": "_verseBody_561wx_129",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_continueBody_561wx_115",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_wingsViewport_561wx_116",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_block_561wx_88._additionsBlock_561wx_952",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_additions_561wx_119",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        {
+          "cls": "_journeyList_561wx_121",
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        }
+      ]
+    },
+    "interactions": {
+      "الأجنحة": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 800,
+          "clientH": 800,
+          "scrollW": 360,
+          "clientW": 360
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": true,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "اليوم": {
+        "deck": "today",
+        "document": {
+          "scrollH": 800,
+          "clientH": 800,
+          "scrollW": 360,
+          "clientW": 360
+        },
+        "visible": {
+          "gateway": false,
+          "verse": true,
+          "continue": true,
+          "wings": false,
+          "discover": false,
+          "additions": false,
+          "journey": false
+        }
+      },
+      "سجلّي": {
+        "deck": "ledger",
+        "document": {
+          "scrollH": 800,
+          "clientH": 800,
+          "scrollW": 360,
+          "clientW": 360
+        },
+        "visible": {
+          "gateway": false,
+          "verse": false,
+          "continue": false,
+          "wings": false,
+          "discover": false,
+          "additions": true,
+          "journey": true
+        }
+      },
+      "cta": {
+        "deck": "wings",
+        "document": {
+          "scrollH": 800,
+          "clientH": 800,
+          "scrollW": 360,
+          "clientW": 360
+        },
+        "wingsVisible": true
+      }
+    },
+    "consoleErrors": []
+  }
+]

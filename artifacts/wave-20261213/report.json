@@ -1,0 +1,4776 @@
+{
+  "runId": "final-20261213",
+  "base": "http://127.0.0.1:3300",
+  "capturedAt": "2026-12-13T09:20:55.970Z",
+  "viewports": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1280,
+      800
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      375,
+      812
+    ],
+    [
+      360,
+      800
+    ]
+  ],
+  "results": [
+    {
+      "case": "home",
+      "width": 1920,
+      "height": 1080,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1920,
+        "documentScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 20,
+            "left": -20,
+            "right": 1940,
+            "width": 1960
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "يا رسول الله ﷺ",
+        "h1FontSize": "52px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 1236,
+        "loadMs": 1336,
+        "transferredKB": 6311,
+        "decodedKB": 6331,
+        "resourceCount": 54,
+        "activeNav": "بوابة النورGateway of Light"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\home\\home-1920-dark-rtl.jpg"
+    },
+    {
+      "case": "home",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 18,
+            "left": -18,
+            "right": 1458,
+            "width": 1476
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "يا رسول الله ﷺ",
+        "h1FontSize": "51.84px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 934,
+        "loadMs": 942,
+        "transferredKB": 6311,
+        "decodedKB": 6331,
+        "resourceCount": 54,
+        "activeNav": "بوابة النورGateway of Light"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\home\\home-1440-dark-rtl.jpg"
+    },
+    {
+      "case": "home",
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1280,
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 13,
+            "left": -13,
+            "right": 1293,
+            "width": 1307
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "يا رسول الله ﷺ",
+        "h1FontSize": "46.08px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 559,
+        "loadMs": 564,
+        "transferredKB": 6282,
+        "decodedKB": 6331,
+        "resourceCount": 54,
+        "activeNav": "بوابة النورGateway of Light"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\home\\home-1280-dark-rtl.jpg"
+    },
+    {
+      "case": "home",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1024,
+        "documentScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 17,
+            "left": -17,
+            "right": 1041,
+            "width": 1057
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "يا رسول الله ﷺ",
+        "h1FontSize": "36.864px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 914,
+        "loadMs": 916,
+        "transferredKB": 6311,
+        "decodedKB": 6331,
+        "resourceCount": 54,
+        "activeNav": "بوابة النورGateway of Light"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\home\\home-1024-dark-rtl.jpg"
+    },
+    {
+      "case": "home",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 8,
+            "left": -8,
+            "right": 776,
+            "width": 784
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "يا رسول الله ﷺ",
+        "h1FontSize": "32px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 680,
+        "loadMs": 686,
+        "transferredKB": 2235,
+        "decodedKB": 6528,
+        "resourceCount": 55,
+        "activeNav": "بوابة النورGateway of Light"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\home\\home-768-dark-rtl.jpg"
+    },
+    {
+      "case": "home",
+      "width": 430,
+      "height": 932,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 430,
+        "documentScrollWidth": 430,
+        "bodyScrollWidth": 430,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "a",
+            "className": "_discoverCard_1420u_1465",
+            "overflow": 217,
+            "left": -217,
+            "right": 93,
+            "width": 310
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 200,
+            "left": -200,
+            "right": 75,
+            "width": 275
+          },
+          {
+            "tag": "p",
+            "className": "",
+            "overflow": 200,
+            "left": -200,
+            "right": 75,
+            "width": 275
+          },
+          {
+            "tag": "span",
+            "className": "_discoverOpen_1420u_1629",
+            "overflow": 200,
+            "left": -200,
+            "right": 75,
+            "width": 275
+          },
+          {
+            "tag": "a",
+            "className": "_discoverCard_1420u_1465",
+            "overflow": 538,
+            "left": -537,
+            "right": -227,
+            "width": 310
+          },
+          {
+            "tag": "span",
+            "className": "_discoverIcon_1420u_1567",
+            "overflow": 278,
+            "left": -278,
+            "right": -245,
+            "width": 34
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 272,
+            "left": -272,
+            "right": -252,
+            "width": 20
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 265,
+            "left": -265,
+            "right": -258,
+            "width": 7
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 270,
+            "left": -270,
+            "right": -253,
+            "width": 17
+          },
+          {
+            "tag": "span",
+            "className": "_discoverIndex_1420u_1589",
+            "overflow": 259,
+            "left": -259,
+            "right": -242,
+            "width": 17
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 520,
+            "left": -520,
+            "right": -245,
+            "width": 275
+          },
+          {
+            "tag": "p",
+            "className": "",
+            "overflow": 520,
+            "left": -520,
+            "right": -245,
+            "width": 275
+          },
+          {
+            "tag": "span",
+            "className": "_discoverOpen_1420u_1629",
+            "overflow": 520,
+            "left": -520,
+            "right": -245,
+            "width": 275
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 310,
+            "left": -310,
+            "right": -296,
+            "width": 14
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 307,
+            "left": -307,
+            "right": -303,
+            "width": 4
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "يا رسول الله ﷺ",
+        "h1FontSize": "32px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 555,
+        "loadMs": 556,
+        "transferredKB": 2235,
+        "decodedKB": 6528,
+        "resourceCount": 55,
+        "activeNav": "بوابة النورGateway of Light"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\home\\home-430-dark-rtl.jpg"
+    },
+    {
+      "case": "home",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "a",
+            "className": "_discoverCard_1420u_1465",
+            "overflow": 195,
+            "left": -195,
+            "right": 84,
+            "width": 279
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 177,
+            "left": -177,
+            "right": 66,
+            "width": 244
+          },
+          {
+            "tag": "p",
+            "className": "",
+            "overflow": 177,
+            "left": -177,
+            "right": 66,
+            "width": 244
+          },
+          {
+            "tag": "span",
+            "className": "_discoverOpen_1420u_1629",
+            "overflow": 177,
+            "left": -177,
+            "right": 66,
+            "width": 244
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 4,
+            "left": -4,
+            "right": 10,
+            "width": 14
+          },
+          {
+            "tag": "a",
+            "className": "_discoverCard_1420u_1465",
+            "overflow": 484,
+            "left": -484,
+            "right": -205,
+            "width": 279
+          },
+          {
+            "tag": "span",
+            "className": "_discoverIcon_1420u_1567",
+            "overflow": 256,
+            "left": -256,
+            "right": -222,
+            "width": 34
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 249,
+            "left": -249,
+            "right": -229,
+            "width": 20
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 243,
+            "left": -243,
+            "right": -236,
+            "width": 7
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 248,
+            "left": -248,
+            "right": -231,
+            "width": 17
+          },
+          {
+            "tag": "span",
+            "className": "_discoverIndex_1420u_1589",
+            "overflow": 237,
+            "left": -237,
+            "right": -220,
+            "width": 17
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 466,
+            "left": -466,
+            "right": -222,
+            "width": 244
+          },
+          {
+            "tag": "p",
+            "className": "",
+            "overflow": 466,
+            "left": -466,
+            "right": -222,
+            "width": 244
+          },
+          {
+            "tag": "span",
+            "className": "_discoverOpen_1420u_1629",
+            "overflow": 466,
+            "left": -466,
+            "right": -222,
+            "width": 244
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 287,
+            "left": -287,
+            "right": -273,
+            "width": 14
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "يا رسول الله ﷺ",
+        "h1FontSize": "32px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 579,
+        "loadMs": 579,
+        "transferredKB": 2235,
+        "decodedKB": 6528,
+        "resourceCount": 55,
+        "activeNav": "بوابة النورGateway of Light"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\home\\home-390-dark-rtl.jpg"
+    },
+    {
+      "case": "home",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 375,
+        "documentScrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "a",
+            "className": "_discoverCard_1420u_1465",
+            "overflow": 187,
+            "left": -187,
+            "right": 81,
+            "width": 268
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 169,
+            "left": -169,
+            "right": 63,
+            "width": 232
+          },
+          {
+            "tag": "p",
+            "className": "",
+            "overflow": 169,
+            "left": -169,
+            "right": 63,
+            "width": 232
+          },
+          {
+            "tag": "span",
+            "className": "_discoverOpen_1420u_1629",
+            "overflow": 169,
+            "left": -169,
+            "right": 63,
+            "width": 232
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 7,
+            "left": -7,
+            "right": 7,
+            "width": 14
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 4,
+            "left": -4,
+            "right": 0,
+            "width": 4
+          },
+          {
+            "tag": "a",
+            "className": "_discoverCard_1420u_1465",
+            "overflow": 464,
+            "left": -464,
+            "right": -196,
+            "width": 268
+          },
+          {
+            "tag": "span",
+            "className": "_discoverIcon_1420u_1567",
+            "overflow": 248,
+            "left": -248,
+            "right": -214,
+            "width": 34
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 241,
+            "left": -241,
+            "right": -221,
+            "width": 20
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 234,
+            "left": -234,
+            "right": -227,
+            "width": 7
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 239,
+            "left": -239,
+            "right": -223,
+            "width": 17
+          },
+          {
+            "tag": "span",
+            "className": "_discoverIndex_1420u_1589",
+            "overflow": 228,
+            "left": -228,
+            "right": -212,
+            "width": 17
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 446,
+            "left": -446,
+            "right": -214,
+            "width": 232
+          },
+          {
+            "tag": "p",
+            "className": "",
+            "overflow": 446,
+            "left": -446,
+            "right": -214,
+            "width": 232
+          },
+          {
+            "tag": "span",
+            "className": "_discoverOpen_1420u_1629",
+            "overflow": 446,
+            "left": -446,
+            "right": -214,
+            "width": 232
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "يا رسول الله ﷺ",
+        "h1FontSize": "32px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 695,
+        "loadMs": 700,
+        "transferredKB": 2235,
+        "decodedKB": 6528,
+        "resourceCount": 55,
+        "activeNav": "بوابة النورGateway of Light"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\home\\home-375-dark-rtl.jpg"
+    },
+    {
+      "case": "home",
+      "width": 360,
+      "height": 800,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 360,
+        "documentScrollWidth": 360,
+        "bodyScrollWidth": 360,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "a",
+            "className": "_discoverCard_1420u_1465",
+            "overflow": 177,
+            "left": -177,
+            "right": 79,
+            "width": 256
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 159,
+            "left": -159,
+            "right": 61,
+            "width": 220
+          },
+          {
+            "tag": "p",
+            "className": "",
+            "overflow": 159,
+            "left": -159,
+            "right": 61,
+            "width": 220
+          },
+          {
+            "tag": "span",
+            "className": "_discoverOpen_1420u_1629",
+            "overflow": 159,
+            "left": -159,
+            "right": 61,
+            "width": 220
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 9,
+            "left": -9,
+            "right": 5,
+            "width": 14
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 6,
+            "left": -6,
+            "right": -2,
+            "width": 4
+          },
+          {
+            "tag": "a",
+            "className": "_discoverCard_1420u_1465",
+            "overflow": 443,
+            "left": -443,
+            "right": -187,
+            "width": 256
+          },
+          {
+            "tag": "span",
+            "className": "_discoverIcon_1420u_1567",
+            "overflow": 238,
+            "left": -238,
+            "right": -205,
+            "width": 34
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 231,
+            "left": -231,
+            "right": -211,
+            "width": 20
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 225,
+            "left": -225,
+            "right": -218,
+            "width": 7
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 230,
+            "left": -230,
+            "right": -213,
+            "width": 17
+          },
+          {
+            "tag": "span",
+            "className": "_discoverIndex_1420u_1589",
+            "overflow": 219,
+            "left": -219,
+            "right": -202,
+            "width": 17
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 425,
+            "left": -425,
+            "right": -205,
+            "width": 220
+          },
+          {
+            "tag": "p",
+            "className": "",
+            "overflow": 425,
+            "left": -425,
+            "right": -205,
+            "width": 220
+          },
+          {
+            "tag": "span",
+            "className": "_discoverOpen_1420u_1629",
+            "overflow": 425,
+            "left": -425,
+            "right": -205,
+            "width": 220
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "يا رسول الله ﷺ",
+        "h1FontSize": "32px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 566,
+        "loadMs": 566,
+        "transferredKB": 2235,
+        "decodedKB": 6528,
+        "resourceCount": 55,
+        "activeNav": "بوابة النورGateway of Light"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\home\\home-360-dark-rtl.jpg"
+    },
+    {
+      "case": "quran",
+      "width": 1920,
+      "height": 1080,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1920,
+        "documentScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 20,
+            "left": -20,
+            "right": 1940,
+            "width": 1959
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 67,
+            "left": -67,
+            "right": 7,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 45,
+            "left": -45,
+            "right": -15,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 65,
+            "left": -65,
+            "right": 5,
+            "width": 70
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 65,
+            "left": -65,
+            "right": 5,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 146,
+            "left": -146,
+            "right": -72,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 124,
+            "left": -124,
+            "right": -94,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 144,
+            "left": -144,
+            "right": -74,
+            "width": 70
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 144,
+            "left": -144,
+            "right": -74,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 226,
+            "left": -226,
+            "right": -152,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 204,
+            "left": -204,
+            "right": -174,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 222,
+            "left": -222,
+            "right": -156,
+            "width": 66
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 224,
+            "left": -224,
+            "right": -154,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 306,
+            "left": -306,
+            "right": -232,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 284,
+            "left": -284,
+            "right": -254,
+            "width": 30
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "القرآن الكريم",
+        "h1FontSize": "37.6px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/quran?ceremony=0&surah=1&ayah=1",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 495,
+        "loadMs": 495,
+        "transferredKB": 2308,
+        "decodedKB": 3880,
+        "resourceCount": 49,
+        "activeNav": "القرآن الكريمAl-Qur'an"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\quran\\quran-1920-dark-rtl.jpg"
+    },
+    {
+      "case": "quran",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 15,
+            "left": -15,
+            "right": 1455,
+            "width": 1469
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 69,
+            "left": -69,
+            "right": 5,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 47,
+            "left": -47,
+            "right": -17,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 67,
+            "left": -67,
+            "right": 3,
+            "width": 70
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 67,
+            "left": -67,
+            "right": 3,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 149,
+            "left": -149,
+            "right": -75,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 127,
+            "left": -127,
+            "right": -97,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 147,
+            "left": -147,
+            "right": -77,
+            "width": 70
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 147,
+            "left": -147,
+            "right": -77,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 228,
+            "left": -228,
+            "right": -154,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 206,
+            "left": -206,
+            "right": -176,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 214,
+            "left": -214,
+            "right": -168,
+            "width": 46
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 226,
+            "left": -226,
+            "right": -156,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 308,
+            "left": -308,
+            "right": -234,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 286,
+            "left": -286,
+            "right": -256,
+            "width": 30
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "القرآن الكريم",
+        "h1FontSize": "37.6px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/quran?ceremony=0&surah=1&ayah=1",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 449,
+        "loadMs": 449,
+        "transferredKB": 2308,
+        "decodedKB": 3880,
+        "resourceCount": 49,
+        "activeNav": "القرآن الكريمAl-Qur'an"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\quran\\quran-1440-dark-rtl.jpg"
+    },
+    {
+      "case": "quran",
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1280,
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 13,
+            "left": -13,
+            "right": 1293,
+            "width": 1306
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 70,
+            "left": -70,
+            "right": 4,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 48,
+            "left": -48,
+            "right": -18,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 68,
+            "left": -68,
+            "right": 2,
+            "width": 70
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 68,
+            "left": -68,
+            "right": 2,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 150,
+            "left": -150,
+            "right": -76,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 128,
+            "left": -128,
+            "right": -98,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 147,
+            "left": -147,
+            "right": -79,
+            "width": 68
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 148,
+            "left": -148,
+            "right": -78,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 229,
+            "left": -229,
+            "right": -155,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 207,
+            "left": -207,
+            "right": -177,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 227,
+            "left": -227,
+            "right": -157,
+            "width": 70
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 227,
+            "left": -227,
+            "right": -157,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 309,
+            "left": -309,
+            "right": -235,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 287,
+            "left": -287,
+            "right": -257,
+            "width": 30
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "القرآن الكريم",
+        "h1FontSize": "37.12px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/quran?ceremony=0&surah=1&ayah=1",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 471,
+        "loadMs": 476,
+        "transferredKB": 2308,
+        "decodedKB": 3880,
+        "resourceCount": 49,
+        "activeNav": "القرآن الكريمAl-Qur'an"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\quran\\quran-1280-dark-rtl.jpg"
+    },
+    {
+      "case": "quran",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1024,
+        "documentScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 10,
+            "left": -10,
+            "right": 1034,
+            "width": 1045
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 27,
+            "left": -27,
+            "right": 47,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 5,
+            "left": -5,
+            "right": 25,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 25,
+            "left": -25,
+            "right": 45,
+            "width": 70
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 25,
+            "left": -25,
+            "right": 45,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 107,
+            "left": -107,
+            "right": -33,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 85,
+            "left": -85,
+            "right": -55,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 103,
+            "left": -103,
+            "right": -36,
+            "width": 68
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 105,
+            "left": -105,
+            "right": -35,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 186,
+            "left": -186,
+            "right": -112,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 164,
+            "left": -164,
+            "right": -134,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 184,
+            "left": -184,
+            "right": -114,
+            "width": 70
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 184,
+            "left": -184,
+            "right": -114,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 266,
+            "left": -266,
+            "right": -192,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 244,
+            "left": -244,
+            "right": -214,
+            "width": 30
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "القرآن الكريم",
+        "h1FontSize": "29.696px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/quran?ceremony=0&surah=1&ayah=1",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 454,
+        "loadMs": 458,
+        "transferredKB": 2308,
+        "decodedKB": 3880,
+        "resourceCount": 49,
+        "activeNav": "القرآن الكريمAl-Qur'an"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\quran\\quran-1024-dark-rtl.jpg"
+    },
+    {
+      "case": "quran",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 8,
+            "left": -8,
+            "right": 776,
+            "width": 784
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 44,
+            "left": -44,
+            "right": 30,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 22,
+            "left": -22,
+            "right": 8,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 31,
+            "left": -31,
+            "right": 16,
+            "width": 47
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 42,
+            "left": -42,
+            "right": 28,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 124,
+            "left": -124,
+            "right": -50,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 102,
+            "left": -102,
+            "right": -72,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 122,
+            "left": -122,
+            "right": -52,
+            "width": 70
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 122,
+            "left": -122,
+            "right": -52,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 203,
+            "left": -203,
+            "right": -129,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 181,
+            "left": -181,
+            "right": -151,
+            "width": 30
+          },
+          {
+            "tag": "strong",
+            "className": "",
+            "overflow": 191,
+            "left": -191,
+            "right": -141,
+            "width": 50
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 201,
+            "left": -201,
+            "right": -131,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 283,
+            "left": -283,
+            "right": -209,
+            "width": 74
+          },
+          {
+            "tag": "span",
+            "className": "_reciterBadge_1jka0_3231",
+            "overflow": 261,
+            "left": -261,
+            "right": -231,
+            "width": 30
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "القرآن الكريم",
+        "h1FontSize": "24.8px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/quran?ceremony=0&surah=1&ayah=1",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 535,
+        "loadMs": 536,
+        "transferredKB": 2308,
+        "decodedKB": 3880,
+        "resourceCount": 49,
+        "activeNav": "القرآن الكريمAl-Qur'an"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\quran\\quran-768-dark-rtl.jpg"
+    },
+    {
+      "case": "quran",
+      "width": 430,
+      "height": 932,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 430,
+        "documentScrollWidth": 430,
+        "bodyScrollWidth": 430,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 83,
+            "left": -83,
+            "right": 3,
+            "width": 86
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 24,
+            "left": -24,
+            "right": -9,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 14,
+            "left": -14,
+            "right": -11,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 70,
+            "left": -70,
+            "right": -30,
+            "width": 41
+          },
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 188,
+            "left": -188,
+            "right": -87,
+            "width": 102
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 114,
+            "left": -114,
+            "right": -99,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 112,
+            "left": -112,
+            "right": -100,
+            "width": 13
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 176,
+            "left": -176,
+            "right": -119,
+            "width": 57
+          },
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 305,
+            "left": -305,
+            "right": -192,
+            "width": 113
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 219,
+            "left": -219,
+            "right": -204,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 218,
+            "left": -218,
+            "right": -212,
+            "width": 6
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 212,
+            "left": -212,
+            "right": -206,
+            "width": 6
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 215,
+            "left": -215,
+            "right": -209,
+            "width": 6
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 293,
+            "left": -293,
+            "right": -225,
+            "width": 68
+          },
+          {
+            "tag": "button",
+            "className": "_reciterChip_1jka0_3027 ",
+            "overflow": 64,
+            "left": -64,
+            "right": 10,
+            "width": 74
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "القرآن الكريم",
+        "h1FontSize": "27.2px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/quran?ceremony=0&surah=1&ayah=1",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 560,
+        "loadMs": 560,
+        "transferredKB": 2308,
+        "decodedKB": 3811,
+        "resourceCount": 48,
+        "activeNav": "القرآن الكريمAl-Qur'an"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\quran\\quran-430-dark-rtl.jpg"
+    },
+    {
+      "case": "quran",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 33,
+            "left": -33,
+            "right": 96,
+            "width": 129
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 21,
+            "left": -21,
+            "right": 63,
+            "width": 84
+          },
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 123,
+            "left": -123,
+            "right": -37,
+            "width": 86
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 64,
+            "left": -64,
+            "right": -49,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 54,
+            "left": -54,
+            "right": -51,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 110,
+            "left": -110,
+            "right": -70,
+            "width": 41
+          },
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 228,
+            "left": -228,
+            "right": -127,
+            "width": 102
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 154,
+            "left": -154,
+            "right": -139,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 152,
+            "left": -152,
+            "right": -140,
+            "width": 13
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 216,
+            "left": -216,
+            "right": -159,
+            "width": 57
+          },
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 345,
+            "left": -345,
+            "right": -232,
+            "width": 113
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 259,
+            "left": -259,
+            "right": -244,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 258,
+            "left": -258,
+            "right": -252,
+            "width": 6
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 252,
+            "left": -252,
+            "right": -246,
+            "width": 6
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 255,
+            "left": -255,
+            "right": -249,
+            "width": 6
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "القرآن الكريم",
+        "h1FontSize": "27.2px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/quran?ceremony=0&surah=1&ayah=1",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 483,
+        "loadMs": 483,
+        "transferredKB": 2308,
+        "decodedKB": 3811,
+        "resourceCount": 48,
+        "activeNav": "القرآن الكريمAl-Qur'an"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\quran\\quran-390-dark-rtl.jpg"
+    },
+    {
+      "case": "quran",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 375,
+        "documentScrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 48,
+            "left": -48,
+            "right": 81,
+            "width": 129
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 36,
+            "left": -36,
+            "right": 48,
+            "width": 84
+          },
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 138,
+            "left": -138,
+            "right": -52,
+            "width": 86
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 79,
+            "left": -79,
+            "right": -64,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 69,
+            "left": -69,
+            "right": -66,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 125,
+            "left": -125,
+            "right": -85,
+            "width": 41
+          },
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 243,
+            "left": -243,
+            "right": -142,
+            "width": 102
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 169,
+            "left": -169,
+            "right": -154,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 167,
+            "left": -167,
+            "right": -155,
+            "width": 13
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 231,
+            "left": -231,
+            "right": -174,
+            "width": 57
+          },
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 360,
+            "left": -360,
+            "right": -247,
+            "width": 113
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 274,
+            "left": -274,
+            "right": -259,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 273,
+            "left": -273,
+            "right": -267,
+            "width": 6
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 267,
+            "left": -267,
+            "right": -261,
+            "width": 6
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 270,
+            "left": -270,
+            "right": -264,
+            "width": 6
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "القرآن الكريم",
+        "h1FontSize": "27.2px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/quran?ceremony=0&surah=1&ayah=1",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 480,
+        "loadMs": 485,
+        "transferredKB": 2308,
+        "decodedKB": 3811,
+        "resourceCount": 48,
+        "activeNav": "القرآن الكريمAl-Qur'an"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\quran\\quran-375-dark-rtl.jpg"
+    },
+    {
+      "case": "quran",
+      "width": 360,
+      "height": 800,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 360,
+        "documentScrollWidth": 360,
+        "bodyScrollWidth": 360,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 63,
+            "left": -63,
+            "right": 66,
+            "width": 129
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 51,
+            "left": -51,
+            "right": 33,
+            "width": 84
+          },
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 153,
+            "left": -153,
+            "right": -67,
+            "width": 86
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 94,
+            "left": -94,
+            "right": -79,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 84,
+            "left": -84,
+            "right": -81,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 140,
+            "left": -140,
+            "right": -100,
+            "width": 41
+          },
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 258,
+            "left": -258,
+            "right": -157,
+            "width": 102
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 184,
+            "left": -184,
+            "right": -169,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 182,
+            "left": -182,
+            "right": -170,
+            "width": 13
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 246,
+            "left": -246,
+            "right": -189,
+            "width": 57
+          },
+          {
+            "tag": "button",
+            "className": "_modeTab_1jka0_2473 ",
+            "overflow": 375,
+            "left": -375,
+            "right": -262,
+            "width": 113
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 289,
+            "left": -289,
+            "right": -274,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 288,
+            "left": -288,
+            "right": -282,
+            "width": 6
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 282,
+            "left": -282,
+            "right": -276,
+            "width": 6
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 285,
+            "left": -285,
+            "right": -279,
+            "width": 6
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "القرآن الكريم",
+        "h1FontSize": "27.2px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/quran?ceremony=0&surah=1&ayah=1",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 466,
+        "loadMs": 472,
+        "transferredKB": 2308,
+        "decodedKB": 3811,
+        "resourceCount": 48,
+        "activeNav": "القرآن الكريمAl-Qur'an"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\quran\\quran-360-dark-rtl.jpg"
+    },
+    {
+      "case": "kids",
+      "width": 1920,
+      "height": 1080,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1920,
+        "documentScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 19,
+            "left": -19,
+            "right": 1939,
+            "width": 1959
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+        "h1FontSize": "15px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/kids?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 522,
+        "loadMs": 522,
+        "transferredKB": 2598,
+        "decodedKB": 3855,
+        "resourceCount": 65,
+        "activeNav": "الأطفال والعائلةChildren and Family"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\kids\\kids-1920-dark-rtl.jpg"
+    },
+    {
+      "case": "kids",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 15,
+            "left": -15,
+            "right": 1455,
+            "width": 1469
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+        "h1FontSize": "15px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/kids?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 477,
+        "loadMs": 478,
+        "transferredKB": 2598,
+        "decodedKB": 3855,
+        "resourceCount": 65,
+        "activeNav": "الأطفال والعائلةChildren and Family"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\kids\\kids-1440-dark-rtl.jpg"
+    },
+    {
+      "case": "kids",
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1280,
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 13,
+            "left": -13,
+            "right": 1293,
+            "width": 1306
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+        "h1FontSize": "15px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/kids?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 500,
+        "loadMs": 505,
+        "transferredKB": 2598,
+        "decodedKB": 3642,
+        "resourceCount": 64,
+        "activeNav": "الأطفال والعائلةChildren and Family"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\kids\\kids-1280-dark-rtl.jpg"
+    },
+    {
+      "case": "kids",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1024,
+        "documentScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 10,
+            "left": -10,
+            "right": 1034,
+            "width": 1045
+          },
+          {
+            "tag": "button",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 82,
+            "left": -82,
+            "right": 54,
+            "width": 136
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 70,
+            "left": -70,
+            "right": 19,
+            "width": 89
+          },
+          {
+            "tag": "button",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 200,
+            "left": -199,
+            "right": -86,
+            "width": 113
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 115,
+            "left": -115,
+            "right": -98,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 114,
+            "left": -114,
+            "right": -104,
+            "width": 10
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 112,
+            "left": -112,
+            "right": -106,
+            "width": 6
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 102,
+            "left": -102,
+            "right": -100,
+            "width": 2
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 104,
+            "left": -104,
+            "right": -102,
+            "width": 2
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 188,
+            "left": -187,
+            "right": -121,
+            "width": 66
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 40,
+            "left": 946,
+            "right": 1064,
+            "width": 118
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 36,
+            "left": 950,
+            "right": 1060,
+            "width": 111
+          },
+          {
+            "tag": "g",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 43,
+            "left": 945,
+            "right": 1067,
+            "width": 122
+          },
+          {
+            "tag": "g",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 43,
+            "left": 945,
+            "right": 1067,
+            "width": 122
+          },
+          {
+            "tag": "g",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 42,
+            "left": 1033,
+            "right": 1066,
+            "width": 32
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+        "h1FontSize": "15px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/kids?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 483,
+        "loadMs": 489,
+        "transferredKB": 3555,
+        "decodedKB": 3573,
+        "resourceCount": 62,
+        "activeNav": "الأطفال والعائلةChildren and Family"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\kids\\kids-1024-dark-rtl.jpg"
+    },
+    {
+      "case": "kids",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 8,
+            "left": -8,
+            "right": 776,
+            "width": 784
+          },
+          {
+            "tag": "a",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 75,
+            "left": -75,
+            "right": 53,
+            "width": 127
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 63,
+            "left": -63,
+            "right": 18,
+            "width": 80
+          },
+          {
+            "tag": "a",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 195,
+            "left": -195,
+            "right": -79,
+            "width": 117
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 108,
+            "left": -108,
+            "right": -91,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 96,
+            "left": -96,
+            "right": -92,
+            "width": 4
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 106,
+            "left": -106,
+            "right": -102,
+            "width": 4
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 183,
+            "left": -183,
+            "right": -114,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 335,
+            "left": -335,
+            "right": -199,
+            "width": 136
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 228,
+            "left": -228,
+            "right": -211,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 227,
+            "left": -227,
+            "right": -224,
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 215,
+            "left": -215,
+            "right": -213,
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 223,
+            "left": -223,
+            "right": -221,
+            "width": 2
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 218,
+            "left": -218,
+            "right": -216,
+            "width": 2
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 224,
+            "left": -224,
+            "right": -215,
+            "width": 9
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+        "h1FontSize": "15px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/kids?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 585,
+        "loadMs": 585,
+        "transferredKB": 2315,
+        "decodedKB": 3573,
+        "resourceCount": 62,
+        "activeNav": "الأطفال والعائلةChildren and Family"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\kids\\kids-768-dark-rtl.jpg"
+    },
+    {
+      "case": "kids",
+      "width": 430,
+      "height": 932,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 430,
+        "documentScrollWidth": 430,
+        "bodyScrollWidth": 430,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "a",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 15,
+            "left": -15,
+            "right": 102,
+            "width": 117
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 3,
+            "left": -3,
+            "right": 67,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 146,
+            "left": -146,
+            "right": -19,
+            "width": 127
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 48,
+            "left": -48,
+            "right": -31,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 46,
+            "left": -46,
+            "right": -32,
+            "width": 14
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 134,
+            "left": -134,
+            "right": -54,
+            "width": 80
+          },
+          {
+            "tag": "button",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 280,
+            "left": -280,
+            "right": -150,
+            "width": 130
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 179,
+            "left": -179,
+            "right": -162,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 178,
+            "left": -178,
+            "right": -164,
+            "width": 14
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 268,
+            "left": -268,
+            "right": -185,
+            "width": 83
+          },
+          {
+            "tag": "a",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 411,
+            "left": -411,
+            "right": -284,
+            "width": 127
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 313,
+            "left": -313,
+            "right": -296,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 307,
+            "left": -307,
+            "right": -298,
+            "width": 9
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 311,
+            "left": -311,
+            "right": -307,
+            "width": 4
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 303,
+            "left": -303,
+            "right": -298,
+            "width": 4
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+        "h1FontSize": "15px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/kids?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 480,
+        "loadMs": 481,
+        "transferredKB": 2315,
+        "decodedKB": 3573,
+        "resourceCount": 62,
+        "activeNav": "الأطفال والعائلةChildren and Family"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\kids\\kids-430-dark-rtl.jpg"
+    },
+    {
+      "case": "kids",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "a",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 55,
+            "left": -55,
+            "right": 62,
+            "width": 117
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 43,
+            "left": -43,
+            "right": 27,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 186,
+            "left": -186,
+            "right": -59,
+            "width": 127
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 88,
+            "left": -88,
+            "right": -71,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 86,
+            "left": -86,
+            "right": -72,
+            "width": 14
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 174,
+            "left": -174,
+            "right": -94,
+            "width": 80
+          },
+          {
+            "tag": "button",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 320,
+            "left": -320,
+            "right": -190,
+            "width": 130
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 219,
+            "left": -219,
+            "right": -202,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 218,
+            "left": -218,
+            "right": -204,
+            "width": 14
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 308,
+            "left": -308,
+            "right": -225,
+            "width": 83
+          },
+          {
+            "tag": "a",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 451,
+            "left": -451,
+            "right": -324,
+            "width": 127
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 353,
+            "left": -353,
+            "right": -336,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 347,
+            "left": -347,
+            "right": -338,
+            "width": 9
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 351,
+            "left": -351,
+            "right": -347,
+            "width": 4
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 343,
+            "left": -343,
+            "right": -338,
+            "width": 4
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+        "h1FontSize": "15px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/kids?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 513,
+        "loadMs": 514,
+        "transferredKB": 2315,
+        "decodedKB": 3573,
+        "resourceCount": 62,
+        "activeNav": "الأطفال والعائلةChildren and Family"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\kids\\kids-390-dark-rtl.jpg"
+    },
+    {
+      "case": "kids",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 375,
+        "documentScrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "a",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 70,
+            "left": -70,
+            "right": 47,
+            "width": 117
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 58,
+            "left": -58,
+            "right": 12,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 201,
+            "left": -201,
+            "right": -74,
+            "width": 127
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 103,
+            "left": -103,
+            "right": -86,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 101,
+            "left": -101,
+            "right": -87,
+            "width": 14
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 189,
+            "left": -189,
+            "right": -109,
+            "width": 80
+          },
+          {
+            "tag": "button",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 335,
+            "left": -335,
+            "right": -205,
+            "width": 130
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 234,
+            "left": -234,
+            "right": -217,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 233,
+            "left": -233,
+            "right": -219,
+            "width": 14
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 323,
+            "left": -323,
+            "right": -240,
+            "width": 83
+          },
+          {
+            "tag": "a",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 466,
+            "left": -466,
+            "right": -339,
+            "width": 127
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 368,
+            "left": -368,
+            "right": -351,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 362,
+            "left": -362,
+            "right": -353,
+            "width": 9
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 366,
+            "left": -366,
+            "right": -362,
+            "width": 4
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 358,
+            "left": -358,
+            "right": -353,
+            "width": 4
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+        "h1FontSize": "15px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/kids?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 491,
+        "loadMs": 491,
+        "transferredKB": 2315,
+        "decodedKB": 3573,
+        "resourceCount": 62,
+        "activeNav": "الأطفال والعائلةChildren and Family"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\kids\\kids-375-dark-rtl.jpg"
+    },
+    {
+      "case": "kids",
+      "width": 360,
+      "height": 800,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 360,
+        "documentScrollWidth": 360,
+        "bodyScrollWidth": 360,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "a",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 85,
+            "left": -85,
+            "right": 32,
+            "width": 117
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 73,
+            "left": -73,
+            "right": -3,
+            "width": 70
+          },
+          {
+            "tag": "button",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 216,
+            "left": -216,
+            "right": -89,
+            "width": 127
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 118,
+            "left": -118,
+            "right": -101,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 116,
+            "left": -116,
+            "right": -102,
+            "width": 14
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 204,
+            "left": -204,
+            "right": -124,
+            "width": 80
+          },
+          {
+            "tag": "button",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 350,
+            "left": -350,
+            "right": -220,
+            "width": 130
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 249,
+            "left": -249,
+            "right": -232,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 248,
+            "left": -248,
+            "right": -234,
+            "width": 14
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 338,
+            "left": -338,
+            "right": -255,
+            "width": 83
+          },
+          {
+            "tag": "a",
+            "className": "_sectionLink_1aior_203 ",
+            "overflow": 481,
+            "left": -481,
+            "right": -354,
+            "width": 127
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 383,
+            "left": -383,
+            "right": -366,
+            "width": 17
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 377,
+            "left": -377,
+            "right": -368,
+            "width": 9
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 381,
+            "left": -381,
+            "right": -377,
+            "width": 4
+          },
+          {
+            "tag": "circle",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 373,
+            "left": -373,
+            "right": -368,
+            "width": 4
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+        "h1FontSize": "15px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/kids?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 471,
+        "loadMs": 471,
+        "transferredKB": 2315,
+        "decodedKB": 2364,
+        "resourceCount": 57,
+        "activeNav": "الأطفال والعائلةChildren and Family"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\kids\\kids-360-dark-rtl.jpg"
+    },
+    {
+      "case": "seerah",
+      "width": 1920,
+      "height": 1080,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1920,
+        "documentScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 19,
+            "left": -19,
+            "right": 1939,
+            "width": 1959
+          },
+          {
+            "tag": "div",
+            "className": "_heroGlow_gmvqg_195",
+            "overflow": 139,
+            "left": 845,
+            "right": 2059,
+            "width": 1214
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "السيرة النبوية",
+        "h1FontSize": "38.08px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/seerah?chapter=hijra-to-madinah&event=hijra-start&ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 776,
+        "loadMs": 780,
+        "transferredKB": 2341,
+        "decodedKB": 4699,
+        "resourceCount": 44,
+        "activeNav": "السيرة النبويةProphetic Biography"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\seerah\\seerah-1920-dark-rtl.jpg"
+    },
+    {
+      "case": "seerah",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 15,
+            "left": -15,
+            "right": 1455,
+            "width": 1469
+          },
+          {
+            "tag": "div",
+            "className": "_heroGlow_gmvqg_195",
+            "overflow": 94,
+            "left": 677,
+            "right": 1534,
+            "width": 857
+          },
+          {
+            "tag": "button",
+            "className": "_allChapters_gmvqg_893",
+            "overflow": 82,
+            "left": 1315,
+            "right": 1522,
+            "width": 207
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 70,
+            "left": 1495,
+            "right": 1510,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 60,
+            "left": 1496,
+            "right": 1500,
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 60,
+            "left": 1496,
+            "right": 1500,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 48,
+            "left": 1416,
+            "right": 1488,
+            "width": 72
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "السيرة النبوية",
+        "h1FontSize": "36.72px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/seerah?chapter=hijra-to-madinah&event=hijra-start&ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 465,
+        "loadMs": 465,
+        "transferredKB": 2341,
+        "decodedKB": 4699,
+        "resourceCount": 44,
+        "activeNav": "السيرة النبويةProphetic Biography"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\seerah\\seerah-1440-dark-rtl.jpg"
+    },
+    {
+      "case": "seerah",
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1280,
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 13,
+            "left": -13,
+            "right": 1293,
+            "width": 1306
+          },
+          {
+            "tag": "div",
+            "className": "_heroGlow_gmvqg_195",
+            "overflow": 80,
+            "left": 620,
+            "right": 1360,
+            "width": 741
+          },
+          {
+            "tag": "button",
+            "className": "_allChapters_gmvqg_893",
+            "overflow": 160,
+            "left": 1233,
+            "right": 1440,
+            "width": 207
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 148,
+            "left": 1413,
+            "right": 1428,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 138,
+            "left": 1415,
+            "right": 1418,
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 138,
+            "left": 1415,
+            "right": 1418,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 126,
+            "left": 1334,
+            "right": 1406,
+            "width": 72
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 47,
+            "left": 1245,
+            "right": 1327,
+            "width": 82
+          },
+          {
+            "tag": "img",
+            "className": "_exploreImage_gmvqg_2507",
+            "overflow": 41,
+            "left": -41,
+            "right": 232,
+            "width": 273
+          },
+          {
+            "tag": "a",
+            "className": "_exploreCard_gmvqg_2467",
+            "overflow": 100,
+            "left": -100,
+            "right": 26,
+            "width": 126
+          },
+          {
+            "tag": "span",
+            "className": "_exploreImageWrap_gmvqg_2507",
+            "overflow": 99,
+            "left": -99,
+            "right": 25,
+            "width": 124
+          },
+          {
+            "tag": "img",
+            "className": "_exploreImage_gmvqg_2507",
+            "overflow": 173,
+            "left": -173,
+            "right": 100,
+            "width": 273
+          },
+          {
+            "tag": "span",
+            "className": "_exploreImageShade_gmvqg_2551",
+            "overflow": 99,
+            "left": -99,
+            "right": 25,
+            "width": 124
+          },
+          {
+            "tag": "span",
+            "className": "_exploreCopy_gmvqg_2563",
+            "overflow": 99,
+            "left": -99,
+            "right": 25,
+            "width": 124
+          },
+          {
+            "tag": "span",
+            "className": "_exploreLabel_gmvqg_2579",
+            "overflow": 92,
+            "left": -92,
+            "right": 18,
+            "width": 110
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "السيرة النبوية",
+        "h1FontSize": "32.64px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/seerah?chapter=hijra-to-madinah&event=hijra-start&ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 496,
+        "loadMs": 496,
+        "transferredKB": 2341,
+        "decodedKB": 4699,
+        "resourceCount": 44,
+        "activeNav": "السيرة النبويةProphetic Biography"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\seerah\\seerah-1280-dark-rtl.jpg"
+    },
+    {
+      "case": "seerah",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1024,
+        "documentScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 10,
+            "left": -10,
+            "right": 1034,
+            "width": 1045
+          },
+          {
+            "tag": "div",
+            "className": "_heroGlow_gmvqg_195",
+            "overflow": 85,
+            "left": 363,
+            "right": 1109,
+            "width": 746
+          },
+          {
+            "tag": "button",
+            "className": "_allChapters_gmvqg_893",
+            "overflow": 160,
+            "left": 977,
+            "right": 1184,
+            "width": 207
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 148,
+            "left": 1157,
+            "right": 1172,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 138,
+            "left": 1159,
+            "right": 1162,
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 138,
+            "left": 1159,
+            "right": 1162,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 126,
+            "left": 1078,
+            "right": 1150,
+            "width": 72
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 47,
+            "left": 989,
+            "right": 1071,
+            "width": 82
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 71,
+            "left": -71,
+            "right": 47,
+            "width": 117
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 46,
+            "left": -46,
+            "right": 7,
+            "width": 53
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipCount_gmvqg_1053",
+            "overflow": 59,
+            "left": -59,
+            "right": -53,
+            "width": 5
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 237,
+            "left": -237,
+            "right": -76,
+            "width": 162
+          },
+          {
+            "tag": "span",
+            "className": "_stageIndex_gmvqg_1003",
+            "overflow": 109,
+            "left": -109,
+            "right": -88,
+            "width": 21
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 213,
+            "left": -213,
+            "right": -116,
+            "width": 97
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipCount_gmvqg_1053",
+            "overflow": 225,
+            "left": -225,
+            "right": -220,
+            "width": 5
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "السيرة النبوية",
+        "h1FontSize": "34.816px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/seerah?chapter=hijra-to-madinah&event=hijra-start&ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 507,
+        "loadMs": 507,
+        "transferredKB": 2341,
+        "decodedKB": 4699,
+        "resourceCount": 44,
+        "activeNav": "السيرة النبويةProphetic Biography"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\seerah\\seerah-1024-dark-rtl.jpg"
+    },
+    {
+      "case": "seerah",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 8,
+            "left": -8,
+            "right": 776,
+            "width": 784
+          },
+          {
+            "tag": "div",
+            "className": "_heroGlow_gmvqg_195",
+            "overflow": 63,
+            "left": 272,
+            "right": 831,
+            "width": 559
+          },
+          {
+            "tag": "button",
+            "className": "_allChapters_gmvqg_893",
+            "overflow": 290,
+            "left": 851,
+            "right": 1058,
+            "width": 207
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 278,
+            "left": 1031,
+            "right": 1046,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 268,
+            "left": 1033,
+            "right": 1036,
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 268,
+            "left": 1033,
+            "right": 1036,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 256,
+            "left": 952,
+            "right": 1024,
+            "width": 72
+          },
+          {
+            "tag": "small",
+            "className": "",
+            "overflow": 177,
+            "left": 863,
+            "right": 945,
+            "width": 82
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 78,
+            "left": 709,
+            "right": 846,
+            "width": 137
+          },
+          {
+            "tag": "span",
+            "className": "_stageIndex_gmvqg_1003",
+            "overflow": 66,
+            "left": 813,
+            "right": 834,
+            "width": 21
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 38,
+            "left": 734,
+            "right": 806,
+            "width": 72
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 75,
+            "left": -75,
+            "right": 75,
+            "width": 150
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 51,
+            "left": -51,
+            "right": 35,
+            "width": 86
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipCount_gmvqg_1053",
+            "overflow": 63,
+            "left": -63,
+            "right": -58,
+            "width": 5
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 197,
+            "left": -197,
+            "right": -80,
+            "width": 117
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "السيرة النبوية",
+        "h1FontSize": "27.2px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/seerah?chapter=hijra-to-madinah&event=hijra-start&ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 439,
+        "loadMs": 439,
+        "transferredKB": 2341,
+        "decodedKB": 4564,
+        "resourceCount": 43,
+        "activeNav": "السيرة النبويةProphetic Biography"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\seerah\\seerah-768-dark-rtl.jpg"
+    },
+    {
+      "case": "seerah",
+      "width": 430,
+      "height": 932,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 430,
+        "documentScrollWidth": 430,
+        "bodyScrollWidth": 430,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "div",
+            "className": "_heroGlow_gmvqg_195",
+            "overflow": 32,
+            "left": 153,
+            "right": 462,
+            "width": 309
+          },
+          {
+            "tag": "button",
+            "className": "_allChapters_gmvqg_893",
+            "overflow": 270,
+            "left": 588,
+            "right": 700,
+            "width": 112
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 261,
+            "left": 676,
+            "right": 691,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 251,
+            "left": 678,
+            "right": 681,
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 251,
+            "left": 678,
+            "right": 681,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 239,
+            "left": 597,
+            "right": 669,
+            "width": 72
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 153,
+            "left": 473,
+            "right": 583,
+            "width": 110
+          },
+          {
+            "tag": "span",
+            "className": "_stageIndex_gmvqg_1003",
+            "overflow": 144,
+            "left": 553,
+            "right": 574,
+            "width": 21
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 116,
+            "left": 482,
+            "right": 546,
+            "width": 64
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 38,
+            "left": 396,
+            "right": 468,
+            "width": 72
+          },
+          {
+            "tag": "span",
+            "className": "_stageIndex_gmvqg_1003",
+            "overflow": 29,
+            "left": 438,
+            "right": 459,
+            "width": 21
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 45,
+            "left": -45,
+            "right": 107,
+            "width": 152
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 36,
+            "left": -36,
+            "right": 70,
+            "width": 106
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 172,
+            "left": -172,
+            "right": -50,
+            "width": 122
+          },
+          {
+            "tag": "span",
+            "className": "_stageIndex_gmvqg_1003",
+            "overflow": 80,
+            "left": -80,
+            "right": -59,
+            "width": 21
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "السيرة النبوية",
+        "h1FontSize": "30.4px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/seerah?chapter=hijra-to-madinah&event=hijra-start&ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 468,
+        "loadMs": 473,
+        "transferredKB": 2341,
+        "decodedKB": 4699,
+        "resourceCount": 44,
+        "activeNav": "السيرة النبويةProphetic Biography"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\seerah\\seerah-430-dark-rtl.jpg"
+    },
+    {
+      "case": "seerah",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "div",
+            "className": "_heroGlow_gmvqg_195",
+            "overflow": 28,
+            "left": 139,
+            "right": 418,
+            "width": 279
+          },
+          {
+            "tag": "button",
+            "className": "_allChapters_gmvqg_893",
+            "overflow": 290,
+            "left": 568,
+            "right": 680,
+            "width": 112
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 281,
+            "left": 656,
+            "right": 671,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 271,
+            "left": 658,
+            "right": 661,
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 271,
+            "left": 658,
+            "right": 661,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 259,
+            "left": 577,
+            "right": 649,
+            "width": 72
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 173,
+            "left": 453,
+            "right": 563,
+            "width": 110
+          },
+          {
+            "tag": "span",
+            "className": "_stageIndex_gmvqg_1003",
+            "overflow": 164,
+            "left": 533,
+            "right": 554,
+            "width": 21
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 136,
+            "left": 462,
+            "right": 526,
+            "width": 64
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 58,
+            "left": 376,
+            "right": 448,
+            "width": 72
+          },
+          {
+            "tag": "span",
+            "className": "_stageIndex_gmvqg_1003",
+            "overflow": 49,
+            "left": 418,
+            "right": 439,
+            "width": 21
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 21,
+            "left": 385,
+            "right": 411,
+            "width": 26
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 65,
+            "left": -65,
+            "right": 87,
+            "width": 152
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 56,
+            "left": -56,
+            "right": 50,
+            "width": 106
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 192,
+            "left": -192,
+            "right": -70,
+            "width": 122
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "السيرة النبوية",
+        "h1FontSize": "28.08px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/seerah?chapter=hijra-to-madinah&event=hijra-start&ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 451,
+        "loadMs": 455,
+        "transferredKB": 2341,
+        "decodedKB": 4699,
+        "resourceCount": 44,
+        "activeNav": "السيرة النبويةProphetic Biography"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\seerah\\seerah-390-dark-rtl.jpg"
+    },
+    {
+      "case": "seerah",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 375,
+        "documentScrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "div",
+            "className": "_heroGlow_gmvqg_195",
+            "overflow": 27,
+            "left": 134,
+            "right": 402,
+            "width": 268
+          },
+          {
+            "tag": "button",
+            "className": "_allChapters_gmvqg_893",
+            "overflow": 298,
+            "left": 561,
+            "right": 673,
+            "width": 112
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 289,
+            "left": 649,
+            "right": 664,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 279,
+            "left": 651,
+            "right": 654,
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 279,
+            "left": 651,
+            "right": 654,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 267,
+            "left": 570,
+            "right": 642,
+            "width": 72
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 181,
+            "left": 446,
+            "right": 556,
+            "width": 110
+          },
+          {
+            "tag": "span",
+            "className": "_stageIndex_gmvqg_1003",
+            "overflow": 172,
+            "left": 526,
+            "right": 547,
+            "width": 21
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 144,
+            "left": 455,
+            "right": 519,
+            "width": 64
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 66,
+            "left": 369,
+            "right": 441,
+            "width": 72
+          },
+          {
+            "tag": "span",
+            "className": "_stageIndex_gmvqg_1003",
+            "overflow": 57,
+            "left": 411,
+            "right": 432,
+            "width": 21
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 29,
+            "left": 378,
+            "right": 404,
+            "width": 26
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 72,
+            "left": -72,
+            "right": 80,
+            "width": 152
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 63,
+            "left": -63,
+            "right": 43,
+            "width": 106
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 199,
+            "left": -199,
+            "right": -77,
+            "width": 122
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "السيرة النبوية",
+        "h1FontSize": "27px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/seerah?chapter=hijra-to-madinah&event=hijra-start&ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 469,
+        "loadMs": 477,
+        "transferredKB": 2341,
+        "decodedKB": 4699,
+        "resourceCount": 44,
+        "activeNav": "السيرة النبويةProphetic Biography"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\seerah\\seerah-375-dark-rtl.jpg"
+    },
+    {
+      "case": "seerah",
+      "width": 360,
+      "height": 800,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 360,
+        "documentScrollWidth": 360,
+        "bodyScrollWidth": 360,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "div",
+            "className": "_heroGlow_gmvqg_195",
+            "overflow": 25,
+            "left": 129,
+            "right": 385,
+            "width": 257
+          },
+          {
+            "tag": "button",
+            "className": "_allChapters_gmvqg_893",
+            "overflow": 305,
+            "left": 553,
+            "right": 665,
+            "width": 112
+          },
+          {
+            "tag": "svg",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 296,
+            "left": 641,
+            "right": 656,
+            "width": 15
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 286,
+            "left": 643,
+            "right": 646,
+            "width": 3
+          },
+          {
+            "tag": "path",
+            "className": "[object SVGAnimatedString]",
+            "overflow": 286,
+            "left": 643,
+            "right": 646,
+            "width": 3
+          },
+          {
+            "tag": "span",
+            "className": "",
+            "overflow": 274,
+            "left": 562,
+            "right": 634,
+            "width": 72
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 188,
+            "left": 438,
+            "right": 548,
+            "width": 110
+          },
+          {
+            "tag": "span",
+            "className": "_stageIndex_gmvqg_1003",
+            "overflow": 179,
+            "left": 518,
+            "right": 539,
+            "width": 21
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 151,
+            "left": 447,
+            "right": 511,
+            "width": 64
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 73,
+            "left": 361,
+            "right": 433,
+            "width": 72
+          },
+          {
+            "tag": "span",
+            "className": "_stageIndex_gmvqg_1003",
+            "overflow": 64,
+            "left": 403,
+            "right": 424,
+            "width": 21
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 36,
+            "left": 370,
+            "right": 396,
+            "width": 26
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 80,
+            "left": -80,
+            "right": 72,
+            "width": 152
+          },
+          {
+            "tag": "span",
+            "className": "_chapterChipTitle_gmvqg_1043",
+            "overflow": 71,
+            "left": -71,
+            "right": 35,
+            "width": 106
+          },
+          {
+            "tag": "button",
+            "className": "_chapterChip_gmvqg_895 ",
+            "overflow": 207,
+            "left": -207,
+            "right": -85,
+            "width": 122
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "السيرة النبوية",
+        "h1FontSize": "25.92px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/seerah?chapter=hijra-to-madinah&event=hijra-start&ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 461,
+        "loadMs": 465,
+        "transferredKB": 2341,
+        "decodedKB": 4699,
+        "resourceCount": 44,
+        "activeNav": "السيرة النبويةProphetic Biography"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\seerah\\seerah-360-dark-rtl.jpg"
+    },
+    {
+      "case": "hadith",
+      "width": 1920,
+      "height": 1080,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1920,
+        "documentScrollWidth": 1920,
+        "bodyScrollWidth": 1920,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 20,
+            "left": -20,
+            "right": 1940,
+            "width": 1959
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "الحديث الشريف",
+        "h1FontSize": "48px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/hadith?ceremony=0&sample=bukhari-1&collection=bukhari",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 463,
+        "loadMs": 470,
+        "transferredKB": 2395,
+        "decodedKB": 3193,
+        "resourceCount": 58,
+        "activeNav": "دار الحديثHadith Hall"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\hadith\\hadith-1920-dark-rtl.jpg"
+    },
+    {
+      "case": "hadith",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 15,
+            "left": -15,
+            "right": 1455,
+            "width": 1469
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "الحديث الشريف",
+        "h1FontSize": "44.64px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/hadith?ceremony=0&sample=bukhari-1&collection=bukhari",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 503,
+        "loadMs": 509,
+        "transferredKB": 2395,
+        "decodedKB": 3190,
+        "resourceCount": 58,
+        "activeNav": "دار الحديثHadith Hall"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\hadith\\hadith-1440-dark-rtl.jpg"
+    },
+    {
+      "case": "hadith",
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1280,
+        "documentScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 13,
+            "left": -13,
+            "right": 1293,
+            "width": 1306
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "الحديث الشريف",
+        "h1FontSize": "39.68px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/hadith?ceremony=0&sample=bukhari-1&collection=bukhari",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 482,
+        "loadMs": 483,
+        "transferredKB": 2395,
+        "decodedKB": 3190,
+        "resourceCount": 58,
+        "activeNav": "دار الحديثHadith Hall"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\hadith\\hadith-1280-dark-rtl.jpg"
+    },
+    {
+      "case": "hadith",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1024,
+        "documentScrollWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 10,
+            "left": -10,
+            "right": 1034,
+            "width": 1045
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "الحديث الشريف",
+        "h1FontSize": "31.744px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/hadith?ceremony=0&sample=bukhari-1&collection=bukhari",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 578,
+        "loadMs": 583,
+        "transferredKB": 2395,
+        "decodedKB": 3190,
+        "resourceCount": 58,
+        "activeNav": "دار الحديثHadith Hall"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\hadith\\hadith-1024-dark-rtl.jpg"
+    },
+    {
+      "case": "hadith",
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 768,
+        "documentScrollWidth": 768,
+        "bodyScrollWidth": 768,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 8,
+            "left": -8,
+            "right": 776,
+            "width": 784
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "الحديث الشريف",
+        "h1FontSize": "30.4px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/hadith?ceremony=0&sample=bukhari-1&collection=bukhari",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 516,
+        "loadMs": 522,
+        "transferredKB": 2395,
+        "decodedKB": 3190,
+        "resourceCount": 58,
+        "activeNav": "دار الحديثHadith Hall"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\hadith\\hadith-768-dark-rtl.jpg"
+    },
+    {
+      "case": "hadith",
+      "width": 430,
+      "height": 932,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 430,
+        "documentScrollWidth": 430,
+        "bodyScrollWidth": 430,
+        "horizontalOverflow": 0,
+        "offenders": []
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "الحديث الشريف",
+        "h1FontSize": "30.4px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/hadith?ceremony=0&sample=bukhari-1&collection=bukhari",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 511,
+        "loadMs": 512,
+        "transferredKB": 2395,
+        "decodedKB": 3190,
+        "resourceCount": 58,
+        "activeNav": "دار الحديثHadith Hall"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\hadith\\hadith-430-dark-rtl.jpg"
+    },
+    {
+      "case": "hadith",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "horizontalOverflow": 0,
+        "offenders": []
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "الحديث الشريف",
+        "h1FontSize": "30.4px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/hadith?ceremony=0&sample=bukhari-1&collection=bukhari",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 458,
+        "loadMs": 464,
+        "transferredKB": 2395,
+        "decodedKB": 3190,
+        "resourceCount": 58,
+        "activeNav": "دار الحديثHadith Hall"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\hadith\\hadith-390-dark-rtl.jpg"
+    },
+    {
+      "case": "hadith",
+      "width": 375,
+      "height": 812,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 375,
+        "documentScrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "horizontalOverflow": 0,
+        "offenders": []
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "الحديث الشريف",
+        "h1FontSize": "30.4px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/hadith?ceremony=0&sample=bukhari-1&collection=bukhari",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 497,
+        "loadMs": 497,
+        "transferredKB": 2395,
+        "decodedKB": 3190,
+        "resourceCount": 58,
+        "activeNav": "دار الحديثHadith Hall"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\hadith\\hadith-375-dark-rtl.jpg"
+    },
+    {
+      "case": "hadith",
+      "width": 360,
+      "height": 800,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 360,
+        "documentScrollWidth": 360,
+        "bodyScrollWidth": 360,
+        "horizontalOverflow": 0,
+        "offenders": []
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "الحديث الشريف",
+        "h1FontSize": "30.4px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3300/hadith?ceremony=0&sample=bukhari-1&collection=bukhari",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 466,
+        "loadMs": 467,
+        "transferredKB": 2395,
+        "decodedKB": 3190,
+        "resourceCount": 58,
+        "activeNav": "دار الحديثHadith Hall"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-final-20261213\\hadith\\hadith-360-dark-rtl.jpg"
+    }
+  ],
+  "axe": [
+    {
+      "case": "home",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "case": "home",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "case": "quran",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "case": "quran",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "case": "kids",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "case": "kids",
+      "width": 390,
+      "violations": []
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [
+    {
+      "case": "quran",
+      "width": 1920,
+      "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/001.mp3",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "case": "quran",
+      "width": 1440,
+      "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/001.mp3",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "case": "quran",
+      "width": 1280,
+      "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/001.mp3",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "case": "quran",
+      "width": 1024,
+      "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/001.mp3",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "case": "quran",
+      "width": 768,
+      "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/001.mp3",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "case": "quran",
+      "width": 430,
+      "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/001.mp3",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "case": "quran",
+      "width": 390,
+      "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/001.mp3",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "case": "quran",
+      "width": 375,
+      "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/001.mp3",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "case": "quran",
+      "width": 360,
+      "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/001.mp3",
+      "failure": "net::ERR_ABORTED"
+    }
+  ]
+}

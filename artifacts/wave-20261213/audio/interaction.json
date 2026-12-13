@@ -1,0 +1,43 @@
+{
+  "total": 19,
+  "target": "ورش عن نافع - مرتل",
+  "filtered": {
+    "shown": 11,
+    "readings": [
+      "ورش عن نافع - مرتل"
+    ]
+  },
+  "speedApplied": {
+    "rate": 1.5,
+    "stored": {
+      "volume": 0.78,
+      "repeat": false,
+      "speed": 1.5,
+      "reciterKey": "1:1"
+    }
+  },
+  "afterPlay": {
+    "paused": false,
+    "time": 3.1,
+    "rate": 1.5
+  },
+  "segment": {
+    "supported": true,
+    "loopEnabled": true,
+    "loopText": "تكرار المقطع",
+    "before": 8,
+    "after": 5,
+    "looped": true
+  },
+  "persisted": {
+    "stored": {
+      "volume": 0.78,
+      "repeat": false,
+      "speed": 1.5,
+      "reciterKey": "1:1"
+    },
+    "rate": 1.5,
+    "selected": "1.5"
+  },
+  "errors": []
+}

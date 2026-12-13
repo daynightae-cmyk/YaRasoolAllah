@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-12-13T09:25:00.662Z",
+  "build": "vite production build (dist/public)",
+  "definition": "JS referenced by dist/public/index.html (module entry + modulepreload), gzip level 9",
+  "initialJsGzipKB": 233.2,
+  "initialCssGzipKB": 53,
+  "budgetJsGzipKB": 300,
+  "withinBudget": true,
+  "files": [
+    {
+      "file": "assets/index-Cs_3c3OS.js",
+      "rawBytes": 612198,
+      "gzipBytes": 182057
+    },
+    {
+      "file": "assets/vendor-query-Da6fSt7V.js",
+      "rawBytes": 44361,
+      "gzipBytes": 13693
+    },
+    {
+      "file": "assets/vendor-react-C6cnh3pn.js",
+      "rawBytes": 133966,
+      "gzipBytes": 43088
+    },
+    {
+      "file": "assets/index-Cyx0MhUK.css",
+      "rawBytes": 327266,
+      "gzipBytes": 54314
+    }
+  ],
+  "deferredHeavyChunks": [
+    {
+      "file": "quranCorpus-*.js",
+      "gzipKB": 266.6,
+      "note": "Tanzil Uthmani corpus, imported dynamically by quranService only when verse text is requested; also used by the server seed."
+    },
+    {
+      "file": "three-runtime-*.js + three.core-*.js",
+      "gzipKB": 199.3,
+      "note": "Lazy door simulation (SectionEntry3D -> DoorSimulation3D); never part of the entry chunk, loaded after first paint on a first visit."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "runId": "audio-b1",
+  "base": "http://127.0.0.1:3200",
+  "capturedAt": "2026-12-13T09:07:23.946Z",
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "results": [
+    {
+      "case": "audio",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "img",
+            "className": "_plate_1jh6v_35",
+            "overflow": 15,
+            "left": -15,
+            "right": 1455,
+            "width": 1470
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "عالم من التلاوة والصوت",
+        "h1FontSize": "41.6px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3200/audio?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 10801,
+        "loadMs": 11566,
+        "transferredKB": 8582,
+        "decodedKB": 8578,
+        "resourceCount": 137,
+        "activeNav": "الصوت والتلاواتAudio and Recitations"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-audio-b1\\audio\\audio-1440-dark-rtl.jpg"
+    },
+    {
+      "case": "audio",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "overflow": {
+        "viewportWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "horizontalOverflow": 0,
+        "offenders": [
+          {
+            "tag": "select",
+            "className": "",
+            "overflow": 142,
+            "left": -142,
+            "right": 338,
+            "width": 481
+          }
+        ]
+      },
+      "metrics": {
+        "title": "يا رسول الله ﷺ",
+        "h1": "عالم من التلاوة والصوت",
+        "h1FontSize": "30.4px",
+        "h1FontFamily": "Amiri, \"Traditional Arabic\", \"Noto Naskh Arabic\", serif",
+        "location": "http://127.0.0.1:3200/audio?ceremony=0",
+        "theme": "dark",
+        "lang": "ar",
+        "domContentLoadedMs": 524,
+        "loadMs": 1064,
+        "transferredKB": 8582,
+        "decodedKB": 8578,
+        "resourceCount": 138,
+        "activeNav": "الصوت والتلاواتAudio and Recitations"
+      },
+      "screenshot": "K:\\Knoux Projects\\YaRasoolAllah\\_worktrees\\green-production\\artifacts\\wave-visual-audio-b1\\audio\\audio-390-dark-rtl.jpg"
+    }
+  ],
+  "axe": [],
+  "consoleErrors": [],
+  "failedRequests": [
+    {
+      "case": "audio",
+      "width": 1440,
+      "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/001.mp3",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "case": "audio",
+      "width": 390,
+      "url": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/001.mp3",
+      "failure": "net::ERR_ABORTED"
+    }
+  ]
+}
