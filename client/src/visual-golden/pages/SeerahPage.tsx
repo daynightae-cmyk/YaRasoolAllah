@@ -63,6 +63,7 @@ import {
   SEERAH_CONTENT_STATUS,
   SEERAH_COUNTS,
   buildSeerahSelectionUrl,
+  chooseSeerahEvent,
   resolveSeerahSelection,
 } from "@/visual-golden/services/seerah";
 import { getSeerahScene } from "@/visual-golden/services/seerah-scene";
@@ -77,9 +78,11 @@ import {
 } from "@/visual-golden/services/seerah-live";
 import { SEERAH_JOURNEY_STOPS } from "@/visual-golden/services/seerah-journey";
 import {
+  SEERAH_GRAPH,
   SEERAH_GRAPH_COUNTS,
   SEERAH_GRAPH_DEFERRED,
   getSeerahEventNode,
+  type SeerahGraphEventNode,
 } from "@/visual-golden/services/seerah-graph";
 import { workRegistry } from "@shared/knowledge-registry";
 import { RELATIONSHIP_GROUPS, RELATIONSHIP_PEOPLE } from "@/visual-golden/data/relationships";
@@ -103,6 +106,10 @@ const SEERAH_GOVERNED_WORK_IDS = [
 const SEERAH_GOVERNED_WORKS = workRegistry.filter((work) =>
   SEERAH_GOVERNED_WORK_IDS.includes(work.workId),
 );
+
+function findGraphEvent(key: string): SeerahGraphEventNode | null {
+  return SEERAH_GRAPH.events.find((event) => event.key === key) ?? null;
+}
 
 function safeReadRead(): string[] {
   try {
@@ -175,12 +182,11 @@ export function SeerahPage() {
   const index = Math.max(0, CHAPTERS.findIndex((chapter) => chapter.id === selection.chapterId));
   const chapter = CHAPTERS[index] ?? CHAPTERS[0];
   const events = chapter.timelineEvents ?? [];
-  const selectedEvent =
-    overlay?.kind === "chapter" && overlay.eventIndex !== null
-      ? events[overlay.eventIndex] ?? null
-      : null;
+  const selectedEvent = events.find((event) => event.id === selection.eventId) ?? null;
   const eventNode = selectedEvent ? getSeerahEventNode(chapter.id, selectedEvent.id) : undefined;
   const place = eventNode?.place ?? null;
+  const previousEvent = eventNode?.previousKey ? findGraphEvent(eventNode.previousKey) : null;
+  const nextEvent = eventNode?.nextKey ? findGraphEvent(eventNode.nextKey) : null;
   const chapterStage: SeerahLiveStage | null =
     SEERAH_LIVE_STAGES.find((stage) => stage.stop.chapterId === chapter.id) ?? null;
   const chapterScene = getSeerahScene(chapter.id);
@@ -234,11 +240,11 @@ export function SeerahPage() {
     if (renderedParams.toString() !== currentParams.toString()) return;
     const canonicalUrl = buildSeerahSelectionUrl(window.location.href, {
       chapterId: chapter.id,
-      eventId: "",
+      eventId: selection.eventId,
     });
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (canonicalUrl !== currentUrl) navigate(canonicalUrl, { replace: true });
-  }, [chapter.id, navigate, search]);
+  }, [chapter.id, navigate, search, selection.eventId]);
 
   // Reading progress stays measured from the local ledger; the resume target
   // carries the selected station so "continue" returns to the same event.
@@ -306,8 +312,29 @@ export function SeerahPage() {
 
   const openJourney = () => setOverlay({ kind: "journey" });
   const openPassport = () => setOverlay({ kind: "passport" });
-  const openChapter = (eventIndex: number | null = null) =>
-    setOverlay({ kind: "chapter", eventIndex });
+
+  // The selected station is URL-driven like the rest of the Seerah surface: a
+  // station click writes `?chapter=…&event=…`, so the detail is shareable,
+  // resumable and returns from the Atlas unchanged.
+  const selectEvent = useCallback(
+    (eventId: string) => {
+      navigate(
+        buildSeerahSelectionUrl(
+          window.location.href,
+          chooseSeerahEvent(CHAPTERS, chapter.id, eventId),
+        ),
+      );
+    },
+    [chapter.id, navigate],
+  );
+
+  const openChapter = (eventIndex: number | null = null) => {
+    if (eventIndex !== null && events[eventIndex]) {
+      selectEvent(events[eventIndex].id);
+      return;
+    }
+    setOverlay({ kind: "chapter", eventIndex: null });
+  };
 
   const exploreCards: ExploreCard[] = [
     {
@@ -675,10 +702,14 @@ export function SeerahPage() {
             <h3>في هذا الفصل</h3>
             <span>{events.length} محطات</span>
           </header>
-          <ol className={styles.stationList}>
+          <ol className={styles.stationList} aria-label="محطات الفصل">
             {events.slice(0, 5).map((event, eventIndex) => (
               <li key={event.id}>
-                <button type="button" onClick={() => openChapter(eventIndex)}>
+                <button
+                  type="button"
+                  onClick={() => openChapter(eventIndex)}
+                  aria-pressed={selectedEvent?.id === event.id}
+                >
                   <span className={styles.stationIndex}>{String(eventIndex + 1).padStart(2, "0")}</span>
                   <span className={styles.stationTitle}>{event.title}</span>
                   <ChevronLeft size={13} aria-hidden />
@@ -691,6 +722,138 @@ export function SeerahPage() {
             <ListTree size={14} aria-hidden /> عرض تفاصيل الفصل
           </button>
         </article>
+
+        {selectedEvent ? (
+          <div className={styles.eventStage} data-visual="seerah-event-stage">
+            <article
+              className={styles.eventDetail}
+              aria-label="تفاصيل المحطة المختارة"
+              aria-live="polite"
+            >
+              <header className={styles.eventHead}>
+                <div>
+                  <span className={styles.eventLabel}>بيئة المكان — مشهد توضيحي غير تاريخي</span>
+                  <h3 data-visual="seerah-event-title">{selectedEvent.title}</h3>
+                  <p className={styles.eventEra}>{selectedEvent.date}</p>
+                </div>
+                <div className={styles.eventExits}>
+                  {place ? (
+                    <Link
+                      href={`/atlas?place=${encodeURIComponent(place.nodeId)}`}
+                      className={styles.eventLink}
+                    >
+                      <Map size={13} aria-hidden /> {place.name} في الأطلس
+                    </Link>
+                  ) : null}
+                  <Link
+                    href={`/seerah/database?event=${encodeURIComponent(selectedEvent.id)}`}
+                    className={styles.eventLink}
+                  >
+                    <Database size={13} aria-hidden /> سجل المحطة الكامل
+                  </Link>
+                </div>
+              </header>
+
+              <p className={styles.eventText}>{selectedEvent.description}</p>
+              <dl className={styles.eventFacts}>
+                <div>
+                  <dt>التاريخ الوارد</dt>
+                  <dd>{selectedEvent.date}</dd>
+                </div>
+                <div>
+                  <dt>دقة التاريخ</dt>
+                  <dd>غير موثقة في بيانات المحطة</dd>
+                </div>
+                <div>
+                  <dt>الموضع المذكور</dt>
+                  <dd>{selectedEvent.location || "غير مسجل"}</dd>
+                </div>
+              </dl>
+
+              {place ? null : (
+                <p className={styles.eventCaveat}>
+                  الموضع «{eventNode?.locationText ?? "غير مسجل"}» خارج المواضع التخطيطية المعتمدة، فلا رابط خريطة له.
+                </p>
+              )}
+
+              {eventNode ? (
+                <section
+                  className={styles.graph}
+                  data-visual="seerah-event-graph"
+                  aria-label="علاقات المحطة المسجلة"
+                >
+                  <h3>علاقات المحطة في البنية التحريرية المحلية</h3>
+                  <ul className={styles.graphList} data-graph-relations>
+                    <li>
+                      <span>الفصل الحاوي</span>
+                      <strong>
+                        مرحلة {chapter.order} · {chapter.title}
+                      </strong>
+                    </li>
+                    <li>
+                      <span>الموضع</span>
+                      <strong>
+                        {eventNode.place
+                          ? `${eventNode.place.name} · موضع تخطيطي`
+                          : "غير مرتبط بموضع تخطيطي"}
+                      </strong>
+                    </li>
+                    <li>
+                      <span>الترتيب داخل الفصل</span>
+                      <strong>
+                        {previousEvent ? "تسبقها محطة مسجّلة" : "أول محطة في الفصل"}
+                        {" · "}
+                        {nextEvent ? "يليها محطة مسجّلة" : "آخر محطة في الفصل"}
+                      </strong>
+                    </li>
+                    <li>
+                      <span>فصول مرتبطة مسجّلة</span>
+                      <strong>{SEERAH_GRAPH_COUNTS.chapters} فصلًا في الشبكة المسجّلة</strong>
+                    </li>
+                  </ul>
+                  <div className={styles.graphNav}>
+                    {previousEvent ? (
+                      <button
+                        type="button"
+                        className={styles.graphButton}
+                        onClick={() => selectEvent(previousEvent.eventId)}
+                      >
+                        <ChevronRight size={13} aria-hidden /> {previousEvent.title}
+                      </button>
+                    ) : null}
+                    {nextEvent ? (
+                      <button
+                        type="button"
+                        className={styles.graphButton}
+                        onClick={() => selectEvent(nextEvent.eventId)}
+                      >
+                        {nextEvent.title} <ChevronLeft size={13} aria-hidden />
+                      </button>
+                    ) : null}
+                  </div>
+                  <p className={styles.graphLabel}>
+                    الروابط أعلاه مبنية على الترتيب السردي المسجّل للمحطات — ترتيب سردي لا تقويم تاريخي.
+                  </p>
+                  <div className={styles.graphDeferred} data-graph-deferred>
+                    <h4>علاقات غير مسجّلة في البنية الحالية</h4>
+                    <ul>
+                      {SEERAH_GRAPH_DEFERRED.map((relation) => (
+                        <li key={relation.kind}>
+                          <strong>{relation.label}</strong>
+                          <span>{relation.reason}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p>
+                      {SEERAH_GRAPH_COUNTS.events} محطة · {SEERAH_GRAPH_COUNTS.edges} علاقة مسجّلة ·{" "}
+                      {SEERAH_GRAPH_COUNTS.deferredKinds} أنواع علاقات مؤجّلة
+                    </p>
+                  </div>
+                </section>
+              ) : null}
+            </article>
+          </div>
+        ) : null}
       </section>
 
       {/* ================= EXPLORE RAIL ================= */}
