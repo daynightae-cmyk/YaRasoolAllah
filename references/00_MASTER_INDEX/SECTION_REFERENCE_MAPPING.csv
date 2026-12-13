@@ -1,0 +1,14 @@
+﻿section_id,section,route,state,approved_reference,parity_label,priority,evidence_and_status
+REF-01,Home / The Living Seerah,/,default,01_home_living_seerah.png,home,P1,approved; byte-identical to RAR + K:\New Folder; coarse similarity 81.1; main bodyH 3080 (scroll) violates the no-scroll directive; WIP alternate preserved
+REF-02,Sources / Archive Treasury,/sources,default,02_sources_archive.png,sources,P0,approved; byte-identical; coarse 76.2; main bodyH 941; WIP no-scroll branch test-green (fd29baf8) pending visual approval
+REF-03,Quran / Knowledge Chamber,/quran,default,03_quran_chamber.png,quran,P0,approved; byte-identical; coarse 74.1; 114/6236 served
+REF-04,Hadith / Wisdom Hall,/hadith,default,04_hadith_hall.png,hadith,P0,approved; byte-identical; coarse 75.7 but capture was an error state; DB holds 4 samples; fullCorpusAvailable=false
+REF-05,Seerah / Madinah,/seerah,chapter=madinah,05_seerah_madinah.png,seerah-madinah,P1,approved; byte-identical; coarse 75.0; no 90/100 verdict
+REF-06,Seerah / Hijrah World,/seerah/world,scene=hijrah-road&view=entry,06_seerah_hijrah.png,seerah-hijrah,P1,approved; byte-identical; coarse 68.4 (lowest); scene composition/material gap
+REF-07,Seerah / Ghazawat,/seerah,chapter=ghazawat,07_seerah_ghazawat.png,seerah-ghazawat,P1,approved; byte-identical; coarse 78.5; main bodyH 6047 (scroll)
+REF-08,Atlas / Interactive,/atlas,default,08_interactive_atlas.png,atlas,P1,approved; byte-identical; coarse 72.3; no verdict
+REF-09,Seerah / Timeline,/seerah,timeline state,09_seerah_timeline.png,seerah-timeline,P1,approved; byte-identical; coarse 73.2; route/state not distinct
+REF-10,Personalities / Relationships,/relationships,default,10_seerah_personalities.png,personalities,P1,approved; byte-identical; coarse 69.7; main bodyH 1320 (scroll)
+REF-11,Children / Family Portal (historical),/kids,default,11_children_interactive_portal.png,kids,P1-historical,approved historical baseline; visually identical to OWNER_PACK 01_PRIMARY_UI/08_children (MAD 0.0); superseded for /kids by the owner directive of 2026-12-11; retain as history
+KIDS-YRA,Children / Vivid World (current target),/kids,default,K:\Knoux Projects\YaRasoolAllah\YRA_ULTIMATE_MULTIPLATFORM_PACK\YRA_REFERENCE_PACK\01_PRIMARY_UI\08_children.png,kids,P0-target,owner directive 2026-12-11: 'اريد هوه هي المرجع تماما وكل قسم ليس لها سكرول ... باقي محتوي القسم داخل البلوك'; latest attachment SHA D4A33543...; differs from REF-11 (downscaled MAD 76.03); implement /kids against this and keep content inside its panels
+REF-04C,Noor / Media Theatre,/noor,default,../candidates/04_noor_media_theatre.png,,P2,"candidate only, not approved; do not claim approved"
