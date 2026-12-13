@@ -2246,3 +2246,198 @@
     transform: scale(2.2);
   }
 }
+
+/* ------------------------------------------------------------------ *
+ * Reader addendum — the honest editorial notice, the recorded event
+ * relations graph and the governed works rail. They live inside the
+ * chapter dialog so the hub itself stays one viewport.
+ * ------------------------------------------------------------------ */
+.readerNotice {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  line-height: 1.85;
+  color: var(--text-muted);
+}
+
+.readerFacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+}
+
+.readerFacts > div {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border-panel);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+
+.readerFacts dt {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.readerFacts dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+.eventCaveat {
+  margin: 0.7rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.9;
+  color: var(--gold-300);
+}
+
+.graph {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  background: var(--bg-card);
+  overflow-wrap: anywhere;
+}
+
+.graph h3 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.graphList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.graphList li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-panel);
+}
+
+.graphList li span {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.graphList li strong {
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+.graphLabel {
+  margin: 0.7rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.graphDeferred {
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border-gold);
+}
+
+.graphDeferred h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.84rem;
+  color: var(--gold-300);
+}
+
+.graphDeferred ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.graphDeferred li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.74rem;
+}
+
+.graphDeferred li strong {
+  color: var(--text-primary);
+}
+
+.graphDeferred li span {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.graphDeferred p {
+  margin: 0.6rem 0 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.governedWorks {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  background: var(--bg-card);
+}
+
+.governedWorks h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.governedNote {
+  margin: 0 0 0.7rem;
+  font-size: 0.72rem;
+  line-height: 1.9;
+  color: var(--text-muted);
+}
+
+.governedWorkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.governedWorkList a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-panel);
+  text-decoration: none;
+}
+
+.governedWorkList small {
+  font-size: 0.66rem;
+  color: var(--gold-300);
+  overflow-wrap: anywhere;
+}
+
+.governedWorkList strong {
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+.governedWorkList span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}

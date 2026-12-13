@@ -51,6 +51,8 @@ import {
   ScrollText,
   Shield,
   Sparkles,
+  Users,
+  Clapperboard,
   X,
 } from "lucide-react";
 import { art } from "@/visual-golden/mock/art";
@@ -58,6 +60,7 @@ import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
 import {
   CHAPTERS,
+  SEERAH_CONTENT_STATUS,
   SEERAH_COUNTS,
   buildSeerahSelectionUrl,
   resolveSeerahSelection,
@@ -73,12 +76,33 @@ import {
   type SeerahLiveStage,
 } from "@/visual-golden/services/seerah-live";
 import { SEERAH_JOURNEY_STOPS } from "@/visual-golden/services/seerah-journey";
+import {
+  SEERAH_GRAPH_COUNTS,
+  SEERAH_GRAPH_DEFERRED,
+  getSeerahEventNode,
+} from "@/visual-golden/services/seerah-graph";
+import { workRegistry } from "@shared/knowledge-registry";
+import { RELATIONSHIP_GROUPS, RELATIONSHIP_PEOPLE } from "@/visual-golden/data/relationships";
 import { SeerahJourneyTheatre } from "@/visual-golden/components/seerah/SeerahJourneyTheatre";
 import { SeerahTravelPassport } from "@/visual-golden/components/seerah/SeerahTravelPassport";
 import styles from "./SeerahPage.module.css";
 
 const READ_KEY = "seerah-read-chapters-v1";
-const DEFAULT_HUB_CHAPTER = "prophethood-beginning";
+
+/**
+ * The governed works behind the Seerah material. The registry is the only
+ * source of the digital-version state: a work whose digital version is not
+ * pinned says so, instead of borrowing an identifier from a similar work.
+ */
+const SEERAH_GOVERNED_WORK_IDS = [
+  "work-ibn-hisham-sira",
+  "work-ibn-sad-tabaqat",
+  "work-waqidi-maghazi",
+  "work-sadi-tafsir",
+];
+const SEERAH_GOVERNED_WORKS = workRegistry.filter((work) =>
+  SEERAH_GOVERNED_WORK_IDS.includes(work.workId),
+);
 
 function safeReadRead(): string[] {
   try {
@@ -147,13 +171,16 @@ export function SeerahPage() {
   const [read, setRead] = useState<string[]>(() => safeReadRead());
   const [overlay, setOverlay] = useState<Overlay | null>(null);
 
-  const selection = useMemo(
-    () => resolveSeerahSelection(CHAPTERS, search, DEFAULT_HUB_CHAPTER),
-    [search],
-  );
+  const selection = useMemo(() => resolveSeerahSelection(CHAPTERS, search), [search]);
   const index = Math.max(0, CHAPTERS.findIndex((chapter) => chapter.id === selection.chapterId));
   const chapter = CHAPTERS[index] ?? CHAPTERS[0];
   const events = chapter.timelineEvents ?? [];
+  const selectedEvent =
+    overlay?.kind === "chapter" && overlay.eventIndex !== null
+      ? events[overlay.eventIndex] ?? null
+      : null;
+  const eventNode = selectedEvent ? getSeerahEventNode(chapter.id, selectedEvent.id) : undefined;
+  const place = eventNode?.place ?? null;
   const chapterStage: SeerahLiveStage | null =
     SEERAH_LIVE_STAGES.find((stage) => stage.stop.chapterId === chapter.id) ?? null;
   const chapterScene = getSeerahScene(chapter.id);
@@ -213,22 +240,25 @@ export function SeerahPage() {
     if (canonicalUrl !== currentUrl) navigate(canonicalUrl, { replace: true });
   }, [chapter.id, navigate, search]);
 
-  // Reading progress stays measured from the local ledger.
+  // Reading progress stays measured from the local ledger; the resume target
+  // carries the selected station so "continue" returns to the same event.
   useEffect(() => {
     recordReadingProgress({
       id: "seerah",
       surface: "seerah",
-      path: `/seerah?chapter=${encodeURIComponent(chapter.id)}`,
+      path: buildSeerahSelectionUrl(window.location.href, selection),
       titleAr: "السيرة النبوية",
       titleEn: "Prophetic Biography",
-      locationAr: `الفصل ${chapter.order}: ${chapter.title}`,
+      locationAr: selectedEvent
+        ? `الفصل ${chapter.order}: ${chapter.title} · ${selectedEvent.title}`
+        : `الفصل ${chapter.order}: ${chapter.title}`,
       locationEn: `Chapter ${chapter.order}: ${chapter.title}`,
       completed: readCount,
       total: CHAPTERS.length,
       unitAr: "فصلًا",
       unitEn: "chapters",
     });
-  }, [chapter.id, chapter.order, chapter.title, readCount, recordReadingProgress]);
+  }, [chapter.id, chapter.order, chapter.title, selectedEvent?.id, selectedEvent?.title, selection, readCount, recordReadingProgress]);
 
   // Bring the active chapter chip into view without scrolling the page.
   useEffect(() => {
@@ -705,6 +735,62 @@ export function SeerahPage() {
               </Link>
             );
           })}
+          <Link href="/relationships" className={styles.exploreCard}>
+            <span className={styles.exploreImageWrap}>
+              <img
+                src={seerahWorldPlate("makkah-before-islam")}
+                alt=""
+                className={styles.exploreImage}
+                loading="lazy"
+              />
+              <span className={styles.exploreImageShade} aria-hidden />
+            </span>
+            <span className={styles.exploreCopy}>
+              <span className={styles.exploreLabel}>
+                <Users size={13} aria-hidden />
+                الشخصيات والعلاقات
+              </span>
+              <small>
+                {RELATIONSHIP_PEOPLE.length} شخصية في {RELATIONSHIP_GROUPS.length} مجموعات — خريطة نصّية بلا تصوير
+              </small>
+            </span>
+          </Link>
+          <Link href="/noor" className={styles.exploreCard}>
+            <span className={styles.exploreImageWrap}>
+              <img
+                src={seerahWorldPlate("hira")}
+                alt=""
+                className={styles.exploreImage}
+                loading="lazy"
+              />
+              <span className={styles.exploreImageShade} aria-hidden />
+            </span>
+            <span className={styles.exploreCopy}>
+              <span className={styles.exploreLabel}>
+                <Clapperboard size={13} aria-hidden />
+                مسرح النور
+              </span>
+              <small>قاعة مستقلة للمواد المرئية الموثقة وحالة حقوقها ومراجعتها</small>
+            </span>
+          </Link>
+          <Link href="/seerah/aws" className={styles.exploreCard} data-visual="seerah-explore-aws">
+            <span className={styles.exploreImageWrap}>
+              <img
+                src={seerahWorldPlate("madinah-walk")}
+                alt=""
+                className={styles.exploreImage}
+                loading="lazy"
+              />
+              <span className={styles.exploreImageShade} aria-hidden />
+            </span>
+            <span className={styles.exploreCopy}>
+              <span className={styles.exploreLabel}>
+                <Users size={13} aria-hidden />
+                قبيلة الأوس
+              </span>
+              <small>أعلامها وأحداثها ومصادرها من سجل القاعدة نفسه — بلا نسب مُختلق</small>
+            </span>
+          </Link>
         </div>
       </section>
 
@@ -762,6 +848,7 @@ export function SeerahPage() {
                       <span>
                         {events.length} محطات مسجّلة{placeAr ? ` · ${placeAr}` : ""}
                       </span>
+                      <p className={styles.readerNotice}>{SEERAH_CONTENT_STATUS.noticeAr}</p>
                     </header>
 
                     {overlay.eventIndex !== null && events[overlay.eventIndex] ? (
@@ -774,6 +861,20 @@ export function SeerahPage() {
                             : ""}
                         </p>
                         <p>{events[overlay.eventIndex].description}</p>
+                        <dl className={styles.readerFacts}>
+                          <div>
+                            <dt>التاريخ الوارد</dt>
+                            <dd>{events[overlay.eventIndex].date}</dd>
+                          </div>
+                          <div>
+                            <dt>دقة التاريخ</dt>
+                            <dd>غير موثقة في بيانات المحطة</dd>
+                          </div>
+                          <div>
+                            <dt>الموضع المذكور</dt>
+                            <dd>{events[overlay.eventIndex].location || "غير مسجل"}</dd>
+                          </div>
+                        </dl>
                         <div className={styles.readerActions}>
                           <button
                             type="button"
@@ -782,34 +883,122 @@ export function SeerahPage() {
                           >
                             <ArrowLeft size={14} aria-hidden /> كل محطات الفصل
                           </button>
+                          {place ? (
+                            <Link
+                              href={`/atlas?place=${encodeURIComponent(place.nodeId)}`}
+                              className={styles.readerLink}
+                            >
+                              <Map size={14} aria-hidden /> {place.name} في الأطلس
+                            </Link>
+                          ) : null}
                           <Link href="/seerah/database" className={styles.readerLink}>
                             <Database size={14} aria-hidden /> قاعدة السيرة
                           </Link>
                         </div>
+
+                        {place ? null : (
+                          <p className={styles.eventCaveat}>
+                            الموضع «{eventNode?.locationText ?? "غير مسجل"}» خارج المواضع التخطيطية المعتمدة، فلا رابط خريطة له.
+                          </p>
+                        )}
+
+                        {eventNode ? (
+                          <section
+                            className={styles.graph}
+                            data-visual="seerah-event-graph"
+                            aria-label="علاقات المحطة المسجلة"
+                          >
+                            <h3>علاقات المحطة في البنية التحريرية المحلية</h3>
+                            <ul className={styles.graphList} data-graph-relations>
+                              <li>
+                                <span>الفصل الحاوي</span>
+                                <strong>
+                                  مرحلة {chapter.order} · {chapter.title}
+                                </strong>
+                              </li>
+                              <li>
+                                <span>الموضع</span>
+                                <strong>
+                                  {eventNode.place
+                                    ? `${eventNode.place.name} · موضع تخطيطي`
+                                    : "غير مرتبط بموضع تخطيطي"}
+                                </strong>
+                              </li>
+                              <li>
+                                <span>الترتيب داخل الفصل</span>
+                                <strong>
+                                  المحطة {overlay.eventIndex + 1} من {events.length}
+                                </strong>
+                              </li>
+                            </ul>
+                            <p className={styles.graphLabel}>
+                              الروابط أعلاه مبنية على الترتيب السردي المسجّل للمحطات — ترتيب سردي لا تقويم تاريخي.
+                            </p>
+                            <div className={styles.graphDeferred} data-graph-deferred>
+                              <h4>علاقات غير مسجّلة في البنية الحالية</h4>
+                              <ul>
+                                {SEERAH_GRAPH_DEFERRED.map((relation) => (
+                                  <li key={relation.kind}>
+                                    <strong>{relation.label}</strong>
+                                    <span>{relation.reason}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                              <p>
+                                {SEERAH_GRAPH_COUNTS.events} محطة · {SEERAH_GRAPH_COUNTS.edges} علاقة مسجّلة ·{" "}
+                                {SEERAH_GRAPH_COUNTS.deferredKinds} أنواع علاقات مؤجّلة
+                              </p>
+                            </div>
+                          </section>
+                        ) : null}
                       </article>
                     ) : (
-                      <ol className={styles.readerList}>
-                        {events.map((event, eventIndex) => (
-                          <li key={event.id}>
-                            <button
-                              type="button"
-                              onClick={() => setOverlay({ kind: "chapter", eventIndex })}
-                            >
-                              <span className={styles.readerIndex}>
-                                {String(eventIndex + 1).padStart(2, "0")}
-                              </span>
-                              <span className={styles.readerCopy}>
-                                <strong>{event.title}</strong>
-                                <small>{event.date}</small>
-                              </span>
-                              <ChevronLeft size={15} aria-hidden />
-                            </button>
-                          </li>
-                        ))}
-                        {events.length === 0 ? (
-                          <li className={styles.readerEmpty}>لا محطات مسجّلة لهذا الفصل بعد.</li>
-                        ) : null}
-                      </ol>
+                      <>
+                        <ol className={styles.readerList}>
+                          {events.map((event, eventIndex) => (
+                            <li key={event.id}>
+                              <button
+                                type="button"
+                                onClick={() => setOverlay({ kind: "chapter", eventIndex })}
+                              >
+                                <span className={styles.readerIndex}>
+                                  {String(eventIndex + 1).padStart(2, "0")}
+                                </span>
+                                <span className={styles.readerCopy}>
+                                  <strong>{event.title}</strong>
+                                  <small>{event.date}</small>
+                                </span>
+                                <ChevronLeft size={15} aria-hidden />
+                              </button>
+                            </li>
+                          ))}
+                          {events.length === 0 ? (
+                            <li className={styles.readerEmpty}>لا محطات مسجّلة لهذا الفصل بعد.</li>
+                          ) : null}
+                        </ol>
+                        <section
+                          className={styles.governedWorks}
+                          data-visual="seerah-governed-works"
+                          aria-label="أعمال السيرة والمراجع المحكومة"
+                        >
+                          <h3>مصادر العمل</h3>
+                          <p className={styles.governedNote}>
+                            حالة النسخة الرقمية من سجل الأعمال المحكوم؛ العمل الذي لم تُثبت نسخته
+                            الرقمية يظهر بلا مُعرِّف بدل استعارة مُعرِّف من عمل مشابه.
+                          </p>
+                          <ul className={styles.governedWorkList}>
+                            {SEERAH_GOVERNED_WORKS.map((work) => (
+                              <li key={work.workId}>
+                                <Link href="/sources">
+                                  <small dir="ltr">{work.openitiWorkUri ?? "لا نسخة رقمية معتمدة"}</small>
+                                  <strong>{work.titleAr}</strong>
+                                  <span>{work.authorAr}</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </section>
+                      </>
                     )}
 
                     <footer className={styles.readerFoot}>
