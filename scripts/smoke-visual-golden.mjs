@@ -357,13 +357,44 @@ try {
         })()`,
       );
 
+      // The one-viewport library keeps its real spines inside the "أرفف Domains"
+      // panel. Open it so the golden reader can click a genuine book spine.
+      // Older layouts rendered the spines inline; both are supported.
+      await evaluate(
+        session,
+        `(() => {
+          if (document.querySelectorAll("[data-book-spine]").length > 0) return true;
+          const domains = [...document.querySelectorAll("button")].find((button) =>
+            button.textContent?.includes("أرفف Domains"));
+          if (domains) domains.click();
+          return true;
+        })()`,
+      );
+
       await waitFor(session, 'document.querySelectorAll("[data-book-spine]").length > 0', `${item.name} library spines`, 400);
       await evaluate(session, 'document.querySelector("[data-book-spine]").click()');
+      // The shelf panel stays mounted behind the work surface, so the reading
+      // chamber is the dialog that is not one of the library's own panels.
+      const readerDialogSelector = '[role="dialog"]:not([aria-label="أرفف Domains"]):not([aria-label="قاعة المكتبة"]):not([aria-label="معرض المخطوطات"])';
       const readerGate = await dispatchUntil(
         session,
-        `document.querySelector('[role="dialog"]')?.querySelector("button")?.click();`,
-        `const dialog = document.querySelector('[role="dialog"]');
-         if (!dialog) return null;
+        `(() => {
+          const dialogs = [...document.querySelectorAll('[role="dialog"]')];
+          const dialog = document.querySelector('${readerDialogSelector}') ?? dialogs[dialogs.length - 1] ?? dialogs[0];
+          if (!dialog) return false;
+          const read = [...dialog.querySelectorAll("button, [role=tab]")].find((item) => item.textContent?.trim() === "قراءة" || item.textContent?.trim() === "Read");
+          if (read) { read.click(); return true; }
+          const opener = [...dialog.querySelectorAll("button")].find((item) => /فتح غرفة القراءة|Open Reading Chamber/.test(item.textContent || ""));
+          if (opener) { opener.click(); return true; }
+          return false;
+        })();`,
+        `const dialogs = [...document.querySelectorAll('[role="dialog"]')];
+         const match = dialogs.find((d) => {
+           const text = d.textContent || "";
+           return /Cleared with attribution/.test(text) && /Structured digital text/.test(text);
+         });
+         if (!match) return null;
+         const dialog = match;
          const text = dialog.textContent || "";
          const raw = /CLEARED_WITH_ATTRIBUTION|TXT_MARKDOWN|CAN_IMPORT_TEXT|DOWNLOAD_ALLOWED/.test(text);
          const unlabelled = [...dialog.querySelectorAll("input")].some((input) => !input.getAttribute("aria-label") && !input.getAttribute("aria-labelledby"));

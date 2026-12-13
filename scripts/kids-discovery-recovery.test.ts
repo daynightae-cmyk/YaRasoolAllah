@@ -3,6 +3,7 @@ import test from "node:test";
 import { DISCOVERED_KIDS_VIDEOS } from "../client/src/visual-golden/data/kids-youtube-discovered.generated";
 import { APPROVED_YOUTUBE_KIDS_VIDEOS } from "../client/src/visual-golden/data/kids-youtube-approved.generated";
 import { KIDS_VIDEO_CATALOG } from "../client/src/visual-golden/services/kids-media/catalog";
+import { isKidsVideoReligiouslyBlocked } from "../client/src/visual-golden/services/kids-media/religious-safety";
 
 test("recovered video links remain source-attributed and verifiable", () => {
   assert.ok(DISCOVERED_KIDS_VIDEOS.length >= 5);
@@ -24,6 +25,14 @@ test("external playback does not silently promote a platform media asset", () =>
   const catalogIds = new Set(KIDS_VIDEO_CATALOG.map((item) => item.id));
   for (const item of DISCOVERED_KIDS_VIDEOS) {
     assert.equal(approvedIds.has(item.id), false, `${item.id} is not an approved platform asset`);
+    if (isKidsVideoReligiouslyBlocked(item)) {
+      assert.equal(
+        catalogIds.has(item.id),
+        false,
+        `${item.id} is religiously excluded and must not be visible`,
+      );
+      continue;
+    }
     assert.equal(catalogIds.has(item.id), true, `${item.id} must be visible as an external embed`);
   }
 });

@@ -18,9 +18,9 @@
   --kids-line: rgba(242, 198, 106, 0.42);
   --kids-ink: #04211d;
   --kids-mint: #7ef0b2;
+  --kids-mobile-nav: 0px;
   position: relative;
   width: 100%;
-  min-height: 100svh;
   overflow-x: clip;
   color: #fdf4dd;
   font-family: "Cairo", "Tajawal", system-ui, sans-serif;
@@ -74,345 +74,76 @@
   border: 0;
 }
 
-/* ---------------------------------------------------------------- top bar */
+/* ------------------------------------------------------------- body frame */
 
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 70;
+/* Section navigation lives in the content column now: one shell, one set of
+   site navigation, with the kids sections as a tactile in-page toolbar. */
+.sectionBar {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 66px;
-  padding: 0 16px 0 38px;
-  direction: ltr;
-  background:
-    linear-gradient(180deg, rgba(4, 19, 24, 0.97), rgba(6, 28, 26, 0.92)),
-    radial-gradient(60% 120% at 12% 0%, rgba(242, 198, 106, 0.1), transparent 60%);
+  gap: 4px;
+  height: 54px;
+  padding: 0 clamp(8px, 1.2vw, 18px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  direction: rtl;
+  background: linear-gradient(180deg, rgba(4, 26, 23, 0.94), rgba(4, 22, 20, 0.82));
   border-bottom: 1px solid var(--kids-line);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(10px);
 }
 
-.topbar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(242, 198, 106, 0.55) 8%,
-    rgba(255, 233, 181, 0.75) 50%,
-    rgba(242, 198, 106, 0.55) 92%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-/* The golden mosque crown over the 175px logo column. */
-.logoColumn {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 96px;
-  height: 66px;
-  text-decoration: none;
-}
-
-.logoCrown {
-  width: 78px;
-  height: 62px;
-  margin-top: 3px;
-  filter: drop-shadow(0 0 10px rgba(242, 198, 106, 0.42)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex: 0 0 auto;
-  min-width: 240px;
-  text-decoration: none;
-  color: var(--kids-gold-soft);
-}
-
-.crest {
-  width: 30px;
-  height: 32px;
-  flex: none;
-  filter: drop-shadow(0 0 8px rgba(242, 198, 106, 0.35));
-}
-
-.brandText {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 8px;
-  max-width: 230px;
-  line-height: 1.05;
-}
-
-.brandText strong {
-  font: 700 1rem/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing: 0.07em;
-  color: #ffe6a8;
-  text-shadow: 0 1px 0 #6b4a12, 0 0 16px rgba(242, 198, 106, 0.35);
-}
-
-.takbir {
-  font-family: "Amiri", "Noto Naskh Arabic", "Times New Roman", serif;
-  font-size: 1.06rem;
-  font-weight: 400;
-  line-height: 1;
-  color: #f7d98f;
-  opacity: 0.96;
-  text-shadow: 0 0 12px rgba(242, 198, 106, 0.55);
-}
-
-.brandText small {
-  flex-basis: 100%;
-  font: italic 400 0.6rem/1.35 Georgia, serif;
-  letter-spacing: 0.06em;
-  color: rgba(255, 236, 190, 0.72);
-}
-
-.topNav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex: 1 1 auto;
-  gap: 2px;
-  max-width: 940px;
-  margin: 0 6px;
-  min-width: 0;
-}
-
-.topLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 9px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  color: #ffe9b5;
-  font-size: clamp(0.68rem, 0.85vw, 0.86rem);
-  font-weight: 600;
-  white-space: nowrap;
-  text-decoration: none;
-  background: none;
-  cursor: pointer;
-  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-}
-
-.topLink svg {
-  color: #f4cf86;
-  opacity: 0.9;
-}
-
-.topLink:hover {
-  background: rgba(242, 198, 106, 0.1);
-  border-color: rgba(242, 198, 106, 0.35);
-}
-
-.topActive {
-  background: linear-gradient(180deg, #7b5a20, #3b2d10);
-  border-color: #f2c66a;
-  color: #fff6dc;
-  box-shadow: 0 0 14px rgba(242, 198, 106, 0.35), inset 0 1px 0 rgba(255, 240, 190, 0.35);
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex: 0 0 auto;
-  margin-left: auto;
-}
-
-.iconButton,
-.langButton,
-.avatar,
-.menuButton,
-.moonButton {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid rgba(242, 198, 106, 0.5);
-  background: rgba(255, 255, 255, 0.05);
-  color: #ffe9b5;
-  cursor: pointer;
-  transition: background 0.16s ease, box-shadow 0.16s ease;
-}
-
-.iconButton:hover,
-.langButton:hover,
-.avatar:hover,
-.menuButton:hover,
-.moonButton:hover {
-  background: rgba(242, 198, 106, 0.16);
-  box-shadow: 0 0 12px rgba(242, 198, 106, 0.3);
-}
-
-.moonButton {
-  background: radial-gradient(circle at 50% 30%, rgba(242, 198, 106, 0.34), rgba(8, 30, 26, 0.9) 70%);
-  color: #ffe6a8;
-  box-shadow: 0 0 12px rgba(242, 198, 106, 0.28), inset 0 0 8px rgba(0, 0, 0, 0.4);
-}
-
-.langButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  width: auto;
-  min-width: 44px;
-  padding: 0 7px;
-  border-radius: 999px;
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
-.langButton svg {
-  opacity: 0.75;
-}
-
-.avatar {
-  background: radial-gradient(circle at 50% 35%, #1a5246, #082a25);
-}
-
-.bellDot {
-  position: absolute;
-  top: 6px;
-  right: 7px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ff7a9c;
-  box-shadow: 0 0 6px #ff7a9c;
-}
-
-.menuButton {
+.sectionBar::-webkit-scrollbar {
   display: none;
 }
 
-/* ------------------------------------------------------------ quick panel */
-
-.panel {
-  position: fixed;
-  top: 74px;
-  right: 16px;
-  z-index: 90;
-  width: min(360px, calc(100vw - 32px));
-  padding: 12px;
-  border-radius: 16px;
-  border: 1px solid var(--kids-line);
-  background: linear-gradient(180deg, rgba(8, 40, 36, 0.99), rgba(4, 24, 24, 0.99));
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 200, 0.12);
-  color: #fdf4dd;
-}
-
-.panelHead {
-  display: flex;
+.sectionLink {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-  font-size: 0.82rem;
-  color: #ffe9b5;
-}
-
-.panelClose {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid rgba(242, 198, 106, 0.35);
-  background: none;
-  color: #ffe9b5;
-  cursor: pointer;
-}
-
-.searchInput {
-  width: 100%;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(242, 198, 106, 0.4);
-  background: rgba(0, 0, 0, 0.28);
-  color: #fdf4dd;
-  font: inherit;
-  font-size: 0.8rem;
-  outline: none;
-}
-
-.searchInput:focus-visible {
-  border-color: #7ef0b2;
-  box-shadow: 0 0 0 3px rgba(126, 240, 178, 0.18);
-}
-
-.searchList {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  max-height: 320px;
-  overflow: auto;
-}
-
-.searchResult {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  color: #ffeecd;
-  text-decoration: none;
-  font-size: 0.78rem;
-  background: rgba(255, 255, 255, 0.035);
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 11px;
   border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(253, 244, 221, 0.74);
+  font: 600 0.72rem/1 "Cairo", "Tajawal", system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
 }
 
-.searchResult:hover {
-  background: rgba(242, 198, 106, 0.12);
-  border-color: rgba(242, 198, 106, 0.35);
+.sectionLink svg {
+  flex: none;
+  color: #f2c66a;
+  opacity: 0.86;
 }
 
-.emptyState {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 16px 10px;
-  text-align: center;
-  color: rgba(255, 236, 200, 0.78);
-  font-size: 0.78rem;
-  list-style: none;
+.sectionLink:hover {
+  color: #ffe9b5;
+  border-color: rgba(242, 198, 106, 0.24);
+  background: rgba(242, 198, 106, 0.08);
 }
 
-.emptyState small {
-  font-size: 0.66rem;
-  opacity: 0.75;
-  line-height: 1.6;
+.sectionActive {
+  color: #ffe9b5;
+  border-color: rgba(242, 198, 106, 0.46);
+  background: linear-gradient(180deg, rgba(242, 198, 106, 0.17), rgba(242, 198, 106, 0.05));
+  box-shadow: inset 0 1px 0 rgba(255, 238, 190, 0.24), 0 8px 18px -14px rgba(242, 198, 106, 0.7);
 }
 
-/* ------------------------------------------------------------- body frame */
+.sectionActive svg {
+  opacity: 1;
+}
 
 .body {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: 175px minmax(0, 1fr);
-  align-items: start;
+  display: block;
   direction: ltr;
 }
 
@@ -431,214 +162,56 @@
   font-size: clamp(0.6rem, 0.8vw, 0.86rem);
 }
 
-.scene[data-lang="en"] .sidebar {
-  dir: ltr;
-}
-
-.scene[data-lang="en"] .sideLink {
-  text-align: left;
-}
-
-.scene[data-lang="en"] .sideActive::after {
-  left: -8px;
-  right: auto;
-  transform: translateY(-50%) rotate(-135deg);
-}
-
 .scene[data-lang="en"] .journeyTop strong {
   text-align: left;
-}
-
-/* ---------------------------------------------------------------- sidebar */
-
-.sidebar {
-  position: sticky;
-  top: 66px;
-  display: flex;
-  flex-direction: column;
-  width: 175px;
-  height: calc(100svh - 66px);
-  min-height: 700px;
-  padding: 0 7px;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 60% at 50% 0%, rgba(242, 198, 106, 0.12), transparent 58%),
-    linear-gradient(180deg, rgba(7, 52, 40, 0.99), rgba(3, 34, 29, 0.99) 55%, rgba(2, 22, 21, 1));
-  border-right: 1px solid var(--kids-line);
-  box-shadow: inset -1px 0 0 rgba(255, 226, 160, 0.1), 10px 0 34px rgba(0, 0, 0, 0.32);
-  dir: rtl;
-}
-
-.sideLogo {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 0 20px;
-}
-
-.logoArch {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 158px;
-  height: 124px;
-  transform: translateX(-50%);
-  pointer-events: none;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 8px rgba(242, 198, 106, 0.22));
-}
-
-.logoKids {
-  position: relative;
-  z-index: 1;
-  width: 104px;
-  height: 94px;
-  margin-top: 12px;
-  object-fit: cover;
-  object-position: center 40%;
-  border-radius: 52px 52px 10px 10px / 56px 56px 10px 10px;
-  border: 1.5px solid rgba(255, 214, 138, 0.8);
-  box-shadow:
-    0 0 18px rgba(242, 198, 106, 0.3),
-    0 0 0 3px rgba(4, 32, 26, 0.6),
-    inset 0 0 10px rgba(0, 0, 0, 0.35);
-}
-
-.sideLogo strong {
-  position: relative;
-  z-index: 1;
-  margin-top: 6px;
-  font: 800 0.82rem/1.25 "Cairo", "Tajawal", sans-serif;
-  color: #ffe9b5;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 12px rgba(242, 198, 106, 0.25);
-  white-space: nowrap;
-}
-
-.sideLogo small {
-  position: relative;
-  z-index: 1;
-  font: 600 0.5rem/1.4 Georgia, serif;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255, 236, 190, 0.6);
-}
-
-.sideClose {
-  display: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  margin: 8px 0 0 auto;
-  border-radius: 50%;
-  border: 1px solid rgba(242, 198, 106, 0.4);
-  background: none;
-  color: #ffe9b5;
-  cursor: pointer;
-}
-
-.sideNav {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  flex: 1 1 auto;
-  padding: 4px 0 6px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: thin;
-}
-
-.sideLink {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 8px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: none;
-  color: #ffe9c4;
-  font: inherit;
-  font-size: 0.76rem;
-  font-weight: 600;
-  text-align: right;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.16s ease, border-color 0.16s ease;
-}
-
-.sideLink svg {
-  flex: none;
-  color: #f4cf86;
-  opacity: 0.85;
-}
-
-.sideLink:hover {
-  background: rgba(242, 198, 106, 0.09);
-  border-color: rgba(242, 198, 106, 0.22);
-}
-
-.sideActive {
-  background: linear-gradient(270deg, #87611f, #46340f);
-  border-color: #f2c66a;
-  color: #fff6dd;
-  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.3), 0 0 14px rgba(242, 198, 106, 0.22);
-}
-
-.sideActive svg {
-  color: #ffe6a4;
-  opacity: 1;
-}
-
-.sideActive::after {
-  content: "";
-  position: absolute;
-  right: -8px;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  border-top: 2px solid #f2c66a;
-  border-right: 2px solid #f2c66a;
-  border-radius: 1px;
-  transform: translateY(-50%) rotate(45deg);
-  filter: drop-shadow(0 0 4px rgba(242, 198, 106, 0.6));
-}
-
-.sideMosque {
-  margin-top: 4px;
-  width: calc(100% + 14px);
-  margin-left: -7px;
-  height: 118px;
-  object-fit: cover;
-  object-position: center bottom;
-  opacity: 0.94;
-  mask-image: linear-gradient(180deg, transparent 0%, #000 26%);
-  pointer-events: none;
-}
-
-.scrim {
-  display: none;
 }
 
 /* ----------------------------------------------------------------- canvas */
 
 .mainCol {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-/* Deeper governed content under the reference dashboard. It shares the kids
-   chrome (one top bar, one sidebar, one dock) instead of mounting a second
-   shell, so returning to the stage never loses the child's place. */
+/* Deeper governed content opens INSIDE the stage as an overlay panel: the
+   page never scrolls and the live dock keeps working above the panel. The
+   stage reuses the single app shell (one sidebar, one header, one dock) and
+   never mounts a second navigation chrome, so returning to the stage never
+   loses the child's place. */
 .deep {
-  position: relative;
-  z-index: 2;
-  padding: 1rem 1.15rem 2.4rem;
-  background:
-    linear-gradient(180deg, rgba(4, 24, 22, 0) 0, rgba(4, 24, 22, 0.66) 3.5rem, rgba(4, 24, 22, 0.94) 100%);
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 1.15rem 12rem;
+  background: linear-gradient(180deg, rgba(4, 22, 20, 0.97) 0, rgba(4, 22, 20, 0.985) 100%);
+}
+
+.deep[hidden] {
+  display: none;
+}
+
+/* The live dock floats above the open panel; this solid shelf behind it keeps
+   panel content from sliding under the medallions. */
+.mainCol[data-panel="open"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 196px;
+  z-index: 31;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(4, 22, 20, 0.96) 0%,
+    rgba(4, 22, 20, 0.88) 42%,
+    rgba(4, 22, 20, 0.35) 74%,
+    rgba(4, 22, 20, 0) 100%
+  );
 }
 
 .deep > * {
@@ -648,8 +221,8 @@
 
 .canvas {
   position: relative;
-  height: calc(100svh - 66px);
-  min-height: 700px;
+  height: calc(100dvh - var(--header-height, 68px) - 1px - 54px);
+  min-height: 600px;
   overflow: hidden;
 }
 
@@ -1272,7 +845,7 @@
   position: absolute;
   left: 22.04%;
   bottom: 1.26%;
-  z-index: 9;
+  z-index: 40;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1389,106 +962,23 @@
 
 /* ------------------------------------------------------------ responsive */
 
-@media (min-width: 1500px) {
-  .topbar {
-    padding-left: 44px;
-  }
-
-  .brand {
-    min-width: 250px;
-  }
-}
-
-@media (max-width: 1320px) {
-  .topLink {
-    padding: 7px 6px;
-    font-size: 0.7rem;
-  }
-
-  .brand {
-    min-width: 210px;
-  }
-
-  .brandText strong {
-    font-size: 0.8rem;
-  }
-}
-
-@media (max-width: 1100px) {
-  .topbar {
-    height: 60px;
-    gap: 8px;
-    padding: 0 8px;
-  }
-
-  .logoColumn {
-    display: none;
-  }
-
-  .topNav {
-    display: none;
-  }
-
-  .brand {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .menuButton {
-    display: grid;
-  }
-
-  .iconButton,
-  .moonButton {
-    width: 32px;
-    height: 32px;
-  }
-
+@media (max-width: 1100px), (max-height: 760px) {
   .body {
     display: block;
   }
 
-  .sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 95;
-    width: min(86vw, 320px);
-    height: 100svh;
-    min-height: 0;
-    padding-top: 10px;
-    transform: translateX(-102%);
-    transition: transform 0.28s ease;
-    box-shadow: 18px 0 50px rgba(0, 0, 0, 0.55);
-  }
-
-  .sidebarOpen {
-    transform: translateX(0);
-  }
-
-  .sideClose {
-    display: grid;
-  }
-
-  .scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 92;
-    display: block;
-    border: 0;
-    background: rgba(2, 12, 12, 0.62);
-    backdrop-filter: blur(2px);
-    cursor: pointer;
-  }
-
+  /* One block, exactly the space between the shell header + section toolbar
+     and the live dock. Nothing here scrolls: the hero takes the remaining
+     height and the guarded rows keep fixed, viewport-relative heights.
+     Overflow is a bug, not a scroll affordance. */
   .canvas {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    height: auto;
+    gap: clamp(4px, 0.7vh, 9px);
+    height: calc(100svh - var(--header-height, 68px) - 1px - 54px - 66px - var(--kids-mobile-nav));
     min-height: 0;
-    padding: 0.7rem 0.8rem 6.4rem;
-    overflow: visible;
+    padding: clamp(5px, 0.8vh, 10px) clamp(6px, 1vw, 14px);
+    overflow: hidden;
   }
 
   .hero {
@@ -1497,10 +987,16 @@
     top: auto;
     width: 100%;
     height: auto;
-    aspect-ratio: 1139 / 428;
+    flex: 1 1 auto;
+    min-height: 96px;
+    aspect-ratio: auto;
     border: 1px solid rgba(242, 198, 106, 0.45);
     border-radius: 16px;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .heroArt {
+    object-position: center 42%;
   }
 
   .rail,
@@ -1511,29 +1007,100 @@
 
   /* The reference orb remains available on touch screens; the global launcher
      is intentionally hidden on this surface, so hiding both would strand the
-     assistant. It becomes a reachable floating, winged companion instead. */
+     assistant. It stays inside the hero plate (top right) instead of floating
+     over the portal grid, so it never covers a real destination while the
+     section adapts to a narrower viewport. */
   .aneesOrb {
-    position: fixed;
+    position: absolute;
     left: auto;
-    right: 1rem;
-    top: auto;
-    bottom: 5rem;
-    z-index: 80;
+    right: 0.7rem;
+    top: 0.7rem;
+    bottom: auto;
+    z-index: 8;
     display: grid;
-    width: 96px;
+    width: 68px;
+  }
+
+  .aneesTag {
+    bottom: -5px;
+    padding: 1px 7px;
+    font-size: 0.52rem;
   }
 
   .journeyCard {
     position: relative;
     left: auto;
     top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     width: 100%;
-    height: auto;
-    min-height: 96px;
+    height: 58px;
+    min-height: 58px;
+    flex: 0 0 auto;
+    padding: 4px 9px;
+  }
+
+  /* One compact line: avatar, title, ring + progress. The deeper vertical
+     layout would need more than 58px and would clip inside the one-viewport
+     block. */
+  .journeyTop {
+    display: contents;
   }
 
   .journeyTop strong {
-    font-size: 0.8rem;
+    order: 1;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 0.68rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .journeyTop img {
+    order: 0;
+    flex: none;
+    width: 30px;
+    height: 30px;
+  }
+
+  .journeyBody {
+    order: 2;
+    flex: 1 1 90px;
+    min-width: 0;
+    margin-top: 0;
+    gap: 6px;
+  }
+
+  .journeyMeta {
+    gap: 2px;
+  }
+
+  .journeyCount {
+    display: none;
+  }
+
+  .ring {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ring::before {
+    inset: 3px;
+  }
+
+  .ring b {
+    font-size: 0.6rem;
+  }
+
+  .journeyBar {
+    height: 6px;
+  }
+
+  .journeyMeta small {
+    font-size: 0.52rem;
+    line-height: 1.12;
   }
 
   .arcadeRow {
@@ -1541,18 +1108,23 @@
     left: auto;
     top: auto;
     width: 100%;
-    height: auto;
+    height: clamp(150px, 22vh, 190px);
+    min-height: 0;
+    flex: 0 0 auto;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.5rem;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: clamp(4px, 0.7vh, 8px);
   }
 
   .arcadeCard {
-    min-height: 124px;
-    border-radius: 46% 46% 12px 12px / 26% 26% 10px 10px;
+    min-height: 0;
+    height: 100%;
+    border-radius: 44% 44% 12px 12px / 25% 25% 10px 10px;
   }
 
   .arcadeLabel {
-    font-size: 0.74rem;
+    font-size: clamp(0.54rem, 1.05vw, 0.72rem);
+    line-height: 1.05;
   }
 
   .bottomRow {
@@ -1560,36 +1132,91 @@
     left: auto;
     top: auto;
     width: 100%;
-    height: auto;
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
+    height: 96px;
+    min-height: 0;
+    flex: 0 0 auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 1fr;
+    gap: clamp(4px, 0.7vh, 8px);
   }
 
   .bottomCard {
-    min-height: 106px;
+    min-height: 0;
+    height: 100%;
+    padding: 5px 8px;
   }
 
-  .bottomCopy {
-    width: 58%;
-  }
-
+  .bottomCopy,
   .bottomAdventure .bottomCopy {
-    width: 52%;
+    width: 100%;
+    gap: 1px;
   }
 
   .bottomCopy strong {
-    font-size: 0.9rem;
+    font-size: clamp(0.6rem, 1vw, 0.8rem);
+    line-height: 1.15;
   }
 
   .bottomCopy small {
-    font-size: 0.64rem;
+    display: none;
+  }
+
+  .bottomKicker {
+    font-size: clamp(0.46rem, 0.82vw, 0.58rem);
+    gap: 3px;
+  }
+
+  .bottomCta {
+    padding: 2px 9px;
+    font-size: clamp(0.46rem, 0.82vw, 0.58rem);
+  }
+
+  /* Keep the artwork: a full-bleed plate behind a right-hand scrim gives the
+     short cards depth without stealing room from the copy. */
+  .bottomArt,
+  .bottomAdventure .bottomArt {
+    display: block;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    width: auto;
+    border: 0;
+    border-radius: inherit;
+    opacity: 0.9;
+  }
+
+  .bottomArt img {
+    object-position: center 38%;
+  }
+
+  .bottomCard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to left, rgba(4, 22, 18, 0.94) 0%, rgba(4, 22, 18, 0.82) 44%, rgba(4, 22, 18, 0.3) 78%, rgba(4, 22, 18, 0.08) 100%);
+    pointer-events: none;
+  }
+
+  .bottomActivity::before {
+    background: linear-gradient(to left, rgba(24, 8, 38, 0.94) 0%, rgba(24, 8, 38, 0.82) 44%, rgba(24, 8, 38, 0.3) 78%, rgba(24, 8, 38, 0.08) 100%);
+  }
+
+  .bottomVideo::before {
+    background: linear-gradient(to left, rgba(3, 24, 34, 0.94) 0%, rgba(3, 24, 34, 0.82) 44%, rgba(3, 24, 34, 0.3) 78%, rgba(3, 24, 34, 0.08) 100%);
+  }
+
+  .bottomWeekly::before {
+    background: linear-gradient(to left, rgba(38, 6, 20, 0.94) 0%, rgba(38, 6, 20, 0.82) 44%, rgba(38, 6, 20, 0.3) 78%, rgba(38, 6, 20, 0.08) 100%);
   }
 
   .dock {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: var(--kids-mobile-nav);
     z-index: 80;
     width: 100%;
     height: 66px;
@@ -1619,11 +1246,23 @@
     height: 30px;
   }
 
-  .panel {
-    top: 68px;
-    right: 8px;
-    left: 8px;
-    width: auto;
+  /* A deeper world is a sheet between the live toolbar and the live dock. It
+     owns its scroll, so the page itself never moves and the dock keeps
+     working while a child reads. */
+  .deep {
+    position: fixed;
+    top: calc(var(--header-height, 68px) + 54px);
+    right: 0;
+    bottom: calc(66px + var(--kids-mobile-nav));
+    left: 0;
+    z-index: 60;
+    height: auto;
+    padding: 0.85rem 0.9rem 1.35rem;
+    border-top: 1px solid var(--kids-line);
+  }
+
+  .mainCol[data-panel="open"]::after {
+    display: none;
   }
 
   .scene::after {
@@ -1631,88 +1270,182 @@
   }
 }
 
-@media (max-width: 640px) {
-  .brand {
-    gap: 8px;
-    overflow: hidden;
+/* Small tablets and phones show the shell's own bottom navigation; the kids
+   learning dock stacks above it instead of covering it. */
+@media (max-width: 1024px) {
+  .scene {
+    --kids-mobile-nav: calc(64px + env(safe-area-inset-bottom, 0px));
   }
+}
 
-  .brandText {
-    flex-wrap: nowrap;
-    max-width: none;
-    gap: 0 5px;
-  }
-
-  .brandText small {
-    display: none;
-  }
-
-  .brandText strong {
-    font-size: 0.62rem;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-  }
-
-  .takbir {
-    font-size: 0.86rem;
-  }
-
-  .actions {
-    gap: 4px;
-  }
-
-  .iconButton,
-  .langButton,
-  .avatar,
-  .menuButton,
-  .moonButton {
-    width: 30px;
-    height: 30px;
-  }
-
-  .langButton {
-    width: auto;
-    min-width: 38px;
-    padding: 0 5px;
-  }
-
-  .crest {
-    width: 24px;
-    height: 27px;
-  }
-
-  .hero {
-    aspect-ratio: 4 / 3;
-  }
-
-  .arcadeRow {
+/* Four feature cards become a readable 2x2 on phones, but never a fourth row
+   that would require scrolling. */
+@media (max-width: 720px) {
+  .bottomRow {
+    height: clamp(118px, 18vh, 154px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .arcadeCard {
-    min-height: 118px;
+/* From 900px up the compact stage can honour the reference's single row of
+   eight portals, which also gives the hero more height. Still one block. */
+@media (min-width: 900px) and (max-width: 1100px), (min-width: 900px) and (max-height: 760px) {
+  .arcadeRow {
+    height: 96px;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: 1fr;
   }
 
   .arcadeLabel {
-    font-size: 0.72rem;
+    font-size: 0.66rem;
+  }
+}
+
+/* Landscape phones: the stage becomes two columns (hero + portals) with the
+   feature row underneath. Everything stays inside the one viewport block. */
+@media (max-height: 560px) and (min-width: 640px) {
+  .canvas {
+    display: grid;
+    grid-template-columns: minmax(210px, 36%) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 6px 8px;
+    height: calc(100svh - var(--header-height, 68px) - 1px - 54px - 66px - var(--kids-mobile-nav));
+    padding: 6px 8px;
+  }
+
+  .hero {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .journeyCard {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    padding: 3px 8px;
+  }
+
+  .journeyTop img,
+  .journeyCount {
+    display: none;
   }
 
   .journeyBody {
-    gap: 10px;
+    gap: 6px;
   }
 
-  .ring {
-    width: 52px;
-    height: 52px;
+  .journeyMeta small {
+    font-size: 0.46rem;
   }
 
-  .bottomCopy {
-    width: 64%;
+  .arcadeRow {
+    grid-column: 2;
+    grid-row: 2;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .bottomRow {
+    grid-column: 1 / span 2;
+    grid-row: 3;
+    height: 54px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 1fr;
+  }
+
+  .bottomCard {
+    padding: 3px 7px;
+  }
+
+  .bottomKicker {
+    display: none;
+  }
+
+  .bottomCopy strong {
+    font-size: 0.6rem;
   }
 
   .bottomCta {
-    padding: 4px 12px;
-    font-size: 0.6rem;
+    margin-top: 1px;
+    padding: 1px 7px;
+    font-size: 0.46rem;
+  }
+
+  /* In the two-column landscape stage the hero is the only free surface, so
+     the companion sits on its top-left corner instead of over a portal. */
+  .aneesOrb {
+    left: 0.7rem;
+    right: auto;
+    top: 0.4rem;
+    width: 40px;
+  }
+
+  .aneesTag {
+    display: none;
+  }
+}
+
+/* Extremely short landscape: the journey strip yields its row so the portals
+   and the four feature cards can stay legible without any scroll. */
+@media (max-height: 400px) and (min-width: 640px) {
+  .journeyCard {
+    display: none;
+  }
+
+  .arcadeRow {
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  /* On a phone the centred hero title reaches the right edge, so the companion
+     moves to the open corner of the tree instead of covering a word. */
+  .aneesOrb {
+    left: 0.7rem;
+    right: auto;
+  }
+
+  .hero {
+    aspect-ratio: auto;
+    min-height: 84px;
+  }
+
+  .arcadeRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .arcadeCard {
+    min-height: 0;
+  }
+
+  .arcadeLabel {
+    font-size: 0.54rem;
+  }
+
+  .journeyBody {
+    gap: 6px;
+  }
+
+  .ring {
+    width: 34px;
+    height: 34px;
+  }
+
+  .bottomCopy {
+    width: 100%;
+  }
+
+  .bottomCta {
+    padding: 2px 8px;
+    font-size: 0.5rem;
   }
 
   .dockItem {
@@ -1736,32 +1469,11 @@
   }
 }
 
-@media (max-width: 480px) {
-  /* Keep the brand whole on a 390px phone: the profile lives in the dock. */
-  .avatar {
-    display: none;
-  }
-
-  .brand {
-    gap: 6px;
-  }
-
-  .brandText strong {
-    font-size: 0.56rem;
-    letter-spacing: 0;
-  }
-
-  .takbir {
-    font-size: 0.8rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .arcadeCard,
   .bottomCard,
   .dockItem,
   .aneesOrb,
-  .sidebar,
   .journeyBar i,
   .arcadeArt img {
     transition: none !important;
@@ -1783,9 +1495,7 @@
   .arcadeCard,
   .bottomCard,
   .dockItem,
-  .journeyCard,
-  .topbar,
-  .sidebar {
+  .journeyCard {
     border: 1px solid CanvasText;
   }
 }

@@ -134,7 +134,10 @@ export default function SourcesPage() {
   const [viewMode, setViewMode] = useState<"table" | "cards">("table");
   const [page, setPage] = useState(0);
   const [selectedId, setSelectedId] = useState("");
-  const PAGE_SIZE = 10;
+  const PAGE_SIZE = 8;
+  // The approved composition is one viewport. Everything that does not belong
+  // to its four bands opens inside it as a panel, never below the fold.
+  const [deepPanel, setDeepPanel] = useState<null | "works" | "providers" | "resources" | "availability">(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -329,8 +332,19 @@ export default function SourcesPage() {
       percent: total ? Math.round((verified / total) * 100) : 0,
     };
   }, []);
-  // Sources with no recorded rights decision stay visibly closed — the
-  // count is measured, never assumed.
+  // Bibliographic review states, measured from the work registry — the fourth
+  // widget of the approved composition.
+  const reviewStates = useMemo(() => {
+    const count = (state: string) => workRegistry.filter((work) => work.bibliographicStatus === state).length;
+    return {
+      verified: count("verified_bibliographic"),
+      editorial: count("editorial_review_pending"),
+      scholarly: workRegistry.filter((work) => work.scholarlyReviewStatus === "scholarly_review_pending").length,
+      unset: workRegistry.filter(
+        (work) => !work.bibliographicStatus && !work.scholarlyReviewStatus,
+      ).length,
+    };
+  }, []);
   const noRightsCount = useMemo(
     () => sourceRegistry.filter((source) => !rightsLedger.some((rights) => rights.sourceId === source.sourceId)).length,
     [],
@@ -467,24 +481,27 @@ export default function SourcesPage() {
         </Suspense>
       ) : null}
 
-      {treasuryAvailable && !showTreasury ? (
-        <button
-          type="button"
-          className={styles.treasuryEnter}
-          data-visual="sources-treasury-enter"
-          onClick={() => setTreasuryOpen(true)}
-        >
-          <Boxes size={15} aria-hidden />
-          ادخل خزانة المصادر ثلاثية الأبعاد — فهرسة وتتبّع وتحقق
-        </button>
-      ) : null}
-
       {/* The full registry stays mounted while the 3D treasury is open;
           it is only visually hidden (search, filters and drawer keep state). */}
+      <div className={styles.composition}>
       <div className={showTreasury ? styles.treasuryHidden : undefined}>
       <section className={styles.hero} aria-labelledby="sources-title" data-visual="sources-vault-hero">
         <img className={styles.heroPlate} src="/visual-golden/art/worlds/sources.webp" alt="" />
         <div className={styles.heroShade} aria-hidden="true" />
+        {/* The companion parks in the empty artwork above the statistics box,
+            so it never covers a control, a row or a line of text. */}
+        <span className={styles.aneesSeat} data-anees-park aria-hidden="true" />
+        {treasuryAvailable && !showTreasury ? (
+          <button
+            type="button"
+            className={styles.treasuryEnter}
+            data-visual="sources-treasury-enter"
+            onClick={() => setTreasuryOpen(true)}
+          >
+            <Boxes size={14} aria-hidden />
+            ادخل خزانة المصادر ثلاثية الأبعاد
+          </button>
+        ) : null}
         <div className={styles.heroCopy}>
           <div className={styles.eyebrow}>
             <Archive size={16} />
@@ -527,75 +544,8 @@ export default function SourcesPage() {
         </div>
       </section>
 
-      {/* Search deck: full-width search with real review-state chips and a
-          table/card view toggle — every chip maps to a recorded status. */}
-      <div className={styles.searchDeck} data-visual="sources-search-deck">
-        <label className={styles.searchBand}>
-          <Search size={18} aria-hidden />
-          <span className="sr-only">بحث خزانة المصادر</span>
-          <input
-            value={query}
-            onChange={(event) => { setQuery(event.target.value); setPage(0); }}
-            placeholder="ابحث في المصدر، العمل، المؤلف، المزوّد، النسخة أو حالة الحقوق…"
-          />
-        </label>
-        <div className={styles.reviewChips} role="group" aria-label="تصفية حسب حالة المراجعة">
-          <button
-            type="button"
-            className={reviewFilter === "all" ? styles.reviewChipOn : styles.reviewChip}
-            aria-pressed={reviewFilter === "all"}
-            onClick={() => { setReviewFilter("all"); setPage(0); }}
-          >
-            <Archive size={14} aria-hidden /> جميع المصادر ({sourceRegistry.length.toLocaleString("ar-EG")})
-          </button>
-          <button
-            type="button"
-            className={reviewFilter === "verified" ? styles.reviewChipOn : styles.reviewChip}
-            aria-pressed={reviewFilter === "verified"}
-            onClick={() => { setReviewFilter("verified"); setPage(0); }}
-          >
-            <ShieldCheck size={14} aria-hidden /> الموثّق ({reviewRing.verified.toLocaleString("ar-EG")})
-          </button>
-          <button
-            type="button"
-            className={reviewFilter === "pending" ? styles.reviewChipOn : styles.reviewChip}
-            aria-pressed={reviewFilter === "pending"}
-            onClick={() => { setReviewFilter("pending"); setPage(0); }}
-          >
-            <FileCheck2 size={14} aria-hidden /> قيد المراجعة ({(reviewRing.editorialPending + reviewRing.rightsPending).toLocaleString("ar-EG")})
-          </button>
-          <button
-            type="button"
-            className={styles.reviewChip}
-            aria-pressed={viewMode === "cards"}
-            onClick={() => setViewMode((mode) => (mode === "cards" ? "table" : "cards"))}
-          >
-            <Boxes size={14} aria-hidden /> {viewMode === "cards" ? "عرض الجدول" : "عرض البطاقات"}
-          </button>
-        </div>
-      </div>
-
-      <section className={styles.cabinets} aria-label="أدراج الخزانة حسب نوع المصدر" data-visual="source-cabinets">
-        <button
-          type="button"
-          className={kindFilter === "all" ? styles.cabinetOn : styles.cabinet}
-          aria-pressed={kindFilter === "all"}
-          onClick={() => setKindFilter("all")}
-        >
-          <Archive size={15} aria-hidden /> كل الأدراج ({sourceRegistry.length})
-        </button>
-        {kindCabinets.map(([kind, count]) => (
-          <button
-            key={kind}
-            type="button"
-            className={kindFilter === kind ? styles.cabinetOn : styles.cabinet}
-            aria-pressed={kindFilter === kind}
-            onClick={() => setKindFilter(kind)}
-          >
-            {sourceKindLabel(kind)} ({count})
-          </button>
-        ))}
-      </section>
+      {/* Search deck: the approved composition keeps search and the recorded
+          review-state chips with the records table, not as its own band. */}
 
       {/* Statistics row, as in the approved composition: vault totals,
           review-state ring and the isnad/treasury gateway. Every number is
@@ -648,6 +598,18 @@ export default function SourcesPage() {
           </p>
         </article>
         <article className={styles.statsPanel}>
+          <header><FileCheck2 size={16} aria-hidden /> حالة المراجعة العلمية</header>
+          <ul className={styles.ringLegend}>
+            <li><i className={styles.dotVerified} aria-hidden /> فهرسة ببليوغرافية موثّقة <b>{reviewStates.verified.toLocaleString("ar-EG")}</b></li>
+            <li><i className={styles.dotPending} aria-hidden /> مراجعة تحريرية معلّقة <b>{reviewStates.editorial.toLocaleString("ar-EG")}</b></li>
+            <li><i className={styles.dotRights} aria-hidden /> مراجعة علمية معلّقة <b>{reviewStates.scholarly.toLocaleString("ar-EG")}</b></li>
+            <li><i className={styles.dotOther} aria-hidden /> أعمال بلا قرار مراجعة <b>{reviewStates.unset.toLocaleString("ar-EG")}</b></li>
+          </ul>
+          <p className={styles.statsNote}>
+            حالات مسجّلة على الأعمال الببليوغرافية — ليست حكمًا على المحتوى.
+          </p>
+        </article>
+        <article className={styles.statsPanel}>
           <header><Link2 size={16} aria-hidden /> سجل الإسناد والتوثيق</header>
           <p className={styles.statsLead}>
             تتبّع سجل المصدر وحقوقه ونسخه الرقمية — العلاقات مراجع مسجلة في الفهارس المحكومة فقط.
@@ -668,36 +630,50 @@ export default function SourcesPage() {
         </article>
       </section>
 
-      {/* Action rail — real navigation to the governed sections below. */}
+      {/* Action rail — the six cards of the approved composition. Each one
+          opens its governed section inside the composition, never below it. */}
       <nav className={styles.actionRail} aria-label="أقسام الخزانة" data-visual="sources-action-rail">
-        <button type="button" onClick={() => registryTableRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+        <button type="button" onClick={() => setDeepPanel(null)} aria-pressed={deepPanel === null}>
           <Archive size={15} aria-hidden />
           <strong>بيانات المصدر</strong>
           <small>الوصف والفهرسة المعيارية</small>
         </button>
-        <button type="button" onClick={() => worksRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+        <button type="button" onClick={() => setDeepPanel("works")} aria-pressed={deepPanel === "works"}>
           <Link2 size={15} aria-hidden />
           <strong>سلسلة الإسناد</strong>
           <small>توثيق النقل والرواة</small>
         </button>
-        <button type="button" onClick={() => worksRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+        <button type="button" onClick={() => setDeepPanel("works")} aria-pressed={deepPanel === "works"}>
           <Boxes size={15} aria-hidden />
           <strong>سجل الإصدارات</strong>
           <small>إدارة النسخ والطبعات</small>
         </button>
-        <button type="button" onClick={() => providersRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+        <button type="button" onClick={() => setDeepPanel("providers")} aria-pressed={deepPanel === "providers"}>
           <FileCheck2 size={15} aria-hidden />
           <strong>سجل المراجعات</strong>
           <small>ملاحظات وتواريخ الإفراجات</small>
         </button>
-        <button type="button" onClick={() => resourcesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+        <button type="button" onClick={() => setDeepPanel("resources")} aria-pressed={deepPanel === "resources"}>
           <Radio size={15} aria-hidden />
           <strong>الإتاحة والجودة</strong>
           <small>حالات المزوّدين والتشغيل</small>
         </button>
+        <button type="button" onClick={() => setDeepPanel("availability")} aria-pressed={deepPanel === "availability"}>
+          <BarChart3 size={15} aria-hidden />
+          <strong>تقارير الاعتماد</strong>
+          <small>ملخص الإتاحة والحقوق</small>
+        </button>
       </nav>
 
-      <section className={styles.summary} aria-label="ملخص الإتاحة والحقوق">
+      {deepPanel === "availability" ? (
+        <div className={styles.deepPanel} role="dialog" aria-label="ملخص الإتاحة والحقوق">
+          <header className={styles.deepHead}>
+            <h2>ملخص الإتاحة والحقوق</h2>
+            <button type="button" onClick={() => setDeepPanel(null)} aria-label="إغلاق">
+              <X size={16} aria-hidden />
+            </button>
+          </header>
+          <section className={styles.summary} aria-label="ملخص الإتاحة والحقوق">
         <article className={styles.metric}>
           <FileCheck2 size={20} />
           <span>نص كامل مسجل</span>
@@ -741,6 +717,8 @@ export default function SourcesPage() {
           <small>تبقى مغلقة حتى قرار صريح</small>
         </article>
       </section>
+        </div>
+      ) : null}
 
       {/* Browse deck, as in the approved composition: records table · source
           details with version timeline · governance panel. All rows are real
@@ -776,6 +754,72 @@ export default function SourcesPage() {
                 {sources.length.toLocaleString("ar-EG")} سجلًا · صفحة {(safePage + 1).toLocaleString("ar-EG")} من {pageCount.toLocaleString("ar-EG")}
               </span>
             </div>
+      <div className={styles.searchDeck} data-visual="sources-search-deck">
+        <label className={styles.searchBand}>
+          <Search size={18} aria-hidden />
+          <span className="sr-only">بحث خزانة المصادر</span>
+          <input
+            value={query}
+            onChange={(event) => { setQuery(event.target.value); setPage(0); }}
+            placeholder="ابحث في المصدر، العمل، المؤلف، المزوّد، النسخة أو حالة الحقوق…"
+          />
+        </label>
+        <div className={styles.reviewChips} role="group" aria-label="تصفية حسب حالة المراجعة">
+          <button
+            type="button"
+            className={reviewFilter === "all" ? styles.reviewChipOn : styles.reviewChip}
+            aria-pressed={reviewFilter === "all"}
+            onClick={() => { setReviewFilter("all"); setPage(0); }}
+          >
+            <Archive size={14} aria-hidden /> جميع المصادر ({sourceRegistry.length.toLocaleString("ar-EG")})
+          </button>
+          <button
+            type="button"
+            className={reviewFilter === "verified" ? styles.reviewChipOn : styles.reviewChip}
+            aria-pressed={reviewFilter === "verified"}
+            onClick={() => { setReviewFilter("verified"); setPage(0); }}
+          >
+            <ShieldCheck size={14} aria-hidden /> الموثّق ({reviewRing.verified.toLocaleString("ar-EG")})
+          </button>
+          <button
+            type="button"
+            className={reviewFilter === "pending" ? styles.reviewChipOn : styles.reviewChip}
+            aria-pressed={reviewFilter === "pending"}
+            onClick={() => { setReviewFilter("pending"); setPage(0); }}
+          >
+            <FileCheck2 size={14} aria-hidden /> قيد المراجعة ({(reviewRing.editorialPending + reviewRing.rightsPending).toLocaleString("ar-EG")})
+          </button>
+          <button
+            type="button"
+            className={styles.reviewChip}
+            aria-pressed={viewMode === "cards"}
+            onClick={() => setViewMode((mode) => (mode === "cards" ? "table" : "cards"))}
+          >
+            <Boxes size={14} aria-hidden /> {viewMode === "cards" ? "عرض الجدول" : "عرض البطاقات"}
+          </button>
+        </div>
+        <div className={styles.cabinets} aria-label="أدراج الخزانة حسب نوع المصدر" data-visual="source-cabinets">
+          <button
+            type="button"
+            className={kindFilter === "all" ? styles.cabinetOn : styles.cabinet}
+            aria-pressed={kindFilter === "all"}
+            onClick={() => setKindFilter("all")}
+          >
+            <Archive size={15} aria-hidden /> كل الأدراج ({sourceRegistry.length})
+          </button>
+          {kindCabinets.map(([kind, count]) => (
+            <button
+              key={kind}
+              type="button"
+              className={kindFilter === kind ? styles.cabinetOn : styles.cabinet}
+              aria-pressed={kindFilter === kind}
+              onClick={() => setKindFilter(kind)}
+            >
+              {sourceKindLabel(kind)} ({count})
+            </button>
+          ))}
+        </div>
+      </div>
             {sources.length ? (
               viewMode === "table" ? (
                 <div className={styles.tableScroll}>
@@ -1007,6 +1051,14 @@ export default function SourcesPage() {
         </div>
       </section>
 
+      {deepPanel === "works" ? (
+        <div className={styles.deepPanel} role="dialog" aria-label="سجل الأعمال والنسخ الرقمية">
+          <header className={styles.deepHead}>
+            <h2>سجل الأعمال والنسخ الرقمية</h2>
+            <button type="button" onClick={() => setDeepPanel(null)} aria-label="إغلاق">
+              <X size={16} aria-hidden />
+            </button>
+          </header>
       <section className={styles.section} aria-labelledby="works-heading" ref={worksRef}>
         <header className={styles.sectionHead}>
           <span>WORK / AUTHOR / VERSION</span>
@@ -1064,7 +1116,17 @@ export default function SourcesPage() {
           <div className={styles.empty}>لا توجد أعمال مطابقة لهذا البحث في السجل المحلي الحالي.</div>
         )}
       </section>
+        </div>
+      ) : null}
 
+      {deepPanel === "providers" ? (
+        <div className={styles.deepPanel} role="dialog" aria-label="سجل المزوّدين والسياسات">
+          <header className={styles.deepHead}>
+            <h2>سجل المزوّدين والسياسات</h2>
+            <button type="button" onClick={() => setDeepPanel(null)} aria-label="إغلاق">
+              <X size={16} aria-hidden />
+            </button>
+          </header>
       <section className={styles.section} aria-labelledby="providers-heading" ref={providersRef}>
         <header className={styles.sectionHead}>
           <span>PROVIDER / RIGHTS / AVAILABILITY</span>
@@ -1106,7 +1168,17 @@ export default function SourcesPage() {
           <div className={styles.empty}>لا توجد سياسات مزوّدين مطابقة لهذا البحث.</div>
         )}
       </section>
+        </div>
+      ) : null}
 
+      {deepPanel === "resources" ? (
+        <div className={styles.deepPanel} role="dialog" aria-label="السجل التشغيلي">
+          <header className={styles.deepHead}>
+            <h2>السجل التشغيلي</h2>
+            <button type="button" onClick={() => setDeepPanel(null)} aria-label="إغلاق">
+              <X size={16} aria-hidden />
+            </button>
+          </header>
       <section className={styles.section} aria-labelledby="resources-heading" ref={resourcesRef}>
         <header className={styles.sectionHead}>
           <span>SOURCE / RIGHTS / RESOURCE</span>
@@ -1144,6 +1216,10 @@ export default function SourcesPage() {
           <div className={styles.empty}>لا توجد موارد تشغيلية مطابقة لهذا البحث.</div>
         )}
       </section>
+        </div>
+      ) : null}
+
+      </div>
 
       {openSource && !showTreasury ? (
         <div className={styles.drawerScrim} onClick={closeDrawer}>

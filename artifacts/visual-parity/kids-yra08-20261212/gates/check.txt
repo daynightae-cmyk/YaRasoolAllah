@@ -1,0 +1,3 @@
+
+> ya-rasool-allah-platform@0.1.0 check
+> tsc

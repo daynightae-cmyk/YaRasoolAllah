@@ -3,6 +3,9 @@ import { DISCOVERED_KIDS_VIDEOS } from "@/visual-golden/data/kids-youtube-discov
 import { DISCOVERED_MEDIA_CATALOG } from "@/visual-golden/data/media-discovery.generated";
 import { KIDS_EMBED_VERDICTS } from "@/visual-golden/data/kids-embed-verdicts.generated";
 import type { MediaDiscoveryRecord } from "@/visual-golden/services/media/types";
+import { KIDS_ARABIC_CURATED_VIDEOS } from "./curated-arabic";
+import { isKidsVideoReligiouslyBlocked } from "./religious-safety";
+import { KIDS_TOPIC_LABELS, KIDS_TOPIC_ORDER } from "./topic-meta";
 import { mapKidsVideoTopic } from "./topic-map";
 import type { KidsVideo } from "./types";
 
@@ -29,27 +32,31 @@ import type { KidsVideo } from "./types";
  * that would host or re-distribute the media. The TV simply streams the
  * publisher's own video in an official embed, with the channel name and
  * source URL shown on every card and in the now-playing bar.
+ *
+ * The one exception is religious safety, applied in `religious-safety.ts`:
+ * known animated prophet depictions are removed before this list is built. That
+ * gate is not a rights review and never blocks a video for missing paperwork.
  */
 
 const KIDS_CATEGORIES = new Set(["kids", "القرآن الكريم للأطفال"]);
+
+/**
+ * Provider-language corrections that must survive catalogue regeneration.
+ *
+ * The discovery ledger is a historical record and is never rewritten. This map
+ * only fixes records whose public title and channel identify them as English
+ * even though the discovery pass tagged them `ar`; without it an English
+ * nasheed would surface in the Arabic-first pool.
+ */
+const KIDS_LANGUAGE_OVERRIDES: Record<string, string> = {
+  // One4kids' English nasheed "Ramadan Will Be Here Soon".
+  Jv6tcUDR2oU: "en",
+};
 
 /** Ids the provider confirmed embeddable at the verdict timestamp. */
 const EMBEDDABLE_IDS = new Set(
   KIDS_EMBED_VERDICTS.filter((verdict) => verdict.embeddable).map((verdict) => verdict.videoId),
 );
-
-export const KIDS_TOPIC_LABELS: Record<string, string> = {
-  seerah: "السيرة النبوية ﷺ",
-  "prophetic-character": "كن مثل رسول الله ﷺ",
-  "hadith-stories": "قصص من الحديث",
-  sahaba: "أصحاب رسول الله ﷺ",
-  prophets: "قصص الأنبياء",
-  quran: "القرآن للصغار",
-  adhkar: "الأذكار والدعاء",
-  manners: "الأخلاق والآداب",
-  arabic: "تعلم العربية",
-  family: "مختارات الأسرة",
-};
 
 /**
  * Source-attributed YouTube embeds, hand-recovered from their real channels.
@@ -100,7 +107,7 @@ function discoveryToKidsVideo(record: MediaDiscoveryRecord): KidsVideo {
     topic,
     series: record.series_name ?? undefined,
     episode: record.episode_number ?? undefined,
-    language: record.language ?? "en",
+    language: KIDS_LANGUAGE_OVERRIDES[videoId] ?? record.language ?? "en",
     durationSeconds: record.duration_seconds ?? undefined,
     embeddable: true,
     sourceUrl: `https://www.youtube.com/watch?v=${videoId}`,
@@ -134,14 +141,30 @@ const DISCOVERY_EMBEDDABLE_KIDS: KidsVideo[] = (() => {
 })();
 
 /**
- * Runtime media: approved platform assets first, then the hand-recovered
- * channel videos, then every provider-verified discovery embed.
+ * Runtime media, Arabic first: the verified Arabic shelf, then approved
+ * platform assets, the hand-recovered channel videos, and every
+ * provider-verified discovery embed.
+ *
+ * The Arabic shelf is prepended on purpose. Arabic is the default library
+ * language on the children's page, so the first playable item, the first row
+ * and the first impression must be Arabic. English stays fully available, but
+ * only behind the explicit language filter.
+ *
+ * A provider-verified embed can still be religiously unsafe: the animated
+ * prophet stories are removed here, before dedup, so no surface — Arabic,
+ * English or «الكل» — can ever stream a depiction of a prophet.
  */
 export const KIDS_VIDEO_CATALOG: KidsVideo[] = (() => {
   const seenProvider = new Set<string>();
   const seenId = new Set<string>();
   const out: KidsVideo[] = [];
-  for (const video of [...APPROVED_YOUTUBE_KIDS_VIDEOS, ...KIDS_YOUTUBE_CHANNEL_VIDEOS, ...DISCOVERY_EMBEDDABLE_KIDS]) {
+  for (const video of [
+    ...KIDS_ARABIC_CURATED_VIDEOS,
+    ...APPROVED_YOUTUBE_KIDS_VIDEOS,
+    ...KIDS_YOUTUBE_CHANNEL_VIDEOS,
+    ...DISCOVERY_EMBEDDABLE_KIDS,
+  ]) {
+    if (isKidsVideoReligiouslyBlocked(video)) continue;
     if (seenProvider.has(video.providerVideoId) || seenId.has(video.id)) continue;
     seenProvider.add(video.providerVideoId);
     seenId.add(video.id);
@@ -157,20 +180,7 @@ export interface KidsVideoRowModel {
 }
 
 export function buildKidsVideoRows(videos: KidsVideo[]): KidsVideoRowModel[] {
-  const topicOrder: string[] = [
-    "seerah",
-    "prophetic-character",
-    "hadith-stories",
-    "sahaba",
-    "prophets",
-    "quran",
-    "adhkar",
-    "manners",
-    "arabic",
-    "family",
-  ];
-
-  return topicOrder
+  return KIDS_TOPIC_ORDER
     .map((topic) => ({
       id: topic,
       title: KIDS_TOPIC_LABELS[topic] ?? topic,

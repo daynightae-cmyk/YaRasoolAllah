@@ -1,0 +1,5 @@
+
+> ya-rasool-allah-platform@0.1.0 validate:sources
+> tsx scripts/validate-source-governance.ts
+
+Source governance PASS: 21 sources, 13 rights records, 12 provider resources, 59 works, 150 digital versions, 20 provider policies, 0 rights-cleared audiobooks, 45 children adaptations, 4 review-pending hadith samples, 0 cleared media assets.

@@ -1,12 +1,20 @@
 /**
- * Kids reference surface — approved REF-05 "Islamic Kids World".
+ * Kids reference surface - owner reference YRA 08 "Islamic Kids World",
+ * committed as REF-05 (the two files are pixel-identical; see
+ * layout.json.ownerAuthority for both hashes).
  *
  * The approved reference is a whole page: a 66px top bar, a 175px kids
  * sidebar, a painted hero with a live journey card, eight arcade portals,
  * four feature cards, one 5-item dock and a decorative floor. The rebuild is
- * live DOM over clean art tiles — never the reference screenshot as a
- * background — and every progress figure is measured from the governed
+ * live DOM over clean art tiles - never the reference screenshot as a
+ * background - and every progress figure is measured from the governed
  * registry plus this device's real local storage.
+ *
+ * The stage borrows the ONE app shell: the reference's own top bar and 175px
+ * sidebar are retired in favour of the shared institution header and sidebar,
+ * and the kids sections become a tactile in-page toolbar directly under the
+ * shared header. The section is viewport-sized and a deeper world opens in a
+ * panel that owns its own scroll.
  */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -30,6 +38,7 @@ const layout = JSON.parse(
   read("client/src/visual-golden/components/reference/kids/layout.json"),
 ) as {
   reference: { path: string; sha256: string; width: number; height: number };
+  ownerAuthority: { id: string; sha256: string; width: number; height: number };
   canvas: { topbarPx: number; sidebarPx: number };
   slots: Record<string, { cards?: number; items?: number; widthPct?: number }>;
   artTiles: Record<string, { file?: string; files?: string[] }>;
@@ -38,12 +47,33 @@ const referenceHash = createHash("sha256")
   .update(readFileSync(join(repoRoot, layout.reference.path)))
   .digest("hex");
 
-test("the dashboard is the approved REF-05 reference and pins its hash", () => {
+test("the dashboard is the approved YRA 08 / REF-05 reference and pins its hash", () => {
   assert.equal(layout.reference.sha256, referenceHash, "the measured reference must be the committed file");
   assert.equal(layout.reference.width, 1672);
   assert.equal(layout.reference.height, 941);
+  assert.equal(layout.ownerAuthority.id, "YRA 08");
+  assert.equal(layout.ownerAuthority.sha256, "d4a335439e23b26f24b83219d67ea4feed7ee6e289a732260c459ad4dce259df");
+  assert.equal(layout.ownerAuthority.width, 1672);
+  assert.equal(layout.ownerAuthority.height, 941);
   assert.match(scene, /data-kids-reference="REF-05"/);
   assert.match(page, /<KidsWorldScene/);
+});
+
+test("the section fits the viewport and opens deeper worlds in a scrolling panel", () => {
+  assert.match(scene, /data-kids-panel="deep"/);
+  assert.match(scene, /hidden=\{!deepOpen\}/);
+  assert.match(sceneCss, /\.deep \{[\s\S]*?overflow-y: auto/);
+  assert.match(sceneCss, /\.deep\[hidden\] \{\s*display: none/);
+  assert.match(sceneCss, /\.mainCol\[data-panel="open"\]::after/);
+  assert.match(
+    sceneCss,
+    /@media \(max-width: 1100px\)[\s\S]*?\.deep \{[\s\S]*?position: fixed[\s\S]*?bottom: calc\(66px \+ var\(--kids-mobile-nav\)\)/,
+    "a narrower viewport opens a sheet between the shared header and dock",
+  );
+  // The page never scrolls the document; deep links move the panel only.
+  assert.doesNotMatch(page, /scrollIntoView/, "no world may scroll the document or an ancestor");
+  assert.match(page, /\[data-kids-panel="deep"\]/);
+  assert.match(page, /panel\.scrollTop/);
 });
 
 test("the reference is rebuilt from clean art tiles and live DOM, not a screenshot", () => {
@@ -56,20 +86,18 @@ test("the reference is rebuilt from clean art tiles and live DOM, not a screensh
     "rightRail",
     "sideBloom",
     "floor",
-    "logoKids",
-    "sidebarMosque",
     "journeyAvatar",
   ]) {
     assert.ok(layout.artTiles[key], `${key} must be a declared clean art tile`);
     assert.match(scene, new RegExp(key), `${key} must be mounted`);
   }
-  assert.match(scene, /<svg/, "the crest is drawn, not cropped");
+  // Icons are live Lucide components over imported art, never a cropped raster.
   assert.match(scene, /layout\.artTiles\.arcadeIcons\.files/);
 });
 
 test("the dashboard keeps the measured reference geometry", () => {
-  assert.equal(layout.canvas.topbarPx, 66);
-  assert.equal(layout.canvas.sidebarPx, 175);
+  assert.equal(layout.canvas.topbarPx, 66, "reference measurement kept for provenance");
+  assert.equal(layout.canvas.sidebarPx, 175, "reference measurement kept for provenance");
   assert.equal(layout.canvas.contentWidthPx, 1497);
   assert.equal(layout.slots.arcadeRow.cards, 8);
   assert.equal(layout.slots.bottomRow.cards, 4);
@@ -81,9 +109,19 @@ test("the dashboard keeps the measured reference geometry", () => {
   // The hero begins after the 175px sidebar, so it takes 1139/1497 of the
   // remaining column - not the whole viewport.
   assert.ok(Math.abs((layout.slots.hero.widthPct ?? 0) - 76.09) < 0.02);
-  assert.match(sceneCss, /height:\s*66px/);
-  assert.match(sceneCss, /grid-template-columns:\s*175px minmax\(0, 1fr\)/);
-  assert.match(sceneCss, /width:\s*175px/);
+  // The stage no longer re-canvases the reference's top bar or 175px sidebar:
+  // those stay a reference measurement, and the live stage fills the shared
+  // shell's content column instead.
+  assert.doesNotMatch(
+    sceneCss,
+    /grid-template-columns:\s*175px minmax\(0, 1fr\)/,
+    "the kids stage never re-canvases its own 175px sidebar grid",
+  );
+  assert.match(
+    sceneCss,
+    /height: calc\(100svh - var\(--header-height, 68px\)/,
+    "the canvas is measured from the shared header height",
+  );
   assert.match(sceneCss, /width:\s*76\.09%/);
   assert.match(sceneCss, /left:\s*76\.09%/);
   assert.match(sceneCss, /left:\s*5\.54%/);
@@ -93,7 +131,7 @@ test("the dashboard keeps the measured reference geometry", () => {
 
 test("eight portals and four feature cards all open a real surface", () => {
   const arcadeStart = scene.indexOf("const arcade");
-  const arcadeEnd = scene.indexOf("const destinations");
+  const arcadeEnd = scene.indexOf("const renderSection");
   assert.ok(arcadeStart > 0 && arcadeEnd > arcadeStart, "the eight portals must exist");
   const arcade = scene.slice(arcadeStart, arcadeEnd);
   assert.equal((arcade.match(/id: "/g) ?? []).length, 8, "exactly eight arcade portals");
@@ -127,11 +165,24 @@ test("progress is earned from measured state, never the painted 72%", () => {
   assert.match(page, /kidsChallengeStreak\(\)/);
 });
 
+test("the sections are one in-page toolbar that never duplicates the shell", () => {
+  assert.match(scene, /<nav className=\{styles\.sectionBar\}/);
+  assert.match(scene, /styles\.sectionLink/);
+  assert.match(sceneCss, /\.sectionBar \{[\s\S]*?overflow-x: auto/);
+  assert.match(sceneCss, /\.sectionLink \{[\s\S]*?flex: 0 0 auto/);
+  assert.match(sceneCss, /\.sectionActive \{/);
+});
+
 test("the live surface keeps one h1, real landmarks and reduced motion", () => {
   assert.equal((scene.match(/<h1[ >]/g) ?? []).length, 1, "one page-level h1");
   assert.equal((page.match(/<h1[ >]/g) ?? []).length, 0, "the scene owns the only h1");
-  assert.match(scene, /<header className=\{styles\.topbar\}/);
-  assert.match(scene, /<aside/);
+  assert.match(
+    scene,
+    /<nav className=\{styles\.sectionBar\}/,
+    "the kids sections are an in-page toolbar, not a second sidebar",
+  );
+  assert.doesNotMatch(scene, /<aside/, "no kids-owned sidebar may duplicate the shared shell sidebar");
+  assert.doesNotMatch(scene, /styles\.topbar/, "no kids-owned top bar may duplicate the shared header");
   assert.match(scene, /aria-current=\{item\.active \? "page" : undefined\}/);
   assert.match(scene, /data-kids-reference/);
   assert.match(sceneCss, /@media \(prefers-reduced-motion: reduce\)/);
@@ -218,9 +269,54 @@ test("the activities and parent tools are real, working local tools (never dead 
   assert.match(toolsCss, /\.challengeCard/);
 });
 
+test("the hub is exactly one viewport block at every size - it never scrolls", () => {
+  // Compact stages are pinned to the live top bar and dock, and clip (never
+  // scroll) any overflow: the reference is one in-viewport block.
+  const compact = sceneCss.slice(sceneCss.indexOf("@media (max-width: 1100px)"));
+  const ruleBody = (text: string, selector: string) => {
+    const start = text.indexOf(`${selector} {`);
+    assert.ok(start >= 0, `${selector} must exist in the compact stage`);
+    const open = text.indexOf("{", start);
+    const close = text.indexOf("}", open);
+    return text.slice(open + 1, close);
+  };
+  const canvas = ruleBody(compact, ".canvas");
+  assert.match(
+    canvas,
+    /height: calc\(100svh - var\(--header-height, 68px\) - 1px - 54px - 66px - var\(--kids-mobile-nav\)\)/,
+    "the compact hub fills the gap between the shared header, section toolbar and dock",
+  );
+  assert.match(canvas, /overflow: hidden/, "the compact hub clips overflow instead of scrolling");
+  assert.doesNotMatch(canvas, /height: auto/, "the compact canvas never grows past the viewport");
+  const hero = ruleBody(compact, ".hero");
+  assert.match(hero, /flex: 1 1 auto/, "the hero absorbs the remaining height instead of forcing a scroll");
+  assert.match(hero, /min-height: 96px/);
+  const arcade = ruleBody(compact, ".arcadeRow");
+  assert.match(arcade, /height: clamp\(150px, 22vh, 190px\)/, "the eight portals stay a fixed-height grid");
+  assert.match(arcade, /grid-template-rows: repeat\(2, minmax\(0, 1fr\)\)/, "the eight portals stay a 4x2 grid");
+  const bottom = ruleBody(compact, ".bottomRow");
+  assert.match(bottom, /height: 96px/, "the four feature cards stay a fixed-height row");
+  assert.match(bottom, /grid-template-rows: 1fr/);
+  const dock = ruleBody(compact, ".dock");
+  assert.match(dock, /position: fixed/, "the dock stays live and fixed");
+  assert.match(dock, /bottom: var\(--kids-mobile-nav\)/, "the dock floats above the shared mobile nav");
+  assert.match(dock, /height: 66px/);
+  assert.match(
+    sceneCss,
+    /@media \(max-width: 1100px\), \(max-height: 760px\)/,
+    "short laptops and narrow screens use the same one-block stage",
+  );
+  assert.match(
+    sceneCss,
+    /@media \(max-height: 560px\) and \(min-width: 640px\)[\s\S]*?\.canvas \{[\s\S]*?display: grid[\s\S]*?height: calc\(100svh - var\(--header-height, 68px\) - 1px - 54px - 66px - var\(--kids-mobile-nav\)\)/,
+    "landscape phones use a two-column stage that still fills exactly one viewport",
+  );
+});
+
 test("the composition stays responsive and motion-safe", () => {
   assert.match(sceneCss, /@media \(max-width: 1100px\)[\s\S]*?\.arcadeRow \{[\s\S]*?grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
-  assert.match(sceneCss, /@media \(max-width: 640px\)[\s\S]*?\.arcadeRow \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(sceneCss, /@media \(max-width: 640px\)[\s\S]*?\.arcadeRow \{[\s\S]*?grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(sceneCss, /@media \(max-width: 720px\)[\s\S]*?\.bottomRow \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/, "phones read the four cards as a 2x2, not a third row");
   assert.match(css, /@media \(max-width: 1000px\)[\s\S]*?\.exploreGrid \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
   assert.match(css, /@media \(max-width: 700px\)[\s\S]*?\.exploreGrid \{ grid-template-columns: 1fr; \}/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);

@@ -1,0 +1,7 @@
+# Raw capture frames and working clutter stay on disk; only the evidence folder ships.
+/*
+!/.gitignore
+!/evidence/
+
+# Compressed JPG evidence is committed; raw PNG frames are not.
+/evidence/*.png

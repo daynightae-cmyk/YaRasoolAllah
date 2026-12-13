@@ -136,6 +136,7 @@ export function LibraryDomainShelves({ domains, works, onOpen, onEnterDomain }: 
                             type="button"
                             className={styles.spine}
                             style={style}
+                            data-book-spine
                             onClick={() => onOpen(work)}
                             aria-label={`${copy.openBook}: ${displayTitle(work, lang)}`}
                             title={`${displayTitle(work, lang)} — ${displayAuthor(work, lang)}`}

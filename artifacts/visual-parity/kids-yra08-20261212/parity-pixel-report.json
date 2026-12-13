@@ -1,0 +1,84 @@
+{
+  "reference": {
+    "path": "K:\\Knoux Projects\\YaRasoolAllah\\YRA_ULTIMATE_MULTIPLATFORM_PACK\\YRA_REFERENCE_PACK\\01_PRIMARY_UI\\08_children.png",
+    "sha256": "d4a335439e23b26f24b83219d67ea4feed7ee6e289a732260c459ad4dce259df",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "live": {
+    "path": "artifacts\\visual-parity\\kids-yra08-20261212\\final-1672x941-hub.png",
+    "sha256": "ea7f438ef5e98936b50ebf4e81a7534fda6b9a2d65c1af122c1baebd5e8394e4",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "globalMad": 42.17,
+  "regions": {
+    "topbar": {
+      "box": [
+        0,
+        0,
+        1672,
+        66
+      ],
+      "mad": 37.99
+    },
+    "sidebar": {
+      "box": [
+        0,
+        66,
+        175,
+        941
+      ],
+      "mad": 37.35
+    },
+    "hero": {
+      "box": [
+        175,
+        66,
+        1314,
+        494
+      ],
+      "mad": 14.67
+    },
+    "journey": {
+      "box": [
+        1309,
+        95,
+        1672,
+        235
+      ],
+      "mad": 59.59
+    },
+    "arcade": {
+      "box": [
+        258,
+        502,
+        1504,
+        630
+      ],
+      "mad": 66.11
+    },
+    "bottom": {
+      "box": [
+        292,
+        646,
+        1542,
+        770
+      ],
+      "mad": 56.74
+    },
+    "dock": {
+      "box": [
+        505,
+        780,
+        1105,
+        930
+      ],
+      "mad": 77.58
+    }
+  }
+}

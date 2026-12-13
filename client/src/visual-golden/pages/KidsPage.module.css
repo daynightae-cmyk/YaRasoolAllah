@@ -1614,6 +1614,12 @@
   padding-bottom: 2rem;
 }
 .worldHead {
+  /* A world can be long; the way back stays reachable while the panel scrolls,
+     without turning the page itself into a scroll container. */
+  position: sticky;
+  top: 0.6rem;
+  z-index: 8;
+  width: fit-content;
   margin: 1rem 1.3rem 0;
 }
 .worldBack {
@@ -1624,12 +1630,14 @@
   padding: 0.5rem 1.1rem;
   border: 1px solid var(--border-gold);
   border-radius: 999px;
-  background: var(--bg-glass-strong);
+  background: rgba(3, 27, 24, 0.94);
+  backdrop-filter: blur(10px);
   color: var(--text-primary);
   font: inherit;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   transition: transform 200ms var(--ease-smooth), border-color 200ms var(--ease-smooth);
 }
 .worldBack:hover {

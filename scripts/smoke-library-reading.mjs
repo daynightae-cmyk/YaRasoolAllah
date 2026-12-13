@@ -146,6 +146,51 @@ try {
 
   await session.send("Page.navigate", { url: `${origin}/library` });
   await waitFor(session, "document.readyState === 'complete' && location.pathname === '/library'", "library route");
+  // The grand library may open through a threshold doorway that covers the
+  // shell. Pass it the way a reader does before reaching the shelves, when the
+  // ceremony is present. A returning reader lands straight on the shelves.
+  await delay(2500);
+  await evaluate(
+    session,
+    `(() => {
+      const skip = [...document.querySelectorAll("button")].find((button) =>
+        /تخطّي الدخول/.test(button.textContent || "")
+      );
+      if (skip) skip.click();
+      return true;
+    })()`,
+  );
+  await waitFor(
+    session,
+    `!document.querySelector('[data-door-phase]')`,
+    "library threshold dismissal",
+  );
+  // The library is one viewport now: the domain shelves live inside the
+  // "أرفف Domains" panel, so open it before reaching for a domain gateway.
+  await waitFor(
+    session,
+    `[...document.querySelectorAll("button")].some((button) =>
+      button.textContent?.includes("أرفف Domains")
+    )`,
+    "library panel triggers",
+  );
+  await evaluate(
+    session,
+    `(() => {
+      const trigger = [...document.querySelectorAll("button")].find((button) =>
+        button.textContent?.includes("أرفف Domains")
+      );
+      if (!trigger) throw new Error("Domains panel trigger missing");
+      trigger.click();
+      return true;
+    })()`,
+  );
+  // The panel publishes its gateways asynchronously; wait for the real ones.
+  await waitFor(
+    session,
+    `document.querySelectorAll("[data-domain-gateway]").length > 0`,
+    "domain shelves published",
+  );
   await waitFor(
     session,
     `[...document.querySelectorAll("[data-domain-gateway], button")].some((button) =>
@@ -234,12 +279,18 @@ try {
   );
 
   await waitFor(session, "Boolean(document.querySelector('[role=dialog]'))", "reading chamber");
+  // The library keeps the shelf panel and the work surface open at once, so
+  // the reading chamber is the dialog that actually carries the governed text,
+  // not necessarily the first dialog in the DOM.
   await waitFor(
     session,
     `(() => {
-      const dialog = document.querySelector("[role=dialog]");
+      const dialogs = [...document.querySelectorAll("[role=dialog]")];
+      const dialog = dialogs.find((item) => item.textContent?.includes("قراءة داخلية")) ?? dialogs[dialogs.length - 1];
       if (!dialog) return false;
-      if (dialog.textContent?.includes("تعذر فتح النص")) throw new Error("Reader returned an error state");
+      if (dialog.textContent?.includes("تعذر فتح النص") || dialog.textContent?.includes("تعذّر فتح النص")) {
+        throw new Error("Reader returned an error state");
+      }
       const paper = [...dialog.querySelectorAll("article")].find((article) => article.textContent?.trim().length > 180);
       return Boolean(
         paper
@@ -254,7 +305,7 @@ try {
   const reading = await evaluate(
     session,
     `(() => {
-      const dialog = document.querySelector("[role=dialog]");
+      const dialog = [...document.querySelectorAll("[role=dialog]")].find((item) => item.textContent?.includes("قراءة داخلية")) || document.querySelector("[role=dialog]");
       const article = [...dialog.querySelectorAll("article")].find((item) => item.textContent?.trim().length > 180);
       const resources = performance.getEntriesByType("resource").map((entry) => entry.name);
       return {
@@ -281,7 +332,7 @@ try {
   const audiobookGate = await evaluate(
     session,
     `(() => {
-      const dialog = document.querySelector("[role=dialog]");
+      const dialog = [...document.querySelectorAll("[role=dialog]")].find((item) => item.textContent?.includes("قراءة داخلية")) || document.querySelector("[role=dialog]");
       const tabs = [...dialog.querySelectorAll('[role="tab"]')].map((item) => item.textContent?.trim());
       return {
         oldListeningTabAbsent: !tabs.includes("استماع"),
@@ -306,7 +357,7 @@ try {
   const ttsFallback = await evaluate(
     session,
     `(() => {
-      const dialog = document.querySelector("[role=dialog]");
+      const dialog = [...document.querySelectorAll("[role=dialog]")].find((item) => item.textContent?.includes("قراءة داخلية")) || document.querySelector("[role=dialog]");
       const details = dialog?.querySelector("[data-device-tts-fallback]");
       if (details) details.open = true;
       const play = details?.querySelector("[data-tts-play]");
@@ -444,7 +495,7 @@ try {
     await waitFor(
       session,
       `(() => {
-        const dialog = document.querySelector("[role=dialog]");
+        const dialog = [...document.querySelectorAll("[role=dialog]")].find((item) => item.textContent?.includes("قراءة داخلية")) || document.querySelector("[role=dialog]");
         if (!dialog) return false;
         if (dialog.textContent?.includes("تعذر فتح النص")) throw new Error("Reader returned an error state for ${item.workId}");
         const paper = [...dialog.querySelectorAll("article")].find((article) => article.textContent?.trim().length > 180);
@@ -456,7 +507,7 @@ try {
     const domainReading = await evaluate(
       session,
       `(() => {
-        const dialog = document.querySelector("[role=dialog]");
+        const dialog = [...document.querySelectorAll("[role=dialog]")].find((item) => item.textContent?.includes("قراءة داخلية")) || document.querySelector("[role=dialog]");
         const article = [...dialog.querySelectorAll("article")].find((item) => item.textContent?.trim().length > 180);
         const resources = performance.getEntriesByType("resource").map((entry) => entry.name);
         const rawUrlAttr = document.querySelector("[data-reader-raw-url]")?.getAttribute("data-reader-raw-url") ?? null;

@@ -24,21 +24,10 @@ export {
   KIDS_YOUTUBE_CHANNEL_VIDEOS,
 } from "./catalog-data.generated";
 export { KIDS_VIDEO_COUNT } from "./catalog-count.generated";
+export { KIDS_TOPIC_LABELS } from "./topic-meta";
 
 import type { KidsVideo } from "./types";
-
-export const KIDS_TOPIC_LABELS: Record<string, string> = {
-  seerah: "السيرة النبوية ﷺ",
-  "prophetic-character": "من أخلاق النبي ﷺ",
-  "hadith-stories": "قصص من الحديث",
-  sahaba: "أصحاب النبي ﷺ",
-  prophets: "قصص الأنبياء",
-  quran: "قصص القرآن",
-  adhkar: "أذكار وأدعية",
-  manners: "آداب وسلوك",
-  arabic: "لغة عربية",
-  family: "الأسرة والأهل",
-};
+import { KIDS_TOPIC_LABELS, KIDS_TOPIC_ORDER } from "./topic-meta";
 
 export interface KidsVideoRowModel {
   id: string;
@@ -47,20 +36,7 @@ export interface KidsVideoRowModel {
 }
 
 export function buildKidsVideoRows(videos: KidsVideo[]): KidsVideoRowModel[] {
-  const topicOrder: string[] = [
-    "seerah",
-    "prophetic-character",
-    "hadith-stories",
-    "sahaba",
-    "prophets",
-    "quran",
-    "adhkar",
-    "manners",
-    "arabic",
-    "family",
-  ];
-
-  return topicOrder
+  return KIDS_TOPIC_ORDER
     .map((topic) => ({
       id: topic,
       title: KIDS_TOPIC_LABELS[topic] ?? topic,

@@ -1,0 +1,873 @@
+[
+  {
+    "name": "oneblock-1672x941",
+    "width": 1672,
+    "height": 941,
+    "measure": {
+      "doc": {
+        "sh": 941,
+        "ch": 941,
+        "sw": 1672,
+        "cw": 1672
+      },
+      "body": {
+        "sh": 941,
+        "ch": 941
+      },
+      "main": {
+        "sh": 941,
+        "ch": 941,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 1672,
+        "h": 941,
+        "bottom": 941
+      },
+      "canvas": {
+        "x": 175,
+        "y": 66,
+        "w": 1497,
+        "h": 875,
+        "bottom": 941,
+        "sh": 876,
+        "ch": 875,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:502-630 | prophets:502-630 | seerah:502-630 | games:502-630 | craft:502-630 | values:502-630 | nasheed:502-630 | challenge:502-630 | adventure:646-770 | activity:646-770 | video:646-770 | weekly:646-770",
+      "dock": {
+        "x": 505,
+        "y": 780,
+        "w": 600,
+        "h": 150,
+        "bottom": 930
+      },
+      "journey": {
+        "x": 1309,
+        "y": 95,
+        "w": 345,
+        "h": 140,
+        "bottom": 235
+      },
+      "hero": {
+        "x": 175,
+        "y": 66,
+        "w": 1139,
+        "h": 428,
+        "bottom": 494
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-1440x900",
+    "width": 1440,
+    "height": 900,
+    "measure": {
+      "doc": {
+        "sh": 900,
+        "ch": 900,
+        "sw": 1440,
+        "cw": 1440
+      },
+      "body": {
+        "sh": 900,
+        "ch": 900
+      },
+      "main": {
+        "sh": 900,
+        "ch": 900,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "bottom": 900
+      },
+      "canvas": {
+        "x": 175,
+        "y": 66,
+        "w": 1265,
+        "h": 834,
+        "bottom": 900,
+        "sh": 835,
+        "ch": 834,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:482-604 | prophets:482-604 | seerah:482-604 | games:482-604 | craft:482-604 | values:482-604 | nasheed:482-604 | challenge:482-604 | adventure:619-737 | activity:619-737 | video:619-737 | weekly:619-737",
+      "dock": {
+        "x": 454,
+        "y": 747,
+        "w": 507,
+        "h": 143,
+        "bottom": 890
+      },
+      "journey": {
+        "x": 1133,
+        "y": 94,
+        "w": 292,
+        "h": 133,
+        "bottom": 227
+      },
+      "hero": {
+        "x": 175,
+        "y": 66,
+        "w": 963,
+        "h": 408,
+        "bottom": 474
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-1366x768",
+    "width": 1366,
+    "height": 768,
+    "measure": {
+      "doc": {
+        "sh": 768,
+        "ch": 768,
+        "sw": 1366,
+        "cw": 1366
+      },
+      "body": {
+        "sh": 768,
+        "ch": 768
+      },
+      "main": {
+        "sh": 768,
+        "ch": 768,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 1366,
+        "h": 768,
+        "bottom": 768
+      },
+      "canvas": {
+        "x": 175,
+        "y": 66,
+        "w": 1191,
+        "h": 702,
+        "bottom": 768,
+        "sh": 703,
+        "ch": 702,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:416-518 | prophets:416-518 | seerah:416-518 | games:416-518 | craft:416-518 | values:416-518 | nasheed:416-518 | challenge:416-518 | adventure:531-631 | activity:531-631 | video:531-631 | weekly:531-631",
+      "dock": {
+        "x": 437,
+        "y": 639,
+        "w": 477,
+        "h": 120,
+        "bottom": 759
+      },
+      "journey": {
+        "x": 1077,
+        "y": 89,
+        "w": 275,
+        "h": 120,
+        "bottom": 209
+      },
+      "hero": {
+        "x": 175,
+        "y": 66,
+        "w": 906,
+        "h": 343,
+        "bottom": 409
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-1280x800",
+    "width": 1280,
+    "height": 800,
+    "measure": {
+      "doc": {
+        "sh": 800,
+        "ch": 800,
+        "sw": 1280,
+        "cw": 1280
+      },
+      "body": {
+        "sh": 800,
+        "ch": 800
+      },
+      "main": {
+        "sh": 800,
+        "ch": 800,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 800,
+        "bottom": 800
+      },
+      "canvas": {
+        "x": 175,
+        "y": 66,
+        "w": 1105,
+        "h": 734,
+        "bottom": 800,
+        "sh": 735,
+        "ch": 734,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:432-539 | prophets:432-539 | seerah:432-539 | games:432-539 | craft:432-539 | values:432-539 | nasheed:432-539 | challenge:432-539 | adventure:553-657 | activity:553-657 | video:553-657 | weekly:553-657",
+      "dock": {
+        "x": 419,
+        "y": 665,
+        "w": 443,
+        "h": 126,
+        "bottom": 791
+      },
+      "journey": {
+        "x": 1012,
+        "y": 90,
+        "w": 255,
+        "h": 120,
+        "bottom": 210
+      },
+      "hero": {
+        "x": 175,
+        "y": 66,
+        "w": 841,
+        "h": 359,
+        "bottom": 425
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-1280x720",
+    "width": 1280,
+    "height": 720,
+    "measure": {
+      "doc": {
+        "sh": 720,
+        "ch": 720,
+        "sw": 1280,
+        "cw": 1280
+      },
+      "body": {
+        "sh": 720,
+        "ch": 720
+      },
+      "main": {
+        "sh": 720,
+        "ch": 720,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "bottom": 720
+      },
+      "canvas": {
+        "x": 0,
+        "y": 60,
+        "w": 1280,
+        "h": 594,
+        "bottom": 654,
+        "sh": 594,
+        "ch": 594,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:451-547 | prophets:451-547 | seerah:451-547 | games:451-547 | craft:451-547 | values:451-547 | nasheed:451-547 | challenge:451-547 | adventure:552-648 | activity:552-648 | video:552-648 | weekly:552-648",
+      "dock": {
+        "x": 0,
+        "y": 654,
+        "w": 1280,
+        "h": 66,
+        "bottom": 720
+      },
+      "journey": {
+        "x": 13,
+        "y": 388,
+        "w": 1254,
+        "h": 58,
+        "bottom": 446
+      },
+      "hero": {
+        "x": 13,
+        "y": 66,
+        "w": 1254,
+        "h": 317,
+        "bottom": 383
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-1024x768",
+    "width": 1024,
+    "height": 768,
+    "measure": {
+      "doc": {
+        "sh": 768,
+        "ch": 768,
+        "sw": 1024,
+        "cw": 1024
+      },
+      "body": {
+        "sh": 768,
+        "ch": 768
+      },
+      "main": {
+        "sh": 768,
+        "ch": 768,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 1024,
+        "h": 768,
+        "bottom": 768
+      },
+      "canvas": {
+        "x": 0,
+        "y": 60,
+        "w": 1024,
+        "h": 642,
+        "bottom": 702,
+        "sh": 642,
+        "ch": 642,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:498-594 | prophets:498-594 | seerah:498-594 | games:498-594 | craft:498-594 | values:498-594 | nasheed:498-594 | challenge:498-594 | adventure:600-696 | activity:600-696 | video:600-696 | weekly:600-696",
+      "dock": {
+        "x": 0,
+        "y": 702,
+        "w": 1024,
+        "h": 66,
+        "bottom": 768
+      },
+      "journey": {
+        "x": 10,
+        "y": 435,
+        "w": 1004,
+        "h": 58,
+        "bottom": 493
+      },
+      "hero": {
+        "x": 10,
+        "y": 66,
+        "w": 1004,
+        "h": 364,
+        "bottom": 430
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-900x800",
+    "width": 900,
+    "height": 800,
+    "measure": {
+      "doc": {
+        "sh": 800,
+        "ch": 800,
+        "sw": 900,
+        "cw": 900
+      },
+      "body": {
+        "sh": 800,
+        "ch": 800
+      },
+      "main": {
+        "sh": 800,
+        "ch": 800,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 900,
+        "h": 800,
+        "bottom": 800
+      },
+      "canvas": {
+        "x": 0,
+        "y": 60,
+        "w": 900,
+        "h": 674,
+        "bottom": 734,
+        "sh": 674,
+        "ch": 674,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:530-626 | prophets:530-626 | seerah:530-626 | games:530-626 | craft:530-626 | values:530-626 | nasheed:530-626 | challenge:530-626 | adventure:632-728 | activity:632-728 | video:632-728 | weekly:632-728",
+      "dock": {
+        "x": 0,
+        "y": 734,
+        "w": 900,
+        "h": 66,
+        "bottom": 800
+      },
+      "journey": {
+        "x": 9,
+        "y": 466,
+        "w": 882,
+        "h": 58,
+        "bottom": 524
+      },
+      "hero": {
+        "x": 9,
+        "y": 66,
+        "w": 882,
+        "h": 394,
+        "bottom": 461
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-768x1024",
+    "width": 768,
+    "height": 1024,
+    "measure": {
+      "doc": {
+        "sh": 1024,
+        "ch": 1024,
+        "sw": 768,
+        "cw": 768
+      },
+      "body": {
+        "sh": 1024,
+        "ch": 1024
+      },
+      "main": {
+        "sh": 1024,
+        "ch": 1024,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 768,
+        "h": 1024,
+        "bottom": 1024
+      },
+      "canvas": {
+        "x": 0,
+        "y": 60,
+        "w": 768,
+        "h": 898,
+        "bottom": 958,
+        "sh": 898,
+        "ch": 898,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:657-748 | prophets:657-748 | seerah:657-748 | games:657-748 | craft:755-847 | values:755-847 | nasheed:755-847 | challenge:755-847 | adventure:854-950 | activity:854-950 | video:854-950 | weekly:854-950",
+      "dock": {
+        "x": 0,
+        "y": 958,
+        "w": 768,
+        "h": 66,
+        "bottom": 1024
+      },
+      "journey": {
+        "x": 8,
+        "y": 592,
+        "w": 753,
+        "h": 58,
+        "bottom": 650
+      },
+      "hero": {
+        "x": 8,
+        "y": 68,
+        "w": 753,
+        "h": 516,
+        "bottom": 584
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-834x1112",
+    "width": 834,
+    "height": 1112,
+    "measure": {
+      "doc": {
+        "sh": 1112,
+        "ch": 1112,
+        "sw": 834,
+        "cw": 834
+      },
+      "body": {
+        "sh": 1112,
+        "ch": 1112
+      },
+      "main": {
+        "sh": 1112,
+        "ch": 1112,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 834,
+        "h": 1112,
+        "bottom": 1112
+      },
+      "canvas": {
+        "x": 0,
+        "y": 60,
+        "w": 834,
+        "h": 986,
+        "bottom": 1046,
+        "sh": 986,
+        "ch": 986,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:743-834 | prophets:743-834 | seerah:743-834 | games:743-834 | craft:842-933 | values:842-933 | nasheed:842-933 | challenge:842-933 | adventure:941-1037 | activity:941-1037 | video:941-1037 | weekly:941-1037",
+      "dock": {
+        "x": 0,
+        "y": 1046,
+        "w": 834,
+        "h": 66,
+        "bottom": 1112
+      },
+      "journey": {
+        "x": 8,
+        "y": 678,
+        "w": 817,
+        "h": 58,
+        "bottom": 736
+      },
+      "hero": {
+        "x": 8,
+        "y": 69,
+        "w": 817,
+        "h": 601,
+        "bottom": 670
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-430x932",
+    "width": 430,
+    "height": 932,
+    "measure": {
+      "doc": {
+        "sh": 932,
+        "ch": 932,
+        "sw": 430,
+        "cw": 430
+      },
+      "body": {
+        "sh": 932,
+        "ch": 932
+      },
+      "main": {
+        "sh": 932,
+        "ch": 932,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 430,
+        "h": 932,
+        "bottom": 932
+      },
+      "canvas": {
+        "x": 0,
+        "y": 60,
+        "w": 430,
+        "h": 806,
+        "bottom": 866,
+        "sh": 806,
+        "ch": 806,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:508-600 | prophets:508-600 | seerah:508-600 | games:508-600 | craft:606-698 | values:606-698 | nasheed:606-698 | challenge:606-698 | adventure:705-778 | activity:705-778 | video:785-859 | weekly:785-859",
+      "dock": {
+        "x": 0,
+        "y": 866,
+        "w": 430,
+        "h": 66,
+        "bottom": 932
+      },
+      "journey": {
+        "x": 6,
+        "y": 444,
+        "w": 418,
+        "h": 58,
+        "bottom": 502
+      },
+      "hero": {
+        "x": 6,
+        "y": 67,
+        "w": 418,
+        "h": 370,
+        "bottom": 437
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-390x844",
+    "width": 390,
+    "height": 844,
+    "measure": {
+      "doc": {
+        "sh": 844,
+        "ch": 844,
+        "sw": 390,
+        "cw": 390
+      },
+      "body": {
+        "sh": 844,
+        "ch": 844
+      },
+      "main": {
+        "sh": 844,
+        "ch": 844,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844,
+        "bottom": 844
+      },
+      "canvas": {
+        "x": 0,
+        "y": 60,
+        "w": 390,
+        "h": 718,
+        "bottom": 778,
+        "sh": 718,
+        "ch": 718,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:428-518 | prophets:428-518 | seerah:428-518 | games:428-518 | craft:524-613 | values:524-613 | nasheed:524-613 | challenge:524-613 | adventure:619-692 | activity:619-692 | video:698-771 | weekly:698-771",
+      "dock": {
+        "x": 0,
+        "y": 778,
+        "w": 390,
+        "h": 66,
+        "bottom": 844
+      },
+      "journey": {
+        "x": 6,
+        "y": 364,
+        "w": 378,
+        "h": 58,
+        "bottom": 422
+      },
+      "hero": {
+        "x": 6,
+        "y": 67,
+        "w": 378,
+        "h": 291,
+        "bottom": 358
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-360x800",
+    "width": 360,
+    "height": 800,
+    "measure": {
+      "doc": {
+        "sh": 800,
+        "ch": 800,
+        "sw": 360,
+        "cw": 360
+      },
+      "body": {
+        "sh": 800,
+        "ch": 800
+      },
+      "main": {
+        "sh": 800,
+        "ch": 800,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 800,
+        "bottom": 800
+      },
+      "canvas": {
+        "x": 0,
+        "y": 60,
+        "w": 360,
+        "h": 674,
+        "bottom": 734,
+        "sh": 674,
+        "ch": 674,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:402-487 | prophets:402-487 | seerah:402-487 | games:402-487 | craft:493-578 | values:493-578 | nasheed:493-578 | challenge:493-578 | adventure:584-653 | activity:584-653 | video:658-728 | weekly:658-728",
+      "dock": {
+        "x": 0,
+        "y": 734,
+        "w": 360,
+        "h": 66,
+        "bottom": 800
+      },
+      "journey": {
+        "x": 6,
+        "y": 338,
+        "w": 348,
+        "h": 58,
+        "bottom": 396
+      },
+      "hero": {
+        "x": 6,
+        "y": 66,
+        "w": 348,
+        "h": 266,
+        "bottom": 333
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  },
+  {
+    "name": "oneblock-844x390",
+    "width": 844,
+    "height": 390,
+    "measure": {
+      "doc": {
+        "sh": 390,
+        "ch": 390,
+        "sw": 844,
+        "cw": 844
+      },
+      "body": {
+        "sh": 390,
+        "ch": 390
+      },
+      "main": {
+        "sh": 390,
+        "ch": 390,
+        "st": 0
+      },
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "w": 844,
+        "h": 390,
+        "bottom": 390
+      },
+      "canvas": {
+        "x": 0,
+        "y": 60,
+        "w": 844,
+        "h": 264,
+        "bottom": 324,
+        "sh": 264,
+        "ch": 264,
+        "overflow": "hidden"
+      },
+      "cards": 12,
+      "cardsInCanvas": 12,
+      "cardBounds": "quran:66-160 | prophets:66-160 | seerah:66-160 | games:66-160 | craft:164-258 | values:164-258 | nasheed:164-258 | challenge:164-258 | adventure:264-318 | activity:264-318 | video:264-318 | weekly:264-318",
+      "dock": {
+        "x": 0,
+        "y": 324,
+        "w": 844,
+        "h": 66,
+        "bottom": 390
+      },
+      "journey": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0
+      },
+      "hero": {
+        "x": 8,
+        "y": 66,
+        "w": 298,
+        "h": 192,
+        "bottom": 258
+      },
+      "overflowX": false,
+      "pageScroll": false,
+      "mainScroll": false
+    },
+    "errors": []
+  }
+]

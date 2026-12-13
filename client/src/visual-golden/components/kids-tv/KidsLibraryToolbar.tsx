@@ -1,5 +1,6 @@
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Globe2, Search, SlidersHorizontal, X } from "lucide-react";
 import { KIDS_TOPIC_LABELS } from "@/visual-golden/services/kids-media/catalog";
+import type { KidsLibraryLanguage } from "@/visual-golden/services/kids-media/attribution";
 import type { KidsVideoTopic } from "@/visual-golden/services/kids-media/types";
 import styles from "./KidsTVRoom.module.css";
 
@@ -10,6 +11,15 @@ type Props = {
   availableTopics: KidsVideoTopic[];
   onTopicChange: (topic: KidsVideoTopic | "all") => void;
   resultCount: number;
+  language: KidsLibraryLanguage;
+  onLanguageChange: (language: KidsLibraryLanguage) => void;
+  counts: Record<KidsLibraryLanguage, number>;
+};
+
+const LANGUAGE_HINT: Record<KidsLibraryLanguage, string> = {
+  ar: "العربية هي اللغة الأساسية للمكتبة",
+  en: "قسم إنجليزي اختياري، منفصل عن المكتبة العربية",
+  all: "عرض كل اللغات معًا",
 };
 
 export function KidsLibraryToolbar({
@@ -19,9 +29,46 @@ export function KidsLibraryToolbar({
   availableTopics,
   onTopicChange,
   resultCount,
+  language,
+  onLanguageChange,
+  counts,
 }: Props) {
   return (
     <section className={styles.libraryToolbar} aria-label="البحث وتصفية مكتبة الأطفال">
+      <div className={styles.languageBar}>
+        <span className={styles.languageLabel}>
+          <Globe2 size={15} aria-hidden="true" /> لغة المكتبة
+        </span>
+        <div className={styles.languageSwitch} role="group" aria-label="لغة المكتبة">
+          <button
+            type="button"
+            data-active={language === "ar"}
+            aria-pressed={language === "ar"}
+            onClick={() => onLanguageChange("ar")}
+          >
+            العربية <b>{counts.ar}</b>
+          </button>
+          <button
+            type="button"
+            className={styles.languageOptional}
+            data-active={language === "en"}
+            aria-pressed={language === "en"}
+            onClick={() => onLanguageChange("en")}
+          >
+            English <i>اختياري</i> <b>{counts.en}</b>
+          </button>
+          <button
+            type="button"
+            data-active={language === "all"}
+            aria-pressed={language === "all"}
+            onClick={() => onLanguageChange("all")}
+          >
+            الكل <b>{counts.all}</b>
+          </button>
+        </div>
+        <span className={styles.languageHint}>{LANGUAGE_HINT[language]}</span>
+      </div>
+
       <div className={styles.libraryToolbarHead}>
         <div>
           <span><SlidersHorizontal size={15} aria-hidden="true" /> مكتبة مسرح النور</span>

@@ -1,29 +1,20 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Suspense, lazy, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "wouter";
 import {
-  Bell,
   BookOpen,
-  ChevronDown,
   Compass,
   Gamepad2,
   Gift,
   Home,
-  Library,
-  Medal,
-  Menu,
   MoonStar,
   Music4,
   Palette,
   PlayCircle,
   Rocket,
   Scale,
-  Search,
   Sparkles,
-  Star,
   Trophy,
-  UserRound,
   Users,
-  X,
   type LucideIcon,
 } from "lucide-react";
 import { AneesMascot } from "@/visual-golden/components/assistant/AneesMascot";
@@ -85,6 +76,12 @@ interface KidsWorldSceneProps {
   metrics: KidsWorldMetrics;
   /** The reference dashboard is the hub; deeper worlds reuse the same chrome. */
   showStage?: boolean;
+  /**
+   * The deeper content opens inside the stage as an overlay panel. When false
+   * the panel is unmounted from the layout, so the approved reference stays
+   * the whole section and the page never scrolls.
+   */
+  deepOpen?: boolean;
   /** Deeper hub sections and in-page worlds render under the dashboard. */
   children?: ReactNode;
   onHome: () => void;
@@ -122,54 +119,6 @@ function openAssistant() {
   window.dispatchEvent(new Event("yra:assistant-open"));
 }
 
-/** The golden mosque crown that sits over the kids logo column. */
-function LogoCrown() {
-  return (
-    <svg className={styles.logoCrown} viewBox="0 0 96 74" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="kids-crown-gold" x1="0" y1="0" x2="0.4" y2="1">
-          <stop offset="0" stopColor="#fff4cd" />
-          <stop offset="0.42" stopColor="#f4c869" />
-          <stop offset="1" stopColor="#a06c1d" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M48 3c9 7 15.5 14 15.5 22.4 0 5-2.7 8.8-6.6 10.8H39.1c-3.9-2-6.6-5.8-6.6-10.8C32.5 17 39 10 48 3Z"
-        fill="url(#kids-crown-gold)"
-      />
-      <path d="M30 37h36c0 6.6-2 11.6-5 14H35c-3-2.4-5-7.4-5-14Z" fill="url(#kids-crown-gold)" opacity="0.92" />
-      <path d="M12 40h8v20h-8zM76 40h8v20h-8z" fill="url(#kids-crown-gold)" opacity="0.85" />
-      <path d="M8 59h80v5H8z" fill="url(#kids-crown-gold)" opacity="0.8" />
-      <circle cx="48" cy="31" r="2.6" fill="#06251f" stroke="url(#kids-crown-gold)" strokeWidth="1.1" />
-      <path d="M48 34v6" stroke="url(#kids-crown-gold)" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M14 34c4-4 8-4 12 0M82 34c-4-4-8-4-12 0" stroke="url(#kids-crown-gold)" strokeWidth="1.4" fill="none" opacity="0.7" />
-    </svg>
-  );
-}
-
-/** Small brand crest used in the top bar. */
-function Crest() {
-  return (
-    <svg className={styles.crest} viewBox="0 0 44 46" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="kids-crest-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fff2c4" />
-          <stop offset="0.45" stopColor="#f3c467" />
-          <stop offset="1" stopColor="#a86f22" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M22 3c2.6 4.6 6.7 6 6.7 10.1 0 2.3-1.4 3.9-3.5 4.6h6.4c2.9 0 5.2 2.2 5.2 5v2.1H7.2v-2.1c0-2.8 2.3-5 5.2-5h6.4c-2.1-.7-3.5-2.3-3.5-4.6C15.3 9 19.4 7.6 22 3Z"
-        fill="url(#kids-crest-gold)"
-      />
-      <path d="M22 24c5.7 0 10.3 4 10.3 8.9H11.7C11.7 28 16.3 24 22 24Z" fill="url(#kids-crest-gold)" />
-      <path d="M5 22h4v14H5zM33 22h4v14h-4z" fill="url(#kids-crest-gold)" opacity="0.85" />
-      <path d="M3 37h38v3H3z" fill="url(#kids-crest-gold)" opacity="0.7" />
-      <circle cx="22" cy="37" r="2.4" fill="#04211d" stroke="url(#kids-crest-gold)" strokeWidth="1.2" />
-    </svg>
-  );
-}
-
 function JourneyRing({ percent }: { percent: number }) {
   return (
     <span
@@ -185,6 +134,7 @@ function JourneyRing({ percent }: { percent: number }) {
 export function KidsWorldScene({
   metrics,
   showStage = true,
+  deepOpen = true,
   children,
   onHome,
   onStart,
@@ -195,13 +145,6 @@ export function KidsWorldScene({
   onTv,
 }: KidsWorldSceneProps) {
   const lang = useInstitution((state) => state.lang);
-  const setLang = useInstitution((state) => state.setLang);
-  const theme = useInstitution((state) => state.theme);
-  const setTheme = useInstitution((state) => state.setTheme);
-  const [panel, setPanel] = useState<"search" | "notices" | null>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const searchRef = useRef<HTMLInputElement>(null);
   const ar = lang === "ar";
   const t = (arText: string, enText: string) => (ar ? arText : enText);
 
@@ -218,15 +161,6 @@ export function KidsWorldScene({
           ? t("مستكشف السيرة", "Seerah Explorer")
           : t("مستكشف مبتدئ", "New Explorer");
 
-  const topNav: NavItem[] = [
-    { id: "home", labelAr: "الرئيسية", labelEn: "Home", Icon: Home, href: "/" },
-    { id: "library", labelAr: "المكتبة", labelEn: "Library", Icon: Library, href: "/library" },
-    { id: "kids", labelAr: "عالم الأطفال", labelEn: "Kids World", Icon: Users, run: onHome, active: true },
-    { id: "games", labelAr: "الألعاب التعليمية", labelEn: "Learning Games", Icon: Gamepad2, run: onQuiz },
-    { id: "lessons", labelAr: "الدروس المرئية", labelEn: "Video Lessons", Icon: PlayCircle, href: "/noor" },
-    { id: "activities", labelAr: "الأنشطة والتحديات", labelEn: "Activities", Icon: Palette, run: () => onTool("challenge") },
-    { id: "awards", labelAr: "الإنجازات", labelEn: "Achievements", Icon: Medal, run: onAchievements },
-  ];
 
   const sideNav: NavItem[] = [
     { id: "s-home", labelAr: "الرئيسية", labelEn: "Home", Icon: Home, run: onHome, active: true },
@@ -319,62 +253,13 @@ export function KidsWorldScene({
     },
   ];
 
-  const destinations = useMemo(() => {
-    const seen = new Set<string>();
-    const all: Array<{ label: string; labelAr: string; href: string }> = [];
-    for (const item of [...sideNav, ...topNav, ...arcade]) {
-      if (!item.href || seen.has(item.href)) continue;
-      seen.add(item.href);
-      all.push({ label: item.labelEn, labelAr: item.labelAr, href: item.href });
-    }
-    all.push({ label: "3D Story Garden", labelAr: "حديقة الحكايات", href: "/kids/library" });
-    all.push({ label: "Living Seerah World", labelAr: "عالم السيرة الحي", href: "/seerah/world" });
-    all.push({ label: "Interactive Atlas", labelAr: "الأطلس التفاعلي", href: "/atlas" });
-    return all;
-  }, [sideNav, topNav, arcade]);
 
-  const results = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    if (!needle) return destinations.slice(0, 8);
-    return destinations.filter(
-      (item) => item.label.toLowerCase().includes(needle) || item.labelAr.includes(query.trim()),
-    );
-  }, [destinations, query]);
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setPanel(null);
-      setSidebarOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  useEffect(() => {
-    if (panel === "search") {
-      const timer = window.setTimeout(() => searchRef.current?.focus(), 40);
-      return () => window.clearTimeout(timer);
-    }
-    return undefined;
-  }, [panel]);
-
-  useEffect(() => {
-    if (!sidebarOpen) return undefined;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [sidebarOpen]);
-
-  const renderNavItem = (item: NavItem, variant: "top" | "side") => {
+  const renderSection = (item: NavItem) => {
     const Icon = item.Icon;
-    const className = variant === "top" ? styles.topLink : styles.sideLink;
-    const activeClass = item.active ? (variant === "side" ? styles.sideActive : styles.topActive) : "";
     const content = (
       <>
-        <Icon size={variant === "side" ? 18 : 16} aria-hidden="true" />
+        <Icon size={17} aria-hidden="true" />
         <span>{ar ? item.labelAr : item.labelEn}</span>
       </>
     );
@@ -383,7 +268,7 @@ export function KidsWorldScene({
         <Link
           key={item.id}
           href={item.href}
-          className={`${className} ${activeClass}`}
+          className={`${styles.sectionLink} ${item.active ? styles.sectionActive : ""}`}
           aria-current={item.active ? "page" : undefined}
           data-kids-nav={item.id}
         >
@@ -395,186 +280,30 @@ export function KidsWorldScene({
       <button
         key={item.id}
         type="button"
-        className={`${className} ${activeClass}`}
-        onClick={() => {
-          setPanel(null);
-          item.run?.();
-        }}
+        className={`${styles.sectionLink} ${item.active ? styles.sectionActive : ""}`}
+        onClick={item.run}
         data-kids-nav={item.id}
       >
         {content}
       </button>
     );
   };
-
   return (
     <section className={styles.scene} data-kids-reference="REF-05" data-lang={ar ? "ar" : "en"} aria-labelledby="kids-reference-title">
       <h1 id="kids-reference-title" className={styles.srOnly}>
         عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم
       </h1>
 
-      <header className={styles.topbar}>
-        <LogoColumn />
 
-        <Link href="/" className={styles.brand} aria-label="YaRasoolAllah - الصفحة الرئيسية">
-          <Crest />
-          <span className={styles.brandText}>
-            <strong>YA RASOOL ALLAH</strong>
-            <span className={styles.takbir} lang="ar" aria-hidden="true">ﷺ</span>
-            <small>The Living Seerah</small>
-          </span>
-        </Link>
 
-        <nav className={styles.topNav} aria-label={ar ? "التنقل الرئيسي" : "Primary navigation"}>
-          {topNav.map((item) => renderNavItem(item, "top"))}
-        </nav>
-
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.iconButton}
-            aria-label={t("ابحث في المنصة", "Search the platform")}
-            aria-expanded={panel === "search"}
-            onClick={() => setPanel((value) => (value === "search" ? null : "search"))}
-          >
-            <Search size={18} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className={styles.iconButton}
-            aria-label={t("الإشعارات", "Notifications")}
-            aria-expanded={panel === "notices"}
-            onClick={() => setPanel((value) => (value === "notices" ? null : "notices"))}
-          >
-            <Bell size={18} aria-hidden="true" />
-            <span className={styles.bellDot} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className={styles.avatar}
-            onClick={onAchievements}
-            aria-label={t("ملفي وإنجازاتي", "My profile and achievements")}
-          >
-            <UserRound size={18} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className={styles.langButton}
-            onClick={() => setLang(ar ? "en" : "ar")}
-            aria-label={t("التبديل إلى الإنجليزية", "Switch to Arabic")}
-          >
-            <span>{ar ? "AR" : "EN"}</span>
-            <ChevronDown size={11} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className={styles.moonButton}
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            aria-label={t("تبديل الوضع الليلي", "Toggle the night theme")}
-            aria-pressed={theme === "dark"}
-          >
-            <MoonStar size={17} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className={styles.menuButton}
-            aria-label={t("القائمة", "Menu")}
-            aria-expanded={sidebarOpen}
-            onClick={() => setSidebarOpen(true)}
-          >
-            <Menu size={20} aria-hidden="true" />
-          </button>
-        </div>
-      </header>
-
-      {panel ? (
-        <div className={styles.panel} role="dialog" aria-modal="false" aria-label={panel === "search" ? t("بحث", "Search") : t("إشعارات", "Notifications")}>
-          <div className={styles.panelHead}>
-            <strong>{panel === "search" ? t("ابحث في عالم الأطفال", "Search the kids world") : t("الإشعارات", "Notifications")}</strong>
-            <button type="button" className={styles.panelClose} onClick={() => setPanel(null)} aria-label={t("إغلاق", "Close")}>
-              <X size={16} aria-hidden="true" />
-            </button>
-          </div>
-          {panel === "search" ? (
-            <>
-              <input
-                ref={searchRef}
-                className={styles.searchInput}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={t("اكتب اسم قسم أو رحلة…", "Type a section or journey…")}
-                aria-label={t("بحث", "Search")}
-              />
-              <ul className={styles.searchList}>
-                {results.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className={styles.searchResult} onClick={() => setPanel(null)}>
-                      <Compass size={15} aria-hidden="true" />
-                      <span>{ar ? item.labelAr : item.label}</span>
-                    </Link>
-                  </li>
-                ))}
-                {results.length === 0 ? (
-                  <li className={styles.emptyState}>{t("لا نتائج مطابقة على هذا الجهاز.", "No matching destination on this device.")}</li>
-                ) : null}
-              </ul>
-            </>
-          ) : (
-            <div className={styles.emptyState}>
-              <Star size={18} aria-hidden="true" />
-              <p>{t("لا إشعارات جديدة.", "No new notifications.")}</p>
-              <small>{t("تقدمك وشاراتك محفوظة على هذا الجهاز فقط.", "Your progress and badges stay on this device only.")}</small>
-            </div>
-          )}
-        </div>
-      ) : null}
+      <nav className={styles.sectionBar} aria-label={t("أقسام عالم الأطفال", "Kids world sections")}>
+        {sideNav.map((item) => renderSection(item))}
+      </nav>
 
       <div className={styles.body}>
-        <aside
-          className={`${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ""}`}
-          aria-label={t("تنقل عالم الأطفال", "Kids world navigation")}
-        >
-          <button
-            type="button"
-            className={styles.sideClose}
-            onClick={() => setSidebarOpen(false)}
-            aria-label={t("إغلاق القائمة", "Close menu")}
-          >
-            <X size={17} aria-hidden="true" />
-          </button>
-          <div className={styles.sideLogo}>
-            <svg className={styles.logoArch} viewBox="0 0 150 118" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="kids-arch-gold" x1="0" y1="0" x2="0.6" y2="1">
-                  <stop offset="0" stopColor="#fff0c0" />
-                  <stop offset="0.5" stopColor="#e8b95c" />
-                  <stop offset="1" stopColor="#9a671c" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M75 4c-32 0-58 24-58 54v44c0 6 4 10 10 10h96c6 0 10-4 10-10V58C133 28 107 4 75 4Z"
-                fill="rgba(4, 48, 33, 0.92)"
-                stroke="url(#kids-arch-gold)"
-                strokeWidth="2"
-              />
-              <path
-                d="M75 12c-28 0-50 20-50 46v45c0 3 2 5 5 5h90c3 0 5-2 5-5V58c0-26-22-46-50-46Z"
-                fill="none"
-                stroke="rgba(255, 226, 160, 0.34)"
-                strokeWidth="1"
-              />
-            </svg>
-            <img className={styles.logoKids} src={layout.artTiles.logoKids.file} alt="" width={112} height={102} loading="lazy" decoding="async" />
-            <strong>{t("عالم الأطفال", "Islamic Kids")}</strong>
-            <small>{t("Islamic Kids", "عالم الأطفال")}</small>
-          </div>
-          <nav className={styles.sideNav}>{sideNav.map((item) => renderNavItem(item, "side"))}</nav>
-          <img className={styles.sideMosque} src={layout.artTiles.sidebarMosque.file} alt="" loading="lazy" decoding="async" />
-        </aside>
 
-        {sidebarOpen ? <button type="button" className={styles.scrim} aria-label={t("إغلاق القائمة", "Close menu")} onClick={() => setSidebarOpen(false)} /> : null}
 
-        <div className={styles.mainCol}>
+        <div className={styles.mainCol} data-panel={deepOpen ? "open" : "closed"}>
           {showStage ? (
           <div className={styles.canvas}>
           <div className={styles.hero}>
@@ -753,18 +482,13 @@ export function KidsWorldScene({
 
           </div>
           ) : null}
-          {children ? <div className={styles.deep}>{children}</div> : null}
+          {children ? (
+            <div className={styles.deep} data-kids-panel="deep" hidden={!deepOpen}>
+              {children}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>
-  );
-}
-
-/** The 175px logo column that crowns the kids sidebar (crown + medallion). */
-function LogoColumn() {
-  return (
-    <Link href="/kids" className={styles.logoColumn} aria-label="عالم الأطفال الإسلامي - Islamic Kids">
-      <LogoCrown />
-    </Link>
   );
 }

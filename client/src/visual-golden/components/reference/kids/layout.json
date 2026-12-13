@@ -6,6 +6,14 @@
     "width": 1672,
     "height": 941
   },
+  "ownerAuthority": {
+    "id": "YRA 08",
+    "asset": "YRA_ULTIMATE_MULTIPLATFORM_PACK/YRA_REFERENCE_PACK/01_PRIMARY_UI/08_children.png",
+    "sha256": "d4a335439e23b26f24b83219d67ea4feed7ee6e289a732260c459ad4dce259df",
+    "width": 1672,
+    "height": 941,
+    "pixelRelation": "Pixel-identical composition to the committed REF-05 file (different PNG encoding, MAD 0.0 at 320x180); verified 2026-12-12. REF-05 stays the CI-verifiable copy of the same owner reference."
+  },
   "measuredOn": "2026-12-09",
   "canvas": {
     "topbarPx": 66,
