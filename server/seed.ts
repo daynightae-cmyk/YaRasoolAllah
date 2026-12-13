@@ -30,7 +30,7 @@ import type {
   InsertQuranSurah,
 } from "../shared/schema.js";
 import type { IStorage } from "./storage.js";
-import { getPersistenceMode } from "./env.js";
+import { resolvePersistenceMode } from "./env.js";
 
 /** Build the 114 surah rows from the shared chapter metadata. */
 function buildSurahs(): InsertQuranSurah[] {
@@ -127,7 +127,7 @@ function buildKnowledgeEntries(): InsertKnowledgeEntry[] {
  * Seed the store. Safe to call on every boot: the writes are upserts.
  */
 export async function seedDatabase(store: IStorage): Promise<void> {
-  const mode = getPersistenceMode();
+  const mode = resolvePersistenceMode();
 
   const surahs = buildSurahs();
   const ayahs = buildAyahs();

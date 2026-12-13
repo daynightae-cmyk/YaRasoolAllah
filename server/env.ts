@@ -81,6 +81,20 @@ export function getPersistenceMode(): PersistenceMode {
   return "memory";
 }
 
+/**
+ * Non-throwing variant of `getPersistenceMode` for surfaces that must answer
+ * even when no database is configured (the read-only public content function):
+ * it reports the mode the process can actually use right now. The fail-closed
+ * guarantee for auth and user data is unchanged — it stays in
+ * `getPersistenceMode()`/`assertRuntimeConfig()`, which the main API calls at
+ * startup, so user data never silently goes ephemeral.
+ */
+export function resolvePersistenceMode(
+  env: NodeJS.ProcessEnv = process.env,
+): PersistenceMode {
+  return resolveDatabaseUrl(env) ? "postgres" : "memory";
+}
+
 export function assertRuntimeConfig(): void {
   getJwtSecret();
   getPersistenceMode();

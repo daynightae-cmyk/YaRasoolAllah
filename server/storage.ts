@@ -32,7 +32,7 @@ import {
   type InsertContentReview,
 } from "../shared/schema.js";
 import { getDb } from "./db.js";
-import { getPersistenceMode } from "./env.js";
+import { resolvePersistenceMode } from "./env.js";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -832,7 +832,10 @@ export class PgStorage implements IStorage {
 }
 
 export function createStorage(): IStorage {
-  return getPersistenceMode() === "postgres" ? new PgStorage() : new MemStorage();
+  // resolvePersistenceMode (not the throwing getPersistenceMode) so importing
+  // this module can never crash a serverless cold start. The main API still
+  // fails closed at startup via assertRuntimeConfig() in create-app.ts.
+  return resolvePersistenceMode() === "postgres" ? new PgStorage() : new MemStorage();
 }
 
 export const storage = createStorage();
