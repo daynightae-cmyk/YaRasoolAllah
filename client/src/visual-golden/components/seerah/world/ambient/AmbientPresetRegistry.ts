@@ -375,3 +375,14 @@ export function createAmbientPresetDefinitions(
     case "march": return march(DENSITY[quality][preset], rng, scene.id);
   }
 }
+
+/**
+ * The Seerah experience is governed by the no_people policy. Keep authored
+ * animal and environmental life, but never turn a historical environment
+ * into a populated scene or a visual re-enactment.
+ */
+export function applySeerahNoPeoplePolicy(
+  definitions: AmbientEntityDefinition[],
+): AmbientEntityDefinition[] {
+  return definitions.filter((definition) => definition.kind !== "human");
+}

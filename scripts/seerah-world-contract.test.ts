@@ -736,13 +736,18 @@ describe("anonymous ambient crowd (behavioral)", () => {
     await manager.initialize();
     await manager.spawnPresetCrowd("camp");
     const high = manager.getAmbientStats();
-    assert.ok(high.humans > 0 && high.otherAnimals > 0 && high.camels > 0);
+    // The governed no-people policy keeps the environment unpopulated: no human
+    // figure is ever spawned, while authored animal and environmental life stays.
+    assert.equal(high.humans, 0, "no human ambient entity may spawn");
+    assert.ok(high.otherAnimals > 0 && high.camels > 0, "authored animal and environmental life stays");
     assert.equal(high.developmentFallbacks, high.activeEntities, "every procedural entity is honestly labelled");
     assert.equal(high.drawCalls, 9, "renderer counters come from the owning runtime renderer");
     assert.ok(scene.children.some((child) => child.name === "anonymous-ambient-world-life"));
 
-    const walking = manager.getDiagnosticSnapshot().entities.find((entity) => entity.role === "water_carrier");
-    assert.ok(walking, "a real walking definition was spawned");
+    const walking = manager
+      .getDiagnosticSnapshot()
+      .entities.find((entity) => entity.role === "animal" && entity.pathNodes > 0);
+    assert.ok(walking, "a real walking animal definition was spawned");
     const before = walking.position.slice();
     for (let i = 0; i < 180; i++) manager.update(1 / 60);
     const after = manager.getDiagnosticSnapshot().entities.find((entity) => entity.id === walking.id)!;

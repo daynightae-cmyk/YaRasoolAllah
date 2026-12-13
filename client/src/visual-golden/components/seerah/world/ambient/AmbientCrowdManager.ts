@@ -8,7 +8,10 @@ import { AmbientEntityFactory, type AmbientVisual } from "./AmbientEntityFactory
 import { OptionalAmbientAssetLoader, disposeAmbientAsset } from "./AmbientAssetLoader";
 import { AmbientSpatialIndex, NavGrid } from "./AmbientNavigation";
 import { AmbientPerformanceBudget } from "./AmbientPerformanceBudget";
-import { createAmbientPresetDefinitions } from "./AmbientPresetRegistry";
+import {
+  applySeerahNoPeoplePolicy,
+  createAmbientPresetDefinitions,
+} from "./AmbientPresetRegistry";
 import type {
   AmbientAssetLoader,
   AmbientCrowdManagerContract,
@@ -160,7 +163,9 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     // Build the bounded high-density layout once, then change the active/LOD
     // subset as quality moves. A later upgrade never needs a network refetch.
     const definitions = this.sampleDefinitions(
-      createAmbientPresetDefinitions(this.sceneConfig, preset, "high"),
+      applySeerahNoPeoplePolicy(
+        createAmbientPresetDefinitions(this.sceneConfig, preset, "high"),
+      ),
     );
     let cursor = 0;
     const workers = Array.from({ length: Math.min(3, definitions.length) }, async () => {
@@ -210,6 +215,9 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
   }
 
   private async spawnOne(definition: AmbientEntityDefinition, generation: number): Promise<void> {
+    // Defense in depth: the Seerah world must never instantiate human figures,
+    // even if a future preset or caller bypasses the governed definition filter.
+    if (definition.kind === "human") return;
     const nav = this.navGrid;
     if (!nav || this.disposed) return;
     const requested = new THREE.Vector3(definition.position[0], 0, definition.position[1]);
@@ -260,7 +268,7 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
       lod: "culled",
       mixer,
       ownedAssetRoot: asset?.root ?? null,
-      radius: definition.kind === "human" ? 0.34 : definition.kind === "bird" ? 0.1 : definition.kind === "sheep" || definition.kind === "goat" ? 0.32 : 0.72,
+      radius: definition.kind === "bird" ? 0.1 : definition.kind === "sheep" || definition.kind === "goat" ? 0.32 : 0.72,
       distance: Infinity,
       detailAllowed: false,
     };

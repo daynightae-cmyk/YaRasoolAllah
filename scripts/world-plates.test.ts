@@ -179,10 +179,16 @@ describe("seerah cinematic worlds", () => {
     const ghazawatEnv = read("client/src/visual-golden/components/seerah/GhazawatEnvironment.tsx");
     assert.match(ghazawatEnv, /eventWorldPlate\(scene\.eventId\)/);
     assert.match(ghazawatEnv, /scene\.disclosureAr/);
-    // The chapter stage enters through the ChapterGateway threshold, which
-    // prefers cinematic plates and never traps reduced-motion visitors.
+    // The rebuilt one-viewport hub opens a chapter through a real dialog
+    // portal (createPortal + role=dialog) instead of growing the page, and
+    // keeps the cinematic chapter plate as the chapter identity — so the
+    // threshold contract survives without the standalone door engine.
     const seerahPage = read("client/src/visual-golden/pages/SeerahPage.tsx");
-    assert.match(seerahPage, /<ChapterGateway chapterId=\{chapter\.id\} scene=\{scene\} use3D>/);
+    assert.match(seerahPage, /createPortal\(/);
+    assert.match(seerahPage, /role="dialog"/);
+    assert.match(seerahPage, /chapterWorldPlate\(chapter\.id\)/);
+    // The standalone doorway component stays governed for any wing that still
+    // mounts it: cinematic plate preference and reduced-motion safety.
     const gateway = read("client/src/visual-golden/components/seerah/ChapterGateway.tsx");
     assert.match(gateway, /chapterWorldPlate\(chapterId\)/);
     assert.match(gateway, /useEffectiveMotion/);
