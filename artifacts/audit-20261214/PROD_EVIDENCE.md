@@ -32,9 +32,21 @@ Local repro before fix: `NODE_ENV=production` + empty `SUPABASE_DATABASE_URL`/`D
 - `npx tsx --test server/public-function-resilience.test.ts server/public-route-contract.test.ts server/security-http.test.ts scripts/schema-bootstrap-contract.test.ts scripts/sql-statements.test.ts server/vercel-main-api.test.ts server/public-content-cors.test.ts` → **29 pass / 0 fail** ✅
 - `npm run build` → see REPORT.md (result appended after run)
 
-## After merge — to re-run (commands)
+## Local end-to-end on this branch (dev server PORT=3100, 2026-12-14)
+
+| Route | Result |
+|-------|--------|
+| `/api/content/status` | 200 JSON — `persistence:"memory"`, quran 114 surahs / 6236 ayahs `complete:true`, hadith honest local-samples status |
+| `/api/content/quran/surahs` | 200 JSON — 114 rows, Tanzil source + license URL |
+| `/api/content/hadith/status` | 200 JSON — `fullCorpusAvailable:false`, blocker `credentials_rights_editorial_review` (honest) |
+| `/api/content/audio/reciters?sura=1` | 200 JSON — full MP3Quran reciter list with riwayat labels + attribution |
+
+Browser smoke (Playwright chromium, dev server): 11 wings × {1672×941, 390×844} → 22/22 HTTP 200, **0 console errors** (shots/report.json + shots/*.png). Post-entrance captures: 01-home-entered, 05-seerah-entered, 11-kids-entered.
+
+## After merge — re-run (commands)
 
 ```
 node scripts/prod-content-probe.mjs   # expects 4/4 governed routes 200 JSON
+gh api repos/daynightae-cmyk/YaRasoolAllah/deployments?per_page=3   # Production sha must equal new main HEAD
 ```
-plus the route table above. Results to be appended here post-deploy.
+Results appended here post-deploy (see final report).
