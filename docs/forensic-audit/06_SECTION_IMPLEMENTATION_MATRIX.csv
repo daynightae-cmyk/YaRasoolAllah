@@ -1,0 +1,17 @@
+﻿id,section,route,reference,current_state,gaps,priority,next_action
+S-01,Home,/,01_home_living_seerah.png,Implemented; coarse 81.1; bodyH 3080 at 1672x941 -> violates no-scroll; alternate one-viewport WIP preserved on recovery/visual-noscroll-20261211,No-scroll not applied on main; composition differs from golden 01; no 90/100 verdict,P0,"Decide composition against golden 01, apply one-viewport contract, capture parity"
+S-02,Sources,/sources,02_sources_archive.png,Implemented; coarse 76.2; bodyH 941 (fits viewport); governance panels,Preserved WIP branch implements no-scroll deep panels and is test-green (fd29baf8); pending owner visual approval,P0,"Owner visual review of recovery branch, then PR/merge or redo"
+S-03,Quran,/quran,03_quran_chamber.png,Implemented; 74.1% coarse; 114/6236 served,Translation route/current QuranEnc status needs recheck,P0,Verify translation route and reader states
+S-04,Hadith,/hadith,04_hadith_hall.png,Implemented; coarse 75.7 from an error-state capture (invalid); DB holds 4 local samples; fullCorpusAvailable=false,No full-corpus search in DB; UI must not imply completeness,P0,"Choose A: import corpus with rights, or B: explicit local-only labeling; then valid capture"
+S-05,Seerah Madinah,/seerah?chapter=madinah,05_seerah_madinah.png,Implemented; 75.0% coarse,No verdict; sources/signoff,P1,Matched-slot parity + content provenance
+S-06,Seerah Hijrah,/seerah/world?scene=hijrah-road,06_seerah_hijrah.png,Implemented; 68.4% coarse (lowest),Scene composition gap; GLB material,P1,Fix composition/material; re-evaluate
+S-07,Seerah Ghazawat,/seerah?chapter=ghazawat,07_seerah_ghazawat.png,Implemented; coarse 78.5; bodyH 6047 at 1672x941 -> violates no-scroll,No-scroll composition not applied; no verdict,P0,Rebuild one-viewport composition + parity crops
+S-08,Atlas,/atlas,08_interactive_atlas.png,Implemented; 72.3% coarse,No verdict; terrain/markers,P1,Parity crops + interaction sweep
+S-09,Timeline,/seerah (timeline state),09_seerah_timeline.png,Implemented; 73.2% coarse,Distinct route/state unclear,P1,"Define state, connect events"
+S-10,Personalities,/relationships,10_seerah_personalities.png,Implemented; coarse 69.7; bodyH 1320 -> violates no-scroll,Scroll; no verdict,P0,No-scroll composition + parity
+S-11,Kids,/kids,YRA_REFERENCE_PACK/01_PRIMARY_UI/08_children.png (SHA D4A33543...); REF-11 historical,Main /kids does not implement YRA 08; previous WIP targeted historical REF-11; no valid runtime capture,Owner directive D-08 supersedes REF-11; no-scroll + in-panel content; 0 cleared media,P0,"Rebuild /kids against YRA 08; before/after/overlay at 1672x941, 1440x900, 390x844; owner review before merge"
+S-12,Library,/library,owner pack 02_library; Mistral REF-01,Implemented; no approved golden in 11,Metadata-only; reference mapping gap,P1,Add canonical library reference; parity
+S-13,Noor,/noor,candidates/04_noor_media_theatre.png,Candidate only,Not approved; media rights,P2,Owner approval before visual work
+S-14,Daily,/daily,owner pack 09_daily,Implemented; no approved golden,No parity target; worship honesty,P2,Owner reference approval + capture
+S-15,Audio,/audio,owner pack 10_audio,Implemented; no approved golden,Streaming-only; rights,P2,Owner reference approval + rights
+S-16,Access/Auth,"/access,/login",none,Password + passkey + biometric enabled; Google/phone disabled (API-proven); rate limits in-memory,Full auth lifecycle not tested against isolated DB; no distributed rate limit,P0,Step-by-step auth lifecycle with isolated DB; truthful UI states

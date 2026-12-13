@@ -1,0 +1,29 @@
+﻿id,risk,severity,likelihood,evidence,mitigation,priority
+R-01,WIP visual recovery branch was unmerged and its sources composition test failed,MEDIUM,CERTAIN,"branch now fd29baf8 on origin/recovery/visual-noscroll-20261211; 9/9 focused, 1166/1166 p0, check/build/lint pass",Visual/owner review before merge; home composition differs from approved 01,P1
+R-02,"Main violates no-scroll on / (bodyH 3080), /seerah?chapter=ghazawat (6047), /relationships (1320)",HIGH,CERTAIN,artifacts/preview/before-report.json,Decide approved layout vs WIP no-scroll; implement per-route viewport contract,P0
+R-03,Kids reference conflict resolved by owner directive; implementation still targets the older calm portal,HIGH,CERTAIN,owner 2026-12-11: 'اريد هوه هي المرجع تماما'; YRA 08 SHA D4A33543...; downscaled MAD vs REF-11 = 76.03; map updated in references/00_MASTER_INDEX,Rebuild /kids against YRA 08 with no-scroll + in-panel content; keep REF-11 history; capture after screenshots,P0
+R-04,"Hadith backend search returns [] while client has 34,153 records; fullCorpusAvailable=false",HIGH,CERTAIN,prod /api/content/hadith/search?q=mercy = [],Keep honesty flag; wire real corpus search or label local-only,P0
+R-05,0/206 Seerah records have human scholarly signoff,HIGH,CERTAIN,npm run review:seerah 2026-12-11,Keep disclosure; obtain qualified review; do not claim verification,P0
+R-06,Google OAuth disabled (missing credentials); /start 501,MEDIUM,CERTAIN,prod /api/auth/methods; /start 501,Owner config; keep truthful UI,P1
+R-07,Phone OTP disabled (no SMS provider),MEDIUM,CERTAIN,/api/auth/methods phone.enabled=false,Owner config; keep truthful UI,P1
+R-08,"review-gates chunk 12,322,137B decoded / 805.61KB gzip; transfer on /kids not measured this session",HIGH,MEDIUM,dist sizes; build log,Measure actual /kids network; lazy-load/split; verify P0-01 claim,P1
+R-09,Exact production deployment SHA unverified this session (no Vercel token/project.json),HIGH,CERTAIN,no .vercel/project.json; no VERCEL_TOKEN,Owner provides token or dashboard proof; do not claim release,P1
+R-10,IIIF Gallica/QDL 403→502 historical; no fresh probe,MEDIUM,MEDIUM,historical audit; not re-run,Probe Internet Archive/BULAC; keep provider-blocked honest,P2
+R-11,Rights: 0 cleared media assets; 0 rights-cleared audiobooks; OpenITI NC-SA blocked,HIGH,CERTAIN,validate:sources output; PR-67 provenance,No ingestion/rehost without rights clearance,P1
+R-12,GitHub PAT pasted in historical session export (value withheld),HIGH,CERTAIN,Qwen export user turn 4,Rotate/revoke token; never print; audit keyring,P0
+R-13,Rate limiting is in-memory Map on serverless (per-instance),MEDIUM,HIGH,server/auth-routes.ts; historical security audit,Add shared limiter (Upstash/Vercel) or document limitation,P2
+R-14,No CSP/HSTS/Permissions-Policy in vercel.json headers,MEDIUM,HIGH,vercel.json,Add tested security headers; verify YouTube/WebGL,P2
+R-15,No fresh Lighthouse/Web Vitals baseline,MEDIUM,CERTAIN,no current report,Run mobile+desktop Lighthouse on key routes,P2
+R-16,No fresh mobile/RTL/LTR/a11y sweep in this session,MEDIUM,CERTAIN,only 1672x941 captures,Run matrix 1920/1440/1366/1024/768/430/390/375/360; axe; reduced motion,P1
+R-17,Library is metadata-only; 531 missing Arabic titles reported historically,MEDIUM,MEDIUM,historical audit; /api/content/library/search,Keep availability truthful; enrich only from cleared sources,P2
+R-18,10 legacy reference-only scene targets not integrated,MEDIUM,CERTAIN,artifacts/reference-registry.json,Map to actual scene outputs; implement or explicitly defer,P2
+R-19,105.96MB untracked preview evidence + 2.43MB inputs not committed,MEDIUM,CERTAIN,untracked inventory,Preserve; decide archive/commit policy with owner,P1
+R-20,"Branch protection: enforce_admins=false, strict=false",MEDIUM,CERTAIN,GitHub API protection JSON,Consider enforce_admins + strict; owner decision,P2
+R-21,Desktop/Android builds not verified this session,LOW,MEDIUM,no build artifacts,Build only if in scope; do not claim,P3
+R-22,Cold-start seed / migration ledger discrepancy (7 app migrations vs 9 Supabase entries) PARTIAL,MEDIUM,MEDIUM,historical evidence,Read-only reconciliation with DB owner,P2
+R-23,No gitleaks/trufflehog full-history scan in this session,MEDIUM,MEDIUM,tooling unavailable,Run secret scan; preserve redacted report,P1
+R-24,"Approved visual parity is coarse (68.4-81.1), not pixel parity; hadith/kids captures invalid (error state)",HIGH,CERTAIN,artifacts/visual-parity-main-20261211/report.json,Re-capture valid states; do matched-slot crops/diff/verdict; target 90/100,P1
+R-25,Intermittent production 503 on first library search under cold load,MEDIUM,MEDIUM,"probe 2026-12-11T19:03Z: 503 108B, retry 19:04Z: 200 1,390B; headers HIT on /",Add DB/upstream timeout instrumentation; warm-path probe; do not claim fixed,P1
+R-26,Recovery branch test contract was updated to the panel contract; merge review must include it,MEDIUM,CERTAIN,fd29baf8 changes scripts/sources-vault-composition.test.ts action-rail assertions,Review in PR together with the owner-approved one-viewport directive,P1
+R-27,Branch protection is not strict and does not enforce admins,MEDIUM,CERTAIN,"GET protection: strict=false, enforce_admins=false, contexts=[quality,verify]",Owner decision to enable strict/enforce_admins after CI stability,P2
+R-28,Temporary recovery worktree could be mistaken for project state,LOW,RESOLVED,D:/Temp/opencode/yra/wt-recovery removed 2026-12-11 after clean status and HEAD==origin/recovery/visual-noscroll-20261211 (fd29baf8),Branch remains on origin; main worktree is the only registered worktree,P3
