@@ -19,7 +19,7 @@
  */
 
 import { getDbPool } from "./db.js";
-import { getPersistenceMode } from "./env.js";
+import { resolvePersistenceMode } from "./env.js";
 
 export interface BootstrapMigration {
   /** Must match the file name in `migrations/`. */
@@ -274,7 +274,7 @@ let bootstrapPromise: Promise<void> | null = null;
  * the real cause instead of an opaque SQL dump.
  */
 export function ensureDatabaseSchema(): Promise<void> {
-  if (getPersistenceMode() !== "postgres") return Promise.resolve();
+  if (resolvePersistenceMode() !== "postgres") return Promise.resolve();
   if (!bootstrapPromise) {
     bootstrapPromise = runBootstrap().catch((error: unknown) => {
       bootstrapPromise = null;
