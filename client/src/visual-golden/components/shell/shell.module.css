@@ -41,6 +41,82 @@
   background: var(--bg-primary);
 }
 
+/* --- Institutional footer (about / privacy / terms / contact) ---------------
+   The shell owns one footer for every public route. It is intentionally slim:
+   a single flex row that wraps, so it never overflows the viewport or pushes
+   the reading column. Tokens carry it across dark, light and contrast. */
+.siteFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.55rem clamp(0.7rem, 2vw, 1.5rem);
+  border-top: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(3, 18, 16, 0), rgba(3, 18, 16, 0.5));
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.siteFooterBrand {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.siteFooterBrand strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--gold-200);
+}
+
+.siteFooterBrand small {
+  color: var(--text-muted);
+}
+
+.siteFooterLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.95rem;
+}
+
+.siteFooterLinks a {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.siteFooterLinks a:hover,
+.siteFooterLinks a:focus-visible {
+  color: var(--text-gold);
+}
+
+.shell[data-theme="light"] .siteFooter {
+  background: linear-gradient(180deg, rgba(250, 246, 235, 0), rgba(240, 233, 216, 0.7));
+}
+
+.shell[data-theme="light"] .siteFooterBrand strong {
+  color: #84601e;
+}
+
+.shell[data-theme="contrast"] .siteFooter {
+  background: var(--bg-primary);
+  border-top-color: var(--border-panel);
+}
+
+@media (max-width: 640px) {
+  .siteFooterBrand small {
+    display: none;
+  }
+}
+
 .contentLanguage {
   display: flex;
   align-items: center;

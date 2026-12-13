@@ -316,6 +316,12 @@ describe("the notice tells the truth in all three cases, not one", () => {
       "/library/work/": "partly_translated",
       "/books": "partly_translated",
       "/digital-library": "partly_translated",
+      // Bilingual platform-authored reference pages: same policy in Arabic and
+      // English, shown in the interface language.
+      "/about": "partly_translated",
+      "/privacy": "partly_translated",
+      "/terms": "partly_translated",
+      "/contact": "partly_translated",
       // English the reader picks from a labelled edition list.
       "/quran": "selectable_translations",
     };

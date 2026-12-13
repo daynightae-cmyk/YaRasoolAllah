@@ -46,6 +46,10 @@ export const CANONICAL_VISUAL_PATHS = [
   "/calendar",
   "/digital-tasbih",
   "/qibla-compass",
+  "/about",
+  "/privacy",
+  "/terms",
+  "/contact",
 ] as const;
 
 export const CANONICAL_VISUAL_PREFIXES = [

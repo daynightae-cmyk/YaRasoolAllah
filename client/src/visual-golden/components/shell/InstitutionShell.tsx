@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Reac
 import { useLocation } from "wouter";
 import { InstitutionSidebar } from "./InstitutionSidebar";
 import { InstitutionHeader } from "./InstitutionHeader";
+import { InstitutionFooter } from "./InstitutionFooter";
 import { MobileNav } from "./MobileNav";
 import { ShellDrawer } from "./ShellDrawer";
 import { DiscoveryPalette } from "@/visual-golden/components/present/DiscoveryPalette";
@@ -176,6 +177,7 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
         <main ref={contentRef} id="main-content" className={styles.content}>
           <div key={pathname} className="vg-page-enter">{children}</div>
         </main>
+        <InstitutionFooter />
       </div>
       <MobileNav />
       <DiscoveryPalette open={discover} onClose={() => setDiscover(false)} />

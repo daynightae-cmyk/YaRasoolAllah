@@ -281,6 +281,10 @@ const ROUTE_WORKSPACES: Record<string, RouteWorkspaceDefinition> = {
   "/calendar": { wing: "practice", titleAr: "التقويم الإسلامي", titleEn: "Islamic Calendar", roomAr: "أدوات العبادة", roomEn: "Practice Tools" },
   "/digital-tasbih": { wing: "practice", titleAr: "التسبيح الرقمي", titleEn: "Digital Tasbih", roomAr: "أدوات العبادة", roomEn: "Practice Tools" },
   "/qibla-compass": { wing: "practice", titleAr: "بوصلة القبلة", titleEn: "Qibla Compass", roomAr: "أدوات العبادة", roomEn: "Practice Tools" },
+  "/about": { wing: "reference", titleAr: "عن الصرح", titleEn: "About", roomAr: "الصفحات المرجعية", roomEn: "Reference Pages" },
+  "/privacy": { wing: "reference", titleAr: "سياسة الخصوصية", titleEn: "Privacy", roomAr: "الصفحات المرجعية", roomEn: "Reference Pages" },
+  "/terms": { wing: "reference", titleAr: "شروط الاستخدام", titleEn: "Terms", roomAr: "الصفحات المرجعية", roomEn: "Reference Pages" },
+  "/contact": { wing: "reference", titleAr: "تواصل معنا", titleEn: "Contact", roomAr: "الصفحات المرجعية", roomEn: "Reference Pages" },
 };
 
 export interface WorkspaceContext {

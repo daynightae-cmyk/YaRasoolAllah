@@ -54,6 +54,10 @@ const VisualBasirahPage = lazy(() => import("@/visual-golden/pages/BasirahPage")
 const VisualRelationshipsPage = lazy(() => import("@/visual-golden/pages/RelationshipsPage").then((m) => ({ default: m.RelationshipsPage })));
 const VisualMediaReviewPage = lazy(() => import("@/visual-golden/pages/MediaReviewPage").then((m) => ({ default: m.MediaReviewPage })));
 const VisualNoorPage = lazy(() => import("@/visual-golden/pages/NoorPage").then((m) => ({ default: m.NoorPage })));
+const VisualAboutPage = lazy(() => import("@/visual-golden/pages/AboutPage").then((m) => ({ default: m.AboutPage })));
+const VisualPrivacyPage = lazy(() => import("@/visual-golden/pages/PrivacyPage").then((m) => ({ default: m.PrivacyPage })));
+const VisualTermsPage = lazy(() => import("@/visual-golden/pages/TermsPage").then((m) => ({ default: m.TermsPage })));
+const VisualContactPage = lazy(() => import("@/visual-golden/pages/ContactPage").then((m) => ({ default: m.ContactPage })));
 
 function LibraryWorkRoute({ params }: { params: { workId: string } }) {
   return <VisualRoute><VisualLibraryPage initialWorkId={decodeURIComponent(params.workId)} /></VisualRoute>;
@@ -250,6 +254,18 @@ function AppContent() {
         </Route>
         <Route path="/qibla-compass">
           {() => <VisualRoute><QiblaCompassPage /></VisualRoute>}
+        </Route>
+        <Route path="/about">
+          {() => <VisualRoute><VisualAboutPage /></VisualRoute>}
+        </Route>
+        <Route path="/privacy">
+          {() => <VisualRoute><VisualPrivacyPage /></VisualRoute>}
+        </Route>
+        <Route path="/terms">
+          {() => <VisualRoute><VisualTermsPage /></VisualRoute>}
+        </Route>
+        <Route path="/contact">
+          {() => <VisualRoute><VisualContactPage /></VisualRoute>}
         </Route>
         <Route path="/dashboard">
           {() => (
