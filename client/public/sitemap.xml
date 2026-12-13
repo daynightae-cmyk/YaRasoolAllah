@@ -30,4 +30,8 @@
   <url><loc>https://www.yarasoolallah.it.com/calendar</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.yarasoolallah.it.com/digital-tasbih</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.yarasoolallah.it.com/qibla-compass</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.yarasoolallah.it.com/about</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.yarasoolallah.it.com/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.yarasoolallah.it.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.yarasoolallah.it.com/contact</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

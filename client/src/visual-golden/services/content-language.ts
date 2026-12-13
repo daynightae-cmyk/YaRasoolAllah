@@ -87,6 +87,18 @@ const ARABIC_ORIGINAL: RouteTranslation = {
   basis: "shared/source-registry.ts src-tanzil-uthmani-min-1-1-acquired",
 };
 
+/**
+ * Arabic original of a platform-authored page (identity, privacy, terms,
+ * contact). It is not a recorded scholarly edition, so it names its own basis
+ * rather than borrowing the Qur'an edition's identity.
+ */
+const PLATFORM_ARABIC: RouteTranslation = {
+  language: "ar",
+  edition: "platform-authored Arabic text",
+  translator: null,
+  basis: "written for this platform; each page lists its own verifiedIn files",
+};
+
 const alquranCloud = (language: ContentLanguage, edition: string, translator: string): RouteTranslation => ({
   language,
   edition,
@@ -528,6 +540,58 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     verifiedIn: ["client/src/App.tsx"],
     servesContent: [],
     translations: [],
+  },
+  {
+    path: "/about",
+    kind: "knowledge",
+    contentLanguages: ["ar", "en"],
+    reason:
+      "The identity page is authored for this platform in both Arabic and English and shows whichever matches the interface language; it quotes no recorded scholarly passage of its own.",
+    englishCaveat:
+      "The English is a platform-authored parallel text of the same institutional statement, not a translated quotation of recorded knowledge.",
+    verifiedIn: ["client/src/visual-golden/pages/AboutPage.tsx"],
+    servesContent: [{ language: "en", field: "titleEn", at: "client/src/visual-golden/pages/AboutPage.tsx:17" }],
+    translations: [PLATFORM_ARABIC],
+  },
+  {
+    path: "/privacy",
+    kind: "knowledge",
+    contentLanguages: ["ar", "en"],
+    reason:
+      "The privacy policy is authored for this platform in both Arabic and English and describes the product's own storage, session and provider behaviour; it shows whichever language matches the interface.",
+    englishCaveat:
+      "The English is a platform-authored parallel text of the same policy, not a translated quotation of recorded knowledge.",
+    verifiedIn: [
+      "client/src/visual-golden/pages/PrivacyPage.tsx",
+      "client/src/contexts/AuthContext.tsx",
+      "server/auth-session.ts",
+    ],
+    servesContent: [{ language: "en", field: "titleEn", at: "client/src/visual-golden/pages/PrivacyPage.tsx:18" }],
+    translations: [PLATFORM_ARABIC],
+  },
+  {
+    path: "/terms",
+    kind: "knowledge",
+    contentLanguages: ["ar", "en"],
+    reason:
+      "The terms of use are authored for this platform in both Arabic and English and state the reference nature of the service and its content-rights boundary; the page shows whichever language matches the interface.",
+    englishCaveat:
+      "The English is a platform-authored parallel text of the same terms, not a translated quotation of recorded knowledge.",
+    verifiedIn: ["client/src/visual-golden/pages/TermsPage.tsx"],
+    servesContent: [{ language: "en", field: "titleEn", at: "client/src/visual-golden/pages/TermsPage.tsx:16" }],
+    translations: [PLATFORM_ARABIC],
+  },
+  {
+    path: "/contact",
+    kind: "knowledge",
+    contentLanguages: ["ar", "en"],
+    reason:
+      "The contact page is authored for this platform in both Arabic and English and publishes the project's declared email channel; the page shows whichever language matches the interface.",
+    englishCaveat:
+      "The English is a platform-authored parallel text of the same contact statement, not a translated quotation of recorded knowledge.",
+    verifiedIn: ["client/src/visual-golden/pages/ContactPage.tsx", "client/src/config/brand.ts"],
+    servesContent: [{ language: "en", field: "titleEn", at: "client/src/visual-golden/pages/ContactPage.tsx:20" }],
+    translations: [PLATFORM_ARABIC],
   },
 ];
 

@@ -58,6 +58,10 @@ const cases = [
   { name: "noor-768-rtl", path: "/noor", width: 768, height: 900 },
   { name: "noor-390-rtl", path: "/noor", width: 390, height: 844 },
   { name: "noor-390-ltr", path: "/noor", width: 390, height: 844, lang: "en", expectNotice: "arabic_only" },
+  { name: "about-1440-rtl", path: "/about", width: 1440, height: 1000 },
+  { name: "privacy-768-ltr", path: "/privacy", width: 768, height: 900, lang: "en", expectNotice: "partly_translated" },
+  { name: "terms-390-rtl", path: "/terms", width: 390, height: 844 },
+  { name: "contact-768-rtl", path: "/contact", width: 768, height: 900 },
 ];
 
 // Optional targeted runs, e.g. SMOKE_CASES=seerah-1440-rtl,library-1440-rtl.
