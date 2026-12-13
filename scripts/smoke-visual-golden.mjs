@@ -285,6 +285,26 @@ try {
     }
     if (item.path === "/") {
       await waitFor(session, 'document.querySelector(".vg-shell main h1") !== null', `${item.name} home`);
+      // The contained Home workspace intentionally keeps only one deck visible.
+      // Inspect the nine knowledge gateways in their own deck, then return to
+      // the arrival deck before measuring/capturing the Home composition.
+      const wingsTabReady = await evaluate(session, `(() => {
+        const nav = document.querySelector('nav[aria-label="Home sections"], nav[aria-label="أقسام الصفحة الرئيسية"]');
+        const button = [...(nav?.querySelectorAll("button") ?? [])].find((candidate) => /^(Wings|الأجنحة)$/.test((candidate.textContent || "").trim()));
+        button?.click();
+        return Boolean(button);
+      })()`);
+      if (!wingsTabReady) throw new Error(`${item.name} Home workspace has no Wings deck control`);
+      await waitFor(session, 'document.querySelector("[data-home-workspace]")?.getAttribute("data-deck") === "wings"', `${item.name} Wings deck`);
+      const wingGeometry = await evaluate(session, `(() => {
+        const rect = (element) => element?.getBoundingClientRect().toJSON() ?? null;
+        return [...document.querySelectorAll("main #knowledge-wings nav[aria-label] a")].map((wing) => ({ href: wing.getAttribute("href"), ...rect(wing) }));
+      })()`);
+      await evaluate(session, `(() => {
+        const nav = document.querySelector('nav[aria-label="Home sections"], nav[aria-label="أقسام الصفحة الرئيسية"]');
+        [...(nav?.querySelectorAll("button") ?? [])].find((candidate) => /^(Home|الدار)$/.test((candidate.textContent || "").trim()))?.click();
+      })()`);
+      await waitFor(session, 'document.querySelector("[data-home-workspace]")?.getAttribute("data-deck") === "home"', `${item.name} Home deck restore`);
       const geometry = await evaluate(session, `(() => {
         const shell = document.querySelector(".vg-shell");
         const header = shell?.querySelector("header");
@@ -292,7 +312,6 @@ try {
         const hero = shell?.querySelector("main section");
         const copy = hero?.querySelector("h1")?.parentElement;
         const form = hero?.querySelector("form");
-        const wings = [...shell.querySelectorAll("main #knowledge-wings nav[aria-label] a")];
         const rect = (element) => element?.getBoundingClientRect().toJSON() ?? null;
         return {
           direction: shell?.getAttribute("dir"),
@@ -303,10 +322,10 @@ try {
           header: rect(header),
           search: rect(search),
           copy: rect(copy),
-          form: rect(form),
-          wings: wings.map((wing) => ({ href: wing.getAttribute("href"), ...rect(wing) }))
+          form: rect(form)
         };
       })()`);
+      geometry.wings = wingGeometry;
       const expectedLang = item.lang ?? "ar";
       if (geometry.lang !== expectedLang || geometry.theme !== (item.theme ?? "dark") || geometry.direction !== (expectedLang === "ar" ? "rtl" : "ltr")) {
         throw new Error(`${item.name} language/theme did not hydrate: ${JSON.stringify(geometry)}`);
