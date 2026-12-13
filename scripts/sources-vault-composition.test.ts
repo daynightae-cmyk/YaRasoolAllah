@@ -60,13 +60,19 @@ test("the review ring is computed from editorial statuses only", () => {
   assert.ok(verified > 0 && verified < sourceRegistry.length, "ring must show a real partial state");
 });
 
-test("the action rail navigates to real governed sections", () => {
+test("the action rail opens real governed sections inside the composition", () => {
+  // The approved composition is one viewport: governed sections open as
+  // in-place panels over it, never below the fold (see the owner directive of
+  // 2026-12-11: the reference is the whole section and its content lives
+  // inside the reference's panels).
   assert.match(page, /data-visual="sources-action-rail"/);
-  assert.match(page, /registryTableRef\.current\?\.scrollIntoView/);
-  assert.match(page, /worksRef\.current\?\.scrollIntoView/);
-  assert.match(page, /providersRef\.current\?\.scrollIntoView/);
-  assert.match(page, /resourcesRef\.current\?\.scrollIntoView/);
+  assert.match(page, /setDeepPanel\("works"\)/);
+  assert.match(page, /setDeepPanel\("providers"\)/);
+  assert.match(page, /setDeepPanel\("resources"\)/);
+  assert.match(page, /setDeepPanel\("availability"\)/);
+  assert.match(page, /setDeepPanel\(null\)/);
   assert.match(css, /\.actionRail/);
+  assert.match(css, /\.deepPanel/);
 });
 
 test("the browse deck table paginates real records and drives both panels", () => {
