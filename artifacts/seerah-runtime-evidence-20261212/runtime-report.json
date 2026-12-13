@@ -1,0 +1,455 @@
+{
+  "capturedAt": "2026-12-12T14:40:08.714Z",
+  "baseUrl": "http://127.0.0.1:3001",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "results": [
+    {
+      "id": "makkah-before-islam",
+      "status": 200,
+      "navError": null,
+      "state": {
+        "title": "يا رسول الله ﷺ",
+        "href": "http://127.0.0.1:3001/seerah/world?stop=makkah-before-islam",
+        "stop": "makkah-before-islam",
+        "mode": "story",
+        "h1": "مكة قبل البعثة",
+        "railCount": 0,
+        "deckCount": 0,
+        "disclosure": "لوحة فنية توضيحية لبيئة مكة قبل الإسلام — تضاريس عامة وليست مسحًا أثريًا ولا تصويرًا لأشخاص.\nبيئة فنية توضيحية، لا تجسيد للنبي ﷺ ولا للصحابة ولا للوحي، ولا إعادة تمثيل للقتال.",
+        "canvas": [
+          {
+            "width": 132,
+            "height": 132,
+            "rect": {
+              "x": 1483,
+              "y": 752,
+              "width": 134,
+              "height": 134
+            }
+          },
+          {
+            "width": 1672,
+            "height": 941,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1672,
+              "height": 941
+            }
+          }
+        ],
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941,
+        "overflowX": false,
+        "overflowY": false
+      },
+      "errors": []
+    },
+    {
+      "id": "hira",
+      "status": 200,
+      "navError": null,
+      "state": {
+        "title": "يا رسول الله ﷺ",
+        "href": "http://127.0.0.1:3001/seerah/world?stop=hira",
+        "stop": "hira",
+        "mode": "story",
+        "h1": "غار حراء",
+        "railCount": 0,
+        "deckCount": 0,
+        "disclosure": "مشهد ليلي توضيحي لجبل حراء — بيئة مكانية فقط، لا تصوير للوحي ولا لأي شخصية.\nبيئة فنية توضيحية، لا تجسيد للنبي ﷺ ولا للصحابة ولا للوحي، ولا إعادة تمثيل للقتال.",
+        "canvas": [
+          {
+            "width": 132,
+            "height": 132,
+            "rect": {
+              "x": 1483,
+              "y": 753,
+              "width": 134,
+              "height": 134
+            }
+          },
+          {
+            "width": 1672,
+            "height": 941,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1672,
+              "height": 941
+            }
+          }
+        ],
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941,
+        "overflowX": false,
+        "overflowY": false
+      },
+      "errors": []
+    },
+    {
+      "id": "hijrah-night",
+      "status": 200,
+      "navError": null,
+      "state": {
+        "title": "يا رسول الله ﷺ",
+        "href": "http://127.0.0.1:3001/seerah/world?stop=hijrah-night",
+        "stop": "hijrah-night",
+        "mode": "story",
+        "h1": "ليلة الهجرة",
+        "railCount": 0,
+        "deckCount": 0,
+        "disclosure": "لوحة ليلية توضيحية لبيئة بداية الهجرة — لا تجسيد للنبي ﷺ ولا لأصحابه، والموضع تقريبي.\nبيئة فنية توضيحية، لا تجسيد للنبي ﷺ ولا للصحابة ولا للوحي، ولا إعادة تمثيل للقتال.",
+        "canvas": [
+          {
+            "width": 132,
+            "height": 132,
+            "rect": {
+              "x": 1479,
+              "y": 750,
+              "width": 133,
+              "height": 133
+            }
+          },
+          {
+            "width": 1672,
+            "height": 941,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1672,
+              "height": 941
+            }
+          }
+        ],
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941,
+        "overflowX": false,
+        "overflowY": false
+      },
+      "errors": []
+    },
+    {
+      "id": "hijrah-thawr",
+      "status": 200,
+      "navError": null,
+      "state": {
+        "title": "يا رسول الله ﷺ",
+        "href": "http://127.0.0.1:3001/seerah/world?stop=hijrah-thawr",
+        "stop": "hijrah-thawr",
+        "mode": "story",
+        "h1": "غار ثور",
+        "railCount": 0,
+        "deckCount": 0,
+        "disclosure": "بيئة جبلية توضيحية تُعاد هنا لسياق غار ثور — تعيد استخدام تضاريس الغار الجبلية المؤلَّفة بلا أي تجسيد للأشخاص أو للحظة الاختباء، والموضع تقريبي.\nبيئة فنية توضيحية، لا تجسيد للنبي ﷺ ولا للصحابة ولا للوحي، ولا إعادة تمثيل للقتال.",
+        "canvas": [
+          {
+            "width": 132,
+            "height": 132,
+            "rect": {
+              "x": 1485,
+              "y": 754,
+              "width": 134,
+              "height": 134
+            }
+          },
+          {
+            "width": 1672,
+            "height": 941,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1672,
+              "height": 941
+            }
+          }
+        ],
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941,
+        "overflowX": false,
+        "overflowY": false
+      },
+      "errors": []
+    },
+    {
+      "id": "hijrah-desert",
+      "status": 200,
+      "navError": null,
+      "state": {
+        "title": "يا رسول الله ﷺ",
+        "href": "http://127.0.0.1:3001/seerah/world?stop=hijrah-desert",
+        "stop": "hijrah-desert",
+        "mode": "story",
+        "h1": "درب الصحراء",
+        "railCount": 0,
+        "deckCount": 0,
+        "disclosure": "لوحة صحراوية توضيحية لدرب الهجرة — المسار تخطيطي تعليمي وليس مسارًا جغرافيًا مثبتًا.\nبيئة فنية توضيحية، لا تجسيد للنبي ﷺ ولا للصحابة ولا للوحي، ولا إعادة تمثيل للقتال.",
+        "canvas": [
+          {
+            "width": 132,
+            "height": 132,
+            "rect": {
+              "x": 1527,
+              "y": 777,
+              "width": 133,
+              "height": 133
+            }
+          },
+          {
+            "width": 1672,
+            "height": 941,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1672,
+              "height": 941
+            }
+          }
+        ],
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941,
+        "overflowX": false,
+        "overflowY": false
+      },
+      "errors": []
+    },
+    {
+      "id": "hijrah-overview",
+      "status": 200,
+      "navError": null,
+      "state": {
+        "title": "يا رسول الله ﷺ",
+        "href": "http://127.0.0.1:3001/seerah/world?stop=hijrah-overview",
+        "stop": "hijrah-overview",
+        "mode": "story",
+        "h1": "من مكة إلى المدينة",
+        "railCount": 0,
+        "deckCount": 0,
+        "disclosure": "مشهد بانورامي توضيحي يجمع بيئات الهجرة — تخطيط سردي لا خريطة مساحية دقيقة.\nبيئة فنية توضيحية، لا تجسيد للنبي ﷺ ولا للصحابة ولا للوحي، ولا إعادة تمثيل للقتال.",
+        "canvas": [
+          {
+            "width": 132,
+            "height": 132,
+            "rect": {
+              "x": 1515,
+              "y": 789,
+              "width": 134,
+              "height": 134
+            }
+          },
+          {
+            "width": 1672,
+            "height": 941,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1672,
+              "height": 941
+            }
+          }
+        ],
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941,
+        "overflowX": false,
+        "overflowY": false
+      },
+      "errors": []
+    },
+    {
+      "id": "madinah-walk",
+      "status": 200,
+      "navError": null,
+      "state": {
+        "title": "يا رسول الله ﷺ",
+        "href": "http://127.0.0.1:3001/seerah/world?stop=madinah-walk",
+        "stop": "madinah-walk",
+        "mode": "story",
+        "h1": "شوارع المدينة الأولى",
+        "railCount": 0,
+        "deckCount": 0,
+        "disclosure": "لوحة توضيحية لبيئة المدينة في عهد التأسيس — عمارة عامة مستلهمة من الوصف، ليست أثرًا موثقًا.\nبيئة فنية توضيحية، لا تجسيد للنبي ﷺ ولا للصحابة ولا للوحي، ولا إعادة تمثيل للقتال.",
+        "canvas": [
+          {
+            "width": 132,
+            "height": 132,
+            "rect": {
+              "x": 1510,
+              "y": 779,
+              "width": 135,
+              "height": 135
+            }
+          },
+          {
+            "width": 1672,
+            "height": 941,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1672,
+              "height": 941
+            }
+          }
+        ],
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941,
+        "overflowX": false,
+        "overflowY": false
+      },
+      "errors": []
+    },
+    {
+      "id": "badr",
+      "status": 200,
+      "navError": null,
+      "state": {
+        "title": "يا رسول الله ﷺ",
+        "href": "http://127.0.0.1:3001/seerah/world?stop=badr",
+        "stop": "badr",
+        "mode": "story",
+        "h1": "وادي بدر",
+        "railCount": 0,
+        "deckCount": 0,
+        "disclosure": "مشهد بيئي توضيحي لوادي بدر — لا مقاتلين ولا قتال ولا تجسيد؛ التضاريس تخطيطية.\nبيئة فنية توضيحية، لا تجسيد للنبي ﷺ ولا للصحابة ولا للوحي، ولا إعادة تمثيل للقتال.",
+        "canvas": [
+          {
+            "width": 132,
+            "height": 132,
+            "rect": {
+              "x": 1521,
+              "y": 754,
+              "width": 134,
+              "height": 134
+            }
+          },
+          {
+            "width": 1672,
+            "height": 941,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1672,
+              "height": 941
+            }
+          }
+        ],
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941,
+        "overflowX": false,
+        "overflowY": false
+      },
+      "errors": []
+    },
+    {
+      "id": "badr-timeline",
+      "status": 200,
+      "navError": null,
+      "state": {
+        "title": "يا رسول الله ﷺ",
+        "href": "http://127.0.0.1:3001/seerah/world?stop=badr-timeline",
+        "stop": "badr-timeline",
+        "mode": "timeline",
+        "h1": "مسار الغزوات",
+        "railCount": 0,
+        "deckCount": 0,
+        "disclosure": "لوحة تخطيطية لمسار الغزوات — ترتيب سردي تعليمي، والمواضع تقريبية بلا إحداثيات مساحية.\nبيئة فنية توضيحية، لا تجسيد للنبي ﷺ ولا للصحابة ولا للوحي، ولا إعادة تمثيل للقتال.",
+        "canvas": [
+          {
+            "width": 132,
+            "height": 132,
+            "rect": {
+              "x": 1516,
+              "y": 787,
+              "width": 134,
+              "height": 134
+            }
+          },
+          {
+            "width": 1672,
+            "height": 941,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1672,
+              "height": 941
+            }
+          }
+        ],
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941,
+        "overflowX": false,
+        "overflowY": false
+      },
+      "errors": []
+    },
+    {
+      "id": "fath-makkah",
+      "status": 200,
+      "navError": null,
+      "state": {
+        "title": "يا رسول الله ﷺ",
+        "href": "http://127.0.0.1:3001/seerah/world?stop=fath-makkah",
+        "stop": "fath-makkah",
+        "mode": "story",
+        "h1": "فتح مكة",
+        "railCount": 0,
+        "deckCount": 0,
+        "disclosure": "مشهد ليلي توضيحي لمكة عند الفتح — أجواء تأملية عامة، لا تصوير للأحداث ولا للأشخاص.\nبيئة فنية توضيحية، لا تجسيد للنبي ﷺ ولا للصحابة ولا للوحي، ولا إعادة تمثيل للقتال.",
+        "canvas": [
+          {
+            "width": 132,
+            "height": 132,
+            "rect": {
+              "x": 1483,
+              "y": 753,
+              "width": 134,
+              "height": 134
+            }
+          },
+          {
+            "width": 1672,
+            "height": 941,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1672,
+              "height": 941
+            }
+          }
+        ],
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941,
+        "overflowX": false,
+        "overflowY": false
+      },
+      "errors": []
+    }
+  ],
+  "interaction": {
+    "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-visual=\"seerah-stop-stage\"] .railItem[data-stop=\"badr\"]')\u001b[22m\n"
+  },
+  "allConsoleErrors": [],
+  "failedRequests": []
+}
