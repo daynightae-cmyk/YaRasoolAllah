@@ -43,10 +43,11 @@ Local repro before fix: `NODE_ENV=production` + empty `SUPABASE_DATABASE_URL`/`D
 
 Browser smoke (Playwright chromium, dev server): 11 wings × {1672×941, 390×844} → 22/22 HTTP 200, **0 console errors** (shots/report.json + shots/*.png). Post-entrance captures: 01-home-entered, 05-seerah-entered, 11-kids-entered.
 
-## After merge — re-run (commands)
+## AFTER merge — production @ main `14cd3224` (measured 2026-12-14 ~23:14 GMT)
 
-```
-node scripts/prod-content-probe.mjs   # expects 4/4 governed routes 200 JSON
-gh api repos/daynightae-cmyk/YaRasoolAllah/deployments?per_page=3   # Production sha must equal new main HEAD
-```
-Results appended here post-deploy (see final report).
+- GitHub deployment record: `14cd32241` → **Production**, created 2026-12-13T23:06:41Z (`gh api .../deployments`); Vercel commit status on that SHA: `success`.
+- `node scripts/prod-content-probe.mjs` → **4/4 PASS**: `/api/content/status` 200, `/api/content/quran/surahs` 200 (114 items), `/api/content/hadith/status` 200, `/api/content/audio/reciters?sura=1` 200.
+- Full route table on `https://www.yarasoolallah.it.com`: `/ /sources /quran /hadith /seerah /atlas /seerah/database /relationships /kids /library /who-is-muhammad /daily /audio /api/content/status /api/content/quran/surahs /api/content/hadith/status /api/content/audio/reciters?sura=1 /sitemap.xml /robots.txt` → **19/19 HTTP 200**.
+- `/api/content/status` body on prod: `{"scope":"governed_public_content","persistence":"postgres","quran":{"source":"tanzil","surahCount":114,"ayahCount":6236,"complete":true},"hadith":{"scope":"local_development_samples","fullCorpusAvailable":false,...},"audio":{"provider":"MP3Quran.net",...}}` — i.e. the fix runs against the **real configured Postgres** in production (not the memory fallback), and the governed Quran corpus is complete.
+
+Before → after: `/api/content/*` 500 FUNCTION_INVOCATION_FAILED → **200 with real data** on the same origin.

@@ -32,9 +32,14 @@
 
 Evidence files: `artifacts/audit-20261214/` (RECOVERY.md, BLOCKERS.md, PROD_EVIDENCE.md, shots/*.png, shots/report.json).
 
+## Production after merge (verified 2026-12-14)
+
+- PR #149 merged (squash) → `origin/main` = **`14cd3224`**; local main fast-forwarded to the same SHA (clean main worktree); Vercel Production deployment created for `14cd3224` at 2026-12-13T23:06:41Z, commit status `success`.
+- Prod smoke: `node scripts/prod-content-probe.mjs` → **4/4 PASS**; 19/19 routes 200 incl. all `/api/content/*`; status reports `persistence:"postgres"`, quran 114/6236 `complete:true`. **P0 closed in production.** Details: PROD_EVIDENCE.md.
+
 ## Honest gaps / UNVERIFIED
 
-- **Production after merge not yet probed** at report time — post-merge smoke (`node scripts/prod-content-probe.mjs`) results to be appended to PROD_EVIDENCE.md; Vercel READY/SHA verified via GitHub deployment records + HTTP probes only (no VERCEL_TOKEN — EXT-1).
+- Vercel READY/SHA verified via GitHub deployment records + HTTP probes only (no VERCEL_TOKEN — EXT-1); Vercel dashboard env values not directly inspectable. The 200 + `persistence:"postgres"` response is the runtime proof that the DB env is configured and reachable.
 - If the Vercel production env actually lacks `SUPABASE_DATABASE_URL`, prod will now serve the bundled governed content in memory (200, `persistence:"memory"`) instead of 500 — intended behavior; wiring real Postgres remains EXT-2.
 - Vercel preview deployments are SSO-protected, so the PR preview API could not be probed directly.
 - 11-wing pixel-level diff vs references at 1440×900 was not re-measured this session (CI `visual-golden-verify` is green); mobile 390×844 shots captured, no horizontal overflow asserted by CI composition tests.
