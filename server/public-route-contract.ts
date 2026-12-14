@@ -12,6 +12,7 @@
  */
 import type { Express, Request, Response } from "express";
 import { registerAssistantRoutes } from "./assistant.js";
+import { registerContentMirrorRoutes } from "./content-mirror/routes.js";
 import { registerContentRoutes } from "./content-routes.js";
 import { registerContentStatusRoutes } from "./content-status.js";
 import { registerHadithStatusRoutes } from "./hadith.js";
@@ -44,6 +45,7 @@ export function registerPublicContentRoutes(app: Express, options: PublicRouteCo
   registerQuranTafsirRoutes(app);
   registerContentStatusRoutes(app);
   registerHadithStatusRoutes(app);
+  registerContentMirrorRoutes(app);
   registerOpenItiReaderRoutes(app);
   registerAssistantRoutes(app);
 

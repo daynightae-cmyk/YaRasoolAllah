@@ -26,7 +26,7 @@ export interface PublicContentStatus {
     ayahCount: number;
     complete: boolean;
   };
-  hadith: ReturnType<typeof getHadithCorpusStatus>;
+  hadith: Awaited<ReturnType<typeof getHadithCorpusStatus>>;
   audio: {
     provider: "MP3Quran.net";
     availability: "provider_streaming_cleared";
@@ -50,7 +50,7 @@ export async function buildPublicContentStatus(): Promise<PublicContentStatus> {
       ayahCount,
       complete: surahs.length === TANZIL_SURAH_COUNT && ayahCount === TANZIL_AYAH_COUNT,
     },
-    hadith: getHadithCorpusStatus(),
+    hadith: await getHadithCorpusStatus(),
     audio: {
       provider: "MP3Quran.net",
       availability: "provider_streaming_cleared",
