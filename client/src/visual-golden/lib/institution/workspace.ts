@@ -255,6 +255,7 @@ const ROUTE_WORKSPACES: Record<string, RouteWorkspaceDefinition> = {
   "/seerah/database": { wing: "seerah", titleAr: "قاعدة السيرة", titleEn: "Seerah Database", roomAr: "سجل الأحداث", roomEn: "Event Registry" },
   "/seerah/terrain": { wing: "seerah", titleAr: "مسرح الأرض", titleEn: "Terrain Theatre", roomAr: "المشهد التضاريسي", roomEn: "Terrain Stage" },
   "/seerah/world": { wing: "seerah", titleAr: "العالم الحي", titleEn: "Living World", roomAr: "العالم التفاعلي", roomEn: "Interactive World" },
+  "/seerah/universe": { wing: "seerah", titleAr: "عين الشاهد", titleEn: "Eye of the Witness", roomAr: "العالم الحي", roomEn: "Living Universe" },
   "/relationships": { wing: "seerah", titleAr: "الشخصيات والعلاقات", titleEn: "Personalities and Relationships", roomAr: "خريطة العلاقات", roomEn: "Relationship Map" },
   "/atlas": { wing: "atlas", titleAr: "الأطلس التاريخي", titleEn: "Historical Atlas", roomAr: "الخريطة التعليمية", roomEn: "Educational Map" },
   "/sunnah": { wing: "hadith", titleAr: "السنة النبوية", titleEn: "Prophetic Sunnah", roomAr: "رفوف المجموعات", roomEn: "Collection Shelves" },

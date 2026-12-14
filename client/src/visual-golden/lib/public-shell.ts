@@ -16,6 +16,7 @@ export const CANONICAL_VISUAL_PATHS = [
   "/seerah",
   "/seerah/database",
   "/seerah/terrain",
+  "/seerah/universe",
   "/seerah/world",
   "/seerah/aws",
   "/relationships",

@@ -30,7 +30,13 @@ import {
 } from "@/visual-golden/components/seerah/world/WorldTravel";
 import styles from "./SeerahWorldPage.module.css";
 
-export function SeerahWorldPage() {
+interface SeerahWorldPageProps {
+  /** P01: reuse the working world under the opt-in universe shell. */
+  basePath?: "/seerah/world" | "/seerah/universe";
+  universeShell?: boolean;
+}
+
+export function SeerahWorldPage({ basePath = "/seerah/world", universeShell = false }: SeerahWorldPageProps) {
   const search = useSearch();
   const [, navigate] = useLocation();
   const recordReadingProgress = useInstitution((state) => state.recordReadingProgress);
@@ -117,7 +123,7 @@ export function SeerahWorldPage() {
     recordReadingProgress({
       id: "seerah",
       surface: "seerah",
-      path: `/seerah/world?scene=${encodeURIComponent(scene.id)}`,
+      path: `${basePath}?scene=${encodeURIComponent(scene.id)}`,
       titleAr: "السيرة النبوية",
       titleEn: "Prophetic Biography",
       locationAr: `العالم الحي: ${scene.nameAr}`,
@@ -127,20 +133,20 @@ export function SeerahWorldPage() {
       unitAr: "نقطة تفاعل",
       unitEn: "interaction points",
     });
-  }, [recordReadingProgress, scene]);
+  }, [basePath, recordReadingProgress, scene]);
 
   const switchScene = (sceneId: string) => {
     // Prefer the authored travel network so the traveller lands with a
     // real pose; scenes without a direct edge open on their entry point.
     const travel = buildTravelUrl(scene.id, sceneId);
     if (travel) {
-      navigate(travel);
+      navigate(basePath === "/seerah/world" ? travel : travel.replace("/seerah/world", basePath));
       return;
     }
     const params = new URLSearchParams(search);
     params.set("scene", sceneId);
     params.delete("from");
-    navigate(`/seerah/world?${params.toString()}`, { replace: true });
+    navigate(`${basePath}?${params.toString()}`, { replace: true });
   };
 
   /** Move the traveller to another authored vantage point of this world. */
@@ -151,7 +157,7 @@ export function SeerahWorldPage() {
     // An arrival pose belongs to the journey that brought the traveller in;
     // choosing a vantage point explicitly releases it.
     params.delete("from");
-    navigate(`/seerah/world?${params.toString()}`);
+    navigate(`${basePath}?${params.toString()}`);
   };
 
   /** Persist the visit locally so the station log can show the route. */
@@ -256,30 +262,62 @@ export function SeerahWorldPage() {
         </div>
 
         <div className={styles.dockLinks}>
-          <Link
-            href={scene.canonicalRef?.chapterId
-              ? `/seerah?chapter=${encodeURIComponent(scene.canonicalRef.chapterId)}${scene.canonicalRef.eventId ? `&event=${encodeURIComponent(scene.canonicalRef.eventId)}` : ""}`
-              : "/seerah"
-            }
-            className={styles.dockLink}
-          >
-            <RotateCcw size={13} aria-hidden /> سجل الحدث
-          </Link>
-          <Link href="/seerah" className={styles.dockLink}>
-            <ArrowRight size={13} aria-hidden /> درب السيرة
-          </Link>
-          {terrainEventId ? (
-            <Link
-              href={`/seerah/terrain?event=${encodeURIComponent(terrainEventId)}`}
-              className={styles.dockLink}
-              data-visual="world-to-terrain"
-            >
-              <Mountain size={13} aria-hidden /> أرضية المراقبة
-            </Link>
-          ) : null}
-          <Link href="/atlas" className={styles.dockLink}>
-            <Compass size={13} aria-hidden /> الأطلس
-          </Link>
+          {universeShell ? (
+            <>
+              <Link
+                href={`${basePath}?${new URLSearchParams(search).toString()}`}
+                className={`${styles.dockLink} ${styles.dockLinkActive}`}
+                aria-current="page"
+                data-visual="universe-mode-scene"
+              >
+                <Mountain size={13} aria-hidden /> المشهد
+              </Link>
+              <Link
+                href={scene.canonicalRef?.eventId ? `/atlas?event=${encodeURIComponent(scene.canonicalRef.eventId)}` : "/atlas"}
+                className={styles.dockLink}
+                data-visual="universe-mode-map"
+              >
+                <Compass size={13} aria-hidden /> الخريطة
+              </Link>
+              <Link
+                href={scene.canonicalRef?.chapterId
+                  ? `/seerah?chapter=${encodeURIComponent(scene.canonicalRef.chapterId)}${scene.canonicalRef.eventId ? `&event=${encodeURIComponent(scene.canonicalRef.eventId)}` : ""}`
+                  : "/seerah"
+                }
+                className={styles.dockLink}
+                data-visual="universe-mode-record"
+              >
+                <RotateCcw size={13} aria-hidden /> السجل
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                href={scene.canonicalRef?.chapterId
+                  ? `/seerah?chapter=${encodeURIComponent(scene.canonicalRef.chapterId)}${scene.canonicalRef.eventId ? `&event=${encodeURIComponent(scene.canonicalRef.eventId)}` : ""}`
+                  : "/seerah"
+                }
+                className={styles.dockLink}
+              >
+                <RotateCcw size={13} aria-hidden /> سجل الحدث
+              </Link>
+              <Link href="/seerah" className={styles.dockLink}>
+                <ArrowRight size={13} aria-hidden /> درب السيرة
+              </Link>
+              {terrainEventId ? (
+                <Link
+                  href={`/seerah/terrain?event=${encodeURIComponent(terrainEventId)}`}
+                  className={styles.dockLink}
+                  data-visual="world-to-terrain"
+                >
+                  <Mountain size={13} aria-hidden /> أرضية المراقبة
+                </Link>
+              ) : null}
+              <Link href="/atlas" className={styles.dockLink}>
+                <Compass size={13} aria-hidden /> الأطلس
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Handset plaque: the chrome carries the reconstruction label, so it
