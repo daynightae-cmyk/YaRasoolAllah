@@ -92,7 +92,7 @@ async function main(): Promise<void> {
     console.log(`[fractional bukhari:23] total=${fractional.total} subNumberedInPage=${sub.length}`, sub.map((r) => r.hadithNumber).join(", "));
   }
 
-  const catalogSearches = ["\u0627\u0644\u0643\u062A\u0627\u0628", "\u0627\u0644\u0634\u0641\u0639\u064A", "\u0627\u0644\u0637\u0628\u0631\u064A"];
+  const catalogSearches = ["\u0627\u0644\u0643\u062A\u0627\u0628", "\u0627\u0644\u0634\u0627\u0641\u0639\u064A", "\u0627\u0644\u0637\u0628\u0631\u064A", "Tabari", "\u062D\u0646\u0628\u0644", "\u0627\u0644\u0632\u0647\u0631\u064A"];
   for (const query of catalogSearches) {
     const result = await searchMirroredLibrary(query, { limit: 3 });
     if ("unavailable" in result) {
@@ -102,7 +102,9 @@ async function main(): Promise<void> {
     }
     console.log(
       `[library "${query}"] method=${result.method} hits=${result.results.length}`,
-      result.results.map((w) => `${w.id} [${w.titleAr === null ? "no arabic title" : "arabic title"}]`).join(", "),
+      result.results
+        .map((w) => `${w.id} [${w.titleAr === null ? "no arabic title" : "arabic title"}]${w.authorAr ? " by author" : ""}`)
+        .join(", "),
     );
   }
 

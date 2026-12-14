@@ -503,6 +503,10 @@ async function mirrorLibraryCatalog(
     title_plain: normalizeArabicSearchText(`${work.titleAr ?? ""} ${work.titleEn ?? ""}`),
     author_ar: work.authorAr,
     author_en: work.authorEn,
+    author_plain: normalizeArabicSearchText(`${work.authorAr ?? ""} ${work.authorEn ?? ""}`),
+    search_plain: normalizeArabicSearchText(
+      [work.titleAr, work.titleEn, work.authorAr, work.authorEn].filter(Boolean).join(" "),
+    ),
     death_hijri_recorded: work.deathHijri === null ? null : String(work.deathHijri),
     death_hijri_ah: parseHijriYear(work.deathHijri),
     category: work.category,
