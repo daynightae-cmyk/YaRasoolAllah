@@ -29,6 +29,7 @@ async function main(): Promise<void> {
           corpusRecords: result.counts.corpusRecords,
           libraryWorks: result.counts.libraryWorks,
           libraryEditions: result.counts.libraryEditions,
+          quranAyahsSearchable: result.counts.quranAyahsSearchable,
           sources: result.counts.sources,
           provenance: result.counts.provenance,
         }),

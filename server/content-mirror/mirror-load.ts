@@ -42,6 +42,8 @@ export interface MirrorCounts {
   corpusRecords: number;
   libraryWorks: number;
   libraryEditions: number;
+  /** Ayahs carrying a folded copy, so the stored Quran is searchable. */
+  quranAyahsSearchable: number;
   sources: number;
   provenance: number;
   rights: number;
@@ -491,6 +493,150 @@ async function mirrorHadithCorpus(
   return { editions: 1, books: bookRows.length, records: recordRows.length };
 }
 
+interface TanzilArtifact {
+  /** `${surah}:${ayah}` -> verbatim text. */
+  verses: Map<string, string>;
+  surahCounts: Map<number, number>;
+  artifactPath: string;
+  sha256: string;
+}
+
+/**
+ * Reads and validates the staged Tanzil artifact. The file is never modified;
+ * every gate here is the same gate scripts/ingest-tanzil-quran.ts applies
+ * before it generates the client corpus module, so the mirror and the bundle
+ * accept exactly the same Quran.
+ */
+function readTanzilArtifact(root: string): TanzilArtifact {
+  const artifactPath = join(root, "data-sources", "tanzil", "quran-uthmani-min-1.1.txt");
+  const raw = readFileSync(artifactPath, "utf8");
+  const sha256 = createHash("sha256").update(raw, "utf8").digest("hex");
+  if (sha256 !== TANZIL_ARTIFACT_SHA256) {
+    throw new Error(
+      `the Tanzil artifact checksum is ${sha256}, not the recorded ${TANZIL_ARTIFACT_SHA256}; the mirror refuses to index text it cannot identify`,
+    );
+  }
+
+  const verses = new Map<string, string>();
+  const surahCounts = new Map<number, number>();
+  for (const line of raw.split("\n")) {
+    const trimmed = line.replace(/\r$/, "");
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const sep1 = trimmed.indexOf("|");
+    const sep2 = trimmed.indexOf("|", sep1 + 1);
+    if (sep1 < 0 || sep2 < 0) throw new Error(`malformed Tanzil row: ${trimmed.slice(0, 60)}`);
+    const surah = Number(trimmed.slice(0, sep1));
+    const ayah = Number(trimmed.slice(sep1 + 1, sep2));
+    const text = trimmed.slice(sep2 + 1);
+    if (!Number.isInteger(surah) || !Number.isInteger(ayah)) {
+      throw new Error(`malformed Tanzil coordinates in row ${trimmed.slice(0, 60)}`);
+    }
+    if (text.trim().length === 0) throw new Error(`Tanzil row ${surah}:${ayah} has no text`);
+    const key = `${surah}:${ayah}`;
+    if (verses.has(key)) throw new Error(`duplicate Tanzil verse ${key}`);
+    verses.set(key, text);
+    surahCounts.set(surah, (surahCounts.get(surah) ?? 0) + 1);
+    if (ayah !== surahCounts.get(surah)) throw new Error(`non-sequential Tanzil ayah at ${key}`);
+  }
+  if (verses.size !== 6236) throw new Error(`expected 6236 Tanzil verses, found ${verses.size}`);
+  if (surahCounts.size !== 114) throw new Error(`expected 114 Tanzil surahs, found ${surahCounts.size}`);
+
+  return { verses, surahCounts, artifactPath, sha256 };
+}
+
+/**
+ * Writes the Quran search surface (migration 0015) over the ayahs the seed
+ * already stored.
+ *
+ * text_ar is never touched here: this product serves the Uthmani text verbatim
+ * and Tanzil's terms forbid modification. Only the folded copy used for
+ * tokenising is written, produced by the same normalization function the hadith
+ * corpus used, so the two indexes fold identically.
+ *
+ * The stored rows are then reconciled against the artifact inside the caller's
+ * transaction: the row count must match the artifact, and no stored ayah may
+ * differ from its artifact line or lack a folded copy.
+ */
+async function mirrorQuranSearchSurface(
+  executor: QueryExecutor,
+  root: string,
+): Promise<{ verses: number; surahs: number; storedRows: number }> {
+  const tanzil = readTanzilArtifact(root);
+  const rows = [...tanzil.verses.entries()].map(([key, text]) => ({
+    surah_number: Number(key.split(":")[0]),
+    ayah_number: Number(key.split(":")[1]),
+    text_plain: normalizeArabicSearchText(text),
+  }));
+  for (const row of rows) {
+    if (row.text_plain.length === 0) {
+      throw new Error(`verse ${row.surah_number}:${row.ayah_number} has no searchable characters after normalisation`);
+    }
+  }
+
+  for (let offset = 0; offset < rows.length; offset += BATCH_SIZE) {
+    const chunk = rows.slice(offset, offset + BATCH_SIZE);
+    const values: unknown[] = [];
+    const tuples: string[] = [];
+    for (const row of chunk) {
+      values.push(row.surah_number, row.ayah_number, row.text_plain);
+      tuples.push(`($${values.length - 2}::int, $${values.length - 1}::int, $${values.length}::text)`);
+    }
+    // UPDATE ... FROM (VALUES ...) is a set-based join: each stored ayah is
+    // matched on its (surah, ayah) coordinates and only its search copy changes.
+    await executor.query(
+      `UPDATE public.quran_ayahs AS q
+          SET text_plain = v.text_plain
+        FROM (VALUES ${tuples.join(", ")}) AS v(surah_number, ayah_number, text_plain)
+        WHERE q.surah_number = v.surah_number AND q.ayah_number = v.ayah_number`,
+      values,
+    );
+  }
+
+  // Reconcile the stored rows against the artifact inside this transaction.
+  const stored = await executor.query(`
+    SELECT count(*)::int AS rows,
+           count(*) FILTER (WHERE text_plain = '')::int AS unfolded,
+           count(*) FILTER (WHERE surah_number < 1 OR surah_number > 114)::int AS out_of_range
+      FROM public.quran_ayahs
+  `);
+  const actual = stored.rows[0] as { rows: number; unfolded: number; out_of_range: number };
+  if (actual.rows !== tanzil.verses.size) {
+    throw new Error(
+      `the database holds ${actual.rows} ayahs while the Tanzil artifact holds ${tanzil.verses.size}; the mirror will not index a Quran it cannot fully account for`,
+    );
+  }
+  if (actual.out_of_range !== 0) {
+    throw new Error(`${actual.out_of_range} stored ayahs fall outside surah 1..114`);
+  }
+  if (actual.unfolded !== 0) {
+    throw new Error(`${actual.unfolded} stored ayahs have no folded search copy after the update`);
+  }
+
+  const keys = [...tanzil.verses.keys()];
+  const mismatch = await executor.query(`
+    WITH artifact AS (
+      SELECT s AS surah_number, a AS ayah_number, t AS artifact_text
+        FROM UNNEST($1::int[], $2::int[], $3::text[]) AS u(s, a, t)
+    )
+    SELECT count(*)::int AS mismatched
+      FROM public.quran_ayahs q
+      JOIN artifact x ON x.surah_number = q.surah_number AND x.ayah_number = q.ayah_number
+     WHERE q.text_ar IS DISTINCT FROM x.artifact_text
+  `, [
+    keys.map((key) => Number(key.split(":")[0])),
+    keys.map((key) => Number(key.split(":")[1])),
+    [...tanzil.verses.values()],
+  ]);
+  const drifted = Number(mismatch.rows[0].mismatched);
+  if (drifted !== 0) {
+    throw new Error(
+      `${drifted} stored ayahs differ from the Tanzil artifact text; the served Quran must be reported, not silently replaced`,
+    );
+  }
+
+  return { verses: tanzil.verses.size, surahs: tanzil.surahCounts.size, storedRows: actual.rows };
+}
+
 async function mirrorLibraryCatalog(
   executor: QueryExecutor,
   root: string,
@@ -665,6 +811,10 @@ export function readMirrorArtifacts(repoRoot: string): MirrorArtifacts {
   const editions = Object.keys(corpus.source.editions).length;
   if (editions === 0) throw new Error("the corpus index records no edition checksums");
 
+  // The Tanzil artifact is the Quran's source of record, so its verse count is
+  // part of what the mirror must account for even before a database exists.
+  const tanzil = readTanzilArtifact(root);
+
   return {
     corpus,
     catalog,
@@ -674,6 +824,7 @@ export function readMirrorArtifacts(repoRoot: string): MirrorArtifacts {
       corpusRecords: corpus.collections.reduce((sum, c) => sum + c.hadithCount, 0),
       libraryWorks: catalog.works.length,
       libraryEditions: catalog.works.filter((work) => work.digital !== null).length,
+      quranAyahsSearchable: tanzil.verses.size,
       sources: 3,
       provenance: editions + 1,
       rights: editions + 1,
@@ -695,6 +846,7 @@ export async function loadContentMirror(pool: Pool, repoRoot?: string): Promise<
     const sources = await upsertSources(client, corpus, catalog);
     const hadith = await mirrorHadithCorpus(client, root, corpus);
     const library = await mirrorLibraryCatalog(client, root, catalog);
+    const quran = await mirrorQuranSearchSurface(client, root);
     const rights = await upsertProvenanceAndRights(client, corpus, catalog);
 
     const counts: MirrorCounts = {
@@ -703,6 +855,7 @@ export async function loadContentMirror(pool: Pool, repoRoot?: string): Promise<
       corpusRecords: hadith.records,
       libraryWorks: library.works,
       libraryEditions: library.editions,
+      quranAyahsSearchable: quran.verses,
       sources,
       provenance: rights.provenance,
       rights: rights.rights,

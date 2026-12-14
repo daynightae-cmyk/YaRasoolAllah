@@ -25,6 +25,8 @@ export interface MirrorState {
     corpusRecords: number;
     libraryWorks: number;
     libraryEditions: number;
+    /** Ayahs carrying a folded search copy (migration 0015). */
+    quranAyahsSearchable?: number;
     gradedRecords: number;
   };
   editionId?: string;
@@ -86,7 +88,11 @@ export async function readMirrorState(): Promise<MirrorState> {
         (SELECT count(*)::int FROM hadith_corpus_records) AS "corpusRecords",
         (SELECT count(*)::int FROM hadith_corpus_records WHERE grades <> '[]'::jsonb) AS "gradedRecords",
         (SELECT count(*)::int FROM library_works) AS "libraryWorks",
-        (SELECT count(*)::int FROM library_editions) AS "libraryEditions"
+        (SELECT count(*)::int FROM library_editions) AS "libraryEditions",
+        CASE
+          WHEN to_regclass('public.quran_ayahs') IS NULL THEN 0
+          ELSE (SELECT count(*)::int FROM quran_ayahs WHERE text_plain <> '')
+        END AS "quranAyahsSearchable"
     `);
     const row = counts.rows[0] as Record<string, number>;
 
@@ -100,6 +106,7 @@ export async function readMirrorState(): Promise<MirrorState> {
           corpusRecords: row.corpusRecords,
           libraryWorks: row.libraryWorks,
           libraryEditions: row.libraryEditions,
+          quranAyahsSearchable: row.quranAyahsSearchable,
           gradedRecords: row.gradedRecords,
         },
         reason: "The mirror tables exist but hold no rows yet. Run npm run db:mirror.",
@@ -125,6 +132,7 @@ export async function readMirrorState(): Promise<MirrorState> {
         corpusRecords: row.corpusRecords,
         libraryWorks: row.libraryWorks,
         libraryEditions: row.libraryEditions,
+        quranAyahsSearchable: row.quranAyahsSearchable,
         gradedRecords: row.gradedRecords,
       },
       ...(editionRow
@@ -477,6 +485,122 @@ export async function readMirrorWork(
       ocrAvailable: edition.ocr_available === null ? null : Boolean(edition.ocr_available),
       searchableText: edition.searchable_text === null ? null : Boolean(edition.searchable_text),
     })),
+  };
+}
+/**
+ * Search the stored Quran over the folded copy written by migration 0015.
+ *
+ * The verses served by this platform are the verbatim Tanzil Uthmani text; the
+ * folded copy exists only so a query for "بسم الله" matches them. Results carry
+ * text_ar, never text_plain.
+ *
+ * This is a search over the store, not a provider call, and it does not replace
+ * the client-side Quran search that operates on already-loaded text.
+ */
+export interface MirroredQuranSearchPage {
+  query: string;
+  method: "full_text_simple" | "substring";
+  limit: number;
+  totalMatches: number;
+  results: Array<{
+    surahNumber: number;
+    surahNameAr: string;
+    surahNameEn: string;
+    ayahNumber: number;
+    textAr: string;
+    source: string;
+    rank: number;
+  }>;
+}
+
+export async function searchMirroredQuran(
+  query: string,
+  options: { limit?: number } = {},
+): Promise<MirroredQuranSearchPage | { unavailable: string }> {
+  const limit = Math.max(1, Math.min(SEARCH_LIMIT_MAX, options.limit ?? 10));
+  const trimmed = query.trim();
+  const folded = normalizeArabicSearchText(trimmed);
+
+  const state = await readMirrorState();
+  if (!state.mirrored) return { unavailable: state.reason ?? "The content mirror is not available." };
+  if ((state.counts?.quranAyahsSearchable ?? 0) === 0) {
+    return {
+      unavailable:
+        "The stored Quran has no search surface yet (migration 0015 plus npm run db:mirror).",
+    };
+  }
+  if (folded.length === 0) {
+    return { query: trimmed, method: "full_text_simple", limit, totalMatches: 0, results: [] };
+  }
+
+  const pool = getDbPool();
+  const SELECT = `
+    SELECT a.surah_number, a.ayah_number, a.text_ar, a.source,
+           s.name_ar, s.name_en
+  `;
+  const params: unknown[] = [folded, limit];
+
+  const tokenResult = await pool.query<Record<string, unknown>>(
+    `
+      ${SELECT}, ts_rank(a.search_tokens, plainto_tsquery('simple', $1)) AS rank
+        FROM quran_ayahs a
+        JOIN quran_surahs s ON s.number = a.surah_number
+       WHERE a.search_tokens @@ plainto_tsquery('simple', $1)
+       ORDER BY rank DESC, a.surah_number, a.ayah_number
+       LIMIT $2
+    `,
+    params,
+  );
+
+  const totalResult = await pool.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM quran_ayahs WHERE search_tokens @@ plainto_tsquery('simple', $1)`,
+    [folded],
+  );
+  const totalMatches = Number(totalResult.rows[0]?.n ?? 0);
+
+  const mapRow = (row: Record<string, unknown>) => ({
+    surahNumber: Number(row.surah_number),
+    surahNameAr: String(row.name_ar),
+    surahNameEn: String(row.name_en),
+    ayahNumber: Number(row.ayah_number),
+    textAr: String(row.text_ar),
+    source: String(row.source),
+    rank: Number(row.rank ?? 0),
+  });
+
+  if (tokenResult.rows.length > 0) {
+    return {
+      query: trimmed,
+      method: "full_text_simple",
+      limit,
+      totalMatches,
+      results: tokenResult.rows.map(mapRow),
+    };
+  }
+
+  const fallback = await pool.query<Record<string, unknown>>(
+    `
+      ${SELECT}, 0::float8 AS rank
+        FROM quran_ayahs a
+        JOIN quran_surahs s ON s.number = a.surah_number
+       WHERE a.text_plain ILIKE '%' || $1 || '%'
+       ORDER BY a.surah_number, a.ayah_number
+       LIMIT $2
+    `,
+    params,
+  );
+
+  const fallbackTotal = await pool.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM quran_ayahs WHERE text_plain ILIKE '%' || $1 || '%'`,
+    [folded],
+  );
+
+  return {
+    query: trimmed,
+    method: "substring",
+    limit,
+    totalMatches: Number(fallbackTotal.rows[0]?.n ?? 0),
+    results: fallback.rows.map(mapRow),
   };
 }
 

@@ -11,6 +11,7 @@
  * than coerced.
  */
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +35,7 @@ test("the shipped artifacts reconcile with the counts the mirror must write", ()
     corpusRecords: 34153,
     libraryWorks: 9129,
     libraryEditions: 9106,
+    quranAyahsSearchable: 6236,
     sources: 3,
     provenance: 7,
     rights: 7,
@@ -134,6 +136,48 @@ test("the catalog records author names, so an author query must be answerable", 
     const folded = normalizeArabicSearchText(work.authorAr ?? "");
     assert.ok(folded.length > 0, `${work.id} has an author that normalises to nothing`);
     assert.ok(folded.length <= (work.authorAr ?? "").length);
+  }
+});
+
+test("the Tanzil artifact the mirror indexes is the Quran the app serves", () => {
+  // readMirrorArtifacts must account for the Quran too, not just the corpus and
+  // the catalog: quranAyahsSearchable is the count the load has to reconcile.
+  assert.equal(expected.quranAyahsSearchable, 6236);
+
+  const artifact = readFileSync(join(repoRoot, "data-sources", "tanzil", "quran-uthmani-min-1.1.txt"), "utf8");
+  const artifactSha = createHash("sha256").update(artifact, "utf8").digest("hex");
+  assert.equal(artifactSha, "2f531f9b1fc886df06297d1a9d5d521fb1fa8a777ca68b3e1cb3e2491fdad6ac");
+
+  const verses = new Map<string, string>();
+  const surahs = new Set<number>();
+  for (const line of artifact.split("\n")) {
+    const trimmed = line.replace(/\r$/, "");
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const sep1 = trimmed.indexOf("|");
+    const sep2 = trimmed.indexOf("|", sep1 + 1);
+    if (sep1 < 0 || sep2 < 0) throw new Error(`malformed Tanzil row: ${trimmed.slice(0, 60)}`);
+    const key = `${trimmed.slice(0, sep1)}:${trimmed.slice(sep1 + 1, sep2)}`;
+    assert.ok(!verses.has(key), `duplicate Tanzil verse ${key}`);
+    const text = trimmed.slice(sep2 + 1);
+    assert.ok(text.trim().length > 0, `Tanzil row ${key} has no text`);
+    assert.ok(normalizeArabicSearchText(text).length > 0, `Tanzil row ${key} folds to nothing`);
+    verses.set(key, text);
+    surahs.add(Number(trimmed.slice(0, sep1)));
+  }
+  assert.equal(verses.size, 6236);
+  assert.equal(surahs.size, 114);
+
+  // The generated client corpus is the same text, so the server-side index and
+  // the served Quran cannot silently diverge.
+  const corpusModule = readFileSync(join(repoRoot, "client/src/data/quranCorpus.ts"), "utf8");
+  assert.match(corpusModule, /verseCount: 6236/);
+  for (const key of ["1:1", "2:255", "18:110", "112:1"]) {
+    assert.ok(verses.has(key), `the artifact is missing ${key}`);
+    const escaped = JSON.stringify(verses.get(key));
+    assert.ok(
+      corpusModule.includes(`${JSON.stringify(key)}: ${escaped},`),
+      `the served client corpus does not hold the artifact's exact text for ${key}`,
+    );
   }
 });
 
