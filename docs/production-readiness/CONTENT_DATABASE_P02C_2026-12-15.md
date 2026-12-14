@@ -97,6 +97,15 @@ with `searchMirroredQuran is not defined` — the verification script called the
 new function without importing it. Fixed before shipping, and it is why the
 script is run rather than trusted.
 
+`npm run build` on this host **did not complete**: it aborted with
+`FATAL ERROR: Zone Allocation failed - process out of memory` (exit 134) while
+free physical memory was between 420 MB and 1.5 GB. That is the host, not the
+diff — the same `build` script completes on CI, and `tsc --noEmit` (the type
+half of the same guarantee) passes locally. The build result is therefore taken
+from CI, not asserted here. `git fetch` also failed three times with
+`Out of memory, malloc failed (tried to allocate 524288000 bytes)` before
+succeeding, which is the same memory pressure.
+
 ## Not claimed
 
 Production runtime of `/api/content/mirror/quran/search` is verified only
