@@ -1,0 +1,751 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "ASSUMPTION — structural candidate; P30 semantic narrowing requires review",
+  "sources": [
+    {
+      "document": "v0.2",
+      "path": "C:/Users/day night/Downloads/LIVING_SEERAH_UNIVERSE_MASTER_EXECUTION_SPEC.md",
+      "sha256": "10f48dc1e48c236f92f4732998c75e5664c8c56e1e2b5635e7ef088183e710e8",
+      "sections": "§30–§31"
+    },
+    {
+      "document": "v0.3",
+      "path": "User-supplied correction layer in the executing conversation",
+      "sections": "§N.1–§N.4, Appendix T"
+    }
+  ],
+  "nodes": [
+    "P00",
+    "P01",
+    "P02",
+    "P02a",
+    "P03",
+    "P03a",
+    "P04",
+    "P04a",
+    "P05",
+    "P05a",
+    "P06",
+    "P07",
+    "P08",
+    "P08a",
+    "P08b",
+    "P08c",
+    "P09",
+    "P10",
+    "P10a",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P17",
+    "P17a",
+    "P17h",
+    "P18",
+    "P19",
+    "P19a",
+    "P20",
+    "P20a",
+    "P20b",
+    "P21",
+    "P22",
+    "P23",
+    "P24",
+    "P25",
+    "P26",
+    "P27",
+    "P28",
+    "P29",
+    "P29a",
+    "P29b",
+    "P29c",
+    "P29d",
+    "P30",
+    "P31",
+    "P90"
+  ],
+  "edges": [
+    {
+      "from": "P00",
+      "to": "P01",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P01",
+      "to": "P02",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P02",
+      "to": "P02a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P02",
+      "to": "P03",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P03",
+      "to": "P03a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P02",
+      "to": "P04",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P04",
+      "to": "P04a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P02",
+      "to": "P05",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P02a",
+      "to": "P05",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05",
+      "to": "P05a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P02a",
+      "to": "P05a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P04",
+      "to": "P05a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05",
+      "to": "P06",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P06",
+      "to": "P07",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P04",
+      "to": "P08",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P07",
+      "to": "P08",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P08",
+      "to": "P08a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P11",
+      "to": "P08a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P08",
+      "to": "P08b",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P07",
+      "to": "P08b",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P07",
+      "to": "P08c",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P09",
+      "to": "P08c",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05",
+      "to": "P09",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P03",
+      "to": "P10",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P06",
+      "to": "P10",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P04",
+      "to": "P10",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P10",
+      "to": "P10a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P00",
+      "to": "P10a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P04",
+      "to": "P11",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P04a",
+      "to": "P11",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P11",
+      "to": "P12",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05a",
+      "to": "P12",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P12",
+      "to": "P13",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05a",
+      "to": "P13",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P11",
+      "to": "P14",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05a",
+      "to": "P14",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P11",
+      "to": "P15",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05a",
+      "to": "P15",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P14",
+      "to": "P15",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P11",
+      "to": "P16",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05a",
+      "to": "P16",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P14",
+      "to": "P16",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P02",
+      "to": "P17",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P14",
+      "to": "P17",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P06",
+      "to": "P17",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P17",
+      "to": "P17a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P15",
+      "to": "P17a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P16",
+      "to": "P17a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P17",
+      "to": "P17h",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P13",
+      "to": "P17h",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P17",
+      "to": "P18",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P02a",
+      "to": "P18",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05a",
+      "to": "P19",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P18",
+      "to": "P19",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P13",
+      "to": "P19",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P14",
+      "to": "P19",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P19",
+      "to": "P19a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P15",
+      "to": "P19a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P16",
+      "to": "P19a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P19",
+      "to": "P20",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P17h",
+      "to": "P20",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P17a",
+      "to": "P20a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P19a",
+      "to": "P20a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P20",
+      "to": "P20a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P20",
+      "to": "P20b",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P14",
+      "to": "P20b",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P08",
+      "to": "P20b",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P08a",
+      "to": "P21",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P08b",
+      "to": "P21",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P20",
+      "to": "P21",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P13",
+      "to": "P22",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P17h",
+      "to": "P22",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P17a",
+      "to": "P22",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P21",
+      "to": "P22",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P20a",
+      "to": "P22",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05",
+      "to": "P23",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P06",
+      "to": "P23",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P01",
+      "to": "P24",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P03a",
+      "to": "P24",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P24",
+      "to": "P25",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P24",
+      "to": "P26",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P03a",
+      "to": "P26",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P10",
+      "to": "P27",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05",
+      "to": "P27",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P01",
+      "to": "P28",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P02a",
+      "to": "P28",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P09",
+      "to": "P29",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P17",
+      "to": "P29",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P05",
+      "to": "P29a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P02a",
+      "to": "P29a",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P03",
+      "to": "P29b",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P03a",
+      "to": "P29b",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P06",
+      "to": "P29b",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P03a",
+      "to": "P29c",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P24",
+      "to": "P29c",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P02a",
+      "to": "P29d",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P10a",
+      "to": "P29d",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P30",
+      "to": "P31",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P31",
+      "to": "P90",
+      "source": "v0.2 §30–§31"
+    },
+    {
+      "from": "P14",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P17",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P15",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P17a",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P12",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P13",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P17h",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P19",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P20",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P06",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P07",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P08c",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P09",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P23",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P24",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P25",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P26",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P27",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P29",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P29a",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P29b",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P29c",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P29d",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    },
+    {
+      "from": "P10a",
+      "to": "P30",
+      "source": "v0.3 §N.2 — engineering build-order ASSUMPTION"
+    }
+  ],
+  "mustPrecede": [
+    {
+      "from": "P13",
+      "to": "P17h",
+      "reason": "human animation before human activity",
+      "source": "v0.3 Appendix T"
+    },
+    {
+      "from": "P14",
+      "to": "P17",
+      "reason": "camel animation before camel behaviour",
+      "source": "v0.3 Appendix T"
+    },
+    {
+      "from": "P15",
+      "to": "P17a",
+      "reason": "horse animation before horse behaviour",
+      "source": "v0.3 Appendix T"
+    },
+    {
+      "from": "P16",
+      "to": "P17a",
+      "reason": "other species animation before their behaviour",
+      "source": "v0.3 Appendix T"
+    },
+    {
+      "from": "P14",
+      "to": "P20b",
+      "reason": "camel before caravans",
+      "source": "v0.3 Appendix T"
+    },
+    {
+      "from": "P05a",
+      "to": "P12",
+      "reason": "crowd technique before human asset baking",
+      "source": "v0.3 Appendix T"
+    },
+    {
+      "from": "P05a",
+      "to": "P19",
+      "reason": "crowd technique before crowd rendering",
+      "source": "v0.3 Appendix T"
+    }
+  ],
+  "connectivity": {
+    "requiredRoot": "P00",
+    "requiredTerminal": "P90"
+  },
+  "reviewRules": [
+    {
+      "id": "P30-NARROWING-TRANSITIVE-001",
+      "scenePatch": "P30",
+      "forbiddenAncestorsUntilHistoricalReview": [
+        "P16",
+        "P20a",
+        "P20b",
+        "P22",
+        "P08a",
+        "P08b",
+        "P21"
+      ],
+      "disposition": "manual-review",
+      "reason": "v0.3 removes these as hard Badr prerequisites, but retained graph paths may still reach them. A finding blocks calling the narrowed P30 graph semantically verified; it does not hide the structural DAG result."
+    }
+  ]
+}
