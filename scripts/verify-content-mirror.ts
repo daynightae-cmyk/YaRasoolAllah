@@ -16,6 +16,7 @@ import {
   readMirrorWork,
   searchMirroredHadith,
   searchMirroredLibrary,
+  searchMirroredQuran,
 } from "../server/content-mirror/mirror-store.js";
 
 const COLLECTIONS = ["bukhari", "muslim", "abu-dawud", "tirmidhi", "nasai", "ibn-majah"];
@@ -90,6 +91,29 @@ async function main(): Promise<void> {
   } else {
     const sub = fractional.records.filter((r) => !Number.isInteger(r.hadithNumber));
     console.log(`[fractional bukhari:23] total=${fractional.total} subNumberedInPage=${sub.length}`, sub.map((r) => r.hadithNumber).join(", "));
+  }
+
+  // Server-side Quran search over the stored Tanzil text (migration 0015).
+  const quranQueries = ["\u0628\u0633\u0645 \u0627\u0644\u0644\u0647", "\u0627\u0644\u062D\u0645\u062F", "\u0631\u062D\u0645", "\u0627\u0644\u0645\u0635\u0631\u0627\u0628"];
+  for (const query of quranQueries) {
+    const result = await searchMirroredQuran(query, { limit: 3 });
+    if ("unavailable" in result) {
+      console.error(`[quran "${query}"] unavailable:`, result.unavailable);
+      process.exitCode = 1;
+      continue;
+    }
+    console.log(
+      `[quran "${query}"] method=${result.method} total=${result.totalMatches} page=${result.results.length}`,
+      result.results.map((v) => `${v.surahNumber}:${v.ayahNumber}`).join(", "),
+    );
+    for (const verse of result.results) {
+      // The served text must be the vocalised stored text, never the folded copy.
+      if (!/[\u064B-\u0652]/u.test(verse.textAr) && verse.surahNumber !== 112) {
+        console.error(`[quran "${query}"] ${verse.surahNumber}:${verse.ayahNumber} came back without harakat`);
+        process.exitCode = 1;
+      }
+      console.log("   ", `${verse.surahNumber}:${verse.ayahNumber}`, excerpt(verse.textAr));
+    }
   }
 
   const catalogSearches = ["\u0627\u0644\u0643\u062A\u0627\u0628", "\u0627\u0644\u0634\u0627\u0641\u0639\u064A", "\u0627\u0644\u0637\u0628\u0631\u064A", "Tabari", "\u062D\u0646\u0628\u0644", "\u0627\u0644\u0632\u0647\u0631\u064A"];

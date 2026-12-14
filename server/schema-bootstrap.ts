@@ -658,6 +658,27 @@ END $$`,
         ON library_works (author_plain)`,
     ],
   },
+  {
+    name: "0015_quran_search_surface.sql",
+    statements: [
+      `ALTER TABLE public.quran_ayahs
+        ADD COLUMN IF NOT EXISTS text_plain text NOT NULL DEFAULT ''`,
+      `DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'quran_ayahs'
+       AND column_name = 'search_tokens'
+  ) THEN
+    EXECUTE 'ALTER TABLE public.quran_ayahs
+               ADD COLUMN search_tokens tsvector
+               GENERATED ALWAYS AS (to_tsvector(''simple'', text_plain)) STORED';
+  END IF;
+END $$`,
+      `CREATE INDEX IF NOT EXISTS quran_ayahs_search_tokens_idx
+        ON quran_ayahs USING gin (search_tokens)`,
+    ],
+  },
 ];
 
 let bootstrapPromise: Promise<void> | null = null;

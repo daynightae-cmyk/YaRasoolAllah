@@ -58,6 +58,10 @@ test("the mirror routes are mounted and report memory mode honestly", async () =
     const book = await fetch(`${base}/api/content/mirror/hadith/bukhari/books/1`);
     assert.equal(book.status, 503);
 
+    const quran = await fetch(`${base}/api/content/mirror/quran/search?q=${encodeURIComponent("\u0628\u0633\u0645 \u0627\u0644\u0644\u0647")}`);
+    assert.equal(quran.status, 503, "memory mode must not pretend a Quran search surface exists");
+    assert.equal(((await quran.json()) as { status: string }).status, "mirror_unavailable");
+
     const work = await fetch(`${base}/api/content/mirror/library/work/openiti_work_0011CamirIbnTufayl.Diwan`);
     assert.equal(work.status, 503);
   });

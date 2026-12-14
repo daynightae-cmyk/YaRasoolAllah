@@ -16,6 +16,7 @@ import {
   readMirrorWork,
   searchMirroredHadith,
   searchMirroredLibrary,
+  searchMirroredQuran,
 } from "./mirror-store.js";
 
 const collectionIdSchema = z.enum(["bukhari", "muslim", "abu-dawud", "tirmidhi", "nasai", "ibn-majah"]);
@@ -38,6 +39,21 @@ export function registerContentMirrorRoutes(app: Express): void {
   app.get("/api/content/mirror/status", async (_req, res: Response) => {
     const state = await readMirrorState();
     res.json(state);
+  });
+
+  /** Server-side Quran search over the stored Tanzil text (migration 0015). */
+  app.get("/api/content/mirror/quran/search", async (req: Request, res: Response) => {
+    const parsedQuery = querySchema.safeParse(req.query.q);
+    if (!parsedQuery.success) {
+      return invalid(res, "البحث يحتاج نصًا من حرفين إلى 120 حرفًا.");
+    }
+
+    const parsedLimit = limitSchema.safeParse(req.query.limit ?? 10);
+    if (!parsedLimit.success) return invalid(res, "الحد الأقصى 25 نتيجة.");
+
+    const result = await searchMirroredQuran(parsedQuery.data, { limit: parsedLimit.data });
+    if ("unavailable" in result) return unavailable(res, result.unavailable);
+    return res.json(result);
   });
 
   /** Server-side hadith search over the mirrored corpus. */

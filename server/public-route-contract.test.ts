@@ -34,6 +34,7 @@ const PUBLIC_ROUTE_PROBES = [
   { method: "GET", path: "/api/content/knowledge" },
   { method: "GET", path: "/api/content/hadith/status" },
   { method: "GET", path: "/api/content/mirror/status" },
+  { method: "GET", path: "/api/content/mirror/quran/search?q=%D8%A8%D8%B3%D9%85%20%D8%A7%D9%84%D9%84%D9%87" },
   { method: "GET", path: "/api/content/mirror/hadith/search?q=%D8%A7%D9%84%D8%B9%D9%84%D9%85" },
   { method: "GET", path: "/api/content/mirror/hadith/bukhari/books/1" },
   { method: "GET", path: "/api/content/mirror/library/search?q=%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8" },
