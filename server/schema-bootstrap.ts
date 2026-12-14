@@ -633,6 +633,31 @@ END $$`,
         ON library_works (death_hijri_ah)`,
     ],
   },
+  {
+    name: "0014_library_search_surface.sql",
+    statements: [
+      `ALTER TABLE public.library_works
+        ADD COLUMN IF NOT EXISTS author_plain text NOT NULL DEFAULT ''`,
+      `ALTER TABLE public.library_works
+        ADD COLUMN IF NOT EXISTS search_plain text NOT NULL DEFAULT ''`,
+      `DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'library_works'
+       AND column_name = 'search_tokens'
+  ) THEN
+    EXECUTE 'ALTER TABLE public.library_works
+               ADD COLUMN search_tokens tsvector
+               GENERATED ALWAYS AS (to_tsvector(''simple'', search_plain)) STORED';
+  END IF;
+END $$`,
+      `CREATE INDEX IF NOT EXISTS library_works_search_tokens_idx
+        ON library_works USING gin (search_tokens)`,
+      `CREATE INDEX IF NOT EXISTS library_works_author_plain_idx
+        ON library_works (author_plain)`,
+    ],
+  },
 ];
 
 let bootstrapPromise: Promise<void> | null = null;

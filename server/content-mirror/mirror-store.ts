@@ -176,6 +176,22 @@ export interface CorpusSearchPage {
 
 const SEARCH_LIMIT_MAX = 25;
 
+function mapLibraryRow(row: Record<string, unknown>) {
+  return {
+    id: String(row.id),
+    titleAr: row.title_ar === null ? null : String(row.title_ar),
+    titleEn: row.title_en === null ? null : String(row.title_en),
+    authorAr: row.author_ar === null ? null : String(row.author_ar),
+    category: String(row.category),
+    subcategory: row.subcategory === null ? null : String(row.subcategory),
+    status: String(row.status),
+    hasDigitalVersion: Boolean(row.has_digital_version),
+    rights: String(row.rights),
+    openitiUri: row.openiti_uri === null ? null : String(row.openiti_uri),
+    sourceUrl: row.source_url === null ? null : String(row.source_url),
+  };
+}
+
 /**
  * Search over the mirrored corpus.
  *
@@ -260,7 +276,13 @@ export async function searchMirroredHadith(
 
 export interface MirroredLibraryPage {
   query: string;
-  method: "full_text_simple" | "substring";
+  /**
+   * Which surface answered: `full_text_title` (title tokens),
+   * `full_text_author_title` (the folded title+author document), or
+   * `substring` (the ILIKE fallback). A substring answer is never labelled a
+   * phrase match.
+   */
+  method: "full_text_title" | "full_text_author_title" | "substring";
   limit: number;
   results: Array<{
     id: string;
@@ -277,7 +299,22 @@ export interface MirroredLibraryPage {
   }>;
 }
 
-/** Title search over the mirrored OpenITI catalog. Mirrored rows only. */
+/**
+ * Search the mirrored OpenITI catalog. Mirrored rows only.
+ *
+ * The document searched is the folded copy of title + author (migration 0014),
+ * because a title-only index made this catalog unfindable by author: the mirror
+ * returned 0 results for "الشفعي" while holding the works of al-Shafii.
+ *
+ * Paths, in order:
+ *  1. title-token match, so an exact title still ranks first;
+ *  2. title+author token match;
+ *  3. substring fallback over the folded copy, which covers a partial word the
+ *     tokeniser treats as one token.
+ *
+ * The path that produced the answer is reported, never hidden: a substring
+ * answer is labelled `substring`, and no path is presented as a phrase match.
+ */
 export async function searchMirroredLibrary(
   query: string,
   options: { limit?: number } = {},
@@ -289,54 +326,60 @@ export async function searchMirroredLibrary(
   const state = await readMirrorState();
   if (!state.mirrored) return { unavailable: state.reason ?? "The content mirror is not available." };
   if (folded.length === 0) {
-    return { query: trimmed, method: "full_text_simple", limit, results: [] };
+    return { query: trimmed, method: "full_text_title", limit, results: [] };
   }
 
   const pool = getDbPool();
-  const tokenResult = await pool.query<Record<string, unknown>>(
+  const COLUMNS = `id, title_ar, title_en, author_ar, category, subcategory, status,
+                   has_digital_version, rights, openiti_uri, source_url`;
+
+  const titleResult = await pool.query<Record<string, unknown>>(
     `
-      SELECT id, title_ar, title_en, author_ar, category, subcategory, status,
-             has_digital_version, rights, openiti_uri, source_url,
-             ts_rank(title_tokens, plainto_tsquery('simple', $1)) AS rank
+      SELECT ${COLUMNS}, ts_rank(title_tokens, plainto_tsquery('simple', $1)) AS rank
         FROM library_works
        WHERE title_tokens @@ plainto_tsquery('simple', $1)
        ORDER BY rank DESC, id
        LIMIT $2
     `,
-    [trimmed, limit],
+    [folded, limit],
   );
 
-  const mapRow = (row: Record<string, unknown>) => ({
-    id: String(row.id),
-    titleAr: row.title_ar === null ? null : String(row.title_ar),
-    titleEn: row.title_en === null ? null : String(row.title_en),
-    authorAr: row.author_ar === null ? null : String(row.author_ar),
-    category: String(row.category),
-    subcategory: row.subcategory === null ? null : String(row.subcategory),
-    status: String(row.status),
-    hasDigitalVersion: Boolean(row.has_digital_version),
-    rights: String(row.rights),
-    openitiUri: row.openiti_uri === null ? null : String(row.openiti_uri),
-    sourceUrl: row.source_url === null ? null : String(row.source_url),
-  });
+  if (titleResult.rows.length > 0) {
+    return { query: trimmed, method: "full_text_title", limit, results: titleResult.rows.map(mapLibraryRow) };
+  }
 
-  if (tokenResult.rows.length > 0) {
-    return { query: trimmed, method: "full_text_simple", limit, results: tokenResult.rows.map(mapRow) };
+  const broadResult = await pool.query<Record<string, unknown>>(
+    `
+      SELECT ${COLUMNS}, ts_rank(search_tokens, plainto_tsquery('simple', $1)) AS rank
+        FROM library_works
+       WHERE search_tokens @@ plainto_tsquery('simple', $1)
+       ORDER BY rank DESC, id
+       LIMIT $2
+    `,
+    [folded, limit],
+  );
+
+  if (broadResult.rows.length > 0) {
+    return {
+      query: trimmed,
+      method: "full_text_author_title",
+      limit,
+      results: broadResult.rows.map(mapLibraryRow),
+    };
   }
 
   const fallback = await pool.query<Record<string, unknown>>(
     `
-      SELECT id, title_ar, title_en, author_ar, category, subcategory, status,
-             has_digital_version, rights, openiti_uri, source_url, 0::float8 AS rank
+      SELECT ${COLUMNS}, 0::float8 AS rank
         FROM library_works
-       WHERE title_plain ILIKE '%' || $1 || '%'
+       WHERE search_plain ILIKE '%' || $1 || '%'
        ORDER BY id
        LIMIT $2
     `,
-    [trimmed, limit],
+    [folded, limit],
   );
 
-  return { query: trimmed, method: "substring", limit, results: fallback.rows.map(mapRow) };
+  return { query: trimmed, method: "substring", limit, results: fallback.rows.map(mapLibraryRow) };
 }
 
 /** One mirrored work plus its recorded editions. */
