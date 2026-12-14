@@ -112,3 +112,50 @@ Production runtime of `/api/content/mirror/quran/search` is verified only
 against the database through the same functions the route uses. The route itself
 is verified in production after merge + deploy (see the follow-up section added
 to the P02 report).
+
+## Production runtime after merge (PR #155, merge commit `227d80eb`)
+
+`main` CI at `227d80eb`: `Quality Gates` SUCCESS, `Visual Golden Verify`
+SUCCESS. Probes were taken against `https://www.yarasoolallah.it.com` (the
+production alias), not against a preview URL — the preview is behind Vercel SSO
+and answers 302.
+
+| Probe | Result |
+|---|---|
+| `GET /api/content/mirror/status` | 200 `{"corpusRecords":34153,"corpusBooks":336,"libraryWorks":9129,"libraryEditions":9106,"quranAyahsSearchable":6236,"gradedRecords":19169}` |
+| `?q=بسم الله` | 200 `method=full_text_simple` `totalMatches=115`, top hits `58:1 المجادلة`, `33:1 الأحزاب`, `16:1 النحل` |
+| `?q=بُسم اللّه` (vocalised, different hamza/ta-shape) | 200, **the same 115 and the same ordering** — folding works on the live route, not only against the DB |
+| `?q=الحمد` | 200 `full_text_simple` `total=25` (`34:1`, `1:2`, `6:1`) |
+| `?q=رحم` | 200 `full_text_simple` `total=4` (`11:43`, `11:119`, `12:53`) |
+| `?q=المصراب` (not a Quran word) | 200 `method=substring` `total=0` — reported as no hits, not dressed up |
+| `?q=الله` | 200 `full_text_simple` `total=1663` |
+| `?q=a` | 400 (validation) |
+| `?limit=999` | 400 (validation) |
+
+Every returned record carries `textAr` with harakat (`hasTextAr = true` across
+all probes). Example of what production actually returns for `58:1`:
+
+```
+بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ قَد سَمِعَ اللَّهُ قَولَ الَّتى تُجٰدِلُكَ فى زَوجِها و
+```
+
+**A limit worth stating.** `?q=لا دين` returns 2 verses (`4:11`, `9:29`) with
+`method=full_text_simple`, but a direct catalog query shows why:
+
+```
+contiguous substring "لا دين" in text_plain : 0
+phraseto_tsquery('simple', 'لا دين')        : 0
+search_tokens @@ plainto_tsquery(...)       : 2
+```
+
+So that hit is a **word set**, not a phrase — the two words occur in the verse
+without being adjacent. This is how `tsvector` matching works and the endpoint
+does not claim otherwise, but anyone reading a hit count should know a
+multi-word query is an AND of stemmed words rather than a quoted search. The
+substring layer only answers when the full-text layer returns nothing, so a
+phrase that exists verbatim but loses a token would not be reported as a phrase
+match.
+
+`?q=الله` at 1,663 matches out of 6,236 verses is also a reminder that the most
+useful queries are specific ones; the route does not rank by anything
+editorial, only `ts_rank` then surah/ayah order.
