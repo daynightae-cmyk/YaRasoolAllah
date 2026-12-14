@@ -115,8 +115,30 @@ describe("schema bootstrap", () => {
     assert.match(bootstrapSql, /REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public/);
   });
 
-  it("keeps every statement idempotent", () => {
-    for (const migration of BOOTSTRAP_MIGRATIONS) {
+  it("keeps the substring layer indexable on every mirrored corpus", () => {
+    // Search falls back to ILIKE over the folded copy when the token layer finds
+    // nothing. Without a trigram index that fallback reads the whole table.
+    const trigramMigration = BOOTSTRAP_MIGRATIONS.find((m) => m.name === "0016_trigram_substring_indexes.sql");
+    assert.ok(trigramMigration, "0016_trigram_substring_indexes.sql is not in the bootstrap list");
+    const sql = trigramMigration.statements.join("\n");
+    for (const index of [
+      "hadith_corpus_records_text_plain_trgm_idx",
+      "library_works_search_plain_trgm_idx",
+      "quran_ayahs_text_plain_trgm_idx",
+    ]) {
+      assert.match(sql, new RegExp(`CREATE INDEX IF NOT EXISTS ${index}\\b`), `bootstrap is missing ${index}`);
+      assert.match(sql, new RegExp(`${index}[\\s\\S]{0,120}gin_trgm_ops`), `${index} is not a trigram index`);
+    }
+    // pg_trgm is not guaranteed on every PostgreSQL host, so the DDL must degrade
+    // to a notice rather than failing a deploy.
+    assert.match(sql, /pg_available_extensions/);
+    assert.match(sql, /RAISE NOTICE/);
+    for (const statement of trigramMigration.statements) {
+      assert.match(statement, /^DO \$\$/, "the trigram DDL must stay a guarded DO block");
+    }
+  });
+
+  it("keeps every statement idempotent", () => {    for (const migration of BOOTSTRAP_MIGRATIONS) {
       for (const statement of migration.statements) {
         const normalized = statement.trim().toUpperCase();
         const guarded =

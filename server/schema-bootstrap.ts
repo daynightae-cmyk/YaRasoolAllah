@@ -679,6 +679,33 @@ END $$`,
         ON quran_ayahs USING gin (search_tokens)`,
     ],
   },
+  {
+    name: "0016_trigram_substring_indexes.sql",
+    statements: [
+      `DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'pg_trgm') THEN
+    RAISE NOTICE 'pg_trgm is unavailable on this instance; substring search keeps its current plan';
+    RETURN;
+  END IF;
+  EXECUTE 'CREATE EXTENSION IF NOT EXISTS pg_trgm';
+END $$`,
+      `DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_trgm') THEN
+    RAISE NOTICE 'pg_trgm not installed; skipping trigram indexes';
+    RETURN;
+  END IF;
+
+  EXECUTE 'CREATE INDEX IF NOT EXISTS hadith_corpus_records_text_plain_trgm_idx
+             ON hadith_corpus_records USING gin (text_plain gin_trgm_ops)';
+  EXECUTE 'CREATE INDEX IF NOT EXISTS library_works_search_plain_trgm_idx
+             ON library_works USING gin (search_plain gin_trgm_ops)';
+  EXECUTE 'CREATE INDEX IF NOT EXISTS quran_ayahs_text_plain_trgm_idx
+             ON quran_ayahs USING gin (text_plain gin_trgm_ops)';
+END $$`,
+    ],
+  },
 ];
 
 let bootstrapPromise: Promise<void> | null = null;
