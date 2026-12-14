@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T04:42:29.992Z",
-  "host": "aws-1-ap-northeast-2.pooler.supabase.com",
+  "generatedAt": "2026-12-14T16:34:52.993Z",
+  "host": "db.vlecleuquyblgyjzspqj.supabase.co",
   "database": "postgres",
-  "status": "passed",
+  "status": "failed",
   "checks": [
     {
       "name": "all public tables have RLS enabled",
@@ -11,8 +11,8 @@
     },
     {
       "name": "no permissive policies exist (explicit deny-all)",
-      "ok": true,
-      "detail": "policies=0"
+      "ok": false,
+      "detail": "policies=3"
     },
     {
       "name": "anon/authenticated cannot read identity or personal state",

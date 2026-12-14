@@ -25,3 +25,26 @@ Evidence hierarchy used: live working tree + GitHub SHA/PR/CI/runtime + actual p
 4. **Production deployed SHA** — unverified; production asset hashes differ from local build, and API routes fail, so production is not proven to run current `main`.
 5. **QuranEnc deferred branch** — remains `DEFERRED_OWNER` (`3b26f3f1`); do not merge.
 6. **PR #83** — remains closed/superseded; do not reopen.
+
+## CR-14 — production RLS carries three policies no migration creates (OPEN, owner decision)
+
+`docs/production-readiness/SUPABASE_MIGRATION_STATUS_2026-12-10.md` (line 81, 138) records a live
+`npm run db:verify-rls` run that passed all eight checks with `policies=0` on project
+`vlecleuquyblgyjzspqj`. The live re-run of 2026-12-14 (`artifacts/rls-verification/report.json`,
+now `status: "failed"`) measures `policies=3`: `quran_surahs` "Public read Quran surahs",
+`quran_ayahs` "Public read Quran ayahs", `knowledge_entries` "Public read verified knowledge"
+(`review_status = 'verified'`), all `PERMISSIVE` for `anon`/`authenticated`.
+
+- No migration, seed or source file in this repository contains those policy names or any
+  `CREATE POLICY`; `0006_rls_lockdown.sql` states an explicit deny-all posture and `0009` repeats it.
+- The prior passing report is preserved at `D:\Temp\opencode\rls-report-head-20261210.json`.
+- Cause: created outside the repository (Supabase dashboard or equivalent) between 2026-12-10 and
+  2026-12-14. Not caused by P02.
+- Impact: anonymous PostgREST-style reads are permitted on Quran/knowledge in production, so a fresh
+  environment built from migrations does not match production. No product behaviour depends on it:
+  the application connects as the table owner and never uses PostgREST. `db:verify-rls` exits 1.
+- Options requiring the owner: **A** — a `0013` migration dropping the three policies; **B** — declare
+  public read as intended in a migration and change the verifier to assert the exact declared policy
+  set. Neither was executed here.
+
+See `docs/production-readiness/CONTENT_DATABASE_P02_2026-12-14.md` for the full evidence.

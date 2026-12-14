@@ -431,6 +431,208 @@ export const BOOTSTRAP_MIGRATIONS: BootstrapMigration[] = [
       `REVOKE ALL PRIVILEGES ON TABLE public.asset_derivatives FROM anon, authenticated`,
     ],
   },
+  {
+    name: "0009_content_mirror.sql",
+    statements: [
+      `CREATE TABLE IF NOT EXISTS hadith_corpus_editions (
+        id text PRIMARY KEY,
+        dataset text NOT NULL,
+        repository text NOT NULL,
+        license text NOT NULL,
+        license_url text NOT NULL,
+        source_commit text NOT NULL,
+        language text NOT NULL DEFAULT 'ar',
+        built_at timestamp with time zone NOT NULL,
+        served_record_count integer NOT NULL,
+        source_record_count integer NOT NULL,
+        blank_record_count integer NOT NULL DEFAULT 0,
+        edition_sha256 jsonb NOT NULL DEFAULT '{}'::jsonb,
+        note text,
+        created_at timestamp with time zone DEFAULT now()
+      )`,
+      `CREATE TABLE IF NOT EXISTS hadith_corpus_books (
+        id text PRIMARY KEY,
+        edition_id text NOT NULL REFERENCES hadith_corpus_editions(id) ON DELETE CASCADE,
+        collection_id text NOT NULL REFERENCES hadith_collections(id) ON DELETE CASCADE,
+        book_number integer NOT NULL,
+        chapter_name_en text,
+        record_count integer NOT NULL,
+        first_hadith_number integer,
+        last_hadith_number integer,
+        artifact_path text NOT NULL,
+        artifact_sha256 text NOT NULL,
+        created_at timestamp with time zone DEFAULT now(),
+        UNIQUE (edition_id, collection_id, book_number)
+      )`,
+      `CREATE INDEX IF NOT EXISTS hadith_corpus_books_collection_idx
+        ON hadith_corpus_books (collection_id, book_number)`,
+      `CREATE TABLE IF NOT EXISTS hadith_corpus_records (
+        id text PRIMARY KEY,
+        edition_id text NOT NULL REFERENCES hadith_corpus_editions(id) ON DELETE CASCADE,
+        collection_id text NOT NULL REFERENCES hadith_collections(id) ON DELETE CASCADE,
+        book_number integer NOT NULL,
+        hadith_number integer NOT NULL,
+        arabic_number integer,
+        text_ar text NOT NULL,
+        text_plain text NOT NULL,
+        text_tokens tsvector GENERATED ALWAYS AS (to_tsvector('simple', text_plain)) STORED,
+        grades jsonb NOT NULL DEFAULT '[]'::jsonb,
+        editorial_review_status text NOT NULL DEFAULT 'editorial_review_pending',
+        content_availability text NOT NULL DEFAULT 'corpus_public_domain',
+        artifact_sha256 text NOT NULL,
+        created_at timestamp with time zone DEFAULT now(),
+        UNIQUE (edition_id, collection_id, book_number, hadith_number)
+      )`,
+      `CREATE INDEX IF NOT EXISTS hadith_corpus_records_collection_number_idx
+        ON hadith_corpus_records (collection_id, hadith_number)`,
+      `CREATE INDEX IF NOT EXISTS hadith_corpus_records_book_idx
+        ON hadith_corpus_records (collection_id, book_number)`,
+      `CREATE INDEX IF NOT EXISTS hadith_corpus_records_tokens_idx
+        ON hadith_corpus_records USING gin (text_tokens)`,
+      `CREATE TABLE IF NOT EXISTS library_works (
+        id text PRIMARY KEY,
+        title_ar text NOT NULL,
+        title_en text,
+        title_plain text NOT NULL,
+        title_tokens tsvector GENERATED ALWAYS AS (to_tsvector('simple', title_plain)) STORED,
+        author_ar text,
+        author_en text,
+        death_hijri integer,
+        category text NOT NULL,
+        subcategory text,
+        language text NOT NULL DEFAULT 'ara',
+        status text NOT NULL,
+        source text NOT NULL,
+        source_url text,
+        openiti_uri text,
+        edition_count integer NOT NULL DEFAULT 0,
+        version_count integer NOT NULL DEFAULT 0,
+        has_digital_version boolean NOT NULL DEFAULT false,
+        rights text NOT NULL,
+        created_at timestamp with time zone DEFAULT now()
+      )`,
+      `CREATE INDEX IF NOT EXISTS library_works_category_idx ON library_works (category)`,
+      `CREATE INDEX IF NOT EXISTS library_works_digital_idx ON library_works (has_digital_version)`,
+      `CREATE INDEX IF NOT EXISTS library_works_title_tokens_idx
+        ON library_works USING gin (title_tokens)`,
+      `CREATE TABLE IF NOT EXISTS library_editions (
+        id text PRIMARY KEY,
+        work_id text NOT NULL REFERENCES library_works(id) ON DELETE CASCADE,
+        provider text NOT NULL,
+        item_url text NOT NULL,
+        file_url text,
+        iiif_url text,
+        format text,
+        rights text NOT NULL,
+        ocr_available boolean,
+        searchable_text boolean,
+        created_at timestamp with time zone DEFAULT now()
+      )`,
+      `CREATE INDEX IF NOT EXISTS library_editions_work_idx ON library_editions (work_id)`,
+      `CREATE UNIQUE INDEX IF NOT EXISTS content_rights_provenance_unique_idx
+        ON content_rights (provenance_id)`,
+      `ALTER TABLE public.hadith_corpus_editions ENABLE ROW LEVEL SECURITY`,
+      `REVOKE ALL PRIVILEGES ON TABLE public.hadith_corpus_editions FROM anon, authenticated`,
+      `ALTER TABLE public.hadith_corpus_books ENABLE ROW LEVEL SECURITY`,
+      `REVOKE ALL PRIVILEGES ON TABLE public.hadith_corpus_books FROM anon, authenticated`,
+      `ALTER TABLE public.hadith_corpus_records ENABLE ROW LEVEL SECURITY`,
+      `REVOKE ALL PRIVILEGES ON TABLE public.hadith_corpus_records FROM anon, authenticated`,
+      `ALTER TABLE public.library_works ENABLE ROW LEVEL SECURITY`,
+      `REVOKE ALL PRIVILEGES ON TABLE public.library_works FROM anon, authenticated`,
+      `ALTER TABLE public.library_editions ENABLE ROW LEVEL SECURITY`,
+      `REVOKE ALL PRIVILEGES ON TABLE public.library_editions FROM anon, authenticated`,
+    ],
+  },
+  {
+    name: "0010_corpus_numbering.sql",
+    statements: [
+      `DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'hadith_corpus_records'
+       AND column_name = 'hadith_number' AND data_type <> 'numeric'
+  ) THEN
+    EXECUTE 'ALTER TABLE public.hadith_corpus_records ALTER COLUMN hadith_number TYPE numeric';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'hadith_corpus_records'
+       AND column_name = 'arabic_number' AND data_type <> 'numeric'
+  ) THEN
+    EXECUTE 'ALTER TABLE public.hadith_corpus_records ALTER COLUMN arabic_number TYPE numeric';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'hadith_corpus_books'
+       AND column_name = 'first_hadith_number' AND data_type <> 'numeric'
+  ) THEN
+    EXECUTE 'ALTER TABLE public.hadith_corpus_books ALTER COLUMN first_hadith_number TYPE numeric';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'hadith_corpus_books'
+       AND column_name = 'last_hadith_number' AND data_type <> 'numeric'
+  ) THEN
+    EXECUTE 'ALTER TABLE public.hadith_corpus_books ALTER COLUMN last_hadith_number TYPE numeric';
+  END IF;
+END $$`,
+      `DROP INDEX IF EXISTS hadith_corpus_records_collection_number_idx`,
+      `CREATE INDEX IF NOT EXISTS hadith_corpus_records_collection_number_idx
+        ON hadith_corpus_records (collection_id, hadith_number)`,
+    ],
+  },
+  {
+    name: "0011_library_titles.sql",
+    statements: [
+      `DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'library_works'
+       AND column_name = 'title_ar' AND is_nullable = 'NO'
+  ) THEN
+    EXECUTE 'ALTER TABLE public.library_works ALTER COLUMN title_ar DROP NOT NULL';
+  END IF;
+END $$`,
+      `DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+     WHERE conname = 'library_works_has_a_title'
+       AND conrelid = 'public.library_works'::regclass
+  ) THEN
+    EXECUTE 'ALTER TABLE public.library_works
+               ADD CONSTRAINT library_works_has_a_title
+               CHECK (title_ar IS NOT NULL OR title_en IS NOT NULL)';
+  END IF;
+END $$`,
+    ],
+  },
+  {
+    name: "0012_library_death_years.sql",
+    statements: [
+      `DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'library_works'
+       AND column_name = 'death_hijri'
+  ) THEN
+    EXECUTE 'ALTER TABLE public.library_works DROP COLUMN death_hijri';
+  END IF;
+END $$`,
+      `ALTER TABLE public.library_works
+        ADD COLUMN IF NOT EXISTS death_hijri_recorded text`,
+      `ALTER TABLE public.library_works
+        ADD COLUMN IF NOT EXISTS death_hijri_ah integer`,
+      `CREATE INDEX IF NOT EXISTS library_works_death_hijri_ah_idx
+        ON library_works (death_hijri_ah)`,
+    ],
+  },
 ];
 
 let bootstrapPromise: Promise<void> | null = null;

@@ -32,6 +32,11 @@ async function assertStatusMounted(base: string): Promise<void> {
     localSampleCount: number;
     fullCorpusAvailable: boolean;
     fullCorpusBlocker: string;
+    mirror: {
+      mirrored: boolean;
+      reason?: string;
+      servedRecordCount?: number;
+    };
     providers: Array<{
       provider: string;
       integrationState: string;
@@ -43,7 +48,12 @@ async function assertStatusMounted(base: string): Promise<void> {
   assert.equal(body.collectionCount, 6);
   assert.equal(body.localSampleCount, 4);
   assert.equal(body.fullCorpusAvailable, false);
-  assert.equal(body.fullCorpusBlocker, "credentials_rights_editorial_review");
+  // The blocker is editorial review, not credentials: the pinned public-domain
+  // corpus can be mirrored without any provider credential, and rights are
+  // already documented. What still gates the reader is the human editorial pass.
+  assert.equal(body.fullCorpusBlocker, "editorial_review");
+  assert.equal(body.mirror.mirrored, false, "memory mode has no server-side mirror");
+  assert.ok(typeof body.mirror.reason === "string" && body.mirror.reason.length > 20);
   assert.equal(body.providers.find((provider) => provider.provider === "Sunnah.com")?.integrationState, "credential_blocked");
   assert.equal(body.providers.find((provider) => provider.provider === "Dorar")?.integrationState, "external_reference_only");
   assert.equal(body.providers.find((provider) => provider.provider === "Sunnah.com")?.credentialsConfigured, false);
