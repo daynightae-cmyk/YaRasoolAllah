@@ -170,9 +170,28 @@ run of 2026-12-14; it is evidence, not a regression introduced by this branch.
 | Supabase catalog queries | counts, column types (`numeric` / `text` / `integer`), preserved nulls, policies, grants — as quoted above |
 | Idempotency | the load is keyed by artifact identity; re-running converges rather than duplicating |
 
-Not claimed: the `/api/content/mirror/*` routes are not yet reachable in
-production, because this branch is not deployed. Production runtime verification
-of those routes happens after the merge and deploy.
+Not claimed at the time of writing: the `/api/content/mirror/*` routes were not yet reachable in
+production. They are now — see the next section.
+
+## Production runtime after merge (PR #152, merge commit `a17c2ed0`)
+
+`main` CI at `a17c2ed0`: `quality` SUCCESS, `verify` SUCCESS, `Supabase Preview` success, Vercel commit
+status `success`. Vercel deployed `main` to the production aliases, and the production API answers:
+
+| Probe on `https://www.yarasoolallah.it.com` | Result |
+|---|---|
+| `GET /api/content/status` | `hadith.scope: "mirrored_corpus_plus_development_samples"`, `fullCorpusAvailable: false`, `fullCorpusBlocker: "editorial_review"`, `mirror.mirrored: true`, `servedRecordCount: 34153`, `bookCount: 336`, `ungradedRecordCount: 14984` |
+| `GET /api/content/mirror/status` | 200 `application/json`: 34,153 records / 336 books / 9,129 works / 9,106 editions / 19,169 graded, `sourceRecordCount: 34532`, `blankRecordCount: 379`, pinned commit and licence |
+| `GET /api/content/mirror/hadith/search?q=العلم` | 200, `method=full_text_simple` |
+| `GET /api/content/mirror/hadith/search?q=العِلْم` (vocalised) | 200, same top records — the diacritic-free index answers both spellings |
+| `GET /api/content/mirror/hadith/bukhari/books/1` | 200, `artifactSha256 = 6444a0e7061c…e08de`, which equals `sha256(client/public/data/hadith/bukhari/1.json)` computed locally, and the returned `textAr` is byte-identical to the artifact including harakat |
+| `GET /api/content/mirror/library/search?q=الكتاب` | 200, `full_text_simple` |
+| `GET /api/content/mirror/library/work/openiti_work_0204Shafici.Risala` | 200 with `titleAr: null`, `titleEn: "Risala"`, `deathHijriRecorded: "204"`, `deathHijriAh: 204` |
+| `?q=a` / `books/99999` / `collection=muatta` / `limit=999` | 400 (validation) |
+| `library/work/not-a-work` | 404 `not_found` |
+
+The preview deployment URL is protected by Vercel SSO (302 to `vercel.com/sso-api`), so it is not a
+usable probe; the production aliases are.
 
 ## Tests added
 
