@@ -1,0 +1,25 @@
+{
+  "campaignId": "diag-1",
+  "appSha": "c9b06d0e3283a189a3668815d7641a1518abdbc7",
+  "status": "BLOCKED_HARDWARE",
+  "decisionStatus": "OPEN",
+  "candidateIds": [
+    "T1"
+  ],
+  "deviceProfileIds": [
+    "soft-angle-google-vulkan-1-3-0-swiftshader-device-subzero-0x"
+  ],
+  "runTotals": {
+    "total": 3,
+    "ok": 3,
+    "failed": 0,
+    "realGpu": 0,
+    "software": 3
+  },
+  "acceptance": "NOT_ACCEPTED",
+  "unresolvedQuestions": [
+    "Evidence status is BLOCKED_HARDWARE; the PoC cannot be accepted yet.",
+    "Technique decision ADR-P05a-001 is OPEN; no tier winner is recorded.",
+    "3 run(s) are software-rendered (diagnostic only) and excluded from acceptance."
+  ]
+}

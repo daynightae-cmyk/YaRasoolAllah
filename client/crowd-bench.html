@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>crowd bench — BENCHMARK-FIXTURE</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #14181e; }
+      canvas { display: block; }
+      #hud { position: fixed; left: 14px; bottom: 12px; color: #cbd5e1; opacity: 0.85;
+             font: 12px/1.45 ui-monospace, Consolas, monospace; white-space: pre; }
+      #err { position: fixed; inset: 0; display: none; place-items: center; color: #fca5a5;
+             font: 13px/1.5 ui-monospace, monospace; padding: 40px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <!-- P05a crowd-animation benchmark harness page. BENCHMARK-FIXTURE only;
+         never linked from the product UI and never referenced by a scene package. -->
+    <div id="hud">loading…</div>
+    <div id="err"></div>
+    <script type="module" src="/src/visual-golden/components/seerah/world/crowd-bench/runner.ts"></script>
+  </body>
+</html>

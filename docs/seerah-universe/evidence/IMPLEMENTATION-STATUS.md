@@ -203,8 +203,58 @@ followed by **P05a (crowd animation PoC)** — a hard gate before any P12–P16/
 
 ---
 
+## P05a — Crowd animation PoC (benchmark harness & evidence infrastructure)
+
+- **Patch ID:** P05a
+- **Status:** **Infrastructure implemented; real-GPU proof of concept OPEN.** الواجهة الكاملة
+  (سجل المرشّحين، مخطط الأدلة، المدقّق، مولّد التقرير، الـ CLI، محرّك التشغيل عبر Playwright، صفحة
+  المعيار) مبنية ومختبَرة. لا اختيار لتقنية، ولا قبول، وP12–P16/P19 تبقى مغلقة.
+- **Reused existing code:** `shared/seerah/render-quality.ts` (حارس الرسم البرمجي)، اتفاقيات
+  Playwright/الأدلة من P02a، `docs/seerah-universe/benchmarks/targets.md`، سياسة "لا PASS مزيّف".
+
+### Changed / new files
+
+| File | Change |
+|---|---|
+| `shared/seerah/crowd-candidates.ts` | New. سجل المرشّحين T1–T5 (هوية ثابتة، إعداد بإصدار، حمل عمل، قابلية إعادة، قيود حقيقية، وسم `BENCHMARK-FIXTURE`). |
+| `shared/seerah/crowd-evidence.ts` | New. مخطط الأدلة (campaign/candidate/device/workload/run/samples/aggregates/curve/finding/decision) + المدقّق + مدقّق قرار التقنية. |
+| `shared/seerah/crowd-report.ts` | New. مولّد التقرير الحتمي (Markdown + summary). |
+| `scripts/crowd-bench/hashing.ts` | New. مصدر بايت-التجزئة للإعداد (canonical JSON + SHA-256). |
+| `scripts/crowd-bench/aggregate.ts` | New. تجميع الملفات الخام إلى حملة + منحنيات السعة. |
+| `scripts/crowd-bench/cli.ts` | New. أوامر: candidates / validate-config / prepare / collect / validate / report / missing. |
+| `scripts/crowd-bench/run.ts` | New. محرّك التشغيل (Playwright) — يسجّل ملفات الأدلة الخام لكل تشغيل. |
+| `client/crowd-bench.html` + `client/.../crowd-bench/*` | New. صفحة المعيار المستقلة + رِج `SkinnedMesh` إجرائي + تقنية T1 + واجهة `window.__seerahCrowdBench`. |
+| `scripts/crowd-bench-harness.test.ts` | New. 20 اختباراً. |
+| `package.json` | New scripts: `crowd:*` + `test:seerah:crowd`، مُضاف إلى بوابة `test:p0`. |
+
+### ما تم إثباته (VERIFIED)
+
+- سجل المرشّحين: 5 مرشّحين، هويّة ثابتة، تجزئات إعداد حتمية، `minRuns ≥ 5`.
+- المدقّق: الحالات الأربع كاملة، بما فيها **رفض الرسم البرمجي** (SwiftShader/llvmpipe →
+  `BLOCKED_HARDWARE`) و**حارس العيّنات الاصطناعية** (`synthetic: true` لا يصل أبداً إلى `VALID`).
+- مولّد التقرير: حتمي؛ لا يخفي التشغيلات الفاشلة/البرمجية؛ لا يقبل بلا قرار مؤيَّد.
+- محرّك التشغيل: **اختبار وظيفي كامل على SwiftShader** (T1، 3 مستويات سكان، 120 عيّنة/تشغيل، 0 أخطاء
+  console)، والحملة التشخيصية تُحلّ إلى `BLOCKED_HARDWARE / NOT_ACCEPTED`. الأدلة: `P05a/diagnostic/`.
+- الاختبارات: 20/20 (`scripts/crowd-bench-harness.test.ts`).
+
+### OPEN / محجوب (بصراحة)
+
+- **تنفيذ على GPU حقيقي** لكل مرشّح على كل فئة جهاز — الطريق الوحيد إلى `VALID_EVIDENCE`.
+- **تنفيذ التقنيات T2 (VAT) وT3 (bone-texture) وT4 (WebGPU) وT5 (transform-feedback):** مسجّلة
+  وفق §40.2 لكن **غير مُنفَّذة**؛ لا يُسجَّل لها دليل بعد.
+- **قرار التقنية `ADR-P05a-001` يبقى OPEN** (هيكل في `P05a/adr-P05a-001.json`).
+- متطلبات تصدير الأصول لـ P12–P16 تُشتق فقط بعد القرار.
+
+### Evidence
+
+- `docs/seerah-universe/evidence/P05a/README.md` (المعمار + المخطط + دليل تشغيل GPU).
+- `docs/seerah-universe/evidence/P05a/diagnostic/` (حملة تشخيصية + تقرير).
+- `docs/seerah-universe/evidence/P05a/adr-P05a-001.json` (سجل القرار OPEN).
+
+---
+
 ## Next eligible patches
 
-With P03a, P04, P04a implemented and P05 partially implemented, **P05a (crowd animation proof-of-concept)**
-is the next eligible frontier — and the hard prerequisite before any P12–P16/P19 production baking.
-P05's hardware baseline and visual review stay OPEN and are required before P05 can be called complete.
+مع إنجاز P03a/P04/P04a، وP05 جزئياً، ودعم P05a (البنية التحتية) — الخطوة الوحيدة المتبقية لـ P05a
+هي **جلسة قياس على GPU حقيقي** تُنتج `VALID_EVIDENCE` ثم تسجّل `ADR-P05a-001`. تبقى P12–P16/P19
+مغلقة حتى ذلك الحين، وP05 (خط الأساس المادي/المراجعة البصرية) يبقى OPEN.
