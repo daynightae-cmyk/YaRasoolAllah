@@ -1268,6 +1268,11 @@ export function KidsPage() {
               <strong>عالم القرآن للأطفال — رحلة النور والحروف</strong>
               <small>جسر الآيات: رتب الكلمات وعبر النهر</small>
             </Link>
+            <Link href="/prophets-kids" className={styles.exploreCard}>
+              <Star size={17} aria-hidden="true" />
+              <strong>عالم قصص الأنبياء — مسار الأنبياء</strong>
+              <small>بطاقات أنبياء القرآن وعبرها للأطفال</small>
+            </Link>
             <Link href="/hadith" className={styles.exploreCard}>
               <ScrollText size={17} aria-hidden="true" />
               <strong>الحديث الشريف</strong>
