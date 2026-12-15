@@ -2,9 +2,10 @@
  * Build the governed hadith corpus from a documented open dataset.
  *
  * Source: fawazahmed0/hadith-api (The Unlicense / public domain), Arabic
- * editions `ara-{bukhari,muslim,abudawud,tirmidhi,nasai,ibnmajah}`. The script
- * pins the source commit, records the licence and writes one JSON file per
- * book so the reader loads a single book instead of the whole corpus.
+ * editions `ara-{bukhari,muslim,abudawud,tirmidhi,nasai,ibnmajah,malik}`. The
+ * script pins the source commit by constant — it never resolves a moving
+ * default branch at build time — records the licence and writes one JSON file
+ * per book so the reader loads a single book instead of the whole corpus.
  *
  * Integrity rules:
  *  - Text is copied verbatim from the edition. Nothing is generated, merged,
@@ -30,6 +31,10 @@ const OUT = join(ROOT, "client", "public", "data", "hadith");
 const REPO = "fawazahmed0/hadith-api";
 const RAW_ROOT = `https://raw.githubusercontent.com/${REPO}/`;
 const LICENSE = "The Unlicense (public domain)";
+// Immutable pin. Every edition URL below is built from this SHA; a rebuild can
+// differ only when this constant is changed deliberately and reviewed.
+const PINNED_COMMIT = "df57907be35291c91ad6a6691180e22ca9920784";
+const PINNED_BRANCH = "1"; // the repository's default branch is literally named "1"
 
 const COLLECTIONS = [
   { id: "bukhari", nameAr: "صحيح البخاري", nameEn: "Sahih al-Bukhari", compilerAr: "الإمام محمد بن إسماعيل البخاري", deathHijri: 256 },
@@ -38,16 +43,30 @@ const COLLECTIONS = [
   { id: "tirmidhi", nameAr: "جامع الترمذي", nameEn: "Jami' al-Tirmidhi", compilerAr: "الإمام محمد بن عيسى الترمذي", deathHijri: 279 },
   { id: "nasai", nameAr: "سنن النسائي (المجتبى)", nameEn: "Sunan al-Nasa'i (Al-Mujtaba)", compilerAr: "الإمام أحمد بن شعيب النسائي", deathHijri: 303 },
   { id: "ibnmajah", nameAr: "سنن ابن ماجه", nameEn: "Sunan Ibn Majah", compilerAr: "الإمام محمد بن يزيد بن ماجه القزويني", deathHijri: 273 },
+  { id: "malik", nameAr: "الموطأ", nameEn: "Muwatta Malik", compilerAr: "الإمام مالك بن أنس", deathHijri: 179 },
 ];
 
 const force = process.argv.includes("--force");
+const onlyArg = process.argv.find((arg) => arg.startsWith("--only="));
+const only = onlyArg
+  ? new Set(onlyArg.slice("--only=".length).split(",").map((id) => id.trim()).filter(Boolean))
+  : null;
 const indexFile = join(OUT, "index.json");
-if (existsSync(indexFile) && !force) {
-  const existing = JSON.parse(readFileSync(indexFile, "utf8"));
-  if (existing?.source?.commit && existing.collections?.length === COLLECTIONS.length) {
-    console.log("corpus already built; pass --force to rebuild");
-    process.exit(0);
-  }
+const existingIndex = existsSync(indexFile) ? JSON.parse(readFileSync(indexFile, "utf8")) : null;
+const existingMatchesPin = existingIndex?.source?.commit === PINNED_COMMIT;
+const existingCollections = new Map(
+  (existingIndex?.collections ?? []).map((collection) => [collection.id, collection]),
+);
+const existingSources = existingIndex?.source?.editions ?? {};
+if (
+  existingIndex &&
+  existingMatchesPin &&
+  !force &&
+  !only &&
+  existingIndex.collections?.length === COLLECTIONS.length
+) {
+  console.log("corpus already built; pass --force to rebuild");
+  process.exit(0);
 }
 
 async function getJson(url) {
@@ -56,7 +75,13 @@ async function getJson(url) {
     try {
       const res = await fetch(url, { headers: { "User-Agent": "knoux-hadith-corpus" } });
       if (!res.ok) throw new Error(`${res.status} ${url}`);
-      return await res.json();
+      const bytes = Buffer.from(await res.arrayBuffer());
+      return {
+        body: JSON.parse(bytes.toString("utf8")),
+        // Full SHA-256 of the exact downloaded bytes. The short `sha256` field
+        // in the index is a fingerprint; this one is the verification digest.
+        sha256Full: createHash("sha256").update(bytes).digest("hex"),
+      };
     } catch (error) {
       lastError = error;
       await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
@@ -65,36 +90,13 @@ async function getJson(url) {
   throw lastError;
 }
 
-const repositoryMeta = await (async () => {
-  try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}`, {
-      headers: { "User-Agent": "knoux-hadith-corpus", Accept: "application/vnd.github+json" },
-    });
-    if (!res.ok) return null;
-    return await res.json();
-  } catch {
-    return null;
-  }
-})();
+// Every fetch below is pinned to PINNED_COMMIT. There is deliberately no
+// GitHub API default-branch lookup here: resolving `commits/{branch}` at build
+// time made the same command produce a different corpus months later.
+const branch = PINNED_BRANCH;
+const commit = PINNED_COMMIT;
 
-// This repository's default branch is literally named "1". Resolve it rather
-// than guessing "main", then pin every edition fetch to the exact commit.
-const branch = repositoryMeta?.default_branch || "main";
-
-const commit = await (async () => {
-  try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/commits/${encodeURIComponent(branch)}`, {
-      headers: { "User-Agent": "knoux-hadith-corpus", Accept: "application/vnd.github+json" },
-    });
-    if (!res.ok) return null;
-    const body = await res.json();
-    return body.sha ?? null;
-  } catch {
-    return null;
-  }
-})();
-
-const RAW_BASE = `${RAW_ROOT}${commit ?? branch}/`;
+const RAW_BASE = `${RAW_ROOT}${commit}/`;
 
 mkdirSync(OUT, { recursive: true });
 const sources = {};
@@ -109,6 +111,21 @@ for (const collection of COLLECTIONS) {
   const bookDir = join(OUT, collection.id);
   const markerDir = join(ROOT, ".cache", "hadith");
   const marker = join(markerDir, `${collection.id}.json`);
+  const preserve =
+    existingMatchesPin &&
+    (!only || !only.has(collection.id)) &&
+    existingCollections.has(collection.id) &&
+    Boolean(existingSources[collection.id]);
+  if (preserve) {
+    const meta = existingCollections.get(collection.id);
+    collections.push(meta);
+    sources[collection.id] = existingSources[collection.id];
+    grandTotal += meta.hadithCount;
+    totalSource += meta.sourceRecordCount ?? meta.hadithCount;
+    totalBlank += meta.blankRecordCount ?? 0;
+    console.log(`${collection.id.padEnd(10)} ${String(meta.hadithCount).padStart(6)} hadiths · preserved`);
+    continue;
+  }
   if (!force && existsSync(marker)) {
     const cached = JSON.parse(readFileSync(marker, "utf8"));
     collections.push(cached.meta);
@@ -119,7 +136,7 @@ for (const collection of COLLECTIONS) {
     console.log(`${collection.id.padEnd(10)} ${String(cached.meta.hadithCount).padStart(6)} hadiths · cached`);
     continue;
   }
-  const body = await getJson(url);
+  const { body, sha256Full } = await getJson(url);
   const sections = body.metadata?.sections ?? {};
   const rawHadiths = body.hadiths ?? [];
 
@@ -195,6 +212,7 @@ for (const collection of COLLECTIONS) {
     edition,
     url,
     sha256: createHash("sha256").update(JSON.stringify(body)).digest("hex").slice(0, 16),
+    sha256Full,
     hadithCount: rawHadiths.length,
   };
   mkdirSync(markerDir, { recursive: true });
@@ -220,7 +238,7 @@ const index = {
     language: "ar",
     structure: "collection / book / hadith (the edition's own reference.book)",
     note:
-      "النصوص العربية منقولة حرفيًا من طبعة حديث-api المرخّصة Unlicense. أسماء الكتب كما نشرها المصدر بالإنجليزية؛ لا تُترجم تخمينًا. الدرجة تُنقل كما وردت، وفراغها يعني أنها غير مذكورة في هذه الطبعة. البطاقات التي لا تحمل متنًا في الطبعة الأصلية لا تُعرض كسجلات فارغة، ويُفصح عن عددها في totals.blankHadiths.",
+      "النصوص العربية منقولة حرفيًا من طبعة حديث-api المرخّصة Unlicense. أسماء الكتب كما نشرها المصدر بالإنجليزية؛ لا تُترجم تخمينًا. الدرجة تُنقل كما وردت، وفراغها يعني أنها غير مذكورة في هذه الطبعة. البطاقات التي لا تحمل متنًا في الطبعة الأصلية لا تُعرض كسجلات فارغة، ويُفصح عن عددها في totals.blankHadiths. بعض سجلات الطبعة تحمل محرف الاستبدال U+FFFD داخل نصها (٧٦ سجلًا في المجموعات السبع)؛ تُعرض كما وردت ولا يُخمَّن الحرف المفقود.",
     editions: sources,
   },
   totals: {

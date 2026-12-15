@@ -114,6 +114,7 @@ export const CORPUS_TO_COLLECTION_ID: Record<string, string> = {
   tirmidhi: "tirmidhi",
   nasai: "nasai",
   ibnmajah: "ibn-majah",
+  malik: "malik",
 };
 
 export const CORPUS_SOURCE_ID = "fawazahmed0-hadith-api";
@@ -791,8 +792,11 @@ export function readMirrorArtifacts(repoRoot: string): MirrorArtifacts {
   const corpus = readJson<CorpusIndex>(join(root, "client", "public", "data", "hadith", "index.json"));
   const catalog = readJson<Catalog>(join(root, "client", "public", "data", "library-catalog.v1.json"));
 
-  if (corpus.collections.length !== 6) {
-    throw new Error(`expected 6 corpus collections, found ${corpus.collections.length}`);
+  const mappedCollections = Object.keys(CORPUS_TO_COLLECTION_ID).length;
+  if (corpus.collections.length !== mappedCollections) {
+    throw new Error(
+      `expected ${mappedCollections} corpus collections, found ${corpus.collections.length}`,
+    );
   }
   if (!/^[0-9a-f]{40}$/.test(corpus.source.commit ?? "")) {
     throw new Error("the corpus index must be pinned to a full commit hash before mirroring");

@@ -31,21 +31,24 @@ const { corpus, catalog, expected } = readMirrorArtifacts(repoRoot);
 test("the shipped artifacts reconcile with the counts the mirror must write", () => {
   assert.deepEqual(expected, {
     corpusEditions: 1,
-    corpusBooks: 336,
-    corpusRecords: 34153,
+    corpusBooks: 397,
+    corpusRecords: 35982,
     libraryWorks: 9129,
     libraryEditions: 9106,
     quranAyahsSearchable: 6236,
     sources: 3,
-    provenance: 7,
-    rights: 7,
+    provenance: 8,
+    rights: 8,
   });
+  // Muwatta Malik publishes 62 sections in the edition, but section 0 is 18
+  // blank cards with no Arabic body. The builder skips empty books, so the
+  // served corpus gains 61 books while the 18 cards stay disclosed as blank.
 });
 
 test("every corpus collection maps to one database collection id", () => {
   const mapped = corpus.collections.map((collection) => CORPUS_TO_COLLECTION_ID[collection.id]);
-  assert.equal(mapped.length, 6);
-  assert.equal(new Set(mapped).size, 6, "two corpus names must not land on the same database collection");
+  assert.equal(mapped.length, 7);
+  assert.equal(new Set(mapped).size, 7, "two corpus names must not land on the same database collection");
   for (const [corpusId, databaseId] of Object.entries(CORPUS_TO_COLLECTION_ID)) {
     assert.ok(
       corpus.collections.some((collection) => collection.id === corpusId),
@@ -183,7 +186,7 @@ test("the Tanzil artifact the mirror indexes is the Quran the app serves", () =>
 
 test("the corpus is pinned to a full commit and records an edition checksum per collection", () => {
   assert.match(corpus.source.commit, /^[0-9a-f]{40}$/);
-  assert.equal(Object.keys(corpus.source.editions).length, 6);
+  assert.equal(Object.keys(corpus.source.editions).length, 7);
   for (const [id, entry] of Object.entries(corpus.source.editions)) {
     assert.match(entry.sha256, /^[0-9a-f]{16,64}$/, `edition ${id} has no usable checksum`);
   }

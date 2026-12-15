@@ -45,7 +45,7 @@ async function assertStatusMounted(base: string): Promise<void> {
     }>;
   };
   assert.equal(body.scope, "local_development_samples");
-  assert.equal(body.collectionCount, 6);
+  assert.equal(body.collectionCount, 7);
   assert.equal(body.localSampleCount, 4);
   assert.equal(body.fullCorpusAvailable, false);
   // The blocker is editorial review, not credentials: the pinned public-domain

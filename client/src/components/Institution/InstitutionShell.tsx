@@ -89,7 +89,7 @@ function getTruthRail(location: string, activeWing: string | undefined, isLtrLan
       summary: isLtrLanguage
         ? "Collection, book, number, grade, and grade source stay separate; this release has no external corpus and no automated fatwa."
         : "تُفصل المجموعة والكتاب والرقم والدرجة ومصدر الحكم؛ لا Corpus خارجي ولا فتوى آلية في هذا الإصدار.",
-      facts: isLtrLanguage ? ["6 collections", "4 samples", "Sunnah.com needs a key"] : ["6 مجموعات", "4 عينات", "Sunnah.com يحتاج مفتاحاً"],
+      facts: isLtrLanguage ? ["7 collections", "4 samples", "Sunnah.com needs a key"] : ["7 مجموعات", "4 عينات", "Sunnah.com يحتاج مفتاحاً"],
     };
   }
 

@@ -57,8 +57,8 @@ async function main(): Promise<void> {
     if (counts.quran_surahs !== 114 || counts.quran_ayahs !== 6236) {
       throw new Error("Quran seed verification failed: expected 114 surahs and 6236 ayahs.");
     }
-    if (counts.hadith_collections !== 6 || counts.hadith_records < 1) {
-      throw new Error("Hadith seed verification failed: expected six collections and labelled development samples.");
+    if (counts.hadith_collections !== 7 || counts.hadith_records < 1) {
+      throw new Error("Hadith seed verification failed: expected seven collections and labelled development samples.");
     }
     if (counts.knowledge_entries < 1) {
       throw new Error("Knowledge registry seed verification failed.");

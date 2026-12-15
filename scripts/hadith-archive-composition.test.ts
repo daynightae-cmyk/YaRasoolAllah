@@ -76,12 +76,16 @@ test("the shelf reads collection → book → hadith from the shipped edition", 
   assert.match(shelfCss, /\.body[\s\S]*?grid-template-columns:/);
 });
 
-test("the six canonical collections are clickable cards with real counts", () => {
+test("the seven governed collections are clickable cards with real counts", () => {
   assert.match(page, /data-visual="hadith-collection-gallery"/);
-  assert.match(page, /كتب السنة الستة/);
+  assert.match(page, /مصنفات الحديث/);
   assert.match(page, /<CircularShelf/);
   assert.match(page, /collections=\{COLLECTIONS\}/);
-  assert.match(page, /onOpen=\{\(collectionId\) => setOpenHallId\(collectionId\)\}/);
+  assert.match(page, /onOpen=\{openCollection\}/);
+  assert.match(page, /corpusCountFor=/);
+  assert.match(page, /corpusCollectionId/);
+  assert.match(shelfService, /"abu-dawud": "abudawud"/);
+  assert.match(shelfService, /"ibn-majah": "ibnmajah"/);
   assert.match(page, /LOCAL_SAMPLES\.filter/);
   assert.match(circularShelf, /collection\.totalHadithCount\.toLocaleString\("ar-EG"\)/);
   assert.match(circularShelf, /onOpen\(collection\.id\)/);
@@ -109,7 +113,8 @@ test("the composition stays responsive and motion-safe", () => {
 
 test("bibliographic totals match the governed registry exactly", () => {
   const total = COLLECTIONS.reduce((sum, c) => sum + c.totalHadithCount, 0);
-  assert.equal(total, 29925);
-  assert.equal(COLLECTIONS.length, 6);
+  // Six canonical registries (29,925) plus the Muwatta registry entry (1,829).
+  assert.equal(total, 31754);
+  assert.equal(COLLECTIONS.length, 7);
   assert.equal(LOCAL_SAMPLES.length, 4);
 });

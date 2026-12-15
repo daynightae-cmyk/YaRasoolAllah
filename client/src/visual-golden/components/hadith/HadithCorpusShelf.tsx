@@ -164,6 +164,23 @@ export function HadithCorpusShelf({ onOpenRecord }: Props) {
     setSavedOnly(false);
   }, []);
 
+  // The collection gallery routes a corpus-backed collection here; this shelf
+  // stays the only reader for the full edition, so no second reader is created.
+  useEffect(() => {
+    const openCorpusCollection = (event: Event) => {
+      if (load.state !== "ready") return;
+      const id = (event as CustomEvent<string>).detail;
+      const next = load.index.collections.find((candidate) => candidate.id === id);
+      if (!next) return;
+      selectCollection(next);
+      requestAnimationFrame(() => {
+        document.getElementById("hadith-corpus-shelf")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    };
+    window.addEventListener("yra:hadith-open-collection", openCorpusCollection);
+    return () => window.removeEventListener("yra:hadith-open-collection", openCorpusCollection);
+  }, [load, selectCollection]);
+
   // URL is a convenience mirror of the governed selection, never the source.
   useEffect(() => {
     if (!collection || !bookNumber) return;
@@ -297,7 +314,8 @@ export function HadithCorpusShelf({ onOpenRecord }: Props) {
           <p className={styles.kicker}><Database size={15} aria-hidden="true" /> متن موثّق · طبعة كاملة</p>
           <h2>رفّ الحديث</h2>
           <p className={styles.lede}>
-            {load.index.totals.hadiths.toLocaleString("ar-EG")} حديثًا في {load.index.totals.collections} مجموعات،
+            {load.index.totals.hadiths.toLocaleString("ar-EG")} حديثًا في{" "}
+            {load.index.totals.collections.toLocaleString("ar-EG")} مجموعات،
             منقولة حرفيًا من طبعة <span lang="en">{load.index.source.dataset}</span> المرخّصة{" "}
             <span lang="en">{load.index.source.license}</span>.
             {blankHadiths > 0 ? (
@@ -311,7 +329,7 @@ export function HadithCorpusShelf({ onOpenRecord }: Props) {
         <dl className={styles.ledger}>
           <div>
             <dt>المجموعات</dt>
-            <dd>{load.index.totals.collections}</dd>
+            <dd>{load.index.totals.collections.toLocaleString("ar-EG")}</dd>
           </div>
           <div>
             <dt>الكتب</dt>

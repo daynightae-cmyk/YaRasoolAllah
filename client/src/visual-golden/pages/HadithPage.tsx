@@ -52,6 +52,7 @@ import {
 import { HadithCollectionHall } from "@/visual-golden/components/hadith/HadithCollectionHall";
 import { CircularShelf } from "@/visual-golden/components/hadith/CircularShelf";
 import { HadithCorpusShelf } from "@/visual-golden/components/hadith/HadithCorpusShelf";
+import { loadCorpusIndex, corpusCollectionId, type CorpusIndex } from "@/visual-golden/services/hadith-corpus";
 import { HadithWisdomHall } from "@/visual-golden/components/reference/hadith/HadithWisdomHall";
 import styles from "./HadithPage.module.css";
 
@@ -148,6 +149,7 @@ export function HadithPage() {
   const [matnCopy, setMatnCopy] = useState<CopyState>("idle");
   const [linkCopy, setLinkCopy] = useState<CopyState>("idle");
   const [corpusState, setCorpusState] = useState<CorpusState>({ state: "loading" });
+  const [corpusIndex, setCorpusIndex] = useState<CorpusIndex | null>(null);
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteDraft, setNoteDraft] = useState("");
   // Deep link /hadith?archive=1 opens the archive hall directly (the unified
@@ -183,6 +185,34 @@ export function HadithPage() {
     () => new Set(LOCAL_SAMPLES.map((sample) => sample.narratorAr)).size,
     [],
   );
+
+  // The gallery can route a collection that has no development sample (the
+  // Muwatta batch) straight into the governed corpus shelf, which already owns
+  // every book and record. No second reader is created.
+  useEffect(() => {
+    const controller = new AbortController();
+    loadCorpusIndex(controller.signal)
+      .then((index) => {
+        if (!controller.signal.aborted) setCorpusIndex(index);
+      })
+      .catch(() => {
+        // The shelf itself reports a corpus load failure; the gallery keeps its
+        // bibliographic cards.
+      });
+    return () => controller.abort();
+  }, []);
+
+  const openCollection = (collectionId: string) => {
+    const sampleCount = LOCAL_SAMPLES.filter((sample) => sample.collectionId === collectionId).length;
+    if (sampleCount > 0) {
+      setOpenHallId(collectionId);
+      return;
+    }
+    const corpusId = corpusCollectionId(collectionId);
+    if (!corpusIndex?.collections.some((entry) => entry.id === corpusId)) return;
+    document.getElementById("hadith-corpus-shelf")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.dispatchEvent(new CustomEvent("yra:hadith-open-collection", { detail: corpusId }));
+  };
   const studyRef = useRef<HTMLDivElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
 
@@ -462,7 +492,7 @@ export function HadithPage() {
 
           <WingStart label="ابدأ الدراسة في دار الحديث" actions={[
             { title: "ابحث عن حديث", en: "Search hadith", description: "بحث في متن الطبعة الكامل", icon: Search, target: "hadith-corpus-shelf", image: art.arches },
-            { title: "تصفح المصنفات", en: "Hadith collections", description: "ست مجموعات و٣٤٬١٥٣ حديثًا", icon: LibraryBig, target: "hadith-corpus-shelf", image: art.shelves },
+            { title: "تصفح المصنفات", en: "Hadith collections", description: "سبع مجموعات و٣٥٬٩٨٢ حديثًا", icon: LibraryBig, target: "hadith-corpus-shelf", image: art.shelves },
             { title: "اقرأ وادرس", en: "Read and study", description: "المتن الكامل وأدوات الدراسة", icon: BookOpen, target: "hadith-corpus-shelf", image: art.mushafOpen },
             { title: "دار الكتب", en: "Library", description: "تصفح كتالوج المكتبة", icon: LibraryBig, href: "/library", image: art.library },
             { title: "مصادر الحديث", en: "Source archive", description: "فهرس المصادر", icon: ShieldCheck, href: "/sources", image: art.bookStack },
@@ -502,17 +532,21 @@ export function HadithPage() {
             </button>
           </nav>
 
-          {/* COLLECTIONS GALLERY — the six canonical books as an
+          {/* COLLECTIONS GALLERY — the seven collections as an
               emerald-and-gold circular shelf (arc on wide screens,
               an upright stack on narrow screens). */}
           <div id="hadith-collections" className={styles.shelfSection} data-visual="hadith-collection-gallery">
-            <SectionHead title="كتب السنة الستة" en="The Six Canonical Collections" href="/library" />
+            <SectionHead title="مصنفات الحديث" en="Hadith Collections" href="/library" />
             <CircularShelf
               collections={COLLECTIONS}
               localCountFor={(collectionId) =>
                 LOCAL_SAMPLES.filter((sample) => sample.collectionId === collectionId).length
               }
-              onOpen={(collectionId) => setOpenHallId(collectionId)}
+              corpusCountFor={(collectionId) =>
+                corpusIndex?.collections.find((entry) => entry.id === corpusCollectionId(collectionId))
+                  ?.hadithCount ?? 0
+              }
+              onOpen={openCollection}
             />
           </div>
 

@@ -70,7 +70,7 @@ async function main(): Promise<void> {
     if (outside.length > 0) process.exitCode = 1;
   }
 
-  // Per-collection book reads: the mirror must answer all six collections.
+  // Per-collection book reads: the mirror must answer every governed collection.
   for (const collectionId of COLLECTIONS) {
     const book = await readMirrorBook(collectionId, 1, { limit: 3 });
     if ("unavailable" in book || "notFound" in book) {

@@ -274,10 +274,10 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     "The matn is Arabic, but the four local development samples also carry an English text that the reader shows and labels as a development sample. It is not a published translation.",
     ["client/src/data/hadithData.ts", "client/src/visual-golden/pages/HadithPage.tsx"],
     [
-      { language: "en", field: "textEn", at: "client/src/data/hadithData.ts:115" },
-      { language: "en", field: "textEn", at: "client/src/data/hadithData.ts:135" },
-      { language: "en", field: "textEn", at: "client/src/data/hadithData.ts:155" },
-        { language: "en", field: "textEn", at: "client/src/data/hadithData.ts:175" },
+      { language: "en", field: "textEn", at: "client/src/data/hadithData.ts:126" },
+      { language: "en", field: "textEn", at: "client/src/data/hadithData.ts:146" },
+      { language: "en", field: "textEn", at: "client/src/data/hadithData.ts:166" },
+      { language: "en", field: "textEn", at: "client/src/data/hadithData.ts:186" },
       ],
       "The English here is a local development sample, not a published translation of the matn.",
     ),
@@ -289,7 +289,7 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
       englishCaveat:
         "The English here is a local development sample, not a published translation of the matn.",
     verifiedIn: ["client/src/App.tsx", "client/src/visual-golden/pages/HadithPage.tsx"],
-    servesContent: [{ language: "en", field: "textEn", at: "client/src/data/hadithData.ts:115" }],
+    servesContent: [{ language: "en", field: "textEn", at: "client/src/data/hadithData.ts:126" }],
     translations: [ARABIC_ORIGINAL],
   },
   arabicOnly(

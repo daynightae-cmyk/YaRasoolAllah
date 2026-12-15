@@ -30,8 +30,8 @@ test("the shipped index documents its source, licence and pinned commit", () => 
   assert.match(index.source.license, /Unlicense/);
   assert.match(index.source.repository, /^https:\/\/github\.com\//);
   assert.equal(index.source.language, "ar");
-  assert.equal(index.collections.length, 6);
-  assert.equal(index.totals.collections, 6);
+  assert.equal(index.collections.length, 7);
+  assert.equal(index.totals.collections, 7);
   assert.ok(index.totals.hadiths >= 1000, "the corpus gate requires a real edition, not a preview");
   // The corpus is pinned to a commit, so a rebuild can be compared, not drifted.
   assert.match(index.source.commit ?? "", /^[0-9a-f]{40}$/);
@@ -91,17 +91,38 @@ test("every collection's books add up to its served count", () => {
 });
 
 test("the landing copy quotes the served count, not the raw edition card count", () => {
-  // The hall advertises "six collections and N hadiths". N must be what the
-  // shelf can actually open; the 379 blank edition cards are excluded from the
+  // The hall advertises "seven collections and N hadiths". N must be what the
+  // shelf can actually open; the 408 blank edition cards are excluded from the
   // served corpus and must not be sold as readable content.
   const page = readFileSync(join(repoRoot, "client", "src", "visual-golden", "pages", "HadithPage.tsx"), "utf8");
   const served = index.totals.hadiths.toLocaleString("ar-EG");
   assert.ok(
-    page.includes(`ست مجموعات و${served} حديثًا`),
+    page.includes(`سبع مجموعات و${served} حديثًا`),
     `HadithPage must quote the served total ${served}`,
   );
   assert.ok(
-    !page.includes(`ست مجموعات و${index.totals.sourceHadiths.toLocaleString("ar-EG")} حديثًا`),
+    !page.includes(`سبع مجموعات و${index.totals.sourceHadiths.toLocaleString("ar-EG")} حديثًا`),
     "HadithPage must not quote sourceHadiths as if every card were served",
   );
+});
+
+test("the corpus build is pinned to the recorded commit and cannot drift to a newer one", () => {
+  // The build used to ask GitHub for the default branch's current commit on
+  // every run, so the same command silently produced a different corpus later.
+  // The commit is now a constant; this test fails if it moves without the
+  // shipped index moving with it.
+  const pinned = "df57907be35291c91ad6a6691180e22ca9920784";
+  const script = readFileSync(join(repoRoot, "scripts", "build-hadith-corpus.mjs"), "utf8");
+  assert.equal(index.source.commit, pinned);
+  assert.ok(
+    script.includes(`const PINNED_COMMIT = "${pinned}"`),
+    "the builder must pin the commit by constant",
+  );
+  assert.ok(
+    !script.includes("api.github.com"),
+    "the builder must not resolve a moving default branch at build time",
+  );
+  for (const [id, entry] of Object.entries(index.source.editions)) {
+    assert.ok(entry.url.includes(pinned), `${id} edition URL is not pinned to the commit`);
+  }
 });
