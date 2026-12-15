@@ -436,6 +436,14 @@ export interface WorldSceneConfig {
     chapterId?: string;
     eventId?: string;
   };
+  /**
+   * P03: present when this scene was built from a scene-package manifest.
+   * Absence means the scene is still authored in code (migration pending).
+   */
+  manifest?: {
+    id: string;
+    schemaVersion: string;
+  };
 }
 
 /** Runtime context passed to world systems (mirrors ThreeRuntimeContext). */

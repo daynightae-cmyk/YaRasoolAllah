@@ -1,0 +1,623 @@
+{
+  "id": "badr-valley",
+  "schemaVersion": "1.0.0",
+  "status": "draft",
+  "names": {
+    "ar": "وادي بدر",
+    "en": "Badr Valley"
+  },
+  "copy": {
+    "descriptionAr": "وادي بين تلال رملية، وماء قريب، ومطر ليلة المعركة. أول مواجهة كبرى في تاريخ الدولة.",
+    "disclosureAr": "بيئة وادٍ ثلاثية الأبعاد تفسيرية لبدر — إعادة بناء فنية تقريبية تشمل عموداً عسكرياً مجرّداً (بلا وجوه ولا شعارات) بمعسكر إمداد صغير؛ ليست مسحًا موثقًا للجيوش، ولا تمثيلًا لشخصيات، ولا قتالًا ولا لعبًا."
+  },
+  "historyRecordId": "badr",
+  "region": "al-hijaz",
+  "origin": {
+    "lat": 23.78,
+    "lon": 38.79,
+    "elevM": null,
+    "confidenceM": null
+  },
+  "period": {
+    "uncertainty": "P03 migration does not assert a date; the governed history record remains authoritative."
+  },
+  "terrain": {
+    "tiles": "procedural:badr-valley",
+    "reconstructionNotes": "Interpretive procedural wadi; authored in code before P03 and migrated without value changes. Not a surveyed reconstruction."
+  },
+  "populations": [],
+  "props": [
+    {
+      "id": "prop-fire-badr",
+      "type": "campfire",
+      "assetId": null,
+      "position": [
+        -19,
+        0,
+        -6
+      ]
+    }
+  ],
+  "environment": {
+    "windProfile": "desert-breeze",
+    "skyProfile": "clear-morning",
+    "timeOfDayRange": [
+      9.4,
+      9.4
+    ],
+    "weatherDocumented": false
+  },
+  "cameraPresets": [],
+  "audioZones": [
+    {
+      "id": "zone-badr-desert",
+      "ambienceId": "ambience-desert-wind",
+      "priority": 0
+    },
+    {
+      "id": "zone-badr-valley",
+      "ambienceId": "ambience-camp",
+      "priority": 5
+    }
+  ],
+  "streaming": {
+    "criticalAssets": [],
+    "deferredAssets": [],
+    "neighbors": [
+      "desert-camp"
+    ]
+  },
+  "reconstructionFlags": [
+    "artistic-reconstruction",
+    "no-figures",
+    "non-graphic"
+  ],
+  "reviews": {
+    "historical": "pending",
+    "visual": "pending"
+  },
+  "runtime": {
+    "three": {
+      "engine": "three",
+      "seed": 20261123,
+      "biome": "wadi",
+      "bounds": {
+        "width": 180,
+        "depth": 180,
+        "height": 40
+      },
+      "environment": {
+        "startHour": 9.4,
+        "cycleMinutes": 46,
+        "climate": "arid"
+      },
+      "skyColor": "#2c2214",
+      "fogColor": "#42331d",
+      "fogNear": 38,
+      "fogFar": 155,
+      "sunPosition": [
+        -30,
+        50,
+        20
+      ],
+      "sunColor": "#ffdf9e",
+      "sunIntensity": 2.5,
+      "groundColor": "#8f7355",
+      "groundRoughness": 0.92,
+      "groundMetalness": 0,
+      "rockColor": "#6e5a45",
+      "entryPosition": [
+        0,
+        2,
+        48
+      ],
+      "entryYaw": 0,
+      "wadiProfile": {
+        "halfWidth": 32,
+        "wallWidth": 16,
+        "wallSlope": 0.45,
+        "depth": 2
+      },
+      "authoredMountains": [
+        {
+          "x": -88,
+          "z": 0,
+          "height": 44,
+          "width": 70,
+          "falloff": 2.2,
+          "ridgeAngle": 1.57,
+          "ridgeStretch": 3
+        },
+        {
+          "x": 88,
+          "z": 0,
+          "height": 40,
+          "width": 78,
+          "falloff": 2.2,
+          "ridgeAngle": 1.57,
+          "ridgeStretch": 3
+        },
+        {
+          "x": 0,
+          "z": -88,
+          "height": 34,
+          "width": 90,
+          "falloff": 2.6
+        },
+        {
+          "x": -45,
+          "z": -84,
+          "height": 20,
+          "width": 150,
+          "falloff": 3.4
+        },
+        {
+          "x": 55,
+          "z": -85,
+          "height": 24,
+          "width": 160,
+          "falloff": 3.2
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              48
+            ],
+            [
+              0,
+              20
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              8,
+              -15
+            ],
+            [
+              0,
+              -40
+            ],
+            [
+              -35,
+              -58
+            ],
+            [
+              -70,
+              -66
+            ]
+          ],
+          "width": 4.4
+        },
+        {
+          "points": [
+            [
+              0,
+              48
+            ],
+            [
+              0,
+              62
+            ],
+            [
+              0,
+              75
+            ]
+          ],
+          "width": 3.2
+        },
+        {
+          "points": [
+            [
+              0,
+              20
+            ],
+            [
+              -6,
+              17
+            ],
+            [
+              -12,
+              15
+            ]
+          ],
+          "kind": "footpath"
+        },
+        {
+          "points": [
+            [
+              3,
+              0
+            ],
+            [
+              -1,
+              -3
+            ],
+            [
+              -5,
+              -5
+            ]
+          ],
+          "kind": "footpath"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "lm-badr-marker",
+          "kind": "waypoint-cairn",
+          "position": [
+            3,
+            2,
+            2
+          ],
+          "radius": 1.3
+        },
+        {
+          "id": "lm-badr-grove",
+          "kind": "palm-grove",
+          "position": [
+            -26,
+            2,
+            30
+          ],
+          "radius": 12,
+          "count": 5
+        },
+        {
+          "id": "lm-badr-outcrop",
+          "kind": "rock-outcrop",
+          "position": [
+            26,
+            2,
+            -26
+          ],
+          "radius": 9,
+          "count": 7
+        },
+        {
+          "id": "lm-badr-fore-east",
+          "kind": "rock-outcrop",
+          "position": [
+            13,
+            2,
+            28
+          ],
+          "radius": 4.5,
+          "count": 5
+        },
+        {
+          "id": "lm-badr-fore-west",
+          "kind": "rock-outcrop",
+          "position": [
+            -15,
+            2,
+            21
+          ],
+          "radius": 3.6,
+          "count": 4
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading",
+          "position": [
+            0,
+            2,
+            75
+          ],
+          "radius": 4,
+          "kind": "transition",
+          "labelAr": "العودة إلى القراءة",
+          "descriptionAr": "الخروج إلى سجل غزوة بدر في قاعدة السيرة",
+          "targetRef": {
+            "type": "event",
+            "id": "badr"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp",
+          "position": [
+            -70,
+            2,
+            -66
+          ],
+          "radius": 5,
+          "kind": "transition",
+          "labelAr": "بوابة درب الصحراء",
+          "descriptionAr": "سفر إلى درب الصحراء ومعسكر القوافل، نقطة الانطلاق بين بيئات السيرة.",
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-badr-hill",
+          "position": [
+            -12,
+            5,
+            15
+          ],
+          "radius": 3,
+          "kind": "info",
+          "labelAr": "مطل العدوة",
+          "descriptionAr": "من المرتفع يُدرك معنى «العدوة الدنيا والقصوى» في وصف المصادر، دون نشر للجيوش.",
+          "targetRef": {
+            "type": "event",
+            "id": "badr"
+          }
+        },
+        {
+          "id": "info-badr-valley",
+          "position": [
+            3,
+            2,
+            0
+          ],
+          "radius": 3,
+          "kind": "info",
+          "labelAr": "قاع الوادي",
+          "descriptionAr": "قاع رملي فيه مواضع آبار في المصادر؛ المشهد يشرح التضاريس فقط.",
+          "targetRef": {
+            "type": "event",
+            "id": "badr"
+          }
+        },
+        {
+          "id": "info-badr-wells",
+          "position": [
+            8,
+            2,
+            -15
+          ],
+          "radius": 3,
+          "kind": "info",
+          "labelAr": "جهة الآبار (تخطيطي)",
+          "descriptionAr": "منخفضات توحي بمواضع الماء التي ورد ذكرها؛ الترتيب الزمني في الخط الزمني.",
+          "targetRef": {
+            "type": "event",
+            "id": "badr"
+          }
+        },
+        {
+          "id": "info-badr-rain",
+          "position": [
+            -5,
+            2,
+            -5
+          ],
+          "radius": 2.5,
+          "kind": "narrative",
+          "labelAr": "مطر ليلة بدر",
+          "descriptionAr": "المصادر تذكر مطرًا ليلة المعركة ثبت به الأقدام؛ تأثير بيئي توضيحي فقط.",
+          "targetRef": {
+            "type": "database",
+            "id": "badr"
+          }
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-badr-desert",
+          "ambienceId": "ambience-desert-wind",
+          "fadeDistance": 20,
+          "priority": 0,
+          "bounds": {
+            "min": [
+              -90,
+              0,
+              -90
+            ],
+            "max": [
+              90,
+              20,
+              90
+            ]
+          }
+        },
+        {
+          "id": "zone-badr-valley",
+          "ambienceId": "ambience-camp",
+          "fadeDistance": 15,
+          "priority": 5,
+          "bounds": {
+            "min": [
+              -20,
+              0,
+              -20
+            ],
+            "max": [
+              20,
+              15,
+              20
+            ]
+          }
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "camel-badr-1",
+          "animationType": "graze",
+          "animationSpeed": 0.4,
+          "cullDistance": 100,
+          "position": [
+            9,
+            0,
+            -8
+          ]
+        },
+        {
+          "id": "camel-badr-2",
+          "animationType": "idle",
+          "animationSpeed": 0.5,
+          "cullDistance": 100,
+          "position": [
+            -7,
+            0,
+            -20
+          ]
+        },
+        {
+          "id": "palm-badr-1",
+          "animationType": "sway",
+          "animationSpeed": 0.3,
+          "cullDistance": 80,
+          "position": [
+            -26,
+            0,
+            30
+          ]
+        },
+        {
+          "id": "palm-badr-2",
+          "animationType": "sway",
+          "animationSpeed": 0.25,
+          "cullDistance": 80,
+          "position": [
+            26,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "palm-badr-3",
+          "animationType": "sway",
+          "animationSpeed": 0.35,
+          "cullDistance": 80,
+          "position": [
+            -28,
+            0,
+            -32
+          ]
+        },
+        {
+          "id": "tent-badr-1",
+          "animationType": "sway",
+          "animationSpeed": 0.34,
+          "cullDistance": 80,
+          "position": [
+            -21,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "tent-badr-2",
+          "animationType": "sway",
+          "animationSpeed": 0.4,
+          "cullDistance": 80,
+          "position": [
+            -16,
+            0,
+            -9
+          ]
+        },
+        {
+          "id": "palm-badr-4",
+          "animationType": "sway",
+          "animationSpeed": 0.32,
+          "cullDistance": 80,
+          "position": [
+            5.5,
+            0,
+            38
+          ]
+        },
+        {
+          "id": "palm-badr-5",
+          "animationType": "sway",
+          "animationSpeed": 0.26,
+          "cullDistance": 80,
+          "position": [
+            -4.5,
+            0,
+            33
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "prop-fire-badr",
+          "type": "campfire",
+          "position": [
+            -19,
+            0,
+            -6
+          ]
+        }
+      ],
+      "importedProps": [
+        {
+          "id": "badr-living-atlas",
+          "kind": "atlas-table",
+          "position": [
+            -14.5,
+            2,
+            -9.5
+          ],
+          "yaw": 0.7
+        }
+      ],
+      "livingProps": [
+        {
+          "id": "lp-badr-horse",
+          "kind": "arabian-horse",
+          "position": [
+            -24,
+            2,
+            16
+          ],
+          "yaw": 1.1
+        },
+        {
+          "id": "lp-badr-camel",
+          "kind": "camel-dromedary",
+          "position": [
+            18,
+            2,
+            -14
+          ],
+          "yaw": 2.8
+        }
+      ],
+      "particles": [
+        {
+          "id": "badr-sand",
+          "count": 1000,
+          "area": {
+            "min": [
+              -90,
+              0.5,
+              -90
+            ],
+            "max": [
+              90,
+              12,
+              90
+            ]
+          },
+          "particleSize": 0.06,
+          "color": "#c9b890",
+          "opacity": 0.3,
+          "velocity": [
+            -0.2,
+            0,
+            -0.1
+          ],
+          "turbulence": 0.35,
+          "lifetime": 12,
+          "spawnRate": 50
+        }
+      ],
+      "canonicalRef": {
+        "chapterId": "battles-conquests",
+        "eventId": "badr"
+      }
+    }
+  }
+}
