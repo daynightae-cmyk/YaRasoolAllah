@@ -10,6 +10,7 @@
  *   npm run db:mirror:verify
  */
 
+import { getDbPool } from "../server/db.js";
 import {
   readMirrorBook,
   readMirrorState,
@@ -162,6 +163,68 @@ async function main(): Promise<void> {
         rights: proseWork.work.rights,
       }),
     );
+  }
+
+  // The substring layer must not fall back to reading every row. Migration 0016
+  // adds gin trigram indexes; this reports the plan the database actually picks
+  // and how long it took, so a regression to a sequential scan fails here.
+  const TRGM_INDEXES = [
+    "hadith_corpus_records_text_plain_trgm_idx",
+    "library_works_search_plain_trgm_idx",
+    "quran_ayahs_text_plain_trgm_idx",
+  ];
+  const pool = getDbPool();
+  const present = await pool.query<{ indexname: string }>(
+    `SELECT indexname FROM pg_indexes WHERE schemaname = 'public' AND indexname = ANY($1)`,
+    [TRGM_INDEXES],
+  );
+  console.log("[trigram indexes]", JSON.stringify({ found: present.rows.map((r) => r.indexname), expected: TRGM_INDEXES }));
+  if (present.rows.length !== TRGM_INDEXES.length) {
+    console.error("[trigram] missing indexes - run npm run db:migrate");
+    process.exitCode = 1;
+  }
+
+  // A query that matches nothing: this is what a mistyped search produces, and
+  // it is the worst case for an unindexed ILIKE.
+  const FALLBACK_PROBES: Array<{ label: string; sql: string; index: string }> = [
+    {
+      label: "hadith no-match fallback",
+      index: TRGM_INDEXES[0],
+      sql: `EXPLAIN (ANALYZE, TIMING on, FORMAT JSON)
+        SELECT r.id FROM hadith_corpus_records r
+          JOIN hadith_corpus_books b ON b.collection_id = r.collection_id AND b.book_number = r.book_number
+         WHERE r.text_plain ILIKE '%' || $1 || '%'
+         ORDER BY r.collection_id, r.hadith_number LIMIT 10`,
+    },
+    {
+      label: "quran substring count",
+      index: TRGM_INDEXES[2],
+      sql: `EXPLAIN (ANALYZE, TIMING on, FORMAT JSON)
+        SELECT count(*)::int FROM quran_ayahs WHERE text_plain ILIKE '%' || $1 || '%'`,
+    },
+    {
+      label: "library substring count",
+      index: TRGM_INDEXES[1],
+      sql: `EXPLAIN (ANALYZE, TIMING on, FORMAT JSON)
+        SELECT count(*)::int FROM library_works WHERE search_plain ILIKE '%' || $1 || '%'`,
+    },
+  ];
+  for (const probe of FALLBACK_PROBES) {
+    // EXPLAIN (FORMAT JSON) returns one row whose column is literally "QUERY PLAN".
+    const result = await pool.query<Record<string, unknown>>(probe.sql, ["لم يوجد قط مثل هذا"]);
+    const rawPlan = result.rows[0]?.["QUERY PLAN"];
+    const plan = Array.isArray(rawPlan) ? (rawPlan[0] as Record<string, unknown>) : undefined;
+    const flat = JSON.stringify(plan ?? {});
+    const executionMs = Number((plan as { "Execution Time"?: number })?.["Execution Time"] ?? -1);
+    const usedTrigram = flat.includes(probe.index);
+    const sequential = flat.includes("Seq Scan");
+    console.log(
+      `[plan ${probe.label}] trigram=${usedTrigram} seqScan=${sequential} execMs=${executionMs.toFixed(1)}`,
+    );
+    if (!usedTrigram || sequential) {
+      console.error(`[plan ${probe.label}] the substring layer is not using ${probe.index}`);
+      process.exitCode = 1;
+    }
   }
 
   console.log(process.exitCode ? "[mirror-verify] FAIL" : "[mirror-verify] OK");
