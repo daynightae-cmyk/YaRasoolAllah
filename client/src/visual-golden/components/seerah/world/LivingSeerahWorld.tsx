@@ -62,6 +62,12 @@ import { AmbientCrowdManager } from "./ambient/AmbientCrowdManager";
 import { AMBIENT_SCENE_PRESETS } from "./ambient/AmbientPresetRegistry";
 import type { AmbientPresetName, AmbientQualityTier } from "./ambient/AmbientTypes";
 import type { WorldGraphicsTier, WorldPlayerState, WorldRuntimeContext, WorldSceneHandle } from "./world-types";
+import { RenderBridge } from "@/visual-golden/universe/render-bridge";
+import { FloatingOriginTracker } from "@/visual-golden/universe/floating-origin";
+import { threePositionToWgs84 } from "@/visual-golden/universe/geo";
+import { getSceneGeoAnchor } from "@/visual-golden/universe/scene-geo";
+import { disposeSceneGraph } from "@/visual-golden/universe/scene-disposal";
+import type { WorldRuntimeObserver } from "@/visual-golden/universe/world-core";
 import styles from "./LivingSeerahWorld.module.css";
 
 // Lazy-load HUD to reduce initial bundle.
@@ -144,6 +150,12 @@ interface LivingSeerahWorldProps {
   onEntryFlightStart?: () => void;
   /** Called when the entry flight completes and input is handed over. */
   onEntryFlightComplete?: () => void;
+  /**
+   * Optional Eye P02 lifecycle sink (page-owned WorldCore). The legacy route
+   * omits it; the universe shell supplies it to observe real build, ready,
+   * unload and origin telemetry.
+   */
+  observer?: WorldRuntimeObserver;
 }
 
 /** Internal state of an in-progress Play-to-Enter camera flight. */
@@ -244,6 +256,7 @@ export function LivingSeerahWorld({
   onReady,
   onEntryFlightStart,
   onEntryFlightComplete,
+  observer,
 }: LivingSeerahWorldProps) {
   const effectiveMotion = useEffectiveMotion();
   const reducedMotion = effectiveMotion === "reduced";
@@ -251,6 +264,11 @@ export function LivingSeerahWorld({
   const rootRef = useRef<HTMLElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const runtimeRef = useRef<ThreeRuntime | null>(null);
+  /** Eye P02: per-scene resource ledger; finalized during runtime.stop(). */
+  const bridgeRef = useRef<RenderBridge | null>(null);
+  const loadTokenRef = useRef("");
+  const observerRef = useRef(observer);
+  observerRef.current = observer;
 
   // World systems (owned by the runtime build, released via registerDisposable).
   const controllerRef = useRef<FirstPersonController | null>(null);
@@ -358,8 +376,25 @@ export function LivingSeerahWorld({
   const baseFovRef = useRef(BASE_FOV);
 
   const initializeWorld = useCallback(async (threeContext: ThreeRuntimeContext): Promise<WorldSceneHandle> => {
-    const { renderer, graphicsTier: tier, shadowsEnabled, registerDisposable, signal, host } = threeContext;
+    const {
+      renderer,
+      graphicsTier: tier,
+      shadowsEnabled,
+      registerDisposable: runtimeRegisterDisposable,
+      signal,
+      host,
+    } = threeContext;
     const config = sceneConfig;
+
+    // Eye P02: one ledger per scene mount. The finalizer is registered first so
+    // the runtime's reverse-order cleanup runs it after every scene resource.
+    const loadToken = observerRef.current?.sceneBuildStarted(config.id) ?? "";
+    loadTokenRef.current = loadToken;
+    const bridge = new RenderBridge({ renderer, sceneId: config.id });
+    bridgeRef.current = bridge;
+    bridge.attachFinalizer(runtimeRegisterDisposable);
+    const registerDisposable = bridge.wrapRegister(runtimeRegisterDisposable);
+    const originTracker = new FloatingOriginTracker(config.id);
     // Resolved by the effect below before the runtime starts; every subsystem
     // below honours this single policy instead of inventing its own scales.
     const profile = profileRef.current as WorldGraphicsProfile;
@@ -856,6 +891,7 @@ export function LivingSeerahWorld({
     setWorldNameAr(config.nameAr);
     setLoading(false);
     callbacksRef.current.onReady?.();
+    observerRef.current?.sceneReady(loadToken);
     setAudioState({ muted: audio.isMuted(), volume: audio.getMasterVolume() });
     // Record the visit so the station log can show the traveller's route.
     callbacksRef.current.onSceneVisited?.(config.id);
@@ -994,6 +1030,8 @@ export function LivingSeerahWorld({
         const state = controller.state;
         worldContext.playerState = state;
         playerPos.copy(state.position);
+        // Eye P02: measure real displacement from the scene origin every frame.
+        const originSample = originTracker.sample(state.position);
 
         life.update(delta, elapsed, playerPos);
         importedProps.update(delta, elapsed);
@@ -1126,9 +1164,33 @@ export function LivingSeerahWorld({
           host.dataset.worldVitalityDevils = String(vital.dustDevils);
           host.dataset.worldVitalityMist = String(vital.mist);
           host.dataset.worldVitalityMeteor = String(vital.shootingStar);
+          // Eye P02: origin policy + coordinates, published at the same
+          // throttled cadence as the rest of the world's diagnostics.
+          const origin = originSample.snapshot;
+          host.dataset.worldOriginMaxDistance = origin.maxDistanceMeters.toFixed(1);
+          host.dataset.worldOriginTravelled = origin.travelledMeters.toFixed(1);
+          host.dataset.worldOriginThreshold = String(origin.thresholdMeters);
+          host.dataset.worldOriginRebases = String(origin.rebases);
+          host.dataset.worldOriginX = origin.origin.x.toFixed(2);
+          host.dataset.worldOriginZ = origin.origin.z.toFixed(2);
+          const geoAnchor = getSceneGeoAnchor(config.id);
+          if (geoAnchor) {
+            const geo = threePositionToWgs84(state.position, geoAnchor);
+            host.dataset.worldGeoLat = geo.lat.toFixed(6);
+            host.dataset.worldGeoLng = geo.lng.toFixed(6);
+            host.dataset.worldGeoPrecision = geoAnchor.precision;
+          } else {
+            // Unanchored scenes must not inherit the previous scene's
+            // coordinates; no anchor means no coordinate claim at all.
+            delete host.dataset.worldGeoLat;
+            delete host.dataset.worldGeoLng;
+            delete host.dataset.worldGeoPrecision;
+          }
+          observerRef.current?.originMeasured(loadToken, origin);
         }
 
         renderer.render(scene, camera);
+        bridge.sampleFrame();
 
         // Reduced motion: keep discrete frames alive briefly after input.
         if (motionRef.current && reducedGraceRef.current > 0) {
@@ -1159,7 +1221,14 @@ export function LivingSeerahWorld({
         if (reduced && dustMotesRef.current) settleDustMotes(dustMotesRef.current);
       },
       dispose: () => {
-        // All resources released through registerDisposable by the runtime.
+        // Registered cleanups release their own systems; the traversal is the
+        // backstop for anything still attached to the graph. The bridge
+        // finalizer then reports the renderer's own counters.
+        const summary = disposeSceneGraph(scene);
+        host.dataset.worldDisposedObjects = String(summary.objects);
+        host.dataset.worldDisposedGeometries = String(summary.geometries);
+        host.dataset.worldDisposedMaterials = String(summary.materials);
+        host.dataset.worldDisposedTextures = String(summary.textures);
       },
       getPlayerState: () => controller.state,
       setPlayerPosition: (pos: THREE.Vector3, yaw?: number) => controller.teleport(pos, yaw),
@@ -1196,6 +1265,7 @@ export function LivingSeerahWorld({
       shadows: profileRef.current?.tier === "low" ? "off" : "on",
       onFallback: (error) => {
         if (disposed) return;
+        observerRef.current?.sceneBuildFailed(loadTokenRef.current, error);
         console.warn("[LivingSeerahWorld] runtime fallback:", error);
         setFailed(true);
         callbacksRef.current.onUnavailable();
@@ -1221,6 +1291,12 @@ export function LivingSeerahWorld({
       disposed = true;
       runtimeRef.current = null;
       runtime.stop();
+      // Eye P02: the runtime has now released the scene and the bridge has
+      // finalized its ledger. Hand the measured report to the page core.
+      const report = bridgeRef.current?.report ?? null;
+      observerRef.current?.sceneUnloaded(loadTokenRef.current, report);
+      bridgeRef.current = null;
+      loadTokenRef.current = "";
       const diagWindow = window as unknown as Record<string, unknown>;
       if (diagWindow.__seerahWorldDiag) delete diagWindow.__seerahWorldDiag;
     };

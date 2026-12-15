@@ -28,18 +28,39 @@ import {
   markSceneVisited,
   resolveArrival,
 } from "@/visual-golden/components/seerah/world/WorldTravel";
+import { rewriteWorldNavigation } from "@/visual-golden/universe/navigation";
+import type { WorldCore } from "@/visual-golden/universe/world-core";
 import styles from "./SeerahWorldPage.module.css";
 
 interface SeerahWorldPageProps {
   /** P01: reuse the working world under the opt-in universe shell. */
   basePath?: "/seerah/world" | "/seerah/universe";
   universeShell?: boolean;
+  /** Eye P02: page-owned lifecycle core (universe shell only). */
+  worldCore?: WorldCore;
 }
 
-export function SeerahWorldPage({ basePath = "/seerah/world", universeShell = false }: SeerahWorldPageProps) {
+export function SeerahWorldPage({
+  basePath = "/seerah/world",
+  universeShell = false,
+  worldCore,
+}: SeerahWorldPageProps) {
   const search = useSearch();
   const [, navigate] = useLocation();
   const recordReadingProgress = useInstitution((state) => state.recordReadingProgress);
+
+  /**
+   * Travel URLs are authored against the legacy route. Inside the universe
+   * shell they must keep both the route and the explicit opt-in flag, or the
+   * visitor silently falls back to `/seerah/world` on the first gate.
+   */
+  const navigationContext = useMemo(() => ({ basePath, universeShell }), [basePath, universeShell]);
+  const navigateWorld = useCallback(
+    (url: string) => {
+      navigate(rewriteWorldNavigation(url, navigationContext));
+    },
+    [navigate, navigationContext],
+  );
 
   const requestedSceneId = useMemo(
     () => new URLSearchParams(search).get("scene") ?? DEFAULT_WORLD_SCENE.id,
@@ -140,13 +161,13 @@ export function SeerahWorldPage({ basePath = "/seerah/world", universeShell = fa
     // real pose; scenes without a direct edge open on their entry point.
     const travel = buildTravelUrl(scene.id, sceneId);
     if (travel) {
-      navigate(basePath === "/seerah/world" ? travel : travel.replace("/seerah/world", basePath));
+      navigate(rewriteWorldNavigation(travel, navigationContext));
       return;
     }
     const params = new URLSearchParams(search);
     params.set("scene", sceneId);
     params.delete("from");
-    navigate(`${basePath}?${params.toString()}`, { replace: true });
+    navigate(rewriteWorldNavigation(`${basePath}?${params.toString()}`, navigationContext), { replace: true });
   };
 
   /** Move the traveller to another authored vantage point of this world. */
@@ -157,7 +178,7 @@ export function SeerahWorldPage({ basePath = "/seerah/world", universeShell = fa
     // An arrival pose belongs to the journey that brought the traveller in;
     // choosing a vantage point explicitly releases it.
     params.delete("from");
-    navigate(`${basePath}?${params.toString()}`);
+    navigate(rewriteWorldNavigation(`${basePath}?${params.toString()}`, navigationContext));
   };
 
   /** Persist the visit locally so the station log can show the route. */
@@ -217,7 +238,8 @@ export function SeerahWorldPage({ basePath = "/seerah/world", universeShell = fa
           onSceneVisited={handleSceneVisited}
           onExit={backToReading}
           onUnavailable={handleUnavailable}
-          onNavigate={navigate}
+          onNavigate={navigateWorld}
+          observer={worldCore}
         />
       </Suspense>
 

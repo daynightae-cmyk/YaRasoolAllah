@@ -1,0 +1,3834 @@
+{
+  "base": "http://127.0.0.1:3200",
+  "checks": [
+    {
+      "name": "world core reaches ready on the universe route",
+      "pass": true,
+      "detail": {
+        "phase": "ready",
+        "sceneId": "badr-valley",
+        "previousSceneId": null,
+        "activeToken": "badr-valley#1",
+        "generation": 1,
+        "loadCount": 1,
+        "readyCount": 1,
+        "unloadCount": 0,
+        "errorCount": 0,
+        "startedAt": 1797308169130,
+        "readyAt": 1797308170404,
+        "unloadedAt": null,
+        "disposedAt": null,
+        "readyLatencyMs": 1274,
+        "lastError": null,
+        "lastReport": null,
+        "disposals": [],
+        "origin": {
+          "sceneId": "badr-valley",
+          "samples": 4,
+          "travelledMeters": 0,
+          "maxDistanceMeters": 48,
+          "lastDistanceMeters": 48,
+          "thresholdMeters": 4096,
+          "rebases": 0,
+          "lastRebaseDistanceMeters": 0,
+          "origin": {
+            "x": 0,
+            "z": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "universe route and flag are preserved on entry",
+      "pass": true,
+      "detail": {
+        "pathname": "/seerah/universe",
+        "universe": "1"
+      }
+    },
+    {
+      "name": "one WebGL world is mounted",
+      "pass": true,
+      "detail": {
+        "canvasCount": 2,
+        "runtime": "running"
+      }
+    },
+    {
+      "name": "floating origin measures a real runtime displacement",
+      "pass": true,
+      "detail": {
+        "teleportProbe": {
+          "from": {
+            "x": 0,
+            "z": 47.92
+          },
+          "to": {
+            "x": -80,
+            "z": 0
+          },
+          "travelledBefore": 0.0799999999999983
+        },
+        "travelledDelta": 93.48881377580763,
+        "walked": {
+          "sceneId": "badr-valley",
+          "samples": 16,
+          "travelledMeters": 93.56881377580763,
+          "maxDistanceMeters": 80.27348193025914,
+          "lastDistanceMeters": 80.27348193025914,
+          "thresholdMeters": 4096,
+          "rebases": 0,
+          "lastRebaseDistanceMeters": 0,
+          "origin": {
+            "x": 0,
+            "z": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "origin policy is declared and rebases honestly reported",
+      "pass": true,
+      "detail": {
+        "sceneId": "badr-valley",
+        "samples": 16,
+        "travelledMeters": 93.56881377580763,
+        "maxDistanceMeters": 80.27348193025914,
+        "lastDistanceMeters": 80.27348193025914,
+        "thresholdMeters": 4096,
+        "rebases": 0,
+        "lastRebaseDistanceMeters": 0,
+        "origin": {
+          "x": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "name": "player coordinates are published from the scene anchor",
+      "pass": true,
+      "detail": {
+        "lat": "23.780000",
+        "lng": "38.789212",
+        "precision": "landmark"
+      }
+    },
+    {
+      "name": "Badr coordinates stay on the Badr anchor",
+      "pass": true,
+      "detail": {
+        "lat": 23.78,
+        "lng": 38.789212
+      }
+    },
+    {
+      "name": "station log exposes the authored travel gate",
+      "pass": true,
+      "detail": "درب الصحراء ومعسكر القوافلممر صحراوي يربط بيئات السيرة ومعسكر قوافل على جانب الط"
+    },
+    {
+      "name": "in-world travel keeps /seerah/universe and universe=1",
+      "pass": true,
+      "detail": {
+        "pathname": "/seerah/universe",
+        "universe": "1",
+        "scene": "desert-camp"
+      }
+    },
+    {
+      "name": "first scene unload emitted a disposal report",
+      "pass": true,
+      "detail": {
+        "sceneId": "badr-valley",
+        "trackedResources": 58,
+        "disposedResources": 58,
+        "failedDisposals": 0,
+        "memoryAtStart": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0
+        },
+        "memoryAtEnd": {
+          "geometries": 0,
+          "textures": 1,
+          "programs": 8
+        },
+        "residualGeometries": 0,
+        "residualTextures": 1,
+        "framesRendered": 23,
+        "peakDrawCalls": 453,
+        "peakTriangles": 361515,
+        "durationMs": 22000,
+        "clean": false,
+        "lastError": null
+      }
+    },
+    {
+      "name": "un-anchored scene publishes no coordinate claim",
+      "pass": true,
+      "detail": {
+        "geoLat": null,
+        "geoLng": null,
+        "precision": null
+      }
+    },
+    {
+      "name": "disposal report accounts for tracked resources",
+      "pass": true,
+      "detail": {
+        "sceneId": "badr-valley",
+        "trackedResources": 58,
+        "disposedResources": 58,
+        "failedDisposals": 0,
+        "memoryAtStart": {
+          "geometries": 0,
+          "textures": 0,
+          "programs": 0
+        },
+        "memoryAtEnd": {
+          "geometries": 0,
+          "textures": 1,
+          "programs": 8
+        },
+        "residualGeometries": 0,
+        "residualTextures": 1,
+        "framesRendered": 23,
+        "peakDrawCalls": 453,
+        "peakTriangles": 361515,
+        "durationMs": 22000,
+        "clean": false,
+        "lastError": null
+      }
+    },
+    {
+      "name": "disposal report returns GPU geometries to the baseline",
+      "pass": true,
+      "detail": {
+        "residualGeometries": 0,
+        "memoryEnd": {
+          "geometries": 0,
+          "textures": 1,
+          "programs": 8
+        }
+      }
+    },
+    {
+      "name": "dock exposes the authored Uhud scene",
+      "pass": true,
+      "detail": "جبل أحد"
+    },
+    {
+      "name": "dock travel keeps /seerah/universe and universe=1",
+      "pass": true,
+      "detail": {
+        "pathname": "/seerah/universe",
+        "universe": "1",
+        "scene": "uhud-mountain"
+      }
+    },
+    {
+      "name": "second scene unload emitted a second disposal report",
+      "pass": true,
+      "detail": [
+        {
+          "sceneId": "badr-valley",
+          "tracked": 58,
+          "disposed": 58,
+          "residualGeometries": 0,
+          "residualTextures": 1,
+          "clean": false
+        },
+        {
+          "sceneId": "desert-camp",
+          "tracked": 65,
+          "disposed": 65,
+          "residualGeometries": 0,
+          "residualTextures": 1,
+          "clean": false
+        }
+      ]
+    },
+    {
+      "name": "leaving the shell disposes the world core",
+      "pass": true,
+      "detail": {
+        "phase": "disposed",
+        "sceneId": "uhud-mountain",
+        "previousSceneId": "desert-camp",
+        "activeToken": "uhud-mountain#3",
+        "generation": 3,
+        "loadCount": 3,
+        "readyCount": 3,
+        "unloadCount": 3,
+        "errorCount": 0,
+        "startedAt": 1797308198423,
+        "readyAt": 1797308198994,
+        "unloadedAt": 1797308211428,
+        "disposedAt": 1797308211430,
+        "readyLatencyMs": 571,
+        "lastError": null,
+        "lastReport": {
+          "sceneId": "uhud-mountain",
+          "trackedResources": 55,
+          "disposedResources": 55,
+          "failedDisposals": 0,
+          "memoryAtStart": {
+            "geometries": 0,
+            "textures": 0,
+            "programs": 0
+          },
+          "memoryAtEnd": {
+            "geometries": 0,
+            "textures": 1,
+            "programs": 8
+          },
+          "residualGeometries": 0,
+          "residualTextures": 1,
+          "framesRendered": 15,
+          "peakDrawCalls": 204,
+          "peakTriangles": 215567,
+          "durationMs": 13005,
+          "clean": false,
+          "lastError": null
+        },
+        "disposals": [
+          {
+            "sceneId": "badr-valley",
+            "trackedResources": 58,
+            "disposedResources": 58,
+            "failedDisposals": 0,
+            "memoryAtStart": {
+              "geometries": 0,
+              "textures": 0,
+              "programs": 0
+            },
+            "memoryAtEnd": {
+              "geometries": 0,
+              "textures": 1,
+              "programs": 8
+            },
+            "residualGeometries": 0,
+            "residualTextures": 1,
+            "framesRendered": 23,
+            "peakDrawCalls": 453,
+            "peakTriangles": 361515,
+            "durationMs": 22000,
+            "clean": false,
+            "lastError": null
+          },
+          {
+            "sceneId": "desert-camp",
+            "trackedResources": 65,
+            "disposedResources": 65,
+            "failedDisposals": 0,
+            "memoryAtStart": {
+              "geometries": 0,
+              "textures": 0,
+              "programs": 0
+            },
+            "memoryAtEnd": {
+              "geometries": 0,
+              "textures": 1,
+              "programs": 6
+            },
+            "residualGeometries": 0,
+            "residualTextures": 1,
+            "framesRendered": 8,
+            "peakDrawCalls": 461,
+            "peakTriangles": 306874,
+            "durationMs": 7256,
+            "clean": false,
+            "lastError": null
+          },
+          {
+            "sceneId": "uhud-mountain",
+            "trackedResources": 55,
+            "disposedResources": 55,
+            "failedDisposals": 0,
+            "memoryAtStart": {
+              "geometries": 0,
+              "textures": 0,
+              "programs": 0
+            },
+            "memoryAtEnd": {
+              "geometries": 0,
+              "textures": 1,
+              "programs": 8
+            },
+            "residualGeometries": 0,
+            "residualTextures": 1,
+            "framesRendered": 15,
+            "peakDrawCalls": 204,
+            "peakTriangles": 215567,
+            "durationMs": 13005,
+            "clean": false,
+            "lastError": null
+          }
+        ],
+        "origin": {
+          "sceneId": "uhud-mountain",
+          "samples": 13,
+          "travelledMeters": 0,
+          "maxDistanceMeters": 73.53910524340095,
+          "lastDistanceMeters": 73.53910524340095,
+          "thresholdMeters": 4096,
+          "rebases": 0,
+          "lastRebaseDistanceMeters": 0,
+          "origin": {
+            "x": 0,
+            "z": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "every loaded scene was unloaded",
+      "pass": true,
+      "detail": {
+        "loads": 3,
+        "unloads": 3
+      }
+    },
+    {
+      "name": "shell diagnostics are removed after exit",
+      "pass": true,
+      "detail": {
+        "diagnostics": false,
+        "pathname": "/seerah"
+      }
+    },
+    {
+      "name": "lifecycle event log captured load/ready/unload",
+      "pass": true,
+      "detail": [
+        "load-started",
+        "scene-ready",
+        "origin-measured",
+        "scene-unloaded",
+        "load-started",
+        "scene-ready",
+        "scene-unloaded",
+        "load-started",
+        "scene-ready",
+        "scene-unloaded",
+        "disposed"
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "phases": {
+    "initial": {
+      "href": "http://127.0.0.1:3200/seerah/universe?universe=1&scene=badr-valley&view=entry&diag=1",
+      "pathname": "/seerah/universe",
+      "universe": "1",
+      "scene": "badr-valley",
+      "canvasCount": 2,
+      "core": {
+        "phase": "ready",
+        "sceneId": "badr-valley",
+        "previousSceneId": null,
+        "activeToken": "badr-valley#1",
+        "generation": 1,
+        "loadCount": 1,
+        "readyCount": 1,
+        "unloadCount": 0,
+        "errorCount": 0,
+        "startedAt": 1797308169130,
+        "readyAt": 1797308170404,
+        "unloadedAt": null,
+        "disposedAt": null,
+        "readyLatencyMs": 1274,
+        "lastError": null,
+        "lastReport": null,
+        "disposals": [],
+        "origin": {
+          "sceneId": "badr-valley",
+          "samples": 4,
+          "travelledMeters": 0,
+          "maxDistanceMeters": 48,
+          "lastDistanceMeters": 48,
+          "thresholdMeters": 4096,
+          "rebases": 0,
+          "lastRebaseDistanceMeters": 0,
+          "origin": {
+            "x": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "load-started",
+          "at": 1797308169130,
+          "snapshot": {
+            "phase": "loading",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 0,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": null,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": null,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "scene-ready",
+          "at": 1797308170404,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "origin-measured",
+          "at": 1797308175792,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 4,
+              "travelledMeters": 0,
+              "maxDistanceMeters": 48,
+              "lastDistanceMeters": 48,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "4",
+        "worldRoadLength": "221",
+        "worldLandmarkCount": "5",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/1",
+        "worldLivingProps": "0/2",
+        "worldDetailCount": "1605",
+        "worldDetailBreakdown": "810:579:216",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "48.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-badr-desert",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "46",
+        "worldAmbientVisible": "46",
+        "worldAmbientFallbacks": "46",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "448",
+        "worldAmbientFrameMs": "",
+        "worldEnvPhase": "morning",
+        "worldEnvHour": "9.40",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "0.67",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "25.9",
+        "worldEnvVisibility": "155",
+        "worldEnvSunElevation": "42.1",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "ماء الوادي يلمع في السكون",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "48.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoLat": "23.779567",
+        "worldGeoLng": "38.790000",
+        "worldGeoPrecision": "landmark"
+      }
+    },
+    "walkBefore": {
+      "href": "http://127.0.0.1:3200/seerah/universe?universe=1&scene=badr-valley&view=entry&diag=1",
+      "pathname": "/seerah/universe",
+      "universe": "1",
+      "scene": "badr-valley",
+      "canvasCount": 2,
+      "core": {
+        "phase": "ready",
+        "sceneId": "badr-valley",
+        "previousSceneId": null,
+        "activeToken": "badr-valley#1",
+        "generation": 1,
+        "loadCount": 1,
+        "readyCount": 1,
+        "unloadCount": 0,
+        "errorCount": 0,
+        "startedAt": 1797308169130,
+        "readyAt": 1797308170404,
+        "unloadedAt": null,
+        "disposedAt": null,
+        "readyLatencyMs": 1274,
+        "lastError": null,
+        "lastReport": null,
+        "disposals": [],
+        "origin": {
+          "sceneId": "badr-valley",
+          "samples": 10,
+          "travelledMeters": 0,
+          "maxDistanceMeters": 48,
+          "lastDistanceMeters": 48,
+          "thresholdMeters": 4096,
+          "rebases": 0,
+          "lastRebaseDistanceMeters": 0,
+          "origin": {
+            "x": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "load-started",
+          "at": 1797308169130,
+          "snapshot": {
+            "phase": "loading",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 0,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": null,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": null,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "scene-ready",
+          "at": 1797308170404,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "origin-measured",
+          "at": 1797308175792,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 4,
+              "travelledMeters": 0,
+              "maxDistanceMeters": 48,
+              "lastDistanceMeters": 48,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "4",
+        "worldRoadLength": "221",
+        "worldLandmarkCount": "5",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "1/1",
+        "worldLivingProps": "1/2",
+        "worldDetailCount": "1605",
+        "worldDetailBreakdown": "810:579:216",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "48.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-badr-desert",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "46",
+        "worldAmbientVisible": "46",
+        "worldAmbientFallbacks": "46",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "448",
+        "worldAmbientFrameMs": "",
+        "worldEnvPhase": "morning",
+        "worldEnvHour": "9.40",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "1.50",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "27.2",
+        "worldEnvVisibility": "155",
+        "worldEnvSunElevation": "42.2",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "ماء الوادي يلمع في السكون",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "48.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoLat": "23.779567",
+        "worldGeoLng": "38.790000",
+        "worldGeoPrecision": "landmark",
+        "worldImportedPropsFailed": "0",
+        "worldLivingPropsFailed": "0"
+      }
+    },
+    "walkAfter": {
+      "href": "http://127.0.0.1:3200/seerah/universe?universe=1&scene=badr-valley&view=entry&diag=1",
+      "pathname": "/seerah/universe",
+      "universe": "1",
+      "scene": "badr-valley",
+      "canvasCount": 2,
+      "core": {
+        "phase": "ready",
+        "sceneId": "badr-valley",
+        "previousSceneId": null,
+        "activeToken": "badr-valley#1",
+        "generation": 1,
+        "loadCount": 1,
+        "readyCount": 1,
+        "unloadCount": 0,
+        "errorCount": 0,
+        "startedAt": 1797308169130,
+        "readyAt": 1797308170404,
+        "unloadedAt": null,
+        "disposedAt": null,
+        "readyLatencyMs": 1274,
+        "lastError": null,
+        "lastReport": null,
+        "disposals": [],
+        "origin": {
+          "sceneId": "badr-valley",
+          "samples": 10,
+          "travelledMeters": 0,
+          "maxDistanceMeters": 48,
+          "lastDistanceMeters": 48,
+          "thresholdMeters": 4096,
+          "rebases": 0,
+          "lastRebaseDistanceMeters": 0,
+          "origin": {
+            "x": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "load-started",
+          "at": 1797308169130,
+          "snapshot": {
+            "phase": "loading",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 0,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": null,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": null,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "scene-ready",
+          "at": 1797308170404,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "origin-measured",
+          "at": 1797308175792,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 4,
+              "travelledMeters": 0,
+              "maxDistanceMeters": 48,
+              "lastDistanceMeters": 48,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "4",
+        "worldRoadLength": "221",
+        "worldLandmarkCount": "5",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "1/1",
+        "worldLivingProps": "2/2",
+        "worldDetailCount": "1605",
+        "worldDetailBreakdown": "810:579:216",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "48.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-badr-desert",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "46",
+        "worldAmbientVisible": "46",
+        "worldAmbientFallbacks": "46",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "448",
+        "worldAmbientFrameMs": "",
+        "worldEnvPhase": "morning",
+        "worldEnvHour": "9.40",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "1.50",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "27.2",
+        "worldEnvVisibility": "155",
+        "worldEnvSunElevation": "42.2",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "ماء الوادي يلمع في السكون",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "48.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoLat": "23.779567",
+        "worldGeoLng": "38.790000",
+        "worldGeoPrecision": "landmark",
+        "worldImportedPropsFailed": "0",
+        "worldLivingPropsFailed": "0"
+      }
+    },
+    "teleportProbe": {
+      "from": {
+        "x": 0,
+        "z": 47.92
+      },
+      "to": {
+        "x": -80,
+        "z": 0
+      },
+      "travelledBefore": 0.0799999999999983
+    },
+    "beforeTeleport": {
+      "href": "http://127.0.0.1:3200/seerah/universe?universe=1&scene=badr-valley&view=entry&diag=1",
+      "pathname": "/seerah/universe",
+      "universe": "1",
+      "scene": "badr-valley",
+      "canvasCount": 2,
+      "core": {
+        "phase": "ready",
+        "sceneId": "badr-valley",
+        "previousSceneId": null,
+        "activeToken": "badr-valley#1",
+        "generation": 1,
+        "loadCount": 1,
+        "readyCount": 1,
+        "unloadCount": 0,
+        "errorCount": 0,
+        "startedAt": 1797308169130,
+        "readyAt": 1797308170404,
+        "unloadedAt": null,
+        "disposedAt": null,
+        "readyLatencyMs": 1274,
+        "lastError": null,
+        "lastReport": null,
+        "disposals": [],
+        "origin": {
+          "sceneId": "badr-valley",
+          "samples": 13,
+          "travelledMeters": 0.0799999999999983,
+          "maxDistanceMeters": 48,
+          "lastDistanceMeters": 47.92,
+          "thresholdMeters": 4096,
+          "rebases": 0,
+          "lastRebaseDistanceMeters": 0,
+          "origin": {
+            "x": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "load-started",
+          "at": 1797308169130,
+          "snapshot": {
+            "phase": "loading",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 0,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": null,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": null,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "scene-ready",
+          "at": 1797308170404,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "origin-measured",
+          "at": 1797308175792,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 4,
+              "travelledMeters": 0,
+              "maxDistanceMeters": 48,
+              "lastDistanceMeters": 48,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "4",
+        "worldRoadLength": "221",
+        "worldLandmarkCount": "5",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "1/1",
+        "worldLivingProps": "2/2",
+        "worldDetailCount": "1605",
+        "worldDetailBreakdown": "810:579:216",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "47.92",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-badr-desert",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "46",
+        "worldAmbientVisible": "46",
+        "worldAmbientFallbacks": "46",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "453",
+        "worldAmbientFrameMs": "",
+        "worldEnvPhase": "morning",
+        "worldEnvHour": "9.41",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "1.73",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "27.8",
+        "worldEnvVisibility": "155",
+        "worldEnvSunElevation": "42.2",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "ماء الوادي يلمع في السكون",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "48.0",
+        "worldOriginTravelled": "0.1",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoLat": "23.779567",
+        "worldGeoLng": "38.790000",
+        "worldGeoPrecision": "landmark",
+        "worldImportedPropsFailed": "0",
+        "worldLivingPropsFailed": "0"
+      }
+    },
+    "afterTeleport": {
+      "href": "http://127.0.0.1:3200/seerah/universe?universe=1&scene=badr-valley&view=entry&diag=1",
+      "pathname": "/seerah/universe",
+      "universe": "1",
+      "scene": "badr-valley",
+      "canvasCount": 2,
+      "core": {
+        "phase": "ready",
+        "sceneId": "badr-valley",
+        "previousSceneId": null,
+        "activeToken": "badr-valley#1",
+        "generation": 1,
+        "loadCount": 1,
+        "readyCount": 1,
+        "unloadCount": 0,
+        "errorCount": 0,
+        "startedAt": 1797308169130,
+        "readyAt": 1797308170404,
+        "unloadedAt": null,
+        "disposedAt": null,
+        "readyLatencyMs": 1274,
+        "lastError": null,
+        "lastReport": null,
+        "disposals": [],
+        "origin": {
+          "sceneId": "badr-valley",
+          "samples": 16,
+          "travelledMeters": 93.56881377580763,
+          "maxDistanceMeters": 80.27348193025914,
+          "lastDistanceMeters": 80.27348193025914,
+          "thresholdMeters": 4096,
+          "rebases": 0,
+          "lastRebaseDistanceMeters": 0,
+          "origin": {
+            "x": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "load-started",
+          "at": 1797308169130,
+          "snapshot": {
+            "phase": "loading",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 0,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": null,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": null,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "scene-ready",
+          "at": 1797308170404,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "origin-measured",
+          "at": 1797308175792,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 4,
+              "travelledMeters": 0,
+              "maxDistanceMeters": 48,
+              "lastDistanceMeters": 48,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "4",
+        "worldRoadLength": "221",
+        "worldLandmarkCount": "5",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "1/1",
+        "worldLivingProps": "2/2",
+        "worldDetailCount": "1605",
+        "worldDetailBreakdown": "810:579:216",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "-80.27",
+        "worldPlayerZ": "0.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-badr-desert",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "46",
+        "worldAmbientVisible": "46",
+        "worldAmbientFallbacks": "46",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "185",
+        "worldAmbientFrameMs": "",
+        "worldEnvPhase": "morning",
+        "worldEnvHour": "9.41",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "1.88",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "28.3",
+        "worldEnvVisibility": "155",
+        "worldEnvSunElevation": "42.2",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "ماء الوادي يلمع في السكون",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "80.3",
+        "worldOriginTravelled": "93.6",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoLat": "23.780000",
+        "worldGeoLng": "38.789212",
+        "worldGeoPrecision": "landmark",
+        "worldImportedPropsFailed": "0",
+        "worldLivingPropsFailed": "0"
+      }
+    },
+    "afterStationTravel": {
+      "href": "http://127.0.0.1:3200/seerah/universe?scene=desert-camp&from=badr-valley&universe=1",
+      "pathname": "/seerah/universe",
+      "universe": "1",
+      "scene": "desert-camp",
+      "canvasCount": 2,
+      "core": {
+        "phase": "ready",
+        "sceneId": "desert-camp",
+        "previousSceneId": "badr-valley",
+        "activeToken": "desert-camp#2",
+        "generation": 2,
+        "loadCount": 2,
+        "readyCount": 2,
+        "unloadCount": 1,
+        "errorCount": 0,
+        "startedAt": 1797308191150,
+        "readyAt": 1797308191776,
+        "unloadedAt": null,
+        "disposedAt": null,
+        "readyLatencyMs": 626,
+        "lastError": null,
+        "lastReport": {
+          "sceneId": "badr-valley",
+          "trackedResources": 58,
+          "disposedResources": 58,
+          "failedDisposals": 0,
+          "memoryAtStart": {
+            "geometries": 0,
+            "textures": 0,
+            "programs": 0
+          },
+          "memoryAtEnd": {
+            "geometries": 0,
+            "textures": 1,
+            "programs": 8
+          },
+          "residualGeometries": 0,
+          "residualTextures": 1,
+          "framesRendered": 23,
+          "peakDrawCalls": 453,
+          "peakTriangles": 361515,
+          "durationMs": 22000,
+          "clean": false,
+          "lastError": null
+        },
+        "disposals": [
+          {
+            "sceneId": "badr-valley",
+            "trackedResources": 58,
+            "disposedResources": 58,
+            "failedDisposals": 0,
+            "memoryAtStart": {
+              "geometries": 0,
+              "textures": 0,
+              "programs": 0
+            },
+            "memoryAtEnd": {
+              "geometries": 0,
+              "textures": 1,
+              "programs": 8
+            },
+            "residualGeometries": 0,
+            "residualTextures": 1,
+            "framesRendered": 23,
+            "peakDrawCalls": 453,
+            "peakTriangles": 361515,
+            "durationMs": 22000,
+            "clean": false,
+            "lastError": null
+          }
+        ],
+        "origin": {
+          "sceneId": "desert-camp",
+          "samples": 4,
+          "travelledMeters": 0,
+          "maxDistanceMeters": 70.71067811865476,
+          "lastDistanceMeters": 70.71067811865476,
+          "thresholdMeters": 4096,
+          "rebases": 0,
+          "lastRebaseDistanceMeters": 0,
+          "origin": {
+            "x": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "load-started",
+          "at": 1797308169130,
+          "snapshot": {
+            "phase": "loading",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 0,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": null,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": null,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "scene-ready",
+          "at": 1797308170404,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "origin-measured",
+          "at": 1797308175792,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 4,
+              "travelledMeters": 0,
+              "maxDistanceMeters": 48,
+              "lastDistanceMeters": 48,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "scene-unloaded",
+          "at": 1797308191130,
+          "snapshot": {
+            "phase": "unloaded",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 1,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": 1797308191130,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": {
+              "sceneId": "badr-valley",
+              "trackedResources": 58,
+              "disposedResources": 58,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 8
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 23,
+              "peakDrawCalls": 453,
+              "peakTriangles": 361515,
+              "durationMs": 22000,
+              "clean": false,
+              "lastError": null
+            },
+            "disposals": [
+              {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              }
+            ],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 22,
+              "travelledMeters": 93.56881377580763,
+              "maxDistanceMeters": 80.27348193025914,
+              "lastDistanceMeters": 80.27348193025914,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "load-started",
+          "at": 1797308191150,
+          "snapshot": {
+            "phase": "loading",
+            "sceneId": "desert-camp",
+            "previousSceneId": "badr-valley",
+            "activeToken": "desert-camp#2",
+            "generation": 2,
+            "loadCount": 2,
+            "readyCount": 1,
+            "unloadCount": 1,
+            "errorCount": 0,
+            "startedAt": 1797308191150,
+            "readyAt": null,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": null,
+            "lastError": null,
+            "lastReport": {
+              "sceneId": "badr-valley",
+              "trackedResources": 58,
+              "disposedResources": 58,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 8
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 23,
+              "peakDrawCalls": 453,
+              "peakTriangles": 361515,
+              "durationMs": 22000,
+              "clean": false,
+              "lastError": null
+            },
+            "disposals": [
+              {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              }
+            ],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 22,
+              "travelledMeters": 93.56881377580763,
+              "maxDistanceMeters": 80.27348193025914,
+              "lastDistanceMeters": 80.27348193025914,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "scene-ready",
+          "at": 1797308191776,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "desert-camp",
+            "previousSceneId": "badr-valley",
+            "activeToken": "desert-camp#2",
+            "generation": 2,
+            "loadCount": 2,
+            "readyCount": 2,
+            "unloadCount": 1,
+            "errorCount": 0,
+            "startedAt": 1797308191150,
+            "readyAt": 1797308191776,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 626,
+            "lastError": null,
+            "lastReport": {
+              "sceneId": "badr-valley",
+              "trackedResources": 58,
+              "disposedResources": 58,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 8
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 23,
+              "peakDrawCalls": 453,
+              "peakTriangles": 361515,
+              "durationMs": 22000,
+              "clean": false,
+              "lastError": null
+            },
+            "disposals": [
+              {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              }
+            ],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 22,
+              "travelledMeters": 93.56881377580763,
+              "maxDistanceMeters": 80.27348193025914,
+              "lastDistanceMeters": 80.27348193025914,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "9",
+        "worldRoadLength": "505",
+        "worldLandmarkCount": "6",
+        "worldViewpoint": "arrival",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingProps": "6/6",
+        "worldDetailCount": "1525",
+        "worldDetailBreakdown": "690:645:190",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "-50.00",
+        "worldPlayerZ": "-50.00",
+        "worldPlayerYaw": "-2.356",
+        "worldAmbientState": "ready",
+        "worldLivingPropsFailed": "0",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-desert",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "28",
+        "worldAmbientVisible": "28",
+        "worldAmbientFallbacks": "28",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "459",
+        "worldAmbientFrameMs": "",
+        "worldEnvPhase": "afternoon",
+        "worldEnvHour": "16.40",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "1.08",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "26.2",
+        "worldEnvVisibility": "165",
+        "worldEnvSunElevation": "20.4",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "طيور الصحراء تعود مع آخر الضوء",
+        "worldVitalityBirds": "16",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "70.7",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00"
+      }
+    },
+    "afterDockTravel": {
+      "href": "http://127.0.0.1:3200/seerah/universe?scene=uhud-mountain&from=desert-camp&universe=1",
+      "pathname": "/seerah/universe",
+      "universe": "1",
+      "scene": "uhud-mountain",
+      "canvasCount": 2,
+      "core": {
+        "phase": "ready",
+        "sceneId": "uhud-mountain",
+        "previousSceneId": "desert-camp",
+        "activeToken": "uhud-mountain#3",
+        "generation": 3,
+        "loadCount": 3,
+        "readyCount": 3,
+        "unloadCount": 2,
+        "errorCount": 0,
+        "startedAt": 1797308198423,
+        "readyAt": 1797308198994,
+        "unloadedAt": null,
+        "disposedAt": null,
+        "readyLatencyMs": 571,
+        "lastError": null,
+        "lastReport": {
+          "sceneId": "desert-camp",
+          "trackedResources": 65,
+          "disposedResources": 65,
+          "failedDisposals": 0,
+          "memoryAtStart": {
+            "geometries": 0,
+            "textures": 0,
+            "programs": 0
+          },
+          "memoryAtEnd": {
+            "geometries": 0,
+            "textures": 1,
+            "programs": 6
+          },
+          "residualGeometries": 0,
+          "residualTextures": 1,
+          "framesRendered": 8,
+          "peakDrawCalls": 461,
+          "peakTriangles": 306874,
+          "durationMs": 7256,
+          "clean": false,
+          "lastError": null
+        },
+        "disposals": [
+          {
+            "sceneId": "badr-valley",
+            "trackedResources": 58,
+            "disposedResources": 58,
+            "failedDisposals": 0,
+            "memoryAtStart": {
+              "geometries": 0,
+              "textures": 0,
+              "programs": 0
+            },
+            "memoryAtEnd": {
+              "geometries": 0,
+              "textures": 1,
+              "programs": 8
+            },
+            "residualGeometries": 0,
+            "residualTextures": 1,
+            "framesRendered": 23,
+            "peakDrawCalls": 453,
+            "peakTriangles": 361515,
+            "durationMs": 22000,
+            "clean": false,
+            "lastError": null
+          },
+          {
+            "sceneId": "desert-camp",
+            "trackedResources": 65,
+            "disposedResources": 65,
+            "failedDisposals": 0,
+            "memoryAtStart": {
+              "geometries": 0,
+              "textures": 0,
+              "programs": 0
+            },
+            "memoryAtEnd": {
+              "geometries": 0,
+              "textures": 1,
+              "programs": 6
+            },
+            "residualGeometries": 0,
+            "residualTextures": 1,
+            "framesRendered": 8,
+            "peakDrawCalls": 461,
+            "peakTriangles": 306874,
+            "durationMs": 7256,
+            "clean": false,
+            "lastError": null
+          }
+        ],
+        "origin": {
+          "sceneId": "uhud-mountain",
+          "samples": 4,
+          "travelledMeters": 0,
+          "maxDistanceMeters": 73.53910524340095,
+          "lastDistanceMeters": 73.53910524340095,
+          "thresholdMeters": 4096,
+          "rebases": 0,
+          "lastRebaseDistanceMeters": 0,
+          "origin": {
+            "x": 0,
+            "z": 0
+          }
+        }
+      },
+      "events": [
+        {
+          "type": "load-started",
+          "at": 1797308169130,
+          "snapshot": {
+            "phase": "loading",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 0,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": null,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": null,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "scene-ready",
+          "at": 1797308170404,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": null
+          }
+        },
+        {
+          "type": "origin-measured",
+          "at": 1797308175792,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 0,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": null,
+            "disposals": [],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 4,
+              "travelledMeters": 0,
+              "maxDistanceMeters": 48,
+              "lastDistanceMeters": 48,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "scene-unloaded",
+          "at": 1797308191130,
+          "snapshot": {
+            "phase": "unloaded",
+            "sceneId": "badr-valley",
+            "previousSceneId": null,
+            "activeToken": "badr-valley#1",
+            "generation": 1,
+            "loadCount": 1,
+            "readyCount": 1,
+            "unloadCount": 1,
+            "errorCount": 0,
+            "startedAt": 1797308169130,
+            "readyAt": 1797308170404,
+            "unloadedAt": 1797308191130,
+            "disposedAt": null,
+            "readyLatencyMs": 1274,
+            "lastError": null,
+            "lastReport": {
+              "sceneId": "badr-valley",
+              "trackedResources": 58,
+              "disposedResources": 58,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 8
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 23,
+              "peakDrawCalls": 453,
+              "peakTriangles": 361515,
+              "durationMs": 22000,
+              "clean": false,
+              "lastError": null
+            },
+            "disposals": [
+              {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              }
+            ],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 22,
+              "travelledMeters": 93.56881377580763,
+              "maxDistanceMeters": 80.27348193025914,
+              "lastDistanceMeters": 80.27348193025914,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "load-started",
+          "at": 1797308191150,
+          "snapshot": {
+            "phase": "loading",
+            "sceneId": "desert-camp",
+            "previousSceneId": "badr-valley",
+            "activeToken": "desert-camp#2",
+            "generation": 2,
+            "loadCount": 2,
+            "readyCount": 1,
+            "unloadCount": 1,
+            "errorCount": 0,
+            "startedAt": 1797308191150,
+            "readyAt": null,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": null,
+            "lastError": null,
+            "lastReport": {
+              "sceneId": "badr-valley",
+              "trackedResources": 58,
+              "disposedResources": 58,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 8
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 23,
+              "peakDrawCalls": 453,
+              "peakTriangles": 361515,
+              "durationMs": 22000,
+              "clean": false,
+              "lastError": null
+            },
+            "disposals": [
+              {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              }
+            ],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 22,
+              "travelledMeters": 93.56881377580763,
+              "maxDistanceMeters": 80.27348193025914,
+              "lastDistanceMeters": 80.27348193025914,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "scene-ready",
+          "at": 1797308191776,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "desert-camp",
+            "previousSceneId": "badr-valley",
+            "activeToken": "desert-camp#2",
+            "generation": 2,
+            "loadCount": 2,
+            "readyCount": 2,
+            "unloadCount": 1,
+            "errorCount": 0,
+            "startedAt": 1797308191150,
+            "readyAt": 1797308191776,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 626,
+            "lastError": null,
+            "lastReport": {
+              "sceneId": "badr-valley",
+              "trackedResources": 58,
+              "disposedResources": 58,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 8
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 23,
+              "peakDrawCalls": 453,
+              "peakTriangles": 361515,
+              "durationMs": 22000,
+              "clean": false,
+              "lastError": null
+            },
+            "disposals": [
+              {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              }
+            ],
+            "origin": {
+              "sceneId": "badr-valley",
+              "samples": 22,
+              "travelledMeters": 93.56881377580763,
+              "maxDistanceMeters": 80.27348193025914,
+              "lastDistanceMeters": 80.27348193025914,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "scene-unloaded",
+          "at": 1797308198406,
+          "snapshot": {
+            "phase": "unloaded",
+            "sceneId": "desert-camp",
+            "previousSceneId": "badr-valley",
+            "activeToken": "desert-camp#2",
+            "generation": 2,
+            "loadCount": 2,
+            "readyCount": 2,
+            "unloadCount": 2,
+            "errorCount": 0,
+            "startedAt": 1797308191150,
+            "readyAt": 1797308191776,
+            "unloadedAt": 1797308198406,
+            "disposedAt": null,
+            "readyLatencyMs": 626,
+            "lastError": null,
+            "lastReport": {
+              "sceneId": "desert-camp",
+              "trackedResources": 65,
+              "disposedResources": 65,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 6
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 8,
+              "peakDrawCalls": 461,
+              "peakTriangles": 306874,
+              "durationMs": 7256,
+              "clean": false,
+              "lastError": null
+            },
+            "disposals": [
+              {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              },
+              {
+                "sceneId": "desert-camp",
+                "trackedResources": 65,
+                "disposedResources": 65,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 6
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 8,
+                "peakDrawCalls": 461,
+                "peakTriangles": 306874,
+                "durationMs": 7256,
+                "clean": false,
+                "lastError": null
+              }
+            ],
+            "origin": {
+              "sceneId": "desert-camp",
+              "samples": 7,
+              "travelledMeters": 0,
+              "maxDistanceMeters": 70.71067811865476,
+              "lastDistanceMeters": 70.71067811865476,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "load-started",
+          "at": 1797308198423,
+          "snapshot": {
+            "phase": "loading",
+            "sceneId": "uhud-mountain",
+            "previousSceneId": "desert-camp",
+            "activeToken": "uhud-mountain#3",
+            "generation": 3,
+            "loadCount": 3,
+            "readyCount": 2,
+            "unloadCount": 2,
+            "errorCount": 0,
+            "startedAt": 1797308198423,
+            "readyAt": null,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": null,
+            "lastError": null,
+            "lastReport": {
+              "sceneId": "desert-camp",
+              "trackedResources": 65,
+              "disposedResources": 65,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 6
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 8,
+              "peakDrawCalls": 461,
+              "peakTriangles": 306874,
+              "durationMs": 7256,
+              "clean": false,
+              "lastError": null
+            },
+            "disposals": [
+              {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              },
+              {
+                "sceneId": "desert-camp",
+                "trackedResources": 65,
+                "disposedResources": 65,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 6
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 8,
+                "peakDrawCalls": 461,
+                "peakTriangles": 306874,
+                "durationMs": 7256,
+                "clean": false,
+                "lastError": null
+              }
+            ],
+            "origin": {
+              "sceneId": "desert-camp",
+              "samples": 7,
+              "travelledMeters": 0,
+              "maxDistanceMeters": 70.71067811865476,
+              "lastDistanceMeters": 70.71067811865476,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        },
+        {
+          "type": "scene-ready",
+          "at": 1797308198994,
+          "snapshot": {
+            "phase": "ready",
+            "sceneId": "uhud-mountain",
+            "previousSceneId": "desert-camp",
+            "activeToken": "uhud-mountain#3",
+            "generation": 3,
+            "loadCount": 3,
+            "readyCount": 3,
+            "unloadCount": 2,
+            "errorCount": 0,
+            "startedAt": 1797308198423,
+            "readyAt": 1797308198994,
+            "unloadedAt": null,
+            "disposedAt": null,
+            "readyLatencyMs": 571,
+            "lastError": null,
+            "lastReport": {
+              "sceneId": "desert-camp",
+              "trackedResources": 65,
+              "disposedResources": 65,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 6
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 8,
+              "peakDrawCalls": 461,
+              "peakTriangles": 306874,
+              "durationMs": 7256,
+              "clean": false,
+              "lastError": null
+            },
+            "disposals": [
+              {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              },
+              {
+                "sceneId": "desert-camp",
+                "trackedResources": 65,
+                "disposedResources": 65,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 6
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 8,
+                "peakDrawCalls": 461,
+                "peakTriangles": 306874,
+                "durationMs": 7256,
+                "clean": false,
+                "lastError": null
+              }
+            ],
+            "origin": {
+              "sceneId": "desert-camp",
+              "samples": 7,
+              "travelledMeters": 0,
+              "maxDistanceMeters": 70.71067811865476,
+              "lastDistanceMeters": 70.71067811865476,
+              "thresholdMeters": 4096,
+              "rebases": 0,
+              "lastRebaseDistanceMeters": 0,
+              "origin": {
+                "x": 0,
+                "z": 0
+              }
+            }
+          }
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "4",
+        "worldRoadLength": "275",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "arrival",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingProps": "0/0",
+        "worldDetailCount": "1282",
+        "worldDetailBreakdown": "753:346:183",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "52.00",
+        "worldPlayerZ": "-52.00",
+        "worldPlayerYaw": "2.356",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "34",
+        "worldAmbientVisible": "34",
+        "worldAmbientFallbacks": "34",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "202",
+        "worldAmbientFrameMs": "",
+        "worldEnvPhase": "morning",
+        "worldEnvHour": "8.30",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "0.67",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "25.9",
+        "worldEnvVisibility": "195",
+        "worldEnvSunElevation": "32.3",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "الحرة ساكنة تحت الشمس",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "73.5",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoLat": "24.506969",
+        "worldGeoLng": "39.613213",
+        "worldGeoPrecision": "landmark"
+      }
+    },
+    "final": {
+      "href": "http://127.0.0.1:3200/seerah?chapter=battles-conquests&event=uhud",
+      "pathname": "/seerah",
+      "diagnostics": false,
+      "final": {
+        "snapshot": {
+          "phase": "disposed",
+          "sceneId": "uhud-mountain",
+          "previousSceneId": "desert-camp",
+          "activeToken": "uhud-mountain#3",
+          "generation": 3,
+          "loadCount": 3,
+          "readyCount": 3,
+          "unloadCount": 3,
+          "errorCount": 0,
+          "startedAt": 1797308198423,
+          "readyAt": 1797308198994,
+          "unloadedAt": 1797308211428,
+          "disposedAt": 1797308211430,
+          "readyLatencyMs": 571,
+          "lastError": null,
+          "lastReport": {
+            "sceneId": "uhud-mountain",
+            "trackedResources": 55,
+            "disposedResources": 55,
+            "failedDisposals": 0,
+            "memoryAtStart": {
+              "geometries": 0,
+              "textures": 0,
+              "programs": 0
+            },
+            "memoryAtEnd": {
+              "geometries": 0,
+              "textures": 1,
+              "programs": 8
+            },
+            "residualGeometries": 0,
+            "residualTextures": 1,
+            "framesRendered": 15,
+            "peakDrawCalls": 204,
+            "peakTriangles": 215567,
+            "durationMs": 13005,
+            "clean": false,
+            "lastError": null
+          },
+          "disposals": [
+            {
+              "sceneId": "badr-valley",
+              "trackedResources": 58,
+              "disposedResources": 58,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 8
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 23,
+              "peakDrawCalls": 453,
+              "peakTriangles": 361515,
+              "durationMs": 22000,
+              "clean": false,
+              "lastError": null
+            },
+            {
+              "sceneId": "desert-camp",
+              "trackedResources": 65,
+              "disposedResources": 65,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 6
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 8,
+              "peakDrawCalls": 461,
+              "peakTriangles": 306874,
+              "durationMs": 7256,
+              "clean": false,
+              "lastError": null
+            },
+            {
+              "sceneId": "uhud-mountain",
+              "trackedResources": 55,
+              "disposedResources": 55,
+              "failedDisposals": 0,
+              "memoryAtStart": {
+                "geometries": 0,
+                "textures": 0,
+                "programs": 0
+              },
+              "memoryAtEnd": {
+                "geometries": 0,
+                "textures": 1,
+                "programs": 8
+              },
+              "residualGeometries": 0,
+              "residualTextures": 1,
+              "framesRendered": 15,
+              "peakDrawCalls": 204,
+              "peakTriangles": 215567,
+              "durationMs": 13005,
+              "clean": false,
+              "lastError": null
+            }
+          ],
+          "origin": {
+            "sceneId": "uhud-mountain",
+            "samples": 13,
+            "travelledMeters": 0,
+            "maxDistanceMeters": 73.53910524340095,
+            "lastDistanceMeters": 73.53910524340095,
+            "thresholdMeters": 4096,
+            "rebases": 0,
+            "lastRebaseDistanceMeters": 0,
+            "origin": {
+              "x": 0,
+              "z": 0
+            }
+          }
+        },
+        "events": [
+          {
+            "type": "load-started",
+            "at": 1797308169130,
+            "snapshot": {
+              "phase": "loading",
+              "sceneId": "badr-valley",
+              "previousSceneId": null,
+              "activeToken": "badr-valley#1",
+              "generation": 1,
+              "loadCount": 1,
+              "readyCount": 0,
+              "unloadCount": 0,
+              "errorCount": 0,
+              "startedAt": 1797308169130,
+              "readyAt": null,
+              "unloadedAt": null,
+              "disposedAt": null,
+              "readyLatencyMs": null,
+              "lastError": null,
+              "lastReport": null,
+              "disposals": [],
+              "origin": null
+            }
+          },
+          {
+            "type": "scene-ready",
+            "at": 1797308170404,
+            "snapshot": {
+              "phase": "ready",
+              "sceneId": "badr-valley",
+              "previousSceneId": null,
+              "activeToken": "badr-valley#1",
+              "generation": 1,
+              "loadCount": 1,
+              "readyCount": 1,
+              "unloadCount": 0,
+              "errorCount": 0,
+              "startedAt": 1797308169130,
+              "readyAt": 1797308170404,
+              "unloadedAt": null,
+              "disposedAt": null,
+              "readyLatencyMs": 1274,
+              "lastError": null,
+              "lastReport": null,
+              "disposals": [],
+              "origin": null
+            }
+          },
+          {
+            "type": "origin-measured",
+            "at": 1797308175792,
+            "snapshot": {
+              "phase": "ready",
+              "sceneId": "badr-valley",
+              "previousSceneId": null,
+              "activeToken": "badr-valley#1",
+              "generation": 1,
+              "loadCount": 1,
+              "readyCount": 1,
+              "unloadCount": 0,
+              "errorCount": 0,
+              "startedAt": 1797308169130,
+              "readyAt": 1797308170404,
+              "unloadedAt": null,
+              "disposedAt": null,
+              "readyLatencyMs": 1274,
+              "lastError": null,
+              "lastReport": null,
+              "disposals": [],
+              "origin": {
+                "sceneId": "badr-valley",
+                "samples": 4,
+                "travelledMeters": 0,
+                "maxDistanceMeters": 48,
+                "lastDistanceMeters": 48,
+                "thresholdMeters": 4096,
+                "rebases": 0,
+                "lastRebaseDistanceMeters": 0,
+                "origin": {
+                  "x": 0,
+                  "z": 0
+                }
+              }
+            }
+          },
+          {
+            "type": "scene-unloaded",
+            "at": 1797308191130,
+            "snapshot": {
+              "phase": "unloaded",
+              "sceneId": "badr-valley",
+              "previousSceneId": null,
+              "activeToken": "badr-valley#1",
+              "generation": 1,
+              "loadCount": 1,
+              "readyCount": 1,
+              "unloadCount": 1,
+              "errorCount": 0,
+              "startedAt": 1797308169130,
+              "readyAt": 1797308170404,
+              "unloadedAt": 1797308191130,
+              "disposedAt": null,
+              "readyLatencyMs": 1274,
+              "lastError": null,
+              "lastReport": {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              },
+              "disposals": [
+                {
+                  "sceneId": "badr-valley",
+                  "trackedResources": 58,
+                  "disposedResources": 58,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 8
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 23,
+                  "peakDrawCalls": 453,
+                  "peakTriangles": 361515,
+                  "durationMs": 22000,
+                  "clean": false,
+                  "lastError": null
+                }
+              ],
+              "origin": {
+                "sceneId": "badr-valley",
+                "samples": 22,
+                "travelledMeters": 93.56881377580763,
+                "maxDistanceMeters": 80.27348193025914,
+                "lastDistanceMeters": 80.27348193025914,
+                "thresholdMeters": 4096,
+                "rebases": 0,
+                "lastRebaseDistanceMeters": 0,
+                "origin": {
+                  "x": 0,
+                  "z": 0
+                }
+              }
+            }
+          },
+          {
+            "type": "load-started",
+            "at": 1797308191150,
+            "snapshot": {
+              "phase": "loading",
+              "sceneId": "desert-camp",
+              "previousSceneId": "badr-valley",
+              "activeToken": "desert-camp#2",
+              "generation": 2,
+              "loadCount": 2,
+              "readyCount": 1,
+              "unloadCount": 1,
+              "errorCount": 0,
+              "startedAt": 1797308191150,
+              "readyAt": null,
+              "unloadedAt": null,
+              "disposedAt": null,
+              "readyLatencyMs": null,
+              "lastError": null,
+              "lastReport": {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              },
+              "disposals": [
+                {
+                  "sceneId": "badr-valley",
+                  "trackedResources": 58,
+                  "disposedResources": 58,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 8
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 23,
+                  "peakDrawCalls": 453,
+                  "peakTriangles": 361515,
+                  "durationMs": 22000,
+                  "clean": false,
+                  "lastError": null
+                }
+              ],
+              "origin": {
+                "sceneId": "badr-valley",
+                "samples": 22,
+                "travelledMeters": 93.56881377580763,
+                "maxDistanceMeters": 80.27348193025914,
+                "lastDistanceMeters": 80.27348193025914,
+                "thresholdMeters": 4096,
+                "rebases": 0,
+                "lastRebaseDistanceMeters": 0,
+                "origin": {
+                  "x": 0,
+                  "z": 0
+                }
+              }
+            }
+          },
+          {
+            "type": "scene-ready",
+            "at": 1797308191776,
+            "snapshot": {
+              "phase": "ready",
+              "sceneId": "desert-camp",
+              "previousSceneId": "badr-valley",
+              "activeToken": "desert-camp#2",
+              "generation": 2,
+              "loadCount": 2,
+              "readyCount": 2,
+              "unloadCount": 1,
+              "errorCount": 0,
+              "startedAt": 1797308191150,
+              "readyAt": 1797308191776,
+              "unloadedAt": null,
+              "disposedAt": null,
+              "readyLatencyMs": 626,
+              "lastError": null,
+              "lastReport": {
+                "sceneId": "badr-valley",
+                "trackedResources": 58,
+                "disposedResources": 58,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 23,
+                "peakDrawCalls": 453,
+                "peakTriangles": 361515,
+                "durationMs": 22000,
+                "clean": false,
+                "lastError": null
+              },
+              "disposals": [
+                {
+                  "sceneId": "badr-valley",
+                  "trackedResources": 58,
+                  "disposedResources": 58,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 8
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 23,
+                  "peakDrawCalls": 453,
+                  "peakTriangles": 361515,
+                  "durationMs": 22000,
+                  "clean": false,
+                  "lastError": null
+                }
+              ],
+              "origin": {
+                "sceneId": "badr-valley",
+                "samples": 22,
+                "travelledMeters": 93.56881377580763,
+                "maxDistanceMeters": 80.27348193025914,
+                "lastDistanceMeters": 80.27348193025914,
+                "thresholdMeters": 4096,
+                "rebases": 0,
+                "lastRebaseDistanceMeters": 0,
+                "origin": {
+                  "x": 0,
+                  "z": 0
+                }
+              }
+            }
+          },
+          {
+            "type": "scene-unloaded",
+            "at": 1797308198406,
+            "snapshot": {
+              "phase": "unloaded",
+              "sceneId": "desert-camp",
+              "previousSceneId": "badr-valley",
+              "activeToken": "desert-camp#2",
+              "generation": 2,
+              "loadCount": 2,
+              "readyCount": 2,
+              "unloadCount": 2,
+              "errorCount": 0,
+              "startedAt": 1797308191150,
+              "readyAt": 1797308191776,
+              "unloadedAt": 1797308198406,
+              "disposedAt": null,
+              "readyLatencyMs": 626,
+              "lastError": null,
+              "lastReport": {
+                "sceneId": "desert-camp",
+                "trackedResources": 65,
+                "disposedResources": 65,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 6
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 8,
+                "peakDrawCalls": 461,
+                "peakTriangles": 306874,
+                "durationMs": 7256,
+                "clean": false,
+                "lastError": null
+              },
+              "disposals": [
+                {
+                  "sceneId": "badr-valley",
+                  "trackedResources": 58,
+                  "disposedResources": 58,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 8
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 23,
+                  "peakDrawCalls": 453,
+                  "peakTriangles": 361515,
+                  "durationMs": 22000,
+                  "clean": false,
+                  "lastError": null
+                },
+                {
+                  "sceneId": "desert-camp",
+                  "trackedResources": 65,
+                  "disposedResources": 65,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 6
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 8,
+                  "peakDrawCalls": 461,
+                  "peakTriangles": 306874,
+                  "durationMs": 7256,
+                  "clean": false,
+                  "lastError": null
+                }
+              ],
+              "origin": {
+                "sceneId": "desert-camp",
+                "samples": 7,
+                "travelledMeters": 0,
+                "maxDistanceMeters": 70.71067811865476,
+                "lastDistanceMeters": 70.71067811865476,
+                "thresholdMeters": 4096,
+                "rebases": 0,
+                "lastRebaseDistanceMeters": 0,
+                "origin": {
+                  "x": 0,
+                  "z": 0
+                }
+              }
+            }
+          },
+          {
+            "type": "load-started",
+            "at": 1797308198423,
+            "snapshot": {
+              "phase": "loading",
+              "sceneId": "uhud-mountain",
+              "previousSceneId": "desert-camp",
+              "activeToken": "uhud-mountain#3",
+              "generation": 3,
+              "loadCount": 3,
+              "readyCount": 2,
+              "unloadCount": 2,
+              "errorCount": 0,
+              "startedAt": 1797308198423,
+              "readyAt": null,
+              "unloadedAt": null,
+              "disposedAt": null,
+              "readyLatencyMs": null,
+              "lastError": null,
+              "lastReport": {
+                "sceneId": "desert-camp",
+                "trackedResources": 65,
+                "disposedResources": 65,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 6
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 8,
+                "peakDrawCalls": 461,
+                "peakTriangles": 306874,
+                "durationMs": 7256,
+                "clean": false,
+                "lastError": null
+              },
+              "disposals": [
+                {
+                  "sceneId": "badr-valley",
+                  "trackedResources": 58,
+                  "disposedResources": 58,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 8
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 23,
+                  "peakDrawCalls": 453,
+                  "peakTriangles": 361515,
+                  "durationMs": 22000,
+                  "clean": false,
+                  "lastError": null
+                },
+                {
+                  "sceneId": "desert-camp",
+                  "trackedResources": 65,
+                  "disposedResources": 65,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 6
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 8,
+                  "peakDrawCalls": 461,
+                  "peakTriangles": 306874,
+                  "durationMs": 7256,
+                  "clean": false,
+                  "lastError": null
+                }
+              ],
+              "origin": {
+                "sceneId": "desert-camp",
+                "samples": 7,
+                "travelledMeters": 0,
+                "maxDistanceMeters": 70.71067811865476,
+                "lastDistanceMeters": 70.71067811865476,
+                "thresholdMeters": 4096,
+                "rebases": 0,
+                "lastRebaseDistanceMeters": 0,
+                "origin": {
+                  "x": 0,
+                  "z": 0
+                }
+              }
+            }
+          },
+          {
+            "type": "scene-ready",
+            "at": 1797308198994,
+            "snapshot": {
+              "phase": "ready",
+              "sceneId": "uhud-mountain",
+              "previousSceneId": "desert-camp",
+              "activeToken": "uhud-mountain#3",
+              "generation": 3,
+              "loadCount": 3,
+              "readyCount": 3,
+              "unloadCount": 2,
+              "errorCount": 0,
+              "startedAt": 1797308198423,
+              "readyAt": 1797308198994,
+              "unloadedAt": null,
+              "disposedAt": null,
+              "readyLatencyMs": 571,
+              "lastError": null,
+              "lastReport": {
+                "sceneId": "desert-camp",
+                "trackedResources": 65,
+                "disposedResources": 65,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 6
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 8,
+                "peakDrawCalls": 461,
+                "peakTriangles": 306874,
+                "durationMs": 7256,
+                "clean": false,
+                "lastError": null
+              },
+              "disposals": [
+                {
+                  "sceneId": "badr-valley",
+                  "trackedResources": 58,
+                  "disposedResources": 58,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 8
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 23,
+                  "peakDrawCalls": 453,
+                  "peakTriangles": 361515,
+                  "durationMs": 22000,
+                  "clean": false,
+                  "lastError": null
+                },
+                {
+                  "sceneId": "desert-camp",
+                  "trackedResources": 65,
+                  "disposedResources": 65,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 6
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 8,
+                  "peakDrawCalls": 461,
+                  "peakTriangles": 306874,
+                  "durationMs": 7256,
+                  "clean": false,
+                  "lastError": null
+                }
+              ],
+              "origin": {
+                "sceneId": "desert-camp",
+                "samples": 7,
+                "travelledMeters": 0,
+                "maxDistanceMeters": 70.71067811865476,
+                "lastDistanceMeters": 70.71067811865476,
+                "thresholdMeters": 4096,
+                "rebases": 0,
+                "lastRebaseDistanceMeters": 0,
+                "origin": {
+                  "x": 0,
+                  "z": 0
+                }
+              }
+            }
+          },
+          {
+            "type": "scene-unloaded",
+            "at": 1797308211428,
+            "snapshot": {
+              "phase": "unloaded",
+              "sceneId": "uhud-mountain",
+              "previousSceneId": "desert-camp",
+              "activeToken": "uhud-mountain#3",
+              "generation": 3,
+              "loadCount": 3,
+              "readyCount": 3,
+              "unloadCount": 3,
+              "errorCount": 0,
+              "startedAt": 1797308198423,
+              "readyAt": 1797308198994,
+              "unloadedAt": 1797308211428,
+              "disposedAt": null,
+              "readyLatencyMs": 571,
+              "lastError": null,
+              "lastReport": {
+                "sceneId": "uhud-mountain",
+                "trackedResources": 55,
+                "disposedResources": 55,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 15,
+                "peakDrawCalls": 204,
+                "peakTriangles": 215567,
+                "durationMs": 13005,
+                "clean": false,
+                "lastError": null
+              },
+              "disposals": [
+                {
+                  "sceneId": "badr-valley",
+                  "trackedResources": 58,
+                  "disposedResources": 58,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 8
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 23,
+                  "peakDrawCalls": 453,
+                  "peakTriangles": 361515,
+                  "durationMs": 22000,
+                  "clean": false,
+                  "lastError": null
+                },
+                {
+                  "sceneId": "desert-camp",
+                  "trackedResources": 65,
+                  "disposedResources": 65,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 6
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 8,
+                  "peakDrawCalls": 461,
+                  "peakTriangles": 306874,
+                  "durationMs": 7256,
+                  "clean": false,
+                  "lastError": null
+                },
+                {
+                  "sceneId": "uhud-mountain",
+                  "trackedResources": 55,
+                  "disposedResources": 55,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 8
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 15,
+                  "peakDrawCalls": 204,
+                  "peakTriangles": 215567,
+                  "durationMs": 13005,
+                  "clean": false,
+                  "lastError": null
+                }
+              ],
+              "origin": {
+                "sceneId": "uhud-mountain",
+                "samples": 13,
+                "travelledMeters": 0,
+                "maxDistanceMeters": 73.53910524340095,
+                "lastDistanceMeters": 73.53910524340095,
+                "thresholdMeters": 4096,
+                "rebases": 0,
+                "lastRebaseDistanceMeters": 0,
+                "origin": {
+                  "x": 0,
+                  "z": 0
+                }
+              }
+            }
+          },
+          {
+            "type": "disposed",
+            "at": 1797308211430,
+            "snapshot": {
+              "phase": "disposed",
+              "sceneId": "uhud-mountain",
+              "previousSceneId": "desert-camp",
+              "activeToken": "uhud-mountain#3",
+              "generation": 3,
+              "loadCount": 3,
+              "readyCount": 3,
+              "unloadCount": 3,
+              "errorCount": 0,
+              "startedAt": 1797308198423,
+              "readyAt": 1797308198994,
+              "unloadedAt": 1797308211428,
+              "disposedAt": 1797308211430,
+              "readyLatencyMs": 571,
+              "lastError": null,
+              "lastReport": {
+                "sceneId": "uhud-mountain",
+                "trackedResources": 55,
+                "disposedResources": 55,
+                "failedDisposals": 0,
+                "memoryAtStart": {
+                  "geometries": 0,
+                  "textures": 0,
+                  "programs": 0
+                },
+                "memoryAtEnd": {
+                  "geometries": 0,
+                  "textures": 1,
+                  "programs": 8
+                },
+                "residualGeometries": 0,
+                "residualTextures": 1,
+                "framesRendered": 15,
+                "peakDrawCalls": 204,
+                "peakTriangles": 215567,
+                "durationMs": 13005,
+                "clean": false,
+                "lastError": null
+              },
+              "disposals": [
+                {
+                  "sceneId": "badr-valley",
+                  "trackedResources": 58,
+                  "disposedResources": 58,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 8
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 23,
+                  "peakDrawCalls": 453,
+                  "peakTriangles": 361515,
+                  "durationMs": 22000,
+                  "clean": false,
+                  "lastError": null
+                },
+                {
+                  "sceneId": "desert-camp",
+                  "trackedResources": 65,
+                  "disposedResources": 65,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 6
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 8,
+                  "peakDrawCalls": 461,
+                  "peakTriangles": 306874,
+                  "durationMs": 7256,
+                  "clean": false,
+                  "lastError": null
+                },
+                {
+                  "sceneId": "uhud-mountain",
+                  "trackedResources": 55,
+                  "disposedResources": 55,
+                  "failedDisposals": 0,
+                  "memoryAtStart": {
+                    "geometries": 0,
+                    "textures": 0,
+                    "programs": 0
+                  },
+                  "memoryAtEnd": {
+                    "geometries": 0,
+                    "textures": 1,
+                    "programs": 8
+                  },
+                  "residualGeometries": 0,
+                  "residualTextures": 1,
+                  "framesRendered": 15,
+                  "peakDrawCalls": 204,
+                  "peakTriangles": 215567,
+                  "durationMs": 13005,
+                  "clean": false,
+                  "lastError": null
+                }
+              ],
+              "origin": {
+                "sceneId": "uhud-mountain",
+                "samples": 13,
+                "travelledMeters": 0,
+                "maxDistanceMeters": 73.53910524340095,
+                "lastDistanceMeters": 73.53910524340095,
+                "thresholdMeters": 4096,
+                "rebases": 0,
+                "lastRebaseDistanceMeters": 0,
+                "origin": {
+                  "x": 0,
+                  "z": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "screenshotErrors": [],
+  "passed": true
+}

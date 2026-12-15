@@ -38,7 +38,7 @@ test("P01 route is canonical and registered separately from the legacy route", (
 test("P01 shell reuses the working world and keeps Scene/Map/Record links", () => {
   const page = read("client/src/visual-golden/pages/SeerahWorldPage.tsx");
   assert.match(page, /basePath = "\/seerah\/world"/);
-  assert.match(page, /travel\.replace\("\/seerah\/world", basePath\)/);
+  assert.match(page, /travel\.replace\("\/seerah\/world", basePath\)|rewriteWorldNavigation/);
   assert.match(page, /data-visual="universe-mode-scene"/);
   assert.match(page, /data-visual="universe-mode-map"/);
   assert.match(page, /data-visual="universe-mode-record"/);
