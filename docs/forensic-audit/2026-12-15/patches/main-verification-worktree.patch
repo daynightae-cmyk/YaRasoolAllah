@@ -1,0 +1,232 @@
+diff --git a/client/src/visual-golden/components/seerah/world/WorldSceneRegistry.ts b/client/src/visual-golden/components/seerah/world/WorldSceneRegistry.ts
+index 4ef6a30a..a18da1fb 100644
+--- a/client/src/visual-golden/components/seerah/world/WorldSceneRegistry.ts
++++ b/client/src/visual-golden/components/seerah/world/WorldSceneRegistry.ts
+@@ -17,6 +17,8 @@ import * as THREE from "three";
+ import type { WorldSceneConfig, WorldInteractionPoint, WorldAudioZone, WorldParticleSystemConfig } from "./world-types";
+ import { getTerrainScene } from "@/visual-golden/services/seerah-terrain";
+ import { getGhazawatScene } from "@/visual-golden/services/seerah-ghazawat";
++import badrValleyManifest from "../../../../../../scene-packages/badr-valley/scene.manifest.json";
++import { sceneManifestToWorldScene } from "./scene-manifest-adapter";
+ 
+ export type { WorldSceneConfig } from "./world-types";
+ 
+@@ -376,196 +378,10 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
+ 
+ /* ============================================================
+  * SCENE 2: Badr Valley (Campaign Environment)
++ * Authored in scene-packages/badr-valley/scene.manifest.json (P03).
++ * The manifest is the source; this export is the validated runtime view.
+  * ============================================================ */
+-export const SCENE_BADR_VALLEY: WorldSceneConfig = {
+-  id: "badr-valley",
+-  nameAr: "وادي بدر",
+-  descriptionAr: "وادي بين تلال رملية، وماء قريب، ومطر ليلة المعركة. أول مواجهة كبرى في تاريخ الدولة.",
+-  seed: 20261123,
+-  biome: "wadi",
+-  bounds: { width: 180, depth: 180, height: 40 },
+-  // Clear morning in the valley; the day climbs while the traveller walks.
+-  environment: { startHour: 9.4, cycleMinutes: 46, climate: "arid" },
+-  skyColor: "#2c2214",
+-  fogColor: "#42331d",
+-  fogNear: 38,
+-  fogFar: 155,
+-  sunPosition: new THREE.Vector3(-30, 50, 20),
+-  sunColor: "#ffdf9e",
+-  sunIntensity: 2.5,
+-  groundColor: "#8f7355",
+-  groundRoughness: 0.92,
+-  groundMetalness: 0,
+-  rockColor: "#6e5a45",
+-  // Surrounding mountain formations that frame the broad valley — distinct
+-  // from Khandaq's narrow trench. Artistic reconstruction.
+-  authoredMountains: [
+-    { x: -88, z: 0, height: 44, width: 70, falloff: 2.2, ridgeAngle: 1.57, ridgeStretch: 3 },
+-    { x: 88, z: 0, height: 40, width: 78, falloff: 2.2, ridgeAngle: 1.57, ridgeStretch: 3 },
+-    { x: 0, z: -88, height: 34, width: 90, falloff: 2.6 },
+-    // A SECOND, broader and lower ridge layered against the far wall (both
+-    // inside the terrain bounds): the overlapping, differently-shaped far
+-    // ranges give the horizon a real background layer with depth instead of
+-    // one flat wall of rock. Lower + gentler falloff reads as further away.
+-    { x: -45, z: -84, height: 20, width: 150, falloff: 3.4 },
+-    { x: 55, z: -85, height: 24, width: 160, falloff: 3.2 },
+-  ],
+-  // A broad valley (not a trench): spawn at the southern mouth looking down
+-  // the wadi floor toward the wells and the far hills.
+-  entryPosition: new THREE.Vector3(0, 2, 48),
+-  entryYaw: 0,
+-  wadiProfile: { halfWidth: 32, wallWidth: 16, wallSlope: 0.45, depth: 2 },
+-  // ---- ROAD NETWORK ----
+-  // The valley floor road runs between the springs, the wells and the pass
+-  // out of the wadi; short trails climb to the ridge viewpoints.
+-  paths: [
+-    { points: [[0, 48], [0, 20], [3, 0], [8, -15], [0, -40], [-35, -58], [-70, -66]], width: 4.4 },
+-    { points: [[0, 48], [0, 62], [0, 75]], width: 3.2 },
+-    { points: [[0, 20], [-6, 17], [-12, 15]], kind: "footpath" },
+-    { points: [[3, 0], [-1, -3], [-5, -5]], kind: "footpath" },
+-  ],
+-  // ---- LANDMARKS ----
+-  landmarks: [
+-    { id: "lm-badr-marker", kind: "waypoint-cairn", position: new THREE.Vector3(3, 2, 2), radius: 1.3 },
+-    { id: "lm-badr-grove", kind: "palm-grove", position: new THREE.Vector3(-26, 2, 30), radius: 12, count: 5 },
+-    { id: "lm-badr-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(26, 2, -26), radius: 9, count: 7 },
+-    // FOREGROUND: two small boulder clusters off the road at the wadi mouth.
+-    // The terrain's scatter rocks never land in the spawn corridor (kept
+-    // clear by design), so the near view had no solid near-mid anchors;
+-    // small authored clusters restore the near → mid → far falloff without
+-    // blocking the road or either trail.
+-    { id: "lm-badr-fore-east", kind: "rock-outcrop", position: new THREE.Vector3(13, 2, 28), radius: 4.5, count: 5 },
+-    { id: "lm-badr-fore-west", kind: "rock-outcrop", position: new THREE.Vector3(-15, 2, 21), radius: 3.6, count: 4 },
+-  ],
+-  exits: [
+-    createInteraction(
+-      "exit-to-reading",
+-      new THREE.Vector3(0, 2, 75),
+-      4,
+-      "transition",
+-      "العودة إلى القراءة",
+-      "الخروج إلى سجل غزوة بدر في قاعدة السيرة",
+-      { type: "event", id: "badr" },
+-    ),
+-    // ---- TRAVEL GATE (back to the desert road) ----
+-    createInteraction(
+-      "gate-to-desert-camp",
+-      new THREE.Vector3(-70, 2, -66),
+-      5,
+-      "transition",
+-      "بوابة درب الصحراء",
+-      "سفر إلى درب الصحراء ومعسكر القوافل، نقطة الانطلاق بين بيئات السيرة.",
+-      { type: "scene", id: "desert-camp" },
+-    ),
+-  ],
+-  interactions: [
+-    createInteraction(
+-      "info-badr-hill",
+-      new THREE.Vector3(-12, 5, 15),
+-      3,
+-      "info",
+-      "مطل العدوة",
+-      "من المرتفع يُدرك معنى «العدوة الدنيا والقصوى» في وصف المصادر، دون نشر للجيوش.",
+-      { type: "event", id: "badr" },
+-    ),
+-    createInteraction(
+-      "info-badr-valley",
+-      new THREE.Vector3(3, 2, 0),
+-      3,
+-      "info",
+-      "قاع الوادي",
+-      "قاع رملي فيه مواضع آبار في المصادر؛ المشهد يشرح التضاريس فقط.",
+-      { type: "event", id: "badr" },
+-    ),
+-    createInteraction(
+-      "info-badr-wells",
+-      new THREE.Vector3(8, 2, -15),
+-      3,
+-      "info",
+-      "جهة الآبار (تخطيطي)",
+-      "منخفضات توحي بمواضع الماء التي ورد ذكرها؛ الترتيب الزمني في الخط الزمني.",
+-      { type: "event", id: "badr" },
+-    ),
+-    createInteraction(
+-      "info-badr-rain",
+-      new THREE.Vector3(-5, 2, -5),
+-      2.5,
+-      "narrative",
+-      "مطر ليلة بدر",
+-      "المصادر تذكر مطرًا ليلة المعركة ثبت به الأقدام؛ تأثير بيئي توضيحي فقط.",
+-      { type: "database", id: "badr" },
+-    ),
+-  ],
+-  audioZones: [
+-    createAudioZone(
+-      "zone-badr-desert",
+-      new THREE.Box3(new THREE.Vector3(-90, 0, -90), new THREE.Vector3(90, 20, 90)),
+-      "ambience-desert-wind",
+-      20,
+-      0,
+-    ),
+-    createAudioZone(
+-      "zone-badr-valley",
+-      new THREE.Box3(new THREE.Vector3(-20, 0, -20), new THREE.Vector3(20, 15, 20)),
+-      "ambience-camp",
+-      15,
+-      5,
+-    ),
+-  ],
+-  lifeEntities: [
+-    // Authored: grazing camels near the wells and palms along the channel,
+-    // clear of the eastern terrace sightline.
+-    { id: "camel-badr-1", animationType: "graze", animationSpeed: 0.4, cullDistance: 100, position: new THREE.Vector3(9, 0, -8) },
+-    { id: "camel-badr-2", animationType: "idle", animationSpeed: 0.5, cullDistance: 100, position: new THREE.Vector3(-7, 0, -20) },
+-    { id: "palm-badr-1", animationType: "sway", animationSpeed: 0.3, cullDistance: 80, position: new THREE.Vector3(-26, 0, 30) },
+-    { id: "palm-badr-2", animationType: "sway", animationSpeed: 0.25, cullDistance: 80, position: new THREE.Vector3(26, 0, 2) },
+-    { id: "palm-badr-3", animationType: "sway", animationSpeed: 0.35, cullDistance: 80, position: new THREE.Vector3(-28, 0, -32) },
+-    // A small supply camp on the left wadi floor, set off the road behind the
+-    // abstract marching column - the logistics tail of a column, not a
+-    // documented army encampment. Tents sway in the wind.
+-    { id: "tent-badr-1", animationType: "sway", animationSpeed: 0.34, cullDistance: 80, position: new THREE.Vector3(-21, 0, -2) },
+-    { id: "tent-badr-2", animationType: "sway", animationSpeed: 0.4, cullDistance: 80, position: new THREE.Vector3(-16, 0, -9) },
+-    // FOREGROUND palms flanking the road at the wadi mouth: the first 15m of
+-    // the view needs a close silhouette so the eye reads depth (near → mid →
+-    // far). Authored INSIDE the spawn camera frustum (±5m lateral) so they
+-    // actually frame the view — 12m+ out used to sit off-frame and the
+-    // foreground read as flat sand.
+-    { id: "palm-badr-4", animationType: "sway", animationSpeed: 0.32, cullDistance: 80, position: new THREE.Vector3(5.5, 0, 38) },
+-    { id: "palm-badr-5", animationType: "sway", animationSpeed: 0.26, cullDistance: 80, position: new THREE.Vector3(-4.5, 0, 33) },
+-  ],
+-  // A small watch-fire beside the supply tents.
+-  props: [
+-    { id: "prop-fire-badr", type: "campfire", position: new THREE.Vector3(-19, 0, -6) },
+-  ],
+-  // The owner's carved relief-map table stands beside the supply camp: the
+-  // campaign's living atlas, carrying an illustrative relief map (never a
+-  // surveyed chart and never a claim about troop positions).
+-  importedProps: [
+-    { id: "badr-living-atlas", kind: "atlas-table", position: new THREE.Vector3(-14.5, 2, -9.5), yaw: 0.7 },
+-  ],
+-  // Distant background animals per the asset contract — far from the camp,
+-  // far from the road, and never depicting the battle itself.
+-  livingProps: [
+-    { id: "lp-badr-horse", kind: "arabian-horse", position: new THREE.Vector3(-24, 2, 16), yaw: 1.1 },
+-    { id: "lp-badr-camel", kind: "camel-dromedary", position: new THREE.Vector3(18, 2, -14), yaw: 2.8 },
+-  ],
+-  particles: [
+-    createParticles(
+-      "badr-sand",
+-      1000,
+-      new THREE.Box3(new THREE.Vector3(-90, 0.5, -90), new THREE.Vector3(90, 12, 90)),
+-      0.06,
+-      new THREE.Color("#c9b890"),
+-      0.3,
+-      new THREE.Vector3(-0.2, 0, -0.1),
+-      0.35,
+-      12,
+-      50,
+-    ),
+-  ],
+-  disclosureAr: "بيئة وادٍ ثلاثية الأبعاد تفسيرية لبدر — إعادة بناء فنية تقريبية تشمل عموداً عسكرياً مجرّداً (بلا وجوه ولا شعارات) بمعسكر إمداد صغير؛ ليست مسحًا موثقًا للجيوش، ولا تمثيلًا لشخصيات، ولا قتالًا ولا لعبًا.",
+-  canonicalRef: { chapterId: "battles-conquests", eventId: "badr" },
+-};
++export const SCENE_BADR_VALLEY: WorldSceneConfig = sceneManifestToWorldScene(badrValleyManifest);
+ 
+ /* ============================================================
+  * SCENE 3: Uhud Mountain (Campaign Environment)
+diff --git a/client/src/visual-golden/components/seerah/world/world-types.ts b/client/src/visual-golden/components/seerah/world/world-types.ts
+index 99d8bf07..c1804f79 100644
+--- a/client/src/visual-golden/components/seerah/world/world-types.ts
++++ b/client/src/visual-golden/components/seerah/world/world-types.ts
+@@ -436,6 +436,14 @@ export interface WorldSceneConfig {
+     chapterId?: string;
+     eventId?: string;
+   };
++  /**
++   * P03: present when this scene was built from a scene-package manifest.
++   * Absence means the scene is still authored in code (migration pending).
++   */
++  manifest?: {
++    id: string;
++    schemaVersion: string;
++  };
+ }
+ 
+ /** Runtime context passed to world systems (mirrors ThreeRuntimeContext). */

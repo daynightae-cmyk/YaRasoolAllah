@@ -1,0 +1,36 @@
+## feat/ingestion-engine-20261213...origin/feat/ingestion-engine-20261213
+ M client/src/App.tsx
+ M client/src/visual-golden/lib/institution/workspace.ts
+ M client/src/visual-golden/lib/public-shell.ts
+ M client/src/visual-golden/pages/SeerahWorldPage.module.css
+ M client/src/visual-golden/pages/SeerahWorldPage.tsx
+ M package.json
+?? .qoder-input-files/
+?? .qoder-input-images/
+?? MASTER_EXECUTION_PROMPT.md
+?? SCORECARD-living-k-20261210-clean.md
+?? artifacts/preview/
+?? artifacts/seerah-runtime-evidence-20261212/
+?? artifacts/visual-parity-main-20261211/
+?? artifacts/visual-parity/kids-yra08-20261212/after-wip-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/before-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/flow-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/flow2-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/interaction-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/preview-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/state-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/v2-report.json
+?? client/lab-figures.html
+?? client/src/visual-golden/pages/SeerahUniversePage.tsx
+?? client/src/visual-golden/services/seerah-universe-shell.ts
+?? docs/audits/
+?? docs/forensic-audit/
+?? docs/seerah-universe/
+?? "e {"
+?? knoux-vision/
+?? references/
+?? run-migrate.ps1
+?? run-seed.ps1
+?? s
+?? scripts/seerah-universe-shell.test.ts
+?? tools/

@@ -1,0 +1,18 @@
+{
+  "track": "T06",
+  "started_at": "2026-12-15T13:48:00+04:00",
+  "finished_at": "2026-12-15T13:50:00+04:00",
+  "commands": [
+    {"cmd": "npm run test:p0", "exit": 1, "output_ref": "evidence/T06/testp0.txt"},
+    {"cmd": "git grep skipped tests", "exit": 0, "output_ref": "evidence/T06/skipped-tests.txt"}
+  ],
+  "findings": [
+    {"id":"F-T06-001","severity":"P0","title":"Multilingual closure test fails: /seerah/universe route undeclared","file":"scripts/multilingual-closure.test.ts:27","evidence":"evidence/T06/testp0.txt#L85","impact":"Route escapes language-switching scrutiny; production risk","fix":"Add /seerah/universe to declared canonical routes or gate it","gate":"npm run test:p0","status":"open"},
+    {"id":"F-T06-002","severity":"P2","title":"Zero skipped tests — good","file":"N/A","evidence":"evidence/T06/skipped-tests.txt","impact":"No test debt hidden behind skip","fix":"Maintain","gate":"npm run test:p0","status":"closed"},
+    {"id":"F-T06-003","severity":"P2","title":"Zero .only tests — good","file":"N/A","evidence":"evidence/T06/skipped-tests.txt","impact":"No accidental focused tests","fix":"Maintain","gate":"npm run test:p0","status":"closed"},
+    {"id":"F-T06-004","severity":"P3","title":"Test suite 1181 tests, 147 suites, 75s — within budget","file":"N/A","evidence":"evidence/T06/testp0.txt#L77","impact":"Dev loop acceptable","fix":"Monitor for regression","gate":"npm run test:p0","status":"closed"}
+  ],
+  "metrics": {"total_tests": 1181, "suites": 147, "pass": 1180, "fail": 1, "skipped": 0, "duration_ms": 75426, "flaky_detected": 0},
+  "unknowns": [],
+  "verdict": "FAIL"
+}

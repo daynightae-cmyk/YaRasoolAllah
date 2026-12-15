@@ -1,0 +1,19 @@
+﻿domain,count_or_state,source,status,evidence,gap,honesty_note
+Quran Arabic text,"114 surahs / 6,236 ayahs",Tanzil Uthmani minimal v1.1,VERIFIED_READ,prod /api/content/surahs + /ayahs; 114/6236,"runtime read proven; full deep contract reported in E-157, not re-run this session",Canonical text must not change
+Quran translations,Yusuf Ali + Pickthall identifiers aligned; QuranEnc NOT_ACQUIRED,staging package / QuranEnc,PARTIAL,E-157 report; validate:sources,production translation ingestion not proven; do not claim QuranEnc live,Rights per edition
+Tafsir,classical targets listed; not all import-ready,_data-staging/02_TAFSIR,NOT_VERIFIED,requirements docs,no current runtime count or import proof,No fabricated tafsir
+Hadith collections,"6 collections (bukhari, muslim, abudawud, tirmidhi, nasai, ibnmajah)",fawazahmed0/hadith-api (Unlicense),VERIFIED_READ,prod /api/content/hadith/collections 200,6 collections served,Do not equate collection count with records
+Hadith records (client corpus),"34,532 source / 34,153 served after 379 empty excluded",client/public/data/hadith/index.json,PARTIAL,historical audit + p0 tests,fullCorpusAvailable=false; DB search returns [],No fabricated grades/chains
+Hadith samples (DB),4 local development samples,development_sample,PARTIAL,prod /api/content/hadith/status,full corpus not in DB; search honesty required,Keep fullCorpusAvailable=false
+Seerah records,"206 (101 events, 58 people, 32 places, 15 sources)",Seerah database,PARTIAL,npm run review:seerah 2026-12-11,"0/206 human signed; 1,527 technical verified; 459 open; 116 N/A; 47 records with open non-human items",No scholarly verification claim
+People / relationships,58 people / relationship graph,seerah data,PARTIAL,review:seerah + /relationships,capture bodyH 1320; no 90/100 verdict,No invented lineage
+Library works,"9,129 works / 9,106 Arabic / 58 categories / 23 languages",OpenITI/Open Library metadata,PARTIAL,historical audit; /api/content/library/search 200,metadata-only; 0 PDF/IIIF; 531 missing Arabic titles reported historically,Truthful availability
+Manuscripts / IIIF,Gallica/QDL providers; 403→502 historical,IIIF providers,BLOCKED_VERIFICATION,historical audit,no fresh IIIF probe this session; do not claim live,Rights and provider limits
+Children adaptations / stories,45 children adaptations; 3 games; 12? media assets,kids data / governance,PARTIAL,validate:sources 45; prod kids page,0 cleared media assets; kids capture error state; material parity open,No gamified worship
+Audio / recitation,MP3Quran catalog; streaming-only,MP3Quran,PARTIAL,historical probe 200; current not re-probed,do not rehost streaming-only audio,Rights
+Media / Noor,candidate reference only; media catalog 10.7MB,media discovery,PARTIAL,build dist; candidate ref,no approved Noor target; 0 cleared media assets,Candidate != approved
+Atlas / timeline,12 locations / 3 routes / 26 stations / 15 events (historical),atlas/seerah data,PARTIAL,historical audit,current parity 72.3 / 73.2; no fresh interaction sweep,No combat/gore
+Knowledge entries,11 entries,knowledge registry,VERIFIED_READ,"prod /api/content/knowledge 200 12,345B",11 entries returned,Source attribution
+Sources governance,"21 sources, 13 rights, 59 works, 150 digital versions, 20 provider policies",source registry,VERIFIED,npm run validate:sources 2026-12-11 PASS,0 rights-cleared audiobooks; 4 review-pending hadith samples; 0 cleared media assets,Rights govern ingestion
+Auth identities,password/passkey/biometric enabled; Google/phone disabled,JWT HS256 + Postgres identity store,PARTIAL,prod /api/auth/methods; health,Google start 501; phone disabled (sms none); persistence lifecycle not directly verified this session,Truthful UI
+Production runtime,/api/health 200 persistence postgres,Vercel + Postgres,VERIFIED_READ,probe 2026-12-11,exact deployment SHA not independently verified (no Vercel token),No write tests in prod

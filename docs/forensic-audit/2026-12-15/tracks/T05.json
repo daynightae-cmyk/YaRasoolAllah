@@ -1,0 +1,20 @@
+{
+  "track": "T05",
+  "started_at": "2026-12-15T13:46:00+04:00",
+  "finished_at": "2026-12-15T13:48:00+04:00",
+  "commands": [
+    {"cmd": "npm run check", "exit": 0, "output_ref": "evidence/T05/check.txt"},
+    {"cmd": "npm run lint", "exit": 0, "output_ref": "evidence/T05/lint.txt"},
+    {"cmd": "git grep code-smells", "exit": 0, "output_ref": "evidence/T05/code-smells.txt"}
+  ],
+  "findings": [
+    {"id":"F-T05-001","severity":"P2","title":"Excessive 'as any' casts in client components","file":"client/src/components/LanguageSwitcher.tsx:64","evidence":"evidence/T05/code-smells.txt#L1","impact":"Type safety gaps; runtime errors possible","fix":"Replace with proper generics or unknown narrowing","gate":"npm run check","status":"open"},
+    {"id":"F-T05-002","severity":"P2","title":"dangerouslySetInnerHTML in chart component","file":"client/src/components/ui/chart.tsx:81","evidence":"evidence/T05/code-smells.txt#L5","impact":"XSS risk if data untrusted","fix":"Use safe SVG rendering or sanitize","gate":"npm run check","status":"open"},
+    {"id":"F-T05-003","severity":"P1","title":"child_process/spawn in build scripts","file":"scripts/acquire/import-youtube-series.ts:1","evidence":"evidence/T05/code-smells.txt#L47","impact":"SSRF/local command execution if inputs tainted","fix":"Validate/sanitize all inputs; use allowlisted commands only","gate":"npm run check","status":"open"},
+    {"id":"F-T05-004","severity":"P3","title":"console.log in production services","file":"client/src/services/autoShareService.ts:314","evidence":"evidence/T05/code-smells.txt#L16","impact":"Info leak; performance noise","fix":"Replace with structured logger","gate":"npm run lint","status":"open"},
+    {"id":"F-T05-005","severity":"P2","title":"No @ts-ignore/@ts-expect-error — good","file":"N/A","evidence":"evidence/T05/code-smells.txt","impact":"Positive: no type suppression","fix":"Maintain","gate":"npm run check","status":"closed"}
+  ],
+  "metrics": {"check_time_sec": 17, "lint_time_sec": 27, "code_smell_lines": 300, "as_any_count": 28, "dangerouslySetInnerHTML_count": 2, "child_process_count": 2, "console_log_count": 12, "todo_fixme_count": 0},
+  "unknowns": [],
+  "verdict": "PASS"
+}

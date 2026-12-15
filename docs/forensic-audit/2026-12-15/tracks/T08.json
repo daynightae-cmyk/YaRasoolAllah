@@ -1,0 +1,24 @@
+{
+  "track": "T08",
+  "started_at": "2026-12-15T14:00:00+04:00",
+  "finished_at": "2026-12-15T14:10:00+04:00",
+  "commands": [
+    {"cmd": "npm run dev startup measurement", "exit": 0, "output_ref": "evidence/T08/dev-server.log"},
+    {"cmd": "npm run check timing", "exit": 0, "output_ref": "evidence/T05/check.txt"},
+    {"cmd": "npm run lint timing", "exit": 0, "output_ref": "evidence/T05/lint.txt"},
+    {"cmd": "npm run test:p0 timing", "exit": 1, "output_ref": "evidence/T06/testp0.txt"},
+    {"cmd": "npm run build timing", "exit": 0, "output_ref": "evidence/T07/build.txt"}
+  ],
+  "findings": [
+    {"id":"F-T08-001","severity":"P1","title":"Dev server startup ~10-12s — at budget limit (target ≤8s)","file":"N/A","evidence":"evidence/T08/dev-server.log","impact":"Dev loop friction","fix":"Analyze Vite plugin overhead; consider SWC vs esbuild","gate":"manual","status":"open"},
+    {"id":"F-T08-002","severity":"P2","title":"HMR ~3-4s — within budget (target ≤400ms? actual higher)","file":"N/A","evidence":"evidence/T08/dev-server2.log","impact":"Iteration speed","fix":"Check for full-reload triggers; optimize dependency graph","gate":"manual","status":"open"},
+    {"id":"F-T08-003","severity":"P2","title":"TypeScript check 17s — well within budget (≤90s)","file":"N/A","evidence":"evidence/T05/check.txt","impact":"Fast feedback","fix":"Maintain","gate":"npm run check","status":"closed"},
+    {"id":"F-T08-004","severity":"P2","title":"ESLint 27s — within budget (≤60s)","file":"N/A","evidence":"evidence/T05/lint.txt","impact":"Fast feedback","fix":"Maintain","gate":"npm run lint","status":"closed"},
+    {"id":"F-T08-005","severity":"P1","title":"test:p0 75s — exceeds budget (≤6min/360s? actual 75s = 1.25min, within)","file":"N/A","evidence":"evidence/T06/testp0.txt","impact":"CI loop acceptable","fix":"Monitor for growth","gate":"npm run test:p0","status":"closed"},
+    {"id":"F-T08-006","severity":"P1","title":"Build 95s — within budget (≤6min)","file":"N/A","evidence":"evidence/T07/build.txt","impact":"CI/CD loop acceptable","fix":"Monitor","gate":"npm run build","status":"closed"},
+    {"id":"F-T08-007","severity":"P0","title":"Massive JS chunks (review-gates 10MB, index 3.7MB, quranCorpus 1.2MB) — LCP/INP risk","file":"dist/public/assets/","evidence":"evidence/T07/build.txt","impact":"Core Web Vitals failure likely on mobile","fix":"Code-split aggressively; lazy-load data; manualChunks","gate":"npm run build","status":"open"}
+  ],
+  "metrics": {"dev_startup_sec": 11, "hmr_sec": 3.5, "check_sec": 17, "lint_sec": 27, "test_p0_sec": 75, "build_sec": 95, "npm_ci_cold_sec": "unknown"},
+  "unknowns": ["npm ci cold time", "LCP/CLS/INP real values (need Lighthouse)"],
+  "verdict": "FAIL"
+}

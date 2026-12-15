@@ -1,0 +1,100 @@
+*   dfb2f77e (origin/main, origin/HEAD, main, feat/seerah-universe-p03-scene-manifest-20261215) Merge pull request #166 from daynightae-cmyk/docs/v04-p02a-production-20261215
+|\  
+| * 990d745f (origin/docs/v04-p02a-production-20261215, docs/v04-p02a-production-20261215) docs(readiness): record P02a production deployment and live smoke
+|/  
+*   d46f0a05 Merge pull request #165 from daynightae-cmyk/docs/v04-p02a-ledger-20261215
+|\  
+| * 36272f0f (origin/docs/v04-p02a-ledger-20261215, docs/v04-p02a-ledger-20261215) docs(readiness): record v0.4 P02a delivery of PR #164
+|/  
+*   ddb77f54 Merge pull request #164 from daynightae-cmyk/feat/seerah-universe-p02a-tour-harness-20261215
+|\  
+| * 8de0624f (origin/feat/seerah-universe-p02a-tour-harness-20261215, feat/seerah-universe-p02a-tour-harness-20261215) feat(seerah): add P02a deterministic tour and benchmark harness
+|/  
+*   cd61d55f Merge pull request #163 from daynightae-cmyk/docs/v04-postmerge-ledger-20261215
+|\  
+| * 965e020a (origin/docs/v04-postmerge-ledger-20261215, docs/v04-postmerge-ledger-20261215) docs(readiness): record v0.4 post-merge verification of d9bd62fe
+|/  
+*   d9bd62fe Merge pull request #162 from daynightae-cmyk/feat/seerah-universe-eye-p02-20261215
+|\  
+| * 403f3b93 (origin/feat/seerah-universe-eye-p02-20261215, feat/seerah-universe-eye-p02-20261215) test(seerah): update world contract for universe-aware navigation
+| * 3bfe8202 feat(seerah): Eye of the Witness P02 world core and scene lifecycle
+|/  
+* 5fe414ee feat(hadith): serve Muwatta Malik from the pinned corpus (#161)
+*   ef907f6a docs(readiness): record the measured effect of the Quran search round-trip change (#160)
+|\  
+| * 298323cb (origin/docs/p02e-quran-search-roundtrip-evidence-20261215, docs/p02e-quran-search-roundtrip-evidence-20261215) docs(readiness): record the measured effect of the Quran search round-trip change
+|/  
+*   1cb07110 perf(mirror): answer a Quran search page and its total in one round trip (#159)
+|\  
+| * d414fad4 (origin/perf/quran-search-single-roundtrip, perf/quran-search-single-roundtrip) perf(mirror): answer a Quran search page and its total in one round trip
+|/  
+*   67767cd3 docs(registry): record the pg_trgm install and the unused pinned hadith material (#158)
+|\  
+| * 9f1d8914 (origin/docs/owner-decision-register-p02d-20261215, docs/owner-decision-register-p02d-20261215) docs(registry): record the pg_trgm install and the unused pinned hadith material
+|/  
+*   2c521ec5 Merge pull request #157 from daynightae-cmyk/perf/content-mirror-substring-index-20261215
+|\  
+| * 8e1f85d0 (origin/perf/content-mirror-substring-index-20261215, perf/content-mirror-substring-index-20261215) perf(content): index the substring search layer (P02d)
+|/  
+*   35c67d66 (docs/p02c-production-runtime-evidence-20261215) Merge pull request #156 from daynightae-cmyk/docs/p02c-production-runtime-evidence-20261215
+|\  
+| * 97b6f5e3 (origin/docs/p02c-production-runtime-evidence-20261215) docs(content): record the P02c production runtime evidence after merge
+|/  
+*   227d80eb Merge pull request #155 from daynightae-cmyk/feat/content-mirror-quran-search-20261215
+|\  
+| * dcf981da (origin/feat/content-mirror-quran-search-20261215, feat/content-mirror-quran-search-20261215) docs(content): record the host OOM build abort and the missing pre-migration backup
+| * 9ab78097 feat(content): make the stored Quran searchable on the server (P02c)
+* | 2117dfae Merge pull request #154 from daynightae-cmyk/feat/content-mirror-library-search-20261215
+|\| 
+| * 896f4ba3 (origin/feat/content-mirror-library-search-20261215, feat/content-mirror-library-search-20261215) fix(content): make the mirrored catalog searchable by author (P02b)
+|/  
+*   a74347ad Merge pull request #153 from daynightae-cmyk/docs/p02-production-runtime-evidence-20261214
+|\  
+| * 95d6dcc5 (origin/docs/p02-production-runtime-evidence-20261214, docs/p02-production-runtime-evidence-20261214) docs(content): record the P02 production runtime evidence after merge
+|/  
+*   a17c2ed0 Merge pull request #152 from daynightae-cmyk/feat/content-database-p02
+|\  
+| * 9f631423 (origin/feat/content-database-p02, feat/content-database-p02) docs(audit): record the content database P02 evidence and the CR-14 production RLS divergence
+| * 1b4b052e feat(content): mirror the governed hadith corpus and OpenITI catalog into PostgreSQL (P02)
+|/  
+*   cf17c7df feat(ingestion): merge ingestion engine schema and pipeline (#147)
+|\  
+| * cffa988d (origin/feat/ingestion-engine-mainline-20261213, feat/ingestion-engine-mainline-20261213) chore(db): require secure environment credentials for wrappers
+| * e1c8a221 feat(ingestion): add the ingestion engine skeleton, schema and pipeline runner
+* |   aafbe945 Merge pull request #151 from daynightae-cmyk/feat/seerah-universe-p01-20261214
+|\ \  
+| * | 318621b8 (origin/feat/seerah-universe-p01-20261214, feat/seerah-universe-p01-20261214) fix(seerah): declare the universe route in the content-language gate
+| * | 42180306 chore(seerah): verify the 50-patch build graph and Mermaid sync
+| * | 82568979 feat(seerah): add opt-in Eye of the Witness universe shell
+|/ /  
+* | b57e59a7 docs(audit): post-merge production evidence ΓÇö /api/content/* 500 -> 200 on main 14cd3224 (persistence:postgres, 19/19 routes) (#150)
+| | * 58605772 (origin/docs/audit-20261214-postmerge, docs/audit-20261214-postmerge) docs(audit): post-merge production evidence ΓÇö /api/content/* 500 -> 200 on main 14cd3224 (persistence:postgres, 19/19 routes)
+| |/  
+|/|   
+* | 14cd3224 Production parity 2026-12-14: fix /api/content/* 500s (lazy public function) + Phase-0 recovery docs (#149)
+| | * 569cefde (origin/feat/production-parity-20261214, feat/production-parity-20261214) docs(audit): 2026-12-14 production audit evidence ΓÇö local E2E, 22 route screenshots, report
+| | * 5be5943f fix(api): stop opaque 500s on /api/content/* ΓÇö lazy public function + non-throwing persistence resolver
+| |/  
+|/|   
+* | 1e2bf5f6 docs(recovery): preserve project audit and reference provenance (#148)
+* | f5962287 Screen 01: foundation + Application Hub (Ya Rasool Allah home) (#146)
+|/  
+| * d3f5dd84 (origin/docs/preserve-audit-reference-ledgers-20261213, docs/preserve-audit-reference-ledgers-20261213) docs(evidence): preserve Seerah runtime and visual parity captures
+| * 0d2f7dd3 docs(recovery): preserve historical audit and reference ledgers
+|/  
+| * 539994a9 (origin/fix/green-production-20261213, fix/green-production-20261213) test(visual): preserve final home, audio and wing evidence
+| * a386ba8b test(visual): inspect home gateways in their dedicated deck
+| * db4d9923 fix(api): include public content status route
+| * 5ba359ff Screen 01: foundation + Application Hub (Ya Rasool Allah home)
+|/  
+* f6c550ab (feat/seerah-inline-station-mainline-20261213) Seerah: one-viewport hub with the governed links restored (#144)
+* ae624f55 Harden secret ignores and add a production content probe (#143)
+* 6d5ee3d9 Add public About/Privacy/Terms/Contact pages and a shell footer (#145)
+| * 687ea4fc (HEAD -> feat/ingestion-engine-20261213, origin/feat/ingestion-engine-20261213, seerah-universe-safety/20261214T031416Z-687ea4fc3304) feat(ingestion): add the ingestion engine skeleton, schema and pipeline runner
+| * c461bccd (origin/feat/seerah-living-rebuild-20261212, feat/seerah-living-rebuild-20261212) Drive the Seerah station from the URL and render it inline
+| * 72b1399e Restore the governed Seerah links into the one-viewport hub
+| *   3ee72530 Merge remote-tracking branch 'origin/main' into feat/seerah-living-rebuild-20261212
+| |\  
+| |/  
+|/|   
+| * 647482b2 feat(seerah): enforce governed no-people ambient policy with a blocking test

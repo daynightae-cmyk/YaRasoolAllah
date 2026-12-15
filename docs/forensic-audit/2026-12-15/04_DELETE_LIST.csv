@@ -1,0 +1,16 @@
+Path,Size_MB,Category,Action,Notes
+node_modules,500.1,CACHE,SAFE_DELETE,"Regenerable via npm ci; lockfile present"
+dist,233.2,BUILD_OUTPUT,SAFE_DELETE,"Regenerable via npm run build"
+artifacts,717.2,EVIDENCE,REVIEW,"Visual parity, test evidence, smoke runs; archive before delete"
+.cache,0,CACHE,SAFE_DELETE,"Empty"
+.qoder-input-files,2.4,DATA_SOURCE,KEEP,"User-provided input files"
+.qoder-input-images,3.9,DATA_SOURCE,KEEP,"User-provided input images"
+client/public/data/hadith/,N/A,DATA_SOURCE,KEEP_EXPLICIT,"Explicit exception: hadith corpus archive"
+_data-staging/,N/A,DATA_SOURCE,KEEP_EXPLICIT,"Explicit exception: staging area"
+YRA_ULTIMATE_MULTIPLATFORM_PACK/,N/A,BACKUP,KEEP_EXPLICIT,"Explicit exception: archival package"
+.git,943.6,BACKUP,KEEP,"Version control; consider git gc --aggressive"
+coverage,0,EVIDENCE,NOT_FOUND,"Directory not present"
+playwright-report,0,EVIDENCE,NOT_FOUND,"Directory not present"
+test-results,0,EVIDENCE,NOT_FOUND,"Directory not present
+_worktrees,0,BACKUP,NOT_FOUND,"Directory not present"
+_recovery,0,BACKUP,NOT_FOUND,"Directory not present"

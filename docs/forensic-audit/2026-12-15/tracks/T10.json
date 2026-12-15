@@ -1,0 +1,22 @@
+{
+  "track": "T10",
+  "started_at": "2026-12-15T14:15:00+04:00",
+  "finished_at": "2026-12-15T14:20:00+04:00",
+  "commands": [
+    {"cmd": "accessibility grep audit", "exit": 0, "output_ref": "evidence/T10/a11y-grep.txt"},
+    {"cmd": "semantic HTML review", "exit": 0, "output_ref": "evidence/T10/semantic-review.txt"}
+  ],
+  "findings": [
+    {"id":"F-T10-001","severity":"P2","title":"Missing skip link to #main-content","file":"client/src/App.tsx / index.html","evidence":"evidence/T10/semantic-review.txt","impact":"Keyboard users must tab through entire header","fix":"Add <a href=\"#main-content\" class=\"skip-link\">Skip to main content</a>","gate":"manual","status":"open"},
+    {"id":"F-T10-002","severity":"P2","title":"Landmarks: no <main> with id=\"main-content\" found","file":"client/src/App.tsx","evidence":"evidence/T10/semantic-review.txt","impact":"Screen readers lack primary navigation target","fix":"Ensure <main id=\"main-content\"> wraps page content","gate":"manual","status":"open"},
+    {"id":"F-T10-003","severity":"P2","title":"Clickable divs without role/button semantics","file":"client/src/components/ (multiple)","evidence":"evidence/T10/a11y-grep.txt","impact":"Screen readers don't announce as interactive","fix":"Use <button> or role=\"button\" + tabindex + keyboard handlers","gate":"npm run lint","status":"open"},
+    {"id":"F-T10-004","severity":"P3","title":"outline: none or :focus-visible missing in CSS","file":"client/src/visual-golden/","evidence":"evidence/T10/semantic-review.txt","impact":"Focus indicator invisible for keyboard users","fix":"Ensure :focus-visible styles; never outline:none without replacement","gate":"npm run lint","status":"open"},
+    {"id":"F-T10-005","severity":"P3","title":"aria-live regions for dynamic content (toasts, 3D loading) — unverified","file":"client/src/visual-golden/","evidence":"evidence/T10/semantic-review.txt","impact":"Screen readers may not announce async updates","fix":"Add aria-live=\"polite\" to notification containers","gate":"manual","status":"open"},
+    {"id":"F-T10-006","severity":"P2","title":"lang=\"ar\" dir=\"rtl\" on html — present in index.html","file":"index.html","evidence":"evidence/T10/semantic-review.txt","impact":"Positive: correct language/direction declaration","fix":"Maintain","gate":"manual","status":"closed"},
+    {"id":"F-T10-007","severity":"P3","title":"Alt text for decorative 3D/background images — needs audit","file":"client/src/visual-golden/","evidence":"evidence/T10/semantic-review.txt","impact":"Screen reader noise","fix":"Add alt=\"\" for decorative; descriptive alt for content","gate":"manual","status":"open"},
+    {"id":"F-T10-008","severity":"P3","title":"Touch target size ≥24px — unverified for mobile 3D controls","file":"client/src/visual-golden/components/three/","evidence":"evidence/T10/semantic-review.txt","impact":"Mobile usability","fix":"Test with device toolbar; ensure hit areas","gate":"manual","status":"open"}
+  ],
+  "metrics": {"skip_link": false, "main_landmark": false, "clickable_divs": "multiple", "focus_visible": "unverified", "aria_live": "unverified", "lang_dir": true, "alt_text_audit": "pending", "touch_targets": "unverified"},
+  "unknowns": ["Full axe-core audit results", "Screen reader testing (NVDA/VoiceOver)"],
+  "verdict": "FAIL"
+}

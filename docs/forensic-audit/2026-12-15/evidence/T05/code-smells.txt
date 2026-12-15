@@ -1,0 +1,300 @@
+client/src/components/LanguageSwitcher.tsx:64:                  changeLanguage(lang.code as any);
+client/src/components/Layout/Sidebar.tsx:138:  const renderNavItem = (item: any) => (
+client/src/components/SurahList.tsx:417:                onChange={(e) => setFilterType(e.target.value as any)}
+client/src/components/SurahList.tsx:441:                onChange={(e) => setSortBy(e.target.value as any)}
+client/src/components/ui/chart.tsx:81:      dangerouslySetInnerHTML={{
+client/src/contexts/LanguageContext.tsx:136:        let value: any = translations[language];
+client/src/pages/BabAlsamaaSettingsPage.tsx:293:                        onValueChange={(value: any) =>
+client/src/pages/BabAlsamaaSettingsPage.tsx:542:                          .map((entry: any, index: number) => (
+client/src/pages/BabAlsamaaSettingsPage.tsx:574:                        .map((notification: any, index: number) => (
+client/src/pages/DailyVersePage.tsx:136:        platform: newContact.platform as any,
+client/src/pages/DailyVersePage.tsx:212:  const getDailyTafsir = (_verse: any) => {
+client/src/pages/DashboardPage.tsx:143:  const handleSurahSelect = (surah: any) => {
+client/src/pages/DashboardPage.tsx:329:              onClick={() => setActiveTab(tab.id as any)}
+client/src/services/autoShareService.ts:161:  private async generateShareMessage(verse: any): Promise<string> {
+client/src/services/autoShareService.ts:209:  private getSimpleTafsir(verse: any): string {
+client/src/services/autoShareService.ts:314:    console.log(`[AutoShare ${type}]:`, message);
+client/src/services/islamicAI.ts:66:      console.log(
+client/src/services/islamicAI.ts:427:  public getSystemStats(): any {
+client/src/services/prayerTimesService.ts:135:  private formatPrayerTimes(timings: any, date: Date): PrayerTime[] {
+client/src/services/spiritualNotifications.ts:136:      this.scheduledNotifications.set(notification.id, timeout as any);
+client/src/services/spiritualNotifications.ts:516:  public getNotificationHistory(): any[] {
+client/src/visual-golden/components/assistant/AneesMarkdown.tsx:9: * elements ΓÇö never `dangerouslySetInnerHTML`, never raw HTML, and links are
+client/src/visual-golden/components/assistant/AneesMarkdown.tsx:23:  while ((match = re.exec(text)) !== null) {
+client/src/visual-golden/components/assistant/AneesMarkdown.tsx:33:      const link = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/.exec(token);
+client/src/visual-golden/components/assistant/AneesMarkdown.tsx:72:    const heading = /^#{1,4}\s+(.*)$/.exec(line);
+client/src/visual-golden/components/assistant/AneesMarkdown.tsx:83:    const quote = /^\s*>\s?(.*)$/.exec(line);
+client/src/visual-golden/components/assistant/AneesMarkdown.tsx:84:    const ordered = /^\s*\d+[.)]\s+(.*)$/.exec(line);
+client/src/visual-golden/components/assistant/AneesMarkdown.tsx:85:    const bullet = /^\s*[-*ΓÇó]\s+(.*)$/.exec(line);
+client/src/visual-golden/components/kids-tv/providers/YouTubePlayer.tsx:13:  YT?: any;
+client/src/visual-golden/components/kids-tv/providers/YouTubePlayer.tsx:155:            onReady: (event: any) => {
+client/src/visual-golden/components/kids-tv/providers/YouTubePlayer.tsx:159:            onStateChange: (event: any) =>
+client/src/visual-golden/components/kids-tv/providers/YouTubePlayer.tsx:161:            onError: (event: any) => {
+client/src/visual-golden/components/quran/QuranMushafBook.tsx:483:  // The fit depends on the text, the reader's type scale and the leading: any of
+client/src/visual-golden/components/three/LivingGallery.tsx:155:            (mesh.userData as any).glow = glow;
+client/src/visual-golden/components/three/LivingGallery.tsx:194:              const glow = (mesh.userData as any).glow as THREE.Mesh;
+client/src/visual-golden/pages/AtlasPage.tsx:1419:          scrolling stage card: any scroll would move it and any taller card
+docs/archive/orphan-pages/AIAssistantPage.tsx:45:    onError: (error: any) => {
+docs/archive/orphan-pages/CalendarPage.tsx:27:    .filter((event: any) => {
+docs/archive/orphan-pages/CalendarPage.tsx:31:    .sort((a: any, b: any) => new Date(a.gregorianDate).getTime() - new Date(b.gregorianDate).getTime())
+docs/archive/orphan-pages/CalendarPage.tsx:70:      const hasEvent = islamicEvents.some((event: any) => {
+docs/archive/orphan-pages/CalendarPage.tsx:233:                    {islamicEvents.map((event: any) => (
+docs/archive/orphan-pages/CalendarPage.tsx:278:                    upcomingEvents.map((event: any) => (
+docs/archive/orphan-pages/LoginPage.tsx:46:    onError: (error: any) => {
+docs/archive/orphan-pages/LoginPage.tsx:67:    onError: (error: any) => {
+scripts/access-portal-contract.test.ts:119:      assert.doesNotMatch(source, /dangerouslySetInnerHTML/);
+scripts/acquire/generate-discovery-catalog.ts:190:  console.log(`GENERATE DISCOVERY CATALOG PASS: ${payload.counts.total} records -> ${result.catalogPath}`);
+scripts/acquire/import-youtube-series.ts:1:import { spawn } from "node:child_process";
+scripts/acquire/import-youtube-series.ts:136:    const child = spawn("python", [
+scripts/acquire/import-youtube-series.ts:379:    console.log(JSON.stringify({ ...summary, report: reportPath }, null, 2));
+scripts/acquire/ingest-media-catalog.ts:649:  console.log("INGESTION PASS:");
+scripts/acquire/ingest-media-catalog.ts:650:  console.log(` - total unique records: ${result.total}`);
+scripts/acquire/ingest-media-catalog.ts:651:  console.log(` - duplicates skipped: ${result.manifest?.duplicatesSkipped ?? 0}`);
+scripts/acquire/ingest-media-catalog.ts:652:  console.log(` - approved for public display: ${result.approved}`);
+scripts/acquire/ingest-media-catalog.ts:653:  console.log(` - not fully approved: ${result.pending}`);
+scripts/acquire/ingest-media-catalog.ts:654:  console.log(` - catalog sha256: ${result.catalogHash}`);
+scripts/acquire/ingest-media-catalog.ts:655:  console.log(` - manifest sha256: ${result.manifestHash}`);
+scripts/acquire/ingest-media-catalog.ts:656:  console.log(` - output: ${result.outputPath}`);
+scripts/acquire/promote-kids-media.ts:125:console.log(
+scripts/acquire/refresh-youtube-metadata.ts:238:  console.log(JSON.stringify({ ...summary, report: reportPath }, null, 2));
+scripts/acquire/refresh-youtube-metadata.ts:240:    console.log(`${change.status.toUpperCase()} ${change.videoId}: ${change.error}`);
+scripts/acquire/verify-kids-embeds.ts:103:  console.log(`verify-kids-embeds: ${unique.length} unique kids videos, concurrency ${CONCURRENCY}${dryRun ? " (dry-run)" : ""}`);
+scripts/acquire/verify-kids-embeds.ts:123:      if (done % 50 === 0) console.log(`  verified ${done}/${unique.length}`);
+scripts/acquire/verify-kids-embeds.ts:177:  console.log(`verify-kids-embeds PASS: ${verified} VERIFIED ┬╖ ${refused} PROVIDER_REFUSED ┬╖ ${unavailable} UNAVAILABLE ┬╖ ${untested} UNTESTED -> ${VERDICTS}`);
+scripts/acquire/verify-kids-embeds.ts:178:  console.log(`  client module -> ${CLIENT_VERDICTS}`);
+scripts/acquire/verify-kids-embeds.ts:179:  if (untested > 0) console.log("  NOTE: UNTESTED ids (network limits) stay playable-attempt with runtime fallback; they are not declared verified.");
+scripts/acquire/youtube-kids-sync.ts:278:    console.log("youtube-kids-sync registry PASS:", KIDS_YOUTUBE_PUBLISHERS.length, "publishers");
+scripts/acquire/youtube-kids-sync.ts:288:    console.log("Resolving", publisher.name, publisher.handle);
+scripts/acquire/youtube-kids-sync.ts:329:  console.log(
+scripts/build-android-icons.mjs:12:import { execFileSync } from "node:child_process";
+scripts/build-android-icons.mjs:49:  console.log(`legacy ${folder} ${size}px`);
+scripts/build-android-icons.mjs:63:  console.log(`adaptive ${folder} ${size}px`);
+scripts/build-android-icons.mjs:66:console.log("Android launcher icons rebuilt from logo.webp");
+scripts/build-android-icons.mjs:96:  console.log(`splash ${folder} ${width}x${height}`);
+scripts/build-android-icons.mjs:99:console.log("Android splash screens rebuilt from logo.webp");
+scripts/build-desktop-icon.mjs:8:import { execFileSync } from "node:child_process";
+scripts/build-desktop-icon.mjs:29:console.log("desktop/icon.png rebuilt from logo.webp");
+scripts/build-hadith-corpus.mjs:48:    console.log("corpus already built; pass --force to rebuild");
+scripts/build-hadith-corpus.mjs:119:    console.log(`${collection.id.padEnd(10)} ${String(cached.meta.hadithCount).padStart(6)} hadiths ┬╖ cached`);
+scripts/build-hadith-corpus.mjs:207:  console.log(`${collection.id.padEnd(10)} ${String(servedCount).padStart(6)} hadiths ┬╖ ${books.length} books ┬╖ ${editionBlankCount} blank cards skipped`);
+scripts/build-hadith-corpus.mjs:236:console.log(`\ntotal ${grandTotal} hadiths served ┬╖ ${totalBlank} blank edition cards skipped ┬╖ ${totalSource} source records`);
+scripts/build-hadith-corpus.mjs:237:console.log(`index  ${(JSON.stringify(index).length / 1024).toFixed(1)} KB`);
+scripts/build-hero-threshold.mjs:355:console.log(`scene-threshold.svg  ${(svg.length / 1024).toFixed(1)} KB`);
+scripts/build-kids-video-catalog.ts:39:console.log(
+scripts/build-reference-contact-sheet.mjs:47:  console.log(`sheet-${s + 1}.png: ${chunk.length} images`);
+scripts/build-reference-contact-sheet.mjs:51:console.log(`unique images: ${unique.length}`);
+scripts/build-seerah-scenes.mjs:919:  console.log(`${name}.svg  ${(svg.length / 1024).toFixed(1)} KB`);
+scripts/build-seerah-scenes.mjs:921:console.log(`\nWrote ${total} illustrative scene plates to ${OUT}`);
+scripts/build-world-plates.mjs:22:import { execFileSync } from "node:child_process";
+scripts/build-world-plates.mjs:99:  console.log(`wing ${wing}: ${(readFileSync(out).length / 1024).toFixed(0)} KB`);
+scripts/build-world-plates.mjs:120:  console.log(`seerah ${scene}: ${(readFileSync(out).length / 1024).toFixed(0)} KB`);
+scripts/build-world-plates.mjs:133:console.log(`\n${records.length} plates written, ${failures} missing sources.`);
+scripts/capture-atlas-narrative-walk.mjs:72:console.log(JSON.stringify(results, null, 2));
+scripts/capture-hadith-parity.mjs:79:console.log(JSON.stringify({ metrics, consoleErrors }, null, 2));
+scripts/capture-kids-parity.mjs:67:console.log(JSON.stringify({ metrics, consoleErrors }, null, 2));
+scripts/capture-library-detail.mjs:30:console.log(JSON.stringify({ info, errors: errors.slice(0, 10) }, null, 2));
+scripts/capture-library-parity.mjs:141:console.log(JSON.stringify({ metrics, consoleErrors }, null, 2));
+scripts/capture-quran-parity.mjs:80:console.log(JSON.stringify({ metrics, consoleErrors }, null, 2));
+scripts/capture-sources-parity.mjs:83:console.log(JSON.stringify({ metrics, consoleErrors }, null, 2));
+scripts/capture-visual-evidence.mjs:1:import { spawn } from "node:child_process";
+scripts/capture-visual-evidence.mjs:301:const chrome = spawn(chromePath, [
+scripts/capture-visual-evidence.mjs:737:  console.log(`Reference comparisons: ${compared.length} cases / ${allComparisons.length} comparisons (matches: ${matchCount}, no-pixel-match: ${mismatchCount}, size-mismatch: ${sizeMismatchCount}, errors: ${errorCount}).`);
+scripts/capture-visual-evidence.mjs:740:  console.log(`Visual evidence captured: ${withExpectations.length} cases.`);
+scripts/capture-visual-evidence.mjs:741:  console.log(`Application mount failures: ${withExpectations.filter((item) => !item.applicationMounted || !item.originMatches).length}.`);
+scripts/capture-visual-evidence.mjs:742:  console.log(`Horizontal overflow failures: ${withExpectations.filter((item) => item.horizontalOverflow).length}.`);
+scripts/capture-visual-evidence.mjs:743:  console.log(`Runtime error cases: ${withExpectations.filter((item) => item.runtimeErrors.length).length}.`);
+scripts/capture-visual-evidence.mjs:744:  console.log(`Cases with third-party (cross-origin embed) log noise only: ${withExpectations.filter((item) => !item.runtimeErrors.length && item.thirdPartyNoise?.length).length}.`);
+scripts/capture-visual-evidence.mjs:745:  console.log(`Cases with visible unnamed interactive elements: ${withExpectations.filter((item) => item.visiblyUnnamedInteractive.length).length}.`);
+scripts/capture-visual-evidence.mjs:746:  console.log(`Cases whose rendered language/direction did not match the case name: ${mismatched.length}.`);
+scripts/capture-visual-evidence.mjs:748:    console.log(`Review required: ${failed.map((item) => item.name).join(", ")}`);
+scripts/capture-visual-matrix.mjs:18:import { spawn } from "node:child_process";
+scripts/capture-visual-matrix.mjs:58:const child = spawn(chromePath, [
+scripts/capture-visual-matrix.mjs:188:console.log(JSON.stringify({ ok: report.ok, captured: report.cases.length, error: report.error ?? null, evidenceDir }));
+scripts/capture-visual-parity.mjs:21:import { spawn } from "node:child_process";
+scripts/capture-visual-parity.mjs:69:const child = spawn(chromePath, [
+scripts/capture-visual-parity.mjs:176:    console.log(`${item.label}: sim=${metrics.similarity}% hist=${metrics.histMatch} avgRef=${metrics.avgRef.join(",")} avgLive=${metrics.avgLive.join(",")}`);
+scripts/capture-visual-parity.mjs:189:console.log(JSON.stringify({ ok: report.ok, compared: report.items.length }));
+scripts/capture-world-evidence.mjs:25:import { spawn } from "node:child_process";
+scripts/capture-world-evidence.mjs:262:  const chrome = spawn(chromePath, [
+scripts/capture-world-evidence.mjs:398:    console.log(`World evidence captured: ${report.length} cases.`);
+scripts/capture-world-evidence.mjs:399:    console.log(`Evidence directory: ${outputDir}`);
+scripts/capture-world-evidence.mjs:400:    console.log(`Cases with runtime errors: ${errored.length}`);
+scripts/capture-world-evidence.mjs:402:      console.log(
+scripts/daily-persistence.test.ts:47:    const sanitize = new Function(`${js}; return sanitizeTasbih;`)() as (
+scripts/data-encoding-integrity.test.ts:27: * number: any edit above the damaged line would otherwise silently re-open
+scripts/desktop-packaged-evidence.mjs:95:console.log(JSON.stringify(report, null, 2));
+scripts/e2e-backlog-10-11-12.mjs:1:/* eslint-disable no-undef -- runs browser code inside Playwright page.evaluate() callbacks */
+scripts/e2e-backlog-10-11-12.mjs:58:  console.log(`[${mark}] ${name}${detail ? " ΓÇö " + detail : ""}`);
+scripts/e2e-backlog-10-11-12.mjs:232:  console.log("=== E2E base: " + BASE + " ===");
+scripts/e2e-backlog-10-11-12.mjs:252:    console.log("\n--- Route-level accessibility/RTL/overflow matrix (desktop, dark, ar, motion=full) ---");
+scripts/e2e-backlog-10-11-12.mjs:255:    console.log("\n--- Light theme (3 routes) ---");
+scripts/e2e-backlog-10-11-12.mjs:268:    console.log("\n--- Reduced motion (2 routes) ---");
+scripts/e2e-backlog-10-11-12.mjs:281:    console.log("\n--- Splash ceremony (fresh context, not pre-seen) ---");
+scripts/e2e-backlog-10-11-12.mjs:300:    console.log("\n--- Mobile (390x844) overflow + mobile nav (6 routes) ---");
+scripts/e2e-backlog-10-11-12.mjs:327:  console.log(`\n=== SUMMARY: ${total - failures}/${total} assertions passed, ${failures} failed ===`);
+scripts/e2e-backlog-10-11-12.mjs:335:  console.log("\n=== JOURNEYS ===");
+scripts/env-gitignore.test.ts:2:import { spawnSync } from "node:child_process";
+scripts/ingest-story-scene-plates.mjs:133:    console.log(`ingest-story-scene-plates: ${report.status}`);
+scripts/ingest-story-scene-plates.mjs:134:    console.log(
+scripts/ingest-story-scene-plates.mjs:138:    console.log(`  wrote ${join(outDir, "report.json")}`);
+scripts/ingest-tanzil-quran.ts:99:console.log(
+scripts/kids-plates-worklist.mjs:99:console.log(`kids-plates-worklist: ${selected.length} story(ies) ┬╖ ${scenes} plates`);
+scripts/kids-plates-worklist.mjs:100:console.log(`  wrote ${join(outDir, `worklist-${suffix}.md`)}`);
+scripts/kids-plates-worklist.mjs:101:if (!filter) console.log(`  wrote ${join(outDir, "worklist.csv")}`);
+scripts/kids-plates-worklist.mjs:103:  console.log("  PARSE WARNINGS:");
+scripts/kids-plates-worklist.mjs:104:  for (const w of warnings) console.log(`    ${w}`);
+scripts/measure-route-resources.mjs:103:console.log(
+scripts/migrate.mjs:74:      console.log(name.padEnd(38) + " " + state);
+scripts/migrate.mjs:78:      console.log("\n" + files.length + " migration(s), " + pending + " pending.");
+scripts/migrate.mjs:83:      console.log("\nNothing to apply ΓÇö the database is already up to date.");
+scripts/migrate.mjs:96:        console.log("\napplying " + name + "ΓÇª");
+scripts/migrate.mjs:105:          console.log("applied " + name + " (" + statements.length + " statements)");
+scripts/migrate.mjs:114:      console.log("\nAll migrations applied.");
+scripts/overflow-evidence-contract.test.ts:34:      const match = pattern.exec(line);
+scripts/quran-audio-failure-states.test.ts:84:  const attempts = Number(/const AUDIO_GATE_ATTEMPTS = (\d+);/.exec(visualSmoke)?.[1] ?? 0);
+scripts/reconcile-implementation-ledger.mjs:125:console.log(
+scripts/reconcile-implementation-ledger.mjs:129:console.log(`Report: ${reportPath}`);
+scripts/reconcile-implementation-ledger.mjs:130:console.log(`Ledger: ${ledgerPath}`);
+scripts/relationships-contract.test.ts:65:      assert.doesNotMatch(value, /undefined|TODO|placeholder/i, `${person.id}.${field} leaks an unfinished value`);
+scripts/run-ingestion.ts:12:  console.log("≡ƒÜÇ Starting YaRasoolAllah Ingestion Pipeline");
+scripts/run-ingestion.ts:13:  console.log("=".repeat(50));
+scripts/run-ingestion.ts:47:  console.log(`≡ƒôï Registered ${ingestionEngine.getAllSources().length} sources`);
+scripts/run-ingestion.ts:48:  console.log(`≡ƒöî Registered ${ingestionEngine.getAllSources().length} connectors`);
+scripts/run-ingestion.ts:54:    console.log(`\n≡ƒôÑ Processing source: ${source.name} (${source.id})`);
+scripts/run-ingestion.ts:55:    console.log("-".repeat(40));
+scripts/run-ingestion.ts:63:      console.log(`   Run ID: ${run.id}`);
+scripts/run-ingestion.ts:64:      console.log(`   Stage: ${run.stage}`);
+scripts/run-ingestion.ts:68:      console.log(`   Γ£à Status: ${completedRun.status}`);
+scripts/run-ingestion.ts:69:      console.log(`   ≡ƒôè Stats:`);
+scripts/run-ingestion.ts:71:        console.log(`      ${key}: ${value}`);
+scripts/run-ingestion.ts:75:        console.log(`   ΓÜá∩╕Å  Errors (${completedRun.errors.length}):`);
+scripts/run-ingestion.ts:77:          console.log(`      - ${error}`);
+scripts/run-ingestion.ts:80:          console.log(`      ... and ${completedRun.errors.length - 5} more`);
+scripts/run-ingestion.ts:88:  console.log("\n" + "=".repeat(50));
+scripts/run-ingestion.ts:89:  console.log("≡ƒÅü Ingestion Pipeline Complete");
+scripts/run-ingestion.ts:97:  console.log(`\n≡ƒôê Summary:`);
+scripts/run-ingestion.ts:98:  console.log(`   Sources processed: ${sources.length}`);
+scripts/run-ingestion.ts:99:  console.log(`   Total discovered: ${totalDiscovered}`);
+scripts/run-ingestion.ts:100:  console.log(`   Total published: ${totalPublished}`);
+scripts/run-ingestion.ts:101:  console.log(`   Total errors: ${totalErrors}`);
+scripts/seed-supabase.ts:70:    console.log("[seed] VERIFIED_COUNTS " + JSON.stringify(counts));
+scripts/seerah-event-graph.test.ts:215:    assert.match(seerahStyles, /overflow-wrap: anywhere/);
+scripts/seerah-review-checklist.ts:44:console.log(`Seerah review checklist ${checklist.version}`);
+scripts/seerah-review-checklist.ts:45:console.log(
+scripts/seerah-review-checklist.ts:48:console.log(`Human review signed: ${humanReview.signed} / required ${humanReview.required}`);
+scripts/seerah-review-checklist.ts:49:console.log(
+scripts/seerah-review-checklist.ts:52:console.log(`Records with open non-human technical items: ${recordsWithOpenTechnicalItems}`);
+scripts/seerah-review-checklist.ts:53:console.log(`Written: ${jsonPath}`);
+scripts/seerah-review-checklist.ts:54:console.log(`Written: ${markdownPath}`);
+scripts/seerah-world-contract.test.ts:863:    assert.doesNotMatch(world, /as any\)\.input/);
+scripts/smoke-access-portal.mjs:23:  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` ΓÇö ${detail}` : ""}`);
+scripts/smoke-access-portal.mjs:237:  console.log(`\n${results.length - failed.length}/${results.length} checks passed. Evidence: ${OUT}`);
+scripts/smoke-atlas-composition.mjs:9:import { spawn } from "node:child_process";
+scripts/smoke-atlas-composition.mjs:24:const chrome = spawn(chromePath, [
+scripts/smoke-atlas-composition.mjs:260:  console.log("Atlas composition smoke PASS");
+scripts/smoke-atlas-composition.mjs:261:  console.log(JSON.stringify(report));
+scripts/smoke-atlas-gestures.mjs:6:import { spawn } from "node:child_process";
+scripts/smoke-atlas-gestures.mjs:19:const chrome = spawn(chromePath, [
+scripts/smoke-atlas-gestures.mjs:299:  console.log(JSON.stringify(result, null, 2));
+scripts/smoke-audio-composition.mjs:8:import { spawn } from "node:child_process";
+scripts/smoke-audio-composition.mjs:23:const chrome = spawn(chromePath, [
+scripts/smoke-audio-composition.mjs:231:  console.log("Audio composition smoke PASS");
+scripts/smoke-audio-composition.mjs:232:  console.log(JSON.stringify(report));
+scripts/smoke-daily-composition.mjs:8:import { spawn } from "node:child_process";
+scripts/smoke-daily-composition.mjs:23:const chrome = spawn(chromePath, [
+scripts/smoke-daily-composition.mjs:264:  console.log("Daily composition smoke PASS");
+scripts/smoke-daily-composition.mjs:265:  console.log(JSON.stringify(report));
+scripts/smoke-hadith-browse.mjs:7:import { spawn } from "node:child_process";
+scripts/smoke-hadith-browse.mjs:22:const chrome = spawn(chromePath, [
+scripts/smoke-hadith-browse.mjs:294:  console.log("Hadith browse smoke PASS");
+scripts/smoke-hadith-browse.mjs:295:  console.log(JSON.stringify(report));
+scripts/smoke-hadith-reader.mjs:21:  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` ΓÇö ${detail}` : ""}`);
+scripts/smoke-hadith-reader.mjs:94:  console.log(`\n${results.length - failed}/${results.length} checks passed. Evidence: ${OUT}`);
+scripts/smoke-kids-composition.mjs:9:import { spawn } from "node:child_process";
+scripts/smoke-kids-composition.mjs:24:const chrome = spawn(chromePath, [
+scripts/smoke-kids-composition.mjs:277:  console.log("Kids composition smoke PASS");
+scripts/smoke-kids-composition.mjs:278:  console.log(JSON.stringify(report));
+scripts/smoke-library-reading.mjs:1:import { spawn } from "node:child_process";
+scripts/smoke-library-reading.mjs:16:const chrome = spawn(chromePath, [
+scripts/smoke-library-reading.mjs:583:  console.log("Library browser smoke PASS");
+scripts/smoke-library-reading.mjs:584:  console.log(JSON.stringify(report));
+scripts/smoke-noor-projection.mjs:15:import { spawn } from "node:child_process";
+scripts/smoke-noor-projection.mjs:71:const chrome = spawn(chromePath, [
+scripts/smoke-noor-projection.mjs:305:  console.log("Noor projection smoke PASS");
+scripts/smoke-noor-projection.mjs:306:  console.log(JSON.stringify(REPORT));
+scripts/smoke-noor-theatre.mjs:16:import { spawn } from "node:child_process";
+scripts/smoke-noor-theatre.mjs:89:const chrome = spawn(chromePath, [
+scripts/smoke-noor-theatre.mjs:709:  console.log("Noor theatre smoke PASS");
+scripts/smoke-noor-theatre.mjs:710:  console.log(JSON.stringify(report));
+scripts/smoke-quran-study.mjs:24:  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` ΓÇö ${detail}` : ""}`);
+scripts/smoke-quran-study.mjs:281:  if (warnings.length) console.log(`WARN  ignored provider console noise (${warnings.length})`);
+scripts/smoke-quran-study.mjs:283:  console.log(`\n${results.length - failed}/${results.length} checks passed. Evidence: ${OUT}`);
+scripts/smoke-relationships.mjs:17:import { spawn } from "node:child_process";
+scripts/smoke-relationships.mjs:37:const chrome = spawn(
+scripts/smoke-relationships.mjs:390:  console.log("Relationships smoke PASS");
+scripts/smoke-relationships.mjs:391:  console.log(JSON.stringify(report, null, 2));
+scripts/smoke-seerah-aws.mjs:11:import { spawn } from "node:child_process";
+scripts/smoke-seerah-aws.mjs:35:const chrome = spawn(chromePath, [
+scripts/smoke-seerah-aws.mjs:152:  console.log("Al-Aws smoke PASS");
+scripts/smoke-seerah-aws.mjs:153:  console.log(JSON.stringify(REPORT));
+scripts/smoke-seerah-composition.mjs:9:import { spawn } from "node:child_process";
+scripts/smoke-seerah-composition.mjs:27:const chrome = spawn(chromePath, [
+scripts/smoke-seerah-composition.mjs:331:  console.log("Seerah composition smoke PASS");
+scripts/smoke-seerah-composition.mjs:332:  console.log(JSON.stringify(report));
+scripts/smoke-seerah-play-to-enter.mjs:15:import { spawn } from "node:child_process";
+scripts/smoke-seerah-play-to-enter.mjs:30:const chrome = spawn(chromePath, [
+scripts/smoke-seerah-play-to-enter.mjs:440:  console.log("Play-to-Enter smoke PASS");
+scripts/smoke-seerah-play-to-enter.mjs:441:  console.log(JSON.stringify(report));
+scripts/smoke-seerah-world-traversal.mjs:6:import { spawn } from "node:child_process";
+scripts/smoke-seerah-world-traversal.mjs:27:const chrome = spawn(chromePath, [
+scripts/smoke-seerah-world-traversal.mjs:200:  console.log(JSON.stringify(result, null, 2));
+scripts/smoke-sources-browse.mjs:8:import { spawn } from "node:child_process";
+scripts/smoke-sources-browse.mjs:23:const chrome = spawn(chromePath, [
+scripts/smoke-sources-browse.mjs:276:  console.log("Sources browse smoke PASS");
+scripts/smoke-sources-browse.mjs:277:  console.log(JSON.stringify(report));
+scripts/smoke-story-engine.mjs:22:  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` ΓÇö ${detail}` : ""}`);
+scripts/smoke-story-engine.mjs:194:  if (warnings.length) console.log(`WARN  ignored third-party console noise (${warnings.length})`);
+scripts/smoke-story-engine.mjs:196:  console.log(`\n${results.length - failed}/${results.length} checks passed. Evidence: ${OUT}`);
+scripts/smoke-terrain-stability.mjs:43:  console.log(`${ok ? "PASS" : "FAIL"}  ${name}  ${JSON.stringify(detail)}`);
+scripts/smoke-terrain-stability.mjs:401:console.log(`\n${results.length - failures}/${results.length} checks passed.`);
+scripts/smoke-visual-golden.mjs:1:import { spawn } from "node:child_process";
+scripts/smoke-visual-golden.mjs:76:const chrome = spawn(chromePath, [
+scripts/smoke-visual-golden.mjs:1107:  console.log(JSON.stringify({ ok: true, captured: summary.length, evidenceDir }, null, 2));
+scripts/sql-statements.mjs:82:      const match = /^\$([A-Za-z_][A-Za-z0-9_]*)?\$/.exec(text.slice(index));
+scripts/stage-desktop.mjs:46:console.log(`desktop app staged at ${stage}`);
+scripts/validate-implementation-ledger.ts:19:    console.log(`Implementation ledger valid: ${result.recordCount} reference records.`);
+scripts/validate-implementation-ledger.ts:20:    console.log(`Canonical experiences: ${result.canonicalExperienceCount}; aliases: ${result.aliases}.`);
+scripts/validate-implementation-ledger.ts:21:    console.log(`Statuses: ${JSON.stringify(result.statusCounts)}.`);
+scripts/validate-implementation-ledger.ts:22:    console.log("Reference paths, evidence fields, status blockers, IDs and canonical links are consistent.");
+scripts/validate-source-governance.ts:249:console.log(
+scripts/verify-cinematic-halls.mjs:122:  console.log(JSON.stringify(results, null, 2));
+scripts/verify-content-management.mjs:63:console.log(JSON.stringify(report, null, 2));
+scripts/verify-db-persistence.mjs:20:import { spawn } from "node:child_process";
+scripts/verify-db-persistence.mjs:55:  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` ΓÇö ${detail}` : ""}`);
+scripts/verify-db-persistence.mjs:73:  const child = spawn(process.execPath, ["dist/index.js"], {
+scripts/verify-db-persistence.mjs:119:    console.log(`\nDB persistence verify: BLOCKED ΓÇö ${report.reason}`);
+scripts/verify-db-persistence.mjs:195:    console.log(`\nDB persistence verify: ${report.status.toUpperCase()}`);
+scripts/verify-kids-interactions.mjs:38:const cards = await page.$$eval("[data-kids-card]", (nodes) =>
+scripts/verify-kids-interactions.mjs:47:report.dock = await page.$$eval("[data-kids-dock]", (nodes) =>
+scripts/verify-kids-interactions.mjs:103:console.log(JSON.stringify(report, null, 2));
+scripts/verify-living-environment.mjs:102:console.log(JSON.stringify(results, null, 2));
+scripts/verify-mushaf-interactions.mjs:191:  console.log(JSON.stringify(results, null, 2));
+scripts/verify-primary-interfaces.mjs:123:  console.log(JSON.stringify(results, null, 2));
+scripts/verify-provider-endpoints.ts:302:    console.log("VERIFY", probe.provider, redactUrl(probe.url));
+scripts/verify-provider-endpoints.ts:559:    console.log(
+scripts/verify-provider-endpoints.ts:569:  console.log("Evidence:", outputPath);
+scripts/verify-reference-pack.mjs:201:console.log(
+scripts/verify-reference-pack.mjs:206:  console.log(
+scripts/verify-rls-fresh.mjs:64:  console.log(`${ok ? "ok  " : "FAIL"} ${name}${detail ? " - " + detail : ""}`);
+scripts/verify-rls-fresh.mjs:85:    console.log("target: " + String(version.rows[0].v).split(",")[0]);
+scripts/verify-rls-fresh.mjs:109:        console.log(`applied ${name} (${statements.length} statements)`);
+scripts/verify-rls-fresh.mjs:115:    console.log(`applied ${appliedCount} pending migration(s); ${files.length} total`);
+scripts/verify-rls.mjs:85:  console.log(`${ok ? "ok  " : "FAIL"} ${name}${detail ? " - " + detail : ""}`);
+scripts/verify-schema-bootstrap-fresh.ts:54:  console.log(`${ok ? "ok  " : "FAIL"} ${name}${detail ? " - " + detail : ""}`);
+scripts/verify-schema-bootstrap-fresh.ts:79:    console.log("target: " + String(version.rows[0].v).split(",")[0]);
+scripts/verify-schema-bootstrap-fresh.ts:86:    console.log(`applied ${BOOTSTRAP_MIGRATIONS.length} bootstrap migrations`);
+server/ingestion/connectors/web-content-connector.ts:222:    while ((match = chapterPattern.exec(content)) !== null) {
+server/logging.ts:14:  console.log(`${formattedTime} [${source}] ${message}`);
+server/pg-identity-store.integration.test.ts:23:  console.log(
+server/schema-bootstrap.ts:479:        console.log("[schema] applied " + migration.name);
+server/seed.ts:146:  console.log(

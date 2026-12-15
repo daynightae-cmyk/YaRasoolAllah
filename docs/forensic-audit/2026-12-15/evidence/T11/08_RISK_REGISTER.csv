@@ -1,0 +1,11 @@
+ID,Component,Threat,Severity,Likelihood,Impact,Current Mitigation,Recommended Action
+R-01,NVIDIA Assistant,Quota exhaustion / DoS via unbounded calls,High,Medium,High,Timeout 45s only,Add local rate-limit (e.g. 20 req/min/user), monitor usage
+R-02,JWT Auth,Token theft → 12h valid session,High,Medium,High,SameSite=Lax, HttpOnly,Implement token blacklist/revocation, rotate JWT_SECRET periodically, reduce TTL to 1-2h + refresh tokens
+R-03,CSRF,State-changing endpoints via cookie,Medium,Low-Medium,High,SameSite=Lax only,Add CSRF token (double-submit) for POST/PATCH/DELETE cookie endpoints
+R-04,PostgreSQL,Application-layer bug → data leak,Medium,Low,Critical,App-level userId filter,Enable RLS in Supabase as second defense layer
+R-05,Ingestion SSRF,Internal metadata access via Jina,Medium,Low,High,Jina proxy only,Validate source.url hostname against deny-list before fetch
+R-06,Dependencies,tar High CVEs (transitive),High,Low,Medium,Dev/build only,Update electron-builder to 25.1.0 when maintenance window allows
+R-07,Dependencies,vite High/Moderate CVEs,High,Low,Medium,Dev only,Update vite to 8.4.3
+R-08,Google OAuth,Misconfigured redirect_uri,Low,Low,Medium,Dynamic build + state,Document GOOGLE_REDIRECT_URI required for production
+R-09,Passkeys,Challenge store in memory (single-instance),Low,Low,Low,TTL 5min, single-use,No immediate action — acceptable for single-instance
+R-10,Phone OTP,Dev endpoint /api/auth/phone/dev-code,Low,Low,Medium,Disabled in prod (isProduction()),Confirm not enabled in staging

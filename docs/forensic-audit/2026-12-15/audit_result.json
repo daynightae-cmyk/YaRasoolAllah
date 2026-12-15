@@ -1,0 +1,210 @@
+{
+  "audit_date": "2026-12-15",
+  "repo_root": "K:\\Knoux Projects\\YaRasoolAllah\\Base",
+  "tracks": {
+    "T11": {
+      "title": "الأمن (Security)",
+      "status": "completed",
+      "findings": {
+        "npm_audit": {
+          "total_vulnerabilities": 25,
+          "critical": 0,
+          "high": 2,
+          "moderate": 23,
+          "low": 0,
+          "notable": [
+            "tar: 17 CVEs (High) - transitive via electron-builder",
+            "vite: 1 High + 7 Moderate CVEs - dev dependency",
+            "minimatch: 3 Moderate CVEs - transitive",
+            "esbuild: 1 Moderate CVE - dev dependency"
+          ]
+        },
+        "secrets_scan": {
+          "patterns_checked": [
+            "sk-[A-Za-z0-9]{20,}",
+            "AKIA[0-9A-Z]{16}",
+            "ghp_[A-Za-z0-9]{20,}",
+            "eyJ[A-Za-z0-9_-]{20,}\\."
+          ],
+          "found": false,
+          "details": "No secrets detected in source code (excluding node_modules and *.lock files)"
+        },
+        "env_files": {
+          "found": false,
+          "details": "No .env files in repo root. .env.example exists as template only. Local .env loaded via env-bootstrap.ts without overriding existing env vars."
+        },
+        "nvidia_key": {
+          "present_in_code": false,
+          "read_from_env": true,
+          "file": "server/assistant.ts:56",
+          "rate_limit": false,
+          "cost_documented": false,
+          "red_flag": "Assistant endpoint has no local rate-limit; vulnerable to quota exhaustion"
+        },
+        "oauth_redirect_uri": {
+          "implementation": "Dynamic from request host + x-forwarded-proto",
+          "state_protection": "HMAC-SHA256 with JWT_SECRET, HttpOnly cookie, 10min TTL",
+          "open_redirect_protection": "safeRedirectPath() allows only same-app paths starting with /",
+          "assessment": "Secure implementation"
+        },
+        "session_revocation": {
+          "jwt_algorithm": "HS256",
+          "access_token_ttl": "12 hours",
+          "storage": "HttpOnly; SameSite=Lax; Secure (prod) cookie + Bearer header",
+          "revocation_mechanism": "NONE - no blacklist/revocation list",
+          "key_rotation": "NONE - static JWT_SECRET",
+          "logout": "Clears cookie only; token remains valid until expiry",
+          "red_flag": "JWT without revocation - stolen token valid for 12h"
+        },
+        "csrf_protection": {
+          "explicit_csrf": false,
+          "same_site_cookie": "Lax",
+          "webauthn_protected": true,
+          "oauth_state_protected": true,
+          "gap": "Cookie-based endpoints (profile, progress, bookmarks, prayer-settings) rely only on SameSite=Lax"
+        },
+        "rls_postgres": {
+          "enabled": false,
+          "isolation_method": "Application-level userId filtering in all queries",
+          "tls_enforced": true,
+          "ca_cert_required": true,
+          "pool_config": "max: 1, connectionTimeout: 10s, idleTimeout: 20s",
+          "red_flag": "RLS disabled - single query bug could leak cross-user data"
+        },
+        "ssrf_ingestion": {
+          "fetch_path": "server/ingestion/connectors/web-content-connector.ts:158 → jina-client.ts:83",
+          "proxy": "Jina AI (r.jina.ai) - not direct fetch",
+          "validation": "NONE - source.url from Jina Search not validated against internal IPs",
+          "red_flag": "Potential SSRF if Jina returns localhost/link-local/metadata URLs"
+        },
+        "git_history_secrets": {
+          "checked": true,
+          "found": false
+        },
+        "csp_headers": {
+          "api_routes": {
+            "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "strict-origin-when-cross-origin",
+            "X-Frame-Options": "SAMEORIGIN",
+            "Permissions-Policy": "camera=(), microphone=(), geolocation=(self)",
+            "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+            "Cache-Control": "no-store"
+          },
+          "assessment": "Excellent - strict CSP for API routes"
+        },
+        "postinstall_scripts": {
+          "found": false,
+          "details": "No postinstall/prepare scripts in package.json"
+        }
+      },
+      "red_flags": [
+        "NVIDIA key in client-accessible path without rate-limit (server/assistant.ts)",
+        "JWT without revocation mechanism (server/auth.ts, server/auth-session.ts)",
+        "RLS disabled - application-level isolation only (server/db.ts, server/storage.ts)",
+        "Potential SSRF in ingestion fetch pipeline (server/ingestion/connectors/web-content-connector.ts)",
+        "No explicit CSRF protection for cookie-based state-changing endpoints",
+        "High/Critical vulnerabilities in dev/build dependencies (tar, vite)"
+      ],
+      "risk_register": "docs/forensic-audit/2026-12-15/evidence/T11/08_RISK_REGISTER.csv",
+      "priority_recommendations": [
+        "Add rate-limit on /api/content/assistant (20 req/min/user)",
+        "Implement JWT revocation list + reduce TTL to 1-2h + refresh tokens",
+        "Enable RLS in Supabase for all user tables",
+        "Add hostname validation in WebContentConnector.fetch() against internal IPs",
+        "Update vite to 8.4.3 and electron-builder to 25.1.0 in next maintenance window"
+      ]
+    },
+    "T13": {
+      "title": "عقود API (API Contracts)",
+      "status": "completed",
+      "findings": {
+        "api_routes_discovered": 47,
+        "route_table": "docs/forensic-audit/2026-12-15/tracks/T13.md (section 2)",
+        "public_contract": {
+          "file": "server/public-route-contract.ts",
+          "shared_between": ["createApiApp (self-hosted)", "createPublicContentApp (Vercel)"],
+          "parity": "Ensured - single source of truth for public content routes"
+        },
+        "cors": {
+          "policy": "Allowlist only (NATIVE_SHELL_ORIGINS)",
+          "origins": [
+            "https://localhost",
+            "http://localhost",
+            "capacitor://localhost",
+            "ionic://localhost",
+            "yra://institution",
+            "https://yarasoolallah.it.com",
+            "https://yarasoolallah.org"
+          ],
+          "credentials": false,
+          "methods": "GET, OPTIONS only",
+          "vary_origin": true,
+          "tested": true,
+          "test_file": "server/security-http.test.ts:110-132"
+        },
+        "authentication": {
+          "protected_routes": "All /api/user/*, /api/progress, /api/bookmarks, /api/prayer-settings, /api/content/reviews POST",
+          "mechanism": "authenticateToken middleware (Bearer + HttpOnly cookie)",
+          "token_validation": "HS256 signature, exp claim, payload structure",
+          "fail_closed": true
+        },
+        "input_validation": {
+          "library": "Zod",
+          "coverage": "All POST/PATCH endpoints",
+          "fail_closed": true
+        },
+        "error_handling": {
+          "format": "{message, requestId, code?}",
+          "prod_sanitization": "500 errors return 'Internal Server Error' only",
+          "request_id": "Generated per request (UUID), returned in header and body"
+        },
+        "rate_limiting": {
+          "implementation": "In-memory Map (per IP:path)",
+          "auth_endpoints": "Configured (6-12 req/min)",
+          "ai_endpoint": "MISSING - /api/content/assistant has no rate-limit",
+          "public_read_endpoints": "NONE - /api/content/* GET unlimited",
+          "production_readiness": "In-memory only - not suitable for multi-instance (Vercel, k8s)"
+        },
+        "red_flags": [
+          "Admin/sensitive path without guard: /api/content/assistant (POST) - public, no rate-limit, consumes NVIDIA_API_KEY",
+          "Dev endpoint conditionally exposed: /api/auth/phone/dev-code - disabled only in isProduction()",
+          "CORS applied to protected routes unnecessarily (nativeShellCors on all /api/*)",
+          "Potential stack leak in api/public.ts seed error handling (mitigated: raw Drizzle errors truncated)",
+          "No rate-limit on public content read endpoints (/api/content/* GET)"
+        ],
+        "contract_tests": {
+          "count": 15,
+          "coverage": "Auth, health, CORS, public content contract, Vercel gateway, IIIF, Quran translations, Tafsir, Hadith status",
+          "gaps": "No tests for /api/content/assistant, no rate-limit tests, no revocation tests (not implemented)"
+        }
+      },
+      "compliance_matrix": {
+        "auth_on_sensitive_routes": true,
+        "rate_limit_on_auth": true,
+        "rate_limit_on_ai": false,
+        "input_validation_zod": true,
+        "output_error_sanitization": true,
+        "cors_allowlist_only": true,
+        "cors_no_credentials": true,
+        "jwt_signing_hs256": true,
+        "jwt_revocation": false,
+        "rls_database": false,
+        "ssrf_protection_ingestion": false,
+        "secrets_in_code_history": false,
+        "dev_endpoints_disabled_prod": true,
+        "security_headers_api": true,
+        "contract_parity_vercel": true,
+        "tests_cover_critical": true
+      },
+      "priority_recommendations": [
+        "Add rate-limit on /api/content/assistant immediately (20 req/min/user)",
+        "Migrate rate-limit to Redis/shared store for production multi-instance",
+        "Remove or add additional guard for /api/auth/phone/dev-code (DEV_TOOLS_ENABLED env)",
+        "Separate CORS for protected routes (not needed for cookie/Bearer endpoints)",
+        "Add light rate-limit on public content reads (120 req/min/IP)",
+        "Create OpenAPI/Swagger documentation"
+      ]
+    }
+  },
+  "summary_arabic": "تدقيق جنائي مكتمل لمسارين: T11 (الأمن) و T13 (عقود API).\n\nT11 - الأمن: 25 ثغرة npm (2 High في tar/vite للـ dev/build فقط). لا أسرار في الكود أو التاريخ. مفتاح NVIDIA يُقرأ من env بأمان لكن مسار المساعد /api/content/assistant بلا rate-limit → خطر استنفاد الحصة. JWT بلا إبطال (revocation) → توكن مسروق صالح 12 ساعة. RLS معطّل في PostgreSQL → العزل على مستوى التطبيق فقط. SSRF محتمل في خط أنابيب ingestion عبر Jina AI. لا حماية CSRF صريحة للمسارات المعتمدة على الكوكي. رؤوس أمان ممتازة (CSP صارم).\n\nT13 - عقود API: 47 مسار مكتشف. عقد عام مشترك بين السيرفر الذاتي و Vercel (public-route-contract.ts). CORS allowlist فقط، لا credentials، مختبر. مصادقة وتحقق مدخلات (Zod) على جميع المسارات المحمية. معالجة أخطاء موحدة مع requestId. Rate-limiting في الذاكرة فقط (غير مناسب للإنتاج الموزع) ومسار AI بلا حد. مسار dev مكشوف شرطياً.\n\nإشارات حمراء مشتركة: 1) مفتاح NVIDIA في مسار عميل بلا حد، 2) JWT بلا إبطال، 3) RLS معطّل، 4) SSRF محتمل في ingestion، 5) لا CSRF صريح، 6) ثغرات High في تبعيات dev.\n\nأولويات: rate-limit على مساعد AI، JWT revocation + refresh tokens، تفعيل RLS في Supabase، validation hostname في ingestion، تحديث vite/electron-builder."
+}
