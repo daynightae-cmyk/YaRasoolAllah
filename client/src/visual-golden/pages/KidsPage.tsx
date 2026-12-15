@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
+import { countKidsCompletedActivities, KIDS_PROGRESS_UPDATED_EVENT } from "@/core/kids-progress";
 import {
   Puzzle,
   Palette,
@@ -389,6 +390,7 @@ export function KidsPage() {
   // or the page mounts) so the footer never prints a fabricated count.
   const [craftDone, setCraftDone] = useState(() => kidsCraftDoneCount());
   const [challengeStreak, setChallengeStreak] = useState(() => kidsChallengeStreak());
+  const [completedGames, setCompletedGames] = useState(() => countKidsCompletedActivities("games"));
   const tvRoomRef = useRef<KidsTVRoomHandle>(null);
   // Each deep-link scroll gets a token so an older pending alignment can never
   // fight a newer navigation.
@@ -484,6 +486,17 @@ export function KidsPage() {
     setCraftDone(kidsCraftDoneCount());
     setChallengeStreak(kidsChallengeStreak());
   }, [activeLocalTool]);
+
+  useEffect(() => {
+    const refreshCompletedGames = () => setCompletedGames(countKidsCompletedActivities("games"));
+    refreshCompletedGames();
+    window.addEventListener(KIDS_PROGRESS_UPDATED_EVENT, refreshCompletedGames);
+    window.addEventListener("storage", refreshCompletedGames);
+    return () => {
+      window.removeEventListener(KIDS_PROGRESS_UPDATED_EVENT, refreshCompletedGames);
+      window.removeEventListener("storage", refreshCompletedGames);
+    };
+  }, []);
 
   const markSeen = (adaptationId: string) => {
     if (!isRegisteredKidsAdaptationId(adaptationId)) return;
@@ -724,6 +737,7 @@ export function KidsPage() {
         onHome={() => openWorld("hub")}
         onStart={revealStories}
         onQuiz={() => setQuizOpen(true)}
+        onGames={openActivities}
         onTool={(tool) => setActiveLocalTool(tool)}
         onGuide={openFamilyGuide}
         onAchievements={() => openWorld("achievements")}
@@ -1214,6 +1228,9 @@ export function KidsPage() {
           </span>
           <span>
             <b>{quizSessions}</b> جولات ألغاز مكتملة محليًا
+          </span>
+          <span data-visual="kids-completed-games-count">
+            <b>{completedGames}</b> ألعاب مكتملة على هذا الجهاز
           </span>
           <span>
             <b>{craftDone}</b> أفكار يدوية مكتملة محليًا

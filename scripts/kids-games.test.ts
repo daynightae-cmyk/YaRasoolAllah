@@ -45,6 +45,14 @@ describe("kids games", () => {
     assert.match(games, /kids-light-caravan-v1/);
   });
 
+  it("records the three game wins in the shared local ledger and shows its measured count", () => {
+    assert.match(games, /recordKidsActivityCompletion\("games", "values-garden"\)/);
+    assert.match(games, /recordKidsActivityCompletion\("games", "wisdom-house"\)/);
+    assert.match(games, /recordKidsActivityCompletion\("games", "light-caravan"\)/);
+    assert.match(page, /countKidsCompletedActivities\("games"\)/);
+    assert.match(page, /data-visual="kids-completed-games-count"/);
+  });
+
   it("uses the governed quiz service for the caravan stations — no invented facts", () => {
     assert.match(games, /buildKidsQuiz/);
     assert.match(games, /getQuranChapters/);

@@ -87,6 +87,7 @@ interface KidsWorldSceneProps {
   onHome: () => void;
   onStart: () => void;
   onQuiz: () => void;
+  onGames: () => void;
   onTool: (tool: KidsToolId) => void;
   onGuide: () => void;
   onAchievements: () => void;
@@ -139,6 +140,7 @@ export function KidsWorldScene({
   onHome,
   onStart,
   onQuiz,
+  onGames,
   onTool,
   onGuide,
   onAchievements,
@@ -167,7 +169,7 @@ export function KidsWorldScene({
     { id: "s-prophets", labelAr: "قصص الأنبياء", labelEn: "Prophets' Stories", Icon: BookOpen, href: "/kids/library" },
     { id: "s-seerah", labelAr: "السيرة النبوية", labelEn: "The Seerah", Icon: MoonStar, href: "/seerah" },
     { id: "s-quran", labelAr: "القرآن للأطفال", labelEn: "Quran for Kids", Icon: BookOpen, href: "/quran" },
-    { id: "s-games", labelAr: "الألعاب التعليمية", labelEn: "Learning Games", Icon: Gamepad2, run: onQuiz },
+    { id: "s-games", labelAr: "الألعاب التعليمية", labelEn: "Learning Games", Icon: Gamepad2, run: onGames },
     { id: "s-craft", labelAr: "الأنشطة الإبداعية", labelEn: "Creative Activities", Icon: Palette, run: () => onTool("craft") },
     { id: "s-nasheed", labelAr: "الأناشيد والأدعية", labelEn: "Songs & Duas", Icon: Music4, href: "/audio" },
     { id: "s-values", labelAr: "القيم والأخلاق", labelEn: "Values & Manners", Icon: Scale, href: "/character" },
@@ -213,7 +215,7 @@ export function KidsWorldScene({
       art: layout.artTiles.arcadeIcons.files[3],
       bandA: "#4d2a86",
       bandB: "#26124f",
-      run: onQuiz,
+      run: onGames,
     },
     {
       id: "craft",

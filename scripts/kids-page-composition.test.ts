@@ -139,7 +139,7 @@ test("eight portals and four feature cards all open a real surface", () => {
     assert.match(arcade, new RegExp(`id: "${id}"`), `${id} must be a real portal`);
   }
   assert.match(arcade, /href: "\/kids\/library"/);
-  assert.match(arcade, /run: onQuiz/);
+  assert.match(arcade, /run: onGames/);
   for (const card of ["adventure", "activity", "video", "weekly"]) {
     assert.match(scene, new RegExp(`data-kids-card="${card}"`), `${card} card must exist`);
   }
@@ -149,6 +149,8 @@ test("eight portals and four feature cards all open a real surface", () => {
   assert.match(page, /onStart=\{revealStories\}/);
   assert.match(page, /onGuide=\{openFamilyGuide\}/);
   assert.match(page, /onQuiz=\{\(\) => setQuizOpen\(true\)\}/);
+  assert.match(page, /onGames=\{openActivities\}/);
+  assert.match(page, /const openActivities = useCallback\(\(\) => \{\s*setWorld\("games"\);\s*scrollPanelTo\("kids-activities"\);/);
   assert.match(page, /onTool=\{\(tool\) => setActiveLocalTool\(tool\)\}/);
   assert.match(page, /onAchievements=\{\(\) => openWorld\("achievements"\)\}/);
   assert.match(page, /onTv=\{openTvRoom\}/);

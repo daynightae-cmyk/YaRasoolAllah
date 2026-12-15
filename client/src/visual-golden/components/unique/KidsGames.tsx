@@ -20,6 +20,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, RefreshCw, Star, X } from "lucide-react";
 import { getQuranChapters, type QuranChapter } from "@/services/quranService";
+import { recordKidsActivityCompletion } from "@/core/kids-progress";
 import { buildKidsQuiz, type KidsQuizQuestion } from "@/visual-golden/services/kids-quiz";
 import styles from "./unique.module.css";
 import gameStyles from "./KidsGames.module.css";
@@ -237,6 +238,7 @@ export function KidsValuesGarden({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     if (!won) return;
+    recordKidsActivityCompletion("games", "values-garden");
     const next = { ...best };
     if (next[difficulty] === undefined || moves < next[difficulty]) {
       next[difficulty] = moves;
@@ -383,6 +385,7 @@ export function KidsWisdomHouse({ onClose }: { onClose: () => void }) {
 
   useEffect(() => {
     if (!solved) return;
+    recordKidsActivityCompletion("games", "wisdom-house");
     setBest((current) => {
       if (current !== null && current <= moves) return current;
       localStorageSet(WISDOM_PROGRESS_KEY, String(moves));
@@ -625,6 +628,7 @@ export function KidsLightCaravan({ onClose }: { onClose: () => void }) {
       }
       if (state.distance >= TARGET) {
         state.running = false;
+        recordKidsActivityCompletion("games", "light-caravan");
         setPhase("won");
         setCompletions((count) => {
           const next = count + 1;
