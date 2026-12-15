@@ -282,3 +282,33 @@ Harness: `scripts/capture-visual-parity.mjs`. Evidence: `artifacts/visual-parity
 | J9 | Harness determinism | `capture-visual-parity.mjs` captures only when two consecutive frames agree within 3/255; two independent repeat runs identical (`kids` 103,106,100 · `noor` 66,77,79), all four `/seerah` captures agree; as-loaded forensics kept in `report.as-loaded.json` | LOCALLY_VERIFIED |
 | J10 | CI on final parity slice (`29e00ce`) | Quality Gates `47709534756` success · Visual Golden Verify `47709534753` success; independent gate re-run lint/check/`test:p0` 1062/build all 0 | CI_VERIFIED |
 | J11 | Reconciliation to current `main` + independent Hadith boundary check | Ledgers + `FINAL_PRODUCTION_READINESS_REPORT.md` reconciled to `c3487e5` (15 walkable worlds, parity delivered, blockers unchanged; `c3487e5` CI Quality Gates `47710845529` · Visual Golden `47710845505` green). Independent HTTP check `/api/content/hadith/status` → `collectionCount:6`, `localSampleCount:4`, `fullCorpusAvailable:false`, `fullCorpusBlocker:credentials_rights_editorial_review` (Sunnah.com `credential_blocked`, Dorar `external_reference_only`) — six canonical collections present, full corpus honestly rights-gated | LOCALLY_VERIFIED · CI_VERIFIED |
+
+## K. v0.4 takeover — post-merge verification of P02 (2026-12-15)
+
+Recovery/verification pass on the canonical worktree
+`_worktrees/main-verification-20261213` at `d9bd62fe` (merge of PR #162). No new
+feature work was started; this section records only what was rebuilt, served,
+exercised and measured on the merged SHA. External evidence root:
+`D:\Temp\opencode\seerah-v04-forensics\` (forensic inventory + cleanup ledger);
+runtime evidence under `D:\Temp\opencode\seerah-v04-postmerge\` and
+`D:\Temp\opencode\seerah-v04-visual-phone\`.
+
+| ID | Item | Requirement | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| K1 | Canonical state | local `main` == `origin/main` == `d9bd62fe`, upstream `+0 -0`, worktree clean | INTEGRATED | `git status --porcelain=v2 --branch`; `git ls-remote origin refs/heads/main` |
+| K2 | PR #162 integrity | MERGED, merge commit `d9bd62fe`, head `403f3b93`; `quality`, `verify`, `verify-public-contracts`, Vercel Preview Comments all SUCCESS | CI_VERIFIED | `gh pr view 162 --json statusCheckRollup` |
+| K3 | Production record | deployment `8557290939`, sha `d9bd62fe`, environment `Production`, state `success`, `2026-12-15T04:33:13Z`; live alias `/api/health` HTTP 200 with `persistence:"postgres"` | PRODUCTION_VERIFIED (deployment record; alias does not expose deployment id) | GitHub Deployments API + live request |
+| K4 | Build on merged SHA | `npm run build` exit 0 in 77.2 s, `dist/index.js` 3,793,489 B; worktree clean after build | LOCALLY_VERIFIED | build log |
+| K5 | P02 runtime verifier on merged SHA | `scripts/verify-seerah-universe-p02.mjs` exit 0, **20/20 checks**, 0 console errors, 0 failed requests, 194.8 s | LOCALLY_VERIFIED | `seerah-v04-postmerge\report.json` sha256 `19A034D8E95C522DA83F1B44280191CD4302E095814E070621F26FE0BD700B48` |
+| K6 | Desktop visual 1440×900 | Badr entry + after-walk + Uhud dock travel render the authored 3D world (palms, tents, terrain, mountain/sky); dock `data-visual="universe-mode-scene"`, scene `badr-valley` | LOCALLY_VERIFIED | `00-badr-entry.png` sha256 `C002F0A0A67243F4518878223A6CB96FC1165BE14B049ADC1823B2688BB2EF14`; `02-uhud-after-dock-travel.png` sha256 `A60FE4A9B62BC8D5B365FBE6C44F63E5B697A5B600D073B3C254021BBCE0B6DA` |
+| K7 | Phone matrix 390×844 | Badr ready with no horizontal overflow and 0 errors; `/hadith` renders; `/seerah/world` legacy still renders; `/seerah/universe` without `universe=1` redirects to `/seerah/world` (opt-in by design) | LOCALLY_VERIFIED | `seerah-v04-visual-phone\visual-report.json` (5 cases, all `ok:true`, 0 console/page errors, 0 failed requests) |
+| K8 | Resource recovery | 2,220,418,312 B over 123,188 files of regenerable `node_modules`+`dist` removed from 3 inactive worktrees; no tracked file touched; K: 3.02 → 5.42 GB free | LOCALLY_VERIFIED | `CLEANUP_LEDGER.md` C-02/C-04/C-05 |
+| K9 | Unique-work preservation | `Base` @ `687ea4fc` untouched (6 modified + 27 untracked entries): bundle `safety.bundle` sha256 `62CB2FE3191B46F32AAE6EA8B34BFF759700B8B8872008AAA805FAC7F72870E6`, 525-item manifest (330,708,912 B) hashed outside the repo | INSPECTED · PRESERVED — merge BLOCKED pending owner review | `seerah-evidence\...\GIT_PRESERVATION.json`, `PRESERVATION_MANIFEST.json` |
+| K10 | Open limitations | floating-origin rebase never exercised live (80.27 m displacement < 4096 m threshold, `rebases:0`); no local `.vercel/project.json` or CLI; 30+ older branches with unique patches preserved on `origin` but unmerged | OPEN / BLOCKED | `FORENSIC_INVENTORY.md` §7–8 |
+
+Forensics: the first preview server and verifier run were killed by an OpenCode
+host restart after writing `01-badr-after-walk.png` but before `report.json`. The
+server was restarted from the same `d9bd62fe` and the full run repeated; no partial
+output was counted as a pass. WebGL ran on SwiftShader in this environment, and the
+same run's lifecycle/disposal assertions passed, so the earlier SwiftShader
+ambiguity is closed by evidence rather than assumption.
