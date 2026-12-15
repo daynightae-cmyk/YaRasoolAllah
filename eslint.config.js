@@ -69,6 +69,8 @@ export default tseslint.config(
       "scripts/capture-kids-parity.mjs",
       "scripts/capture-hadith-parity.mjs",
       "scripts/verify-kids-interactions.mjs",
+      "scripts/seerah-universe-tour.mjs",
+      "scripts/seerah-universe-bench.mjs",
     ],
     languageOptions: {
       globals: {
