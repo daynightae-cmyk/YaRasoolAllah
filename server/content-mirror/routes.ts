@@ -19,7 +19,7 @@ import {
   searchMirroredQuran,
 } from "./mirror-store.js";
 
-const collectionIdSchema = z.enum(["bukhari", "muslim", "abu-dawud", "tirmidhi", "nasai", "ibn-majah"]);
+const collectionIdSchema = z.enum(["bukhari", "muslim", "abu-dawud", "tirmidhi", "nasai", "ibn-majah", "malik"]);
 const bookNumberSchema = z.coerce.number().int().min(0).max(200);
 const limitSchema = z.coerce.number().int().min(1).max(25);
 const offsetSchema = z.coerce.number().int().min(0).max(10_000);

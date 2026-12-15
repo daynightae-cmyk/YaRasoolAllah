@@ -99,6 +99,17 @@ export const HADITH_COLLECTIONS: HadithCollection[] = [
     descriptionEn: "The sixth of the canonical Six Books, distinguished by excellent chaptering and unique supplementary narrations.",
     isAvailable: false,
   },
+  {
+    id: "malik",
+    nameAr: "الموطأ",
+    nameEn: "Muwatta Malik",
+    compiler: "الإمام مالك بن أنس",
+    deathHijri: 179,
+    totalHadithCount: 1829,
+    descriptionAr: "موطأ الإمام مالك بن أنس، من أقدم مصنفات الحديث والفقه؛ يُعرض بنصّه العربي من الطبعة المرخّصة، وتُستبعد بطاقاته الفارغة وتُفصح عن عددها.",
+    descriptionEn: "The Muwatta of Imam Malik ibn Anas, among the earliest compilations of hadith and law; served from the licensed Arabic edition, with its blank cards disclosed rather than filled.",
+    isAvailable: false,
+  },
 ];
 
 export const HADITH_DEVELOPMENT_SAMPLES: HadithRecord[] = [

@@ -65,7 +65,7 @@ function buildAyahs(): InsertQuranAyah[] {
   return rows;
 }
 
-/** The six canonical collections, marked unavailable until licensed text lands. */
+/** The governed collections, marked unavailable until licensed text lands. */
 function buildHadithCollections(): InsertHadithCollection[] {
   return HADITH_COLLECTIONS.map((collection) => ({
     id: collection.id,

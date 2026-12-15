@@ -7,7 +7,9 @@ interface Props {
   collections: HadithCollection[];
   /** Real count of governed local development samples per collection id. */
   localCountFor: (collectionId: string) => number;
-  /** Opens the dedicated reading hall for an available collection. */
+  /** Served records in the governed corpus shelf for this collection. */
+  corpusCountFor?: (collectionId: string) => number;
+  /** Opens the reading hall (samples) or routes to the governed corpus shelf. */
   onOpen: (collectionId: string) => void;
 }
 
@@ -51,7 +53,7 @@ function Ornament({ className }: { className?: string }) {
   );
 }
 
-export function CircularShelf({ collections, localCountFor, onOpen }: Props) {
+export function CircularShelf({ collections, localCountFor, corpusCountFor, onOpen }: Props) {
   const slots = shelfLayout(collections.length);
 
   return (
@@ -72,7 +74,9 @@ export function CircularShelf({ collections, localCountFor, onOpen }: Props) {
       <div className={styles.shelf} role="list" aria-label="مصنفات السنة">
         {collections.map((collection, index) => {
           const localCount = localCountFor(collection.id);
+          const corpusCount = corpusCountFor?.(collection.id) ?? 0;
           const isAvailable = localCount > 0;
+          const openable = isAvailable || corpusCount > 0;
           const slot = slots[index] ?? { x: 0, lift: 0, tilt: 0 };
           const slotStyle = {
             "--x": String(slot.x),
@@ -80,21 +84,21 @@ export function CircularShelf({ collections, localCountFor, onOpen }: Props) {
             "--tilt": String(slot.tilt),
           } as CSSProperties;
           const activate = () => {
-            if (isAvailable) onOpen(collection.id);
+            if (openable) onOpen(collection.id);
           };
 
           return (
             <article
               key={collection.id}
               role="listitem"
-              className={`${styles.slot} ${isAvailable ? "" : styles.slotUnavailable}`}
+              className={`${styles.slot} ${openable ? "" : styles.slotUnavailable}`}
               style={slotStyle}
               tabIndex={0}
-              aria-disabled={isAvailable ? undefined : true}
+              aria-disabled={openable ? undefined : true}
               aria-label={
-                isAvailable
-                  ? `افتح قاعة ${collection.nameAr}`
-                  : `${collection.nameAr} — قريباً، لا عينات محلية بعد`
+                openable
+                  ? `افتح ${collection.nameAr}`
+                  : `${collection.nameAr} — قريباً، لا متن متاح بعد`
               }
               onClick={activate}
               onKeyDown={(event) => {
@@ -118,27 +122,34 @@ export function CircularShelf({ collections, localCountFor, onOpen }: Props) {
                   <div className={styles.metaRow}>
                     <span
                       className={styles.metaChip}
-                      aria-label={`${collection.totalHadithCount.toLocaleString("ar-EG")} حديثاً — عدد ببليوغرافي للمصنف`}
+                      aria-label={`${collection.totalHadithCount.toLocaleString("ar-EG")} حديثاً — العدد المسجّل للمصنف`}
                     >
                       <BookOpen size={12} aria-hidden="true" />
                       <strong>{collection.totalHadithCount.toLocaleString("ar-EG")}</strong> حديثاً
                     </span>
-                    <span
-                      className={styles.metaChip}
-                      aria-label={`${localCount.toLocaleString("ar-EG")} عينات تطوير محلية`}
-                    >
-                      <Sparkles size={12} aria-hidden="true" />
-                      <strong>{localCount.toLocaleString("ar-EG")}</strong> عينات محلية
-                    </span>
+                    {localCount > 0 ? (
+                      <span
+                        className={styles.metaChip}
+                        aria-label={`${localCount.toLocaleString("ar-EG")} عينات تطوير محلية`}
+                      >
+                        <Sparkles size={12} aria-hidden="true" />
+                        <strong>{localCount.toLocaleString("ar-EG")}</strong> عينات محلية
+                      </span>
+                    ) : corpusCount > 0 ? (
+                      <span className={styles.metaChip} aria-label="متن الطبعة متاح في رف الحديث">
+                        <Sparkles size={12} aria-hidden="true" />
+                        <strong>متن الطبعة</strong> في الرف
+                      </span>
+                    ) : null}
                   </div>
                   <span className={styles.enter}>
-                    {isAvailable ? "ادخل القاعة" : "متابعة التطور"}
+                    {isAvailable ? "ادخل القاعة" : openable ? "افتح الرف" : "متابعة التطور"}
                     <ChevronLeft size={13} aria-hidden="true" />
                   </span>
                 </div>
               </div>
-              {isAvailable ? null : (
-                <span className={styles.comingSoon}>قريباً — لا عينات محلية بعد</span>
+              {openable ? null : (
+                <span className={styles.comingSoon}>قريباً — لا متن متاح بعد</span>
               )}
             </article>
           );

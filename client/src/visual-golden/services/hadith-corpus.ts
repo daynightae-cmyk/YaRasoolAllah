@@ -17,7 +17,7 @@ export interface CorpusSource {
   language: string;
   structure: string;
   note: string;
-  editions: Record<string, { edition: string; url: string; sha256: string; hadithCount: number }>;
+  editions: Record<string, { edition: string; url: string; sha256: string; sha256Full?: string; hadithCount: number }>;
 }
 
 export interface CorpusBook {
@@ -56,6 +56,21 @@ export interface CorpusIndex {
     blankHadiths?: number;
   };
   collections: CorpusCollection[];
+}
+
+const APP_TO_CORPUS_COLLECTION_ID: Record<string, string> = {
+  "abu-dawud": "abudawud",
+  "ibn-majah": "ibnmajah",
+};
+
+/**
+ * The application register (and the database) names two collections
+ * `abu-dawud` and `ibn-majah`, while the edition and the corpus index use
+ * `abudawud`/`ibnmajah`. The bridge is stated once here; the shelf keeps the
+ * edition's own identifiers.
+ */
+export function corpusCollectionId(collectionId: string): string {
+  return APP_TO_CORPUS_COLLECTION_ID[collectionId] ?? collectionId;
 }
 
 export interface CorpusGrade {

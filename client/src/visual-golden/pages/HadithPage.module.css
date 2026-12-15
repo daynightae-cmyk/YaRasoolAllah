@@ -1209,7 +1209,7 @@
 }
 
 /* ==========================================================================
-   COLLECTIONS GALLERY — the six canonical books now render as a circular
+   COLLECTIONS GALLERY — the governed collections now render as a circular
    emerald-and-gold radial shelf via components/hadith/CircularShelf (a radial
    arc of gold-tooled volumes on wide screens, an upright stack on narrow).
    Its styles live in CircularShelf.module.css.
