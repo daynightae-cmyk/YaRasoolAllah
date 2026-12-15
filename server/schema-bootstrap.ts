@@ -706,6 +706,23 @@ BEGIN
 END $$`,
     ],
   },
+  {
+    name: "0017_token_blacklist.sql",
+    statements: [
+      // Durable backing store for JWT revocation (runtime set lives in
+      // server/token-blacklist.ts). Each row is a revoked `jti`; expires_at
+      // lets a sweep drop rows whose tokens can no longer be presented.
+      `CREATE TABLE IF NOT EXISTS token_blacklist (
+        jti text PRIMARY KEY,
+        expires_at timestamp with time zone NOT NULL,
+        revoked_at timestamp with time zone NOT NULL DEFAULT now()
+      )`,
+      `CREATE INDEX IF NOT EXISTS token_blacklist_expires_at_idx
+        ON token_blacklist (expires_at)`,
+      `ALTER TABLE public.token_blacklist ENABLE ROW LEVEL SECURITY`,
+      `REVOKE ALL PRIVILEGES ON TABLE public.token_blacklist FROM anon, authenticated`,
+    ],
+  },
 ];
 
 let bootstrapPromise: Promise<void> | null = null;

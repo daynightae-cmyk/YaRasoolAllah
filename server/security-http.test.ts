@@ -7,6 +7,7 @@ import type { Express } from "express";
 process.env.JWT_SECRET = "ci-test-jwt-secret-key-value-32chars";
 process.env.NODE_ENV = "test";
 delete process.env.SUPABASE_DATABASE_URL;
+delete process.env.NVIDIA_API_KEY;
 
 const { createApiApp } = await import("./create-app");
 const { DEMO_ENDPOINT_GONE } = await import("./legacy-endpoints");
@@ -156,4 +157,49 @@ test("legacy demo knowledge endpoints are gone", async () => {
     });
     assert.equal(ai.status, 410);
   });
+});
+
+test("the assistant endpoint is rate limited per client", async () => {
+  await withServer(createApiApp(), async (base) => {
+    const body = JSON.stringify({ messages: [{ role: "user", content: "السلام عليكم" }], locale: "ar" });
+    let lastStatus = 0;
+    for (let i = 0; i < 21; i += 1) {
+      const response = await fetch(`${base}/api/content/assistant`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body,
+      });
+      lastStatus = response.status;
+    }
+    assert.equal(lastStatus, 429);
+  });
+});
+
+test("SSRF guard rejects loopback, private, metadata and non-https targets", async () => {
+  const { assertSafeSourceUrl, isSafeSourceUrl } = await import("../shared/ssrf-guard");
+
+  const blocked = [
+    "http://127.0.0.1/",
+    "https://localhost/admin",
+    "https://metadata.google.internal/computeMetadata/v1/",
+    "https://10.0.0.5/",
+    "https://192.168.1.1/",
+    "https://172.16.0.1/",
+    "https://169.254.169.254/latest/meta-data/",
+    "https://[::1]/",
+    "https://[fd00::1]/",
+    "https://user:pass@example.com/",
+    "file:///etc/passwd",
+    "not-a-url",
+  ];
+  for (const target of blocked) {
+    assert.equal(isSafeSourceUrl(target), false, target);
+    assert.throws(() => assertSafeSourceUrl(target), /source URL/i, target);
+  }
+
+  assert.equal(isSafeSourceUrl("https://openlibrary.org/books"), true);
+  assert.equal(isSafeSourceUrl("https://archive.org/details/x"), true);
+  // https-only by default; opt in explicitly for http.
+  assert.equal(isSafeSourceUrl("http://example.com/"), false);
+  assert.equal(isSafeSourceUrl("http://example.com/", { allowHttp: true }), true);
 });

@@ -40,3 +40,25 @@ test("historical fallback JWT secret is forbidden", () => {
   process.env.NODE_ENV = previousEnv;
   assert.equal(getJwtSecret().length >= 32, true);
 });
+
+test("tokens carry a jti and a revoked token is rejected before it expires", async () => {
+  const { revokeToken, tokenClaims } = await import("./auth");
+  const { resetRevocationList } = await import("./token-blacklist");
+  resetRevocationList();
+
+  const token = signAccessToken({ userId: 9, username: "revoke-me" });
+  assert.deepEqual(verifyAccessToken(token), { userId: 9, username: "revoke-me" });
+
+  const claims = tokenClaims(token);
+  assert.ok(claims);
+  assert.match(claims.jti, /^[0-9a-f]{32}$/);
+  assert.equal(claims.exp > Math.floor(Date.now() / 1000), true);
+
+  assert.equal(revokeToken(token), true);
+  assert.throws(() => verifyAccessToken(token), /revoked_token/);
+
+  // An unrelated token is untouched by the revocation.
+  const other = signAccessToken({ userId: 10, username: "still-valid" });
+  assert.deepEqual(verifyAccessToken(other), { userId: 10, username: "still-valid" });
+  assert.equal(tokenClaims("not-a-jwt"), null);
+});
