@@ -1,0 +1,62 @@
+{
+  "sceneHistoryRecordId": "badr",
+  "schemaVersion": "1.0.0",
+  "note": "Engine-neutral claim records for the Badr scene package (spec §15/§22.2). Each claim references governed history subjects by stable ID and cites the work-level sources already held in client/src/data/seerah. History data contains no render references.",
+  "claims": [
+    {
+      "claimId": "claim-badr-battle",
+      "kind": "established",
+      "text": {
+        "ar": "بدر موضع أول معركة كبرى في تاريخ الدولة، سنة ٢ هـ. الحدث ثابت في المصادر.",
+        "en": "Badr is the site of the first major battle of the Islamic state, 2 AH. The event is established in the sources."
+      },
+      "subjectRefs": [
+        { "kind": "event", "id": "badr" },
+        { "kind": "place", "id": "badr" }
+      ],
+      "sourceIds": ["bukhari", "muslim", "ibn-hisham", "al-waqidi"],
+      "confidence": "high",
+      "disputes": [],
+      "review": "pending"
+    },
+    {
+      "claimId": "claim-badr-valley-water",
+      "kind": "established",
+      "text": {
+        "ar": "بدر وادٍ فيه ماء؛ والمصادر تذكر مواضع الماء في سياق الحدث.",
+        "en": "Badr is a valley with water; the sources mention water points in the context of the event."
+      },
+      "subjectRefs": [{ "kind": "place", "id": "badr" }],
+      "sourceIds": ["ibn-hisham", "al-waqidi"],
+      "confidence": "medium",
+      "disputes": [],
+      "review": "pending"
+    },
+    {
+      "claimId": "claim-badr-rain-night",
+      "kind": "uncertain-narration",
+      "text": {
+        "ar": "تُروى قصة مطر ليلة المعركة الذي ثبت به القتال على الأرض؛ وهي رواية تُعرض كما وردت.",
+        "en": "Accounts narrate rain on the night before the battle that steadied footing; presented as a reported narration."
+      },
+      "subjectRefs": [{ "kind": "event", "id": "badr" }],
+      "sourceIds": ["quran", "ibn-hisham", "al-waqidi"],
+      "confidence": "medium",
+      "disputes": [],
+      "review": "pending"
+    },
+    {
+      "claimId": "claim-badr-approaches",
+      "kind": "scholarly-interpretation",
+      "text": {
+        "ar": "تشير المصادر إلى مرتفعات ومداخل للوادي (العدوة الدنيا والقصوى)؛ والتحديد الجغرافي الدقيق محل اجتهاد لا مسح.",
+        "en": "The sources refer to high ground and valley approaches; exact geography is a scholarly interpretation, not a survey."
+      },
+      "subjectRefs": [{ "kind": "place", "id": "badr" }],
+      "sourceIds": ["ibn-hisham", "al-waqidi"],
+      "confidence": "low",
+      "disputes": ["Exact reconstruction of the approaches is not established."],
+      "review": "pending"
+    }
+  ]
+}
