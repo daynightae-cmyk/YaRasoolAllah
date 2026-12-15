@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "Licence snapshot store (spec §17). Licence terms are recorded here, never inferred from a marketplace label.",
+  "licenses": [
+    {
+      "licenseId": "nvidia-nim-output",
+      "name": "NVIDIA NIM / TRELLIS generated output (project clearance)",
+      "url": null,
+      "snapshotFile": "assets/licenses/nvidia-nim-output.snapshot.md",
+      "snapshotSha256": "4605863cbfdf13f8c1ddec71924d71ac5689d80bf039fe4666b60709adde8dac",
+      "snapshotKind": "project-clearance-record",
+      "upstreamLicenseTextAvailable": false,
+      "commercialUse": true,
+      "allowsRedistribution": true,
+      "allowsPublicWebDelivery": true,
+      "attributionRequired": true,
+      "attributionText": "Generated with NVIDIA TRELLIS (NVIDIA NIM).",
+      "acquiredAt": null,
+      "basis": "artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md §2 (cites 02_RIGHTS_AND_PROVENANCE/RIGHTS_LEDGER.md:41-47, external)",
+      "notes": "Snapshot records the project clearance decision; the upstream vendor licence text was not available in-repo at snapshot time."
+    }
+  ]
+}
