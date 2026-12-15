@@ -878,7 +878,10 @@ describe("world integration source contracts", () => {
   it("navigates governed content via wouter, never window.location.href", () => {
     assert.doesNotMatch(world, /window\.location\.href/);
     assert.match(world, /callbacksRef\.current\.onNavigate/);
-    assert.match(page, /onNavigate=\{navigate\}/);
+    // The page routes world travel through the universe-aware rewriter; the
+    // legacy route passes through unchanged when the shell is off.
+    assert.match(page, /onNavigate=\{navigateWorld\}/);
+    assert.match(page, /rewriteWorldNavigation/);
     assert.match(app, /\/seerah\/world/);
   });
 

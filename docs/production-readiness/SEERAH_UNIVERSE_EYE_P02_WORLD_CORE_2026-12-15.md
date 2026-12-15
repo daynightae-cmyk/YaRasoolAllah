@@ -147,6 +147,7 @@ recorded result; the flaky runs are noted rather than rounded away.
 | Command | Result |
 |---|---|
 | `npm run test:seerah:universe` | **28/28 pass** (4 P01 shell contracts + 24 P02 contracts) |
+| `npm run test:p0` | **1204/1204 pass** (147 suites; includes the world source contract updated for the universe-aware navigator) |
 | `npm run check` | **pass** (`tsc --noEmit`) |
 | `npm run lint` | **0 errors**, 1 pre-existing warning in `scripts/capture-library-parity.mjs` (unused `MANIFEST`, untouched by this branch) |
 | `npm run test:graph` | **12/12 pass** |
