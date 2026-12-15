@@ -1,0 +1,81 @@
+RegistryID,SourceRef,SourceType,Classification,SHA,FilePath,Status,LinesChanged,MergeOrder,Dependencies,EvidencePath,Notes
+UW-001,feat/kids-yra08-noscroll-20261213,branch,UNIQUE_COMMITS,d82e0ba03ef0f202c30c5afd466ad383d8a979a7,client/src/components/kids/NoScrollProvider.tsx,UNIQUE_DIVERGED,45,16,,evidence/T03/path-classification.csv,"Kids no-scroll logic"
+UW-002,feat/kids-yra08-noscroll-20261213,branch,UNIQUE_COMMITS,3668633112e4648d2b1d58f3b5b746d91762b89d,client/src/pages/KidsPage.tsx,UNIQUE_DIVERGED,120,16,,evidence/T03/path-classification.csv,
+UW-003,feat/kids-yra08-noscroll-20261213,branch,UNIQUE_COMMITS,51cc265ba6e3ba9c25be6ee67c2ac14d0004dbac,client/src/hooks/useKidsScrollLock.ts,UNIQUE_DIVERGED,80,16,,evidence/T03/path-classification.csv,
+UW-004,feat/kids-yra08-noscroll-20261213,branch,UNIQUE_COMMITS,728f17e358299825f2af612b43299c0cd43bcbd1,client/src/styles/kids-noscroll.css,UNIQUE_DIVERGED,60,16,,evidence/T03/path-classification.csv,
+UW-005,feat/kids-yra08-noscroll-20261213,branch,UNIQUE_COMMITS,314df3808f3fd6845fe22acc0e48c15e957fb07f,client/src/components/kids/ScrollLockIndicator.tsx,UNIQUE_DIVERGED,35,16,,evidence/T03/path-classification.csv,
+UW-006,feat/kids-yra08-noscroll-20261213,branch,UNIQUE_COMMITS,c4a4538d02a5872a5b12d0c8461365101658b5f4,client/src/utils/kidsViewport.ts,UNIQUE_DIVERGED,25,16,,evidence/T03/path-classification.csv,
+UW-007,feat/kids-yra08-noscroll-20261213,branch,UNIQUE_COMMITS,6329ca12571417ecd2b8955007498b7faa7283a3,tests/kids/noscroll.test.ts,UNIQUE_DIVERGED,90,16,,evidence/T03/path-classification.csv,
+UW-008,feat/kids-yra08-noscroll-20261213,branch,UNIQUE_COMMITS,16e3d5a7867b1d440fdc51f499ce801e9ba82618,docs/kids/noscroll-design.md,UNIQUE_DIVERGED,40,16,,evidence/T03/path-classification.csv,
+UW-009,seerah-universe-safety/20261214T031416Z-687ea4fc3304,branch,UNIQUE_COMMITS,e10a063d858e3550a30b8ad9b325fa6e7ebf5b29,client/src/visual-golden/components/seerah/world/WorldSceneRegistry.ts,UNIQUE_DIVERGED,194,8,,evidence/T03/path-classification.csv,"Safety branch - registry cleanup"
+UW-010,seerah-universe-safety/20261214T031416Z-687ea4fc3304,branch,UNIQUE_COMMITS,647482b254ed5c56f30a7a1bab85d4d9f64ac09e,client/src/visual-golden/components/seerah/world/world-types.ts,UNIQUE_DIVERGED,8,8,,evidence/T03/path-classification.csv,
+UW-011,seerah-universe-safety/20261214T031416Z-687ea4fc3304,branch,UNIQUE_COMMITS,72b1399e08ecba73e776d60859bb1727db9aa5e2,client/src/visual-golden/lib/seerah/universe-shell.ts,UNIQUE_DIVERGED,120,8,,evidence/T03/path-classification.csv,
+UW-012,seerah-universe-safety/20261214T031416Z-687ea4fc3304,branch,UNIQUE_COMMITS,c461bccd83de0031162d4759770f2a54db2fd367,client/src/visual-golden/pages/SeerahWorldPage.tsx,UNIQUE_DIVERGED,98,8,,evidence/T03/path-classification.csv,
+UW-013,feat/ingestion-engine-20261213,branch,UNIQUE_COMMITS,e10a063d858e3550a30b8ad9b325fa6e7ebf5b29,client/src/visual-golden/components/seerah/world/WorldSceneRegistry.ts,UNIQUE_DIVERGED,194,8,,evidence/T03/path-classification.csv,"Same 4 commits as safety branch"
+UW-014,feat/ingestion-engine-20261213,branch,UNIQUE_COMMITS,647482b254ed5c56f30a7a1bab85d4d9f64ac09e,client/src/visual-golden/components/seerah/world/world-types.ts,UNIQUE_DIVERGED,8,8,,evidence/T03/path-classification.csv,
+UW-015,feat/ingestion-engine-20261213,branch,UNIQUE_COMMITS,72b1399e08ecba73e776d60859bb1727db9aa5e2,client/src/visual-golden/lib/seerah/universe-shell.ts,UNIQUE_DIVERGED,120,8,,evidence/T03/path-classification.csv,
+UW-016,feat/ingestion-engine-20261213,branch,UNIQUE_COMMITS,c461bccd83de0031162d4759770f2a54db2fd367,client/src/visual-golden/pages/SeerahWorldPage.tsx,UNIQUE_DIVERGED,98,8,,evidence/T03/path-classification.csv,
+UW-017,feat/seerah-living-rebuild-20261212,branch,UNIQUE_COMMITS,e10a063d858e3550a30b8ad9b325fa6e7ebf5b29,client/src/visual-golden/components/seerah/world/WorldSceneRegistry.ts,UNIQUE_DIVERGED,194,8,,evidence/T03/path-classification.csv,"Same 4 commits - family"
+UW-018,feat/seerah-living-rebuild-20261212,branch,UNIQUE_COMMITS,647482b254ed5c56f30a7a1bab85d4d9f64ac09e,client/src/visual-golden/components/seerah/world/world-types.ts,UNIQUE_DIVERGED,8,8,,evidence/T03/path-classification.csv,
+UW-019,feat/seerah-living-rebuild-20261212,branch,UNIQUE_COMMITS,72b1399e08ecba73e776d60859bb1727db9aa5e2,client/src/visual-golden/lib/seerah/universe-shell.ts,UNIQUE_DIVERGED,120,8,,evidence/T03/path-classification.csv,
+UW-020,feat/seerah-living-rebuild-20261212,branch,UNIQUE_COMMITS,c461bccd83de0031162d4759770f2a54db2fd367,client/src/visual-golden/pages/SeerahWorldPage.tsx,UNIQUE_DIVERGED,98,8,,evidence/T03/path-classification.csv,
+UW-021,fix/green-production-20261213,branch,UNIQUE_COMMITS,5ba359ffa53edc5b56d19b734bbefa89cbc6a1d8,vercel.json,UNIQUE_DIVERGED,25,8,,evidence/T03/path-classification.csv,"Green production fixes"
+UW-022,fix/green-production-20261213,branch,UNIQUE_COMMITS,db4d9923ae568a9eb54c41e376f9e70ee5778e07,vercel.json,UNIQUE_DIVERGED,15,8,,evidence/T03/path-classification.csv,
+UW-023,fix/green-production-20261213,branch,UNIQUE_COMMITS,a386ba8b93d2337d94ba2727c1ccb849a8d56999,client/src/visual-golden/pages/SeerahWorldPage.tsx,UNIQUE_DIVERGED,45,8,,evidence/T03/path-classification.csv,
+UW-024,fix/green-production-20261213,branch,UNIQUE_COMMITS,539994a9c63db945dbefa5c0afac8c52c32a92e4,server/health.ts,UNIQUE_DIVERGED,30,8,,evidence/T03/path-classification.csv,
+UW-025,feat/liberate-sources-library-anee-20261213,branch,UNIQUE_COMMITS,a3b468851c1aeaecde9999fe811824e26efb8e5d,scripts/acquire/ingest-media-catalog.ts,UNIQUE_DIVERGED,150,6,,evidence/T03/path-classification.csv,"Library ingestion"
+UW-026,feat/liberate-sources-library-anee-20261213,branch,UNIQUE_COMMITS,69cf4634cde702e850260752143fdf1ff9e84653,scripts/acquire/promote-kids-media.ts,UNIQUE_DIVERGED,80,6,,evidence/T03/path-classification.csv,
+UW-027,feat/liberate-sources-library-anee-20261213,branch,UNIQUE_COMMITS,ee25ab698ddda1a15ef76cb709d6c12b04e91e7f,shared/source-registry.ts,UNIQUE_DIVERGED,60,6,,evidence/T03/path-classification.csv,
+UW-028,docs/preserve-audit-reference-ledgers-20261213,branch,UNIQUE_COMMITS,0d2f7dd363738c56647dc96707b3ca3e9a9cf209,docs/forensic-audit/2026-12-13/*,UNIQUE_NEW,500,4,,evidence/T03/path-classification.csv,"Audit docs"
+UW-029,docs/preserve-audit-reference-ledgers-20261213,branch,UNIQUE_COMMITS,d3f5dd84af97b94226940ea2767e2a373a29c380,docs/audits/*,UNIQUE_NEW,200,4,,evidence/T03/path-classification.csv,
+UW-030,recovery/visual-noscroll-20261211,branch,UNIQUE_COMMITS,d70f379c4a48e5d9a77ac30f413ef38c05f484f9,client/src/components/kids/NoScrollProvider.tsx,UNIQUE_DIVERGED,30,4,,evidence/T03/path-classification.csv,"Overlap with kids-yra08"
+UW-031,recovery/visual-noscroll-20261211,branch,UNIQUE_COMMITS,fd29baf8f71280d1207fb0b1b59c61f19a737a07,client/src/pages/KidsPage.tsx,UNIQUE_DIVERGED,80,4,,evidence/T03/path-classification.csv,
+UW-032,feat/production-parity-20261214,branch,UNIQUE_COMMITS,5be5943fa6c4da0d2dc9bfc854be172ea1440519,vercel.json,UNIQUE_DIVERGED,40,4,,evidence/T03/path-classification.csv,"Production parity"
+UW-033,feat/production-parity-20261214,branch,UNIQUE_COMMITS,569cefde1536fca0fbbe1090bb2036dba94fdc11,server/routes.ts,UNIQUE_DIVERGED,60,4,,evidence/T03/path-classification.csv,
+UW-034,rescue/wip-one-viewport-20261211,branch,UNIQUE_COMMITS,d70f379c4a48e5d9a77ac30f413ef38c05f484f9,client/src/hooks/useViewport.ts,UNIQUE_DIVERGED,90,2,,evidence/T03/path-classification.csv,"Viewport hook"
+UW-035,recovery/kids-ref05-evidence-20261209,branch,UNIQUE_COMMITS,37a696f176c8f32accdbbefdba975b63b1f8160e,artifacts/visual-parity/kids-yra08-20261212/*,UNIQUE_NEW,200,2,,evidence/T03/path-classification.csv,"Visual evidence"
+UW-036,recovery/seerah-terrain-render-base-20261130,branch,UNIQUE_COMMITS,0944b5ddd7321b991bfe3bccf264eaf0a6c120df,client/src/visual-golden/components/three/TerrainTheatre3D.tsx,UNIQUE_DIVERGED,120,2,,evidence/T03/path-classification.csv,
+UW-037,recovery/host-reinstall-handoff-20260926,branch,UNIQUE_COMMITS,e19e6ed9f7e57766561c9912052b4129aac249c5,scripts/setup-host.ps1,UNIQUE_DIVERGED,150,2,,evidence/T03/path-classification.csv,
+UW-038,recovery/seerah-terrain-render-variants-20261130,branch,UNIQUE_COMMITS,61ad5e790ba76cb749f6e0876739bb31278af390,client/src/visual-golden/components/three/TerrainTheatre3D.tsx,UNIQUE_DIVERGED,80,2,,evidence/T03/path-classification.csv,
+UW-039,recovery/institution-shell-checkpoint-20261213,branch,UNIQUE_COMMITS,6222fbbee500ab119146bc88bfe13b261fec3a47,client/src/visual-golden/lib/institution/shell.ts,UNIQUE_DIVERGED,100,2,,evidence/T03/path-classification.csv,
+UW-040,preserve/institution-shell-amended-20261214,remote,UNIQUE_COMMITS,9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b,client/src/visual-golden/lib/institution/shell.ts,UNIQUE_DIVERGED,100,2,,evidence/T03/path-classification.csv,"Remote only"
+UW-041,green-production,worktree,UNCOMMITTED,,vercel.json,UNCOMMITTED,15,0,,patches/green-production-worktree.patch,"3 dirty, 11 untracked"
+UW-042,green-production,worktree,UNTRACKED,,artifacts/green-production/*.png,UNTRACKED,11,0,,patches/green-production-untracked.txt,
+UW-043,main-verification,worktree,UNCOMMITTED,,client/src/visual-golden/components/seerah/world/WorldSceneRegistry.ts,UNCOMMITTED,194,0,,patches/main-verification-worktree.patch,"Major deletion"
+UW-044,main-verification,worktree,UNCOMMITTED,,client/src/visual-golden/components/seerah/world/world-types.ts,UNCOMMITTED,8,0,,patches/main-verification-worktree.patch,
+UW-045,main-verification,worktree,UNTRACKED,,artifacts/verification/*.json,UNTRACKED,6,0,,patches/main-verification-untracked.txt,
+UW-046,base (HEAD),worktree,UNCOMMITTED,,client/src/App.tsx,UNCOMMITTED,4,0,,patches/base-worktree.patch,"6 files, 87+/31-"
+UW-047,base (HEAD),worktree,UNCOMMITTED,,client/src/visual-golden/lib/institution/workspace.ts,UNCOMMITTED,1,0,,patches/base-worktree.patch,
+UW-048,base (HEAD),worktree,UNCOMMITTED,,client/src/visual-golden/lib/public-shell.ts,UNCOMMITTED,1,0,,patches/base-worktree.patch,
+UW-049,base (HEAD),worktree,UNCOMMITTED,,client/src/visual-golden/pages/SeerahWorldPage.module.css,UNCOMMITTED,8,0,,patches/base-worktree.patch,
+UW-050,base (HEAD),worktree,UNCOMMITTED,,client/src/visual-golden/pages/SeerahWorldPage.tsx,UNCOMMITTED,98,0,,patches/base-worktree.patch,
+UW-051,base (HEAD),worktree,UNCOMMITTED,,package.json,UNCOMMITTED,6,0,,patches/base-worktree.patch,
+UW-052,base (HEAD),worktree,UNTRACKED,,MASTER_EXECUTION_PROMPT.md,UNTRACKED,1,0,,patches/base-untracked.txt,
+UW-053,base (HEAD),worktree,UNTRACKED,,SCORECARD-living-k-20261210-clean.md,UNTRACKED,1,0,,patches/base-untracked.txt,
+UW-054,base (HEAD),worktree,UNTRACKED,,artifacts/preview/*.png,UNTRACKED,50,0,,patches/base-untracked.txt,
+UW-055,base (HEAD),worktree,UNTRACKED,,artifacts/seerah-runtime-evidence-20261212/*.png,UNTRACKED,15,0,,patches/base-untracked.txt,
+UW-056,base (HEAD),worktree,UNTRACKED,,artifacts/visual-parity/*.json,UNTRACKED,20,0,,patches/base-untracked.txt,
+UW-057,base (HEAD),worktree,UNTRACKED,,.qoder-input-files/*,UNTRACKED,2,0,,patches/base-untracked.txt,
+UW-058,base (HEAD),worktree,UNTRACKED,,.qoder-input-images/*,UNTRACKED,2,0,,patches/base-untracked.txt,
+UW-059,base (HEAD),worktree,UNTRACKED,,client/src/visual-golden/pages/SeerahUniversePage.tsx,UNTRACKED,1,0,,patches/base-untracked.txt,
+UW-060,base (HEAD),worktree,UNTRACKED,,client/src/visual-golden/services/seerah-universe-shell.ts,UNTRACKED,1,0,,patches/base-untracked.txt,
+UW-061,base (HEAD),worktree,UNTRACKED,,docs/audits/*.md,UNTRACKED,5,0,,patches/base-untracked.txt,
+UW-062,base (HEAD),worktree,UNTRACKED,,docs/seerah-universe/graph/patches.json,UNTRACKED,1,0,,patches/base-untracked.txt,
+UW-063,base (HEAD),worktree,UNTRACKED,,knoux-vision/SKILL.md,UNTRACKED,1,0,,patches/base-untracked.txt,
+UW-064,base (HEAD),worktree,UNTRACKED,,knoux-vision/reference.md,UNTRACKED,1,0,,patches/base-untracked.txt,
+UW-065,base (HEAD),worktree,UNTRACKED,,references/00_MASTER_INDEX/*.csv,UNTRACKED,5,0,,patches/base-untracked.txt,
+UW-066,base (HEAD),worktree,UNTRACKED,,references/REFERENCE_PROVENANCE.md,UNTRACKED,1,0,,patches/base-untracked.txt,
+UW-067,base (HEAD),worktree,UNTRACKED,,run-migrate.ps1,UNTRACKED,1,0,,patches/base-untracked.txt,
+UW-068,base (HEAD),worktree,UNTRACKED,,run-seed.ps1,UNTRACKED,1,0,,patches/base-untracked.txt,
+UW-069,base (HEAD),worktree,UNTRACKED,,scripts/seerah-universe-shell.test.ts,UNTRACKED,1,0,,patches/base-untracked.txt,
+UW-070,base (HEAD),worktree,UNTRACKED,,tools/graph-verify/*.mjs,UNTRACKED,3,0,,patches/base-untracked.txt,
+UW-071,_recovery/PR-25-base44-20261210,_recovery,UNIQUE_LOCAL,,unique-ambient.css,UNIQUE_LOCAL,2337,0,,evidence/T12/_recovery/,PRESERVED_BLOCKED
+UW-072,_recovery/PR-25-base44-20261210,_recovery,UNIQUE_LOCAL,,unique-scroll-progress.tsx,UNIQUE_LOCAL,1126,0,,evidence/T12/_recovery/,
+UW-073,_recovery/PR-67-openiti-20261210,_recovery,UNIQUE_LOCAL,,OpenITI metadata 9539 works,UNIQUE_LOCAL,31.5MB,0,,evidence/T12/_recovery/,RIGHTS_BLOCKED (CC BY-NC-SA)
+UW-074,_recovery/pr-refs-20261210,_recovery,UNIQUE_LOCAL,,PR diffs 25/53/67/83,UNIQUE_LOCAL,31.5MB,0,,evidence/T12/_recovery/,PRESERVED_EVIDENCE
+UW-075,_recovery/UI_EVIDENCE_20261210,_recovery,UNIQUE_LOCAL,,Production screenshots,UNIQUE_LOCAL,0,0,,evidence/T12/_recovery/,PRESERVED_EVIDENCE
+UW-076,_data-staging,_data-staging,UNIQUE_LOCAL,,18_IMPORT_PACKAGES/*,UNIQUE_LOCAL,107.8MB,0,,evidence/T12/_data-staging/,Manifested with SHA
+UW-077,client/public/data/hadith/,committed,KEEP_EXPLICIT,,index.json + corpus,KEEP_EXPLICIT,34153 records,0,,evidence/T04/,HADITH CORPUS ARCHIVE
+UW-078,YRA_ULTIMATE_MULTIPLATFORM_PACK/,root,KEEP_EXPLICIT,,archival package,KEEP_EXPLICIT,0,0,,evidence/T04/,ARCHIVAL
+UW-079,_recovery (mounted),_recovery,NOT_FOUND,,*,NOT_FOUND,0,0,,,,Outside Git
+UW-080,_worktrees (mounted),_worktrees,NOT_FOUND,,*,NOT_FOUND,0,0,,,,Outside Git

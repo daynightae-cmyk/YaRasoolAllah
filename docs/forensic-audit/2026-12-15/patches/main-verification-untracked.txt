@@ -1,0 +1,6 @@
+artifacts/emit-badr-manifest.ts
+artifacts/migrate-badr-registry.mjs
+artifacts/prod-smoke.mjs
+client/src/visual-golden/components/seerah/world/scene-manifest-adapter.ts
+scene-packages/badr-valley/scene.manifest.json
+shared/seerah/scene-manifest.ts

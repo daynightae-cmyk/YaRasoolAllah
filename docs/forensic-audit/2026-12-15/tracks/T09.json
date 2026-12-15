@@ -1,0 +1,19 @@
+{
+  "track": "T09",
+  "started_at": "2026-12-15T14:10:00+04:00",
+  "finished_at": "2026-12-15T14:15:00+04:00",
+  "commands": [
+    {"cmd": "visual capture review", "exit": 0, "output_ref": "evidence/T09/artifacts-preview/"},
+    {"cmd": "reference pack check", "exit": 0, "output_ref": "evidence/T09/YRA_REFERENCE_PACK/"}
+  ],
+  "findings": [
+    {"id":"F-T09-001","severity":"P1","title":"Seerah World — heavy 3D chunk (325 KB SeerahWorldPage + 379 KB three-runtime + 390 KB three.core)","file":"dist/public/assets/SeerahWorldPage-Dsf4CNuL.js","evidence":"evidence/T07/build.txt#L65","impact":"Draw calls, GLB size, navigation perf at risk","fix":"Profile draw calls; optimize GLB; consider LOD; lazy-load 3D scene","gate":"npm run capture:visual","status":"open"},
+    {"id":"F-T09-002","severity":"P2","title":"No-scroll (Kids) — visual parity evidence exists but runtime verification needed","file":"artifacts/visual-parity/kids-yra08-20261212/","evidence":"evidence/T09/artifacts-preview/","impact":"Scroll lock may break on mobile/RTL","fix":"Run visual regression on device matrix","gate":"npm run capture:visual","status":"open"},
+    {"id":"F-T09-003","severity":"P2","title":"RTL/Arabic font — visual evidence shows correct rendering but no automated test","file":"client/src/visual-golden/pages/","evidence":"evidence/T09/artifacts-preview/","impact":"Font fallback, ligatures, line-height risks","fix":"Add visual regression for Arabic text rendering","gate":"npm run capture:visual","status":"open"},
+    {"id":"F-T09-004","severity":"P3","title":"Reduced-motion — no evidence of prefers-reduced-motion handling in 3D scenes","file":"client/src/visual-golden/components/three/","evidence":"evidence/T09/artifacts-preview/","impact":"Accessibility gap for vestibular disorders","fix":"Implement motion reduction for camera/animations","gate":"npm run capture:visual","status":"open"},
+    {"id":"F-T09-005","severity":"P3","title":"Kids TV Room chunk 453 KB — heavy for children's devices","file":"dist/public/assets/KidsTVRoom-BAdhhA0l.js","evidence":"evidence/T07/build.txt#L68","impact":"Low-end device performance","fix":"Lazy-load YouTube player; split kids bundle","gate":"npm run build","status":"open"}
+  ],
+  "metrics": {"seerah_world_chunks_kb": {"page": 325, "three_runtime": 379, "three_core": 390}, "kids_tv_chunk_kb": 453, "visual_evidence_folders": 12, "reference_pack_present": false},
+  "unknowns": ["Real LCP/CLS/INP on device matrix", "3D draw call counts", "GLB file sizes"],
+  "verdict": "FAIL"
+}

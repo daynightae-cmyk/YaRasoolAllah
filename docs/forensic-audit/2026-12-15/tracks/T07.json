@@ -1,0 +1,19 @@
+{
+  "track": "T07",
+  "started_at": "2026-12-15T13:50:00+04:00",
+  "finished_at": "2026-12-15T13:52:00+04:00",
+  "commands": [
+    {"cmd": "npm run build", "exit": 0, "output_ref": "evidence/T07/build.txt"},
+    {"cmd": "dist analysis", "exit": 0, "output_ref": "evidence/T07/dist-analysis.txt"}
+  ],
+  "findings": [
+    {"id":"F-T07-001","severity":"P1","title":"Massive chunk: review-gates-CBJ5B0Af.js (10.5 MB)","file":"dist/public/assets/review-gates-CBJ5B0Af.js","evidence":"evidence/T07/build.txt#L70","impact":"Initial load >10MB JS; fails performance budget","fix":"Code-split review gates; dynamic import; move to separate entry","gate":"npm run build","status":"open"},
+    {"id":"F-T07-002","severity":"P1","title":"Large chunks: index.js (3.7 MB), quranCorpus (1.2 MB), three.js chunks (300-453 KB)","file":"dist/public/assets/index-3tfjB68L.js","evidence":"evidence/T07/build.txt#L55","impact":"Main bundle and data chunks too large for mobile","fix":"Lazy-load quranCorpus; split three.js runtime; manualChunks for vendor","gate":"npm run build","status":"open"},
+    {"id":"F-T07-003","severity":"P2","title":"Zero sourcemaps in production build — good for security, bad for debugging","file":"N/A","evidence":"evidence/T07/build.txt#L75","impact":"Production debugging harder; security positive","fix":"Consider separate sourcemap upload to error tracker","gate":"npm run build","status":"closed"},
+    {"id":"F-T07-004","severity":"P3","title":"Build time 1.55 min — within budget","file":"N/A","evidence":"evidence/T07/build.txt#L77","impact":"CI/CD loop acceptable","fix":"Monitor","gate":"npm run build","status":"closed"},
+    {"id":"F-T07-005","severity":"P2","title":"package.json modified (6 lines) vs lockfile — drift risk","file":"package.json","evidence":"evidence/T07/build.txt#L80","impact":"Lockfile may not reflect actual deps if not committed","fix":"Commit package-lock.json with package.json","gate":"npm run build","status":"open"}
+  ],
+  "metrics": {"build_time_sec": 95, "dist_size_mb": 233.2, "largest_chunks_kb": {"review-gates": 12033, "index": 3668, "quranCorpus": 1169, "three-core": 381}, "chunks_over_500kb": 4, "sourcemaps": 0, "node_version": "v24.21.0"},
+  "unknowns": [],
+  "verdict": "FAIL"
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>seerah figure lab</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #14181e; }
+      canvas { display: block; }
+      #hud { position: fixed; left: 14px; bottom: 12px; color: #cbd5e1; opacity: 0.85;
+             font: 12px/1.45 ui-monospace, Consolas, monospace; white-space: pre; }
+      #err { position: fixed; inset: 0; display: none; place-items: center; color: #fca5a5;
+             font: 13px/1.5 ui-monospace, monospace; padding: 40px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <div id="hud">loading…</div>
+    <div id="err"></div>
+    <script type="module">
+      import * as THREE from "three";
+      import { createRealisticFigure } from "/src/visual-golden/components/seerah/world/ambient/RealisticFigures.ts";
+
+      const hud = document.getElementById("hud");
+      const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      document.body.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color("#20242c");
+      scene.add(new THREE.HemisphereLight(0xdfe9ff, 0x2a1c0c, 0.9));
+      const sun = new THREE.DirectionalLight(0xfff2dd, 2.6);
+      sun.position.set(-14, 18, 12);
+      scene.add(sun);
+      const fill = new THREE.DirectionalLight(0xa8c4ff, 0.7);
+      fill.position.set(12, 8, -14);
+      scene.add(fill);
+
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(200, 200),
+        new THREE.MeshStandardMaterial({ color: new THREE.Color("#9a7d5c"), roughness: 0.96 }),
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      const materials = new Map();
+      const material = (color, options) => {
+        const key = `${color}-${options?.roughness ?? 1}`;
+        let m = materials.get(key);
+        if (!m) {
+          m = new THREE.MeshStandardMaterial({
+            color,
+            roughness: options?.roughness ?? 0.93,
+            metalness: options?.metalness ?? 0,
+            ...(options?.side !== undefined ? { side: options.side } : {}),
+          });
+          materials.set(key, m);
+        }
+        return m;
+      };
+
+      const params = new URLSearchParams(location.search);
+      const view = params.get("view") || "line";
+      const figures = [];
+      const kinds = [
+        { kind: "human", coat: 0x76523a, accent: 0x2a2119, tack: "none", variant: 0.2, x: -6 },
+        { kind: "human", coat: 0x5e6255, accent: 0x241a14, tack: "none", variant: 0.7, x: -3.4 },
+        { kind: "human", coat: 0x8a6a4b, accent: 0x3a2a1c, tack: "none", variant: 0.45, x: -0.8 },
+        { kind: "horse", coat: 0x6b4a2f, accent: 0x2e2118, tack: "saddle", variant: 0.3, x: 2.4 },
+        { kind: "camel", coat: 0x9a805c, accent: 0x7d6448, tack: "pack", variant: 0.6, x: 6.6 },
+        { kind: "camel", coat: 0xb09a72, accent: 0x8b6f4e, tack: "pack", variant: 0.1, x: 10.4 },
+      ];
+      for (const spec of kinds) {
+        const figure = createRealisticFigure(spec, material);
+        figure.group.position.set(spec.x, 0, 0);
+        // Face +X so a camera on +Z sees the profile silhouette.
+        figure.group.rotation.y = Math.PI / 2;
+        scene.add(figure.group);
+        figures.push({ figure, spec });
+      }
+
+      const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 300);
+      const look = new THREE.Vector3();
+      if (view === "line") {
+        camera.position.set(2, 1.7, 16);
+        look.set(2, 1.15, 0);
+      } else if (view === "human") {
+        camera.position.set(-3.4, 1.5, 4.6);
+        look.set(-3.4, 1.05, 0);
+      } else if (view === "camel") {
+        camera.position.set(8.5, 1.75, 7.6);
+        look.set(8.5, 1.4, 0);
+      } else if (view === "horse") {
+        camera.position.set(2.4, 1.45, 4.8);
+        look.set(2.4, 1.25, 0);
+      } else if (view === "front") {
+        camera.position.set(2, 1.6, 13);
+        look.set(2, 1.1, 0);
+      }
+      camera.lookAt(look);
+      hud.textContent = `${kinds.length} figures · ${view}`;
+
+      let frames = 0;
+      const clock = new THREE.Clock();
+      const tick = () => {
+        const t = clock.getElapsedTime();
+        for (const { figure } of figures) figure.animate(t * 3.2, 1, "walk");
+        renderer.render(scene, camera);
+        frames += 1;
+        if (frames === 3) window.__ready = true;
+        requestAnimationFrame(tick);
+      };
+      tick();
+      window.addEventListener("resize", () => {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,160 @@
+{
+  "timestamp": "2026-12-15T09:55:00Z",
+  "target": "YA-RASOOL-ALLAH",
+  "repo_root": "K:\\Knoux Projects\\YaRasoolAllah\\Base",
+  "audit_dir": "docs/forensic-audit/2026-12-15",
+  "track": "T12_T14_T15",
+  "scope": "قراءة فقط. ممنوع أي تغيير Git أو ملفات.",
+  "tracks": {
+    "T12": {
+      "title": "تدقيق البيانات",
+      "report_path": "tracks/T12.md",
+      "evidence_dir": "tracks/evidence/T12/",
+      "summary": {
+        "quran": { "status": "VERIFIED", "count": "114 surahs / 6,236 ayahs", "source": "Tanzil Uthmani-min v1.1", "license": "Tanzil Text License" },
+        "hadith_collections": { "status": "VERIFIED_READ", "count": 6, "source": "fawazahmed0/hadith-api (Unlicense)" },
+        "hadith_client_corpus": { "status": "PARTIAL", "count": 34153, "source": "client/public/data/hadith/index.json", "fullCorpusAvailable": false, "blocker": "editorial_review" },
+        "hadith_db_samples": { "status": "VERIFIED", "count": 4, "type": "development_sample", "editorial_review": "pending" },
+        "seerah": { "status": "PARTIAL", "count": 206, "human_signed": 0, "technical_verified": 1527, "open": 459 },
+        "library": { "status": "PARTIAL", "works": 9129, "arabic": 9106, "metadata_only": true, "pdf_iiif": 0 },
+        "children": { "status": "PARTIAL", "adaptations": 45, "games": 3, "media_rights_cleared": 0 },
+        "audio": { "status": "PARTIAL", "provider": "MP3Quran", "mode": "streaming_only" },
+        "sources_governance": { "status": "VERIFIED", "sources": 21, "rights": 13, "works": 59, "versions": 150, "policies": 20 },
+        "migrations": { "status": "APPLIED", "count": 8, "drift": "none", "conflicts": 0 },
+        "data_staging": { "size_mb": 107.8, "manifest": "341 files / 341 SHA", "import_packages": 18 },
+        "recovery": { "items": 4, "pr25_blocked": true, "pr67_rights_blocked": true, "openiti_nc_sa": true },
+        "rights_ledger": { "entries": 13, "cleared": 5, "api_only": 3, "needs_review": 3, "blocked": 2, "media_cleared": 0 },
+        "arabic_encoding": { "status": "PASS", "files_checked": 283, "findings": 0 },
+        "duplicates": { "status": "PASS", "expected_mirrors": 6, "unexpected": 0 },
+        "red_flags": [
+          "Hadith client corpus 34,153 في UI لكن DB لا يحويه — fullCorpusAvailable=false",
+          "Seerah 0/206 توقيع بشري — لا مراجعة علمية موثقة",
+          "Library metadata-only — 9,129 عمل لكن 0 PDF/IIIF",
+          "Media 0 rights-cleared assets — mediaAssetRegistry.length === 0",
+          "QuranEnc NOT_ACQUIRED — لا تدّعِ live ingestion"
+        ]
+      }
+    },
+    "T14": {
+      "title": "تدقيق CI/CD والإنتاج",
+      "report_path": "tracks/T14.md",
+      "evidence_dir": "tracks/evidence/T14/",
+      "summary": {
+        "git": {
+          "local_head": "687ea4fc3304bba24e7936b597fe3569ddceccb3",
+          "local_branch": "feat/ingestion-engine-20261213",
+          "origin_main": "dfb2f77e5ffa12c079855984f6104d1e52d45dfc",
+          "head_eq_origin_main": false,
+          "local_ahead_by": 8,
+          "tree_clean": false,
+          "modified_files": 6,
+          "untracked_files": 30
+        },
+        "ci": {
+          "origin_main_runs": [
+            { "workflow": "Quality Gates", "run_id": 48684137153, "sha": "6654aa3b", "status": "success" },
+            { "workflow": "Visual Golden Verify", "run_id": 48684137187, "sha": "6654aa3b", "status": "success" }
+          ],
+          "current_head_runs": [],
+          "branch_protection": { "required_contexts": ["quality", "verify"], "strict": false, "enforce_admins": false }
+        },
+        "production": {
+          "url": "https://www.yarasoolallah.it.com",
+          "probe_timestamp": "2026-12-15T09:47:47Z",
+          "endpoints": {
+            "health": { "status": 200, "persistence": "postgres" },
+            "auth_methods": { "status": 200, "password": true, "passkey": true, "biometric": true, "google": false, "phone": false },
+            "surahs": { "status": 200, "count": 114 },
+            "ayahs": { "status": 200, "arabic_text": true },
+            "hadith_collections": { "status": 200, "count": 6 },
+            "hadith_status": { "status": 200, "scope": "mirrored_corpus_plus_development_samples", "fullCorpusAvailable": false, "servedRecordCount": 34153 },
+            "hadith_search": { "status": 200, "results": 0 },
+            "library_search": { "status": "503->200", "flaky": true },
+            "knowledge": { "status": 200, "count": 11 },
+            "google_start": { "status": 501, "configured": false },
+            "daily_verse_legacy": { "status": 410, "quarantined": true },
+            "sitemap": { "status": 200 },
+            "robots": { "status": 200 },
+            "root": { "status": 200, "server": "Vercel", "hsts": true }
+          },
+          "security_headers": {
+            "hsts": true,
+            "csp": true,
+            "frame_ancestors": true,
+            "permissions_policy": true,
+            "referrer_policy": true,
+            "x_content_type_options": true,
+            "x_frame_options": "SAMEORIGIN"
+          }
+        },
+        "vercel": {
+          "last_documented_deployment": "dpl_Gz1uYjQE3LeAFQM8qwyKYoneeG7x",
+          "last_documented_sha": "666ab7b175d1d5962d15dbfeffa1be11f43bce3d",
+          "current_verification": "BLOCKED_VERIFICATION",
+          "reason": "No VERCEL_TOKEN or .vercel/project.json"
+        },
+        "environment_parity": {
+          "runtime": "different (local tsx vs Vercel Functions)",
+          "database": "different (MemStorage vs Supabase PostgreSQL)",
+          "auth": "same code",
+          "content_routes": "same module",
+          "rate_limiting": "in-memory per-instance (not distributed)",
+          "staging_environment": "none"
+        },
+        "red_flags": [
+          "إنتاج أقدم من main: آخر deployment موثق على 666ab7b1، origin/main حاليًا dfb2f77e",
+          "CI غير مشغل على HEAD المحلي (687ea4fc) — لا runs على هذا SHA",
+          "لا VERCEL_TOKEN — لا يمكن التحقق المستقل من SHA النشر",
+          "حادث PAT تاريخي في تصدير محادثة — يتطلب تدوير فوري (P0)",
+          "Library 503 متقطع — cold-start DB pool",
+          "Branch protection غير صارم: strict=false, enforce_admins=false"
+        ]
+      }
+    },
+    "T15": {
+      "title": "تدقيق صدق الوثائق",
+      "report_path": "tracks/T15.md",
+      "evidence_dir": "tracks/evidence/T15/",
+      "summary": {
+        "total_claims_checked": 43,
+        "verified": 28,
+        "verified_read": 4,
+        "partial": 3,
+        "stale": 4,
+        "fixed": 1,
+        "misattributed": 1,
+        "unverified_missing": 3,
+        "key_findings": [
+          "MASTER_EXECUTION_PROMPT.md يحمل baseline منقضي (6654aa3b) بينما الواقع 687ea4fc على فرع مختلف — P0",
+          "01_MASTER_AUDIT_REPORT.md baseline نفسه منقضي — P0",
+          "ادعاء 'tracked نظيفة' كاذب (6 modified + 30+ untracked) — تضليل موثق",
+          "حزمة التدقيق 2026-12-11 (00-15) دقيقة وصادقة لتلك اللحظة",
+          "SCORECARD-living-k-20261210-clean.md مشروع آخر (KNOUX STORE) — misfiled",
+          "ملفات v04-* و owner-decision-register-p02d مفقودة من worktree الحالي (في remote branches فقط)",
+          "Security audit 2026-12-11 يسجل رؤوس مفقودة وهي موجودة في 2026-12-15 — تم إصلاحها",
+          "OWNER_DECISION_REGISTER و AUTONOMOUS_CLOSURE نماذج للصدق التقني"
+        ],
+        "documentation_truth_score": {
+          "factual_accuracy_historical": "HIGH",
+          "factual_accuracy_current_baselines": "LOW",
+          "honesty_of_disclosure": "EXCELLENT",
+          "evidence_alignment": "HIGH",
+          "internal_consistency": "HIGH within audit package, LOW across time",
+          "reproducibility": "EXCELLENT"
+        }
+      }
+    }
+  },
+  "overall_verdict": {
+    "data": "صادقة لكن ناقصة — القرآن كامل، الحديث/السيرة/المكتبة/الوسائط جزئية مع إفصاحات صادقة",
+    "ci_cd_production": "الإنتاج حي وصحي، لكن SHA النشر غير مُتحقق، HEAD المحلي غير مطابق لـ origin/main، CI غير مشغل على HEAD",
+    "documentation": "التوثيق التاريخي صادق ودقيق؛ baselines الحالية منقضية وخطيرة تشغيليًا"
+  },
+  "critical_actions": [
+    "تحديث MASTER_EXECUTION_PROMPT بالbaseline الحالي قبل أي جلسة عمل",
+    "تدوير GitHub PAT التاريخي فورًا (P0)",
+    "تشغيل CI على الفرع الحالي أو دمج لـ main",
+    "الحصول على VERCEL_TOKEN للتحقق المستقل من النشر",
+    "نقل ملفات v04/owner-decision إلى worktree أو توثيق غيابها"
+  ]
+}

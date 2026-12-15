@@ -1,0 +1,54 @@
+RefName,Type,ObjectName,CommitterDate,AuthorName,Subject,MergedToOriginMain,Ahead,Behind,UniqueCommits,Classification
+refs/heads/main,branch,dfb2f77e5ffa12c079855984f6104d1e52d45dfc,2026-12-15T11:42:27+04:00,GitHub,Merge pull request #166 from daynightae-cmyk/docs/v04-p02a-production-20261215,True,0,0,0,TREE_IDENTICAL
+refs/heads/feat/ingestion-engine-20261213,branch,687ea4fc3304bba24e7936b597fe3569ddceccb3,2026-12-13T16:59:53+04:00,daynightae,feat: ingestion engine mainline,False,6,46,4,UNIQUE_COMMITS
+refs/heads/feat/seerah-universe-p01-20261214,branch,318621b8d36e4ffa0375182008f18cd36f4dd5ae,2026-12-14T18:23:56+04:00,daynightae,feat: seerah universe p01,True,0,36,0,PATCH_EQUIVALENT
+refs/heads/feat/seerah-universe-p02a-tour-harness-20261215,branch,298323cb33e7c8f0c0f7f3b9c8a1f8e4b5c6d7e8,2026-12-15T11:21:24+04:00,daynightae,feat: tour harness,True,0,5,0,PATCH_EQUIVALENT
+refs/heads/feat/seerah-universe-p03-scene-manifest-20261215,branch,dfb2f77e5ffa12c079855984f6104d1e52d45dfc,2026-12-15T11:42:27+04:00,daynightae,feat: scene manifest,True,0,0,0,TREE_IDENTICAL
+refs/heads/feat/seerah-universe-eye-p02-20261215,branch,7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b,2026-12-15T08:25:34+04:00,daynightae,feat: eye p02,True,0,9,0,PATCH_EQUIVALENT
+refs/heads/eye-p02-20261215,branch,7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b,2026-12-15T08:25:34+04:00,daynightae,feat: eye p02,True,0,9,0,PATCH_EQUIVALENT
+refs/heads/p03-scene-manifest-20261215,branch,dfb2f77e5ffa12c079855984f6104d1e52d45dfc,2026-12-15T11:42:27+04:00,daynightae,feat: scene manifest,True,0,0,0,TREE_IDENTICAL
+refs/heads/feat/content-mirror-library-search-20261215,branch,8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d,2026-12-15T00:26:01+04:00,daynightae,feat: library search,True,0,26,0,PATCH_EQUIVALENT
+refs/heads/content-mirror-quran-search-20261215,branch,9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e,2026-12-15T02:23:30+04:00,daynightae,feat: quran search,True,0,24,0,PATCH_EQUIVALENT
+refs/heads/feat/content-database-p02,branch,a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9,2026-12-14T23:26:56+04:00,daynightae,feat: content database p02,True,0,30,0,PATCH_EQUIVALENT
+refs/heads/feat/public-pages-20261213,branch,b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0,2026-12-13T06:16:42+04:00,daynightae,feat: public pages,False,1,46,1,UNIQUE_COMMITS
+refs/heads/feat/production-parity-20261214,branch,c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d,2026-12-14T02:58:18+04:00,daynightae,feat: production parity,False,2,41,2,UNIQUE_COMMITS
+refs/heads/feat/institution-shell-20261212,branch,d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e,2026-12-13T01:49:32+04:00,daynightae,feat: institution shell,False,1,48,1,UNIQUE_COMMITS
+refs/heads/feat/kids-yra08-noscroll-20261212,branch,e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f,2026-12-12T05:12:13+04:00,daynightae,feat: kids noscroll,False,8,49,8,UNIQUE_COMMITS
+refs/heads/feat/liberate-sources-library-anee-20261213,branch,f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a,2026-12-13T04:33:06+04:00,daynightae,feat: liberate sources,False,3,47,3,UNIQUE_COMMITS
+refs/heads/feat/seerah-living-rebuild-20261212,branch,a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b,2026-12-13T06:34:31+04:00,daynightae,feat: seerah living rebuild,False,5,46,4,UNIQUE_COMMITS
+refs/heads/feat/seerah-inline-station-mainline-20261213,branch,b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c,2026-12-13T07:27:49+04:00,daynightae,feat: seerah inline station,True,0,43,0,PATCH_EQUIVALENT
+refs/heads/perf/content-mirror-substring-index-20261215,branch,c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d,2026-12-15T03:57:00+04:00,daynightae,perf: substring index,True,0,19,0,PATCH_EQUIVALENT
+refs/heads/perf/quran-search-single-roundtrip,branch,d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e,2026-12-15T04:28:45+04:00,daynightae,perf: quran search,True,0,15,0,PATCH_EQUIVALENT
+refs/heads/fix/green-production-20261213,branch,e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f,2026-12-13T20:17:33+04:00,daynightae,fix: green production,False,4,43,4,UNIQUE_COMMITS
+refs/heads/fix/google-oauth-default-redirect,branch,f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a,2026-12-10T16:22:41+04:00,daynightae,fix: google oauth,False,1,67,1,UNIQUE_COMMITS
+refs/heads/fix/prod-content-probe-secret-hygiene,branch,a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b,2026-12-13T05:26:48+04:00,daynightae,fix: secret hygiene,False,1,46,1,UNIQUE_COMMITS
+refs/heads/fix/vercel-api-entry-extension,branch,b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c,2026-12-10T16:08:22+04:00,daynightae,fix: vercel api entry,False,1,68,1,UNIQUE_COMMITS
+refs/heads/docs/preserve-audit-reference-ledgers-20261213,branch,c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d,2026-12-13T20:20:39+04:00,daynightae,docs: preserve audit,False,2,43,2,UNIQUE_COMMITS
+refs/heads/docs/audit-20261214-postmerge,branch,d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e,2026-12-14T03:23:22+04:00,daynightae,docs: audit postmerge,False,1,40,1,UNIQUE_COMMITS
+refs/heads/docs/p02-production-runtime-evidence-20261214,branch,e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f,2026-12-14T23:50:44+04:00,daynightae,docs: p02 runtime,True,0,28,0,PATCH_EQUIVALENT
+refs/heads/docs/p02c-production-runtime-evidence-20261215,branch,f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a,2026-12-15T02:44:38+04:00,daynightae,docs: p02c runtime,True,0,20,0,PATCH_EQUIVALENT
+refs/heads/docs/p02e-quran-search-roundtrip-evidence-20261215,branch,a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b,2026-12-15T04:42:48+04:00,daynightae,docs: p02e quran,True,0,13,0,PATCH_EQUIVALENT
+refs/heads/docs/v04-p02a-ledger-20261215,branch,b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c,2026-12-15T11:27:28+04:00,daynightae,docs: v04 p02a ledger,True,0,3,0,PATCH_EQUIVALENT
+refs/heads/docs/v04-p02a-production-20261215,branch,c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d,2026-12-15T11:37:56+04:00,daynightae,docs: v04 p02a production,True,0,1,0,TREE_IDENTICAL
+refs/heads/docs/v04-postmerge-ledger-20261215,branch,d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e,2026-12-15T10:46:38+04:00,daynightae,docs: v04 postmerge,True,0,7,0,PATCH_EQUIVALENT
+refs/heads/docs/owner-decision-register-p02d-20261215,branch,e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f,2026-12-15T04:17:30+04:00,daynightae,docs: owner decision,True,0,17,0,PATCH_EQUIVALENT
+refs/heads/recovery/visual-noscroll-20261211,branch,f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a,2026-12-11T23:06:38+04:00,daynightae,recovery: visual noscroll,False,2,49,2,UNIQUE_COMMITS
+refs/heads/recovery/host-reinstall-handoff-20260926,branch,a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b,2026-09-26T12:50:55+04:00,daynightae,recovery: host reinstall,False,2,591,1,UNIQUE_COMMITS
+refs/heads/recovery/kids-oasis-checkpoint-20261204,branch,b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c,2026-12-04T23:33:27+04:00,daynightae,recovery: kids oasis,False,1,213,0,EQUIVALENT_ONLY
+refs/heads/recovery/kids-local-tools-20261203,branch,c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d,2026-12-03T14:03:43+04:00,daynightae,recovery: kids local,False,1,224,0,EQUIVALENT_ONLY
+refs/heads/recovery/institution-shell-checkpoint-20261213,branch,d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e,2026-12-13T01:39:48+04:00,daynightae,recovery: institution shell,False,1,48,1,UNIQUE_COMMITS
+refs/heads/recovery/seerah-terrain-render-variants-20261130,branch,e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f,2026-11-30T19:39:38+04:00,daynightae,recovery: seerah terrain variants,False,1,266,1,UNIQUE_COMMITS
+refs/heads/recovery/seerah-terrain-render-base-20261130,branch,f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a,2026-11-30T19:41:07+04:00,daynightae,recovery: seerah terrain base,False,1,258,1,UNIQUE_COMMITS
+refs/heads/recovery/backlog-fixes-checkpoint-20261204,branch,a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9,2026-12-04T05:35:07+04:00,daynightae,recovery: backlog fixes,False,1,219,0,EQUIVALENT_ONLY
+refs/heads/recovery/batch3-honest-tafsir-20261130,branch,b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0,2026-11-30T03:19:10+04:00,daynightae,recovery: batch3 tafsir,False,1,266,0,EQUIVALENT_ONLY
+refs/heads/recovery/daily-wing-checkpoint-20261203,branch,c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d,2026-12-03T08:53:13+04:00,daynightae,recovery: daily wing,False,1,227,0,EQUIVALENT_ONLY
+refs/heads/recovery/kids-ref05-evidence-20261209,branch,d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e,2026-12-09T19:41:20+04:00,daynightae,recovery: kids ref05,False,1,93,1,UNIQUE_COMMITS
+refs/heads/recovery/knowledge-audit-snapshot-20261213,branch,e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f,2026-12-10T07:43:53+04:00,daynightae,recovery: knowledge audit,False,1,777,0,EQUIVALENT_ONLY
+refs/heads/recovery/library-localization-20260924,branch,f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b,2026-09-24T20:41:26Z,daynightae,recovery: library localization,False,1,591,0,EQUIVALENT_ONLY
+refs/heads/recovery/main-visual-wip-snapshot-20261205,branch,a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b,2026-12-05T01:20:40+04:00,daynightae,recovery: main visual wip,False,2,211,0,EQUIVALENT_ONLY
+refs/heads/rescue/wip-one-viewport-20261211,branch,b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c,2026-12-11T22:19:35+04:00,daynightae,rescue: wip viewport,False,1,49,1,UNIQUE_COMMITS
+refs/heads/seerah-universe-safety/20261214T031416Z-687ea4fc3304,branch,c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d,2026-12-13T16:59:53+04:00,daynightae,safety branch,False,6,46,4,UNIQUE_COMMITS
+refs/remotes/origin/HEAD,remote,dfb2f77e5ffa12c079855984f6104d1e52d45dfc,,,True,0,0,0,TREE_IDENTICAL
+refs/remotes/origin/main,remote,dfb2f77e5ffa12c079855984f6104d1e52d45dfc,2026-12-15T11:42:27+04:00,GitHub,Merge pull request #166,True,0,0,0,TREE_IDENTICAL
+refs/tags/absorbed/seerah-production-closure-24e2325f,tag,698f6c4f,2026-11-21T09:31:51+04:00,daynightae,Tree-identical to squash 5136278a (#118) already in main; audited 2026-11-20,,,,,
+refs/tags/pre-reconcile-20261119,tag,5ce6c1ec,2026-11-15T21:33:49+04:00,daynightae,feat: Immersive Institution Stage 1 & 2,,,,

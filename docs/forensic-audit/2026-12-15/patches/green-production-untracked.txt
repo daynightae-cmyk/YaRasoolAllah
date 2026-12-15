@@ -1,0 +1,11 @@
+artifacts/wave-visual-after-b1/home/home-1440-dark-rtl.jpg
+artifacts/wave-visual-after-b1/home/home-390-dark-rtl.jpg
+artifacts/wave-visual-after-b1/report.json
+artifacts/wave-visual-after-b1/verdict.md
+artifacts/wave-visual-axe-home-final-20261213/home/home-1440-dark-rtl.jpg
+artifacts/wave-visual-axe-home-final-20261213/home/home-390-dark-rtl.jpg
+artifacts/wave-visual-axe-home-final-20261213/report.json
+artifacts/wave-visual-axe-home-final-20261213/verdict.md
+artifacts/wave-visual-inspect-1/home/home-1440-dark-rtl.jpg
+artifacts/wave-visual-inspect-1/report.json
+artifacts/wave-visual-inspect-1/verdict.md
