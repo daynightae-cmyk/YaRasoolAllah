@@ -112,7 +112,10 @@ export function validateAssetLedger(raw: unknown, options: AssetValidationOption
         if (!existsSync(snapshotPath)) {
           errors.push(`license "${license.licenseId}": snapshot file missing (${license.snapshotFile})`);
         } else {
-          const sha = createHash("sha256").update(readFileSync(snapshotPath)).digest("hex");
+          // Hash the canonical LF-normalised bytes so the pin is stable across
+          // Windows/macOS/Linux checkouts (see .gitattributes).
+          const normalised = readFileSync(snapshotPath).toString("utf8").replace(/\r\n/g, "\n");
+          const sha = createHash("sha256").update(Buffer.from(normalised, "utf8")).digest("hex");
           if (sha !== license.snapshotSha256) errors.push(`license "${license.licenseId}": snapshot sha256 mismatch`);
         }
         for (const finding of reviewLicense(license)) {

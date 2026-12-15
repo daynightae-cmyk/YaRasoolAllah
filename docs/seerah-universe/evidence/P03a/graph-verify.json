@@ -1,0 +1,180 @@
+
+> ya-rasool-allah-platform@0.1.0 verify:graph
+> node tools/graph-verify/verify.mjs
+
+{
+  "status": "PASS",
+  "verification": "LOCALLY_VERIFIED_STRUCTURAL_DAG",
+  "semanticStatus": "REVIEW_REQUIRED",
+  "nodeCount": 50,
+  "edgeCount": 123,
+  "acyclic": true,
+  "cycleComponentCount": 0,
+  "deterministicTopologicalSort": [
+    "P00",
+    "P01",
+    "P02",
+    "P02a",
+    "P03",
+    "P03a",
+    "P04",
+    "P04a",
+    "P05",
+    "P05a",
+    "P06",
+    "P07",
+    "P08",
+    "P08b",
+    "P09",
+    "P08c",
+    "P10",
+    "P10a",
+    "P11",
+    "P08a",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16",
+    "P17",
+    "P17a",
+    "P17h",
+    "P18",
+    "P19",
+    "P19a",
+    "P20",
+    "P20a",
+    "P20b",
+    "P21",
+    "P22",
+    "P23",
+    "P24",
+    "P25",
+    "P26",
+    "P27",
+    "P28",
+    "P29",
+    "P29a",
+    "P29b",
+    "P29c",
+    "P29d",
+    "P30",
+    "P31",
+    "P90"
+  ],
+  "roots": [
+    "P00"
+  ],
+  "terminals": [
+    "P20b",
+    "P22",
+    "P28",
+    "P90"
+  ],
+  "longestChain": {
+    "edges": 13,
+    "nodes": 14,
+    "path": [
+      "P00",
+      "P01",
+      "P02",
+      "P02a",
+      "P05",
+      "P05a",
+      "P14",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P30",
+      "P31",
+      "P90"
+    ],
+    "unitNote": "edges counts dependency links; nodes counts patches including both endpoints"
+  },
+  "prerequisiteChecks": [
+    {
+      "from": "P13",
+      "to": "P17h",
+      "reason": "human animation before human activity",
+      "source": "v0.3 Appendix T",
+      "holds": true
+    },
+    {
+      "from": "P14",
+      "to": "P17",
+      "reason": "camel animation before camel behaviour",
+      "source": "v0.3 Appendix T",
+      "holds": true
+    },
+    {
+      "from": "P15",
+      "to": "P17a",
+      "reason": "horse animation before horse behaviour",
+      "source": "v0.3 Appendix T",
+      "holds": true
+    },
+    {
+      "from": "P16",
+      "to": "P17a",
+      "reason": "other species animation before their behaviour",
+      "source": "v0.3 Appendix T",
+      "holds": true
+    },
+    {
+      "from": "P14",
+      "to": "P20b",
+      "reason": "camel before caravans",
+      "source": "v0.3 Appendix T",
+      "holds": true
+    },
+    {
+      "from": "P05a",
+      "to": "P12",
+      "reason": "crowd technique before human asset baking",
+      "source": "v0.3 Appendix T",
+      "holds": true
+    },
+    {
+      "from": "P05a",
+      "to": "P19",
+      "reason": "crowd technique before crowd rendering",
+      "source": "v0.3 Appendix T",
+      "holds": true
+    }
+  ],
+  "failedPrerequisiteChecks": [],
+  "connectivity": {
+    "requiredRoot": "P00",
+    "requiredTerminal": "P90",
+    "unreachableFromRoot": [],
+    "cannotReachTerminal": [
+      "P08",
+      "P08a",
+      "P08b",
+      "P19a",
+      "P20a",
+      "P20b",
+      "P21",
+      "P22",
+      "P28"
+    ],
+    "terminalReachabilityIsInformational": true
+  },
+  "isolatedNodes": [],
+  "reviewFindings": [
+    {
+      "ruleId": "P30-NARROWING-TRANSITIVE-001",
+      "scenePatch": "P30",
+      "disposition": "manual-review",
+      "unexpectedAncestors": [
+        "P16"
+      ],
+      "reason": "v0.3 removes these as hard Badr prerequisites, but retained graph paths may still reach them. A finding blocks calling the narrowed P30 graph semantically verified; it does not hide the structural DAG result."
+    }
+  ],
+  "inputFile": "docs/seerah-universe/graph/patches.json",
+  "inputFileSha256": "f6ba37ac04ebc62b4354196632cc2d1d3731a9cfd44bac1283ce9b5cb5f4700f",
+  "scriptSha256": "263ff69ef6ee990ca89e1aefbaf612e5b3561e66d9b116366eff21dc4302ad3e",
+  "scriptRunAt": "2026-12-15T17:25:19.801Z"
+}

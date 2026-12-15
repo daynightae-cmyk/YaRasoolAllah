@@ -9,62 +9,115 @@ Status vocabulary (spec §35): **Implemented** · **Partially implemented** · *
 This ledger records independently executable patches. It does not repeat the closed merge/
 reconciliation phase (see `D:\Temp\knox-audit\YRA\2026-12-15\LOCAL-RECONCILIATION\FINAL-LOCAL-RECONCILIATION.md`).
 
-> P03a is recorded in the sibling PR `feat/p03a-stable-identities-20261215`. The two records are
-> reconciled on merge; this file is written to be merged into one ledger.
+---
+
+## P03a — Stable identities and historical bindings
+
+- **Patch ID:** P03a
+- **Status:** **Implemented** (contract, validation and import-graph enforcement shipped and tested;
+  the governed-claim corpus for Badr is intentionally minimal and remains `pending` review).
+- **Reused existing code:** `shared/seerah/scene-manifest.ts` (P03 manifest schema),
+  `client/src/visual-golden/components/seerah/world/scene-manifest-adapter.ts` (P03 adapter),
+  `client/src/data/seerah/*` (governed history database), `scene-packages/badr-valley/scene.manifest.json`.
+  No existing scene architecture was rewritten.
+
+### Changed / new files
+
+| File | Change |
+|---|---|
+| `shared/seerah/stable-id.ts` | New. Stable ID grammar + permanence-enforcing registry. |
+| `shared/seerah/subject-index.ts` | New. Scene-owned, engine-neutral immutable subject index. |
+| `shared/seerah/claim-record.ts` | New. Claim-record schema (§22.2) + render-reference rejection. |
+| `shared/seerah/binding-table.ts` | New. Scene-owned binding table schema (§22.4) + resolver (§22.5 findings). |
+| `client/src/visual-golden/components/seerah/world/subject-index-adapter.ts` | New. Manifest → subjects (scene side). |
+| `scene-packages/badr-valley/bindings/subjects.json` | New. Frozen stable scene-subject index (26 subjects). |
+| `scene-packages/badr-valley/bindings/claims.json` | New. Scene-owned claim binding table (4 claims). |
+| `scene-packages/badr-valley/history/record.json` | New. Engine-neutral claim records (4 claims, cited). |
+| `scripts/generate-scene-subjects.ts` | New. Deterministic subject-index generator. |
+| `scripts/seerah-p03a-identity.test.ts` | New. 18-test contract suite incl. import-graph enforcement. |
+| `package.json` | Added `test:seerah:identity`, `generate:scene-subjects`; added the suite to `test:p0`. |
+
+### Contracts implemented
+
+- **Immutable stable IDs:** `<category>:<segment>[:<segment>]`; scene subjects are
+  `category:sceneId:localId`. The registry is idempotent for identical metadata and rejects
+  recycling, repurposing and removal (incl. against a frozen baseline).
+- **Claim records with stable subject references (§22.2):** claims reference history subjects
+  (`event|person|place|era|source`) by stable ID, cite work-level sources, and are rejected if any
+  key indicates a render/scene reference anywhere in the tree.
+- **Scene-owned subject binding tables (§22.4):** `claimId -> [scene subject ID]`, parsed strict.
+  The resolver joins claims ↔ subjects and emits explicit findings.
+- **Unsupported-detail rule (§22.5):** every reviewed claim either resolves to real scene subjects
+  or yields a finding (`claim-without-binding`, `unknown-subject`, `subject-wrong-scene`,
+  `empty-binding`, `binding-for-unknown-claim`, `unsupported-reference`); unbound scene subjects
+  are reported informationally as auto-labelled `artistic-reconstruction`.
+- **Import-graph enforcement:** a static walker proves the history layer
+  (`client/src/data/seerah/**` + the four `shared/seerah` history modules) reaches neither
+  `visual-golden`, `components`, `scene-packages` nor the Three.js renderer.
+
+### Evidence
+
+- Graph verification (pre-change baseline, PASS, 50 nodes / 123 edges / P30 finding):
+  `docs/seerah-universe/evidence/P03a/graph-verify.json`
+- Contract suite: `scripts/seerah-p03a-identity.test.ts` — 18/18 pass
+  (`docs/seerah-universe/evidence/P03a/identity-tests.txt`).
+- `npm run test:seerah:identity`; included in the CI `test:p0` gate.
+
+### Remaining dependencies / blockers
+
+- The Badr history record carries four governed claims citing existing
+  `client/src/data/seerah` sources; **scholarly review is `pending`**. This is not a blocker for
+  P03a (the contract is engine-complete) but must be resolved by the historical-review workflow
+  (P29c) before the scene can be called historically verified.
+- Scene subject categories currently cover anchor/group/prop/camera. Badr has no `group` or
+  `camera` subjects yet (empty populations/camera presets), so those categories are exercised by
+  fixtures only.
+- P30 remains `REVIEW_REQUIRED` (`P30-NARROWING-TRANSITIVE-001`); unchanged by this patch.
+
+### Owner decisions needed
+
+- Approve the per-scene governed-claim authoring scope (which claims are in scope for Badr) before
+  the historical-review workflow signs them off.
 
 ---
 
 ## P04 — Asset registry and validation
 
 - **Patch ID:** P04
-- **Status:** **Implemented** (registry, ledger, headless GLB/validator gates and fixture rejection
-  shipped and tested). The seven existing static props are `candidate`, not `accepted` (human
-  review + P05a pending).
-- **Reused existing code:** `client/public/assets/3d/living-world/manifest.json` (runtime loader
-  manifest), `scripts/world-assets.test.ts`, `client/src/visual-golden/components/seerah/world/WorldSceneRegistry`
-  (scene ids), `scene-packages/badr-valley/scene.manifest.json` (living-prop compatibility).
+- **Status:** **Implemented** (registry, ledger, headless GLB/validator gates and fixture rejection shipped and tested).
+- **Reused existing code:** `client/public/assets/3d/living-world/manifest.json`, `scripts/world-assets.test.ts`, `WorldSceneRegistry` (scene ids), `scene-packages/badr-valley/scene.manifest.json` (living-prop compatibility).
 
 ### Changed / new files
 
 | File | Change |
 |---|---|
-| `shared/assets/asset-ledger.ts` | New. Ledger schema, asset classes/lifecycle/rights/religious-safety, species taxonomy, shippability rules. |
+| `shared/assets/asset-ledger.ts` | New. Ledger schema: asset class, lifecycle, rights, religious safety, species taxonomy, shippability. |
 | `assets/ledger.json` | New. Canonical ledger for the 7 GLBs (identity, hashes, provenance, validation, scenes, lifecycle). |
 | `scripts/generate-asset-ledger.ts` | New. Deterministic ledger generator from the runtime manifest. |
-| `scripts/asset-ledger-validation.ts` | New. Headless validator: disk/hash/GLB/extension checks, gate enforcement, manifest cross-check, species+scene compatibility. |
+| `scripts/asset-ledger-validation.ts` | New. Headless validator (disk/hash/GLB/extension gates, gate enforcement, manifest cross-check, species+scene compatibility). |
 | `scripts/validate-asset-ledger.ts` | New CI CLI (`npm run validate:assets`). |
 | `scripts/world-asset-ledger.test.ts` | New. 11-test contract suite incl. invalid/missing/duplicate/unlicensed fixtures. |
-| `package.json` / `.github/workflows/quality.yml` | Added `validate:assets`/`generate:assets` and a Quality Gates step + `test:p0` coverage. |
-
-### Gates implemented
-
-Canonical identity; source + derived SHA-256 and byte parity; provenance (provider/model/taskId/
-toolVersions, explicit `null` where unrecorded); glTF 2.0 container + triangle/animation/skin parity;
-unit scale (metres); allowed mesh extensions; licence + religious-safety states; species taxonomy
-(animal vs plant); scene compatibility (declared scenes resolve; Badr living props must be backed);
-derived-asset lineage (`derivedFrom` resolves); lifecycle gating (`accepted` requires a passing
-validation). Duplicate/missing/tampered/unlicensed/mis-species assets are rejected.
+| `package.json` / `.github/workflows/quality.yml` | `validate:assets`/`generate:assets` + a Quality Gates step + `test:p0` coverage. |
 
 ### Evidence
 
-- `docs/seerah-universe/evidence/P04/asset-ledger-validation.json` (PASS, 7 records, 0 errors).
+- `docs/seerah-universe/evidence/P04/asset-ledger-validation.json` (PASS, 7 records, 0 errors, 0 blocked).
 - `npm run test:assets` → 20/20 pass across P04 + P04a.
+- `npx tsc --noEmit` clean; eslint clean on all new files.
 
 ### Blockers / owner decisions
 
-- Real generation task ids are not recorded in-repo → `taskId: null` (honest, not fabricated).
-- The seven props are `candidate`; promotion to `accepted` needs human/visual review and the P05a
-  crowd-technique decision (they are static, zero-skin/zero-animation props).
+- Real generation task ids are not recorded in-repo → `taskId: null` (honest).
+- The seven props are lifecycle `candidate` (static, 0 skins / 0 animations); promotion to `accepted`
+  needs human/visual review and the P05a crowd-technique decision.
 
 ---
 
 ## P04a — Licensing and procurement
 
 - **Patch ID:** P04a
-- **Status:** **Implemented** (licence snapshot store, permission flags, attribution, credits
-  generator, blocked-asset reporting, denied-terms enforcement).
-- **Reused existing code:** `artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md`
-  §2 (recorded rights clearance) as the licence basis; existing manifest licence/attribution fields.
+- **Status:** **Implemented** (licence snapshot store, permission flags, attribution, credits generator, blocked-asset reporting, denied-terms enforcement).
+- **Reused existing code:** `artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md` §2 (recorded rights clearance) as the licence basis; manifest licence/attribution fields.
 
 ### Changed / new files
 
@@ -80,18 +133,18 @@ validation). Duplicate/missing/tampered/unlicensed/mis-species assets are reject
 ### Honest limitations
 
 - The upstream NVIDIA licence **text** is not present in-repo; the snapshot is a
-  `project-clearance-record` and `upstreamLicenseTextAvailable: false`. Per §17 this must be
-  upgraded to the exact vendor text when obtained.
-- Attribution is required and surfaced through the generated Credits view.
+  `project-clearance-record` with `upstreamLicenseTextAvailable: false`. Per §17 it must be upgraded
+  to the exact vendor text when obtained.
 
 ### Evidence
 
-- `npm run test:assets` (P04a block) → pass; `assets/CREDITS.generated.md` committed.
-- `npm run validate:assets` incl. licence store → PASS.
+- `docs/seerah-universe/evidence/P04a/asset-ledger-tests.txt` → 20/20 pass.
+- `npm run validate:assets` incl. the licence store → PASS.
 
 ---
 
 ## Next eligible patches
 
-With P03a and P04/P04a implemented, **P05 (rendering quality)** is the next eligible frontier,
+Per the computed topological order (`P00 → P01 → P02 → P02a → P03 → P03a → P04 → P04a → P05 → P05a`),
+with P03a, P04 and P04a implemented, **P05 (rendering quality)** is the next eligible frontier,
 followed by **P05a (crowd animation PoC)** — a hard gate before any P12–P16/P19 production baking.

@@ -1,0 +1,42 @@
+
+> ya-rasool-allah-platform@0.1.0 test:seerah:identity
+> tsx --test scripts/seerah-p03a-identity.test.ts
+
+Γû╢ P03a stable ID grammar and registry
+  Γ£ö composes and parses category-scoped IDs (2.8018ms)
+  Γ£ö is idempotent for identical registrations and rejects recycling (1.2739ms)
+  Γ£ö keeps a deprecated ID permanently reserved and never reused (0.5401ms)
+  Γ£ö rejects removal and repurposing against a frozen baseline (0.5646ms)
+Γ£ö P03a stable ID grammar and registry (6.8808ms)
+Γû╢ P03a scene subject index
+  Γ£ö derives canonical stable IDs from the governed Badr manifest (0.5233ms)
+  Γ£ö rejects duplicate subjects and cross-scene descriptors (0.3277ms)
+  Γ£ö matches the frozen subjects.json snapshot exactly (IDs are permanent) (0.7217ms)
+Γ£ö P03a scene subject index (2.0269ms)
+Γû╢ P03a claim records
+  Γ£ö parses the governed Badr history record and resolves every subject reference (0.6179ms)
+  Γ£ö rejects render references, empty subject lists and unknown kinds (2.2899ms)
+  Γ£ö detects render-reference keys anywhere in the tree (0.3752ms)
+  Γ£ö rejects a history record with duplicate claim ids (0.5626ms)
+Γ£ö P03a claim records (4.2982ms)
+Γû╢ P03a claim binding table
+  Γ£ö resolves every governed claim to real scene subjects with no findings (1.1683ms)
+  Γ£ö emits an explicit finding for an unknown subject, unbound claim and unsupported reference (0.6151ms)
+  Γ£ö rejects a binding to another scene's subject and an empty binding (0.8667ms)
+  Γ£ö fails closed on a malformed binding table or scene mismatch (0.6304ms)
+Γ£ö P03a claim binding table (3.644ms)
+Γû╢ P03a history/scene/render decoupling
+  Γ£ö reaches the expected history modules and no scene/render module (114.4225ms)
+  Γ£ö keeps the frozen binding artefacts free of render references (0.2799ms)
+Γ£ö P03a history/scene/render decoupling (114.8923ms)
+Γû╢ P03a subject id helper
+  Γ£ö scopes ids by category and scene (0.1712ms)
+Γ£ö P03a subject id helper (0.2735ms)
+Γä╣ tests 18
+Γä╣ suites 6
+Γä╣ pass 18
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 794.2369
