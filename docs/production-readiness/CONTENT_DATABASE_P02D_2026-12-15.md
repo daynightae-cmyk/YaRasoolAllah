@@ -151,8 +151,21 @@ is now addressed, visible in the same table:
    substring fallback is needed. The page and its total also come from one
    snapshot. Verified against the production database with
    `npm run db:mirror:verify` (totals unchanged: 115 / 25 / 4 / 0) and pinned by
-   `scripts/quran-search-roundtrip.test.ts`. Post-deployment latency is not yet
-   measured, so no speed claim is made here.
+   `scripts/quran-search-roundtrip.test.ts`.
+
+   Measured after deployment to `www.yarasoolallah.it.com` on `1cb07110`
+   (6 samples per query, each batch run after two warm-up calls, same probes as
+   the baseline above):
+
+   | probe | before (`2c521ec5`) | after (`1cb07110`) | delta |
+   | --- | --- | --- | --- |
+   | basmala page (`full_text_simple`, total 115, top `58:1`) | 781 ms median | **627 ms** median | -154 ms |
+   | no-match (`substring`, total 0) | 1147 ms median | **677 ms** median | -470 ms |
+
+   Totals, method labels and the top result were unchanged. This is a
+   network-level observation of six samples, not a benchmark: the deployed
+   function floor measured 555 ms on the second warm-up call, and the first call
+   after deploy was a cold start (14.7 s), so only warm calls are counted above.
 
 ## Not claimed
 
