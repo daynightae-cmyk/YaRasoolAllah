@@ -496,6 +496,9 @@ export async function readMirrorWork(
  *
  * This is a search over the store, not a provider call, and it does not replace
  * the client-side Quran search that operates on already-loaded text.
+ *
+ * A page costs one round trip, not two: the match count rides along as a window
+ * aggregate so the page and its `totalMatches` are always the same snapshot.
  */
 export interface MirroredQuranSearchPage {
   query: string;
@@ -542,7 +545,8 @@ export async function searchMirroredQuran(
 
   const tokenResult = await pool.query<Record<string, unknown>>(
     `
-      ${SELECT}, ts_rank(a.search_tokens, plainto_tsquery('simple', $1)) AS rank
+      ${SELECT}, ts_rank(a.search_tokens, plainto_tsquery('simple', $1)) AS rank,
+             (count(*) OVER ())::int AS total_matches
         FROM quran_ayahs a
         JOIN quran_surahs s ON s.number = a.surah_number
        WHERE a.search_tokens @@ plainto_tsquery('simple', $1)
@@ -551,12 +555,6 @@ export async function searchMirroredQuran(
     `,
     params,
   );
-
-  const totalResult = await pool.query<{ n: number }>(
-    `SELECT count(*)::int AS n FROM quran_ayahs WHERE search_tokens @@ plainto_tsquery('simple', $1)`,
-    [folded],
-  );
-  const totalMatches = Number(totalResult.rows[0]?.n ?? 0);
 
   const mapRow = (row: Record<string, unknown>) => ({
     surahNumber: Number(row.surah_number),
@@ -573,14 +571,15 @@ export async function searchMirroredQuran(
       query: trimmed,
       method: "full_text_simple",
       limit,
-      totalMatches,
+      totalMatches: Number(tokenResult.rows[0]?.total_matches ?? 0),
       results: tokenResult.rows.map(mapRow),
     };
   }
 
   const fallback = await pool.query<Record<string, unknown>>(
     `
-      ${SELECT}, 0::float8 AS rank
+      ${SELECT}, 0::float8 AS rank,
+             (count(*) OVER ())::int AS total_matches
         FROM quran_ayahs a
         JOIN quran_surahs s ON s.number = a.surah_number
        WHERE a.text_plain ILIKE '%' || $1 || '%'
@@ -590,16 +589,11 @@ export async function searchMirroredQuran(
     params,
   );
 
-  const fallbackTotal = await pool.query<{ n: number }>(
-    `SELECT count(*)::int AS n FROM quran_ayahs WHERE text_plain ILIKE '%' || $1 || '%'`,
-    [folded],
-  );
-
   return {
     query: trimmed,
     method: "substring",
     limit,
-    totalMatches: Number(fallbackTotal.rows[0]?.n ?? 0),
+    totalMatches: Number(fallback.rows[0]?.total_matches ?? 0),
     results: fallback.rows.map(mapRow),
   };
 }

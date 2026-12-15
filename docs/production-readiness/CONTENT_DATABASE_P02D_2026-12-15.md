@@ -133,20 +133,26 @@ where that same query's plan cost 6,412 ms before this migration. A single earli
 observation of the same route before 0016 answered in 2,109 ms - recorded as one
 sample, not a statistic.
 
-Two real things this migration does **not** fix, visible in the same table:
+One real thing this migration does **not** fix, and one it left to a follow-up that
+is now addressed, visible in the same table:
 
 1. **`ORDER BY ts_rank` over a large match set.** "faqala" matches 9,472 records;
    the page query sorts all of them (`Sort Method: top-N heapsort`, ~890 ms in the
    plan) because relevance ranking cannot use an index. That is most of the
    difference between 699 ms and 1,277 ms, and the 8,507 ms maximum is a cold
    instance.
-2. **Round trips, not just plans.** `searchMirroredQuran` issues four statements
-   per search (page + total for the token layer, then page + total for the
-   substring layer) while `searchMirroredHadith` issues two. That is why the
-   6,236-row Quran probe (1,123 ms median) measures *slower* end-to-end than the
-   34,153-row hadith probe (699 ms) even though its plan is faster. `totalMatches`
-   is a separate `count(*)` every time. Reducing it means changing the API
-   contract, so it is not done here.
+2. **Round trips (followed up, contract unchanged).** `searchMirroredQuran` used to
+   issue four statements per search (page + total for the token layer, then page +
+   total for the substring layer) while `searchMirroredHadith` issues two. That is
+   why the 6,236-row Quran probe measured *slower* end-to-end than the 34,153-row
+   hadith probe even though its plan was faster. The count no longer needs a
+   contract change: it now rides along as a window aggregate inside the page query,
+   so a search costs one statement on the token layer and two only when the
+   substring fallback is needed. The page and its total also come from one
+   snapshot. Verified against the production database with
+   `npm run db:mirror:verify` (totals unchanged: 115 / 25 / 4 / 0) and pinned by
+   `scripts/quran-search-roundtrip.test.ts`. Post-deployment latency is not yet
+   measured, so no speed claim is made here.
 
 ## Not claimed
 
