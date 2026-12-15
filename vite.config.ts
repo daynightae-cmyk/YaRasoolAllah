@@ -27,6 +27,10 @@ export default defineConfig({
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
     rollupOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, "client", "index.html"),
+        "crowd-bench": path.resolve(import.meta.dirname, "client", "crowd-bench.html"),
+      },
       output: {
         manualChunks: {
           "vendor-react": ["react", "react-dom"],

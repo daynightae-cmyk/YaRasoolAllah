@@ -1,0 +1,18 @@
+{
+  "decisionId": "ADR-P05a-001",
+  "status": "OPEN",
+  "decidedAt": null,
+  "appSha": null,
+  "perTier": [],
+  "evidenceCampaignIds": [],
+  "rejectedAlternatives": [],
+  "fallbackLadder": ["T4", "T3", "T2", "T1"],
+  "verifiedHardware": [],
+  "reOpenTriggers": [
+    "Three.js engine version upgrade",
+    "a new browser capability becomes available (e.g. stable WebGPU)",
+    "a profile fails its frame-time target"
+  ],
+  "assetExportRequirements": [],
+  "note": "OPEN skeleton per spec §40.5 / Appendix R. Do not set status to DECIDED until per-tier winners are backed by VALID_EVIDENCE from real-GPU campaigns on named hardware. The fallback ladder in §40.5 is T4→T3→T2→reduced density with a labelled reduced mode; the value here lists the candidate techniques the ladder may decline to."
+}
