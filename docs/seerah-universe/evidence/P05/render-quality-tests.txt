@@ -1,0 +1,33 @@
+
+> ya-rasool-allah-platform@0.1.0 test:seerah:render-quality
+> tsx --test scripts/seerah-render-quality.test.ts
+
+Γû╢ P05 render quality profiles
+  Γ£ö degrades monotonically from high to low (1.6692ms)
+  Γ£ö maps exposure EV to the renderer multiplier (1.014ms)
+Γ£ö P05 render quality profiles (4.0914ms)
+Γû╢ P05 software-renderer guard
+  Γ£ö flags SwiftShader/llvmpipe and accepts hardware (0.5855ms)
+Γ£ö P05 software-renderer guard (0.7838ms)
+Γû╢ P05 render target protocol
+  Γ£ö enforces an ACTIVE target within tolerance and fails outside it (0.7213ms)
+  Γ£ö rejects a software-rasteriser sample as performance evidence (0.2244ms)
+  Γ£ö never enforces an OPEN target and skips a missing measurement (0.3634ms)
+  Γ£ö requires an ACTIVE target to carry a value and an OPEN target to be valueless (4.0734ms)
+  Γ£ö validates the committed render-targets file is protocol-safe (0.3435ms)
+Γ£ö P05 render target protocol (6.3345ms)
+Γû╢ P05 post-FX review matrix
+  Γ£ö captures an on/off pair wherever post-FX is enabled (3.307ms)
+Γ£ö P05 post-FX review matrix (3.5165ms)
+Γû╢ P05 three.js adapter
+  Γ£ö maps the profile onto concrete Three.js renderer settings (0.3742ms)
+  Γ£ö applies the profile to a live renderer object (0.248ms)
+Γ£ö P05 three.js adapter (0.8133ms)
+Γä╣ tests 11
+Γä╣ suites 5
+Γä╣ pass 11
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 912.2411

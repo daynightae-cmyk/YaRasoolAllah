@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "P05 rendering target protocol (docs/seerah-universe/benchmarks/targets.md §8). No target is ACTIVE until a named device class has a recorded, non-software measurement. OPEN targets are never enforced. Structural fields only; per-target shape is validated by shared/seerah/render-quality.ts.",
+  "protocol": {
+    "viewport": "1440x900",
+    "dpr": 1,
+    "colorScheme": "dark",
+    "locale": "ar",
+    "timezone": "Asia/Riyadh",
+    "route": "/seerah/universe?universe=1&scene=badr-valley&view=entry&diag=1",
+    "warmupFrames": 30,
+    "sampleFrames": 120,
+    "minRuns": 2,
+    "rejectsSoftwareRenderer": true
+  },
+  "deviceClasses": [
+    {
+      "id": "desktop-high",
+      "description": "Discrete-GPU desktop, ~1920x1080, hardware WebGL2."
+    },
+    {
+      "id": "laptop-balanced",
+      "description": "Integrated-GPU laptop, ~1440x900, hardware WebGL2."
+    },
+    {
+      "id": "phone-balanced",
+      "description": "Recent phone, short edge <= 500 CSS px, coarse pointer, >= 8 cores."
+    }
+  ],
+  "targets": [
+    {
+      "id": "badr-desktop-high-p95",
+      "deviceClass": "desktop-high",
+      "profile": "high",
+      "scene": "badr-valley",
+      "metric": "frame.p95.ms",
+      "value": null,
+      "tolerance": 0,
+      "status": "OPEN"
+    },
+    {
+      "id": "badr-laptop-balanced-p95",
+      "deviceClass": "laptop-balanced",
+      "profile": "balanced",
+      "scene": "badr-valley",
+      "metric": "frame.p95.ms",
+      "value": null,
+      "tolerance": 0,
+      "status": "OPEN"
+    },
+    {
+      "id": "badr-phone-balanced-p95",
+      "deviceClass": "phone-balanced",
+      "profile": "balanced",
+      "scene": "badr-valley",
+      "metric": "frame.p95.ms",
+      "value": null,
+      "tolerance": 0,
+      "status": "OPEN"
+    }
+  ]
+}
