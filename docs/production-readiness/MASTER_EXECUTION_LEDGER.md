@@ -312,3 +312,25 @@ server was restarted from the same `d9bd62fe` and the full run repeated; no part
 output was counted as a pass. WebGL ran on SwiftShader in this environment, and the
 same run's lifecycle/disposal assertions passed, so the earlier SwiftShader
 ambiguity is closed by evidence rather than assumption.
+
+## L. v0.4 takeover — P02a deterministic tour + benchmark harness (2026-12-15)
+
+P02a was delivered from `cd61d55f` on branch
+`feat/seerah-universe-p02a-tour-harness-20261215` and merged as
+`ddb77f5480cdc8848d3acb99076e8a6ea6d325c1` (PR #164, merged
+`2026-12-15T07:26:43Z`). Scope is tooling, protocol and evidence only: no scene,
+content, database, RLS or migration change. Runtime evidence lives outside the
+repository under `D:\Temp\opencode\seerah-p02a-evidence\`.
+
+| ID | Item | Requirement | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| L1 | PR #164 | MERGED at `ddb77f54`, head `8de0624f`; 9 files, +1,532/−0; `quality` 4m16s PASS, `verify` 3m59s PASS, `verify-public-contracts` 1m7s PASS, new `tour` 4m31s PASS, Vercel preview PASS | CI_VERIFIED | `gh pr checks 164` |
+| L2 | Local main invariant | `HEAD == origin/main == ddb77f54`, upstream `+0 -0`, main worktree clean after `git pull --ff-only` | VERIFIED | `git status --porcelain=v2 --branch`; `git rev-parse HEAD origin/main` |
+| L3 | Tour runner | Fixed route `/seerah/universe?universe=1&scene=badr-valley&view=entry&diag=1`; fixed ENU teleport `(-80,0)`; station travel to `desert-camp`; dock travel to `uhud-mountain`; exit. Fixed `1440×900`, DPR 1, `ar`, `Asia/Riyadh`, dark; SwiftShader; writes `tour.json` + 5 PNGs through CDP | IMPLEMENTED | `scripts/seerah-universe-tour.mjs` |
+| L4 | Local two-run reproducibility | 2 runs × **15/15** checks, 0 console errors, 0 failed requests, comparison **0 differences**, 135.1 s total (≈ 68 s/run); stable values: teleport travelled `93.53 m`, max `80.273 m`; disposals `58/58` + `65/65`; `residualGeometries 0`; `residualTextures 1`; `clean:false`; final disposed | LOCALLY_VERIFIED | `seerah-p02a-evidence\tour-prod-3\verification.json`, `run-1/`, `run-2/` |
+| L5 | CI two-run reproducibility | `Seerah Universe Tour & Benchmark` PASS in 4m31s: both runs **15/15**, 0 errors, **0 differences**, 64.9 s wrapper; benchmark measured on the same job | CI_VERIFIED | run `49487294176` job `152345041502` |
+| L6 | Benchmark baseline (local) | 120 frames after 30 warm-up: p50 `716.7`/`716.6 ms`, p95 `783.3`/`800.0`, p99 `833.3`/`833.3`; draw calls `456/458` and `455/458`; triangles `362,373`/`363,245`; geometries `132`; textures `17`; programs `31`; heap `39.6 MB` flat; 0 errors; durations 152.4/147.0 s | MEASUREMENT ONLY — no target asserted | `bench-prod-3\bench.json`, `bench-prod-4\bench.json` |
+| L7 | Benchmark on CI | same protocol: p50 `683.3 ms`, p95 `716.7`, p99 `733.4`; draw `455/458`; triangles `362,373`/`363,245`; 0 errors | MEASUREMENT ONLY — host differs from local baseline | run `49487294176` benchmark step log |
+| L8 | Quality gates | `npm run test:seerah:tour` **12/12**; targeted eslint exit 0; `npm run lint` 0 errors (1 pre-existing warning in `scripts/capture-library-parity.mjs`); `npm run check` exit 0; `npm run build` exit 0 in 32.24 s | LOCALLY_VERIFIED | command logs this session |
+| L9 | Defects fixed during P02a | `round` undefined inside `page.evaluate`; `browser.close()` hang under SwiftShader (15 s race + explicit exit); entry origin/geo publication race now awaited; bench `renderer.getSize()` TypeError (`THREE.Vector2` required); verify wrapper summary lost `report.passed` | IMPLEMENTED | commit `8de0624f` |
+| L10 | Open limitations | no FPS/memory target asserted; SwiftShader numbers are harness baselines, not device performance; floating-origin rebase still unexercised (`rebases:0`, 80.273 m < 4096 m); CI workflow is non-required and path-filtered | OPEN | `docs/seerah-universe/benchmarks/targets.md` |
