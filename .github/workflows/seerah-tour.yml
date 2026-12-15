@@ -1,0 +1,105 @@
+name: Seerah Universe Tour & Benchmark
+
+# P02a harness. Non-required, path-filtered evidence job: it runs the
+# deterministic scene tour twice and the benchmark skeleton against a real
+# production build. It never blocks unrelated PRs.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "scripts/seerah-universe-tour.mjs"
+      - "scripts/seerah-universe-tour-compare.mjs"
+      - "scripts/verify-seerah-universe-tour.mjs"
+      - "scripts/seerah-universe-bench.mjs"
+      - "scripts/seerah-universe-tour.test.mjs"
+      - "docs/seerah-universe/benchmarks/targets.md"
+      - ".github/workflows/seerah-tour.yml"
+      - "client/src/visual-golden/universe/**"
+      - "client/src/visual-golden/pages/SeerahUniversePage.tsx"
+      - "client/src/visual-golden/components/seerah/world/**"
+
+permissions:
+  contents: read
+
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Production build
+        run: npm run build
+
+      - name: Start production server
+        env:
+          ALLOW_EPHEMERAL_PERSISTENCE: "1"
+        run: |
+          JWT_SECRET="$(openssl rand -hex 32)"
+          export JWT_SECRET
+          npm start > /tmp/yra-server.log 2>&1 &
+          echo $! > /tmp/yra-server.pid
+          for attempt in {1..60}; do
+            if curl -fsS http://127.0.0.1:3000/api/health >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/yra-server.log
+          exit 1
+
+      - name: Locate Chrome
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)"
+          if [ -z "$CHROME_BIN" ]; then
+            echo "No Chrome/Chromium executable found on the GitHub runner."
+            exit 1
+          fi
+          echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
+
+      - name: Deterministic scene tour (2 runs)
+        env:
+          BASE_URL: http://127.0.0.1:3000
+          OUT_DIR: artifacts/seerah-universe-tour
+          SEERAH_TOUR_GL: swiftshader
+          TOUR_SETTLE_MS: "1500"
+        run: npm run verify:seerah:tour
+
+      - name: Benchmark harness (measurement only, no target)
+        env:
+          BASE_URL: http://127.0.0.1:3000
+          OUT_DIR: artifacts/seerah-universe-bench
+          SEERAH_TOUR_GL: swiftshader
+        run: npm run bench:seerah
+
+      - name: Upload tour and benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seerah-universe-p02a-evidence
+          path: |
+            artifacts/seerah-universe-tour
+            artifacts/seerah-universe-bench
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Stop server
+        if: always()
+        run: |
+          if [ -f /tmp/yra-server.pid ]; then
+            kill "$(cat /tmp/yra-server.pid)" 2>/dev/null || true
+          fi
