@@ -3,10 +3,19 @@ import { promisify } from "node:util";
 import type { NextFunction, Request, Response } from "express";
 import { getJwtSecret } from "./env.js";
 import { parseCookies, SESSION_COOKIE } from "./cookies.js";
+import { isTokenRevoked, revokeTokenId } from "./token-blacklist.js";
 
 const scrypt = promisify(scryptCallback);
 const SCRYPT_KEYLEN = 32;
-const TOKEN_TTL_SECONDS = 60 * 60 * 12;
+/**
+ * Access-token lifetime. Kept short (1h) so a leaked bearer token has a bounded
+ * window; the browser session cookie is issued with its own, longer TTL. Set
+ * ACCESS_TOKEN_TTL_SECONDS to override without a code change.
+ */
+const TOKEN_TTL_SECONDS = (() => {
+  const configured = Number(process.env.ACCESS_TOKEN_TTL_SECONDS);
+  return Number.isFinite(configured) && configured > 0 ? configured : 60 * 60;
+})();
 const DUMMY_PASSWORD_HASH =
   "scrypt$00000000000000000000000000000000$0000000000000000000000000000000000000000000000000000000000000000";
 
@@ -60,6 +69,8 @@ export function signAccessToken(user: AuthUser, ttlSeconds = TOKEN_TTL_SECONDS):
   const payload = {
     sub: String(user.userId),
     username: user.username,
+    // A unique token id so an individual token can be revoked before its exp.
+    jti: randomBytes(16).toString("hex"),
     iat: now,
     exp: now + ttlSeconds,
   };
@@ -92,6 +103,7 @@ export function verifyAccessToken(token: string): AuthUser {
   const payload = JSON.parse(Buffer.from(encodedPayload, "base64url").toString("utf8")) as {
     sub?: string;
     username?: string;
+    jti?: string;
     exp?: number;
     alg?: string;
   };
@@ -102,6 +114,11 @@ export function verifyAccessToken(token: string): AuthUser {
 
   if (payload.exp < Math.floor(Date.now() / 1000)) {
     throw new Error("expired_token");
+  }
+
+  // A revoked token is rejected even while its signature and exp are valid.
+  if (isTokenRevoked(payload.jti)) {
+    throw new Error("revoked_token");
   }
 
   const userId = Number(payload.sub);
@@ -128,9 +145,44 @@ export function authenticateToken(req: Request, res: Response, next: NextFunctio
     (req as AuthedRequest).user = verifyAccessToken(token);
     next();
   } catch (error) {
-    const code = error instanceof Error && error.message === "expired_token" ? "expired_token" : "invalid_token";
+    const message = error instanceof Error ? error.message : "";
+    const code = message === "expired_token" ? "expired_token" : message === "revoked_token" ? "revoked_token" : "invalid_token";
     res.status(403).json({ message: "Invalid token", code, requestId: req.requestId });
   }
+}
+
+/**
+ * Read the id + expiry off a token without trusting it. Used to revoke the
+ * exact token a caller presents at logout; verification stays in
+ * `verifyAccessToken`.
+ */
+export function tokenClaims(token: string): { jti: string; exp: number } | null {
+  const parts = token.split(".");
+  if (parts.length !== 3) {
+    return null;
+  }
+  try {
+    const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8")) as {
+      jti?: string;
+      exp?: number;
+    };
+    if (typeof payload.jti !== "string" || typeof payload.exp !== "number") {
+      return null;
+    }
+    return { jti: payload.jti, exp: payload.exp };
+  } catch {
+    return null;
+  }
+}
+
+/** Add a token to the revocation list until its own expiry. */
+export function revokeToken(token: string): boolean {
+  const claims = tokenClaims(token);
+  if (!claims) {
+    return false;
+  }
+  revokeTokenId(claims.jti, claims.exp);
+  return true;
 }
 
 declare module "http" {

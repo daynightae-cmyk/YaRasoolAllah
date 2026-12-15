@@ -4,6 +4,8 @@
  * No API key required for basic usage.
  */
 
+import { assertSafeSourceUrl } from "../../shared/ssrf-guard.js";
+
 export interface JinaSearchResult {
   title: string;
   url: string;
@@ -81,7 +83,11 @@ export class JinaClient {
    * @returns Extracted content with metadata
    */
   async read(url: string): Promise<JinaReaderResult> {
-    const encodedUrl = encodeURIComponent(url);
+    // The reader endpoint fetches the target server-side, so an unvalidated
+    // target would let a crafted source reach internal hosts through Jina.
+    // Validate before handing the address to the third party.
+    const safe = assertSafeSourceUrl(url);
+    const encodedUrl = encodeURIComponent(safe.toString());
     const requestUrl = `${this.readerBaseUrl}/${encodedUrl}?format=json`;
 
     const headers: Record<string, string> = {

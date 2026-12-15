@@ -1,9 +1,10 @@
-import type { Express } from "express";
+import type { Express, Request } from "express";
 import { z } from "zod";
 import {
   ASSISTANT_PERSONAS,
   ASSISTANT_SECTION_KEYS,
 } from "../shared/assistant-persona.js";
+import { rateLimit } from "./rate-limit.js";
 
 const messageSchema = z.object({
   role: z.enum(["user", "assistant"]),
@@ -47,7 +48,19 @@ const SYSTEM_EN = [
  * never leak.
  */
 export function registerAssistantRoutes(app: Express): void {
-  app.post("/api/content/assistant", async (req, res) => {
+  // The assistant proxies a metered NVIDIA endpoint with a secret key, so an
+  // unauthenticated caller must not be able to drive up cost or abuse the
+  // upstream. Key by authenticated user when present, else by client IP.
+  const assistantWindow = rateLimit({
+    windowMs: 60_000,
+    max: 20,
+    keyGenerator: (req: Request) => {
+      const user = (req as Request & { user?: { userId?: number } }).user;
+      return user?.userId ? `user:${user.userId}` : `ip:${req.ip ?? "unknown"}`;
+    },
+  });
+
+  app.post("/api/content/assistant", assistantWindow, async (req, res) => {
     const parsed = requestSchema.safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json({ message: "الطلب غير صالح." });

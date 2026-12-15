@@ -11,6 +11,7 @@ import { z } from "zod";
 import {
   authenticateToken,
   hashPassword,
+  revokeToken,
   signAccessToken,
   verifyAccessToken,
   type AuthUser,
@@ -204,9 +205,40 @@ export function registerAuthRoutes(app: Express): void {
     res.json({ user: { ...publicUser(user), providers } });
   });
 
-  app.post("/api/auth/logout", (_req, res) => {
+  app.post("/api/auth/logout", (req, res) => {
+    // Revoke the exact token the caller presented (bearer or session cookie)
+    // so it cannot be replayed even though the JWT is otherwise still valid.
+    const header = req.headers.authorization;
+    const bearer = header?.startsWith("Bearer ") ? header.slice("Bearer ".length).trim() : "";
+    const token = bearer || readSessionToken(req) || "";
+    if (token) {
+      revokeToken(token);
+    }
     clearSessionCookie(res);
     res.json({ ok: true });
+  });
+
+  /**
+   * Rotate a still-valid session: issue a fresh token and revoke the presented
+   * one. This is the browser/native refresh path that lets the short access
+   * token be renewed without a password, while a leaked old token dies at once.
+   */
+  app.post("/api/auth/refresh", (req, res) => {
+    const header = req.headers.authorization;
+    const bearer = header?.startsWith("Bearer ") ? header.slice("Bearer ".length).trim() : "";
+    const token = bearer || readSessionToken(req) || "";
+    if (!token) {
+      res.status(401).json({ message: "Access token required" });
+      return;
+    }
+    try {
+      const session = verifyAccessToken(token);
+      revokeToken(token);
+      const next = issueSessionCookie(res, session);
+      res.json({ ok: true, token: next });
+    } catch {
+      res.status(401).json({ message: "Invalid token" });
+    }
   });
 
   /** Exchange a legacy bearer token for an httpOnly session cookie. */

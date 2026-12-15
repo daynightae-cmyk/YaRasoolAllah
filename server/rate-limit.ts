@@ -4,9 +4,20 @@ type Bucket = { count: number; resetAt: number };
 
 const buckets = new Map<string, Bucket>();
 
-export function rateLimit(options: { windowMs: number; max: number }) {
+export function rateLimit(options: {
+  windowMs: number;
+  max: number;
+  /**
+   * Bucket key. Defaults to `<client-ip>:<path>`. Pass a generator to key by
+   * the authenticated user (so one caller cannot exhaust another's budget
+   * behind a shared NAT) with an IP fallback for anonymous traffic.
+   */
+  keyGenerator?: (req: Request) => string;
+}) {
   return (req: Request, res: Response, next: NextFunction): void => {
-    const key = `${req.ip ?? "unknown"}:${req.path}`;
+    const key = options.keyGenerator
+      ? options.keyGenerator(req)
+      : `${req.ip ?? "unknown"}:${req.path}`;
     const now = Date.now();
     const current = buckets.get(key);
 
