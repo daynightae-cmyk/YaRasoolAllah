@@ -1263,6 +1263,11 @@ export function KidsPage() {
               <strong>القرآن الكريم</strong>
               <small>قراءة وسور من الفهارس المحكومة</small>
             </Link>
+            <Link href="/quran-kids" className={styles.exploreCard}>
+              <Sparkles size={17} aria-hidden="true" />
+              <strong>عالم القرآن للأطفال — رحلة النور والحروف</strong>
+              <small>جسر الآيات: رتب الكلمات وعبر النهر</small>
+            </Link>
             <Link href="/hadith" className={styles.exploreCard}>
               <ScrollText size={17} aria-hidden="true" />
               <strong>الحديث الشريف</strong>
