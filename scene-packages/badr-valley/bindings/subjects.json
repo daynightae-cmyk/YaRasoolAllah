@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "1.0.0",
+  "sceneId": "badr-valley",
+  "note": "Frozen stable scene-subject index. IDs are permanent: never removed, never recycled (spec §22.4).",
+  "subjects": [
+    {
+      "id": "anchor:badr-valley:badr-living-atlas",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "badr-living-atlas",
+      "label": "imported: atlas-table"
+    },
+    {
+      "id": "anchor:badr-valley:camel-badr-1",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "camel-badr-1",
+      "label": "life: graze"
+    },
+    {
+      "id": "anchor:badr-valley:camel-badr-2",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "camel-badr-2",
+      "label": "life: idle"
+    },
+    {
+      "id": "anchor:badr-valley:exit-to-reading",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "exit-to-reading",
+      "label": "transition: العودة إلى القراءة"
+    },
+    {
+      "id": "anchor:badr-valley:gate-to-desert-camp",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "gate-to-desert-camp",
+      "label": "transition: بوابة درب الصحراء"
+    },
+    {
+      "id": "anchor:badr-valley:info-badr-hill",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "info-badr-hill",
+      "label": "info: مطل العدوة"
+    },
+    {
+      "id": "anchor:badr-valley:info-badr-rain",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "info-badr-rain",
+      "label": "narrative: مطر ليلة بدر"
+    },
+    {
+      "id": "anchor:badr-valley:info-badr-valley",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "info-badr-valley",
+      "label": "info: قاع الوادي"
+    },
+    {
+      "id": "anchor:badr-valley:info-badr-wells",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "info-badr-wells",
+      "label": "info: جهة الآبار (تخطيطي)"
+    },
+    {
+      "id": "anchor:badr-valley:lm-badr-fore-east",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "lm-badr-fore-east",
+      "label": "landmark: rock-outcrop"
+    },
+    {
+      "id": "anchor:badr-valley:lm-badr-fore-west",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "lm-badr-fore-west",
+      "label": "landmark: rock-outcrop"
+    },
+    {
+      "id": "anchor:badr-valley:lm-badr-grove",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "lm-badr-grove",
+      "label": "landmark: palm-grove"
+    },
+    {
+      "id": "anchor:badr-valley:lm-badr-marker",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "lm-badr-marker",
+      "label": "landmark: waypoint-cairn"
+    },
+    {
+      "id": "anchor:badr-valley:lm-badr-outcrop",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "lm-badr-outcrop",
+      "label": "landmark: rock-outcrop"
+    },
+    {
+      "id": "anchor:badr-valley:palm-badr-1",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "palm-badr-1",
+      "label": "life: sway"
+    },
+    {
+      "id": "anchor:badr-valley:palm-badr-2",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "palm-badr-2",
+      "label": "life: sway"
+    },
+    {
+      "id": "anchor:badr-valley:palm-badr-3",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "palm-badr-3",
+      "label": "life: sway"
+    },
+    {
+      "id": "anchor:badr-valley:palm-badr-4",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "palm-badr-4",
+      "label": "life: sway"
+    },
+    {
+      "id": "anchor:badr-valley:palm-badr-5",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "palm-badr-5",
+      "label": "life: sway"
+    },
+    {
+      "id": "anchor:badr-valley:tent-badr-1",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "tent-badr-1",
+      "label": "life: sway"
+    },
+    {
+      "id": "anchor:badr-valley:tent-badr-2",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "tent-badr-2",
+      "label": "life: sway"
+    },
+    {
+      "id": "anchor:badr-valley:zone-badr-desert",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "zone-badr-desert",
+      "label": "audio: ambience-desert-wind"
+    },
+    {
+      "id": "anchor:badr-valley:zone-badr-valley",
+      "category": "anchor",
+      "sceneId": "badr-valley",
+      "localId": "zone-badr-valley",
+      "label": "audio: ambience-camp"
+    },
+    {
+      "id": "prop:badr-valley:lp-badr-camel",
+      "category": "prop",
+      "sceneId": "badr-valley",
+      "localId": "lp-badr-camel",
+      "label": "living: camel-dromedary"
+    },
+    {
+      "id": "prop:badr-valley:lp-badr-horse",
+      "category": "prop",
+      "sceneId": "badr-valley",
+      "localId": "lp-badr-horse",
+      "label": "living: arabian-horse"
+    },
+    {
+      "id": "prop:badr-valley:prop-fire-badr",
+      "category": "prop",
+      "sceneId": "badr-valley",
+      "localId": "prop-fire-badr",
+      "label": "prop: campfire"
+    }
+  ]
+}

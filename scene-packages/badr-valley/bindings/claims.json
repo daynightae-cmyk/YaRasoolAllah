@@ -1,0 +1,23 @@
+{
+  "sceneId": "badr-valley",
+  "schemaVersion": "1.0.0",
+  "note": "Scene-owned claim binding table (spec §22.4). Maps claimId -> stable scene-subject IDs published in subjects.json. History never stores this mapping; the Source Lens joins the two at runtime.",
+  "bindings": {
+    "claim-badr-battle": [
+      "anchor:badr-valley:lm-badr-marker",
+      "anchor:badr-valley:info-badr-valley"
+    ],
+    "claim-badr-valley-water": [
+      "anchor:badr-valley:info-badr-wells",
+      "anchor:badr-valley:info-badr-valley"
+    ],
+    "claim-badr-rain-night": [
+      "anchor:badr-valley:info-badr-rain"
+    ],
+    "claim-badr-approaches": [
+      "anchor:badr-valley:info-badr-hill",
+      "anchor:badr-valley:lm-badr-fore-east",
+      "anchor:badr-valley:lm-badr-fore-west"
+    ]
+  }
+}
