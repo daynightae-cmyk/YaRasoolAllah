@@ -1,0 +1,117 @@
+# Deploy production only after the Quality Gates workflow succeeds on `main`,
+# then prove the live deployment is the very commit that passed CI.
+#
+# Required repository secrets (Settings → Secrets and variables → Actions):
+#   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+# The production domain to verify is configured with PRODUCTION_URL (a variable)
+# and defaults to the canonical host below.
+name: Deploy Production
+
+on:
+  workflow_run:
+    workflows: ["Quality Gates"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    env:
+      PRODUCTION_URL: ${{ vars.PRODUCTION_URL || 'https://www.yarasoolallah.it.com' }}
+    steps:
+      - name: Resolve the verified commit
+        id: sha
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            echo "sha=${{ github.event.workflow_run.head_sha }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout the verified commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.sha.outputs.sha }}
+          fetch-depth: 0
+
+      - name: Require Vercel credentials
+        run: |
+          for name in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing required secret $name"
+              exit 1
+            fi
+          done
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Install Vercel CLI
+        run: npm i -g vercel@latest
+
+      - name: Pull Vercel production environment
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: vercel pull --yes --environment=production --token="${{ secrets.VERCEL_TOKEN }}"
+
+      - name: Build with Vercel
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: vercel build --prod --token="${{ secrets.VERCEL_TOKEN }}"
+
+      - name: Deploy prebuilt output to production
+        id: deploy
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          url="$(vercel deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed: $url"
+
+      - name: Verify the deployment serves the verified commit
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.url }}
+          EXPECTED_SHA: ${{ steps.sha.outputs.sha }}
+        run: |
+          host="$(echo "$DEPLOYMENT_URL" | sed -E 's#^https?://##; s#/.*$##')"
+          meta="$(curl -fsS "https://api.vercel.com/v13/deployments/${host}" \
+            -H "Authorization: Bearer ${VERCEL_TOKEN}")"
+          served="$(echo "$meta" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);const m=j.meta||{};process.stdout.write(m.githubCommitSha||m.commitSha||"")})')"
+          echo "expected=$EXPECTED_SHA served=$served"
+          if [ -z "$served" ]; then
+            echo "::error::Vercel deployment exposes no commit SHA; cannot prove the deployed commit."
+            exit 1
+          fi
+          if [ "$served" != "$EXPECTED_SHA" ]; then
+            echo "::error::Deployed SHA ($served) != verified commit ($EXPECTED_SHA)."
+            exit 1
+          fi
+
+      - name: Production health and alias check
+        env:
+          URL: ${{ env.PRODUCTION_URL }}
+        run: |
+          for path in /api/health /; do
+            code="$(curl -fsS -o /dev/null -w '%{http_code}' "${URL}${path}" || true)"
+            echo "${URL}${path} -> ${code}"
+            if [ "$code" != "200" ]; then
+              echo "::error::${URL}${path} returned ${code}"
+              exit 1
+            fi
+          done

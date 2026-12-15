@@ -35,3 +35,7 @@ data/
 *كلمة*.txt
 *.pem
 *.p12
+
+# Generated at build/sync time; never committed.
+android/capacitor.config.json
+client/public/data/sync-manifest.json
