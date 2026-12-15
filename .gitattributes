@@ -11,5 +11,10 @@ client/src/data/quranCorpus.ts text eol=lf
 # so pin them to LF in every working copy.
 artifacts/seerah/** text eol=lf
 
+# Licence snapshots are SHA-256 pinned by assets/licenses/licenses.json (P04a).
+# Keep them LF in every working copy so the recorded hash is stable; the
+# validator also normalises CRLF before hashing as a belt-and-braces measure.
+assets/licenses/** text eol=lf
+
 # Archival audit docs retain Markdown hard-breaks (trailing spaces) verbatim.
 docs/forensic-audit/** -whitespace

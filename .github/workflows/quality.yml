@@ -45,6 +45,9 @@ jobs:
       - name: Source governance
         run: npm run validate:sources
 
+      - name: Asset ledger validation
+        run: npm run validate:assets
+
       - name: Kids YouTube registry
         run: npm run validate:kids-youtube
 

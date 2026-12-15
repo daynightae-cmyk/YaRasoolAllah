@@ -81,8 +81,70 @@ reconciliation phase (see `D:\Temp\knox-audit\YRA\2026-12-15\LOCAL-RECONCILIATIO
 
 ---
 
+## P04 — Asset registry and validation
+
+- **Patch ID:** P04
+- **Status:** **Implemented** (registry, ledger, headless GLB/validator gates and fixture rejection shipped and tested).
+- **Reused existing code:** `client/public/assets/3d/living-world/manifest.json`, `scripts/world-assets.test.ts`, `WorldSceneRegistry` (scene ids), `scene-packages/badr-valley/scene.manifest.json` (living-prop compatibility).
+
+### Changed / new files
+
+| File | Change |
+|---|---|
+| `shared/assets/asset-ledger.ts` | New. Ledger schema: asset class, lifecycle, rights, religious safety, species taxonomy, shippability. |
+| `assets/ledger.json` | New. Canonical ledger for the 7 GLBs (identity, hashes, provenance, validation, scenes, lifecycle). |
+| `scripts/generate-asset-ledger.ts` | New. Deterministic ledger generator from the runtime manifest. |
+| `scripts/asset-ledger-validation.ts` | New. Headless validator (disk/hash/GLB/extension gates, gate enforcement, manifest cross-check, species+scene compatibility). |
+| `scripts/validate-asset-ledger.ts` | New CI CLI (`npm run validate:assets`). |
+| `scripts/world-asset-ledger.test.ts` | New. 11-test contract suite incl. invalid/missing/duplicate/unlicensed fixtures. |
+| `package.json` / `.github/workflows/quality.yml` | `validate:assets`/`generate:assets` + a Quality Gates step + `test:p0` coverage. |
+
+### Evidence
+
+- `docs/seerah-universe/evidence/P04/asset-ledger-validation.json` (PASS, 7 records, 0 errors, 0 blocked).
+- `npm run test:assets` → 20/20 pass across P04 + P04a.
+- `npx tsc --noEmit` clean; eslint clean on all new files.
+
+### Blockers / owner decisions
+
+- Real generation task ids are not recorded in-repo → `taskId: null` (honest).
+- The seven props are lifecycle `candidate` (static, 0 skins / 0 animations); promotion to `accepted`
+  needs human/visual review and the P05a crowd-technique decision.
+
+---
+
+## P04a — Licensing and procurement
+
+- **Patch ID:** P04a
+- **Status:** **Implemented** (licence snapshot store, permission flags, attribution, credits generator, blocked-asset reporting, denied-terms enforcement).
+- **Reused existing code:** `artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md` §2 (recorded rights clearance) as the licence basis; manifest licence/attribution fields.
+
+### Changed / new files
+
+| File | Change |
+|---|---|
+| `shared/assets/licensing.ts` | New. Licence-record schema, deny-list, review findings, deterministic Credits generator. |
+| `assets/licenses/licenses.json` | New. Licence snapshot store (1 record: `nvidia-nim-output`). |
+| `assets/licenses/nvidia-nim-output.snapshot.md` | New. Hash-pinned clearance-record snapshot. |
+| `assets/CREDITS.generated.md` | New. Generated Credits content. |
+| `scripts/generate-credits.ts` | New. Credits + blocked-asset report (`npm run generate:credits`). |
+| `scripts/world-asset-licensing.test.ts` | New. 9-test suite (snapshot hash, denied terms, unknown licence, credits). |
+
+### Honest limitations
+
+- The upstream NVIDIA licence **text** is not present in-repo; the snapshot is a
+  `project-clearance-record` with `upstreamLicenseTextAvailable: false`. Per §17 it must be upgraded
+  to the exact vendor text when obtained.
+
+### Evidence
+
+- `docs/seerah-universe/evidence/P04a/asset-ledger-tests.txt` → 20/20 pass.
+- `npm run validate:assets` incl. the licence store → PASS.
+
+---
+
 ## Next eligible patches
 
 Per the computed topological order (`P00 → P01 → P02 → P02a → P03 → P03a → P04 → P04a → P05 → P05a`),
-with P03a now implemented, **P04 (asset registry + validator)** is the next eligible frontier and is
-being executed next. P05a (crowd PoC) remains a hard gate before any P12–P16/P19 production baking.
+with P03a, P04 and P04a implemented, **P05 (rendering quality)** is the next eligible frontier,
+followed by **P05a (crowd animation PoC)** — a hard gate before any P12–P16/P19 production baking.

@@ -1,0 +1,13 @@
+
+> ya-rasool-allah-platform@0.1.0 validate:assets
+> tsx scripts/validate-asset-ledger.ts
+
+{
+  "status": "PASS",
+  "recordCount": 7,
+  "byLifecycle": {
+    "candidate": 7
+  },
+  "blocked": [],
+  "errors": []
+}
