@@ -179,7 +179,9 @@
 | Visual Golden Verify `49698198435` | `fd010f62` | success |
 | Deploy Production `49698865501` | `fd010f62` | success (تخطّى النشر لغياب الأسرار — صف 5) |
 | Production Content Probe `49699436105` | `fd010f62` | success |
-| Quality Gates / Visual Golden Verify | `6ab3764b` | قيد التشغيل عند كتابة هذا القسم |
+| Quality Gates `49703007533` | `6ab3764b` | **success بعد إعادة تشغيل** — المحاولة الأولى سقطت في خطوة `Library reading + audiobook gate browser smoke` (مهلة `gateway C real governed text`)، وإعادة تشغيل نفس الوظيفة على نفس SHA نجحت. التغيير لا يمس المكتبة. |
+| Visual Golden Verify `49703007601` | `6ab3764b` | success |
+| Deploy Production `49704606710` | `6ab3764b` | success — خطوات Vercel الداخلية `skipped` لغياب الأسرار، والنشر الفعلي تم عبر Vercel Git integration (صف 5) |
 
 **الإنتاج:** `https://www.yarasoolallah.it.com` بدّل الحزمة الرئيسية إلى `assets/main-C_VZMhS6.js` بعد دفع `6ab3764b`. التحقق من محتوى النشر الفعلي:
 - `assets/local-store-PqGIx2Mg.js` (200) يحتوي `yra-kids-core-progress-v1` و`yra-kids-progress-v1` و`yra-visitor-child-v1`.
