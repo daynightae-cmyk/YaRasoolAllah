@@ -66,25 +66,25 @@ and is recorded as an authoring/asset decision.
 
 ## 3. Feasibility inventory
 
-| Item | Governed source available? | Buildable now / needs licensed asset / needs authoring decision |
+| Item | Governed source available? | Buildable now / needs local model inspection / needs authoring decision |
 | --- | --- | --- |
 | Walkable world for khaybar / hunayn / tabuk / mecca-conquest | Yes — `seerah-terrain.ts` + `seerah-ghazawat.ts` | **Built** |
 | Walkable world for the 4 non-battle chapters (birth, secret-dawah, farewell-hajj, prophet-death) | Yes — chapter terrain scenes exist with palettes + nodes | **Built** |
-| 3D animals / cloth / props (rigged horse & camel, drape, tack) | Ingestion path **now in place** — empty governed `models/manifest.json` + fail-safe loader + per-world opt-in | **Needs licensed asset** — integration is now a **data-only** change when a pack lands |
+| 3D animals / cloth / props (rigged horse & camel, drape, tack) | Ingestion path **now in place** — empty governed `models/manifest.json` + fail-safe loader + per-world opt-in | **Local models available** — inspect the user's staged horse, camel and animal GLBs; verify geometry, rigs and clips before scene integration |
 | 3D rider / cavalry figures | No (and governance-gated) | **Governance-gated OFF** — owner ruling required; only distance-only silhouettes could ever be enabled |
 | Sacred-content figures | N/A | **Prohibited** — never depict the Prophet ﷺ, other prophets or companions |
-| Per-scene children's plates (234) | Text scenes exist; art does not | **Needs licensed asset / authoring** — the manifest + reader plumbing is now delivered (fail-safe), so wiring is a **data-only** change |
+| Per-scene children's plates (234) | Text scenes exist; art does not | **Needs artwork production / authoring** — the manifest + reader plumbing is now delivered (fail-safe), so wiring is a **data-only** change |
 | Real readable editions / gating (Books) | Yes — governed OpenITI registry | Buildable now (prior batch: 58 readable of 9,129, test-locked) |
 | Human scholarly sign-off (206 Seerah records) | No — requires named humans | **External blocker** |
 | Production DB persistence | No — no authorized channel | **External blocker** (fail-closed) |
 
 ## 4. What remains honestly open
 
-- The **animal/cloth/prop** fidelity the brief asks for is a licensed-asset task,
+- The **animal/cloth/prop** fidelity the brief asks for is a local-model inspection and integration task,
   not a procedural one; the current worlds remain stylized/abstract and disclose
   it. The **fail-safe ingestion path** now exists (empty governed
   `models/manifest.json` + `services/model-assets.ts` + per-world opt-in), so
-  integration becomes a **data-only change** when a licensed pack lands. Rider/
+  integration proceeds after the staged models pass technical and visual inspection. Rider/
   cavalry figures stay governance-gated OFF.
 - **Per-scene children's plates** (asset production) — the gap is now a precise,
   tested number instead of a claim.

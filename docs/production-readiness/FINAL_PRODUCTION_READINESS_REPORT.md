@@ -32,7 +32,7 @@ continuation is:
 **Unchanged, honestly blocked:** production database persistence
 (no authorized `DATABASE_URL`/`JWT_SECRET`; production fails closed with
 `RUNTIME_CONFIG_MISSING`) — **BLOCKED**; human scholarly sign-off
-(`review:seerah` 0/206) — **BLOCKED**; and licensed-asset items
+(`review:seerah` 0/206) — **BLOCKED**; and local Seerah model-integration items
 (army/cavalry/anatomical cavalry & animals/cloth; ~150+ per-scene children's
 plates) — **OUTSTANDING (asset production, not agent-fabricable)**.
 

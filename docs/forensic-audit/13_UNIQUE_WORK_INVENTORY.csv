@@ -1,4 +1,4 @@
-﻿id,path_or_ref,type,unique_content,evidence,status,action,owner_approval_required
+id,path_or_ref,type,unique_content,evidence,status,action,owner_approval_required
 U-01,origin/recovery/visual-noscroll-20261211 @ fd29baf8 (base d70f379c),"local branch (1 commit, 17 files, +2161/-1586)",WIP one-viewport home/sources/library/kids + kids portal + shell nav,pushed to origin; 9/9 focused; 1166/1166 p0; check/build/lint pass; not merged,PRESERVED_PUSHED_GREEN,Owner visual decision; merge through PR only after /kids target and home composition are approved,YES for any merge
 U-02,origin/fix/google-oauth-default-redirect @ 5b84378c,remote branch (3 files),Google OAuth proxy redirect fix + tests,git cherry main = '-' (patch-equivalent); historical PR #139 merged as 9e9f42d,PRESERVED_ACCOUNTED,Keep immutable; no new work needed,NO
 U-03,origin/fix/vercel-api-entry-extension @ 74d35743,remote branch (2 files),Vercel ESM entry extension fix + test,git cherry main = '-' (patch-equivalent); PR #138 merged as 8418b0d,PRESERVED_ACCOUNTED,Keep immutable; no new work needed,NO
@@ -15,7 +15,7 @@ U-13,knoux-vision/,"untracked (SKILL.md + reference.md, 0.01MB)",Vision skill in
 U-14,references/00_MASTER_INDEX/,"untracked (new audit artifacts, 0.14MB)",Cross-root inventory 223 files / 129 unique SHA + manifests + provenance (this audit),this audit,PRESERVED_UNCOMMITTED,Commit with audit package if approved,YES
 U-15,artifacts/visual-parity-main-20261211/,untracked (new report),Current main parity vs 11 approved goldens (coarse metric),report.json,PRESERVED_UNCOMMITTED,Commit with audit package if approved,YES
 U-16,_data-staging/,outside Git (107.8MB),Quran/tafsir/hadith/seerah/library/manuscripts/audio/children/media packages,master index files,PRESERVED_EXTERNAL,Read-only; integrate only with rights + owner approval,YES
-U-17,_world-experience-staging/,outside Git (39.6MB),"World/3D asset batches (characters, animals, architecture, props, animation)",00_MASTER_INDEX/INVENTORY.md,PRESERVED_EXTERNAL,Read-only; integrate only after manifest/hash/rights,YES
+U-17,_world-experience-staging/,outside Git (39.6MB),"World/3D asset batches (characters, animals, architecture, props, animation)",00_MASTER_INDEX/INVENTORY.md,PRESERVED_EXTERNAL,Read-only; integrate after manifest/SHA-256, technical validation, visual review and scene-safety checks,YES
 U-18,YRA_ULTIMATE_MULTIPLATFORM_PACK/,outside Git (72.3MB),50-file owner reference pack incl. latest kids image,manifest.json + files,PRESERVED_EXTERNAL,Treat as reference source; do not bulk-copy,YES
 U-19,YRA_INTERNAL_NVIDIA_EVAL/,outside Git (2.6MB),NVIDIA visual eval batches 001-012,directory inventory,PRESERVED_EXTERNAL,Eval assets; not production-approved,YES
 U-20,SCORECARD-living-k-20261210-clean.md,untracked (other project),KNOUX STORE /build scorecard (commit 7261ea83),content check,PRESERVED_MISFILED,"Not YaRasoolAllah work; keep, do not stage",YES

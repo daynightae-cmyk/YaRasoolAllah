@@ -20,126 +20,123 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 
 const VALID_ASSET = {
-  assetId: "horse-arabian",
-  file: "/visual-golden/models/fixture/horse_arabian.glb",
+  assetId: "anonymous-civilian",
+  file: "/visual-golden/models/fixture/anonymous-civilian.glb",
   sha256: "a".repeat(64),
   bytes: 1234,
-  subjectClass: "animal",
-  clips: ["idle", "walk", "trot", "graze"],
-  scaleMeters: 1.55,
-  depiction: "no_people",
-  rightsState: "licensed_for_in_app_display",
+  subjectClass: "human",
+  clips: ["idle", "walk", "carry"],
+  scaleMeters: 1.7,
+  religiousSafety: "NO_PROPHET_DEPICTION",
+  humanIdentity: "anonymous",
+  humanProminence: "ordinary",
 };
 
 const VALID_PACK = {
   packId: "fixture-pack",
-  license: "CC0-1.0",
-  licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-  attribution: "Test fixture — not a shipped or licensed asset",
   source: "local://test-fixture",
+  attribution: "Local test fixture",
   assets: [VALID_ASSET],
 };
 
 const VALID_MANIFEST = {
   schemaVersion: 1,
-  generatedWith: "licensed pack ingestion",
+  generatedWith: "seerah-world-asset-pipeline",
   packs: [VALID_PACK],
 };
 
-test("the shipped manifest is the empty governed manifest", () => {
+test("the shipped manifest stays empty until a world explicitly opts in", () => {
   const raw = JSON.parse(read("client/public/visual-golden/models/manifest.json"));
   assert.equal(raw.schemaVersion, 1);
-  assert.equal(raw.generatedWith, "licensed pack ingestion");
+  assert.equal(raw.generatedWith, "seerah-world-asset-pipeline");
   assert.deepEqual(raw.packs, []);
   const validated = validateModelsManifest(raw);
   assert.ok(validated);
   assert.deepEqual(validated!.packs, []);
 });
 
-test("an empty manifest resolves nothing, for every world and subject", () => {
-  assert.equal(resolveAsset("desert-camp", "animal", EMPTY_MODELS_MANIFEST), null);
+test("an empty manifest resolves nothing for every world and subject", () => {
   for (const scene of WORLD_SCENES) {
-    for (const subjectClass of MODEL_SUBJECT_CLASSES) {
-      assert.equal(
-        resolveAsset(scene.id, subjectClass, EMPTY_MODELS_MANIFEST),
-        null,
-        `${scene.id}/${subjectClass} must not resolve on an empty manifest`,
-      );
+    for (const subject of MODEL_SUBJECT_CLASSES) {
+      assert.equal(resolveAsset(scene.id, subject, EMPTY_MODELS_MANIFEST), null);
     }
   }
 });
 
-test("a malformed manifest validates to null (fail-closed)", () => {
+test("malformed manifests return null", () => {
   assert.equal(validateModelsManifest(null), null);
   assert.equal(validateModelsManifest("nope"), null);
   assert.equal(validateModelsManifest({ schemaVersion: 2, generatedWith: "x", packs: [] }), null);
   assert.equal(validateModelsManifest({ schemaVersion: 1, generatedWith: "x", packs: "no" }), null);
 });
 
-test("invalid entries are ignored, never fail-open", () => {
+test("invalid entries are ignored by integrity and scene-safety validation", () => {
   const cases: Array<[string, unknown]> = [
     ["missing sha256", { ...VALID_ASSET, sha256: undefined }],
     ["short sha256", { ...VALID_ASSET, sha256: "abc" }],
-    ["wrong rights state", { ...VALID_ASSET, rightsState: "unreviewed" }],
-    ["unshippable subject (rider)", { ...VALID_ASSET, subjectClass: "rider" }],
-    ["depiction is not no_people", { ...VALID_ASSET, depiction: "people" }],
+    ["bad subject", { ...VALID_ASSET, subjectClass: "rider" }],
     ["missing file", { ...VALID_ASSET, file: "" }],
-    ["scale not positive", { ...VALID_ASSET, scaleMeters: 0 }],
-    ["clips not a list", { ...VALID_ASSET, clips: "idle" }],
+    ["invalid scale", { ...VALID_ASSET, scaleMeters: 0 }],
+    ["missing clips", { ...VALID_ASSET, clips: "walk" }],
+    ["unidentified human", { ...VALID_ASSET, humanIdentity: undefined }],
+    ["prominent human", { ...VALID_ASSET, humanProminence: "prominent" }],
+    ["prophet depiction", { ...VALID_ASSET, religiousSafety: "PROHIBITED_SACRED_DEPICTION" }],
+    ["name/identity field", { ...VALID_ASSET, personName: "not-allowed" }],
   ];
+
   for (const [label, asset] of cases) {
-    const manifest = validateModelsManifest({ ...VALID_MANIFEST, packs: [{ ...VALID_PACK, assets: [asset] }] });
-    assert.ok(manifest, `${label}: manifest shape stays valid`);
-    for (const pack of manifest!.packs) assert.deepEqual(pack.assets, [], `${label} must be dropped`);
+    const manifest = validateModelsManifest({
+      ...VALID_MANIFEST,
+      packs: [{ ...VALID_PACK, assets: [asset] }],
+    });
+    assert.ok(manifest, label + ": manifest shape remains valid");
+    for (const pack of manifest!.packs) assert.deepEqual(pack.assets, [], label + " must be ignored");
     assert.equal(
-      resolveAsset("desert-camp", "animal", manifest, { "desert-camp": { animal: ["horse-arabian"] } }),
+      resolveAsset("madinah-walk", "human", manifest, {
+        "madinah-walk": { human: ["anonymous-civilian"] },
+      }),
       null,
-      `${label} must not resolve`,
+      label + " must not resolve",
     );
   }
-  // A pack without license metadata is dropped entirely.
-  const noLicense = validateModelsManifest({ ...VALID_MANIFEST, packs: [{ ...VALID_PACK, license: "" }] });
-  assert.ok(noLicense);
-  assert.deepEqual(noLicense!.packs, []);
 });
 
-test("a valid entry resolves only for a world that opts in", () => {
+test("anonymous ordinary people resolve only for a world that opts in", () => {
   const manifest = validateModelsManifest(VALID_MANIFEST);
   assert.ok(manifest);
-  const optIn = { "desert-camp": { animal: ["horse-arabian"] as const } };
 
-  const resolved = resolveAsset("desert-camp", "animal", manifest, optIn);
+  const optIn = { "madinah-walk": { human: ["anonymous-civilian"] as const } };
+  const resolved = resolveAsset("madinah-walk", "human", manifest, optIn);
+
   assert.ok(resolved);
-  assert.equal(resolved!.assetId, "horse-arabian");
+  assert.equal(resolved!.assetId, VALID_ASSET.assetId);
   assert.equal(resolved!.url, VALID_ASSET.file);
-  assert.equal(resolved!.license, "CC0-1.0");
-  assert.equal(resolved!.subjectClass, "animal");
-
-  // A world that does not opt in resolves nothing.
-  assert.equal(resolveAsset("badr-valley", "animal", manifest, optIn), null);
-  // A subject class the world did not accept resolves nothing.
-  assert.equal(resolveAsset("desert-camp", "cloth", manifest, optIn), null);
-  // No opt-in at all (the shipped default) resolves nothing, even with a valid manifest.
-  assert.equal(resolveAsset("desert-camp", "animal", manifest, WORLD_MODEL_ASSET_OPT_IN), null);
+  assert.equal(resolved!.subjectClass, "human");
+  assert.equal(resolved!.source, VALID_PACK.source);
+  assert.equal(resolveAsset("badr-valley", "human", manifest, optIn), null);
+  assert.equal(resolveAsset("madinah-walk", "animal", manifest, optIn), null);
+  assert.equal(resolveAsset("madinah-walk", "human", manifest, WORLD_MODEL_ASSET_OPT_IN), null);
 });
 
-test("the default opt-in registry is empty (world output stays procedural)", () => {
+test("default opt-in stays empty and all 15 worlds remain unchanged", () => {
   assert.deepEqual(WORLD_MODEL_ASSET_OPT_IN, {});
-  assert.equal(WORLD_SCENES.length, 15, "world count is unchanged by ingestion plumbing");
+  assert.equal(WORLD_SCENES.length, 15);
+
+  const manifest = validateModelsManifest(VALID_MANIFEST);
   for (const scene of WORLD_SCENES) {
-    for (const subjectClass of MODEL_SUBJECT_CLASSES) {
-      assert.equal(resolveAsset(scene.id, subjectClass, validateModelsManifest(VALID_MANIFEST)), null);
+    for (const subject of MODEL_SUBJECT_CLASSES) {
+      assert.equal(resolveAsset(scene.id, subject, manifest), null);
     }
   }
 });
 
-test("loadModelsManifest reads + validates, and never throws", async () => {
-  const emptyBody = { schemaVersion: 1, generatedWith: "licensed pack ingestion", packs: [] };
-  const okFetch = (async () => new Response(JSON.stringify(emptyBody), { status: 200 })) as unknown as typeof fetch;
-  const manifest = await loadModelsManifest(okFetch);
-  assert.ok(manifest);
-  assert.deepEqual(manifest!.packs, []);
-  assert.equal(resolveAsset("desert-camp", "animal"), null);
+test("manifest loading validates and never throws", async () => {
+  const empty = { schemaVersion: 1, generatedWith: "seerah-world-asset-pipeline", packs: [] };
+  const okFetch = (async () => new Response(JSON.stringify(empty), { status: 200 })) as unknown as typeof fetch;
+
+  const loaded = await loadModelsManifest(okFetch);
+  assert.ok(loaded);
+  assert.deepEqual(loaded!.packs, []);
 
   const notFound = (async () => new Response("nope", { status: 404 })) as unknown as typeof fetch;
   assert.equal(await loadModelsManifest(notFound), null);
@@ -149,42 +146,41 @@ test("loadModelsManifest reads + validates, and never throws", async () => {
 
   const badJson = (async () => new Response("{not json", { status: 200 })) as unknown as typeof fetch;
   assert.equal(await loadModelsManifest(badJson), null);
-  // A failed load resets the resolved state to fail-closed.
-  assert.equal(resolveAsset("desert-camp", "animal"), null);
+  assert.equal(resolveAsset("madinah-walk", "human"), null);
 });
 
-test("a valid asset is loaded once and instanced with shared geometry", async () => {
+test("a valid model loads once and instances share geometry", async () => {
   let loadCalls = 0;
   const loader = {
     async load(): Promise<THREE.Object3D> {
       loadCalls += 1;
-      // A tiny locally-authored fixture mesh — test data only, never a shipped asset.
       return new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial());
     },
   };
+
   const asset = {
-    assetId: "horse-arabian",
+    assetId: "anonymous-civilian",
     url: VALID_ASSET.file,
     sha256: VALID_ASSET.sha256,
-    scaleMeters: 1.55,
+    bytes: VALID_ASSET.bytes,
+    scaleMeters: 1.7,
     clips: ["idle"],
-    subjectClass: "animal" as const,
+    subjectClass: "human" as const,
     packId: "fixture-pack",
-    license: "CC0-1.0",
-    licenseUrl: "https://example.org",
-    attribution: "test",
     source: "local://test",
+    attribution: "test",
   };
+
   const prototype = await loadAssetPrototype(asset, loader);
-  assert.equal(loadCalls, 1, "the asset URL must be fetched exactly once");
-  assert.equal(prototype.scale.x, 1.55);
+  assert.equal(loadCalls, 1);
+  assert.equal(prototype.scale.x, 1.7);
 
   const instances = instancePrototype(prototype, 3);
   assert.equal(instances.length, 3);
   const geometry = (prototype as THREE.Mesh).geometry;
   for (const instance of instances) {
-    assert.notEqual(instance, prototype, "instances are clones, not the prototype itself");
-    assert.equal((instance as THREE.Mesh).geometry, geometry, "clones share the prototype geometry");
+    assert.notEqual(instance, prototype);
+    assert.equal((instance as THREE.Mesh).geometry, geometry);
   }
-  assert.equal(loadCalls, 1, "instancing must not re-fetch the asset");
+  assert.equal(loadCalls, 1);
 });

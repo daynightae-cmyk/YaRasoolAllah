@@ -17,13 +17,20 @@
       "skins": 0,
       "static": true,
       "targetHeight": 1.6,
-      "rights": "FULLY_CLEARED",
-      "religiousSafety": "CLEAN_NO_DEPICTION",
-      "license": "NVIDIA NIM output",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
       "attribution": "Generated (NVIDIA TRELLIS)",
-      "collider": { "type": "none" },
-      "scenes": ["hijrah-road", "madinah-walk", "badr-valley"],
-      "lod": ["full", "mobile"]
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "hijrah-road",
+        "madinah-walk",
+        "badr-valley"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ]
     },
     {
       "id": "horse-foal",
@@ -38,13 +45,18 @@
       "skins": 0,
       "static": true,
       "targetHeight": 1.0,
-      "rights": "FULLY_CLEARED",
-      "religiousSafety": "CLEAN_NO_DEPICTION",
-      "license": "NVIDIA NIM output",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
       "attribution": "Generated (NVIDIA TRELLIS)",
-      "collider": { "type": "none" },
-      "scenes": ["madinah-closing"],
-      "lod": ["full", "mobile"]
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "madinah-closing"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ]
     },
     {
       "id": "camel-dromedary",
@@ -59,13 +71,20 @@
       "skins": 0,
       "static": true,
       "targetHeight": 2.2,
-      "rights": "FULLY_CLEARED",
-      "religiousSafety": "CLEAN_NO_DEPICTION",
-      "license": "NVIDIA NIM output",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
       "attribution": "Generated (NVIDIA TRELLIS)",
-      "collider": { "type": "none" },
-      "scenes": ["desert-camp", "hijrah-road", "badr-valley"],
-      "lod": ["full", "mobile"]
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "hijrah-road",
+        "badr-valley"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ]
     },
     {
       "id": "donkey",
@@ -80,13 +99,18 @@
       "skins": 0,
       "static": true,
       "targetHeight": 1.3,
-      "rights": "FULLY_CLEARED",
-      "religiousSafety": "CLEAN_NO_DEPICTION",
-      "license": "NVIDIA NIM output",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
       "attribution": "Generated (NVIDIA TRELLIS)",
-      "collider": { "type": "none" },
-      "scenes": ["khaybar-oasis"],
-      "lod": ["full", "mobile"]
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "khaybar-oasis"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ]
     },
     {
       "id": "goat",
@@ -101,13 +125,20 @@
       "skins": 0,
       "static": true,
       "targetHeight": 0.8,
-      "rights": "FULLY_CLEARED",
-      "religiousSafety": "CLEAN_NO_DEPICTION",
-      "license": "NVIDIA NIM output",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
       "attribution": "Generated (NVIDIA TRELLIS)",
-      "collider": { "type": "none" },
-      "scenes": ["desert-camp", "khaybar-oasis", "arafat-plain"],
-      "lod": ["full", "mobile"]
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "khaybar-oasis",
+        "arafat-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ]
     },
     {
       "id": "sheep",
@@ -122,13 +153,20 @@
       "skins": 0,
       "static": true,
       "targetHeight": 0.9,
-      "rights": "FULLY_CLEARED",
-      "religiousSafety": "CLEAN_NO_DEPICTION",
-      "license": "NVIDIA NIM output",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
       "attribution": "Generated (NVIDIA TRELLIS)",
-      "collider": { "type": "none" },
-      "scenes": ["desert-camp", "madinah-walk", "arafat-plain"],
-      "lod": ["full", "mobile"]
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "madinah-walk",
+        "arafat-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ]
     },
     {
       "id": "date-palm",
@@ -143,13 +181,22 @@
       "skins": 0,
       "static": true,
       "targetHeight": 7.0,
-      "rights": "FULLY_CLEARED",
-      "religiousSafety": "CLEAN_NO_DEPICTION",
-      "license": "NVIDIA NIM output",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
       "attribution": "Generated (NVIDIA TRELLIS)",
-      "collider": { "type": "none" },
-      "scenes": ["desert-camp", "hijrah-road", "khaybar-oasis", "madinah-walk", "madinah-closing"],
-      "lod": ["full", "mobile"]
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "hijrah-road",
+        "khaybar-oasis",
+        "madinah-walk",
+        "madinah-closing"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ]
     }
   ]
 }

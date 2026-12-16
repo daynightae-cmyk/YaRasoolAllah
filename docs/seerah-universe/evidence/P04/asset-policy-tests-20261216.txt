@@ -1,0 +1,27 @@
+P04 technical asset integrity and scene-safety — 2026-12-16
+
+npm run test:assets
+EXIT_CODE=0; tests=11; pass=11; fail=0
+
+npx tsx --test scripts/model-assets.test.ts
+EXIT_CODE=0; tests=8; pass=8; fail=0
+
+npx tsx --test scripts/world-assets.test.ts
+EXIT_CODE=0; tests=9; pass=9; fail=0
+
+npm run validate:assets
+EXIT_CODE=0; status=PASS; recordCount=7; errors=0
+
+npm run check
+EXIT_CODE=0
+
+npm run lint
+EXIT_CODE=0; zero errors; one pre-existing warning in capture-library-parity.mjs
+
+npm run build
+EXIT_CODE=0
+
+npm run test:p0
+EXIT_CODE=0; tests=1303; pass=1303; fail=0
+
+Scope: technical integrity, SHA-256, GLB structure, world opt-in, anonymous ordinary/distant people and the no-prophet scene rule.

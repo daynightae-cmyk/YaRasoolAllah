@@ -3,9 +3,9 @@
  *
  * The ledger is the canonical machine-readable registry for every shipped
  * asset: canonical identity, file and source hashes, provenance, validation
- * report, licence/rights state, religious-safety state, lifecycle and the
+ * report, scene-safety state, lifecycle and the
  * scenes that use it. It is engine-neutral and may be imported by the client
- * (e.g. the Credits view, P04a), so this module never touches the filesystem or
+ * (e.g. the asset source-notes view), so this module never touches the filesystem or
  * the renderer.
  *
  * This extends — it does not replace — the existing runtime loader manifest at
@@ -36,13 +36,8 @@ export const ASSET_LIFECYCLE_STATES = ["draft", "candidate", "accepted", "deprec
 export type AssetLifecycle = (typeof ASSET_LIFECYCLE_STATES)[number];
 export const assetLifecycleSchema = z.enum(ASSET_LIFECYCLE_STATES);
 
-/** §17 rights state. Only FULLY_CLEARED may ship; the rest are blocked. */
-export const RIGHTS_STATES = ["FULLY_CLEARED", "PENDING_CLARIFICATION", "DENIED"] as const;
-export type RightsState = (typeof RIGHTS_STATES)[number];
-export const rightsSchema = z.enum(RIGHTS_STATES);
-
-/** §6/§44 religious-safety state. Assets depicting people are rejected. */
-export const RELIGIOUS_SAFETY_STATES = ["CLEAN_NO_DEPICTION", "CONTAINS_DEPICTION", "PENDING_REVIEW"] as const;
+/** Scene-safety state: anonymous ordinary people are allowed; prophets and sacred figures are never depicted. */
+export const RELIGIOUS_SAFETY_STATES = ["NO_PROPHET_DEPICTION", "REVIEW_REQUIRED", "PROHIBITED_SACRED_DEPICTION"] as const;
 export const religiousSafetySchema = z.enum(RELIGIOUS_SAFETY_STATES);
 
 export const ASSET_FORMATS = ["glb", "gltf", "ktx2", "hdr", "exr", "wav", "ogg", "mp3", "png", "webp"] as const;
@@ -119,11 +114,10 @@ export const assetLedgerEntrySchema = z
     static: z.boolean(),
     targetHeight: z.number().positive(),
     unitScale: z.literal("meters"),
-    rights: rightsSchema,
     religiousSafety: religiousSafetySchema,
-    license: z.string().min(1),
-    /** Reference into the licence store (P04a). */
-    licenseId: localIdSchema,
+    /** Human models must be anonymous and never visually dominant. */
+    humanIdentity: z.enum(["anonymous"]).optional(),
+    humanProminence: z.enum(["ordinary", "distant", "prominent"]).optional(),
     attribution: z.string().min(1),
     /** Declared biological species for living assets; null otherwise. */
     species: z.string().min(1).nullable(),
@@ -163,23 +157,28 @@ export function parseAssetLedger(raw: unknown): ParsedAssetLedger {
   return { ledger: null, errors };
 }
 
-/** Assets that are not shippable under §17 / §44. */
+/** Assets blocked by technical validation, scene-safety review or lifecycle. */
 export function blockedAssets(ledger: AssetLedger): AssetLedgerEntry[] {
   return ledger.assets.filter(
     (asset) =>
-      asset.rights !== "FULLY_CLEARED" ||
-      asset.religiousSafety !== "CLEAN_NO_DEPICTION" ||
+      asset.religiousSafety !== "NO_PROPHET_DEPICTION" ||
       asset.lifecycle === "rejected" ||
-      asset.lifecycle === "deprecated",
+      asset.lifecycle === "deprecated" ||
+      asset.validation.gltf !== "pass" ||
+      (asset.assetClass === "human" &&
+        (asset.humanIdentity !== "anonymous" ||
+          (asset.humanProminence !== "ordinary" && asset.humanProminence !== "distant"))),
   );
 }
 
-/** True when an asset is served and shippable. */
+/** True when an asset is technically validated and respects scene-safety rules. */
 export function isShippable(asset: AssetLedgerEntry): boolean {
   return (
     (asset.lifecycle === "accepted" || asset.lifecycle === "candidate") &&
-    asset.rights === "FULLY_CLEARED" &&
-    asset.religiousSafety === "CLEAN_NO_DEPICTION" &&
-    asset.validation.gltf === "pass"
+    asset.religiousSafety === "NO_PROPHET_DEPICTION" &&
+    asset.validation.gltf === "pass" &&
+    (asset.assetClass !== "human" ||
+      (asset.humanIdentity === "anonymous" &&
+        (asset.humanProminence === "ordinary" || asset.humanProminence === "distant")))
   );
 }
