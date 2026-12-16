@@ -171,6 +171,32 @@ async function waitForScene(sceneId, timeout = READY_TIMEOUT_MS) {
     sceneId,
     { timeout, polling: 250 },
   );
+  // Scene Core may be ready while manifest-backed animal/market GLBs are
+  // still streaming. Never capture an "empty" world before its props settle.
+  await page.waitForFunction(
+    () => {
+      const host = document.querySelector('[data-visual="world-canvas"]');
+      const dataset = host instanceof HTMLElement ? host.dataset : null;
+      const [loaded = 0, requested = 0] = (dataset?.worldLivingProps ?? "").split("/").map(Number);
+      const failed = Number(dataset?.worldLivingPropsFailed ?? 0);
+      return dataset !== null
+        && Number.isFinite(loaded)
+        && Number.isFinite(requested)
+        && loaded + failed >= requested;
+    },
+    null,
+    { timeout: 45000, polling: 250 },
+  );
+  const propResult = await page.evaluate(() => {
+    const host = document.querySelector('[data-visual="world-canvas"]');
+    const dataset = host instanceof HTMLElement ? host.dataset : null;
+    const [loaded = 0, requested = 0] = (dataset?.worldLivingProps ?? "0/0").split("/").map(Number);
+    const failed = Number(dataset?.worldLivingPropsFailed ?? 0);
+    return { loaded, requested, failed };
+  });
+  if (propResult.failed > 0 || propResult.loaded !== propResult.requested) {
+    throw new Error(`living-world GLB props failed to settle: ${JSON.stringify(propResult)}`);
+  }
   await page.waitForTimeout(SETTLE_MS);
 }
 
@@ -201,6 +227,8 @@ function stableOf(snapshot, dataset) {
       lng: round(num(dataset.worldGeoLng), 6),
       precision: dataset.worldGeoPrecision ?? null,
     },
+    livingProps: dataset.worldLivingProps ?? "0/0",
+    livingPropsFailed: Number(dataset.worldLivingPropsFailed ?? 0),
     runtimeState: dataset.threeRuntimeState ?? null,
     ambientState: dataset.worldAmbientState ?? null,
   };
