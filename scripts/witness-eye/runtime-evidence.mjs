@@ -46,17 +46,24 @@ async function waitReady(page, timeoutMs = 90000) {
   throw new Error(`world not ready after ${timeoutMs}ms (last=${JSON.stringify(last)})`);
 }
 
-async function waitLivingPropsSettled(page, timeoutMs = 45000) {
+async function waitLivingPropsSettled(page, sceneId, timeoutMs = 45000) {
   const deadline = Date.now() + timeoutMs;
   let last = null;
   while (Date.now() < deadline) {
-    last = await page.evaluate(() => {
-      const host = document.querySelector("[data-scene]");
-      const [loaded = 0, requested = 0] = (host?.dataset.worldLivingProps ?? "0/0").split("/").map(Number);
-      const failed = Number(host?.dataset.worldLivingPropsFailed ?? 0);
-      return { loaded, requested, failed };
-    }).catch(() => null);
-    if (last && last.loaded + last.failed >= last.requested) {
+    last = await page.evaluate((id) => {
+      const scene = document.querySelector('[data-visual="living-seerah-world"]');
+      const host = document.querySelector('[data-visual="world-canvas"]');
+      const dataset = host instanceof HTMLElement ? host.dataset : null;
+      const [loaded = 0, requested = 0] = (dataset?.worldLivingProps ?? "0/0").split("/").map(Number);
+      const failed = Number(dataset?.worldLivingPropsFailed ?? 0);
+      return {
+        sceneMatches: scene?.getAttribute("data-scene") === id,
+        livingSceneMatches: dataset?.worldLivingScene === id,
+        loaded, requested, failed,
+      };
+    }, sceneId).catch(() => null);
+    if (last?.sceneMatches && last?.livingSceneMatches
+      && last.loaded + last.failed >= last.requested) {
       if (last.failed > 0 || last.loaded !== last.requested) {
         throw new Error(`living-world GLB props did not all load: ${JSON.stringify(last)}`);
       }
@@ -106,7 +113,7 @@ for (const sceneId of sceneIds) {
   try {
     await page.goto(`${BASE}/seerah/world?scene=${encodeURIComponent(sceneId)}&diag=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await waitReady(page);
-    const livingProps = await waitLivingPropsSettled(page);
+    const livingProps = await waitLivingPropsSettled(page, sceneId);
     // Let the scene settle (quality tier, LOD, distant gathering, HUD datasets).
     await page.waitForTimeout(4500);
     // Capture the authored vantage points too — entry is dark in some scenes
@@ -144,7 +151,7 @@ for (const sceneId of sceneIds) {
     mobilePage.on("requestfailed", (req) => failedRequests.push(`mobile: ${req.url()} :: ${req.failure()?.errorText ?? ""}`));
     await mobilePage.goto(`${BASE}/seerah/world?scene=${encodeURIComponent(sceneId)}&diag=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await waitReady(mobilePage);
-    const mobileLivingProps = await waitLivingPropsSettled(mobilePage);
+    const mobileLivingProps = await waitLivingPropsSettled(mobilePage, sceneId);
     await mobilePage.waitForTimeout(1200);
     mobileDiagnostics = await mobilePage.evaluate(() => {
       const dock = document.querySelector('[data-world-dock="true"]');
