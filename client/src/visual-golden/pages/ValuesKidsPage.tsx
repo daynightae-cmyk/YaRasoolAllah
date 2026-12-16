@@ -4,12 +4,16 @@
  * تعيد استخدام KidsValuesGarden الموجودة (reuse لا rebuild) كـ modal.
  * لا تجسيد لأي شخصية بشرية؛ فقط قيم وأشكال مجردة.
  */
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, Heart, Leaf, Sparkles, Star } from "lucide-react";
 import { Link } from "wouter";
 import { KidsValuesGarden } from "@/visual-golden/components/unique/KidsGames";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
-import { countKidsCompletedActivities } from "@/core/kids-progress";
+import {
+  countKidsCompletedActivities,
+  readKidsProgress,
+} from "@/core/kids-progress";
+import { ensureLocalChildId, readProgressEvents, recordProgress } from "@/core";
 
 const VALUES_ATTRIBUTION = {
   provider: "بستان القيم",
@@ -19,16 +23,51 @@ const VALUES_ATTRIBUTION = {
     "هذا النشاط تعليمي للأطفال؛ التقدم محفوظ محلياً على هذا الجهاز فقط.",
 };
 
+/**
+ * جسر التقدم: KidsValuesGarden تسجّل في سجل الأطفال القديم
+ * (`yra-kids-progress-v1`، world: games). نورضة قيمة واحدة موثقة في النواة
+ * (world: values) لتظهر في لوحة الإنجازات وتُحتسب لشارة بستان القيم.
+ * idempotent: الحدث الأساسي لا يتكرر، والفشل يُبقي السجل القديم مرجعاً.
+ */
+function bridgeGardenProgress(): void {
+  try {
+    const legacy = readKidsProgress();
+    if (!legacy.some((event) => event.activityKey === "values-garden")) return;
+    if (
+      readProgressEvents().some(
+        (event) =>
+          event.world === "values" &&
+          event.activityKey === "values.garden.session",
+      )
+    ) {
+      return;
+    }
+    recordProgress(ensureLocalChildId(), {
+      world: "values",
+      activityKey: "values.garden.session",
+      kind: "completed",
+      score: 5,
+      meta: { source: "kids-progress.values-garden" },
+    });
+  } catch {
+    // السجل القديم يظل المصدر إن تعذر الجسر.
+  }
+}
+
 export default function ValuesKidsPage() {
   const [gardenOpen, setGardenOpen] = useState(false);
   const [completedActivities, setCompletedActivities] = useState(0);
 
-  useEffect(() => {
+  const refresh = useCallback(() => {
     setCompletedActivities(countKidsCompletedActivities());
-    const handler = () => setCompletedActivities(countKidsCompletedActivities());
-    window.addEventListener("yra:kids-progress-updated", handler);
-    return () => window.removeEventListener("yra:kids-progress-updated", handler);
+    bridgeGardenProgress();
   }, []);
+
+  useEffect(() => {
+    refresh();
+    window.addEventListener("yra:kids-progress-updated", refresh);
+    return () => window.removeEventListener("yra:kids-progress-updated", refresh);
+  }, [refresh]);
 
   return (
     <section className="min-h-screen bg-gradient-to-b from-[#0b1220] via-[#142130] to-[#0f1a28] text-white dir-rtl">

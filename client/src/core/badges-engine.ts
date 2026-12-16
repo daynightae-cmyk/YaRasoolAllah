@@ -26,7 +26,14 @@ export function matchesRule(
   event: ProgressEvent,
   criteria: BadgeRuleCriteria,
 ): boolean {
-  if (criteria.kind && event.kind !== criteria.kind) return false;
+  if (criteria.kind === "completed") {
+    // A perfect run is a strictly stronger completion: it must satisfy a
+    // completion criterion too, otherwise a flawless child would be denied
+    // the completion badge (e.g. World 04 letters bridge).
+    if (event.kind !== "completed" && event.kind !== "perfect") return false;
+  } else if (criteria.kind && event.kind !== criteria.kind) {
+    return false;
+  }
   if (
     criteria.world &&
     criteria.world !== "any" &&

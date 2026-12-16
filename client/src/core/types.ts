@@ -91,7 +91,14 @@ export interface RecordProgressResult {
 }
 
 /** Stable storage key used by the local (visitor) progress store. */
-export const LOCAL_PROGRESS_STORAGE_KEY = "yra-kids-progress-v1";
+/**
+ * Core progress ledger key. Deliberately distinct from the legacy
+ * `yra-kids-progress-v1` key used by `client/src/core/kids-progress.ts`:
+ * the two ledgers store different shapes and must not overwrite each other.
+ * Existing core-shaped records found under the legacy key are migrated once
+ * by `readProgressEvents` in `local-store.ts`.
+ */
+export const LOCAL_PROGRESS_STORAGE_KEY = "yra-kids-core-progress-v1";
 export const LOCAL_POINTS_STORAGE_KEY = "yra-kids-points-v1";
 export const LOCAL_BADGES_STORAGE_KEY = "yra-kids-badges-v1";
 

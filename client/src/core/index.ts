@@ -28,6 +28,8 @@ export { ALL_WORLDS, AGE_BANDS, LOCAL_PROGRESS_STORAGE_KEY } from "./types";
 export {
   readChildProfile,
   writeChildProfile,
+  ensureLocalChildId,
+  VISITOR_CHILD_ID,
   readProgressEvents,
   readPointsLedger,
   readEarnedBadges,

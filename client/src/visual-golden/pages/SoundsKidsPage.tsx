@@ -8,12 +8,14 @@ import { ArrowLeft, BookOpen, Sparkles, Star } from "lucide-react";
 import { Link } from "wouter";
 import { AzkarGardenGame } from "@/visual-golden/components/sounds-kids/AzkarGardenGame";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
+import { readProgressEvents } from "@/core";
 
 export default function SoundsKidsPage() {
   const [completed, setCompleted] = useState(0);
 
   useEffect(() => {
-    // تُحدث عند كل إكمال عبر callback داخل اللعبة؛ تُحتفظ بعداد بسيط للعرض.
+    // العدد يأتي من السجل الموثّق لا من عدّاد جلسة، كي لا يبدو أن التقدم ضاع.
+    setCompleted(readProgressEvents().filter((event) => event.world === "sounds").length);
   }, []);
 
   return (
@@ -55,7 +57,7 @@ export default function SoundsKidsPage() {
         <SectionHead title="حديقة الأذكار" en="Azkar Garden" />
 
         {/* The game */}
-        <AzkarGardenGame onComplete={() => setCompleted((c) => c + 1)} />
+        <AzkarGardenGame onComplete={(openedCount) => setCompleted(openedCount)} />
 
         {/* Completion note */}
         {completed > 0 && (

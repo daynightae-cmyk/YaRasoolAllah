@@ -50,6 +50,56 @@ function makeId(world: World, activityKey: string, kind: ProgressKind): string {
 /** In-memory cache keyed by storage port identity for the current session. */
 const profileCache = new WeakMap<StoragePort, ChildProfile | null>();
 
+/**
+ * Legacy kids-hub ledger key (`client/src/core/kids-progress.ts`). Its records
+ * are `{ id, world, activityKey, kind: "completed", completedAt }` — no
+ * childId, no score. Older builds of this module used the same key, so both
+ * shapes could share one array. They are split once below.
+ */
+const LEGACY_KIDS_PROGRESS_STORAGE_KEY = "yra-kids-progress-v1";
+
+/** One migration attempt per storage instance per session. */
+const migratedProgressStores = new WeakSet<StoragePort>();
+
+/**
+ * Move core-shaped events written under the legacy shared key into the core
+ * key, leaving legacy kids-hub records untouched. Fail closed: a parse or
+ * write error leaves both keys exactly as they were.
+ */
+function migrateLegacyProgressRecords(storage: StoragePort): void {
+  if (migratedProgressStores.has(storage)) return;
+  migratedProgressStores.add(storage);
+  try {
+    const raw = storage.getItem(LEGACY_KIDS_PROGRESS_STORAGE_KEY);
+    if (!raw) return;
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return;
+    const coreRecords = parsed.filter(isValidProgressEvent);
+    if (coreRecords.length === 0) return;
+
+    const existingRaw = jsonOf<unknown>(
+      storage.getItem(LOCAL_PROGRESS_STORAGE_KEY),
+      [],
+    );
+    const existing = Array.isArray(existingRaw)
+      ? existingRaw.filter(isValidProgressEvent)
+      : [];
+    const seen = new Set(existing.map((event) => `${event.id}|${event.childId}`));
+    const merged = [...existing];
+    for (const record of coreRecords) {
+      const key = `${record.id}|${record.childId}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      merged.push(record);
+    }
+    storage.setItem(LOCAL_PROGRESS_STORAGE_KEY, JSON.stringify(merged));
+    const legacyRecords = parsed.filter((value) => !isValidProgressEvent(value));
+    storage.setItem(LEGACY_KIDS_PROGRESS_STORAGE_KEY, JSON.stringify(legacyRecords));
+  } catch {
+    // Fail closed: keep every byte where it was.
+  }
+}
+
 export function readChildProfile(
   storage: StoragePort | undefined = defaultStorage(),
 ): ChildProfile | null {
@@ -76,10 +126,38 @@ export function writeChildProfile(
   }
 }
 
+/** Stable id for the local (not signed-in) visitor child. */
+export const VISITOR_CHILD_ID = "yra-visitor-child-v1";
+
+/**
+ * Return the stored local child profile id, creating the visitor profile on
+ * first use. Never blocks: if storage is unavailable the stable visitor id is
+ * still returned so call sites can keep a consistent event namespace.
+ */
+export function ensureLocalChildId(
+  storage: StoragePort | undefined = defaultStorage(),
+): string {
+  const existing = readChildProfile(storage);
+  if (existing && typeof existing.id === "string" && existing.id.length > 0) {
+    return existing.id;
+  }
+  const profile: ChildProfile = {
+    id: VISITOR_CHILD_ID,
+    parentUserId: VISITOR_CHILD_ID,
+    nickname: "الطفل",
+    ageBand: "7-9",
+    avatarKey: null,
+    createdAt: new Date().toISOString(),
+  };
+  writeChildProfile(profile, storage);
+  return VISITOR_CHILD_ID;
+}
+
 export function readProgressEvents(
   storage: StoragePort | undefined = defaultStorage(),
 ): ProgressEvent[] {
   if (!storage) return [];
+  migrateLegacyProgressRecords(storage);
   const raw = storage.getItem(LOCAL_PROGRESS_STORAGE_KEY);
   const events = jsonOf<ProgressEvent[]>(raw, []);
   return Array.isArray(events) ? events.filter(isValidProgressEvent) : [];

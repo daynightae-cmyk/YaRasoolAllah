@@ -4,11 +4,12 @@
  * تعيد استخدام ColoringStudio الموجودة (reuse لا rebuild) كـ modal.
  * لا تجسيد لأي شخصية بشرية؛ فقط تلوين وأشكال مجردة.
  */
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, Palette, Sparkles, Star } from "lucide-react";
 import { Link } from "wouter";
 import { ColoringStudio } from "@/visual-golden/components/unique/ColoringStudio";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
+import { ensureLocalChildId, recordProgress } from "@/core";
 
 const CREATIVE_ATTRIBUTION = {
   provider: "مرسم النور",
@@ -18,12 +19,49 @@ const CREATIVE_ATTRIBUTION = {
     "هذا النشاط إبداعي للأطفال؛ الرسومات محفوظة محلياً على هذا الجهاز فقط.",
 };
 
+/** عدّاد جلسات محلي مستقل (الأحداث الأساسية idempotent ولا تصلح للعدّ). */
+const CREATIVE_SESSIONS_KEY = "yra-kids-creative-sessions-v1";
+
+function readSessionCount(): number {
+  try {
+    const raw = localStorage.getItem(CREATIVE_SESSIONS_KEY);
+    const value = raw === null ? 0 : Number(raw);
+    return Number.isFinite(value) && value >= 0 ? value : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function writeSessionCount(value: number): void {
+  try {
+    localStorage.setItem(CREATIVE_SESSIONS_KEY, String(value));
+  } catch {
+    // العدّاد تجميلي؛ فشل التخزين لا يبطل الجلسة.
+  }
+}
+
 export default function CreativeKidsPage() {
   const [coloringOpen, setColoringOpen] = useState(false);
   const [colorSessions, setColorSessions] = useState(0);
 
   useEffect(() => {
-    // تُحدث عند كل جلسة تلوين مكتملة عبر callback داخل الاستوديو.
+    setColorSessions(readSessionCount());
+  }, []);
+
+  const handleSessionComplete = useCallback(() => {
+    // حدث واحد موثّق في النواة (idempotent) لشارة الإبداع والنقاط.
+    recordProgress(ensureLocalChildId(), {
+      world: "creative",
+      activityKey: "creative.coloring.session",
+      kind: "completed",
+      score: 5,
+      meta: { studio: "light-coloring" },
+    });
+    setColorSessions((count) => {
+      const next = count + 1;
+      writeSessionCount(next);
+      return next;
+    });
   }, []);
 
   return (
@@ -85,7 +123,7 @@ export default function CreativeKidsPage() {
         {coloringOpen ? (
           <ColoringStudio
             onClose={() => setColoringOpen(false)}
-            onSessionComplete={() => setColorSessions((count) => count + 1)}
+            onSessionComplete={handleSessionComplete}
           />
         ) : null}
 
