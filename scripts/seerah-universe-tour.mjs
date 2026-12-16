@@ -174,7 +174,7 @@ async function waitForScene(sceneId, timeout = READY_TIMEOUT_MS) {
   // Scene Core may be ready while manifest-backed animal/market GLBs are
   // still streaming. Never capture an "empty" world before its props settle.
   await page.waitForFunction(
-    () => {
+    (id) => {
       const scene = document.querySelector('[data-visual="living-seerah-world"]');
       const host = document.querySelector('[data-visual="world-canvas"]');
       const dataset = host instanceof HTMLElement ? host.dataset : null;
@@ -186,7 +186,7 @@ async function waitForScene(sceneId, timeout = READY_TIMEOUT_MS) {
         && Number.isFinite(requested)
         && loaded + failed >= requested;
     },
-    null,
+    sceneId,
     { timeout: 45000, polling: 250 },
   );
   const propResult = await page.evaluate((id) => {
