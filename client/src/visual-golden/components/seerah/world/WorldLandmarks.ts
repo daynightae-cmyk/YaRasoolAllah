@@ -486,6 +486,9 @@ export function createWorldLandmarks(
     group.add(node);
 
     switch (landmark.kind) {
+      case "kaaba-cube":
+        buildKaabaCube(node, landmark, palette, ground, shadowsEnabled, collisionShapes);
+        break;
       case "mosque-arcade":
         buildMosqueArcade(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
         break;
@@ -548,6 +551,75 @@ function addMesh(
  * the courtyard, a domed rear chamber and a stepped threshold. The courtyard
  * and the arcade stay open — the player can walk in.
  */
+/**
+ * A restrained environmental reconstruction of the cubic sanctuary and its
+ * open circumambulation court. The cube carries a plain dark cloth band and a
+ * simple flat roof — deliberately no dome, no figure, no inscription, no
+ * ornament that could read as a depiction. It is scenery with a disclosure,
+ * never a claim of archaeological accuracy or a devotional object.
+ */
+function buildKaabaCube(
+  node: THREE.Group,
+  landmark: WorldLandmarkConfig,
+  palette: LandmarkPalette,
+  ground: THREE.Mesh,
+  shadowsEnabled: boolean,
+  collisionShapes: WorldCollisionShape[],
+): void {
+  const originX = landmark.position.x;
+  const originZ = landmark.position.z;
+  const baseY = sampleTerrainHeight(ground, originX, originZ);
+  const cube = Math.min(11, Math.max(6, (landmark.radius ?? 10) * 0.62));
+  const height = cube * 1.45;
+  const wall = new THREE.MeshStandardMaterial({ color: 0x2b2927, roughness: 0.94, metalness: 0 });
+  const band = new THREE.MeshStandardMaterial({ color: 0x3f3a34, roughness: 0.92, metalness: 0 });
+  const paving = new THREE.MeshStandardMaterial({ color: 0xd8c8a8, roughness: 1, metalness: 0 });
+
+  // Open tawaf court: a low ring of pale paving stones around the cube.
+  const court = addMesh(
+    node,
+    new THREE.CylinderGeometry(cube * 1.9, cube * 1.9, 0.18, 40),
+    paving,
+    new THREE.Vector3(0, 0.02, 0),
+    shadowsEnabled,
+  );
+  court.receiveShadow = true;
+
+  // The cubic mass.
+  const body = addMesh(
+    node,
+    new THREE.BoxGeometry(cube, height, cube),
+    wall,
+    new THREE.Vector3(0, height / 2 + 0.12, 0),
+    shadowsEnabled,
+  );
+  body.castShadow = shadowsEnabled;
+  collisionShapes.push({
+    type: "box",
+    center: new THREE.Vector3(originX, baseY + height / 2 + 0.12, originZ),
+    size: new THREE.Vector3(cube, height, cube),
+    rotation: new THREE.Euler(0, 0, 0),
+  });
+
+  // Plain dark kiswah-style band high on the walls; no text, no emblem.
+  addMesh(
+    node,
+    new THREE.BoxGeometry(cube + 0.06, height * 0.22, cube + 0.06),
+    band,
+    new THREE.Vector3(0, height * 0.72, 0),
+    shadowsEnabled,
+  );
+
+  // A thin pale roof line so the flat roof reads against the sky.
+  addMesh(
+    node,
+    new THREE.BoxGeometry(cube + 0.12, 0.12, cube + 0.12),
+    band,
+    new THREE.Vector3(0, height + 0.18, 0),
+    shadowsEnabled,
+  );
+}
+
 function buildMosqueArcade(
   node: THREE.Group,
   landmark: WorldLandmarkConfig,

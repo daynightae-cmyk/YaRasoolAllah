@@ -982,6 +982,23 @@ export function LivingSeerahWorld({
     };
     canvas.addEventListener("click", requestLock, { signal });
 
+    // Audio must not stay silent because the visitor clicked a HUD button, a
+    // station chip or pressed a movement key instead of the bare canvas. Browsers
+    // require a real user gesture; ANY first gesture inside the world counts.
+    // Pointer lock stays canvas-only (touch keeps its own look pad), but the
+    // audio unlock is deliberately global to the world host.
+    const unlockAudioFromGesture = () => {
+      if (gestureRef.current) return;
+      gestureRef.current = true;
+      audio.onUserGesture();
+    };
+    host.addEventListener("pointerdown", unlockAudioFromGesture, { signal, passive: true });
+    const onAnyKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" || event.key === "Tab" || event.key === "Shift") return;
+      unlockAudioFromGesture();
+    };
+    window.addEventListener("keydown", onAnyKey, { signal });
+
     // Single Escape owner: first press releases pointer lock (browser default
     // or explicit), a press while unlocked exits to the reading experience.
     const onEscape = (event: KeyboardEvent) => {

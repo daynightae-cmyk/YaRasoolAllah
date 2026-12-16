@@ -606,14 +606,18 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     if (!this.initialized || this.disposed) return;
     const player = this.context.playerState.position;
     const quality = this.performance.getQuality();
-    const detailDistance = quality === "high" ? 30 : quality === "medium" ? 22 : 15;
-    const midDistance = quality === "high" ? 68 : quality === "medium" ? 52 : 38;
+    // Arrival life must be legible from the spawn point: the first buildings
+    // and animals sit 12-55m ahead, so the mid silhouette band reaches them
+    // on the default (medium) tier instead of culling them into empty sand.
+    const detailDistance = quality === "high" ? 34 : quality === "medium" ? 30 : 18;
+    const midDistance = quality === "high" ? 90 : quality === "medium" ? 78 : 46;
     // A crowd can be large without a large draw-call bill: only the nearest N
     // entities pay for full segmented meshes. Everyone else in view uses the
     // single-mesh mid silhouette, then the instanced far silhouette. Without
     // this ceiling a hundred-figure column would multiply the scene's draw
-    // calls by ten the moment the visitor walked into it.
-    const detailBudget = quality === "high" ? 32 : quality === "medium" ? 22 : 12;
+    // calls by ten the moment the visitor walked into it. Mid and far stay
+    // instanced, so a larger detail ceiling costs mesh count, not draw calls.
+    const detailBudget = quality === "high" ? 44 : quality === "medium" ? 38 : 16;
     // Spawn/despawn hysteresis around the profile's active radius: entities
     // appear within activeRadius and only retire beyond 1.25× that radius.
     const activeRadius = this.profile?.tiers[this.populationTier].activeRadiusMeters ?? 999;

@@ -204,6 +204,12 @@ export function normalizeWorldPaths(
 
 /** Kinds of authored environmental landmark a scene may place. */
 export type WorldLandmarkKind =
+  /**
+   * A simple cubic sanctuary with a plain dark kiswah band, set inside an open
+   * circumambulation court. Artistic environmental reconstruction only — no
+   * scripture, no named representation, no interactive claim.
+   */
+  | "kaaba-cube"
   /** Open prayer-hall arcade with a domed rear chamber (artistic reconstruction). */
   | "mosque-arcade"
   /** Rows of cloth-canopied market stalls. */

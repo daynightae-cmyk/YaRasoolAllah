@@ -14,7 +14,7 @@
  */
 
 import * as THREE from "three";
-import type { WorldSceneConfig, WorldInteractionPoint, WorldAudioZone, WorldParticleSystemConfig } from "./world-types";
+import type { WorldSceneConfig, WorldInteractionPoint, WorldAudioZone, WorldParticleSystemConfig, LivingPropKind } from "./world-types";
 import { getTerrainScene } from "@/visual-golden/services/seerah-terrain";
 import { getGhazawatScene } from "@/visual-golden/services/seerah-ghazawat";
 import badrValleyManifest from "../../../../../../scene-packages/badr-valley/scene.manifest.json";
@@ -1910,7 +1910,10 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
   landmarks: [
     { id: "lm-fath-wall", kind: "mud-wall", nameAr: "سور مكة", position: new THREE.Vector3(-30, 2, 0), radius: 16 },
     { id: "lm-fath-market", kind: "market-stalls", nameAr: "سوق الفتح", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: 0.3 },
-    { id: "lm-fath-outcrop", kind: "rock-outcrop", nameAr: "صخر مكة", position: new THREE.Vector3(30, 2, -32), radius: 8, count: 5 },
+    // Environmental reconstruction: a plain cubic sanctuary in an open court,
+    // set back behind the market. No figure, no scripture, no claim of surveyed
+    // accuracy; the scene disclosure covers it like every other landmark.
+    { id: "lm-fath-outcrop", kind: "kaaba-cube", nameAr: "المطاف — إعادة بناء بيئية", position: new THREE.Vector3(-14, 2, -36), radius: 10, yaw: 0.2 },
   ],
   // Mud-brick settlement around the market: shallow shop-fronts lining the
   // carriageway, courtyard houses behind them, and a few flanking blocks.
@@ -2085,6 +2088,103 @@ export const SCENE_MADINAH_CLOSING = buildChapterWorld({
   ],
 });
 
+/**
+ * Arrival-zone life. The visitor spawns at +Z facing -Z; the medium quality
+ * tier only resolves fine detail out to ~22m (mid models to ~52m). Anything
+ * authored near the world centre (z ≈ 0) therefore reads as empty sand for
+ * the first minute of play. These placements sit in the 8–55m arrival band
+ * on both verges of the road (x = ±12…±42), never on the carriageway and
+ * never on a travel gate or interaction anchor.
+ *
+ * Only manifest-verified STATIC GLB kinds are used; no prop depicts a person.
+ * Sacred-quiet Hira and the quiet closing scene are deliberately excluded.
+ */
+type ArrivalMix = {
+  tent?: number;
+  camel?: number;
+  horse?: number;
+  sheep?: number;
+  goat?: number;
+  donkey?: number;
+  palm?: number;
+  stall?: number;
+  rock?: number;
+  house?: number;
+};
+
+const ARRIVAL_MIX: Record<string, ArrivalMix> = {
+  "desert-camp": { tent: 2, camel: 3, horse: 2, sheep: 2, goat: 1, donkey: 1, palm: 2, stall: 2, rock: 1 },
+  "badr-valley": { tent: 2, camel: 2, horse: 2, sheep: 1, rock: 2 },
+  "uhud-mountain": { tent: 1, camel: 2, horse: 1, goat: 2, rock: 2, house: 2 },
+  "khandaq-trench": { tent: 2, camel: 2, donkey: 1, rock: 2, house: 3 },
+  "madinah-walk": { palm: 3, camel: 2, donkey: 2, sheep: 2, stall: 3, house: 4 },
+  "hijrah-road": { tent: 2, camel: 3, horse: 2, rock: 2 },
+  "khaybar-oasis": { tent: 2, camel: 2, donkey: 2, goat: 3, sheep: 2, palm: 3, stall: 2, house: 2 },
+  "hunayn-valley": { tent: 2, camel: 3, horse: 2, goat: 2, rock: 2 },
+  "tabuk-plain": { tent: 3, camel: 3, horse: 2, rock: 2 },
+  "makkah-fath": { camel: 2, horse: 1, sheep: 2, stall: 2, house: 4, palm: 2 },
+  "makkah-dwellings": { camel: 1, goat: 2, sheep: 2, stall: 2, house: 4, palm: 1 },
+  "makkah-lanes": { donkey: 2, goat: 1, stall: 2, house: 5 },
+  "arafat-plain": { tent: 4, camel: 3, sheep: 3, goat: 2, rock: 1 },
+  // hira-cave: intentionally absent — sacredQuietRadius 20, no life near the cave.
+  // madinah-closing: intentionally absent — backgroundOnly, quiet edge figures.
+};
+
+const ARRIVAL_PROP_KIND: Partial<Record<keyof ArrivalMix, LivingPropKind>> = {
+  tent: "bedouin-tent",
+  camel: "camel-dromedary-lowpoly",
+  horse: "black-horse",
+  sheep: "sheep",
+  goat: "goat",
+  donkey: "donkey",
+  palm: "date-palm",
+  stall: "market-stall-striped",
+  rock: "desert-rock-formation",
+};
+
+function withArrivalLife(config: WorldSceneConfig): WorldSceneConfig {
+  const mix = ARRIVAL_MIX[config.id];
+  if (!mix) return config;
+  const spawnZ = config.entryPosition.z;
+  // Verges alternate left/right; distances step outward from 12m to 55m in
+  // front of the visitor. No placement is inside the 8m road half-width.
+  const verges = [-1, 1, -1, 1, -1, 1];
+  const propLane = (i: number): number => 12 + ((i * 7) % 26);
+  const propDepth = (i: number): number => 10 + ((i * 9) % 45);
+  const livingProps = [...(config.livingProps ?? [])];
+  const structures = [...(config.structures ?? [])];
+  let seq = 0;
+  const addProps = (key: keyof ArrivalMix, count: number): void => {
+    const kind = ARRIVAL_PROP_KIND[key];
+    if (!kind) return;
+    for (let i = 0; i < count; i += 1) {
+      const n = seq++;
+      livingProps.push({
+        id: `arrival-${config.id}-${key}-${i}`,
+        kind,
+        position: new THREE.Vector3(verges[n % verges.length] * propLane(n), 2, spawnZ - propDepth(n)),
+        yaw: (n * 0.7) % (Math.PI * 2),
+      });
+    }
+  };
+  (["tent", "camel", "horse", "sheep", "goat", "donkey", "palm", "stall", "rock"] as const).forEach((key) => {
+    addProps(key, mix[key] ?? 0);
+  });
+  for (let i = 0; i < (mix.house ?? 0); i += 1) {
+    const n = seq++;
+    structures.push({
+      x: verges[n % verges.length] * (26 + ((n * 5) % 14)),
+      z: spawnZ - (14 + ((n * 11) % 40)),
+      yaw: verges[n % verges.length] * 0.3,
+      width: 5.5 + (n % 3) * 0.7,
+      height: 3 + (n % 2) * 0.4,
+      depth: 7 + (n % 2) * 1.5,
+      distant: true,
+    });
+  }
+  return { ...config, livingProps, structures };
+}
+
 /** All scenes registry. */
 export const WORLD_SCENES: WorldSceneConfig[] = [
   SCENE_DESERT_CAMP,
@@ -2102,7 +2202,7 @@ export const WORLD_SCENES: WorldSceneConfig[] = [
   SCENE_MAKKAH_LANES,
   SCENE_ARAFAT_PLAIN,
   SCENE_MADINAH_CLOSING,
-];
+].map(withArrivalLife);
 
 /** Get scene by ID. */
 export function getWorldScene(id: string): WorldSceneConfig | null {
