@@ -210,8 +210,8 @@
 أُنفِّذ commit + push على `main` مباشرة (لا فرع، لا worktree، لا force-push)،
 مع `git fetch` والتحقق من تطابق SHA المحلي مع `origin/main`.
 
-**commit SHA المحلي:** `b671eb514a3095ffde722d78f380a53c8a937ec1`
-**SHA origin/main:** `b671eb514a3095ffde722d78f380a53c8a937ec1`
+**commit SHA المحلي:** `f92fcec914e59450cf4c35a0b3a0f8d12c376a54`
+**SHA origin/main:** `f92fcec914e59450cf4c35a0b3a0f8d12c376a54`
 **التطابق:** ✅ محلي == origin/main (تم الدفع والتحقق عبر `git fetch`).
 
 ---
