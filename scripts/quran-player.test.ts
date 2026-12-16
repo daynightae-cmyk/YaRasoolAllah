@@ -63,8 +63,8 @@ describe("quran sanctuary listening player", () => {
     assert.match(page, /reciterKey: selectedReciterKey \?\? preferredReciterKey\.current/);
     assert.match(page, /preferredReciterKey\.current = key/);
     // On a new surah the preferred reciter is used only if actually present.
-    assert.match(page, /payload\.reciters\.find\(\(item\) => `\$\{item\.id\}:\$\{item\.moshafId\}` === preferredReciterKey\.current\)/);
-    assert.match(page, /const chosen = preferred \?\? payload\.reciters\[0\]/);
+    assert.match(page, /const chosen = pickReciter\(payload\.reciters, preferredReciterKey\.current\);/);
+    assert.match(page, /setSelectedReciterKey\(chosen \? `${chosen.id}:${chosen.moshafId}` : null\);/);
   });
 
   it("volume and listening settings persist across restarts, fail-closed", () => {

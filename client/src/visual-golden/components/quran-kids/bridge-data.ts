@@ -6,15 +6,28 @@
  * النصوص مقتطعة برمجيًا من UTHMANI_VERSES (Tanzil Uthmani-min v1.1) لضمان
  * المطابقة الآلية مع المصدر الموثوق. لا تعديل ولا تحريف للنص.
  *
- * ملاحظة sound: لا تلاوة مرخصة مرفقة بعد (Class A مسجل في
- * docs/pending-integrations.md). اللعبة تعمل بالكامل بالنص واللمس؛ صوت النقر
- * محمول محليًا عبر Web Audio API (لا تسجيل خارجي، لا ترخيص مطلوب).
+ * ملاحظة sound: التلاوة تُبث مباشرة من خوادم MP3Quran.net (المزوّد الوحيد
+ * المصنّف streaming_cleared) بصوت الشيخ فارس عبّاد، سورةً كاملة عبر
+ * /api/content/audio/reciters دون إعادة استضافة أي بايت صوتي. لا توجد
+ * توقيتات كلمة-بكلمة مرخصة بعد؛ timings أدناه للعرض البصري فقط. أصوات
+ * النقر محلية عبر Web Audio API.
  */
 
 import { UTHMANI_VERSES, QURAN_SOURCE } from "@/data/quranCorpus";
 
 /** أول مرحلة: سورة الفاتحة (الآيات 1–7). */
 export const WORLD01_SURAH = 1;
+
+/** بيانات المشغّل الصوتي الموثقة لـ World 01 (البث من مزوّد MP3Quran). */
+export const WORLD01_RECITATION = {
+  provider: "MP3Quran.net",
+  reciterId: 81,
+  reciterMoshafId: 81,
+  reciterNameAr: "فارس عباد",
+  reading: "حفص عن عاصم - مرتل",
+  attribution: "Audio stream: MP3Quran.net",
+  rightsUrl: "https://www.mp3quran.net/ar/privacy",
+} as const;
 
 export const WORLD01_AYAHS: { surah: number; number: number }[] = [
   { surah: 1, number: 1 },
@@ -27,7 +40,7 @@ export const WORLD01_AYAHS: { surah: number; number: number }[] = [
 ];
 
 /**
- * تقسيم الآية إلى كلمات بواسطة المسافات، مع الحفاظ على النص 그대로 من المصدر.
+ * تقسيم الآية إلى كلمات بواسطة المسافات، مع الحفاظ على النص كما هو من المصدر.
  * كل كلمة تحصل على معرّف ثابت deterministic: `surah.ayah.wordIndex`.
  */
 export function ayahWords(surah: number, number: number) {
@@ -43,8 +56,8 @@ export function ayahWords(surah: number, number: number) {
       number,
       index,
       text: word,
-      // توقيتات تقريبية للتسليط البصري فقط (لا تلاوة مرتبطة بها بعد).
-      // تُستبدل بتوقيتات حقيقية من word_timings عندما يتوفر صوت مرخص.
+      // توقيتات تقريبية للتسليط البصري فقط (التلاوة المتاحة بث سورة كاملة،
+      // لا توقيتات كلمة-بكلمة مرخصة بعد). لا تُستخدم لمزامنة صوتية.
       startMs: index * 700,
       endMs: (index + 1) * 700,
       audioUrl: null,

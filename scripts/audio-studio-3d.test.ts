@@ -151,7 +151,10 @@ describe("audio page studio wiring", () => {
   });
 
   it("reciter catalog reads the real governed MP3Quran response", () => {
-    assert.match(page, /reciters\.state === "ready" \? reciters\.items\.slice\(0, 8\) : \[\]/);
+    assert.match(page, /if \(reciters\.state !== "ready"\) return \[\]\;/);
+    assert.match(page, /const selected = reciters\.items\.filter\(\(item\) => item\.id === selectedReciterId\)/);
+    assert.match(page, /const rest = reciters\.items\.filter\(\(item\) => item\.id !== selectedReciterId\)/);
+    assert.match(page, /\[\.\.\.selected, \.\.\.rest\]\.slice\(0, 8\)/);
     assert.match(page, /onClick=\{\(\) => chooseReciter\(item\)\}/);
     assert.match(page, /aria-label="فهرس القراء"/);
     assert.match(page, /لا أصوات مولدة ولا صور قراء مختلقة/);

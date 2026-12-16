@@ -20,6 +20,7 @@ import {
 import { art } from "@/visual-golden/mock/art";
 import { worldPlateForWing } from "@/visual-golden/lib/institution/worlds";
 import { apiUrl } from "@/lib/api-origin";
+import { pickReciter } from "@/visual-golden/services/quran-recitation";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
 import {
@@ -169,7 +170,14 @@ export function AudioPage() {
   const showStudio = studioOpen && studioAvailable;
   // Reciters shown as catalog records in the studio overlay — the same real
   // governed MP3Quran response the full surface uses, never invented names.
-  const studioReciters = reciters.state === "ready" ? reciters.items.slice(0, 8) : [];
+  // The selected stream (Fares Abbad by default) always stays visible instead
+  // of being cut off by the studio's eight-record cabinet.
+  const studioReciters = useMemo(() => {
+    if (reciters.state !== "ready") return [];
+    const selected = reciters.items.filter((item) => item.id === selectedReciterId);
+    const rest = reciters.items.filter((item) => item.id !== selectedReciterId);
+    return [...selected, ...rest].slice(0, 8);
+  }, [reciters, selectedReciterId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -226,10 +234,8 @@ export function AudioPage() {
           items,
           rightsUrl: data.rightsUrl,
         });
-        const preferred = preferredReciterKey.current
-          ? items.find((item) => `${item.id}:${item.moshafId}` === preferredReciterKey.current)
-          : null;
-        setSelectedReciterId((preferred ?? items[0])?.id ?? null);
+        const chosen = pickReciter(items, preferredReciterKey.current);
+        setSelectedReciterId(chosen?.id ?? null);
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;

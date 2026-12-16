@@ -55,13 +55,13 @@ describe("audio studio controls", () => {
     assert.match(page, /const handleEnded = \(\) => \{[\s\S]*?if \(active < 114\) \{\s*changeSurah\(active \+ 1\);[\s\S]*?autoAdvanceRef\.current = true;/);
     assert.match(page, /const changeSurah = \(next: number\) => \{[\s\S]*?autoAdvanceRef\.current = false;/);
     assert.match(page, /reciters\.state === "error"\) \{\s*autoAdvanceRef\.current = false;/);
-    assert.match(page, /لا تشغيل تلقائي عند التصفح اليدوي/);
+    assert.match(page, /Never auto-plays on manual navigation or initial load/);
   });
 
   it("reciter preference is a stable provider identity honored only when available", () => {
     assert.match(page, /preferredReciterKey\.current = `\$\{item\.id\}:\$\{item\.moshafId\}`/);
-    assert.match(page, /items\.find\(\(item\) => `\$\{item\.id\}:\$\{item\.moshafId\}` === preferredReciterKey\.current\)/);
-    assert.match(page, /setSelectedReciterId\(\(preferred \?\? items\[0\]\)\?\.id \?\? null\)/);
+    assert.match(page, /const chosen = pickReciter\(items, preferredReciterKey\.current\)/);
+    assert.match(page, /setSelectedReciterId\(chosen\?\.id \?\? null\)/);
   });
 
   it("browser media-session controls drive the real player", () => {

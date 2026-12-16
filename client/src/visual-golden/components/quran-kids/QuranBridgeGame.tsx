@@ -1,11 +1,12 @@
 /**
  * World 01 — القرآن للأطفال: «رحلة النور والحروف».
  * جسر الآيات: كلمات الآية تطفو على أحجار في نهر هادئ. يسحب الطفل الكلمات
- * (أو يضغط затем ينقر على حجر) بالترتيب الصحيح ليعبر القارب.
+ * (أو يضغط ثم ينقر على حجر) بالترتيب الصحيح ليعبر القارب.
  *
  * خصائص الوصول: اللمس، الفأرة، واللوحة المفاتيح (Tab للتنقل، Enter للإيداع).
  * لا أصوات سلبية عند الخطأ: الحجر يهتز بلطف ويعود الكلمة إلى الحوض.
  * التقدم يُسجل عبر النواة المشتركة (localStorage للزائر، Supabase عند تسجيل الدخول لاحقًا).
+ * التلاوة تُبث مباشرة من MP3Quran.net بصوت الشيخ فارس عبّاد دون إعادة استضافة.
  */
 
 import {
@@ -20,12 +21,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Compass,
   Music,
+  Pause,
   Play,
   RefreshCw,
   Star,
   Sparkles,
   Volume2,
-  X,
 } from "lucide-react";
 import {
   recordProgress,
@@ -33,18 +34,34 @@ import {
 } from "@/core";
 import { countKidsCompletedActivities } from "@/core/kids-progress";
 import {
+  findFaresAbbadReciter,
+  getQuranRecitations,
+  type QuranReciterStream,
+} from "@/visual-golden/services/quran-recitation";
+import { isPlaybackAbortError } from "@/visual-golden/services/audio";
+import {
   WORLD01_SURAH,
   WORLD01_AYAHS,
+  WORLD01_RECITATION,
   stageWords,
   verifyAyahText,
   WORLD01_ATTRIBUTION,
 } from "./bridge-data";
 
-const STONE_SIZE = 110;
-const GAP = 16;
-
-/** معرف طفل الزائر الثابت (التخزين المحلي فقط). لا يُستخدمार्थ حساب حقيقي. */
+/** معرف طفل الزائر الثابت (التخزين المحلي فقط). لا يُستخدم لحساب حقيقي. */
 const VISITOR_CHILD_ID = "yra-visitor-child-v1";
+
+type RecitationState =
+  | { state: "loading" }
+  | { state: "error"; message: string }
+  | { state: "ready"; reciter: QuranReciterStream; rightsUrl: string };
+
+function formatClock(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const minutes = Math.floor(seconds / 60);
+  const remainder = Math.floor(seconds % 60);
+  return `${minutes}:${String(remainder).padStart(2, "0")}`;
+}
 
 function ensureVisitorChildId(): string {
   try {
@@ -114,7 +131,14 @@ export function QuranBridgeGame({ onComplete }: QuranBridgeGameProps = {}) {
   const [status, setStatus] = useState<"playing" | "won">("playing");
   const [mistakes, setMistakes] = useState(0);
   const [selectedWordId, setSelectedWordId] = useState<string | null>(null);
-  const [audioOn, setAudioOn] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
+  const [recitation, setRecitation] = useState<RecitationState>({ state: "loading" });
+  const [recitationAttempt, setRecitationAttempt] = useState(0);
+  const [recitationPlaying, setRecitationPlaying] = useState(false);
+  const [recitationError, setRecitationError] = useState<string | null>(null);
+  const [recitationTime, setRecitationTime] = useState(0);
+  const [recitationDuration, setRecitationDuration] = useState(0);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const ayah = WORLD01_AYAHS[ayahIndex];
   const words = useMemo(() => stageWords(surah, ayah.number), [surah, ayah.number]);
@@ -132,6 +156,67 @@ export function QuranBridgeGame({ onComplete }: QuranBridgeGameProps = {}) {
 
   const isWon = slots.every((s) => s.wordId !== null);
 
+  /** نغمة النقر تُحترم فقط عندما يكون مفتاح الأصوات مفعّلاً. */
+  const playCue = useCallback(
+    (freq: number, ms: number) => {
+      if (soundOn) playTone(freq, ms);
+    },
+    [soundOn],
+  );
+
+  // Fares Abbad recitation: governed MP3Quran stream fetched from the prod API.
+  useEffect(() => {
+    const controller = new AbortController();
+    setRecitation({ state: "loading" });
+    setRecitationError(null);
+    setRecitationPlaying(false);
+    setRecitationTime(0);
+    setRecitationDuration(0);
+    getQuranRecitations(WORLD01_SURAH, controller.signal)
+      .then((payload) => {
+        if (controller.signal.aborted) return;
+        const reciter = findFaresAbbadReciter(payload.reciters);
+        if (!reciter) {
+          setRecitation({
+            state: "error",
+            message: "تلاوة الشيخ فارس عبّاد غير متاحة من MP3Quran لهذه السورة الآن.",
+          });
+          return;
+        }
+        setRecitation({ state: "ready", reciter, rightsUrl: payload.rightsUrl });
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted || isPlaybackAbortError(error)) return;
+        setRecitation({
+          state: "error",
+          message: "تعذر جلب تلاوة الشيخ فارس عبّاد من MP3Quran الآن.",
+        });
+      });
+    return () => controller.abort();
+  }, [recitationAttempt]);
+
+  const toggleRecitation = async () => {
+    const audio = audioRef.current;
+    if (!audio || recitation.state !== "ready") return;
+    if (recitationPlaying) {
+      audio.pause();
+      return;
+    }
+    try {
+      setRecitationError(null);
+      await audio.play();
+    } catch (error) {
+      if (isPlaybackAbortError(error)) return;
+      setRecitationPlaying(false);
+      setRecitationError("تعذر تشغيل البث من MP3Quran الآن. يمكنك متابعة اللعب بالنص.");
+    }
+  };
+
+  const handleRecitationError = () => {
+    setRecitationPlaying(false);
+    setRecitationError("تعذر تشغيل البث من MP3Quran الآن. يمكنك متابعة اللعب بالنص.");
+  };
+
   useEffect(() => {
     if (isWon && status === "playing") {
       setStatus("won");
@@ -147,30 +232,40 @@ export function QuranBridgeGame({ onComplete }: QuranBridgeGameProps = {}) {
           meta: { mistakes, ayah: `${surah}:${ayah.number}` },
         },
       );
-      playTone(880, 220);
+      playCue(880, 220);
       setTimeout(() => {
-        playTone(1046, 220);
+        playCue(1046, 220);
         onComplete?.();
       }, 300);
     }
-  }, [isWon, status, childId, surah, ayah.number, mistakes, onComplete]);
+  }, [isWon, status, childId, surah, ayah.number, mistakes, onComplete, playCue]);
+
+  /**
+   * Resets the board for a specific ayah index in one batch, using that
+   * ayah's own word list. The previous implementation reused the current
+   * `words` while bumping the index, leaving stale slots/pool for the next
+   * ayah (different word counts).
+   */
+  const resetForAyah = useCallback(
+    (index: number) => {
+      const target = WORLD01_AYAHS[index];
+      const nextWords = stageWords(surah, target.number);
+      setAyahIndex(index);
+      setStatus("playing");
+      setMistakes(0);
+      setSelectedWordId(null);
+      setSlots(nextWords.map((_, i) => ({ index: i, wordId: null })));
+      setPool(nextWords.slice());
+    },
+    [surah],
+  );
 
   const nextAyah = useCallback(() => {
-    setAyahIndex((i) => (i + 1 < WORLD01_AYAHS.length ? i + 1 : i));
-    setStatus("playing");
-    setMistakes(0);
-    setSelectedWordId(null);
-    setSlots(words.map((_, index) => ({ index, wordId: null })));
-    setPool(words.slice());
-  }, [words]);
+    if (ayahIndex + 1 >= WORLD01_AYAHS.length) return;
+    resetForAyah(ayahIndex + 1);
+  }, [ayahIndex, resetForAyah]);
 
-  const resetAyah = useCallback(() => {
-    setMistakes(0);
-    setSelectedWordId(null);
-    setSlots(words.map((_, index) => ({ index, wordId: null })));
-    setPool(words.slice());
-    setStatus("playing");
-  }, [words]);
+  const resetAyah = useCallback(() => resetForAyah(ayahIndex), [ayahIndex, resetForAyah]);
 
   const placedCount = slots.filter((s) => s.wordId !== null).length;
 
@@ -192,22 +287,22 @@ export function QuranBridgeGame({ onComplete }: QuranBridgeGameProps = {}) {
         setSlots(nextSlots);
         setPool(pool.filter((w) => w.id !== wordId));
         setSelectedWordId(null);
-        playTone(660, 150);
+        playCue(660, 150);
         return true;
       }
 
       // خطأ لطيف: الاهتزاز فقط، لا صوت سلبي، الكلمة تعود للحوض.
       setMistakes((m) => m + 1);
-      playTone(220, 120);
+      playCue(220, 120);
       setSelectedWordId(null);
       return false;
     },
-    [words, slots, pool],
+    [words, slots, pool, playCue],
   );
 
   const handleSelectWord = (wordId: string) => {
     setSelectedWordId(wordId === selectedWordId ? null : wordId);
-    playTone(440, 80);
+    playCue(440, 80);
   };
 
   const handleSlotClick = (slotIndex: number) => {
@@ -275,11 +370,12 @@ export function QuranBridgeGame({ onComplete }: QuranBridgeGameProps = {}) {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setAudioOn((a) => !a)}
-              aria-label="تشغيل / إيقاف الصوت التقديري"
+              onClick={() => setSoundOn((s) => !s)}
+              aria-label={soundOn ? "كتم أصوات النقر" : "تشغيل أصوات النقر"}
+              aria-pressed={soundOn}
               className="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition"
             >
-              {audioOn ? <Volume2 className="w-5 h-5" /> : <Music className="w-5 h-5" />}
+              {soundOn ? <Volume2 className="w-5 h-5" /> : <Music className="w-5 h-5" />}
             </button>
             <button
               type="button"
@@ -301,6 +397,99 @@ export function QuranBridgeGame({ onComplete }: QuranBridgeGameProps = {}) {
             <span className="text-xs bg-green-500/20 text-green-300 px-2 py-0.5 rounded border border-green-500/40">
               مكتملة سابقًا
             </span>
+          )}
+        </div>
+
+        {/* Recitation: real governed MP3Quran stream — Sheikh Fares Abbad */}
+        <div
+          data-testid="fares-abbad-recitation"
+          className="mb-5 rounded-2xl border border-amber-400/25 bg-amber-400/10 p-4"
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-sm text-amber-100">
+              <Volume2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>تلاوة سورة الفاتحة بصوت الشيخ فارس عبّاد</span>
+            </div>
+            {recitation.state === "loading" && (
+              <span role="status" className="text-xs text-slate-300">
+                جارٍ جلب التلاوة من MP3Quran…
+              </span>
+            )}
+            {recitation.state === "error" && (
+              <div className="flex items-center gap-2 text-xs text-rose-200">
+                <span role="alert">{recitation.message}</span>
+                <button
+                  type="button"
+                  onClick={() => setRecitationAttempt((n) => n + 1)}
+                  className="px-3 py-1 rounded-lg border border-rose-300/40 hover:bg-rose-300/10 transition"
+                >
+                  إعادة المحاولة
+                </button>
+              </div>
+            )}
+            {recitation.state === "ready" && (
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  data-testid="fares-abbad-play"
+                  onClick={() => void toggleRecitation()}
+                  aria-label={
+                    recitationPlaying
+                      ? "إيقاف تلاوة الشيخ فارس عبّاد مؤقتًا"
+                      : "تشغيل تلاوة الشيخ فارس عبّاد"
+                  }
+                  aria-pressed={recitationPlaying}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0b1220] text-sm font-bold transition"
+                >
+                  {recitationPlaying ? (
+                    <Pause className="w-4 h-4" aria-hidden="true" />
+                  ) : (
+                    <Play className="w-4 h-4" aria-hidden="true" />
+                  )}
+                  {recitationPlaying ? "إيقاف مؤقت" : "استمع بصوت فارس عبّاد"}
+                </button>
+                {(recitationPlaying || recitationTime > 0) && (
+                  <span className="text-xs text-slate-300 tabular-nums" dir="ltr">
+                    {formatClock(recitationTime)} / {formatClock(recitationDuration)}
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+          {recitation.state === "ready" && (
+            <p className="mt-2 text-[11px] text-slate-400">
+              بث مباشر من {recitation.reciter.attribution} — {recitation.reciter.name} ·{" "}
+              {recitation.reciter.reading} (سورة كاملة؛ لا توقيتات كلمة-بكلمة)
+            </p>
+          )}
+          {recitationError && (
+            <p role="alert" className="mt-2 text-xs text-rose-200">
+              {recitationError}
+            </p>
+          )}
+          {recitation.state === "ready" && (
+            <audio
+              ref={audioRef}
+              data-testid="fares-abbad-audio"
+              src={recitation.reciter.streamUrl}
+              preload="metadata"
+              onPlay={() => {
+                setRecitationError(null);
+                setRecitationPlaying(true);
+              }}
+              onPause={() => setRecitationPlaying(false)}
+              onEnded={() => {
+                setRecitationPlaying(false);
+                setRecitationTime(0);
+              }}
+              onTimeUpdate={(e) => setRecitationTime(e.currentTarget.currentTime)}
+              onLoadedMetadata={(e) =>
+                setRecitationDuration(
+                  Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0,
+                )
+              }
+              onError={handleRecitationError}
+            />
           )}
         </div>
 
@@ -468,22 +657,39 @@ export function QuranBridgeGame({ onComplete }: QuranBridgeGameProps = {}) {
             <p className="text-sm text-green-300 mb-3">
               الآيات الموصولة: {ayah.number} من {WORLD01_AYAHS.length}
             </p>
-            <button
-              type="button"
-              onClick={nextAyah}
-              aria-label="الآية التالية"
-              className="px-6 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold transition shadow-lg"
-            >
-              الآية التالية {ayahIndex + 1 < WORLD01_AYAHS.length ? "⟶" : ""}
-            </button>
+            {ayahIndex + 1 < WORLD01_AYAHS.length ? (
+              <button
+                type="button"
+                onClick={nextAyah}
+                aria-label="الآية التالية"
+                className="px-6 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold transition shadow-lg"
+              >
+                الآية التالية ⟶
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => resetForAyah(0)}
+                aria-label="إعادة السورة من الآية الأولى"
+                className="px-6 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold transition shadow-lg"
+              >
+                أعد رحلة السورة من البداية
+              </button>
+            )}
           </div>
         )}
 
         {/* Footer: attribution + progress readback */}
         <footer className="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between gap-3 text-xs text-slate-500">
-          <div>
-            {WORLD01_ATTRIBUTION.attributionAr} —
-            {WORLD01_ATTRIBUTION.textType} v{WORLD01_ATTRIBUTION.version}
+          <div className="flex flex-col gap-1">
+            <div>
+              {WORLD01_ATTRIBUTION.attributionAr} —{" "}
+              {WORLD01_ATTRIBUTION.textType} v{WORLD01_ATTRIBUTION.version}
+            </div>
+            <div>
+              الصوت: {WORLD01_RECITATION.provider} — تلاوة الشيخ{" "}
+              {WORLD01_RECITATION.reciterNameAr} (بث مباشر، لا إعادة استضافة)
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <Star className="w-4 h-4 text-amber-400 fill-amber-400" />

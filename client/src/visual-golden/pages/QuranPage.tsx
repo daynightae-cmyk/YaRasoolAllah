@@ -48,6 +48,7 @@ import {
 import { translationChoices } from "@/visual-golden/services/content-language";
 import {
   getQuranRecitations,
+  pickReciter,
   type QuranRecitationPayload,
   type QuranReciterStream,
 } from "@/visual-golden/services/quran-recitation";
@@ -390,10 +391,7 @@ export function QuranPage() {
       .then((payload) => {
         if (controller.signal.aborted) return;
         setRecitationState({ state: "ready", payload });
-        const preferred = preferredReciterKey.current
-          ? payload.reciters.find((item) => `${item.id}:${item.moshafId}` === preferredReciterKey.current)
-          : null;
-        const chosen = preferred ?? payload.reciters[0];
+        const chosen = pickReciter(payload.reciters, preferredReciterKey.current);
         setSelectedReciterKey(chosen ? `${chosen.id}:${chosen.moshafId}` : null);
       })
       .catch((error: unknown) => {

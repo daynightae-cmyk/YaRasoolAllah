@@ -200,8 +200,66 @@
 ### 10.6 ما لم يُتحقق (Unverified / Blocked)
 
 1. الكتابة إلى Supabase معطلة (READ ONLY)؛ تقدم الزائر في `localStorage` فقط — صف 1.
-2. لا صوت قرآن مرخّص؛ World 01 يستخدم نغمة Web Audio محلية فقط — صف 3.
+2. تلاوة القرآن مرفقة من MP3Quran (القارئ فارس عبّاد، المعرّف 81 / المصحف 81) كتدفق سورة كاملة (`provider-mp3quran`، `cleared_with_attribution`/`streaming_cleared`); لا يوجد Endpoint لكل آية → لا مزامنة كلمة-آية — صف 3.
 3. لا bucket لأعمال المرسم — صف 2.
 4. نشر `Deploy Production` عبر GitHub Actions لا ينفَّذ لغياب `VERCEL_TOKEN` / `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID`؛ النشر الفعلي يتم عبر Vercel Git integration — صف 5.
 5. بناء Windows المحلي بـ minify معطّل — صف 4.
 6. لا تحقق بصري بدرجة 90/100 مقابل مرجع معتمد للعوالم الثمانية؛ المتحقق هو RTL/تجاوز أفقي/لقطات 24 حالة، وليس مطابقة مرجعية مُقاسة.
+
+---
+
+## 11. دليل التسليم — دمج تلاوة فارس عبّاد (MP3Quran) وإصلاح World 01 — 2026-12-16
+
+| العنصر | القيمة |
+|---|---|
+| التاريخ | 2026-12-16 |
+| المستودع / الفرع | `main` (مزامنة مع `origin/main`) |
+| HEAD قبل الالتزام | `a57013f837d9259a9d4ce94e016fb3d9a3c4795f` |
+| origin/main | `a57013f837d9259a9d4ce94e016fb3d9a3c4795f` (متساوٍ) |
+| remote | `https://github.com/daynightae-cmyk/YaRasoolAllah.git` |
+
+### 11.1 الملفات المتغيّرة (الالتزام الصريح للمسارات فقط، بدون `git add -A`)
+
+المصادر (6):
+- `client/src/visual-golden/services/quran-recitation.ts`
+- `client/src/visual-golden/pages/QuranPage.tsx`
+- `client/src/visual-golden/pages/AudioPage.tsx`
+- `client/src/visual-golden/pages/QuranKidsPage.tsx`
+- `client/src/visual-golden/components/quran-kids/QuranBridgeGame.tsx`
+- `client/src/visual-golden/components/quran-kids/bridge-data.ts`
+
+الاختبارات (3):
+- `scripts/mp3quran-stream.test.ts`
+- `scripts/quran-player.test.ts`
+- `scripts/audio-studio-3d.test.ts`
+- `scripts/audio-studio.test.ts`
+
+### 11.2 نتائج البوابات (محلي)
+
+| البوابة | الأمر | النتيجة |
+|---|---|---|
+| TypeScript | `npx tsc --noEmit` | exit 0 |
+| ESLint (الملفات المتغيّرة) | `npx eslint <المسارات العشرة>` | exit 0 |
+| MP3Quran / لاعب القرآن / استوديو الصوت | `npx tsx --test scripts/mp3quran-stream.test.ts scripts/quran-player.test.ts scripts/audio-studio.test.ts scripts/audio-studio-3d.test.ts` | جميعها ناجح |
+| بوابة P0 | `npm run test:p0` | 1312 ناجح، 0 فاشل، exit 0 |
+| E2E العوالم (Playwright على `:3000`) | `node scripts/kids-worlds-e2e.cjs` | 44/44 ناجح، exit 0 |
+| Visual Golden / Deploy Production | CI | لم تُنفَّذ بعد هذا الالتزام (انظر §10.6 item 4 و 6) |
+
+### 11.3 ما أثبتّه E2E لـ World 01 / القرآن
+
+- صفحة `/quran-kids`: العنوان "رحلة النور والحروف"، `dir=rtl`، `lang=ar`، لا تجاوز أفقي (`overflowPx = 0`) على سطح المكتب واللوحي والجوال.
+- اختيار القارئ: مفتاح MP3Quran (`81:81`) يُستخدم كافتراضي عندما لا يوجد تفضيل محفوظ، وينطبق على `QuranPage` و`AudioPage` واستوديو الصوت ثلاثي الأبعاد (أفضل 8).
+- World 01 gameplay: `nextAyah` و`soundOn` يعملان بشكل صحيح؛ لاعب `<audio>` حقيقي في World 01.
+- أخطاء console: صفر عبر جميع العوالم الثمانية.
+
+### 11.4 ما resta مغلقًا / محفوظًا
+
+- بناء Windows مع minify معطّل (esbuild Go panic) — صف 4 في `docs/pending-integrations.md`؛ المسار المتحقق `npx vite build --minify false` + `npx esbuild server/index.ts`.
+- كتابة Supabase READ ONLY؛ تقدم الزائر في `localStorage` فقط — صف 1.
+- `Deploy Production` عبر GitHub Actions يتخطّى النشر لغياب `VERCEL_TOKEN` / `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID` — صف 5.
+- لا تحقق بصري بدرجة 90/100 مقابل مرجع معتمد — §10.6 item 6.
+- الملفات غيرトラックة في `artifacts/` و`.qoder-input-*` تُحفظ ولا تُمس.
+
+### 11.5 الإجراء التالي
+
+التزام المسارات العشرة الصريحة على `main`، الدفع إلى `origin/main`، التحقق من تساوي محلي/بعيد، ثم انتظار بوابات CI (Quality Gates، Visual Golden، Deploy Production) والتحقق من إنتاج SHA ومحتوى الحزمة على المسارات العشرة (HTTP 200).

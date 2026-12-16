@@ -1,10 +1,10 @@
 /**
  * World 01 — القرآن للأطفال: «رحلة النور والحروف».
  * صفحة عالم مستقلة بهويتها البصرية الخاصة (نور ذهبي، فجر، نهر، جسر أحجار).
- * لا تجسيد لأي شخصية بشرية؛ فقط مناظر طبيعية، ضوء، خط عربي، ونصopher.
+ * لا تجسيد لأي شخصية بشرية؛ فقط مناظر طبيعية، ضوء، خط عربي، ونص.
  */
-import { useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, Sparkles, Star } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, BookOpen, Star } from "lucide-react";
 import { Link } from "wouter";
 import { QuranBridgeGame } from "@/visual-golden/components/quran-kids/QuranBridgeGame";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
@@ -12,12 +12,8 @@ import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
 export default function QuranKidsPage() {
   const [completed, setCompleted] = useState(0);
 
-  useEffect(() => {
-    // تُحدث عند كل إكمال عبر callback داخل اللعبة؛ تُحتفظ بعداد بسيط للعرض.
-  }, []);
-
   return (
-    <section className="min-h-screen bg-gradient-to-b from-[#0b1220] via-[#142130] to-[#0f1a28] text-white dir-rtl">
+    <section dir="rtl" lang="ar" className="min-h-screen bg-gradient-to-b from-[#0b1220] via-[#142130] to-[#0f1a28] text-white">
       <div className="max-w-5xl mx-auto p-6 md:p-10">
         {/* Top bar */}
         <div className="flex items-center gap-3 mb-8">
@@ -41,13 +37,14 @@ export default function QuranKidsPage() {
               رحلة النور والحروف
             </h1>
             <p className="text-slate-300 text-lg max-w-2xl">
-              اعبر جسر الآيات بوضع الكلمات في ترتيبها الصحيح. كل كلمة تسمعها
-              تضيء حجرًا، وكل آية تكملها تقربك من الشاطئ.
+              اعبر جسر الآيات بوضع الكلمات في ترتيبها الصحيح، واستمع إلى سورة
+              الفاتحة بصوت الشيخ فارس عبّاد. كل كلمة تضعها تضيء حجرًا، وكل آية
+              تكملها تقربك من الشاطئ.
             </p>
           </div>
           <div className="flex items-center gap-2 text-sm text-slate-400">
             <Star className="w-4 h-4 text-amber-400" />
-            <span>عالم القرآن للأطفال •游戏 تفاعلية باللمس واللوحة</span>
+            <span>عالم القرآن للأطفال • لعبة تفاعلية باللمس ولوحة المفاتيح</span>
           </div>
         </div>
 
