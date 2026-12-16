@@ -175,11 +175,13 @@ async function waitForScene(sceneId, timeout = READY_TIMEOUT_MS) {
   // still streaming. Never capture an "empty" world before its props settle.
   await page.waitForFunction(
     () => {
+      const scene = document.querySelector('[data-visual="living-seerah-world"]');
       const host = document.querySelector('[data-visual="world-canvas"]');
       const dataset = host instanceof HTMLElement ? host.dataset : null;
       const [loaded = 0, requested = 0] = (dataset?.worldLivingProps ?? "").split("/").map(Number);
       const failed = Number(dataset?.worldLivingPropsFailed ?? 0);
-      return dataset !== null
+      return scene?.getAttribute("data-scene") === id
+        && dataset?.worldLivingScene === id
         && Number.isFinite(loaded)
         && Number.isFinite(requested)
         && loaded + failed >= requested;
@@ -187,13 +189,14 @@ async function waitForScene(sceneId, timeout = READY_TIMEOUT_MS) {
     null,
     { timeout: 45000, polling: 250 },
   );
-  const propResult = await page.evaluate(() => {
+  const propResult = await page.evaluate((id) => {
+    const scene = document.querySelector('[data-visual="living-seerah-world"]');
     const host = document.querySelector('[data-visual="world-canvas"]');
     const dataset = host instanceof HTMLElement ? host.dataset : null;
     const [loaded = 0, requested = 0] = (dataset?.worldLivingProps ?? "0/0").split("/").map(Number);
     const failed = Number(dataset?.worldLivingPropsFailed ?? 0);
-    return { loaded, requested, failed };
-  });
+    return { sceneId: scene?.getAttribute("data-scene") ?? null, livingScene: dataset?.worldLivingScene ?? null, loaded, requested, failed };
+  }, sceneId);
   if (propResult.failed > 0 || propResult.loaded !== propResult.requested) {
     throw new Error(`living-world GLB props failed to settle: ${JSON.stringify(propResult)}`);
   }
