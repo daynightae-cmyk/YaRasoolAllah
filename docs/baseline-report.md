@@ -52,9 +52,9 @@
 ملف: `client/src/core/kids-progress.ts`
 
 يوجد بالفعل:
-- `KIDS_LEARNING_WORlDS` = `[quran, prophets, seerah, games, creative, values, sounds, rewards]` (الثمانية عوالم)
+- `KIDS_LEARNING_WORLDS` = `[quran, prophets, seerah, games, creative, values, sounds, rewards]` (الثمانية عوالم)
 - `KidsProgressEvent` مع حقول `id`, `world`, `activityKey`, `kind: "completed"`, `completedAt`
-- تخزين محلي آمن للزائر عبر `localStorage` (مفتاح `yra-kids-progress-v1`)، مع معرّف ثابت يجعل العملية متكررة بأمان (idempotent)
+- تخزين محلي آمن للزائر عبر `localStorage`: سجل مركز الأطفال `yra-kids-progress-v1` (علامات إكمال خفيفة)، وسجل النواة `yra-kids-core-progress-v1` (أحداث كاملة بالنقاط والشارات). فُصلا في §10 بعد اكتشاف تضارب المفاتيح.
 - دوال `readKidsProgress`, `recordKidsActivityCompletion`, `countKidsCompletedActivities`
 
 هذا يشكل أساساً للتقدم المحلي الذي سيُبنى عليه المزامنة مع Supabase عند تسجيل الدخول.
@@ -109,6 +109,91 @@
 
 ---
 
-## 9. 다음 المرحلة (Next Action)
+## 9. المرحلة التالية (Next Action)
 
 بناء النواة المشتركة (`/src/core`) أولاً: ملفات تعريف الطفل، أحداث التقدم، سجل النقاط، الشارات، المفضلة، المهام اليومية — ثم متابعة العوالم الثمانية واحدة تلو الأخرى.
+
+---
+
+## 10. التسليم النهائي والأدلة (Delivery & Evidence) — 2026-12-16
+
+### 10.1 حالة Git النهائية
+
+| العنصر | القيمة |
+|---|---|
+| الفرع | `main` |
+| HEAD محلي | `6ab3764b74635362e112ef7bdbeb882ca8675961` |
+| `origin/main` | `6ab3764b74635362e112ef7bdbeb882ca8675961` (متساوٍ بعد `git fetch`) |
+| نقطة تسليم العوالم الثمانية | `fd010f621475a3ad11f929f99030412582ac730d` |
+| إصلاح سجلات التقدم والشارات | `6ab3764b74635362e112ef7bdbeb882ca8675961` |
+| remote | `https://github.com/daynightae-cmyk/YaRasoolAllah.git` |
+
+### 10.2 سجل التزامات العوالم
+
+| العالم | المسار | الالتزام |
+|---|---|---|
+| النواة المشتركة + migration 0018 | `client/src/core` + `migrations/0018_kids_core_schema.sql` | `a0f66f36` |
+| 01 القرآن — رحلة النور والحروف | `/quran-kids` | `2821e27d` |
+| 02 الأنبياء — مسار الأنبياء | `/prophets-kids` | `e4df49fb` |
+| 03 السيرة — رحلة السيرة | `/seerah-kids` | `24502d3f` |
+| 04 الألعاب — حروف النور | `/games-kids` | `b14c6844` |
+| 05 الإبداع — مرسم النور | `/creative-kids` | `c63b24ab` |
+| 06 القيم — بستان القيم | `/values-kids` | `0788a880` |
+| 07 الصوت والدعاء — حديقة الأذكار | `/sounds-kids` | `0d3335e1` |
+| 08 المكافآت — لوحة الإنجازات | `/rewards-kids` | `700c7c8b` |
+| تسجيل العوالم في بوابات العقود | routes / `arabicOnly` / visual paths | `fd010f62` |
+| فصل سجل التقدم + إصلاح احتساب `perfect` | core + 3 صفحات + اختبارات | `6ab3764b` |
+
+### 10.3 البوابات المحلية (2026-12-16)
+
+| البوابة | النتيجة | الدليل |
+|---|---|---|
+| `npx tsc --noEmit` | exit 0 | `D:\Temp\opencode\tsc-badge2.log` |
+| `npx eslint` على المسارات المتغيرة | exit 0 | مخرجات الجلسة |
+| `npm run test:p0` | 1306/1306 ناجح، exit 0 | `D:\Temp\opencode\test-p0-final2.log` |
+| `npm run test:kids:progress` | 6/6 ناجح، exit 0 | مخرجات الجلسة |
+| `npx tsx --test scripts/kids-core-store.test.ts` | 9/9 ناجح، exit 0 | مخرجات الجلسة |
+
+**ملاحظة Class B:** `npm run build` على Windows يفشل داخل esbuild minify (Go panic) — مسار البناء المتحقق هو `npx vite build --minify false` + `npx esbuild server/index.ts`، وبناء CI على Linux ناجح (صف 4 في `docs/pending-integrations.md`).
+
+### 10.4 تحقق المتصفح الحقيقي (Playwright — 8 عوالم)
+
+السكربت: `scripts/kids-worlds-e2e.cjs` — يعمل على خادم التطوير المحلي ويحفظ `e2e-report.json` و24 لقطة تحت `artifacts/visual-evidence/kids-worlds-e2e/` (دليل غير ملتزم). شُغّل من داخل المستودع بعد إضافته فسجل نفس النتيجة: **44/44، exit 0**.
+
+**النتيجة: 44/44 ناجح، exit 0**، وأهم ما أُثبت فعلياً:
+
+- **World 05:** جلسة تلوين حقيقية (اختيار لون + تلوين منطقة + إغلاق) كتبت `creative:creative.coloring.session:completed` في `yra-kids-core-progress-v1` وأضافت 5 نقاط، ولم تلمس `yra-kids-progress-v1` إطلاقاً.
+- **World 06:** إكمال 3 أزواج في بستان القيم كتب علامة `games:values-garden:completed` في السجل القديم، وربط صفحة القيم حدثاً موثقاً `values:values.garden.session:completed` في سجل النواة.
+- **World 04:** عبور القارب بلا أخطاء سُجل `games:letters.bridge.stage1:perfect` (10 نقاط) في سجل النواة، وبقي السجل القديم سليماً بحدثه الوحيد (دليل إصلاح التضارب).
+- **World 07:** فتح 3 بطاقات أذكار سجل 3 أحداث `sounds.azkar.1/2/3`، وعداد الصفحة يقرأ من السجل.
+- **World 02:** فتح قصة نوح سجل `prophets.nuh`. **World 03:** فتح فصل المولد سجل `seerah.birth-and-upbringing`.
+- **World 08:** اللوحة عرضت **45 نقطة** مطابقة لمجموع سجل النقاط، و**5 شارات مكتسبة** حقيقية (أول خطوة، نجم الإبداع، بستان القيم، حروف النور، حديقة الأذكار).
+- **RTL والتجاوب:** كل العوالم الثمانية `direction: rtl` بلا أي تجاوز أفقي (`overflowPx = 0`) عند 1440 و834 و390.
+- **أخطاء console:** صفر (تُستثنى رسائل WebGL shader الخاصة بمشاهد three.js غير المرتبطة بهذا التدفق).
+
+### 10.5 التكامل المستمر (CI) والإنتاج
+
+| التشغيل | SHA | النتيجة |
+|---|---|---|
+| Quality Gates `49698198231` | `fd010f62` | success |
+| Visual Golden Verify `49698198435` | `fd010f62` | success |
+| Deploy Production `49698865501` | `fd010f62` | success (تخطّى النشر لغياب الأسرار — صف 5) |
+| Production Content Probe `49699436105` | `fd010f62` | success |
+| Quality Gates / Visual Golden Verify | `6ab3764b` | قيد التشغيل عند كتابة هذا القسم |
+
+**الإنتاج:** `https://www.yarasoolallah.it.com` بدّل الحزمة الرئيسية إلى `assets/main-C_VZMhS6.js` بعد دفع `6ab3764b`. التحقق من محتوى النشر الفعلي:
+- `assets/local-store-PqGIx2Mg.js` (200) يحتوي `yra-kids-core-progress-v1` و`yra-kids-progress-v1` و`yra-visitor-child-v1`.
+- `assets/CreativeKidsPage-BVC5yWfK.js` يحتوي `creative.coloring.session`.
+- `assets/ValuesKidsPage-CrgCqbWE.js` يحتوي `values.garden.session` و`values-garden`.
+- `assets/SoundsKidsPage-Dyq5-CNE.js` يحتوي `sounds.azkar.`.
+- المسارات العشرة (`/`, `/kids`, والعوالم الثمانية) تعيد 200.
+هذه السلاسل أُضيفت في `6ab3764b` تحديداً، أي أن الإنتاج يخدم كود الإصلاح. التحقق من بناء `fd010f62` السابق كان بالطريقة نفسها (`assets/main-peBEXFa6.js`).
+
+### 10.6 ما لم يُتحقق (Unverified / Blocked)
+
+1. الكتابة إلى Supabase معطلة (READ ONLY)؛ تقدم الزائر في `localStorage` فقط — صف 1.
+2. لا صوت قرآن مرخّص؛ World 01 يستخدم نغمة Web Audio محلية فقط — صف 3.
+3. لا bucket لأعمال المرسم — صف 2.
+4. نشر `Deploy Production` عبر GitHub Actions لا ينفَّذ لغياب `VERCEL_TOKEN` / `VERCEL_ORG_ID` / `VERCEL_PROJECT_ID`؛ النشر الفعلي يتم عبر Vercel Git integration — صف 5.
+5. بناء Windows المحلي بـ minify معطّل — صف 4.
+6. لا تحقق بصري بدرجة 90/100 مقابل مرجع معتمد للعوالم الثمانية؛ المتحقق هو RTL/تجاوز أفقي/لقطات 24 حالة، وليس مطابقة مرجعية مُقاسة.
