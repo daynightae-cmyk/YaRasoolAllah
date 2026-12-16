@@ -54,6 +54,7 @@ const VisualSeerahKidsPage = lazy(() => import("@/visual-golden/pages/SeerahKids
 const VisualGamesKidsPage = lazy(() => import("@/visual-golden/pages/GamesKidsPage").then((m) => ({ default: m.default })));
 const VisualCreativeKidsPage = lazy(() => import("@/visual-golden/pages/CreativeKidsPage").then((m) => ({ default: m.default })));
 const VisualValuesKidsPage = lazy(() => import("@/visual-golden/pages/ValuesKidsPage").then((m) => ({ default: m.default })));
+const VisualSoundsKidsPage = lazy(() => import("@/visual-golden/pages/SoundsKidsPage").then((m) => ({ default: m.default })));
 const VisualKidsStoryGardenPage = lazy(() => import("@/visual-golden/pages/KidsStoryGardenPage").then((m) => ({ default: m.KidsStoryGardenPage })));
 const VisualDailyPage = lazy(() => import("@/visual-golden/pages/DailyPage").then((m) => ({ default: m.DailyPage })));
 const VisualAudioPage = lazy(() => import("@/visual-golden/pages/AudioPage").then((m) => ({ default: m.AudioPage })));
@@ -258,6 +259,9 @@ function AppContent() {
         </Route>
         <Route path="/values-kids">
           {() => <VisualRoute><VisualValuesKidsPage /></VisualRoute>}
+        </Route>
+        <Route path="/sounds-kids">
+          {() => <VisualRoute><VisualSoundsKidsPage /></VisualRoute>}
         </Route>
         <Route path="/children-tv">
           {() => <VisualRoute><VisualKidsPage /></VisualRoute>}

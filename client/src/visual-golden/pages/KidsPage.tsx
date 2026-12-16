@@ -1293,6 +1293,11 @@ export function KidsPage() {
               <strong>عالم القيم — بستان القيم</strong>
               <small>لعبة ذاكرة بالقيم الإسلامية للأطفال</small>
             </Link>
+            <Link href="/sounds-kids" className={styles.exploreCard}>
+              <Sparkles size={17} aria-hidden="true" />
+              <strong>عالم الصوت والدعاء — حديقة الأذكار</strong>
+              <small>أذكار موثقة بالمراجع للأطفال</small>
+            </Link>
             <Link href="/hadith" className={styles.exploreCard}>
               <ScrollText size={17} aria-hidden="true" />
               <strong>الحديث الشريف</strong>
