@@ -528,9 +528,11 @@ describe("Witness Eye 75-landmark interaction coverage", () => {
 // Distant gathering layer + scene population profile policy
 // ---------------------------------------------------------------------------
 describe("Witness Eye distant gathering and population profile policy", () => {
-  it("registers exactly the five permitted distant-gathering scenes", () => {
+  it("registers exactly the eight permitted distant-gathering scenes", () => {
     const sceneIds = Object.values(DISTANT_GATHERINGS).map((g) => g.sceneId).sort();
-    assert.deepEqual(sceneIds, ["arafat-plain", "badr-valley", "khandaq-trench", "makkah-fath", "uhud-mountain"]);
+    assert.deepEqual(sceneIds, [
+      "arafat-plain", "badr-valley", "hijrah-road", "hunayn-valley", "khandaq-trench", "makkah-fath", "tabuk-plain", "uhud-mountain",
+    ]);
   });
 
   it("keeps every distant gathering beyond 80 m and free of weapons or identity", () => {
@@ -617,10 +619,15 @@ describe("Witness Eye distant gathering and population profile policy", () => {
           human.position[0] - scene!.entryPosition.x,
           human.position[1] - scene!.entryPosition.z,
         );
-        assert.ok(
-          fromCentre >= minRadius,
-          `closing figure at ${tier} is ${fromCentre.toFixed(1)} m from the centre (minimum ${minRadius} m)`,
-        );
+        // Owner exception (2026-12-16): authored mosque enter/exit walkers
+        // approach the mosque inside the central radius by design; every
+        // other figure stays on the background ring.
+        if (human.zoneId !== "mosque-enter-exit") {
+          assert.ok(
+            fromCentre >= minRadius,
+            `closing figure at ${tier} is ${fromCentre.toFixed(1)} m from the centre (minimum ${minRadius} m)`,
+          );
+        }
         assert.ok(
           fromEntry <= activeRadius,
           `closing figure at ${tier} is ${fromEntry.toFixed(1)} m from the arrival point (active radius ${activeRadius} m)`,

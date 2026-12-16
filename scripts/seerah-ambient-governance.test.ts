@@ -22,12 +22,15 @@ import {
 import {
   DISTANT_GATHERINGS,
   NPC_ARCHETYPES,
+  SCENE_HUMAN_POLICY,
   SCENE_POPULATION_PROFILES,
   applySeerahPopulationPolicy,
   createScenePopulationDefinitions,
+  farHumanMinRadiusMeters,
   getDistantGathering,
   getPopulationProfile,
   isInsideExcludedZone,
+  resolveSceneHumanPolicy,
   validateNoProminentIndividual,
 } from "../client/src/visual-golden/components/seerah/world/population/PopulationRegistry";
 import type { PopulationTier } from "../client/src/visual-golden/components/seerah/world/population/population-types";
@@ -117,7 +120,7 @@ describe("Seerah anonymous-contextual ambient governance", () => {
     assert.equal(createScenePopulationDefinitions(scene, "mobile-low").length, 0, "mobile-low keeps the cave approach empty");
   });
 
-  it("keeps the closing scene to 2–4 quiet background/edge figures", () => {
+  it("keeps the closing scene to 2–4 quiet figures: edge background plus authored mosque enter/exit walkers", () => {
     const scene = WORLD_SCENES.find((s) => s.id === "madinah-closing")!;
     const profile = getPopulationProfile("madinah-closing")!;
     assert.equal(profile.backgroundOnly, true);
@@ -126,11 +129,22 @@ describe("Seerah anonymous-contextual ambient governance", () => {
       const defs = createScenePopulationDefinitions(scene, tier);
       const humans = defs.filter((d) => d.kind === "human");
       assert.ok(humans.length >= 2 && humans.length <= 4, `${tier}: closing humans ${humans.length} must be 2–4`);
+      const mosqueWalkers = humans.filter((h) => h.zoneId === "mosque-enter-exit");
+      assert.ok(mosqueWalkers.length <= 2, `${tier}: at most 2 authored mosque walkers`);
       for (const h of humans) {
-        const r = Math.hypot(h.position[0], h.position[1]);
-        assert.ok(r >= (profile.backgroundMinRadius ?? 36), `${h.id} stands at ${r.toFixed(1)} m — must be in the background/edge`);
         assert.ok(["visitor", "mosque_visitor", "resident"].includes(h.role as string));
         assert.ok(["idle", "walk", "rest"].includes(h.state as string), "quiet states only (no lament / sermon)");
+        if (h.zoneId === "mosque-enter-exit") {
+          // Owner exception: these walk to the mosque arcade and back out.
+          assert.equal(h.role, "mosque_visitor");
+          assert.ok(h.waypoints.length >= 2, "mosque walkers must walk a there-and-back path");
+          const mosque = scene.landmarks!.find((l) => l.kind === "mosque-arcade")!;
+          const nearest = Math.min(...h.waypoints.map(([x, z]) => Math.hypot(x - mosque.position.x, z - mosque.position.z)));
+          assert.ok(nearest <= 12, `mosque walker must reach the arcade (nearest ${nearest.toFixed(1)} m)`);
+        } else {
+          const r = Math.hypot(h.position[0], h.position[1]);
+          assert.ok(r >= (profile.backgroundMinRadius ?? 36), `${h.id} stands at ${r.toFixed(1)} m — must be in the background/edge`);
+        }
       }
     }
     // No fire emitter in the closing scene.
@@ -162,8 +176,11 @@ describe("Seerah anonymous-contextual ambient governance", () => {
     assert.equal(filtered.some((d) => d.id === "test-inside"), false, "human inside an excluded zone is rejected");
   });
 
-  it("keeps distant gatherings to five scenes only, ≥80 m, low gain, no combat/weapons/flags", () => {
-    const allowed = ["badr-valley", "uhud-mountain", "khandaq-trench", "makkah-fath", "arafat-plain"];
+  it("keeps distant gatherings to the eight FAR scenes, ≥80 m, low gain, no combat/weapons/flags", () => {
+    const allowed = [
+      "badr-valley", "uhud-mountain", "khandaq-trench", "makkah-fath", "arafat-plain",
+      "hijrah-road", "hunayn-valley", "tabuk-plain",
+    ];
     assert.deepEqual(Object.values(DISTANT_GATHERINGS).map((g) => g.sceneId).sort(), [...allowed].sort());
     for (const scene of WORLD_SCENES) {
       const gathering = getDistantGathering(scene.id);
@@ -191,6 +208,85 @@ describe("Seerah anonymous-contextual ambient governance", () => {
       assert.equal(archetype.noProminentIndividual, true);
       assert.equal(archetype.motionMode, "procedural-rig");
       assert.ok(archetype.clips.idle && archetype.clips.walk);
+    }
+  });
+
+  // ---- SCENE_HUMAN_POLICY (owner decision 2026-12-16, final prompt §3) ----
+
+  it("defaults SCENE_HUMAN_POLICY to OFF for any unlisted scene and matches the owner table", () => {
+    const sceneIds = WORLD_SCENES.map((s) => s.id);
+    assert.equal(resolveSceneHumanPolicy("not-a-scene"), "OFF");
+    assert.equal(resolveSceneHumanPolicy(""), "OFF");
+    // Every registered scene must be listed explicitly — no silent drift.
+    for (const id of sceneIds) {
+      assert.ok(id in SCENE_HUMAN_POLICY, `${id} must appear in SCENE_HUMAN_POLICY`);
+    }
+    assert.deepEqual(
+      Object.entries(SCENE_HUMAN_POLICY).filter(([, p]) => p === "CIVIL").map(([id]) => id).sort(),
+      ["desert-camp", "madinah-closing", "madinah-walk", "makkah-dwellings", "makkah-lanes", "khaybar-oasis"].sort(),
+    );
+    assert.deepEqual(
+      Object.entries(SCENE_HUMAN_POLICY).filter(([, p]) => p === "FAR").map(([id]) => id).sort(),
+      ["arafat-plain", "badr-valley", "hijrah-road", "hira-cave", "hunayn-valley", "khandaq-trench", "makkah-fath", "tabuk-plain", "uhud-mountain"].sort(),
+    );
+  });
+
+  it("enforces the policy per scene: OFF has no humans, FAR keeps them beyond the radius, CIVIL has near people", () => {
+    for (const scene of WORLD_SCENES) {
+      const policy = resolveSceneHumanPolicy(scene.id);
+      const profile = getPopulationProfile(scene.id);
+      assert.ok(profile, `${scene.id} needs a population profile`);
+      for (const tier of TIERS) {
+        const definitions = createScenePopulationDefinitions(scene, tier);
+        const humans = definitions.filter((d) => d.kind === "human");
+        if (policy === "OFF") {
+          assert.equal(humans.length, 0, `${scene.id}/${tier}: OFF scene must have zero humans`);
+          continue;
+        }
+        if (policy === "FAR") {
+          const origin = scene.id === "hira-cave"
+            ? (scene.landmarks ?? []).find((l) => l.kind === "cave-entrance")?.position ?? scene.entryPosition
+            : scene.entryPosition;
+          const minR = farHumanMinRadiusMeters(scene.id);
+          for (const h of humans) {
+            const dist = Math.hypot(h.position[0] - origin.x, h.position[1] - origin.z);
+            assert.ok(
+              dist >= minR,
+              `${scene.id}/${tier}: human ${h.id} at ${dist.toFixed(1)} m violates FAR minimum ${minR} m`,
+            );
+          }
+        }
+        if (policy === "CIVIL" && tier === "balanced") {
+          assert.ok(humans.length > 0, `${scene.id}: CIVIL scene must host near people`);
+        }
+      }
+    }
+  });
+
+  it("carries mosque enter/exit movement in madinah-walk and madinah-closing only", () => {
+    for (const scene of WORLD_SCENES) {
+      const definitions = createScenePopulationDefinitions(scene, "balanced");
+      const mosqueWalkers = definitions.filter((d) => d.zoneId === "mosque-enter-exit");
+      if (scene.id === "madinah-walk" || scene.id === "madinah-closing") {
+        assert.ok(mosqueWalkers.length > 0, `${scene.id} must host mosque enter/exit walkers`);
+        for (const w of mosqueWalkers) {
+          assert.equal(w.role, "mosque_visitor");
+          assert.equal(w.religiousReview, "PASS");
+          assert.ok(w.waypoints.length >= 2, "enter/exit walkers must walk a there-and-back path");
+        }
+      } else {
+        assert.equal(mosqueWalkers.length, 0, `${scene.id} must not host authored mosque walkers`);
+      }
+    }
+  });
+
+  it("carries no name-like field on any generated figure", () => {
+    for (const scene of WORLD_SCENES) {
+      const definitions = createScenePopulationDefinitions(scene, "balanced");
+      for (const d of definitions) {
+        assert.equal("historicalName" in d, false, `${scene.id}/${d.id} must not carry historicalName`);
+        assert.ok(!/narrator|hero|قائد|بطل/i.test(d.id), `${d.id} must not suggest a specific person`);
+      }
     }
   });
 });

@@ -8,8 +8,9 @@
  * - No individual is prominent at the centre or the front of any gathering.
  * - Hira cave: zero humans / animals inside 20 m of the cave mouth.
  * - Madinah closing: 2–4 quiet background/edge figures only, no centre/front.
- * - Distant gatherings exist in five scenes only, at ≥80–90 m, with no combat,
- *   blood, displayed weapons, victory flags or prominent individual.
+ * - Distant gatherings exist in the eight FAR scenes (SCENE_HUMAN_POLICY), at
+ *   ≥80–90 m, with no combat, blood, displayed weapons, victory flags or
+ *   prominent individual. CIVIL scenes host near people incl. mosque movement.
  */
 import type { WorldSceneConfig } from "../world-types";
 import { WORLD_SCENES } from "../WorldSceneRegistry";
@@ -32,6 +33,51 @@ import type {
 
 export const POPULATION_POLICY = "anonymous-contextual" as const;
 export const RELIGIOUS_REVIEW_REF = "docs/evidence/witness-eye-20261216/FINAL_REPORT.md#religious-policy-audit";
+
+/**
+ * SCENE_HUMAN_POLICY (owner decision, 2026-12-16 — WITNESS_EYE_FINAL_AGENT_PROMPT):
+ * the owner explicitly asked for realistic-looking anonymous people ("اريد الشخص
+ * يبدو كحقيقي ولكن دون مسمي") with a per-scene presence class:
+ * - CIVIL: anonymous people near and far (streets, markets, mosque enter/exit).
+ * - FAR:   people only from afar — a small crowd beyond FAR_HUMAN_MIN_RADIUS_METERS
+ *          from the scene entry (armies/gatherings stand, never approach, never fight).
+ * - OFF:   no humans at all (default for any scene not listed).
+ * Applies to code-built figures only; imported-asset rules are unchanged.
+ */
+export type SceneHumanPolicy = "CIVIL" | "FAR" | "OFF";
+
+export const SCENE_HUMAN_POLICY: Record<string, SceneHumanPolicy> = {
+  "desert-camp": "CIVIL",
+  "badr-valley": "FAR",
+  "uhud-mountain": "FAR",
+  "khandaq-trench": "FAR",
+  "madinah-walk": "CIVIL",
+  "hira-cave": "FAR",
+  "hijrah-road": "FAR",
+  "khaybar-oasis": "CIVIL",
+  "hunayn-valley": "FAR",
+  "tabuk-plain": "FAR",
+  "makkah-fath": "FAR",
+  "makkah-dwellings": "CIVIL",
+  "makkah-lanes": "CIVIL",
+  "arafat-plain": "FAR",
+  "madinah-closing": "CIVIL",
+};
+
+/** FAR scenes: human figures may not spawn closer than this to the entry point. */
+export const FAR_HUMAN_MIN_RADIUS_METERS = 80;
+
+/** hira-cave measures its FAR distance from the cave landmark, not the entry. */
+export const FAR_HIRA_CAVE_MIN_RADIUS_METERS = 24;
+
+export function resolveSceneHumanPolicy(sceneId: string): SceneHumanPolicy {
+  return SCENE_HUMAN_POLICY[sceneId] ?? "OFF";
+}
+
+/** Minimum distance a human must keep from the measured origin in a FAR scene. */
+export function farHumanMinRadiusMeters(sceneId: string): number {
+  return sceneId === "hira-cave" ? FAR_HIRA_CAVE_MIN_RADIUS_METERS : FAR_HUMAN_MIN_RADIUS_METERS;
+}
 
 /** Deterministic 32-bit hash for seeds. */
 export function hashSeed(text: string): number {
@@ -224,10 +270,10 @@ export const SCENE_RULES: Record<string, SceneRule> = {
   "khandaq-trench": { tiers: { "desktop-high": { maxHumans: 20, maxRiggedAnimals: 0, maxStaticAnimals: 15, maxTotalAgents: 45, activeRadiusMeters: 78 }, balanced: { maxHumans: 12, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 30, activeRadiusMeters: 66 }, "mobile-low": { maxHumans: 6, maxRiggedAnimals: 0, maxStaticAnimals: 6, maxTotalAgents: 18, activeRadiusMeters: 52 } }, presets: ["camp", "army"], distantGatheringId: "DISTANT_KHANDAQ", routeRoles: ["traveller", "camp_attendant", "water_carrier", "builder"] },
   "madinah-walk": { tiers: { "desktop-high": { maxHumans: 90, maxRiggedAnimals: 0, maxStaticAnimals: 40, maxTotalAgents: 160, activeRadiusMeters: 110 }, balanced: { maxHumans: 50, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 100, activeRadiusMeters: 92 }, "mobile-low": { maxHumans: 20, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 45, activeRadiusMeters: 72 } }, presets: ["market", "camp", "caravan", "city"], routeRoles: ["resident", "traveller", "porter", "water_carrier", "merchant", "mosque_visitor", "gatekeeper", "builder", "weaver"] },
   "hira-cave": { tiers: { "desktop-high": { maxHumans: 1, maxRiggedAnimals: 0, maxStaticAnimals: 0, maxTotalAgents: 1, activeRadiusMeters: 70 }, balanced: { maxHumans: 1, maxRiggedAnimals: 0, maxStaticAnimals: 0, maxTotalAgents: 1, activeRadiusMeters: 60 }, "mobile-low": { maxHumans: 0, maxRiggedAnimals: 0, maxStaticAnimals: 0, maxTotalAgents: 0, activeRadiusMeters: 50 } }, presets: ["visitor"], sacredQuietRadius: 20 },
-  "hijrah-road": { tiers: { "desktop-high": { maxHumans: 30, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 65, activeRadiusMeters: 96 }, balanced: { maxHumans: 18, maxRiggedAnimals: 0, maxStaticAnimals: 18, maxTotalAgents: 45, activeRadiusMeters: 82 }, "mobile-low": { maxHumans: 8, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 25, activeRadiusMeters: 64 } }, presets: ["caravan", "camp", "city"], routeRoles: ["traveller", "caravan_guide", "camel_driver", "water_carrier", "merchant"] },
+  "hijrah-road": { tiers: { "desktop-high": { maxHumans: 30, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 65, activeRadiusMeters: 96 }, balanced: { maxHumans: 18, maxRiggedAnimals: 0, maxStaticAnimals: 18, maxTotalAgents: 45, activeRadiusMeters: 82 }, "mobile-low": { maxHumans: 8, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 25, activeRadiusMeters: 64 } }, presets: ["caravan", "camp", "city"], distantGatheringId: "DISTANT_HIJRAH", routeRoles: ["traveller", "caravan_guide", "camel_driver", "water_carrier", "merchant"] },
   "khaybar-oasis": { tiers: { "desktop-high": { maxHumans: 45, maxRiggedAnimals: 0, maxStaticAnimals: 35, maxTotalAgents: 90, activeRadiusMeters: 92 }, balanced: { maxHumans: 25, maxRiggedAnimals: 0, maxStaticAnimals: 22, maxTotalAgents: 55, activeRadiusMeters: 78 }, "mobile-low": { maxHumans: 10, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 30, activeRadiusMeters: 62 } }, presets: ["oasis", "camp", "market", "city"], routeRoles: ["gardener", "water_carrier", "porter", "resident", "merchant", "herder", "builder"] },
-  "hunayn-valley": { tiers: { "desktop-high": { maxHumans: 20, maxRiggedAnimals: 0, maxStaticAnimals: 15, maxTotalAgents: 45, activeRadiusMeters: 78 }, balanced: { maxHumans: 12, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 30, activeRadiusMeters: 66 }, "mobile-low": { maxHumans: 5, maxRiggedAnimals: 0, maxStaticAnimals: 6, maxTotalAgents: 18, activeRadiusMeters: 52 } }, presets: ["caravan", "army"], routeRoles: ["traveller", "herder"] },
-  "tabuk-plain": { tiers: { "desktop-high": { maxHumans: 25, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 60, activeRadiusMeters: 86 }, balanced: { maxHumans: 16, maxRiggedAnimals: 0, maxStaticAnimals: 18, maxTotalAgents: 45, activeRadiusMeters: 72 }, "mobile-low": { maxHumans: 7, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 28, activeRadiusMeters: 56 } }, presets: ["caravan", "camp", "city"], routeRoles: ["traveller", "caravan_guide", "camel_driver", "water_carrier", "merchant"] },
+  "hunayn-valley": { tiers: { "desktop-high": { maxHumans: 20, maxRiggedAnimals: 0, maxStaticAnimals: 15, maxTotalAgents: 45, activeRadiusMeters: 78 }, balanced: { maxHumans: 12, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 30, activeRadiusMeters: 66 }, "mobile-low": { maxHumans: 5, maxRiggedAnimals: 0, maxStaticAnimals: 6, maxTotalAgents: 18, activeRadiusMeters: 52 } }, presets: ["caravan", "army"], distantGatheringId: "DISTANT_HUNAYN", routeRoles: ["traveller", "herder"] },
+  "tabuk-plain": { tiers: { "desktop-high": { maxHumans: 25, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 60, activeRadiusMeters: 86 }, balanced: { maxHumans: 16, maxRiggedAnimals: 0, maxStaticAnimals: 18, maxTotalAgents: 45, activeRadiusMeters: 72 }, "mobile-low": { maxHumans: 7, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 28, activeRadiusMeters: 56 } }, presets: ["caravan", "camp", "city"], distantGatheringId: "DISTANT_TABUK", routeRoles: ["traveller", "caravan_guide", "camel_driver", "water_carrier", "merchant"] },
   "makkah-fath": { tiers: { "desktop-high": { maxHumans: 70, maxRiggedAnimals: 0, maxStaticAnimals: 30, maxTotalAgents: 130, activeRadiusMeters: 100 }, balanced: { maxHumans: 40, maxRiggedAnimals: 0, maxStaticAnimals: 20, maxTotalAgents: 85, activeRadiusMeters: 86 }, "mobile-low": { maxHumans: 18, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 45, activeRadiusMeters: 66 } }, presets: ["market", "camp", "city", "army"], distantGatheringId: "DISTANT_FATH", routeRoles: ["resident", "traveller", "porter", "water_carrier", "merchant", "gatekeeper", "builder"] },
   "makkah-dwellings": { tiers: { "desktop-high": { maxHumans: 55, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 100, activeRadiusMeters: 92 }, balanced: { maxHumans: 35, maxRiggedAnimals: 0, maxStaticAnimals: 18, maxTotalAgents: 65, activeRadiusMeters: 78 }, "mobile-low": { maxHumans: 15, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 40, activeRadiusMeters: 62 } }, presets: ["market", "camp", "city"], routeRoles: ["resident", "traveller", "water_carrier", "merchant", "builder", "weaver"] },
   "makkah-lanes": { tiers: { "desktop-high": { maxHumans: 60, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 110, activeRadiusMeters: 96 }, balanced: { maxHumans: 38, maxRiggedAnimals: 0, maxStaticAnimals: 18, maxTotalAgents: 70, activeRadiusMeters: 82 }, "mobile-low": { maxHumans: 16, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 45, activeRadiusMeters: 64 } }, presets: ["market", "city"], routeRoles: ["resident", "traveller", "porter", "water_carrier", "merchant", "builder", "weaver"] },
@@ -431,6 +477,29 @@ export const DISTANT_GATHERINGS: Record<string, DistantGatheringSpec> = {
     forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
     labelAr: "كتل بشرية بعيدة على الأفق — بلا تلبية أو شعائر أو فرد بارز",
   },
+  // FAR scenes from SCENE_HUMAN_POLICY need their far presence to exist:
+  // small anonymous groups standing or slowly walking far off, never approaching.
+  DISTANT_HIJRAH: {
+    id: "DISTANT_HIJRAH", sceneId: "hijrah-road", kind: "distant-travellers", bearingDeg: 200, distanceMeters: [84, 104],
+    countRange: { "desktop-high": [8, 12], balanced: [5, 8], "mobile-low": [3, 4] },
+    presentation: { layers: "instanced-silhouettes", audioBedId: "ambience-gathering-far", maxGain: 0.15 },
+    forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
+    labelAr: "مسافرون بعيدون على الطريق — بلا سلاح أو رايات",
+  },
+  DISTANT_HUNAYN: {
+    id: "DISTANT_HUNAYN", sceneId: "hunayn-valley", kind: "distant-ranks", bearingDeg: 150, distanceMeters: [86, 108],
+    countRange: { "desktop-high": [10, 16], balanced: [6, 10], "mobile-low": [3, 5] },
+    presentation: { layers: "instanced-silhouettes", audioBedId: "ambience-gathering-far", maxGain: 0.16 },
+    forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
+    labelAr: "كتل بعيدة في فم الوادي — بلا قتال أو أسلحة أو رايات",
+  },
+  DISTANT_TABUK: {
+    id: "DISTANT_TABUK", sceneId: "tabuk-plain", kind: "distant-ranks", bearingDeg: 330, distanceMeters: [88, 110],
+    countRange: { "desktop-high": [10, 16], balanced: [6, 10], "mobile-low": [3, 5] },
+    presentation: { layers: "instanced-silhouettes", audioBedId: "ambience-gathering-far", maxGain: 0.16 },
+    forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
+    labelAr: "كتل بعيدة على السهل — بلا قتال أو أسلحة أو رايات",
+  },
 };
 
 export function getDistantGathering(sceneId: string): DistantGatheringSpec | null {
@@ -465,12 +534,26 @@ export function applySeerahPopulationPolicy(
   sceneId: string,
   profile: ScenePopulationProfile,
 ): AmbientEntityDefinition[] {
+  // SCENE_HUMAN_POLICY gate (owner decision 2026-12-16): the per-scene class
+  // decides whether code-built humans appear at all, and from how far.
+  const scene = WORLD_SCENES.find((s) => s.id === sceneId);
+  const policy = resolveSceneHumanPolicy(sceneId);
+  const farOrigin = sceneId === "hira-cave"
+    ? (scene?.landmarks ?? []).find((l) => l.kind === "cave-entrance")?.position ?? scene?.entryPosition
+    : scene?.entryPosition;
+  const farMin = farHumanMinRadiusMeters(sceneId);
   return definitions.filter((definition) => {
     const [x, z] = definition.position;
     if (isInsideExcludedZone(x, z, profile)) return false;
     if (definition.kind === "human") {
       if (definition.religiousReview !== "PASS") return false;
       if (!ALL_ROLES.includes(definition.role as AnonymousRole)) return false;
+      if (policy === "OFF") return false;
+      if (policy === "FAR") {
+        const ox = farOrigin?.x ?? 0;
+        const oz = farOrigin?.z ?? 0;
+        if (Math.hypot(x - ox, z - oz) < farMin) return false;
+      }
       return true;
     }
     return true;
@@ -510,7 +593,12 @@ export function validateNoProminentIndividual(
   }
   if (profile.backgroundOnly) {
     const minR = profile.backgroundMinRadius ?? 36;
-    const central = humans.filter((h) => Math.hypot(h.position[0], h.position[1]) < minR);
+    // Owner exception (2026-12-16 final prompt): authored mosque enter/exit
+    // walkers may approach the mosque inside the central radius — at most the
+    // reserved count, quiet, mosque_visitor only. Everyone else stays outside.
+    const central = humans.filter(
+      (h) => h.zoneId !== "mosque-enter-exit" && Math.hypot(h.position[0], h.position[1]) < minR,
+    );
     if (central.length > 0) violations.push(`backgroundOnly scene has ${central.length} figure(s) inside the central ${minR} m`);
   }
   if (humans.length > profile.tiers["desktop-high"].maxHumans) {
@@ -559,11 +647,17 @@ export function createScenePopulationDefinitions(
   const sceneHalf = Math.min(scene.bounds.width, scene.bounds.depth) / 2 - 4;
 
   // ---- 1) Landmark activity zones -------------------------------------------
+  // Mosque enter/exit walkers (owner request) take their places from the same
+  // human cap: reserving them here keeps the total within SCENE_RULES caps.
+  const mosqueLandmark = (scene.landmarks ?? []).find((l) => l.kind === "mosque-arcade");
+  const mosqueReserve = mosqueLandmark && (scene.id === "madinah-walk" || scene.id === "madinah-closing")
+    ? (scene.id === "madinah-walk" ? 4 : 2)
+    : 0;
   const zoneDefs = profile.activityZones
     .map((zone) => ({ zone, cap: profile.landmarkCaps[zone.landmarkId ?? ""]?.tierCaps[tier].humans ?? 0 }))
     .filter((z) => z.cap > 0);
   const routeReserve = profile.routes.length > 0 && !profile.backgroundOnly && scene.id !== "hira-cave" ? Math.max(1, Math.floor(caps.maxHumans * 0.22)) : 0;
-  const landmarkBudget = Math.max(0, caps.maxHumans - routeReserve);
+  const landmarkBudget = Math.max(0, caps.maxHumans - routeReserve - mosqueReserve);
   const allocations = allocateBudget(zoneDefs.map((z) => z.cap), landmarkBudget);
 
   let serial = 0;
@@ -828,6 +922,112 @@ export function createScenePopulationDefinitions(
         religiousReview: "PASS",
       });
       animalCount++;
+    }
+  }
+
+  // ---- 4) Mosque enter/exit movement (owner request, final prompt §3) -------
+  // Anonymous worshippers/visitors walking to the mosque arcade and back out
+  // again. Authored only in the two scenes the owner named. These figures are
+  // exempt from the closing scene's background-only clamp because the owner's
+  // CIVIL classification for madinah-closing explicitly requests mosque
+  // movement; they stay quiet (slow walk, no gestures, no gathering).
+  if (mosqueLandmark && mosqueReserve > 0) {
+    const mosque = mosqueLandmark;
+    const mosqueCount = mosqueReserve;
+    const remaining = Math.max(0, caps.maxHumans - definitions.filter((d) => d.kind === "human").length);
+    const take = Math.min(mosqueCount, remaining);
+    for (let i = 0; i < take; i++) {
+      // Approach from a different bearing each time, pause near the arcade,
+      // then walk back out the way they came (pingpong path).
+      const bearing = rng() * Math.PI * 2;
+      const approach = 7 + rng() * 3;
+      let sx = mosque.position.x + Math.cos(bearing) * (approach + 8);
+      let sz = mosque.position.z + Math.sin(bearing) * (approach + 8);
+      const courtX = mosque.position.x + Math.cos(bearing) * approach;
+      const courtZ = mosque.position.z + Math.sin(bearing) * approach;
+      // Keep the start point inside the arrival active radius so the walker is
+      // actually present for the visitor; the court waypoint stays authored.
+      const entry = scene.entryPosition;
+      const fromEntry = Math.hypot(sx - entry.x, sz - entry.z);
+      const maxStart = caps.activeRadiusMeters - 3;
+      if (fromEntry > maxStart) {
+        const pull = maxStart / fromEntry;
+        sx = entry.x + (sx - entry.x) * pull;
+        sz = entry.z + (sz - entry.z) * pull;
+      }
+      definitions.push({
+        id: `wx_${scene.id}_mosque_${String(serial++).padStart(3, "0")}`,
+        preset: (profile.presets[0] ?? "camp") as AmbientEntityDefinition["preset"],
+        role: "mosque_visitor" as AmbientRole,
+        kind: "human",
+        state: "walk",
+        position: [sx, sz],
+        waypoints: [[sx, sz], [courtX, courtZ], [sx, sz]],
+        speed: 0.5 + rng() * 0.12,
+        scale: 0.95 + rng() * 0.06,
+        phase: rng() * Math.PI * 2,
+        zoneId: "mosque-enter-exit",
+        landmarkId: mosque.id,
+        motionMode: "procedural-rig",
+        religiousReview: "PASS",
+        backgroundOnly: false,
+      });
+    }
+  }
+
+  // Closing scene: the separation pass above can push a figure past the
+  // arrival active radius once the mosque walkers are added; re-clamp every
+  // human (walkers and edge figures alike) so the quiet presence is visible.
+  if (profile.backgroundOnly) {
+    const entry = scene.entryPosition;
+    const activeRadius = caps.activeRadiusMeters;
+    const clampIntoArrival = (definition: AmbientEntityDefinition) => {
+      const dx = definition.position[0] - entry.x;
+      const dz = definition.position[1] - entry.z;
+      const distance = Math.hypot(dx, dz);
+      if (distance <= activeRadius - 2) return;
+      const target = activeRadius - 4;
+      definition.position = [
+        entry.x + (dx / (distance || 1)) * target,
+        entry.z + (dz / (distance || 1)) * target,
+      ];
+      if (definition.waypoints.length) {
+        const [wx, wz] = definition.waypoints[0];
+        const wd = Math.hypot(wx - entry.x, wz - entry.z);
+        if (wd > activeRadius) {
+          definition.waypoints[0] = [
+            entry.x + ((wx - entry.x) / wd) * (activeRadius - 4),
+            entry.z + ((wz - entry.z) / wd) * (activeRadius - 4),
+          ];
+        }
+      }
+    };
+    for (const definition of definitions) {
+      if (definition.kind === "human") clampIntoArrival(definition);
+    }
+    // Mosque walkers are authored after the earlier separation pass, so two
+    // of them (or a walker and an edge figure) can land close together; keep
+    // the closing scene's no-overlap guarantee, then re-clamp.
+    const closingHumans = definitions.filter((d) => d.kind === "human");
+    for (let i = 0; i < closingHumans.length; i++) {
+      for (let j = i + 1; j < closingHumans.length; j++) {
+        const a = closingHumans[i];
+        const b = closingHumans[j];
+        const dx = b.position[0] - a.position[0];
+        const dz = b.position[1] - a.position[1];
+        const gap = Math.hypot(dx, dz);
+        const minimumGap = 3.6;
+        if (gap >= minimumGap) continue;
+        const angle = gap > 0.001 ? Math.atan2(dz, dx) : i * 1.7;
+        const push = (minimumGap - gap) / 2 + 0.3;
+        const offsetX = Math.cos(angle) * push;
+        const offsetZ = Math.sin(angle) * push;
+        a.position = [a.position[0] - offsetX, a.position[1] - offsetZ];
+        b.position = [b.position[0] + offsetX, b.position[1] + offsetZ];
+      }
+    }
+    for (const definition of definitions) {
+      if (definition.kind === "human") clampIntoArrival(definition);
     }
   }
 

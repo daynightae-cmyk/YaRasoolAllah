@@ -187,7 +187,7 @@ export interface ScenePopulationProfile {
 export interface DistantGatheringSpec {
   id: string;
   sceneId: string;
-  kind: "distant-ranks" | "distant-camp" | "distant-pilgrims";
+  kind: "distant-ranks" | "distant-camp" | "distant-pilgrims" | "distant-travellers";
   bearingDeg: number;
   distanceMeters: [number, number];
   countRange: Record<PopulationTier, [number, number]>;
