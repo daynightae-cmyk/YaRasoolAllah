@@ -1273,6 +1273,11 @@ export function KidsPage() {
               <strong>عالم قصص الأنبياء — مسار الأنبياء</strong>
               <small>بطاقات أنبياء القرآن وعبرها للأطفال</small>
             </Link>
+            <Link href="/seerah-kids" className={styles.exploreCard}>
+              <BookOpen size={17} aria-hidden="true" />
+              <strong>عالم سيرة النبي — رحلة السيرة</strong>
+              <small>فصول السيرة وأحداثها الزمنية للأطفال</small>
+            </Link>
             <Link href="/hadith" className={styles.exploreCard}>
               <ScrollText size={17} aria-hidden="true" />
               <strong>الحديث الشريف</strong>
