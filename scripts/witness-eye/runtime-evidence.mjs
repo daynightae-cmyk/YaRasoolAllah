@@ -16,9 +16,9 @@ const getArg = (name, fallback) => {
 };
 const BASE = getArg("base", "http://127.0.0.1:3000");
 const ONLY = getArg("only", "").split(",").filter(Boolean);
-const OUT_DIR = "docs/evidence/witness-eye-20261216/screenshots";
-const CONSOLE_DIR = "docs/evidence/witness-eye-20261216/console";
-const PERF_DIR = "docs/evidence/witness-eye-20261216/performance";
+const OUT_DIR = process.env.WITNESS_EYE_OUT_DIR ?? "docs/evidence/witness-eye-20261216/screenshots";
+const CONSOLE_DIR = process.env.WITNESS_EYE_CONSOLE_DIR ?? "docs/evidence/witness-eye-20261216/console";
+const PERF_DIR = process.env.WITNESS_EYE_PERF_DIR ?? "docs/evidence/witness-eye-20261216/performance";
 mkdirSync(OUT_DIR, { recursive: true });
 mkdirSync(CONSOLE_DIR, { recursive: true });
 mkdirSync(PERF_DIR, { recursive: true });
@@ -200,7 +200,7 @@ await browser.close();
 
 // Merge with any previous run so a partial re-run (--only) never discards the
 // evidence already captured for the scenes it did not visit.
-const SUMMARY_PATH = "docs/evidence/witness-eye-20261216/performance/runtime-summary.json";
+const SUMMARY_PATH = process.env.WITNESS_EYE_SUMMARY_PATH ?? "docs/evidence/witness-eye-20261216/performance/runtime-summary.json";
 let merged = results;
 if (existsSync(SUMMARY_PATH)) {
   try {
