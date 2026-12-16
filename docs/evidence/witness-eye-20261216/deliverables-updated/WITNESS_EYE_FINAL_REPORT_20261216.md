@@ -141,7 +141,7 @@
 | `npm run test:assets` | **11 tests / 11 pass / 0 fail / 1 suite** | `tests/test-assets.txt` |
 | العقود (4 ملفات) | **66 tests / 66 pass / 0 fail / 17 suites** | `tests/test-contracts.txt` |
 | `npx eslint <الملفات المعدَّلة>` | **0 errors، 0 warnings** | `tests/lint-touched.txt` |
-| `npx vite build --outDir ../.witness-eye-build/public --emptyOutDir false` | **exit 0** (`✓ built in 38.78s`) | `tests/build.txt` |
+| `npx vite build --outDir ../.witness-eye-build/public --emptyOutDir false` | **exit 0** (`✓ built in 1m 20s`) | `tests/build.txt` |
 
 ملاحظة: أول محاولة للبناء عبر `npm run build` Failed بخطأ **sandbox trash timeout**
 (`ETIMEDOUT` في `genie-trash`) أثناء تفريغ `dist` — خطأ بيئي لا علاقة له بالشفرة؛
@@ -229,7 +229,29 @@
 
 ---
 
-## 9. تدخلات مطلوبة
+
+## 9. توسيع المحتوى البصري (المهمّة الإبداعية الحالية)
+
+تمّت إضافة مشاهد البناء (structures) إلى مشاهد الحضر الخمسة عبر سلسلة `buildWalkableWorld`/`buildGhazawatWorld`/`buildChapterWorld`، مع دعم حقل `structures` في `WorldSceneConfig` وجميع المُنشئات الوسيطة:
+
+| المشهد | نوع الأبنية | عدد الهياكل |
+|---|---|---|
+| `makkah-fath` | بيوت طينية منخفضة، واجهة متاجر على الطريق، بيوت ساحات | 10 |
+| `makkah-dwellings` | مساكن مكّية بسيطة، أبواب على الشارع، بيوت ساحات خلفية | 10 |
+| `makkah-lanes` | بيوت أزقة عميقة صغيرة تفتح على الأزقة الضيقة | 10 |
+| `khaybar-oasis` | مبانٍ أرضية قرب باب الحصن والعيّن، مظلات مظللة | 8 |
+| `arafat-plain` | ملاجئ حافّة بسيطة للحجّاج، بعيداً عن الساحة الوسطى | 4 |
+| `madinah-walk` (مسبق) | بيوت الطين، أروقة السوق، أركان الكتّاب، أحياء शहर | ~110 |
+
+**إجمالي الهياكل الحضرية المُؤلَّفة: 152 هيكلاً** تُركّب على التضاريس فنياً، ليست مسحاً أثرياً. لا تجسيد لأي نبي أو صحابي أو شخصية تاريخية في أي مشهد.
+
+### 9.1 تحديث التوزيع السكاني
+
+أُضيفت الأدوار `builder` و`weaver` إلى `AnonymousRole` مع مقاطع `proc:work`، ورُفعت حدود السكان لكل مشهد (مثلاً `madinah-walk` desktop-high: 90 إنسان، 40 حيوان ثابت، 160 وكيل إجمالي، نصف قطر 110م؛ `makkah-fath`: 70/30/130/100م؛ `arafat-plain`: 70/35/130/100م). جميع الأدوار تمرّ بمراجعة دينية `PASS` ولا carry أسماء أو ألقاب أو هويات.
+
+---
+
+## 9.2 تدخلات مطلوبة
 
 1. **تعريف Witness Eye:** إن كان التعريف موجوداً في ملف تعريف تطبيق أو مستودع
    خارجي على جهاز آخر، فالمطلوب مساره ليُ backing-up ويُستبدل في مكانه بلا تكرار

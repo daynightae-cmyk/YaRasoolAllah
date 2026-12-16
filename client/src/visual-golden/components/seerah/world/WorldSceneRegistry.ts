@@ -1479,6 +1479,8 @@ interface WalkableWorldArgs {
   nameAr: string;
   descriptionAr: string;
   landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
+  /** Authored settlement structures (mud-brick houses, market awnings) placed on the terrain. */
+  structures?: WorldSceneConfig["structures"];
   /** Owner-supplied GLB props placed on the terrain (atlas table, oasis palace). */
   importedProps?: WorldSceneConfig["importedProps"];
   /** Static manifest-verified living props (animals, palms) placed off-path. */
@@ -1528,6 +1530,7 @@ function buildWalkableWorld(args: WalkableWorldArgs): WorldSceneConfig {
       { points: [[0, -24], [38, 0], [66, 12]], width: 3.4 },
     ],
     landmarks: args.landmarks,
+    structures: args.structures,
     importedProps: args.importedProps,
     livingProps: args.livingProps,
     exits: [
@@ -1600,6 +1603,8 @@ interface GhazawatWorldArgs {
   id: string;
   eventId: string;
   landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
+  /** Authored settlement structures (mud-brick houses, market awnings) placed on the terrain. */
+  structures?: WorldSceneConfig["structures"];
   importedProps?: WorldSceneConfig["importedProps"];
   livingProps?: WorldSceneConfig["livingProps"];
   life?: WorldSceneConfig["lifeEntities"];
@@ -1626,6 +1631,8 @@ function buildChapterWorld(args: {
   eventId: string;
   chapterId: string;
   landmarks: NonNullable<WorldSceneConfig["landmarks"]>;
+  /** Authored settlement structures (mud-brick houses, market awnings) placed on the terrain. */
+  structures?: WorldSceneConfig["structures"];
   livingProps?: WorldSceneConfig["livingProps"];
   life?: WorldSceneConfig["lifeEntities"];
 }): WorldSceneConfig {
@@ -1637,6 +1644,7 @@ function buildChapterWorld(args: {
     id: args.id,
     eventId: args.eventId,
     landmarks: args.landmarks,
+    structures: args.structures,
     livingProps: args.livingProps,
     life: args.life,
     nameAr: terrain.titleAr,
@@ -1659,6 +1667,18 @@ export const SCENE_KHAYBAR_OASIS = buildGhazawatWorld({
     // towers and a pointed-arch gatehouse — not a mud-brick slab.
     { id: "lm-khaybar-wall", kind: "stone-fortress", nameAr: "حصن خيبر", position: new THREE.Vector3(30, 2, 12), radius: 17, yaw: -0.5 },
     { id: "lm-khaybar-outcrop", kind: "rock-outcrop", nameAr: "صخر خيبر", position: new THREE.Vector3(-42, 2, 40), radius: 8, count: 5 },
+  ],
+  // Simple settlement structures clustered near the fortress gate and the
+  // spring — earthen houses and shaded awnings for the oasis inhabitants.
+  structures: [
+    { x: 38, z: 18, yaw: 0.5, width: 6, height: 3.4, depth: 8 },
+    { x: 40, z: 6, yaw: 0.8, width: 5.5, height: 3.2, depth: 7 },
+    { x: 34, z: 2, yaw: 1.2, width: 7, height: 3.5, depth: 9 },
+    { x: 26, z: 6, yaw: -0.4, width: 6, height: 3.2, depth: 8 },
+    { x: 22, z: -4, yaw: -0.2, width: 5.5, height: 3.0, depth: 7 },
+    { x: 30, z: -14, yaw: -0.8, width: 7, height: 3.4, depth: 9 },
+    { x: 42, z: -10, yaw: -1.2, width: 6, height: 3.2, depth: 8 },
+    { x: 44, z: -2, yaw: -1.0, width: 5.5, height: 3.1, depth: 7 },
   ],
   // The owner's stone palace scan stands inside the oasis: real carved
   // arches, domes and a courtyard fountain, decimated, baked and compressed.
@@ -1716,6 +1736,20 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
     { id: "lm-fath-market", kind: "market-stalls", nameAr: "سوق الفتح", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: 0.3 },
     { id: "lm-fath-outcrop", kind: "rock-outcrop", nameAr: "صخر مكة", position: new THREE.Vector3(30, 2, -32), radius: 8, count: 5 },
   ],
+  // Mud-brick settlement around the market: shallow shop-fronts lining the
+  // carriageway, courtyard houses behind them, and a few flanking blocks.
+  structures: [
+    { x: 14, z: 4, yaw: 1.5, width: 6, height: 3.2, depth: 7 },
+    { x: 13, z: -4, yaw: 1.5, width: 5.5, height: 3.0, depth: 6 },
+    { x: -14, z: 4, yaw: -1.5, width: 7, height: 3.4, depth: 8 },
+    { x: -13, z: -8, yaw: -1.5, width: 6, height: 3.1, depth: 7 },
+    { x: 30, z: 10, yaw: 2.0, width: 7, height: 3.5, depth: 9 },
+    { x: 32, z: -4, yaw: 2.2, width: 6, height: 3.2, depth: 7 },
+    { x: -28, z: 14, yaw: -0.8, width: 6.5, height: 3.3, depth: 8 },
+    { x: -26, z: -16, yaw: -1.0, width: 7, height: 3.4, depth: 9 },
+    { x: 8, z: -16, yaw: 0.3, width: 6, height: 3.0, depth: 7, courtyard: true },
+    { x: -8, z: -18, yaw: -0.4, width: 6.5, height: 3.2, depth: 8, courtyard: true },
+  ],
   livingProps: [
     { id: "lp-fath-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(16, 2, 4), yaw: 2.4 },
     { id: "lp-fath-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-14, 2, 8), yaw: 0.6 },
@@ -1738,6 +1772,20 @@ export const SCENE_MAKKAH_DWELLINGS = buildChapterWorld({
     { id: "lm-dwellings-market", kind: "market-stalls", nameAr: "سوق المساكن", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: -0.2 },
     { id: "lm-dwellings-outcrop", kind: "rock-outcrop", nameAr: "صخر المساكن", position: new THREE.Vector3(34, 2, -28), radius: 9, count: 6 },
   ],
+  // Simple Makkan dwellings: low mud-brick houses around the market square,
+  // doorways on the street, a few courtyard houses behind.
+  structures: [
+    { x: 10, z: 6, yaw: 1.5, width: 5.5, height: 3.0, depth: 7 },
+    { x: 9, z: -4, yaw: 1.5, width: 5, height: 2.8, depth: 6 },
+    { x: -12, z: 6, yaw: -1.5, width: 6, height: 3.2, depth: 8 },
+    { x: -11, z: -6, yaw: -1.5, width: 5.5, height: 3.0, depth: 7 },
+    { x: 26, z: 12, yaw: 2.0, width: 7, height: 3.4, depth: 9 },
+    { x: 28, z: 2, yaw: 2.2, width: 6, height: 3.0, depth: 7 },
+    { x: -24, z: 10, yaw: -0.8, width: 6.5, height: 3.2, depth: 8 },
+    { x: -22, z: -12, yaw: -1.0, width: 7, height: 3.4, depth: 9 },
+    { x: 4, z: -12, yaw: 0.3, width: 5.5, height: 2.9, depth: 6, courtyard: true },
+    { x: -4, z: -14, yaw: -0.4, width: 6, height: 3.1, depth: 7, courtyard: true },
+  ],
   livingProps: [
     { id: "lp-dwellings-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(10, 2, 13), yaw: 0.5 },
     { id: "lp-dwellings-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-12, 2, 10), yaw: 2.2 },
@@ -1757,6 +1805,20 @@ export const SCENE_MAKKAH_LANES = buildChapterWorld({
     { id: "lm-lanes-market", kind: "market-stalls", nameAr: "أسواق الأزقة", position: new THREE.Vector3(22, 2, 10), radius: 7, count: 3, yaw: 0.2 },
     { id: "lm-lanes-outcrop", kind: "rock-outcrop", nameAr: "صخر الأزقة", position: new THREE.Vector3(-36, 2, -24), radius: 8, count: 5 },
   ],
+  // Narrow Makkan lanes: small deep houses opening onto the alley, clustered
+  // close so the lanes read as intimate rather than empty.
+  structures: [
+    { x: 8, z: 4, yaw: 1.5, width: 4.5, height: 2.8, depth: 6 },
+    { x: 7, z: -6, yaw: 1.5, width: 4, height: 2.7, depth: 5 },
+    { x: -10, z: 4, yaw: -1.5, width: 5, height: 2.9, depth: 7 },
+    { x: -9, z: -8, yaw: -1.5, width: 4.5, height: 2.8, depth: 6 },
+    { x: 20, z: 10, yaw: 2.0, width: 5.5, height: 3.0, depth: 7 },
+    { x: 22, z: 0, yaw: 2.2, width: 4.8, height: 2.8, depth: 6 },
+    { x: -18, z: 8, yaw: -0.8, width: 5, height: 2.9, depth: 7 },
+    { x: -16, z: -10, yaw: -1.0, width: 5.5, height: 3.0, depth: 8 },
+    { x: 2, z: -10, yaw: 0.3, width: 4.5, height: 2.7, depth: 6, courtyard: true },
+    { x: -2, z: -12, yaw: -0.4, width: 5, height: 2.9, depth: 7, courtyard: true },
+  ],
   livingProps: [
     { id: "lp-lanes-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(9, 2, 11), yaw: 0.8 },
     { id: "lp-lanes-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-10, 2, 7), yaw: 2.0 },
@@ -1771,6 +1833,14 @@ export const SCENE_ARAFAT_PLAIN = buildChapterWorld({
     { id: "lm-arafat-outcrop", kind: "rock-outcrop", nameAr: "صخر عرفة", position: new THREE.Vector3(-34, 2, 6), radius: 10, count: 6 },
     { id: "lm-arafat-cairn", kind: "waypoint-cairn", nameAr: "دليل عرفة", position: new THREE.Vector3(2, 2, -4), radius: 1.2 },
     { id: "lm-arafat-grove", kind: "palm-grove", nameAr: "نخيل عرفة", position: new THREE.Vector3(34, 2, -22), radius: 11, count: 5 },
+  ],
+  // Edge shelters at the pilgrimage plain's perimeter — simple lean-to
+  // structures for travellers, well back from the open central space.
+  structures: [
+    { x: -52, z: 18, yaw: 0.2, width: 7, height: 3.2, depth: 9 },
+    { x: -48, z: -8, yaw: -0.4, width: 6, height: 3.0, depth: 8 },
+    { x: 52, z: -28, yaw: -1.2, width: 7, height: 3.3, depth: 9 },
+    { x: 48, z: -16, yaw: -1.0, width: 6, height: 3.1, depth: 8 },
   ],
   // Quiet grazing flocks for the plain — deliberately peaceful.
   livingProps: [

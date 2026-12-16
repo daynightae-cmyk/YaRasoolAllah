@@ -38,7 +38,9 @@ export type AmbientRole =
   | "cook"
   | "gatekeeper"
   | "visitor"
-  | "mosque_visitor";
+  | "mosque_visitor"
+  | "builder"
+  | "weaver";
 
 export interface AmbientEntityDefinition {
   /** Stable neutral id, for example ambient_merchant_001. */

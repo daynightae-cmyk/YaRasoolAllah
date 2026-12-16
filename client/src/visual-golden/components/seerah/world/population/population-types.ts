@@ -34,7 +34,9 @@ export type AnonymousRole =
   | "cook"
   | "gatekeeper"
   | "visitor"
-  | "mosque_visitor";
+  | "mosque_visitor"
+  | "builder"
+  | "weaver";
 
 export type PopulationState =
   | "idle"
