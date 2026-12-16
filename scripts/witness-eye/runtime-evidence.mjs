@@ -46,6 +46,27 @@ async function waitReady(page, timeoutMs = 90000) {
   throw new Error(`world not ready after ${timeoutMs}ms (last=${JSON.stringify(last)})`);
 }
 
+async function waitLivingPropsSettled(page, timeoutMs = 45000) {
+  const deadline = Date.now() + timeoutMs;
+  let last = null;
+  while (Date.now() < deadline) {
+    last = await page.evaluate(() => {
+      const host = document.querySelector("[data-scene]");
+      const [loaded = 0, requested = 0] = (host?.dataset.worldLivingProps ?? "0/0").split("/").map(Number);
+      const failed = Number(host?.dataset.worldLivingPropsFailed ?? 0);
+      return { loaded, requested, failed };
+    }).catch(() => null);
+    if (last && last.loaded + last.failed >= last.requested) {
+      if (last.failed > 0 || last.loaded !== last.requested) {
+        throw new Error(`living-world GLB props did not all load: ${JSON.stringify(last)}`);
+      }
+      return last;
+    }
+    await page.waitForTimeout(250);
+  }
+  throw new Error(`living-world GLB props did not settle after ${timeoutMs}ms: ${JSON.stringify(last)}`);
+}
+
 const facts = JSON.parse(readFileSync("docs/evidence/witness-eye-20261216/forensic/registry-facts.json", "utf8"));
 const sceneIds = facts.scenes.map((s) => s.id).filter((id) => ONLY.length === 0 || ONLY.includes(id));
 
@@ -85,6 +106,7 @@ for (const sceneId of sceneIds) {
   try {
     await page.goto(`${BASE}/seerah/world?scene=${encodeURIComponent(sceneId)}&diag=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await waitReady(page);
+    const livingProps = await waitLivingPropsSettled(page);
     // Let the scene settle (quality tier, LOD, distant gathering, HUD datasets).
     await page.waitForTimeout(4500);
     // Capture the authored vantage points too — entry is dark in some scenes
@@ -109,6 +131,7 @@ for (const sceneId of sceneIds) {
         audioState: typeof d.getAudioState === "function" ? d.getAudioState() : null,
         audioLayers: typeof d.getAudioLayers === "function" ? d.getAudioLayers().map((l) => ({ id: l.id, layer: l.layer, gain: Number(l.gain.toFixed(2)) })) : [],
         landmarkInteractions: typeof d.getLandmarkInteractionIds === "function" ? d.getLandmarkInteractionIds().length : 0,
+        livingProps,
         dataset: ds,
       };
     });
@@ -121,6 +144,7 @@ for (const sceneId of sceneIds) {
     mobilePage.on("requestfailed", (req) => failedRequests.push(`mobile: ${req.url()} :: ${req.failure()?.errorText ?? ""}`));
     await mobilePage.goto(`${BASE}/seerah/world?scene=${encodeURIComponent(sceneId)}&diag=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await waitReady(mobilePage);
+    const mobileLivingProps = await waitLivingPropsSettled(mobilePage);
     await mobilePage.waitForTimeout(1200);
     mobileDiagnostics = await mobilePage.evaluate(() => {
       const dock = document.querySelector('[data-world-dock="true"]');
@@ -145,7 +169,9 @@ for (const sceneId of sceneIds) {
       || !mobileDiagnostics.movementStick || !mobileDiagnostics.lookSurface) {
       throw new Error(`true mobile input was not mounted: ${JSON.stringify(mobileDiagnostics)}`);
     }
-    if (mobileDiagnostics.dockRails.some((rail) => rail.flexWrap !== "nowrap" || rail.overflowX !== "auto")) {
+    mobileDiagnostics.livingProps = mobileLivingProps;
+    if (mobileDiagnostics.dockRails.length !== 3
+      || mobileDiagnostics.dockRails.some((rail) => rail.flexWrap !== "nowrap" || rail.overflowX !== "auto")) {
       throw new Error(`mobile scene dock is not horizontally scrollable: ${JSON.stringify(mobileDiagnostics.dockRails)}`);
     }
     await mobilePage.screenshot({ path: `${OUT_DIR}/${sceneId}-mobile.png`, timeout: 30000 });
