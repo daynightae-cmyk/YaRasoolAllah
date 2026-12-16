@@ -165,6 +165,7 @@ for (const sceneId of sceneIds) {
         movementStick: Boolean(document.querySelector('[data-visual="world-touch-stick"]')),
         lookSurface: Boolean(document.querySelector('[data-visual="world-touch-look"]')),
         dockRails: rails.map((element) => ({
+          name: element.dataset.worldRail ?? "unknown",
           flexWrap: getComputedStyle(element).flexWrap,
           overflowX: getComputedStyle(element).overflowX,
           scrollWidth: element.scrollWidth,
@@ -172,8 +173,8 @@ for (const sceneId of sceneIds) {
         })),
       };
     });
-    if (!mobileDiagnostics.primaryPointerCoarse || !mobileDiagnostics.touchControls
-      || !mobileDiagnostics.movementStick || !mobileDiagnostics.lookSurface) {
+    if (!mobileDiagnostics.primaryPointerCoarse || mobileDiagnostics.maxTouchPoints < 1
+      || !mobileDiagnostics.touchControls || !mobileDiagnostics.movementStick || !mobileDiagnostics.lookSurface) {
       throw new Error(`true mobile input was not mounted: ${JSON.stringify(mobileDiagnostics)}`);
     }
     mobileDiagnostics.livingProps = mobileLivingProps;
