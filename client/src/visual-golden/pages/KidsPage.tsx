@@ -1278,6 +1278,11 @@ export function KidsPage() {
               <strong>عالم سيرة النبي — رحلة السيرة</strong>
               <small>فصول السيرة وأحداثها الزمنية للأطفال</small>
             </Link>
+            <Link href="/games-kids" className={styles.exploreCard}>
+              <Puzzle size={17} aria-hidden="true" />
+              <strong>عالم الألعاب التعليمية — حروف النور</strong>
+              <small>جسر الحروف العربية بالترتيب الصحيح</small>
+            </Link>
             <Link href="/hadith" className={styles.exploreCard}>
               <ScrollText size={17} aria-hidden="true" />
               <strong>الحديث الشريف</strong>
