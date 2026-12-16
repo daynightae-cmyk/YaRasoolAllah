@@ -40,6 +40,7 @@ jobs:
         run: npm run test:mushaf
 
       - name: Witness Eye world + ambient contracts
+        timeout-minutes: 5
         run: npm run test:witness-eye
 
       - name: Incremental lint
