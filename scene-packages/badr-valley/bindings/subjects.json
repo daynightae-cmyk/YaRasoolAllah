@@ -172,11 +172,32 @@
       "label": "living: camel-dromedary"
     },
     {
+      "id": "prop:badr-valley:lp-badr-camel-lowpoly",
+      "category": "prop",
+      "sceneId": "badr-valley",
+      "localId": "lp-badr-camel-lowpoly",
+      "label": "living: camel-dromedary-lowpoly"
+    },
+    {
       "id": "prop:badr-valley:lp-badr-horse",
       "category": "prop",
       "sceneId": "badr-valley",
       "localId": "lp-badr-horse",
       "label": "living: arabian-horse"
+    },
+    {
+      "id": "prop:badr-valley:lp-badr-rock",
+      "category": "prop",
+      "sceneId": "badr-valley",
+      "localId": "lp-badr-rock",
+      "label": "living: desert-rock-formation"
+    },
+    {
+      "id": "prop:badr-valley:lp-badr-tent",
+      "category": "prop",
+      "sceneId": "badr-valley",
+      "localId": "lp-badr-tent",
+      "label": "living: bedouin-tent"
     },
     {
       "id": "prop:badr-valley:prop-fire-badr",
