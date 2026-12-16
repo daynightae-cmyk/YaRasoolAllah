@@ -31,6 +31,7 @@ import {
   Flower,
   Wind,
   Compass,
+  Trophy,
 } from "lucide-react";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -1297,6 +1298,11 @@ export function KidsPage() {
               <Sparkles size={17} aria-hidden="true" />
               <strong>عالم الصوت والدعاء — حديقة الأذكار</strong>
               <small>أذكار موثقة بالمراجع للأطفال</small>
+            </Link>
+            <Link href="/rewards-kids" className={styles.exploreCard}>
+              <Trophy size={17} aria-hidden="true" />
+              <strong>عالم المكافآت — لوحة الإنجازات</strong>
+              <small>نقاطك وشاراتك وتقدمك في كل عالم</small>
             </Link>
             <Link href="/hadith" className={styles.exploreCard}>
               <ScrollText size={17} aria-hidden="true" />
