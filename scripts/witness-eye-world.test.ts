@@ -527,6 +527,24 @@ describe("Witness Eye 75-landmark interaction coverage", () => {
 // ---------------------------------------------------------------------------
 // Distant gathering layer + scene population profile policy
 // ---------------------------------------------------------------------------
+describe("Witness Eye near-field Makkah settlement", () => {
+  it("keeps four mud-brick house fronts visible from the Fath arrival without blocking the road", () => {
+    const scene = WORLD_SCENES.find((candidate) => candidate.id === "makkah-fath");
+    assert.ok(scene, "makkah-fath scene must exist");
+    const nearField = (scene!.structures ?? []).filter((structure) => {
+      const distance = Math.hypot(
+        structure.x - scene!.entryPosition.x,
+        structure.z - scene!.entryPosition.z,
+      );
+      return distance <= 48 && Math.abs(structure.x - scene!.entryPosition.x) >= 14;
+    });
+    assert.ok(
+      nearField.length >= 4,
+      `expected 4+ near-field houses at the Makkah Fath arrival; found ${nearField.length}`,
+    );
+  });
+});
+
 describe("Witness Eye near-field animal visibility", () => {
   it("places existing caravan animals within arrival sight while keeping them outside the road corridor", () => {
     const required = [
