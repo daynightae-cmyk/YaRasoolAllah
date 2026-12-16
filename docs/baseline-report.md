@@ -122,10 +122,11 @@
 | العنصر | القيمة |
 |---|---|
 | الفرع | `main` |
-| HEAD محلي | `6ab3764b74635362e112ef7bdbeb882ca8675961` |
-| `origin/main` | `6ab3764b74635362e112ef7bdbeb882ca8675961` (متساوٍ بعد `git fetch`) |
+| شجرة التطبيق النهائية (العوالم + النواة + الإصلاح) | `6ab3764b74635362e112ef7bdbeb882ca8675961` |
+| وثائق التسليم + سكربت E2E | `693867bd745c204991ebe75e688b09a6cef4aa8c` |
+| تحديث جدول CI | `e6c48ae6a3406ffd51f87b0f48b99ce89a4186c1` |
+| آخر تحقق `local == origin/main` | `e6c48ae6a3406ffd51f87b0f48b99ce89a4186c1` بعد `git fetch` — وأي التزام لاحق يخص الوثائق فقط |
 | نقطة تسليم العوالم الثمانية | `fd010f621475a3ad11f929f99030412582ac730d` |
-| إصلاح سجلات التقدم والشارات | `6ab3764b74635362e112ef7bdbeb882ca8675961` |
 | remote | `https://github.com/daynightae-cmyk/YaRasoolAllah.git` |
 
 ### 10.2 سجل التزامات العوالم
@@ -182,6 +183,11 @@
 | Quality Gates `49703007533` | `6ab3764b` | **success بعد إعادة تشغيل** — المحاولة الأولى سقطت في خطوة `Library reading + audiobook gate browser smoke` (مهلة `gateway C real governed text`)، وإعادة تشغيل نفس الوظيفة على نفس SHA نجحت. التغيير لا يمس المكتبة. |
 | Visual Golden Verify `49703007601` | `6ab3764b` | success |
 | Deploy Production `49704606710` | `6ab3764b` | success — خطوات Vercel الداخلية `skipped` لغياب الأسرار، والنشر الفعلي تم عبر Vercel Git integration (صف 5) |
+| Quality Gates `49704956378` | `693867bd` | success |
+| Visual Golden Verify `49704956363` | `693867bd` | success |
+| Quality Gates `49705417696` | `e6c48ae6` | success |
+| Visual Golden Verify `49705417818` | `e6c48ae6` | success |
+| Deploy Production `49705476012` / `49705903876` | `e6c48ae6` | success — خطوات Vercel الداخلية `skipped` لغياب الأسرار |
 
 **الإنتاج:** `https://www.yarasoolallah.it.com` بدّل الحزمة الرئيسية إلى `assets/main-C_VZMhS6.js` بعد دفع `6ab3764b`. التحقق من محتوى النشر الفعلي:
 - `assets/local-store-PqGIx2Mg.js` (200) يحتوي `yra-kids-core-progress-v1` و`yra-kids-progress-v1` و`yra-visitor-child-v1`.
