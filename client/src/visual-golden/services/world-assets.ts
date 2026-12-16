@@ -100,6 +100,21 @@ async function getLoaders(): Promise<Loaders> {
   return loadersPromise;
 }
 
+/**
+ * Single shared GLTFLoader entry point for every GLB in the living world
+ * (world-assets prototypes + the optional ambient loader). One decoder
+ * (Meshopt), one dynamic import path — no competing loader stack.
+ */
+export async function loadWorldGltf(url: string): Promise<{
+  scene: import("three").Group;
+  animations: import("three").AnimationClip[];
+}> {
+  const { GLTFLoader, meshoptDecoder } = await getLoaders();
+  const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(meshoptDecoder);
+  return loader.loadAsync(url);
+}
+
 const prototypeCache = new Map<string, Promise<import("three").Object3D>>();
 const inFlight = new Set<Promise<unknown>>();
 const MAX_CONCURRENT_LOADS = 2;
@@ -126,10 +141,7 @@ export async function loadWorldAssetPrototype(
 
   const promise = gate(async () => {
     if (signal?.aborted) throw new DOMException("aborted", "AbortError");
-    const { GLTFLoader, meshoptDecoder } = await getLoaders();
-    const gltfLoader = new GLTFLoader();
-    gltfLoader.setMeshoptDecoder(meshoptDecoder);
-    const gltf = await gltfLoader.loadAsync(entry.file);
+    const gltf = await loadWorldGltf(entry.file);
     // Detach the scene graph root: callers own the clone lifecycle.
     return gltf.scene;
   }).then((scene) => {

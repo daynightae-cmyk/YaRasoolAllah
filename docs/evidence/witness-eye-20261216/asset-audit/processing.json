@@ -1,0 +1,356 @@
+{
+  "generatedAt": "2026-12-16T09:37:48.284Z",
+  "pipeline": "gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 512 --simplify true",
+  "results": [
+    {
+      "assetId": "GLB-046",
+      "id": "bedouin-tent",
+      "src": "tent_01.glb",
+      "file": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+      "targetHeight": 2.6,
+      "assetClass": "prop",
+      "species": null,
+      "scenes": [
+        "desert-camp",
+        "hijrah-road",
+        "khandaq-trench",
+        "badr-valley",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "sha256": "4bce4ed73120afd135b50e3d3e2510c0f92d90b104201b67b3bced781cf40d6f",
+      "sourceSha256": "3b162f6fb73922ffc68c4ce5f342cf6aad6df2952e5f99fbf8eeaccf4bfa918e",
+      "bytes": 399104,
+      "triangles": 5554,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 5,
+      "textures": 15,
+      "animations": 0,
+      "skins": 0,
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "before": {
+        "bytes": 77651284,
+        "triangles": 108458,
+        "nodes": 1,
+        "meshes": 1,
+        "textures": 20
+      },
+      "audit": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "assetId": "GLB-031",
+      "id": "camel-dromedary-lowpoly",
+      "src": "low_poly_golden__desert_camel_3d_model_free.glb",
+      "file": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+      "targetHeight": 1.85,
+      "assetClass": "animal",
+      "species": "camel-dromedary",
+      "scenes": [
+        "desert-camp",
+        "hijrah-road",
+        "badr-valley",
+        "tabuk-plain",
+        "khayyat-oasis",
+        "khaybar-oasis"
+      ],
+      "sha256": "b6444127d4c0175ea993f222b48ee19433cb6d1c81ad5aece8a4f136e23dcdc5",
+      "sourceSha256": "545fbfd075767ed137ec0ac1ec8f38e364c3a156ee5bb79f0ad80e060a0520f0",
+      "bytes": 268508,
+      "triangles": 14742,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "textures": 1,
+      "animations": 0,
+      "skins": 0,
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "before": {
+        "bytes": 1974612,
+        "triangles": 18903,
+        "nodes": 5,
+        "meshes": 1,
+        "textures": 1
+      },
+      "audit": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "assetId": "GLB-025",
+      "id": "black-horse",
+      "src": "horse_3d_model.glb",
+      "file": "/assets/3d/living-world/incoming/black-horse.glb",
+      "targetHeight": 1.65,
+      "assetClass": "animal",
+      "species": "horse",
+      "scenes": [
+        "hijrah-road",
+        "madinah-walk",
+        "badr-valley",
+        "desert-camp",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "sha256": "e702b1e1264e8e1c543dcfb1fb8f3c3a54158c73fc7ff759e5f7dda1a45ffc70",
+      "sourceSha256": "d5c2d6b00d2d3532df1ba62fc45cf374dbe19e22f204edb15045dcc6eea3563a",
+      "bytes": 233904,
+      "triangles": 14279,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "textures": 3,
+      "animations": 0,
+      "skins": 0,
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "before": {
+        "bytes": 24202580,
+        "triangles": 342401,
+        "nodes": 16,
+        "meshes": 4,
+        "textures": 3
+      },
+      "audit": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "assetId": "GLB-036",
+      "id": "oasis-trading-post",
+      "src": "oasis_trading_post.glb",
+      "file": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+      "targetHeight": 7.5,
+      "assetClass": "architecture",
+      "species": null,
+      "scenes": [
+        "khaybar-oasis",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "sha256": "7e4fd573b91e2c276bf4a1ffeba477641e67dbb0e2f7ab948970570cbce3e84d",
+      "sourceSha256": "44e72d5cffe19783d4885b019a9fc8e520e6ac3c7df2cce7550edb2a257ea4b5",
+      "bytes": 474956,
+      "triangles": 23894,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "textures": 3,
+      "animations": 0,
+      "skins": 0,
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "before": {
+        "bytes": 31648664,
+        "triangles": 492170,
+        "nodes": 9,
+        "meshes": 5,
+        "textures": 3
+      },
+      "audit": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "assetId": "GLB-051",
+      "id": "market-stall-carved",
+      "src": "tripo_pbr_model_be454ee2-7ef8-4e95-8c5b-02737fd29d0b.glb",
+      "file": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+      "targetHeight": 2.5,
+      "assetClass": "prop",
+      "species": null,
+      "scenes": [
+        "madinah-walk",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes",
+        "desert-camp"
+      ],
+      "sha256": "675109530c982e93a901c738a3246431db06f9a6e71490507c84c65eb0f4d253",
+      "sourceSha256": "a179d4746db781b45110530650893f8870aaefc1a8e60f7bf22c0c1378920b4e",
+      "bytes": 81500,
+      "triangles": 2752,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "textures": 3,
+      "animations": 0,
+      "skins": 0,
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "before": {
+        "bytes": 80464872,
+        "triangles": 1988418,
+        "nodes": 1,
+        "meshes": 1,
+        "textures": 3
+      },
+      "audit": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "assetId": "GLB-010",
+      "id": "arabian-market",
+      "src": "arabian_market.glb",
+      "file": "/assets/3d/living-world/incoming/arabian-market.glb",
+      "targetHeight": 1.9,
+      "assetClass": "prop",
+      "species": null,
+      "scenes": [
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "sha256": "040bf76241e098ae1907670ab583478879b4eef4638dac21aef8e70cd32079bf",
+      "sourceSha256": "4358d56263920e73f336e463f1877e19e79bca3b3c4dd25025e0c9f3cad4e13c",
+      "bytes": 592392,
+      "triangles": 10968,
+      "nodes": 36,
+      "meshes": 36,
+      "materials": 6,
+      "textures": 15,
+      "animations": 0,
+      "skins": 0,
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "before": {
+        "bytes": 18623500,
+        "triangles": 92360,
+        "nodes": 1105,
+        "meshes": 548,
+        "textures": 15
+      },
+      "audit": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "assetId": "GLB-017",
+      "id": "desert-rock-formation",
+      "src": "desert_rock_formation_judean_desert_israel.glb",
+      "file": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+      "targetHeight": 2.6,
+      "assetClass": "prop",
+      "species": null,
+      "scenes": [
+        "desert-camp",
+        "badr-valley",
+        "uhud-mountain",
+        "khaybar-oasis",
+        "hunayn-valley",
+        "tabuk-plain"
+      ],
+      "sha256": "24977a6a6cc34f43ee19bb5c15097a3a2ba05b3549a760bccc1abf73606b9cd4",
+      "sourceSha256": "1290d204ec53f49d1979b16dd6563a522d3a6cfda6bbeeb3ba6cf2e0adffce98",
+      "bytes": 91468,
+      "triangles": 3221,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "textures": 1,
+      "animations": 0,
+      "skins": 0,
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "before": {
+        "bytes": 11358168,
+        "triangles": 359407,
+        "nodes": 5,
+        "meshes": 3,
+        "textures": 1
+      },
+      "audit": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "assetId": "GLB-003",
+      "id": "market-stall-striped",
+      "src": "20261216102124_fa831c2a.glb",
+      "file": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+      "targetHeight": 2.5,
+      "assetClass": "prop",
+      "species": null,
+      "scenes": [
+        "desert-camp",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes"
+      ],
+      "sha256": "4edf4548797fcd20788a744ca1be9a74dd2c74c2b43fac335447bc9d988ab027",
+      "sourceSha256": "2cae232aa3d488fa63cfbd00ec752b398d41814484dbd2dfb256d8d0f77a10a8",
+      "bytes": 153600,
+      "triangles": 7584,
+      "nodes": 1,
+      "meshes": 1,
+      "materials": 1,
+      "textures": 3,
+      "animations": 0,
+      "skins": 0,
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "before": {
+        "bytes": 60867964,
+        "triangles": 1990782,
+        "nodes": 1,
+        "meshes": 1,
+        "textures": 3
+      },
+      "audit": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    }
+  ]
+}

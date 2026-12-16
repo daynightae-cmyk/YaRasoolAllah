@@ -1,0 +1,114 @@
+== preflight 2026-12-16T13:17:22+04:00 ==
+--- git rev-parse --show-toplevel
+K:/Knoux Projects/YaRasoolAllah/Base
+--- git remote -v
+origin	https://github.com/daynightae-cmyk/YaRasoolAllah.git (fetch)
+origin	https://github.com/daynightae-cmyk/YaRasoolAllah.git (push)
+--- branch
+main
+--- HEAD origin/main
+22aea3ba4be1e87b0c1edf328b34248ace0f53da
+22aea3ba4be1e87b0c1edf328b34248ace0f53da
+--- status --porcelain=v1
+?? .qoder-input-files/
+?? .qoder-input-images/
+?? artifacts/crowd-bench/
+?? artifacts/preview/
+?? artifacts/seerah-universe-tour/
+?? artifacts/visual-evidence/kids-worlds-20261216/
+?? artifacts/visual-evidence/kids-worlds-e2e/
+?? artifacts/visual-evidence/reconciliation-1024/
+?? artifacts/visual-evidence/terrain-badr-1440-dark-rtl.jpg
+?? artifacts/visual-parity/kids-yra08-20261212/after-wip-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/before-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/flow-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/flow2-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/interaction-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/preview-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/state-report.json
+?? artifacts/visual-parity/kids-yra08-20261212/v2-report.json
+?? docs/evidence/witness-eye-20261216/
+--- diff --stat
+--- stash list
+--- worktree list
+K:/Knoux Projects/YaRasoolAllah/Base                                  22aea3ba [main]
+K:/Knoux Projects/YaRasoolAllah/_worktrees/main-verification-20261213 77f240dd [feat/seerah-universe-p03-scene-manifest-20261215]
+--- log -8
+22aea3ba (HEAD -> main, origin/main, origin/HEAD) Merge pull request #176 from daynightae-cmyk/chore/remove-glb-model-license-gates-20261216
+bbe3dcdd chore(seerah): remove 3D model license gates
+99e1fa5d fix(ci): remove unnecessary escape in audio studio regex
+ece7dec4 feat(quran): default Fares Abbad MP3Quran reciter (81:81) and World 01 gameplay/sound fixes
+a57013f8 docs(evidence): finalize CI ledger for delivery commits
+e6c48ae6 docs(evidence): record final CI runs for 6ab3764b
+693867bd docs(evidence): record eight-world delivery, production proof and e2e harness
+6ab3764b fix(kids): separate core progress ledger and count perfect runs
+--- refs count
+178
+--- untracked list
+.qoder-input-files/4ebc87df047ba2f73c3b4745f3e10e34861aeff43a8d5dfacfabfe8cfcfdeae3.md
+.qoder-input-files/f03d3428b3f958e495f0a02dea06752186d91c92679ba3943bca210a54ab4285.txt
+.qoder-input-images/d4a335439e23b26f24b83219d67ea4feed7ee6e289a732260c459ad4dce259df.png
+artifacts/crowd-bench/functional-1/campaign.json
+artifacts/crowd-bench/functional-1/device-profile.json
+artifacts/crowd-bench/functional-1/run-T1-16-1.json
+artifacts/crowd-bench/functional-1/run-T1-32-1.json
+artifacts/crowd-bench/functional-1/run-T1-8-1.json
+artifacts/crowd-bench/functional-1/session-manifest.json
+artifacts/crowd-bench/functional-1/shot-T1-16-1.png
+artifacts/crowd-bench/functional-1/shot-T1-32-1.png
+artifacts/crowd-bench/functional-1/shot-T1-8-1.png
+artifacts/preview/after-11-kids.png
+artifacts/preview/after-report.json
+artifacts/preview/before-01-home.png
+artifacts/preview/before-02-sources.png
+artifacts/preview/before-03-quran.png
+artifacts/preview/before-04-hadith.png
+artifacts/preview/before-05-seerah-madinah.png
+artifacts/preview/before-06-seerah-hijrah.png
+artifacts/preview/before-07-seerah-ghazawat.png
+artifacts/preview/before-08-atlas.png
+artifacts/preview/before-09-seerah-timeline.png
+artifacts/preview/before-10-relationships.png
+artifacts/preview/before-11-kids.png
+artifacts/preview/before-12-noor.png
+artifacts/preview/before-13-library.png
+artifacts/preview/before-report.json
+artifacts/preview/compare-golden-vs-build.png
+artifacts/preview/compare-home-3way.png
+artifacts/preview/compare-home-5.png
+artifacts/preview/compare-home-9.png
+artifacts/preview/compare-home-final.png
+artifacts/preview/compare-home-new.png
+artifacts/preview/compare-kids-golden-before-after.png
+artifacts/preview/compare-pack-home.png
+artifacts/preview/compare-ref08-vs-build.png
+artifacts/preview/cur-01-home.png
+artifacts/preview/cur-02-sources.png
+artifacts/preview/cur-03-quran.png
+artifacts/preview/cur-04-hadith.png
+artifacts/preview/cur-05-seerah-madinah.png
+artifacts/preview/cur-06-seerah-hijrah.png
+artifacts/preview/cur-07-seerah-ghazawat.png
+artifacts/preview/cur-08-atlas.png
+artifacts/preview/cur-09-seerah-timeline.png
+artifacts/preview/cur-10-relationships.png
+artifacts/preview/cur-11-kids.png
+artifacts/preview/cur-13-library.png
+artifacts/preview/cur-14-seerah-world.png
+artifacts/preview/cur-report.json
+artifacts/preview/grid-11-kids.png
+artifacts/preview/home-final-01-home.png
+artifacts/preview/home-final-report.json
+artifacts/preview/home1-01-home.png
+artifacts/preview/home1-report.json
+artifacts/preview/home2-01-home.png
+artifacts/preview/home2-report.json
+artifacts/preview/home3-01-home.png
+artifacts/preview/home3-report.json
+--- New folder (5) count+bytes
+54
+1730272137
+--- staging count
+26
+--- preview 3203
+000

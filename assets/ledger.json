@@ -343,6 +343,405 @@
         "checkedAt": "2026-12-11T00:00:00Z",
         "notes": "glTF 2.0 container, unit scale (metres), triangle parity with staging, meshopt/WebP extensions only; verified by scripts/asset-ledger-validation.ts."
       }
+    },
+    {
+      "id": "bedouin-tent",
+      "assetClass": "prop",
+      "lifecycle": "candidate",
+      "format": "glb",
+      "file": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+      "sourceFile": "incoming-20261216/tent_01.glb",
+      "sha256": "4bce4ed73120afd135b50e3d3e2510c0f92d90b104201b67b3bced781cf40d6f",
+      "sourceSha256": "3b162f6fb73922ffc68c4ce5f342cf6aad6df2952e5f99fbf8eeaccf4bfa918e",
+      "bytes": 399104,
+      "sourceBytes": 77651284,
+      "triangles": 5554,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 2.6,
+      "unitScale": "meters",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-046); optimized with gltf-transform 4.5.1",
+      "species": null,
+      "provenance": {
+        "provider": "owner-provided-free-source (OWNER_ATTESTED 2026-12-16)",
+        "model": null,
+        "taskId": null,
+        "sourceUrl": null,
+        "acquiredAt": "2026-12-16",
+        "toolVersions": {
+          "gltf-transform": "4.5.1"
+        }
+      },
+      "derivedFrom": null,
+      "collider": {
+        "type": "none"
+      },
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "scenes": [
+        "desert-camp",
+        "badr-valley",
+        "khandaq-trench",
+        "hijrah-road",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "validation": {
+        "gltf": "pass",
+        "checkedAt": "2026-12-16T13:45:00Z",
+        "notes": "GLB-046 tent_01 — striped cloth tent; 20 textures reduced to 15 @512 WebP, 108k→5.5k tris. Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
+      }
+    },
+    {
+      "id": "camel-dromedary-lowpoly",
+      "assetClass": "animal",
+      "lifecycle": "candidate",
+      "format": "glb",
+      "file": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+      "sourceFile": "incoming-20261216/low_poly_golden__desert_camel_3d_model_free.glb",
+      "sha256": "b6444127d4c0175ea993f222b48ee19433cb6d1c81ad5aece8a4f136e23dcdc5",
+      "sourceSha256": "545fbfd075767ed137ec0ac1ec8f38e364c3a156ee5bb79f0ad80e060a0520f0",
+      "bytes": 268508,
+      "sourceBytes": 1974612,
+      "triangles": 14742,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 1.85,
+      "unitScale": "meters",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-031); optimized with gltf-transform 4.5.1",
+      "species": "camel-dromedary",
+      "provenance": {
+        "provider": "owner-provided-free-source (OWNER_ATTESTED 2026-12-16)",
+        "model": null,
+        "taskId": null,
+        "sourceUrl": null,
+        "acquiredAt": "2026-12-16",
+        "toolVersions": {
+          "gltf-transform": "4.5.1"
+        }
+      },
+      "derivedFrom": null,
+      "collider": {
+        "type": "none"
+      },
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "scenes": [
+        "desert-camp",
+        "badr-valley",
+        "hijrah-road",
+        "khaybar-oasis",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "validation": {
+        "gltf": "pass",
+        "checkedAt": "2026-12-16T13:45:00Z",
+        "notes": "GLB-031 low-poly dromedary; 18.9k→14.7k tris; single-hump Hijazi camel. Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
+      }
+    },
+    {
+      "id": "black-horse",
+      "assetClass": "animal",
+      "lifecycle": "candidate",
+      "format": "glb",
+      "file": "/assets/3d/living-world/incoming/black-horse.glb",
+      "sourceFile": "incoming-20261216/horse_3d_model.glb",
+      "sha256": "e702b1e1264e8e1c543dcfb1fb8f3c3a54158c73fc7ff759e5f7dda1a45ffc70",
+      "sourceSha256": "d5c2d6b00d2d3532df1ba62fc45cf374dbe19e22f204edb15045dcc6eea3563a",
+      "bytes": 233904,
+      "sourceBytes": 24202580,
+      "triangles": 14279,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 1.65,
+      "unitScale": "meters",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-025); optimized with gltf-transform 4.5.1",
+      "species": "horse",
+      "provenance": {
+        "provider": "owner-provided-free-source (OWNER_ATTESTED 2026-12-16)",
+        "model": null,
+        "taskId": null,
+        "sourceUrl": null,
+        "acquiredAt": "2026-12-16",
+        "toolVersions": {
+          "gltf-transform": "4.5.1"
+        }
+      },
+      "derivedFrom": null,
+      "collider": {
+        "type": "none"
+      },
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "scenes": [
+        "madinah-walk",
+        "hijrah-road",
+        "tabuk-plain"
+      ],
+      "validation": {
+        "gltf": "pass",
+        "checkedAt": "2026-12-16T13:45:00Z",
+        "notes": "GLB-025 horse_3d_model; 342k→14.3k tris. Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
+      }
+    },
+    {
+      "id": "oasis-trading-post",
+      "assetClass": "architecture",
+      "lifecycle": "candidate",
+      "format": "glb",
+      "file": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+      "sourceFile": "incoming-20261216/oasis_trading_post.glb",
+      "sha256": "7e4fd573b91e2c276bf4a1ffeba477641e67dbb0e2f7ab948970570cbce3e84d",
+      "sourceSha256": "44e72d5cffe19783d4885b019a9fc8e520e6ac3c7df2cce7550edb2a257ea4b5",
+      "bytes": 474956,
+      "sourceBytes": 31648664,
+      "triangles": 23894,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 7.5,
+      "unitScale": "meters",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-036); optimized with gltf-transform 4.5.1",
+      "species": null,
+      "provenance": {
+        "provider": "owner-provided-free-source (OWNER_ATTESTED 2026-12-16)",
+        "model": null,
+        "taskId": null,
+        "sourceUrl": null,
+        "acquiredAt": "2026-12-16",
+        "toolVersions": {
+          "gltf-transform": "4.5.1"
+        }
+      },
+      "derivedFrom": null,
+      "collider": {
+        "type": "none"
+      },
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "scenes": [
+        "madinah-walk",
+        "khaybar-oasis",
+        "makkah-fath"
+      ],
+      "validation": {
+        "gltf": "pass",
+        "checkedAt": "2026-12-16T13:45:00Z",
+        "notes": "GLB-036 oasis_trading_post — mud-brick tower with stall; 492k→23.9k tris; artistic generic architecture. Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
+      }
+    },
+    {
+      "id": "market-stall-carved",
+      "assetClass": "prop",
+      "lifecycle": "candidate",
+      "format": "glb",
+      "file": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+      "sourceFile": "incoming-20261216/tripo_pbr_model_be454ee2-7ef8-4e95-8c5b-02737fd29d0b.glb",
+      "sha256": "675109530c982e93a901c738a3246431db06f9a6e71490507c84c65eb0f4d253",
+      "sourceSha256": "a179d4746db781b45110530650893f8870aaefc1a8e60f7bf22c0c1378920b4e",
+      "bytes": 81500,
+      "sourceBytes": 80464872,
+      "triangles": 2752,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 2.5,
+      "unitScale": "meters",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-051); optimized with gltf-transform 4.5.1",
+      "species": null,
+      "provenance": {
+        "provider": "owner-provided-free-source (OWNER_ATTESTED 2026-12-16)",
+        "model": null,
+        "taskId": null,
+        "sourceUrl": null,
+        "acquiredAt": "2026-12-16",
+        "toolVersions": {
+          "gltf-transform": "4.5.1"
+        }
+      },
+      "derivedFrom": null,
+      "collider": {
+        "type": "none"
+      },
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "scenes": [
+        "madinah-walk",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes"
+      ],
+      "validation": {
+        "gltf": "pass",
+        "checkedAt": "2026-12-16T13:45:00Z",
+        "notes": "GLB-051 tripo stall with pottery & cloth; 1.99M→2.75k tris. Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
+      }
+    },
+    {
+      "id": "arabian-market",
+      "assetClass": "prop",
+      "lifecycle": "candidate",
+      "format": "glb",
+      "file": "/assets/3d/living-world/incoming/arabian-market.glb",
+      "sourceFile": "incoming-20261216/arabian_market.glb",
+      "sha256": "040bf76241e098ae1907670ab583478879b4eef4638dac21aef8e70cd32079bf",
+      "sourceSha256": "4358d56263920e73f336e463f1877e19e79bca3b3c4dd25025e0c9f3cad4e13c",
+      "bytes": 592392,
+      "sourceBytes": 18623500,
+      "triangles": 10968,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 1.9,
+      "unitScale": "meters",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-010); optimized with gltf-transform 4.5.1",
+      "species": null,
+      "provenance": {
+        "provider": "owner-provided-free-source (OWNER_ATTESTED 2026-12-16)",
+        "model": null,
+        "taskId": null,
+        "sourceUrl": null,
+        "acquiredAt": "2026-12-16",
+        "toolVersions": {
+          "gltf-transform": "4.5.1"
+        }
+      },
+      "derivedFrom": null,
+      "collider": {
+        "type": "none"
+      },
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "scenes": [
+        "madinah-walk"
+      ],
+      "validation": {
+        "gltf": "pass",
+        "checkedAt": "2026-12-16T13:45:00Z",
+        "notes": "GLB-010 arabian_market cluster; 1105 nodes/548 meshes → 36 nodes/meshes; 92k→11k tris. Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
+      }
+    },
+    {
+      "id": "desert-rock-formation",
+      "assetClass": "prop",
+      "lifecycle": "candidate",
+      "format": "glb",
+      "file": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+      "sourceFile": "incoming-20261216/desert_rock_formation_judean_desert_israel.glb",
+      "sha256": "24977a6a6cc34f43ee19bb5c15097a3a2ba05b3549a760bccc1abf73606b9cd4",
+      "sourceSha256": "1290d204ec53f49d1979b16dd6563a522d3a6cfda6bbeeb3ba6cf2e0adffce98",
+      "bytes": 91468,
+      "sourceBytes": 11358168,
+      "triangles": 3221,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 2.6,
+      "unitScale": "meters",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-017); optimized with gltf-transform 4.5.1",
+      "species": null,
+      "provenance": {
+        "provider": "owner-provided-free-source (OWNER_ATTESTED 2026-12-16)",
+        "model": null,
+        "taskId": null,
+        "sourceUrl": null,
+        "acquiredAt": "2026-12-16",
+        "toolVersions": {
+          "gltf-transform": "4.5.1"
+        }
+      },
+      "derivedFrom": null,
+      "collider": {
+        "type": "none"
+      },
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "scenes": [
+        "desert-camp",
+        "badr-valley",
+        "uhud-mountain",
+        "hunayn-valley"
+      ],
+      "validation": {
+        "gltf": "pass",
+        "checkedAt": "2026-12-16T13:45:00Z",
+        "notes": "GLB-017 desert rock formation; 359k→3.2k tris; generic rock detail, not surveyed geography. Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
+      }
+    },
+    {
+      "id": "market-stall-striped",
+      "assetClass": "prop",
+      "lifecycle": "candidate",
+      "format": "glb",
+      "file": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+      "sourceFile": "incoming-20261216/20261216102124_fa831c2a.glb",
+      "sha256": "4edf4548797fcd20788a744ca1be9a74dd2c74c2b43fac335447bc9d988ab027",
+      "sourceSha256": "2cae232aa3d488fa63cfbd00ec752b398d41814484dbd2dfb256d8d0f77a10a8",
+      "bytes": 153600,
+      "sourceBytes": 60867964,
+      "triangles": 7584,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 2.5,
+      "unitScale": "meters",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-003); optimized with gltf-transform 4.5.1",
+      "species": null,
+      "provenance": {
+        "provider": "owner-provided-free-source (OWNER_ATTESTED 2026-12-16)",
+        "model": null,
+        "taskId": null,
+        "sourceUrl": null,
+        "acquiredAt": "2026-12-16",
+        "toolVersions": {
+          "gltf-transform": "4.5.1"
+        }
+      },
+      "derivedFrom": null,
+      "collider": {
+        "type": "none"
+      },
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "scenes": [
+        "desert-camp",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes"
+      ],
+      "validation": {
+        "gltf": "pass",
+        "checkedAt": "2026-12-16T13:45:00Z",
+        "notes": "GLB-003 striped market stall with pottery; 1.99M→7.6k tris. Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
+      }
     }
   ]
 }

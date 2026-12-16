@@ -1,0 +1,42 @@
+{
+  "sceneId": "madinah-closing",
+  "loadMs": 186257,
+  "stats": {
+    "humans": 2,
+    "horses": 0,
+    "camels": 0,
+    "otherAnimals": 0,
+    "activeEntities": 2,
+    "visibleEntities": 2,
+    "animatedEntities": 0,
+    "drawCalls": 182,
+    "triangles": 300686,
+    "fps": null,
+    "frameTimeMs": null,
+    "activeAnimationMixers": 0,
+    "qualityTier": "medium",
+    "assetFailures": 0,
+    "paused": false,
+    "reducedMotion": false,
+    "activePresets": [
+      "closing"
+    ],
+    "developmentFallbacks": 2,
+    "policy": "anonymous-contextual",
+    "distantGatheringSilhouettes": 0,
+    "distantGatheringId": null
+  },
+  "audio": {
+    "state": "running",
+    "currentZone": "zone-madinah-closing",
+    "activeOneShots": 0,
+    "unlocked": false,
+    "sceneId": "madinah-closing",
+    "bedAssetId": "aud.bed.wind_soft",
+    "sensoryReduced": false,
+    "yielding": false,
+    "activeLayers": 0,
+    "emitterCap": 5
+  },
+  "audioLayers": []
+}

@@ -58,6 +58,16 @@ const SOURCE_TRIANGLES: Record<string, number> = {
   goat: 9316,
   sheep: 6637,
   "date-palm": 27875,
+  // Screened incoming batch (2026-12-16) — processed triangle counts recorded in
+  // docs/evidence/witness-eye-20261216/asset-audit/processing.json.
+  "bedouin-tent": 5554,
+  "camel-dromedary-lowpoly": 14742,
+  "black-horse": 14279,
+  "oasis-trading-post": 23894,
+  "market-stall-carved": 2752,
+  "arabian-market": 10968,
+  "desert-rock-formation": 3221,
+  "market-stall-striped": 7584,
 };
 
 interface GlbHeader {
@@ -101,7 +111,7 @@ describe("living-world asset manifest", () => {
   it("is valid, versioned and sourced from staging", () => {
     assert.equal(manifest.version, 1);
     assert.equal(manifest.source, "world-experience-staging");
-    assert.equal(manifest.assets.length, 7);
+    assert.equal(manifest.assets.length, 15);
     for (const asset of manifest.assets) {
       assert.match(asset.file, /^\/assets\/3d\/living-world\//, "local file path only");
       assert.doesNotMatch(asset.file, /^(K:|http)/, "no drive letter or external URL");
@@ -171,7 +181,7 @@ describe("living-world asset manifest", () => {
   it("carries the no-prophet scene-safety policy", () => {
     for (const asset of manifest.assets) {
       assert.equal(asset.religiousSafety, "NO_PROPHET_DEPICTION");
-      assert.match(asset.attribution, /NVIDIA TRELLIS/);
+      assert.match(asset.attribution, /NVIDIA TRELLIS|Owner-attested/);
     }
   });
 

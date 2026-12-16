@@ -58,6 +58,7 @@ import {
 import { art } from "@/visual-golden/mock/art";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
+import { SeerahRealismLayer } from "@/visual-golden/components/seerah/SeerahRealismLayer";
 import {
   CHAPTERS,
   SEERAH_CONTENT_STATUS,
@@ -404,6 +405,7 @@ export function SeerahPage() {
       dir="rtl"
       lang="ar"
     >
+      <SeerahRealismLayer profileId={`chapter-${chapter.id}`} reducedMotion={effectiveMotion === "reduced"} />
       {/* ================= HERO ================= */}
       <header className={styles.hero} data-visual="seerah-hero">
         <img

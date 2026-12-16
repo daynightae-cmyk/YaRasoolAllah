@@ -1,0 +1,11 @@
+khaybar-oasis: ok 243287ms policy=anonymous-contextual humans=3 camels=0 horses=0 other=6 total=undefined distant=0 quality=medium drawCalls=237 interactions=4 errs=0
+hunayn-valley: ok 140746ms policy=anonymous-contextual humans=2 camels=0 horses=0 other=0 total=undefined distant=0 quality=medium drawCalls=140 interactions=3 errs=0
+tabuk-plain: ok 154090ms policy=anonymous-contextual humans=2 camels=1 horses=1 other=0 total=undefined distant=0 quality=medium drawCalls=146 interactions=3 errs=0
+makkah-fath: ok 142175ms policy=anonymous-contextual humans=6 camels=1 horses=0 other=3 total=undefined distant=13 quality=medium drawCalls=246 interactions=3 errs=0
+makkah-dwellings: ok 166595ms policy=anonymous-contextual humans=4 camels=0 horses=0 other=2 total=undefined distant=0 quality=medium drawCalls=204 interactions=3 errs=0
+makkah-lanes: ok 180613ms policy=anonymous-contextual humans=4 camels=0 horses=0 other=3 total=undefined distant=0 quality=medium drawCalls=233 interactions=3 errs=0
+arafat-plain: ok 268665ms policy=anonymous-contextual humans=1 camels=0 horses=0 other=5 total=undefined distant=17 quality=medium drawCalls=159 interactions=3 errs=1
+madinah-closing: ok 145145ms policy=anonymous-contextual humans=0 camels=0 horses=0 other=0 total=undefined distant=0 quality=medium drawCalls=180 interactions=3 errs=0
+
+SUMMARY scenes=15 ok=15 failed=0
+EXIT=0

@@ -8,10 +8,16 @@ import { AmbientEntityFactory, type AmbientVisual } from "./AmbientEntityFactory
 import { OptionalAmbientAssetLoader, disposeAmbientAsset } from "./AmbientAssetLoader";
 import { AmbientSpatialIndex, NavGrid } from "./AmbientNavigation";
 import { AmbientPerformanceBudget } from "./AmbientPerformanceBudget";
+import { createAmbientPresetDefinitions } from "./AmbientPresetRegistry";
 import {
-  applySeerahNoPeoplePolicy,
-  createAmbientPresetDefinitions,
-} from "./AmbientPresetRegistry";
+  applySeerahPopulationPolicy,
+  createScenePopulationDefinitions,
+  getDistantGathering,
+  getPopulationProfile,
+  hashSeed,
+  isInsideExcludedZone,
+} from "../population/PopulationRegistry";
+import type { PopulationTier, ScenePopulationProfile } from "../population/population-types";
 import type {
   AmbientAssetLoader,
   AmbientCrowdManagerContract,
@@ -41,6 +47,9 @@ interface RuntimeEntity {
   distance: number;
   /** True when this entity earned one of the bounded detail slots. */
   detailAllowed: boolean;
+  /** Quality gate and active-radius gate are tracked separately (hysteresis). */
+  qualityEnabled: boolean;
+  withinActiveRadius: boolean;
 }
 
 export interface AmbientCrowdManagerOptions {
@@ -103,6 +112,11 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
   private farAccumulator = 0;
   private frameTimeMs: number | null = null;
   private fps: number | null = null;
+  private readonly profile: ScenePopulationProfile | null;
+  private populationTier: PopulationTier;
+  private gatheringGroup: THREE.Group | null = null;
+  private gatheringCount = 0;
+  private gatheringSpecId: string | null = null;
 
   constructor(options: AmbientCrowdManagerOptions) {
     this.sceneConfig = options.sceneConfig;
@@ -118,6 +132,8 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     const tier = options.context.graphicsTier;
     this.performance = new AmbientPerformanceBudget(tier === "high" ? "high" : tier === "low" ? "low" : "medium");
     this.appliedQuality = this.performance.getQuality();
+    this.profile = getPopulationProfile(options.sceneConfig.id);
+    this.populationTier = tier === "high" ? "desktop-high" : tier === "low" ? "mobile-low" : "balanced";
     this.root.name = "anonymous-ambient-world-life";
     this.root.userData.developmentFallbacksAreNotFinalAssets = true;
   }
@@ -160,13 +176,15 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     if (!options.append) this.clearEntities();
     if (!options.append) this.activePresets.clear();
     this.activePresets.add(preset);
-    // Build the bounded high-density layout once, then change the active/LOD
-    // subset as quality moves. A later upgrade never needs a network refetch.
-    const definitions = this.sampleDefinitions(
-      applySeerahNoPeoplePolicy(
-        createAmbientPresetDefinitions(this.sceneConfig, preset, "high"),
-      ),
-    );
+    // Registered worlds use the anonymous-contextual population profile
+    // (landmark activity zones + authored routes + animals). Unregistered
+    // scenes (tests / custom configs) keep the legacy preset layout with no
+    // humans, because no population profile has approved them.
+    const definitions = this.profile
+      ? this.sampleDefinitions(createScenePopulationDefinitions(this.sceneConfig, this.populationTier))
+      : this.sampleDefinitions(
+          createAmbientPresetDefinitions(this.sceneConfig, preset, "high").filter((d) => d.kind !== "human"),
+        );
     let cursor = 0;
     const workers = Array.from({ length: Math.min(3, definitions.length) }, async () => {
       while (cursor < definitions.length && !this.disposed && generation === this.generation) {
@@ -183,6 +201,133 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
       // Async population can finish after the one reduced-motion frame.
       this.context.invalidate();
     }
+  }
+
+  /**
+   * Primary entry point for registered worlds: spawn the scene population
+   * profile for the current device tier (deterministic by scene seed).
+   */
+  async spawnScenePopulation(tier?: PopulationTier): Promise<void> {
+    await this.initialize();
+    if (this.disposed || this.abort.signal.aborted || !this.profile) return;
+    if (tier) this.populationTier = tier;
+    const generation = ++this.generation;
+    this.clearEntities();
+    this.activePresets.clear();
+    const presetName = (this.profile.presets[0] ?? "camp") as AmbientPresetName;
+    this.activePresets.add(presetName);
+    const full = createScenePopulationDefinitions(this.sceneConfig, this.populationTier);
+    const definitions = this.sampleDefinitions(full);
+    let cursor = 0;
+    const workers = Array.from({ length: Math.min(3, definitions.length) }, async () => {
+      while (cursor < definitions.length && !this.disposed && generation === this.generation) {
+        const definition = definitions[cursor++];
+        await this.spawnOne(definition, generation);
+        if (cursor % 3 === 0) await Promise.resolve();
+      }
+    });
+    await Promise.all(workers);
+    if (!this.disposed && generation === this.generation) {
+      this.spawnDistantGathering();
+      this.applyQualityVisibility();
+      this.updateLOD(0.2);
+      this.context.invalidate();
+    }
+  }
+
+  /**
+   * Distant gathering layer (badr / uhud / khandaq / makkah-fath / arafat only):
+   * low silhouettes + tents on the horizon at ≥80–90 m. No weapons, no flags,
+   * no combat, no prominent individual, and nothing moves toward the visitor.
+   */
+  private spawnDistantGathering(): void {
+    if (this.gatheringGroup) {
+      this.gatheringGroup.removeFromParent();
+      this.gatheringGroup = null;
+    }
+    const spec = getDistantGathering(this.sceneConfig.id);
+    if (!spec) return;
+    const [minCount, maxCount] = spec.countRange[this.populationTier];
+    if (maxCount <= 0) return;
+    const count = Math.max(minCount, Math.round((minCount + maxCount) / 2));
+    const rng = (() => {
+      let value = hashSeed(`${spec.id}:${this.populationTier}`) >>> 0;
+      return () => {
+        value = (value + 0x6d2b79f5) >>> 0;
+        let t = value;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    })();
+    const half = Math.min(this.sceneConfig.bounds.width, this.sceneConfig.bounds.depth) / 2;
+    const distance = Math.min(Math.max(spec.distanceMeters[0], 80), half * 0.97);
+    const bearing = (spec.bearingDeg * Math.PI) / 180;
+    const dirX = Math.sin(bearing);
+    const dirZ = -Math.cos(bearing);
+    const perpX = -dirZ;
+    const perpZ = dirX;
+    const group = new THREE.Group();
+    group.name = `distant-gathering-${spec.id}`;
+    group.userData = {
+      distantGathering: spec.id,
+      kind: spec.kind,
+      distanceMeters: distance,
+      forbidden: spec.forbidden,
+      noProminentIndividual: true,
+    };
+    const geometry = new THREE.CapsuleGeometry(0.42, 1.05, 2, 6);
+    geometry.translate(0, 0.95, 0);
+    const material = new THREE.MeshStandardMaterial({ color: 0x4b4038, roughness: 1, metalness: 0 });
+    const mesh = new THREE.InstancedMesh(geometry, material, count);
+    mesh.name = `distant-silhouettes-${spec.id}`;
+    mesh.frustumCulled = false;
+    const dummy = new THREE.Object3D();
+    const rows = Math.max(2, Math.round(Math.sqrt(count / 2)));
+    for (let i = 0; i < count; i++) {
+      const row = Math.floor(i / Math.ceil(count / rows));
+      const col = i % Math.ceil(count / rows);
+      const rowOffset = row * 3.2;
+      const spread = (col - (Math.ceil(count / rows) - 1) / 2) * 3.4;
+      const jitter = (rng() - 0.5) * 1.2;
+      const x = dirX * (distance + rowOffset) + perpX * (spread + jitter);
+      const z = dirZ * (distance + rowOffset) + perpZ * (spread + jitter);
+      const clampedX = Math.max(-half * 0.99, Math.min(half * 0.99, x));
+      const clampedZ = Math.max(-half * 0.99, Math.min(half * 0.99, z));
+      const y = this.groundHeightAt(clampedX, clampedZ);
+      dummy.position.set(clampedX, y, clampedZ);
+      dummy.rotation.set(0, rng() * Math.PI * 2, 0);
+      // Equal-presence band: no single silhouette stands taller than the rest.
+      dummy.scale.setScalar(0.96 + rng() * 0.06);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    group.add(mesh);
+    if (spec.kind === "distant-camp" || spec.kind === "distant-ranks") {
+      const tentGeometry = new THREE.ConeGeometry(2.2, 2.6, 5);
+      tentGeometry.translate(0, 1.3, 0);
+      const tentMaterial = new THREE.MeshStandardMaterial({ color: 0x3d342c, roughness: 1 });
+      const tents = Math.max(2, Math.round(count / 6));
+      const tentMesh = new THREE.InstancedMesh(tentGeometry, tentMaterial, tents);
+      tentMesh.frustumCulled = false;
+      for (let i = 0; i < tents; i++) {
+        const spread = (i - (tents - 1) / 2) * 6.5;
+        const x = Math.max(-half * 0.99, Math.min(half * 0.99, dirX * (distance + 4.5) + perpX * spread));
+        const z = Math.max(-half * 0.99, Math.min(half * 0.99, dirZ * (distance + 4.5) + perpZ * spread));
+        dummy.position.set(x, this.groundHeightAt(x, z), z);
+        dummy.rotation.set(0, rng() * Math.PI, 0);
+        dummy.scale.setScalar(1);
+        dummy.updateMatrix();
+        tentMesh.setMatrixAt(i, dummy.matrix);
+      }
+      tentMesh.instanceMatrix.needsUpdate = true;
+      group.add(tentMesh);
+    }
+    this.context.scene.add(group);
+    this.gatheringGroup = group;
+    this.gatheringCount = count;
+    this.gatheringSpecId = spec.id;
   }
 
   /**
@@ -215,9 +360,18 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
   }
 
   private async spawnOne(definition: AmbientEntityDefinition, generation: number): Promise<void> {
-    // Defense in depth: the Seerah world must never instantiate human figures,
-    // even if a future preset or caller bypasses the governed definition filter.
-    if (definition.kind === "human") return;
+    // Policy gate (anonymous-contextual, owner directive 2026-12-16): humans
+    // require a passed religious review, a registered profile, and must stay
+    // outside excluded zones; the closing scene keeps them in the background.
+    if (definition.kind === "human") {
+      if (definition.religiousReview !== "PASS") return;
+      if (!this.profile) return;
+      if (isInsideExcludedZone(definition.position[0], definition.position[1], this.profile)) return;
+      if (this.profile.backgroundOnly) {
+        const minR = this.profile.backgroundMinRadius ?? 36;
+        if (Math.hypot(definition.position[0], definition.position[1]) < minR) return;
+      }
+    }
     const nav = this.navGrid;
     if (!nav || this.disposed) return;
     const requested = new THREE.Vector3(definition.position[0], 0, definition.position[1]);
@@ -268,9 +422,11 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
       lod: "culled",
       mixer,
       ownedAssetRoot: asset?.root ?? null,
-      radius: definition.kind === "bird" ? 0.1 : definition.kind === "sheep" || definition.kind === "goat" ? 0.32 : 0.72,
+      radius: definition.kind === "bird" ? 0.1 : definition.kind === "human" ? 0.36 : definition.kind === "sheep" || definition.kind === "goat" ? 0.32 : 0.72,
       distance: Infinity,
       detailAllowed: false,
+      qualityEnabled: true,
+      withinActiveRadius: true,
     };
     this.entities.push(entity);
     this.root.add(visual.root);
@@ -312,11 +468,11 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     for (const entity of this.entities) {
       if (!entity.enabled) continue;
       const { definition, visual } = entity;
-      const moving = definition.state === "walk" || definition.state === "march";
+      const moving = definition.state === "walk" || definition.state === "carry_walk";
       if (moving) this.updateMovement(entity, dt, player, playerVelocity);
       else entity.velocity.multiplyScalar(Math.max(0, 1 - dt * 8));
 
-      entity.animationPhase += dt * (definition.state === "march" ? 5 : 3.2);
+      entity.animationPhase += dt * (definition.state === "carry_walk" ? 3.6 : 3.2);
       entity.mixer?.update(dt);
       if (entity.lod === "detail") {
         this.animateDetail(entity);
@@ -356,7 +512,7 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
       return;
     }
 
-    const desiredSpeed = definition.speed * (definition.state === "march" ? 1.15 : 1);
+    const desiredSpeed = definition.speed * (definition.state === "carry_walk" ? 0.9 : 1);
     entity.desired.set((dx / distance) * desiredSpeed, 0, (dz / distance) * desiredSpeed);
     // Bounded local avoidance using adjacent spatial-hash buckets only.
     for (const neighbor of this.spatial.query(visual.root.position, 3.5)) {
@@ -419,14 +575,14 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
   private animateDetail(entity: RuntimeEntity): void {
     const { definition, visual } = entity;
     const phase = entity.animationPhase + definition.phase;
-    const moving = definition.state === "walk" || definition.state === "march";
+    const moving = definition.state === "walk" || definition.state === "carry_walk";
     const speed = Math.min(1, entity.velocity.length() / Math.max(0.1, definition.speed));
 
     // A rigged figure owns every joint: a camel paces, a horse nods, a human
     // swings the opposite arm. The generic limb pass below only drives the
     // figures that have no rig of their own.
     if (visual.animate) {
-      visual.animate(phase, speed, definition.state);
+      visual.animate(phase, speed, mapFigureState(definition.state));
     } else {
       for (let i = 0; i < visual.limbs.length; i++) {
         const limb = visual.limbs[i];
@@ -458,9 +614,15 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     // this ceiling a hundred-figure column would multiply the scene's draw
     // calls by ten the moment the visitor walked into it.
     const detailBudget = quality === "high" ? 32 : quality === "medium" ? 22 : 12;
+    // Spawn/despawn hysteresis around the profile's active radius: entities
+    // appear within activeRadius and only retire beyond 1.25× that radius.
+    const activeRadius = this.profile?.tiers[this.populationTier].activeRadiusMeters ?? 999;
     this.detailSelection.length = 0;
     for (const entity of this.entities) {
       entity.distance = entity.visual.root.position.distanceTo(player);
+      if (entity.distance <= activeRadius) entity.withinActiveRadius = true;
+      else if (entity.distance > activeRadius * 1.25) entity.withinActiveRadius = false;
+      entity.enabled = entity.qualityEnabled && entity.withinActiveRadius;
       entity.detailAllowed = false;
       if (entity.enabled && entity.distance <= detailDistance) this.detailSelection.push(entity);
     }
@@ -510,9 +672,10 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     this.appliedQuality = quality;
     for (let i = 0; i < this.entities.length; i++) {
       const entity = this.entities[i];
-      entity.enabled = quality === "high" ||
+      entity.qualityEnabled = quality === "high" ||
         quality === "medium" && i % 3 !== 2 ||
         quality === "low" && i % 3 === 0;
+      entity.enabled = entity.qualityEnabled && entity.withinActiveRadius;
       if (!entity.enabled) {
         entity.velocity.set(0, 0, 0);
         entity.visual.root.visible = false;
@@ -588,12 +751,14 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
       reducedMotion: this.reducedMotion,
       activePresets: [...this.activePresets],
       developmentFallbacks: fallbacks,
+      policy: this.profile?.policy ?? "no-profile",
+      distantGatheringSilhouettes: this.gatheringCount,
+      distantGatheringId: this.gatheringSpecId,
     };
   }
 
   /** Bounded diagnostic facts; available only through the opt-in world hook. */
-  getDiagnosticSnapshot(): {
-    navigation: { cellSize: number; columns: number; rows: number } | null;
+  getDiagnosticSnapshot(): {    navigation: { cellSize: number; columns: number; rows: number } | null;
     entities: Array<{ id: string; role: string; state: string; position: number[]; pathNodes: number; lod: string }>;
   } {
     return {
@@ -627,11 +792,39 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     this.generation++;
     this.abort.abort();
     this.clearEntities();
+    if (this.gatheringGroup) {
+      this.gatheringGroup.removeFromParent();
+      this.gatheringGroup.traverse((o) => {
+        if (o instanceof THREE.Mesh) {
+          o.geometry.dispose();
+          (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose());
+        }
+      });
+      this.gatheringGroup = null;
+    }
+    this.gatheringCount = 0;
+    this.gatheringSpecId = null;
     this.root.removeFromParent();
     for (const mesh of this.farMeshes.values()) mesh.dispose();
     this.farMeshes.clear();
     this.activePresets.clear();
     this.navGrid = null;
     this.factory.dispose();
+  }
+}
+
+/** Map the population vocabulary onto the procedural figure's pose states. */
+function mapFigureState(state: AmbientEntityDefinition["state"]): "idle" | "walk" | "gesture" | "work" | "rest" | "carry_walk" | "sit_read" | "work_garden" | "tend_animal" | "draw_water" {
+  switch (state) {
+    case "walk": return "walk";
+    case "carry_walk": return "carry_walk";
+    case "work": return "work";
+    case "work_garden": return "work_garden";
+    case "gesture": return "gesture";
+    case "sit_read": return "sit_read";
+    case "rest": return "rest";
+    case "tend_animal": return "tend_animal";
+    case "draw_water": return "draw_water";
+    default: return "idle";
   }
 }

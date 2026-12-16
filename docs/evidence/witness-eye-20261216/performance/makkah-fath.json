@@ -1,0 +1,42 @@
+{
+  "sceneId": "makkah-fath",
+  "loadMs": 142175,
+  "stats": {
+    "humans": 6,
+    "horses": 0,
+    "camels": 1,
+    "otherAnimals": 3,
+    "activeEntities": 10,
+    "visibleEntities": 10,
+    "animatedEntities": 1,
+    "drawCalls": 246,
+    "triangles": 277032,
+    "fps": 8.936550369650638,
+    "frameTimeMs": 111.9000015258789,
+    "activeAnimationMixers": 0,
+    "qualityTier": "medium",
+    "assetFailures": 0,
+    "paused": false,
+    "reducedMotion": false,
+    "activePresets": [
+      "market"
+    ],
+    "developmentFallbacks": 10,
+    "policy": "anonymous-contextual",
+    "distantGatheringSilhouettes": 13,
+    "distantGatheringId": "DISTANT_FATH"
+  },
+  "audio": {
+    "state": "running",
+    "currentZone": "zone-makkah-fath",
+    "activeOneShots": 0,
+    "unlocked": false,
+    "sceneId": "makkah-fath",
+    "bedAssetId": "aud.bed.wind_town",
+    "sensoryReduced": false,
+    "yielding": false,
+    "activeLayers": 0,
+    "emitterCap": 5
+  },
+  "audioLayers": []
+}

@@ -8,8 +8,10 @@
 import type * as THREE from "three";
 import type { WorldCollisionShape } from "../world-types";
 
-export type AmbientPresetName = "market" | "camp" | "caravan" | "march";
-export type AmbientBehaviorState = "idle" | "walk" | "gesture" | "work" | "rest" | "march";
+export type AmbientPresetName = "market" | "camp" | "caravan" | "march" | "oasis" | "visitor" | "closing";
+export type AmbientBehaviorState =
+  | "idle" | "walk" | "gesture" | "work" | "rest"
+  | "carry_walk" | "work_garden" | "sit_read" | "tend_animal" | "draw_water";
 export type AmbientQualityTier = "low" | "medium" | "high";
 export type AmbientEntityKind = "human" | "horse" | "camel" | "sheep" | "goat" | "bird";
 
@@ -22,9 +24,21 @@ export type AmbientRole =
   | "water_carrier"
   | "shepherd"
   | "caravan_worker"
-  | "infantry_unit"
-  | "cavalry_unit"
-  | "animal";
+  | "animal"
+  // Anonymous contextual roles (owner directive 2026-12-16). Functional only.
+  | "traveller"
+  | "caravan_guide"
+  | "camel_driver"
+  | "herder"
+  | "gardener"
+  | "scribe"
+  | "student"
+  | "resident"
+  | "camp_attendant"
+  | "cook"
+  | "gatekeeper"
+  | "visitor"
+  | "mosque_visitor";
 
 export interface AmbientEntityDefinition {
   /** Stable neutral id, for example ambient_merchant_001. */
@@ -39,7 +53,7 @@ export interface AmbientEntityDefinition {
   speed: number;
   scale: number;
   phase: number;
-  /** Optional licensed production asset. No sacred-personality mapping. */
+  /** Optional inspected production asset. No sacred-personality mapping. */
   asset?: {
     url: string;
     provenance: string;
@@ -47,6 +61,16 @@ export interface AmbientEntityDefinition {
     /** Explicit editorial check that the asset is anonymous/non-sacred. */
     anonymousReview: true;
   };
+  /** Witness Eye: zone / landmark provenance + honest motion mode. */
+  zoneId?: string;
+  landmarkId?: string;
+  motionMode?: "static" | "procedural-sway" | "procedural-rig" | "rigged-loop" | "rigged-fsm";
+  surface?: "sand" | "gravel" | "rock" | "mud" | "stone" | "wood" | "soil";
+  species?: string;
+  /** Policy gate: human definitions must carry a passed religious review. */
+  religiousReview?: "PASS" | "REQUIRED" | "REJECT";
+  /** Set only when the entity is intended as a quiet background/edge presence. */
+  backgroundOnly?: boolean;
 }
 
 export interface AmbientStats {
@@ -68,6 +92,10 @@ export interface AmbientStats {
   reducedMotion: boolean;
   activePresets: AmbientPresetName[];
   developmentFallbacks: number;
+  /** Witness Eye — honest population policy + distant gathering diagnostics. */
+  policy?: string;
+  distantGatheringSilhouettes?: number;
+  distantGatheringId?: string | null;
 }
 
 export interface AmbientAssetResult {

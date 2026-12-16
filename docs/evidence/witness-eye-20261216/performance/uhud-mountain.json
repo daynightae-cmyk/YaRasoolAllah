@@ -1,0 +1,42 @@
+{
+  "sceneId": "uhud-mountain",
+  "loadMs": 177599,
+  "stats": {
+    "humans": 2,
+    "horses": 1,
+    "camels": 1,
+    "otherAnimals": 1,
+    "activeEntities": 5,
+    "visibleEntities": 5,
+    "animatedEntities": 1,
+    "drawCalls": 263,
+    "triangles": 229991,
+    "fps": 3.2441199521470527,
+    "frameTimeMs": 308.25000762939453,
+    "activeAnimationMixers": 0,
+    "qualityTier": "medium",
+    "assetFailures": 0,
+    "paused": false,
+    "reducedMotion": false,
+    "activePresets": [
+      "caravan"
+    ],
+    "developmentFallbacks": 5,
+    "policy": "anonymous-contextual",
+    "distantGatheringSilhouettes": 8,
+    "distantGatheringId": "DISTANT_UHUD"
+  },
+  "audio": {
+    "state": "running",
+    "currentZone": "zone-uhud-mountain",
+    "activeOneShots": 0,
+    "unlocked": false,
+    "sceneId": "uhud-mountain",
+    "bedAssetId": "aud.bed.wind_mountain",
+    "sensoryReduced": false,
+    "yielding": false,
+    "activeLayers": 0,
+    "emitterCap": 5
+  },
+  "audioLayers": []
+}

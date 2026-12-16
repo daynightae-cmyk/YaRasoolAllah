@@ -1,0 +1,6032 @@
+{
+  "generatedAt": "2026-12-16T10:45:39.874Z",
+  "total": {
+    "scenes": 15,
+    "landmarks": 75,
+    "audioZones": 20,
+    "interactions": 54,
+    "exits": 45,
+    "paths": 87,
+    "props": 6,
+    "livingProps": 55,
+    "lifeEntities": 51,
+    "importedProps": 2,
+    "audioZoneIds": [
+      "ambience-camp",
+      "ambience-desert-wind",
+      "ambience-market"
+    ],
+    "landmarkKinds": {
+      "waypoint-cairn": 12,
+      "market-stalls": 10,
+      "palm-grove": 11,
+      "rock-outcrop": 20,
+      "mud-wall": 8,
+      "mosque-arcade": 2,
+      "library-portico": 2,
+      "street-props": 7,
+      "cave-entrance": 1,
+      "oasis-pool": 1,
+      "stone-fortress": 1
+    },
+    "perScene": [
+      {
+        "id": "desert-camp",
+        "landmarks": 6,
+        "interactions": 5,
+        "audioZones": 3,
+        "exits": 14,
+        "paths": 9,
+        "lifeEntities": 10,
+        "livingProps": 10
+      },
+      {
+        "id": "badr-valley",
+        "landmarks": 5,
+        "interactions": 4,
+        "audioZones": 2,
+        "exits": 2,
+        "paths": 4,
+        "lifeEntities": 9,
+        "livingProps": 5
+      },
+      {
+        "id": "uhud-mountain",
+        "landmarks": 3,
+        "interactions": 4,
+        "audioZones": 1,
+        "exits": 2,
+        "paths": 4,
+        "lifeEntities": 4,
+        "livingProps": 1
+      },
+      {
+        "id": "khandaq-trench",
+        "landmarks": 3,
+        "interactions": 4,
+        "audioZones": 1,
+        "exits": 2,
+        "paths": 4,
+        "lifeEntities": 2,
+        "livingProps": 1
+      },
+      {
+        "id": "madinah-walk",
+        "landmarks": 25,
+        "interactions": 4,
+        "audioZones": 2,
+        "exits": 4,
+        "paths": 31,
+        "lifeEntities": 11,
+        "livingProps": 9
+      },
+      {
+        "id": "hira-cave",
+        "landmarks": 3,
+        "interactions": 4,
+        "audioZones": 1,
+        "exits": 2,
+        "paths": 4,
+        "lifeEntities": 0,
+        "livingProps": 0
+      },
+      {
+        "id": "hijrah-road",
+        "landmarks": 5,
+        "interactions": 5,
+        "audioZones": 2,
+        "exits": 3,
+        "paths": 7,
+        "lifeEntities": 4,
+        "livingProps": 6
+      },
+      {
+        "id": "khaybar-oasis",
+        "landmarks": 4,
+        "interactions": 3,
+        "audioZones": 1,
+        "exits": 2,
+        "paths": 3,
+        "lifeEntities": 2,
+        "livingProps": 6
+      },
+      {
+        "id": "hunayn-valley",
+        "landmarks": 3,
+        "interactions": 3,
+        "audioZones": 1,
+        "exits": 2,
+        "paths": 3,
+        "lifeEntities": 1,
+        "livingProps": 1
+      },
+      {
+        "id": "tabuk-plain",
+        "landmarks": 3,
+        "interactions": 3,
+        "audioZones": 1,
+        "exits": 2,
+        "paths": 3,
+        "lifeEntities": 1,
+        "livingProps": 3
+      },
+      {
+        "id": "makkah-fath",
+        "landmarks": 3,
+        "interactions": 3,
+        "audioZones": 1,
+        "exits": 2,
+        "paths": 3,
+        "lifeEntities": 2,
+        "livingProps": 3
+      },
+      {
+        "id": "makkah-dwellings",
+        "landmarks": 3,
+        "interactions": 3,
+        "audioZones": 1,
+        "exits": 2,
+        "paths": 3,
+        "lifeEntities": 2,
+        "livingProps": 2
+      },
+      {
+        "id": "makkah-lanes",
+        "landmarks": 3,
+        "interactions": 3,
+        "audioZones": 1,
+        "exits": 2,
+        "paths": 3,
+        "lifeEntities": 1,
+        "livingProps": 2
+      },
+      {
+        "id": "arafat-plain",
+        "landmarks": 3,
+        "interactions": 3,
+        "audioZones": 1,
+        "exits": 2,
+        "paths": 3,
+        "lifeEntities": 1,
+        "livingProps": 4
+      },
+      {
+        "id": "madinah-closing",
+        "landmarks": 3,
+        "interactions": 3,
+        "audioZones": 1,
+        "exits": 2,
+        "paths": 3,
+        "lifeEntities": 1,
+        "livingProps": 2
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "desert-camp",
+      "nameAr": "درب الصحراء ومعسكر القوافل",
+      "canonicalRef": {
+        "chapterId": "hijra-to-madinah",
+        "eventId": "arrival-quba"
+      },
+      "biome": "dunes",
+      "bounds": {
+        "width": 200,
+        "depth": 200,
+        "height": 50
+      },
+      "seed": 20261122,
+      "entryPosition": [
+        0,
+        2,
+        70
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "ممر صحراوي يربط بين بيئات السيرة، ومعسكر قوافل على جانب الطريق.",
+      "disclosureAr": "بيئة صحراوية ومعسكر قوافل ثلاثية الأبعاد تفسيرية — تضاريس عامة، عمارة غير موثقة، لا تجسيد لأي شخصية تاريخية.",
+      "landmarks": [
+        {
+          "id": "lm-camp-junction",
+          "kind": "waypoint-cairn",
+          "nameAr": "ملتقى درب الصحراء",
+          "position": [
+            2,
+            2,
+            12
+          ],
+          "radius": 1.2
+        },
+        {
+          "id": "lm-camp-market",
+          "kind": "market-stalls",
+          "nameAr": "سوق المعسكر",
+          "position": [
+            -17,
+            2,
+            18
+          ],
+          "radius": 6,
+          "count": 3,
+          "yaw": 0.25
+        },
+        {
+          "id": "lm-camp-grove",
+          "kind": "palm-grove",
+          "nameAr": "نخيل المعسكر",
+          "position": [
+            26,
+            2,
+            -16
+          ],
+          "radius": 13,
+          "count": 6
+        },
+        {
+          "id": "lm-camp-outcrop",
+          "kind": "rock-outcrop",
+          "nameAr": "صخرة المعسكر",
+          "position": [
+            -42,
+            2,
+            -12
+          ],
+          "radius": 8,
+          "count": 6
+        },
+        {
+          "id": "lm-desert-fore-east",
+          "kind": "rock-outcrop",
+          "nameAr": "الصف-east الصخري",
+          "position": [
+            5.5,
+            2,
+            58
+          ],
+          "radius": 4,
+          "count": 4
+        },
+        {
+          "id": "lm-desert-fore-west",
+          "kind": "rock-outcrop",
+          "nameAr": "الصف الغربي الصخري",
+          "position": [
+            -4.5,
+            2,
+            62
+          ],
+          "radius": 3.6,
+          "count": 5
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-camp",
+          "ambienceId": "ambience-camp",
+          "priority": 10,
+          "fadeDistance": 15,
+          "center": [
+            0,
+            7.5,
+            10
+          ],
+          "min": [
+            -30,
+            0,
+            -10
+          ],
+          "max": [
+            30,
+            15,
+            30
+          ]
+        },
+        {
+          "id": "zone-desert",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -100,
+            0,
+            -100
+          ],
+          "max": [
+            100,
+            20,
+            100
+          ]
+        },
+        {
+          "id": "zone-market",
+          "ambienceId": "ambience-market",
+          "priority": 5,
+          "fadeDistance": 10,
+          "center": [
+            0,
+            7.5,
+            30
+          ],
+          "min": [
+            -20,
+            0,
+            10
+          ],
+          "max": [
+            20,
+            15,
+            50
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-camp",
+          "kind": "info",
+          "labelAr": "معسكر القوافل",
+          "descriptionAr": "موقع استراحة للقوافل التجارية على درب الهجرة؛ خيام بسيطة، آبار ماء، وحراسة ليلية. لا تصوير للأشخاص.",
+          "position": [
+            -5,
+            2,
+            5
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "chapter",
+            "id": "hijra-to-madinah"
+          }
+        },
+        {
+          "id": "info-well",
+          "kind": "info",
+          "labelAr": "بئر الماء",
+          "descriptionAr": "مصدر ماء حيوي على طريق القوافل؛ الآبار في المصادر تحدد محطات الطريق. لا تصوير تاريخي دقيق.",
+          "position": [
+            12,
+            2,
+            8
+          ],
+          "radius": 2.5,
+          "targetRef": {
+            "type": "atlas",
+            "id": "قباء"
+          }
+        },
+        {
+          "id": "info-tent-merchant",
+          "kind": "info",
+          "labelAr": "خيمة تاجر",
+          "descriptionAr": "خيمة تاجر القوافل تحمل بضائع الحجاز؛ الحياة التجارية موثقة في المصادر. لا تجسيد لشخصيات محددة.",
+          "position": [
+            -15,
+            2,
+            15
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "database",
+            "id": "bahira"
+          }
+        },
+        {
+          "id": "info-caravan",
+          "kind": "info",
+          "labelAr": "قافلة قادمة",
+          "descriptionAr": "قافلة تصل من الشمال تحمل الزاد والمتاع؛ حركة القوافل تشرح السياق الاقتصادي للسيرة.",
+          "position": [
+            20,
+            2,
+            -10
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "establishing-state"
+          }
+        },
+        {
+          "id": "info-guide",
+          "kind": "info",
+          "labelAr": "دلال الطريق",
+          "descriptionAr": "مرشد خبير بطرق الصحراء؛ الدلالة مهنة موثقة في عصر الرسالة. لا تمثيل لشخص بعينه.",
+          "position": [
+            -25,
+            2,
+            -20
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "database",
+            "id": "cave-thawr"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            -80
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "hijra-to-madinah"
+          }
+        },
+        {
+          "id": "gate-to-hira-cave",
+          "labelAr": "بوابة غار حراء",
+          "position": [
+            -58,
+            2,
+            56
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "hira-cave"
+          }
+        },
+        {
+          "id": "gate-to-badr-valley",
+          "labelAr": "بوابة وادي بدر",
+          "position": [
+            -58,
+            2,
+            -56
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "badr-valley"
+          }
+        },
+        {
+          "id": "gate-to-uhud-mountain",
+          "labelAr": "بوابة جبل أحد",
+          "position": [
+            58,
+            2,
+            -56
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "uhud-mountain"
+          }
+        },
+        {
+          "id": "gate-to-madinah-walk",
+          "labelAr": "بوابة المدينة الأولى",
+          "position": [
+            58,
+            2,
+            56
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "madinah-walk"
+          }
+        },
+        {
+          "id": "gate-to-hijrah-road",
+          "labelAr": "بوابة درب الهجرة",
+          "position": [
+            0,
+            2,
+            -58
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "hijrah-road"
+          }
+        },
+        {
+          "id": "gate-to-khaybar-oasis",
+          "labelAr": "بوابة واحة خيبر",
+          "position": [
+            70,
+            2,
+            70
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "khaybar-oasis"
+          }
+        },
+        {
+          "id": "gate-to-hunayn-valley",
+          "labelAr": "بوابة وادي حنين",
+          "position": [
+            -70,
+            2,
+            70
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "hunayn-valley"
+          }
+        },
+        {
+          "id": "gate-to-tabuk-plain",
+          "labelAr": "بوابة سهل تبوك",
+          "position": [
+            70,
+            2,
+            -70
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "tabuk-plain"
+          }
+        },
+        {
+          "id": "gate-to-makkah-fath",
+          "labelAr": "بوابة مكة الفتح",
+          "position": [
+            -70,
+            2,
+            -70
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "makkah-fath"
+          }
+        },
+        {
+          "id": "gate-to-makkah-dwellings",
+          "labelAr": "بوابة مساكن مكة",
+          "position": [
+            90,
+            2,
+            90
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "makkah-dwellings"
+          }
+        },
+        {
+          "id": "gate-to-makkah-lanes",
+          "labelAr": "بوابة أزقة مكة",
+          "position": [
+            -90,
+            2,
+            90
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "makkah-lanes"
+          }
+        },
+        {
+          "id": "gate-to-arafat-plain",
+          "labelAr": "بوابة سهل عرفات",
+          "position": [
+            90,
+            2,
+            -90
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "arafat-plain"
+          }
+        },
+        {
+          "id": "gate-to-madinah-closing",
+          "labelAr": "بوابة ختام المدينة",
+          "position": [
+            -90,
+            2,
+            -90
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "madinah-closing"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              0,
+              40
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              0,
+              -20
+            ],
+            [
+              0,
+              -58
+            ],
+            [
+              0,
+              -80
+            ]
+          ],
+          "width": 4.2
+        },
+        {},
+        {},
+        {},
+        {},
+        {
+          "points": [
+            [
+              0,
+              10
+            ],
+            [
+              -8,
+              14
+            ],
+            [
+              -15,
+              15
+            ]
+          ],
+          "kind": "footpath"
+        },
+        {
+          "points": [
+            [
+              0,
+              10
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              12,
+              8
+            ]
+          ],
+          "kind": "footpath"
+        },
+        {},
+        {
+          "points": [
+            [
+              -15,
+              15
+            ],
+            [
+              -20,
+              -4
+            ],
+            [
+              -25,
+              -20
+            ]
+          ],
+          "kind": "footpath"
+        }
+      ],
+      "props": [
+        {
+          "id": "prop-well-camp",
+          "type": "well",
+          "position": [
+            12,
+            2,
+            8
+          ]
+        },
+        {
+          "id": "prop-fire-camp",
+          "type": "campfire",
+          "position": [
+            2,
+            2,
+            16
+          ]
+        }
+      ],
+      "livingProps": [
+        {
+          "id": "lp-camp-camel",
+          "kind": "camel-dromedary",
+          "position": [
+            16,
+            2,
+            -6
+          ],
+          "yaw": 2.1
+        },
+        {
+          "id": "lp-camp-sheep-1",
+          "kind": "sheep",
+          "position": [
+            21,
+            2,
+            -21
+          ],
+          "yaw": 0.8
+        },
+        {
+          "id": "lp-camp-sheep-2",
+          "kind": "sheep",
+          "position": [
+            -27,
+            2,
+            25
+          ],
+          "yaw": 2.9
+        },
+        {
+          "id": "lp-camp-goat",
+          "kind": "goat",
+          "position": [
+            -31,
+            2,
+            31
+          ],
+          "yaw": 1.2
+        },
+        {
+          "id": "lp-camp-palm-1",
+          "kind": "date-palm",
+          "position": [
+            25,
+            2,
+            -13
+          ],
+          "yaw": 0.4
+        },
+        {
+          "id": "lp-camp-palm-2",
+          "kind": "date-palm",
+          "position": [
+            31,
+            2,
+            -21
+          ],
+          "yaw": 2.6
+        },
+        {
+          "id": "lp-camp-tent",
+          "kind": "bedouin-tent",
+          "position": [
+            -10,
+            2,
+            23
+          ],
+          "yaw": 0.4
+        },
+        {
+          "id": "lp-camp-camel-lowpoly",
+          "kind": "camel-dromedary-lowpoly",
+          "position": [
+            19,
+            2,
+            -11
+          ],
+          "yaw": 2.6
+        },
+        {
+          "id": "lp-camp-stall-striped",
+          "kind": "market-stall-striped",
+          "position": [
+            -23,
+            2,
+            14
+          ],
+          "yaw": 0.25
+        },
+        {
+          "id": "lp-camp-rock",
+          "kind": "desert-rock-formation",
+          "position": [
+            -44,
+            2,
+            -15
+          ],
+          "yaw": 1.1
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "camel-1",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "camel-2",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "camel-3",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "tent-1",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "tent-2",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "tent-3",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "awning-1",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "awning-2",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "palm-1",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "palm-2",
+          "kind": null,
+          "position": null
+        }
+      ],
+      "importedProps": []
+    },
+    {
+      "id": "badr-valley",
+      "nameAr": "وادي بدر",
+      "canonicalRef": {
+        "chapterId": "battles-conquests",
+        "eventId": "badr"
+      },
+      "biome": "wadi",
+      "bounds": {
+        "width": 180,
+        "depth": 180,
+        "height": 40
+      },
+      "seed": 20261123,
+      "entryPosition": [
+        0,
+        2,
+        48
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "وادي بين تلال رملية، وماء قريب، ومروج نخيل؛ مشهد تأملي لسياق غزوة بدر الكبرى كما تصفه المصادر، بلا قتال ولا استعراض عسكري. إعادة بناء فنية تقريبية غير موثقة.",
+      "disclosureAr": "بيئة وادٍ ثلاثية الأبعاد تفسيرية لبدر — إعادة بناء فنية تقريبية غير موثقة؛ حياة يومية بشرية مجهولة الهوية (بلا أسماء ولا تمثيل لأي شخصية)، وكتل/ظلال بعيدة على الأفق (≥90م) بلا قتال ولا دماء ولا أسلحة مستعرضة ولا رايات ولا فرد بارز؛ لا تجسيد ولا تشبيه ولا ظل/نور/رمز للنبي ﷺ أو الأنبياء؛ التفاصيل المعمارية والأدوات للسياق فقط.",
+      "landmarks": [
+        {
+          "id": "lm-badr-marker",
+          "kind": "waypoint-cairn",
+          "nameAr": "دليل وادي بدر",
+          "position": [
+            3,
+            2,
+            2
+          ],
+          "radius": 1.3
+        },
+        {
+          "id": "lm-badr-grove",
+          "kind": "palm-grove",
+          "nameAr": "نخيل وادي بدر",
+          "position": [
+            -26,
+            2,
+            30
+          ],
+          "radius": 12,
+          "count": 5
+        },
+        {
+          "id": "lm-badr-outcrop",
+          "kind": "rock-outcrop",
+          "nameAr": "صخر وادي بدر",
+          "position": [
+            26,
+            2,
+            -26
+          ],
+          "radius": 9,
+          "count": 7
+        },
+        {
+          "id": "lm-badr-fore-east",
+          "kind": "rock-outcrop",
+          "nameAr": "الصف الشرقي ببدر",
+          "position": [
+            13,
+            2,
+            28
+          ],
+          "radius": 4.5,
+          "count": 5
+        },
+        {
+          "id": "lm-badr-fore-west",
+          "kind": "rock-outcrop",
+          "nameAr": "الصف الغربي ببدر",
+          "position": [
+            -15,
+            2,
+            21
+          ],
+          "radius": 3.6,
+          "count": 4
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-badr-desert",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -90,
+            0,
+            -90
+          ],
+          "max": [
+            90,
+            20,
+            90
+          ]
+        },
+        {
+          "id": "zone-badr-valley",
+          "ambienceId": "ambience-camp",
+          "priority": 5,
+          "fadeDistance": 15,
+          "center": [
+            0,
+            7.5,
+            0
+          ],
+          "min": [
+            -20,
+            0,
+            -20
+          ],
+          "max": [
+            20,
+            15,
+            20
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-badr-hill",
+          "kind": "info",
+          "labelAr": "مطل العدوة",
+          "descriptionAr": "من المرتفع يُدرك معنى «العدوة الدنيا والقصوى» في وصف المصادر، دون نشر للجيوش.",
+          "position": [
+            -12,
+            5,
+            15
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "badr"
+          }
+        },
+        {
+          "id": "info-badr-valley",
+          "kind": "info",
+          "labelAr": "قاع الوادي",
+          "descriptionAr": "قاع رملي فيه مواضع آبار في المصادر؛ المشهد يشرح التضاريس فقط.",
+          "position": [
+            3,
+            2,
+            0
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "badr"
+          }
+        },
+        {
+          "id": "info-badr-wells",
+          "kind": "info",
+          "labelAr": "جهة الآبار (تخطيطي)",
+          "descriptionAr": "منخفضات توحي بمواضع الماء التي ورد ذكرها؛ الترتيب الزمني في الخط الزمني.",
+          "position": [
+            8,
+            2,
+            -15
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "badr"
+          }
+        },
+        {
+          "id": "info-badr-rain",
+          "kind": "narrative",
+          "labelAr": "مطر ليلة بدر",
+          "descriptionAr": "المصادر تذكر مطرًا ليلة المعركة ثبت به الأقدام؛ تأثير بيئي توضيحي فقط.",
+          "position": [
+            -5,
+            2,
+            -5
+          ],
+          "radius": 2.5,
+          "targetRef": {
+            "type": "database",
+            "id": "badr"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            75
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "event",
+            "id": "badr"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            -70,
+            2,
+            -66
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              48
+            ],
+            [
+              0,
+              20
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              8,
+              -15
+            ],
+            [
+              0,
+              -40
+            ],
+            [
+              -35,
+              -58
+            ],
+            [
+              -70,
+              -66
+            ]
+          ],
+          "width": 4.4
+        },
+        {
+          "points": [
+            [
+              0,
+              48
+            ],
+            [
+              0,
+              62
+            ],
+            [
+              0,
+              75
+            ]
+          ],
+          "width": 3.2
+        },
+        {
+          "points": [
+            [
+              0,
+              20
+            ],
+            [
+              -6,
+              17
+            ],
+            [
+              -12,
+              15
+            ]
+          ],
+          "kind": "footpath"
+        },
+        {
+          "points": [
+            [
+              3,
+              0
+            ],
+            [
+              -1,
+              -3
+            ],
+            [
+              -5,
+              -5
+            ]
+          ],
+          "kind": "footpath"
+        }
+      ],
+      "props": [
+        {
+          "id": "prop-fire-badr",
+          "type": "campfire",
+          "position": [
+            -19,
+            0,
+            -6
+          ]
+        }
+      ],
+      "livingProps": [
+        {
+          "id": "lp-badr-horse",
+          "kind": "arabian-horse",
+          "position": [
+            -24,
+            2,
+            16
+          ],
+          "yaw": 1.1
+        },
+        {
+          "id": "lp-badr-camel",
+          "kind": "camel-dromedary",
+          "position": [
+            18,
+            2,
+            -14
+          ],
+          "yaw": 2.8
+        },
+        {
+          "id": "lp-badr-tent",
+          "kind": "bedouin-tent",
+          "position": [
+            -20,
+            2,
+            -10
+          ],
+          "yaw": 0.6
+        },
+        {
+          "id": "lp-badr-camel-lowpoly",
+          "kind": "camel-dromedary-lowpoly",
+          "position": [
+            -22,
+            2,
+            26
+          ],
+          "yaw": 2.2
+        },
+        {
+          "id": "lp-badr-rock",
+          "kind": "desert-rock-formation",
+          "position": [
+            24,
+            2,
+            -28
+          ],
+          "yaw": 0.3
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "camel-badr-1",
+          "kind": null,
+          "position": [
+            9,
+            0,
+            -8
+          ]
+        },
+        {
+          "id": "camel-badr-2",
+          "kind": null,
+          "position": [
+            -7,
+            0,
+            -20
+          ]
+        },
+        {
+          "id": "palm-badr-1",
+          "kind": null,
+          "position": [
+            -26,
+            0,
+            30
+          ]
+        },
+        {
+          "id": "palm-badr-2",
+          "kind": null,
+          "position": [
+            26,
+            0,
+            2
+          ]
+        },
+        {
+          "id": "palm-badr-3",
+          "kind": null,
+          "position": [
+            -28,
+            0,
+            -32
+          ]
+        },
+        {
+          "id": "tent-badr-1",
+          "kind": null,
+          "position": [
+            -21,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "tent-badr-2",
+          "kind": null,
+          "position": [
+            -16,
+            0,
+            -9
+          ]
+        },
+        {
+          "id": "palm-badr-4",
+          "kind": null,
+          "position": [
+            5.5,
+            0,
+            38
+          ]
+        },
+        {
+          "id": "palm-badr-5",
+          "kind": null,
+          "position": [
+            -4.5,
+            0,
+            33
+          ]
+        }
+      ],
+      "importedProps": [
+        {
+          "id": "badr-living-atlas",
+          "kind": "atlas-table",
+          "position": [
+            -14.5,
+            2,
+            -9.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uhud-mountain",
+      "nameAr": "جبل أحد",
+      "canonicalRef": {
+        "chapterId": "battles-conquests",
+        "eventId": "uhud"
+      },
+      "biome": "rocky-plain",
+      "bounds": {
+        "width": 160,
+        "depth": 160,
+        "height": 60
+      },
+      "seed": 20261124,
+      "entryPosition": [
+        0,
+        2,
+        55
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "موقف مراقبة من السهل باتجاه جبل أحد؛ التضاريس هنا تفسير فني لعلاقة المكان بالخبر.",
+      "disclosureAr": "بيئة جبلية ثلاثية الأبعاد تفسيرية لجبل أحد — إعادة بناء فنية تقريبية تشمل عموداً عسكرياً مجرّداً (بلا وجوه ولا شعارات) بمعسكر إمداد صغير؛ ليست مسحًا أثريًا ولا إعادة تمثيل للمعركة، ولا تجسيدًا لأي شخصية.",
+      "landmarks": [
+        {
+          "id": "lm-uhud-marker",
+          "kind": "waypoint-cairn",
+          "nameAr": "دليل جبل أحد",
+          "position": [
+            0,
+            2,
+            27
+          ],
+          "radius": 1.3
+        },
+        {
+          "id": "lm-uhud-pass",
+          "kind": "rock-outcrop",
+          "nameAr": "ممر جبل أحد",
+          "position": [
+            12,
+            2,
+            -5
+          ],
+          "radius": 9,
+          "count": 7
+        },
+        {
+          "id": "lm-uhud-grove",
+          "kind": "palm-grove",
+          "nameAr": "سهل نخيل أحد",
+          "position": [
+            -30,
+            2,
+            28
+          ],
+          "radius": 10,
+          "count": 4
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-uhud-mountain",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            12.5,
+            0
+          ],
+          "min": [
+            -80,
+            0,
+            -80
+          ],
+          "max": [
+            80,
+            25,
+            80
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-uhud-plain",
+          "kind": "info",
+          "labelAr": "من السهل نحو الجبل",
+          "descriptionAr": "موقف مراقبة من السهل باتجاه جبل أحد؛ التضاريس تفسير فني لعلاقة المكان بالخبر.",
+          "position": [
+            0,
+            2,
+            25
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "uhud"
+          }
+        },
+        {
+          "id": "info-uhud-hillside",
+          "kind": "info",
+          "labelAr": "سفح الجبل",
+          "descriptionAr": "من السفح تظهر صخور الجبل الحمراء المعروفة في وصف أحد؛ البيئة الجبلية تشرح أثر المكان.",
+          "position": [
+            -15,
+            4,
+            5
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "uhud"
+          }
+        },
+        {
+          "id": "info-uhud-pass",
+          "kind": "info",
+          "labelAr": "مطل الممر",
+          "descriptionAr": "مطل فني على ممر بين الصخور — محطة تأملية لدرس الثبات، بلا تجسيد للأشخاص.",
+          "position": [
+            12,
+            6,
+            -5
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "uhud"
+          }
+        },
+        {
+          "id": "info-uhud-archers",
+          "kind": "narrative",
+          "labelAr": "موضع الرماة (تفسيري)",
+          "descriptionAr": "المصادر تذكر موضع الرماة على الجبل؛ الموقع هنا تقريبي توضيحي فقط.",
+          "position": [
+            5,
+            8,
+            -10
+          ],
+          "radius": 2.5,
+          "targetRef": {
+            "type": "database",
+            "id": "uhud"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            -15,
+            3,
+            50
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "uhud"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            64,
+            2,
+            -62
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              55
+            ],
+            [
+              0,
+              25
+            ],
+            [
+              -15,
+              5
+            ],
+            [
+              -6,
+              -4
+            ],
+            [
+              12,
+              -5
+            ],
+            [
+              22,
+              -24
+            ],
+            [
+              42,
+              -44
+            ],
+            [
+              64,
+              -62
+            ]
+          ],
+          "width": 4
+        },
+        {
+          "points": [
+            [
+              0,
+              55
+            ],
+            [
+              -8,
+              52
+            ],
+            [
+              -15,
+              50
+            ]
+          ],
+          "width": 3
+        },
+        {
+          "points": [
+            [
+              12,
+              -5
+            ],
+            [
+              8,
+              -8
+            ],
+            [
+              5,
+              -10
+            ]
+          ],
+          "kind": "footpath"
+        },
+        {
+          "points": [
+            [
+              -15,
+              5
+            ],
+            [
+              -28,
+              -8
+            ],
+            [
+              -36,
+              -28
+            ]
+          ],
+          "kind": "footpath"
+        }
+      ],
+      "props": [
+        {
+          "id": "prop-fire-uhud",
+          "type": "campfire",
+          "position": [
+            -22,
+            0,
+            -12
+          ]
+        }
+      ],
+      "livingProps": [
+        {
+          "id": "lp-uhud-rock",
+          "kind": "desert-rock-formation",
+          "position": [
+            15,
+            2,
+            -12
+          ],
+          "yaw": 0.8
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "palm-uhud-1",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "palm-uhud-2",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "tent-uhud-1",
+          "kind": null,
+          "position": [
+            -24,
+            0,
+            -8
+          ]
+        },
+        {
+          "id": "tent-uhud-2",
+          "kind": null,
+          "position": [
+            -19,
+            0,
+            -14
+          ]
+        }
+      ],
+      "importedProps": []
+    },
+    {
+      "id": "khandaq-trench",
+      "nameAr": "الخندق",
+      "canonicalRef": {
+        "chapterId": "battles-conquests",
+        "eventId": "khandaq"
+      },
+      "biome": "wadi",
+      "bounds": {
+        "width": 140,
+        "depth": 140,
+        "height": 30
+      },
+      "seed": 20261125,
+      "entryPosition": [
+        0,
+        2,
+        45
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "خط دفاع حفره المسلمون حمايةً للمدينة؛ العرض هندسي تعليمي تقريبي.",
+      "disclosureAr": "إعادة بناء فنية ثلاثية الأبعاد لمبدأ الخندق — أبعاد تقريبية تعليمية تشمل عموداً عسكرياً مجرّداً (بلا وجوه ولا شعارات) بمعسكر خيام؛ ليست مسحًا أثريًا ولا تمثيلًا للحصار أو القتال.",
+      "landmarks": [
+        {
+          "id": "lm-khandaq-marker",
+          "kind": "waypoint-cairn",
+          "nameAr": "دليل الخندق",
+          "position": [
+            5,
+            2,
+            2
+          ],
+          "radius": 1.2
+        },
+        {
+          "id": "lm-khandaq-earthwork",
+          "kind": "mud-wall",
+          "nameAr": "ساتر الخندق الترابي",
+          "position": [
+            -28,
+            2,
+            -40
+          ],
+          "radius": 13,
+          "yaw": 0.5
+        },
+        {
+          "id": "lm-khandaq-outcrop",
+          "kind": "rock-outcrop",
+          "nameAr": "صخر الخندق",
+          "position": [
+            22,
+            2,
+            18
+          ],
+          "radius": 8,
+          "count": 5
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-khandaq-night",
+          "ambienceId": "ambience-camp",
+          "priority": 0,
+          "fadeDistance": 15,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -70,
+            0,
+            -70
+          ],
+          "max": [
+            70,
+            20,
+            70
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-trench-edge",
+          "kind": "info",
+          "labelAr": "حافة الخندق",
+          "descriptionAr": "من الحافة يُقرأ مبدأ الخندق كخط دفاع حفره المسلمون؛ العرض هندسي تعليمي تقريبي.",
+          "position": [
+            0,
+            2,
+            15
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "khandaq"
+          }
+        },
+        {
+          "id": "info-trench-inside",
+          "kind": "info",
+          "labelAr": "داخل الخندق",
+          "descriptionAr": "نزول فني آمن إلى قاع الخندق لإدراك عمقه وعرضه التقريبيين؛ الأبعاد تفسيرية.",
+          "position": [
+            5,
+            -1.5,
+            0
+          ],
+          "radius": 2.5,
+          "targetRef": {
+            "type": "event",
+            "id": "khandaq"
+          }
+        },
+        {
+          "id": "info-city-side",
+          "kind": "info",
+          "labelAr": "جهة المدينة",
+          "descriptionAr": "من الجهة المقابلة يظهر كيف حُميت المدينة؛ الرياح والليل جزء من وصف المصادر.",
+          "position": [
+            -3,
+            2,
+            -15
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "khandaq"
+          }
+        },
+        {
+          "id": "info-salma",
+          "kind": "narrative",
+          "labelAr": "جبل سلع (سياقي)",
+          "descriptionAr": "الجبل الذي استند إليه الخندق من جهة؛ السياق الجغرافي من المصادر.",
+          "position": [
+            -10,
+            2,
+            10
+          ],
+          "radius": 2.5,
+          "targetRef": {
+            "type": "atlas",
+            "id": "المدينة المنورة"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            -55
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "event",
+            "id": "khandaq"
+          }
+        },
+        {
+          "id": "gate-to-madinah-walk",
+          "labelAr": "بوابة المدينة الأولى",
+          "position": [
+            -56,
+            2,
+            -54
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "madinah-walk"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              45
+            ],
+            [
+              11,
+              30
+            ],
+            [
+              13,
+              10
+            ],
+            [
+              13,
+              -12
+            ],
+            [
+              10,
+              -34
+            ],
+            [
+              0,
+              -55
+            ]
+          ],
+          "width": 3.6
+        },
+        {
+          "points": [
+            [
+              0,
+              32
+            ],
+            [
+              4,
+              16
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              3,
+              -16
+            ],
+            [
+              0,
+              -32
+            ]
+          ],
+          "width": 2.4
+        },
+        {
+          "points": [
+            [
+              4,
+              16
+            ],
+            [
+              -3,
+              12
+            ],
+            [
+              -10,
+              10
+            ]
+          ],
+          "kind": "footpath"
+        },
+        {
+          "points": [
+            [
+              0,
+              -35
+            ],
+            [
+              -28,
+              -46
+            ],
+            [
+              -56,
+              -54
+            ]
+          ],
+          "width": 3.4
+        }
+      ],
+      "props": [
+        {
+          "id": "prop-fire-khandaq",
+          "type": "campfire",
+          "position": [
+            5,
+            2,
+            9
+          ]
+        }
+      ],
+      "livingProps": [
+        {
+          "id": "lp-khandaq-tent",
+          "kind": "bedouin-tent",
+          "position": [
+            13,
+            2,
+            -7
+          ],
+          "yaw": 1.15
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "tent-khandaq-1",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "tent-khandaq-2",
+          "kind": null,
+          "position": null
+        }
+      ],
+      "importedProps": []
+    },
+    {
+      "id": "madinah-walk",
+      "nameAr": "شوارع المدينة الأولى",
+      "canonicalRef": {
+        "chapterId": "establishing-state",
+        "eventId": "mosque-building"
+      },
+      "biome": "settlement",
+      "bounds": {
+        "width": 260,
+        "depth": 260,
+        "height": 30
+      },
+      "seed": 20261126,
+      "entryPosition": [
+        0,
+        2,
+        55
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "مسجد من جريد وسقف بسيط، وبيوت من طين، ومؤاخاة بين المهاجرين والأنصار. هنا قامت الدولة.",
+      "disclosureAr": "بيئة مدينة أولى ثلاثية الأبعاد تفسيرية ليثرب — بلا قبة خضراء ولا مآذن متأخرة؛ العمارة والأسواق وأركان الكتابة مشاهد فنية عامة غير موثقة، والمارة شخصيات إجرائية مجهولة لا تمثل النبي ﷺ ولا الصحابة ولا أي شخص بعينه.",
+      "landmarks": [
+        {
+          "id": "lm-madinah-mosque",
+          "kind": "mosque-arcade",
+          "nameAr": "رواق المسجد",
+          "position": [
+            -10,
+            2,
+            2
+          ],
+          "radius": 13,
+          "yaw": 0
+        },
+        {
+          "id": "lm-madinah-market",
+          "kind": "market-stalls",
+          "nameAr": "سوق المدينة",
+          "position": [
+            9,
+            2,
+            36
+          ],
+          "radius": 7,
+          "count": 10,
+          "yaw": 1.45
+        },
+        {
+          "id": "lm-madinah-market-west",
+          "kind": "market-stalls",
+          "nameAr": "سوق المدينة الغربي",
+          "position": [
+            -9,
+            2,
+            17
+          ],
+          "radius": 5.5,
+          "count": 6,
+          "yaw": 1.55
+        },
+        {
+          "id": "lm-madinah-scribes-east",
+          "kind": "library-portico",
+          "nameAr": "رواق الكتاب شرقاً",
+          "position": [
+            24,
+            2,
+            35
+          ],
+          "radius": 5.5,
+          "count": 3,
+          "yaw": -1.45
+        },
+        {
+          "id": "lm-madinah-scribes-west",
+          "kind": "library-portico",
+          "nameAr": "رواق الكتاب غرباً",
+          "position": [
+            -24,
+            2,
+            -4
+          ],
+          "radius": 5,
+          "count": 2,
+          "yaw": 1.45
+        },
+        {
+          "id": "lm-madinah-street-props",
+          "kind": "street-props",
+          "nameAr": "أدوات الشوارع",
+          "position": [
+            -4.5,
+            2,
+            35
+          ],
+          "radius": 5.5,
+          "count": 4
+        },
+        {
+          "id": "lm-madinah-wall",
+          "kind": "mud-wall",
+          "nameAr": "سور المدينة",
+          "position": [
+            -46,
+            2,
+            -34
+          ],
+          "radius": 14,
+          "yaw": 0.9
+        },
+        {
+          "id": "lm-madinah-grove",
+          "kind": "palm-grove",
+          "nameAr": "نخيل المدينة",
+          "position": [
+            -28,
+            2,
+            48
+          ],
+          "radius": 7,
+          "count": 5
+        },
+        {
+          "id": "lm-madinah-fore-east",
+          "kind": "rock-outcrop",
+          "nameAr": "الصف الشرقي بالمدينة",
+          "position": [
+            5.5,
+            2,
+            48
+          ],
+          "radius": 4,
+          "count": 4
+        },
+        {
+          "id": "lm-madinah-fore-west",
+          "kind": "rock-outcrop",
+          "nameAr": "الصف الغربي بالمدينة",
+          "position": [
+            -4.5,
+            2,
+            52
+          ],
+          "radius": 3.6,
+          "count": 5
+        },
+        {
+          "id": "lm-market-nw",
+          "kind": "market-stalls",
+          "nameAr": "سوق الشمال الغربي",
+          "position": [
+            -66,
+            2,
+            -56
+          ],
+          "radius": 6,
+          "count": 4,
+          "yaw": 0.5
+        },
+        {
+          "id": "lm-market-ne",
+          "kind": "market-stalls",
+          "nameAr": "سوق الشمال الشرقي",
+          "position": [
+            66,
+            2,
+            -56
+          ],
+          "radius": 6,
+          "count": 4,
+          "yaw": -0.5
+        },
+        {
+          "id": "lm-market-sw",
+          "kind": "market-stalls",
+          "nameAr": "سوق الجنوب الغربي",
+          "position": [
+            -66,
+            2,
+            56
+          ],
+          "radius": 6,
+          "count": 4,
+          "yaw": 0.5
+        },
+        {
+          "id": "lm-market-se",
+          "kind": "market-stalls",
+          "nameAr": "سوق الجنوب الشرقي",
+          "position": [
+            66,
+            2,
+            56
+          ],
+          "radius": 6,
+          "count": 4,
+          "yaw": -0.5
+        },
+        {
+          "id": "lm-props-nw",
+          "kind": "street-props",
+          "nameAr": "أدوات ركن الشمال الغربي",
+          "position": [
+            -58,
+            2,
+            -48
+          ],
+          "radius": 5,
+          "count": 3
+        },
+        {
+          "id": "lm-props-ne",
+          "kind": "street-props",
+          "nameAr": "أدوات ركن الشمال الشرقي",
+          "position": [
+            58,
+            2,
+            -48
+          ],
+          "radius": 5,
+          "count": 3
+        },
+        {
+          "id": "lm-props-sw",
+          "kind": "street-props",
+          "nameAr": "أدوات ركن الجنوب الغربي",
+          "position": [
+            -58,
+            2,
+            48
+          ],
+          "radius": 5,
+          "count": 3
+        },
+        {
+          "id": "lm-props-se",
+          "kind": "street-props",
+          "nameAr": "أدوات ركن الجنوب الشرقي",
+          "position": [
+            58,
+            2,
+            48
+          ],
+          "radius": 5,
+          "count": 3
+        },
+        {
+          "id": "lm-outskirts-cairn",
+          "kind": "waypoint-cairn",
+          "nameAr": "دليل أطراف المدينة",
+          "position": [
+            44,
+            2,
+            66
+          ],
+          "radius": 1.6
+        },
+        {
+          "id": "lm-outskirts-grove-nw",
+          "kind": "palm-grove",
+          "nameAr": "نخيل أطراف المدينة الشمالي",
+          "position": [
+            -52,
+            2,
+            68
+          ],
+          "radius": 6,
+          "count": 4
+        },
+        {
+          "id": "lm-outskirts-grove-se",
+          "kind": "palm-grove",
+          "nameAr": "نخيل أطراف المدينة الجنوبي",
+          "position": [
+            52,
+            2,
+            -68
+          ],
+          "radius": 6,
+          "count": 4
+        },
+        {
+          "id": "lm-outskirts-wall-e",
+          "kind": "mud-wall",
+          "nameAr": "سور أطراف المدينة الشرقي",
+          "position": [
+            72,
+            2,
+            58
+          ],
+          "radius": 10,
+          "yaw": 1.57
+        },
+        {
+          "id": "lm-outskirts-wall-w",
+          "kind": "mud-wall",
+          "nameAr": "سور أطراف المدينة الغربي",
+          "position": [
+            -72,
+            2,
+            -58
+          ],
+          "radius": 10,
+          "yaw": 1.57
+        },
+        {
+          "id": "lm-outskirts-props-n",
+          "kind": "street-props",
+          "nameAr": "أدوات أطراف المدينة الشمالي",
+          "position": [
+            -20,
+            2,
+            70
+          ],
+          "radius": 5,
+          "count": 4
+        },
+        {
+          "id": "lm-outskirts-props-s",
+          "kind": "street-props",
+          "nameAr": "أدوات أطراف المدينة الجنوبي",
+          "position": [
+            20,
+            2,
+            -70
+          ],
+          "radius": 5,
+          "count": 4
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-madinah-city",
+          "ambienceId": "ambience-market",
+          "priority": 5,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -125,
+            0,
+            -125
+          ],
+          "max": [
+            125,
+            20,
+            125
+          ]
+        },
+        {
+          "id": "zone-madinah-mosque",
+          "ambienceId": "ambience-camp",
+          "priority": 10,
+          "fadeDistance": 10,
+          "center": [
+            -10,
+            7.5,
+            2.5
+          ],
+          "min": [
+            -25,
+            0,
+            -10
+          ],
+          "max": [
+            5,
+            15,
+            15
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-madinah-entry",
+          "kind": "info",
+          "labelAr": "مدخل يثرب (تفسيري)",
+          "descriptionAr": "مساكن بسيطة ونخيل وساحة ترابية؛ الصورة العامة مستلهمة من وصف المدينة الأولى ببساطتها.",
+          "position": [
+            0,
+            2,
+            25
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "chapter",
+            "id": "establishing-state"
+          }
+        },
+        {
+          "id": "info-madinah-mosque",
+          "kind": "info",
+          "labelAr": "ساحة المسجد الأول",
+          "descriptionAr": "ساحة مسوّرة بأعمدة جذوع وسقف سعف — إعادة بناء فنية لفكرة المسجد الأول كما تصفه المصادر.",
+          "position": [
+            -10,
+            2,
+            2
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "mosque-building"
+          }
+        },
+        {
+          "id": "info-madinah-market",
+          "kind": "info",
+          "labelAr": "جهة السوق",
+          "descriptionAr": "مظلات سوق عامة توحي بالحياة الاقتصادية للمدينة الناشئة؛ تفاصيل المجتمع في سجلات الفصل.",
+          "position": [
+            12,
+            2,
+            -5
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "chapter",
+            "id": "establishing-state"
+          }
+        },
+        {
+          "id": "info-madinah-brotherhood",
+          "kind": "narrative",
+          "labelAr": "المؤاخاة (تفسيري)",
+          "descriptionAr": "موضع عام يرمز للمؤاخاة بين المهاجرين والأنصار؛ لا تصوير لأشخاص ولا أحداث محددة.",
+          "position": [
+            -5,
+            2,
+            -10
+          ],
+          "radius": 2.5,
+          "targetRef": {
+            "type": "database",
+            "id": "brotherhood"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            -10,
+            2,
+            60
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "chapter",
+            "id": "establishing-state"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            -64,
+            2,
+            60
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        },
+        {
+          "id": "gate-to-khandaq-trench",
+          "labelAr": "بوابة الخندق",
+          "position": [
+            64,
+            2,
+            -60
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "khandaq-trench"
+          }
+        },
+        {
+          "id": "gate-to-hijrah-road",
+          "labelAr": "بوابة درب الهجرة",
+          "position": [
+            30,
+            2,
+            40
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "hijrah-road"
+          }
+        }
+      ],
+      "paths": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+          "points": [
+            [
+              0,
+              55
+            ],
+            [
+              0,
+              40
+            ],
+            [
+              0,
+              25
+            ]
+          ],
+          "width": 4.4
+        },
+        {
+          "points": [
+            [
+              0,
+              -5
+            ],
+            [
+              0,
+              -25
+            ],
+            [
+              0,
+              -45
+            ],
+            [
+              0,
+              -60
+            ]
+          ],
+          "width": 4.2
+        },
+        {
+          "points": [
+            [
+              -10,
+              25
+            ],
+            [
+              -10,
+              14
+            ],
+            [
+              -10,
+              2
+            ]
+          ],
+          "width": 3.2
+        },
+        {
+          "points": [
+            [
+              -10,
+              2
+            ],
+            [
+              -7,
+              -4
+            ],
+            [
+              -5,
+              -10
+            ]
+          ],
+          "kind": "footpath"
+        },
+        {
+          "points": [
+            [
+              0,
+              40
+            ],
+            [
+              16,
+              40
+            ],
+            [
+              30,
+              40
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              55
+            ],
+            [
+              -20,
+              58
+            ],
+            [
+              -40,
+              60
+            ],
+            [
+              -64,
+              60
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              -45
+            ],
+            [
+              30,
+              -52
+            ],
+            [
+              50,
+              -56
+            ],
+            [
+              64,
+              -60
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              25
+            ],
+            [
+              -22,
+              30
+            ],
+            [
+              -44,
+              36
+            ],
+            [
+              -60,
+              44
+            ],
+            [
+              -72,
+              52
+            ]
+          ],
+          "width": 3
+        },
+        {
+          "points": [
+            [
+              0,
+              25
+            ],
+            [
+              22,
+              30
+            ],
+            [
+              44,
+              36
+            ],
+            [
+              60,
+              44
+            ],
+            [
+              72,
+              52
+            ]
+          ],
+          "width": 3
+        },
+        {
+          "points": [
+            [
+              0,
+              -5
+            ],
+            [
+              -22,
+              -10
+            ],
+            [
+              -40,
+              -18
+            ],
+            [
+              -58,
+              -28
+            ],
+            [
+              -72,
+              -40
+            ]
+          ],
+          "width": 3
+        },
+        {
+          "points": [
+            [
+              0,
+              -5
+            ],
+            [
+              22,
+              -10
+            ],
+            [
+              40,
+              -18
+            ],
+            [
+              58,
+              -28
+            ],
+            [
+              72,
+              -40
+            ]
+          ],
+          "width": 3
+        },
+        {
+          "points": [
+            [
+              -60,
+              44
+            ],
+            [
+              -72,
+              52
+            ],
+            [
+              -66,
+              62
+            ],
+            [
+              -52,
+              66
+            ],
+            [
+              -42,
+              58
+            ],
+            [
+              -50,
+              48
+            ]
+          ],
+          "width": 2.6
+        },
+        {
+          "points": [
+            [
+              60,
+              44
+            ],
+            [
+              72,
+              52
+            ],
+            [
+              66,
+              62
+            ],
+            [
+              52,
+              66
+            ],
+            [
+              42,
+              58
+            ],
+            [
+              50,
+              48
+            ]
+          ],
+          "width": 2.6
+        },
+        {
+          "points": [
+            [
+              -60,
+              -44
+            ],
+            [
+              -72,
+              -52
+            ],
+            [
+              -66,
+              -62
+            ],
+            [
+              -52,
+              -66
+            ],
+            [
+              -42,
+              -58
+            ],
+            [
+              -50,
+              -48
+            ]
+          ],
+          "width": 2.6
+        },
+        {
+          "points": [
+            [
+              60,
+              -44
+            ],
+            [
+              72,
+              -52
+            ],
+            [
+              66,
+              -62
+            ],
+            [
+              52,
+              -66
+            ],
+            [
+              42,
+              -58
+            ],
+            [
+              50,
+              -48
+            ]
+          ],
+          "width": 2.6
+        },
+        {
+          "points": [
+            [
+              -77,
+              77
+            ],
+            [
+              77,
+              77
+            ],
+            [
+              77,
+              -77
+            ],
+            [
+              -77,
+              -77
+            ],
+            [
+              -77,
+              77
+            ]
+          ],
+          "width": 4.6
+        },
+        {
+          "points": [
+            [
+              0,
+              77
+            ],
+            [
+              0,
+              68
+            ],
+            [
+              0,
+              55
+            ]
+          ],
+          "width": 4.2
+        },
+        {
+          "points": [
+            [
+              0,
+              -77
+            ],
+            [
+              0,
+              -68
+            ],
+            [
+              0,
+              -60
+            ]
+          ],
+          "width": 4.2
+        },
+        {
+          "points": [
+            [
+              77,
+              0
+            ],
+            [
+              62,
+              4
+            ],
+            [
+              40,
+              10
+            ]
+          ],
+          "width": 3.6
+        },
+        {
+          "points": [
+            [
+              -77,
+              0
+            ],
+            [
+              -62,
+              4
+            ],
+            [
+              -42,
+              8
+            ]
+          ],
+          "width": 3.6
+        }
+      ],
+      "props": [],
+      "livingProps": [
+        {
+          "id": "lp-madinah-sheep-1",
+          "kind": "sheep",
+          "position": [
+            14,
+            2,
+            38
+          ],
+          "yaw": 1.4
+        },
+        {
+          "id": "lp-madinah-sheep-2",
+          "kind": "sheep",
+          "position": [
+            -16,
+            2,
+            30
+          ],
+          "yaw": 2.7
+        },
+        {
+          "id": "lp-madinah-horse",
+          "kind": "arabian-horse",
+          "position": [
+            -20,
+            2,
+            44
+          ],
+          "yaw": 1.9
+        },
+        {
+          "id": "lp-madinah-palm-1",
+          "kind": "date-palm",
+          "position": [
+            18,
+            2,
+            -26
+          ],
+          "yaw": 0.5
+        },
+        {
+          "id": "lp-madinah-palm-2",
+          "kind": "date-palm",
+          "position": [
+            -24,
+            2,
+            -32
+          ],
+          "yaw": 2.3
+        },
+        {
+          "id": "lp-madinah-stall-carved",
+          "kind": "market-stall-carved",
+          "position": [
+            -12,
+            2,
+            27
+          ],
+          "yaw": 0.55
+        },
+        {
+          "id": "lp-madinah-market-cluster",
+          "kind": "arabian-market",
+          "position": [
+            14,
+            2,
+            14
+          ],
+          "yaw": 1.57
+        },
+        {
+          "id": "lp-madinah-trading-post",
+          "kind": "oasis-trading-post",
+          "position": [
+            -58,
+            2,
+            62
+          ],
+          "yaw": 0.8
+        },
+        {
+          "id": "lp-madinah-black-horse",
+          "kind": "black-horse",
+          "position": [
+            21,
+            2,
+            46
+          ],
+          "yaw": 2.4
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "awning-madinah-1",
+          "kind": null,
+          "position": [
+            16,
+            0,
+            -2
+          ]
+        },
+        {
+          "id": "awning-madinah-2",
+          "kind": null,
+          "position": [
+            6,
+            0,
+            -10
+          ]
+        },
+        {
+          "id": "awning-madinah-3",
+          "kind": null,
+          "position": [
+            -20,
+            0,
+            -14
+          ]
+        },
+        {
+          "id": "palm-madinah-1",
+          "kind": null,
+          "position": [
+            15,
+            0,
+            38
+          ]
+        },
+        {
+          "id": "palm-madinah-2",
+          "kind": null,
+          "position": [
+            -16,
+            0,
+            32
+          ]
+        },
+        {
+          "id": "palm-madinah-3",
+          "kind": null,
+          "position": [
+            18,
+            0,
+            16
+          ]
+        },
+        {
+          "id": "palm-madinah-4",
+          "kind": null,
+          "position": [
+            -18,
+            0,
+            10
+          ]
+        },
+        {
+          "id": "palm-madinah-ring-nw",
+          "kind": null,
+          "position": [
+            -52,
+            0,
+            68
+          ]
+        },
+        {
+          "id": "palm-madinah-ring-se",
+          "kind": null,
+          "position": [
+            52,
+            0,
+            -68
+          ]
+        },
+        {
+          "id": "palm-madinah-ring-ne",
+          "kind": null,
+          "position": [
+            68,
+            0,
+            52
+          ]
+        },
+        {
+          "id": "palm-madinah-ring-sw",
+          "kind": null,
+          "position": [
+            -68,
+            0,
+            -52
+          ]
+        }
+      ],
+      "importedProps": []
+    },
+    {
+      "id": "hira-cave",
+      "nameAr": "غار حراء",
+      "canonicalRef": {
+        "chapterId": "prophethood-beginning",
+        "eventId": "first-revelation"
+      },
+      "biome": "mountain-pass",
+      "bounds": {
+        "width": 120,
+        "depth": 120,
+        "height": 50
+      },
+      "seed": 20261127,
+      "entryPosition": [
+        0,
+        2,
+        40
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "جبل نور يعلو مكة، وفي أعلاه غار صغير كان محل التحنث. هنا بدأ نزول القرآن.",
+      "disclosureAr": "بيئة جبل وغار ثلاثية الأبعاد تفسيرية لحراء — أبعاد الغار ومسار الصعود تقريبية فنية، ولا إعادة تمثيل للوحي ولا تجسيد لأي شخصية.",
+      "landmarks": [
+        {
+          "id": "lm-hira-cave",
+          "kind": "cave-entrance",
+          "nameAr": "فوهة الغار",
+          "position": [
+            8,
+            2,
+            -15
+          ],
+          "radius": 7.5,
+          "yaw": 0
+        },
+        {
+          "id": "lm-hira-outcrop",
+          "kind": "rock-outcrop",
+          "nameAr": "صخر حراء",
+          "position": [
+            -9,
+            2,
+            4
+          ],
+          "radius": 7,
+          "count": 5
+        },
+        {
+          "id": "lm-hira-marker",
+          "kind": "waypoint-cairn",
+          "nameAr": "دليل حراء",
+          "position": [
+            0,
+            2,
+            27
+          ],
+          "radius": 1.2
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-hira-mountain",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 15,
+          "center": [
+            0,
+            12.5,
+            0
+          ],
+          "min": [
+            -60,
+            0,
+            -60
+          ],
+          "max": [
+            60,
+            25,
+            60
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-hira-approach",
+          "kind": "info",
+          "labelAr": "مدخل جبل نور",
+          "descriptionAr": "جبل نور شمال مكة، وفيه غار حراء؛ المشهد ليلي هادئ يهيئ للقراءة، لا يعيد تمثيل الوحي.",
+          "position": [
+            0,
+            2,
+            25
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "chapter",
+            "id": "prophethood-beginning"
+          }
+        },
+        {
+          "id": "info-hira-path",
+          "kind": "info",
+          "labelAr": "مسار الصعود",
+          "descriptionAr": "مسار صخري صاعد نحو الغار — مسار فني تقريبي ليس قياسًا للطريق الفعلي.",
+          "position": [
+            5,
+            3,
+            2
+          ],
+          "radius": 2.5,
+          "targetRef": {
+            "type": "event",
+            "id": "first-revelation"
+          }
+        },
+        {
+          "id": "info-hira-cave",
+          "kind": "info",
+          "labelAr": "داخل الغار",
+          "descriptionAr": "حجرة صخرية صغيرة بإضاءة قمرية خافتة؛ الغار موضع خلوة وتأمل. لا تمثيل للوحي.",
+          "position": [
+            8,
+            2,
+            -15
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "first-revelation"
+          }
+        },
+        {
+          "id": "info-hira-lookout",
+          "kind": "info",
+          "labelAr": "مطل الغار على مكة",
+          "descriptionAr": "من فم الغار يُطل على السهل باتجاه مكة؛ محطة تأملية لقراءة نص الحدث ومصادره.",
+          "position": [
+            6,
+            3,
+            -11
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "event",
+            "id": "first-revelation"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            -50
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "prophethood-beginning"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            -40,
+            2,
+            30
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              40
+            ],
+            [
+              0,
+              25
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              8,
+              -8
+            ],
+            [
+              8,
+              -14
+            ],
+            [
+              8,
+              -18
+            ]
+          ],
+          "width": 3.6
+        },
+        {
+          "points": [
+            [
+              0,
+              25
+            ],
+            [
+              -18,
+              28
+            ],
+            [
+              -40,
+              30
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              40
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              0,
+              -20
+            ],
+            [
+              0,
+              -50
+            ]
+          ],
+          "width": 3
+        },
+        {
+          "points": [
+            [
+              8,
+              -8
+            ],
+            [
+              6,
+              -10
+            ],
+            [
+              6,
+              -12
+            ]
+          ],
+          "kind": "footpath"
+        }
+      ],
+      "props": [],
+      "livingProps": [],
+      "lifeEntities": [],
+      "importedProps": []
+    },
+    {
+      "id": "hijrah-road",
+      "nameAr": "درب الهجرة",
+      "canonicalRef": {
+        "chapterId": "hijra-to-madinah"
+      },
+      "biome": "dunes",
+      "bounds": {
+        "width": 160,
+        "depth": 320,
+        "height": 40
+      },
+      "seed": 20261128,
+      "entryPosition": [
+        0,
+        2,
+        150
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "درب صحراوي طويل من مكة إلى يثرب، ومعالم للطريق مسجلة في السيرة.",
+      "disclosureAr": "دربُ هجرةٍ ثلاثيُّ الأبعادِ — مسارٌ فنيٌّ تقريبيٌّ بين مكة والمدينة، لا خريطةٌ مساحية، ولا تجسيدٌ للأشخاص.",
+      "landmarks": [
+        {
+          "id": "lm-hijrah-start",
+          "kind": "waypoint-cairn",
+          "nameAr": "منطلق درب الهجرة",
+          "position": [
+            2,
+            2,
+            128
+          ],
+          "radius": 1.3
+        },
+        {
+          "id": "lm-hijrah-rest",
+          "kind": "waypoint-cairn",
+          "nameAr": "استراحة درب الهجرة",
+          "position": [
+            -5,
+            2,
+            54
+          ],
+          "radius": 1.3
+        },
+        {
+          "id": "lm-hijrah-quba",
+          "kind": "waypoint-cairn",
+          "nameAr": "م躲避 القبة",
+          "position": [
+            -10,
+            2,
+            -78
+          ],
+          "radius": 1.3
+        },
+        {
+          "id": "lm-hijrah-grove-north",
+          "kind": "palm-grove",
+          "nameAr": "نخيل الهجرة الشمالي",
+          "position": [
+            20,
+            2,
+            110
+          ],
+          "radius": 12,
+          "count": 5
+        },
+        {
+          "id": "lm-hijrah-grove-south",
+          "kind": "palm-grove",
+          "nameAr": "نخيل الهجرة الجنوبي",
+          "position": [
+            24,
+            2,
+            -30
+          ],
+          "radius": 10,
+          "count": 4
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-hijrah-desert",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -80,
+            0,
+            -160
+          ],
+          "max": [
+            80,
+            20,
+            160
+          ]
+        },
+        {
+          "id": "zone-hijrah-rest",
+          "ambienceId": "ambience-camp",
+          "priority": 10,
+          "fadeDistance": 12,
+          "center": [
+            -7.5,
+            5,
+            51
+          ],
+          "min": [
+            -20,
+            0,
+            40
+          ],
+          "max": [
+            5,
+            10,
+            62
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "route-start-makkah",
+          "kind": "info",
+          "labelAr": "بداية الطريق من مكة",
+          "descriptionAr": "انطلاقة الرحلة من مكة في ليلة الهجرة؛ القصة في فصل الهجرة.",
+          "position": [
+            14,
+            2,
+            126
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "event",
+            "id": "hijra-start"
+          }
+        },
+        {
+          "id": "route-thawr",
+          "kind": "info",
+          "labelAr": "غار ثور",
+          "descriptionAr": "محطة غار ثور على طريق الهجرة؛ ثلاث ليالٍ في الغار كما يروي الفصل، بلا تمثيل.",
+          "position": [
+            -18,
+            2,
+            80
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "event",
+            "id": "cave-thawr"
+          }
+        },
+        {
+          "id": "route-desert-mid",
+          "kind": "info",
+          "labelAr": "درب الصحراء",
+          "descriptionAr": "رمال ومسافات طويلة ودليل خبير بالطرق؛ السياق في فصل الهجرة.",
+          "position": [
+            14,
+            2,
+            20
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "hijra-to-madinah"
+          }
+        },
+        {
+          "id": "route-quba",
+          "kind": "info",
+          "labelAr": "قباء على مشارف يثرب؛ أول ما نزل به القادم من مكة قبل دخول المدينة.",
+          "descriptionAr": "قباء قرية على مشارف يثرب؛ أول موضع نزل به القادم من مكة قبل دخول المدينة، كما يذكر فصل الهجرة.",
+          "position": [
+            -12,
+            2,
+            -80
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "event",
+            "id": "arrival-quba"
+          }
+        },
+        {
+          "id": "route-atlas-quba",
+          "kind": "info",
+          "labelAr": "قباء في الأطلس",
+          "descriptionAr": "موضع قباء في الخريطة التعليمية للأطلس.",
+          "position": [
+            -24,
+            2,
+            -92
+          ],
+          "radius": 3,
+          "targetRef": {
+            "type": "atlas",
+            "id": "قباء"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            -16,
+            2,
+            138
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "hijra-to-madinah"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            -60,
+            2,
+            120
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        },
+        {
+          "id": "gate-to-madinah-walk",
+          "labelAr": "بوابة المدينة المنورة",
+          "position": [
+            0,
+            2,
+            -140
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "madinah-walk"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              150
+            ],
+            [
+              0,
+              126
+            ],
+            [
+              -4,
+              104
+            ],
+            [
+              -8,
+              80
+            ],
+            [
+              -6,
+              52
+            ],
+            [
+              0,
+              20
+            ],
+            [
+              -4,
+              -18
+            ],
+            [
+              -8,
+              -58
+            ],
+            [
+              -12,
+              -80
+            ],
+            [
+              -16,
+              -110
+            ],
+            [
+              0,
+              -140
+            ]
+          ],
+          "width": 4.4
+        },
+        {
+          "points": [
+            [
+              0,
+              150
+            ],
+            [
+              -30,
+              136
+            ],
+            [
+              -60,
+              120
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              150
+            ],
+            [
+              -8,
+              144
+            ],
+            [
+              -16,
+              138
+            ]
+          ],
+          "width": 3
+        },
+        {
+          "points": [
+            [
+              0,
+              126
+            ],
+            [
+              8,
+              126
+            ],
+            [
+              14,
+              126
+            ]
+          ],
+          "kind": "footpath"
+        },
+        {
+          "points": [
+            [
+              -8,
+              80
+            ],
+            [
+              -14,
+              80
+            ],
+            [
+              -18,
+              80
+            ]
+          ],
+          "kind": "footpath"
+        },
+        {
+          "points": [
+            [
+              0,
+              20
+            ],
+            [
+              8,
+              20
+            ],
+            [
+              14,
+              20
+            ]
+          ],
+          "kind": "footpath"
+        },
+        {
+          "points": [
+            [
+              -12,
+              -80
+            ],
+            [
+              -18,
+              -86
+            ],
+            [
+              -24,
+              -92
+            ]
+          ],
+          "kind": "footpath"
+        }
+      ],
+      "props": [
+        {
+          "id": "prop-rest-fire",
+          "type": "campfire",
+          "position": [
+            -8,
+            2,
+            50
+          ]
+        }
+      ],
+      "livingProps": [
+        {
+          "id": "lp-hijrah-camel",
+          "kind": "camel-dromedary",
+          "position": [
+            14,
+            2,
+            84
+          ],
+          "yaw": 2.4
+        },
+        {
+          "id": "lp-hijrah-horse",
+          "kind": "arabian-horse",
+          "position": [
+            -16,
+            2,
+            40
+          ],
+          "yaw": 1.6
+        },
+        {
+          "id": "lp-hijrah-palm",
+          "kind": "date-palm",
+          "position": [
+            24,
+            2,
+            104
+          ],
+          "yaw": 0.7
+        },
+        {
+          "id": "lp-hijrah-tent",
+          "kind": "bedouin-tent",
+          "position": [
+            14,
+            2,
+            13
+          ],
+          "yaw": 0.9
+        },
+        {
+          "id": "lp-hijrah-camel-lowpoly",
+          "kind": "camel-dromedary-lowpoly",
+          "position": [
+            18,
+            2,
+            21
+          ],
+          "yaw": 2
+        },
+        {
+          "id": "lp-hijrah-black-horse",
+          "kind": "black-horse",
+          "position": [
+            15,
+            2,
+            7
+          ],
+          "yaw": 2.6
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "tent-rest-1",
+          "kind": null,
+          "position": [
+            -16,
+            0,
+            46
+          ]
+        },
+        {
+          "id": "palm-road-1",
+          "kind": null,
+          "position": [
+            18,
+            0,
+            110
+          ]
+        },
+        {
+          "id": "palm-road-2",
+          "kind": null,
+          "position": [
+            -20,
+            0,
+            60
+          ]
+        },
+        {
+          "id": "palm-road-3",
+          "kind": null,
+          "position": [
+            22,
+            0,
+            -30
+          ]
+        }
+      ],
+      "importedProps": []
+    },
+    {
+      "id": "khaybar-oasis",
+      "nameAr": "غزوة خيبر",
+      "canonicalRef": {
+        "chapterId": "battles-conquests",
+        "eventId": "khaybar"
+      },
+      "biome": "oasis",
+      "bounds": {
+        "width": 180,
+        "depth": 180,
+        "height": 48
+      },
+      "seed": 703,
+      "entryPosition": [
+        0,
+        2,
+        70
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "غزوة خيبر — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الغزوة نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية ولا تمثيل للقتال.",
+      "disclosureAr": "بيئة ثلاثية الأبعاد تفسيرية — مشهد واحات وحصون ثلاثي الأبعاد توضيحي — عمارة عامة غير موثقة لحصن بعينه، ولا تجسيد لأي شخصية.",
+      "landmarks": [
+        {
+          "id": "lm-khaybar-grove",
+          "kind": "palm-grove",
+          "nameAr": "نخيل خيبر",
+          "position": [
+            -30,
+            2,
+            -10
+          ],
+          "radius": 16,
+          "count": 9
+        },
+        {
+          "id": "lm-khaybar-pool",
+          "kind": "oasis-pool",
+          "nameAr": "بركة خيبر",
+          "position": [
+            -30,
+            2,
+            -10
+          ],
+          "radius": 7
+        },
+        {
+          "id": "lm-khaybar-wall",
+          "kind": "stone-fortress",
+          "nameAr": "حصن خيبر",
+          "position": [
+            30,
+            2,
+            12
+          ],
+          "radius": 17,
+          "yaw": -0.5
+        },
+        {
+          "id": "lm-khaybar-outcrop",
+          "kind": "rock-outcrop",
+          "nameAr": "صخر خيبر",
+          "position": [
+            -42,
+            2,
+            40
+          ],
+          "radius": 8,
+          "count": 5
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-khaybar-oasis",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -90,
+            0,
+            -90
+          ],
+          "max": [
+            90,
+            20,
+            90
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-khaybar-oasis-oasis-approach",
+          "kind": "info",
+          "labelAr": "مدخل الواحة",
+          "descriptionAr": "خيبر واحة نخيل وحصون متفرقة في المصادر؛ النخيل هنا عنصر بيئي عام مستلهم من طبيعة الواحات.",
+          "position": [
+            0,
+            2,
+            24
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "khaybar"
+          }
+        },
+        {
+          "id": "info-khaybar-oasis-fort-base",
+          "kind": "info",
+          "labelAr": "أسفل الحصن",
+          "descriptionAr": "كتل حجرية عامة تحاكي فكرة الحصون المتفرقة دون ادعاء شكل معماري موثق لحصن بعينه.",
+          "position": [
+            -10,
+            2,
+            2
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "khaybar"
+          }
+        },
+        {
+          "id": "info-khaybar-oasis-palm-grove",
+          "kind": "info",
+          "labelAr": "بين النخيل",
+          "descriptionAr": "محطة هادئة بين النخيل لقراءة سياق الحدث في قاعدة البيانات؛ لا تصوير للأشخاص ولا للأحداث.",
+          "position": [
+            12,
+            2,
+            -4
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "khaybar"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading-khaybar-oasis",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            -84
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "battles-conquests"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp-khaybar-oasis",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            0,
+            2,
+            -78
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              -24
+            ],
+            [
+              0,
+              -78
+            ]
+          ],
+          "width": 4.2
+        },
+        {
+          "points": [
+            [
+              0,
+              24
+            ],
+            [
+              -38,
+              10
+            ],
+            [
+              -66,
+              0
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              -24
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              66,
+              12
+            ]
+          ],
+          "width": 3.4
+        }
+      ],
+      "props": [],
+      "livingProps": [
+        {
+          "id": "lp-khaybar-palm-1",
+          "kind": "date-palm",
+          "position": [
+            -36,
+            2,
+            -14
+          ],
+          "yaw": 1.5
+        },
+        {
+          "id": "lp-khaybar-palm-2",
+          "kind": "date-palm",
+          "position": [
+            -26,
+            2,
+            -2
+          ],
+          "yaw": 2.9
+        },
+        {
+          "id": "lp-khaybar-donkey",
+          "kind": "donkey",
+          "position": [
+            -24,
+            2,
+            18
+          ],
+          "yaw": 0.9
+        },
+        {
+          "id": "lp-khaybar-goat",
+          "kind": "goat",
+          "position": [
+            -35,
+            2,
+            27
+          ],
+          "yaw": 1.8
+        },
+        {
+          "id": "lp-khaybar-trading-post",
+          "kind": "oasis-trading-post",
+          "position": [
+            -46,
+            2,
+            22
+          ],
+          "yaw": 0.9
+        },
+        {
+          "id": "lp-khaybar-camel-lowpoly",
+          "kind": "camel-dromedary-lowpoly",
+          "position": [
+            -23,
+            2,
+            -4
+          ],
+          "yaw": 2.8
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "khaybar-palm-1",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "khaybar-palm-2",
+          "kind": null,
+          "position": null
+        }
+      ],
+      "importedProps": [
+        {
+          "id": "khaybar-oasis-palace",
+          "kind": "oasis-palace",
+          "position": [
+            52,
+            2,
+            -24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hunayn-valley",
+      "nameAr": "غزوة حنين",
+      "canonicalRef": {
+        "chapterId": "battles-conquests",
+        "eventId": "hunayn"
+      },
+      "biome": "wadi",
+      "bounds": {
+        "width": 180,
+        "depth": 180,
+        "height": 48
+      },
+      "seed": 804,
+      "entryPosition": [
+        0,
+        2,
+        70
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "غزوة حنين — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الغزوة نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية ولا تمثيل للقتال.",
+      "disclosureAr": "بيئة ثلاثية الأبعاد تفسيرية — بيئة وادٍ ثلاثية الأبعاد تفسيرية لوادي حنين — تضاريس عامة بلا إحداثيات موثقة، ولا تجسيد ولا قتال.",
+      "landmarks": [
+        {
+          "id": "lm-hunayn-north",
+          "kind": "rock-outcrop",
+          "nameAr": "حنين الشمالي",
+          "position": [
+            -40,
+            2,
+            0
+          ],
+          "radius": 10,
+          "count": 7
+        },
+        {
+          "id": "lm-hunayn-south",
+          "kind": "rock-outcrop",
+          "nameAr": "حنين الجنوبي",
+          "position": [
+            40,
+            2,
+            -10
+          ],
+          "radius": 9,
+          "count": 6
+        },
+        {
+          "id": "lm-hunayn-cairn",
+          "kind": "waypoint-cairn",
+          "nameAr": "دليل حنين",
+          "position": [
+            0,
+            2,
+            12
+          ],
+          "radius": 1.2
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-hunayn-valley",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -90,
+            0,
+            -90
+          ],
+          "max": [
+            90,
+            20,
+            90
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-hunayn-valley-valley-mouth",
+          "kind": "info",
+          "labelAr": "فم الوادي",
+          "descriptionAr": "وادٍ جبلي ضيق بين مرتفعات — الشكل العام مستلهم من وصف وادي حنين، دون بيانات جغرافية دقيقة.",
+          "position": [
+            0,
+            2,
+            22
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "hunayn"
+          }
+        },
+        {
+          "id": "info-hunayn-valley-valley-floor",
+          "kind": "info",
+          "labelAr": "قاع الوادي",
+          "descriptionAr": "من القاع يُدرك معنى التضاريس الضيقة في سرد الحدث؛ لا مقاتلين ولا تمثيل، والموضع تفسيري.",
+          "position": [
+            3,
+            2,
+            0
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "hunayn"
+          }
+        },
+        {
+          "id": "info-hunayn-valley-ridge-view",
+          "kind": "info",
+          "labelAr": "مطل الحافة",
+          "descriptionAr": "مطل من حافة الوادي على الممر؛ محطة لفهم درس التوازن بين الكثرة والثبات، من نص الحدث الموثق.",
+          "position": [
+            -10,
+            2,
+            -8
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "hunayn"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading-hunayn-valley",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            -84
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "battles-conquests"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp-hunayn-valley",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            0,
+            2,
+            -78
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              -24
+            ],
+            [
+              0,
+              -78
+            ]
+          ],
+          "width": 4.2
+        },
+        {
+          "points": [
+            [
+              0,
+              24
+            ],
+            [
+              -38,
+              10
+            ],
+            [
+              -66,
+              0
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              -24
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              66,
+              12
+            ]
+          ],
+          "width": 3.4
+        }
+      ],
+      "props": [],
+      "livingProps": [
+        {
+          "id": "lp-hunayn-rock",
+          "kind": "desert-rock-formation",
+          "position": [
+            -25,
+            2,
+            13
+          ],
+          "yaw": 0.4
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "hunayn-valley-palm-1",
+          "kind": null,
+          "position": null
+        }
+      ],
+      "importedProps": []
+    },
+    {
+      "id": "tabuk-plain",
+      "nameAr": "غزوة تبوك",
+      "canonicalRef": {
+        "chapterId": "battles-conquests",
+        "eventId": "tabuk"
+      },
+      "biome": "dunes",
+      "bounds": {
+        "width": 180,
+        "depth": 180,
+        "height": 48
+      },
+      "seed": 905,
+      "entryPosition": [
+        0,
+        2,
+        70
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "غزوة تبوك — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الغزوة نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية ولا تمثيل للقتال.",
+      "disclosureAr": "بيئة ثلاثية الأبعاد تفسيرية — بيئة صحراوية ثلاثية الأبعاد تفسيرية لرحلة تبوك — مسافات عامة تخطيطية، ليست مسارًا مثبتًا ولا تمثيلًا للأشخاص.",
+      "landmarks": [
+        {
+          "id": "lm-tabuk-outcrop",
+          "kind": "rock-outcrop",
+          "nameAr": "صخر تبوك",
+          "position": [
+            -34,
+            2,
+            10
+          ],
+          "radius": 8,
+          "count": 5
+        },
+        {
+          "id": "lm-tabuk-cairn",
+          "kind": "waypoint-cairn",
+          "nameAr": "دليل تبوك",
+          "position": [
+            2,
+            2,
+            -6
+          ],
+          "radius": 1.2
+        },
+        {
+          "id": "lm-tabuk-grove",
+          "kind": "palm-grove",
+          "nameAr": "نخيل تبوك",
+          "position": [
+            34,
+            2,
+            -20
+          ],
+          "radius": 12,
+          "count": 6
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-tabuk-plain",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -90,
+            0,
+            -90
+          ],
+          "max": [
+            90,
+            20,
+            90
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-tabuk-plain-open-plain",
+          "kind": "info",
+          "labelAr": "الصحراء المفتوحة",
+          "descriptionAr": "مسافات طويلة وحرّ شديد في وصف رحلة تبوك؛ السهل هنا يعبّر عن بُعد المسافة لا عن مسار محدد.",
+          "position": [
+            0,
+            2,
+            24
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "tabuk"
+          }
+        },
+        {
+          "id": "info-tabuk-plain-rock-outcrop",
+          "kind": "info",
+          "labelAr": "نتوء صخري",
+          "descriptionAr": "نتوءات صخرية متفرقة كما في طرق شمال الحجاز؛ محطة قراءة لسياق العزم والمشقة في الحدث.",
+          "position": [
+            -12,
+            2,
+            0
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "tabuk"
+          }
+        },
+        {
+          "id": "info-tabuk-plain-camp-context",
+          "kind": "info",
+          "labelAr": "موضع المخيم (تخطيطي)",
+          "descriptionAr": "موضع تخطيطي لمخيم الرحلة — لا خيام معاد تمثيلها بدقة ولا أشخاص؛ السياق من نص الحدث ومصادره.",
+          "position": [
+            10,
+            2,
+            -10
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "tabuk"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading-tabuk-plain",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            -84
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "battles-conquests"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp-tabuk-plain",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            0,
+            2,
+            -78
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              -24
+            ],
+            [
+              0,
+              -78
+            ]
+          ],
+          "width": 4.2
+        },
+        {
+          "points": [
+            [
+              0,
+              24
+            ],
+            [
+              -38,
+              10
+            ],
+            [
+              -66,
+              0
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              -24
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              66,
+              12
+            ]
+          ],
+          "width": 3.4
+        }
+      ],
+      "props": [],
+      "livingProps": [
+        {
+          "id": "lp-tabuk-tent",
+          "kind": "bedouin-tent",
+          "position": [
+            9,
+            2,
+            17
+          ],
+          "yaw": 0.5
+        },
+        {
+          "id": "lp-tabuk-camel-lowpoly",
+          "kind": "camel-dromedary-lowpoly",
+          "position": [
+            12,
+            2,
+            22
+          ],
+          "yaw": 2.3
+        },
+        {
+          "id": "lp-tabuk-black-horse",
+          "kind": "black-horse",
+          "position": [
+            15,
+            2,
+            11
+          ],
+          "yaw": 2.8
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "tabuk-plain-palm-1",
+          "kind": null,
+          "position": null
+        }
+      ],
+      "importedProps": []
+    },
+    {
+      "id": "makkah-fath",
+      "nameAr": "فتح مكة",
+      "canonicalRef": {
+        "chapterId": "battles-conquests",
+        "eventId": "mecca-conquest"
+      },
+      "biome": "settlement",
+      "bounds": {
+        "width": 180,
+        "depth": 180,
+        "height": 48
+      },
+      "seed": 1909,
+      "entryPosition": [
+        0,
+        2,
+        70
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "فتح مكة — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الغزوة نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية ولا تمثيل للقتال.",
+      "disclosureAr": "بيئة ثلاثية الأبعاد تفسيرية — بيئة مدينة ثلاثية الأبعاد تفسيرية لمكة زمن الفتح — عمارة عامة غير موثقة للحرم أو المساكن، ولا تجسيد ولا إعادة تمثيل.",
+      "landmarks": [
+        {
+          "id": "lm-fath-wall",
+          "kind": "mud-wall",
+          "nameAr": "سور مكة",
+          "position": [
+            -30,
+            2,
+            0
+          ],
+          "radius": 16
+        },
+        {
+          "id": "lm-fath-market",
+          "kind": "market-stalls",
+          "nameAr": "سوق الفتح",
+          "position": [
+            24,
+            2,
+            12
+          ],
+          "radius": 7,
+          "count": 3,
+          "yaw": 0.3
+        },
+        {
+          "id": "lm-fath-outcrop",
+          "kind": "rock-outcrop",
+          "nameAr": "صخر مكة",
+          "position": [
+            30,
+            2,
+            -32
+          ],
+          "radius": 8,
+          "count": 5
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-makkah-fath",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -90,
+            0,
+            -90
+          ],
+          "max": [
+            90,
+            20,
+            90
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-makkah-fath-fath-approach",
+          "kind": "info",
+          "labelAr": "مدخل مكة من الشمال (تفسيري)",
+          "descriptionAr": "مقاربة المدينة من جهة المرتفعات؛ المشهد يهيئ لقراءة حدث الفتح من سجله الموثق، ولا يعيد تمثيل الدخول.",
+          "position": [
+            0,
+            2,
+            24
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "mecca-conquest"
+          }
+        },
+        {
+          "id": "info-makkah-fath-fath-dwellings",
+          "kind": "info",
+          "labelAr": "بين مساكن مكة",
+          "descriptionAr": "نسيج مساكن مكة القديم؛ السياق الاجتماعي والسياسي للفتح يُقرأ من المصادر، والمشهد بيئي عام.",
+          "position": [
+            -8,
+            2,
+            2
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "mecca-conquest"
+          }
+        },
+        {
+          "id": "info-makkah-fath-fath-sanctuary",
+          "kind": "info",
+          "labelAr": "جهة الحرم (سياقي)",
+          "descriptionAr": "ساحة مفتوحة توحي بمحيط الحرم دون إعادة بناء معمارية موثقة له في ذلك العهد؛ النص والمصادر في سجل المحطة.",
+          "position": [
+            6,
+            2,
+            -10
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "database",
+            "id": "mecca-conquest"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading-makkah-fath",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            -84
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "battles-conquests"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp-makkah-fath",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            0,
+            2,
+            -78
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              -24
+            ],
+            [
+              0,
+              -78
+            ]
+          ],
+          "width": 4.2
+        },
+        {
+          "points": [
+            [
+              0,
+              24
+            ],
+            [
+              -38,
+              10
+            ],
+            [
+              -66,
+              0
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              -24
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              66,
+              12
+            ]
+          ],
+          "width": 3.4
+        }
+      ],
+      "props": [],
+      "livingProps": [
+        {
+          "id": "lp-fath-stall-carved",
+          "kind": "market-stall-carved",
+          "position": [
+            16,
+            2,
+            4
+          ],
+          "yaw": 2.4
+        },
+        {
+          "id": "lp-fath-stall-striped",
+          "kind": "market-stall-striped",
+          "position": [
+            -14,
+            2,
+            8
+          ],
+          "yaw": 0.6
+        },
+        {
+          "id": "lp-fath-trading-post",
+          "kind": "oasis-trading-post",
+          "position": [
+            44,
+            2,
+            -28
+          ],
+          "yaw": 1.2
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "fath-palm-1",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "fath-awning-1",
+          "kind": null,
+          "position": null
+        }
+      ],
+      "importedProps": []
+    },
+    {
+      "id": "makkah-dwellings",
+      "nameAr": "المولد النبوي",
+      "canonicalRef": {
+        "chapterId": "birth-and-upbringing"
+      },
+      "biome": "settlement",
+      "bounds": {
+        "width": 180,
+        "depth": 180,
+        "height": 48
+      },
+      "seed": 1101,
+      "entryPosition": [
+        0,
+        2,
+        70
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "المولد النبوي — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الفصل نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية.",
+      "disclosureAr": "بيئة ثلاثية الأبعاد تفسيرية — بيئة مساكن وجبال ثلاثية الأبعاد تفسيرية لمكة قبل البعثة — عمارة عامة غير موثقة لدار بعينها، ولا تجسيد لأي شخصية.",
+      "landmarks": [
+        {
+          "id": "lm-dwellings-wall",
+          "kind": "mud-wall",
+          "nameAr": "أسوار المساكن",
+          "position": [
+            -30,
+            2,
+            0
+          ],
+          "radius": 15
+        },
+        {
+          "id": "lm-dwellings-market",
+          "kind": "market-stalls",
+          "nameAr": "سوق المساكن",
+          "position": [
+            24,
+            2,
+            12
+          ],
+          "radius": 7,
+          "count": 3,
+          "yaw": -0.2
+        },
+        {
+          "id": "lm-dwellings-outcrop",
+          "kind": "rock-outcrop",
+          "nameAr": "صخر المساكن",
+          "position": [
+            34,
+            2,
+            -28
+          ],
+          "radius": 9,
+          "count": 6
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-makkah-dwellings",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -90,
+            0,
+            -90
+          ],
+          "max": [
+            90,
+            20,
+            90
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-makkah-dwellings-makkah-approach",
+          "kind": "info",
+          "labelAr": "مدخل مكة (تفسيري)",
+          "descriptionAr": "مساكن حجرية وطينية بسيطة بين جبال مكة قبل البعثة؛ الشكل العام مستلهم من عمارة الحجاز القديمة، وليس توثيقًا لدار بعينها.",
+          "position": [
+            0,
+            2,
+            24
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "birth-and-upbringing"
+          }
+        },
+        {
+          "id": "info-makkah-dwellings-makkah-dwellings",
+          "kind": "info",
+          "labelAr": "بين المساكن",
+          "descriptionAr": "أزقة ومساكن متقاربة توحي بنسيج مكة الاجتماعي والتجاري؛ السياق الاجتماعي يُقرأ من لوحات المصادر في الفصل، لا من المشهد.",
+          "position": [
+            -8,
+            2,
+            2
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "birth-and-upbringing"
+          }
+        },
+        {
+          "id": "info-makkah-dwellings-makkah-mountains",
+          "kind": "info",
+          "labelAr": "نحو الجبال المحيطة",
+          "descriptionAr": "مكة محاطة بجبال صخرية؛ من هذه المحطة تُدرك علاقة المدينة بتضاريسها، وهي علاقة ثابتة في وصف المصادر.",
+          "position": [
+            10,
+            2,
+            -12
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "birth-and-upbringing"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading-makkah-dwellings",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            -84
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "birth-and-upbringing"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp-makkah-dwellings",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            0,
+            2,
+            -78
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              -24
+            ],
+            [
+              0,
+              -78
+            ]
+          ],
+          "width": 4.2
+        },
+        {
+          "points": [
+            [
+              0,
+              24
+            ],
+            [
+              -38,
+              10
+            ],
+            [
+              -66,
+              0
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              -24
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              66,
+              12
+            ]
+          ],
+          "width": 3.4
+        }
+      ],
+      "props": [],
+      "livingProps": [
+        {
+          "id": "lp-dwellings-stall-striped",
+          "kind": "market-stall-striped",
+          "position": [
+            10,
+            2,
+            13
+          ],
+          "yaw": 0.5
+        },
+        {
+          "id": "lp-dwellings-stall-carved",
+          "kind": "market-stall-carved",
+          "position": [
+            -12,
+            2,
+            10
+          ],
+          "yaw": 2.2
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "dwellings-palm-1",
+          "kind": null,
+          "position": null
+        },
+        {
+          "id": "dwellings-awning-1",
+          "kind": null,
+          "position": null
+        }
+      ],
+      "importedProps": []
+    },
+    {
+      "id": "makkah-lanes",
+      "nameAr": "الدعوة السرية",
+      "canonicalRef": {
+        "chapterId": "secret-public-dawah"
+      },
+      "biome": "settlement",
+      "bounds": {
+        "width": 180,
+        "depth": 180,
+        "height": 48
+      },
+      "seed": 1303,
+      "entryPosition": [
+        0,
+        2,
+        70
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "الدعوة السرية — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الفصل نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية.",
+      "disclosureAr": "بيئة ثلاثية الأبعاد تفسيرية — بيئة أزقة وسوق ثلاثية الأبعاد تفسيرية لمكة زمن الدعوة — عمارة عامة تخطيطية، ولا تجسيد للأشخاص ولا حوارات مُختلقة.",
+      "landmarks": [
+        {
+          "id": "lm-lanes-wall",
+          "kind": "mud-wall",
+          "nameAr": "جدران الأزقة",
+          "position": [
+            -28,
+            2,
+            4
+          ],
+          "radius": 14
+        },
+        {
+          "id": "lm-lanes-market",
+          "kind": "market-stalls",
+          "nameAr": "أسواق الأزقة",
+          "position": [
+            22,
+            2,
+            10
+          ],
+          "radius": 7,
+          "count": 3,
+          "yaw": 0.2
+        },
+        {
+          "id": "lm-lanes-outcrop",
+          "kind": "rock-outcrop",
+          "nameAr": "صخر الأزقة",
+          "position": [
+            -36,
+            2,
+            -24
+          ],
+          "radius": 8,
+          "count": 5
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-makkah-lanes",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -90,
+            0,
+            -90
+          ],
+          "max": [
+            90,
+            20,
+            90
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-makkah-lanes-lane-mouth",
+          "kind": "info",
+          "labelAr": "فم الزقاق",
+          "descriptionAr": "أزقة مكة الصخرية الضيقة عند الشروق؛ البيئة توحي بمسارات الدعوة الأولى دون تحديد مواضع بعينها.",
+          "position": [
+            0,
+            2,
+            22
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "secret-public-dawah"
+          }
+        },
+        {
+          "id": "info-makkah-lanes-lane-market",
+          "kind": "info",
+          "labelAr": "سوق صغير (تفسيري)",
+          "descriptionAr": "مظلات سوق عامة توحي بالحياة التجارية لمكة؛ تفاصيل الأسواق تُقرأ من المصادر، والمشهد لا يوثق سوقًا بعينه.",
+          "position": [
+            3,
+            2,
+            2
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "secret-public-dawah"
+          }
+        },
+        {
+          "id": "info-makkah-lanes-lane-end",
+          "kind": "info",
+          "labelAr": "مخرج الزقاق نحو الجبل",
+          "descriptionAr": "نهاية الممر نحو الصخور؛ محطة قراءة لأحداث الدعوة العلنية وما رافقها من صبر، من نص الفصل الموثق.",
+          "position": [
+            -2,
+            2,
+            -14
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "secret-public-dawah"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading-makkah-lanes",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            -84
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "secret-public-dawah"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp-makkah-lanes",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            0,
+            2,
+            -78
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              -24
+            ],
+            [
+              0,
+              -78
+            ]
+          ],
+          "width": 4.2
+        },
+        {
+          "points": [
+            [
+              0,
+              24
+            ],
+            [
+              -38,
+              10
+            ],
+            [
+              -66,
+              0
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              -24
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              66,
+              12
+            ]
+          ],
+          "width": 3.4
+        }
+      ],
+      "props": [],
+      "livingProps": [
+        {
+          "id": "lp-lanes-stall-striped",
+          "kind": "market-stall-striped",
+          "position": [
+            9,
+            2,
+            11
+          ],
+          "yaw": 0.8
+        },
+        {
+          "id": "lp-lanes-stall-carved",
+          "kind": "market-stall-carved",
+          "position": [
+            -10,
+            2,
+            7
+          ],
+          "yaw": 2
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "makkah-lanes-palm-1",
+          "kind": null,
+          "position": null
+        }
+      ],
+      "importedProps": []
+    },
+    {
+      "id": "arafat-plain",
+      "nameAr": "حجة الوداع",
+      "canonicalRef": {
+        "chapterId": "farewell-hajj"
+      },
+      "biome": "dunes",
+      "bounds": {
+        "width": 180,
+        "depth": 180,
+        "height": 48
+      },
+      "seed": 2010,
+      "entryPosition": [
+        0,
+        2,
+        70
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "حجة الوداع — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الفصل نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية.",
+      "disclosureAr": "بيئة ثلاثية الأبعاد تفسيرية — بيئة سهل ثلاثية الأبعاد تفسيرية لعرفات — ليست مسحًا للموضع، ولا تمثيل للخطبة ولا صوت مُصنّع، ولا تجسيد لأي شخصية.",
+      "landmarks": [
+        {
+          "id": "lm-arafat-outcrop",
+          "kind": "rock-outcrop",
+          "nameAr": "صخر عرفة",
+          "position": [
+            -34,
+            2,
+            6
+          ],
+          "radius": 10,
+          "count": 6
+        },
+        {
+          "id": "lm-arafat-cairn",
+          "kind": "waypoint-cairn",
+          "nameAr": "دليل عرفة",
+          "position": [
+            2,
+            2,
+            -4
+          ],
+          "radius": 1.2
+        },
+        {
+          "id": "lm-arafat-grove",
+          "kind": "palm-grove",
+          "nameAr": "نخيل عرفة",
+          "position": [
+            34,
+            2,
+            -22
+          ],
+          "radius": 11,
+          "count": 5
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-arafat-plain",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -90,
+            0,
+            -90
+          ],
+          "max": [
+            90,
+            20,
+            90
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-arafat-plain-arafat-plain",
+          "kind": "info",
+          "labelAr": "سهل عرفات",
+          "descriptionAr": "سهل عرفات المفتوح وجبل الرحمة في أفقه؛ المشهد بيئي محايد لقراءة سياق حجة الوداع من مصادره الموثقة.",
+          "position": [
+            0,
+            2,
+            24
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "farewell-hajj"
+          }
+        },
+        {
+          "id": "info-arafat-plain-arafat-mount",
+          "kind": "info",
+          "labelAr": "جهة جبل الرحمة",
+          "descriptionAr": "نتوء صخري منخفض كما في وصف عرفات؛ لا تمثيل للخطبة ولا صوت مُصنّع منسوب للنبي ﷺ — القراءة من النص فقط.",
+          "position": [
+            -8,
+            2,
+            -6
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "farewell-hajj"
+          }
+        },
+        {
+          "id": "info-arafat-plain-arafat-reflection",
+          "kind": "info",
+          "labelAr": "محطة تأمل",
+          "descriptionAr": "محطة هادئة لقراءة خطبة الوداع من مصادرها الثابتة في قاعدة البيانات، مع الإفصاح عن حالة المراجعة.",
+          "position": [
+            8,
+            2,
+            -14
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "farewell-hajj"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading-arafat-plain",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            -84
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "farewell-hajj"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp-arafat-plain",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            0,
+            2,
+            -78
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              -24
+            ],
+            [
+              0,
+              -78
+            ]
+          ],
+          "width": 4.2
+        },
+        {
+          "points": [
+            [
+              0,
+              24
+            ],
+            [
+              -38,
+              10
+            ],
+            [
+              -66,
+              0
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              -24
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              66,
+              12
+            ]
+          ],
+          "width": 3.4
+        }
+      ],
+      "props": [],
+      "livingProps": [
+        {
+          "id": "lp-arafat-sheep",
+          "kind": "sheep",
+          "position": [
+            28,
+            2,
+            14
+          ],
+          "yaw": 1.4
+        },
+        {
+          "id": "lp-arafat-goat",
+          "kind": "goat",
+          "position": [
+            -28,
+            2,
+            18
+          ],
+          "yaw": 2.2
+        },
+        {
+          "id": "lp-arafat-tent",
+          "kind": "bedouin-tent",
+          "position": [
+            -15,
+            2,
+            21
+          ],
+          "yaw": 0.3
+        },
+        {
+          "id": "lp-arafat-camel-lowpoly",
+          "kind": "camel-dromedary-lowpoly",
+          "position": [
+            18,
+            2,
+            17
+          ],
+          "yaw": 2.5
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "arafat-plain-palm-1",
+          "kind": null,
+          "position": null
+        }
+      ],
+      "importedProps": []
+    },
+    {
+      "id": "madinah-closing",
+      "nameAr": "المرض الأخير",
+      "canonicalRef": {
+        "chapterId": "prophet-death"
+      },
+      "biome": "settlement",
+      "bounds": {
+        "width": 180,
+        "depth": 180,
+        "height": 48
+      },
+      "seed": 2111,
+      "entryPosition": [
+        0,
+        2,
+        70
+      ],
+      "entryYaw": 0,
+      "descriptionAr": "المرض الأخير — بيئة ثلاثية الأبعاد تفسيرية مبنية من سجل الفصل نفسه (التضاريس والمصادر)، بلا تجسيد لأي شخصية.",
+      "disclosureAr": "بيئة ثلاثية الأبعاد تفسيرية — بيئة ختامية ثلاثية الأبعاد ساكنة وتفسيرية — قراءة وثائقية هادئة، لا تمثيل للأحداث ولا تجسيد لأي شخصية.",
+      "landmarks": [
+        {
+          "id": "lm-closing-wall",
+          "kind": "mud-wall",
+          "nameAr": "سور الختام",
+          "position": [
+            -30,
+            2,
+            0
+          ],
+          "radius": 15
+        },
+        {
+          "id": "lm-closing-arcade",
+          "kind": "mosque-arcade",
+          "nameAr": "رواق الختام",
+          "position": [
+            26,
+            2,
+            12
+          ],
+          "radius": 9
+        },
+        {
+          "id": "lm-closing-outcrop",
+          "kind": "rock-outcrop",
+          "nameAr": "صخر الختام",
+          "position": [
+            32,
+            2,
+            -30
+          ],
+          "radius": 8,
+          "count": 5
+        }
+      ],
+      "audioZones": [
+        {
+          "id": "zone-madinah-closing",
+          "ambienceId": "ambience-desert-wind",
+          "priority": 0,
+          "fadeDistance": 20,
+          "center": [
+            0,
+            10,
+            0
+          ],
+          "min": [
+            -90,
+            0,
+            -90
+          ],
+          "max": [
+            90,
+            20,
+            90
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "id": "info-madinah-closing-closing-courtyard",
+          "kind": "info",
+          "labelAr": "ساحة هادئة (تفسيرية)",
+          "descriptionAr": "بيئة ختامية ساكنة بإضاءة خافتة لقراءة الفصل الأخير ومصادره؛ لا تمثيل للمرض ولا للوفاة ولا تجسيد لأي شخصية.",
+          "position": [
+            0,
+            2,
+            20
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "prophet-death"
+          }
+        },
+        {
+          "id": "info-madinah-closing-closing-dwellings",
+          "kind": "info",
+          "labelAr": "جهة المساكن",
+          "descriptionAr": "مساكن المدينة الأولى بصيغتها البسيطة؛ سياق الأيام الأخيرة يُقرأ من سجل المحطات الموثق، والمشهد بيئي محايد.",
+          "position": [
+            -8,
+            2,
+            0
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "prophet-death"
+          }
+        },
+        {
+          "id": "info-madinah-closing-closing-reflection",
+          "kind": "info",
+          "labelAr": "محطة ختام وتأمل",
+          "descriptionAr": "محطة تأملية هادئة تربط الفصل بالمصادر والأعمال ذات الصلة في المكتبة؛ القراءة الوثائقية هي المقصود لا المشهد الدرامي.",
+          "position": [
+            8,
+            2,
+            -10
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "prophet-death"
+          }
+        }
+      ],
+      "exits": [
+        {
+          "id": "exit-to-reading-madinah-closing",
+          "labelAr": "العودة إلى القراءة",
+          "position": [
+            0,
+            2,
+            -84
+          ],
+          "radius": 4,
+          "targetRef": {
+            "type": "chapter",
+            "id": "prophet-death"
+          }
+        },
+        {
+          "id": "gate-to-desert-camp-madinah-closing",
+          "labelAr": "بوابة درب الصحراء",
+          "position": [
+            0,
+            2,
+            -78
+          ],
+          "radius": 5,
+          "targetRef": {
+            "type": "scene",
+            "id": "desert-camp"
+          }
+        }
+      ],
+      "paths": [
+        {
+          "points": [
+            [
+              0,
+              70
+            ],
+            [
+              0,
+              24
+            ],
+            [
+              0,
+              -24
+            ],
+            [
+              0,
+              -78
+            ]
+          ],
+          "width": 4.2
+        },
+        {
+          "points": [
+            [
+              0,
+              24
+            ],
+            [
+              -38,
+              10
+            ],
+            [
+              -66,
+              0
+            ]
+          ],
+          "width": 3.4
+        },
+        {
+          "points": [
+            [
+              0,
+              -24
+            ],
+            [
+              38,
+              0
+            ],
+            [
+              66,
+              12
+            ]
+          ],
+          "width": 3.4
+        }
+      ],
+      "props": [],
+      "livingProps": [
+        {
+          "id": "lp-closing-palm",
+          "kind": "date-palm",
+          "position": [
+            34,
+            2,
+            26
+          ],
+          "yaw": 2
+        },
+        {
+          "id": "lp-closing-foal",
+          "kind": "horse-foal",
+          "position": [
+            -36,
+            2,
+            30
+          ],
+          "yaw": 1.1
+        }
+      ],
+      "lifeEntities": [
+        {
+          "id": "closing-palm-1",
+          "kind": null,
+          "position": null
+        }
+      ],
+      "importedProps": []
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+
+> ya-rasool-allah-platform@0.1.0 test:witness-eye
+> tsx --test scripts/witness-eye-world.test.ts scripts/seerah-ambient-governance.test.ts
+
+TAP version 13
+# Subtest: Seerah anonymous-contextual ambient governance
+    # Subtest: keeps the legacy preset builders deterministic, neutral and weapon-free
+    ok 1 - keeps the legacy preset builders deterministic, neutral and weapon-free
+      ---
+      duration_ms: 51.2163
+      type: 'test'
+      ...
+    # Subtest: covers all 15 scenes and all 75 landmarks with a population profile and caps
+    ok 2 - covers all 15 scenes and all 75 landmarks with a population profile and caps
+      ---
+      duration_ms: 0.4091
+      type: 'test'
+      ...
+    # Subtest: instantiates anonymous people with a passed religious review and caps every tier
+    ok 3 - instantiates anonymous people with a passed religious review and caps every tier
+      ---
+      duration_ms: 14.7708
+      type: 'test'
+      ...
+    # Subtest: places zero humans or animals within 20 m of the Hira cave mouth
+    ok 4 - places zero humans or animals within 20 m of the Hira cave mouth
+      ---
+      duration_ms: 0.6013
+      type: 'test'
+      ...
+    # Subtest: keeps the closing scene to 2–4 quiet background/edge figures
+    ok 5 - keeps the closing scene to 2–4 quiet background/edge figures
+      ---
+      duration_ms: 0.497
+      type: 'test'
+      ...
+    # Subtest: keeps the mosque open: people enter/leave madinah-walk near the mosque naturally
+    ok 6 - keeps the mosque open: people enter/leave madinah-walk near the mosque naturally
+      ---
+      duration_ms: 0.5608
+      type: 'test'
+      ...
+    # Subtest: rejects humans without a passed review or inside an excluded zone (policy gate)
+    ok 7 - rejects humans without a passed review or inside an excluded zone (policy gate)
+      ---
+      duration_ms: 0.9777
+      type: 'test'
+      ...
+    # Subtest: keeps distant gatherings to five scenes only, ≥80 m, low gain, no combat/weapons/flags
+    ok 8 - keeps distant gatherings to five scenes only, ≥80 m, low gain, no combat/weapons/flags
+      ---
+      duration_ms: 1.0725
+      type: 'test'
+      ...
+    # Subtest: keeps NPC archetypes anonymous, functional and free of forbidden names or weapons
+    ok 9 - keeps NPC archetypes anonymous, functional and free of forbidden names or weapons
+      ---
+      duration_ms: 1.4407
+      type: 'test'
+      ...
+    1..9
+ok 1 - Seerah anonymous-contextual ambient governance
+  ---
+  duration_ms: 103.569
+  type: 'suite'
+  ...
+# Subtest: Witness Eye audio registry (T-AU-01/06/07/08/12)
+    # Subtest: defines a complete per-place profile for all 15 scenes
+    ok 1 - defines a complete per-place profile for all 15 scenes
+      ---
+      duration_ms: 1.0983
+      type: 'test'
+      ...
+    # Subtest: wires the oasis bed and a point water emitter at lm-khaybar-pool (T-AU-06)
+    ok 2 - wires the oasis bed and a point water emitter at lm-khaybar-pool (T-AU-06)
+      ---
+      duration_ms: 0.3841
+      type: 'test'
+      ...
+    # Subtest: keeps hira cave silent inside 20 m and the closing scene quiet
+    ok 3 - keeps hira cave silent inside 20 m and the closing scene quiet
+      ---
+      duration_ms: 0.3731
+      type: 'test'
+      ...
+    # Subtest: caps emitters and layers per tier and under Sensory reduced (T-AU-04 data)
+    ok 4 - caps emitters and layers per tier and under Sensory reduced (T-AU-04 data)
+      ---
+      duration_ms: 0.5711
+      type: 'test'
+      ...
+    # Subtest: routes footsteps by surface instead of a hard-coded sand
+    ok 5 - routes footsteps by surface instead of a hard-coded sand
+      ---
+      duration_ms: 0.7115
+      type: 'test'
+      ...
+    # Subtest: documents every procedural asset in assets/audio-ledger.json (T-AU-08)
+    ok 6 - documents every procedural asset in assets/audio-ledger.json (T-AU-08)
+      ---
+      duration_ms: 5.9796
+      type: 'test'
+      ...
+    1..6
+ok 2 - Witness Eye audio registry (T-AU-01/06/07/08/12)
+  ---
+  duration_ms: 10.3465
+  type: 'suite'
+  ...
+# Subtest: WorldAudio behaviour (T-AU-02/03/04/05/06/07)
+    # Subtest: starts silent until a gesture, then builds bed + layers for the scene
+    ok 1 - starts silent until a gesture, then builds bed + layers for the scene
+      ---
+      duration_ms: 240.9741
+      type: 'test'
+      ...
+    # Subtest: activates the water emitter near the pool and drops it when far away
+    ok 2 - activates the water emitter near the pool and drops it when far away
+      ---
+      duration_ms: 148.9209
+      type: 'test'
+      ...
+    # Subtest: yields completely to documented recitation within ~1 s and resumes on release (T-AU-02)
+    ok 3 - yields completely to documented recitation within ~1 s and resumes on release (T-AU-02)
+      ---
+      duration_ms: 101.2136
+      type: 'test'
+      ...
+    # Subtest: pauses on visibilitychange and resumes only after a gesture (T-AU-03)
+    ok 4 - pauses on visibilitychange and resumes only after a gesture (T-AU-03)
+      ---
+      duration_ms: 167.3146
+      type: 'test'
+      ...
+    # Subtest: Sensory reduced keeps bed + one feature and blocks one-shots (T-AU-04)
+    ok 5 - Sensory reduced keeps bed + one feature and blocks one-shots (T-AU-04)
+      ---
+      duration_ms: 58.8702
+      type: 'test'
+      ...
+    # Subtest: mute, master volume and surface footsteps behave (T-AU-05)
+    ok 6 - mute, master volume and surface footsteps behave (T-AU-05)
+      ---
+      duration_ms: 123.2526
+      type: 'test'
+      ...
+    # Subtest: keeps hira cave footsteps muted inside the 20 m quiet zone (T-AU-07)
+    ok 7 - keeps hira cave footsteps muted inside the 20 m quiet zone (T-AU-07)
+      ---
+      duration_ms: 85.3907
+      type: 'test'
+      ...
+    # Subtest: sets the ambience bed on demand and exposes single-engine state
+    ok 8 - sets the ambience bed on demand and exposes single-engine state
+      ---
+      duration_ms: 106.2925
+      type: 'test'
+      ...
+    1..8
+ok 3 - WorldAudio behaviour (T-AU-02/03/04/05/06/07)
+  ---
+  duration_ms: 1033.3142
+  type: 'suite'
+  ...
+# Subtest: Witness Eye animation honesty (T-AN-01/03/04/08)
+    # Subtest: never reports a usable rigged clip without a PASS ClipValidationReport
+    ok 1 - never reports a usable rigged clip without a PASS ClipValidationReport
+      ---
+      duration_ms: 1.1808
+      type: 'test'
+      ...
+    # Subtest: labels the seven screened species honestly: static or procedural-sway only
+    ok 2 - labels the seven screened species honestly: static or procedural-sway only
+      ---
+      duration_ms: 6.2125
+      type: 'test'
+      ...
+    # Subtest: forbids combat/weapons roles and clip names across the population registry
+    ok 3 - forbids combat/weapons roles and clip names across the population registry
+      ---
+      duration_ms: 0.8913
+      type: 'test'
+      ...
+    1..3
+ok 4 - Witness Eye animation honesty (T-AN-01/03/04/08)
+  ---
+  duration_ms: 8.5297
+  type: 'suite'
+  ...
+# Subtest: Witness Eye realism profiles
+    # Subtest: covers all 15 scenes with sound/lighting/shadows/fog/dust/wind/motion
+    ok 1 - covers all 15 scenes with sound/lighting/shadows/fog/dust/wind/motion
+      ---
+      duration_ms: 0.4675
+      type: 'test'
+      ...
+    # Subtest: applies realism profiles to every Seerah page and chapter section
+    ok 2 - applies realism profiles to every Seerah page and chapter section
+      ---
+      duration_ms: 8.3927
+      type: 'test'
+      ...
+    1..2
+ok 5 - Witness Eye realism profiles
+  ---
+  duration_ms: 9.0491
+  type: 'suite'
+  ...
+# Subtest: Witness Eye 75-landmark interaction coverage
+    # Subtest: gives every one of the 75 landmarks at least one working interaction
+    ok 1 - gives every one of the 75 landmarks at least one working interaction
+      ---
+      duration_ms: 2.0981
+      type: 'test'
+      ...
+    # Subtest: binds generated narrative context to seerahData verbatim (no invented text)
+    ok 2 - binds generated narrative context to seerahData verbatim (no invented text)
+      ---
+      duration_ms: 1.6858
+      type: 'test'
+      ...
+    1..2
+ok 6 - Witness Eye 75-landmark interaction coverage
+  ---
+  duration_ms: 3.9573
+  type: 'suite'
+  ...
+# Subtest: Witness Eye distant gathering and population profile policy
+    # Subtest: registers exactly the five permitted distant-gathering scenes
+    ok 1 - registers exactly the five permitted distant-gathering scenes
+      ---
+      duration_ms: 0.4206
+      type: 'test'
+      ...
+    # Subtest: keeps every distant gathering beyond 80 m and free of weapons or identity
+    ok 2 - keeps every distant gathering beyond 80 m and free of weapons or identity
+      ---
+      duration_ms: 0.1698
+      type: 'test'
+      ...
+    # Subtest: exposes a resolvable gathering definition for every registered gathering scene
+    ok 3 - exposes a resolvable gathering definition for every registered gathering scene
+      ---
+      duration_ms: 0.1775
+      type: 'test'
+      ...
+    # Subtest: gives every one of the 15 scenes a population profile with an anonymous-contextual policy
+    ok 4 - gives every one of the 15 scenes a population profile with an anonymous-contextual policy
+      ---
+      duration_ms: 0.2832
+      type: 'test'
+      ...
+    # Subtest: flags a human standing inside the hira-cave sacred quiet radius
+    ok 5 - flags a human standing inside the hira-cave sacred quiet radius
+      ---
+      duration_ms: 0.1687
+      type: 'test'
+      ...
+    # Subtest: flags a centre-stage figure and a prominent individual in a background-only scene
+    ok 6 - flags a centre-stage figure and a prominent individual in a background-only scene
+      ---
+      duration_ms: 0.4592
+      type: 'test'
+      ...
+    # Subtest: keeps the closing figures on the background ring and inside the arrival radius
+    ok 7 - keeps the closing figures on the background ring and inside the arrival radius
+      ---
+      duration_ms: 0.5155
+      type: 'test'
+      ...
+    1..7
+ok 7 - Witness Eye distant gathering and population profile policy
+  ---
+  duration_ms: 2.4758
+  type: 'suite'
+  ...
+# Subtest: Witness Eye single-engine law (T-AN-07 / T-AU-09)
+    # Subtest: keeps one renderer, one loop, one audio engine, one loader path and one road engine
+    ok 1 - keeps one renderer, one loop, one audio engine, one loader path and one road engine
+      ---
+      duration_ms: 65.0726
+      type: 'test'
+      ...
+    # Subtest: keeps the audited asset ledger coherent (15 shipped: 7 cleared + 8 screened incoming, GLB-048 never shipped)
+    ok 2 - keeps the audited asset ledger coherent (15 shipped: 7 cleared + 8 screened incoming, GLB-048 never shipped)
+      ---
+      duration_ms: 5.7589
+      type: 'test'
+      ...
+    1..2
+ok 8 - Witness Eye single-engine law (T-AN-07 / T-AU-09)
+  ---
+  duration_ms: 71.0185
+  type: 'suite'
+  ...
+1..8
+# tests 39
+# suites 8
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3548.2672
+EXIT=0

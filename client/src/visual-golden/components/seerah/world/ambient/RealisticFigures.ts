@@ -41,7 +41,9 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 
 export type RealisticFigureKind = "human" | "camel" | "horse";
 export type RealisticTack = "none" | "saddle" | "pack";
-export type RealisticFigureState = "idle" | "walk" | "gesture" | "work" | "rest" | "march";
+export type RealisticFigureState =
+  | "idle" | "walk" | "gesture" | "work" | "rest" | "march"
+  | "carry_walk" | "sit_read" | "work_garden" | "tend_animal" | "draw_water";
 
 /** A material provider owned by the caller, so the caller disposes them. */
 export type FigureMaterialProvider = (
@@ -1106,10 +1108,11 @@ const TAU = Math.PI * 2;
  * walk cycle from reading as a puppet.
  */
 function animateHuman(rig: HumanRig, phase: number, speed: number, state: RealisticFigureState): void {
-  const walk = state === "walk" || state === "march";
+  const carry = state === "carry_walk";
+  const walk = state === "walk" || state === "march" || carry;
   const march = state === "march";
-  const stride = walk ? 0.62 : 0;
-  const armSwing = walk ? (march ? 0.52 : 0.42) : 0;
+  const stride = walk ? (carry ? 0.48 : 0.62) : 0;
+  const armSwing = walk && !carry ? (march ? 0.52 : 0.42) : 0;
 
   for (let i = 0; i < 2; i += 1) {
     const side = i === 0 ? 0 : Math.PI;
@@ -1160,6 +1163,44 @@ function animateHuman(rig: HumanRig, phase: number, speed: number, state: Realis
     rig.hips[1].group.rotation.x = rig.hips[1].rest.x - 0.18;
     rig.hips[0].group.rotation.z = rig.hips[0].rest.z + 0.1;
     rig.hips[1].group.rotation.z = rig.hips[1].rest.z - 0.1;
+  }
+  if (carry) {
+    // Both arms hold a load in front while the legs keep walking.
+    for (let i = 0; i < 2; i += 1) {
+      rig.shoulders[i].group.rotation.x = -0.62 + Math.sin(phase * 2 + i) * 0.04;
+      rig.shoulders[i].group.rotation.z = (i === 0 ? 1 : -1) * 0.16;
+      rig.elbows[i].group.rotation.x = -1.05;
+    }
+  }
+  if (state === "sit_read") {
+    // Seated on a low bench: hips flexed, knees bent, hands forward on a board.
+    for (let i = 0; i < 2; i += 1) {
+      rig.hips[i].group.rotation.x = rig.hips[i].rest.x - 1.32;
+      rig.knees[i].group.rotation.x = rig.knees[i].rest.x + 1.28;
+      rig.shoulders[i].group.rotation.x = -0.72 + Math.sin(phase * 0.8 + i * 1.7) * 0.05;
+      rig.elbows[i].group.rotation.x = -0.95;
+    }
+    rig.chest.group.rotation.x = rig.chest.rest.x + 0.16;
+  }
+  if (state === "work_garden") {
+    rig.chest.group.rotation.x = rig.chest.rest.x + 0.26;
+    rig.shoulders[0].group.rotation.x = -0.78 + Math.sin(phase * 1.1) * 0.34;
+    rig.shoulders[1].group.rotation.x = -0.62 + Math.sin(phase * 1.1 + Math.PI) * 0.26;
+    rig.elbows[0].group.rotation.x = -0.7;
+    rig.elbows[1].group.rotation.x = -0.6;
+  }
+  if (state === "tend_animal") {
+    rig.chest.group.rotation.x = rig.chest.rest.x + 0.18;
+    rig.shoulders[0].group.rotation.x = -0.55 + Math.sin(phase * 0.9) * 0.12;
+    rig.shoulders[1].group.rotation.x = -0.3 + Math.sin(phase * 0.9 + 1.2) * 0.08;
+    rig.elbows[0].group.rotation.x = -0.55;
+  }
+  if (state === "draw_water") {
+    rig.chest.group.rotation.x = rig.chest.rest.x + 0.22;
+    rig.shoulders[0].group.rotation.x = -0.62 + Math.sin(phase * 1.4) * 0.24;
+    rig.shoulders[1].group.rotation.x = -0.62 + Math.sin(phase * 1.4 + 0.5) * 0.24;
+    rig.elbows[0].group.rotation.x = -0.8;
+    rig.elbows[1].group.rotation.x = -0.8;
   }
 }
 

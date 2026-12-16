@@ -1,0 +1,5360 @@
+{
+  "generatedAt": "2026-12-16T09:21:11.066Z",
+  "count": 54,
+  "results": [
+    {
+      "assetId": "GLB-001",
+      "filename": "20261216101616_18404b4b.glb",
+      "expectedSha256": "523ed5c57cd9931c8790b0897651be3064b9e67970b3fa6193b53d6abc9d996e",
+      "bytes": 59758136,
+      "sha256": "523ed5c57cd9931c8790b0897651be3064b9e67970b3fa6193b53d6abc9d996e",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 59756060,
+      "generator": "pygltflib@v1.16.5",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 1994702,
+      "vertexCount": 1056201,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1096238,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 326620,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 598344,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2021202,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [],
+      "boundsLocal": {
+        "min": [
+          -0.237,
+          0,
+          -0.176
+        ],
+        "max": [
+          0.291,
+          1.116,
+          0.166
+        ],
+        "size": [
+          0.528,
+          1.116,
+          0.342
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-002",
+      "filename": "20261216101641_8fc567be.glb",
+      "expectedSha256": "3fa0018e19e7b25ff9c54dbd3a09787ecbd69c2dcf579242735f6f343289c553",
+      "bytes": 60253928,
+      "sha256": "3fa0018e19e7b25ff9c54dbd3a09787ecbd69c2dcf579242735f6f343289c553",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 60251852,
+      "generator": "pygltflib@v1.16.5",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 1994182,
+      "vertexCount": 1049817,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1604266,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 283906,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 839348,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2727520,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [],
+      "boundsLocal": {
+        "min": [
+          -0.524,
+          0,
+          -0.539
+        ],
+        "max": [
+          0.491,
+          0.199,
+          0.546
+        ],
+        "size": [
+          1.015,
+          0.199,
+          1.085
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-003",
+      "filename": "20261216102124_fa831c2a.glb",
+      "expectedSha256": "2cae232aa3d488fa63cfbd00ec752b398d41814484dbd2dfb256d8d0f77a10a8",
+      "bytes": 60867964,
+      "sha256": "2cae232aa3d488fa63cfbd00ec752b398d41814484dbd2dfb256d8d0f77a10a8",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 60865868,
+      "generator": "pygltflib@v1.16.5",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 1990782,
+      "vertexCount": 1070005,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1614837,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 305745,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 815734,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2736316,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [],
+      "boundsLocal": {
+        "min": [
+          -0.452,
+          0,
+          -0.296
+        ],
+        "max": [
+          0.392,
+          0.747,
+          0.265
+        ],
+        "size": [
+          0.844,
+          0.747,
+          0.561
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-004",
+      "filename": "20261216102338_39c63702.glb",
+      "expectedSha256": "b654b17612c56361b0788ed7d32e46871bec0e9c00f89c6c6c44e78250b4e7cf",
+      "bytes": 62017428,
+      "sha256": "b654b17612c56361b0788ed7d32e46871bec0e9c00f89c6c6c44e78250b4e7cf",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 62015352,
+      "generator": "pygltflib@v1.16.5",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 1980960,
+      "vertexCount": 1092560,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1993767,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 274470,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1013669,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 3281906,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [],
+      "boundsLocal": {
+        "min": [
+          -0.516,
+          0,
+          -0.541
+        ],
+        "max": [
+          0.456,
+          0.242,
+          0.404
+        ],
+        "size": [
+          0.972,
+          0.242,
+          0.945
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-005",
+      "filename": "3d-model.glb",
+      "expectedSha256": "f865eda4fb369d18505a521f1eb76d8cde8f9223c35c1d55fecc8c101f76553e",
+      "bytes": 9325524,
+      "sha256": "f865eda4fb369d18505a521f1eb76d8cde8f9223c35c1d55fecc8c101f76553e",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 9250088,
+      "generator": "ImageToStl.com",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 57,
+      "meshes": 56,
+      "primitives": 92,
+      "triangleCount": 127175,
+      "vertexCount": 380196,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 29,
+      "materialNames": [
+        "Color_G01",
+        "11103_PE088356_S4",
+        "Color_D01",
+        "hkashd",
+        "skp_front_default",
+        "Metal Panel",
+        "Hacerulesved2",
+        "Stone_Vein_Gray",
+        "duvarkumas1",
+        "duvartugla",
+        "sutundesen",
+        "Color_D10"
+      ],
+      "textures": 21,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": null,
+          "name": "11103_PE088356_S4_jpg",
+          "bytes": null,
+          "uri": "11103_PE088356_S4.jpg"
+        },
+        {
+          "index": 1,
+          "mimeType": null,
+          "name": "hkashd_jpg",
+          "bytes": null,
+          "uri": "hkashd.jpg"
+        },
+        {
+          "index": 2,
+          "mimeType": null,
+          "name": "metal-panel_jpg",
+          "bytes": null,
+          "uri": "metal-panel.jpg"
+        },
+        {
+          "index": 3,
+          "mimeType": null,
+          "name": "Hacerulesved1_jpg",
+          "bytes": null,
+          "uri": "Hacerulesved1.jpg"
+        },
+        {
+          "index": 4,
+          "mimeType": null,
+          "name": "Stone_Vein_Gray_jpg",
+          "bytes": null,
+          "uri": "Stone_Vein_Gray.jpg"
+        },
+        {
+          "index": 5,
+          "mimeType": null,
+          "name": "duvarkumas1_jpg",
+          "bytes": null,
+          "uri": "duvarkumas1.jpg"
+        },
+        {
+          "index": 6,
+          "mimeType": null,
+          "name": "duvartugla_jpg",
+          "bytes": null,
+          "uri": "duvartugla.jpg"
+        },
+        {
+          "index": 7,
+          "mimeType": null,
+          "name": "sutundesen_jpg",
+          "bytes": null,
+          "uri": "sutundesen.jpg"
+        },
+        {
+          "index": 8,
+          "mimeType": null,
+          "name": "Stone_Brushed_Khaki_jpg",
+          "bytes": null,
+          "uri": "Stone_Brushed_Khaki.jpg"
+        },
+        {
+          "index": 9,
+          "mimeType": null,
+          "name": "Wood_Grain_Light_jpg",
+          "bytes": null,
+          "uri": "Wood_Grain_Light.jpg"
+        },
+        {
+          "index": 10,
+          "mimeType": null,
+          "name": "Stone_Sandstone_Rectangle_jpg",
+          "bytes": null,
+          "uri": "Stone_Sandstone_Rectangle.jpg"
+        },
+        {
+          "index": 11,
+          "mimeType": null,
+          "name": "Metal_Panel_jpg",
+          "bytes": null,
+          "uri": "Metal_Panel.jpg"
+        },
+        {
+          "index": 12,
+          "mimeType": null,
+          "name": "Metal_Rough_jpg",
+          "bytes": null,
+          "uri": "Metal_Rough.jpg"
+        },
+        {
+          "index": 13,
+          "mimeType": null,
+          "name": "Metal_Seamed_jpg",
+          "bytes": null,
+          "uri": "Metal_Seamed.jpg"
+        },
+        {
+          "index": 14,
+          "mimeType": null,
+          "name": "Pano01_jpg",
+          "bytes": null,
+          "uri": "Pano01.jpg"
+        },
+        {
+          "index": 15,
+          "mimeType": null,
+          "name": "kabah0000_jpg",
+          "bytes": null,
+          "uri": "kabah0000.jpg"
+        },
+        {
+          "index": 16,
+          "mimeType": null,
+          "name": "Concrete walk_jpg",
+          "bytes": null,
+          "uri": "Concrete walk.jpg"
+        },
+        {
+          "index": 17,
+          "mimeType": null,
+          "name": "Fencing_Chain_Link_png",
+          "bytes": null,
+          "uri": "Fencing_Chain_Link.png"
+        },
+        {
+          "index": 18,
+          "mimeType": null,
+          "name": "kabah0001_jpg",
+          "bytes": null,
+          "uri": "kabah0001.jpg"
+        },
+        {
+          "index": 19,
+          "mimeType": null,
+          "name": "Stone_Tile_Squares_jpg",
+          "bytes": null,
+          "uri": "Stone_Tile_Squares.jpg"
+        },
+        {
+          "index": 20,
+          "mimeType": null,
+          "name": "kapı8_jpg",
+          "bytes": null,
+          "uri": "kapı8.jpg"
+        }
+      ],
+      "imageBytesTotal": 0,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Node0",
+        "BİSMİLLAHİRRAHMA_001",
+        "Group_069",
+        "Group_068",
+        "Group_067",
+        "Group_066",
+        "Group_065",
+        "Group_063",
+        "Vasfi Beyhan Ece_001",
+        "Group_061",
+        "capital_017",
+        "capital_015",
+        "base#1_003",
+        "capital_013",
+        "Group_060",
+        "Group_058"
+      ],
+      "boundsLocal": {
+        "min": [
+          -1502.796,
+          -1941.827,
+          -883.972
+        ],
+        "max": [
+          1502.792,
+          1941.826,
+          883.972
+        ],
+        "size": [
+          3005.588,
+          3883.654,
+          1767.945
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-006",
+      "filename": "a_horse_-_rearing_pose_meshy.glb",
+      "expectedSha256": "2676edcfbdc5783a69cd1808e4857eff76810d9e79d434f23b1c9341970be966",
+      "bytes": 1514932,
+      "sha256": "2676edcfbdc5783a69cd1808e4857eff76810d9e79d434f23b1c9341970be966",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 1512148,
+      "generator": "Sketchfab-16.35.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 5,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 29999,
+      "vertexCount": 20009,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Material_0"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 511871,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 511871,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "A_horse_0920220039_refine.fbx",
+        "RootNode",
+        "Mesh_0",
+        "Mesh_0_Material_0_0"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.588,
+          -0.832,
+          -0.999
+        ],
+        "max": [
+          0.619,
+          0.833,
+          1
+        ],
+        "size": [
+          1.206,
+          1.665,
+          1.999
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-007",
+      "filename": "alaskan_cliff_rock_8_free.glb",
+      "expectedSha256": "0b51887834071f5b54cb96bf29925546ed90e7d0430090e4b25b7ebed0583419",
+      "bytes": 46202372,
+      "sha256": "0b51887834071f5b54cb96bf29925546ed90e7d0430090e4b25b7ebed0583419",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 46189204,
+      "generator": "Sketchfab-16.32.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 12,
+      "meshes": 10,
+      "primitives": 10,
+      "triangleCount": 999996,
+      "vertexCount": 637622,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Material.001"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1612367,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 467629,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1503399,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 3583395,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "CliffRock_0008_High.obj.cleaner.materialmerger.gles",
+        "Object_2",
+        "Object_3",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9",
+        "Object_10",
+        "Object_11"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.297,
+          -0.199,
+          -0.554
+        ],
+        "max": [
+          0.261,
+          0.209,
+          0.579
+        ],
+        "size": [
+          0.559,
+          0.408,
+          1.134
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-008",
+      "filename": "ancient_caucasian_highlander_on_a_horse.glb",
+      "expectedSha256": "084c24f5c0008b0c6c4f1db6341c84ec4ba9227977877b038b1de61d6bcfd4fd",
+      "bytes": 35471192,
+      "sha256": "084c24f5c0008b0c6c4f1db6341c84ec4ba9227977877b038b1de61d6bcfd4fd",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 31734612,
+      "generator": "Sketchfab-0.33.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 220,
+      "meshes": 53,
+      "primitives": 53,
+      "triangleCount": 376024,
+      "vertexCount": 235764,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 39,
+      "materialNames": [
+        "Horseshoe.001",
+        "Saddle.001",
+        "Cornea.001",
+        "Hair.001",
+        "Horse.001",
+        "matBaseGrey.002",
+        ".005",
+        ".006",
+        ".007",
+        ".017",
+        ".018",
+        ".033"
+      ],
+      "textures": 19,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 431713,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 406223,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1388265,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 2112204,
+          "uri": null
+        },
+        {
+          "index": 4,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 388959,
+          "uri": null
+        },
+        {
+          "index": 5,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1145748,
+          "uri": null
+        },
+        {
+          "index": 6,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1184173,
+          "uri": null
+        },
+        {
+          "index": 7,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 344973,
+          "uri": null
+        },
+        {
+          "index": 8,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 810632,
+          "uri": null
+        },
+        {
+          "index": 9,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 607431,
+          "uri": null
+        },
+        {
+          "index": 10,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1146422,
+          "uri": null
+        },
+        {
+          "index": 11,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 693498,
+          "uri": null
+        },
+        {
+          "index": 12,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1855397,
+          "uri": null
+        },
+        {
+          "index": 13,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 209267,
+          "uri": null
+        },
+        {
+          "index": 14,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 11742,
+          "uri": null
+        },
+        {
+          "index": 15,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 114025,
+          "uri": null
+        },
+        {
+          "index": 16,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 42904,
+          "uri": null
+        },
+        {
+          "index": 17,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 93689,
+          "uri": null
+        },
+        {
+          "index": 18,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 398215,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 13385480,
+      "animations": [
+        {
+          "name": "Skeleton|Walk_R",
+          "channels": 286,
+          "samplers": 286,
+          "durationSec": 1.042
+        },
+        {
+          "name": "Skeleton|Walk_L",
+          "channels": 154,
+          "samplers": 154,
+          "durationSec": 1.042
+        },
+        {
+          "name": "Skeleton|Walk",
+          "channels": 289,
+          "samplers": 289,
+          "durationSec": 1.042
+        },
+        {
+          "name": "Skeleton|Swim_R",
+          "channels": 284,
+          "samplers": 284,
+          "durationSec": 0.917
+        },
+        {
+          "name": "Skeleton|Swim_L",
+          "channels": 289,
+          "samplers": 289,
+          "durationSec": 0.917
+        },
+        {
+          "name": "Skeleton|Swim",
+          "channels": 288,
+          "samplers": 288,
+          "durationSec": 0.875
+        },
+        {
+          "name": "Skeleton|Sleep",
+          "channels": 274,
+          "samplers": 274,
+          "durationSec": 3.333
+        },
+        {
+          "name": "Skeleton|S.Jump",
+          "channels": 290,
+          "samplers": 290,
+          "durationSec": 1.542
+        },
+        {
+          "name": "Skeleton|Run_Stop",
+          "channels": 289,
+          "samplers": 289,
+          "durationSec": 2.042
+        },
+        {
+          "name": "Skeleton|Jump_Run",
+          "channels": 291,
+          "samplers": 291,
+          "durationSec": 2.042
+        },
+        {
+          "name": "Skeleton|Jump_Land",
+          "channels": 285,
+          "samplers": 285,
+          "durationSec": 2.042
+        },
+        {
+          "name": "Skeleton|Jump",
+          "channels": 291,
+          "samplers": 291,
+          "durationSec": 2.375
+        },
+        {
+          "name": "Skeleton|Gallop_R",
+          "channels": 291,
+          "samplers": 291,
+          "durationSec": 1
+        },
+        {
+          "name": "Skeleton|Gallop_L",
+          "channels": 286,
+          "samplers": 286,
+          "durationSec": 1
+        },
+        {
+          "name": "Skeleton|Gallop",
+          "channels": 291,
+          "samplers": 291,
+          "durationSec": 1
+        },
+        {
+          "name": "Skeleton|Falling",
+          "channels": 178,
+          "samplers": 178,
+          "durationSec": 2.708
+        },
+        {
+          "name": "Skeleton|Fallen",
+          "channels": 289,
+          "samplers": 289,
+          "durationSec": 2.042
+        },
+        {
+          "name": "Skeleton|Death",
+          "channels": 288,
+          "samplers": 288,
+          "durationSec": 3.042
+        },
+        {
+          "name": "Skeleton|Buck_3",
+          "channels": 288,
+          "samplers": 288,
+          "durationSec": 4.625
+        },
+        {
+          "name": "Skeleton|Buck_2",
+          "channels": 288,
+          "samplers": 288,
+          "durationSec": 4.833
+        },
+        {
+          "name": "Skeleton|Buck_1",
+          "channels": 288,
+          "samplers": 288,
+          "durationSec": 3.375
+        },
+        {
+          "name": "Skeleton|Arise",
+          "channels": 287,
+          "samplers": 287,
+          "durationSec": 3.208
+        },
+        {
+          "name": "Skeleton|6 Eat",
+          "channels": 274,
+          "samplers": 274,
+          "durationSec": 7.708
+        },
+        {
+          "name": "Skeleton|5 Attack_2",
+          "channels": 289,
+          "samplers": 289,
+          "durationSec": 1.375
+        },
+        {
+          "name": "Skeleton|4 Attack_1",
+          "channels": 283,
+          "samplers": 283,
+          "durationSec": 1.375
+        },
+        {
+          "name": "Skeleton|3 Ilde",
+          "channels": 289,
+          "samplers": 289,
+          "durationSec": 2.958
+        },
+        {
+          "name": "Skeleton|2 Ilde",
+          "channels": 283,
+          "samplers": 283,
+          "durationSec": 1.917
+        },
+        {
+          "name": "Skeleton|1 Ilde",
+          "channels": 290,
+          "samplers": 290,
+          "durationSec": 6
+        },
+        {
+          "name": "gorec_golova",
+          "channels": 1,
+          "samplers": 1,
+          "durationSec": 9.667
+        }
+      ],
+      "skins": [
+        {
+          "name": null,
+          "joints": 101
+        }
+      ],
+      "skinCount": 1,
+      "animationCount": 29,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "Sketchfab_model_176",
+        "dc9e717f77b149238f57343dc11fafe3.fbx_175",
+        "Object_2_174",
+        "RootNode_173",
+        "Horse_167",
+        "RootNode.001_166",
+        "Horse.001_165",
+        "Skeleton_164",
+        "Object_9_163",
+        "GLTF_created_0",
+        "GLTF_created_0_rootJoint",
+        "Object_113_153",
+        "Object_15"
+      ],
+      "boundsLocal": {
+        "min": [
+          -5.245,
+          -12.983,
+          -13.923
+        ],
+        "max": [
+          4.342,
+          17.889,
+          14.408
+        ],
+        "size": [
+          9.587,
+          30.872,
+          28.331
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-009",
+      "filename": "arab_house.glb",
+      "expectedSha256": "3b4cdea6c92e70d72477c9946881f44d7d66b36f4d37c7db3b104b7bd967a959",
+      "bytes": 52964,
+      "sha256": "3b4cdea6c92e70d72477c9946881f44d7d66b36f4d37c7db3b104b7bd967a959",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 51220,
+      "generator": "ImageToStl.com",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 3,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 750,
+      "vertexCount": 1460,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "house"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": null,
+          "name": "texture_png",
+          "bytes": null,
+          "uri": "texture.png"
+        }
+      ],
+      "imageBytesTotal": 0,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Node0",
+        "Hemi",
+        "Cube"
+      ],
+      "boundsLocal": {
+        "min": [
+          -1.294,
+          -1.028,
+          -1
+        ],
+        "max": [
+          1.025,
+          1.025,
+          1.156
+        ],
+        "size": [
+          2.319,
+          2.053,
+          2.156
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-010",
+      "filename": "arabian_market.glb",
+      "expectedSha256": "4358d56263920e73f336e463f1877e19e79bca3b3c4dd25025e0c9f3cad4e13c",
+      "bytes": 18623500,
+      "sha256": "4358d56263920e73f336e463f1877e19e79bca3b3c4dd25025e0c9f3cad4e13c",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 17902640,
+      "generator": "Sketchfab-12.66.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 1105,
+      "meshes": 548,
+      "primitives": 548,
+      "triangleCount": 92360,
+      "vertexCount": 91761,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 6,
+      "materialNames": [
+        "Table_Tableitems",
+        "WoodSceneCardChest",
+        "Fabrics",
+        "Floor",
+        "carts",
+        "Material_22"
+      ],
+      "textures": 15,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1776588,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 21499,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 848583,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1160896,
+          "uri": null
+        },
+        {
+          "index": 4,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 474471,
+          "uri": null
+        },
+        {
+          "index": 5,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 357988,
+          "uri": null
+        },
+        {
+          "index": 6,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1063219,
+          "uri": null
+        },
+        {
+          "index": 7,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1327316,
+          "uri": null
+        },
+        {
+          "index": 8,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 730386,
+          "uri": null
+        },
+        {
+          "index": 9,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1351803,
+          "uri": null
+        },
+        {
+          "index": 10,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1472967,
+          "uri": null
+        },
+        {
+          "index": 11,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 368248,
+          "uri": null
+        },
+        {
+          "index": 12,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 409891,
+          "uri": null
+        },
+        {
+          "index": 13,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1085801,
+          "uri": null
+        },
+        {
+          "index": 14,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 81703,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 12531359,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "2acd7dd237ef4b2d8774c68c71da5c82.fbx",
+        "RootNode",
+        "Cylinder034",
+        "Cylinder034_Table_Tableitems_0",
+        "Plane011",
+        "Plane011_Table_Tableitems_0",
+        "Plane013",
+        "Plane013_Table_Tableitems_0",
+        "Plane014",
+        "Plane014_Table_Tableitems_0",
+        "Plane015",
+        "Plane015_Table_Tableitems_0",
+        "Box060",
+        "Box060_Table_Tableitems_0",
+        "Box061"
+      ],
+      "boundsLocal": {
+        "min": [
+          -527.564,
+          -490.944,
+          -223.664
+        ],
+        "max": [
+          527.563,
+          490.944,
+          54.397
+        ],
+        "size": [
+          1055.127,
+          981.887,
+          278.062
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-011",
+      "filename": "Ayat Kursi.glb",
+      "expectedSha256": "78506e72dfec43e214bf54f31a1c62d1e041b7422318dbb09aa05615220e96fd",
+      "bytes": 103482916,
+      "sha256": "78506e72dfec43e214bf54f31a1c62d1e041b7422318dbb09aa05615220e96fd",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 103481712,
+      "generator": "THREE.GLTFExporter r186",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 2,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 1437246,
+      "vertexCount": 4311738,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [],
+      "textures": 0,
+      "images": [],
+      "imageBytesTotal": 0,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "millimetres_z_up",
+        "empty_2"
+      ],
+      "boundsLocal": {
+        "min": [
+          -56.909,
+          -112.952,
+          -6.458
+        ],
+        "max": [
+          56.909,
+          0.899,
+          62.238
+        ],
+        "size": [
+          113.818,
+          113.851,
+          68.696
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-012",
+      "filename": "camel_3d_model.glb",
+      "expectedSha256": "8777ba9e2e9b432c737f8197c464d470998cec3693cc94bba060456b4925956f",
+      "bytes": 88942160,
+      "sha256": "8777ba9e2e9b432c737f8197c464d470998cec3693cc94bba060456b4925956f",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 88914948,
+      "generator": "Sketchfab-17.8.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 20,
+      "meshes": 15,
+      "primitives": 15,
+      "triangleCount": 1429270,
+      "vertexCount": 931755,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 2466938,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 593278,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1617129,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 4677345,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "_1",
+        "mesh_0_0",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9",
+        "Object_10",
+        "Object_11",
+        "Object_12",
+        "Object_13",
+        "Object_14",
+        "Object_15"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.313,
+          -0.865,
+          -0.948
+        ],
+        "max": [
+          0.31,
+          0.864,
+          0.949
+        ],
+        "size": [
+          0.623,
+          1.729,
+          1.896
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-013",
+      "filename": "camel__3d_model_free.glb",
+      "expectedSha256": "a60a67f5fa1246d42f7c8468c7795f0b560cff510064069b60a7c283eb50516b",
+      "bytes": 55272076,
+      "sha256": "a60a67f5fa1246d42f7c8468c7795f0b560cff510064069b60a7c283eb50516b",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 55254372,
+      "generator": "Sketchfab-17.19.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 12,
+      "meshes": 8,
+      "primitives": 8,
+      "triangleCount": 923282,
+      "vertexCount": 522298,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 4,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 878497,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 652941,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 15156,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 844552,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2391146,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "_0",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9",
+        "Object_10",
+        "Object_11"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.271,
+          -0.766,
+          -0.948
+        ],
+        "max": [
+          0.267,
+          0.764,
+          0.949
+        ],
+        "size": [
+          0.538,
+          1.53,
+          1.897
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-014",
+      "filename": "chad_rider.glb",
+      "expectedSha256": "2e54abd26641e7b8e7eb31494a6f7ed05bb2a1e5728513c9175236264b181814",
+      "bytes": 3490740,
+      "sha256": "2e54abd26641e7b8e7eb31494a6f7ed05bb2a1e5728513c9175236264b181814",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 3478736,
+      "generator": "Sketchfab-15.30.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 21,
+      "meshes": 9,
+      "primitives": 9,
+      "triangleCount": 31968,
+      "vertexCount": 23657,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 4,
+      "materialNames": [
+        "Body",
+        "material",
+        "Muetze",
+        "Default_OBJ"
+      ],
+      "textures": 4,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 458891,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 344920,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 521678,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1012606,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2338095,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "Body_0",
+        "Object_4",
+        "Eyes_1",
+        "Object_6",
+        "Hair_2",
+        "Object_8",
+        "Saddle_3",
+        "Object_10",
+        "Cap_4",
+        "Object_12",
+        "Horse_5",
+        "Object_14",
+        "tireshape1_6"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.504,
+          -1.386,
+          -1.21
+        ],
+        "max": [
+          0.517,
+          1.538,
+          0.658
+        ],
+        "size": [
+          1.021,
+          2.924,
+          1.868
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-015",
+      "filename": "chestnut_majesty_horse_3d_model_free.glb",
+      "expectedSha256": "e83d1a1a88dd94763813b64f99f53d8ea498f7ca62e384f7f09affb7c0d57ac0",
+      "bytes": 50534032,
+      "sha256": "e83d1a1a88dd94763813b64f99f53d8ea498f7ca62e384f7f09affb7c0d57ac0",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 50516360,
+      "generator": "Sketchfab-0.9.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 13,
+      "meshes": 9,
+      "primitives": 9,
+      "triangleCount": 899472,
+      "vertexCount": 532596,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 580163,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 568436,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 227183,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 1375782,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "_0",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9",
+        "Object_10",
+        "Object_11",
+        "Object_12"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.245,
+          -0.827,
+          -0.946
+        ],
+        "max": [
+          0.242,
+          0.827,
+          0.949
+        ],
+        "size": [
+          0.487,
+          1.653,
+          1.895
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-016",
+      "filename": "crimson_horse_3d_model_free.glb",
+      "expectedSha256": "6d0832596ca1f5151b794f4be8391b496d10eabb1f2569d3b5d25aa3f3d3e04c",
+      "bytes": 64448972,
+      "sha256": "6d0832596ca1f5151b794f4be8391b496d10eabb1f2569d3b5d25aa3f3d3e04c",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 64427332,
+      "generator": "Sketchfab-17.15.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 14,
+      "meshes": 10,
+      "primitives": 10,
+      "triangleCount": 1033098,
+      "vertexCount": 618084,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 4,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 942141,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 783740,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 122869,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 734686,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2583436,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "_0",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9",
+        "Object_10",
+        "Object_11",
+        "Object_12",
+        "Object_13"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.207,
+          -0.95,
+          -0.733
+        ],
+        "max": [
+          0.209,
+          0.948,
+          0.734
+        ],
+        "size": [
+          0.416,
+          1.899,
+          1.468
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-017",
+      "filename": "desert_rock_formation_judean_desert_israel.glb",
+      "expectedSha256": "1290d204ec53f49d1979b16dd6563a522d3a6cfda6bbeeb3ba6cf2e0adffce98",
+      "bytes": 11358168,
+      "sha256": "1290d204ec53f49d1979b16dd6563a522d3a6cfda6bbeeb3ba6cf2e0adffce98",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 11354132,
+      "generator": "Sketchfab-17.15.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_unlit"
+      ],
+      "extensionsRequired": [],
+      "nodes": 5,
+      "meshes": 3,
+      "primitives": 3,
+      "triangleCount": 359407,
+      "vertexCount": 194864,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "main"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 805598,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 805598,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "Scaniverse.obj.cleaner.materialmerger.gles",
+        "Object_2",
+        "Object_3",
+        "Object_4"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.463,
+          -0.459,
+          -0.012
+        ],
+        "max": [
+          0.541,
+          0.265,
+          0.465
+        ],
+        "size": [
+          1.005,
+          0.725,
+          0.476
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-018",
+      "filename": "divine_warrior_on_horseback.glb",
+      "expectedSha256": "b5b8f3679dd8ba2fb96f565f08078fb10cdfcb4fcb17dbfa1f133b069e959f4e",
+      "bytes": 38049284,
+      "sha256": "b5b8f3679dd8ba2fb96f565f08078fb10cdfcb4fcb17dbfa1f133b069e959f4e",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 38036152,
+      "generator": "Sketchfab-16.73.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 11,
+      "meshes": 7,
+      "primitives": 7,
+      "triangleCount": 553688,
+      "vertexCount": 400369,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 783324,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 664901,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1117103,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2565328,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "_0",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9",
+        "Object_10"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.61,
+          -0.967,
+          -0.985
+        ],
+        "max": [
+          0.616,
+          0.967,
+          0.988
+        ],
+        "size": [
+          1.226,
+          1.934,
+          1.974
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-019",
+      "filename": "free_-_skybox_savanna.glb",
+      "expectedSha256": "0ab6be326468e9a37562f442b2dad997059f430b8f04f7582e26f19822047c87",
+      "bytes": 448504,
+      "sha256": "0ab6be326468e9a37562f442b2dad997059f430b8f04f7582e26f19822047c87",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 445904,
+      "generator": "Sketchfab-15.29.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_pbrSpecularGlossiness"
+      ],
+      "extensionsRequired": [
+        "KHR_materials_pbrSpecularGlossiness"
+      ],
+      "nodes": 5,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 3968,
+      "vertexCount": 2143,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Scene_-_Root"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 329709,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 329709,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "e84c32bd40714320b04535149b8271d0.fbx",
+        "RootNode",
+        "Sphere",
+        "Sphere__0"
+      ],
+      "boundsLocal": {
+        "min": [
+          -1,
+          -1,
+          -1
+        ],
+        "max": [
+          1,
+          1,
+          1
+        ],
+        "size": [
+          2,
+          2,
+          2
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-020",
+      "filename": "free_mountain.glb",
+      "expectedSha256": "2612349862ee1330ff24e6ddf999e4308aaa2f3523ccaf203bdcfc1e75375a95",
+      "bytes": 73665728,
+      "sha256": "2612349862ee1330ff24e6ddf999e4308aaa2f3523ccaf203bdcfc1e75375a95",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 73644376,
+      "generator": "Sketchfab-12.66.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 27,
+      "meshes": 25,
+      "primitives": 25,
+      "triangleCount": 1676046,
+      "vertexCount": 1625695,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "defaultMat"
+      ],
+      "textures": 2,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 868651,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 640930,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 1509581,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "Golden mountain.obj.cleaner.materialmerger.gles",
+        "Object_2",
+        "Object_3",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9",
+        "Object_10",
+        "Object_11",
+        "Object_12",
+        "Object_13",
+        "Object_14",
+        "Object_15"
+      ],
+      "boundsLocal": {
+        "min": [
+          -1,
+          -1,
+          0.004
+        ],
+        "max": [
+          1,
+          1,
+          0.415
+        ],
+        "size": [
+          2,
+          2,
+          0.41
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-021",
+      "filename": "free_pack_-_stylized_grass.glb",
+      "expectedSha256": "fae949b22c9829da86c8d4815938d47e69e0f2d659abb0149555472a2d2ddd7d",
+      "bytes": 799416,
+      "sha256": "fae949b22c9829da86c8d4815938d47e69e0f2d659abb0149555472a2d2ddd7d",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 788324,
+      "generator": "Sketchfab-0.32.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 21,
+      "meshes": 9,
+      "primitives": 9,
+      "triangleCount": 182,
+      "vertexCount": 364,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Grass_M"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 771579,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 771579,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "66f2e8ba4d1d43dca27131851c8bd548.fbx",
+        "RootNode",
+        "SM_Grass_03",
+        "SM_Grass_03_Grass_M_0",
+        "SM_Grass_06",
+        "SM_Grass_06_Grass_M_0",
+        "SM_Grass_09",
+        "SM_Grass_09_Grass_M_0",
+        "SM_Grass_08",
+        "SM_Grass_08_Grass_M_0",
+        "SM_Grass_02",
+        "SM_Grass_02_Grass_M_0",
+        "SM_Grass_04",
+        "SM_Grass_04_Grass_M_0",
+        "SM_Grass_07"
+      ],
+      "boundsLocal": {
+        "min": [
+          -203.863,
+          0,
+          -178.813
+        ],
+        "max": [
+          206.961,
+          68.67,
+          111.375
+        ],
+        "size": [
+          410.824,
+          68.67,
+          290.188
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-022",
+      "filename": "free_pack_-_tree.glb",
+      "expectedSha256": "af49fd07883165ce26405edfbd7c7610f0220c64ad908987527fd5615597d585",
+      "bytes": 1218100,
+      "sha256": "af49fd07883165ce26405edfbd7c7610f0220c64ad908987527fd5615597d585",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 1209308,
+      "generator": "Sketchfab-16.75.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 20,
+      "meshes": 8,
+      "primitives": 8,
+      "triangleCount": 7253,
+      "vertexCount": 16201,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Free_Tree_M"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 603837,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 603837,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "a1a39a9be1df4576ac1e73878eba1d49.fbx",
+        "RootNode",
+        "Free_Tree",
+        "SM_FreeTree_03",
+        "SM_FreeTree_03_Free_Tree_M_0",
+        "SM_FreeTree_05",
+        "SM_FreeTree_05_Free_Tree_M_0",
+        "SM_FreeTree_08",
+        "SM_FreeTree_08_Free_Tree_M_0",
+        "SM_FreeTree_07",
+        "SM_FreeTree_07_Free_Tree_M_0",
+        "SM_FreeTree_06",
+        "SM_FreeTree_06_Free_Tree_M_0",
+        "SM_FreeTree_04",
+        "SM_FreeTree_04_Free_Tree_M_0"
+      ],
+      "boundsLocal": {
+        "min": [
+          -1283.42,
+          0,
+          -289.353
+        ],
+        "max": [
+          1271.434,
+          1227.51,
+          305.642
+        ],
+        "size": [
+          2554.854,
+          1227.51,
+          594.995
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-023",
+      "filename": "golden__desert__camel_3d_model_free.glb",
+      "expectedSha256": "ad0ab289a68c37aeeb96269462b6c0726babff4885c8d305934cb4a0eae11f7f",
+      "bytes": 39167624,
+      "sha256": "ad0ab289a68c37aeeb96269462b6c0726babff4885c8d305934cb4a0eae11f7f",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 39153408,
+      "generator": "Sketchfab-0.13.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 11,
+      "meshes": 7,
+      "primitives": 7,
+      "triangleCount": 712104,
+      "vertexCount": 396118,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1072857,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 390194,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 624612,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2087663,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "_0",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9",
+        "Object_10"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.27,
+          -0.798,
+          -0.948
+        ],
+        "max": [
+          0.269,
+          0.794,
+          0.949
+        ],
+        "size": [
+          0.539,
+          1.593,
+          1.896
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-024",
+      "filename": "golden_lion_3d_model_free.glb",
+      "expectedSha256": "4117ac1528c7a8bd6107738b787cdc5abe49d93e9c9f3f37871a62fd4c02a5aa",
+      "bytes": 37801956,
+      "sha256": "4117ac1528c7a8bd6107738b787cdc5abe49d93e9c9f3f37871a62fd4c02a5aa",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 37789668,
+      "generator": "Sketchfab-0.13.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 10,
+      "meshes": 6,
+      "primitives": 6,
+      "triangleCount": 680782,
+      "vertexCount": 378274,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 963718,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 594010,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 826826,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2384554,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "_0",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.95,
+          -0.676,
+          -0.573
+        ],
+        "max": [
+          0.948,
+          0.67,
+          0.574
+        ],
+        "size": [
+          1.898,
+          1.346,
+          1.147
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-025",
+      "filename": "horse_3d_model.glb",
+      "expectedSha256": "d5c2d6b00d2d3532df1ba62fc45cf374dbe19e22f204edb15045dcc6eea3563a",
+      "bytes": 24202580,
+      "sha256": "d5c2d6b00d2d3532df1ba62fc45cf374dbe19e22f204edb15045dcc6eea3563a",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 24192324,
+      "generator": "Sketchfab-17.14.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 16,
+      "meshes": 4,
+      "primitives": 4,
+      "triangleCount": 342401,
+      "vertexCount": 202952,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 2214272,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 90231,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1542849,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 3847352,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "Sketchfab_model_0",
+        "root_1",
+        "GLTF_SceneRootNode_2",
+        "_1_3",
+        "mesh_0_0_4",
+        "Object_5_5",
+        "Object_9",
+        "Object_6_6",
+        "Object_11",
+        "Object_7_7",
+        "Object_13",
+        "Object_8_8",
+        "Object_15"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.272,
+          -0.832,
+          -0.95
+        ],
+        "max": [
+          0.266,
+          0.83,
+          0.949
+        ],
+        "size": [
+          0.538,
+          1.662,
+          1.898
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-026",
+      "filename": "horse_3d_model_free.glb",
+      "expectedSha256": "88b98c124c7ac5b5c896bb01ae59dce66cc0acdae7cd7a35b4e4fd5e01729933",
+      "bytes": 67022512,
+      "sha256": "88b98c124c7ac5b5c896bb01ae59dce66cc0acdae7cd7a35b4e4fd5e01729933",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 67001592,
+      "generator": "Sketchfab-17.15.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 15,
+      "meshes": 10,
+      "primitives": 10,
+      "triangleCount": 956154,
+      "vertexCount": 643168,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 4,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1864835,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 496565,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 442512,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1270389,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 4074301,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "_1",
+        "mesh_0_0",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9",
+        "Object_10",
+        "Object_11",
+        "Object_12",
+        "Object_13",
+        "Object_14"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.425,
+          -0.942,
+          -0.936
+        ],
+        "max": [
+          0.427,
+          0.949,
+          0.943
+        ],
+        "size": [
+          0.852,
+          1.891,
+          1.88
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-027",
+      "filename": "horse_free_download.glb",
+      "expectedSha256": "c07e07db5baf317b328515eb9c03a6a7fe7355350a45f60ae088c5b0976b3586",
+      "bytes": 2243656,
+      "sha256": "c07e07db5baf317b328515eb9c03a6a7fe7355350a45f60ae088c5b0976b3586",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 2239552,
+      "generator": "Sketchfab-14.8.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 7,
+      "meshes": 2,
+      "primitives": 2,
+      "triangleCount": 28444,
+      "vertexCount": 16834,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 2,
+      "materialNames": [
+        "Material.001",
+        "Material.002"
+      ],
+      "textures": 2,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 850124,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 509410,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 1359534,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "0d4d8421bc9d47d68b43044da298da74.fbx",
+        "RootNode",
+        "Mesh_0.002",
+        "Mesh_0.002_Material.001_0",
+        "Plane.001",
+        "Plane.001_Material.002_0"
+      ],
+      "boundsLocal": {
+        "min": [
+          -4.461,
+          -2.95,
+          -2.773
+        ],
+        "max": [
+          4.975,
+          1.346,
+          4.639
+        ],
+        "size": [
+          9.436,
+          4.296,
+          7.413
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-028",
+      "filename": "horse_trot.glb",
+      "expectedSha256": "158cac9d7ce6344eef5dcf2134047699172abed3e4d0ae0e0b0639853a46b371",
+      "bytes": 7216220,
+      "sha256": "158cac9d7ce6344eef5dcf2134047699172abed3e4d0ae0e0b0639853a46b371",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 7202388,
+      "generator": "Sketchfab-15.0.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 11,
+      "meshes": 2,
+      "primitives": 2,
+      "triangleCount": 20784,
+      "vertexCount": 11697,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 2,
+      "materialNames": [
+        "Ground_PlaneShape1",
+        "Horse1Shape"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 353869,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 299782,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 366778,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 1020429,
+      "animations": [
+        {
+          "name": "Object_0",
+          "channels": 1,
+          "samplers": 1,
+          "durationSec": 0.875
+        }
+      ],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 1,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "b3c9bcb94f114ebeafddc7c3390b8d44.abc.cleaner.materialmerger.gles",
+        "Object_2",
+        "Object_3",
+        "Object_4",
+        "TimeframeMainGroup",
+        "Object_6",
+        "Ground_PlaneShape1_2_0",
+        "Object_8",
+        "MorphMainGroup",
+        "Horse1Shape"
+      ],
+      "boundsLocal": {
+        "min": [
+          -3.269,
+          0,
+          -12.978
+        ],
+        "max": [
+          3.148,
+          21.078,
+          14.22
+        ],
+        "size": [
+          6.417,
+          21.078,
+          27.198
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-029",
+      "filename": "Low Poly Afghanistan House_fbx.glb",
+      "expectedSha256": "6c32b4c9cfee10a7b57ae146f3d40895c96161213132b547b9f1e47f8a9922b7",
+      "bytes": 366252,
+      "sha256": "6c32b4c9cfee10a7b57ae146f3d40895c96161213132b547b9f1e47f8a9922b7",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 362020,
+      "generator": "ImageToStl.com",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 2,
+      "meshes": 1,
+      "primitives": 6,
+      "triangleCount": 6183,
+      "vertexCount": 48738,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 6,
+      "materialNames": [
+        "Wood_planks3",
+        "Wood_planks4",
+        "Wall3",
+        "FLoor",
+        "Wood_planks",
+        "Window"
+      ],
+      "textures": 6,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": null,
+          "name": "wood_planks3_tif",
+          "bytes": null,
+          "uri": "wood_planks3.tif"
+        },
+        {
+          "index": 1,
+          "mimeType": null,
+          "name": "wood_planks4_tif",
+          "bytes": null,
+          "uri": "wood_planks4.tif"
+        },
+        {
+          "index": 2,
+          "mimeType": null,
+          "name": "Wall3_tif",
+          "bytes": null,
+          "uri": "Wall3.tif"
+        },
+        {
+          "index": 3,
+          "mimeType": null,
+          "name": "floor_tif",
+          "bytes": null,
+          "uri": "floor.tif"
+        },
+        {
+          "index": 4,
+          "mimeType": null,
+          "name": "wood_planks_tif",
+          "bytes": null,
+          "uri": "wood_planks.tif"
+        },
+        {
+          "index": 5,
+          "mimeType": null,
+          "name": "window_tif",
+          "bytes": null,
+          "uri": "window.tif"
+        }
+      ],
+      "imageBytesTotal": 0,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Node0",
+        "Afghanistan Houses 11"
+      ],
+      "boundsLocal": {
+        "min": [
+          -3.045,
+          -0.27,
+          -2.612
+        ],
+        "max": [
+          3.245,
+          3.242,
+          2.793
+        ],
+        "size": [
+          6.29,
+          3.513,
+          5.405
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-030",
+      "filename": "low_poly_coconut_palm_tree_3d_model_free.glb",
+      "expectedSha256": "dac9328cbb11695798654cd17ecb50c42af606ee22b1172cc297f38f348ac344",
+      "bytes": 1866248,
+      "sha256": "dac9328cbb11695798654cd17ecb50c42af606ee22b1172cc297f38f348ac344",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 1863828,
+      "generator": "Sketchfab-0.17.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 5,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 12997,
+      "vertexCount": 18802,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Material"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1106197,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 1106197,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "Model_0",
+        "Object_4"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.5,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.5,
+          0.91,
+          0.5
+        ],
+        "size": [
+          1,
+          0.91,
+          1
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-031",
+      "filename": "low_poly_golden__desert_camel_3d_model_free.glb",
+      "expectedSha256": "545fbfd075767ed137ec0ac1ec8f38e364c3a156ee5bb79f0ad80e060a0520f0",
+      "bytes": 1974612,
+      "sha256": "545fbfd075767ed137ec0ac1ec8f38e364c3a156ee5bb79f0ad80e060a0520f0",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 1972180,
+      "generator": "Sketchfab-0.13.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 5,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 18903,
+      "vertexCount": 22041,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Material"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1040029,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 1040029,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "Model_0",
+        "Object_4"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.14,
+          0,
+          -0.5
+        ],
+        "max": [
+          0.14,
+          0.871,
+          0.5
+        ],
+        "size": [
+          0.28,
+          0.871,
+          1
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-032",
+      "filename": "low_poly_horse_3d_model_free.glb",
+      "expectedSha256": "87be87e72060ff54cfd6cfb55faff5d55188cfd78215f58039cf47f3b04fda62",
+      "bytes": 3832112,
+      "sha256": "87be87e72060ff54cfd6cfb55faff5d55188cfd78215f58039cf47f3b04fda62",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 3828068,
+      "generator": "Sketchfab-17.15.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 5,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 18787,
+      "vertexCount": 16620,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 4,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 843619,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 670148,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 72683,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 686572,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2273022,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "_0",
+        "Object_4"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.953,
+          -1,
+          -0.252
+        ],
+        "max": [
+          0.953,
+          1,
+          0.252
+        ],
+        "size": [
+          1.906,
+          2,
+          0.505
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-033",
+      "filename": "male_deer_animal_3d_model_free.glb",
+      "expectedSha256": "d6242fab4d7814607ee5acff6e33e86b0fee6de8c0fc4cf3781aac5bb8c3ce45",
+      "bytes": 13154448,
+      "sha256": "d6242fab4d7814607ee5acff6e33e86b0fee6de8c0fc4cf3781aac5bb8c3ce45",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 13149560,
+      "generator": "Sketchfab-0.13.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 8,
+      "meshes": 4,
+      "primitives": 4,
+      "triangleCount": 405986,
+      "vertexCount": 229916,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "mesh_node_material"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 920415,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 920415,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "mesh_node_0",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "Object_7"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.2,
+          0,
+          -0.361
+        ],
+        "max": [
+          0.2,
+          1,
+          0.361
+        ],
+        "size": [
+          0.399,
+          1,
+          0.722
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-034",
+      "filename": "midnight_black_horse_3d_model_free.glb",
+      "expectedSha256": "2f8e55838ae45e6ff473ab058f987305ddd405c663e4e36a7c727d539ab42595",
+      "bytes": 76341216,
+      "sha256": "2f8e55838ae45e6ff473ab058f987305ddd405c663e4e36a7c727d539ab42595",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 76315740,
+      "generator": "Sketchfab-17.15.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 16,
+      "meshes": 12,
+      "primitives": 12,
+      "triangleCount": 1212676,
+      "vertexCount": 748704,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 4,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 549566,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 693696,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 14337,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 609706,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 1867305,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "_0",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9",
+        "Object_10",
+        "Object_11",
+        "Object_12",
+        "Object_13",
+        "Object_14",
+        "Object_15"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.227,
+          -0.835,
+          -0.951
+        ],
+        "max": [
+          0.226,
+          0.832,
+          0.949
+        ],
+        "size": [
+          0.453,
+          1.667,
+          1.899
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-035",
+      "filename": "oak_tree_3d_model_free.glb",
+      "expectedSha256": "b5dd807bb175c8c7cf7fdd984678f156b0466474ebdd76d536c9c3f64cb89f05",
+      "bytes": 25443072,
+      "sha256": "b5dd807bb175c8c7cf7fdd984678f156b0466474ebdd76d536c9c3f64cb89f05",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 21399636,
+      "generator": "Sketchfab-0.28.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 8011,
+      "meshes": 4005,
+      "primitives": 4005,
+      "triangleCount": 198792,
+      "vertexCount": 207987,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 3,
+      "materialNames": [
+        "Material_0",
+        "Material.001",
+        "Material.002"
+      ],
+      "textures": 5,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1235421,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 734958,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 828860,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 597861,
+          "uri": null
+        },
+        {
+          "index": 4,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1282287,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 4679387,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "Mesh_0_4000",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "leaf 1_0",
+        "Object_8",
+        "leaf 1_1",
+        "Object_10",
+        "leaf 1_2",
+        "Object_12",
+        "leaf 1_3",
+        "Object_14",
+        "leaf 1_4"
+      ],
+      "boundsLocal": {
+        "min": [
+          -1.726,
+          -0.697,
+          -1.986
+        ],
+        "max": [
+          0.941,
+          0.687,
+          0.861
+        ],
+        "size": [
+          2.667,
+          1.384,
+          2.847
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-036",
+      "filename": "oasis_trading_post.glb",
+      "expectedSha256": "44e72d5cffe19783d4885b019a9fc8e520e6ac3c7df2cce7550edb2a257ea4b5",
+      "bytes": 31648664,
+      "sha256": "44e72d5cffe19783d4885b019a9fc8e520e6ac3c7df2cce7550edb2a257ea4b5",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 31638516,
+      "generator": "Sketchfab-16.74.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 9,
+      "meshes": 5,
+      "primitives": 5,
+      "triangleCount": 492170,
+      "vertexCount": 323482,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Material.001"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1362131,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 537514,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 542125,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2441770,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "material_0",
+        "Object_4",
+        "Object_5",
+        "Object_6",
+        "Object_7",
+        "Object_8"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.318,
+          -0.381,
+          -0.347
+        ],
+        "max": [
+          0.318,
+          0.382,
+          0.345
+        ],
+        "size": [
+          0.636,
+          0.764,
+          0.691
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-037",
+      "filename": "palmtree.glb",
+      "expectedSha256": "459df3057c8adee65cba1aa83adf878c392d0b9fbc13cab4463d161da1f4dcf5",
+      "bytes": 173552,
+      "sha256": "459df3057c8adee65cba1aa83adf878c392d0b9fbc13cab4463d161da1f4dcf5",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 172284,
+      "generator": "ImageToStl.com",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 2,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 4138,
+      "vertexCount": 4608,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "schor"
+      ],
+      "textures": 0,
+      "images": [],
+      "imageBytesTotal": 0,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Node0",
+        "schors_L.032"
+      ],
+      "boundsLocal": {
+        "min": [
+          -5.076,
+          -6.111,
+          -0.105
+        ],
+        "max": [
+          5.328,
+          4.538,
+          21.541
+        ],
+        "size": [
+          10.404,
+          10.649,
+          21.646
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-038",
+      "filename": "palmtreeLPlarge.glb",
+      "expectedSha256": "9ea83c33efb91b77a9f8a9971d99919641f19b7913f29c078150b8b157c0e6be",
+      "bytes": 228380,
+      "sha256": "9ea83c33efb91b77a9f8a9971d99919641f19b7913f29c078150b8b157c0e6be",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 227100,
+      "generator": "ImageToStl.com",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 2,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 4218,
+      "vertexCount": 6306,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "schor.001"
+      ],
+      "textures": 0,
+      "images": [],
+      "imageBytesTotal": 0,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Node0",
+        "deadLeave_L.004"
+      ],
+      "boundsLocal": {
+        "min": [
+          -5.198,
+          -5.946,
+          -0.068
+        ],
+        "max": [
+          5.39,
+          5.199,
+          22.624
+        ],
+        "size": [
+          10.587,
+          11.145,
+          22.692
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-039",
+      "filename": "plants.glb",
+      "expectedSha256": "63f1898235a990e415593353c740b057af2178c5e0300637153fa1a16826219a",
+      "bytes": 40776,
+      "sha256": "63f1898235a990e415593353c740b057af2178c5e0300637153fa1a16826219a",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 36984,
+      "generator": "ImageToStl.com",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 5,
+      "meshes": 4,
+      "primitives": 4,
+      "triangleCount": 1060,
+      "vertexCount": 957,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "x1"
+      ],
+      "textures": 0,
+      "images": [],
+      "imageBytesTotal": 0,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Node0",
+        "blad.001",
+        "dadelplant.001",
+        "klimop groot.001",
+        "klimop klein.001"
+      ],
+      "boundsLocal": {
+        "min": [
+          -2.677,
+          -2.658,
+          -5.592
+        ],
+        "max": [
+          2.449,
+          2.524,
+          3.999
+        ],
+        "size": [
+          5.126,
+          5.182,
+          9.591
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-040",
+      "filename": "potten.glb",
+      "expectedSha256": "b960bcb28177c20aa008ad66d8ab246395241187f1b4c47e1fe7c90d7a3d7922",
+      "bytes": 25628,
+      "sha256": "b960bcb28177c20aa008ad66d8ab246395241187f1b4c47e1fe7c90d7a3d7922",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 22624,
+      "generator": "ImageToStl.com",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 4,
+      "meshes": 3,
+      "primitives": 3,
+      "triangleCount": 709,
+      "vertexCount": 574,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "x1"
+      ],
+      "textures": 0,
+      "images": [],
+      "imageBytesTotal": 0,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Node0",
+        "Cylinder",
+        "Cylinder.001",
+        "Cylinder.002"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.766,
+          -0.863,
+          -0.072
+        ],
+        "max": [
+          1.111,
+          0.731,
+          2.499
+        ],
+        "size": [
+          1.876,
+          1.594,
+          2.571
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-041",
+      "filename": "result-compressed.glb",
+      "expectedSha256": "61eb87b22eed47c3147cb0d364d49d5238986775b2a875263f691eaa8a973d8d",
+      "bytes": 3696368,
+      "sha256": "61eb87b22eed47c3147cb0d364d49d5238986775b2a875263f691eaa8a973d8d",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 3693636,
+      "generator": "glTF-Transform v4.2.1",
+      "copyright": null,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_specular",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "nodes": 3,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 484480,
+      "vertexCount": 323188,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Material.001"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/webp",
+          "name": null,
+          "bytes": 455408,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 455408,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "AuxScene",
+        "convert",
+        "node_0"
+      ],
+      "boundsLocal": {
+        "min": [
+          -31351,
+          -32767,
+          -13253
+        ],
+        "max": [
+          31351,
+          32767,
+          13253
+        ],
+        "size": [
+          62702,
+          65534,
+          26506
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-042",
+      "filename": "result.glb",
+      "expectedSha256": "a1d2808b4e3f0411c6c19070318a5fa2731e95f44a25141328391d15f509785f",
+      "bytes": 40302836,
+      "sha256": "a1d2808b4e3f0411c6c19070318a5fa2731e95f44a25141328391d15f509785f",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 40301280,
+      "generator": "Khronos glTF Blender I/O v4.0.43",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 484480,
+      "vertexCount": 323188,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Material.001"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": "texture_20250901",
+          "bytes": 24145503,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 24145503,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "node_0"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.509,
+          -0.564,
+          -0.43
+        ],
+        "max": [
+          0.508,
+          0.499,
+          0
+        ],
+        "size": [
+          1.018,
+          1.063,
+          0.43
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-043",
+      "filename": "roping_a_wild_horse_-_3d_printable.glb",
+      "expectedSha256": "e5a344c01ac8b336e934128f224653a1782bbe4734a90e90ae815d4298999671",
+      "bytes": 22669340,
+      "sha256": "e5a344c01ac8b336e934128f224653a1782bbe4734a90e90ae815d4298999671",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 22657804,
+      "generator": "Sketchfab-13.74.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 13,
+      "meshes": 6,
+      "primitives": 6,
+      "triangleCount": 298649,
+      "vertexCount": 177192,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 5,
+      "materialNames": [
+        "Base_rope",
+        "Horse",
+        "Legs",
+        "Upper_kit",
+        "Figure"
+      ],
+      "textures": 15,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 997290,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 675118,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 636735,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 412489,
+          "uri": null
+        },
+        {
+          "index": 4,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 536836,
+          "uri": null
+        },
+        {
+          "index": 5,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1238967,
+          "uri": null
+        },
+        {
+          "index": 6,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 457313,
+          "uri": null
+        },
+        {
+          "index": 7,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1058637,
+          "uri": null
+        },
+        {
+          "index": 8,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1459986,
+          "uri": null
+        },
+        {
+          "index": 9,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 360797,
+          "uri": null
+        },
+        {
+          "index": 10,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 318093,
+          "uri": null
+        },
+        {
+          "index": 11,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 1122256,
+          "uri": null
+        },
+        {
+          "index": 12,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 342357,
+          "uri": null
+        },
+        {
+          "index": 13,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 384706,
+          "uri": null
+        },
+        {
+          "index": 14,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 567218,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 10568798,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "Collada visual scene group",
+        "Figure",
+        "defaultMaterial",
+        "Upper",
+        "defaultMaterial",
+        "Legs",
+        "defaultMaterial",
+        "Horse",
+        "defaultMaterial",
+        "defaultMaterial",
+        "Base",
+        "defaultMaterial"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.704,
+          -1.146,
+          -1.298
+        ],
+        "max": [
+          0.258,
+          0.856,
+          0.948
+        ],
+        "size": [
+          0.962,
+          2.002,
+          2.246
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-044",
+      "filename": "rugged_mountain_landscape.glb",
+      "expectedSha256": "693ae2f160c8af2bf8894a374e88be39f7945510a55ac63dc5ce8c7320e06ff5",
+      "bytes": 50539536,
+      "sha256": "693ae2f160c8af2bf8894a374e88be39f7945510a55ac63dc5ce8c7320e06ff5",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 50519888,
+      "generator": "Sketchfab-17.17.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 10,
+      "meshes": 6,
+      "primitives": 6,
+      "triangleCount": 581385,
+      "vertexCount": 334843,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "DefaultMaterial"
+      ],
+      "textures": 4,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1033224,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 613531,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1512272,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 203079,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 3362106,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "Mesh.fbx",
+        "RootNode",
+        "Mesh",
+        "Mesh_DefaultMaterial_0",
+        "Mesh_DefaultMaterial_0",
+        "Mesh_DefaultMaterial_0",
+        "Mesh_DefaultMaterial_0",
+        "Mesh_DefaultMaterial_0",
+        "Mesh_DefaultMaterial_0"
+      ],
+      "boundsLocal": {
+        "min": [
+          -2500,
+          1.83,
+          -2500
+        ],
+        "max": [
+          2498.78,
+          641.891,
+          2498.78
+        ],
+        "size": [
+          4998.78,
+          640.061,
+          4998.78
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-045",
+      "filename": "stones.glb",
+      "expectedSha256": "ee2263de6e895f9ccc224405891719c489f12c56dac56a34a48573065a87d83b",
+      "bytes": 25616,
+      "sha256": "ee2263de6e895f9ccc224405891719c489f12c56dac56a34a48573065a87d83b",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 21848,
+      "generator": "ImageToStl.com",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 5,
+      "meshes": 4,
+      "primitives": 4,
+      "triangleCount": 452,
+      "vertexCount": 598,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "x1"
+      ],
+      "textures": 0,
+      "images": [],
+      "imageBytesTotal": 0,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Node0",
+        "brickclean2",
+        "brickclean_1",
+        "brickclean_3",
+        "brickcurve_1"
+      ],
+      "boundsLocal": {
+        "min": [
+          -1.236,
+          -1.223,
+          -1.658
+        ],
+        "max": [
+          1.221,
+          1.268,
+          1.836
+        ],
+        "size": [
+          2.457,
+          2.491,
+          3.494
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-046",
+      "filename": "tent_01.glb",
+      "expectedSha256": "3b162f6fb73922ffc68c4ce5f342cf6aad6df2952e5f99fbf8eeaccf4bfa918e",
+      "bytes": 77651284,
+      "sha256": "3b162f6fb73922ffc68c4ce5f342cf6aad6df2952e5f99fbf8eeaccf4bfa918e",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 77642872,
+      "generator": "Khronos glTF Blender I/O v4.1.63",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 5,
+      "triangleCount": 108458,
+      "vertexCount": 62554,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 5,
+      "materialNames": [
+        "tent_top",
+        "tent_back",
+        "tent_front",
+        "tent_sides",
+        "pole"
+      ],
+      "textures": 20,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": "tent_tent_top_Emissive",
+          "bytes": 12332,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": "tent_tent_top_Normal",
+          "bytes": 7567896,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": "tent_tent_top_BaseColor",
+          "bytes": 6509051,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/png",
+          "name": "tent_tent_top_Metallic-tent_tent_top_Roughness",
+          "bytes": 3246990,
+          "uri": null
+        },
+        {
+          "index": 4,
+          "mimeType": "image/png",
+          "name": "tent_tent_back_Emissive",
+          "bytes": 12332,
+          "uri": null
+        },
+        {
+          "index": 5,
+          "mimeType": "image/png",
+          "name": "tent_tent_back_Normal",
+          "bytes": 5417752,
+          "uri": null
+        },
+        {
+          "index": 6,
+          "mimeType": "image/png",
+          "name": "tent_tent_back_BaseColor",
+          "bytes": 5894474,
+          "uri": null
+        },
+        {
+          "index": 7,
+          "mimeType": "image/png",
+          "name": "tent_tent_back_Metallic-tent_tent_back_Roughness",
+          "bytes": 2735602,
+          "uri": null
+        },
+        {
+          "index": 8,
+          "mimeType": "image/png",
+          "name": "tent_tent_front_Emissive",
+          "bytes": 12332,
+          "uri": null
+        },
+        {
+          "index": 9,
+          "mimeType": "image/png",
+          "name": "tent_tent_front_Normal",
+          "bytes": 5188419,
+          "uri": null
+        },
+        {
+          "index": 10,
+          "mimeType": "image/png",
+          "name": "tent_tent_front_BaseColor",
+          "bytes": 5765789,
+          "uri": null
+        },
+        {
+          "index": 11,
+          "mimeType": "image/png",
+          "name": "tent_tent_front_Metallic-tent_tent_front_Roughness",
+          "bytes": 2714291,
+          "uri": null
+        },
+        {
+          "index": 12,
+          "mimeType": "image/png",
+          "name": "tent_tent_sides_Emissive",
+          "bytes": 12332,
+          "uri": null
+        },
+        {
+          "index": 13,
+          "mimeType": "image/png",
+          "name": "tent_tent_sides_Normal",
+          "bytes": 4894392,
+          "uri": null
+        },
+        {
+          "index": 14,
+          "mimeType": "image/png",
+          "name": "tent_tent_sides_BaseColor",
+          "bytes": 5094307,
+          "uri": null
+        },
+        {
+          "index": 15,
+          "mimeType": "image/png",
+          "name": "tent_tent_sides_Metallic-tent_tent_sides_Roughness",
+          "bytes": 2380346,
+          "uri": null
+        },
+        {
+          "index": 16,
+          "mimeType": "image/png",
+          "name": "tent_pole_Emissive",
+          "bytes": 12332,
+          "uri": null
+        },
+        {
+          "index": 17,
+          "mimeType": "image/png",
+          "name": "tent_pole_Normal",
+          "bytes": 8871468,
+          "uri": null
+        },
+        {
+          "index": 18,
+          "mimeType": "image/png",
+          "name": "tent_pole_BaseColor",
+          "bytes": 5687990,
+          "uri": null
+        },
+        {
+          "index": 19,
+          "mimeType": "image/png",
+          "name": "tent_pole_Metallic-tent_pole_Roughness",
+          "bytes": 2959949,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 74990376,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "tent"
+      ],
+      "boundsLocal": {
+        "min": [
+          -5.209,
+          -0.236,
+          -3.814
+        ],
+        "max": [
+          5.303,
+          3.167,
+          6.145
+        ],
+        "size": [
+          10.512,
+          3.402,
+          9.959
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-047",
+      "filename": "tree_low_poly_lowpoly.glb",
+      "expectedSha256": "d19829a2f15b5c2aa3515ae9cc0bc99e084889b7c9f3f03d35685f226e9d8906",
+      "bytes": 173352,
+      "sha256": "d19829a2f15b5c2aa3515ae9cc0bc99e084889b7c9f3f03d35685f226e9d8906",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 169364,
+      "generator": "Sketchfab-0.13.0",
+      "copyright": null,
+      "extensionsUsed": [
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "nodes": 7,
+      "meshes": 2,
+      "primitives": 2,
+      "triangleCount": 1629,
+      "vertexCount": 2047,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Tree_1"
+      ],
+      "textures": 1,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 67936,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 67936,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "e929f1de83674d64b0e3eb859f6740d4.fbx",
+        "RootNode",
+        "Tree 1",
+        "Tree 1_Tree 1_0",
+        "Tree 2",
+        "Tree 2_Tree 1_0"
+      ],
+      "boundsLocal": {
+        "min": [
+          -282.323,
+          0,
+          -260.761
+        ],
+        "max": [
+          282.323,
+          899.427,
+          260.761
+        ],
+        "size": [
+          564.646,
+          899.427,
+          521.523
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-048",
+      "filename": "tripo_pbr_model_3865b36c-a233-4ba1-90a9-87e3bde6db2f.glb",
+      "expectedSha256": "5f6375aabcac769f1754ae0b16f44b84dee23083ce0e715d9126fc53f6ba9176",
+      "bytes": 1940936,
+      "sha256": "5f6375aabcac769f1754ae0b16f44b84dee23083ce0e715d9126fc53f6ba9176",
+      "parse": "FAIL",
+      "error": "Truncated GLB chunk",
+      "shaMatchesMatrix": true
+    },
+    {
+      "assetId": "GLB-049",
+      "filename": "tripo_pbr_model_5cf28003-fb2f-425c-9643-9154f8511b3f.glb",
+      "expectedSha256": "9ddeacf5e70154f2fa1fa1c6f41e64780a63f34ff84e2c00d38c8c28f53c7713",
+      "bytes": 69712892,
+      "sha256": "9ddeacf5e70154f2fa1fa1c6f41e64780a63f34ff84e2c00d38c8c28f53c7713",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 69710896,
+      "generator": "Khronos glTF Blender I/O v4.5.48",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 1634608,
+      "vertexCount": 839333,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Material_01"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": "arabian-bedouin-man-character-3d-model-fqfobhquxmm_Material_01_Normal",
+          "bytes": 4635001,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": "arabian-bedouin-man-character-3d-model-fqfobhquxmm_Material_01_BaseColor",
+          "bytes": 10734679,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": "arabian-bedouin-man-character-3d-model-fqfobhquxmm_Material_-arabian-bedouin-man-character-3d-model-fqfobhquxmm_Material_0",
+          "bytes": 7867257,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 23236937,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Object_01"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.123,
+          -0.5,
+          -0.454
+        ],
+        "max": [
+          0.123,
+          0.5,
+          0.454
+        ],
+        "size": [
+          0.245,
+          1,
+          0.908
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-050",
+      "filename": "tripo_pbr_model_687cec8c-690c-4d62-b46e-f88c770f0ed5.glb",
+      "expectedSha256": "8a73791a7c1c77cd5c05376083d4e414ab745a7a388a3bf16f9bf3b0f5b2c0e0",
+      "bytes": 82076140,
+      "sha256": "8a73791a7c1c77cd5c05376083d4e414ab745a7a388a3bf16f9bf3b0f5b2c0e0",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 82074144,
+      "generator": "Khronos glTF Blender I/O v4.5.48",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 1790874,
+      "vertexCount": 924662,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Material_01"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": "historical-arabian-warrior-3d-model-jighrncflwg_Material_01_Normal",
+          "bytes": 5621215,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": "historical-arabian-warrior-3d-model-jighrncflwg_Material_01_BaseColor",
+          "bytes": 13720208,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": "historical-arabian-warrior-3d-model-jighrncflwg_Material_01_Met-historical-arabian-warrior-3d-model-jighrncflwg_Material_01_Rou",
+          "bytes": 11653048,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 30994471,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Object_01"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.179,
+          -0.5,
+          -0.463
+        ],
+        "max": [
+          0.179,
+          0.5,
+          0.463
+        ],
+        "size": [
+          0.357,
+          1,
+          0.925
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-051",
+      "filename": "tripo_pbr_model_be454ee2-7ef8-4e95-8c5b-02737fd29d0b.glb",
+      "expectedSha256": "a179d4746db781b45110530650893f8870aaefc1a8e60f7bf22c0c1378920b4e",
+      "bytes": 80464872,
+      "sha256": "a179d4746db781b45110530650893f8870aaefc1a8e60f7bf22c0c1378920b4e",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 80462848,
+      "generator": "Khronos glTF Blender I/O v4.5.48",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 1988418,
+      "vertexCount": 1037330,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Material_01"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": "arabian-market-stall-3d-model-ohhwxyncnvy_Material_01_Normal",
+          "bytes": 3430068,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": "arabian-market-stall-3d-model-ohhwxyncnvy_Material_01_BaseColor",
+          "bytes": 12936161,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": "arabian-market-stall-3d-model-ohhwxyncnvy_Material_01_Metallic-arabian-market-stall-3d-model-ohhwxyncnvy_Material_01_Roughness",
+          "bytes": 7041037,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 23407266,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Object_01"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.258,
+          -0.487,
+          -0.5
+        ],
+        "max": [
+          0.258,
+          0.487,
+          0.5
+        ],
+        "size": [
+          0.515,
+          0.973,
+          1
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-052",
+      "filename": "tripo_pbr_model_ce05e13f-7ed0-4399-8c16-5e3d4bc6e8e5.glb",
+      "expectedSha256": "270145e9bd0f54a63443c17a6871c03e6e0f591823bbc973a3e0451c46bb6b32",
+      "bytes": 68332676,
+      "sha256": "270145e9bd0f54a63443c17a6871c03e6e0f591823bbc973a3e0451c46bb6b32",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 68330652,
+      "generator": "Khronos glTF Blender I/O v4.5.48",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 1,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 1668794,
+      "vertexCount": 857508,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "Material_01"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/png",
+          "name": "arabian-boy-character-3d-model-sgkohnlvmzg_Material_01_Normal",
+          "bytes": 2787904,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": "arabian-boy-character-3d-model-sgkohnlvmzg_Material_01_BaseColor",
+          "bytes": 9935640,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/png",
+          "name": "arabian-boy-character-3d-model-sgkohnlvmzg_Material_01_Metallic-arabian-boy-character-3d-model-sgkohnlvmzg_Material_01_Roughnes",
+          "bytes": 8141321,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 20864865,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Object_01"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.117,
+          -0.5,
+          -0.438
+        ],
+        "max": [
+          0.117,
+          0.5,
+          0.438
+        ],
+        "size": [
+          0.233,
+          1,
+          0.876
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-053",
+      "filename": "tropical_coconut_palm_3d_model_free.glb",
+      "expectedSha256": "09cdd7228b94bee42f58c0d34172fcd27734fb4f106872dbc70700c02e69f0ca",
+      "bytes": 5092392,
+      "sha256": "09cdd7228b94bee42f58c0d34172fcd27734fb4f106872dbc70700c02e69f0ca",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 5089064,
+      "generator": "Sketchfab-0.20.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 5,
+      "meshes": 1,
+      "primitives": 1,
+      "triangleCount": 28135,
+      "vertexCount": 35345,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 1,
+      "materialNames": [
+        "material_0"
+      ],
+      "textures": 3,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 1166309,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/png",
+          "name": null,
+          "bytes": 487145,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 553147,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 2206601,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "root",
+        "GLTF_SceneRootNode",
+        "_0",
+        "Object_4"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.311,
+          -0.475,
+          -0.361
+        ],
+        "max": [
+          0.326,
+          0.475,
+          0.366
+        ],
+        "size": [
+          0.637,
+          0.95,
+          0.728
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    },
+    {
+      "assetId": "GLB-054",
+      "filename": "warrior_on_horseback_-__free_-_3d-printable.glb",
+      "expectedSha256": "2b4eb5697ab4c5f43edbdec061e4e2bdded6fcb38af138cc83d3e8846e2cd82c",
+      "bytes": 48914916,
+      "sha256": "2b4eb5697ab4c5f43edbdec061e4e2bdded6fcb38af138cc83d3e8846e2cd82c",
+      "parse": "OK",
+      "error": null,
+      "shaMatchesMatrix": true,
+      "gltfVersion": 2,
+      "declaredLengthMatches": true,
+      "binChunkBytes": 48882508,
+      "generator": "Sketchfab-12.66.0",
+      "copyright": null,
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "nodes": 52,
+      "meshes": 28,
+      "primitives": 28,
+      "triangleCount": 1510866,
+      "vertexCount": 885768,
+      "primitiveModes": [
+        4
+      ],
+      "materials": 22,
+      "materialNames": [
+        "Model_50_dec_8pc0",
+        "Roll0",
+        "Saddle0",
+        "Metal0",
+        "Straps0",
+        "Rock_30",
+        "Rock_20",
+        "Blanket0",
+        "New_head10",
+        "Hand_fist40",
+        "Hand_fist30",
+        "UMesh_Jacket50"
+      ],
+      "textures": 16,
+      "images": [
+        {
+          "index": 0,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 229008,
+          "uri": null
+        },
+        {
+          "index": 1,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 146658,
+          "uri": null
+        },
+        {
+          "index": 2,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 206691,
+          "uri": null
+        },
+        {
+          "index": 3,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 141837,
+          "uri": null
+        },
+        {
+          "index": 4,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 168771,
+          "uri": null
+        },
+        {
+          "index": 5,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 297453,
+          "uri": null
+        },
+        {
+          "index": 6,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 167279,
+          "uri": null
+        },
+        {
+          "index": 7,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 113146,
+          "uri": null
+        },
+        {
+          "index": 8,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 153854,
+          "uri": null
+        },
+        {
+          "index": 9,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 169372,
+          "uri": null
+        },
+        {
+          "index": 10,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 440892,
+          "uri": null
+        },
+        {
+          "index": 11,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 148426,
+          "uri": null
+        },
+        {
+          "index": 12,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 157267,
+          "uri": null
+        },
+        {
+          "index": 13,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 223566,
+          "uri": null
+        },
+        {
+          "index": 14,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 240347,
+          "uri": null
+        },
+        {
+          "index": 15,
+          "mimeType": "image/jpeg",
+          "name": null,
+          "bytes": 149194,
+          "uri": null
+        }
+      ],
+      "imageBytesTotal": 3153761,
+      "animations": [],
+      "skins": [],
+      "skinCount": 0,
+      "animationCount": 0,
+      "scenes": 1,
+      "nodeNamesSample": [
+        "Sketchfab_model",
+        "Horse and rider 02.fbx",
+        "RootNode",
+        "Model_50_dec_8pc",
+        "Model_50_dec_8pc_Model_50_dec_8pc0_0",
+        "Model_50_dec_8pc_Model_50_dec_8pc0_0",
+        "Model_50_dec_8pc_Model_50_dec_8pc0_0",
+        "Model_50_dec_8pc_Model_50_dec_8pc0_0",
+        "Model_50_dec_8pc_Model_50_dec_8pc0_0",
+        "Roll",
+        "Roll_Roll0_0",
+        "Saddle",
+        "Saddle_Saddle0_0",
+        "Metal",
+        "Metal_Metal0_0",
+        "Straps"
+      ],
+      "boundsLocal": {
+        "min": [
+          -0.951,
+          -2.16,
+          -2.195
+        ],
+        "max": [
+          0.952,
+          2.433,
+          2.193
+        ],
+        "size": [
+          1.903,
+          4.593,
+          4.389
+        ]
+      },
+      "cameras": 0,
+      "lightsExt": false
+    }
+  ]
+}

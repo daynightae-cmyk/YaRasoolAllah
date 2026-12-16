@@ -60,6 +60,10 @@ import { getWorldScene, DEFAULT_WORLD_SCENE } from "./WorldSceneRegistry";
 import { applyWorldPresentation, type WorldPresentation } from "./world-presentation";
 import { AmbientCrowdManager } from "./ambient/AmbientCrowdManager";
 import { AMBIENT_SCENE_PRESETS } from "./ambient/AmbientPresetRegistry";
+import { getSceneAudioProfile, resolveStepSurface } from "./population/AudioRegistry";
+import { buildLandmarkInteractionBindings } from "./population/LandmarkInteractions";
+import { getPopulationProfile } from "./population/PopulationRegistry";
+import { subscribeRecitationYield } from "./population/recitationBus";
 import type { AmbientPresetName, AmbientQualityTier } from "./ambient/AmbientTypes";
 import type { WorldGraphicsTier, WorldPlayerState, WorldRuntimeContext, WorldSceneHandle } from "./world-types";
 import { RenderBridge } from "@/visual-golden/universe/render-bridge";
@@ -89,6 +93,16 @@ export interface WorldChromeContext {
   onExit: () => void;
   onToggleMute: () => void;
   onInteract: () => void;
+  /** Witness Eye HUD state. */
+  sensoryReduced?: boolean;
+  onToggleSensoryReduced?: () => void;
+  audioLayers?: Array<{ id: string; layer: string; gain: number }>;
+  recitationYielding?: boolean;
+  landmarkCard?: {
+    title: string; subtitle: string; description: string; noteAr: string;
+    eventTitle: string | null; eventText: string | null; chapterTitle: string | null; disclosure: string;
+  } | null;
+  onCloseLandmarkCard?: () => void;
 }
 
 interface LivingSeerahWorldProps {
@@ -286,6 +300,16 @@ export function LivingSeerahWorld({
   /** Throttled environment snapshot (time, weather, wind) for the HUD. */
   const [environmentSnapshot, setEnvironmentSnapshot] = useState<WorldEnvironmentSnapshot | null>(null);
   const [vitalitySnapshot, setVitalitySnapshot] = useState<WorldVitalitySnapshot | null>(null);
+  /** Witness Eye — Sensory reduced audio + live layer indicator + landmark card. */
+  const [sensoryReduced, setSensoryReduced] = useState(false);
+  const [audioLayers, setAudioLayers] = useState<Array<{ id: string; layer: string; gain: number }>>([]);
+  const [recitationYielding, setRecitationYielding] = useState(false);
+  const [landmarkCard, setLandmarkCard] = useState<{
+    title: string; subtitle: string; description: string; noteAr: string;
+    eventTitle: string | null; eventText: string | null; chapterTitle: string | null; disclosure: string;
+  } | null>(null);
+  const sensoryReducedRef = useRef(false);
+  sensoryReducedRef.current = sensoryReduced;
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [entered, setEntered] = useState(false);
@@ -724,19 +748,47 @@ export function LivingSeerahWorld({
         zones: config.audioZones,
         graphicsTier: tier,
         reducedMotion: motionRef.current,
+        sceneId: config.id,
+        audioProfile: getSceneAudioProfile(config.id),
       });
     } catch (e) {
       console.warn("[WorldAudio] Initialization failed:", e);
     }
+    // Documented recitation/narration anywhere in the app yields the world to silence.
+    const unsubscribeRecitation = subscribeRecitationYield(audio, (yielding) => {
+      setRecitationYielding(yielding);
+    });
     registerDisposable(() => {
+      unsubscribeRecitation();
       audio.dispose();
       if (audioRef.current === audio) audioRef.current = null;
     });
 
     // ---- INTERACTION ----
     const interaction = new WorldInteraction(worldContext, { sceneId: config.id });
-    const allPoints = [...config.interactions, ...config.exits];
+    // Every one of the 75 registered landmarks has a working interaction: authored
+    // points keep priority; landmarks without one receive a real context card.
+    const landmarkBindings = buildLandmarkInteractionBindings(config);
+    const generatedPoints = landmarkBindings.map((binding) => ({
+      ...binding.point,
+      onInteract: () => {
+        setLandmarkCard({
+          title: binding.landmarkNameAr,
+          subtitle: binding.point.labelAr,
+          description: binding.point.descriptionAr,
+          noteAr: binding.noteAr,
+          eventTitle: binding.eventTitle,
+          eventText: binding.eventDescription,
+          chapterTitle: binding.chapterTitle,
+          disclosure: config.disclosureAr,
+        });
+      },
+    }));
+    const authoredPoints = [...config.interactions, ...config.exits];
+    const allPoints = [...authoredPoints, ...generatedPoints];
     for (const point of allPoints) interaction.addPoint(point);
+    host.dataset.worldLandmarkInteractions = String(allPoints.length);
+    host.dataset.worldLandmarkGenerated = String(generatedPoints.length);
     interaction.onPromptChange((prompt) => setCurrentPrompt(prompt));
     interaction.onInteract((result) => {
       if (result.success && result.action === "navigate" && result.url) {
@@ -777,7 +829,8 @@ export function LivingSeerahWorld({
         worldHalfSize,
         reducedMotion: motionRef.current,
         onFootstep: (pos) => {
-          void audio.playFootstep(pos, "sand");
+          // Surface routing (sand/gravel/rock/mud/stone/wood/soil) — no hard-coded sand.
+          void audio.playFootstep(pos, resolveStepSurface(config.id, pos.x, pos.z));
           // Dust intensity follows the actual speed — sprinting kicks up
           // a visible cloud, walking only a wisp.
           const speed = controllerRef.current?.getHorizontalSpeed() ?? 0;
@@ -865,10 +918,17 @@ export function LivingSeerahWorld({
           ambientState = "loading";
           host.dataset.worldAmbientState = ambientState;
           await ambient.initialize(signal);
-          const presets = AMBIENT_SCENE_PRESETS[config.id] ?? [];
-          for (let i = 0; i < presets.length; i++) {
-            if (signal.aborted) return;
-            await ambient.spawnPresetCrowd(presets[i], { append: i > 0 });
+          const populationTier = tier === "high" ? "desktop-high" : tier === "low" ? "mobile-low" : "balanced";
+          if (getPopulationProfile(config.id)) {
+            // Anonymous contextual population: landmark zones + routes + animals +
+            // distant gathering (five scenes only), deterministic per scene seed.
+            await ambient.spawnScenePopulation(populationTier);
+          } else {
+            const presets = AMBIENT_SCENE_PRESETS[config.id] ?? [];
+            for (let i = 0; i < presets.length; i++) {
+              if (signal.aborted) return;
+              await ambient.spawnPresetCrowd(presets[i], { append: i > 0 });
+            }
           }
           if (signal.aborted) return;
           ambientState = "ready";
@@ -997,6 +1057,18 @@ export function LivingSeerahWorld({
         },
         pauseAmbientWorld: () => ambient.pause(),
         resumeAmbientWorld: () => ambient.resume(),
+        // Witness Eye diagnostics (opt-in ?diag=1 only).
+        getPopulationProfile: () => getPopulationProfile(config.id),
+        getAudioProfile: () => getSceneAudioProfile(config.id),
+        getAudioLayers: () => audio.getActiveLayers(),
+        getAudioState: () => audio.getState(),
+        setSensoryReduced: (value: boolean) => {
+          audio.setSensoryReduced(value);
+          setSensoryReduced(value);
+        },
+        yieldToRecitation: (sourceId = "quran") => audio.yieldToRecitation(sourceId),
+        releaseRecitationYield: (sourceId = "quran") => audio.releaseRecitationYield(sourceId),
+        getLandmarkInteractionIds: () => landmarkBindings.map((binding) => binding.point.id),
       });
     }
 
@@ -1090,6 +1162,7 @@ export function LivingSeerahWorld({
         // The wind bed follows the live wind field — the traveller hears the
         // air change a moment before the dust shows it.
         audio.setWindIntensity(windStrength);
+        audio.update(delta);
         interaction.update(delta, state, camera);
 
         // ---- CAMERA: sprint FOV, breathing, sway ----
@@ -1143,6 +1216,22 @@ export function LivingSeerahWorld({
           host.dataset.worldAmbientQuality = ambientStats.qualityTier;
           host.dataset.worldAmbientDrawCalls = String(ambientStats.drawCalls);
           host.dataset.worldAmbientFrameMs = ambientStats.frameTimeMs?.toFixed(2) ?? "";
+          host.dataset.worldPopulationPolicy = ambientStats.policy ?? "";
+          host.dataset.worldPopulationHumans = String(ambientStats.humans);
+          host.dataset.worldPopulationAnimals = String(ambientStats.camels + ambientStats.horses + ambientStats.otherAnimals);
+          host.dataset.worldPopulationDistant = String(ambientStats.distantGatheringSilhouettes ?? 0);
+          host.dataset.worldPopulationDistantId = ambientStats.distantGatheringId ?? "";
+          const audioInfo = audio.getState();
+          host.dataset.worldAudioBed = audioInfo.bedAssetId ?? "";
+          host.dataset.worldAudioLayers = String(audioInfo.activeLayers);
+          host.dataset.worldAudioSensory = String(audioInfo.sensoryReduced);
+          host.dataset.worldAudioYielding = String(audioInfo.yielding);
+          host.dataset.worldRealismProfile = config.id;
+          const liveLayers = audio.getActiveLayers();
+          setAudioLayers((previous) => {
+            const next = liveLayers.map((l) => ({ id: l.id, layer: l.layer, gain: Number(l.gain.toFixed(2)) }));
+            return JSON.stringify(previous) === JSON.stringify(next) ? previous : next;
+          });
           // Environment diagnostics — the living world's own vital signs.
           const env = environment.getSnapshot();
           vitalityClock = env;
@@ -1277,13 +1366,31 @@ export function LivingSeerahWorld({
     // Opt-in diagnostics hook (?diag=1): exposes the runtime and scene handle
     // so acceptance tests can drive frames deterministically even when the
     // host window is occluded and Chromium throttles frame scheduling.
-    if (new URLSearchParams(window.location.search).get("diag") === "1") {
+    // The opt-in is sticky for the browser session: a travel hop navigates to
+    // a clean travel URL (scene/from only), and the acceptance run still needs
+    // to observe the destination scene's runtime after the arrival.
+    const DIAG_STORAGE_KEY = "seerah.world.diag";
+    let diagOptIn = new URLSearchParams(window.location.search).get("diag") === "1";
+    try {
+      if (diagOptIn) window.sessionStorage.setItem(DIAG_STORAGE_KEY, "1");
+      else diagOptIn = window.sessionStorage.getItem(DIAG_STORAGE_KEY) === "1";
+    } catch {
+      // Storage can be unavailable (private mode / sandboxed frames); the URL flag still works.
+    }
+    if (diagOptIn) {
       (window as unknown as Record<string, unknown>).__seerahWorldDiag = {
         runtime,
         getHandle: () => (runtime as unknown as { scene: WorldSceneHandle | null }).scene,
         getThreeScene: () => threeSceneRef.current,
         getCamera: () => threeCameraRef.current,
         getTHREE: () => THREE,
+        // The interaction manager drives the world's own exit/transition system.
+        // Acceptance tests need it to exercise a real travel hop instead of
+        // driving the URL directly.
+        getInteraction: () => interactionRef.current,
+        // The authored scene configuration, so acceptance tests can read the
+        // real exit points and their governed targets.
+        getSceneConfig: () => sceneConfig,
       };
     }
 
@@ -1301,7 +1408,7 @@ export function LivingSeerahWorld({
       if (diagWindow.__seerahWorldDiag) delete diagWindow.__seerahWorldDiag;
     };
     // effectiveMotion changes are applied via setMotion below, not a rebuild.
-  }, [adapter]);
+  }, [adapter, sceneConfig]);
 
   // Motion sync without rebuilding the world.
   useEffect(() => {
@@ -1323,6 +1430,13 @@ export function LivingSeerahWorld({
     if (!audio) return;
     audio.setMuted(!audio.isMuted());
     setAudioState({ muted: audio.isMuted(), volume: audio.getMasterVolume() });
+  }, []);
+
+  const toggleSensoryReduced = useCallback(() => {
+    const audio = audioRef.current;
+    const next = !sensoryReducedRef.current;
+    audio?.setSensoryReduced(next);
+    setSensoryReduced(next);
   }, []);
 
   if (failed) return null;
@@ -1372,6 +1486,12 @@ export function LivingSeerahWorld({
               onExit,
               onToggleMute: toggleMute,
               onInteract: () => interactionRef.current?.handleTouchInteraction(),
+              sensoryReduced,
+              onToggleSensoryReduced: toggleSensoryReduced,
+              audioLayers,
+              recitationYielding,
+              landmarkCard,
+              onCloseLandmarkCard: () => setLandmarkCard(null),
             })}
           </div>
         </div>
@@ -1393,6 +1513,12 @@ export function LivingSeerahWorld({
               onExit={onExit}
               onToggleMute={toggleMute}
               onInteract={() => interactionRef.current?.handleTouchInteraction()}
+              sensoryReduced={sensoryReduced}
+              onToggleSensoryReduced={toggleSensoryReduced}
+              audioLayers={audioLayers}
+              recitationYielding={recitationYielding}
+              landmarkCard={landmarkCard}
+              onCloseLandmarkCard={() => setLandmarkCard(null)}
             />
           </Suspense>
         </div>
@@ -1440,7 +1566,7 @@ export function LivingSeerahWorld({
         <div className={styles.disclosure} data-visual="world-disclosure">
           <span>{sceneConfig.disclosureAr}</span>
           <span className={styles.ambientAttribution} data-visual="ambient-development-fallback">
-            الحياة البيئية المجرَّدة: نماذج إجرائية مجهولة للبيئة، لا تمثّل النبي ﷺ ولا الصحابة رضي الله عنهم، ولا أصول شخصيات نهائية.
+            حياة بشرية سياقية مجهولة الهوية (نماذج إجرائية مفصلية) وحيوانات ثابتة/إجرائية وأصوات بيئية مُولَّدة رقمياً — بلا أسماء ولا تمثيل للنبي ﷺ أو الصحابة ولا ظل/نور رمزي؛ إعادة بناء فنية تقريبية غير موثقة.
           </span>
         </div>
       )}

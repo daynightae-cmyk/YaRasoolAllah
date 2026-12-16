@@ -15,6 +15,7 @@
  */
 
 import { Suspense, lazy, useEffect, useMemo } from "react";
+import { SeerahRealismLayer } from "@/visual-golden/components/seerah/SeerahRealismLayer";
 import { Link, useLocation, useSearch } from "wouter";
 import { ArrowRight, Compass, Map, Mountain, ScrollText } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -97,6 +98,7 @@ export function SeerahTerrainStudio() {
       data-visual="seerah-terrain-studio"
       data-terrain-event={eventId}
     >
+      <SeerahRealismLayer profileId="terrain" />
       <div className={styles.stage}>
         <Suspense
           fallback={

@@ -1,0 +1,10 @@
+{
+  "sceneId": "khaybar-oasis",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [
+    "http://127.0.0.1:3211/draco/draco_wasm_wrapper.js :: net::ERR_ABORTED",
+    "http://127.0.0.1:3211/assets/3d/living-world/nature/date-palm.glb :: net::ERR_ABORTED",
+    "http://127.0.0.1:3211/assets/3d/living-world/animals/goat.glb :: net::ERR_ABORTED"
+  ]
+}

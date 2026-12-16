@@ -181,8 +181,6 @@ export class AmbientEntityFactory {
    */
   private createRealistic(definition: AmbientEntityDefinition): RealisticFigure {
     const camel = definition.kind === "camel";
-    const infantry = definition.role === "infantry_unit";
-    const cavalry = definition.role === "cavalry_unit";
     const coat = camel
       ? CAMEL_COATS[this.idHash(definition.id) % CAMEL_COATS.length]
       : definition.kind === "horse"
@@ -194,13 +192,7 @@ export class AmbientEntityFactory {
         ? HORSE_COATS[(this.idHash(definition.id) + 3) % HORSE_COATS.length]
         : 0x2a2119;
 
-    const tack: RealisticTack = camel
-      ? "pack"
-      : cavalry
-        ? "saddle"
-        : definition.kind === "horse"
-          ? "pack"
-          : "none";
+    const tack: RealisticTack = camel || definition.kind === "horse" ? "pack" : "none";
 
     const figure = createRealisticFigure(
       {
@@ -223,7 +215,7 @@ export class AmbientEntityFactory {
     const leather = this.material("figure-leather", 0x4a3826, 0.92);
     const cloth = this.material("figure-kit-cloth", 0x6b5b45, 0.95);
 
-    if (definition.role === "porter" || definition.role === "caravan_worker") {
+    if (definition.role === "porter" || definition.role === "caravan_worker" || definition.role === "camel_driver") {
       const bundle = this.mesh(this.geometry("porter-bundle", () => new THREE.BoxGeometry(0.36, 0.4, 0.22)), cloth);
       bundle.position.set(0, 1.16, -0.24);
       bundle.rotation.z = 0.06;
@@ -235,7 +227,7 @@ export class AmbientEntityFactory {
       jar.position.set(0.3, 0.92, 0.06);
       figure.attach.add(jar);
     }
-    if (definition.role === "shepherd") {
+    if (definition.role === "shepherd" || definition.role === "herder") {
       const staff = this.mesh(this.geometry("shepherd-staff", () => new THREE.CylinderGeometry(0.018, 0.018, 1.5, 5)), leather);
       staff.position.set(0.26, 0.82, 0.06);
       staff.rotation.z = 0.05;
@@ -247,22 +239,21 @@ export class AmbientEntityFactory {
       tool.rotation.z = 0.5;
       figure.attach.add(tool);
     }
-    if (definition.role === "infantry_unit") {
-      // A spear and a plain round shield: the column reads as soldiers, yet
-      // nothing carries an emblem, sigil or text that could name a faction.
-      const spear = this.mesh(this.geometry("infantry-spear", () => {
-        const shaft = new THREE.CylinderGeometry(0.015, 0.015, 2.05, 5);
-        const tip = new THREE.ConeGeometry(0.032, 0.14, 5);
-        tip.translate(0, 1.1, 0);
-        return mergeGeometries([shaft, tip], false)!;
-      }), leather);
-      spear.position.set(0.29, 1.1, 0.12);
-      spear.rotation.z = -0.05;
-      figure.attach.add(spear);
-      const shield = this.mesh(this.geometry("infantry-shield", () => new THREE.CylinderGeometry(0.19, 0.19, 0.035, 12)), this.material("figure-shield", 0x6b4f33, 0.9));
-      shield.rotation.x = Math.PI / 2;
-      shield.position.set(-0.28, 1.12, 0.15);
-      figure.attach.add(shield);
+    if (definition.role === "scribe" || definition.role === "student") {
+      const board = this.mesh(this.geometry("scribe-board", () => new THREE.BoxGeometry(0.3, 0.04, 0.2)), cloth);
+      board.position.set(0.2, 1.02, 0.24);
+      board.rotation.x = 0.5;
+      figure.attach.add(board);
+    }
+    if (definition.role === "cook") {
+      const pot = this.mesh(this.geometry("cook-pot", () => new THREE.CylinderGeometry(0.13, 0.11, 0.18, 8)), this.material("figure-pot", 0x3f3a35, 0.85));
+      pot.position.set(0.28, 0.86, 0.16);
+      figure.attach.add(pot);
+    }
+    if (definition.role === "gardener") {
+      const basket = this.mesh(this.geometry("gardener-basket", () => new THREE.CylinderGeometry(0.16, 0.12, 0.2, 8)), cloth);
+      basket.position.set(-0.28, 0.9, 0.1);
+      figure.attach.add(basket);
     }
   }
 

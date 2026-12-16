@@ -40,14 +40,14 @@ describe("P04 asset ledger", () => {
     const parsed = parseAssetLedger(ledgerRaw);
     assert.deepEqual(parsed.errors, []);
     assert.ok(parsed.ledger);
-    assert.equal(parsed.ledger!.assets.length, 7);
+    assert.equal(parsed.ledger!.assets.length, 15);
   });
 
   it("validates every shipped asset against disk, the runtime manifest and the scene registry", () => {
     const result = validateAssetLedger(ledgerRaw, options);
     assert.deepEqual(result.errors, [], `unexpected validation errors:\n${result.errors.join("\n")}`);
-    assert.equal(result.recordCount, 7);
-    assert.deepEqual(result.byLifecycle, { candidate: 7 });
+    assert.equal(result.recordCount, 15);
+    assert.deepEqual(result.byLifecycle, { candidate: 15 });
     assert.deepEqual(result.blocked, []);
   });
 

@@ -1,0 +1,13 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { chromium } from "playwright";
+const proc = JSON.parse(readFileSync("docs/evidence/witness-eye-20261216/asset-audit/processing.json", "utf8"));
+const cells = proc.results.map((r) => `<figure><img src="processed-shots/${r.id}.png"><figcaption>${r.id} · ${r.triangles} tris · ${(r.bytes/1024).toFixed(0)} KB</figcaption></figure>`).join("");
+const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#111;color:#fff;font:13px monospace}.grid{display:grid;grid-template-columns:repeat(3,330px);gap:6px;padding:8px;width:max-content}figure{margin:0;background:#222;padding:4px}img{width:330px;height:247px;display:block}figcaption{padding:3px}</style></head><body><div class="grid">${cells}</div></body></html>`;
+const p = "docs/evidence/witness-eye-20261216/asset-audit/processed-sheet.html";
+writeFileSync(p, html, "utf8");
+const b = await chromium.launch({ channel: "chrome", headless: true });
+const page = await b.newPage({ viewport: { width: 1016, height: 800 } });
+await page.goto("file:///" + process.cwd().replace(/\\/g, "/") + "/" + p, { waitUntil: "load" });
+await page.screenshot({ path: p.replace(".html", ".png"), fullPage: true });
+await b.close();
+console.log("ok");

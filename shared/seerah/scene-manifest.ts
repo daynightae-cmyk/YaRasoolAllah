@@ -166,6 +166,11 @@ const landmarkSchema = z
     radius: z.number().positive().optional(),
     count: z.number().int().positive().optional(),
     yaw: z.number().optional(),
+    /**
+     * Arabic display name for the landmark (HUD card + landmark ledger).
+     * A descriptive label for an artistic reconstruction.
+     */
+    nameAr: z.string().min(1).optional(),
   })
   .strict();
 
@@ -233,6 +238,14 @@ const livingPropSchema = z
       "sheep",
       "goat",
       "donkey",
+      "bedouin-tent",
+      "camel-dromedary-lowpoly",
+      "black-horse",
+      "oasis-trading-post",
+      "market-stall-carved",
+      "arabian-market",
+      "desert-rock-formation",
+      "market-stall-striped",
     ]),
     position: vec3Schema,
     yaw: z.number().optional(),

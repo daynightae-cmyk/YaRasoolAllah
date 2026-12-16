@@ -11,16 +11,21 @@ import type {
 } from "./AmbientTypes";
 
 export const AMBIENT_SCENE_PRESETS: Record<string, AmbientPresetName[]> = {
-  "desert-camp": ["camp", "caravan"],
-  "madinah-walk": ["market", "caravan", "camp"],
-  "badr-valley": ["march", "caravan"],
-  "uhud-mountain": ["march"],
-  "khandaq-trench": ["march", "camp"],
-
+  "desert-camp": ["camp", "caravan", "market"],
+  "badr-valley": ["camp", "caravan"],
+  "uhud-mountain": ["caravan"],
+  "khandaq-trench": ["camp"],
+  "madinah-walk": ["market", "camp", "caravan"],
+  "hira-cave": ["visitor"],
   "hijrah-road": ["caravan", "camp"],
-  // Hira receives only a distant, generic travelling route; nothing enacts
-  // revelation or assigns an identity to anyone near the cave.
-  "hira-cave": ["caravan"],
+  "khaybar-oasis": ["oasis", "camp", "market"],
+  "hunayn-valley": ["caravan"],
+  "tabuk-plain": ["caravan", "camp"],
+  "makkah-fath": ["market", "camp"],
+  "makkah-dwellings": ["market", "camp"],
+  "makkah-lanes": ["market"],
+  "arafat-plain": ["camp", "caravan"],
+  "madinah-closing": ["closing"],
 };
 
 const DENSITY = {
@@ -28,9 +33,9 @@ const DENSITY = {
   // of ten figures is not an army. These are the authored ceilings: the
   // manager builds this layout once, then the active slice shrinks with the
   // device (densityScale) and with the live performance budget.
-  low: { market: 16, camp: 10, caravan: 10, march: 22 },
-  medium: { market: 38, camp: 22, caravan: 20, march: 56 },
-  high: { market: 66, camp: 36, caravan: 30, march: 116 },
+  low: { market: 16, camp: 10, caravan: 10, march: 8, oasis: 12, visitor: 1, closing: 2 },
+  medium: { market: 38, camp: 22, caravan: 20, march: 18, oasis: 26, visitor: 1, closing: 3 },
+  high: { market: 66, camp: 36, caravan: 30, march: 30, oasis: 44, visitor: 1, closing: 4 },
 } as const;
 
 function random(seed: number): () => number {
@@ -57,9 +62,8 @@ function definition(
   scale?: number,
 ): AmbientEntityDefinition {
   const serial = String(index + 1).padStart(3, "0");
-  const prefix = role === "infantry_unit" || role === "cavalry_unit" ? "army" : "ambient";
   return {
-    id: `${prefix}_${role === "animal" ? kind : role}_${preset}_${serial}`,
+    id: `ambient_${role === "animal" ? kind : role}_${preset}_${serial}`,
     preset,
     role,
     kind,
@@ -234,131 +238,83 @@ function caravan(count: number, rng: () => number, sceneId: string): AmbientEnti
  * Every entity is anonymousEnvironmentalEntity: heads are veiled, banners are
  * blank cloth fields with no sigil or text, no faces are ever modelled.
  */
+/**
+ * A civilian traveller column (never soldiers): anonymous walkers, porters and
+ * guides with pack camels and horses. No weapons, no formation, no banner —
+ * Document E R-05 replaced the old military "march" preset.
+ */
 function march(count: number, rng: () => number, sceneId: string): AmbientEntityDefinition[] {
   const result: AmbientEntityDefinition[] = [];
-  const khandaq = sceneId === "khandaq-trench";
-  // Column centre line, set off the road; the traveller walks up beside it.
-  // The vanguard sits in the mid-ground of the spawn view (a wall of soldiers
-  // ahead of the visitor) and the ranks extend back into the valley - not a
-  // grid parked a kilometre away that the fog swallows.
-  const columnX = khandaq ? -11 : sceneId === "uhud-mountain" ? -15 : -8;
-  const frontZ = khandaq ? -8 : sceneId === "uhud-mountain" ? 6 : 28;
-  const fileGap = 1.85; // spacing between files within a rank
-  const rankGap = 2.7; // depth between ranks
-  const files = count >= 60 ? 12 : count >= 30 ? 10 : 8; // men per rank
+  const baseZ = sceneId === "hira-cave" ? -40 : 34;
+  const humans = Math.max(2, Math.ceil(count * 0.36));
+  for (let i = 0; i < count; i++) {
+    const human = i < humans;
+    const kind: AmbientEntityKind = human ? "human" : i % 4 === 0 ? "horse" : "camel";
+    const role: AmbientRole = human ? (i % 3 === 0 ? "traveller" : i % 3 === 1 ? "porter" : "caravan_guide") : "animal";
+    const lane = ((i % 5) - 2) * 2.1;
+    const z = baseZ - i * 1.4;
+    result.push(definition("march", kind, role, human ? "walk" : "idle", i, [lane, z],
+      human ? [[lane, z], [lane, z - 10], [lane + 1.2, z - 18]] : [], rng(), human ? 0.66 : 0.45));
+  }
+  return result;
+}
 
-  const cavalryCount = Math.max(3, Math.round(count * 0.16)); // per wing
-  const sentinelCount = Math.max(2, Math.round(count * 0.09)); // flank guards
-  const supplyCount = Math.max(3, Math.round(count * 0.14)); // living logistics tail
-  const infantryCount = Math.max(6, count - cavalryCount * 2 - sentinelCount - supplyCount);
+/** Oasis life: gardeners, water carriers, traders and a few grazing animals. */
+function oasis(count: number, rng: () => number, sceneId: string): AmbientEntityDefinition[] {
+  const result: AmbientEntityDefinition[] = [];
+  const roles: Array<{ role: AmbientRole; state: AmbientBehaviorState }> = [
+    { role: "gardener", state: "work" },
+    { role: "water_carrier", state: "walk" },
+    { role: "merchant", state: "gesture" },
+    { role: "herder", state: "idle" },
+    { role: "porter", state: "walk" },
+  ];
+  const humans = Math.max(2, Math.round(count * 0.55));
+  for (let i = 0; i < humans; i++) {
+    const angle = (i / humans) * Math.PI * 2;
+    const radius = 9 + (i % 4) * 2.4;
+    const x = Math.cos(angle) * radius;
+    const z = -8 + Math.sin(angle) * radius;
+    const picked = roles[i % roles.length];
+    result.push(definition("oasis", "human", picked.role, picked.state, i, [x, z],
+      picked.state === "walk" ? [[x, z], [x * 0.7 + 1.5, z + 4], [x * 0.8, z - 3]] : [], rng(), 0.64));
+  }
+  const animals = Math.max(2, count - humans);
+  const kinds: AmbientEntityKind[] = ["sheep", "goat", "camel", "bird"];
+  for (let i = 0; i < animals; i++) {
+    const kind = kinds[i % kinds.length];
+    const angle = (i / animals) * Math.PI * 2 + 0.6;
+    const radius = 15 + (i % 3) * 2;
+    result.push(definition("oasis", kind, "animal", "idle", humans + i,
+      [Math.cos(angle) * radius, -8 + Math.sin(angle) * radius], [], rng(), 0.4));
+  }
+  return result;
+}
 
-  // ---- Main body: ranks of infantry advancing toward the visitor --------
-  for (let i = 0; i < infantryCount; i += 1) {
-    const rank = Math.floor(i / files);
-    const file = i % files;
-    const x = columnX + (file - (files - 1) / 2) * fileGap + (rank % 2) * 0.5;
-    const z = frontZ - rank * rankGap;
-    // A slow advance and re-form: each rank steps forward and drifts back to a
-    // slightly offset footing so the column shimmers rather than marching in
-    // lockstep, and no one ever visibly walks in reverse.
-    const step = 4 + (rank % 3) * 1.4;
-    const route: Array<[number, number]> = [
-      [x, z],
-      [x + 1.1, z + step],
-      [x - 0.7, z + step * 0.35],
-      [x, z],
-    ];
-    // Scale varies slightly per figure so ranks read as individuals, not clones.
-    const scale = 0.9 + rng() * 0.16;
-    result.push(definition("march", "human", "infantry_unit", "march", i, [x, z], route, rng(), 0.7, scale));
+/** Hira approach: one distant silent visitor at most, plus far birds (no cave-side life). */
+function visitor(count: number, rng: () => number, sceneId: string): AmbientEntityDefinition[] {
+  const result: AmbientEntityDefinition[] = [];
+  if (count >= 1) {
+    result.push(definition("visitor", "human", "visitor", "idle", 0, [4, 13], [], rng(), 0.6));
   }
+  result.push(definition("visitor", "bird", "animal", "idle", 1, [36, -34], [], rng(), 0.8));
+  return result;
+}
 
-  // ---- Vanguard: the front-most rank steps slightly ahead of the column ---
-  // One file at the head reads as the point of the spear, nearer the visitor
-  // than the rest - a visible lead without any named commander.
-  for (let i = 0; i < files; i += 1) {
-    const x = columnX + (i - (files - 1) / 2) * fileGap;
-    const z = frontZ + 1.8;
-    const route: Array<[number, number]> = [
-      [x, z],
-      [x + 0.9, z + 2.6],
-      [x - 0.5, z + 2.6 * 0.5],
-      [x, z],
-    ];
-    result.push(definition("march", "human", "infantry_unit", "march", i + 1000, [x, z], route, rng(), 0.75));
+/** Madinah closing: a few quiet figures at the outer edge only (no centre, no lament). */
+function closing(count: number, rng: () => number, sceneId: string): AmbientEntityDefinition[] {
+  const result: AmbientEntityDefinition[] = [];
+  const total = Math.min(4, Math.max(2, count));
+  for (let i = 0; i < total; i++) {
+    const angle = Math.PI * 0.75 + (i / total) * Math.PI * 0.9;
+    const radius = 46 + (i % 2) * 3;
+    const role: AmbientRole = i % 2 === 0 ? "visitor" : "mosque_visitor";
+    result.push(definition("closing", "human", role, i % 2 === 0 ? "idle" : "walk", i,
+      [Math.cos(angle) * radius, Math.sin(angle) * radius],
+      i % 2 === 0 ? [] : [[Math.cos(angle) * radius, Math.sin(angle) * radius], [Math.cos(angle + 0.25) * (radius + 2), Math.sin(angle + 0.25) * (radius + 2)]],
+      rng(), 0.52));
   }
-
-  // ---- Cavalry wings: looser lines on BOTH flanks, riding ahead of the body ----
-  // Left wing.
-  for (let i = 0; i < cavalryCount; i += 1) {
-    const x = columnX - (files * fileGap * 0.5) - 5 - i * 0.15;
-    const z = frontZ + 3 - i * 3.0;
-    const route: Array<[number, number]> = [
-      [x, z],
-      [x - 3.5, z + 8],
-      [x + 2.5, z + 13],
-      [x, z],
-    ];
-    result.push(definition("march", "horse", "cavalry_unit", "march", i + 2000, [x, z], route, rng(), 1.0));
-  }
-  // Right wing.
-  for (let i = 0; i < cavalryCount; i += 1) {
-    const x = columnX + (files * fileGap * 0.5) + 5 + i * 0.15;
-    const z = frontZ + 3 - i * 3.0;
-    const route: Array<[number, number]> = [
-      [x, z],
-      [x + 3.5, z + 8],
-      [x - 2.5, z + 13],
-      [x, z],
-    ];
-    result.push(definition("march", "horse", "cavalry_unit", "march", i + 3000, [x, z], route, rng(), 1.0));
-  }
-
-  // ---- Sentinels: guards watching the flanks of the column --------------
-  // They stand off the line of march and watch the perimeter, moving in a
-  // short slow loop so the army reads as alert, not just parked men.
-  for (let i = 0; i < sentinelCount; i += 1) {
-    const side = i % 2 === 0 ? -1 : 1;
-    const x = columnX + side * (files * fileGap * 0.5 + 6);
-    const z = frontZ - (i % 4) * 2.5;
-    const route: Array<[number, number]> = [
-      [x, z],
-      [x + side * 2.2, z + 3],
-      [x, z + 6],
-      [x, z],
-    ];
-    result.push(definition("march", "human", "infantry_unit", "idle", i + 4000, [x, z], route, rng(), 0.5));
-  }
-
-  // ---- Supply train: a LIVING TAIL at the rear of the column ----
-  // A line of loaded camels walking with the column, porters carrying loads,
-  // and the spare mounts picketed behind them - the army's moving logistics
-  // end, not just parked silhouettes. All generic, anonymous and faceless.
-  const tailStartZ = frontZ - 2.5;
-  const packCamels = Math.max(1, Math.round(supplyCount * 0.4));
-  const packPorters = Math.max(1, Math.round(supplyCount * 0.25));
-  const parkedCount = Math.max(0, supplyCount - packCamels - packPorters);
-  for (let i = 0; i < packCamels; i += 1) {
-    const x = columnX + 4.8 + (i % 2) * 1.2;
-    const z = tailStartZ - i * 2.8;
-    result.push(definition("march", "camel", "animal", "walk", 5000 + i,
-      [x, z],
-      [[x, z], [x + 0.6, z - 6], [x, z - 10], [x, z]],
-      rng(), 0.55));
-  }
-  for (let i = 0; i < packPorters; i += 1) {
-    const x = columnX - 4.6 - (i % 2) * 0.9;
-    const z = tailStartZ - i * 2.4;
-    result.push(definition("march", "human", "porter", "walk", 5100 + i,
-      [x, z],
-      [[x, z], [x, z - 7], [x, z]],
-      rng(), 0.5));
-  }
-  for (let i = 0; i < parkedCount; i += 1) {
-    const kind: AmbientEntityKind = i % 2 === 0 ? "camel" : "horse";
-    result.push(definition("march", kind, "animal", "idle", 5200 + i,
-      [columnX + 7.4 + (i % 2) * 1.5, tailStartZ - 7 - i * 3.1], [], rng(), 0.4));
-  }
+  result.push(definition("closing", "bird", "animal", "idle", total, [24, -40], [], rng(), 0.7));
   return result;
 }
 
@@ -373,16 +329,16 @@ export function createAmbientPresetDefinitions(
     case "camp": return camp(DENSITY[quality][preset], rng, scene.id);
     case "caravan": return caravan(DENSITY[quality][preset], rng, scene.id);
     case "march": return march(DENSITY[quality][preset], rng, scene.id);
+    case "oasis": return oasis(DENSITY[quality][preset], rng, scene.id);
+    case "visitor": return visitor(DENSITY[quality][preset], rng, scene.id);
+    case "closing": return closing(DENSITY[quality][preset], rng, scene.id);
   }
 }
 
 /**
- * The Seerah experience is governed by the no_people policy. Keep authored
- * animal and environmental life, but never turn a historical environment
- * into a populated scene or a visual re-enactment.
+ * Policy note: the old `no_people` filter was replaced on 2026-12-16 by the
+ * owner-approved `anonymous-contextual` policy. The gate now lives in
+ * `population/PopulationRegistry.ts` (`applySeerahPopulationPolicy`) and is
+ * applied by AmbientCrowdManager, which requires a scene population profile,
+ * a passed religious review, and no placement inside excluded zones.
  */
-export function applySeerahNoPeoplePolicy(
-  definitions: AmbientEntityDefinition[],
-): AmbientEntityDefinition[] {
-  return definitions.filter((definition) => definition.kind !== "human");
-}

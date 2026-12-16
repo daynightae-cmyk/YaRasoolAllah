@@ -2,6 +2,7 @@
  * procedural fallback; rejected/late assets never reach the live scene. */
 import * as THREE from "three";
 import type { AmbientAssetLoader, AmbientAssetResult, AmbientEntityDefinition } from "./AmbientTypes";
+import { loadWorldGltf } from "../../../../services/world-assets";
 
 export class OptionalAmbientAssetLoader implements AmbientAssetLoader {
   constructor(private readonly timeoutMs = 6000) {}
@@ -15,7 +16,6 @@ export class OptionalAmbientAssetLoader implements AmbientAssetLoader {
     if (!/\.glb(?:$|\?)/i.test(url) && !/\.gltf(?:$|\?)/i.test(url)) {
       throw new Error(`Unsupported ambient asset format for ${definition.id}`);
     }
-    const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
     if (signal.aborted) return null;
 
     let timeout: ReturnType<typeof setTimeout> | undefined;
@@ -32,7 +32,8 @@ export class OptionalAmbientAssetLoader implements AmbientAssetLoader {
       };
       signal.addEventListener("abort", onAbort, { once: true });
     });
-    const loading = new GLTFLoader().loadAsync(url).then((gltf): AmbientAssetResult => {
+    // Single loader: the shared world-assets GLTFLoader + MeshoptDecoder path.
+    const loading = loadWorldGltf(url).then((gltf): AmbientAssetResult => {
       const box = new THREE.Box3().setFromObject(gltf.scene);
       const size = box.getSize(new THREE.Vector3());
       const largest = Math.max(size.x, size.y, size.z);

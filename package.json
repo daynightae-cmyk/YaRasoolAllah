@@ -14,6 +14,8 @@
     "test:seerah:manifest": "tsx --test scripts/seerah-scene-manifest.test.ts",
     "test:seerah:identity": "tsx --test scripts/seerah-p03a-identity.test.ts",
     "test:seerah:render-quality": "tsx --test scripts/seerah-render-quality.test.ts",
+    "test:witness-eye": "tsx --test scripts/witness-eye-world.test.ts scripts/seerah-ambient-governance.test.ts",
+    "audit:witness-eye-assets": "node scripts/witness-eye/parse-glb.mjs && node scripts/witness-eye/audit-assets.mjs",
     "crowd:candidates": "tsx scripts/crowd-bench/cli.ts candidates",
     "crowd:validate-config": "tsx scripts/crowd-bench/cli.ts validate-config",
     "crowd:prepare": "tsx scripts/crowd-bench/cli.ts prepare",

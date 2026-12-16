@@ -1,0 +1,88 @@
+
+> ya-rasool-allah-platform@0.1.0 test:assets
+> tsx --test scripts/world-asset-ledger.test.ts
+
+TAP version 13
+# Subtest: P04 asset ledger
+    # Subtest: parses the real ledger cleanly
+    ok 1 - parses the real ledger cleanly
+      ---
+      duration_ms: 45.3908
+      type: 'test'
+      ...
+    # Subtest: validates every shipped asset against disk, the runtime manifest and the scene registry
+    ok 2 - validates every shipped asset against disk, the runtime manifest and the scene registry
+      ---
+      duration_ms: 36.1316
+      type: 'test'
+      ...
+    # Subtest: rejects a duplicate asset id
+    ok 3 - rejects a duplicate asset id
+      ---
+      duration_ms: 36.0238
+      type: 'test'
+      ...
+    # Subtest: rejects a missing asset file
+    ok 4 - rejects a missing asset file
+      ---
+      duration_ms: 26.3381
+      type: 'test'
+      ...
+    # Subtest: rejects a tampered sha256 and a size drift
+    ok 5 - rejects a tampered sha256 and a size drift
+      ---
+      duration_ms: 22.2659
+      type: 'test'
+      ...
+    # Subtest: rejects a model when visual review does not confirm the no-prophet rule
+    ok 6 - rejects a model when visual review does not confirm the no-prophet rule
+      ---
+      duration_ms: 21.7307
+      type: 'test'
+      ...
+    # Subtest: allows anonymous ordinary/distant humans and rejects missing identity or prominent framing
+    ok 7 - allows anonymous ordinary/distant humans and rejects missing identity or prominent framing
+      ---
+      duration_ms: 126.7534
+      type: 'test'
+      ...
+    # Subtest: rejects an accepted asset that failed glTF validation and an unresolved derivation
+    ok 8 - rejects an accepted asset that failed glTF validation and an unresolved derivation
+      ---
+      duration_ms: 34.3804
+      type: 'test'
+      ...
+    # Subtest: rejects a scene whose living prop is not backed by a ledger asset
+    ok 9 - rejects a scene whose living prop is not backed by a ledger asset
+      ---
+      duration_ms: 31.7344
+      type: 'test'
+      ...
+    # Subtest: surfaces schema errors for a malformed ledger without throwing
+    ok 10 - surfaces schema errors for a malformed ledger without throwing
+      ---
+      duration_ms: 1.6952
+      type: 'test'
+      ...
+    # Subtest: reports lifecycle and shippability consistently
+    ok 11 - reports lifecycle and shippability consistently
+      ---
+      duration_ms: 2.0041
+      type: 'test'
+      ...
+    1..11
+ok 1 - P04 asset ledger
+  ---
+  duration_ms: 386.9497
+  type: 'suite'
+  ...
+1..1
+# tests 11
+# suites 1
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1747.6999
+EXIT=0

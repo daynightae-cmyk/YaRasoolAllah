@@ -1,0 +1,119 @@
+/* SeerahRealismLayer — presentational atmosphere for Seerah pages (no pointer events). */
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 78% 8%, color-mix(in srgb, var(--realism-accent) 26%, transparent) 0%, transparent 58%),
+    linear-gradient(180deg, var(--realism-bg-b) 0%, var(--realism-bg-a) 72%);
+  opacity: 0.5;
+}
+
+.fog {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 45% at 20% 78%, color-mix(in srgb, var(--realism-accent) 16%, transparent) 0%, transparent 70%),
+    radial-gradient(60% 40% at 86% 64%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.sun {
+  position: absolute;
+  top: 6%;
+  inset-inline-start: 10%;
+  width: 34vmax;
+  height: 34vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--realism-accent) 22%, transparent) 0%, transparent 62%);
+  filter: blur(6px);
+  opacity: 0.7;
+}
+
+.mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--realism-accent) 70%, #ffffff);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--realism-accent) 55%, transparent);
+  animation-name: realismDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes realismDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  50% {
+    transform: translate3d(26px, -22px, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(54px, 6px, 0) scale(0.85);
+  }
+}
+
+.ribbon {
+  position: absolute;
+  bottom: 10px;
+  inset-inline-start: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(92vw, 640px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--realism-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--realism-bg-a) 78%, transparent);
+  color: color-mix(in srgb, var(--realism-accent) 45%, #f4efe6);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.ribbonDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--realism-accent);
+  box-shadow: 0 0 8px var(--realism-accent);
+  flex: none;
+}
+
+.ribbonSep {
+  opacity: 0.5;
+}
+
+.reduced .mote {
+  animation: none;
+}
+
+@media (max-width: 640px) {
+  .ribbon {
+    font-size: 10px;
+    bottom: 6px;
+    inset-inline-start: 6px;
+    max-width: 94vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mote {
+    animation: none;
+  }
+}

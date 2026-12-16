@@ -1,0 +1,8 @@
+{
+  "sceneId": "arafat-plain",
+  "consoleErrors": [
+    "The AudioContext encountered an error from the audio device or the WebAudio renderer."
+  ],
+  "pageErrors": [],
+  "failedRequests": []
+}

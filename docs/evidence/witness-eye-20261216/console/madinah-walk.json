@@ -1,0 +1,8 @@
+{
+  "sceneId": "madinah-walk",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [
+    "http://127.0.0.1:3210/assets/3d/living-world/incoming/arabian-market.glb :: net::ERR_ABORTED"
+  ]
+}

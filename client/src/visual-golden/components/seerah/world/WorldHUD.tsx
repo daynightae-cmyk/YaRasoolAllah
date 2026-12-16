@@ -14,7 +14,7 @@
  */
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Compass, Volume2, VolumeX, Settings, LogOut, Minimize2, Maximize2, Route, Wind, Sun, Eye, Sparkles, ChevronDown } from "lucide-react";
+import { Compass, Volume2, VolumeX, Settings, LogOut, Minimize2, Maximize2, Route, Wind, Sun, Eye, Sparkles, ChevronDown, Ear, X, BookOpen } from "lucide-react";
 import type { WorldPlayerState, WorldGraphicsTier, InteractionPrompt } from "./world-types";
 import type { WorldEnvironmentSnapshot } from "./WorldEnvironment";
 import type { WorldVitalitySnapshot } from "./WorldVitality";
@@ -54,6 +54,19 @@ interface WorldHUDProps {
   onMaximize?: () => void;
   /** Minimized state */
   minimized?: boolean;
+  /** Witness Eye: Sensory reduced audio mode (bed + one feature layer, no one-shots). */
+  sensoryReduced?: boolean;
+  onToggleSensoryReduced?: () => void;
+  /** Live procedural audio layers (bed/human/animal/feature) for transparency. */
+  audioLayers?: Array<{ id: string; layer: string; gain: number }>;
+  /** True while WorldAudio is yielded to documented recitation / narration. */
+  recitationYielding?: boolean;
+  /** Landmark context card opened by generated 75-landmark interactions. */
+  landmarkCard?: {
+    title: string; subtitle: string; description: string; noteAr: string;
+    eventTitle: string | null; eventText: string | null; chapterTitle: string | null; disclosure: string;
+  } | null;
+  onCloseLandmarkCard?: () => void;
 }
 
 const ARABIC_CARDINALS = ["شمال", "شمال شرق", "شرق", "جنوب شرق", "جنوب", "جنوب غرب", "غرب", "شمال غرب"];
@@ -93,6 +106,12 @@ export function WorldHUD({
   onMinimize,
   onMaximize,
   minimized = false,
+  sensoryReduced = false,
+  onToggleSensoryReduced,
+  audioLayers = [],
+  recitationYielding = false,
+  landmarkCard = null,
+  onCloseLandmarkCard,
 }: WorldHUDProps) {
   const hudRef = useRef<HTMLDivElement>(null);
   const [compassDirection, setCompassDirection] = useState("");
@@ -282,6 +301,21 @@ export function WorldHUD({
             )}
           </button>
 
+          {onToggleSensoryReduced && (
+            <button
+              type="button"
+              className={`${styles.controlButton} ${sensoryReduced ? styles.controlButtonActive : ""}`}
+              onClick={onToggleSensoryReduced}
+              aria-label="وضع الحساسية المنخفضة للصوت"
+              aria-pressed={sensoryReduced}
+              title="Sensory reduced: سرير صوتي + طبقة مكانية واحدة بلا مؤثرات مفاجئة"
+              data-visual="world-sensory-reduced"
+            >
+              <Ear size={18} aria-hidden />
+              <span className={styles.controlLabel}>{sensoryReduced ? "صوت مخفّض" : "حساسية"}</span>
+            </button>
+          )}
+
           {onToggleSettings && (
             <button
               className={styles.controlButton}
@@ -305,6 +339,53 @@ export function WorldHUD({
           )}
         </div>
       </div>
+
+      {/* Witness Eye: honest procedural audio transparency + live layers */}
+      <div className={styles.audioTransparency} data-visual="world-audio-transparency" role="status" aria-live="polite">
+        <span className={styles.audioTransparencyTitle}>
+          أصوات بيئية مُولَّدة رقمياً — بلا موسيقى أو كلام أو تلاوة
+        </span>
+        {recitationYielding ? (
+          <span className={styles.audioYielding} data-visual="world-audio-yielding">
+            مُنسحب أمام التلاوة الموثّقة
+          </span>
+        ) : (
+          <span className={styles.audioLayersLine} data-visual="world-audio-layers">
+            {audioLayers.length > 0
+              ? audioLayers.slice(0, 5).map((layer) => `${layer.layer}:${layer.id.replace(/^aud\./, "")} (${Math.round(layer.gain * 100)}%)`).join(" · ")
+              : "الطبقات النشطة: —"}
+          </span>
+        )}
+      </div>
+
+      {/* Witness Eye: landmark context card (generated interactions for all 75 landmarks) */}
+      {landmarkCard && (
+        <aside className={styles.landmarkCard} role="region" aria-label={`بطاقة المعلم: ${landmarkCard.title}`} data-visual="world-landmark-card">
+          <button
+            type="button"
+            className={styles.landmarkClose}
+            onClick={onCloseLandmarkCard}
+            aria-label="إغلاق بطاقة المعلم"
+          >
+            <X size={16} aria-hidden />
+          </button>
+          <div className={styles.landmarkEyebrow}>
+            <BookOpen size={13} aria-hidden />
+            <span>{landmarkCard.subtitle}</span>
+          </div>
+          <h3 className={styles.landmarkTitle}>{landmarkCard.title}</h3>
+          <p className={styles.landmarkNote}>{landmarkCard.noteAr}</p>
+          {landmarkCard.eventTitle && (
+            <div className={styles.landmarkEvent}>
+              <strong>{landmarkCard.eventTitle}</strong>
+              {landmarkCard.chapterTitle ? <span> — {landmarkCard.chapterTitle}</span> : null}
+              {landmarkCard.eventText ? <p>{landmarkCard.eventText}</p> : null}
+              <span className={styles.landmarkSource}>النص من سجل السيرة في المنتج (غير موقّع بشرياً بعد) — بلا إضافة رواية.</span>
+            </div>
+          )}
+          <p className={styles.landmarkDisclosure}>{landmarkCard.disclosure}</p>
+        </aside>
+      )}
 
       {/* Unified station log — every immersive surface of the institution */}
       {stationsOpen && (

@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { SeerahRealismLayer } from "@/visual-golden/components/seerah/SeerahRealismLayer";
 import { Link, useLocation, useSearch } from "wouter";
 import {
   ArrowLeft,
@@ -396,6 +397,7 @@ export function SeerahDatabasePage() {
 
   return (
     <div className={styles.page} data-visual="seerah-database">
+      <SeerahRealismLayer profileId="database" />
       <PageHero
         title="قاعدة السيرة الزمنية"
         subtitle={`${SEERAH_DATABASE_STATS.events} حدثًا · ${SEERAH_DATABASE_STATS.people} شخصية · ${SEERAH_DATABASE_STATS.places} موضعًا · ${SEERAH_DATABASE_STATS.quranRefs} إحالة قرآنية`}

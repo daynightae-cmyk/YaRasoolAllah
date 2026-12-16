@@ -1,0 +1,42 @@
+{
+  "sceneId": "hunayn-valley",
+  "loadMs": 140746,
+  "stats": {
+    "humans": 2,
+    "horses": 0,
+    "camels": 0,
+    "otherAnimals": 0,
+    "activeEntities": 2,
+    "visibleEntities": 2,
+    "animatedEntities": 1,
+    "drawCalls": 140,
+    "triangles": 116133,
+    "fps": 3.875968992248062,
+    "frameTimeMs": 258,
+    "activeAnimationMixers": 0,
+    "qualityTier": "medium",
+    "assetFailures": 0,
+    "paused": false,
+    "reducedMotion": false,
+    "activePresets": [
+      "caravan"
+    ],
+    "developmentFallbacks": 2,
+    "policy": "anonymous-contextual",
+    "distantGatheringSilhouettes": 0,
+    "distantGatheringId": null
+  },
+  "audio": {
+    "state": "running",
+    "currentZone": "zone-hunayn-valley",
+    "activeOneShots": 0,
+    "unlocked": false,
+    "sceneId": "hunayn-valley",
+    "bedAssetId": "aud.bed.wind_wadi",
+    "sensoryReduced": false,
+    "yielding": false,
+    "activeLayers": 0,
+    "emitterCap": 5
+  },
+  "audioLayers": []
+}

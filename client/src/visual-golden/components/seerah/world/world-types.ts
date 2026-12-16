@@ -240,6 +240,11 @@ export type WorldLandmarkKind =
 export interface WorldLandmarkConfig {
   id: string;
   kind: WorldLandmarkKind;
+  /**
+   * Arabic display name shown in the HUD landmark card. Descriptive label for
+   * an artistic reconstruction, not an archival place name.
+   */
+  nameAr?: string;
   position: THREE.Vector3;
   /** Facing in radians (0 = towards -Z). */
   yaw?: number;
@@ -279,7 +284,16 @@ export type LivingPropKind =
   | "donkey"
   | "goat"
   | "sheep"
-  | "date-palm";
+  | "date-palm"
+  // Screened incoming batch (2026-12-16, docs/evidence/witness-eye-20261216/asset-audit).
+  | "bedouin-tent"
+  | "camel-dromedary-lowpoly"
+  | "black-horse"
+  | "oasis-trading-post"
+  | "market-stall-carved"
+  | "arabian-market"
+  | "desert-rock-formation"
+  | "market-stall-striped";
 
 export interface WorldLivingPropConfig {
   id: string;

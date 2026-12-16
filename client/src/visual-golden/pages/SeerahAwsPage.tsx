@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { SeerahRealismLayer } from "@/visual-golden/components/seerah/SeerahRealismLayer";
 import {
   ArrowLeft,
   BookOpen,
@@ -114,6 +115,7 @@ export function SeerahAwsPage() {
       data-aws-place-count={AWS_PLACES.length}
       data-aws-honest-limits={AWS_HONEST_LIMITS_AR.length}
     >
+      <SeerahRealismLayer profileId="aws" />
       <PageHero
         title="قبيلة الأوس"
         subtitle="من الأنصار في المدينة"

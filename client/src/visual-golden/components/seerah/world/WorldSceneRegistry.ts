@@ -105,17 +105,17 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
   ],
   // ---- LANDMARKS ----
   landmarks: [
-    { id: "lm-camp-junction", kind: "waypoint-cairn", position: new THREE.Vector3(2, 2, 12), radius: 1.2 },
-    { id: "lm-camp-market", kind: "market-stalls", position: new THREE.Vector3(-17, 2, 18), radius: 6, count: 3, yaw: 0.25 },
-    { id: "lm-camp-grove", kind: "palm-grove", position: new THREE.Vector3(26, 2, -16), radius: 13, count: 6 },
-    { id: "lm-camp-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-42, 2, -12), radius: 8, count: 6 },
+    { id: "lm-camp-junction", kind: "waypoint-cairn", nameAr: "ملتقى درب الصحراء", position: new THREE.Vector3(2, 2, 12), radius: 1.2 },
+    { id: "lm-camp-market", kind: "market-stalls", nameAr: "سوق المعسكر", position: new THREE.Vector3(-17, 2, 18), radius: 6, count: 3, yaw: 0.25 },
+    { id: "lm-camp-grove", kind: "palm-grove", nameAr: "نخيل المعسكر", position: new THREE.Vector3(26, 2, -16), radius: 13, count: 6 },
+    { id: "lm-camp-outcrop", kind: "rock-outcrop", nameAr: "صخرة المعسكر", position: new THREE.Vector3(-42, 2, -12), radius: 8, count: 6 },
     // FOREGROUND: two small rock clusters flanking the desert path at the
     // traveller's near view (z~58-62 from the z=70 spawn), framing the road
     // to the camp at centre without blocking it (road runs at x=0). Gives the
     // scene a Near ~15m / Mid: camp ~30m / Far: dunes falloff instead of flat
     // empty sand. Authored ±5m lateral so the carriageway stays walkable.
-    { id: "lm-desert-fore-east", kind: "rock-outcrop", position: new THREE.Vector3(5.5, 2, 58), radius: 4, count: 4 },
-    { id: "lm-desert-fore-west", kind: "rock-outcrop", position: new THREE.Vector3(-4.5, 2, 62), radius: 3.6, count: 5 },
+    { id: "lm-desert-fore-east", kind: "rock-outcrop", nameAr: "الصف-east الصخري", position: new THREE.Vector3(5.5, 2, 58), radius: 4, count: 4 },
+    { id: "lm-desert-fore-west", kind: "rock-outcrop", nameAr: "الصف الغربي الصخري", position: new THREE.Vector3(-4.5, 2, 62), radius: 3.6, count: 5 },
   ],
   props: [
     { id: "prop-well-camp", type: "well", position: new THREE.Vector3(12, 2, 8) },
@@ -130,6 +130,10 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
     { id: "lp-camp-goat", kind: "goat", position: new THREE.Vector3(-31, 2, 31), yaw: 1.2 },
     { id: "lp-camp-palm-1", kind: "date-palm", position: new THREE.Vector3(25, 2, -13), yaw: 0.4 },
     { id: "lp-camp-palm-2", kind: "date-palm", position: new THREE.Vector3(31, 2, -21), yaw: 2.6 },
+    { id: "lp-camp-tent", kind: "bedouin-tent", position: new THREE.Vector3(-10, 2, 23), yaw: 0.4 },
+    { id: "lp-camp-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(19, 2, -11), yaw: 2.6 },
+    { id: "lp-camp-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-23, 2, 14), yaw: 0.25 },
+    { id: "lp-camp-rock", kind: "desert-rock-formation", position: new THREE.Vector3(-44, 2, -15), yaw: 1.1 },
   ],
   exits: [
     createInteraction(
@@ -426,9 +430,12 @@ export const SCENE_UHUD_MOUNTAIN: WorldSceneConfig = {
   ],
   // ---- LANDMARKS ----
   landmarks: [
-    { id: "lm-uhud-marker", kind: "waypoint-cairn", position: new THREE.Vector3(0, 2, 27), radius: 1.3 },
-    { id: "lm-uhud-pass", kind: "rock-outcrop", position: new THREE.Vector3(12, 2, -5), radius: 9, count: 7 },
-    { id: "lm-uhud-grove", kind: "palm-grove", position: new THREE.Vector3(-30, 2, 28), radius: 10, count: 4 },
+    { id: "lm-uhud-marker", kind: "waypoint-cairn", nameAr: "دليل جبل أحد", position: new THREE.Vector3(0, 2, 27), radius: 1.3 },
+    { id: "lm-uhud-pass", kind: "rock-outcrop", nameAr: "ممر جبل أحد", position: new THREE.Vector3(12, 2, -5), radius: 9, count: 7 },
+    { id: "lm-uhud-grove", kind: "palm-grove", nameAr: "سهل نخيل أحد", position: new THREE.Vector3(-30, 2, 28), radius: 10, count: 4 },
+  ],
+  livingProps: [
+    { id: "lp-uhud-rock", kind: "desert-rock-formation", position: new THREE.Vector3(15, 2, -12), yaw: 0.8 },
   ],
   exits: [
     createInteraction(
@@ -568,9 +575,12 @@ export const SCENE_KHANDAQ: WorldSceneConfig = {
   ],
   // ---- LANDMARKS ----
   landmarks: [
-    { id: "lm-khandaq-marker", kind: "waypoint-cairn", position: new THREE.Vector3(5, 2, 2), radius: 1.2 },
-    { id: "lm-khandaq-earthwork", kind: "mud-wall", position: new THREE.Vector3(-28, 2, -40), radius: 13, yaw: 0.5 },
-    { id: "lm-khandaq-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(22, 2, 18), radius: 8, count: 5 },
+    { id: "lm-khandaq-marker", kind: "waypoint-cairn", nameAr: "دليل الخندق", position: new THREE.Vector3(5, 2, 2), radius: 1.2 },
+    { id: "lm-khandaq-earthwork", kind: "mud-wall", nameAr: "ساتر الخندق الترابي", position: new THREE.Vector3(-28, 2, -40), radius: 13, yaw: 0.5 },
+    { id: "lm-khandaq-outcrop", kind: "rock-outcrop", nameAr: "صخر الخندق", position: new THREE.Vector3(22, 2, 18), radius: 8, count: 5 },
+  ],
+  livingProps: [
+    { id: "lp-khandaq-tent", kind: "bedouin-tent", position: new THREE.Vector3(13, 2, -7), yaw: 1.15 },
   ],
   props: [
     { id: "prop-fire-khandaq", type: "campfire", position: new THREE.Vector3(5, 2, 9) },
@@ -932,50 +942,50 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
   // with a colonnaded court; the market row, the settlement wall and the
   // palm grove give the streets their inhabited character.
   landmarks: [
-    { id: "lm-madinah-mosque", kind: "mosque-arcade", position: new THREE.Vector3(-10, 2, 2), radius: 13, yaw: 0 },
+    { id: "lm-madinah-mosque", kind: "mosque-arcade", nameAr: "رواق المسجد", position: new THREE.Vector3(-10, 2, 2), radius: 13, yaw: 0 },
     // The market runs down the east side of the main street: a line of
     // canopied stalls parallel to the carriageway, not a blob in its middle.
-    { id: "lm-madinah-market", kind: "market-stalls", position: new THREE.Vector3(9, 2, 36), radius: 7, count: 10, yaw: 1.45 },
-    { id: "lm-madinah-market-west", kind: "market-stalls", position: new THREE.Vector3(-9, 2, 17), radius: 5.5, count: 6, yaw: 1.55 },
+    { id: "lm-madinah-market", kind: "market-stalls", nameAr: "سوق المدينة", position: new THREE.Vector3(9, 2, 36), radius: 7, count: 10, yaw: 1.45 },
+    { id: "lm-madinah-market-west", kind: "market-stalls", nameAr: "سوق المدينة الغربي", position: new THREE.Vector3(-9, 2, 17), radius: 5.5, count: 6, yaw: 1.55 },
     // Interpretive reading/writing courts: generic daily-life scenery, not a
     // claim that a documented library or office stood at either position.
-    { id: "lm-madinah-scribes-east", kind: "library-portico", position: new THREE.Vector3(24, 2, 35), radius: 5.5, count: 3, yaw: -1.45 },
-    { id: "lm-madinah-scribes-west", kind: "library-portico", position: new THREE.Vector3(-24, 2, -4), radius: 5, count: 2, yaw: 1.45 },
+    { id: "lm-madinah-scribes-east", kind: "library-portico", nameAr: "رواق الكتاب شرقاً", position: new THREE.Vector3(24, 2, 35), radius: 5.5, count: 3, yaw: -1.45 },
+    { id: "lm-madinah-scribes-west", kind: "library-portico", nameAr: "رواق الكتاب غرباً", position: new THREE.Vector3(-24, 2, -4), radius: 5, count: 2, yaw: 1.45 },
     // Goods laid out on the west verge: rugs, jars and cloth bales keep the
     // street's middle ground alive without blocking the walkway.
-    { id: "lm-madinah-street-props", kind: "street-props", position: new THREE.Vector3(-4.5, 2, 35), radius: 5.5, count: 4 },
-    { id: "lm-madinah-wall", kind: "mud-wall", position: new THREE.Vector3(-46, 2, -34), radius: 14, yaw: 0.9 },
-    { id: "lm-madinah-grove", kind: "palm-grove", position: new THREE.Vector3(-28, 2, 48), radius: 7, count: 5 },
+    { id: "lm-madinah-street-props", kind: "street-props", nameAr: "أدوات الشوارع", position: new THREE.Vector3(-4.5, 2, 35), radius: 5.5, count: 4 },
+    { id: "lm-madinah-wall", kind: "mud-wall", nameAr: "سور المدينة", position: new THREE.Vector3(-46, 2, -34), radius: 14, yaw: 0.9 },
+    { id: "lm-madinah-grove", kind: "palm-grove", nameAr: "نخيل المدينة", position: new THREE.Vector3(-28, 2, 48), radius: 7, count: 5 },
     // FOREGROUND: two small rock clusters flanking the street at the
     // traveller's near view (z~48-52 from the z=55 spawn), framing the road
     // into the settlement without blocking it (road runs at x=0). Restores
     // the near -> mid -> far falloff the flat street entry lacked.
-    { id: "lm-madinah-fore-east", kind: "rock-outcrop", position: new THREE.Vector3(5.5, 2, 48), radius: 4, count: 4 },
-    { id: "lm-madinah-fore-west", kind: "rock-outcrop", position: new THREE.Vector3(-4.5, 2, 52), radius: 3.6, count: 5 },
+    { id: "lm-madinah-fore-east", kind: "rock-outcrop", nameAr: "الصف الشرقي بالمدينة", position: new THREE.Vector3(5.5, 2, 48), radius: 4, count: 4 },
+    { id: "lm-madinah-fore-west", kind: "rock-outcrop", nameAr: "الصف الغربي بالمدينة", position: new THREE.Vector3(-4.5, 2, 52), radius: 3.6, count: 5 },
     // Quarter markets: small open squares at the heart of each quarter, with
     // canopied stalls and goods laid out — the settlement's daily trade, not
     // a grand bazaar. Each sits off its quarter lane so the lane stays open.
-    { id: "lm-market-nw", kind: "market-stalls", position: new THREE.Vector3(-66, 2, -56), radius: 6, count: 4, yaw: 0.5 },
-    { id: "lm-market-ne", kind: "market-stalls", position: new THREE.Vector3(66, 2, -56), radius: 6, count: 4, yaw: -0.5 },
-    { id: "lm-market-sw", kind: "market-stalls", position: new THREE.Vector3(-66, 2, 56), radius: 6, count: 4, yaw: 0.5 },
-    { id: "lm-market-se", kind: "market-stalls", position: new THREE.Vector3(66, 2, 56), radius: 6, count: 4, yaw: -0.5 },
+    { id: "lm-market-nw", kind: "market-stalls", nameAr: "سوق الشمال الغربي", position: new THREE.Vector3(-66, 2, -56), radius: 6, count: 4, yaw: 0.5 },
+    { id: "lm-market-ne", kind: "market-stalls", nameAr: "سوق الشمال الشرقي", position: new THREE.Vector3(66, 2, -56), radius: 6, count: 4, yaw: -0.5 },
+    { id: "lm-market-sw", kind: "market-stalls", nameAr: "سوق الجنوب الغربي", position: new THREE.Vector3(-66, 2, 56), radius: 6, count: 4, yaw: 0.5 },
+    { id: "lm-market-se", kind: "market-stalls", nameAr: "سوق الجنوب الشرقي", position: new THREE.Vector3(66, 2, 56), radius: 6, count: 4, yaw: -0.5 },
     // Street-side goods: rugs, jars and cloth bales beside each quarter's
     // entry lane, keeping the middle ground alive without blocking the walk.
-    { id: "lm-props-nw", kind: "street-props", position: new THREE.Vector3(-58, 2, -48), radius: 5, count: 3 },
-    { id: "lm-props-ne", kind: "street-props", position: new THREE.Vector3(58, 2, -48), radius: 5, count: 3 },
-    { id: "lm-props-sw", kind: "street-props", position: new THREE.Vector3(-58, 2, 48), radius: 5, count: 3 },
-    { id: "lm-props-se", kind: "street-props", position: new THREE.Vector3(58, 2, 48), radius: 5, count: 3 },
+    { id: "lm-props-nw", kind: "street-props", nameAr: "أدوات ركن الشمال الغربي", position: new THREE.Vector3(-58, 2, -48), radius: 5, count: 3 },
+    { id: "lm-props-ne", kind: "street-props", nameAr: "أدوات ركن الشمال الشرقي", position: new THREE.Vector3(58, 2, -48), radius: 5, count: 3 },
+    { id: "lm-props-sw", kind: "street-props", nameAr: "أدوات ركن الجنوب الغربي", position: new THREE.Vector3(-58, 2, 48), radius: 5, count: 3 },
+    { id: "lm-props-se", kind: "street-props", nameAr: "أدوات ركن الجنوب الشرقي", position: new THREE.Vector3(58, 2, 48), radius: 5, count: 3 },
     // ---- OUTER BOULEVARD LIFE ----------------------------------------------
     // The ring road's own landmarks: a public well where the water carriers
     // stop, palm stands at two corners, and earthen wall fragments closing the
     // gaps between houses. All outside the carriageway so the ring stays open.
-    { id: "lm-outskirts-cairn", kind: "waypoint-cairn", position: new THREE.Vector3(44, 2, 66), radius: 1.6 },
-    { id: "lm-outskirts-grove-nw", kind: "palm-grove", position: new THREE.Vector3(-52, 2, 68), radius: 6, count: 4 },
-    { id: "lm-outskirts-grove-se", kind: "palm-grove", position: new THREE.Vector3(52, 2, -68), radius: 6, count: 4 },
-    { id: "lm-outskirts-wall-e", kind: "mud-wall", position: new THREE.Vector3(72, 2, 58), radius: 10, yaw: 1.57 },
-    { id: "lm-outskirts-wall-w", kind: "mud-wall", position: new THREE.Vector3(-72, 2, -58), radius: 10, yaw: 1.57 },
-    { id: "lm-outskirts-props-n", kind: "street-props", position: new THREE.Vector3(-20, 2, 70), radius: 5, count: 4 },
-    { id: "lm-outskirts-props-s", kind: "street-props", position: new THREE.Vector3(20, 2, -70), radius: 5, count: 4 },
+    { id: "lm-outskirts-cairn", kind: "waypoint-cairn", nameAr: "دليل أطراف المدينة", position: new THREE.Vector3(44, 2, 66), radius: 1.6 },
+    { id: "lm-outskirts-grove-nw", kind: "palm-grove", nameAr: "نخيل أطراف المدينة الشمالي", position: new THREE.Vector3(-52, 2, 68), radius: 6, count: 4 },
+    { id: "lm-outskirts-grove-se", kind: "palm-grove", nameAr: "نخيل أطراف المدينة الجنوبي", position: new THREE.Vector3(52, 2, -68), radius: 6, count: 4 },
+    { id: "lm-outskirts-wall-e", kind: "mud-wall", nameAr: "سور أطراف المدينة الشرقي", position: new THREE.Vector3(72, 2, 58), radius: 10, yaw: 1.57 },
+    { id: "lm-outskirts-wall-w", kind: "mud-wall", nameAr: "سور أطراف المدينة الغربي", position: new THREE.Vector3(-72, 2, -58), radius: 10, yaw: 1.57 },
+    { id: "lm-outskirts-props-n", kind: "street-props", nameAr: "أدوات أطراف المدينة الشمالي", position: new THREE.Vector3(-20, 2, 70), radius: 5, count: 4 },
+    { id: "lm-outskirts-props-s", kind: "street-props", nameAr: "أدوات أطراف المدينة الجنوبي", position: new THREE.Vector3(20, 2, -70), radius: 5, count: 4 },
   ],
   entryPosition: new THREE.Vector3(0, 2, 55),
   entryYaw: 0, // face -Z: toward the scene centre from the +Z spawn point
@@ -988,6 +998,10 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { id: "lp-madinah-horse", kind: "arabian-horse", position: new THREE.Vector3(-20, 2, 44), yaw: 1.9 },
     { id: "lp-madinah-palm-1", kind: "date-palm", position: new THREE.Vector3(18, 2, -26), yaw: 0.5 },
     { id: "lp-madinah-palm-2", kind: "date-palm", position: new THREE.Vector3(-24, 2, -32), yaw: 2.3 },
+    { id: "lp-madinah-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-12, 2, 27), yaw: 0.55 },
+    { id: "lp-madinah-market-cluster", kind: "arabian-market", position: new THREE.Vector3(14, 2, 14), yaw: 1.57 },
+    { id: "lp-madinah-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(-58, 2, 62), yaw: 0.8 },
+    { id: "lp-madinah-black-horse", kind: "black-horse", position: new THREE.Vector3(21, 2, 46), yaw: 2.4 },
   ],
   exits: [
     createInteraction(
@@ -1156,12 +1170,11 @@ export const SCENE_HIRA_CAVE: WorldSceneConfig = {
   // The cave is a rock massif with a walkable mouth — an artistic
   // reconstruction of the setting, never a depiction of the revelation.
   landmarks: [
-    { id: "lm-hira-cave", kind: "cave-entrance", position: new THREE.Vector3(8, 2, -15), radius: 7.5, yaw: 0 },
-    { id: "lm-hira-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-9, 2, 4), radius: 7, count: 5 },
-    { id: "lm-hira-marker", kind: "waypoint-cairn", position: new THREE.Vector3(0, 2, 27), radius: 1.2 },
+    { id: "lm-hira-cave", kind: "cave-entrance", nameAr: "فوهة الغار", position: new THREE.Vector3(8, 2, -15), radius: 7.5, yaw: 0 },
+    { id: "lm-hira-outcrop", kind: "rock-outcrop", nameAr: "صخر حراء", position: new THREE.Vector3(-9, 2, 4), radius: 7, count: 5 },
+    { id: "lm-hira-marker", kind: "waypoint-cairn", nameAr: "دليل حراء", position: new THREE.Vector3(0, 2, 27), radius: 1.2 },
   ],
   props: [
-    { id: "prop-lamp-hira", type: "campfire", position: new THREE.Vector3(8, 2, -9), scale: 0.8 },
   ],
   exits: [
     createInteraction(
@@ -1297,11 +1310,11 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
   // Stacked-stone cairns mark the milestones of the road; the groves give
   // the crossing a place to rest.
   landmarks: [
-    { id: "lm-hijrah-start", kind: "waypoint-cairn", position: new THREE.Vector3(2, 2, 128), radius: 1.3 },
-    { id: "lm-hijrah-rest", kind: "waypoint-cairn", position: new THREE.Vector3(-5, 2, 54), radius: 1.3 },
-    { id: "lm-hijrah-quba", kind: "waypoint-cairn", position: new THREE.Vector3(-10, 2, -78), radius: 1.3 },
-    { id: "lm-hijrah-grove-north", kind: "palm-grove", position: new THREE.Vector3(20, 2, 110), radius: 12, count: 5 },
-    { id: "lm-hijrah-grove-south", kind: "palm-grove", position: new THREE.Vector3(24, 2, -30), radius: 10, count: 4 },
+    { id: "lm-hijrah-start", kind: "waypoint-cairn", nameAr: "منطلق درب الهجرة", position: new THREE.Vector3(2, 2, 128), radius: 1.3 },
+    { id: "lm-hijrah-rest", kind: "waypoint-cairn", nameAr: "استراحة درب الهجرة", position: new THREE.Vector3(-5, 2, 54), radius: 1.3 },
+    { id: "lm-hijrah-quba", kind: "waypoint-cairn", nameAr: "م躲避 القبة", position: new THREE.Vector3(-10, 2, -78), radius: 1.3 },
+    { id: "lm-hijrah-grove-north", kind: "palm-grove", nameAr: "نخيل الهجرة الشمالي", position: new THREE.Vector3(20, 2, 110), radius: 12, count: 5 },
+    { id: "lm-hijrah-grove-south", kind: "palm-grove", nameAr: "نخيل الهجرة الجنوبي", position: new THREE.Vector3(24, 2, -30), radius: 10, count: 4 },
   ],
   props: [
     { id: "prop-rest-fire", type: "campfire", position: new THREE.Vector3(-8, 2, 50) },
@@ -1312,6 +1325,9 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
     { id: "lp-hijrah-camel", kind: "camel-dromedary", position: new THREE.Vector3(14, 2, 84), yaw: 2.4 },
     { id: "lp-hijrah-horse", kind: "arabian-horse", position: new THREE.Vector3(-16, 2, 40), yaw: 1.6 },
     { id: "lp-hijrah-palm", kind: "date-palm", position: new THREE.Vector3(24, 2, 104), yaw: 0.7 },
+    { id: "lp-hijrah-tent", kind: "bedouin-tent", position: new THREE.Vector3(14, 2, 13), yaw: 0.9 },
+    { id: "lp-hijrah-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(18, 2, 21), yaw: 2.0 },
+    { id: "lp-hijrah-black-horse", kind: "black-horse", position: new THREE.Vector3(15, 2, 7), yaw: 2.6 },
   ],
   exits: [
     createInteraction(
@@ -1635,14 +1651,14 @@ export const SCENE_KHAYBAR_OASIS = buildGhazawatWorld({
   id: "khaybar-oasis",
   eventId: "khaybar",
   landmarks: [
-    { id: "lm-khaybar-grove", kind: "palm-grove", position: new THREE.Vector3(-30, 2, -10), radius: 16, count: 9 },
+    { id: "lm-khaybar-grove", kind: "palm-grove", nameAr: "نخيل خيبر", position: new THREE.Vector3(-30, 2, -10), radius: 16, count: 9 },
     // The spring the grove is named for: without water, a palm grove on dry
     // sand is a plantation and not an oasis at all.
-    { id: "lm-khaybar-pool", kind: "oasis-pool", position: new THREE.Vector3(-30, 2, -10), radius: 7 },
+    { id: "lm-khaybar-pool", kind: "oasis-pool", nameAr: "بركة خيبر", position: new THREE.Vector3(-30, 2, -10), radius: 7 },
     // The settlement is a stone stronghold now: curtain wall, domed corner
     // towers and a pointed-arch gatehouse — not a mud-brick slab.
-    { id: "lm-khaybar-wall", kind: "stone-fortress", position: new THREE.Vector3(30, 2, 12), radius: 17, yaw: -0.5 },
-    { id: "lm-khaybar-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-42, 2, 40), radius: 8, count: 5 },
+    { id: "lm-khaybar-wall", kind: "stone-fortress", nameAr: "حصن خيبر", position: new THREE.Vector3(30, 2, 12), radius: 17, yaw: -0.5 },
+    { id: "lm-khaybar-outcrop", kind: "rock-outcrop", nameAr: "صخر خيبر", position: new THREE.Vector3(-42, 2, 40), radius: 8, count: 5 },
   ],
   // The owner's stone palace scan stands inside the oasis: real carved
   // arches, domes and a courtyard fountain, decimated, baked and compressed.
@@ -1655,6 +1671,8 @@ export const SCENE_KHAYBAR_OASIS = buildGhazawatWorld({
     { id: "lp-khaybar-palm-2", kind: "date-palm", position: new THREE.Vector3(-26, 2, -2), yaw: 2.9 },
     { id: "lp-khaybar-donkey", kind: "donkey", position: new THREE.Vector3(-24, 2, 18), yaw: 0.9 },
     { id: "lp-khaybar-goat", kind: "goat", position: new THREE.Vector3(-35, 2, 27), yaw: 1.8 },
+    { id: "lp-khaybar-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(-46, 2, 22), yaw: 0.9 },
+    { id: "lp-khaybar-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(-23, 2, -4), yaw: 2.8 },
   ],
   life: [
     { id: "khaybar-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1666,9 +1684,12 @@ export const SCENE_HUNAYN_VALLEY = buildGhazawatWorld({
   id: "hunayn-valley",
   eventId: "hunayn",
   landmarks: [
-    { id: "lm-hunayn-north", kind: "rock-outcrop", position: new THREE.Vector3(-40, 2, 0), radius: 10, count: 7 },
-    { id: "lm-hunayn-south", kind: "rock-outcrop", position: new THREE.Vector3(40, 2, -10), radius: 9, count: 6 },
-    { id: "lm-hunayn-cairn", kind: "waypoint-cairn", position: new THREE.Vector3(0, 2, 12), radius: 1.2 },
+    { id: "lm-hunayn-north", kind: "rock-outcrop", nameAr: "حنين الشمالي", position: new THREE.Vector3(-40, 2, 0), radius: 10, count: 7 },
+    { id: "lm-hunayn-south", kind: "rock-outcrop", nameAr: "حنين الجنوبي", position: new THREE.Vector3(40, 2, -10), radius: 9, count: 6 },
+    { id: "lm-hunayn-cairn", kind: "waypoint-cairn", nameAr: "دليل حنين", position: new THREE.Vector3(0, 2, 12), radius: 1.2 },
+  ],
+  livingProps: [
+    { id: "lp-hunayn-rock", kind: "desert-rock-formation", position: new THREE.Vector3(-25, 2, 13), yaw: 0.4 },
   ],
 });
 
@@ -1676,9 +1697,14 @@ export const SCENE_TABUK_PLAIN = buildGhazawatWorld({
   id: "tabuk-plain",
   eventId: "tabuk",
   landmarks: [
-    { id: "lm-tabuk-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-34, 2, 10), radius: 8, count: 5 },
-    { id: "lm-tabuk-cairn", kind: "waypoint-cairn", position: new THREE.Vector3(2, 2, -6), radius: 1.2 },
-    { id: "lm-tabuk-grove", kind: "palm-grove", position: new THREE.Vector3(34, 2, -20), radius: 12, count: 6 },
+    { id: "lm-tabuk-outcrop", kind: "rock-outcrop", nameAr: "صخر تبوك", position: new THREE.Vector3(-34, 2, 10), radius: 8, count: 5 },
+    { id: "lm-tabuk-cairn", kind: "waypoint-cairn", nameAr: "دليل تبوك", position: new THREE.Vector3(2, 2, -6), radius: 1.2 },
+    { id: "lm-tabuk-grove", kind: "palm-grove", nameAr: "نخيل تبوك", position: new THREE.Vector3(34, 2, -20), radius: 12, count: 6 },
+  ],
+  livingProps: [
+    { id: "lp-tabuk-tent", kind: "bedouin-tent", position: new THREE.Vector3(9, 2, 17), yaw: 0.5 },
+    { id: "lp-tabuk-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(12, 2, 22), yaw: 2.3 },
+    { id: "lp-tabuk-black-horse", kind: "black-horse", position: new THREE.Vector3(15, 2, 11), yaw: 2.8 },
   ],
 });
 
@@ -1686,9 +1712,14 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
   id: "makkah-fath",
   eventId: "mecca-conquest",
   landmarks: [
-    { id: "lm-fath-wall", kind: "mud-wall", position: new THREE.Vector3(-30, 2, 0), radius: 16 },
-    { id: "lm-fath-market", kind: "market-stalls", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: 0.3 },
-    { id: "lm-fath-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(30, 2, -32), radius: 8, count: 5 },
+    { id: "lm-fath-wall", kind: "mud-wall", nameAr: "سور مكة", position: new THREE.Vector3(-30, 2, 0), radius: 16 },
+    { id: "lm-fath-market", kind: "market-stalls", nameAr: "سوق الفتح", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: 0.3 },
+    { id: "lm-fath-outcrop", kind: "rock-outcrop", nameAr: "صخر مكة", position: new THREE.Vector3(30, 2, -32), radius: 8, count: 5 },
+  ],
+  livingProps: [
+    { id: "lp-fath-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(16, 2, 4), yaw: 2.4 },
+    { id: "lp-fath-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-14, 2, 8), yaw: 0.6 },
+    { id: "lp-fath-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(44, 2, -28), yaw: 1.2 },
   ],
   life: [
     { id: "fath-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1703,9 +1734,13 @@ export const SCENE_MAKKAH_DWELLINGS = buildChapterWorld({
   eventId: "birth",
   chapterId: "birth-and-upbringing",
   landmarks: [
-    { id: "lm-dwellings-wall", kind: "mud-wall", position: new THREE.Vector3(-30, 2, 0), radius: 15 },
-    { id: "lm-dwellings-market", kind: "market-stalls", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: -0.2 },
-    { id: "lm-dwellings-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(34, 2, -28), radius: 9, count: 6 },
+    { id: "lm-dwellings-wall", kind: "mud-wall", nameAr: "أسوار المساكن", position: new THREE.Vector3(-30, 2, 0), radius: 15 },
+    { id: "lm-dwellings-market", kind: "market-stalls", nameAr: "سوق المساكن", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: -0.2 },
+    { id: "lm-dwellings-outcrop", kind: "rock-outcrop", nameAr: "صخر المساكن", position: new THREE.Vector3(34, 2, -28), radius: 9, count: 6 },
+  ],
+  livingProps: [
+    { id: "lp-dwellings-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(10, 2, 13), yaw: 0.5 },
+    { id: "lp-dwellings-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-12, 2, 10), yaw: 2.2 },
   ],
   life: [
     { id: "dwellings-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1718,9 +1753,13 @@ export const SCENE_MAKKAH_LANES = buildChapterWorld({
   eventId: "secret-dawah",
   chapterId: "secret-public-dawah",
   landmarks: [
-    { id: "lm-lanes-wall", kind: "mud-wall", position: new THREE.Vector3(-28, 2, 4), radius: 14 },
-    { id: "lm-lanes-market", kind: "market-stalls", position: new THREE.Vector3(22, 2, 10), radius: 7, count: 3, yaw: 0.2 },
-    { id: "lm-lanes-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-36, 2, -24), radius: 8, count: 5 },
+    { id: "lm-lanes-wall", kind: "mud-wall", nameAr: "جدران الأزقة", position: new THREE.Vector3(-28, 2, 4), radius: 14 },
+    { id: "lm-lanes-market", kind: "market-stalls", nameAr: "أسواق الأزقة", position: new THREE.Vector3(22, 2, 10), radius: 7, count: 3, yaw: 0.2 },
+    { id: "lm-lanes-outcrop", kind: "rock-outcrop", nameAr: "صخر الأزقة", position: new THREE.Vector3(-36, 2, -24), radius: 8, count: 5 },
+  ],
+  livingProps: [
+    { id: "lp-lanes-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(9, 2, 11), yaw: 0.8 },
+    { id: "lp-lanes-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-10, 2, 7), yaw: 2.0 },
   ],
 });
 
@@ -1729,14 +1768,16 @@ export const SCENE_ARAFAT_PLAIN = buildChapterWorld({
   eventId: "farewell-hajj",
   chapterId: "farewell-hajj",
   landmarks: [
-    { id: "lm-arafat-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(-34, 2, 6), radius: 10, count: 6 },
-    { id: "lm-arafat-cairn", kind: "waypoint-cairn", position: new THREE.Vector3(2, 2, -4), radius: 1.2 },
-    { id: "lm-arafat-grove", kind: "palm-grove", position: new THREE.Vector3(34, 2, -22), radius: 11, count: 5 },
+    { id: "lm-arafat-outcrop", kind: "rock-outcrop", nameAr: "صخر عرفة", position: new THREE.Vector3(-34, 2, 6), radius: 10, count: 6 },
+    { id: "lm-arafat-cairn", kind: "waypoint-cairn", nameAr: "دليل عرفة", position: new THREE.Vector3(2, 2, -4), radius: 1.2 },
+    { id: "lm-arafat-grove", kind: "palm-grove", nameAr: "نخيل عرفة", position: new THREE.Vector3(34, 2, -22), radius: 11, count: 5 },
   ],
   // Quiet grazing flocks for the plain — deliberately peaceful.
   livingProps: [
     { id: "lp-arafat-sheep", kind: "sheep", position: new THREE.Vector3(28, 2, 14), yaw: 1.4 },
     { id: "lp-arafat-goat", kind: "goat", position: new THREE.Vector3(-28, 2, 18), yaw: 2.2 },
+    { id: "lp-arafat-tent", kind: "bedouin-tent", position: new THREE.Vector3(-15, 2, 21), yaw: 0.3 },
+    { id: "lp-arafat-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(18, 2, 17), yaw: 2.5 },
   ],
 });
 
@@ -1745,9 +1786,9 @@ export const SCENE_MADINAH_CLOSING = buildChapterWorld({
   eventId: "final-illness",
   chapterId: "prophet-death",
   landmarks: [
-    { id: "lm-closing-wall", kind: "mud-wall", position: new THREE.Vector3(-30, 2, 0), radius: 15 },
-    { id: "lm-closing-arcade", kind: "mosque-arcade", position: new THREE.Vector3(26, 2, 12), radius: 9 },
-    { id: "lm-closing-outcrop", kind: "rock-outcrop", position: new THREE.Vector3(32, 2, -30), radius: 8, count: 5 },
+    { id: "lm-closing-wall", kind: "mud-wall", nameAr: "سور الختام", position: new THREE.Vector3(-30, 2, 0), radius: 15 },
+    { id: "lm-closing-arcade", kind: "mosque-arcade", nameAr: "رواق الختام", position: new THREE.Vector3(26, 2, 12), radius: 9 },
+    { id: "lm-closing-outcrop", kind: "rock-outcrop", nameAr: "صخر الختام", position: new THREE.Vector3(32, 2, -30), radius: 8, count: 5 },
   ],
   // A foal grazing near the palms on the settlement's quiet edge.
   livingProps: [

@@ -1,0 +1,512 @@
+{
+  "generatedAt": "2026-12-16T12:30:17.281Z",
+  "base": "http://127.0.0.1:3211",
+  "results": [
+    {
+      "leg": "madinah-walk -> desert-camp",
+      "ok": true,
+      "errors": [],
+      "before": {
+        "scene": "madinah-walk",
+        "humans": 8,
+        "animals": 7,
+        "exits": [
+          {
+            "id": "exit-to-reading",
+            "targetRef": {
+              "type": "chapter",
+              "id": "establishing-state"
+            },
+            "radius": 3,
+            "position": [
+              -10,
+              2,
+              60
+            ]
+          },
+          {
+            "id": "gate-to-desert-camp",
+            "targetRef": {
+              "type": "scene",
+              "id": "desert-camp"
+            },
+            "radius": 5,
+            "position": [
+              -64,
+              2,
+              60
+            ]
+          },
+          {
+            "id": "gate-to-khandaq-trench",
+            "targetRef": {
+              "type": "scene",
+              "id": "khandaq-trench"
+            },
+            "radius": 5,
+            "position": [
+              64,
+              2,
+              -60
+            ]
+          },
+          {
+            "id": "gate-to-hijrah-road",
+            "targetRef": {
+              "type": "scene",
+              "id": "hijrah-road"
+            },
+            "radius": 5,
+            "position": [
+              30,
+              2,
+              40
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "ok": true,
+        "attempts": 1,
+        "exitId": "gate-to-desert-camp",
+        "targetRef": {
+          "type": "scene",
+          "id": "desert-camp"
+        },
+        "promptId": "gate-to-desert-camp",
+        "result": true
+      },
+      "after": {
+        "scene": "desert-camp",
+        "url": "/seerah/world?scene=desert-camp&from=madinah-walk",
+        "humans": 5,
+        "animals": 6,
+        "distant": 0
+      }
+    },
+    {
+      "leg": "desert-camp -> badr-valley",
+      "ok": true,
+      "errors": [],
+      "before": {
+        "scene": "desert-camp",
+        "humans": 5,
+        "animals": 4,
+        "exits": [
+          {
+            "id": "exit-to-reading",
+            "targetRef": {
+              "type": "chapter",
+              "id": "hijra-to-madinah"
+            },
+            "radius": 4,
+            "position": [
+              0,
+              2,
+              -80
+            ]
+          },
+          {
+            "id": "gate-to-hira-cave",
+            "targetRef": {
+              "type": "scene",
+              "id": "hira-cave"
+            },
+            "radius": 5,
+            "position": [
+              -58,
+              2,
+              56
+            ]
+          },
+          {
+            "id": "gate-to-badr-valley",
+            "targetRef": {
+              "type": "scene",
+              "id": "badr-valley"
+            },
+            "radius": 5,
+            "position": [
+              -58,
+              2,
+              -56
+            ]
+          },
+          {
+            "id": "gate-to-uhud-mountain",
+            "targetRef": {
+              "type": "scene",
+              "id": "uhud-mountain"
+            },
+            "radius": 5,
+            "position": [
+              58,
+              2,
+              -56
+            ]
+          },
+          {
+            "id": "gate-to-madinah-walk",
+            "targetRef": {
+              "type": "scene",
+              "id": "madinah-walk"
+            },
+            "radius": 5,
+            "position": [
+              58,
+              2,
+              56
+            ]
+          },
+          {
+            "id": "gate-to-hijrah-road",
+            "targetRef": {
+              "type": "scene",
+              "id": "hijrah-road"
+            },
+            "radius": 5,
+            "position": [
+              0,
+              2,
+              -58
+            ]
+          },
+          {
+            "id": "gate-to-khaybar-oasis",
+            "targetRef": {
+              "type": "scene",
+              "id": "khaybar-oasis"
+            },
+            "radius": 5,
+            "position": [
+              70,
+              2,
+              70
+            ]
+          },
+          {
+            "id": "gate-to-hunayn-valley",
+            "targetRef": {
+              "type": "scene",
+              "id": "hunayn-valley"
+            },
+            "radius": 5,
+            "position": [
+              -70,
+              2,
+              70
+            ]
+          },
+          {
+            "id": "gate-to-tabuk-plain",
+            "targetRef": {
+              "type": "scene",
+              "id": "tabuk-plain"
+            },
+            "radius": 5,
+            "position": [
+              70,
+              2,
+              -70
+            ]
+          },
+          {
+            "id": "gate-to-makkah-fath",
+            "targetRef": {
+              "type": "scene",
+              "id": "makkah-fath"
+            },
+            "radius": 5,
+            "position": [
+              -70,
+              2,
+              -70
+            ]
+          },
+          {
+            "id": "gate-to-makkah-dwellings",
+            "targetRef": {
+              "type": "scene",
+              "id": "makkah-dwellings"
+            },
+            "radius": 5,
+            "position": [
+              90,
+              2,
+              90
+            ]
+          },
+          {
+            "id": "gate-to-makkah-lanes",
+            "targetRef": {
+              "type": "scene",
+              "id": "makkah-lanes"
+            },
+            "radius": 5,
+            "position": [
+              -90,
+              2,
+              90
+            ]
+          },
+          {
+            "id": "gate-to-arafat-plain",
+            "targetRef": {
+              "type": "scene",
+              "id": "arafat-plain"
+            },
+            "radius": 5,
+            "position": [
+              90,
+              2,
+              -90
+            ]
+          },
+          {
+            "id": "gate-to-madinah-closing",
+            "targetRef": {
+              "type": "scene",
+              "id": "madinah-closing"
+            },
+            "radius": 5,
+            "position": [
+              -90,
+              2,
+              -90
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "ok": true,
+        "attempts": 1,
+        "exitId": "gate-to-badr-valley",
+        "targetRef": {
+          "type": "scene",
+          "id": "badr-valley"
+        },
+        "promptId": "gate-to-badr-valley",
+        "result": true
+      },
+      "after": {
+        "scene": "badr-valley",
+        "url": "/seerah/world?scene=badr-valley&from=desert-camp",
+        "humans": 0,
+        "animals": 2,
+        "distant": 15
+      }
+    },
+    {
+      "leg": "desert-camp -> madinah-closing",
+      "ok": true,
+      "errors": [],
+      "before": {
+        "scene": "desert-camp",
+        "humans": 5,
+        "animals": 4,
+        "exits": [
+          {
+            "id": "exit-to-reading",
+            "targetRef": {
+              "type": "chapter",
+              "id": "hijra-to-madinah"
+            },
+            "radius": 4,
+            "position": [
+              0,
+              2,
+              -80
+            ]
+          },
+          {
+            "id": "gate-to-hira-cave",
+            "targetRef": {
+              "type": "scene",
+              "id": "hira-cave"
+            },
+            "radius": 5,
+            "position": [
+              -58,
+              2,
+              56
+            ]
+          },
+          {
+            "id": "gate-to-badr-valley",
+            "targetRef": {
+              "type": "scene",
+              "id": "badr-valley"
+            },
+            "radius": 5,
+            "position": [
+              -58,
+              2,
+              -56
+            ]
+          },
+          {
+            "id": "gate-to-uhud-mountain",
+            "targetRef": {
+              "type": "scene",
+              "id": "uhud-mountain"
+            },
+            "radius": 5,
+            "position": [
+              58,
+              2,
+              -56
+            ]
+          },
+          {
+            "id": "gate-to-madinah-walk",
+            "targetRef": {
+              "type": "scene",
+              "id": "madinah-walk"
+            },
+            "radius": 5,
+            "position": [
+              58,
+              2,
+              56
+            ]
+          },
+          {
+            "id": "gate-to-hijrah-road",
+            "targetRef": {
+              "type": "scene",
+              "id": "hijrah-road"
+            },
+            "radius": 5,
+            "position": [
+              0,
+              2,
+              -58
+            ]
+          },
+          {
+            "id": "gate-to-khaybar-oasis",
+            "targetRef": {
+              "type": "scene",
+              "id": "khaybar-oasis"
+            },
+            "radius": 5,
+            "position": [
+              70,
+              2,
+              70
+            ]
+          },
+          {
+            "id": "gate-to-hunayn-valley",
+            "targetRef": {
+              "type": "scene",
+              "id": "hunayn-valley"
+            },
+            "radius": 5,
+            "position": [
+              -70,
+              2,
+              70
+            ]
+          },
+          {
+            "id": "gate-to-tabuk-plain",
+            "targetRef": {
+              "type": "scene",
+              "id": "tabuk-plain"
+            },
+            "radius": 5,
+            "position": [
+              70,
+              2,
+              -70
+            ]
+          },
+          {
+            "id": "gate-to-makkah-fath",
+            "targetRef": {
+              "type": "scene",
+              "id": "makkah-fath"
+            },
+            "radius": 5,
+            "position": [
+              -70,
+              2,
+              -70
+            ]
+          },
+          {
+            "id": "gate-to-makkah-dwellings",
+            "targetRef": {
+              "type": "scene",
+              "id": "makkah-dwellings"
+            },
+            "radius": 5,
+            "position": [
+              90,
+              2,
+              90
+            ]
+          },
+          {
+            "id": "gate-to-makkah-lanes",
+            "targetRef": {
+              "type": "scene",
+              "id": "makkah-lanes"
+            },
+            "radius": 5,
+            "position": [
+              -90,
+              2,
+              90
+            ]
+          },
+          {
+            "id": "gate-to-arafat-plain",
+            "targetRef": {
+              "type": "scene",
+              "id": "arafat-plain"
+            },
+            "radius": 5,
+            "position": [
+              90,
+              2,
+              -90
+            ]
+          },
+          {
+            "id": "gate-to-madinah-closing",
+            "targetRef": {
+              "type": "scene",
+              "id": "madinah-closing"
+            },
+            "radius": 5,
+            "position": [
+              -90,
+              2,
+              -90
+            ]
+          }
+        ]
+      },
+      "transition": {
+        "ok": true,
+        "attempts": 1,
+        "exitId": "gate-to-madinah-closing",
+        "targetRef": {
+          "type": "scene",
+          "id": "madinah-closing"
+        },
+        "promptId": "gate-to-madinah-closing",
+        "result": true
+      },
+      "after": {
+        "scene": "madinah-closing",
+        "url": "/seerah/world?scene=madinah-closing&from=desert-camp",
+        "humans": 2,
+        "animals": 0,
+        "distant": 0
+      }
+    }
+  ]
+}

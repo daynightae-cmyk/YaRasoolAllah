@@ -1,0 +1,547 @@
+TAP version 13
+# Subtest: P03 Badr scene manifest
+    # Subtest: validates the governed identity, review state and no-figures policy
+    ok 1 - validates the governed identity, review state and no-figures policy
+      ---
+      duration_ms: 81.4609
+      type: 'test'
+      ...
+    # Subtest: rejects a one-waypoint shorthand path
+    ok 2 - rejects a one-waypoint shorthand path
+      ---
+      duration_ms: 6.2696
+      type: 'test'
+      ...
+    # Subtest: requires governance audio zones to match runtime audio zones
+    ok 3 - requires governance audio zones to match runtime audio zones
+      ---
+      duration_ms: 2.7917
+      type: 'test'
+      ...
+    # Subtest: adapts the authored manifest to the existing Three.js world contract
+    ok 4 - adapts the authored manifest to the existing Three.js world contract
+      ---
+      duration_ms: 3.1583
+      type: 'test'
+      ...
+    # Subtest: maps compact multi-waypoint paths as waypoint arrays, not single points
+    ok 5 - maps compact multi-waypoint paths as waypoint arrays, not single points
+      ---
+      duration_ms: 2.1557
+      type: 'test'
+      ...
+    1..5
+ok 1 - P03 Badr scene manifest
+  ---
+  duration_ms: 97.6189
+  type: 'suite'
+  ...
+# [AmbientWorld] Optional asset failed for ambient_goat_camp_037; using development fallback. Error: isolated test asset failure
+#     at Object.load (K:\\Knoux Projects\\YaRasoolAllah\\Base\\scripts\\seerah-world-contract.test.ts:790:31)
+#     at AmbientCrowdManager.spawnOne (K:\\Knoux Projects\\YaRasoolAllah\\Base\\client\\src\\visual-golden\\components\\seerah\\world\\ambient\\AmbientCrowdManager.ts:385:33)
+#     at <anonymous> (K:\\Knoux Projects\\YaRasoolAllah\\Base\\client\\src\\visual-golden\\components\\seerah\\world\\ambient\\AmbientCrowdManager.ts:192:20)
+#     at Function.from (<anonymous>)
+#     at AmbientCrowdManager.spawnPresetCrowd (K:\\Knoux Projects\\YaRasoolAllah\\Base\\client\\src\\visual-golden\\components\\seerah\\world\\ambient\\AmbientCrowdManager.ts:189:27)
+#     at async TestContext.<anonymous> (K:\\Knoux Projects\\YaRasoolAllah\\Base\\scripts\\seerah-world-contract.test.ts:795:5)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+# [AmbientWorld] Optional asset failed for ambient_sheep_camp_038; using development fallback. Error: isolated test asset failure
+#     at Object.load (K:\\Knoux Projects\\YaRasoolAllah\\Base\\scripts\\seerah-world-contract.test.ts:790:31)
+#     at AmbientCrowdManager.spawnOne (K:\\Knoux Projects\\YaRasoolAllah\\Base\\client\\src\\visual-golden\\components\\seerah\\world\\ambient\\AmbientCrowdManager.ts:385:33)
+#     at <anonymous> (K:\\Knoux Projects\\YaRasoolAllah\\Base\\client\\src\\visual-golden\\components\\seerah\\world\\ambient\\AmbientCrowdManager.ts:192:20)
+#     at Function.from (<anonymous>)
+#     at AmbientCrowdManager.spawnPresetCrowd (K:\\Knoux Projects\\YaRasoolAllah\\Base\\client\\src\\visual-golden\\components\\seerah\\world\\ambient\\AmbientCrowdManager.ts:189:27)
+#     at async TestContext.<anonymous> (K:\\Knoux Projects\\YaRasoolAllah\\Base\\scripts\\seerah-world-contract.test.ts:795:5)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: first-person movement (behavioral)
+    # Subtest: walks continuously while W is held and stops on release
+    ok 1 - walks continuously while W is held and stops on release
+      ---
+      duration_ms: 21.152
+      type: 'test'
+      ...
+    # Subtest: sprints faster than walking and crouch lowers the eye height
+    ok 2 - sprints faster than walking and crouch lowers the eye height
+      ---
+      duration_ms: 1.7165
+      type: 'test'
+      ...
+    # Subtest: collision blocks forward motion into a solid and slides along it
+    ok 3 - collision blocks forward motion into a solid and slides along it
+      ---
+      duration_ms: 2.096
+      type: 'test'
+      ...
+    # Subtest: uses nearby dynamic solids without making them static constructor state
+    ok 4 - uses nearby dynamic solids without making them static constructor state
+      ---
+      duration_ms: 2.2602
+      type: 'test'
+      ...
+    # Subtest: jump leaves the ground and gravity returns the player to it
+    ok 5 - jump leaves the ground and gravity returns the player to it
+      ---
+      duration_ms: 1.3557
+      type: 'test'
+      ...
+    # Subtest: follows analytic terrain height while walking over dunes
+    ok 6 - follows analytic terrain height while walking over dunes
+      ---
+      duration_ms: 4.546
+      type: 'test'
+      ...
+    # Subtest: dispose unbinds every DOM listener it registered
+    ok 7 - dispose unbinds every DOM listener it registered
+      ---
+      duration_ms: 10.4077
+      type: 'test'
+      ...
+    1..7
+ok 2 - first-person movement (behavioral)
+  ---
+  duration_ms: 45.1374
+  type: 'suite'
+  ...
+# Subtest: procedural terrain (behavioral)
+    # Subtest: generates deterministic heightfield with analytic sampler and boundary-only ground collision
+    ok 1 - generates deterministic heightfield with analytic sampler and boundary-only ground collision
+      ---
+      duration_ms: 982.6567
+      type: 'test'
+      ...
+    # Subtest: madinah courtyard buildings: doorway open, walls solid, no phantom box behind
+    ok 2 - madinah courtyard buildings: doorway open, walls solid, no phantom box behind
+      ---
+      duration_ms: 538.9713
+      type: 'test'
+      ...
+    # Subtest: madinah non-courtyard buildings are solid single boxes
+    ok 3 - madinah non-courtyard buildings are solid single boxes
+      ---
+      duration_ms: 523.6222
+      type: 'test'
+      ...
+    1..3
+ok 3 - procedural terrain (behavioral)
+  ---
+  duration_ms: 2045.8064
+  type: 'suite'
+  ...
+# Subtest: world atmosphere geometry (behavioral)
+    # Subtest: keeps every horizon volume outside the playable boundary
+    ok 1 - keeps every horizon volume outside the playable boundary
+      ---
+      duration_ms: 44.8594
+      type: 'test'
+      ...
+    1..1
+ok 4 - world atmosphere geometry (behavioral)
+  ---
+  duration_ms: 45.1307
+  type: 'suite'
+  ...
+# Subtest: governed content links
+    # Subtest: every interaction targetRef resolves to a real governed record
+    ok 1 - every interaction targetRef resolves to a real governed record
+      ---
+      duration_ms: 336.429
+      type: 'test'
+      ...
+    # Subtest: keeps religious guardrails: disclosure on every scene, no depiction claims
+    ok 2 - keeps religious guardrails: disclosure on every scene, no depiction claims
+      ---
+      duration_ms: 2.1433
+      type: 'test'
+      ...
+    1..2
+ok 5 - governed content links
+  ---
+  duration_ms: 338.8798
+  type: 'suite'
+  ...
+# Subtest: living-world travel network
+    # Subtest: every authored gate has a matching arrival edge, and every edge has a gate
+    ok 1 - every authored gate has a matching arrival edge, and every edge has a gate
+      ---
+      duration_ms: 185.3995
+      type: 'test'
+      ...
+    # Subtest: derives the arrival heading from the camera convention
+    ok 2 - derives the arrival heading from the camera convention
+      ---
+      duration_ms: 0.7951
+      type: 'test'
+      ...
+    # Subtest: builds travel URLs that carry the origin scene
+    ok 3 - builds travel URLs that carry the origin scene
+      ---
+      duration_ms: 1.0809
+      type: 'test'
+      ...
+    # Subtest: persists visited scenes locally without inventing ids
+    ok 4 - persists visited scenes locally without inventing ids
+      ---
+      duration_ms: 0.7083
+      type: 'test'
+      ...
+    1..4
+ok 6 - living-world travel network
+  ---
+  duration_ms: 188.2542
+  type: 'suite'
+  ...
+# Subtest: anonymous ambient navigation (behavioral)
+    # Subtest: finds a walkable route around a real mesh obstacle without crossing blocked cells
+    ok 1 - finds a walkable route around a real mesh obstacle without crossing blocked cells
+      ---
+      duration_ms: 45.2025
+      type: 'test'
+      ...
+    # Subtest: prevents diagonal corner cutting and returns no path through a sealed barrier
+    ok 2 - prevents diagonal corner cutting and returns no path through a sealed barrier
+      ---
+      duration_ms: 1.9376
+      type: 'test'
+      ...
+    # Subtest: keeps presets deterministic, neutral and populated with anonymous environmental kinds
+    ok 3 - keeps presets deterministic, neutral and populated with anonymous environmental kinds
+      ---
+      duration_ms: 32.0508
+      type: 'test'
+      ...
+    1..3
+ok 7 - anonymous ambient navigation (behavioral)
+  ---
+  duration_ms: 79.4421
+  type: 'suite'
+  ...
+# Subtest: anonymous ambient crowd (behavioral)
+    # Subtest: moves on terrain, exposes real LOD/path state, collides with the visitor and responds to quality/motion
+    ok 1 - moves on terrain, exposes real LOD/path state, collides with the visitor and responds to quality/motion
+      ---
+      duration_ms: 844.2144
+      type: 'test'
+      ...
+    # Subtest: contains optional asset failures per entity and retains the development fallback
+    ok 2 - contains optional asset failures per entity and retains the development fallback
+      ---
+      duration_ms: 103.8495
+      type: 'test'
+      ...
+    # Subtest: aborts outstanding spawns and disposes assets that resolve after teardown
+    ok 3 - aborts outstanding spawns and disposes assets that resolve after teardown
+      ---
+      duration_ms: 4.2245
+      type: 'test'
+      ...
+    # Subtest: uses measured frame windows and hysteresis rather than instant quality flapping
+    ok 4 - uses measured frame windows and hysteresis rather than instant quality flapping
+      ---
+      duration_ms: 2.364
+      type: 'test'
+      ...
+    1..4
+ok 8 - anonymous ambient crowd (behavioral)
+  ---
+  duration_ms: 955.0845
+  type: 'suite'
+  ...
+# Subtest: world integration source contracts
+    # Subtest: uses the shared ThreeRuntime — no competing renderer or rAF loop
+    ok 1 - uses the shared ThreeRuntime — no competing renderer or rAF loop
+      ---
+      duration_ms: 0.3824
+      type: 'test'
+      ...
+    # Subtest: uses the new controller API with analytic ground and real dispose
+    ok 2 - uses the new controller API with analytic ground and real dispose
+      ---
+      duration_ms: 0.4078
+      type: 'test'
+      ...
+    # Subtest: throttles HUD state instead of re-rendering per frame
+    ok 3 - throttles HUD state instead of re-rendering per frame
+      ---
+      duration_ms: 0.2301
+      type: 'test'
+      ...
+    # Subtest: has exactly one Escape owner and E-only interaction
+    ok 4 - has exactly one Escape owner and E-only interaction
+      ---
+      duration_ms: 0.2337
+      type: 'test'
+      ...
+    # Subtest: navigates governed content via wouter, never window.location.href
+    ok 5 - navigates governed content via wouter, never window.location.href
+      ---
+      duration_ms: 0.2027
+      type: 'test'
+      ...
+    # Subtest: audio is fully synthesized — no fetched asset URLs remain
+    ok 6 - audio is fully synthesized — no fetched asset URLs remain
+      ---
+      duration_ms: 0.2893
+      type: 'test'
+      ...
+    # Subtest: interaction raycast targets are persistent, not rebuilt per tick
+    ok 7 - interaction raycast targets are persistent, not rebuilt per tick
+      ---
+      duration_ms: 0.2329
+      type: 'test'
+      ...
+    # Subtest: resolves arrival poses in the page and keeps travel inside wouter
+    ok 8 - resolves arrival poses in the page and keeps travel inside wouter
+      ---
+      duration_ms: 0.1496
+      type: 'test'
+      ...
+    # Subtest: exposes the unified station log inside the HUD without binding keys
+    ok 9 - exposes the unified station log inside the HUD without binding keys
+      ---
+      duration_ms: 0.1303
+      type: 'test'
+      ...
+    # Subtest: integrates ambient life into the same frame, collision, motion and diagnostics seams
+    ok 10 - integrates ambient life into the same frame, collision, motion and diagnostics seams
+      ---
+      duration_ms: 0.2856
+      type: 'test'
+      ...
+    # Subtest: keeps optional ambient modules free of global fallback, renderers and competing animation loops
+    ok 11 - keeps optional ambient modules free of global fallback, renderers and competing animation loops
+      ---
+      duration_ms: 5.5541
+      type: 'test'
+      ...
+    1..11
+ok 9 - world integration source contracts
+  ---
+  duration_ms: 8.5468
+  type: 'suite'
+  ...
+# Subtest: world road network (behavioral)
+    # Subtest: gives every world a connected road network
+    ok 1 - gives every world a connected road network
+      ---
+      duration_ms: 6.1469
+      type: 'test'
+      ...
+    # Subtest: keeps every road on the ground it was built from
+    ok 2 - keeps every road on the ground it was built from
+      ---
+      duration_ms: 2200.8976
+      type: 'test'
+      ...
+    # Subtest: crowns the carriageway and grades the shoulders
+    ok 3 - crowns the carriageway and grades the shoulders
+      ---
+      duration_ms: 239.4619
+      type: 'test'
+      ...
+    # Subtest: cuts a flat, walkable corridor into the terrain under every road
+    ok 4 - cuts a flat, walkable corridor into the terrain under every road
+      ---
+      duration_ms: 88.7396
+      type: 'test'
+      ...
+    1..4
+ok 10 - world road network (behavioral)
+  ---
+  duration_ms: 2536.8741
+  type: 'suite'
+  ...
+# Subtest: courtyard architecture (geometry and collision)
+    # Subtest: keeps the courtyard open to the sky while supporting its roof edges
+    ok 1 - keeps the courtyard open to the sky while supporting its roof edges
+      ---
+      duration_ms: 183.8487
+      type: 'test'
+      ...
+    1..1
+ok 11 - courtyard architecture (geometry and collision)
+  ---
+  duration_ms: 184.3933
+  type: 'suite'
+  ...
+# Subtest: world landmarks (behavioral)
+    # Subtest: places authored landmarks in every world and keeps them solid
+    ok 1 - places authored landmarks in every world and keeps them solid
+      ---
+      duration_ms: 1816.635
+      type: 'test'
+      ...
+    # Subtest: leaves the mosque arcade courtyard walkable
+    ok 2 - leaves the mosque arcade courtyard walkable
+      ---
+      duration_ms: 325.293
+      type: 'test'
+      ...
+    # Subtest: does not depict people in any landmark geometry
+    ok 3 - does not depict people in any landmark geometry
+      ---
+      duration_ms: 1323.4862
+      type: 'test'
+      ...
+    1..3
+ok 12 - world landmarks (behavioral)
+  ---
+  duration_ms: 3466.3615
+  type: 'suite'
+  ...
+# Subtest: world atmosphere contracts
+    # Subtest: uses the authored haze distances instead of one global constant
+    ok 1 - uses the authored haze distances instead of one global constant
+      ---
+      duration_ms: 1.4424
+      type: 'test'
+      ...
+    1..1
+ok 13 - world atmosphere contracts
+  ---
+  duration_ms: 1.7607
+  type: 'suite'
+  ...
+# Subtest: adaptive resolution policy (behavioral)
+    # Subtest: trades resolution when the device cannot hold the frame budget
+    ok 1 - trades resolution when the device cannot hold the frame budget
+      ---
+      duration_ms: 0.4012
+      type: 'test'
+      ...
+    # Subtest: keeps full resolution on a display that is simply running slower
+    ok 2 - keeps full resolution on a display that is simply running slower
+      ---
+      duration_ms: 0.1298
+      type: 'test'
+      ...
+    # Subtest: trades resolution when the scene itself is the bottleneck
+    ok 3 - trades resolution when the scene itself is the bottleneck
+      ---
+      duration_ms: 0.1239
+      type: 'test'
+      ...
+    # Subtest: never drops below the floor and never exceeds the cap
+    ok 4 - never drops below the floor and never exceeds the cap
+      ---
+      duration_ms: 0.1506
+      type: 'test'
+      ...
+    # Subtest: keeps a healthy device untouched
+    ok 5 - keeps a healthy device untouched
+      ---
+      duration_ms: 0.1073
+      type: 'test'
+      ...
+    1..5
+ok 14 - adaptive resolution policy (behavioral)
+  ---
+  duration_ms: 1.1319
+  type: 'suite'
+  ...
+# Subtest: touch interaction contract
+    # Subtest: exposes a touch path for the E key
+    ok 1 - exposes a touch path for the E key
+      ---
+      duration_ms: 1.6144
+      type: 'test'
+      ...
+    1..1
+ok 15 - touch interaction contract
+  ---
+  duration_ms: 1.7099
+  type: 'suite'
+  ...
+# THREE.Material: parameter 'map' has value of undefined.
+# THREE.Material: parameter 'map' has value of undefined.
+# THREE.Material: parameter 'map' has value of undefined.
+# Subtest: living environment (behavioral)
+    # Subtest: carries a real civil day: sunrise, noon, sunset and a moonlit night
+    ok 1 - carries a real civil day: sunrise, noon, sunset and a moonlit night
+      ---
+      duration_ms: 381.75
+      type: 'test'
+      ...
+    # Subtest: wraps the clock and can be frozen for reduced motion
+    ok 2 - wraps the clock and can be frozen for reduced motion
+      ---
+      duration_ms: 142.6478
+      type: 'test'
+      ...
+    # Subtest: carries a wind field with gusts that everything can share
+    ok 3 - carries a wind field with gusts that everything can share
+      ---
+      duration_ms: 39.0369
+      type: 'test'
+      ...
+    # Subtest: runs weather events that visibly change the world's light
+    ok 4 - runs weather events that visibly change the world's light
+      ---
+      duration_ms: 9.0998
+      type: 'test'
+      ...
+    # Subtest: keeps the night readable and brings the stars out
+    ok 5 - keeps the night readable and brings the stars out
+      ---
+      duration_ms: 4.8102
+      type: 'test'
+      ...
+    # Subtest: scatters deterministic ground detail on the real terrain height
+    ok 6 - scatters deterministic ground detail on the real terrain height
+      ---
+      duration_ms: 35.1556
+      type: 'test'
+      ...
+    1..6
+ok 16 - living environment (behavioral)
+  ---
+  duration_ms: 618.1617
+  type: 'suite'
+  ...
+# Subtest: living environment integration contracts
+    # Subtest: wires the environment into the single runtime frame loop
+    ok 1 - wires the environment into the single runtime frame loop
+      ---
+      duration_ms: 0.8013
+      type: 'test'
+      ...
+    # Subtest: never owns a competing renderer or scheduler
+    ok 2 - never owns a competing renderer or scheduler
+      ---
+      duration_ms: 0.4403
+      type: 'test'
+      ...
+    # Subtest: shows the place's own pulse in the HUD
+    ok 3 - shows the place's own pulse in the HUD
+      ---
+      duration_ms: 0.309
+      type: 'test'
+      ...
+    # Subtest: feeds the live wind into cloth, fronds and vegetation
+    ok 4 - feeds the live wind into cloth, fronds and vegetation
+      ---
+      duration_ms: 0.4015
+      type: 'test'
+      ...
+    # Subtest: authors an environment for every registered scene
+    ok 5 - authors an environment for every registered scene
+      ---
+      duration_ms: 0.2219
+      type: 'test'
+      ...
+    1..5
+ok 17 - living environment integration contracts
+  ---
+  duration_ms: 3.0161
+  type: 'suite'
+  ...
+1..17
+# tests 66
+# suites 17
+# pass 66
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7768.0613
+EXIT=0

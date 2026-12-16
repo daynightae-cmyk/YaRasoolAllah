@@ -1,0 +1,42 @@
+{
+  "sceneId": "badr-valley",
+  "loadMs": 192614,
+  "stats": {
+    "humans": 2,
+    "horses": 0,
+    "camels": 2,
+    "otherAnimals": 3,
+    "activeEntities": 7,
+    "visibleEntities": 7,
+    "animatedEntities": 1,
+    "drawCalls": 425,
+    "triangles": 387679,
+    "fps": null,
+    "frameTimeMs": null,
+    "activeAnimationMixers": 0,
+    "qualityTier": "medium",
+    "assetFailures": 0,
+    "paused": false,
+    "reducedMotion": false,
+    "activePresets": [
+      "camp"
+    ],
+    "developmentFallbacks": 7,
+    "policy": "anonymous-contextual",
+    "distantGatheringSilhouettes": 15,
+    "distantGatheringId": "DISTANT_BADR"
+  },
+  "audio": {
+    "state": "running",
+    "currentZone": "zone-badr-desert",
+    "activeOneShots": 0,
+    "unlocked": false,
+    "sceneId": "badr-valley",
+    "bedAssetId": "aud.bed.wind_wadi",
+    "sensoryReduced": false,
+    "yielding": false,
+    "activeLayers": 0,
+    "emitterCap": 5
+  },
+  "audioLayers": []
+}

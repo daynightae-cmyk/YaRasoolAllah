@@ -39,3 +39,6 @@ data/
 # Generated at build/sync time; never committed.
 android/capacitor.config.json
 client/public/data/sync-manifest.json
+
+# Witness Eye temporary alternate build output (sandbox-safe outDir; never shipped)
+.witness-eye-build/

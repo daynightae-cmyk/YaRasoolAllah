@@ -1,0 +1,42 @@
+{
+  "sceneId": "khandaq-trench",
+  "loadMs": 135547,
+  "stats": {
+    "humans": 0,
+    "horses": 0,
+    "camels": 0,
+    "otherAnimals": 0,
+    "activeEntities": 0,
+    "visibleEntities": 0,
+    "animatedEntities": 0,
+    "drawCalls": 187,
+    "triangles": 95044,
+    "fps": 4.995005071146582,
+    "frameTimeMs": 200.1999969482422,
+    "activeAnimationMixers": 0,
+    "qualityTier": "medium",
+    "assetFailures": 0,
+    "paused": false,
+    "reducedMotion": false,
+    "activePresets": [
+      "camp"
+    ],
+    "developmentFallbacks": 0,
+    "policy": "anonymous-contextual",
+    "distantGatheringSilhouettes": 10,
+    "distantGatheringId": "DISTANT_KHANDAQ"
+  },
+  "audio": {
+    "state": "running",
+    "currentZone": "zone-khandaq-night",
+    "activeOneShots": 0,
+    "unlocked": false,
+    "sceneId": "khandaq-trench",
+    "bedAssetId": "aud.bed.wind_night",
+    "sensoryReduced": false,
+    "yielding": false,
+    "activeLayers": 0,
+    "emitterCap": 5
+  },
+  "audioLayers": []
+}
