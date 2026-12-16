@@ -531,6 +531,7 @@ describe("Witness Eye near-field animal visibility", () => {
   it("places existing caravan animals within arrival sight while keeping them outside the road corridor", () => {
     const required = [
       { sceneId: "desert-camp", propId: "lp-camp-camel", maxDistance: 36 },
+      { sceneId: "makkah-fath", propId: "lp-fath-camel", maxDistance: 32 },
       { sceneId: "hijrah-road", propId: "lp-hijrah-camel", maxDistance: 34 },
       { sceneId: "hijrah-road", propId: "lp-hijrah-horse", maxDistance: 43 },
     ] as const;
