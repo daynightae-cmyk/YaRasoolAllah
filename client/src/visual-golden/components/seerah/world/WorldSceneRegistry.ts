@@ -124,14 +124,14 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
   // Static manifest-verified living props beside the caravan track — never on
   // the roads, never at an interaction anchor (collider: none by contract).
   livingProps: [
-    { id: "lp-camp-camel", kind: "camel-dromedary", position: new THREE.Vector3(16, 2, -6), yaw: 2.1 },
+    { id: "lp-camp-camel", kind: "camel-dromedary", position: new THREE.Vector3(16, 2, 42), yaw: 2.1 },
     { id: "lp-camp-sheep-1", kind: "sheep", position: new THREE.Vector3(21, 2, -21), yaw: 0.8 },
     { id: "lp-camp-sheep-2", kind: "sheep", position: new THREE.Vector3(-27, 2, 25), yaw: 2.9 },
     { id: "lp-camp-goat", kind: "goat", position: new THREE.Vector3(-31, 2, 31), yaw: 1.2 },
     { id: "lp-camp-palm-1", kind: "date-palm", position: new THREE.Vector3(25, 2, -13), yaw: 0.4 },
     { id: "lp-camp-palm-2", kind: "date-palm", position: new THREE.Vector3(31, 2, -21), yaw: 2.6 },
     { id: "lp-camp-tent", kind: "bedouin-tent", position: new THREE.Vector3(-10, 2, 23), yaw: 0.4 },
-    { id: "lp-camp-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(19, 2, -11), yaw: 2.6 },
+    { id: "lp-camp-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(19, 2, 25), yaw: 2.6 },
     { id: "lp-camp-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-23, 2, 14), yaw: 0.25 },
     { id: "lp-camp-rock", kind: "desert-rock-formation", position: new THREE.Vector3(-44, 2, -15), yaw: 1.1 },
   ],
@@ -1322,12 +1322,12 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
   // Resting animals beside the road halts — the grove flanks, never the
   // carriageway (the road corridor keeps halfWidth 9 around x≈0).
   livingProps: [
-    { id: "lp-hijrah-camel", kind: "camel-dromedary", position: new THREE.Vector3(14, 2, 84), yaw: 2.4 },
-    { id: "lp-hijrah-horse", kind: "arabian-horse", position: new THREE.Vector3(-16, 2, 40), yaw: 1.6 },
+    { id: "lp-hijrah-camel", kind: "camel-dromedary", position: new THREE.Vector3(14, 2, 124), yaw: 2.4 },
+    { id: "lp-hijrah-horse", kind: "arabian-horse", position: new THREE.Vector3(-16, 2, 112), yaw: 1.6 },
     { id: "lp-hijrah-palm", kind: "date-palm", position: new THREE.Vector3(24, 2, 104), yaw: 0.7 },
     { id: "lp-hijrah-tent", kind: "bedouin-tent", position: new THREE.Vector3(14, 2, 13), yaw: 0.9 },
-    { id: "lp-hijrah-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(18, 2, 21), yaw: 2.0 },
-    { id: "lp-hijrah-black-horse", kind: "black-horse", position: new THREE.Vector3(15, 2, 7), yaw: 2.6 },
+    { id: "lp-hijrah-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(18, 2, 84), yaw: 2.0 },
+    { id: "lp-hijrah-black-horse", kind: "black-horse", position: new THREE.Vector3(15, 2, 98), yaw: 2.6 },
   ],
   exits: [
     createInteraction(
