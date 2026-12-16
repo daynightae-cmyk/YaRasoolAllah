@@ -71,6 +71,7 @@ export default tseslint.config(
       "scripts/verify-kids-interactions.mjs",
       "scripts/seerah-universe-tour.mjs",
       "scripts/seerah-universe-bench.mjs",
+      "scripts/witness-eye/**/*.mjs",
     ],
     languageOptions: {
       globals: {
