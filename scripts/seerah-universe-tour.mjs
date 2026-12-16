@@ -152,6 +152,25 @@ async function waitForScene(sceneId, timeout = READY_TIMEOUT_MS) {
     sceneId,
     { timeout, polling: 250 },
   );
+  // World Core readiness and the page's WGS84 publication are separate
+  // commits. Wait for the destination's own anchor before capturing it; a
+  // previous scene's dataset or an early null must never enter the comparison.
+  await page.waitForFunction(
+    (id) => {
+      const snapshot = globalThis.__seerahUniverseP02?.snapshot?.();
+      const scene = document.querySelector('[data-visual="living-seerah-world"]');
+      const host = document.querySelector('[data-visual="world-canvas"]');
+      const dataset = host instanceof HTMLElement ? host.dataset : null;
+      return snapshot?.phase === "ready"
+        && snapshot?.sceneId === id
+        && scene?.getAttribute("data-scene") === id
+        && Number.isFinite(Number(dataset?.worldGeoLat))
+        && Number.isFinite(Number(dataset?.worldGeoLng))
+        && Boolean(dataset?.worldGeoPrecision);
+    },
+    sceneId,
+    { timeout, polling: 250 },
+  );
   await page.waitForTimeout(SETTLE_MS);
 }
 
@@ -165,7 +184,6 @@ function stableOf(snapshot, dataset) {
     origin: snapshot?.origin
       ? {
           travelledMeters: round(snapshot.origin.travelledMeters),
-          maxDistanceMeters: round(snapshot.origin.maxDistanceMeters),
           thresholdMeters: snapshot.origin.thresholdMeters ?? null,
           rebases: snapshot.origin.rebases ?? null,
         }
@@ -200,6 +218,11 @@ async function captureStep(id, extra = {}) {
     canvasCount: state.canvasCount,
     screenshot: shot,
     stable: stableOf(state.core, state.dataset),
+    // Frame-sampled values are useful performance/diagnostic evidence, but
+    // they vary with capture timing and are intentionally not determinism keys.
+    measurements: {
+      originMaxDistanceMeters: round(state.core?.origin?.maxDistanceMeters),
+    },
     ...extra,
   };
   steps.push(step);
@@ -236,20 +259,6 @@ try {
   report.environment.browserVersion = browser.version();
 
   await waitForScene("badr-valley");
-  // `ready` and the first coordinate/origin publication are separate commits.
-  // Wait for the page-owned telemetry before freezing the entry step, otherwise
-  // one run can capture origin=null and the other a published anchor.
-  await page.waitForFunction(
-    () => {
-      const origin = globalThis.__seerahUniverseP02?.snapshot?.()?.origin;
-      const host = document.querySelector('[data-visual="world-canvas"]');
-      const dataset = host instanceof HTMLElement ? host.dataset : {};
-      return Boolean(origin && dataset.worldGeoLat && dataset.worldGeoLng);
-    },
-    null,
-    { timeout: READY_TIMEOUT_MS, polling: 250 },
-  );
-  await page.waitForTimeout(600);
   const entry = await captureStep("badr-entry");
   record("tour entered Badr through the universe shell", entry.pathname === "/seerah/universe" && entry.universe === "1", {
     pathname: entry.pathname,
