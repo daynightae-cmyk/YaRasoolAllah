@@ -1288,6 +1288,11 @@ export function KidsPage() {
               <strong>عالم الإبداع — مرسم النور</strong>
               <small>تلوين الأشكال الهندسية والمناظر الطبيعية</small>
             </Link>
+            <Link href="/values-kids" className={styles.exploreCard}>
+              <Heart size={17} aria-hidden="true" />
+              <strong>عالم القيم — بستان القيم</strong>
+              <small>لعبة ذاكرة بالقيم الإسلامية للأطفال</small>
+            </Link>
             <Link href="/hadith" className={styles.exploreCard}>
               <ScrollText size={17} aria-hidden="true" />
               <strong>الحديث الشريف</strong>
