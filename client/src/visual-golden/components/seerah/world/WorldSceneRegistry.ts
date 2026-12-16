@@ -134,6 +134,47 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
     { id: "lp-camp-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(19, 2, -11), yaw: 2.6 },
     { id: "lp-camp-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-23, 2, 14), yaw: 0.25 },
     { id: "lp-camp-rock", kind: "desert-rock-formation", position: new THREE.Vector3(-44, 2, -15), yaw: 1.1 },
+    // Caravan stock on the east verge: pack horses and a lead camel beside
+    // the road, clear of the walkway — a working stop reads as inhabited.
+    { id: "lp-camp-horse-east", kind: "arabian-horse", position: new THREE.Vector3(26, 2, -2), yaw: 1.4 },
+    { id: "lp-camp-camel-east", kind: "camel-dromedary", position: new THREE.Vector3(30, 2, -10), yaw: 2.2 },
+    { id: "lp-camp-donkey-east", kind: "donkey", position: new THREE.Vector3(24, 2, 20), yaw: 0.6 },
+    // Grazing flock on the west side, beside the grove and the well.
+    { id: "lp-camp-goat-west", kind: "goat", position: new THREE.Vector3(-34, 2, 18), yaw: 2.9 },
+    { id: "lp-camp-sheep-west-1", kind: "sheep", position: new THREE.Vector3(-30, 2, 8), yaw: 1.1 },
+    { id: "lp-camp-sheep-west-2", kind: "sheep", position: new THREE.Vector3(-36, 2, 12), yaw: 0.4 },
+    { id: "lp-camp-sheep-west-3", kind: "sheep", position: new THREE.Vector3(-28, 2, 22), yaw: 1.8 },
+    // Additional camp tents flanking the market stalls.
+    { id: "lp-camp-tent-east", kind: "bedouin-tent", position: new THREE.Vector3(-2, 2, 26), yaw: 1.9 },
+    { id: "lp-camp-tent-west", kind: "bedouin-tent", position: new THREE.Vector3(-20, 2, 32), yaw: 0.3 },
+    // Carved market stall beside the main stall row.
+    { id: "lp-camp-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-12, 2, 24), yaw: 2.1 },
+    // Arabian market cluster near the well — shaded awnings and trade goods.
+    { id: "lp-camp-market-cluster", kind: "arabian-market", position: new THREE.Vector3(-8, 2, 20), yaw: 1.57 },
+  ],
+  // Mud-brick settlement around the camp: low houses fronting the carriageway
+  // on both sides, with courtyard houses set back behind them. The road stays
+  // open at x=0; buildings stand off the road at x ≈ ±20 to ±40 so the
+  // traveller walks through a living settlement, not empty sand.
+  structures: [
+    { x: -34, z: 26, yaw: 0.4, width: 6, height: 3.2, depth: 8 },
+    { x: -32, z: 14, yaw: 0.3, width: 5.5, height: 3.0, depth: 7 },
+    { x: -30, z: 2, yaw: 0.2, width: 6.5, height: 3.4, depth: 9 },
+    { x: -28, z: -10, yaw: 0.1, width: 5.5, height: 3.0, depth: 7 },
+    { x: -26, z: -22, yaw: 0.0, width: 6, height: 3.2, depth: 8 },
+    { x: 34, z: 26, yaw: -0.4, width: 6, height: 3.2, depth: 8 },
+    { x: 32, z: 14, yaw: -0.3, width: 5.5, height: 3.0, depth: 7 },
+    { x: 30, z: 2, yaw: -0.2, width: 6.5, height: 3.4, depth: 9 },
+    { x: 28, z: -10, yaw: -0.1, width: 5.5, height: 3.0, depth: 7 },
+    { x: 26, z: -22, yaw: 0.0, width: 6, height: 3.2, depth: 8 },
+    { x: -44, z: 18, yaw: 0.5, width: 7, height: 3.4, depth: 9, courtyard: true },
+    { x: -44, z: 0, yaw: 0.3, width: 6, height: 3.0, depth: 7 },
+    { x: 44, z: 18, yaw: -0.5, width: 7, height: 3.4, depth: 9, courtyard: true },
+    { x: 44, z: 0, yaw: -0.3, width: 6, height: 3.0, depth: 7 },
+    { x: -52, z: -12, yaw: 0.2, width: 5.5, height: 2.9, depth: 6 },
+    { x: -52, z: -26, yaw: 0.1, width: 5, height: 2.8, depth: 6 },
+    { x: 52, z: -12, yaw: -0.2, width: 5.5, height: 2.9, depth: 6 },
+    { x: 52, z: -26, yaw: -0.1, width: 5, height: 2.8, depth: 6 },
   ],
   exits: [
     createInteraction(
@@ -436,6 +477,34 @@ export const SCENE_UHUD_MOUNTAIN: WorldSceneConfig = {
   ],
   livingProps: [
     { id: "lp-uhud-rock", kind: "desert-rock-formation", position: new THREE.Vector3(15, 2, -12), yaw: 0.8 },
+    // Supply-train animals beside the lower-plain camp: pack camels and
+    // horses tethered off the approach road, clear of the ridge trail.
+    { id: "lp-uhud-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(-28, 2, -4), yaw: 1.1 },
+    { id: "lp-uhud-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(-32, 2, -10), yaw: 2.4 },
+    { id: "lp-uhud-horse-1", kind: "arabian-horse", position: new THREE.Vector3(-24, 2, 2), yaw: 0.7 },
+    { id: "lp-uhud-horse-2", kind: "arabian-horse", position: new THREE.Vector3(-20, 2, -8), yaw: 1.9 },
+    { id: "lp-uhud-donkey", kind: "donkey", position: new THREE.Vector3(-30, 2, 6), yaw: 0.3 },
+    { id: "lp-uhud-goat", kind: "goat", position: new THREE.Vector3(-34, 2, 14), yaw: 2.1 },
+    { id: "lp-uhud-sheep-1", kind: "sheep", position: new THREE.Vector3(-32, 2, 20), yaw: 1.0 },
+    { id: "lp-uhud-sheep-2", kind: "sheep", position: new THREE.Vector3(-28, 2, 24), yaw: 0.5 },
+    // Additional supply tents beside the campfire, off the carriageway.
+    { id: "lp-uhud-tent-2", kind: "bedouin-tent", position: new THREE.Vector3(-16, 2, -18), yaw: 1.4 },
+    { id: "lp-uhud-tent-3", kind: "bedouin-tent", position: new THREE.Vector3(-12, 2, -24), yaw: 2.7 },
+    // Market stall cluster beside the supply camp — shaded canopies and trade goods.
+    { id: "lp-uhud-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-26, 2, -16), yaw: 0.5 },
+    { id: "lp-uhud-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-18, 2, -20), yaw: 2.2 },
+  ],
+  // Mud-brick settlement edge around the supply camp: low houses fronting the
+  // ridge trail, keeping the road and the archers' vantage clear.
+  structures: [
+    { x: -42, z: -4, yaw: 0.6, width: 6, height: 3.2, depth: 8 },
+    { x: -40, z: -16, yaw: 0.5, width: 5.5, height: 3.0, depth: 7 },
+    { x: -38, z: -28, yaw: 0.4, width: 6.5, height: 3.4, depth: 9 },
+    { x: -36, z: -40, yaw: 0.3, width: 5.5, height: 3.0, depth: 7 },
+    { x: -34, z: -52, yaw: 0.2, width: 6, height: 3.2, depth: 8 },
+    { x: -44, z: 6, yaw: 0.8, width: 7, height: 3.4, depth: 9, courtyard: true },
+    { x: -46, z: -8, yaw: 0.7, width: 5.5, height: 2.9, depth: 6 },
+    { x: -48, z: -20, yaw: 0.6, width: 6, height: 3.1, depth: 7 },
   ],
   exits: [
     createInteraction(
@@ -581,6 +650,34 @@ export const SCENE_KHANDAQ: WorldSceneConfig = {
   ],
   livingProps: [
     { id: "lp-khandaq-tent", kind: "bedouin-tent", position: new THREE.Vector3(13, 2, -7), yaw: 1.15 },
+    // Camp animals beside the trench rim: pack camels and horses tethered
+    // behind the earthwork, clear of the ditch edge.
+    { id: "lp-khandaq-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(-16, 2, -12), yaw: 1.3 },
+    { id: "lp-khandaq-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(-20, 2, -20), yaw: 2.5 },
+    { id: "lp-khandaq-horse-1", kind: "arabian-horse", position: new THREE.Vector3(-12, 2, -4), yaw: 0.8 },
+    { id: "lp-khandaq-horse-2", kind: "arabian-horse", position: new THREE.Vector3(-8, 2, -14), yaw: 2.1 },
+    { id: "lp-khandaq-donkey", kind: "donkey", position: new THREE.Vector3(-14, 2, 2), yaw: 0.5 },
+    { id: "lp-khandaq-goat", kind: "goat", position: new THREE.Vector3(-22, 2, 10), yaw: 1.9 },
+    { id: "lp-khandaq-sheep-1", kind: "sheep", position: new THREE.Vector3(-24, 2, 16), yaw: 0.9 },
+    { id: "lp-khandaq-sheep-2", kind: "sheep", position: new THREE.Vector3(-20, 2, 22), yaw: 0.3 },
+    // Night tents along the rim, one per watch station.
+    { id: "lp-khandaq-tent-2", kind: "bedouin-tent", position: new THREE.Vector3(8, 2, -18), yaw: 0.6 },
+    { id: "lp-khandaq-tent-3", kind: "bedouin-tent", position: new THREE.Vector3(18, 2, -24), yaw: 1.9 },
+    // Market stall cluster beside the campfire — shaded canopies and trade goods.
+    { id: "lp-khandaq-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(4, 2, -10), yaw: 2.4 },
+    { id: "lp-khandaq-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(10, 2, -6), yaw: 0.8 },
+  ],
+  // Mud-brick settlement edge along the trench rim: low houses set back from
+  // the ditch, behind the earthwork and the campfire, keeping the carriageway open.
+  structures: [
+    { x: -44, z: -8, yaw: 0.5, width: 6, height: 3.2, depth: 8 },
+    { x: -42, z: -20, yaw: 0.4, width: 5.5, height: 3.0, depth: 7 },
+    { x: -40, z: -32, yaw: 0.3, width: 6.5, height: 3.4, depth: 9 },
+    { x: -38, z: -44, yaw: 0.2, width: 5.5, height: 3.0, depth: 7 },
+    { x: -36, z: -56, yaw: 0.1, width: 6, height: 3.2, depth: 8 },
+    { x: -46, z: 4, yaw: 0.7, width: 7, height: 3.4, depth: 9, courtyard: true },
+    { x: -48, z: -10, yaw: 0.6, width: 5.5, height: 2.9, depth: 6 },
+    { x: -50, z: -22, yaw: 0.5, width: 6, height: 3.1, depth: 7 },
   ],
   props: [
     { id: "prop-fire-khandaq", type: "campfire", position: new THREE.Vector3(5, 2, 9) },
@@ -1328,6 +1425,32 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
     { id: "lp-hijrah-tent", kind: "bedouin-tent", position: new THREE.Vector3(14, 2, 13), yaw: 0.9 },
     { id: "lp-hijrah-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(18, 2, 21), yaw: 2.0 },
     { id: "lp-hijrah-black-horse", kind: "black-horse", position: new THREE.Vector3(15, 2, 7), yaw: 2.6 },
+    // Additional travel animals at the rest halt: pack camels and horses
+    // tethered off the carriageway, clear of the vista corridor.
+    { id: "lp-hijrah-camel-rest", kind: "camel-dromedary", position: new THREE.Vector3(-24, 2, 50), yaw: 1.2 },
+    { id: "lp-hijrah-horse-rest", kind: "arabian-horse", position: new THREE.Vector3(-20, 2, 56), yaw: 0.5 },
+    { id: "lp-hijrah-donkey-rest", kind: "donkey", position: new THREE.Vector3(-28, 2, 44), yaw: 2.3 },
+    { id: "lp-hijrah-goat-rest", kind: "goat", position: new THREE.Vector3(-32, 2, 60), yaw: 0.8 },
+    { id: "lp-hijrah-sheep-rest-1", kind: "sheep", position: new THREE.Vector3(-30, 2, 66), yaw: 1.5 },
+    { id: "lp-hijrah-sheep-rest-2", kind: "sheep", position: new THREE.Vector3(-26, 2, 72), yaw: 0.4 },
+    // Rest-halt tents beside the campfire, off the road.
+    { id: "lp-hijrah-tent-rest", kind: "bedouin-tent", position: new THREE.Vector3(-18, 2, 58), yaw: 1.9 },
+    { id: "lp-hijrah-tent-quba", kind: "bedouin-tent", position: new THREE.Vector3(-24, 2, -80), yaw: 0.3 },
+    // Market stall cluster at the rest halt — shaded canopies and trade goods for travellers.
+    { id: "lp-hijrah-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-12, 2, 54), yaw: 2.1 },
+    { id: "lp-hijrah-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-6, 2, 60), yaw: 0.7 },
+  ],
+  // Mud-brick way-stations at the road's halts: low houses behind the rest
+  // stop and near Quba, set back from the carriageway so the road corridor stays open.
+  structures: [
+    { x: -34, z: 44, yaw: 0.6, width: 6, height: 3.2, depth: 8 },
+    { x: -32, z: 56, yaw: 0.5, width: 5.5, height: 3.0, depth: 7 },
+    { x: -30, z: 68, yaw: 0.4, width: 6.5, height: 3.4, depth: 9 },
+    { x: -38, z: 32, yaw: 0.7, width: 5.5, height: 2.9, depth: 6 },
+    { x: -40, z: 20, yaw: 0.8, width: 6, height: 3.1, depth: 7 },
+    { x: -42, z: -72, yaw: 0.3, width: 7, height: 3.4, depth: 9, courtyard: true },
+    { x: -40, z: -84, yaw: 0.2, width: 5.5, height: 3.0, depth: 7 },
+    { x: -36, z: -96, yaw: 0.1, width: 6, height: 3.2, depth: 8 },
   ],
   exits: [
     createInteraction(
@@ -1693,6 +1816,13 @@ export const SCENE_KHAYBAR_OASIS = buildGhazawatWorld({
     { id: "lp-khaybar-goat", kind: "goat", position: new THREE.Vector3(-35, 2, 27), yaw: 1.8 },
     { id: "lp-khaybar-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(-46, 2, 22), yaw: 0.9 },
     { id: "lp-khaybar-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(-23, 2, -4), yaw: 2.8 },
+    // Oasis-market animals: pack camels, horses and grazing flock beside the trading post and grove.
+    { id: "lp-khaybar-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(-30, 2, 14), yaw: 1.5 },
+    { id: "lp-khaybar-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(-26, 2, 6), yaw: 2.7 },
+    { id: "lp-khaybar-horse-1", kind: "arabian-horse", position: new THREE.Vector3(-28, 2, 20), yaw: 0.9 },
+    { id: "lp-khaybar-horse-2", kind: "arabian-horse", position: new THREE.Vector3(-24, 2, 12), yaw: 2.1 },
+    { id: "lp-khaybar-sheep-1", kind: "sheep", position: new THREE.Vector3(-34, 2, 32), yaw: 1.0 },
+    { id: "lp-khaybar-sheep-2", kind: "sheep", position: new THREE.Vector3(-30, 2, 38), yaw: 0.3 },
   ],
   life: [
     { id: "khaybar-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1710,6 +1840,29 @@ export const SCENE_HUNAYN_VALLEY = buildGhazawatWorld({
   ],
   livingProps: [
     { id: "lp-hunayn-rock", kind: "desert-rock-formation", position: new THREE.Vector3(-25, 2, 13), yaw: 0.4 },
+    // Valley-edge animals: grazing flock and pack animals beside the rock outcrops.
+    { id: "lp-hunayn-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(-34, 2, 2), yaw: 1.4 },
+    { id: "lp-hunayn-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(-30, 2, -10), yaw: 2.6 },
+    { id: "lp-hunayn-horse-1", kind: "arabian-horse", position: new THREE.Vector3(-26, 2, 6), yaw: 0.9 },
+    { id: "lp-hunayn-horse-2", kind: "arabian-horse", position: new THREE.Vector3(-22, 2, -4), yaw: 2.1 },
+    { id: "lp-hunayn-donkey", kind: "donkey", position: new THREE.Vector3(-36, 2, 10), yaw: 0.5 },
+    { id: "lp-hunayn-goat", kind: "goat", position: new THREE.Vector3(-40, 2, 16), yaw: 1.8 },
+    { id: "lp-hunayn-sheep-1", kind: "sheep", position: new THREE.Vector3(-38, 2, 22), yaw: 1.0 },
+    { id: "lp-hunayn-sheep-2", kind: "sheep", position: new THREE.Vector3(-34, 2, 28), yaw: 0.3 },
+    // Valley-edge tents beside the north outcrop, off the centre floor.
+    { id: "lp-hunayn-tent-1", kind: "bedouin-tent", position: new THREE.Vector3(-42, 2, 6), yaw: 0.8 },
+    { id: "lp-hunayn-tent-2", kind: "bedouin-tent", position: new THREE.Vector3(-38, 2, -6), yaw: 2.2 },
+    // Market stall cluster beside the cairn — shaded canopies and trade goods.
+    { id: "lp-hunayn-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-6, 2, 14), yaw: 1.57 },
+    { id: "lp-hunayn-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(2, 2, 20), yaw: 0.4 },
+  ],
+  // Mud-brick valley-edge shelters along the north rim: low houses set back
+  // from the centre floor, keeping the valley passage open.
+  structures: [
+    { x: -52, z: 0, yaw: 0.5, width: 6, height: 3.2, depth: 8 },
+    { x: -50, z: -12, yaw: 0.4, width: 5.5, height: 3.0, depth: 7 },
+    { x: -48, z: -24, yaw: 0.3, width: 6.5, height: 3.4, depth: 9 },
+    { x: -46, z: -36, yaw: 0.2, width: 5.5, height: 3.0, depth: 7 },
   ],
 });
 
@@ -1725,6 +1878,29 @@ export const SCENE_TABUK_PLAIN = buildGhazawatWorld({
     { id: "lp-tabuk-tent", kind: "bedouin-tent", position: new THREE.Vector3(9, 2, 17), yaw: 0.5 },
     { id: "lp-tabuk-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(12, 2, 22), yaw: 2.3 },
     { id: "lp-tabuk-black-horse", kind: "black-horse", position: new THREE.Vector3(15, 2, 11), yaw: 2.8 },
+    // Additional plain-edge animals: pack camels and horses beside the tents.
+    { id: "lp-tabuk-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(4, 2, 10), yaw: 1.1 },
+    { id: "lp-tabuk-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(2, 2, 2), yaw: 2.4 },
+    { id: "lp-tabuk-horse-1", kind: "arabian-horse", position: new THREE.Vector3(6, 2, 16), yaw: 0.7 },
+    { id: "lp-tabuk-horse-2", kind: "arabian-horse", position: new THREE.Vector3(10, 2, 24), yaw: 1.9 },
+    { id: "lp-tabuk-donkey", kind: "donkey", position: new THREE.Vector3(0, 2, 28), yaw: 0.3 },
+    { id: "lp-tabuk-goat", kind: "goat", position: new THREE.Vector3(-2, 2, 34), yaw: 2.1 },
+    { id: "lp-tabuk-sheep-1", kind: "sheep", position: new THREE.Vector3(-4, 2, 40), yaw: 1.0 },
+    { id: "lp-tabuk-sheep-2", kind: "sheep", position: new THREE.Vector3(0, 2, 46), yaw: 0.5 },
+    // Additional plain tents along the edge.
+    { id: "lp-tabuk-tent-2", kind: "bedouin-tent", position: new THREE.Vector3(4, 2, 28), yaw: 1.4 },
+    { id: "lp-tabuk-tent-3", kind: "bedouin-tent", position: new THREE.Vector3(10, 2, 36), yaw: 2.7 },
+    // Market stall cluster beside the cairn — shaded canopies and trade goods.
+    { id: "lp-tabuk-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(14, 2, 2), yaw: 0.5 },
+    { id: "lp-tabuk-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(18, 2, 8), yaw: 2.2 },
+  ],
+  // Mud-brick plain-edge shelters along the rim: low houses set back from the
+  // open centre, keeping the plain passage clear.
+  structures: [
+    { x: 44, z: 4, yaw: -0.5, width: 6, height: 3.2, depth: 8 },
+    { x: 42, z: -8, yaw: -0.4, width: 5.5, height: 3.0, depth: 7 },
+    { x: 40, z: -20, yaw: -0.3, width: 6.5, height: 3.4, depth: 9 },
+    { x: 38, z: -32, yaw: -0.2, width: 5.5, height: 3.0, depth: 7 },
   ],
 });
 
@@ -1754,6 +1930,15 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
     { id: "lp-fath-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(16, 2, 4), yaw: 2.4 },
     { id: "lp-fath-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-14, 2, 8), yaw: 0.6 },
     { id: "lp-fath-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(44, 2, -28), yaw: 1.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
   ],
   life: [
     { id: "fath-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1789,6 +1974,13 @@ export const SCENE_MAKKAH_DWELLINGS = buildChapterWorld({
   livingProps: [
     { id: "lp-dwellings-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(10, 2, 13), yaw: 0.5 },
     { id: "lp-dwellings-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-12, 2, 10), yaw: 2.2 },
+    // Dwelling-market animals: pack camels and horses beside the stalls.
+    { id: "lp-dwellings-camel", kind: "camel-dromedary", position: new THREE.Vector3(16, 2, 12), yaw: 1.5 },
+    { id: "lp-dwellings-horse", kind: "arabian-horse", position: new THREE.Vector3(14, 2, 6), yaw: 0.9 },
+    { id: "lp-dwellings-donkey", kind: "donkey", position: new THREE.Vector3(12, 2, 0), yaw: 0.5 },
+    { id: "lp-dwellings-goat", kind: "goat", position: new THREE.Vector3(22, 2, 18), yaw: 1.8 },
+    { id: "lp-dwellings-sheep-1", kind: "sheep", position: new THREE.Vector3(24, 2, 24), yaw: 1.0 },
+    { id: "lp-dwellings-sheep-2", kind: "sheep", position: new THREE.Vector3(20, 2, 30), yaw: 0.3 },
   ],
   life: [
     { id: "dwellings-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1822,6 +2014,13 @@ export const SCENE_MAKKAH_LANES = buildChapterWorld({
   livingProps: [
     { id: "lp-lanes-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(9, 2, 11), yaw: 0.8 },
     { id: "lp-lanes-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-10, 2, 7), yaw: 2.0 },
+    // Lane-market animals: pack camels and horses beside the stalls.
+    { id: "lp-lanes-camel", kind: "camel-dromedary", position: new THREE.Vector3(14, 2, 10), yaw: 1.5 },
+    { id: "lp-lanes-horse", kind: "arabian-horse", position: new THREE.Vector3(12, 2, 4), yaw: 0.9 },
+    { id: "lp-lanes-donkey", kind: "donkey", position: new THREE.Vector3(10, 2, -2), yaw: 0.5 },
+    { id: "lp-lanes-goat", kind: "goat", position: new THREE.Vector3(18, 2, 16), yaw: 1.8 },
+    { id: "lp-lanes-sheep-1", kind: "sheep", position: new THREE.Vector3(20, 2, 22), yaw: 1.0 },
+    { id: "lp-lanes-sheep-2", kind: "sheep", position: new THREE.Vector3(16, 2, 28), yaw: 0.3 },
   ],
 });
 
@@ -1848,6 +2047,14 @@ export const SCENE_ARAFAT_PLAIN = buildChapterWorld({
     { id: "lp-arafat-goat", kind: "goat", position: new THREE.Vector3(-28, 2, 18), yaw: 2.2 },
     { id: "lp-arafat-tent", kind: "bedouin-tent", position: new THREE.Vector3(-15, 2, 21), yaw: 0.3 },
     { id: "lp-arafat-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(18, 2, 17), yaw: 2.5 },
+    // Pilgrim-flock animals: more grazing sheep and goats around the tents and edge shelters.
+    { id: "lp-arafat-sheep-2", kind: "sheep", position: new THREE.Vector3(24, 2, 8), yaw: 1.4 },
+    { id: "lp-arafat-sheep-3", kind: "sheep", position: new THREE.Vector3(32, 2, 20), yaw: 0.6 },
+    { id: "lp-arafat-goat-2", kind: "goat", position: new THREE.Vector3(-24, 2, 12), yaw: 2.2 },
+    { id: "lp-arafat-goat-3", kind: "goat", position: new THREE.Vector3(-32, 2, 24), yaw: 0.8 },
+    // Additional tents at the plain's edge.
+    { id: "lp-arafat-tent-2", kind: "bedouin-tent", position: new THREE.Vector3(-10, 2, 28), yaw: 1.4 },
+    { id: "lp-arafat-tent-3", kind: "bedouin-tent", position: new THREE.Vector3(12, 2, 24), yaw: 2.2 },
   ],
 });
 
@@ -1864,6 +2071,14 @@ export const SCENE_MADINAH_CLOSING = buildChapterWorld({
   livingProps: [
     { id: "lp-closing-palm", kind: "date-palm", position: new THREE.Vector3(34, 2, 26), yaw: 2.0 },
     { id: "lp-closing-foal", kind: "horse-foal", position: new THREE.Vector3(-36, 2, 30), yaw: 1.1 },
+  ],
+  // Mud-brick settlement edge around the mosque arcade: low houses set back
+  // from the open court, keeping the arcade approachable and the edges inhabited.
+  structures: [
+    { x: 30, z: 6, yaw: -0.5, width: 6, height: 3.2, depth: 8 },
+    { x: 28, z: -6, yaw: -0.4, width: 5.5, height: 3.0, depth: 7 },
+    { x: 26, z: -18, yaw: -0.3, width: 6.5, height: 3.4, depth: 9 },
+    { x: 24, z: -30, yaw: -0.2, width: 5.5, height: 3.0, depth: 7 },
   ],
   life: [
     { id: "closing-palm-1", animationType: "sway", animationSpeed: 0.24, cullDistance: 100 },
