@@ -80,6 +80,7 @@ for (const sceneId of sceneIds) {
 
   const started = Date.now();
   let diag = null;
+  let mobileDiagnostics = null;
   let error = null;
   try {
     await page.goto(`${BASE}/seerah/world?scene=${encodeURIComponent(sceneId)}&diag=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
@@ -121,7 +122,7 @@ for (const sceneId of sceneIds) {
     await mobilePage.goto(`${BASE}/seerah/world?scene=${encodeURIComponent(sceneId)}&diag=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await waitReady(mobilePage);
     await mobilePage.waitForTimeout(1200);
-    const mobileDiagnostics = await mobilePage.evaluate(() => {
+    mobileDiagnostics = await mobilePage.evaluate(() => {
       const dock = document.querySelector('[data-world-dock="true"]');
       const rails = dock ? [...dock.querySelectorAll(".dockScenes, .dockViews, .dockLinks")] : [];
       return {
@@ -153,12 +154,12 @@ for (const sceneId of sceneIds) {
     error = String(e);
   }
   const loadMs = Date.now() - started;
-  const rec = { sceneId, ok: !error, error, loadMs, diag, consoleErrors, pageErrors, failedRequests };
+  const rec = { sceneId, ok: !error, error, loadMs, diag, mobile: mobileDiagnostics, consoleErrors, pageErrors, failedRequests };
   results.push(rec);
   writeFileSync(`${CONSOLE_DIR}/${sceneId}.json`, JSON.stringify({ sceneId, consoleErrors, pageErrors, failedRequests }, null, 2), "utf8");
   writeFileSync(`${PERF_DIR}/${sceneId}.json`, JSON.stringify({ sceneId, loadMs, stats: diag?.stats ?? null, audio: diag?.audioState ?? null, audioLayers: diag?.audioLayers ?? null }, null, 2), "utf8");
   const s = diag?.stats;
-  console.log(`${sceneId}: ${error ? `FAIL ${error}` : `ok ${loadMs}ms`} ${s ? `policy=${s.policy} humans=${s.humans} camels=${s.camels} horses=${s.horses} other=${s.otherAnimals} total=${s.total} distant=${s.distantGatheringSilhouettes ?? 0} quality=${s.qualityTier} drawCalls=${s.drawCalls} interactions=${diag.landmarkInteractions}` : ""} errs=${consoleErrors.length + pageErrors.length}`);
+  console.log(`${sceneId}: ${error ? `FAIL ${error}` : `ok ${loadMs}ms`} ${s ? `policy=${s.policy} humans=${s.humans} camels=${s.camels} horses=${s.horses} other=${s.otherAnimals} total=${s.total} distant=${s.distantGatheringSilhouettes ?? 0} quality=${s.qualityTier} drawCalls=${s.drawCalls} interactions=${diag.landmarkInteractions}` : ""} mobileCoarse=${mobileDiagnostics?.primaryPointerCoarse ?? false} touchControls=${mobileDiagnostics?.touchControls ?? false} errs=${consoleErrors.length + pageErrors.length}`);
   await context.close();
 }
 await mobileContext.close();
