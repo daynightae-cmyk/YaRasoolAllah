@@ -1739,10 +1739,10 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
   // Mud-brick settlement around the market: shallow shop-fronts lining the
   // carriageway, courtyard houses behind them, and a few flanking blocks.
   structures: [
-    { x: 14, z: 4, yaw: 1.5, width: 6, height: 3.2, depth: 7 },
-    { x: 13, z: -4, yaw: 1.5, width: 5.5, height: 3.0, depth: 6 },
-    { x: -14, z: 4, yaw: -1.5, width: 7, height: 3.4, depth: 8 },
-    { x: -13, z: -8, yaw: -1.5, width: 6, height: 3.1, depth: 7 },
+    { x: 20, z: 54, yaw: 1.5, width: 6, height: 3.2, depth: 7 },
+    { x: 20, z: 38, yaw: 1.5, width: 5.5, height: 3.0, depth: 6 },
+    { x: -20, z: 54, yaw: -1.5, width: 7, height: 3.4, depth: 8 },
+    { x: -20, z: 38, yaw: -1.5, width: 6, height: 3.1, depth: 7 },
     { x: 30, z: 10, yaw: 2.0, width: 7, height: 3.5, depth: 9 },
     { x: 32, z: -4, yaw: 2.2, width: 6, height: 3.2, depth: 7 },
     { x: -28, z: 14, yaw: -0.8, width: 6.5, height: 3.3, depth: 8 },
@@ -1751,9 +1751,9 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
     { x: -8, z: -18, yaw: -0.4, width: 6.5, height: 3.2, depth: 8, courtyard: true },
   ],
   livingProps: [
-    { id: "lp-fath-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(20, 2, 38), yaw: 2.4 },
-    { id: "lp-fath-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-22, 2, 30), yaw: 0.6 },
-    { id: "lp-fath-camel", kind: "camel-dromedary", position: new THREE.Vector3(-18, 2, 50), yaw: 2.4 },
+    { id: "lp-fath-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(14, 2, 30), yaw: 2.4 },
+    { id: "lp-fath-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-14, 2, 30), yaw: 0.6 },
+    { id: "lp-fath-camel", kind: "camel-dromedary", position: new THREE.Vector3(34, 2, 52), yaw: 2.4 },
     { id: "lp-fath-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(44, 2, -28), yaw: 1.2 },
   ],
   life: [
