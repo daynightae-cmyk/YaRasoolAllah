@@ -1283,6 +1283,11 @@ export function KidsPage() {
               <strong>عالم الألعاب التعليمية — حروف النور</strong>
               <small>جسر الحروف العربية بالترتيب الصحيح</small>
             </Link>
+            <Link href="/creative-kids" className={styles.exploreCard}>
+              <Palette size={17} aria-hidden="true" />
+              <strong>عالم الإبداع — مرسم النور</strong>
+              <small>تلوين الأشكال الهندسية والمناظر الطبيعية</small>
+            </Link>
             <Link href="/hadith" className={styles.exploreCard}>
               <ScrollText size={17} aria-hidden="true" />
               <strong>الحديث الشريف</strong>
