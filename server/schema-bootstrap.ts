@@ -723,6 +723,94 @@ END $$`,
       `REVOKE ALL PRIVILEGES ON TABLE public.token_blacklist FROM anon, authenticated`,
     ],
   },
+  {
+    name: "0018_kids_core_schema.sql",
+    statements: [
+      `CREATE TABLE IF NOT EXISTS child_profiles (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        parent_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+        nickname text NOT NULL CHECK (length(nickname) BETWEEN 2 AND 40),
+        age_band text NOT NULL CHECK (age_band IN ('4-6','7-9','10-12')),
+        avatar_key text,
+        created_at timestamptz DEFAULT now()
+      )`,
+      `ALTER TABLE child_profiles ENABLE ROW LEVEL SECURITY`,
+      `DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'child_profiles' AND policyname = 'child_profiles_parent_own') THEN CREATE POLICY "child_profiles_parent_own" ON child_profiles FOR ALL USING (EXISTS (SELECT 1 FROM auth.users au WHERE au.id = child_profiles.parent_id AND au.id = auth.uid())); END IF; END $$`,
+      `CREATE TABLE IF NOT EXISTS progress_events (
+        id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        child_id uuid NOT NULL REFERENCES child_profiles(id) ON DELETE CASCADE,
+        world text NOT NULL CHECK (world IN ('quran','prophets','seerah','games','creative','values','sounds','rewards')),
+        activity_key text NOT NULL CHECK (length(activity_key) BETWEEN 1 AND 128),
+        kind text NOT NULL CHECK (kind IN ('completed','reviewed','perfect')),
+        score int NOT NULL DEFAULT 0 CHECK (score >= 0),
+        meta jsonb DEFAULT '{}'::jsonb,
+        created_at timestamptz DEFAULT now()
+      )`,
+      `ALTER TABLE progress_events ENABLE ROW LEVEL SECURITY`,
+      `DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'progress_events' AND policyname = 'progress_events_child_own') THEN CREATE POLICY "progress_events_child_own" ON progress_events FOR ALL USING (EXISTS (SELECT 1 FROM child_profiles cp WHERE cp.id = progress_events.child_id AND cp.parent_id = auth.uid())); END IF; END $$`,
+      `CREATE TABLE IF NOT EXISTS points_ledger (
+        id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        child_id uuid NOT NULL REFERENCES child_profiles(id) ON DELETE CASCADE,
+        delta int NOT NULL,
+        reason text NOT NULL,
+        source_event_id bigint REFERENCES progress_events(id),
+        created_at timestamptz DEFAULT now()
+      )`,
+      `ALTER TABLE points_ledger ENABLE ROW LEVEL SECURITY`,
+      `DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'points_ledger' AND policyname = 'points_ledger_child_own') THEN CREATE POLICY "points_ledger_child_own" ON points_ledger FOR ALL USING (EXISTS (SELECT 1 FROM child_profiles cp WHERE cp.id = points_ledger.child_id AND cp.parent_id = auth.uid())); END IF; END $$`,
+      `CREATE TABLE IF NOT EXISTS badges (
+        key text PRIMARY KEY,
+        world text NOT NULL CHECK (world IN ('quran','prophets','seerah','games','creative','values','sounds','rewards','any')),
+        title_ar text NOT NULL,
+        criteria jsonb NOT NULL DEFAULT '{}'::jsonb,
+        icon text NOT NULL
+      )`,
+      `ALTER TABLE badges ENABLE ROW LEVEL SECURITY`,
+      `DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'badges' AND policyname = 'badges_read_all') THEN CREATE POLICY "badges_read_all" ON badges FOR SELECT USING (true); END IF; END $$`,
+      `CREATE TABLE IF NOT EXISTS child_badges (
+        child_id uuid NOT NULL REFERENCES child_profiles(id) ON DELETE CASCADE,
+        badge_key text NOT NULL REFERENCES badges(key),
+        earned_at timestamptz DEFAULT now(),
+        PRIMARY KEY (child_id, badge_key)
+      )`,
+      `ALTER TABLE child_badges ENABLE ROW LEVEL SECURITY`,
+      `DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'child_badges' AND policyname = 'child_badges_child_own') THEN CREATE POLICY "child_badges_child_own" ON child_badges FOR ALL USING (EXISTS (SELECT 1 FROM child_profiles cp WHERE cp.id = child_badges.child_id AND cp.parent_id = auth.uid())); END IF; END $$`,
+      `CREATE TABLE IF NOT EXISTS favorites (
+        child_id uuid NOT NULL REFERENCES child_profiles(id) ON DELETE CASCADE,
+        content_type text NOT NULL,
+        content_id uuid NOT NULL,
+        created_at timestamptz DEFAULT now(),
+        PRIMARY KEY (child_id, content_type, content_id)
+      )`,
+      `ALTER TABLE favorites ENABLE ROW LEVEL SECURITY`,
+      `DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'favorites' AND policyname = 'favorites_child_own') THEN CREATE POLICY "favorites_child_own" ON favorites FOR ALL USING (EXISTS (SELECT 1 FROM child_profiles cp WHERE cp.id = favorites.child_id AND cp.parent_id = auth.uid())); END IF; END $$`,
+      `CREATE TABLE IF NOT EXISTS recently_played (
+        child_id uuid NOT NULL REFERENCES child_profiles(id) ON DELETE CASCADE,
+        world text NOT NULL CHECK (world IN ('quran','prophets','seerah','games','creative','values','sounds','rewards')),
+        activity_key text NOT NULL,
+        last_played timestamptz DEFAULT now(),
+        PRIMARY KEY (child_id, activity_key)
+      )`,
+      `ALTER TABLE recently_played ENABLE ROW LEVEL SECURITY`,
+      `DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'recently_played' AND policyname = 'recently_played_child_own') THEN CREATE POLICY "recently_played_child_own" ON recently_played FOR ALL USING (EXISTS (SELECT 1 FROM child_profiles cp WHERE cp.id = recently_played.child_id AND cp.parent_id = auth.uid())); END IF; END $$`,
+      `CREATE TABLE IF NOT EXISTS daily_missions (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        day date NOT NULL,
+        world text NOT NULL CHECK (world IN ('quran','prophets','seerah','games','creative','values','sounds','rewards')),
+        activity_key text NOT NULL,
+        title_ar text NOT NULL,
+        reward_points int NOT NULL DEFAULT 0 CHECK (reward_points >= 0),
+        created_at timestamptz DEFAULT now()
+      )`,
+      `ALTER TABLE daily_missions ENABLE ROW LEVEL SECURITY`,
+      `DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'daily_missions' AND policyname = 'daily_missions_read_all') THEN CREATE POLICY "daily_missions_read_all" ON daily_missions FOR SELECT USING (true); END IF; END $$`,
+      `CREATE INDEX IF NOT EXISTS progress_events_child_world_idx ON progress_events (child_id, world)`,
+      `CREATE INDEX IF NOT EXISTS progress_events_activity_idx ON progress_events (activity_key)`,
+      `CREATE INDEX IF NOT EXISTS points_ledger_child_idx ON points_ledger (child_id)`,
+      `CREATE INDEX IF NOT EXISTS child_badges_badge_idx ON child_badges (badge_key)`,
+      `CREATE INDEX IF NOT EXISTS recently_played_child_idx ON recently_played (child_id)`,
+    ],
+  },
 ];
 
 let bootstrapPromise: Promise<void> | null = null;

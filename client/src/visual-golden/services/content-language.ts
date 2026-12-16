@@ -312,6 +312,46 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ["client/src/App.tsx", "client/src/visual-golden/pages/KidsPage.tsx"],
   ),
   arabicOnly(
+    "/quran-kids",
+    "World 01 Quran kids renders Arabic verse text from the governed Tanzil Uthmani corpus; interface chrome is bilingual but content is Arabic-only.",
+    ["client/src/visual-golden/pages/QuranKidsPage.tsx", "client/src/visual-golden/components/quran-kids/QuranBridgeGame.tsx"],
+  ),
+  arabicOnly(
+    "/prophets-kids",
+    "World 02 Prophets kids renders Arabic prophet-story summaries from the Quran; interface chrome is bilingual but content is Arabic-only.",
+    ["client/src/visual-golden/pages/ProphetsKidsPage.tsx", "client/src/visual-golden/components/prophets-kids/ProphetsPathGame.tsx"],
+  ),
+  arabicOnly(
+    "/seerah-kids",
+    "World 03 Seerah kids renders Arabic seerah chapters from the governed seerahData registry; interface chrome is bilingual but content is Arabic-only.",
+    ["client/src/visual-golden/pages/SeerahKidsPage.tsx", "client/src/visual-golden/components/seerah-kids/SeerahJourneyGame.tsx"],
+  ),
+  arabicOnly(
+    "/games-kids",
+    "World 04 Games kids renders Arabic letters and example words; interface chrome is bilingual but content is Arabic-only.",
+    ["client/src/visual-golden/pages/GamesKidsPage.tsx", "client/src/visual-golden/components/games-kids/LettersBridgeGame.tsx"],
+  ),
+  arabicOnly(
+    "/creative-kids",
+    "World 05 Creative kids reuses the Arabic-only ColoringStudio; interface chrome is bilingual but content is Arabic-only.",
+    ["client/src/visual-golden/pages/CreativeKidsPage.tsx"],
+  ),
+  arabicOnly(
+    "/values-kids",
+    "World 06 Values kids reuses the Arabic-only KidsValuesGarden; interface chrome is bilingual but content is Arabic-only.",
+    ["client/src/visual-golden/pages/ValuesKidsPage.tsx"],
+  ),
+  arabicOnly(
+    "/sounds-kids",
+    "World 07 Sounds kids renders Arabic azkar from the governed azkarData registry; interface chrome is bilingual but content is Arabic-only.",
+    ["client/src/visual-golden/pages/SoundsKidsPage.tsx", "client/src/visual-golden/components/sounds-kids/AzkarGardenGame.tsx"],
+  ),
+  arabicOnly(
+    "/rewards-kids",
+    "World 08 Rewards kids renders Arabic achievement labels from the shared badges engine; interface chrome is bilingual but content is Arabic-only.",
+    ["client/src/visual-golden/pages/RewardsKidsPage.tsx", "client/src/visual-golden/components/rewards-kids/RewardsBoard.tsx"],
+  ),
+  arabicOnly(
     "/media-review",
     "The media review queue shows imported discovery records in Arabic; status tokens such as DRAFT and PENDING_REVIEW are system UI chrome, not recorded knowledge.",
     ["client/src/visual-golden/pages/MediaReviewPage.tsx", "client/src/visual-golden/data/media-discovery.generated.ts"],
