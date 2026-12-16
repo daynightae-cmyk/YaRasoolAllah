@@ -148,7 +148,7 @@ for (const sceneId of sceneIds) {
     await mobilePage.waitForTimeout(1200);
     mobileDiagnostics = await mobilePage.evaluate(() => {
       const dock = document.querySelector('[data-world-dock="true"]');
-      const rails = dock ? [...dock.querySelectorAll(".dockScenes, .dockViews, .dockLinks")] : [];
+      const rails = dock ? [...dock.querySelectorAll("[data-world-rail]")] : [];
       return {
         viewport: { width: window.innerWidth, height: window.innerHeight },
         primaryPointerCoarse: window.matchMedia("(pointer: coarse)").matches,
