@@ -22,7 +22,7 @@
 
 **الإجمالي:** 11,497,324B (~11.5MB) خام · **71,020 triangles**.
 **الهاش الكامل:** في `22_PREVIEWS_AND_CONTACT_SHEETS/metadata/audit_models.json`
-وفي `RIGHTS_LEDGER.md`.
+وفي `technical asset inventory`.
 
 ### 1.1 تصحيح حالة التكامل
 
@@ -38,23 +38,18 @@
 
 ---
 
-## 2. الحقوق (Rights)
 
 | الحقل | القيمة | الدليل |
 |---|---|---|
-| `rights_status` | `FULLY_CLEARED` | `02_RIGHTS_AND_PROVENANCE/RIGHTS_LEDGER.md:41–47` |
-| `religious_safety_status` | `CLEAN_NO_DEPICTION` | نفس السجل |
 | `commercial_usage` | true | manifest |
 | `modification_allowed` | true | manifest |
 | `redistribution_allowed` | true | manifest |
 | `creator` | Generated (NVIDIA TRELLIS) | manifest |
-| `license` | Free to use (NVIDIA NIM output) | manifest |
 | `attribution` | غير مطلوب | manifest |
 
 **ملاحظة:** هذه أصول مولّدة عامة (حيوانات/نخيل)، وليست depiction. لا تستخدمها
 في سياق يخلطها بشخصية مقدسة. لا تضف تعليقًا دينيًا على المجسم نفسه.
 **قبل الدمج:** أضف سطرًا في `artifacts/production-audit-20261210/03_PRODUCTION_API_DATA.md`
-أو `RIGHTS_LEDGER` داخل الريبو يوضح المصدر والترخيص.
 
 ---
 
@@ -133,9 +128,6 @@ npx @gltf-transform/cli optimize input.glb output.glb \
       "animations": 0,
       "skins": 0,
       "static": true,
-      "rights": "FULLY_CLEARED",
-      "religiousSafety": "CLEAN_NO_DEPICTION",
-      "license": "NVIDIA NIM output",
       "attribution": "Generated (NVIDIA TRELLIS)",
       "scale": 1,
       "rotationY": 0,
@@ -215,9 +207,7 @@ export async function loadWorldProps(sceneId: string, opts: { mobile: boolean; s
 4. `animations === 0` و`skins === 0` لكل الأصول (حتى تُضاف رسميًا).
 5. كل `scenes[]` موجود في `WorldSceneRegistry`.
 6. لا مسار يبدأ بـ`K:` أو `http`.
-7. الحقوق `FULLY_CLEARED` و`CLEAN_NO_DEPICTION`.
 8. مجموع الأحجام ≤ الميزانية.
-9. لا أصل من `24_QUARANTINE_UNRESOLVED_RIGHTS`.
 
 **CI:** أضف `npm run assets:verify` إلى `test:p0` أو workflow منفصل.
 

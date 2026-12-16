@@ -41,8 +41,8 @@ function validGraph() {
 test('production graph: structural DAG, deterministic order, lineage checks, and explicit P30 review finding', () => {
   const first = run(productionGraph);
   assert.equal(first.status, 0, first.report.errors?.map(error => error.message).join('\n'));
-  assert.equal(first.report.nodeCount, 50);
-  assert.equal(first.report.edgeCount, 123);
+  assert.equal(first.report.nodeCount, 49);
+  assert.equal(first.report.edgeCount, 121);
   assert.equal(first.report.acyclic, true);
   assert.equal(first.report.failedPrerequisiteChecks.length, 0);
   assert.equal(first.report.longestChain.nodes, first.report.longestChain.edges + 1);

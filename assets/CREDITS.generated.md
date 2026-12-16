@@ -1,10 +1,11 @@
-# Credits
+# Asset source notes
 
-Generated from `assets/ledger.json` and `assets/licenses/licenses.json` by `scripts/generate-credits.ts`.
-Do not edit by hand.
+Generated from assets/ledger.json by scripts/generate-credits.ts.
 
-## NVIDIA NIM / TRELLIS generated output (project clearance)
-
-- Licence: `nvidia-nim-output`
-- Attribution: Generated with NVIDIA TRELLIS (NVIDIA NIM).
-- Assets: `arabian-horse`, `camel-dromedary`, `date-palm`, `donkey`, `goat`, `horse-foal`, `sheep`
+- arabian-horse: Generated (NVIDIA TRELLIS)
+- camel-dromedary: Generated (NVIDIA TRELLIS)
+- date-palm: Generated (NVIDIA TRELLIS)
+- donkey: Generated (NVIDIA TRELLIS)
+- goat: Generated (NVIDIA TRELLIS)
+- horse-foal: Generated (NVIDIA TRELLIS)
+- sheep: Generated (NVIDIA TRELLIS)

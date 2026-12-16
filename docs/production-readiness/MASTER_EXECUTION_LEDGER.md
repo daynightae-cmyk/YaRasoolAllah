@@ -113,7 +113,7 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 | --- | --- | --- | --- |
 | A1 | **Al-Aws** | **Delivered.** A dedicated `/seerah/aws` page composes the tribe only from governed records: the people whose relation/note names الأوس (سعد بن معاذ «سيد الأوس»), the brother tribe الخزرج (سعد بن عبادة), and the events that name them or list them (بيعة العقبة، بنو قريظة، وفاة سعد بن معاذ، …) with their cited sources and places. It adds no genealogy, lineage or dates and states the record's silence explicitly. Contract test 9/9; runtime smoke PASS. See §H.D. | LOCALLY_VERIFIED · CI_VERIFIED |
 | A2 | Books (C5) | Real editions/gating/pagination as previously recorded (58 readable of 9,129; gating test-locked). | LOCALLY_VERIFIED (prior) |
-| A3 | 3D worlds (C7) | **Every Seerah chapter and every documented Ghazwah now has a first-person walkable world** (7→15 scenes, derived from the governed terrain + ghazawat records). Army/cavalry/anatomical-animal fidelity still needs **licensed rigged assets** (no in-repo meshes; procedural cannot be honest at that fidelity; FLUX/TRELLIS output is `internal evaluation only` and cannot ship). Integration is specified in `3D_ASSET_INTEGRATION_CONTRACT.md` (art direction + drop layout + manifest/rights gate); licensed-pack sourcing options with licences verified at source are in `LICENSED_ASSET_SOURCING_PROPOSAL.md`. See §H.E/§H.F. | DELIVERED (coverage) · LOCALLY_VERIFIED · CI_VERIFIED |
+| A3 | 3D worlds (C7) | 15 existing walkable Seerah scenes; continue improving terrain, roads, settlements, animals, anonymous civilians, distant groups, lighting, ambience and navigation using the local GLB collection. | IN_PROGRESS | Existing world engine and local asset staging; first complete runtime slice and visual evidence remain the acceptance target. |
 | A4 | Per-scene children's artwork | Stories are **full multi-scene narratives**; governed gap is **45 stories · 234 scenes · 45 cover plates · 0 scene plates** (`kids-artwork-coverage.ts`, locked 4/4). The **reader + manifest plumbing is DELIVERED** (fail-safe: `story-scene-plates.ts`, `manifest.scenePlates`, opt-in reader). Producing the 234 plates is **asset production / authoring**. See §H.G. **Pilot package** (`KIDS_PILOT_ACQUISITION_PACKAGE.md`): 5 plates for `adaptation-seerah-first-revelation`; the ingest tool now emits **manifest-ready** entries (`altAr`/`sceneAr`, fail-closed) and the reader is verified unchanged (`test:p0` 1085/1085 · reader smoke 21/21). | IMPLEMENTED (plumbing) · OUTSTANDING (assets; pilot BLOCKED — no artwork) |
 | A5 | Visual-reference + full responsive/RTL/dark-light sweep | **Structural sweep done** (TRAE slice): `FULL_PLATFORM_VISUAL_AUDIT.md` + `scripts/capture-visual-matrix.mjs` — 80 runtime cells (360–1920 × dark/light × RTL/LTR), 0 overflow, 0 hydration failures; reference registry 30 (20 implemented / 10 reference-only). **Pixel-parity delivered** as a coarse signal + side-by-side composites: `VISUAL_REFERENCE_PARITY_AUDIT.md` + `scripts/capture-visual-parity.mjs` — 12 routes vs approved refs, deterministic capture (see §J). The 10 reference-only concept targets remain **asset production**. | LOCALLY_VERIFIED · CI_VERIFIED (parity); 10 targets OUTSTANDING (asset) |
 
@@ -168,33 +168,16 @@ working tree clean, CI green (Quality Gates `47669072226`, Visual Golden
 - **Children's artwork:** stories carry multi-scene narratives; **0** per-scene
   plates exist. Recorded as an asset-production gap, not fabricated.
 - **Honesty:** new scenes disclose artistic reconstruction; no armies, combat,
-  gore or sacred depiction; army/animal fidelity marked as a licensed-asset
-  dependency.
+  gore or sacred depiction; army/animal fidelity uses the local GLB collection after technical and visual inspection.
 
-### H.F — 3D asset ingestion path (fail-safe, licensed-pack ready)
+### H.F — 3D asset ingestion path (owner scene policy)
 
-- **Empty governed manifest:** `client/public/visual-golden/models/manifest.json`
-  = `{ "schemaVersion": 1, "generatedWith": "licensed pack ingestion", "packs": [] }`.
-- **Fail-safe loader:** `client/src/visual-golden/services/model-assets.ts` —
-  `validateModelsManifest` applies the §5 gate per entry
-  (`rightsState === "licensed_for_in_app_display"`, a valid `sha256`, a shippable
-  `subjectClass` ∈ {animal, cloth, prop}, `depiction: "no_people"`, and pack
-  `license`/`licenseUrl`/`attribution`/`source`); `resolveAsset(worldId,
-  subjectClass)` and `loadModelsManifest` return `null` on an empty or invalid
-  manifest. The procedural worlds are unchanged while the manifest is empty.
-- **Opt-in only:** `WORLD_MODEL_ASSET_OPT_IN` is empty, so no world accepts any
-  asset yet — every world keeps its procedural path.
-- **Governance:** rider/cavalry figures are OFF (no subject class; owner ruling
-  required); no sacred/companion depiction, no combat/gore.
-- **Tests:** `scripts/model-assets.test.ts` (**8/8**) lock the boundary — empty ⇒
-  `null`; invalid entries ignored (missing `sha256`, wrong rights state,
-  unshippable subject, `depiction` ≠ `no_people`, missing license); a valid entry
-  resolves only with a per-world opt-in and is loaded **once** + instanced with
-  shared geometry, from a tiny locally-authored test fixture (test data only).
-  `coverage-inventory.test.ts` stays **4/4**; the 15 walkable-world counts are
-  unchanged.
-- **Honesty:** no asset/mesh/license fabricated; FLUX/TRELLIS stays non-shippable;
-  integration becomes a **data-only change** when a licensed pack lands.
+- Asset manifests contain stable IDs, local paths, source/derived SHA-256, byte sizes, geometry and animation metadata, scene placement and visual-review state.
+- The pipeline validates technical integrity, GLB structure, geometry, textures, scale, dependencies and scene compatibility.
+- Anonymous human models are supported with humanIdentity=anonymous and humanProminence=ordinary or distant. No personal names, named identities or prominent crowd leaders.
+- Ordinary civilians may walk streets, work, trade and enter/leave mosques. Anonymous groups and armies remain distant and non-combat.
+- Prophet Muhammad ﷺ and every prophet must never be depicted or symbolized in any form.
+- Preserve lazy loading, world opt-in, cached prototypes, reference counting, disposal and the shared ThreeRuntime.
 
 ### H.G — Per-scene children's artwork plumbing (fail-safe, commission ready)
 

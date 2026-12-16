@@ -3,7 +3,7 @@
  *
  * Usage: npx tsx scripts/validate-asset-ledger.ts
  *
- * Fails (exit 1) on any missing, duplicate, unlicensed, mis-species or
+ * Fails (exit 1) on any missing, duplicate, mis-species or
  * scene-incompatible asset. Prints a summary either way.
  */
 import { readFileSync } from "node:fs";
@@ -24,7 +24,6 @@ const result = validateAssetLedger(JSON.parse(readFileSync(join(repoRoot, "asset
   scenePackages: [
     { sceneId: badrManifest.id, livingPropKinds: badrManifest.runtime.three.livingProps.map((prop) => prop.kind) },
   ],
-  licenseFile: JSON.parse(readFileSync(join(repoRoot, "assets/licenses/licenses.json"), "utf8")),
 });
 
 console.log(

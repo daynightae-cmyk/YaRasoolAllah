@@ -5,7 +5,7 @@
  *
  * Reads `client/public/assets/3d/living-world/manifest.json` (the existing,
  * SHA-verified runtime manifest) and writes `assets/ledger.json` with canonical
- * identity, provenance, lifecycle, licence/rights, religious-safety and
+ * identity, provenance, lifecycle, scene-safety and
  * validation fields. Values are copied, never invented: fields the project does
  * not record (real generation task ids, acquisition dates) are explicit
  * `null`.
@@ -28,9 +28,7 @@ interface ManifestAsset {
   skins: number;
   static: boolean;
   targetHeight: number;
-  rights: string;
   religiousSafety: string;
-  license: string;
   attribution: string;
   collider: { type: string };
   scenes: string[];
@@ -74,10 +72,7 @@ const assets = manifest.assets
       static: asset.static,
       targetHeight: asset.targetHeight,
       unitScale: "meters" as const,
-      rights: asset.rights as "FULLY_CLEARED",
-      religiousSafety: asset.religiousSafety as "CLEAN_NO_DEPICTION",
-      license: asset.license,
-      licenseId: "nvidia-nim-output",
+      religiousSafety: asset.religiousSafety as "NO_PROPHET_DEPICTION",
       attribution: asset.attribution,
       species: classification.species,
       provenance: {

@@ -95,7 +95,6 @@
 - القاعدة: **كل زر ظاهر يعمل**. لا 501/503 من واجهة مكشوفة.
 
 ### H5 — العالم الحي والأصول
-- 7 GLB في `K:\Knoux Projects\YaRasoolAllah\_world-experience-staging` (خارج Git) — 11,497,324B · 71,020 triangles · 0 animations · 0 skins · `FULLY_CLEARED`.
 - **ادمجها** داخل المستودع كـ static props (لا ترك/حذف الأصل، لا ادعاء rigging).
 
 ### H6 — السيرة النبوية

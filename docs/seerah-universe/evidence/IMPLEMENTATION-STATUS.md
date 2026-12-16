@@ -81,72 +81,57 @@ reconciliation phase (see `D:\Temp\knox-audit\YRA\2026-12-15\LOCAL-RECONCILIATIO
 
 ---
 
-## P04 — Asset registry and validation
+## P04 — Technical asset integrity and scene-safety
 
-- **Patch ID:** P04
-- **Status:** **Implemented** (registry, ledger, headless GLB/validator gates and fixture rejection shipped and tested).
-- **Reused existing code:** `client/public/assets/3d/living-world/manifest.json`, `scripts/world-assets.test.ts`, `WorldSceneRegistry` (scene ids), `scene-packages/badr-valley/scene.manifest.json` (living-prop compatibility).
+- Patch ID: P04
+- Status: Implemented. The 3D asset registry, technical GLB validator, source/derived hash checks, scene compatibility and no-prophet/anonymous-human scene rules are shipped and tested.
+- Reused existing code: the living-world runtime manifest, WorldSceneRegistry, WorldLivingProps and the Badr scene manifest.
 
-### Changed / new files
-
-| File | Change |
-|---|---|
-| `shared/assets/asset-ledger.ts` | New. Ledger schema: asset class, lifecycle, rights, religious safety, species taxonomy, shippability. |
-| `assets/ledger.json` | New. Canonical ledger for the 7 GLBs (identity, hashes, provenance, validation, scenes, lifecycle). |
-| `scripts/generate-asset-ledger.ts` | New. Deterministic ledger generator from the runtime manifest. |
-| `scripts/asset-ledger-validation.ts` | New. Headless validator (disk/hash/GLB/extension gates, gate enforcement, manifest cross-check, species+scene compatibility). |
-| `scripts/validate-asset-ledger.ts` | New CI CLI (`npm run validate:assets`). |
-| `scripts/world-asset-ledger.test.ts` | New. 11-test contract suite incl. invalid/missing/duplicate/unlicensed fixtures. |
-| `package.json` / `.github/workflows/quality.yml` | `validate:assets`/`generate:assets` + a Quality Gates step + `test:p0` coverage. |
-
-### Evidence
-
-- `docs/seerah-universe/evidence/P04/asset-ledger-validation.json` (PASS, 7 records, 0 errors, 0 blocked).
-- `npm run test:assets` → 20/20 pass across P04 + P04a.
-- `npx tsc --noEmit` clean; eslint clean on all new files.
-
-### Blockers / owner decisions
-
-- Real generation task ids are not recorded in-repo → `taskId: null` (honest).
-- The seven props are lifecycle `candidate` (static, 0 skins / 0 animations); promotion to `accepted`
-  needs human/visual review and the P05a crowd-technique decision.
-
----
-
-## P04a — Licensing and procurement
-
-- **Patch ID:** P04a
-- **Status:** **Implemented** (licence snapshot store, permission flags, attribution, credits generator, blocked-asset reporting, denied-terms enforcement).
-- **Reused existing code:** `artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md` §2 (recorded rights clearance) as the licence basis; manifest licence/attribution fields.
-
-### Changed / new files
+### Changed / updated files
 
 | File | Change |
 |---|---|
-| `shared/assets/licensing.ts` | New. Licence-record schema, deny-list, review findings, deterministic Credits generator. |
-| `assets/licenses/licenses.json` | New. Licence snapshot store (1 record: `nvidia-nim-output`). |
-| `assets/licenses/nvidia-nim-output.snapshot.md` | New. Hash-pinned clearance-record snapshot. |
-| `assets/CREDITS.generated.md` | New. Generated Credits content. |
-| `scripts/generate-credits.ts` | New. Credits + blocked-asset report (`npm run generate:credits`). |
-| `scripts/world-asset-licensing.test.ts` | New. 9-test suite (snapshot hash, denied terms, unknown licence, credits). |
+| shared/assets/asset-ledger.ts | Canonical technical asset schema: class, lifecycle, hashes, validation, scene-safety, species and shippability. |
+| assets/ledger.json | Technical ledger for the existing seven GLBs. |
+| scripts/generate-asset-ledger.ts | Deterministic technical-ledger generator. |
+| scripts/asset-ledger-validation.ts | Disk/hash/GLB/extension checks, scene-safety, manifest cross-check, species and scene compatibility. |
+| scripts/validate-asset-ledger.ts | npm run validate:assets CLI. |
+| client/src/visual-golden/services/model-assets.ts | Optional model loader; supports anonymous civilians and preserves per-world opt-in. |
+| scripts/model-assets.test.ts | Loader tests for integrity, anonymous people, distant/ordinary placement and no-prophet rule. |
+| scripts/world-asset-ledger.test.ts | Ledger tests for invalid files, hashes, scene compatibility and scene-safety. |
+| scripts/world-assets.test.ts | Runtime manifest contract and no-prophet scene-safety assertion. |
 
-### Honest limitations
+### People and religious scene rules
 
-- The upstream NVIDIA licence **text** is not present in-repo; the snapshot is a
-  `project-clearance-record` with `upstreamLicenseTextAvailable: false`. Per §17 it must be upgraded
-  to the exact vendor text when obtained.
+- Ordinary unnamed people may walk, work, trade and enter/leave mosques.
+- Anonymous groups and armies may appear from a distance without combat or gore.
+- No personal names, named identities, attributed historical dialogue or prominent individuals in crowds.
+- Prophet Muhammad ﷺ and every prophet must never be depicted or symbolized in any form.
 
-### Evidence
+### Evidence — 2026-12-16
 
-- `docs/seerah-universe/evidence/P04a/asset-ledger-tests.txt` → 20/20 pass.
-- `npm run validate:assets` incl. the licence store → PASS.
+- npm run check: PASS, exit 0.
+- npm run lint: PASS, zero errors; one pre-existing warning in capture-library-parity.mjs.
+- npm run test:assets: 11/11 pass.
+- npx tsx --test scripts/model-assets.test.ts: 8/8 pass.
+- npx tsx --test scripts/world-assets.test.ts: 9/9 pass.
+- npm run validate:assets: PASS, 7 records, 0 errors.
+- npm run test:p0: 1303/1303 pass, 0 failures.
+- npm run build: PASS, exit 0; existing large-chunk warning remains.
+
+### Remaining technical work
+
+- Visually inspect the 54 incoming GLBs and record actual geometry/material/texture/rig/animation findings.
+- The 53 structurally parseable models remain candidates for visual classification and scene placement.
+- The malformed tripo_pbr_model_3865b36c-a233-4ba1-90a9-87e3bde6db2f.glb remains in technical quarantine only.
+- The seven existing optimized assets remain candidate pending visual review and the P05a crowd-technique decision.
 
 ---
 
 ## Next eligible patches
 
-Per the computed topological order (`P00 → P01 → P02 → P02a → P03 → P03a → P04 → P04a → P05 → P05a`),
-with P03a, P04 and P04a implemented, **P05 (rendering quality)** is the next eligible frontier,
+Per the computed topological order (`P00 → P01 → P02 → P02a → P03 → P03a → P04 → P05 → P05a`),
+with P03a and P04 implemented, **P05 (rendering quality)** is the next eligible frontier,
 followed by **P05a (crowd animation PoC)** — a hard gate before any P12–P16/P19 production baking.
 
 ---
@@ -255,6 +240,6 @@ followed by **P05a (crowd animation PoC)** — a hard gate before any P12–P16/
 
 ## Next eligible patches
 
-مع إنجاز P03a/P04/P04a، وP05 جزئياً، ودعم P05a (البنية التحتية) — الخطوة الوحيدة المتبقية لـ P05a
+مع إنجاز P03a/P04، وP05 جزئياً، ودعم P05a (البنية التحتية) — الخطوة الوحيدة المتبقية لـ P05a
 هي **جلسة قياس على GPU حقيقي** تُنتج `VALID_EVIDENCE` ثم تسجّل `ADR-P05a-001`. تبقى P12–P16/P19
 مغلقة حتى ذلك الحين، وP05 (خط الأساس المادي/المراجعة البصرية) يبقى OPEN.

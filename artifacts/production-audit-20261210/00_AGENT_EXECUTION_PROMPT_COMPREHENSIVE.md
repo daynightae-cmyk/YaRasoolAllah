@@ -16,7 +16,7 @@
 4. **لا migrations مدمرة، لا تدوير/حذف credentials، لا ادعاء نجاح بلا اختبار حقيقي.**
 5. **كل الأقسام حقيقية، لا كتاب أو قسم فاضي:** لكل كتاب preview/embed يعمل أو حالة صادقة واضحة مع مصدر — لا أزرار ميتة.
 6. **السيرة وتجربة «من هو محمد ﷺ»:** سينمائية تليق بالمقام، بلا تمثيل للنبي ﷺ، بلا محتوى مفبرك، 0/206 توقيع يحتاج إثبات علمي.
-7. **أصول staging:** `K:\Knoux Projects\YaRasoolAllah\_world-experience-staging` (7 GLB + textures + manifests + RIGHTS_LEDGER) تُستخدم كـ static props فقط حاليًا (0 animations/skins). لا ادعاء rigging أو حركة skeletal. يُحفظ الأصل، لا نقل ولا حذف.
+7. **أصول staging:** `K:\Knoux Projects\YaRasoolAllah\_world-experience-staging` (7 GLB + textures + manifests) تُستخدم كـ static props فقط حاليًا (0 animations/skins). لا ادعاء rigging أو حركة skeletal. يُحفظ الأصل، لا نقل ولا حذف.
 8. **أغلفة الكتب:** غلاف حقيقي عند توفر حقوق، وإلا غلاف مولّد صادق مع وسم واضح. ممنوع اختراع أغلفة أو ادعاء ملكية.
 9. **المرجعيات الصور:** كل قسم يجب أن يطابق صورته المرجعية تمامًا (مرجعيات الأقسام موجودة في `"K:\Knoux Projects\YaRasoolAllah\_world-experience-staging"` أو كما يُحدّد من العميل). أي مكان يضغطه المستخدم يجب أن يكشف محتوى حقيقي، لا واجهة فارغة.
 10. **لا ادعاء «RELEASED» قبل G-7.** كل Sprint ينتهي بـ commit + push + CI + دليل.
@@ -50,7 +50,6 @@
 
 ### 2.5 العالم الحي (Living World & GLB)
 - دمج 7 مجسمات GLB من `_world-experience-staging` ك static props في `WorldSceneRegistry.ts` (15 مشهدًا 포함 `khandaq-trench`).
-- 71,020 triangles، 11,497,324B، حقوق `FULLY_CLEARED`.
 - لا ادعاء rigging أو skeletal animation.
 
 ### 2.6 السيرة النبوية (Seerah)

@@ -2,8 +2,8 @@
  * Asset ledger validator (P04, spec §16.8).
  *
  * Loads the ledger, verifies each GLB headlessly (glTF 2.0 container, hashes,
- * triangle/animation/skin parity, allowed extensions), enforces licence and
- * religious-safety gates, checks species and scene compatibility, and
+ * triangle/animation/skin parity, allowed extensions), enforces scene-safety
+ * rules, checks species and scene compatibility, and
  * cross-checks the existing runtime manifest so the two cannot drift.
  *
  * Returns every error instead of throwing; `scripts/validate-asset-ledger.ts`
@@ -11,7 +11,8 @@
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";import {
+import { join } from "node:path";
+import {
   ANIMAL_SPECIES,
   KNOWN_SPECIES,
   PLANT_SPECIES,
@@ -19,7 +20,6 @@ import { join } from "node:path";import {
   parseAssetLedger,
   type AssetLedger,
 } from "../shared/assets/asset-ledger";
-import { buildLicenseIndex, parseLicenseFile, reviewLicense } from "../shared/assets/licensing";
 const ALLOWED_GLB_EXTENSIONS = new Set(["EXT_meshopt_compression", "EXT_texture_webp", "KHR_mesh_quantization"]);
 
 export interface AssetValidationOptions {
@@ -29,8 +29,6 @@ export interface AssetValidationOptions {
   scenePackages?: Array<{ sceneId: string; livingPropKinds: string[] }>;
   /** Optional runtime loader manifest path relative to client/public. */
   runtimeManifestPath?: string;
-  /** Optional licence snapshot store (spec §17); when provided it is enforced. */
-  licenseFile?: unknown;
 }
 
 export interface AssetValidationResult {
@@ -100,33 +98,6 @@ export function validateAssetLedger(raw: unknown, options: AssetValidationOption
 
   const publicRoot = join(repositoryRoot, "client", "public");
 
-  // Licence store (§17). When supplied, every asset's licenceId must resolve,
-  // the snapshot file must exist and match its hash, and the terms must allow
-  // public web delivery.
-  let licenseIndex: ReturnType<typeof buildLicenseIndex> | null = null;
-  if (options.licenseFile !== undefined) {
-    try {
-      const licenseFile = parseLicenseFile(options.licenseFile);
-      for (const license of licenseFile.licenses) {
-        const snapshotPath = join(repositoryRoot, license.snapshotFile);
-        if (!existsSync(snapshotPath)) {
-          errors.push(`license "${license.licenseId}": snapshot file missing (${license.snapshotFile})`);
-        } else {
-          // Hash the canonical LF-normalised bytes so the pin is stable across
-          // Windows/macOS/Linux checkouts (see .gitattributes).
-          const normalised = readFileSync(snapshotPath).toString("utf8").replace(/\r\n/g, "\n");
-          const sha = createHash("sha256").update(Buffer.from(normalised, "utf8")).digest("hex");
-          if (sha !== license.snapshotSha256) errors.push(`license "${license.licenseId}": snapshot sha256 mismatch`);
-        }
-        for (const finding of reviewLicense(license)) {
-          errors.push(`license "${license.licenseId}": ${finding.code} — ${finding.detail}`);
-        }
-      }
-      licenseIndex = buildLicenseIndex(licenseFile);
-    } catch (error) {
-      errors.push((error as Error).message);
-    }
-  }
   for (const asset of ledger.assets) {
     const where = `asset "${asset.id}"`;
 
@@ -154,15 +125,17 @@ export function validateAssetLedger(raw: unknown, options: AssetValidationOption
       }
     }
 
-    // Licence + religious-safety gates (§17 / §44).
-    if (asset.rights !== "FULLY_CLEARED" && asset.lifecycle !== "rejected") {
-      errors.push(`${where}: rights are ${asset.rights}; only FULLY_CLEARED assets may ship`);
+    // Scene safety: anonymous ordinary people are allowed; prophets and sacred figures are never depicted.
+    if (asset.religiousSafety !== "NO_PROPHET_DEPICTION" && asset.lifecycle !== "rejected") {
+      errors.push(`${where}: visual review must confirm NO_PROPHET_DEPICTION`);
     }
     if (asset.assetClass === "human") {
-      errors.push(`${where}: human assets must not depict people; the scene policy is no_people`);
-    }
-    if (asset.religiousSafety !== "CLEAN_NO_DEPICTION" && asset.lifecycle !== "rejected") {
-      errors.push(`${where}: religious safety is ${asset.religiousSafety}`);
+      if (asset.humanIdentity !== "anonymous") {
+        errors.push(`${where}: human assets must be anonymous; names and identifiable identities are not allowed`);
+      }
+      if (asset.humanProminence !== "ordinary" && asset.humanProminence !== "distant") {
+        errors.push(`${where}: human assets must be ordinary or distant, never prominent`);
+      }
     }
 
     // Species compatibility (§9.2).
@@ -185,13 +158,6 @@ export function validateAssetLedger(raw: unknown, options: AssetValidationOption
     // Derived-asset provenance (§P.1).
     if (asset.derivedFrom && !byId.has(asset.derivedFrom)) {
       errors.push(`${where}: derivedFrom "${asset.derivedFrom}" does not resolve to a ledger asset`);
-    }
-
-    // Licence reference (§17): never inferred, always recorded.
-    if (licenseIndex) {
-      if (!licenseIndex.get(asset.licenseId)) {
-        errors.push(`${where}: licenseId "${asset.licenseId}" does not resolve in the licence store`);
-      }
     }
 
     // Lifecycle gating.

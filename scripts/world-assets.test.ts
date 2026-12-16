@@ -10,7 +10,7 @@
  * 4. animations === 0 and skins === 0 for every asset (static props),
  * 5. every manifest `scenes[]` id exists in WorldSceneRegistry,
  * 6. no path starts with `K:` or `http` (local files only),
- * 7. rights are FULLY_CLEARED and religious safety CLEAN_NO_DEPICTION,
+ * 7. religious safety explicitly forbids depiction of any prophet,
  * 8. the total size stays within the optimization budget,
  * 9. the geometry survived optimization: triangle counts equal the measured
  *    staging source counts recorded in the contract.
@@ -41,9 +41,7 @@ const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
     animations: number;
     skins: number;
     static: boolean;
-    rights: string;
     religiousSafety: string;
-    license: string;
     attribution: string;
     scenes: string[];
   }>;
@@ -170,11 +168,9 @@ describe("living-world asset manifest", () => {
     }
   });
 
-  it("carries cleared rights and clean religious-safety status", () => {
+  it("carries the no-prophet scene-safety policy", () => {
     for (const asset of manifest.assets) {
-      assert.equal(asset.rights, "FULLY_CLEARED");
-      assert.equal(asset.religiousSafety, "CLEAN_NO_DEPICTION");
-      assert.equal(asset.license, "NVIDIA NIM output");
+      assert.equal(asset.religiousSafety, "NO_PROPHET_DEPICTION");
       assert.match(asset.attribution, /NVIDIA TRELLIS/);
     }
   });

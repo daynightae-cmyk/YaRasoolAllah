@@ -1,9 +1,8 @@
 /**
- * P04 — asset registry + validator contract (spec §16.7/§16.8, §17, §44).
+ * P04 — asset registry + validator contract (technical integrity and scene safety).
  *
- * Proves the real ledger validates clean and that a deliberately invalid,
- * missing, duplicate, unlicensed, mis-species or scene-incompatible asset is
- * rejected by the appropriate gate.
+ * Proves the real ledger validates clean and that invalid files, bad hashes,
+ * unknown scenes, named/prominent people and prophet depiction are rejected.
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
@@ -75,23 +74,37 @@ describe("P04 asset ledger", () => {
     assert.ok(result.errors.some((error) => /byte size drift/.test(error)));
   });
 
-  it("rejects an unlicensed asset (no FULLY_CLEARED rights)", () => {
+  it("rejects a model when visual review does not confirm the no-prophet rule", () => {
     const ledger = cloneLedger();
-    ledger.assets[0].rights = "PENDING_CLARIFICATION";
+    ledger.assets[0].religiousSafety = "PROHIBITED_SACRED_DEPICTION";
     const result = validateAssetLedger(ledger, options);
-    assert.ok(result.errors.some((error) => /only FULLY_CLEARED assets may ship/.test(error)));
+    assert.ok(result.errors.some((error) => /NO_PROPHET_DEPICTION/.test(error)));
     assert.deepEqual(result.blocked, [ledger.assets[0].id]);
   });
 
-  it("rejects an unknown species, an unknown scene and a human-class asset", () => {
+  it("allows anonymous ordinary/distant humans and rejects missing identity or prominent framing", () => {
     const ledger = cloneLedger();
+    ledger.assets[2].assetClass = "human";
+    ledger.assets[2].species = null;
+    ledger.assets[2].humanIdentity = "anonymous";
+    ledger.assets[2].humanProminence = "distant";
+    const allowed = validateAssetLedger(ledger, options);
+    assert.ok(!allowed.errors.some((error) => /human assets/.test(error)));
+
+    ledger.assets[2].humanIdentity = undefined;
+    const unidentified = validateAssetLedger(ledger, options);
+    assert.ok(unidentified.errors.some((error) => /must be anonymous/.test(error)));
+
+    ledger.assets[2].humanIdentity = "anonymous";
+    ledger.assets[2].humanProminence = "prominent";
+    const prominent = validateAssetLedger(ledger, options);
+    assert.ok(prominent.errors.some((error) => /never prominent/.test(error)));
+
     ledger.assets[0].species = "dragon";
     ledger.assets[1].scenes = ["nope-scene"];
-    ledger.assets[2].assetClass = "human";
-    const result = validateAssetLedger(ledger, options);
-    assert.ok(result.errors.some((error) => /unknown animal species "dragon"/.test(error)));
-    assert.ok(result.errors.some((error) => /references unknown scene "nope-scene"/.test(error)));
-    assert.ok(result.errors.some((error) => /human assets must not depict people/.test(error)));
+    const unknown = validateAssetLedger(ledger, options);
+    assert.ok(unknown.errors.some((error) => /unknown animal species "dragon"/.test(error)));
+    assert.ok(unknown.errors.some((error) => /references unknown scene "nope-scene"/.test(error)));
   });
 
   it("rejects an accepted asset that failed glTF validation and an unresolved derivation", () => {

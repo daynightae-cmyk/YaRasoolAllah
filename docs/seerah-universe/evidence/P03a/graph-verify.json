@@ -1,13 +1,9 @@
-
-> ya-rasool-allah-platform@0.1.0 verify:graph
-> node tools/graph-verify/verify.mjs
-
 {
   "status": "PASS",
   "verification": "LOCALLY_VERIFIED_STRUCTURAL_DAG",
   "semanticStatus": "REVIEW_REQUIRED",
-  "nodeCount": 50,
-  "edgeCount": 123,
+  "nodeCount": 49,
+  "edgeCount": 121,
   "acyclic": true,
   "cycleComponentCount": 0,
   "deterministicTopologicalSort": [
@@ -18,7 +14,6 @@
     "P03",
     "P03a",
     "P04",
-    "P04a",
     "P05",
     "P05a",
     "P06",
@@ -174,7 +169,7 @@
     }
   ],
   "inputFile": "docs/seerah-universe/graph/patches.json",
-  "inputFileSha256": "f6ba37ac04ebc62b4354196632cc2d1d3731a9cfd44bac1283ce9b5cb5f4700f",
+  "inputFileSha256": "c8971695abf607bd35633188588a1bdc1f6e16530da0f2d3cb94c74603a1d82f",
   "scriptSha256": "263ff69ef6ee990ca89e1aefbaf612e5b3561e66d9b116366eff21dc4302ad3e",
-  "scriptRunAt": "2026-12-15T17:25:19.801Z"
+  "scriptRunAt": "2026-12-16T07:34:48.342Z"
 }
