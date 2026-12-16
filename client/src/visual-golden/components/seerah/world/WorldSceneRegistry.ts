@@ -1753,7 +1753,7 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
   livingProps: [
     { id: "lp-fath-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(14, 2, 30), yaw: 2.4 },
     { id: "lp-fath-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-14, 2, 30), yaw: 0.6 },
-    { id: "lp-fath-camel", kind: "camel-dromedary", position: new THREE.Vector3(34, 2, 52), yaw: 2.4 },
+    { id: "lp-fath-camel", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, 52), yaw: 2.4 },
     { id: "lp-fath-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(44, 2, -28), yaw: 1.2 },
   ],
   life: [
