@@ -56,6 +56,18 @@ const browser = await chromium.launch({
 });
 
 const results = [];
+// A true handset context is required: changing only the viewport does not
+// change matchMedia("(pointer: coarse)") or mount the world's touch controls.
+const mobileContext = await browser.newContext({
+  viewport: { width: 390, height: 844 },
+  deviceScaleFactor: 1,
+  isMobile: true,
+  hasTouch: true,
+  locale: "ar",
+  timezoneId: "Asia/Dubai",
+  colorScheme: "dark",
+});
+
 for (const sceneId of sceneIds) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const page = await context.newPage();
@@ -100,10 +112,43 @@ for (const sceneId of sceneIds) {
       };
     });
     await page.screenshot({ path: `${OUT_DIR}/${sceneId}-desktop.png`, timeout: 30000 });
-    // Mobile viewport pass for responsive evidence.
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForTimeout(1200);
-    await page.screenshot({ path: `${OUT_DIR}/${sceneId}-mobile.png`, timeout: 30000 });
+    // Real handset pass: a new Playwright context enables touch + coarse
+    // pointer before React mounts, so the actual thumb controls are rendered.
+    const mobilePage = await mobileContext.newPage();
+    mobilePage.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(`mobile: ${msg.text()}`); });
+    mobilePage.on("pageerror", (err) => pageErrors.push(`mobile: ${String(err)}`));
+    mobilePage.on("requestfailed", (req) => failedRequests.push(`mobile: ${req.url()} :: ${req.failure()?.errorText ?? ""}`));
+    await mobilePage.goto(`${BASE}/seerah/world?scene=${encodeURIComponent(sceneId)}&diag=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await waitReady(mobilePage);
+    await mobilePage.waitForTimeout(1200);
+    const mobileDiagnostics = await mobilePage.evaluate(() => {
+      const dock = document.querySelector('[data-world-dock="true"]');
+      const rails = dock ? [...dock.querySelectorAll(".dockScenes, .dockViews, .dockLinks")] : [];
+      return {
+        viewport: { width: window.innerWidth, height: window.innerHeight },
+        primaryPointerCoarse: window.matchMedia("(pointer: coarse)").matches,
+        anyPointerCoarse: window.matchMedia("(any-pointer: coarse)").matches,
+        maxTouchPoints: navigator.maxTouchPoints,
+        touchControls: Boolean(document.querySelector('[data-visual="world-touch-controls"]')),
+        movementStick: Boolean(document.querySelector('[data-visual="world-touch-stick"]')),
+        lookSurface: Boolean(document.querySelector('[data-visual="world-touch-look"]')),
+        dockRails: rails.map((element) => ({
+          flexWrap: getComputedStyle(element).flexWrap,
+          overflowX: getComputedStyle(element).overflowX,
+          scrollWidth: element.scrollWidth,
+          clientWidth: element.clientWidth,
+        })),
+      };
+    });
+    if (!mobileDiagnostics.primaryPointerCoarse || !mobileDiagnostics.touchControls
+      || !mobileDiagnostics.movementStick || !mobileDiagnostics.lookSurface) {
+      throw new Error(`true mobile input was not mounted: ${JSON.stringify(mobileDiagnostics)}`);
+    }
+    if (mobileDiagnostics.dockRails.some((rail) => rail.flexWrap !== "nowrap" || rail.overflowX !== "auto")) {
+      throw new Error(`mobile scene dock is not horizontally scrollable: ${JSON.stringify(mobileDiagnostics.dockRails)}`);
+    }
+    await mobilePage.screenshot({ path: `${OUT_DIR}/${sceneId}-mobile.png`, timeout: 30000 });
+    await mobilePage.close();
   } catch (e) {
     error = String(e);
   }
@@ -116,6 +161,7 @@ for (const sceneId of sceneIds) {
   console.log(`${sceneId}: ${error ? `FAIL ${error}` : `ok ${loadMs}ms`} ${s ? `policy=${s.policy} humans=${s.humans} camels=${s.camels} horses=${s.horses} other=${s.otherAnimals} total=${s.total} distant=${s.distantGatheringSilhouettes ?? 0} quality=${s.qualityTier} drawCalls=${s.drawCalls} interactions=${diag.landmarkInteractions}` : ""} errs=${consoleErrors.length + pageErrors.length}`);
   await context.close();
 }
+await mobileContext.close();
 await browser.close();
 
 // Merge with any previous run so a partial re-run (--only) never discards the
