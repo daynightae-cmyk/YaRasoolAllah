@@ -1,356 +1,965 @@
 {
-  "generatedAt": "2026-12-16T09:37:48.284Z",
-  "pipeline": "gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 512 --simplify true",
+  "generatedAt": "2026-12-16T22:29:04.076Z",
+  "pipeline": "gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 512",
   "results": [
     {
       "assetId": "GLB-046",
       "id": "bedouin-tent",
-      "src": "tent_01.glb",
-      "file": "/assets/3d/living-world/incoming/bedouin-tent.glb",
-      "targetHeight": 2.6,
-      "assetClass": "prop",
-      "species": null,
-      "scenes": [
-        "desert-camp",
-        "hijrah-road",
-        "khandaq-trench",
-        "badr-valley",
-        "tabuk-plain",
-        "arafat-plain"
-      ],
-      "sha256": "4bce4ed73120afd135b50e3d3e2510c0f92d90b104201b67b3bced781cf40d6f",
+      "source": "tent_01.glb",
       "sourceSha256": "3b162f6fb73922ffc68c4ce5f342cf6aad6df2952e5f99fbf8eeaccf4bfa918e",
-      "bytes": 399104,
-      "triangles": 5554,
-      "nodes": 1,
-      "meshes": 1,
-      "materials": 5,
-      "textures": 15,
-      "animations": 0,
-      "skins": 0,
-      "extensionsRequired": [
-        "EXT_meshopt_compression",
-        "EXT_texture_webp",
-        "KHR_mesh_quantization"
-      ],
+      "targetHeight": 2.6,
       "before": {
         "bytes": 77651284,
         "triangles": 108458,
         "nodes": 1,
         "meshes": 1,
-        "textures": 20
+        "materials": 5,
+        "textures": 20,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
       },
-      "audit": {
-        "visual": "PASS",
-        "technical": "PASS",
-        "religiousReview": "PASS",
-        "historicalFit": "PASS"
-      }
+      "after": {
+        "bytes": 399104,
+        "triangles": 5554,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 5,
+        "textures": 15,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "4bce4ed73120afd135b50e3d3e2510c0f92d90b104201b67b3bced781cf40d6f",
+      "elapsedMs": 45238,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
     },
     {
       "assetId": "GLB-031",
       "id": "camel-dromedary-lowpoly",
-      "src": "low_poly_golden__desert_camel_3d_model_free.glb",
-      "file": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
-      "targetHeight": 1.85,
-      "assetClass": "animal",
-      "species": "camel-dromedary",
-      "scenes": [
-        "desert-camp",
-        "hijrah-road",
-        "badr-valley",
-        "tabuk-plain",
-        "khayyat-oasis",
-        "khaybar-oasis"
-      ],
-      "sha256": "b6444127d4c0175ea993f222b48ee19433cb6d1c81ad5aece8a4f136e23dcdc5",
+      "source": "low_poly_golden__desert_camel_3d_model_free.glb",
       "sourceSha256": "545fbfd075767ed137ec0ac1ec8f38e364c3a156ee5bb79f0ad80e060a0520f0",
-      "bytes": 268508,
-      "triangles": 14742,
-      "nodes": 1,
-      "meshes": 1,
-      "materials": 1,
-      "textures": 1,
-      "animations": 0,
-      "skins": 0,
-      "extensionsRequired": [
-        "EXT_meshopt_compression",
-        "EXT_texture_webp",
-        "KHR_mesh_quantization"
-      ],
+      "targetHeight": 1.85,
       "before": {
         "bytes": 1974612,
         "triangles": 18903,
         "nodes": 5,
         "meshes": 1,
-        "textures": 1
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
       },
-      "audit": {
-        "visual": "PASS",
-        "technical": "PASS",
-        "religiousReview": "PASS",
-        "historicalFit": "PASS"
-      }
+      "after": {
+        "bytes": 268508,
+        "triangles": 14742,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "b6444127d4c0175ea993f222b48ee19433cb6d1c81ad5aece8a4f136e23dcdc5",
+      "elapsedMs": 5892,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
     },
     {
       "assetId": "GLB-025",
       "id": "black-horse",
-      "src": "horse_3d_model.glb",
-      "file": "/assets/3d/living-world/incoming/black-horse.glb",
-      "targetHeight": 1.65,
-      "assetClass": "animal",
-      "species": "horse",
-      "scenes": [
-        "hijrah-road",
-        "madinah-walk",
-        "badr-valley",
-        "desert-camp",
-        "tabuk-plain",
-        "arafat-plain"
-      ],
-      "sha256": "e702b1e1264e8e1c543dcfb1fb8f3c3a54158c73fc7ff759e5f7dda1a45ffc70",
+      "source": "horse_3d_model.glb",
       "sourceSha256": "d5c2d6b00d2d3532df1ba62fc45cf374dbe19e22f204edb15045dcc6eea3563a",
-      "bytes": 233904,
-      "triangles": 14279,
-      "nodes": 1,
-      "meshes": 1,
-      "materials": 1,
-      "textures": 3,
-      "animations": 0,
-      "skins": 0,
-      "extensionsRequired": [
-        "EXT_meshopt_compression",
-        "EXT_texture_webp",
-        "KHR_mesh_quantization"
-      ],
+      "targetHeight": 1.65,
       "before": {
         "bytes": 24202580,
         "triangles": 342401,
         "nodes": 16,
         "meshes": 4,
-        "textures": 3
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
       },
-      "audit": {
-        "visual": "PASS",
-        "technical": "PASS",
-        "religiousReview": "PASS",
-        "historicalFit": "PASS"
-      }
+      "after": {
+        "bytes": 233904,
+        "triangles": 14279,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "e702b1e1264e8e1c543dcfb1fb8f3c3a54158c73fc7ff759e5f7dda1a45ffc70",
+      "elapsedMs": 8762,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
     },
     {
       "assetId": "GLB-036",
       "id": "oasis-trading-post",
-      "src": "oasis_trading_post.glb",
-      "file": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
-      "targetHeight": 7.5,
-      "assetClass": "architecture",
-      "species": null,
-      "scenes": [
-        "khaybar-oasis",
-        "madinah-walk",
-        "makkah-fath"
-      ],
-      "sha256": "7e4fd573b91e2c276bf4a1ffeba477641e67dbb0e2f7ab948970570cbce3e84d",
+      "source": "oasis_trading_post.glb",
       "sourceSha256": "44e72d5cffe19783d4885b019a9fc8e520e6ac3c7df2cce7550edb2a257ea4b5",
-      "bytes": 474956,
-      "triangles": 23894,
-      "nodes": 1,
-      "meshes": 1,
-      "materials": 1,
-      "textures": 3,
-      "animations": 0,
-      "skins": 0,
-      "extensionsRequired": [
-        "EXT_meshopt_compression",
-        "EXT_texture_webp",
-        "KHR_mesh_quantization"
-      ],
+      "targetHeight": 7.5,
       "before": {
         "bytes": 31648664,
         "triangles": 492170,
         "nodes": 9,
         "meshes": 5,
-        "textures": 3
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
       },
-      "audit": {
-        "visual": "PASS",
-        "technical": "PASS",
-        "religiousReview": "PASS",
-        "historicalFit": "PASS"
-      }
+      "after": {
+        "bytes": 474956,
+        "triangles": 23894,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "7e4fd573b91e2c276bf4a1ffeba477641e67dbb0e2f7ab948970570cbce3e84d",
+      "elapsedMs": 8504,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
     },
     {
       "assetId": "GLB-051",
       "id": "market-stall-carved",
-      "src": "tripo_pbr_model_be454ee2-7ef8-4e95-8c5b-02737fd29d0b.glb",
-      "file": "/assets/3d/living-world/incoming/market-stall-carved.glb",
-      "targetHeight": 2.5,
-      "assetClass": "prop",
-      "species": null,
-      "scenes": [
-        "madinah-walk",
-        "makkah-fath",
-        "makkah-dwellings",
-        "makkah-lanes",
-        "desert-camp"
-      ],
-      "sha256": "675109530c982e93a901c738a3246431db06f9a6e71490507c84c65eb0f4d253",
+      "source": "tripo_pbr_model_be454ee2-7ef8-4e95-8c5b-02737fd29d0b.glb",
       "sourceSha256": "a179d4746db781b45110530650893f8870aaefc1a8e60f7bf22c0c1378920b4e",
-      "bytes": 81500,
-      "triangles": 2752,
-      "nodes": 1,
-      "meshes": 1,
-      "materials": 1,
-      "textures": 3,
-      "animations": 0,
-      "skins": 0,
-      "extensionsRequired": [
-        "EXT_meshopt_compression",
-        "EXT_texture_webp",
-        "KHR_mesh_quantization"
-      ],
+      "targetHeight": 2.5,
       "before": {
         "bytes": 80464872,
         "triangles": 1988418,
         "nodes": 1,
         "meshes": 1,
-        "textures": 3
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
       },
-      "audit": {
-        "visual": "PASS",
-        "technical": "PASS",
-        "religiousReview": "PASS",
-        "historicalFit": "PASS"
-      }
+      "after": {
+        "bytes": 81500,
+        "triangles": 2752,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "675109530c982e93a901c738a3246431db06f9a6e71490507c84c65eb0f4d253",
+      "elapsedMs": 113590,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
     },
     {
       "assetId": "GLB-010",
       "id": "arabian-market",
-      "src": "arabian_market.glb",
-      "file": "/assets/3d/living-world/incoming/arabian-market.glb",
-      "targetHeight": 1.9,
-      "assetClass": "prop",
-      "species": null,
-      "scenes": [
-        "madinah-walk",
-        "makkah-fath"
-      ],
-      "sha256": "040bf76241e098ae1907670ab583478879b4eef4638dac21aef8e70cd32079bf",
+      "source": "arabian_market.glb",
       "sourceSha256": "4358d56263920e73f336e463f1877e19e79bca3b3c4dd25025e0c9f3cad4e13c",
-      "bytes": 592392,
-      "triangles": 10968,
-      "nodes": 36,
-      "meshes": 36,
-      "materials": 6,
-      "textures": 15,
-      "animations": 0,
-      "skins": 0,
-      "extensionsRequired": [
-        "EXT_meshopt_compression",
-        "EXT_texture_webp",
-        "KHR_mesh_quantization"
-      ],
+      "targetHeight": 1.9,
       "before": {
         "bytes": 18623500,
         "triangles": 92360,
         "nodes": 1105,
         "meshes": 548,
-        "textures": 15
+        "materials": 6,
+        "textures": 15,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
       },
-      "audit": {
-        "visual": "PASS",
-        "technical": "PASS",
-        "religiousReview": "PASS",
-        "historicalFit": "PASS"
-      }
+      "after": {
+        "bytes": 592392,
+        "triangles": 10968,
+        "nodes": 36,
+        "meshes": 36,
+        "materials": 6,
+        "textures": 15,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "040bf76241e098ae1907670ab583478879b4eef4638dac21aef8e70cd32079bf",
+      "elapsedMs": 6211,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
     },
     {
       "assetId": "GLB-017",
       "id": "desert-rock-formation",
-      "src": "desert_rock_formation_judean_desert_israel.glb",
-      "file": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
-      "targetHeight": 2.6,
-      "assetClass": "prop",
-      "species": null,
-      "scenes": [
-        "desert-camp",
-        "badr-valley",
-        "uhud-mountain",
-        "khaybar-oasis",
-        "hunayn-valley",
-        "tabuk-plain"
-      ],
-      "sha256": "24977a6a6cc34f43ee19bb5c15097a3a2ba05b3549a760bccc1abf73606b9cd4",
+      "source": "desert_rock_formation_judean_desert_israel.glb",
       "sourceSha256": "1290d204ec53f49d1979b16dd6563a522d3a6cfda6bbeeb3ba6cf2e0adffce98",
-      "bytes": 91468,
-      "triangles": 3221,
-      "nodes": 1,
-      "meshes": 1,
-      "materials": 1,
-      "textures": 1,
-      "animations": 0,
-      "skins": 0,
-      "extensionsRequired": [
-        "EXT_meshopt_compression",
-        "EXT_texture_webp",
-        "KHR_mesh_quantization"
-      ],
+      "targetHeight": 2.6,
       "before": {
         "bytes": 11358168,
         "triangles": 359407,
         "nodes": 5,
         "meshes": 3,
-        "textures": 1
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
       },
-      "audit": {
-        "visual": "PASS",
-        "technical": "PASS",
-        "religiousReview": "PASS",
-        "historicalFit": "PASS"
-      }
+      "after": {
+        "bytes": 91468,
+        "triangles": 3221,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "24977a6a6cc34f43ee19bb5c15097a3a2ba05b3549a760bccc1abf73606b9cd4",
+      "elapsedMs": 6139,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
     },
     {
       "assetId": "GLB-003",
       "id": "market-stall-striped",
-      "src": "20261216102124_fa831c2a.glb",
-      "file": "/assets/3d/living-world/incoming/market-stall-striped.glb",
-      "targetHeight": 2.5,
-      "assetClass": "prop",
-      "species": null,
-      "scenes": [
-        "desert-camp",
-        "makkah-fath",
-        "makkah-dwellings",
-        "makkah-lanes"
-      ],
-      "sha256": "4edf4548797fcd20788a744ca1be9a74dd2c74c2b43fac335447bc9d988ab027",
+      "source": "20261216102124_fa831c2a.glb",
       "sourceSha256": "2cae232aa3d488fa63cfbd00ec752b398d41814484dbd2dfb256d8d0f77a10a8",
-      "bytes": 153600,
-      "triangles": 7584,
-      "nodes": 1,
-      "meshes": 1,
-      "materials": 1,
-      "textures": 3,
-      "animations": 0,
-      "skins": 0,
-      "extensionsRequired": [
-        "EXT_meshopt_compression",
-        "EXT_texture_webp",
-        "KHR_mesh_quantization"
-      ],
+      "targetHeight": 2.5,
       "before": {
         "bytes": 60867964,
         "triangles": 1990782,
         "nodes": 1,
         "meshes": 1,
-        "textures": 3
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
       },
-      "audit": {
-        "visual": "PASS",
-        "technical": "PASS",
-        "religiousReview": "PASS",
-        "historicalFit": "PASS"
-      }
+      "after": {
+        "bytes": 153600,
+        "triangles": 7584,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "4edf4548797fcd20788a744ca1be9a74dd2c74c2b43fac335447bc9d988ab027",
+      "elapsedMs": 19932,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-004",
+      "id": "oasis-palm-water",
+      "source": "20261216102338_39c63702.glb",
+      "sourceSha256": "b654b17612c56361b0788ed7d32e46871bec0e9c00f89c6c6c44e78250b4e7cf",
+      "targetHeight": 9,
+      "before": {
+        "bytes": 62017428,
+        "triangles": 1980960,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 308316,
+        "triangles": 19536,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "22c511671f93319642f6a5a001e639a0aa2aa0ee6cf67ee47fd05f48e56c175e",
+      "elapsedMs": 21718,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-006",
+      "id": "horse-rearing",
+      "source": "a_horse_-_rearing_pose_meshy.glb",
+      "sourceSha256": "2676edcfbdc5783a69cd1808e4857eff76810d9e79d434f23b1c9341970be966",
+      "targetHeight": 2.2,
+      "before": {
+        "bytes": 1514932,
+        "triangles": 29999,
+        "nodes": 5,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 75320,
+        "triangles": 3402,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "a1a2803a549a3329614a9ca3d7346e80dad306f70f498e4f10ac5020314aa910",
+      "elapsedMs": 9452,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-007",
+      "id": "rock-singular",
+      "source": "alaskan_cliff_rock_8_free.glb",
+      "sourceSha256": "0b51887834071f5b54cb96bf29925546ed90e7d0430090e4b25b7ebed0583419",
+      "targetHeight": 3.2,
+      "before": {
+        "bytes": 46202372,
+        "triangles": 999996,
+        "nodes": 12,
+        "meshes": 10,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 237240,
+        "triangles": 14768,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "3078e3165020a5a22c4511a6342a9ca00fa28110bc1a7fbb0d103fd8f91928ad",
+      "elapsedMs": 104466,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-012",
+      "id": "camel-trio",
+      "source": "camel_3d_model.glb",
+      "sourceSha256": "8777ba9e2e9b432c737f8197c464d470998cec3693cc94bba060456b4925956f",
+      "targetHeight": 2.1,
+      "before": {
+        "bytes": 88942160,
+        "triangles": 1429270,
+        "nodes": 20,
+        "meshes": 15,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 1580036,
+        "triangles": 109902,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "1fd742da208f08187c8bdfac80900eb5ea284220d71c62aa8005f64ee58a299a",
+      "elapsedMs": 10957,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-013",
+      "id": "camel-single",
+      "source": "camel__3d_model_free.glb",
+      "sourceSha256": "a60a67f5fa1246d42f7c8468c7795f0b560cff510064069b60a7c283eb50516b",
+      "targetHeight": 2,
+      "before": {
+        "bytes": 55272076,
+        "triangles": 923282,
+        "nodes": 12,
+        "meshes": 8,
+        "materials": 1,
+        "textures": 4,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 240708,
+        "triangles": 10394,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 4,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "1afe181a24092a7166844271d21e0d4bc74586c9ab9dca1c53572e4a40971b48",
+      "elapsedMs": 9507,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-015",
+      "id": "horse-chestnut",
+      "source": "chestnut_majesty_horse_3d_model_free.glb",
+      "sourceSha256": "e83d1a1a88dd94763813b64f99f53d8ea498f7ca62e384f7f09affb7c0d57ac0",
+      "targetHeight": 1.7,
+      "before": {
+        "bytes": 50534032,
+        "triangles": 899472,
+        "nodes": 13,
+        "meshes": 9,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 379820,
+        "triangles": 22546,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "48e23f48a7308e6cbb98a743dcbeaa4cafc6310545081e3bd9c739fafb46da50",
+      "elapsedMs": 8592,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-020",
+      "id": "mountain-terrain",
+      "source": "free_mountain.glb",
+      "sourceSha256": "2612349862ee1330ff24e6ddf999e4308aaa2f3523ccaf203bdcfc1e75375a95",
+      "targetHeight": 26,
+      "before": {
+        "bytes": 73665728,
+        "triangles": 1676046,
+        "nodes": 27,
+        "meshes": 25,
+        "materials": 1,
+        "textures": 2,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 4558296,
+        "triangles": 367902,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 2,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "a28b1e505e358f4242ea11ed1d5c6fb1fce6e3fd50ec62af993e7468d2a63ec2",
+      "elapsedMs": 13552,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-021",
+      "id": "stylized-grass",
+      "source": "free_pack_-_stylized_grass.glb",
+      "sourceSha256": "fae949b22c9829da86c8d4815938d47e69e0f2d659abb0149555472a2d2ddd7d",
+      "targetHeight": 0.5,
+      "before": {
+        "bytes": 799416,
+        "triangles": 182,
+        "nodes": 21,
+        "meshes": 9,
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 89252,
+        "triangles": 182,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "82f6eb469aea1f90f005a6cca250cdfb9571531d3d763e0e5130b6d18f94b99a",
+      "elapsedMs": 5479,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-023",
+      "id": "camel-golden",
+      "source": "golden__desert__camel_3d_model_free.glb",
+      "sourceSha256": "ad0ab289a68c37aeeb96269462b6c0726babff4885c8d305934cb4a0eae11f7f",
+      "targetHeight": 2,
+      "before": {
+        "bytes": 39167624,
+        "triangles": 712104,
+        "nodes": 11,
+        "meshes": 7,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 182196,
+        "triangles": 7450,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "e2a8ab218fb85199280bdb2a4d0b29ac1b8fb169d19fb57083d4be92bb70a181",
+      "elapsedMs": 7905,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-024",
+      "id": "lion-golden-far",
+      "source": "golden_lion_3d_model_free.glb",
+      "sourceSha256": "4117ac1528c7a8bd6107738b787cdc5abe49d93e9c9f3f37871a62fd4c02a5aa",
+      "targetHeight": 1.2,
+      "before": {
+        "bytes": 37801956,
+        "triangles": 680782,
+        "nodes": 10,
+        "meshes": 6,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 173136,
+        "triangles": 6716,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 3,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "527228160d3cb842a352ea7b5c4e23eb0330d3ef5fdd97e5d464ee81f2cbfd37",
+      "elapsedMs": 7874,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-026",
+      "id": "horse-piebald",
+      "source": "horse_3d_model_free.glb",
+      "sourceSha256": "88b98c124c7ac5b5c896bb01ae59dce66cc0acdae7cd7a35b4e4fd5e01729933",
+      "targetHeight": 1.7,
+      "before": {
+        "bytes": 67022512,
+        "triangles": 956154,
+        "nodes": 15,
+        "meshes": 10,
+        "materials": 1,
+        "textures": 4,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 1435692,
+        "triangles": 93702,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 4,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "b3ade3e16e09486aad8492331cda46dee420c39d79100df27072939176081fae",
+      "elapsedMs": 32386,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-027",
+      "id": "horse-brown-standing",
+      "source": "horse_free_download.glb",
+      "sourceSha256": "c07e07db5baf317b328515eb9c03a6a7fe7355350a45f60ae088c5b0976b3586",
+      "targetHeight": 1.65,
+      "before": {
+        "bytes": 2243656,
+        "triangles": 28444,
+        "nodes": 7,
+        "meshes": 2,
+        "materials": 2,
+        "textures": 2,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 65768,
+        "triangles": 2148,
+        "nodes": 2,
+        "meshes": 2,
+        "materials": 2,
+        "textures": 2,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "aae80b9fd869d16d7e4811b7e630b9bfa739d1e046236ed8bff17e9d05e1f845",
+      "elapsedMs": 5795,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-028",
+      "id": "horse-trot",
+      "source": "horse_trot.glb",
+      "sourceSha256": "158cac9d7ce6344eef5dcf2134047699172abed3e4d0ae0e0b0639853a46b371",
+      "targetHeight": 1.65,
+      "before": {
+        "bytes": 7216220,
+        "triangles": 20784,
+        "nodes": 11,
+        "meshes": 2,
+        "materials": 2,
+        "textures": 3,
+        "animations": 1,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 299580,
+        "triangles": 2100,
+        "nodes": 2,
+        "meshes": 2,
+        "materials": 2,
+        "textures": 3,
+        "animations": 1,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "f663a7be49ce780777175b2c8b3981ab3cd3e8c2e187dc13574f15afded03545",
+      "elapsedMs": 7252,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-030",
+      "id": "palm-coconut",
+      "source": "low_poly_coconut_palm_tree_3d_model_free.glb",
+      "sourceSha256": "dac9328cbb11695798654cd17ecb50c42af606ee22b1172cc297f38f348ac344",
+      "targetHeight": 7,
+      "before": {
+        "bytes": 1866248,
+        "triangles": 12997,
+        "nodes": 5,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 199492,
+        "triangles": 7218,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "176b1b89a6479f072d184d0fa2456f85f917778222d00d880158c6ed10c9ce8d",
+      "elapsedMs": 5544,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-040",
+      "id": "pottery-jars",
+      "source": "potten.glb",
+      "sourceSha256": "b960bcb28177c20aa008ad66d8ab246395241187f1b4c47e1fe7c90d7a3d7922",
+      "targetHeight": 0.8,
+      "before": {
+        "bytes": 25628,
+        "triangles": 709,
+        "nodes": 4,
+        "meshes": 3,
+        "materials": 1,
+        "textures": 0,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 6904,
+        "triangles": 681,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 0,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "b3916521bec3c53fad9b89f6a11d14c3b9749d24e5a89c54f62767ea699e47ef",
+      "elapsedMs": 5451,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-044",
+      "id": "rugged-mountain",
+      "source": "rugged_mountain_landscape.glb",
+      "sourceSha256": "693ae2f160c8af2bf8894a374e88be39f7945510a55ac63dc5ce8c7320e06ff5",
+      "targetHeight": 22,
+      "before": {
+        "bytes": 50539536,
+        "triangles": 581385,
+        "nodes": 10,
+        "meshes": 6,
+        "materials": 1,
+        "textures": 4,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 196492,
+        "triangles": 5310,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 4,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "94968bc8b3f592d20cdaac9c5c5a75e7d625f0552affaa505227e90cccb2da1e",
+      "elapsedMs": 8967,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-045",
+      "id": "stone-piles",
+      "source": "stones.glb",
+      "sourceSha256": "ee2263de6e895f9ccc224405891719c489f12c56dac56a34a48573065a87d83b",
+      "targetHeight": 0.9,
+      "before": {
+        "bytes": 25616,
+        "triangles": 452,
+        "nodes": 5,
+        "meshes": 4,
+        "materials": 1,
+        "textures": 0,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "after": {
+        "bytes": 5972,
+        "triangles": 312,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 0,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "159a9fc41f4cf46bbf8e5cb433d4781aac512aa9a459de01e243f20dec513fd9",
+      "elapsedMs": 5493,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
+    },
+    {
+      "assetId": "GLB-009",
+      "id": "mud-house-arab",
+      "source": "arab_house.glb",
+      "before": {
+        "bytes": 52964,
+        "triangles": 750,
+        "nodes": 3,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "ok": false,
+      "error": "Command failed: npx --yes @gltf-transform/cli@4.5.1 optimize client/public/assets/3d/living-world/incoming/_sanitized/mud-house-arab.glb client/public/assets/3d/living-world/incoming/mud-house-arab.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify true --simplify-error 0.004"
+    },
+    {
+      "assetId": "GLB-029",
+      "id": "mud-house-square",
+      "source": "Low Poly Afghanistan House_fbx.glb",
+      "before": {
+        "bytes": 366252,
+        "triangles": 6183,
+        "nodes": 2,
+        "meshes": 1,
+        "materials": 6,
+        "textures": 6,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": []
+      },
+      "ok": false,
+      "error": "Command failed: npx --yes @gltf-transform/cli@4.5.1 optimize client/public/assets/3d/living-world/incoming/_sanitized/mud-house-square.glb client/public/assets/3d/living-world/incoming/mud-house-square.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify true --simplify-error 0.004"
     }
   ]
 }

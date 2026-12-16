@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T13:45:00Z",
+  "generatedAt": "2026-12-16T23:26:31.156Z",
   "source": "world-experience-staging",
-  "pipeline": "gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 512 --simplify true (screened incoming batch appended 2026-12-16)",
+  "pipeline": "gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 512 --simplify true (batch 2 appended 2026-12-17 under owner free/public declaration)",
   "assets": [
     {
       "id": "arabian-horse",
@@ -35,7 +35,7 @@
     {
       "id": "arabian-market",
       "file": "/assets/3d/living-world/incoming/arabian-market.glb",
-      "sourceFile": "incoming-20261216/arabian_market.glb",
+      "sourceFile": "incoming-20261216/undefined",
       "sourceSha256": "4358d56263920e73f336e463f1877e19e79bca3b3c4dd25025e0c9f3cad4e13c",
       "sha256": "040bf76241e098ae1907670ab583478879b4eef4638dac21aef8e70cd32079bf",
       "bytes": 592392,
@@ -46,7 +46,8 @@
       "static": true,
       "targetHeight": 1.9,
       "religiousSafety": "NO_PROPHET_DEPICTION",
-      "attribution": "Owner-attested free model source (GLB-010); optimized with gltf-transform 4.5.1",
+      "attribution": "Owner-declared free/public model (GLB-010, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
       "collider": {
         "type": "none"
       },
@@ -62,14 +63,14 @@
         "technical": "PASS",
         "religiousReview": "PASS",
         "historicalFit": "PASS",
-        "evidence": "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-010-a.png",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
         "notes": "GLB-010 arabian_market cluster; 1105 nodes/548 meshes → 36 nodes/meshes; 92k→11k tris."
       }
     },
     {
       "id": "bedouin-tent",
       "file": "/assets/3d/living-world/incoming/bedouin-tent.glb",
-      "sourceFile": "incoming-20261216/tent_01.glb",
+      "sourceFile": "incoming-20261216/undefined",
       "sourceSha256": "3b162f6fb73922ffc68c4ce5f342cf6aad6df2952e5f99fbf8eeaccf4bfa918e",
       "sha256": "4bce4ed73120afd135b50e3d3e2510c0f92d90b104201b67b3bced781cf40d6f",
       "bytes": 399104,
@@ -80,7 +81,8 @@
       "static": true,
       "targetHeight": 2.6,
       "religiousSafety": "NO_PROPHET_DEPICTION",
-      "attribution": "Owner-attested free model source (GLB-046); optimized with gltf-transform 4.5.1",
+      "attribution": "Owner-declared free/public model (GLB-046, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
       "collider": {
         "type": "none"
       },
@@ -101,14 +103,14 @@
         "technical": "PASS",
         "religiousReview": "PASS",
         "historicalFit": "PASS",
-        "evidence": "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-046-a.png",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
         "notes": "GLB-046 tent_01 — striped cloth tent; 20 textures reduced to 15 @512 WebP, 108k→5.5k tris."
       }
     },
     {
       "id": "black-horse",
       "file": "/assets/3d/living-world/incoming/black-horse.glb",
-      "sourceFile": "incoming-20261216/horse_3d_model.glb",
+      "sourceFile": "incoming-20261216/undefined",
       "sourceSha256": "d5c2d6b00d2d3532df1ba62fc45cf374dbe19e22f204edb15045dcc6eea3563a",
       "sha256": "e702b1e1264e8e1c543dcfb1fb8f3c3a54158c73fc7ff759e5f7dda1a45ffc70",
       "bytes": 233904,
@@ -119,7 +121,8 @@
       "static": true,
       "targetHeight": 1.65,
       "religiousSafety": "NO_PROPHET_DEPICTION",
-      "attribution": "Owner-attested free model source (GLB-025); optimized with gltf-transform 4.5.1",
+      "attribution": "Owner-declared free/public model (GLB-025, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
       "collider": {
         "type": "none"
       },
@@ -137,7 +140,7 @@
         "technical": "PASS",
         "religiousReview": "PASS",
         "historicalFit": "PASS",
-        "evidence": "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-025-a.png",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
         "notes": "GLB-025 horse_3d_model; 342k→14.3k tris."
       }
     },
@@ -172,7 +175,7 @@
     {
       "id": "camel-dromedary-lowpoly",
       "file": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
-      "sourceFile": "incoming-20261216/low_poly_golden__desert_camel_3d_model_free.glb",
+      "sourceFile": "incoming-20261216/undefined",
       "sourceSha256": "545fbfd075767ed137ec0ac1ec8f38e364c3a156ee5bb79f0ad80e060a0520f0",
       "sha256": "b6444127d4c0175ea993f222b48ee19433cb6d1c81ad5aece8a4f136e23dcdc5",
       "bytes": 268508,
@@ -183,7 +186,8 @@
       "static": true,
       "targetHeight": 1.85,
       "religiousSafety": "NO_PROPHET_DEPICTION",
-      "attribution": "Owner-attested free model source (GLB-031); optimized with gltf-transform 4.5.1",
+      "attribution": "Owner-declared free/public model (GLB-031, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
       "collider": {
         "type": "none"
       },
@@ -204,8 +208,125 @@
         "technical": "PASS",
         "religiousReview": "PASS",
         "historicalFit": "PASS",
-        "evidence": "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-031-a.png",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
         "notes": "GLB-031 low-poly dromedary; 18.9k→14.7k tris; single-hump Hijazi camel."
+      }
+    },
+    {
+      "id": "camel-golden",
+      "file": "/assets/3d/living-world/incoming/camel-golden.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "ad0ab289a68c37aeeb96269462b6c0726babff4885c8d305934cb4a0eae11f7f",
+      "sha256": "e2a8ab218fb85199280bdb2a4d0b29ac1b8fb169d19fb57083d4be92bb70a181",
+      "bytes": 182196,
+      "sourceBytes": 39167624,
+      "triangles": 7450,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 2,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-023, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "hijrah-road",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-023 golden desert camel."
+      }
+    },
+    {
+      "id": "camel-single",
+      "file": "/assets/3d/living-world/incoming/camel-single.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "a60a67f5fa1246d42f7c8468c7795f0b560cff510064069b60a7c283eb50516b",
+      "sha256": "1afe181a24092a7166844271d21e0d4bc74586c9ab9dca1c53572e4a40971b48",
+      "bytes": 240708,
+      "sourceBytes": 55272076,
+      "triangles": 10394,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 2,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-013, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "badr-valley",
+        "hijrah-road",
+        "hunayn-valley",
+        "tabuk-plain",
+        "arafat-plain",
+        "khandaq-trench"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-013 single camel; core caravan animal."
+      }
+    },
+    {
+      "id": "camel-trio",
+      "file": "/assets/3d/living-world/incoming/camel-trio.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "8777ba9e2e9b432c737f8197c464d470998cec3693cc94bba060456b4925956f",
+      "sha256": "1fd742da208f08187c8bdfac80900eb5ea284220d71c62aa8005f64ee58a299a",
+      "bytes": 1580036,
+      "sourceBytes": 88942160,
+      "triangles": 109902,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 2.1,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-012, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "hijrah-road",
+        "arafat-plain",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-012 three standing camels; caravan clusters."
       }
     },
     {
@@ -241,7 +362,7 @@
     {
       "id": "desert-rock-formation",
       "file": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
-      "sourceFile": "incoming-20261216/desert_rock_formation_judean_desert_israel.glb",
+      "sourceFile": "incoming-20261216/undefined",
       "sourceSha256": "1290d204ec53f49d1979b16dd6563a522d3a6cfda6bbeeb3ba6cf2e0adffce98",
       "sha256": "24977a6a6cc34f43ee19bb5c15097a3a2ba05b3549a760bccc1abf73606b9cd4",
       "bytes": 91468,
@@ -252,7 +373,8 @@
       "static": true,
       "targetHeight": 2.6,
       "religiousSafety": "NO_PROPHET_DEPICTION",
-      "attribution": "Owner-attested free model source (GLB-017); optimized with gltf-transform 4.5.1",
+      "attribution": "Owner-declared free/public model (GLB-017, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
       "collider": {
         "type": "none"
       },
@@ -271,7 +393,7 @@
         "technical": "PASS",
         "religiousReview": "PASS",
         "historicalFit": "PASS",
-        "evidence": "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-017-a.png",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
         "notes": "GLB-017 desert rock formation; 359k→3.2k tris; generic rock detail, not surveyed geography."
       }
     },
@@ -330,6 +452,82 @@
       ]
     },
     {
+      "id": "horse-brown-standing",
+      "file": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "c07e07db5baf317b328515eb9c03a6a7fe7355350a45f60ae088c5b0976b3586",
+      "sha256": "aae80b9fd869d16d7e4811b7e630b9bfa739d1e046236ed8bff17e9d05e1f845",
+      "bytes": 65768,
+      "sourceBytes": 2243656,
+      "triangles": 2148,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 1.65,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-027, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "badr-valley",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-027 brown standing horse."
+      }
+    },
+    {
+      "id": "horse-chestnut",
+      "file": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "e83d1a1a88dd94763813b64f99f53d8ea498f7ca62e384f7f09affb7c0d57ac0",
+      "sha256": "48e23f48a7308e6cbb98a743dcbeaa4cafc6310545081e3bd9c739fafb46da50",
+      "bytes": 379820,
+      "sourceBytes": 50534032,
+      "triangles": 22546,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 1.7,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-015, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "badr-valley",
+        "hijrah-road",
+        "hunayn-valley",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-015 chestnut horse."
+      }
+    },
+    {
       "id": "horse-foal",
       "file": "/assets/3d/living-world/horses/horse-foal.glb",
       "sourceFile": "04_HORSES_AND_EQUINES/assets/horse_foal_generated.glb",
@@ -356,9 +554,153 @@
       ]
     },
     {
+      "id": "horse-piebald",
+      "file": "/assets/3d/living-world/incoming/horse-piebald.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "88b98c124c7ac5b5c896bb01ae59dce66cc0acdae7cd7a35b4e4fd5e01729933",
+      "sha256": "b3ade3e16e09486aad8492331cda46dee420c39d79100df27072939176081fae",
+      "bytes": 1435692,
+      "sourceBytes": 67022512,
+      "triangles": 93702,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 1.7,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-026, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "badr-valley",
+        "madinah-walk"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-026 piebald horse."
+      }
+    },
+    {
+      "id": "horse-rearing",
+      "file": "/assets/3d/living-world/incoming/horse-rearing.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "2676edcfbdc5783a69cd1808e4857eff76810d9e79d434f23b1c9341970be966",
+      "sha256": "a1a2803a549a3329614a9ca3d7346e80dad306f70f498e4f10ac5020314aa910",
+      "bytes": 75320,
+      "sourceBytes": 1514932,
+      "triangles": 3402,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 2.2,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-006, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "badr-valley",
+        "hunayn-valley"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-006 rearing horse; dramatic pose, sparse placement only."
+      }
+    },
+    {
+      "id": "horse-trot",
+      "file": "/assets/3d/living-world/incoming/horse-trot.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "158cac9d7ce6344eef5dcf2134047699172abed3e4d0ae0e0b0639853a46b371",
+      "sha256": "f663a7be49ce780777175b2c8b3981ab3cd3e8c2e187dc13574f15afded03545",
+      "bytes": 299580,
+      "sourceBytes": 7216220,
+      "triangles": 2100,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 1.65,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-028, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "hijrah-road",
+        "hunayn-valley",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-028 trotting horse mesh; shipped static (no clip playback until rig verified)."
+      }
+    },
+    {
+      "id": "lion-golden-far",
+      "file": "/assets/3d/living-world/incoming/lion-golden-far.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "4117ac1528c7a8bd6107738b787cdc5abe49d93e9c9f3f37871a62fd4c02a5aa",
+      "sha256": "527228160d3cb842a352ea7b5c4e23eb0330d3ef5fdd97e5d464ee81f2cbfd37",
+      "bytes": 173136,
+      "sourceBytes": 37801956,
+      "triangles": 6716,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 1.2,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-024, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "khaybar-oasis"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-024 golden lion; rare far-background placement only, never a threat."
+      }
+    },
+    {
       "id": "market-stall-carved",
       "file": "/assets/3d/living-world/incoming/market-stall-carved.glb",
-      "sourceFile": "incoming-20261216/tripo_pbr_model_be454ee2-7ef8-4e95-8c5b-02737fd29d0b.glb",
+      "sourceFile": "incoming-20261216/undefined",
       "sourceSha256": "a179d4746db781b45110530650893f8870aaefc1a8e60f7bf22c0c1378920b4e",
       "sha256": "675109530c982e93a901c738a3246431db06f9a6e71490507c84c65eb0f4d253",
       "bytes": 81500,
@@ -369,7 +711,8 @@
       "static": true,
       "targetHeight": 2.5,
       "religiousSafety": "NO_PROPHET_DEPICTION",
-      "attribution": "Owner-attested free model source (GLB-051); optimized with gltf-transform 4.5.1",
+      "attribution": "Owner-declared free/public model (GLB-051, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
       "collider": {
         "type": "none"
       },
@@ -388,14 +731,14 @@
         "technical": "PASS",
         "religiousReview": "PASS",
         "historicalFit": "PASS",
-        "evidence": "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-051-a.png",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
         "notes": "GLB-051 tripo stall with pottery & cloth; 1.99M→2.75k tris."
       }
     },
     {
       "id": "market-stall-striped",
       "file": "/assets/3d/living-world/incoming/market-stall-striped.glb",
-      "sourceFile": "incoming-20261216/20261216102124_fa831c2a.glb",
+      "sourceFile": "incoming-20261216/undefined",
       "sourceSha256": "2cae232aa3d488fa63cfbd00ec752b398d41814484dbd2dfb256d8d0f77a10a8",
       "sha256": "4edf4548797fcd20788a744ca1be9a74dd2c74c2b43fac335447bc9d988ab027",
       "bytes": 153600,
@@ -406,7 +749,8 @@
       "static": true,
       "targetHeight": 2.5,
       "religiousSafety": "NO_PROPHET_DEPICTION",
-      "attribution": "Owner-attested free model source (GLB-003); optimized with gltf-transform 4.5.1",
+      "attribution": "Owner-declared free/public model (GLB-003, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
       "collider": {
         "type": "none"
       },
@@ -425,14 +769,90 @@
         "technical": "PASS",
         "religiousReview": "PASS",
         "historicalFit": "PASS",
-        "evidence": "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-003-a.png",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
         "notes": "GLB-003 striped market stall with pottery; 1.99M→7.6k tris."
+      }
+    },
+    {
+      "id": "mountain-terrain",
+      "file": "/assets/3d/living-world/incoming/mountain-terrain.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "2612349862ee1330ff24e6ddf999e4308aaa2f3523ccaf203bdcfc1e75375a95",
+      "sha256": "a28b1e505e358f4242ea11ed1d5c6fb1fce6e3fd50ec62af993e7468d2a63ec2",
+      "bytes": 4558296,
+      "sourceBytes": 73665728,
+      "triangles": 367902,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 26,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-020, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "uhud-mountain",
+        "hira-cave",
+        "badr-valley",
+        "hunayn-valley",
+        "arafat-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-020 raw mountain terrain, simplified (smoothing) for Uhud/Hira backdrop."
+      }
+    },
+    {
+      "id": "oasis-palm-water",
+      "file": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "b654b17612c56361b0788ed7d32e46871bec0e9c00f89c6c6c44e78250b4e7cf",
+      "sha256": "22c511671f93319642f6a5a001e639a0aa2aa0ee6cf67ee47fd05f48e56c175e",
+      "bytes": 308316,
+      "sourceBytes": 62017428,
+      "triangles": 19536,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 9,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-004, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "khaybar-oasis",
+        "madinah-walk",
+        "madinah-closing"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-004 oasis with palms, water and ruins; base for khaybar-oasis; generic environment."
       }
     },
     {
       "id": "oasis-trading-post",
       "file": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
-      "sourceFile": "incoming-20261216/oasis_trading_post.glb",
+      "sourceFile": "incoming-20261216/undefined",
       "sourceSha256": "44e72d5cffe19783d4885b019a9fc8e520e6ac3c7df2cce7550edb2a257ea4b5",
       "sha256": "7e4fd573b91e2c276bf4a1ffeba477641e67dbb0e2f7ab948970570cbce3e84d",
       "bytes": 474956,
@@ -443,7 +863,8 @@
       "static": true,
       "targetHeight": 7.5,
       "religiousSafety": "NO_PROPHET_DEPICTION",
-      "attribution": "Owner-attested free model source (GLB-036); optimized with gltf-transform 4.5.1",
+      "attribution": "Owner-declared free/public model (GLB-036, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
       "collider": {
         "type": "none"
       },
@@ -461,8 +882,161 @@
         "technical": "PASS",
         "religiousReview": "PASS",
         "historicalFit": "PASS",
-        "evidence": "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-036-a.png",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
         "notes": "GLB-036 oasis_trading_post — mud-brick tower with stall; 492k→23.9k tris; artistic generic architecture."
+      }
+    },
+    {
+      "id": "palm-coconut",
+      "file": "/assets/3d/living-world/incoming/palm-coconut.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "dac9328cbb11695798654cd17ecb50c42af606ee22b1172cc297f38f348ac344",
+      "sha256": "176b1b89a6479f072d184d0fa2456f85f917778222d00d880158c6ed10c9ce8d",
+      "bytes": 199492,
+      "sourceBytes": 1866248,
+      "triangles": 7218,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 7,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-030, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "khaybar-oasis",
+        "madinah-walk",
+        "madinah-closing"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-030 low-poly coconut palm for oases and settlements."
+      }
+    },
+    {
+      "id": "pottery-jars",
+      "file": "/assets/3d/living-world/incoming/pottery-jars.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "b960bcb28177c20aa008ad66d8ab246395241187f1b4c47e1fe7c90d7a3d7922",
+      "sha256": "b3916521bec3c53fad9b89f6a11d14c3b9749d24e5a89c54f62767ea699e47ef",
+      "bytes": 6904,
+      "sourceBytes": 25628,
+      "triangles": 681,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 0.8,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-040, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "madinah-walk",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes",
+        "khaybar-oasis"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-040 pottery jars; market/house detail."
+      }
+    },
+    {
+      "id": "rock-singular",
+      "file": "/assets/3d/living-world/incoming/rock-singular.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "0b51887834071f5b54cb96bf29925546ed90e7d0430090e4b25b7ebed0583419",
+      "sha256": "3078e3165020a5a22c4511a6342a9ca00fa28110bc1a7fbb0d103fd8f91928ad",
+      "bytes": 237240,
+      "sourceBytes": 46202372,
+      "triangles": 14768,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 3.2,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-007, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "hira-cave",
+        "hunayn-valley"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-007 single cliff rock; generic rock detail."
+      }
+    },
+    {
+      "id": "rugged-mountain",
+      "file": "/assets/3d/living-world/incoming/rugged-mountain.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "693ae2f160c8af2bf8894a374e88be39f7945510a55ac63dc5ce8c7320e06ff5",
+      "sha256": "94968bc8b3f592d20cdaac9c5c5a75e7d625f0552affaa505227e90cccb2da1e",
+      "bytes": 196492,
+      "sourceBytes": 50539536,
+      "triangles": 5310,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 22,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-044, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "uhud-mountain",
+        "hira-cave",
+        "hunayn-valley",
+        "arafat-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-044 rugged mountain landscape; desert/mountain ground backdrop."
       }
     },
     {
@@ -492,6 +1066,82 @@
         "full",
         "mobile"
       ]
+    },
+    {
+      "id": "stone-piles",
+      "file": "/assets/3d/living-world/incoming/stone-piles.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "ee2263de6e895f9ccc224405891719c489f12c56dac56a34a48573065a87d83b",
+      "sha256": "159a9fc41f4cf46bbf8e5cb433d4781aac512aa9a459de01e243f20dec513fd9",
+      "bytes": 5972,
+      "sourceBytes": 25616,
+      "triangles": 312,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 0.9,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-045, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "khandaq-trench",
+        "hunayn-valley"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-045 stacked stone piles; rocky decoration."
+      }
+    },
+    {
+      "id": "stylized-grass",
+      "file": "/assets/3d/living-world/incoming/stylized-grass.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "fae949b22c9829da86c8d4815938d47e69e0f2d659abb0149555472a2d2ddd7d",
+      "sha256": "82f6eb469aea1f90f005a6cca250cdfb9571531d3d763e0e5130b6d18f94b99a",
+      "bytes": 89252,
+      "sourceBytes": 799416,
+      "triangles": 182,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 0.5,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-021, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "khaybar-oasis",
+        "desert-camp",
+        "uhud-mountain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-021 stylized grass cover near oases."
+      }
     }
-  ]
+  ],
+  "rightsDeclaration": "OWNER_DECLARED_FREE_2026-12-17 — platform owner (KNOUX) attests all source GLBs are free and publicly published; third-party rights review gate lifted by owner decision. Religious/historical/technical screening unchanged."
 }

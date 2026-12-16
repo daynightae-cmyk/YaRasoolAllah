@@ -2110,36 +2110,43 @@ type ArrivalMix = {
   stall?: number;
   rock?: number;
   house?: number;
+  /** Pottery jars cluster beside stalls/doorways (kisrah detail, ~0.8 m). */
+  pottery?: number;
 };
 
 const ARRIVAL_MIX: Record<string, ArrivalMix> = {
-  "desert-camp": { tent: 2, camel: 3, horse: 2, sheep: 2, goat: 1, donkey: 1, palm: 2, stall: 2, rock: 1 },
+  "desert-camp": { tent: 2, camel: 3, horse: 2, sheep: 2, goat: 1, donkey: 1, palm: 2, stall: 2, rock: 1, pottery: 2 },
   "badr-valley": { tent: 2, camel: 2, horse: 2, sheep: 1, rock: 2 },
   "uhud-mountain": { tent: 1, camel: 2, horse: 1, goat: 2, rock: 2, house: 2 },
   "khandaq-trench": { tent: 2, camel: 2, donkey: 1, rock: 2, house: 3 },
-  "madinah-walk": { palm: 3, camel: 2, donkey: 2, sheep: 2, stall: 3, house: 4 },
+  "madinah-walk": { palm: 3, camel: 2, donkey: 2, sheep: 2, stall: 3, house: 4, pottery: 2 },
   "hijrah-road": { tent: 2, camel: 3, horse: 2, rock: 2 },
-  "khaybar-oasis": { tent: 2, camel: 2, donkey: 2, goat: 3, sheep: 2, palm: 3, stall: 2, house: 2 },
+  "khaybar-oasis": { tent: 2, camel: 2, donkey: 2, goat: 3, sheep: 2, palm: 3, stall: 2, house: 2, pottery: 2 },
   "hunayn-valley": { tent: 2, camel: 3, horse: 2, goat: 2, rock: 2 },
   "tabuk-plain": { tent: 3, camel: 3, horse: 2, rock: 2 },
-  "makkah-fath": { camel: 2, horse: 1, sheep: 2, stall: 2, house: 4, palm: 2 },
-  "makkah-dwellings": { camel: 1, goat: 2, sheep: 2, stall: 2, house: 4, palm: 1 },
-  "makkah-lanes": { donkey: 2, goat: 1, stall: 2, house: 5 },
+  "makkah-fath": { camel: 2, horse: 1, sheep: 2, stall: 2, house: 4, palm: 2, pottery: 2 },
+  "makkah-dwellings": { camel: 1, goat: 2, sheep: 2, stall: 2, house: 4, palm: 1, pottery: 1 },
+  "makkah-lanes": { donkey: 2, goat: 1, stall: 2, house: 5, pottery: 1 },
   "arafat-plain": { tent: 4, camel: 3, sheep: 3, goat: 2, rock: 1 },
   // hira-cave: intentionally absent — sacredQuietRadius 20, no life near the cave.
   // madinah-closing: intentionally absent — backgroundOnly, quiet edge figures.
 };
 
-const ARRIVAL_PROP_KIND: Partial<Record<keyof ArrivalMix, LivingPropKind>> = {
-  tent: "bedouin-tent",
-  camel: "camel-dromedary-lowpoly",
-  horse: "black-horse",
-  sheep: "sheep",
-  goat: "goat",
-  donkey: "donkey",
-  palm: "date-palm",
-  stall: "market-stall-striped",
-  rock: "desert-rock-formation",
+const ARRIVAL_PROP_KINDS: Partial<Record<keyof ArrivalMix, LivingPropKind[]>> = {
+  tent: ["bedouin-tent"],
+  // Rotating breed/colour variety from the rights-cleared manifest (2026-12-17
+  // owner provenance attestation): the same old black horse everywhere read as
+  // a copy-paste world; the caravan now mixes camels and the picket line mixes
+  // coats. camel-trio (a group of three) appears once per rotation cycle.
+  camel: ["camel-dromedary-lowpoly", "camel-single", "camel-golden", "camel-trio"],
+  horse: ["black-horse", "horse-brown-standing", "horse-chestnut", "horse-piebald"],
+  sheep: ["sheep"],
+  goat: ["goat"],
+  donkey: ["donkey"],
+  palm: ["date-palm", "palm-coconut"],
+  stall: ["market-stall-striped", "market-stall-carved"],
+  rock: ["desert-rock-formation", "rock-singular", "stone-piles"],
+  pottery: ["pottery-jars"],
 };
 
 function withArrivalLife(config: WorldSceneConfig): WorldSceneConfig {
@@ -2155,19 +2162,21 @@ function withArrivalLife(config: WorldSceneConfig): WorldSceneConfig {
   const structures = [...(config.structures ?? [])];
   let seq = 0;
   const addProps = (key: keyof ArrivalMix, count: number): void => {
-    const kind = ARRIVAL_PROP_KIND[key];
-    if (!kind) return;
+    const kinds = ARRIVAL_PROP_KINDS[key];
+    if (!kinds || kinds.length === 0) return;
     for (let i = 0; i < count; i += 1) {
       const n = seq++;
+      const kind = kinds[n % kinds.length];
+      const offset = key === "pottery" ? verges[(n + 1) % verges.length] * 5.2 : 0;
       livingProps.push({
         id: `arrival-${config.id}-${key}-${i}`,
         kind,
-        position: new THREE.Vector3(verges[n % verges.length] * propLane(n), 2, spawnZ - propDepth(n)),
+        position: new THREE.Vector3(verges[n % verges.length] * propLane(n) + offset, 2, spawnZ - propDepth(n)),
         yaw: (n * 0.7) % (Math.PI * 2),
       });
     }
   };
-  (["tent", "camel", "horse", "sheep", "goat", "donkey", "palm", "stall", "rock"] as const).forEach((key) => {
+  (["tent", "camel", "horse", "sheep", "goat", "donkey", "palm", "stall", "rock", "pottery"] as const).forEach((key) => {
     addProps(key, mix[key] ?? 0);
   });
   for (let i = 0; i < (mix.house ?? 0); i += 1) {

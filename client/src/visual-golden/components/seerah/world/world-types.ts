@@ -299,7 +299,27 @@ export type LivingPropKind =
   | "market-stall-carved"
   | "arabian-market"
   | "desert-rock-formation"
-  | "market-stall-striped";
+  | "market-stall-striped"
+  // Rights-cleared expansion (2026-12-17 owner provenance attestation):
+  // colour/breed variety for camels and horses, decorated stalls, palms,
+  // pottery and rock detail from the second processed batch.
+  | "camel-golden"
+  | "camel-single"
+  | "camel-trio"
+  | "horse-brown-standing"
+  | "horse-chestnut"
+  | "horse-piebald"
+  | "horse-rearing"
+  | "horse-trot"
+  | "lion-golden-far"
+  | "mountain-terrain"
+  | "oasis-palm-water"
+  | "palm-coconut"
+  | "pottery-jars"
+  | "rock-singular"
+  | "rugged-mountain"
+  | "stone-piles"
+  | "stylized-grass";
 
 export interface WorldLivingPropConfig {
   id: string;
