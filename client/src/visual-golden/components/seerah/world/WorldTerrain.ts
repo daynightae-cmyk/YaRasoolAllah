@@ -1653,7 +1653,59 @@ export function generateWorldTerrain(
       structureGeometries.push(wallShellGeometry, roofSlabGeometry, doorCardGeometry);
     }
 
+    // ---- STATIC STRUCTURE BATCHING ------------------------------------
+    // A settlement of ~25 meshes per house produced thousands of draw calls
+    // per frame. Every ordinary mesh is baked into its parent's world space
+    // and merged by material; the already-instanced outskirts stay untouched.
+    // Colliders were authored before this step and remain identical.
+    const batched = new THREE.Group();
+    batched.name = "batched-settlement";
+    const buckets = new Map<THREE.Material, THREE.BufferGeometry[]>();
+    const batchedGeometries: THREE.BufferGeometry[] = [];
+    for (const root of structures) {
+      root.updateWorldMatrix(true, true);
+      root.traverse((object) => {
+        if (!(object instanceof THREE.Mesh) || object instanceof THREE.InstancedMesh) return;
+        if (Array.isArray(object.material)) return;
+        const source = object.geometry;
+        const geometry = (source.index ? source.toNonIndexed() : source.clone()) as THREE.BufferGeometry;
+        for (const name of Array.from(Object.keys(geometry.attributes))) {
+          if (name !== "position" && name !== "normal" && name !== "uv") geometry.deleteAttribute(name);
+        }
+        if (!geometry.getAttribute("normal")) geometry.computeVertexNormals();
+        if (!geometry.getAttribute("uv")) {
+          const count = geometry.getAttribute("position").count;
+          geometry.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(count * 2), 2));
+        }
+        geometry.applyMatrix4(object.matrixWorld);
+        const list = buckets.get(object.material) ?? [];
+        list.push(geometry);
+        buckets.set(object.material, list);
+      });
+      // Instanced outskirts keep their own draw call and their instance colours.
+      const instanced: THREE.Object3D[] = [];
+      root.traverse((object) => {
+        if (object instanceof THREE.InstancedMesh) instanced.push(object);
+      });
+      for (const mesh of instanced) batched.attach(mesh);
+    }
+    for (const [material, geometries] of buckets) {
+      const merged = mergeGeometries(geometries, false);
+      geometries.forEach((g) => g.dispose());
+      if (!merged) continue;
+      const mesh = new THREE.Mesh(merged, material);
+      mesh.name = `batched-${material.uuid.slice(0, 8)}`;
+      mesh.castShadow = shadowsEnabled;
+      mesh.receiveShadow = true;
+      mesh.frustumCulled = false; // one world-space mesh per material
+      batched.add(mesh);
+      batchedGeometries.push(merged);
+    }
+    structures.length = 0;
+    structures.push(batched);
+
     disposables.push(() => {
+      batchedGeometries.forEach((g) => g.dispose());
       structureGeometries.forEach((g) => g.dispose());
       structureMaterials.forEach((m) => m.dispose());
       mudTexture?.dispose();

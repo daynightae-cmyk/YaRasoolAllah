@@ -189,6 +189,7 @@ describe("Witness Eye audio registry (T-AU-01/06/07/08/12)", () => {
       assert.ok(profile.bed.assetId, `${scene.id} bed asset`);
       const layers = 1 + (profile.humanLayer ? 1 : 0) + profile.emitters.length;
       assert.ok(layers >= 3, `${scene.id} has ${layers} audio layers (needs ≥3 incl. bed)`);
+      assert.ok(profile.texture && profile.texture.gain > 0, `${scene.id} needs a non-positional environmental texture`);
       assert.ok(profile.reverbZones.length === 1, `${scene.id} has exactly one shared reverb zone`);
       assert.ok(profile.emitters.length <= EMITTER_CAPS["desktop-high"], `${scene.id} emitter ceiling`);
     }
@@ -291,6 +292,8 @@ describe("WorldAudio behaviour (T-AU-02/03/04/05/06/07)", () => {
     assert.equal(state.sceneId, "khaybar-oasis");
     const layers = audio.getActiveLayers();
     assert.ok(layers.some((l) => l.layer === "bed" && l.id === "ambience-oasis"));
+    assert.ok(layers.some((l) => l.id === "aud.texture.khaybar-oasis"), "scene-wide texture is audible from entry");
+    assert.ok(layers.length >= 3, `expected ≥3 audible layers at entry, got ${layers.length}`);
     assert.ok(layers.every((l) => l.source === "procedural"));
     audio.dispose();
   });

@@ -95,6 +95,7 @@ export class WorldAudio {
 
   private bed: { source: AudioBufferSourceNode; gain: GainNode; kind: BedKind; assetId: string; baseGain: number } | null = null;
   private humanLayer: { source: AudioBufferSourceNode; gain: GainNode; assetId: string; baseGain: number } | null = null;
+  private textureLayer: { source: AudioBufferSourceNode; gain: GainNode; assetId: string; baseGain: number } | null = null;
   private emitters: EmitterRuntime[] = [];
   private emitterSchedule = new Map<string, ScheduleState>();
 
@@ -404,6 +405,18 @@ export class WorldAudio {
           data[at + j] += (random() * 2 - 1) * env * 0.22;
         }
       }
+    } else if (assetId.startsWith("aud.texture.")) {
+      // Scene-wide environmental texture (non-spatial). Two slow, unrelated
+      // noise bands give air/grit/cloth movement without any pitched material.
+      // Deterministic per scene so a reload sounds the same in the same place.
+      this.lowpassNoise(data, 0.045 + (assetId.length % 5) * 0.006, random);
+      const drift = 0.7 + (assetId.charCodeAt(assetId.length - 1) % 7) * 0.12;
+      const fine = random() * 2 - 1;
+      for (let i = 0; i < length; i++) {
+        const time = t(i);
+        const slow = 0.55 + 0.22 * Math.sin(time * drift + fine) + 0.1 * Math.sin(time * drift * 2.7 + 1.1);
+        data[i] = data[i] * slow * 1.4 + (random() * 2 - 1) * 0.012;
+      }
     } else if (assetId.startsWith("aud.gathering")) {
       // Far crowd/column bed: unintelligible low murmur + soft footfall pulse.
       this.lowpassNoise(data, 0.06, random);
@@ -591,6 +604,11 @@ export class WorldAudio {
       try { this.humanLayer.source.disconnect(); this.humanLayer.gain.disconnect(); } catch { /* ignore */ }
       this.humanLayer = null;
     }
+    if (this.textureLayer) {
+      try { this.textureLayer.source.stop(); } catch { /* ignore */ }
+      try { this.textureLayer.source.disconnect(); this.textureLayer.gain.disconnect(); } catch { /* ignore */ }
+      this.textureLayer = null;
+    }
     for (const e of this.emitters) {
       try { e.source.stop(); } catch { /* ignore */ }
       try { e.source.disconnect(); e.gain.disconnect(); e.panner?.disconnect(); e.send?.disconnect(); } catch { /* ignore */ }
@@ -635,6 +653,20 @@ export class WorldAudio {
         source.start(0);
         this.humanLayer = { source, gain, assetId: profile.humanLayer.assetId, baseGain: profile.humanLayer.gain };
       }
+    }
+
+    // Non-positional environmental texture — always present, quieter than the
+    // bed, and never speech/music. Guarantees an honest third layer at entry.
+    const textureBuffer = profile.texture ? this.getLoopBuffer(profile.texture.assetId) : null;
+    if (textureBuffer && profile.texture) {
+      const source = this.context.createBufferSource();
+      source.buffer = textureBuffer;
+      source.loop = true;
+      const gain = this.context.createGain();
+      gain.gain.value = profile.texture.gain * (this.sensoryReduced ? 0.35 : 0.6);
+      source.connect(gain).connect(this.ambienceGain);
+      source.start(0);
+      this.textureLayer = { source, gain, assetId: profile.texture.assetId, baseGain: profile.texture.gain };
     }
 
     // EMITTERS (loops for human/feature; animals are scheduled one-shots)
@@ -771,6 +803,14 @@ export class WorldAudio {
       const base = this.humanLayer.baseGain * dbToGain(st.masterDb);
       const humanAllowed = !this.sensoryReduced && !st.quietHuman && !this.yielding;
       this.humanLayer.gain.gain.setTargetAtTime(humanAllowed ? base : 0, now, 0.3);
+    }
+    if (this.textureLayer) {
+      const factor = this.sensoryReduced ? 0.35 : 1;
+      this.textureLayer.gain.gain.setTargetAtTime(
+        this.yielding ? 0 : this.textureLayer.baseGain * factor * dbToGain(st.masterDb),
+        now,
+        0.4,
+      );
     }
     for (const e of this.emitters) {
       const dist = Math.hypot(pos.x - e.spec.position[0], pos.z - e.spec.position[2]);
@@ -996,6 +1036,9 @@ export class WorldAudio {
     if (this.bed) layers.push({ id: this.bed.assetId, layer: "bed", gain: Number(this.bed.gain.gain.value.toFixed(3)), source: "procedural" });
     if (this.humanLayer && this.humanLayer.gain.gain.value > 0.005) {
       layers.push({ id: this.humanLayer.assetId, layer: "human", gain: Number(this.humanLayer.gain.gain.value.toFixed(3)), source: "procedural" });
+    }
+    if (this.textureLayer && this.textureLayer.gain.gain.value > 0.005) {
+      layers.push({ id: this.textureLayer.assetId, layer: "feature", gain: Number(this.textureLayer.gain.gain.value.toFixed(3)), source: "procedural" });
     }
     for (const e of this.emitters) {
       if (e.currentGain > 0.005) layers.push({ id: e.spec.assetId, layer: e.spec.layer, gain: Number(e.currentGain.toFixed(3)), source: "procedural" });

@@ -73,6 +73,13 @@ export interface SceneAudioProfile {
   sceneId: string;
   bed: { kind: BedKind; assetId: string; gainDb: number };
   humanLayer: { enabled: boolean; gain: number; radiusMeters: number; assetId: string } | null;
+  /**
+   * Non-positional environmental texture. It is the second half of the
+   * continuous bed (distant insects, grit, cloth or a far crowd tone), so a
+   * visitor hears at least three honest layers from the entry point even
+   * before walking into the range of a point emitter. Never speech or music.
+   */
+  texture: { assetId: string; gain: number } | null;
   emitters: SoundEmitterSpec[];
   reverbZones: ReverbZoneSpec[];
   duckingZones: DuckingZoneSpec[];
@@ -236,6 +243,12 @@ function buildSceneAudioProfile(sceneId: string): SceneAudioProfile {
     sceneId,
     bed: { kind: rule.bed, assetId: BED_ASSET[rule.bed], gainDb: rule.bedGainDb },
     humanLayer: rule.humanGain > 0 ? { enabled: true, gain: rule.humanGain, radiusMeters: rule.humanRadius, assetId: rule.humanAsset } : null,
+    // A quiet, scene-wide environmental texture: grit, cloth or distant air.
+    // It is deliberately non-speech, non-music and lower than the bed.
+    texture: {
+      assetId: `aud.texture.${sceneId}`,
+      gain: sceneId === "hira-cave" ? 0.045 : sceneId === "madinah-closing" ? 0.05 : 0.1,
+    },
     emitters: capped,
     reverbZones,
     duckingZones: ducking,

@@ -1,0 +1,3883 @@
+{
+  "generatedAt": "2026-12-17T16:56:25.930Z",
+  "base": "http://127.0.0.1:3203",
+  "results": [
+    {
+      "sceneId": "arafat-plain",
+      "ok": true,
+      "error": null,
+      "loadMs": 31067,
+      "diag": {
+        "stats": {
+          "humans": 4,
+          "horses": 2,
+          "camels": 3,
+          "otherAnimals": 9,
+          "activeEntities": 18,
+          "visibleEntities": 18,
+          "animatedEntities": 0,
+          "drawCalls": 287,
+          "triangles": 482562,
+          "fps": 2.600780234070221,
+          "frameTimeMs": 384.5,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "camp"
+          ],
+          "developmentFallbacks": 18,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 17,
+          "distantGatheringId": "DISTANT_ARAFAT"
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-arafat-plain",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "arafat-plain",
+          "bedAssetId": "aud.bed.wind_plain",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_plain",
+            "layer": "bed",
+            "gain": 0.4,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_quiet",
+            "layer": "human",
+            "gain": 0.2,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.arafat-plain",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "arafat-plain",
+          "bed": {
+            "kind": "wind-plain",
+            "assetId": "aud.bed.wind_plain",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.2,
+            "radiusMeters": 15,
+            "assetId": "aud.human.murmur_quiet"
+          },
+          "texture": {
+            "assetId": "aud.texture.arafat-plain",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-arafat-plain-palm-3",
+              "sceneId": "arafat-plain",
+              "landmarkId": "lm-arafat-grove",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                34,
+                6,
+                -22
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-arafat-plain-animal-0",
+              "sceneId": "arafat-plain",
+              "landmarkId": "lm-arafat-outcrop",
+              "layer": "animal",
+              "assetId": "aud.animal.sheep_goat",
+              "position": [
+                -34,
+                3,
+                6
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-arafat-plain-animal-2",
+              "sceneId": "arafat-plain",
+              "landmarkId": "lm-arafat-cairn",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                2,
+                3,
+                -4
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-arafat-plain-animal-4",
+              "sceneId": "arafat-plain",
+              "landmarkId": "lm-arafat-grove",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                34,
+                3,
+                -22
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-arafat-plain-rock-1",
+              "sceneId": "arafat-plain",
+              "landmarkId": "lm-arafat-outcrop",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                -34,
+                4,
+                6
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            },
+            {
+              "id": "em-arafat-plain-birds-5",
+              "sceneId": "arafat-plain",
+              "layer": "animal",
+              "assetId": "aud.animal.birds",
+              "position": [
+                26,
+                14,
+                40
+              ],
+              "radiusMeters": 40,
+              "maxDistanceMeters": 90,
+              "attenuation": "linear",
+              "rolloffFactor": 0.5,
+              "baseGain": 0.18,
+              "reverbSend": 0.05,
+              "randomizePitch": 0.1,
+              "schedule": {
+                "minIntervalSec": 6,
+                "maxIntervalSec": 16,
+                "maxConcurrent": 2
+              },
+              "priority": 10
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-arafat-plain",
+              "sceneId": "arafat-plain",
+              "center": [
+                0,
+                4,
+                70
+              ],
+              "radiusMeters": 80,
+              "decaySec": 0.5,
+              "wet": 0.05
+            }
+          ],
+          "duckingZones": [
+            {
+              "id": "duck-lm-arafat-cairn",
+              "sceneId": "arafat-plain",
+              "landmarkId": "lm-arafat-cairn",
+              "center": [
+                2,
+                -4
+              ],
+              "radiusMeters": 12,
+              "gainDb": -5
+            }
+          ],
+          "quietZones": [],
+          "surfaces": {
+            "default": "sand"
+          },
+          "gatheringBedId": "aud.gathering.plain",
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 3
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "badr-valley",
+      "ok": true,
+      "error": null,
+      "loadMs": 79546,
+      "diag": {
+        "stats": {
+          "humans": 0,
+          "horses": 2,
+          "camels": 2,
+          "otherAnimals": 4,
+          "activeEntities": 8,
+          "visibleEntities": 8,
+          "animatedEntities": 4,
+          "drawCalls": 414,
+          "triangles": 288558,
+          "fps": 5.555555555555555,
+          "frameTimeMs": 180,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "camp"
+          ],
+          "developmentFallbacks": 8,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 15,
+          "distantGatheringId": "DISTANT_BADR"
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-badr-desert",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "badr-valley",
+          "bedAssetId": "aud.bed.wind_wadi",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_wadi",
+            "layer": "bed",
+            "gain": 0.54,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_camp",
+            "layer": "human",
+            "gain": 0.01,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.badr-valley",
+            "layer": "feature",
+            "gain": 0.06,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "badr-valley",
+          "bed": {
+            "kind": "wind-wadi",
+            "assetId": "aud.bed.wind_wadi",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.3,
+            "radiusMeters": 16,
+            "assetId": "aud.human.murmur_camp"
+          },
+          "texture": {
+            "assetId": "aud.texture.badr-valley",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-badr-valley-fire-3",
+              "sceneId": "badr-valley",
+              "layer": "feature",
+              "assetId": "aud.feature.fire",
+              "position": [
+                -19,
+                0.5,
+                -6
+              ],
+              "radiusMeters": 12,
+              "maxDistanceMeters": 28,
+              "attenuation": "exponential",
+              "rolloffFactor": 2,
+              "baseGain": 0.4,
+              "reverbSend": 0.06,
+              "priority": 3
+            },
+            {
+              "id": "em-badr-valley-palm-0",
+              "sceneId": "badr-valley",
+              "landmarkId": "lm-badr-grove",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                -26,
+                6,
+                30
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-badr-valley-animal-1",
+              "sceneId": "badr-valley",
+              "landmarkId": "lm-badr-grove",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                -26,
+                3,
+                30
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-badr-valley-rock-2",
+              "sceneId": "badr-valley",
+              "landmarkId": "lm-badr-outcrop",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                26,
+                4,
+                -26
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-badr-valley",
+              "sceneId": "badr-valley",
+              "center": [
+                0,
+                4,
+                48
+              ],
+              "radiusMeters": 64,
+              "decaySec": 1.2,
+              "wet": 0.2
+            }
+          ],
+          "duckingZones": [
+            {
+              "id": "duck-lm-badr-marker",
+              "sceneId": "badr-valley",
+              "landmarkId": "lm-badr-marker",
+              "center": [
+                3,
+                2
+              ],
+              "radiusMeters": 12,
+              "gainDb": -6
+            }
+          ],
+          "quietZones": [],
+          "surfaces": {
+            "default": "gravel"
+          },
+          "gatheringBedId": "aud.gathering.far",
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 4
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "desert-camp",
+      "ok": true,
+      "error": null,
+      "loadMs": 96461,
+      "diag": {
+        "stats": {
+          "humans": 7,
+          "horses": 0,
+          "camels": 0,
+          "otherAnimals": 5,
+          "activeEntities": 12,
+          "visibleEntities": 12,
+          "animatedEntities": 2,
+          "drawCalls": 522,
+          "triangles": 308710,
+          "fps": 2.2655188351328266,
+          "frameTimeMs": 441.3999938964844,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "camp"
+          ],
+          "developmentFallbacks": 12,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 0,
+          "distantGatheringId": null
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-desert",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "desert-camp",
+          "bedAssetId": "aud.bed.wind_desert",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_desert",
+            "layer": "bed",
+            "gain": 0.34,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_camp",
+            "layer": "human",
+            "gain": 0.42,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.desert-camp",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "desert-camp",
+          "bed": {
+            "kind": "wind-desert",
+            "assetId": "aud.bed.wind_desert",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.42,
+            "radiusMeters": 18,
+            "assetId": "aud.human.murmur_camp"
+          },
+          "texture": {
+            "assetId": "aud.texture.desert-camp",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-desert-camp-market-2",
+              "sceneId": "desert-camp",
+              "landmarkId": "lm-camp-market",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                -17,
+                3.5,
+                18
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-desert-camp-fire-10",
+              "sceneId": "desert-camp",
+              "layer": "feature",
+              "assetId": "aud.feature.fire",
+              "position": [
+                2,
+                2.5,
+                16
+              ],
+              "radiusMeters": 12,
+              "maxDistanceMeters": 28,
+              "attenuation": "exponential",
+              "rolloffFactor": 2,
+              "baseGain": 0.4,
+              "reverbSend": 0.06,
+              "priority": 3
+            },
+            {
+              "id": "em-desert-camp-human-0",
+              "sceneId": "desert-camp",
+              "landmarkId": "lm-camp-junction",
+              "layer": "human",
+              "assetId": "aud.human.murmur_camp",
+              "position": [
+                2,
+                3.5,
+                12
+              ],
+              "radiusMeters": 14,
+              "maxDistanceMeters": 28,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.4,
+              "reverbSend": 0.08,
+              "priority": 4
+            },
+            {
+              "id": "em-desert-camp-palm-5",
+              "sceneId": "desert-camp",
+              "landmarkId": "lm-camp-grove",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                26,
+                6,
+                -16
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-desert-camp-animal-1",
+              "sceneId": "desert-camp",
+              "landmarkId": "lm-camp-junction",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                2,
+                3,
+                12
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-desert-camp-animal-3",
+              "sceneId": "desert-camp",
+              "landmarkId": "lm-camp-market",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                -17,
+                3,
+                18
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-desert-camp-animal-6",
+              "sceneId": "desert-camp",
+              "landmarkId": "lm-camp-grove",
+              "layer": "animal",
+              "assetId": "aud.animal.sheep_goat",
+              "position": [
+                26,
+                3,
+                -16
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-desert-camp-rock-7",
+              "sceneId": "desert-camp",
+              "landmarkId": "lm-camp-outcrop",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                -42,
+                4,
+                -12
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-desert-camp",
+              "sceneId": "desert-camp",
+              "center": [
+                0,
+                4,
+                70
+              ],
+              "radiusMeters": 70,
+              "decaySec": 0.6,
+              "wet": 0.06
+            }
+          ],
+          "duckingZones": [],
+          "quietZones": [],
+          "surfaces": {
+            "default": "sand"
+          },
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 4
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "hijrah-road",
+      "ok": true,
+      "error": null,
+      "loadMs": 38553,
+      "diag": {
+        "stats": {
+          "humans": 2,
+          "horses": 3,
+          "camels": 1,
+          "otherAnimals": 4,
+          "activeEntities": 10,
+          "visibleEntities": 10,
+          "animatedEntities": 0,
+          "drawCalls": 498,
+          "triangles": 1010638,
+          "fps": 4.047763685606928,
+          "frameTimeMs": 247.04999542236328,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "caravan"
+          ],
+          "developmentFallbacks": 10,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 7,
+          "distantGatheringId": "DISTANT_HIJRAH"
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-hijrah-desert",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "hijrah-road",
+          "bedAssetId": "aud.bed.wind_night",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_night",
+            "layer": "bed",
+            "gain": 0.36,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_camp",
+            "layer": "human",
+            "gain": 0.3,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.hijrah-road",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "hijrah-road",
+          "bed": {
+            "kind": "wind-night",
+            "assetId": "aud.bed.wind_night",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.3,
+            "radiusMeters": 16,
+            "assetId": "aud.human.murmur_camp"
+          },
+          "texture": {
+            "assetId": "aud.texture.hijrah-road",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-hijrah-road-fire-11",
+              "sceneId": "hijrah-road",
+              "layer": "feature",
+              "assetId": "aud.feature.fire",
+              "position": [
+                -8,
+                2.5,
+                50
+              ],
+              "radiusMeters": 12,
+              "maxDistanceMeters": 28,
+              "attenuation": "exponential",
+              "rolloffFactor": 2,
+              "baseGain": 0.4,
+              "reverbSend": 0.06,
+              "priority": 3
+            },
+            {
+              "id": "em-hijrah-road-human-0",
+              "sceneId": "hijrah-road",
+              "landmarkId": "lm-hijrah-start",
+              "layer": "human",
+              "assetId": "aud.human.murmur_camp",
+              "position": [
+                2,
+                3.5,
+                128
+              ],
+              "radiusMeters": 14,
+              "maxDistanceMeters": 28,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 4
+            },
+            {
+              "id": "em-hijrah-road-human-2",
+              "sceneId": "hijrah-road",
+              "landmarkId": "lm-hijrah-rest",
+              "layer": "human",
+              "assetId": "aud.human.murmur_camp",
+              "position": [
+                -5,
+                3.5,
+                54
+              ],
+              "radiusMeters": 14,
+              "maxDistanceMeters": 28,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 4
+            },
+            {
+              "id": "em-hijrah-road-human-5",
+              "sceneId": "hijrah-road",
+              "landmarkId": "lm-hijrah-quba",
+              "layer": "human",
+              "assetId": "aud.human.murmur_camp",
+              "position": [
+                -10,
+                3.5,
+                -78
+              ],
+              "radiusMeters": 14,
+              "maxDistanceMeters": 28,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 4
+            },
+            {
+              "id": "em-hijrah-road-palm-4",
+              "sceneId": "hijrah-road",
+              "landmarkId": "lm-hijrah-quba",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                -10,
+                6,
+                -78
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-hijrah-road-palm-7",
+              "sceneId": "hijrah-road",
+              "landmarkId": "lm-hijrah-grove-north",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                20,
+                6,
+                110
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-hijrah-road-palm-9",
+              "sceneId": "hijrah-road",
+              "landmarkId": "lm-hijrah-grove-south",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                24,
+                6,
+                -30
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-hijrah-road-animal-1",
+              "sceneId": "hijrah-road",
+              "landmarkId": "lm-hijrah-start",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                2,
+                3,
+                128
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-hijrah-road",
+              "sceneId": "hijrah-road",
+              "center": [
+                0,
+                4,
+                150
+              ],
+              "radiusMeters": 80,
+              "decaySec": 0.5,
+              "wet": 0.05
+            }
+          ],
+          "duckingZones": [],
+          "quietZones": [],
+          "surfaces": {
+            "default": "sand"
+          },
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 4
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "hira-cave",
+      "ok": true,
+      "error": null,
+      "loadMs": 25123,
+      "diag": {
+        "stats": {
+          "humans": 1,
+          "horses": 0,
+          "camels": 0,
+          "otherAnimals": 0,
+          "activeEntities": 1,
+          "visibleEntities": 1,
+          "animatedEntities": 1,
+          "drawCalls": 129,
+          "triangles": 125506,
+          "fps": 5.094243425642398,
+          "frameTimeMs": 196.3000030517578,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "visitor"
+          ],
+          "developmentFallbacks": 1,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 0,
+          "distantGatheringId": null
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-hira-mountain",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "hira-cave",
+          "bedAssetId": "aud.bed.wind_dawn",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_dawn",
+            "layer": "bed",
+            "gain": 0.08,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.hira-cave",
+            "layer": "feature",
+            "gain": 0.04,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.feature.rock_wind",
+            "layer": "feature",
+            "gain": 0.14,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "hira-cave",
+          "bed": {
+            "kind": "wind-dawn",
+            "assetId": "aud.bed.wind_dawn",
+            "gainDb": -6
+          },
+          "humanLayer": null,
+          "texture": {
+            "assetId": "aud.texture.hira-cave",
+            "gain": 0.045
+          },
+          "emitters": [
+            {
+              "id": "em-hira-cave-cave-0",
+              "sceneId": "hira-cave",
+              "landmarkId": "lm-hira-cave",
+              "layer": "feature",
+              "assetId": "aud.feature.cave_echo",
+              "position": [
+                8,
+                3,
+                -15
+              ],
+              "radiusMeters": 6,
+              "maxDistanceMeters": 15,
+              "attenuation": "exponential",
+              "rolloffFactor": 2,
+              "baseGain": 0.16,
+              "reverbSend": 0.3,
+              "priority": 3
+            },
+            {
+              "id": "em-hira-cave-animal-1",
+              "sceneId": "hira-cave",
+              "landmarkId": "lm-hira-outcrop",
+              "layer": "animal",
+              "assetId": "aud.animal.birds",
+              "position": [
+                -9,
+                3,
+                4
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-hira-cave-rock-2",
+              "sceneId": "hira-cave",
+              "landmarkId": "lm-hira-outcrop",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                -9,
+                4,
+                4
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            },
+            {
+              "id": "em-hira-cave-rock-3",
+              "sceneId": "hira-cave",
+              "landmarkId": "lm-hira-marker",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                0,
+                4,
+                27
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            },
+            {
+              "id": "em-hira-cave-birds-4",
+              "sceneId": "hira-cave",
+              "layer": "animal",
+              "assetId": "aud.animal.birds",
+              "position": [
+                26,
+                14,
+                10
+              ],
+              "radiusMeters": 40,
+              "maxDistanceMeters": 90,
+              "attenuation": "linear",
+              "rolloffFactor": 0.5,
+              "baseGain": 0.12,
+              "reverbSend": 0.05,
+              "randomizePitch": 0.1,
+              "schedule": {
+                "minIntervalSec": 6,
+                "maxIntervalSec": 16,
+                "maxConcurrent": 2
+              },
+              "priority": 10
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-hira-cave",
+              "sceneId": "hira-cave",
+              "landmarkId": "lm-hira-cave",
+              "center": [
+                0,
+                4,
+                40
+              ],
+              "radiusMeters": 10,
+              "decaySec": 2.4,
+              "wet": 0.3
+            }
+          ],
+          "duckingZones": [],
+          "quietZones": [
+            {
+              "id": "quiet-hira-cave",
+              "sceneId": "hira-cave",
+              "landmarkId": "lm-hira-cave",
+              "center": [
+                8,
+                -15
+              ],
+              "radiusMeters": 20,
+              "masterDb": -6,
+              "silenceHumanAnimal": true,
+              "muteFootsteps": true,
+              "labelAr": "صمت مُصمَّم داخل 20 م من فتحة الكهف"
+            }
+          ],
+          "surfaces": {
+            "default": "rock"
+          },
+          "defaultGainDb": -6
+        },
+        "landmarkInteractions": 1
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "hunayn-valley",
+      "ok": true,
+      "error": null,
+      "loadMs": 26156,
+      "diag": {
+        "stats": {
+          "humans": 0,
+          "horses": 0,
+          "camels": 0,
+          "otherAnimals": 4,
+          "activeEntities": 4,
+          "visibleEntities": 4,
+          "animatedEntities": 0,
+          "drawCalls": 184,
+          "triangles": 265769,
+          "fps": null,
+          "frameTimeMs": null,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "caravan"
+          ],
+          "developmentFallbacks": 4,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 8,
+          "distantGatheringId": "DISTANT_HUNAYN"
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-hunayn-valley",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "hunayn-valley",
+          "bedAssetId": "aud.bed.wind_wadi",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_wadi",
+            "layer": "bed",
+            "gain": 0.34,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_quiet",
+            "layer": "human",
+            "gain": 0.2,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.hunayn-valley",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "hunayn-valley",
+          "bed": {
+            "kind": "wind-wadi",
+            "assetId": "aud.bed.wind_wadi",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.2,
+            "radiusMeters": 12,
+            "assetId": "aud.human.murmur_quiet"
+          },
+          "texture": {
+            "assetId": "aud.texture.hunayn-valley",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-hunayn-valley-human-4",
+              "sceneId": "hunayn-valley",
+              "landmarkId": "lm-hunayn-cairn",
+              "layer": "human",
+              "assetId": "aud.human.murmur_quiet",
+              "position": [
+                0,
+                3.5,
+                12
+              ],
+              "radiusMeters": 14,
+              "maxDistanceMeters": 28,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.2,
+              "reverbSend": 0.08,
+              "priority": 4
+            },
+            {
+              "id": "em-hunayn-valley-animal-0",
+              "sceneId": "hunayn-valley",
+              "landmarkId": "lm-hunayn-north",
+              "layer": "animal",
+              "assetId": "aud.animal.sheep_goat",
+              "position": [
+                -40,
+                3,
+                0
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-hunayn-valley-animal-2",
+              "sceneId": "hunayn-valley",
+              "landmarkId": "lm-hunayn-south",
+              "layer": "animal",
+              "assetId": "aud.animal.sheep_goat",
+              "position": [
+                40,
+                3,
+                -10
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-hunayn-valley-animal-5",
+              "sceneId": "hunayn-valley",
+              "landmarkId": "lm-hunayn-cairn",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                0,
+                3,
+                12
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-hunayn-valley-rock-1",
+              "sceneId": "hunayn-valley",
+              "landmarkId": "lm-hunayn-north",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                -40,
+                4,
+                0
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            },
+            {
+              "id": "em-hunayn-valley-rock-3",
+              "sceneId": "hunayn-valley",
+              "landmarkId": "lm-hunayn-south",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                40,
+                4,
+                -10
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            },
+            {
+              "id": "em-hunayn-valley-rock-6",
+              "sceneId": "hunayn-valley",
+              "landmarkId": "lm-hunayn-cairn",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                0,
+                4,
+                12
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            },
+            {
+              "id": "em-hunayn-valley-birds-7",
+              "sceneId": "hunayn-valley",
+              "layer": "animal",
+              "assetId": "aud.animal.birds",
+              "position": [
+                26,
+                14,
+                40
+              ],
+              "radiusMeters": 40,
+              "maxDistanceMeters": 90,
+              "attenuation": "linear",
+              "rolloffFactor": 0.5,
+              "baseGain": 0.18,
+              "reverbSend": 0.05,
+              "randomizePitch": 0.1,
+              "schedule": {
+                "minIntervalSec": 6,
+                "maxIntervalSec": 16,
+                "maxConcurrent": 2
+              },
+              "priority": 10
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-hunayn-valley",
+              "sceneId": "hunayn-valley",
+              "center": [
+                0,
+                4,
+                70
+              ],
+              "radiusMeters": 60,
+              "decaySec": 1.4,
+              "wet": 0.22
+            }
+          ],
+          "duckingZones": [
+            {
+              "id": "duck-lm-hunayn-cairn",
+              "sceneId": "hunayn-valley",
+              "landmarkId": "lm-hunayn-cairn",
+              "center": [
+                0,
+                12
+              ],
+              "radiusMeters": 12,
+              "gainDb": -4
+            }
+          ],
+          "quietZones": [],
+          "surfaces": {
+            "default": "gravel"
+          },
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 3
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "khandaq-trench",
+      "ok": true,
+      "error": null,
+      "loadMs": 82377,
+      "diag": {
+        "stats": {
+          "humans": 1,
+          "horses": 0,
+          "camels": 1,
+          "otherAnimals": 1,
+          "activeEntities": 3,
+          "visibleEntities": 3,
+          "animatedEntities": 0,
+          "drawCalls": 210,
+          "triangles": 110859,
+          "fps": 2.576323626754171,
+          "frameTimeMs": 388.1499938964844,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "camp"
+          ],
+          "developmentFallbacks": 3,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 10,
+          "distantGatheringId": "DISTANT_KHANDAQ"
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-khandaq-night",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "khandaq-trench",
+          "bedAssetId": "aud.bed.wind_night",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_night",
+            "layer": "bed",
+            "gain": 0.33,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_quiet",
+            "layer": "human",
+            "gain": 0.24,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.khandaq-trench",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "khandaq-trench",
+          "bed": {
+            "kind": "wind-night",
+            "assetId": "aud.bed.wind_night",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.24,
+            "radiusMeters": 12,
+            "assetId": "aud.human.murmur_quiet"
+          },
+          "texture": {
+            "assetId": "aud.texture.khandaq-trench",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-khandaq-trench-fire-3",
+              "sceneId": "khandaq-trench",
+              "layer": "feature",
+              "assetId": "aud.feature.fire",
+              "position": [
+                5,
+                2.5,
+                9
+              ],
+              "radiusMeters": 12,
+              "maxDistanceMeters": 28,
+              "attenuation": "exponential",
+              "rolloffFactor": 2,
+              "baseGain": 0.4,
+              "reverbSend": 0.06,
+              "priority": 3
+            },
+            {
+              "id": "em-khandaq-trench-human-0",
+              "sceneId": "khandaq-trench",
+              "landmarkId": "lm-khandaq-earthwork",
+              "layer": "human",
+              "assetId": "aud.human.murmur_quiet",
+              "position": [
+                -28,
+                3.5,
+                -40
+              ],
+              "radiusMeters": 14,
+              "maxDistanceMeters": 28,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.24,
+              "reverbSend": 0.08,
+              "priority": 4
+            },
+            {
+              "id": "em-khandaq-trench-animal-1",
+              "sceneId": "khandaq-trench",
+              "landmarkId": "lm-khandaq-earthwork",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                -28,
+                3,
+                -40
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-khandaq-trench-rock-2",
+              "sceneId": "khandaq-trench",
+              "landmarkId": "lm-khandaq-outcrop",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                22,
+                4,
+                18
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-khandaq-trench",
+              "sceneId": "khandaq-trench",
+              "center": [
+                0,
+                4,
+                45
+              ],
+              "radiusMeters": 56,
+              "decaySec": 1.1,
+              "wet": 0.16
+            }
+          ],
+          "duckingZones": [
+            {
+              "id": "duck-lm-khandaq-marker",
+              "sceneId": "khandaq-trench",
+              "landmarkId": "lm-khandaq-marker",
+              "center": [
+                5,
+                2
+              ],
+              "radiusMeters": 12,
+              "gainDb": -6
+            }
+          ],
+          "quietZones": [],
+          "surfaces": {
+            "default": "mud"
+          },
+          "gatheringBedId": "aud.gathering.night",
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 2
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "khaybar-oasis",
+      "ok": true,
+      "error": null,
+      "loadMs": 36838,
+      "diag": {
+        "stats": {
+          "humans": 7,
+          "horses": 0,
+          "camels": 0,
+          "otherAnimals": 7,
+          "activeEntities": 14,
+          "visibleEntities": 14,
+          "animatedEntities": 0,
+          "drawCalls": 337,
+          "triangles": 1813314,
+          "fps": 2.933841813387856,
+          "frameTimeMs": 340.8500061035156,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "oasis"
+          ],
+          "developmentFallbacks": 14,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 0,
+          "distantGatheringId": null
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-khaybar-oasis",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "khaybar-oasis",
+          "bedAssetId": "ambience-oasis",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "ambience-oasis",
+            "layer": "bed",
+            "gain": 0.39,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_oasis",
+            "layer": "human",
+            "gain": 0.38,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.khaybar-oasis",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "khaybar-oasis",
+          "bed": {
+            "kind": "oasis",
+            "assetId": "ambience-oasis",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.38,
+            "radiusMeters": 17,
+            "assetId": "aud.human.murmur_oasis"
+          },
+          "texture": {
+            "assetId": "aud.texture.khaybar-oasis",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-khaybar-oasis-water-3",
+              "sceneId": "khaybar-oasis",
+              "landmarkId": "lm-khaybar-pool",
+              "layer": "feature",
+              "assetId": "aud.feature.water",
+              "position": [
+                -30,
+                2.2,
+                -10
+              ],
+              "radiusMeters": 20,
+              "maxDistanceMeters": 36,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.55,
+              "reverbSend": 0.15,
+              "priority": 1
+            },
+            {
+              "id": "em-khaybar-oasis-human-1",
+              "sceneId": "khaybar-oasis",
+              "landmarkId": "lm-khaybar-grove",
+              "layer": "human",
+              "assetId": "aud.human.murmur_oasis",
+              "position": [
+                -30,
+                3.5,
+                -10
+              ],
+              "radiusMeters": 14,
+              "maxDistanceMeters": 28,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.38,
+              "reverbSend": 0.08,
+              "priority": 4
+            },
+            {
+              "id": "em-khaybar-oasis-palm-0",
+              "sceneId": "khaybar-oasis",
+              "landmarkId": "lm-khaybar-grove",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                -30,
+                6,
+                -10
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-khaybar-oasis-palm-4",
+              "sceneId": "khaybar-oasis",
+              "landmarkId": "lm-khaybar-pool",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                -30,
+                6,
+                -10
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-khaybar-oasis-palm-5",
+              "sceneId": "khaybar-oasis",
+              "landmarkId": "lm-khaybar-wall",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                30,
+                6,
+                12
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-khaybar-oasis-animal-2",
+              "sceneId": "khaybar-oasis",
+              "landmarkId": "lm-khaybar-grove",
+              "layer": "animal",
+              "assetId": "aud.animal.donkey",
+              "position": [
+                -30,
+                3,
+                -10
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-khaybar-oasis-animal-6",
+              "sceneId": "khaybar-oasis",
+              "landmarkId": "lm-khaybar-outcrop",
+              "layer": "animal",
+              "assetId": "aud.animal.sheep_goat",
+              "position": [
+                -42,
+                3,
+                40
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-khaybar-oasis-rock-7",
+              "sceneId": "khaybar-oasis",
+              "landmarkId": "lm-khaybar-outcrop",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                -42,
+                4,
+                40
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-khaybar-oasis",
+              "sceneId": "khaybar-oasis",
+              "center": [
+                0,
+                4,
+                70
+              ],
+              "radiusMeters": 64,
+              "decaySec": 0.8,
+              "wet": 0.14
+            }
+          ],
+          "duckingZones": [],
+          "quietZones": [],
+          "surfaces": {
+            "default": "soil"
+          },
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 4
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "madinah-closing",
+      "ok": true,
+      "error": null,
+      "loadMs": 27306,
+      "diag": {
+        "stats": {
+          "humans": 2,
+          "horses": 0,
+          "camels": 0,
+          "otherAnimals": 0,
+          "activeEntities": 2,
+          "visibleEntities": 2,
+          "animatedEntities": 0,
+          "drawCalls": 209,
+          "triangles": 314786,
+          "fps": 3.034440876163318,
+          "frameTimeMs": 329.5500030517578,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "closing"
+          ],
+          "developmentFallbacks": 2,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 0,
+          "distantGatheringId": null
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-madinah-closing",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "madinah-closing",
+          "bedAssetId": "aud.bed.wind_soft",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_soft",
+            "layer": "bed",
+            "gain": 0.05,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_quiet",
+            "layer": "human",
+            "gain": 0.06,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.madinah-closing",
+            "layer": "feature",
+            "gain": 0.03,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "madinah-closing",
+          "bed": {
+            "kind": "wind-soft",
+            "assetId": "aud.bed.wind_soft",
+            "gainDb": -6
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.12,
+            "radiusMeters": 10,
+            "assetId": "aud.human.murmur_quiet"
+          },
+          "texture": {
+            "assetId": "aud.texture.madinah-closing",
+            "gain": 0.05
+          },
+          "emitters": [
+            {
+              "id": "em-madinah-closing-mosque-5",
+              "sceneId": "madinah-closing",
+              "landmarkId": "lm-closing-arcade",
+              "layer": "human",
+              "assetId": "aud.human.mosque_presence",
+              "position": [
+                26,
+                3.5,
+                12
+              ],
+              "radiusMeters": 15,
+              "maxDistanceMeters": 26,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.14,
+              "reverbSend": 0.16,
+              "priority": 2
+            },
+            {
+              "id": "em-madinah-closing-human-0",
+              "sceneId": "madinah-closing",
+              "landmarkId": "lm-closing-wall",
+              "layer": "human",
+              "assetId": "aud.human.murmur_quiet",
+              "position": [
+                -30,
+                3.5,
+                0
+              ],
+              "radiusMeters": 14,
+              "maxDistanceMeters": 28,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.12,
+              "reverbSend": 0.08,
+              "priority": 4
+            },
+            {
+              "id": "em-madinah-closing-human-3",
+              "sceneId": "madinah-closing",
+              "landmarkId": "lm-closing-arcade",
+              "layer": "human",
+              "assetId": "aud.human.murmur_quiet",
+              "position": [
+                26,
+                3.5,
+                12
+              ],
+              "radiusMeters": 14,
+              "maxDistanceMeters": 28,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.12,
+              "reverbSend": 0.08,
+              "priority": 4
+            },
+            {
+              "id": "em-madinah-closing-palm-2",
+              "sceneId": "madinah-closing",
+              "landmarkId": "lm-closing-arcade",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                26,
+                6,
+                12
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-madinah-closing-animal-1",
+              "sceneId": "madinah-closing",
+              "landmarkId": "lm-closing-wall",
+              "layer": "animal",
+              "assetId": "aud.animal.sheep_goat",
+              "position": [
+                -30,
+                3,
+                0
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-madinah-closing-animal-4",
+              "sceneId": "madinah-closing",
+              "landmarkId": "lm-closing-arcade",
+              "layer": "animal",
+              "assetId": "aud.animal.horse",
+              "position": [
+                26,
+                3,
+                12
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-madinah-closing",
+              "sceneId": "madinah-closing",
+              "center": [
+                0,
+                4,
+                70
+              ],
+              "radiusMeters": 50,
+              "decaySec": 0.8,
+              "wet": 0.08
+            }
+          ],
+          "duckingZones": [
+            {
+              "id": "duck-closing-arcade",
+              "sceneId": "madinah-closing",
+              "landmarkId": "lm-closing-arcade",
+              "center": [
+                26,
+                12
+              ],
+              "radiusMeters": 15,
+              "gainDb": -7
+            }
+          ],
+          "quietZones": [
+            {
+              "id": "quiet-closing",
+              "sceneId": "madinah-closing",
+              "center": [
+                0,
+                0
+              ],
+              "radiusMeters": 180,
+              "masterDb": -6,
+              "silenceHumanAnimal": false,
+              "labelAr": "سكينة ختامية — حركة بشرية هادئة في الخلفية فقط"
+            }
+          ],
+          "surfaces": {
+            "default": "soil"
+          },
+          "defaultGainDb": -6
+        },
+        "landmarkInteractions": 3
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "madinah-walk",
+      "ok": true,
+      "error": null,
+      "loadMs": 47659,
+      "diag": {
+        "stats": {
+          "humans": 28,
+          "horses": 0,
+          "camels": 6,
+          "otherAnimals": 9,
+          "activeEntities": 43,
+          "visibleEntities": 43,
+          "animatedEntities": 12,
+          "drawCalls": 2635,
+          "triangles": 1085469,
+          "fps": 4.198152866548051,
+          "frameTimeMs": 238.1999969482422,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "market"
+          ],
+          "developmentFallbacks": 43,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 0,
+          "distantGatheringId": null
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-madinah-city",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "madinah-walk",
+          "bedAssetId": "aud.bed.wind_town",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_town",
+            "layer": "bed",
+            "gain": 0.3,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_market",
+            "layer": "human",
+            "gain": 0.44,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.madinah-walk",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "madinah-walk",
+          "bed": {
+            "kind": "wind-town",
+            "assetId": "aud.bed.wind_town",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.44,
+            "radiusMeters": 20,
+            "assetId": "aud.human.murmur_market"
+          },
+          "texture": {
+            "assetId": "aud.texture.madinah-walk",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-madinah-walk-market-1",
+              "sceneId": "madinah-walk",
+              "landmarkId": "lm-madinah-market",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                9,
+                3.5,
+                36
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-madinah-walk-market-13",
+              "sceneId": "madinah-walk",
+              "landmarkId": "lm-madinah-grove",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                -28,
+                3.5,
+                48
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-madinah-walk-market-15",
+              "sceneId": "madinah-walk",
+              "landmarkId": "lm-market-nw",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                -66,
+                3.5,
+                -56
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-madinah-walk-market-18",
+              "sceneId": "madinah-walk",
+              "landmarkId": "lm-market-ne",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                66,
+                3.5,
+                -56
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-madinah-walk-market-20",
+              "sceneId": "madinah-walk",
+              "landmarkId": "lm-market-sw",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                -66,
+                3.5,
+                56
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-madinah-walk-market-22",
+              "sceneId": "madinah-walk",
+              "landmarkId": "lm-market-se",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                66,
+                3.5,
+                56
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-madinah-walk-market-34",
+              "sceneId": "madinah-walk",
+              "landmarkId": "lm-outskirts-wall-w",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                -72,
+                3.5,
+                -58
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-madinah-walk-market-4",
+              "sceneId": "madinah-walk",
+              "landmarkId": "lm-madinah-market-west",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                -9,
+                3.5,
+                17
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-madinah-walk",
+              "sceneId": "madinah-walk",
+              "center": [
+                0,
+                4,
+                55
+              ],
+              "radiusMeters": 60,
+              "decaySec": 0.4,
+              "wet": 0.12
+            }
+          ],
+          "duckingZones": [
+            {
+              "id": "duck-madinah-mosque",
+              "sceneId": "madinah-walk",
+              "landmarkId": "lm-madinah-mosque",
+              "center": [
+                -10,
+                2
+              ],
+              "radiusMeters": 15,
+              "gainDb": -7
+            },
+            {
+              "id": "duck-scribes",
+              "sceneId": "madinah-walk",
+              "landmarkId": "lm-madinah-scribes-east",
+              "center": [
+                24,
+                35
+              ],
+              "radiusMeters": 8,
+              "gainDb": -4
+            }
+          ],
+          "quietZones": [],
+          "surfaces": {
+            "default": "soil"
+          },
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 24
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "makkah-dwellings",
+      "ok": true,
+      "error": null,
+      "loadMs": 27101,
+      "diag": {
+        "stats": {
+          "humans": 8,
+          "horses": 0,
+          "camels": 0,
+          "otherAnimals": 3,
+          "activeEntities": 11,
+          "visibleEntities": 11,
+          "animatedEntities": 1,
+          "drawCalls": 269,
+          "triangles": 402271,
+          "fps": 5.115089514066496,
+          "frameTimeMs": 195.5,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "market"
+          ],
+          "developmentFallbacks": 11,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 0,
+          "distantGatheringId": null
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-makkah-dwellings",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "makkah-dwellings",
+          "bedAssetId": "aud.bed.wind_town",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_town",
+            "layer": "bed",
+            "gain": 0.17,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_quiet",
+            "layer": "human",
+            "gain": 0.24,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.makkah-dwellings",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "makkah-dwellings",
+          "bed": {
+            "kind": "wind-town",
+            "assetId": "aud.bed.wind_town",
+            "gainDb": -3
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.24,
+            "radiusMeters": 12,
+            "assetId": "aud.human.murmur_quiet"
+          },
+          "texture": {
+            "assetId": "aud.texture.makkah-dwellings",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-makkah-dwellings-market-0",
+              "sceneId": "makkah-dwellings",
+              "landmarkId": "lm-dwellings-wall",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                -30,
+                3.5,
+                0
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-makkah-dwellings-market-2",
+              "sceneId": "makkah-dwellings",
+              "landmarkId": "lm-dwellings-market",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                24,
+                3.5,
+                12
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-makkah-dwellings-animal-1",
+              "sceneId": "makkah-dwellings",
+              "landmarkId": "lm-dwellings-wall",
+              "layer": "animal",
+              "assetId": "aud.animal.donkey",
+              "position": [
+                -30,
+                3,
+                0
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-makkah-dwellings-animal-3",
+              "sceneId": "makkah-dwellings",
+              "landmarkId": "lm-dwellings-market",
+              "layer": "animal",
+              "assetId": "aud.animal.donkey",
+              "position": [
+                24,
+                3,
+                12
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-makkah-dwellings-animal-5",
+              "sceneId": "makkah-dwellings",
+              "landmarkId": "lm-dwellings-outcrop",
+              "layer": "animal",
+              "assetId": "aud.animal.sheep_goat",
+              "position": [
+                34,
+                3,
+                -28
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-makkah-dwellings-rock-6",
+              "sceneId": "makkah-dwellings",
+              "landmarkId": "lm-dwellings-outcrop",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                34,
+                4,
+                -28
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            },
+            {
+              "id": "em-makkah-dwellings-cloth-4",
+              "sceneId": "makkah-dwellings",
+              "landmarkId": "lm-dwellings-market",
+              "layer": "feature",
+              "assetId": "aud.feature.cloth",
+              "position": [
+                24,
+                4,
+                12
+              ],
+              "radiusMeters": 12,
+              "maxDistanceMeters": 24,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.6,
+              "baseGain": 0.2,
+              "reverbSend": 0.05,
+              "priority": 8
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-makkah-dwellings",
+              "sceneId": "makkah-dwellings",
+              "center": [
+                0,
+                4,
+                70
+              ],
+              "radiusMeters": 52,
+              "decaySec": 0.4,
+              "wet": 0.1
+            }
+          ],
+          "duckingZones": [],
+          "quietZones": [],
+          "surfaces": {
+            "default": "soil"
+          },
+          "defaultGainDb": -3
+        },
+        "landmarkInteractions": 3
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "makkah-fath",
+      "ok": true,
+      "error": null,
+      "loadMs": 28613,
+      "diag": {
+        "stats": {
+          "humans": 4,
+          "horses": 0,
+          "camels": 2,
+          "otherAnimals": 3,
+          "activeEntities": 9,
+          "visibleEntities": 9,
+          "animatedEntities": 0,
+          "drawCalls": 317,
+          "triangles": 442250,
+          "fps": 4.578754706714748,
+          "frameTimeMs": 218.39999389648438,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "market"
+          ],
+          "developmentFallbacks": 9,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 13,
+          "distantGatheringId": "DISTANT_FATH"
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-makkah-fath",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "makkah-fath",
+          "bedAssetId": "aud.bed.wind_town",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_town",
+            "layer": "bed",
+            "gain": 0.36,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_market",
+            "layer": "human",
+            "gain": 0.4,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.makkah-fath",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "makkah-fath",
+          "bed": {
+            "kind": "wind-town",
+            "assetId": "aud.bed.wind_town",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.4,
+            "radiusMeters": 18,
+            "assetId": "aud.human.murmur_market"
+          },
+          "texture": {
+            "assetId": "aud.texture.makkah-fath",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-makkah-fath-water-2",
+              "sceneId": "makkah-fath",
+              "landmarkId": "lm-fath-market",
+              "layer": "feature",
+              "assetId": "aud.feature.water",
+              "position": [
+                24,
+                2.2,
+                12
+              ],
+              "radiusMeters": 20,
+              "maxDistanceMeters": 36,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.55,
+              "reverbSend": 0.15,
+              "priority": 1
+            },
+            {
+              "id": "em-makkah-fath-market-0",
+              "sceneId": "makkah-fath",
+              "landmarkId": "lm-fath-wall",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                -30,
+                3.5,
+                0
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-makkah-fath-market-3",
+              "sceneId": "makkah-fath",
+              "landmarkId": "lm-fath-market",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                24,
+                3.5,
+                12
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-makkah-fath-market-6",
+              "sceneId": "makkah-fath",
+              "landmarkId": "lm-fath-outcrop",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                -14,
+                3.5,
+                -36
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-makkah-fath-animal-1",
+              "sceneId": "makkah-fath",
+              "landmarkId": "lm-fath-wall",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                -30,
+                3,
+                0
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-makkah-fath-animal-4",
+              "sceneId": "makkah-fath",
+              "landmarkId": "lm-fath-market",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                24,
+                3,
+                12
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-makkah-fath-animal-7",
+              "sceneId": "makkah-fath",
+              "landmarkId": "lm-fath-outcrop",
+              "layer": "animal",
+              "assetId": "aud.animal.sheep_goat",
+              "position": [
+                -14,
+                3,
+                -36
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-makkah-fath-rock-8",
+              "sceneId": "makkah-fath",
+              "landmarkId": "lm-fath-outcrop",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                -14,
+                4,
+                -36
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-makkah-fath",
+              "sceneId": "makkah-fath",
+              "center": [
+                0,
+                4,
+                70
+              ],
+              "radiusMeters": 56,
+              "decaySec": 0.45,
+              "wet": 0.13
+            }
+          ],
+          "duckingZones": [],
+          "quietZones": [],
+          "surfaces": {
+            "default": "soil"
+          },
+          "gatheringBedId": "aud.gathering.far",
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 3
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "makkah-lanes",
+      "ok": true,
+      "error": null,
+      "loadMs": 28863,
+      "diag": {
+        "stats": {
+          "humans": 9,
+          "horses": 0,
+          "camels": 1,
+          "otherAnimals": 4,
+          "activeEntities": 14,
+          "visibleEntities": 14,
+          "animatedEntities": 1,
+          "drawCalls": 306,
+          "triangles": 399767,
+          "fps": null,
+          "frameTimeMs": null,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "market"
+          ],
+          "developmentFallbacks": 14,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 0,
+          "distantGatheringId": null
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-makkah-lanes",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "makkah-lanes",
+          "bedAssetId": "aud.bed.wind_town",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_town",
+            "layer": "bed",
+            "gain": 0.37,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_quiet",
+            "layer": "human",
+            "gain": 0.3,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.makkah-lanes",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "makkah-lanes",
+          "bed": {
+            "kind": "wind-town",
+            "assetId": "aud.bed.wind_town",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.3,
+            "radiusMeters": 13,
+            "assetId": "aud.human.murmur_quiet"
+          },
+          "texture": {
+            "assetId": "aud.texture.makkah-lanes",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-makkah-lanes-market-0",
+              "sceneId": "makkah-lanes",
+              "landmarkId": "lm-lanes-wall",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                -28,
+                3.5,
+                4
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-makkah-lanes-market-2",
+              "sceneId": "makkah-lanes",
+              "landmarkId": "lm-lanes-market",
+              "layer": "human",
+              "assetId": "aud.human.murmur_market",
+              "position": [
+                22,
+                3.5,
+                10
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.42,
+              "reverbSend": 0.1,
+              "priority": 2
+            },
+            {
+              "id": "em-makkah-lanes-animal-1",
+              "sceneId": "makkah-lanes",
+              "landmarkId": "lm-lanes-wall",
+              "layer": "animal",
+              "assetId": "aud.animal.donkey",
+              "position": [
+                -28,
+                3,
+                4
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-makkah-lanes-animal-3",
+              "sceneId": "makkah-lanes",
+              "landmarkId": "lm-lanes-market",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                22,
+                3,
+                10
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-makkah-lanes-animal-5",
+              "sceneId": "makkah-lanes",
+              "landmarkId": "lm-lanes-outcrop",
+              "layer": "animal",
+              "assetId": "aud.animal.sheep_goat",
+              "position": [
+                -36,
+                3,
+                -24
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-makkah-lanes-rock-6",
+              "sceneId": "makkah-lanes",
+              "landmarkId": "lm-lanes-outcrop",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                -36,
+                4,
+                -24
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            },
+            {
+              "id": "em-makkah-lanes-cloth-4",
+              "sceneId": "makkah-lanes",
+              "landmarkId": "lm-lanes-market",
+              "layer": "feature",
+              "assetId": "aud.feature.cloth",
+              "position": [
+                22,
+                4,
+                10
+              ],
+              "radiusMeters": 12,
+              "maxDistanceMeters": 24,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.6,
+              "baseGain": 0.2,
+              "reverbSend": 0.05,
+              "priority": 8
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-makkah-lanes",
+              "sceneId": "makkah-lanes",
+              "center": [
+                0,
+                4,
+                70
+              ],
+              "radiusMeters": 48,
+              "decaySec": 0.35,
+              "wet": 0.15
+            }
+          ],
+          "duckingZones": [],
+          "quietZones": [],
+          "surfaces": {
+            "default": "soil"
+          },
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 3
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "tabuk-plain",
+      "ok": true,
+      "error": null,
+      "loadMs": 31236,
+      "diag": {
+        "stats": {
+          "humans": 1,
+          "horses": 2,
+          "camels": 1,
+          "otherAnimals": 5,
+          "activeEntities": 9,
+          "visibleEntities": 9,
+          "animatedEntities": 0,
+          "drawCalls": 262,
+          "triangles": 824351,
+          "fps": 2.2565722978066667,
+          "frameTimeMs": 443.1499938964844,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "caravan"
+          ],
+          "developmentFallbacks": 9,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 8,
+          "distantGatheringId": "DISTANT_TABUK"
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-tabuk-plain",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "tabuk-plain",
+          "bedAssetId": "aud.bed.wind_plain",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_plain",
+            "layer": "bed",
+            "gain": 0.38,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_camp",
+            "layer": "human",
+            "gain": 0.28,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.tabuk-plain",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "tabuk-plain",
+          "bed": {
+            "kind": "wind-plain",
+            "assetId": "aud.bed.wind_plain",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.28,
+            "radiusMeters": 14,
+            "assetId": "aud.human.murmur_camp"
+          },
+          "texture": {
+            "assetId": "aud.texture.tabuk-plain",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-tabuk-plain-human-2",
+              "sceneId": "tabuk-plain",
+              "landmarkId": "lm-tabuk-cairn",
+              "layer": "human",
+              "assetId": "aud.human.murmur_camp",
+              "position": [
+                2,
+                3.5,
+                -6
+              ],
+              "radiusMeters": 14,
+              "maxDistanceMeters": 28,
+              "attenuation": "linear",
+              "rolloffFactor": 1,
+              "baseGain": 0.28,
+              "reverbSend": 0.08,
+              "priority": 4
+            },
+            {
+              "id": "em-tabuk-plain-palm-4",
+              "sceneId": "tabuk-plain",
+              "landmarkId": "lm-tabuk-grove",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                34,
+                6,
+                -20
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-tabuk-plain-animal-0",
+              "sceneId": "tabuk-plain",
+              "landmarkId": "lm-tabuk-outcrop",
+              "layer": "animal",
+              "assetId": "aud.animal.sheep_goat",
+              "position": [
+                -34,
+                3,
+                10
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-tabuk-plain-animal-3",
+              "sceneId": "tabuk-plain",
+              "landmarkId": "lm-tabuk-cairn",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                2,
+                3,
+                -6
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-tabuk-plain-animal-5",
+              "sceneId": "tabuk-plain",
+              "landmarkId": "lm-tabuk-grove",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                34,
+                3,
+                -20
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-tabuk-plain-rock-1",
+              "sceneId": "tabuk-plain",
+              "landmarkId": "lm-tabuk-outcrop",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                -34,
+                4,
+                10
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            },
+            {
+              "id": "em-tabuk-plain-birds-6",
+              "sceneId": "tabuk-plain",
+              "layer": "animal",
+              "assetId": "aud.animal.birds",
+              "position": [
+                26,
+                14,
+                40
+              ],
+              "radiusMeters": 40,
+              "maxDistanceMeters": 90,
+              "attenuation": "linear",
+              "rolloffFactor": 0.5,
+              "baseGain": 0.18,
+              "reverbSend": 0.05,
+              "randomizePitch": 0.1,
+              "schedule": {
+                "minIntervalSec": 6,
+                "maxIntervalSec": 16,
+                "maxConcurrent": 2
+              },
+              "priority": 10
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-tabuk-plain",
+              "sceneId": "tabuk-plain",
+              "center": [
+                0,
+                4,
+                70
+              ],
+              "radiusMeters": 80,
+              "decaySec": 0.5,
+              "wet": 0.05
+            }
+          ],
+          "duckingZones": [
+            {
+              "id": "duck-lm-tabuk-cairn",
+              "sceneId": "tabuk-plain",
+              "landmarkId": "lm-tabuk-cairn",
+              "center": [
+                2,
+                -6
+              ],
+              "radiusMeters": 12,
+              "gainDb": -5
+            }
+          ],
+          "quietZones": [],
+          "surfaces": {
+            "default": "sand"
+          },
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 3
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "sceneId": "uhud-mountain",
+      "ok": true,
+      "error": null,
+      "loadMs": 66112,
+      "diag": {
+        "stats": {
+          "humans": 0,
+          "horses": 1,
+          "camels": 1,
+          "otherAnimals": 5,
+          "activeEntities": 7,
+          "visibleEntities": 7,
+          "animatedEntities": 0,
+          "drawCalls": 285,
+          "triangles": 228989,
+          "fps": 2.8724626747722337,
+          "frameTimeMs": 348.1333312988281,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "caravan"
+          ],
+          "developmentFallbacks": 7,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 8,
+          "distantGatheringId": "DISTANT_UHUD"
+        },
+        "audioState": {
+          "state": "running",
+          "currentZone": "zone-uhud-mountain",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "uhud-mountain",
+          "bedAssetId": "aud.bed.wind_mountain",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "audioLayers": [
+          {
+            "id": "aud.bed.wind_mountain",
+            "layer": "bed",
+            "gain": 0.34,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.human.murmur_quiet",
+            "layer": "human",
+            "gain": 0.16,
+            "source": "procedural"
+          },
+          {
+            "id": "aud.texture.uhud-mountain",
+            "layer": "feature",
+            "gain": 0.1,
+            "source": "procedural"
+          }
+        ],
+        "audioProfile": {
+          "sceneId": "uhud-mountain",
+          "bed": {
+            "kind": "wind-mountain",
+            "assetId": "aud.bed.wind_mountain",
+            "gainDb": 0
+          },
+          "humanLayer": {
+            "enabled": true,
+            "gain": 0.16,
+            "radiusMeters": 14,
+            "assetId": "aud.human.murmur_quiet"
+          },
+          "texture": {
+            "assetId": "aud.texture.uhud-mountain",
+            "gain": 0.1
+          },
+          "emitters": [
+            {
+              "id": "em-uhud-mountain-fire-4",
+              "sceneId": "uhud-mountain",
+              "layer": "feature",
+              "assetId": "aud.feature.fire",
+              "position": [
+                -22,
+                0.5,
+                -12
+              ],
+              "radiusMeters": 12,
+              "maxDistanceMeters": 28,
+              "attenuation": "exponential",
+              "rolloffFactor": 2,
+              "baseGain": 0.4,
+              "reverbSend": 0.06,
+              "priority": 3
+            },
+            {
+              "id": "em-uhud-mountain-palm-2",
+              "sceneId": "uhud-mountain",
+              "landmarkId": "lm-uhud-grove",
+              "layer": "feature",
+              "assetId": "aud.feature.palm",
+              "position": [
+                -30,
+                6,
+                28
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 32,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.2,
+              "baseGain": 0.3,
+              "reverbSend": 0.08,
+              "priority": 5
+            },
+            {
+              "id": "em-uhud-mountain-animal-0",
+              "sceneId": "uhud-mountain",
+              "landmarkId": "lm-uhud-pass",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                12,
+                3,
+                -5
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-uhud-mountain-animal-3",
+              "sceneId": "uhud-mountain",
+              "landmarkId": "lm-uhud-grove",
+              "layer": "animal",
+              "assetId": "aud.animal.camel",
+              "position": [
+                -30,
+                3,
+                28
+              ],
+              "radiusMeters": 16,
+              "maxDistanceMeters": 36,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.5,
+              "baseGain": 0.26,
+              "reverbSend": 0.08,
+              "randomizePitch": 0.08,
+              "schedule": {
+                "minIntervalSec": 4,
+                "maxIntervalSec": 10,
+                "maxConcurrent": 2
+              },
+              "priority": 6
+            },
+            {
+              "id": "em-uhud-mountain-rock-1",
+              "sceneId": "uhud-mountain",
+              "landmarkId": "lm-uhud-pass",
+              "layer": "feature",
+              "assetId": "aud.feature.rock_wind",
+              "position": [
+                12,
+                4,
+                -5
+              ],
+              "radiusMeters": 18,
+              "maxDistanceMeters": 34,
+              "attenuation": "exponential",
+              "rolloffFactor": 1.4,
+              "baseGain": 0.24,
+              "reverbSend": 0.18,
+              "priority": 7
+            },
+            {
+              "id": "em-uhud-mountain-birds-5",
+              "sceneId": "uhud-mountain",
+              "layer": "animal",
+              "assetId": "aud.animal.birds",
+              "position": [
+                26,
+                14,
+                25
+              ],
+              "radiusMeters": 40,
+              "maxDistanceMeters": 90,
+              "attenuation": "linear",
+              "rolloffFactor": 0.5,
+              "baseGain": 0.18,
+              "reverbSend": 0.05,
+              "randomizePitch": 0.1,
+              "schedule": {
+                "minIntervalSec": 6,
+                "maxIntervalSec": 16,
+                "maxConcurrent": 2
+              },
+              "priority": 10
+            }
+          ],
+          "reverbZones": [
+            {
+              "id": "reverb-uhud-mountain",
+              "sceneId": "uhud-mountain",
+              "center": [
+                0,
+                4,
+                55
+              ],
+              "radiusMeters": 64,
+              "decaySec": 1.6,
+              "wet": 0.18
+            }
+          ],
+          "duckingZones": [
+            {
+              "id": "duck-lm-uhud-marker",
+              "sceneId": "uhud-mountain",
+              "landmarkId": "lm-uhud-marker",
+              "center": [
+                0,
+                27
+              ],
+              "radiusMeters": 15,
+              "gainDb": -6
+            }
+          ],
+          "quietZones": [],
+          "surfaces": {
+            "default": "rock"
+          },
+          "gatheringBedId": "aud.gathering.far",
+          "defaultGainDb": 0
+        },
+        "landmarkInteractions": 1
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ]
+}
