@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-17T16:56:25.930Z",
-  "base": "http://127.0.0.1:3203",
+  "generatedAt": "2026-12-17T17:14:55.379Z",
+  "base": "http://127.0.0.1:3204",
   "results": [
     {
       "sceneId": "arafat-plain",
       "ok": true,
       "error": null,
-      "loadMs": 31067,
+      "loadMs": 28147,
       "diag": {
         "stats": {
           "humans": 4,
@@ -18,8 +18,8 @@
           "animatedEntities": 0,
           "drawCalls": 287,
           "triangles": 482562,
-          "fps": 2.600780234070221,
-          "frameTimeMs": 384.5,
+          "fps": 3.5423310068768874,
+          "frameTimeMs": 282.29998779296875,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -49,7 +49,7 @@
           {
             "id": "aud.bed.wind_plain",
             "layer": "bed",
-            "gain": 0.4,
+            "gain": 0.38,
             "source": "procedural"
           },
           {
@@ -265,7 +265,7 @@
       "sceneId": "badr-valley",
       "ok": true,
       "error": null,
-      "loadMs": 79546,
+      "loadMs": 33333,
       "diag": {
         "stats": {
           "humans": 0,
@@ -275,10 +275,10 @@
           "activeEntities": 8,
           "visibleEntities": 8,
           "animatedEntities": 4,
-          "drawCalls": 414,
-          "triangles": 288558,
-          "fps": 5.555555555555555,
-          "frameTimeMs": 180,
+          "drawCalls": 471,
+          "triangles": 574975,
+          "fps": 7.178750740073161,
+          "frameTimeMs": 139.3000030517578,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -308,19 +308,19 @@
           {
             "id": "aud.bed.wind_wadi",
             "layer": "bed",
-            "gain": 0.54,
+            "gain": 0.33,
             "source": "procedural"
           },
           {
             "id": "aud.human.murmur_camp",
             "layer": "human",
-            "gain": 0.01,
+            "gain": 0.3,
             "source": "procedural"
           },
           {
             "id": "aud.texture.badr-valley",
             "layer": "feature",
-            "gain": 0.06,
+            "gain": 0.1,
             "source": "procedural"
           }
         ],
@@ -468,7 +468,7 @@
       "sceneId": "desert-camp",
       "ok": true,
       "error": null,
-      "loadMs": 96461,
+      "loadMs": 38901,
       "diag": {
         "stats": {
           "humans": 7,
@@ -478,10 +478,10 @@
           "activeEntities": 12,
           "visibleEntities": 12,
           "animatedEntities": 2,
-          "drawCalls": 522,
-          "triangles": 308710,
-          "fps": 2.2655188351328266,
-          "frameTimeMs": 441.3999938964844,
+          "drawCalls": 711,
+          "triangles": 1056604,
+          "fps": 4.328067603602342,
+          "frameTimeMs": 231.04999542236328,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -511,7 +511,7 @@
           {
             "id": "aud.bed.wind_desert",
             "layer": "bed",
-            "gain": 0.34,
+            "gain": 0.36,
             "source": "procedural"
           },
           {
@@ -746,7 +746,7 @@
       "sceneId": "hijrah-road",
       "ok": true,
       "error": null,
-      "loadMs": 38553,
+      "loadMs": 34833,
       "diag": {
         "stats": {
           "humans": 2,
@@ -758,8 +758,8 @@
           "animatedEntities": 0,
           "drawCalls": 498,
           "triangles": 1010638,
-          "fps": 4.047763685606928,
-          "frameTimeMs": 247.04999542236328,
+          "fps": 4.049676092649194,
+          "frameTimeMs": 246.9333292643229,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -789,7 +789,7 @@
           {
             "id": "aud.bed.wind_night",
             "layer": "bed",
-            "gain": 0.36,
+            "gain": 0.37,
             "source": "procedural"
           },
           {
@@ -1012,7 +1012,7 @@
       "sceneId": "hira-cave",
       "ok": true,
       "error": null,
-      "loadMs": 25123,
+      "loadMs": 21988,
       "diag": {
         "stats": {
           "humans": 1,
@@ -1024,8 +1024,8 @@
           "animatedEntities": 1,
           "drawCalls": 129,
           "triangles": 125506,
-          "fps": 5.094243425642398,
-          "frameTimeMs": 196.3000030517578,
+          "fps": 7.17360146186649,
+          "frameTimeMs": 139.39999389648438,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -1238,7 +1238,7 @@
       "sceneId": "hunayn-valley",
       "ok": true,
       "error": null,
-      "loadMs": 26156,
+      "loadMs": 27602,
       "diag": {
         "stats": {
           "humans": 0,
@@ -1248,10 +1248,10 @@
           "activeEntities": 4,
           "visibleEntities": 4,
           "animatedEntities": 0,
-          "drawCalls": 184,
-          "triangles": 265769,
-          "fps": null,
-          "frameTimeMs": null,
+          "drawCalls": 254,
+          "triangles": 652639,
+          "fps": 4.067796652250611,
+          "frameTimeMs": 245.8333307902018,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -1281,7 +1281,7 @@
           {
             "id": "aud.bed.wind_wadi",
             "layer": "bed",
-            "gain": 0.34,
+            "gain": 0.39,
             "source": "procedural"
           },
           {
@@ -1534,7 +1534,7 @@
       "sceneId": "khandaq-trench",
       "ok": true,
       "error": null,
-      "loadMs": 82377,
+      "loadMs": 29536,
       "diag": {
         "stats": {
           "humans": 1,
@@ -1544,10 +1544,10 @@
           "activeEntities": 3,
           "visibleEntities": 3,
           "animatedEntities": 0,
-          "drawCalls": 210,
-          "triangles": 110859,
-          "fps": 2.576323626754171,
-          "frameTimeMs": 388.1499938964844,
+          "drawCalls": 287,
+          "triangles": 253652,
+          "fps": 5.5126793475563645,
+          "frameTimeMs": 181.39999389648438,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -1577,7 +1577,7 @@
           {
             "id": "aud.bed.wind_night",
             "layer": "bed",
-            "gain": 0.33,
+            "gain": 0.31,
             "source": "procedural"
           },
           {
@@ -1737,7 +1737,7 @@
       "sceneId": "khaybar-oasis",
       "ok": true,
       "error": null,
-      "loadMs": 36838,
+      "loadMs": 32365,
       "diag": {
         "stats": {
           "humans": 7,
@@ -1747,10 +1747,10 @@
           "activeEntities": 14,
           "visibleEntities": 14,
           "animatedEntities": 0,
-          "drawCalls": 337,
-          "triangles": 1813314,
-          "fps": 2.933841813387856,
-          "frameTimeMs": 340.8500061035156,
+          "drawCalls": 299,
+          "triangles": 1555414,
+          "fps": null,
+          "frameTimeMs": null,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -1780,7 +1780,7 @@
           {
             "id": "ambience-oasis",
             "layer": "bed",
-            "gain": 0.39,
+            "gain": 0.36,
             "source": "procedural"
           },
           {
@@ -2010,7 +2010,7 @@
       "sceneId": "madinah-closing",
       "ok": true,
       "error": null,
-      "loadMs": 27306,
+      "loadMs": 23415,
       "diag": {
         "stats": {
           "humans": 2,
@@ -2022,8 +2022,8 @@
           "animatedEntities": 0,
           "drawCalls": 209,
           "triangles": 314786,
-          "fps": 3.034440876163318,
-          "frameTimeMs": 329.5500030517578,
+          "fps": 4.4543429844097995,
+          "frameTimeMs": 224.5,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -2270,7 +2270,7 @@
       "sceneId": "madinah-walk",
       "ok": true,
       "error": null,
-      "loadMs": 47659,
+      "loadMs": 36229,
       "diag": {
         "stats": {
           "humans": 28,
@@ -2280,10 +2280,10 @@
           "activeEntities": 43,
           "visibleEntities": 43,
           "animatedEntities": 12,
-          "drawCalls": 2635,
-          "triangles": 1085469,
-          "fps": 4.198152866548051,
-          "frameTimeMs": 238.1999969482422,
+          "drawCalls": 2649,
+          "triangles": 1136431,
+          "fps": 3.620564648094331,
+          "frameTimeMs": 276.20001220703125,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -2554,7 +2554,7 @@
       "sceneId": "makkah-dwellings",
       "ok": true,
       "error": null,
-      "loadMs": 27101,
+      "loadMs": 26066,
       "diag": {
         "stats": {
           "humans": 8,
@@ -2566,8 +2566,8 @@
           "animatedEntities": 1,
           "drawCalls": 269,
           "triangles": 402271,
-          "fps": 5.115089514066496,
-          "frameTimeMs": 195.5,
+          "fps": 6.377550896283541,
+          "frameTimeMs": 156.8000030517578,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -2814,7 +2814,7 @@
       "sceneId": "makkah-fath",
       "ok": true,
       "error": null,
-      "loadMs": 28613,
+      "loadMs": 29250,
       "diag": {
         "stats": {
           "humans": 4,
@@ -2826,8 +2826,8 @@
           "animatedEntities": 0,
           "drawCalls": 317,
           "triangles": 442250,
-          "fps": 4.578754706714748,
-          "frameTimeMs": 218.39999389648438,
+          "fps": 3.8505966615157727,
+          "frameTimeMs": 259.70001220703125,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -3094,7 +3094,7 @@
       "sceneId": "makkah-lanes",
       "ok": true,
       "error": null,
-      "loadMs": 28863,
+      "loadMs": 25332,
       "diag": {
         "stats": {
           "humans": 9,
@@ -3106,8 +3106,8 @@
           "animatedEntities": 1,
           "drawCalls": 306,
           "triangles": 399767,
-          "fps": null,
-          "frameTimeMs": null,
+          "fps": 5.2659296057961225,
+          "frameTimeMs": 189.89999389648438,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -3354,7 +3354,7 @@
       "sceneId": "tabuk-plain",
       "ok": true,
       "error": null,
-      "loadMs": 31236,
+      "loadMs": 30696,
       "diag": {
         "stats": {
           "humans": 1,
@@ -3364,10 +3364,10 @@
           "activeEntities": 9,
           "visibleEntities": 9,
           "animatedEntities": 0,
-          "drawCalls": 262,
-          "triangles": 824351,
-          "fps": 2.2565722978066667,
-          "frameTimeMs": 443.1499938964844,
+          "drawCalls": 260,
+          "triangles": 817909,
+          "fps": 2.73972602739726,
+          "frameTimeMs": 365,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -3631,7 +3631,7 @@
       "sceneId": "uhud-mountain",
       "ok": true,
       "error": null,
-      "loadMs": 66112,
+      "loadMs": 34679,
       "diag": {
         "stats": {
           "humans": 0,
@@ -3641,10 +3641,10 @@
           "activeEntities": 7,
           "visibleEntities": 7,
           "animatedEntities": 0,
-          "drawCalls": 285,
-          "triangles": 228989,
-          "fps": 2.8724626747722337,
-          "frameTimeMs": 348.1333312988281,
+          "drawCalls": 346,
+          "triangles": 673267,
+          "fps": 6.516780839932466,
+          "frameTimeMs": 153.4499969482422,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -3674,7 +3674,7 @@
           {
             "id": "aud.bed.wind_mountain",
             "layer": "bed",
-            "gain": 0.34,
+            "gain": 0.32,
             "source": "procedural"
           },
           {
