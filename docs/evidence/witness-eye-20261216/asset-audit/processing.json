@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:29:04.076Z",
+  "generatedAt": "2026-12-17T02:25:46.842Z",
   "pipeline": "gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 512",
   "results": [
     {
@@ -929,6 +929,8 @@
       "assetId": "GLB-009",
       "id": "mud-house-arab",
       "source": "arab_house.glb",
+      "sourceSha256": "3b4cdea6c92e70d72477c9946881f44d7d66b36f4d37c7db3b104b7bd967a959",
+      "targetHeight": 4.2,
       "before": {
         "bytes": 52964,
         "triangles": 750,
@@ -940,13 +942,31 @@
         "skins": 0,
         "extensionsRequired": []
       },
-      "ok": false,
-      "error": "Command failed: npx --yes @gltf-transform/cli@4.5.1 optimize client/public/assets/3d/living-world/incoming/_sanitized/mud-house-arab.glb client/public/assets/3d/living-world/incoming/mud-house-arab.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify true --simplify-error 0.004"
+      "after": {
+        "bytes": 9476,
+        "triangles": 739,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 1,
+        "textures": 0,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "fd6df4a4b03db40ac2483488a1a18b55f22401b5630e48e8ef0946f32459f403",
+      "elapsedMs": 4430,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
     },
     {
       "assetId": "GLB-029",
       "id": "mud-house-square",
       "source": "Low Poly Afghanistan House_fbx.glb",
+      "sourceSha256": "6c32b4c9cfee10a7b57ae146f3d40895c96161213132b547b9f1e47f8a9922b7",
+      "targetHeight": 4,
       "before": {
         "bytes": 366252,
         "triangles": 6183,
@@ -958,8 +978,24 @@
         "skins": 0,
         "extensionsRequired": []
       },
-      "ok": false,
-      "error": "Command failed: npx --yes @gltf-transform/cli@4.5.1 optimize client/public/assets/3d/living-world/incoming/_sanitized/mud-house-square.glb client/public/assets/3d/living-world/incoming/mud-house-square.glb --compress meshopt --texture-compress webp --texture-size 512 --simplify true --simplify-error 0.004"
+      "after": {
+        "bytes": 38824,
+        "triangles": 3524,
+        "nodes": 1,
+        "meshes": 1,
+        "materials": 3,
+        "textures": 0,
+        "animations": 0,
+        "skins": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ]
+      },
+      "sha256": "4ae0b554c75907f8eae252e537d062fb6295cb0786282ade499e0116b466b752",
+      "elapsedMs": 4450,
+      "ok": true,
+      "rights": "OWNER_DECLARED_FREE_2026-12-17"
     }
   ]
 }

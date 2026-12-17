@@ -697,13 +697,13 @@ describe("Witness Eye single-engine law (T-AN-07 / T-AU-09)", () => {
     assert.match(world, /subscribeRecitationYield\(audio/);
   });
 
-  it("keeps the audited asset ledger coherent (32 shipped static assets: rights attested 2026-12-17, GLB-048 never shipped)", () => {
+  it("keeps the audited asset ledger coherent (34 shipped static assets: rights attested 2026-12-17, GLB-048 never shipped)", () => {
     const manifest = JSON.parse(read("client/public/assets/3d/living-world/manifest.json")) as { assets: Array<{ id: string; file: string; static: boolean; animations: number; skins: number; scenes: string[] }> };
     // 2026-12-17: owner provenance attestation (models are free, publicly
-    // distributed) unlocked the second batch. 15 → 32 static assets, all
+    // distributed) unlocked batches 2 and 3. 15 → 32 → 34 static assets, all
     // animation/skin-free; the religious/historical screen is unchanged and
     // the technically broken GLB-048 stays out of the build.
-    assert.equal(manifest.assets.length, 32);
+    assert.equal(manifest.assets.length, 34);
     assert.equal(manifest.assets.some((a) => /3865b36c/.test(a.file)), false, "GLB-048 must never be shipped");
     for (const a of manifest.assets) {
       assert.equal(a.static, true);

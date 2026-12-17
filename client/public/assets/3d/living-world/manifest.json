@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T23:26:31.156Z",
+  "generatedAt": "2026-12-17T02:28:08.635Z",
   "source": "world-experience-staging",
   "pipeline": "gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 512 --simplify true (batch 2 appended 2026-12-17 under owner free/public declaration)",
   "assets": [
@@ -810,6 +810,90 @@
         "historicalFit": "PASS",
         "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
         "notes": "GLB-020 raw mountain terrain, simplified (smoothing) for Uhud/Hira backdrop."
+      }
+    },
+    {
+      "id": "mud-house-arab",
+      "file": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "3b4cdea6c92e70d72477c9946881f44d7d66b36f4d37c7db3b104b7bd967a959",
+      "sha256": "fd6df4a4b03db40ac2483488a1a18b55f22401b5630e48e8ef0946f32459f403",
+      "bytes": 9476,
+      "sourceBytes": 52964,
+      "triangles": 739,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 4.2,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-009, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "madinah-walk",
+        "khandaq-trench",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-009 arab_house recoloured to warm mud tone at processing (was untextured grey)."
+      }
+    },
+    {
+      "id": "mud-house-square",
+      "file": "/assets/3d/living-world/incoming/mud-house-square.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sourceSha256": "6c32b4c9cfee10a7b57ae146f3d40895c96161213132b547b9f1e47f8a9922b7",
+      "sha256": "4ae0b554c75907f8eae252e537d062fb6295cb0786282ade499e0116b466b752",
+      "bytes": 38824,
+      "sourceBytes": 366252,
+      "triangles": 3524,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 4,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-declared free/public model (GLB-029, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "madinah-walk",
+        "khandaq-trench",
+        "hira-cave",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes",
+        "madinah-closing"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
+        "notes": "GLB-029 square low-poly mud house; generic mud architecture."
       }
     },
     {

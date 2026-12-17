@@ -319,7 +319,9 @@ export type LivingPropKind =
   | "rock-singular"
   | "rugged-mountain"
   | "stone-piles"
-  | "stylized-grass";
+  | "stylized-grass"
+  | "mud-house-arab"
+  | "mud-house-square";
 
 export interface WorldLivingPropConfig {
   id: string;

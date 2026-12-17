@@ -151,6 +151,11 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
     { id: "lp-camp-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-12, 2, 24), yaw: 2.1 },
     // Arabian market cluster near the well — shaded awnings and trade goods.
     { id: "lp-camp-market-cluster", kind: "arabian-market", position: new THREE.Vector3(-8, 2, 20), yaw: 1.57 },
+    // Mud-brick houses from the owner-attested free source (GLB-009/029),
+    // processed under rights OWNER_DECLARED_FREE_2026-12-17. Set back from
+    // the carriageway and from every interaction anchor.
+    { id: "lp-camp-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-40, 2, 42), yaw: 0.35 },
+    { id: "lp-camp-house-square", kind: "mud-house-square", position: new THREE.Vector3(40, 2, 42), yaw: -0.35 },
   ],
   // Mud-brick settlement around the camp: low houses fronting the carriageway
   // on both sides, with courtyard houses set back behind them. The road stays
@@ -493,6 +498,9 @@ export const SCENE_UHUD_MOUNTAIN: WorldSceneConfig = {
     // Market stall cluster beside the supply camp — shaded canopies and trade goods.
     { id: "lp-uhud-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-26, 2, -16), yaw: 0.5 },
     { id: "lp-uhud-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-18, 2, -20), yaw: 2.2 },
+    // Low mud dwellings beyond the supply camp, off the mountain path.
+    { id: "lp-uhud-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(32, 2, 32), yaw: -0.4 },
+    { id: "lp-uhud-house-square", kind: "mud-house-square", position: new THREE.Vector3(-40, 2, -32), yaw: 0.6 },
   ],
   // Mud-brick settlement edge around the supply camp: low houses fronting the
   // ridge trail, keeping the road and the archers' vantage clear.
@@ -666,6 +674,9 @@ export const SCENE_KHANDAQ: WorldSceneConfig = {
     // Market stall cluster beside the campfire — shaded canopies and trade goods.
     { id: "lp-khandaq-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(4, 2, -10), yaw: 2.4 },
     { id: "lp-khandaq-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(10, 2, -6), yaw: 0.8 },
+    // Houses on the Madinah edge of the trench, behind the earthwork.
+    { id: "lp-khandaq-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-34, 2, 34), yaw: 0.25 },
+    { id: "lp-khandaq-house-square", kind: "mud-house-square", position: new THREE.Vector3(34, 2, 34), yaw: -0.25 },
   ],
   // Mud-brick settlement edge along the trench rim: low houses set back from
   // the ditch, behind the earthwork and the campfire, keeping the carriageway open.
@@ -1099,6 +1110,12 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { id: "lp-madinah-market-cluster", kind: "arabian-market", position: new THREE.Vector3(14, 2, 14), yaw: 1.57 },
     { id: "lp-madinah-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(-58, 2, 62), yaw: 0.8 },
     { id: "lp-madinah-black-horse", kind: "black-horse", position: new THREE.Vector3(21, 2, 46), yaw: 2.4 },
+    // Mud-brick homes line the outer streets; all sit beyond the market and
+    // mosque approaches, never on a footpath or an interaction radius.
+    { id: "lp-madinah-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(18, 2, -34), yaw: -0.3 },
+    { id: "lp-madinah-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(-18, 2, -40), yaw: 0.3 },
+    { id: "lp-madinah-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(42, 2, 24), yaw: 1.2 },
+    { id: "lp-madinah-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -24), yaw: -1.2 },
   ],
   exits: [
     createInteraction(
@@ -1272,6 +1289,17 @@ export const SCENE_HIRA_CAVE: WorldSceneConfig = {
     { id: "lm-hira-marker", kind: "waypoint-cairn", nameAr: "دليل حراء", position: new THREE.Vector3(0, 2, 27), radius: 1.2 },
   ],
   props: [
+  ],
+  // Distant Makkah dwellings in the valley below the mountain. The nearest
+  // house is >45 m from the cave mouth and >70 m from the arrival direction,
+  // so the 20 m sanctuary around the cave remains untouched.
+  livingProps: [
+    { id: "lp-hira-house-1", kind: "mud-house-square", position: new THREE.Vector3(-40, 2, -42), yaw: 0.4 },
+    { id: "lp-hira-house-2", kind: "mud-house-square", position: new THREE.Vector3(-50, 2, -50), yaw: -0.2 },
+    { id: "lp-hira-house-3", kind: "mud-house-square", position: new THREE.Vector3(38, 2, -46), yaw: 0.8 },
+    { id: "lp-hira-house-4", kind: "mud-house-square", position: new THREE.Vector3(50, 2, -54), yaw: -0.6 },
+    { id: "lp-hira-house-5", kind: "mud-house-square", position: new THREE.Vector3(-30, 2, -56), yaw: 1.1 },
+    { id: "lp-hira-house-6", kind: "mud-house-square", position: new THREE.Vector3(28, 2, -58), yaw: -1.1 },
   ],
   exits: [
     createInteraction(
@@ -1942,6 +1970,12 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
     { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
     { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
     { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
   ],
   life: [
     { id: "fath-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1984,6 +2018,8 @@ export const SCENE_MAKKAH_DWELLINGS = buildChapterWorld({
     { id: "lp-dwellings-goat", kind: "goat", position: new THREE.Vector3(22, 2, 18), yaw: 1.8 },
     { id: "lp-dwellings-sheep-1", kind: "sheep", position: new THREE.Vector3(24, 2, 24), yaw: 1.0 },
     { id: "lp-dwellings-sheep-2", kind: "sheep", position: new THREE.Vector3(20, 2, 30), yaw: 0.3 },
+    { id: "lp-dwellings-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-26, 2, 28), yaw: 0.4 },
+    { id: "lp-dwellings-house-square", kind: "mud-house-square", position: new THREE.Vector3(26, 2, -28), yaw: -0.4 },
   ],
   life: [
     { id: "dwellings-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -2024,6 +2060,9 @@ export const SCENE_MAKKAH_LANES = buildChapterWorld({
     { id: "lp-lanes-goat", kind: "goat", position: new THREE.Vector3(18, 2, 16), yaw: 1.8 },
     { id: "lp-lanes-sheep-1", kind: "sheep", position: new THREE.Vector3(20, 2, 22), yaw: 1.0 },
     { id: "lp-lanes-sheep-2", kind: "sheep", position: new THREE.Vector3(16, 2, 28), yaw: 0.3 },
+    // Narrow-lane frontage: houses only, no figures singled out.
+    { id: "lp-lanes-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-22, 2, -24), yaw: 0.6 },
+    { id: "lp-lanes-house-square", kind: "mud-house-square", position: new THREE.Vector3(22, 2, 24), yaw: -0.6 },
   ],
 });
 
@@ -2074,6 +2113,8 @@ export const SCENE_MADINAH_CLOSING = buildChapterWorld({
   livingProps: [
     { id: "lp-closing-palm", kind: "date-palm", position: new THREE.Vector3(34, 2, 26), yaw: 2.0 },
     { id: "lp-closing-foal", kind: "horse-foal", position: new THREE.Vector3(-36, 2, 30), yaw: 1.1 },
+    { id: "lp-closing-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(38, 2, -26), yaw: -0.5 },
+    { id: "lp-closing-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(-38, 2, -26), yaw: 0.5 },
   ],
   // Mud-brick settlement edge around the mosque arcade: low houses set back
   // from the open court, keeping the arcade approachable and the edges inhabited.

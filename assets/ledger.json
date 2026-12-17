@@ -1587,6 +1587,114 @@
         "checkedAt": "2026-12-16T13:45:00Z",
         "notes": "GLB-045 stacked stone piles; rocky decoration. Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
       }
+    },
+    {
+      "id": "mud-house-arab",
+      "assetClass": "architecture",
+      "lifecycle": "candidate",
+      "format": "glb",
+      "file": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sha256": "fd6df4a4b03db40ac2483488a1a18b55f22401b5630e48e8ef0946f32459f403",
+      "sourceSha256": "3b4cdea6c92e70d72477c9946881f44d7d66b36f4d37c7db3b104b7bd967a959",
+      "bytes": 9476,
+      "sourceBytes": 52964,
+      "triangles": 739,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 4.2,
+      "unitScale": "meters",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-009); optimized with gltf-transform 4.5.1",
+      "species": null,
+      "provenance": {
+        "provider": "owner-provided-free-source (OWNER_ATTESTED 2026-12-16)",
+        "model": null,
+        "taskId": null,
+        "sourceUrl": null,
+        "acquiredAt": "2026-12-16",
+        "toolVersions": {
+          "gltf-transform": "4.5.1"
+        }
+      },
+      "derivedFrom": null,
+      "collider": {
+        "type": "none"
+      },
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "scenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "madinah-walk",
+        "khandaq-trench",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes"
+      ],
+      "validation": {
+        "gltf": "pass",
+        "checkedAt": "2026-12-16T13:45:00Z",
+        "notes": "GLB-009 arab_house recoloured to warm mud tone at processing (was untextured grey). Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
+      }
+    },
+    {
+      "id": "mud-house-square",
+      "assetClass": "architecture",
+      "lifecycle": "candidate",
+      "format": "glb",
+      "file": "/assets/3d/living-world/incoming/mud-house-square.glb",
+      "sourceFile": "incoming-20261216/undefined",
+      "sha256": "4ae0b554c75907f8eae252e537d062fb6295cb0786282ade499e0116b466b752",
+      "sourceSha256": "6c32b4c9cfee10a7b57ae146f3d40895c96161213132b547b9f1e47f8a9922b7",
+      "bytes": 38824,
+      "sourceBytes": 366252,
+      "triangles": 3524,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 4,
+      "unitScale": "meters",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-029); optimized with gltf-transform 4.5.1",
+      "species": null,
+      "provenance": {
+        "provider": "owner-provided-free-source (OWNER_ATTESTED 2026-12-16)",
+        "model": null,
+        "taskId": null,
+        "sourceUrl": null,
+        "acquiredAt": "2026-12-16",
+        "toolVersions": {
+          "gltf-transform": "4.5.1"
+        }
+      },
+      "derivedFrom": null,
+      "collider": {
+        "type": "none"
+      },
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "scenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "madinah-walk",
+        "khandaq-trench",
+        "hira-cave",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes",
+        "madinah-closing"
+      ],
+      "validation": {
+        "gltf": "pass",
+        "checkedAt": "2026-12-16T13:45:00Z",
+        "notes": "GLB-029 square low-poly mud house; generic mud architecture. Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
+      }
     }
   ]
 }
