@@ -757,10 +757,21 @@ describe("anonymous ambient crowd (behavioral)", () => {
     const nearby = manager.getCollisionShapesNear(new THREE.Vector3(after.position[0], after.position[1], after.position[2]), 2);
     assert.ok(nearby.some((shape) => shape.type === "cylinder"), "moving life supplies dynamic visitor collision");
 
+    // Device quality tiers never delete authored ambient life: the current
+    // policy keeps every agent enabled (qualityEnabled = true) and trims only
+    // the detailed-LOD budget (high 32 / medium 18 / low 8) plus draw distance.
+    const detailCount = () =>
+      manager.getDiagnosticSnapshot().entities.filter((entity) => entity.lod === "detail").length;
+    const highDetail = detailCount();
     manager.setQuality("low");
-    assert.ok(manager.getAmbientStats().activeEntities < high.activeEntities, "low quality reduces active agents");
+    const low = manager.getAmbientStats();
+    assert.equal(low.qualityTier, "low");
+    assert.equal(low.activeEntities, high.activeEntities, "low quality keeps every authored agent active");
+    assert.ok(detailCount() < highDetail, "low quality trims detailed agents instead of deleting them");
     manager.setQuality("high");
     assert.equal(manager.getAmbientStats().activeEntities, high.activeEntities, "quality can recover without a refetch");
+    assert.equal(manager.getAmbientStats().qualityTier, "high");
+    assert.equal(detailCount(), highDetail, "returning to high restores the detailed LOD budget");
 
     manager.setReducedMotion(true);
     const frozen = manager.getDiagnosticSnapshot().entities.find((entity) => entity.id === walking.id)!.position.slice();
