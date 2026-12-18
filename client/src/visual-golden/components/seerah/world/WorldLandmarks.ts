@@ -633,16 +633,20 @@ function addMesh(
  * and the arcade stay open — the player can walk in.
  */
 /**
- * A restrained environmental reconstruction of the cubic sanctuary and its
- * open circumambulation court. The cube carries a plain dark cloth band and a
- * simple flat roof — deliberately no dome, no figure, no inscription, no
- * ornament that could read as a depiction. It is scenery with a disclosure,
- * never a claim of archaeological accuracy or a devotional object.
+ * Open circumambulation court around the sanctuary. Since 2026-12-18 the
+ * sanctuary geometry itself is the real static GLB living prop
+ * `kaaba-sanctuary` (placed at this landmark's position and yaw by
+ * SCENE_MAKKAH_FATH). This procedural builder keeps only what still belongs
+ * to the authored landmark: the pale open court paving and a yaw-aware
+ * collision box matching the derivative's outer cube (~13.8 x 10 x 14.4 m
+ * at manifest targetHeight 10). No procedural cube, band or roof stand-in is
+ * drawn over the GLB, and nothing here is a devotional object or a claim of
+ * surveyed archaeological accuracy.
  */
 function buildKaabaCube(
   node: THREE.Group,
   landmark: WorldLandmarkConfig,
-  palette: LandmarkPalette,
+  _palette: LandmarkPalette,
   ground: THREE.Mesh,
   shadowsEnabled: boolean,
   collisionShapes: WorldCollisionShape[],
@@ -650,55 +654,33 @@ function buildKaabaCube(
   const originX = landmark.position.x;
   const originZ = landmark.position.z;
   const baseY = sampleTerrainHeight(ground, originX, originZ);
-  const cube = Math.min(11, Math.max(6, (landmark.radius ?? 10) * 0.62));
-  const height = cube * 1.45;
-  const wall = new THREE.MeshStandardMaterial({ color: 0x2b2927, roughness: 0.94, metalness: 0 });
-  const band = new THREE.MeshStandardMaterial({ color: 0x3f3a34, roughness: 0.92, metalness: 0 });
+  const yaw = landmark.yaw ?? 0;
+  // Sanitized `kaaba-sanctuary` GLB: manifest targetHeight 10 m, outer cube
+  // local footprint ≈13.8 m (X) × 14.4 m (Z) around its origin. The wider
+  // plinth/Hateem apron stays walkable.
+  const modelHeight = 10;
+  const modelFootprintX = 13.8;
+  const modelFootprintZ = 14.4;
   const paving = new THREE.MeshStandardMaterial({ color: 0xd8c8a8, roughness: 1, metalness: 0 });
 
-  // Open tawaf court: a low ring of pale paving stones around the cube.
+  // Open tawaf court: a low disc of pale paving sized to sit under the full
+  // 18.1 × 21.7 m model footprint (including the Hateem wall arc).
+  const courtRadius = Math.max(18, (landmark.radius ?? 10) * 2.2);
   const court = addMesh(
     node,
-    new THREE.CylinderGeometry(cube * 1.9, cube * 1.9, 0.18, 40),
+    new THREE.CylinderGeometry(courtRadius, courtRadius, 0.18, 48),
     paving,
     new THREE.Vector3(0, 0.02, 0),
     shadowsEnabled,
   );
   court.receiveShadow = true;
 
-  // The cubic mass.
-  const body = addMesh(
-    node,
-    new THREE.BoxGeometry(cube, height, cube),
-    wall,
-    new THREE.Vector3(0, height / 2 + 0.12, 0),
-    shadowsEnabled,
-  );
-  body.castShadow = shadowsEnabled;
   collisionShapes.push({
     type: "box",
-    center: new THREE.Vector3(originX, baseY + height / 2 + 0.12, originZ),
-    size: new THREE.Vector3(cube, height, cube),
-    rotation: new THREE.Euler(0, 0, 0),
+    center: new THREE.Vector3(originX, baseY + modelHeight / 2, originZ),
+    size: new THREE.Vector3(modelFootprintX, modelHeight, modelFootprintZ),
+    rotation: new THREE.Euler(0, yaw, 0),
   });
-
-  // Plain dark kiswah-style band high on the walls; no text, no emblem.
-  addMesh(
-    node,
-    new THREE.BoxGeometry(cube + 0.06, height * 0.22, cube + 0.06),
-    band,
-    new THREE.Vector3(0, height * 0.72, 0),
-    shadowsEnabled,
-  );
-
-  // A thin pale roof line so the flat roof reads against the sky.
-  addMesh(
-    node,
-    new THREE.BoxGeometry(cube + 0.12, 0.12, cube + 0.12),
-    band,
-    new THREE.Vector3(0, height + 0.18, 0),
-    shadowsEnabled,
-  );
 }
 
 function buildMosqueArcade(

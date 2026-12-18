@@ -1938,9 +1938,12 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
   landmarks: [
     { id: "lm-fath-wall", kind: "mud-wall", nameAr: "سور مكة", position: new THREE.Vector3(-30, 2, 0), radius: 16 },
     { id: "lm-fath-market", kind: "market-stalls", nameAr: "سوق الفتح", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: 0.3 },
-    // Environmental reconstruction: a plain cubic sanctuary in an open court,
-    // set back behind the market. No figure, no scripture, no claim of surveyed
-    // accuracy; the scene disclosure covers it like every other landmark.
+    // Environmental reconstruction: the authored court landmark below keeps
+    // the open tawaf paving + collision box; the sanctuary geometry itself is
+    // the static, religiously sanitized `kaaba-sanctuary` GLB living prop
+    // placed on the same spot/yaw. No figure, no scripture, no calligraphy, no
+    // claim of surveyed accuracy; the scene disclosure covers it like every
+    // other landmark.
     { id: "lm-fath-outcrop", kind: "kaaba-cube", nameAr: "المطاف — إعادة بناء بيئية", position: new THREE.Vector3(-14, 2, -36), radius: 10, yaw: 0.2 },
   ],
   // Mud-brick settlement around the market: shallow shop-fronts lining the
@@ -1958,6 +1961,11 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
     { x: -8, z: -18, yaw: -0.4, width: 6.5, height: 3.2, depth: 8, courtyard: true },
   ],
   livingProps: [
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
     { id: "lp-fath-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(16, 2, 4), yaw: 2.4 },
     { id: "lp-fath-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-14, 2, 8), yaw: 0.6 },
     { id: "lp-fath-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(44, 2, -28), yaw: 1.2 },

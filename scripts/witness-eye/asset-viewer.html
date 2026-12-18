@@ -111,6 +111,7 @@ window.inspectModel = async function inspectModel(url, name) {
   const root = gltf.scene || gltf.scenes?.[0];
   if (!root) return { ok: false, error: 'No scene in GLB' };
   current = root;
+  window.__inspectRoot = root;
   scene.add(root);
   root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
@@ -208,6 +209,78 @@ window.inspectModel = async function inspectModel(url, name) {
 window.setView = function setView(azDeg, elDeg, zoom) {
   frame(azDeg, elDeg, zoom);
   return true;
+};
+window.setStageSize = function setStageSize(width, height) {
+  renderer.setPixelRatio(1);
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+  return [canvas.width, canvas.height];
+};
+/**
+ * Focus inspection on a named subset of meshes (world-space bounds). Used by
+ * scripts/witness-eye/kaaba-inspect.mjs to examine inscriptions/signatures.
+ */
+window.inspectSubset = function inspectSubset(names, azDeg, elDeg, zoom = 1, hideOthers = true) {
+  const wanted = new Set(names);
+  let found = 0;
+  const visibleBox = new THREE.Box3();
+  window.__inspectRoot.traverse((o) => {
+    if (!o.isMesh) return;
+    const match = wanted.has(o.name) || wanted.has(o.parent?.name || "");
+    if (match) found += 1;
+    if (hideOthers) o.visible = match;
+  });
+  window.__inspectRoot.updateMatrixWorld(true);
+  window.__inspectRoot.traverse((o) => {
+    if (!o.isMesh || !o.visible) return;
+    const box = new THREE.Box3().setFromObject(o);
+    if (!box.isEmpty()) visibleBox.union(box);
+  });
+  if (visibleBox.isEmpty()) return { found, empty: true };
+  const size = visibleBox.getSize(new THREE.Vector3());
+  const center = visibleBox.getCenter(new THREE.Vector3());
+  modelCenter = center.clone();
+  modelRadius = Math.max(size.x, size.y, size.z, 0.05) * 0.5;
+  frame(azDeg, elDeg, zoom);
+  return {
+    found,
+    size: size.toArray().map((n) => Number(n.toFixed(3))),
+    min: visibleBox.min.toArray().map((n) => Number(n.toFixed(3))),
+    max: visibleBox.max.toArray().map((n) => Number(n.toFixed(3))),
+  };
+};
+window.resetVisibility = function resetVisibility() {
+  window.__inspectRoot?.traverse((o) => {
+    o.visible = true;
+  });
+  return true;
+};
+/** Frame every mesh EXCEPT the named ones (name or parent name). */
+window.inspectHide = function inspectHide(names, azDeg, elDeg, zoom = 1) {
+  const hidden = new Set(names);
+  const visibleBox = new THREE.Box3();
+  window.__inspectRoot.traverse((o) => {
+    if (!o.isMesh) return;
+    const match = hidden.has(o.name) || hidden.has(o.parent?.name || "");
+    o.visible = !match;
+  });
+  window.__inspectRoot.updateMatrixWorld(true);
+  window.__inspectRoot.traverse((o) => {
+    if (!o.isMesh || !o.visible) return;
+    const box = new THREE.Box3().setFromObject(o);
+    if (!box.isEmpty()) visibleBox.union(box);
+  });
+  if (visibleBox.isEmpty()) return { empty: true };
+  const size = visibleBox.getSize(new THREE.Vector3());
+  modelCenter = visibleBox.getCenter(new THREE.Vector3());
+  modelRadius = Math.max(size.x, size.y, size.z, 0.05) * 0.5;
+  frame(azDeg, elDeg, zoom);
+  return {
+    size: size.toArray().map((n) => Number(n.toFixed(3))),
+    min: visibleBox.min.toArray().map((n) => Number(n.toFixed(3))),
+    max: visibleBox.max.toArray().map((n) => Number(n.toFixed(3))),
+  };
 };
 window.getLastInfo = () => window.__lastInfo || null;
 label.textContent = 'ready';

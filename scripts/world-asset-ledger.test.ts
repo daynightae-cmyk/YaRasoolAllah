@@ -40,15 +40,17 @@ describe("P04 asset ledger", () => {
     const parsed = parseAssetLedger(ledgerRaw);
     assert.deepEqual(parsed.errors, []);
     assert.ok(parsed.ledger);
-    // 2026-12-17: rights attestation unlocked batches 2 and 3 (15 → 32 → 34 static assets).
-    assert.equal(parsed.ledger!.assets.length, 34);
+    // 2026-12-17: rights attestation unlocked batches 2 and 3 (15 → 32 → 34
+    // static assets); 2026-12-18: +1 religiously sanitized GLB-005 Kaaba
+    // derivative (`kaaba-sanctuary`, makkah-fath only) → 35.
+    assert.equal(parsed.ledger!.assets.length, 35);
   });
 
   it("validates every shipped asset against disk, the runtime manifest and the scene registry", () => {
     const result = validateAssetLedger(ledgerRaw, options);
     assert.deepEqual(result.errors, [], `unexpected validation errors:\n${result.errors.join("\n")}`);
-    assert.equal(result.recordCount, 34);
-    assert.deepEqual(result.byLifecycle, { candidate: 34 });
+    assert.equal(result.recordCount, 35);
+    assert.deepEqual(result.byLifecycle, { candidate: 35 });
     assert.deepEqual(result.blocked, []);
   });
 

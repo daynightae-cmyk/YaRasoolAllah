@@ -125,6 +125,9 @@ export function createWorldLivingProps(
       .catch((error: unknown) => {
         if (disposed) return;
         console.warn("[world] living-world manifest unavailable", error);
+        // The manifest never resolved, so every requested prop failed to
+        // load — report that truthfully instead of leaving failed at 0.
+        stats.failed = stats.requested;
         options.onSettled?.({ ...stats });
       });
   }

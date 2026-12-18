@@ -1695,6 +1695,54 @@
         "checkedAt": "2026-12-16T13:45:00Z",
         "notes": "GLB-029 square low-poly mud house; generic mud architecture. Screened in Phase 2 (docs/evidence/witness-eye-20261216/asset-audit/technical.json, visual.json)."
       }
+    },
+    {
+      "id": "kaaba-sanctuary",
+      "assetClass": "architecture",
+      "lifecycle": "candidate",
+      "format": "glb",
+      "file": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+      "sourceFile": "owner-supplied-20261218/3d-model.glb",
+      "sha256": "f7c625c4e03c2b53190544bc2d9f18e2d1b02695f519f0ad6b724a02b5fe59ad",
+      "sourceSha256": "f865eda4fb369d18505a521f1eb76d8cde8f9223c35c1d55fecc8c101f76553e",
+      "bytes": 271404,
+      "sourceBytes": 9325524,
+      "triangles": 4030,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 10,
+      "unitScale": "meters",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-005); religiously sanitized architectural derivative built by scripts/witness-eye/build-kaaba-derivative.mjs",
+      "species": null,
+      "provenance": {
+        "provider": "owner-supplied GLB-005 (KNOUX owner collection, 2026-12-18); sanitized derivative via scripts/witness-eye/build-kaaba-derivative.mjs",
+        "model": null,
+        "taskId": null,
+        "sourceUrl": null,
+        "acquiredAt": "2026-12-18",
+        "toolVersions": {
+          "node": "v24.21.0",
+          "build-kaaba-derivative": "1.0.0"
+        }
+      },
+      "derivedFrom": null,
+      "collider": {
+        "type": "none"
+      },
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "scenes": [
+        "makkah-fath"
+      ],
+      "validation": {
+        "gltf": "pass",
+        "checkedAt": "2026-12-18T18:50:55Z",
+        "notes": "GLB-005 religiously sanitized derivative: 127,175 → 4,030 tris; 0 animations, 0 skins; 4 embedded self-authored procedural PBR textures (0 external URIs; the source's 21 external SketchUp textures were missing and not fetched). Excluded before build: calligraphy mesh BISMILLAHIRRAHMA_001 (1,740 tris), author signature Vasfi Beyhan Ece_001 (3,046 tris), Black Stone ornament Group_063 (8,972 tris) and all interior columns/lamps/fixtures/wall linings (the source trim bands are inset ~1.1 m behind the outer cloth shell and are not exterior gold bands). One self-authored plain gold exterior belt (8 tris, no inscription/emblem/figure) added around the real extracted outer-shell footprint. Evidence: docs/evidence/witness-eye-20261218/kaaba/kaaba-derivative-build.json and docs/evidence/witness-eye-20261218/living-world-reconciliation/."
+      }
     }
   ]
 }

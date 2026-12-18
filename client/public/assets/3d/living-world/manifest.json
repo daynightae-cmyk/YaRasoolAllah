@@ -663,6 +663,41 @@
       }
     },
     {
+      "id": "kaaba-sanctuary",
+      "file": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+      "sourceFile": "owner-supplied-20261218/3d-model.glb",
+      "sourceSha256": "f865eda4fb369d18505a521f1eb76d8cde8f9223c35c1d55fecc8c101f76553e",
+      "sha256": "f7c625c4e03c2b53190544bc2d9f18e2d1b02695f519f0ad6b724a02b5fe59ad",
+      "bytes": 271404,
+      "sourceBytes": 9325524,
+      "triangles": 4030,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 10,
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "attribution": "Owner-attested free model source (GLB-005); religiously sanitized derivative built with scripts/witness-eye/build-kaaba-derivative.mjs (Node v24.21.0)",
+      "rights": "OWNER_DECLARED_FREE_2026-12-17",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "makkah-fath"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS",
+        "evidence": "docs/evidence/witness-eye-20261218/kaaba/kaaba-derivative-build.json + docs/evidence/witness-eye-20261218/living-world-reconciliation/kaaba-derivative/",
+        "notes": "GLB-005 religiously sanitized derivative for makkah-fath only: 127,175 → 4,030 tris, 0 animations/skins, 4 embedded self-authored procedural PBR textures (21 missing external URIs not fetched). Calligraphy mesh, author signature, Black Stone ornament and all interior sets excluded before build; one self-authored plain gold exterior band (no inscription/emblem) added around the real extracted outer-shell footprint. Honest environmental reconstruction, not a surveyed model."
+      }
+    },
+    {
       "id": "lion-golden-far",
       "file": "/assets/3d/living-world/incoming/lion-golden-far.glb",
       "sourceFile": "incoming-20261216/undefined",

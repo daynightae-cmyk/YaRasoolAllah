@@ -89,7 +89,13 @@ for (const result of processing.results) {
     PROCESSED_TRIANGLES[result.id] = result.after.triangles;
   }
 }
-const EXPECTED_TRIANGLES: Record<string, number> = { ...STAGING_TRIANGLES, ...PROCESSED_TRIANGLES };
+const EXPECTED_TRIANGLES: Record<string, number> = {
+  ...STAGING_TRIANGLES,
+  ...PROCESSED_TRIANGLES,
+  // 2026-12-18: output of scripts/witness-eye/build-kaaba-derivative.mjs
+  // (recorded in docs/evidence/witness-eye-20261218/kaaba/kaaba-derivative-build.json).
+  "kaaba-sanctuary": 4030,
+};
 
 interface GlbHeader {
   triangles: number;
@@ -134,9 +140,14 @@ describe("living-world asset manifest", () => {
     assert.equal(manifest.source, "world-experience-staging");
     // Seven P0-08 staging props + 27 screened/owner-attested imports: 15 -> 32
     // under the 2026-12-17 owner provenance attestation, then 32 -> 34 when
-    // the two owner-attested mud houses were wired in.
-    assert.equal(manifest.assets.length, 34);
-    assert.equal(new Set(manifest.assets.map((asset) => asset.id)).size, 34, "asset ids must be unique");
+    // the two owner-attested mud houses were wired in, then 34 -> 35 with the
+    // religiously sanitized GLB-005 Kaaba derivative (`kaaba-sanctuary`,
+    // makkah-fath only).
+    assert.equal(manifest.assets.length, 35);
+    assert.equal(new Set(manifest.assets.map((asset) => asset.id)).size, 35, "asset ids must be unique");
+    const kaaba = manifest.assets.find((asset) => asset.id === "kaaba-sanctuary");
+    assert.ok(kaaba, "the sanitized kaaba-sanctuary derivative must ship");
+    assert.deepEqual(kaaba!.scenes, ["makkah-fath"]);
     for (const asset of manifest.assets) {
       assert.match(asset.file, /^\/assets\/3d\/living-world\//, "local file path only");
       assert.doesNotMatch(asset.file, /^(K:|http)/, "no drive letter or external URL");
@@ -237,7 +248,7 @@ describe("living-world asset manifest", () => {
       assert.ok(asset.bytes <= 5_000_000, `${asset.id} exceeds the 5MB shipping limit (${asset.bytes})`);
       total += asset.bytes;
     }
-    assert.equal(total, 13_265_696, "expanded inventory total drift (34 shipped assets)");
+    assert.equal(total, 13_537_100, "expanded inventory total drift (35 shipped assets)");
     const sceneIds = new Set(WORLD_SCENES.map((scene) => scene.id));
     for (const sceneId of sceneIds) {
       const payload = manifest.assets

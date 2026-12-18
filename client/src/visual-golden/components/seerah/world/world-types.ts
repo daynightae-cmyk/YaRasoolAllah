@@ -321,7 +321,11 @@ export type LivingPropKind =
   | "stone-piles"
   | "stylized-grass"
   | "mud-house-arab"
-  | "mud-house-square";
+  | "mud-house-square"
+  // 2026-12-18: religiously sanitized derivative of owner-supplied GLB-005
+  // (makkah-fath only). Static architecture; no calligraphy/signature/Black
+  // Stone ornament/figure; self-authored textures + plain gold band.
+  | "kaaba-sanctuary";
 
 export interface WorldLivingPropConfig {
   id: string;

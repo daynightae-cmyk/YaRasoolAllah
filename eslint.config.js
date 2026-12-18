@@ -87,6 +87,10 @@ export default tseslint.config(
       "scripts/witness-eye/dispose-transitions-evidence.mjs",
       "scripts/witness-eye/accessibility-evidence.mjs",
       "scripts/witness-eye/first-frame-payload-evidence.mjs",
+      "scripts/witness-eye/living-world-load-probe.mjs",
+      "scripts/witness-eye/kaaba-inspect.mjs",
+      "scripts/witness-eye/_kaaba-derived-shots.mjs",
+      "scripts/witness-eye/kaaba-in-world-evidence.mjs",
     ],
     languageOptions: {
       globals: {
