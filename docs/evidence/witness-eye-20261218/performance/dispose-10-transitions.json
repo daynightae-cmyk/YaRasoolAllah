@@ -1,0 +1,1715 @@
+{
+  "generatedAt": "2026-12-18T14:27:10.515Z",
+  "base": "http://127.0.0.1:3205",
+  "protocol": {
+    "startScene": "desert-camp",
+    "steps": 10,
+    "driver": "real mouse clicks on the rendered scene-selector dock (client-side SPA navigation)",
+    "probe": "runtime.stop / scene.dispose / renderer.dispose wrapped in-page; data-world-disposed-* read from the captured host element; --js-flags=--expose-gc for heap reads"
+  },
+  "ok": true,
+  "failure": null,
+  "dockTitles": [
+    "درب الصحراء ومعسكر القوافل",
+    "وادي بدر",
+    "جبل أحد",
+    "الخندق",
+    "شوارع المدينة الأولى",
+    "غار حراء",
+    "درب الهجرة",
+    "غزوة خيبر",
+    "غزوة حنين",
+    "غزوة تبوك",
+    "فتح مكة",
+    "المولد النبوي",
+    "الدعوة السرية",
+    "حجة الوداع",
+    "المرض الأخير"
+  ],
+  "initial": {
+    "label": "initial",
+    "scene": "desert-camp",
+    "url": "/seerah/world?scene=desert-camp&diag=1",
+    "stats": {
+      "visibleEntities": 73,
+      "activeEntities": 73,
+      "drawCalls": 499,
+      "triangles": 659729,
+      "qualityTier": "medium",
+      "assetFailures": 0
+    },
+    "rendererMemory": {
+      "geometries": 184,
+      "textures": 43
+    },
+    "rendererRender": {
+      "calls": 499,
+      "triangles": 659729
+    },
+    "rendererPrograms": 34,
+    "heap": {
+      "usedJSHeapSize": 38162892,
+      "totalJSHeapSize": 78587256
+    },
+    "gcExposed": true,
+    "domNodes": 522,
+    "canvasCount": 2,
+    "worldHosts": 1,
+    "hostDataset": {
+      "worldProfileTier": "balanced",
+      "worldProfileHandheld": "false",
+      "worldProfileTablet": "false",
+      "worldProfilePixelRatio": "1.25",
+      "worldProfileFrameIntervalMs": "22.2",
+      "worldProfileDetailScale": "1.00",
+      "worldProfileParticleScale": "1.00",
+      "worldProfileAmbientScale": "1.00",
+      "worldProfileTextureScale": "1.00",
+      "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+      "worldAmbientState": "ready",
+      "worldAmbientActive": "73",
+      "worldAmbientVisible": "73",
+      "worldAmbientFallbacks": "73",
+      "worldAmbientQuality": "medium",
+      "worldAmbientDrawCalls": "499",
+      "worldAmbientFrameMs": "107.01"
+    },
+    "disposeEvidence": {
+      "entries": 0,
+      "stopCalls": 0,
+      "sceneDisposeCalls": 0,
+      "rendererDisposeCalls": 0
+    }
+  },
+  "transitions": [
+    {
+      "step": 1,
+      "from": "desert-camp",
+      "to": "badr-valley",
+      "dockButtonIndex": 1,
+      "dockButtonTitle": "وادي بدر",
+      "transitionMs": 4600,
+      "probeInstalledOnNewRuntime": true,
+      "disposeEntries": [
+        {
+          "at": 1797603958067,
+          "fromScene": "desert-camp",
+          "scene": "desert-camp",
+          "disposedObjects": 2807,
+          "disposedGeometries": 1094,
+          "disposedMaterials": 268,
+          "disposedTextures": 77,
+          "hostStillConnected": false,
+          "hostInDom": false,
+          "thrown": null
+        }
+      ],
+      "before": {
+        "label": "before-1",
+        "scene": "desert-camp",
+        "url": "/seerah/world?scene=desert-camp&diag=1",
+        "stats": {
+          "visibleEntities": 73,
+          "activeEntities": 73,
+          "drawCalls": 586,
+          "triangles": 812128,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 226,
+          "textures": 65
+        },
+        "rendererRender": {
+          "calls": 586,
+          "triangles": 812128
+        },
+        "rendererPrograms": 43,
+        "heap": {
+          "usedJSHeapSize": 41006786,
+          "totalJSHeapSize": 76848462
+        },
+        "gcExposed": true,
+        "domNodes": 522,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "73",
+          "worldAmbientVisible": "73",
+          "worldAmbientFallbacks": "73",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "585",
+          "worldAmbientFrameMs": "93.09"
+        },
+        "disposeEvidence": {
+          "entries": 0,
+          "stopCalls": 0,
+          "sceneDisposeCalls": 0,
+          "rendererDisposeCalls": 0
+        }
+      },
+      "after": {
+        "label": "after-1",
+        "scene": "badr-valley",
+        "url": "/seerah/world?scene=badr-valley&from=desert-camp",
+        "stats": {
+          "visibleEntities": 47,
+          "activeEntities": 47,
+          "drawCalls": 527,
+          "triangles": 659037,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 150,
+          "textures": 50
+        },
+        "rendererRender": {
+          "calls": 527,
+          "triangles": 659037
+        },
+        "rendererPrograms": 41,
+        "heap": {
+          "usedJSHeapSize": 44854048,
+          "totalJSHeapSize": 117558784
+        },
+        "gcExposed": true,
+        "domNodes": 524,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "47",
+          "worldAmbientVisible": "47",
+          "worldAmbientFallbacks": "47",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "527",
+          "worldAmbientFrameMs": "62.46"
+        },
+        "disposeEvidence": {
+          "entries": 1,
+          "stopCalls": 1,
+          "sceneDisposeCalls": 1,
+          "rendererDisposeCalls": 1
+        }
+      }
+    },
+    {
+      "step": 2,
+      "from": "badr-valley",
+      "to": "uhud-mountain",
+      "dockButtonIndex": 2,
+      "dockButtonTitle": "جبل أحد",
+      "transitionMs": 3943,
+      "probeInstalledOnNewRuntime": true,
+      "disposeEntries": [
+        {
+          "at": 1797603965492,
+          "fromScene": "badr-valley",
+          "scene": "badr-valley",
+          "disposedObjects": 2744,
+          "disposedGeometries": 1133,
+          "disposedMaterials": 245,
+          "disposedTextures": 53,
+          "hostStillConnected": false,
+          "hostInDom": false,
+          "thrown": null
+        }
+      ],
+      "before": {
+        "label": "before-2",
+        "scene": "badr-valley",
+        "url": "/seerah/world?scene=badr-valley&from=desert-camp",
+        "stats": {
+          "visibleEntities": 47,
+          "activeEntities": 47,
+          "drawCalls": 527,
+          "triangles": 659037,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 150,
+          "textures": 50
+        },
+        "rendererRender": {
+          "calls": 527,
+          "triangles": 659037
+        },
+        "rendererPrograms": 41,
+        "heap": {
+          "usedJSHeapSize": 44710008,
+          "totalJSHeapSize": 117034496
+        },
+        "gcExposed": true,
+        "domNodes": 524,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "47",
+          "worldAmbientVisible": "47",
+          "worldAmbientFallbacks": "47",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "527",
+          "worldAmbientFrameMs": "60.26"
+        },
+        "disposeEvidence": {
+          "entries": 1,
+          "stopCalls": 1,
+          "sceneDisposeCalls": 1,
+          "rendererDisposeCalls": 1
+        }
+      },
+      "after": {
+        "label": "after-2",
+        "scene": "uhud-mountain",
+        "url": "/seerah/world?scene=uhud-mountain",
+        "stats": {
+          "visibleEntities": 51,
+          "activeEntities": 51,
+          "drawCalls": 349,
+          "triangles": 689026,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 133,
+          "textures": 49
+        },
+        "rendererRender": {
+          "calls": 349,
+          "triangles": 689026
+        },
+        "rendererPrograms": 42,
+        "heap": {
+          "usedJSHeapSize": 47024178,
+          "totalJSHeapSize": 123933274
+        },
+        "gcExposed": true,
+        "domNodes": 525,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "51",
+          "worldAmbientVisible": "51",
+          "worldAmbientFallbacks": "51",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "349",
+          "worldAmbientFrameMs": "53.74"
+        },
+        "disposeEvidence": {
+          "entries": 2,
+          "stopCalls": 2,
+          "sceneDisposeCalls": 2,
+          "rendererDisposeCalls": 2
+        }
+      }
+    },
+    {
+      "step": 3,
+      "from": "uhud-mountain",
+      "to": "khandaq-trench",
+      "dockButtonIndex": 3,
+      "dockButtonTitle": "الخندق",
+      "transitionMs": 3373,
+      "probeInstalledOnNewRuntime": true,
+      "disposeEntries": [
+        {
+          "at": 1797603972803,
+          "fromScene": "uhud-mountain",
+          "scene": "uhud-mountain",
+          "disposedObjects": 2187,
+          "disposedGeometries": 876,
+          "disposedMaterials": 235,
+          "disposedTextures": 59,
+          "hostStillConnected": false,
+          "hostInDom": false,
+          "thrown": null
+        }
+      ],
+      "before": {
+        "label": "before-3",
+        "scene": "uhud-mountain",
+        "url": "/seerah/world?scene=uhud-mountain",
+        "stats": {
+          "visibleEntities": 51,
+          "activeEntities": 51,
+          "drawCalls": 349,
+          "triangles": 689026,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 133,
+          "textures": 49
+        },
+        "rendererRender": {
+          "calls": 349,
+          "triangles": 689026
+        },
+        "rendererPrograms": 42,
+        "heap": {
+          "usedJSHeapSize": 46773302,
+          "totalJSHeapSize": 117641818
+        },
+        "gcExposed": true,
+        "domNodes": 525,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "51",
+          "worldAmbientVisible": "51",
+          "worldAmbientFallbacks": "51",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "349",
+          "worldAmbientFrameMs": "57.30"
+        },
+        "disposeEvidence": {
+          "entries": 2,
+          "stopCalls": 2,
+          "sceneDisposeCalls": 2,
+          "rendererDisposeCalls": 2
+        }
+      },
+      "after": {
+        "label": "after-3",
+        "scene": "khandaq-trench",
+        "url": "/seerah/world?scene=khandaq-trench",
+        "stats": {
+          "visibleEntities": 70,
+          "activeEntities": 70,
+          "drawCalls": 281,
+          "triangles": 520772,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 125,
+          "textures": 47
+        },
+        "rendererRender": {
+          "calls": 281,
+          "triangles": 520772
+        },
+        "rendererPrograms": 35,
+        "heap": {
+          "usedJSHeapSize": 49075973,
+          "totalJSHeapSize": 122080189
+        },
+        "gcExposed": true,
+        "domNodes": 525,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "70",
+          "worldAmbientVisible": "70",
+          "worldAmbientFallbacks": "70",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "281",
+          "worldAmbientFrameMs": "48.28"
+        },
+        "disposeEvidence": {
+          "entries": 3,
+          "stopCalls": 3,
+          "sceneDisposeCalls": 3,
+          "rendererDisposeCalls": 3
+        }
+      }
+    },
+    {
+      "step": 4,
+      "from": "khandaq-trench",
+      "to": "madinah-walk",
+      "dockButtonIndex": 4,
+      "dockButtonTitle": "شوارع المدينة الأولى",
+      "transitionMs": 8098,
+      "probeInstalledOnNewRuntime": true,
+      "disposeEntries": [
+        {
+          "at": 1797603979334,
+          "fromScene": "khandaq-trench",
+          "scene": "khandaq-trench",
+          "disposedObjects": 2883,
+          "disposedGeometries": 1248,
+          "disposedMaterials": 230,
+          "disposedTextures": 51,
+          "hostStillConnected": false,
+          "hostInDom": false,
+          "thrown": null
+        }
+      ],
+      "before": {
+        "label": "before-4",
+        "scene": "khandaq-trench",
+        "url": "/seerah/world?scene=khandaq-trench",
+        "stats": {
+          "visibleEntities": 70,
+          "activeEntities": 70,
+          "drawCalls": 281,
+          "triangles": 520772,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 125,
+          "textures": 47
+        },
+        "rendererRender": {
+          "calls": 281,
+          "triangles": 520772
+        },
+        "rendererPrograms": 35,
+        "heap": {
+          "usedJSHeapSize": 49075973,
+          "totalJSHeapSize": 122080189
+        },
+        "gcExposed": true,
+        "domNodes": 525,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "70",
+          "worldAmbientVisible": "70",
+          "worldAmbientFallbacks": "70",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "281",
+          "worldAmbientFrameMs": "48.28"
+        },
+        "disposeEvidence": {
+          "entries": 3,
+          "stopCalls": 3,
+          "sceneDisposeCalls": 3,
+          "rendererDisposeCalls": 3
+        }
+      },
+      "after": {
+        "label": "after-4",
+        "scene": "madinah-walk",
+        "url": "/seerah/world?scene=madinah-walk&from=khandaq-trench",
+        "stats": {
+          "visibleEntities": 105,
+          "activeEntities": 105,
+          "drawCalls": 1105,
+          "triangles": 1325564,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 513,
+          "textures": 54
+        },
+        "rendererRender": {
+          "calls": 1105,
+          "triangles": 1325564
+        },
+        "rendererPrograms": 51,
+        "heap": {
+          "usedJSHeapSize": 87837725,
+          "totalJSHeapSize": 159199969
+        },
+        "gcExposed": true,
+        "domNodes": 522,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "105",
+          "worldAmbientVisible": "105",
+          "worldAmbientFallbacks": "105",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "1105",
+          "worldAmbientFrameMs": "64.48"
+        },
+        "disposeEvidence": {
+          "entries": 4,
+          "stopCalls": 4,
+          "sceneDisposeCalls": 4,
+          "rendererDisposeCalls": 4
+        }
+      }
+    },
+    {
+      "step": 5,
+      "from": "madinah-walk",
+      "to": "hira-cave",
+      "dockButtonIndex": 5,
+      "dockButtonTitle": "غار حراء",
+      "transitionMs": 2356,
+      "probeInstalledOnNewRuntime": true,
+      "disposeEntries": [
+        {
+          "at": 1797603990741,
+          "fromScene": "madinah-walk",
+          "scene": "madinah-walk",
+          "disposedObjects": 5575,
+          "disposedGeometries": 2442,
+          "disposedMaterials": 375,
+          "disposedTextures": 62,
+          "hostStillConnected": false,
+          "hostInDom": false,
+          "thrown": null
+        }
+      ],
+      "before": {
+        "label": "before-5",
+        "scene": "madinah-walk",
+        "url": "/seerah/world?scene=madinah-walk&from=khandaq-trench",
+        "stats": {
+          "visibleEntities": 105,
+          "activeEntities": 105,
+          "drawCalls": 1105,
+          "triangles": 1325564,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 513,
+          "textures": 54
+        },
+        "rendererRender": {
+          "calls": 1105,
+          "triangles": 1325564
+        },
+        "rendererPrograms": 51,
+        "heap": {
+          "usedJSHeapSize": 87634837,
+          "totalJSHeapSize": 156578529
+        },
+        "gcExposed": true,
+        "domNodes": 522,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "105",
+          "worldAmbientVisible": "105",
+          "worldAmbientFallbacks": "105",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "1105",
+          "worldAmbientFrameMs": "64.48"
+        },
+        "disposeEvidence": {
+          "entries": 4,
+          "stopCalls": 4,
+          "sceneDisposeCalls": 4,
+          "rendererDisposeCalls": 4
+        }
+      },
+      "after": {
+        "label": "after-5",
+        "scene": "hira-cave",
+        "url": "/seerah/world?scene=hira-cave",
+        "stats": {
+          "visibleEntities": 11,
+          "activeEntities": 11,
+          "drawCalls": 103,
+          "triangles": 126448,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 63,
+          "textures": 11
+        },
+        "rendererRender": {
+          "calls": 103,
+          "triangles": 126448
+        },
+        "rendererPrograms": 23,
+        "heap": {
+          "usedJSHeapSize": 36676527,
+          "totalJSHeapSize": 120770819
+        },
+        "gcExposed": true,
+        "domNodes": 521,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "11",
+          "worldAmbientVisible": "11",
+          "worldAmbientFallbacks": "11",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "103",
+          "worldAmbientFrameMs": "46.12"
+        },
+        "disposeEvidence": {
+          "entries": 5,
+          "stopCalls": 5,
+          "sceneDisposeCalls": 5,
+          "rendererDisposeCalls": 5
+        }
+      }
+    },
+    {
+      "step": 6,
+      "from": "hira-cave",
+      "to": "hijrah-road",
+      "dockButtonIndex": 6,
+      "dockButtonTitle": "درب الهجرة",
+      "transitionMs": 3664,
+      "probeInstalledOnNewRuntime": true,
+      "disposeEntries": [
+        {
+          "at": 1797603996150,
+          "fromScene": "hira-cave",
+          "scene": "hira-cave",
+          "disposedObjects": 397,
+          "disposedGeometries": 120,
+          "disposedMaterials": 112,
+          "disposedTextures": 11,
+          "hostStillConnected": false,
+          "hostInDom": false,
+          "thrown": null
+        }
+      ],
+      "before": {
+        "label": "before-6",
+        "scene": "hira-cave",
+        "url": "/seerah/world?scene=hira-cave",
+        "stats": {
+          "visibleEntities": 11,
+          "activeEntities": 11,
+          "drawCalls": 103,
+          "triangles": 126448,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 63,
+          "textures": 11
+        },
+        "rendererRender": {
+          "calls": 103,
+          "triangles": 126448
+        },
+        "rendererPrograms": 23,
+        "heap": {
+          "usedJSHeapSize": 36468515,
+          "totalJSHeapSize": 109236483
+        },
+        "gcExposed": true,
+        "domNodes": 521,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "11",
+          "worldAmbientVisible": "11",
+          "worldAmbientFallbacks": "11",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "103",
+          "worldAmbientFrameMs": "46.12"
+        },
+        "disposeEvidence": {
+          "entries": 5,
+          "stopCalls": 5,
+          "sceneDisposeCalls": 5,
+          "rendererDisposeCalls": 5
+        }
+      },
+      "after": {
+        "label": "after-6",
+        "scene": "hijrah-road",
+        "url": "/seerah/world?scene=hijrah-road",
+        "stats": {
+          "visibleEntities": 46,
+          "activeEntities": 46,
+          "drawCalls": 432,
+          "triangles": 1023608,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 120,
+          "textures": 56
+        },
+        "rendererRender": {
+          "calls": 432,
+          "triangles": 1023608
+        },
+        "rendererPrograms": 39,
+        "heap": {
+          "usedJSHeapSize": 52157978,
+          "totalJSHeapSize": 123786986
+        },
+        "gcExposed": true,
+        "domNodes": 522,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "46",
+          "worldAmbientVisible": "46",
+          "worldAmbientFallbacks": "46",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "432",
+          "worldAmbientFrameMs": "51.30"
+        },
+        "disposeEvidence": {
+          "entries": 6,
+          "stopCalls": 6,
+          "sceneDisposeCalls": 6,
+          "rendererDisposeCalls": 6
+        }
+      }
+    },
+    {
+      "step": 7,
+      "from": "hijrah-road",
+      "to": "khaybar-oasis",
+      "dockButtonIndex": 7,
+      "dockButtonTitle": "غزوة خيبر",
+      "transitionMs": 4006,
+      "probeInstalledOnNewRuntime": true,
+      "disposeEntries": [
+        {
+          "at": 1797604003029,
+          "fromScene": "hijrah-road",
+          "scene": "hijrah-road",
+          "disposedObjects": 2660,
+          "disposedGeometries": 1135,
+          "disposedMaterials": 248,
+          "disposedTextures": 66,
+          "hostStillConnected": false,
+          "hostInDom": false,
+          "thrown": null
+        }
+      ],
+      "before": {
+        "label": "before-7",
+        "scene": "hijrah-road",
+        "url": "/seerah/world?scene=hijrah-road",
+        "stats": {
+          "visibleEntities": 46,
+          "activeEntities": 46,
+          "drawCalls": 432,
+          "triangles": 1023608,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 120,
+          "textures": 56
+        },
+        "rendererRender": {
+          "calls": 432,
+          "triangles": 1023608
+        },
+        "rendererPrograms": 39,
+        "heap": {
+          "usedJSHeapSize": 51950718,
+          "totalJSHeapSize": 123000554
+        },
+        "gcExposed": true,
+        "domNodes": 522,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "46",
+          "worldAmbientVisible": "46",
+          "worldAmbientFallbacks": "46",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "432",
+          "worldAmbientFrameMs": "51.30"
+        },
+        "disposeEvidence": {
+          "entries": 6,
+          "stopCalls": 6,
+          "sceneDisposeCalls": 6,
+          "rendererDisposeCalls": 6
+        }
+      },
+      "after": {
+        "label": "after-7",
+        "scene": "khaybar-oasis",
+        "url": "/seerah/world?scene=khaybar-oasis",
+        "stats": {
+          "visibleEntities": 74,
+          "activeEntities": 74,
+          "drawCalls": 394,
+          "triangles": 2078428,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 191,
+          "textures": 55
+        },
+        "rendererRender": {
+          "calls": 394,
+          "triangles": 2078428
+        },
+        "rendererPrograms": 39,
+        "heap": {
+          "usedJSHeapSize": 55296464,
+          "totalJSHeapSize": 126651596
+        },
+        "gcExposed": true,
+        "domNodes": 521,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "74",
+          "worldAmbientVisible": "74",
+          "worldAmbientFallbacks": "74",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "394",
+          "worldAmbientFrameMs": "71.75"
+        },
+        "disposeEvidence": {
+          "entries": 7,
+          "stopCalls": 7,
+          "sceneDisposeCalls": 7,
+          "rendererDisposeCalls": 7
+        }
+      }
+    },
+    {
+      "step": 8,
+      "from": "khaybar-oasis",
+      "to": "hunayn-valley",
+      "dockButtonIndex": 8,
+      "dockButtonTitle": "غزوة حنين",
+      "transitionMs": 3367,
+      "probeInstalledOnNewRuntime": true,
+      "disposeEntries": [
+        {
+          "at": 1797604010174,
+          "fromScene": "khaybar-oasis",
+          "scene": "khaybar-oasis",
+          "disposedObjects": 2477,
+          "disposedGeometries": 907,
+          "disposedMaterials": 229,
+          "disposedTextures": 59,
+          "hostStillConnected": false,
+          "hostInDom": false,
+          "thrown": null
+        }
+      ],
+      "before": {
+        "label": "before-8",
+        "scene": "khaybar-oasis",
+        "url": "/seerah/world?scene=khaybar-oasis",
+        "stats": {
+          "visibleEntities": 74,
+          "activeEntities": 74,
+          "drawCalls": 394,
+          "triangles": 2078428,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 191,
+          "textures": 55
+        },
+        "rendererRender": {
+          "calls": 394,
+          "triangles": 2078428
+        },
+        "rendererPrograms": 39,
+        "heap": {
+          "usedJSHeapSize": 55296464,
+          "totalJSHeapSize": 126651596
+        },
+        "gcExposed": true,
+        "domNodes": 521,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "74",
+          "worldAmbientVisible": "74",
+          "worldAmbientFallbacks": "74",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "394",
+          "worldAmbientFrameMs": "71.75"
+        },
+        "disposeEvidence": {
+          "entries": 7,
+          "stopCalls": 7,
+          "sceneDisposeCalls": 7,
+          "rendererDisposeCalls": 7
+        }
+      },
+      "after": {
+        "label": "after-8",
+        "scene": "hunayn-valley",
+        "url": "/seerah/world?scene=hunayn-valley",
+        "stats": {
+          "visibleEntities": 83,
+          "activeEntities": 83,
+          "drawCalls": 268,
+          "triangles": 671571,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 100,
+          "textures": 48
+        },
+        "rendererRender": {
+          "calls": 268,
+          "triangles": 671571
+        },
+        "rendererPrograms": 29,
+        "heap": {
+          "usedJSHeapSize": 52026397,
+          "totalJSHeapSize": 128022581
+        },
+        "gcExposed": true,
+        "domNodes": 521,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "83",
+          "worldAmbientVisible": "83",
+          "worldAmbientFallbacks": "83",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "268",
+          "worldAmbientFrameMs": "45.20"
+        },
+        "disposeEvidence": {
+          "entries": 8,
+          "stopCalls": 8,
+          "sceneDisposeCalls": 8,
+          "rendererDisposeCalls": 8
+        }
+      }
+    },
+    {
+      "step": 9,
+      "from": "hunayn-valley",
+      "to": "tabuk-plain",
+      "dockButtonIndex": 9,
+      "dockButtonTitle": "غزوة تبوك",
+      "transitionMs": 3450,
+      "probeInstalledOnNewRuntime": true,
+      "disposeEntries": [
+        {
+          "at": 1797604016838,
+          "fromScene": "hunayn-valley",
+          "scene": "hunayn-valley",
+          "disposedObjects": 3267,
+          "disposedGeometries": 1301,
+          "disposedMaterials": 224,
+          "disposedTextures": 60,
+          "hostStillConnected": false,
+          "hostInDom": false,
+          "thrown": null
+        }
+      ],
+      "before": {
+        "label": "before-9",
+        "scene": "hunayn-valley",
+        "url": "/seerah/world?scene=hunayn-valley",
+        "stats": {
+          "visibleEntities": 83,
+          "activeEntities": 83,
+          "drawCalls": 268,
+          "triangles": 671571,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 100,
+          "textures": 48
+        },
+        "rendererRender": {
+          "calls": 268,
+          "triangles": 671571
+        },
+        "rendererPrograms": 29,
+        "heap": {
+          "usedJSHeapSize": 51659085,
+          "totalJSHeapSize": 122517557
+        },
+        "gcExposed": true,
+        "domNodes": 521,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "83",
+          "worldAmbientVisible": "83",
+          "worldAmbientFallbacks": "83",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "268",
+          "worldAmbientFrameMs": "46.95"
+        },
+        "disposeEvidence": {
+          "entries": 8,
+          "stopCalls": 8,
+          "sceneDisposeCalls": 8,
+          "rendererDisposeCalls": 8
+        }
+      },
+      "after": {
+        "label": "after-9",
+        "scene": "tabuk-plain",
+        "url": "/seerah/world?scene=tabuk-plain",
+        "stats": {
+          "visibleEntities": 73,
+          "activeEntities": 73,
+          "drawCalls": 263,
+          "triangles": 843749,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 101,
+          "textures": 49
+        },
+        "rendererRender": {
+          "calls": 263,
+          "triangles": 843749
+        },
+        "rendererPrograms": 31,
+        "heap": {
+          "usedJSHeapSize": 53525022,
+          "totalJSHeapSize": 125377238
+        },
+        "gcExposed": true,
+        "domNodes": 521,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "73",
+          "worldAmbientVisible": "73",
+          "worldAmbientFallbacks": "73",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "264",
+          "worldAmbientFrameMs": "48.23"
+        },
+        "disposeEvidence": {
+          "entries": 9,
+          "stopCalls": 9,
+          "sceneDisposeCalls": 9,
+          "rendererDisposeCalls": 9
+        }
+      }
+    },
+    {
+      "step": 10,
+      "from": "tabuk-plain",
+      "to": "makkah-fath",
+      "dockButtonIndex": 10,
+      "dockButtonTitle": "فتح مكة",
+      "transitionMs": 3519,
+      "probeInstalledOnNewRuntime": true,
+      "disposeEntries": [
+        {
+          "at": 1797604023702,
+          "fromScene": "tabuk-plain",
+          "scene": "tabuk-plain",
+          "disposedObjects": 3200,
+          "disposedGeometries": 1363,
+          "disposedMaterials": 227,
+          "disposedTextures": 66,
+          "hostStillConnected": false,
+          "hostInDom": false,
+          "thrown": null
+        }
+      ],
+      "before": {
+        "label": "before-10",
+        "scene": "tabuk-plain",
+        "url": "/seerah/world?scene=tabuk-plain",
+        "stats": {
+          "visibleEntities": 73,
+          "activeEntities": 73,
+          "drawCalls": 263,
+          "triangles": 843749,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 101,
+          "textures": 49
+        },
+        "rendererRender": {
+          "calls": 263,
+          "triangles": 843749
+        },
+        "rendererPrograms": 31,
+        "heap": {
+          "usedJSHeapSize": 53287806,
+          "totalJSHeapSize": 125377238
+        },
+        "gcExposed": true,
+        "domNodes": 521,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "73",
+          "worldAmbientVisible": "73",
+          "worldAmbientFallbacks": "73",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "263",
+          "worldAmbientFrameMs": "47.78"
+        },
+        "disposeEvidence": {
+          "entries": 9,
+          "stopCalls": 9,
+          "sceneDisposeCalls": 9,
+          "rendererDisposeCalls": 9
+        }
+      },
+      "after": {
+        "label": "after-10",
+        "scene": "makkah-fath",
+        "url": "/seerah/world?scene=makkah-fath",
+        "stats": {
+          "visibleEntities": 83,
+          "activeEntities": 83,
+          "drawCalls": 331,
+          "triangles": 590390,
+          "qualityTier": "medium",
+          "assetFailures": 0
+        },
+        "rendererMemory": {
+          "geometries": 176,
+          "textures": 41
+        },
+        "rendererRender": {
+          "calls": 331,
+          "triangles": 590390
+        },
+        "rendererPrograms": 36,
+        "heap": {
+          "usedJSHeapSize": 53687022,
+          "totalJSHeapSize": 122655302
+        },
+        "gcExposed": true,
+        "domNodes": 522,
+        "canvasCount": 2,
+        "worldHosts": 1,
+        "hostDataset": {
+          "worldProfileTier": "balanced",
+          "worldProfileHandheld": "false",
+          "worldProfileTablet": "false",
+          "worldProfilePixelRatio": "1.25",
+          "worldProfileFrameIntervalMs": "22.2",
+          "worldProfileDetailScale": "1.00",
+          "worldProfileParticleScale": "1.00",
+          "worldProfileAmbientScale": "1.00",
+          "worldProfileTextureScale": "1.00",
+          "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+          "worldAmbientState": "ready",
+          "worldAmbientActive": "83",
+          "worldAmbientVisible": "83",
+          "worldAmbientFallbacks": "83",
+          "worldAmbientQuality": "medium",
+          "worldAmbientDrawCalls": "331",
+          "worldAmbientFrameMs": "47.35"
+        },
+        "disposeEvidence": {
+          "entries": 10,
+          "stopCalls": 10,
+          "sceneDisposeCalls": 10,
+          "rendererDisposeCalls": 10
+        }
+      }
+    }
+  ],
+  "finalSnapshot": {
+    "label": "final",
+    "scene": "makkah-fath",
+    "url": "/seerah/world?scene=makkah-fath",
+    "stats": {
+      "visibleEntities": 83,
+      "activeEntities": 83,
+      "drawCalls": 331,
+      "triangles": 590390,
+      "qualityTier": "medium",
+      "assetFailures": 0
+    },
+    "rendererMemory": {
+      "geometries": 176,
+      "textures": 41
+    },
+    "rendererRender": {
+      "calls": 331,
+      "triangles": 590390
+    },
+    "rendererPrograms": 36,
+    "heap": {
+      "usedJSHeapSize": 53458531,
+      "totalJSHeapSize": 122655355
+    },
+    "gcExposed": true,
+    "domNodes": 522,
+    "canvasCount": 2,
+    "worldHosts": 1,
+    "hostDataset": {
+      "worldProfileTier": "balanced",
+      "worldProfileHandheld": "false",
+      "worldProfileTablet": "false",
+      "worldProfilePixelRatio": "1.25",
+      "worldProfileFrameIntervalMs": "22.2",
+      "worldProfileDetailScale": "1.00",
+      "worldProfileParticleScale": "1.00",
+      "worldProfileAmbientScale": "1.00",
+      "worldProfileTextureScale": "1.00",
+      "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+      "worldAmbientState": "ready",
+      "worldAmbientActive": "83",
+      "worldAmbientVisible": "83",
+      "worldAmbientFallbacks": "83",
+      "worldAmbientQuality": "medium",
+      "worldAmbientDrawCalls": "331",
+      "worldAmbientFrameMs": "46.84"
+    },
+    "disposeEvidence": {
+      "entries": 10,
+      "stopCalls": 10,
+      "sceneDisposeCalls": 10,
+      "rendererDisposeCalls": 10
+    }
+  },
+  "summary": {
+    "transitions": 10,
+    "distinctScenesVisited": 11,
+    "stopCalls": 10,
+    "sceneDisposeCalls": 10,
+    "rendererDisposeCalls": 10,
+    "disposeEntries": 10,
+    "totalDisposedObjects": 28197,
+    "disposeSummaries": [
+      {
+        "at": 1797603958067,
+        "fromScene": "desert-camp",
+        "scene": "desert-camp",
+        "disposedObjects": 2807,
+        "disposedGeometries": 1094,
+        "disposedMaterials": 268,
+        "disposedTextures": 77,
+        "hostStillConnected": false,
+        "hostInDom": false,
+        "thrown": null
+      },
+      {
+        "at": 1797603965492,
+        "fromScene": "badr-valley",
+        "scene": "badr-valley",
+        "disposedObjects": 2744,
+        "disposedGeometries": 1133,
+        "disposedMaterials": 245,
+        "disposedTextures": 53,
+        "hostStillConnected": false,
+        "hostInDom": false,
+        "thrown": null
+      },
+      {
+        "at": 1797603972803,
+        "fromScene": "uhud-mountain",
+        "scene": "uhud-mountain",
+        "disposedObjects": 2187,
+        "disposedGeometries": 876,
+        "disposedMaterials": 235,
+        "disposedTextures": 59,
+        "hostStillConnected": false,
+        "hostInDom": false,
+        "thrown": null
+      },
+      {
+        "at": 1797603979334,
+        "fromScene": "khandaq-trench",
+        "scene": "khandaq-trench",
+        "disposedObjects": 2883,
+        "disposedGeometries": 1248,
+        "disposedMaterials": 230,
+        "disposedTextures": 51,
+        "hostStillConnected": false,
+        "hostInDom": false,
+        "thrown": null
+      },
+      {
+        "at": 1797603990741,
+        "fromScene": "madinah-walk",
+        "scene": "madinah-walk",
+        "disposedObjects": 5575,
+        "disposedGeometries": 2442,
+        "disposedMaterials": 375,
+        "disposedTextures": 62,
+        "hostStillConnected": false,
+        "hostInDom": false,
+        "thrown": null
+      },
+      {
+        "at": 1797603996150,
+        "fromScene": "hira-cave",
+        "scene": "hira-cave",
+        "disposedObjects": 397,
+        "disposedGeometries": 120,
+        "disposedMaterials": 112,
+        "disposedTextures": 11,
+        "hostStillConnected": false,
+        "hostInDom": false,
+        "thrown": null
+      },
+      {
+        "at": 1797604003029,
+        "fromScene": "hijrah-road",
+        "scene": "hijrah-road",
+        "disposedObjects": 2660,
+        "disposedGeometries": 1135,
+        "disposedMaterials": 248,
+        "disposedTextures": 66,
+        "hostStillConnected": false,
+        "hostInDom": false,
+        "thrown": null
+      },
+      {
+        "at": 1797604010174,
+        "fromScene": "khaybar-oasis",
+        "scene": "khaybar-oasis",
+        "disposedObjects": 2477,
+        "disposedGeometries": 907,
+        "disposedMaterials": 229,
+        "disposedTextures": 59,
+        "hostStillConnected": false,
+        "hostInDom": false,
+        "thrown": null
+      },
+      {
+        "at": 1797604016838,
+        "fromScene": "hunayn-valley",
+        "scene": "hunayn-valley",
+        "disposedObjects": 3267,
+        "disposedGeometries": 1301,
+        "disposedMaterials": 224,
+        "disposedTextures": 60,
+        "hostStillConnected": false,
+        "hostInDom": false,
+        "thrown": null
+      },
+      {
+        "at": 1797604023702,
+        "fromScene": "tabuk-plain",
+        "scene": "tabuk-plain",
+        "disposedObjects": 3200,
+        "disposedGeometries": 1363,
+        "disposedMaterials": 227,
+        "disposedTextures": 66,
+        "hostStillConnected": false,
+        "hostInDom": false,
+        "thrown": null
+      }
+    ],
+    "assetsConsistent": true,
+    "errors": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    "rendererMemory": [
+      {
+        "geometries": 184,
+        "textures": 43
+      },
+      {
+        "geometries": 150,
+        "textures": 50
+      },
+      {
+        "geometries": 133,
+        "textures": 49
+      },
+      {
+        "geometries": 125,
+        "textures": 47
+      },
+      {
+        "geometries": 513,
+        "textures": 54
+      },
+      {
+        "geometries": 63,
+        "textures": 11
+      },
+      {
+        "geometries": 120,
+        "textures": 56
+      },
+      {
+        "geometries": 191,
+        "textures": 55
+      },
+      {
+        "geometries": 100,
+        "textures": 48
+      },
+      {
+        "geometries": 101,
+        "textures": 49
+      },
+      {
+        "geometries": 176,
+        "textures": 41
+      },
+      {
+        "geometries": 176,
+        "textures": 41
+      }
+    ],
+    "heapUsedBytes": [
+      38162892,
+      44854048,
+      47024178,
+      49075973,
+      87837725,
+      36676527,
+      52157978,
+      55296464,
+      52026397,
+      53525022,
+      53687022,
+      53458531
+    ],
+    "canvasCounts": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "worldHostCounts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domNodes": [
+      522,
+      524,
+      525,
+      525,
+      522,
+      521,
+      522,
+      521,
+      521,
+      521,
+      522,
+      522
+    ],
+    "totalBaseLoadMs": 40376
+  }
+}

@@ -116,6 +116,34 @@ const MIN_FRAME_INTERVAL: Record<GraphicsTier, number> = {
   high: 1000 / 60,
 };
 
+/**
+ * RequestAnimationFrame timestamps jitter around the display refresh boundary.
+ * Without a small tolerance a 30fps budget on a 60Hz display (2 x 16.667ms)
+ * intermittently measures 33.332ms, skips the whole refresh and delivers
+ * ~20-22fps instead of 30; a 60fps budget likewise loses every other frame.
+ * The tolerance lets the intended refresh tick through while still skipping
+ * frames when the budget is genuinely below the display rate.
+ */
+const FRAME_PACING_TOLERANCE_MS = 2;
+
+/**
+ * Decide whether a scheduled animation frame is due.
+ *
+ * Pure, so frame pacing against vsync jitter can be contract-tested without
+ * a browser: the first frame is always due, and a frame timestamp within the
+ * tolerance of the minimum interval counts as due instead of being pushed a
+ * whole refresh period later.
+ */
+export function isFrameDue(
+  lastRenderTimestamp: number,
+  timestamp: number,
+  minimumIntervalMs: number,
+  toleranceMs = FRAME_PACING_TOLERANCE_MS,
+): boolean {
+  if (lastRenderTimestamp <= 0) return true;
+  return timestamp - lastRenderTimestamp + toleranceMs >= minimumIntervalMs;
+}
+
 const MAX_PIXEL_RATIO: Record<GraphicsTier, number> = {
   low: 1,
   balanced: 1.25,
@@ -627,7 +655,7 @@ export class ThreeRuntime {
     if (!this.canRender()) return;
 
     const minimumInterval = this.frameInterval();
-    if (this.motion === "full" && timestamp - this.lastRenderTimestamp < minimumInterval) {
+    if (this.motion === "full" && !isFrameDue(this.lastRenderTimestamp, timestamp, minimumInterval)) {
       this.scheduleContinuous();
       return;
     }

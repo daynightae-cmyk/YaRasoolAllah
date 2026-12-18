@@ -83,6 +83,10 @@ export default tseslint.config(
       "scripts/witness-eye/reshoot.mjs",
       "scripts/witness-eye/runtime-evidence.mjs",
       "scripts/witness-eye/webgl-test.mjs",
+      "scripts/witness-eye/hardware-performance-evidence.mjs",
+      "scripts/witness-eye/dispose-transitions-evidence.mjs",
+      "scripts/witness-eye/accessibility-evidence.mjs",
+      "scripts/witness-eye/first-frame-payload-evidence.mjs",
     ],
     languageOptions: {
       globals: {

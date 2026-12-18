@@ -1,0 +1,935 @@
+{
+  "generatedAt": "2026-12-18T14:30:47.923Z",
+  "base": "http://127.0.0.1:3205",
+  "gpu": {
+    "webgl": true,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)"
+  },
+  "protocol": {
+    "browser": "Playwright chromium channel=chrome headless new mode",
+    "launchArgs": [
+      "--ignore-gpu-blocklist",
+      "--use-angle=d3d11",
+      "--enable-gpu",
+      "--no-sandbox"
+    ],
+    "cache": "Network.setCacheDisabled(true) for every navigation (full payload measured)",
+    "network": "localhost preview server (no WAN latency; fonts.googleapis.com blocked by isolated sandbox)",
+    "throttle": "android profile runs under CDP Emulation.setCPUThrottlingRate(4); others 1x",
+    "interaction": "no user input during load; firstInteractiveFrame = first requestAnimationFrame after host data-world-ambient-state=ready",
+    "payloadTarget": "mobile first-load world payload < 25MB (WITNESS_EYE_MASTER_LIVING_SEERAH_WORLD_SPEC §6)"
+  },
+  "profiles": {
+    "desktop-1440x900": {
+      "profileKey": "desktop",
+      "budgetClass": "desktop",
+      "throttle": 1,
+      "context": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "deviceScaleFactor": 1
+      },
+      "scenesMeasured": 4,
+      "scenesTotal": 4,
+      "scenesFailed": 0,
+      "timeToReadyMs": {
+        "median": 4219.6,
+        "max": 8237.4
+      },
+      "firstInteractiveFrameMs": {
+        "median": 4294.1,
+        "max": 8272
+      },
+      "fcpMs": {
+        "median": 588,
+        "max": 1676
+      },
+      "loadEventEndMs": {
+        "median": 600,
+        "max": 7813
+      },
+      "payloadTransferMB": {
+        "median": 0,
+        "max": 1.01
+      },
+      "payloadDecodedMB": {
+        "median": 3.5,
+        "max": 5.35
+      },
+      "asset3dDecodedMB": {
+        "median": 0.59,
+        "max": 2.44
+      },
+      "domNodes": {
+        "median": 542,
+        "max": 551
+      },
+      "jsHeapUsedMB": {
+        "median": 50.38,
+        "max": 89.48
+      },
+      "mobileFirstScenePayloadUnder25MBTransfer": null,
+      "mobileFirstScenePayloadUnder25MBDecoded": null,
+      "scenesOver25MBTransfer": [],
+      "scenesOver25MBDecoded": [],
+      "appErrors": 0
+    },
+    "phone-390x844-dpr3": {
+      "profileKey": "phone",
+      "budgetClass": "mobile",
+      "throttle": 1,
+      "context": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "deviceScaleFactor": 3,
+        "isMobile": true,
+        "hasTouch": true
+      },
+      "scenesMeasured": 4,
+      "scenesTotal": 4,
+      "scenesFailed": 0,
+      "timeToReadyMs": {
+        "median": 2834.2,
+        "max": 5709.3
+      },
+      "firstInteractiveFrameMs": {
+        "median": 3095.8,
+        "max": 5727.5
+      },
+      "fcpMs": {
+        "median": 676,
+        "max": 716
+      },
+      "loadEventEndMs": {
+        "median": 1150,
+        "max": 5362
+      },
+      "payloadTransferMB": {
+        "median": 0,
+        "max": 1.04
+      },
+      "payloadDecodedMB": {
+        "median": 4.18,
+        "max": 5.61
+      },
+      "asset3dDecodedMB": {
+        "median": 1.27,
+        "max": 2.7
+      },
+      "domNodes": {
+        "median": 560,
+        "max": 563
+      },
+      "jsHeapUsedMB": {
+        "median": 31.92,
+        "max": 76.19
+      },
+      "mobileFirstScenePayloadUnder25MBTransfer": true,
+      "mobileFirstScenePayloadUnder25MBDecoded": true,
+      "scenesOver25MBTransfer": [],
+      "scenesOver25MBDecoded": [],
+      "appErrors": 0
+    }
+  },
+  "runs": [
+    {
+      "sceneId": "desert-camp",
+      "profileKey": "desktop",
+      "profileId": "desktop-1440x900",
+      "ok": true,
+      "url": "http://127.0.0.1:3205/seerah/world?scene=desert-camp&diag=1",
+      "wallLoadMs": 9181,
+      "readyMs": 8237.4,
+      "firstInteractiveFrameMs": 8272,
+      "loadEventEndMs": 7813,
+      "fcpMs": 1676,
+      "firstFrame": {
+        "readyAt": 8237.400000035763,
+        "firstFrameAfterReady": 8272
+      },
+      "timing": {
+        "responseEnd": 16,
+        "domContentLoaded": 298,
+        "loadEventEnd": 7813,
+        "transferSize": 1583,
+        "decodedBodySize": 3501
+      },
+      "paints": {
+        "first-paint": 208,
+        "first-contentful-paint": 1676
+      },
+      "resources": {
+        "count": 48,
+        "transferBytes": 1059193,
+        "decodedBytes": 4111508,
+        "scriptTransferBytes": 588807,
+        "scriptDecodedBytes": 2070583,
+        "asset3dCount": 6,
+        "asset3dTransferBytes": 6812,
+        "asset3dDecodedBytes": 1062871,
+        "asset3dInitiated": [
+          "living-world/manifest.json",
+          "living-world/animals/camel-dromedary.glb",
+          "living-world/animals/sheep.glb",
+          "living-world/animals/goat.glb",
+          "living-world/nature/date-palm.glb",
+          "living-world/incoming/bedouin-tent.glb"
+        ]
+      },
+      "host": {
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldImportedProps": "0/0",
+        "worldLivingProps": "15/41",
+        "worldAmbientState": "ready",
+        "worldLivingPropsFailed": "0"
+      },
+      "hostTotalBytes": 52830279,
+      "heap": {
+        "usedJSHeapSize": 52830279,
+        "totalJSHeapSize": 79707091,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "domNodes": 542,
+      "canvas": {
+        "width": 1440,
+        "height": 900
+      },
+      "stats": {
+        "visibleEntities": 73,
+        "activeEntities": 73,
+        "humans": 38,
+        "drawCalls": 417,
+        "triangles": 486070,
+        "qualityTier": "medium",
+        "assetFailures": 0
+      },
+      "signals": {
+        "dpr": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "coarsePointer": false,
+        "cores": 4,
+        "memory": 8
+      },
+      "errors": {
+        "console": [],
+        "page": [],
+        "request": [],
+        "externalFont": []
+      }
+    },
+    {
+      "sceneId": "badr-valley",
+      "profileKey": "desktop",
+      "profileId": "desktop-1440x900",
+      "ok": true,
+      "url": "http://127.0.0.1:3205/seerah/world?scene=badr-valley&diag=1",
+      "wallLoadMs": 5342,
+      "readyMs": 4219.6,
+      "firstInteractiveFrameMs": 4294.1,
+      "loadEventEndMs": 1224,
+      "fcpMs": 692,
+      "firstFrame": {
+        "readyAt": 4219.599999964237,
+        "firstFrameAfterReady": 4294.099999964237
+      },
+      "timing": {
+        "responseEnd": 16,
+        "domContentLoaded": 220,
+        "loadEventEnd": 1224,
+        "transferSize": 3801,
+        "decodedBodySize": 3501
+      },
+      "paints": {
+        "first-paint": 208,
+        "first-contentful-paint": 692
+      },
+      "resources": {
+        "count": 47,
+        "transferBytes": 3613,
+        "decodedBytes": 5609824,
+        "scriptTransferBytes": 0,
+        "scriptDecodedBytes": 2070583,
+        "asset3dCount": 5,
+        "asset3dTransferBytes": 0,
+        "asset3dDecodedBytes": 2561187,
+        "asset3dInitiated": [
+          "seerah/atlas-table.glb",
+          "living-world/manifest.json",
+          "living-world/horses/arabian-horse.glb",
+          "living-world/animals/camel-dromedary.glb",
+          "living-world/incoming/bedouin-tent.glb"
+        ]
+      },
+      "host": {
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldImportedProps": "1/1",
+        "worldLivingProps": "2/14",
+        "worldAmbientState": "ready",
+        "worldLivingPropsFailed": "0",
+        "worldImportedPropsFailed": "0"
+      },
+      "hostTotalBytes": 56299399,
+      "heap": {
+        "usedJSHeapSize": 56299399,
+        "totalJSHeapSize": 80606871,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "domNodes": 551,
+      "canvas": {
+        "width": 1440,
+        "height": 900
+      },
+      "stats": {
+        "visibleEntities": 58,
+        "activeEntities": 58,
+        "humans": 22,
+        "drawCalls": 441,
+        "triangles": 359159,
+        "qualityTier": "medium",
+        "assetFailures": 0
+      },
+      "signals": {
+        "dpr": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "coarsePointer": false,
+        "cores": 4,
+        "memory": 8
+      },
+      "errors": {
+        "console": [],
+        "page": [],
+        "request": [],
+        "externalFont": []
+      }
+    },
+    {
+      "sceneId": "madinah-walk",
+      "profileKey": "desktop",
+      "profileId": "desktop-1440x900",
+      "ok": true,
+      "url": "http://127.0.0.1:3205/seerah/world?scene=madinah-walk&diag=1",
+      "wallLoadMs": 7839,
+      "readyMs": 6773,
+      "firstInteractiveFrameMs": 7037.6,
+      "loadEventEndMs": 600,
+      "fcpMs": 588,
+      "firstFrame": {
+        "readyAt": 6773,
+        "firstFrameAfterReady": 7037.599999964237
+      },
+      "timing": {
+        "responseEnd": 14,
+        "domContentLoaded": 193,
+        "loadEventEnd": 600,
+        "transferSize": 3801,
+        "decodedBodySize": 3501
+      },
+      "paints": {
+        "first-paint": 68,
+        "first-contentful-paint": 588
+      },
+      "resources": {
+        "count": 47,
+        "transferBytes": 3613,
+        "decodedBytes": 3670124,
+        "scriptTransferBytes": 0,
+        "scriptDecodedBytes": 2070583,
+        "asset3dCount": 5,
+        "asset3dTransferBytes": 0,
+        "asset3dDecodedBytes": 621487,
+        "asset3dInitiated": [
+          "living-world/manifest.json",
+          "living-world/animals/sheep.glb",
+          "living-world/horses/arabian-horse.glb",
+          "living-world/nature/date-palm.glb",
+          "living-world/incoming/market-stall-carved.glb"
+        ]
+      },
+      "host": {
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldImportedProps": "0/0",
+        "worldLivingProps": "12/27",
+        "worldAmbientState": "ready",
+        "worldLivingPropsFailed": "0"
+      },
+      "hostTotalBytes": 93826073,
+      "heap": {
+        "usedJSHeapSize": 93826073,
+        "totalJSHeapSize": 152395453,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "domNodes": 542,
+      "canvas": {
+        "width": 1440,
+        "height": 900
+      },
+      "stats": {
+        "visibleEntities": 135,
+        "activeEntities": 135,
+        "humans": 91,
+        "drawCalls": 1153,
+        "triangles": 1002389,
+        "qualityTier": "medium",
+        "assetFailures": 0
+      },
+      "signals": {
+        "dpr": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "coarsePointer": false,
+        "cores": 4,
+        "memory": 8
+      },
+      "errors": {
+        "console": [],
+        "page": [],
+        "request": [],
+        "externalFont": []
+      }
+    },
+    {
+      "sceneId": "hira-cave",
+      "profileKey": "desktop",
+      "profileId": "desktop-1440x900",
+      "ok": true,
+      "url": "http://127.0.0.1:3205/seerah/world?scene=hira-cave&diag=1",
+      "wallLoadMs": 3972,
+      "readyMs": 2898.4,
+      "firstInteractiveFrameMs": 2976.2,
+      "loadEventEndMs": 511,
+      "fcpMs": 472,
+      "firstFrame": {
+        "readyAt": 2898.399999976158,
+        "firstFrameAfterReady": 2976.199999988079
+      },
+      "timing": {
+        "responseEnd": 33,
+        "domContentLoaded": 148,
+        "loadEventEnd": 511,
+        "transferSize": 3801,
+        "decodedBodySize": 3501
+      },
+      "paints": {
+        "first-paint": 104,
+        "first-contentful-paint": 472
+      },
+      "resources": {
+        "count": 44,
+        "transferBytes": 3613,
+        "decodedBytes": 3128568,
+        "scriptTransferBytes": 0,
+        "scriptDecodedBytes": 2070583,
+        "asset3dCount": 2,
+        "asset3dTransferBytes": 0,
+        "asset3dDecodedBytes": 79931,
+        "asset3dInitiated": [
+          "living-world/manifest.json",
+          "living-world/incoming/mud-house-square.glb"
+        ]
+      },
+      "host": {
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldImportedProps": "0/0",
+        "worldLivingProps": "6/6",
+        "worldAmbientState": "ready",
+        "worldLivingPropsFailed": "0"
+      },
+      "hostTotalBytes": 29917417,
+      "heap": {
+        "usedJSHeapSize": 29917417,
+        "totalJSHeapSize": 46428193,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "domNodes": 548,
+      "canvas": {
+        "width": 1440,
+        "height": 900
+      },
+      "stats": {
+        "visibleEntities": 11,
+        "activeEntities": 11,
+        "humans": 1,
+        "drawCalls": 103,
+        "triangles": 126448,
+        "qualityTier": "medium",
+        "assetFailures": 0
+      },
+      "signals": {
+        "dpr": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "coarsePointer": false,
+        "cores": 4,
+        "memory": 8
+      },
+      "errors": {
+        "console": [],
+        "page": [],
+        "request": [],
+        "externalFont": []
+      }
+    },
+    {
+      "sceneId": "desert-camp",
+      "profileKey": "phone",
+      "profileId": "phone-390x844-dpr3",
+      "ok": true,
+      "url": "http://127.0.0.1:3205/seerah/world?scene=desert-camp&diag=1",
+      "wallLoadMs": 6118,
+      "readyMs": 5067.9,
+      "firstInteractiveFrameMs": 5188,
+      "loadEventEndMs": 1150,
+      "fcpMs": 684,
+      "firstFrame": {
+        "readyAt": 5067.899999976158,
+        "firstFrameAfterReady": 5188
+      },
+      "timing": {
+        "responseEnd": 14,
+        "domContentLoaded": 238,
+        "loadEventEnd": 1150,
+        "transferSize": 1583,
+        "decodedBodySize": 3501
+      },
+      "paints": {
+        "first-paint": 168,
+        "first-contentful-paint": 684
+      },
+      "resources": {
+        "count": 49,
+        "transferBytes": 1089319,
+        "decodedBytes": 4380016,
+        "scriptTransferBytes": 588807,
+        "scriptDecodedBytes": 2070583,
+        "asset3dCount": 7,
+        "asset3dTransferBytes": 6812,
+        "asset3dDecodedBytes": 1331379,
+        "asset3dInitiated": [
+          "living-world/manifest.json",
+          "living-world/animals/camel-dromedary.glb",
+          "living-world/animals/sheep.glb",
+          "living-world/animals/goat.glb",
+          "living-world/nature/date-palm.glb",
+          "living-world/incoming/bedouin-tent.glb",
+          "living-world/incoming/camel-dromedary-lowpoly.glb"
+        ]
+      },
+      "host": {
+        "threeMotion": "full",
+        "threeGraphicsTier": "low",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "33.3",
+        "worldProfileTier": "low",
+        "worldProfileHandheld": "true",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.00",
+        "worldProfileFrameIntervalMs": "33.3",
+        "worldProfileDetailScale": "0.60",
+        "worldProfileParticleScale": "0.60",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "0.50",
+        "worldProfileReasons": "phone-sized touch viewport | 4 cores",
+        "worldImportedProps": "0/0",
+        "worldLivingProps": "20/41",
+        "worldAmbientState": "ready",
+        "worldLivingPropsFailed": "0"
+      },
+      "hostTotalBytes": 41632460,
+      "heap": {
+        "usedJSHeapSize": 41632460,
+        "totalJSHeapSize": 64046184,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "domNodes": 554,
+      "canvas": {
+        "width": 390,
+        "height": 844
+      },
+      "stats": {
+        "visibleEntities": 29,
+        "activeEntities": 29,
+        "humans": 15,
+        "drawCalls": 171,
+        "triangles": 242144,
+        "qualityTier": "low",
+        "assetFailures": 0
+      },
+      "signals": {
+        "dpr": 3,
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "coarsePointer": true,
+        "cores": 4,
+        "memory": 8
+      },
+      "errors": {
+        "console": [],
+        "page": [],
+        "request": [],
+        "externalFont": []
+      }
+    },
+    {
+      "sceneId": "badr-valley",
+      "profileKey": "phone",
+      "profileId": "phone-390x844-dpr3",
+      "ok": true,
+      "url": "http://127.0.0.1:3205/seerah/world?scene=badr-valley&diag=1",
+      "wallLoadMs": 4551,
+      "readyMs": 2834.2,
+      "firstInteractiveFrameMs": 3095.8,
+      "loadEventEndMs": 2633,
+      "fcpMs": 676,
+      "firstFrame": {
+        "readyAt": 2834.199999988079,
+        "firstFrameAfterReady": 3095.7999999523163
+      },
+      "timing": {
+        "responseEnd": 15,
+        "domContentLoaded": 306,
+        "loadEventEnd": 2633,
+        "transferSize": 3801,
+        "decodedBodySize": 3501
+      },
+      "paints": {
+        "first-paint": 228,
+        "first-contentful-paint": 676
+      },
+      "resources": {
+        "count": 48,
+        "transferBytes": 3613,
+        "decodedBytes": 5878332,
+        "scriptTransferBytes": 0,
+        "scriptDecodedBytes": 2070583,
+        "asset3dCount": 6,
+        "asset3dTransferBytes": 0,
+        "asset3dDecodedBytes": 2829695,
+        "asset3dInitiated": [
+          "seerah/atlas-table.glb",
+          "living-world/manifest.json",
+          "living-world/horses/arabian-horse.glb",
+          "living-world/animals/camel-dromedary.glb",
+          "living-world/incoming/bedouin-tent.glb",
+          "living-world/incoming/camel-dromedary-lowpoly.glb"
+        ]
+      },
+      "host": {
+        "threeMotion": "full",
+        "threeGraphicsTier": "low",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "33.3",
+        "worldProfileTier": "low",
+        "worldProfileHandheld": "true",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.00",
+        "worldProfileFrameIntervalMs": "33.3",
+        "worldProfileDetailScale": "0.60",
+        "worldProfileParticleScale": "0.60",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "0.50",
+        "worldProfileReasons": "phone-sized touch viewport | 4 cores",
+        "worldImportedProps": "0/1",
+        "worldLivingProps": "6/14",
+        "worldAmbientState": "ready",
+        "worldLivingPropsFailed": "0"
+      },
+      "hostTotalBytes": 33471364,
+      "heap": {
+        "usedJSHeapSize": 33471364,
+        "totalJSHeapSize": 51805880,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "domNodes": 563,
+      "canvas": {
+        "width": 390,
+        "height": 844
+      },
+      "stats": {
+        "visibleEntities": 12,
+        "activeEntities": 12,
+        "humans": 0,
+        "drawCalls": 195,
+        "triangles": 88125,
+        "qualityTier": "low",
+        "assetFailures": 0
+      },
+      "signals": {
+        "dpr": 3,
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "coarsePointer": true,
+        "cores": 4,
+        "memory": 8
+      },
+      "errors": {
+        "console": [],
+        "page": [],
+        "request": [],
+        "externalFont": []
+      }
+    },
+    {
+      "sceneId": "madinah-walk",
+      "profileKey": "phone",
+      "profileId": "phone-390x844-dpr3",
+      "ok": true,
+      "url": "http://127.0.0.1:3205/seerah/world?scene=madinah-walk&diag=1",
+      "wallLoadMs": 7078,
+      "readyMs": 5709.3,
+      "firstInteractiveFrameMs": 5727.5,
+      "loadEventEndMs": 5362,
+      "fcpMs": 716,
+      "firstFrame": {
+        "readyAt": 5709.300000011921,
+        "firstFrameAfterReady": 5727.5
+      },
+      "timing": {
+        "responseEnd": 63,
+        "domContentLoaded": 287,
+        "loadEventEnd": 5362,
+        "transferSize": 3801,
+        "decodedBodySize": 3501
+      },
+      "paints": {
+        "first-paint": 232,
+        "first-contentful-paint": 716
+      },
+      "resources": {
+        "count": 49,
+        "transferBytes": 3613,
+        "decodedBytes": 4737472,
+        "scriptTransferBytes": 0,
+        "scriptDecodedBytes": 2070583,
+        "asset3dCount": 7,
+        "asset3dTransferBytes": 0,
+        "asset3dDecodedBytes": 1688835,
+        "asset3dInitiated": [
+          "living-world/manifest.json",
+          "living-world/animals/sheep.glb",
+          "living-world/horses/arabian-horse.glb",
+          "living-world/nature/date-palm.glb",
+          "living-world/incoming/market-stall-carved.glb",
+          "living-world/incoming/arabian-market.glb",
+          "living-world/incoming/oasis-trading-post.glb"
+        ]
+      },
+      "host": {
+        "threeMotion": "full",
+        "threeGraphicsTier": "low",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "33.3",
+        "worldProfileTier": "low",
+        "worldProfileHandheld": "true",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.00",
+        "worldProfileFrameIntervalMs": "33.3",
+        "worldProfileDetailScale": "0.60",
+        "worldProfileParticleScale": "0.60",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "0.50",
+        "worldProfileReasons": "phone-sized touch viewport | 4 cores",
+        "worldImportedProps": "0/0",
+        "worldLivingProps": "13/27",
+        "worldAmbientState": "ready",
+        "worldLivingPropsFailed": "0"
+      },
+      "hostTotalBytes": 79886592,
+      "heap": {
+        "usedJSHeapSize": 79886592,
+        "totalJSHeapSize": 135580292,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "domNodes": 560,
+      "canvas": {
+        "width": 390,
+        "height": 844
+      },
+      "stats": {
+        "visibleEntities": 42,
+        "activeEntities": 42,
+        "humans": 26,
+        "drawCalls": 363,
+        "triangles": 363315,
+        "qualityTier": "low",
+        "assetFailures": 0
+      },
+      "signals": {
+        "dpr": 3,
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "coarsePointer": true,
+        "cores": 4,
+        "memory": 8
+      },
+      "errors": {
+        "console": [],
+        "page": [],
+        "request": [],
+        "externalFont": []
+      }
+    },
+    {
+      "sceneId": "hira-cave",
+      "profileKey": "phone",
+      "profileId": "phone-390x844-dpr3",
+      "ok": true,
+      "url": "http://127.0.0.1:3205/seerah/world?scene=hira-cave&diag=1",
+      "wallLoadMs": 3190,
+      "readyMs": 2419.8,
+      "firstInteractiveFrameMs": 2463.9,
+      "loadEventEndMs": 581,
+      "fcpMs": 524,
+      "firstFrame": {
+        "readyAt": 2419.800000011921,
+        "firstFrameAfterReady": 2463.899999976158
+      },
+      "timing": {
+        "responseEnd": 33,
+        "domContentLoaded": 199,
+        "loadEventEnd": 581,
+        "transferSize": 3801,
+        "decodedBodySize": 3501
+      },
+      "paints": {
+        "first-paint": 172,
+        "first-contentful-paint": 524
+      },
+      "resources": {
+        "count": 44,
+        "transferBytes": 3613,
+        "decodedBytes": 3128568,
+        "scriptTransferBytes": 0,
+        "scriptDecodedBytes": 2070583,
+        "asset3dCount": 2,
+        "asset3dTransferBytes": 0,
+        "asset3dDecodedBytes": 79931,
+        "asset3dInitiated": [
+          "living-world/manifest.json",
+          "living-world/incoming/mud-house-square.glb"
+        ]
+      },
+      "host": {
+        "threeMotion": "full",
+        "threeGraphicsTier": "low",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "33.3",
+        "worldProfileTier": "low",
+        "worldProfileHandheld": "true",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.00",
+        "worldProfileFrameIntervalMs": "33.3",
+        "worldProfileDetailScale": "0.60",
+        "worldProfileParticleScale": "0.60",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "0.50",
+        "worldProfileReasons": "phone-sized touch viewport | 4 cores",
+        "worldImportedProps": "0/0",
+        "worldLivingProps": "6/6",
+        "worldAmbientState": "ready",
+        "worldLivingPropsFailed": "0"
+      },
+      "hostTotalBytes": 30508419,
+      "heap": {
+        "usedJSHeapSize": 30508419,
+        "totalJSHeapSize": 42160855,
+        "jsHeapSizeLimit": 4395630592
+      },
+      "domNodes": 560,
+      "canvas": {
+        "width": 390,
+        "height": 844
+      },
+      "stats": {
+        "visibleEntities": 0,
+        "activeEntities": 0,
+        "humans": 0,
+        "drawCalls": 44,
+        "triangles": 48814,
+        "qualityTier": "low",
+        "assetFailures": 0
+      },
+      "signals": {
+        "dpr": 3,
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "coarsePointer": true,
+        "cores": 4,
+        "memory": 8
+      },
+      "errors": {
+        "console": [],
+        "page": [],
+        "request": [],
+        "externalFont": []
+      }
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { detectGraphicsTier } from "../client/src/visual-golden/components/three/three-runtime";
+import { detectGraphicsTier, isFrameDue } from "../client/src/visual-golden/components/three/three-runtime";
 import { isLowCapacityDevice } from "../client/src/visual-golden/lib/institution/device-capacity";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -23,6 +23,21 @@ describe("bounded Three.js runtime", () => {
     assert.equal(detectGraphicsTier({ hardwareConcurrency: 4, deviceMemory: 4 }), "balanced");
     assert.equal(detectGraphicsTier({ hardwareConcurrency: 2, deviceMemory: 8 }), "low");
     assert.equal(detectGraphicsTier({ hardwareConcurrency: 8, deviceMemory: 8, reducedMotion: true }), "low");
+  });
+
+  it("paces frames against display refresh jitter without starving the first frame", () => {
+    // 60Hz refresh timestamps are ~16.667ms apart. A 30fps budget means every
+    // second refresh: the tiny 33.332ms measurement must still count as due,
+    // otherwise the frame slips a whole refresh to 50ms (~20fps).
+    assert.equal(isFrameDue(0, 5, 1000 / 30), true, "first frame must always render");
+    assert.equal(isFrameDue(100, 116.667, 1000 / 30), false);
+    assert.equal(isFrameDue(100, 133.332, 1000 / 30), true);
+    // A 60fps budget on a 60Hz display must render every refresh, not every other one.
+    assert.equal(isFrameDue(100, 116.664, 1000 / 60), true);
+    // A 60fps budget on a 120Hz display still skips alternate refreshes.
+    assert.equal(isFrameDue(100, 108.333, 1000 / 60), false);
+    assert.equal(isFrameDue(100, 116.666, 1000 / 60), true);
+    assert.match(runtime, /!isFrameDue\(this\.lastRenderTimestamp, timestamp, minimumInterval\)/);
   });
 
   it("owns one gated scheduler plus visibility, intersection, context, and cleanup", () => {
