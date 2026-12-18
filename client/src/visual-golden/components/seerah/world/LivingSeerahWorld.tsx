@@ -443,6 +443,7 @@ export function LivingSeerahWorld({
     // which trade this device received, without reading scene internals.
     host.dataset.worldProfileTier = profile.tier;
     host.dataset.worldProfileHandheld = String(profile.handheld);
+    host.dataset.worldProfileTablet = String(profile.tablet);
     host.dataset.worldProfilePixelRatio = profile.maxPixelRatio.toFixed(2);
     host.dataset.worldProfileFrameIntervalMs = profile.frameIntervalMs.toFixed(1);
     host.dataset.worldProfileDetailScale = profile.detailScale.toFixed(2);

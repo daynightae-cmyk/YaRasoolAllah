@@ -298,6 +298,16 @@ describe("WorldAudio behaviour (T-AU-02/03/04/05/06/07)", () => {
     audio.dispose();
   });
 
+  it("keeps three audible entry layers in the FAR Makkah-Fath scene", async () => {
+    const audio = await bootAudio("makkah-fath", "balanced");
+    const layers = audio.getActiveLayers();
+    assert.ok(layers.some((layer) => layer.layer === "bed"));
+    assert.ok(layers.some((layer) => layer.id === "aud.texture.makkah-fath"), "the non-verbal scene texture is audible at entry");
+    assert.ok(layers.some((layer) => layer.layer === "human" && layer.gain > 0.005), "quiet non-verbal crowd ambience starts immediately in the FAR scene");
+    assert.ok(layers.length >= 3, `expected ≥3 active layers at entry, got ${layers.length}`);
+    audio.dispose();
+  });
+
   it("activates the water emitter near the pool and drops it when far away", async () => {
     const audio = await bootAudio("khaybar-oasis", "high");
     const pool = WORLD_SCENES.find((s) => s.id === "khaybar-oasis")!.landmarks!.find((l) => l.id === "lm-khaybar-pool")!;

@@ -17,7 +17,6 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 const consoleErrors = [];
 const metrics = {};
-const MANIFEST = process.env.YRA_MANUSCRIPT_MANIFEST ?? "";
 
 async function openPage(width, height, lang) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });

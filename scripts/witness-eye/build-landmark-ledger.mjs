@@ -38,7 +38,6 @@ let n = 0;
 for (const scene of facts.scenes) {
   const rt = runtimeByScene.get(scene.id);
   const stats = rt?.diag?.stats ?? null;
-  const interactionIds = rt?.diag?.landmarkInteractions ?? 0;
   for (const lm of scene.landmarks) {
     n += 1;
     const bible = bibleById.get(lm.id);

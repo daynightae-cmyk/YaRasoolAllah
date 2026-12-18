@@ -462,6 +462,9 @@ export function createWorldLandmarks(
   group.name = "world-landmarks";
   const collisionShapes: WorldCollisionShape[] = [];
   const disposables: Array<() => void> = [];
+  const sourceGeometries = new Set<THREE.BufferGeometry>();
+  const protectedGeometries = new Set<THREE.BufferGeometry>();
+  const mergedGeometries: THREE.BufferGeometry[] = [];
 
   const landmarks = config.landmarks ?? [];
   if (landmarks.length === 0) {
@@ -496,7 +499,7 @@ export function createWorldLandmarks(
         buildMarketStalls(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
         break;
       case "library-portico":
-        buildLibraryPortico(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
+        buildLibraryPortico(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random, disposables);
         break;
       case "cave-entrance":
         buildCaveEntrance(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random);
@@ -523,9 +526,87 @@ export function createWorldLandmarks(
         buildStreetProps(node, landmark, palette, ground, shadowsEnabled, collisionShapes, random, disposables);
         break;
     }
+    batchStaticLandmarkMeshes(node, sourceGeometries, protectedGeometries, mergedGeometries, shadowsEnabled);
   }
 
+  for (const geometry of sourceGeometries) {
+    if (!protectedGeometries.has(geometry)) geometry.dispose();
+  }
+  if (mergedGeometries.length > 0) disposables.push(() => mergedGeometries.forEach((geometry) => geometry.dispose()));
   return { group, collisionShapes, disposables };
+}
+
+/**
+ * Static landmark furnishings are built from many small decorative meshes
+ * (especially market produce and shelving). Merge them by material inside
+ * each landmark's local frame. Water surfaces, instanced palms and named
+ * courtyard roof wings stay independent so their animation/semantic raycasts
+ * remain intact. Colliders are authored separately and are never touched here.
+ */
+function batchStaticLandmarkMeshes(
+  node: THREE.Group,
+  sourceGeometries: Set<THREE.BufferGeometry>,
+  protectedGeometries: Set<THREE.BufferGeometry>,
+  mergedGeometries: THREE.BufferGeometry[],
+  shadowsEnabled: boolean,
+): void {
+  node.updateWorldMatrix(true, true);
+  const inverseNode = new THREE.Matrix4().copy(node.matrixWorld).invert();
+  const buckets = new Map<string, { material: THREE.Material; geometries: THREE.BufferGeometry[]; castShadow: boolean; receiveShadow: boolean }>();
+  const staticMeshes: THREE.Mesh[] = [];
+  node.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return;
+    if (object instanceof THREE.InstancedMesh) {
+      protectedGeometries.add(object.geometry);
+      return;
+    }
+    const geometry = object.geometry;
+    sourceGeometries.add(geometry);
+    if (
+      !object.visible ||
+      object.userData.waterSurface === true ||
+      object.userData.preserveSemanticMesh === true ||
+      Array.isArray(object.material)
+    ) {
+      protectedGeometries.add(geometry);
+      return;
+    }
+    const relativeMatrix = new THREE.Matrix4().multiplyMatrices(inverseNode, object.matrixWorld);
+    const mergedSource = geometry.index ? geometry.toNonIndexed() : geometry.clone();
+    for (const name of Object.keys(mergedSource.attributes)) {
+      if (name !== "position" && name !== "normal" && name !== "uv") mergedSource.deleteAttribute(name);
+    }
+    if (!mergedSource.getAttribute("normal")) mergedSource.computeVertexNormals();
+    if (!mergedSource.getAttribute("uv")) {
+      const count = mergedSource.getAttribute("position").count;
+      mergedSource.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(count * 2), 2));
+    }
+    mergedSource.applyMatrix4(relativeMatrix);
+    const material = object.material as THREE.Material;
+    const bucketKey = `${material.uuid}:${object.castShadow}:${object.receiveShadow}`;
+    const entry = buckets.get(bucketKey) ?? {
+      material,
+      geometries: [],
+      castShadow: object.castShadow && shadowsEnabled,
+      receiveShadow: object.receiveShadow && shadowsEnabled,
+    };
+    entry.geometries.push(mergedSource);
+    buckets.set(bucketKey, entry);
+    staticMeshes.push(object);
+  });
+
+  for (const object of staticMeshes) object.removeFromParent();
+  for (const entry of buckets.values()) {
+    const merged = mergeGeometries(entry.geometries, false);
+    entry.geometries.forEach((geometry) => geometry.dispose());
+    if (!merged) continue;
+    const mesh = new THREE.Mesh(merged, entry.material);
+    mesh.name = `batched-${node.name}-${entry.material.uuid.slice(0, 8)}`;
+    mesh.castShadow = entry.castShadow;
+    mesh.receiveShadow = entry.receiveShadow;
+    node.add(mesh);
+    mergedGeometries.push(merged);
+  }
 }
 
 /** Track a mesh's geometry for disposal and enable shadows consistently. */
@@ -1059,6 +1140,7 @@ function buildLibraryPortico(
   shadowsEnabled: boolean,
   collisionShapes: WorldCollisionShape[],
   random: () => number,
+  disposables: Array<() => void>,
 ): void {
   const yaw = landmark.yaw ?? 0;
   const cos = Math.cos(yaw);
@@ -1111,32 +1193,79 @@ function buildLibraryPortico(
 
   // Individually varied blank bindings. No pseudo-Arabic writing or invented
   // manuscript titles: colour, thickness and wear carry the visual detail.
+  // Shelf books are batched by cloth material into seven instanced meshes (six
+  // dyes + blank spine bands) rather than hundreds of one-book draw calls.
+  // Every binding still has its own deterministic size, colour, position and
+  // occasional tilt; shelf content and collision layout are unchanged.
+  type BookInstance = {
+    position: THREE.Vector3;
+    scale: THREE.Vector3;
+    rotationZ: number;
+  };
+  const booksByDye: BookInstance[][] = palette.cloth.map(() => []);
+  const spineBands: BookInstance[] = [];
   for (let level = 0; level < 3; level += 1) {
     let cursor = -2.38;
     let index = 0;
     while (cursor < 2.25) {
       const width = 0.13 + random() * 0.12;
       const height = 0.32 + random() * 0.13;
-      const book = addMesh(
-        node,
-        new THREE.BoxGeometry(width, height, 0.28 + random() * 0.05),
-        palette.cloth[(level * 3 + index) % palette.cloth.length],
-        new THREE.Vector3(cursor + width / 2, shelfY + 0.33 + level * 0.54 + height / 2, shelfZ + 0.02),
-        shadowsEnabled,
-      );
-      book.rotation.z = index % 7 === 6 ? (random() - 0.5) * 0.22 : 0;
-      // A tiny gilt spine band, intentionally blank.
-      addMesh(
-        node,
-        new THREE.BoxGeometry(width * 0.82, 0.018, 0.012),
-        palette.plaster,
-        new THREE.Vector3(cursor + width / 2, shelfY + 0.39 + level * 0.54, shelfZ + 0.19),
-        false,
-      );
+      const depth = 0.28 + random() * 0.05;
+      const dyeIndex = (level * 3 + index) % palette.cloth.length;
+      const rotationZ = index % 7 === 6 ? (random() - 0.5) * 0.22 : 0;
+      booksByDye[dyeIndex].push({
+        position: new THREE.Vector3(cursor + width / 2, shelfY + 0.33 + level * 0.54 + height / 2, shelfZ + 0.02),
+        scale: new THREE.Vector3(width, height, depth),
+        rotationZ,
+      });
+      spineBands.push({
+        position: new THREE.Vector3(cursor + width / 2, shelfY + 0.39 + level * 0.54, shelfZ + 0.19),
+        scale: new THREE.Vector3(width * 0.82, 0.018, 0.012),
+        rotationZ: 0,
+      });
       cursor += width + 0.035;
       index += 1;
     }
   }
+  const bookUnitGeometry = new THREE.BoxGeometry(1, 1, 1);
+  const dummyBook = new THREE.Object3D();
+  for (let dyeIndex = 0; dyeIndex < booksByDye.length; dyeIndex += 1) {
+    const entries = booksByDye[dyeIndex];
+    if (entries.length === 0) continue;
+    const books = new THREE.InstancedMesh(bookUnitGeometry, palette.cloth[dyeIndex], entries.length);
+    books.name = `portico-books-dye-${dyeIndex}`;
+    books.castShadow = shadowsEnabled;
+    books.receiveShadow = shadowsEnabled;
+    for (let i = 0; i < entries.length; i += 1) {
+      const entry = entries[i];
+      dummyBook.position.copy(entry.position);
+      dummyBook.rotation.set(0, 0, entry.rotationZ);
+      dummyBook.scale.copy(entry.scale);
+      dummyBook.updateMatrix();
+      books.setMatrixAt(i, dummyBook.matrix);
+    }
+    books.instanceMatrix.needsUpdate = true;
+    node.add(books);
+  }
+  const bandUnitGeometry = new THREE.BoxGeometry(1, 1, 1);
+  const bands = new THREE.InstancedMesh(bandUnitGeometry, palette.plaster, spineBands.length);
+  bands.name = "portico-blank-spine-bands";
+  bands.castShadow = false;
+  bands.receiveShadow = false;
+  for (let i = 0; i < spineBands.length; i += 1) {
+    const entry = spineBands[i];
+    dummyBook.position.copy(entry.position);
+    dummyBook.rotation.set(0, 0, entry.rotationZ);
+    dummyBook.scale.copy(entry.scale);
+    dummyBook.updateMatrix();
+    bands.setMatrixAt(i, dummyBook.matrix);
+  }
+  bands.instanceMatrix.needsUpdate = true;
+  node.add(bands);
+  disposables.push(() => {
+    bookUnitGeometry.dispose();
+    bandUnitGeometry.dispose();
+  });
 
   const deskCount = Math.max(2, Math.min(4, landmark.count ?? 3));
   for (let i = 0; i < deskCount; i += 1) {

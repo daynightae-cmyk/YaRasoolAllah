@@ -1,5 +1,8 @@
 import { DISCOVERED_MEDIA_CATALOG } from "@/visual-golden/data/media-discovery.generated";
-import { isOfficialProviderPlaybackCandidate, normalizeMediaSearch } from "./review-gates";
+import {
+  isOfficialProviderPlaybackCandidate,
+  normalizeMediaSearch,
+} from "./review-gates";
 import { recordMediaCategory } from "./taxonomy";
 import type { MediaDiscoveryRecord } from "./types";
 
@@ -69,6 +72,28 @@ export function compareNoorEpisodes(a: MediaDiscoveryRecord, b: MediaDiscoveryRe
   return noorMediaTitle(a).localeCompare(noorMediaTitle(b), "ar");
 }
 
+// `NOOR_MEDIA_RECORDS` is an immutable generated catalog. Cache its complete
+// normalized search text by object identity so typing only normalizes the query,
+// not every title/category/channel on every keystroke.
+const noorSearchIndex = new WeakMap<object, string>();
+
+function normalizedNoorSearchText(record: MediaDiscoveryRecord): string {
+  const cached = noorSearchIndex.get(record);
+  if (cached !== undefined) return cached;
+  const text = normalizeMediaSearch([
+    record.title_ar,
+    record.title_original,
+    record.channel_name,
+    record.category,
+    recordMediaCategory(record),
+    record.subcategory,
+    record.series_name,
+    record.speaker,
+  ].filter(Boolean).join(" "));
+  noorSearchIndex.set(record, text);
+  return text;
+}
+
 export function filterNoorRecords(
   records: readonly MediaDiscoveryRecord[],
   filters: NoorFilters,
@@ -85,16 +110,7 @@ export function filterNoorRecords(
     if (filters.availability === "approved" && !playable) return false;
     if (filters.availability === "review" && playable) return false;
     if (!query) return true;
-    return normalizeMediaSearch([
-      record.title_ar,
-      record.title_original,
-      record.channel_name,
-      record.category,
-      recordMediaCategory(record),
-      record.subcategory,
-      record.series_name,
-      record.speaker,
-    ].filter(Boolean).join(" ")).includes(query);
+    return normalizedNoorSearchText(record).includes(query);
   });
   return filters.series === "all" ? matched : [...matched].sort(compareNoorEpisodes);
 }

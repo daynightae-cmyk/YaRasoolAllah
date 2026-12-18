@@ -172,6 +172,35 @@ describe("world landmarks (behavioral)", () => {
     }
   });
 
+  it("instances repeated blank manuscript bindings instead of issuing one draw call per book", () => {
+    const scene = getWorldScene("madinah-walk")!;
+    const { ground, disposables } = generateWorldTerrain(scene, "low", false);
+    const landmarks = createWorldLandmarks(scene, ground, "low", false);
+    const porticoes = landmarks.group.children.filter((child) =>
+      child.name === "landmark-lm-madinah-scribes-east" || child.name === "landmark-lm-madinah-scribes-west",
+    );
+    assert.equal(porticoes.length, 2, "both authored reading porticoes remain present");
+    for (const portico of porticoes) {
+      let meshObjects = 0;
+      let bookInstances = 0;
+      let bandInstances = 0;
+      portico.traverse((object) => {
+        if (!(object instanceof THREE.Mesh)) return;
+        meshObjects += 1;
+        if (object instanceof THREE.InstancedMesh && object.name.startsWith("portico-books-dye-")) {
+          bookInstances += object.count;
+        }
+        if (object instanceof THREE.InstancedMesh && object.name === "portico-blank-spine-bands") {
+          bandInstances += object.count;
+        }
+      });
+      assert.ok(bookInstances >= 40, `${portico.name} should retain its detailed blank bindings`);
+      assert.ok(bandInstances >= 40, `${portico.name} should retain its blank spine detailing`);
+      assert.ok(meshObjects < 80, `${portico.name} should batch repeated books instead of hundreds of separate meshes (got ${meshObjects})`);
+    }
+    for (const dispose of [...disposables, ...landmarks.disposables]) dispose();
+  });
+
   it("leaves the mosque arcade courtyard walkable", () => {
     const scene = getWorldScene("madinah-walk")!;
     const { ground, disposables } = generateWorldTerrain(scene, "low", false);

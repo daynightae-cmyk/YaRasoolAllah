@@ -105,6 +105,32 @@ export function normalizeMediaSearch(value: string): string {
     .trim();
 }
 
+/**
+ * Search text for immutable generated catalog records is expensive to normalize
+ * on every keystroke. Cache the normalized haystack by record identity so the
+ * first non-empty search pays the cost once and every subsequent filter reuses
+ * it. WeakMap keeps this bounded to records the active catalog still retains.
+ */
+const normalizedRecordSearch = new WeakMap<object, string>();
+
+export function mediaRecordSearchText(record: MediaDiscoveryRecord): string {
+  const cached = normalizedRecordSearch.get(record);
+  if (cached !== undefined) return cached;
+  const normalized = normalizeMediaSearch([
+    record.title_ar,
+    record.title_original,
+    record.channel_name,
+    record.series_name,
+    record.speaker,
+    record.subcategory,
+    record.review_reason,
+  ]
+    .filter(Boolean)
+    .join(" "));
+  normalizedRecordSearch.set(record, normalized);
+  return normalized;
+}
+
 export function filterMediaDiscoveryRecords(
   records: readonly MediaDiscoveryRecord[],
   query: string,
@@ -116,18 +142,7 @@ export function filterMediaDiscoveryRecords(
     if (category !== "all" && record.category !== category) return false;
     if (status !== "all" && record.publication_status !== status) return false;
     if (!normalized) return true;
-    const haystack = [
-      record.title_ar,
-      record.title_original,
-      record.channel_name,
-      record.series_name,
-      record.speaker,
-      record.subcategory,
-      record.review_reason,
-    ]
-      .filter(Boolean)
-      .join(" ");
-    return normalizeMediaSearch(haystack).includes(normalized);
+    return mediaRecordSearchText(record).includes(normalized);
   });
 }
 

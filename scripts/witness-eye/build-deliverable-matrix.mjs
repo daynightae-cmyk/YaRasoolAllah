@@ -3,7 +3,6 @@
  * final decisions, the integrated asset list and the runtime evidence.
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { parse } from "node:path";
 
 const CSV_IN = "K:/Knoux Projects/YaRasoolAllah/WITNESS_EYE_DELIVERABLES_20261216/WITNESS_EYE_ASSET_POPULATION_MATRIX_20261216.csv";
 const OUT = "docs/evidence/witness-eye-20261216/deliverables-updated/WITNESS_EYE_ASSET_POPULATION_MATRIX_20261216_UPDATED.csv";
@@ -39,7 +38,6 @@ for (const extra of ["witness_decision", "integrated_id", "processed_bytes", "pr
 const oi = Object.fromEntries(outHeader.map((h, i) => [h, i]));
 
 const decisionFor = (assetId) => {
-  const d = decisions.decisions;
   const entry = decisions.perAsset ? decisions.perAsset[assetId] : null;
   if (entry) return entry;
   return integratedByAssetId.has(assetId) ? "INTEGRATED" : "REJECTED_OR_HOLD";

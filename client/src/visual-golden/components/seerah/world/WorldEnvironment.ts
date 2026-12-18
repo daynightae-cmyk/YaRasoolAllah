@@ -619,7 +619,7 @@ export class WorldEnvironment {
     const lightColor = warm.clone().lerp(noon, smoothstep(2, 34, elevation)).lerp(moon, nightFactor);
     const intensity = THREE.MathUtils.lerp(
       THREE.MathUtils.lerp(0.34, this.config.sunIntensity, dayFactor),
-      0.3,
+      0.42,
       nightFactor,
     ) * stormDim;
 
@@ -629,13 +629,13 @@ export class WorldEnvironment {
 
     // Warm bounce from the anti-sun side keeps shadow faces alive.
     bounce.color.copy(lightColor).lerp(new THREE.Color(this.config.groundColor), 0.5);
-    bounce.intensity = THREE.MathUtils.lerp(0.22, 0.42, dayFactor) * stormDim * shadowFill + nightFactor * 0.16;
+    bounce.intensity = THREE.MathUtils.lerp(0.22, 0.42, dayFactor) * stormDim * shadowFill + nightFactor * 0.22;
     bounce.position.copy(dir).negate().setY(Math.abs(dir.y) * 0.6).multiplyScalar(this.lightDistance * 0.6);
 
     // Ambient fill: never so dark that the traveller loses the ground.
     const skyFill = this.scratchHorizon.clone().lerp(new THREE.Color(this.config.skyColor), 0.35);
     hemi.color.copy(skyFill);
-    hemi.intensity = THREE.MathUtils.lerp(0.40, 0.62, dayFactor) * stormDim * shadowFill;
+    hemi.intensity = THREE.MathUtils.lerp(0.5, 0.62, dayFactor) * stormDim * shadowFill;
 
     // The sky follows the same light: the disc, the halo and the warm band
     // around the sun's bearing all move with the solar arc.

@@ -1,6 +1,21 @@
 /** Real frame-time sampling and deliberately slow quality hysteresis. */
 import type { AmbientQualityTier } from "./AmbientTypes";
 
+/**
+ * Maximum figures allowed to use the expensive articulated detail rig at once.
+ * Population counts are never removed: every other visible figure keeps its
+ * mid silhouette, and the horizon remains instanced. The old medium budget of
+ * 38 rigs multiplied dozens of meshes per figure on dense urban scenes (e.g.
+ * Madinah), turning a rich scene into thousands of draw calls. Keeping the
+ * closest 18 detailed preserves readable foreground anatomy while giving
+ * touch/tablet GPUs room for the rest of the world.
+ */
+export function ambientDetailBudget(tier: AmbientQualityTier): number {
+  if (tier === "high") return 32;
+  if (tier === "low") return 8;
+  return 18;
+}
+
 export class AmbientPerformanceBudget {
   private samples = new Float32Array(90);
   private cursor = 0;

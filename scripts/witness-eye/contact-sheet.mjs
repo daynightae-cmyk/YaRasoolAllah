@@ -2,7 +2,7 @@
  * Builds contact sheets from the asset-audit screenshots (no source mutation).
  * Usage: node scripts/witness-eye/contact-sheet.mjs [view=a|b|c]
  */
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
 

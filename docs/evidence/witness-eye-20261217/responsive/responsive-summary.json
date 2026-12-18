@@ -1,0 +1,309 @@
+{
+  "generatedAt": "2026-12-18T05:45:19.882Z",
+  "base": "http://127.0.0.1:3205",
+  "renderer": "Chrome headless + SwiftShader (visual/layout only; FPS not hardware evidence)",
+  "results": [
+    {
+      "viewport": {
+        "id": "phone-390x844",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "home": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "documentWidth": 390,
+        "documentHeight": 844,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/phone-390x844-home.png"
+      },
+      "kidsHub": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "documentWidth": 390,
+        "documentHeight": 844,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/phone-390x844-kids-hub.png"
+      },
+      "games": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "documentWidth": 390,
+        "documentHeight": 844,
+        "tabs": 3,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/phone-390x844-games.png",
+        "wordBuilderScreenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/phone-390x844-word-builder.png"
+      },
+      "world": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "documentWidth": 390,
+        "documentHeight": 844,
+        "horizontalOverflow": false,
+        "profileTier": "low",
+        "tabletProfile": "false",
+        "handheldProfile": "true",
+        "pixelRatioCap": "1.00",
+        "frameIntervalMs": "33.3",
+        "stats": {
+          "humans": 26,
+          "horses": 3,
+          "camels": 7,
+          "otherAnimals": 6,
+          "activeEntities": 42,
+          "visibleEntities": 42,
+          "animatedEntities": 1,
+          "drawCalls": 323,
+          "triangles": 223660,
+          "fps": 4.282655274239029,
+          "frameTimeMs": 233.4999984741211,
+          "activeAnimationMixers": 0,
+          "qualityTier": "low",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "market"
+          ],
+          "developmentFallbacks": 42,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 0,
+          "distantGatheringId": null
+        },
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/phone-390x844-madinah-walk.png"
+      },
+      "consoleErrors": [],
+      "externalFontErrors": [],
+      "ok": true
+    },
+    {
+      "viewport": {
+        "id": "tablet-portrait-768x1024",
+        "width": 768,
+        "height": 1024,
+        "mobile": false
+      },
+      "home": {
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "documentWidth": 768,
+        "documentHeight": 1024,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/tablet-portrait-768x1024-home.png"
+      },
+      "kidsHub": {
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "documentWidth": 768,
+        "documentHeight": 1024,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/tablet-portrait-768x1024-kids-hub.png"
+      },
+      "games": {
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "documentWidth": 768,
+        "documentHeight": 1024,
+        "tabs": 3,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/tablet-portrait-768x1024-games.png",
+        "wordBuilderScreenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/tablet-portrait-768x1024-word-builder.png"
+      },
+      "world": {
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "documentWidth": 768,
+        "documentHeight": 1024,
+        "horizontalOverflow": false,
+        "profileTier": "balanced",
+        "tabletProfile": "true",
+        "handheldProfile": "false",
+        "pixelRatioCap": "1.00",
+        "frameIntervalMs": "33.3",
+        "stats": {
+          "humans": 91,
+          "horses": 6,
+          "camels": 17,
+          "otherAnimals": 21,
+          "activeEntities": 135,
+          "visibleEntities": 135,
+          "animatedEntities": 18,
+          "drawCalls": 1147,
+          "triangles": 1054116,
+          "fps": 8.298755186721992,
+          "frameTimeMs": 120.5,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "market"
+          ],
+          "developmentFallbacks": 135,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 0,
+          "distantGatheringId": null
+        },
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/tablet-portrait-768x1024-madinah-walk.png"
+      },
+      "consoleErrors": [],
+      "externalFontErrors": [],
+      "ok": true
+    },
+    {
+      "viewport": {
+        "id": "tablet-landscape-1024x768",
+        "width": 1024,
+        "height": 768,
+        "mobile": false
+      },
+      "home": {
+        "innerWidth": 1024,
+        "innerHeight": 768,
+        "documentWidth": 1024,
+        "documentHeight": 768,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/tablet-landscape-1024x768-home.png"
+      },
+      "kidsHub": {
+        "innerWidth": 1024,
+        "innerHeight": 768,
+        "documentWidth": 1024,
+        "documentHeight": 768,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/tablet-landscape-1024x768-kids-hub.png"
+      },
+      "games": {
+        "innerWidth": 1024,
+        "innerHeight": 768,
+        "documentWidth": 1024,
+        "documentHeight": 768,
+        "tabs": 3,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/tablet-landscape-1024x768-games.png",
+        "wordBuilderScreenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/tablet-landscape-1024x768-word-builder.png"
+      },
+      "world": {
+        "innerWidth": 1024,
+        "innerHeight": 768,
+        "documentWidth": 1024,
+        "documentHeight": 768,
+        "horizontalOverflow": false,
+        "profileTier": "balanced",
+        "tabletProfile": "true",
+        "handheldProfile": "false",
+        "pixelRatioCap": "1.00",
+        "frameIntervalMs": "33.3",
+        "stats": {
+          "humans": 91,
+          "horses": 6,
+          "camels": 17,
+          "otherAnimals": 21,
+          "activeEntities": 135,
+          "visibleEntities": 135,
+          "animatedEntities": 18,
+          "drawCalls": 1194,
+          "triangles": 873927,
+          "fps": 7.117437722419929,
+          "frameTimeMs": 140.5,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "market"
+          ],
+          "developmentFallbacks": 135,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 0,
+          "distantGatheringId": null
+        },
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/tablet-landscape-1024x768-madinah-walk.png"
+      },
+      "consoleErrors": [],
+      "externalFontErrors": [],
+      "ok": true
+    },
+    {
+      "viewport": {
+        "id": "desktop-1440x900",
+        "width": 1440,
+        "height": 900,
+        "mobile": false
+      },
+      "home": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "documentWidth": 1440,
+        "documentHeight": 900,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/desktop-1440x900-home.png"
+      },
+      "kidsHub": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "documentWidth": 1440,
+        "documentHeight": 937,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/desktop-1440x900-kids-hub.png"
+      },
+      "games": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "documentWidth": 1440,
+        "documentHeight": 1618,
+        "tabs": 3,
+        "horizontalOverflow": false,
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/desktop-1440x900-games.png",
+        "wordBuilderScreenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/desktop-1440x900-word-builder.png"
+      },
+      "world": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "documentWidth": 1440,
+        "documentHeight": 1006,
+        "horizontalOverflow": false,
+        "profileTier": "balanced",
+        "tabletProfile": "false",
+        "handheldProfile": "false",
+        "pixelRatioCap": "1.25",
+        "frameIntervalMs": "22.2",
+        "stats": {
+          "humans": 91,
+          "horses": 6,
+          "camels": 17,
+          "otherAnimals": 21,
+          "activeEntities": 135,
+          "visibleEntities": 135,
+          "animatedEntities": 18,
+          "drawCalls": 1134,
+          "triangles": 741769,
+          "fps": null,
+          "frameTimeMs": null,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "market"
+          ],
+          "developmentFallbacks": 135,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 0,
+          "distantGatheringId": null
+        },
+        "screenshot": "docs/evidence/witness-eye-20261217/responsive/screenshots/desktop-1440x900-madinah-walk.png"
+      },
+      "consoleErrors": [],
+      "externalFontErrors": [],
+      "ok": true
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

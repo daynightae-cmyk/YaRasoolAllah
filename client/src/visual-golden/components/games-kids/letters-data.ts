@@ -64,3 +64,50 @@ export const GAMES_ATTRIBUTION = {
   disclaimerAr:
     "هذا النشاط تعليمي للأطفال ولا يدّعي نقل آية كريمة حرفية؛ للمراجعة من جهة أهل الاختصاص قبل النشر للعامة.",
 };
+
+/**
+ * World 04 — «أكمل الكلمة» (Complete the Word).
+ *
+ * المفردات منتقاة حرفيًا من مجموعة الكلمات المثيلة في ARABIC_LETTERS
+ * (exampleWordAr) — لا نص مختلق ولا اقتباس ديني ولا تجسيد. الأيقونات
+ * زخرفية مجردة من نفس اتحاد الأيقونات المسموح.
+ */
+export type GameWord = {
+  word: string;
+  /** abstract icon key from lucide-react (no human figure). */
+  iconKey: ArabicLetter["iconKey"];
+  level: 1 | 2 | 3;
+  /** Optional override of the level's hidden-letter count (4-letter words). */
+  hidden?: number;
+};
+
+export const GAME_WORDS: GameWord[] = [
+  // المستوى 1 — حرف واحد مخفي، أربع بطاقات.
+  { word: "شمس", iconKey: "Sun", level: 1 },
+  { word: "نور", iconKey: "Lightbulb", level: 1 },
+  { word: "ليل", iconKey: "Moon", level: 1 },
+  { word: "تمر", iconKey: "Leaf", level: 1 },
+  { word: "يد", iconKey: "Compass", level: 1 },
+  // المستوى 2 — حرفان مخفيان، خمس بطاقات.
+  { word: "باب", iconKey: "Star", level: 2 },
+  { word: "دار", iconKey: "Star", level: 2 },
+  { word: "فجر", iconKey: "Sun", level: 2 },
+  { word: "ورد", iconKey: "Flower", level: 2 },
+  { word: "زهر", iconKey: "Flower", level: 2 },
+  { word: "غيم", iconKey: "Cloud", level: 2 },
+  // المستوى 3 — حرفان مخفيان (ثلاثة لكلمات سحاب/كتاب)، ست بطاقات.
+  { word: "جبل", iconKey: "Mountain", level: 3 },
+  { word: "قلب", iconKey: "Heart", level: 3 },
+  { word: "عسل", iconKey: "Leaf", level: 3 },
+  { word: "حوت", iconKey: "Ship", level: 3 },
+  { word: "ضيف", iconKey: "Star", level: 3 },
+  { word: "سحاب", iconKey: "Cloud", level: 3, hidden: 3 },
+  { word: "كتاب", iconKey: "BookOpen", level: 3, hidden: 3 },
+];
+
+/** Per-level rules: hidden letters, tile count, and the memorize window. */
+export const WORD_LEVELS = [
+  { id: 1, label: "بداية النور", hidden: 1, tiles: 4, showMs: 3200 },
+  { id: 2, label: "نور الكلمات", hidden: 2, tiles: 5, showMs: 2800 },
+  { id: 3, label: "قافلة النور", hidden: 2, tiles: 6, showMs: 2400 },
+] as const;

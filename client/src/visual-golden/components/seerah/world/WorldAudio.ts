@@ -648,7 +648,15 @@ export class WorldAudio {
         source.buffer = buffer;
         source.loop = true;
         const gain = this.context.createGain();
-        gain.gain.value = 0;
+        // Start the non-verbal human ambience at its real entry gain when the
+        // current scene allows it. Starting at zero and relying only on the
+        // next animation tick made FAR scenes briefly report just bed+texture
+        // (and some suspended/headless clocks could hold the gain at zero).
+        const entryZones = this.zoneState(this.listenerPosition);
+        const entryHumanAllowed = !this.sensoryReduced && !entryZones.quietHuman && !this.yielding;
+        gain.gain.value = entryHumanAllowed
+          ? profile.humanLayer.gain * dbToGain(entryZones.masterDb)
+          : 0;
         source.connect(gain).connect(this.ambienceGain);
         source.start(0);
         this.humanLayer = { source, gain, assetId: profile.humanLayer.assetId, baseGain: profile.humanLayer.gain };

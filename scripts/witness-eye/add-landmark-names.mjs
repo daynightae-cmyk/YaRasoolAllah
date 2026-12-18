@@ -9,7 +9,6 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const REGISTRY = "client/src/visual-golden/components/seerah/world/WorldSceneRegistry.ts";
-const TYPES = "client/src/visual-golden/components/seerah/world/world-types.ts";
 
 /** id -> Arabic display name. */
 const NAMES = {

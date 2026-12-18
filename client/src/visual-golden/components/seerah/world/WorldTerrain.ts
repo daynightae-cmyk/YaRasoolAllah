@@ -1370,6 +1370,10 @@ export function generateWorldTerrain(
             roofMat,
           );
           roof.name = `courtyard-roof-${side}`;
+          // Preserve the courtyard's named roof wings through the settlement
+          // batching pass: they stay independently raycastable for the open-sky
+          // contract, while walls/books/trim still merge by material.
+          roof.userData.preserveSemanticMesh = true;
           roof.position.set(x, roofY, z);
           roof.castShadow = true;
           roof.receiveShadow = true;
@@ -1662,10 +1666,16 @@ export function generateWorldTerrain(
     batched.name = "batched-settlement";
     const buckets = new Map<THREE.Material, THREE.BufferGeometry[]>();
     const batchedGeometries: THREE.BufferGeometry[] = [];
+    const preservedCourtyards: THREE.Group[] = [];
     for (const root of structures) {
       root.updateWorldMatrix(true, true);
+      const semanticMeshes: THREE.Mesh[] = [];
       root.traverse((object) => {
         if (!(object instanceof THREE.Mesh) || object instanceof THREE.InstancedMesh) return;
+        if (object.userData.preserveSemanticMesh === true) {
+          semanticMeshes.push(object);
+          return;
+        }
         if (Array.isArray(object.material)) return;
         const source = object.geometry;
         const geometry = (source.index ? source.toNonIndexed() : source.clone()) as THREE.BufferGeometry;
@@ -1682,6 +1692,19 @@ export function generateWorldTerrain(
         list.push(geometry);
         buckets.set(object.material, list);
       });
+      if (root.userData.courtyard === true && semanticMeshes.length > 0) {
+        // Keep only the four named roof wings as a local-space semantic group.
+        // This leaves the architectural opening raycastable without exempting
+        // the courtyard walls, books or furnishings from geometry batching.
+        const roofGroup = new THREE.Group();
+        roofGroup.name = `${root.name}-open-courtyard-roof`;
+        roofGroup.position.copy(root.position);
+        roofGroup.rotation.copy(root.rotation);
+        roofGroup.scale.copy(root.scale);
+        roofGroup.userData.courtyard = true;
+        for (const mesh of semanticMeshes) roofGroup.add(mesh);
+        preservedCourtyards.push(roofGroup);
+      }
       // Instanced outskirts keep their own draw call and their instance colours.
       const instanced: THREE.Object3D[] = [];
       root.traverse((object) => {
@@ -1702,7 +1725,7 @@ export function generateWorldTerrain(
       batchedGeometries.push(merged);
     }
     structures.length = 0;
-    structures.push(batched);
+    structures.push(batched, ...preservedCourtyards);
 
     disposables.push(() => {
       batchedGeometries.forEach((g) => g.dispose());

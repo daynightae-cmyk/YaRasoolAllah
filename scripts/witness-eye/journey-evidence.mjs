@@ -63,7 +63,6 @@ for (const leg of LEGS) {
     rec.before = await page.evaluate(() => {
       const d = window.__seerahWorldDiag;
       const s = d.getAmbientStats?.();
-      const handle = d.getHandle?.();
       const config = d.getSceneConfig?.() ?? null;
       const exits = config?.exits ?? [];
       return {

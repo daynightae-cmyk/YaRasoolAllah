@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-17T17:14:55.379Z",
-  "base": "http://127.0.0.1:3204",
+  "generatedAt": "2026-12-17T22:00:31.016Z",
+  "base": "http://127.0.0.1:3205",
   "results": [
     {
       "sceneId": "arafat-plain",
       "ok": true,
       "error": null,
-      "loadMs": 28147,
+      "loadMs": 28744,
       "diag": {
         "stats": {
-          "humans": 4,
-          "horses": 2,
-          "camels": 3,
-          "otherAnimals": 9,
-          "activeEntities": 18,
-          "visibleEntities": 18,
-          "animatedEntities": 0,
-          "drawCalls": 287,
-          "triangles": 482562,
-          "fps": 3.5423310068768874,
-          "frameTimeMs": 282.29998779296875,
+          "humans": 78,
+          "horses": 26,
+          "camels": 51,
+          "otherAnimals": 7,
+          "activeEntities": 162,
+          "visibleEntities": 162,
+          "animatedEntities": 18,
+          "drawCalls": 425,
+          "triangles": 540938,
+          "fps": 6.983240372284626,
+          "frameTimeMs": 143.1999969482422,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -28,9 +28,9 @@
           "activePresets": [
             "camp"
           ],
-          "developmentFallbacks": 18,
+          "developmentFallbacks": 162,
           "policy": "anonymous-contextual",
-          "distantGatheringSilhouettes": 17,
+          "distantGatheringSilhouettes": 35,
           "distantGatheringId": "DISTANT_ARAFAT"
         },
         "audioState": {
@@ -49,7 +49,7 @@
           {
             "id": "aud.bed.wind_plain",
             "layer": "bed",
-            "gain": 0.38,
+            "gain": 0.39,
             "source": "procedural"
           },
           {
@@ -265,20 +265,20 @@
       "sceneId": "badr-valley",
       "ok": true,
       "error": null,
-      "loadMs": 33333,
+      "loadMs": 36238,
       "diag": {
         "stats": {
-          "humans": 0,
-          "horses": 2,
-          "camels": 2,
-          "otherAnimals": 4,
-          "activeEntities": 8,
-          "visibleEntities": 8,
-          "animatedEntities": 4,
-          "drawCalls": 471,
-          "triangles": 574975,
-          "fps": 7.178750740073161,
-          "frameTimeMs": 139.3000030517578,
+          "humans": 22,
+          "horses": 13,
+          "camels": 17,
+          "otherAnimals": 6,
+          "activeEntities": 58,
+          "visibleEntities": 58,
+          "animatedEntities": 9,
+          "drawCalls": 488,
+          "triangles": 453675,
+          "fps": 6.242197372345035,
+          "frameTimeMs": 160.1999969482422,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -287,9 +287,9 @@
           "activePresets": [
             "camp"
           ],
-          "developmentFallbacks": 8,
+          "developmentFallbacks": 58,
           "policy": "anonymous-contextual",
-          "distantGatheringSilhouettes": 15,
+          "distantGatheringSilhouettes": 28,
           "distantGatheringId": "DISTANT_BADR"
         },
         "audioState": {
@@ -308,7 +308,7 @@
           {
             "id": "aud.bed.wind_wadi",
             "layer": "bed",
-            "gain": 0.33,
+            "gain": 0.32,
             "source": "procedural"
           },
           {
@@ -468,20 +468,20 @@
       "sceneId": "desert-camp",
       "ok": true,
       "error": null,
-      "loadMs": 38901,
+      "loadMs": 34487,
       "diag": {
         "stats": {
-          "humans": 7,
+          "humans": 38,
           "horses": 0,
-          "camels": 0,
-          "otherAnimals": 5,
-          "activeEntities": 12,
-          "visibleEntities": 12,
-          "animatedEntities": 2,
-          "drawCalls": 711,
-          "triangles": 1056604,
-          "fps": 4.328067603602342,
-          "frameTimeMs": 231.04999542236328,
+          "camels": 12,
+          "otherAnimals": 23,
+          "activeEntities": 73,
+          "visibleEntities": 73,
+          "animatedEntities": 18,
+          "drawCalls": 585,
+          "triangles": 814320,
+          "fps": null,
+          "frameTimeMs": null,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -490,7 +490,7 @@
           "activePresets": [
             "camp"
           ],
-          "developmentFallbacks": 12,
+          "developmentFallbacks": 73,
           "policy": "anonymous-contextual",
           "distantGatheringSilhouettes": 0,
           "distantGatheringId": null
@@ -511,7 +511,7 @@
           {
             "id": "aud.bed.wind_desert",
             "layer": "bed",
-            "gain": 0.36,
+            "gain": 0.34,
             "source": "procedural"
           },
           {
@@ -746,20 +746,20 @@
       "sceneId": "hijrah-road",
       "ok": true,
       "error": null,
-      "loadMs": 34833,
+      "loadMs": 33568,
       "diag": {
         "stats": {
-          "humans": 2,
-          "horses": 3,
-          "camels": 1,
-          "otherAnimals": 4,
-          "activeEntities": 10,
-          "visibleEntities": 10,
+          "humans": 20,
+          "horses": 6,
+          "camels": 18,
+          "otherAnimals": 2,
+          "activeEntities": 46,
+          "visibleEntities": 46,
           "animatedEntities": 0,
-          "drawCalls": 498,
-          "triangles": 1010638,
-          "fps": 4.049676092649194,
-          "frameTimeMs": 246.9333292643229,
+          "drawCalls": 416,
+          "triangles": 718798,
+          "fps": 3.327787021630616,
+          "frameTimeMs": 300.5,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -768,9 +768,9 @@
           "activePresets": [
             "caravan"
           ],
-          "developmentFallbacks": 10,
+          "developmentFallbacks": 46,
           "policy": "anonymous-contextual",
-          "distantGatheringSilhouettes": 7,
+          "distantGatheringSilhouettes": 12,
           "distantGatheringId": "DISTANT_HIJRAH"
         },
         "audioState": {
@@ -789,7 +789,7 @@
           {
             "id": "aud.bed.wind_night",
             "layer": "bed",
-            "gain": 0.37,
+            "gain": 0.34,
             "source": "procedural"
           },
           {
@@ -1012,20 +1012,20 @@
       "sceneId": "hira-cave",
       "ok": true,
       "error": null,
-      "loadMs": 21988,
+      "loadMs": 23120,
       "diag": {
         "stats": {
           "humans": 1,
           "horses": 0,
-          "camels": 0,
-          "otherAnimals": 0,
-          "activeEntities": 1,
-          "visibleEntities": 1,
-          "animatedEntities": 1,
-          "drawCalls": 129,
-          "triangles": 125506,
-          "fps": 7.17360146186649,
-          "frameTimeMs": 139.39999389648438,
+          "camels": 2,
+          "otherAnimals": 8,
+          "activeEntities": 11,
+          "visibleEntities": 11,
+          "animatedEntities": 4,
+          "drawCalls": 103,
+          "triangles": 126448,
+          "fps": 5.646527191057781,
+          "frameTimeMs": 177.10000610351562,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -1034,7 +1034,7 @@
           "activePresets": [
             "visitor"
           ],
-          "developmentFallbacks": 1,
+          "developmentFallbacks": 11,
           "policy": "anonymous-contextual",
           "distantGatheringSilhouettes": 0,
           "distantGatheringId": null
@@ -1238,20 +1238,20 @@
       "sceneId": "hunayn-valley",
       "ok": true,
       "error": null,
-      "loadMs": 27602,
+      "loadMs": 27799,
       "diag": {
         "stats": {
-          "humans": 0,
-          "horses": 0,
-          "camels": 0,
-          "otherAnimals": 4,
-          "activeEntities": 4,
-          "visibleEntities": 4,
-          "animatedEntities": 0,
-          "drawCalls": 254,
-          "triangles": 652639,
-          "fps": 4.067796652250611,
-          "frameTimeMs": 245.8333307902018,
+          "humans": 19,
+          "horses": 14,
+          "camels": 26,
+          "otherAnimals": 24,
+          "activeEntities": 83,
+          "visibleEntities": 83,
+          "animatedEntities": 14,
+          "drawCalls": 267,
+          "triangles": 671569,
+          "fps": null,
+          "frameTimeMs": null,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -1260,9 +1260,9 @@
           "activePresets": [
             "caravan"
           ],
-          "developmentFallbacks": 4,
+          "developmentFallbacks": 83,
           "policy": "anonymous-contextual",
-          "distantGatheringSilhouettes": 8,
+          "distantGatheringSilhouettes": 24,
           "distantGatheringId": "DISTANT_HUNAYN"
         },
         "audioState": {
@@ -1281,7 +1281,7 @@
           {
             "id": "aud.bed.wind_wadi",
             "layer": "bed",
-            "gain": 0.39,
+            "gain": 0.36,
             "source": "procedural"
           },
           {
@@ -1534,20 +1534,20 @@
       "sceneId": "khandaq-trench",
       "ok": true,
       "error": null,
-      "loadMs": 29536,
+      "loadMs": 31609,
       "diag": {
         "stats": {
-          "humans": 1,
-          "horses": 0,
-          "camels": 1,
-          "otherAnimals": 1,
-          "activeEntities": 3,
-          "visibleEntities": 3,
-          "animatedEntities": 0,
-          "drawCalls": 287,
-          "triangles": 253652,
-          "fps": 5.5126793475563645,
-          "frameTimeMs": 181.39999389648438,
+          "humans": 48,
+          "horses": 7,
+          "camels": 11,
+          "otherAnimals": 4,
+          "activeEntities": 70,
+          "visibleEntities": 70,
+          "animatedEntities": 6,
+          "drawCalls": 272,
+          "triangles": 274514,
+          "fps": 4.225649666394128,
+          "frameTimeMs": 236.6500015258789,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -1556,9 +1556,9 @@
           "activePresets": [
             "camp"
           ],
-          "developmentFallbacks": 3,
+          "developmentFallbacks": 70,
           "policy": "anonymous-contextual",
-          "distantGatheringSilhouettes": 10,
+          "distantGatheringSilhouettes": 20,
           "distantGatheringId": "DISTANT_KHANDAQ"
         },
         "audioState": {
@@ -1737,20 +1737,20 @@
       "sceneId": "khaybar-oasis",
       "ok": true,
       "error": null,
-      "loadMs": 32365,
+      "loadMs": 35770,
       "diag": {
         "stats": {
-          "humans": 7,
-          "horses": 0,
-          "camels": 0,
-          "otherAnimals": 7,
-          "activeEntities": 14,
-          "visibleEntities": 14,
-          "animatedEntities": 0,
-          "drawCalls": 299,
-          "triangles": 1555414,
-          "fps": null,
-          "frameTimeMs": null,
+          "humans": 36,
+          "horses": 4,
+          "camels": 6,
+          "otherAnimals": 28,
+          "activeEntities": 74,
+          "visibleEntities": 74,
+          "animatedEntities": 18,
+          "drawCalls": 382,
+          "triangles": 2076546,
+          "fps": 4.252906189336092,
+          "frameTimeMs": 235.13333129882812,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -1759,7 +1759,7 @@
           "activePresets": [
             "oasis"
           ],
-          "developmentFallbacks": 14,
+          "developmentFallbacks": 74,
           "policy": "anonymous-contextual",
           "distantGatheringSilhouettes": 0,
           "distantGatheringId": null
@@ -1780,7 +1780,7 @@
           {
             "id": "ambience-oasis",
             "layer": "bed",
-            "gain": 0.36,
+            "gain": 0.4,
             "source": "procedural"
           },
           {
@@ -2010,20 +2010,20 @@
       "sceneId": "madinah-closing",
       "ok": true,
       "error": null,
-      "loadMs": 23415,
+      "loadMs": 26829,
       "diag": {
         "stats": {
           "humans": 2,
-          "horses": 0,
-          "camels": 0,
+          "horses": 2,
+          "camels": 4,
           "otherAnimals": 0,
-          "activeEntities": 2,
-          "visibleEntities": 2,
+          "activeEntities": 8,
+          "visibleEntities": 8,
           "animatedEntities": 0,
-          "drawCalls": 209,
-          "triangles": 314786,
-          "fps": 4.4543429844097995,
-          "frameTimeMs": 224.5,
+          "drawCalls": 147,
+          "triangles": 316192,
+          "fps": 8.517887729948022,
+          "frameTimeMs": 117.39999771118164,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -2032,7 +2032,7 @@
           "activePresets": [
             "closing"
           ],
-          "developmentFallbacks": 2,
+          "developmentFallbacks": 8,
           "policy": "anonymous-contextual",
           "distantGatheringSilhouettes": 0,
           "distantGatheringId": null
@@ -2270,20 +2270,20 @@
       "sceneId": "madinah-walk",
       "ok": true,
       "error": null,
-      "loadMs": 36229,
+      "loadMs": 35769,
       "diag": {
         "stats": {
-          "humans": 28,
-          "horses": 0,
-          "camels": 6,
-          "otherAnimals": 9,
-          "activeEntities": 43,
-          "visibleEntities": 43,
-          "animatedEntities": 12,
-          "drawCalls": 2649,
-          "triangles": 1136431,
-          "fps": 3.620564648094331,
-          "frameTimeMs": 276.20001220703125,
+          "humans": 91,
+          "horses": 6,
+          "camels": 17,
+          "otherAnimals": 21,
+          "activeEntities": 135,
+          "visibleEntities": 135,
+          "animatedEntities": 18,
+          "drawCalls": 1221,
+          "triangles": 1211743,
+          "fps": 3.5919541017368823,
+          "frameTimeMs": 278.3999938964844,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -2292,7 +2292,7 @@
           "activePresets": [
             "market"
           ],
-          "developmentFallbacks": 43,
+          "developmentFallbacks": 135,
           "policy": "anonymous-contextual",
           "distantGatheringSilhouettes": 0,
           "distantGatheringId": null
@@ -2554,20 +2554,20 @@
       "sceneId": "makkah-dwellings",
       "ok": true,
       "error": null,
-      "loadMs": 26066,
+      "loadMs": 27982,
       "diag": {
         "stats": {
-          "humans": 8,
+          "humans": 35,
           "horses": 0,
-          "camels": 0,
-          "otherAnimals": 3,
-          "activeEntities": 11,
-          "visibleEntities": 11,
-          "animatedEntities": 1,
-          "drawCalls": 269,
-          "triangles": 402271,
-          "fps": 6.377550896283541,
-          "frameTimeMs": 156.8000030517578,
+          "camels": 6,
+          "otherAnimals": 21,
+          "activeEntities": 62,
+          "visibleEntities": 62,
+          "animatedEntities": 12,
+          "drawCalls": 272,
+          "triangles": 421179,
+          "fps": 11.07419674644777,
+          "frameTimeMs": 90.30000305175781,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -2576,7 +2576,7 @@
           "activePresets": [
             "market"
           ],
-          "developmentFallbacks": 11,
+          "developmentFallbacks": 62,
           "policy": "anonymous-contextual",
           "distantGatheringSilhouettes": 0,
           "distantGatheringId": null
@@ -2814,20 +2814,20 @@
       "sceneId": "makkah-fath",
       "ok": true,
       "error": null,
-      "loadMs": 29250,
+      "loadMs": 29454,
       "diag": {
         "stats": {
-          "humans": 4,
-          "horses": 0,
-          "camels": 2,
-          "otherAnimals": 3,
-          "activeEntities": 9,
-          "visibleEntities": 9,
-          "animatedEntities": 0,
-          "drawCalls": 317,
-          "triangles": 442250,
-          "fps": 3.8505966615157727,
-          "frameTimeMs": 259.70001220703125,
+          "humans": 47,
+          "horses": 7,
+          "camels": 11,
+          "otherAnimals": 18,
+          "activeEntities": 83,
+          "visibleEntities": 83,
+          "animatedEntities": 6,
+          "drawCalls": 341,
+          "triangles": 521428,
+          "fps": 5.839416058394161,
+          "frameTimeMs": 171.25,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -2836,9 +2836,9 @@
           "activePresets": [
             "market"
           ],
-          "developmentFallbacks": 9,
+          "developmentFallbacks": 83,
           "policy": "anonymous-contextual",
-          "distantGatheringSilhouettes": 13,
+          "distantGatheringSilhouettes": 26,
           "distantGatheringId": "DISTANT_FATH"
         },
         "audioState": {
@@ -2857,7 +2857,7 @@
           {
             "id": "aud.bed.wind_town",
             "layer": "bed",
-            "gain": 0.36,
+            "gain": 0.38,
             "source": "procedural"
           },
           {
@@ -3094,20 +3094,20 @@
       "sceneId": "makkah-lanes",
       "ok": true,
       "error": null,
-      "loadMs": 25332,
+      "loadMs": 27787,
       "diag": {
         "stats": {
-          "humans": 9,
+          "humans": 28,
           "horses": 0,
-          "camels": 1,
-          "otherAnimals": 4,
-          "activeEntities": 14,
-          "visibleEntities": 14,
-          "animatedEntities": 1,
-          "drawCalls": 306,
-          "triangles": 399767,
-          "fps": 5.2659296057961225,
-          "frameTimeMs": 189.89999389648438,
+          "camels": 4,
+          "otherAnimals": 16,
+          "activeEntities": 48,
+          "visibleEntities": 48,
+          "animatedEntities": 7,
+          "drawCalls": 268,
+          "triangles": 413655,
+          "fps": 6.077180075684705,
+          "frameTimeMs": 164.5500030517578,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -3116,7 +3116,7 @@
           "activePresets": [
             "market"
           ],
-          "developmentFallbacks": 14,
+          "developmentFallbacks": 48,
           "policy": "anonymous-contextual",
           "distantGatheringSilhouettes": 0,
           "distantGatheringId": null
@@ -3137,7 +3137,7 @@
           {
             "id": "aud.bed.wind_town",
             "layer": "bed",
-            "gain": 0.37,
+            "gain": 0.38,
             "source": "procedural"
           },
           {
@@ -3354,20 +3354,20 @@
       "sceneId": "tabuk-plain",
       "ok": true,
       "error": null,
-      "loadMs": 30696,
+      "loadMs": 32865,
       "diag": {
         "stats": {
-          "humans": 1,
-          "horses": 2,
-          "camels": 1,
-          "otherAnimals": 5,
-          "activeEntities": 9,
-          "visibleEntities": 9,
-          "animatedEntities": 0,
-          "drawCalls": 260,
-          "triangles": 817909,
-          "fps": 2.73972602739726,
-          "frameTimeMs": 365,
+          "humans": 29,
+          "horses": 13,
+          "camels": 23,
+          "otherAnimals": 8,
+          "activeEntities": 73,
+          "visibleEntities": 73,
+          "animatedEntities": 7,
+          "drawCalls": 257,
+          "triangles": 710043,
+          "fps": 2.2341375924126594,
+          "frameTimeMs": 447.6000061035156,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -3376,9 +3376,9 @@
           "activePresets": [
             "caravan"
           ],
-          "developmentFallbacks": 9,
+          "developmentFallbacks": 73,
           "policy": "anonymous-contextual",
-          "distantGatheringSilhouettes": 8,
+          "distantGatheringSilhouettes": 24,
           "distantGatheringId": "DISTANT_TABUK"
         },
         "audioState": {
@@ -3631,20 +3631,20 @@
       "sceneId": "uhud-mountain",
       "ok": true,
       "error": null,
-      "loadMs": 34679,
+      "loadMs": 34138,
       "diag": {
         "stats": {
-          "humans": 0,
-          "horses": 1,
-          "camels": 1,
-          "otherAnimals": 5,
-          "activeEntities": 7,
-          "visibleEntities": 7,
-          "animatedEntities": 0,
+          "humans": 17,
+          "horses": 13,
+          "camels": 9,
+          "otherAnimals": 12,
+          "activeEntities": 51,
+          "visibleEntities": 51,
+          "animatedEntities": 5,
           "drawCalls": 346,
-          "triangles": 673267,
-          "fps": 6.516780839932466,
-          "frameTimeMs": 153.4499969482422,
+          "triangles": 688955,
+          "fps": 6.191950464396285,
+          "frameTimeMs": 161.5,
           "activeAnimationMixers": 0,
           "qualityTier": "medium",
           "assetFailures": 0,
@@ -3653,9 +3653,9 @@
           "activePresets": [
             "caravan"
           ],
-          "developmentFallbacks": 7,
+          "developmentFallbacks": 51,
           "policy": "anonymous-contextual",
-          "distantGatheringSilhouettes": 8,
+          "distantGatheringSilhouettes": 24,
           "distantGatheringId": "DISTANT_UHUD"
         },
         "audioState": {
@@ -3674,7 +3674,7 @@
           {
             "id": "aud.bed.wind_mountain",
             "layer": "bed",
-            "gain": 0.32,
+            "gain": 0.33,
             "source": "procedural"
           },
           {

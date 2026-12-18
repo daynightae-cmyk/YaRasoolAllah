@@ -3,7 +3,7 @@
  * Parses the GLB container + JSON chunk directly (no mutation of the source).
  * Usage: node scripts/witness-eye/parse-glb.mjs
  */
-import { readFileSync, readdirSync, writeFileSync, mkdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 

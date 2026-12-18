@@ -7,7 +7,7 @@ import type { WorldCollisionShape, WorldRuntimeContext, WorldSceneConfig } from 
 import { AmbientEntityFactory, type AmbientVisual } from "./AmbientEntityFactory";
 import { OptionalAmbientAssetLoader, disposeAmbientAsset } from "./AmbientAssetLoader";
 import { AmbientSpatialIndex, NavGrid } from "./AmbientNavigation";
-import { AmbientPerformanceBudget } from "./AmbientPerformanceBudget";
+import { AmbientPerformanceBudget, ambientDetailBudget } from "./AmbientPerformanceBudget";
 import { createAmbientPresetDefinitions } from "./AmbientPresetRegistry";
 import {
   applySeerahPopulationPolicy,
@@ -617,7 +617,7 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     // this ceiling a hundred-figure column would multiply the scene's draw
     // calls by ten the moment the visitor walked into it. Mid and far stay
     // instanced, so a larger detail ceiling costs mesh count, not draw calls.
-    const detailBudget = quality === "high" ? 44 : quality === "medium" ? 38 : 16;
+    const detailBudget = ambientDetailBudget(quality);
     // Spawn/despawn hysteresis around the profile's active radius: entities
     // appear within activeRadius and only retire beyond 1.25× that radius.
     const activeRadius = this.profile?.tiers[this.populationTier].activeRadiusMeters ?? 999;
@@ -674,12 +674,13 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
   private applyQualityVisibility(): void {
     const quality = this.performance.getQuality();
     this.appliedQuality = quality;
-    for (let i = 0; i < this.entities.length; i++) {
-      const entity = this.entities[i];
-      entity.qualityEnabled = quality === "high" ||
-        quality === "medium" && i % 3 !== 2 ||
-        quality === "low" && i % 3 === 0;
-      entity.enabled = entity.qualityEnabled && entity.withinActiveRadius;
+    for (const entity of this.entities) {
+      // Quality changes only the visual representation (detail/mid/far LOD),
+      // never the authored population. All scene entities remain present inside
+      // the device tier's active radius; the closest 8/18/32 use articulated
+      // meshes and every other figure uses a compact silhouette/instance.
+      entity.qualityEnabled = true;
+      entity.enabled = entity.withinActiveRadius;
       if (!entity.enabled) {
         entity.velocity.set(0, 0, 0);
         entity.visual.root.visible = false;

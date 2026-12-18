@@ -27,6 +27,7 @@ import {
   applySeerahPopulationPolicy,
   createScenePopulationDefinitions,
   farHumanMinRadiusMeters,
+  getArrivalFloor,
   getDistantGathering,
   getPopulationProfile,
   isInsideExcludedZone,
@@ -286,6 +287,60 @@ describe("Seerah anonymous-contextual ambient governance", () => {
       for (const d of definitions) {
         assert.equal("historicalName" in d, false, `${scene.id}/${d.id} must not carry historicalName`);
         assert.ok(!/narrator|hero|قائد|بطل/i.test(d.id), `${d.id} must not suggest a specific person`);
+      }
+    }
+  });
+
+  // ---- Owner arrival-floor table (correction brief §5, 2026-12-17) ----
+
+  it("meets the owner arrival-floor table within 100 m of entry at the balanced tier", () => {
+    for (const scene of WORLD_SCENES) {
+      const floor = getArrivalFloor(scene.id);
+      if (!floor) continue;
+      const definitions = createScenePopulationDefinitions(scene, "balanced");
+      const origin = scene.entryPosition;
+      const within100 = (d: { position: readonly [number, number] }) =>
+        Math.hypot(d.position[0] - origin.x, d.position[1] - origin.z) <= 100;
+      if (floor.humans) {
+        const humans = definitions.filter((d) => d.kind === "human" && within100(d));
+        assert.ok(
+          humans.length >= floor.humans,
+          `${scene.id}: arrival floor ${floor.humans} humans within 100 m — got ${humans.length}`,
+        );
+        // FAR scenes: every human must also honor the far minimum radius.
+        if (resolveSceneHumanPolicy(scene.id) === "FAR") {
+          const minR = farHumanMinRadiusMeters(scene.id);
+          for (const h of humans) {
+            const dist = Math.hypot(h.position[0] - origin.x, h.position[1] - origin.z);
+            assert.ok(dist >= minR, `${scene.id}: far human ${h.id} at ${dist.toFixed(1)} m violates FAR ${minR} m`);
+          }
+        }
+      }
+      for (const [species, minimum] of Object.entries(floor.animals ?? {})) {
+        const count = definitions.filter((d) => d.species === species && within100(d)).length;
+        assert.ok(
+          count >= (minimum ?? 0),
+          `${scene.id}: arrival floor ${minimum} ${species} within 100 m — got ${count}`,
+        );
+      }
+    }
+  });
+
+  it("keeps arrival-floor rings inside their policy bands (FAR ≥86 m, CIVIL ≤68 m)", () => {
+    for (const scene of WORLD_SCENES) {
+      const definitions = createScenePopulationDefinitions(scene, "balanced");
+      const origin = scene.entryPosition;
+      const policy = resolveSceneHumanPolicy(scene.id);
+      for (const d of definitions) {
+        if (d.kind !== "human") continue;
+        const dist = Math.hypot(d.position[0] - origin.x, d.position[1] - origin.z);
+        if (d.zoneId === "arrival-far-ring") {
+          assert.ok(dist >= 86 && dist <= 98, `${scene.id}: far-ring ${d.id} at ${dist.toFixed(1)} m outside the 86–98 m band`);
+        }
+        if (d.zoneId === "arrival-civil-ring") {
+          assert.ok(dist >= 16 && dist <= 68, `${scene.id}: civil-ring ${d.id} at ${dist.toFixed(1)} m outside the 16–68 m band`);
+          assert.equal(policy, "CIVIL", `${scene.id}: a civil ring must not exist under ${policy} policy`);
+        }
       }
     }
   });

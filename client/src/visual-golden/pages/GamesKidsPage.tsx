@@ -1,17 +1,21 @@
 /**
  * World 04 — ألعاب تعليمية للأطفال: «حروف النور».
  * صفحة عالم مستقلة بهويتها البصرية الخاصة (بنفسجي، فجر، جسر حروف مجردة).
- * تضم لعبتين حقيقيتين: جسر الحروف (ترتيب) وسوق الحروف ( selecting under a
- * gentle timer with combo chains). لا تجسيد لأي شخصية بشرية.
+ * تضم ثلاث ألعاب حقيقية: جسر الحروف (ترتيب أبجدي)، سوق الحروف (اختيار تحت
+ * مصباح هادئ مع سلاسل تتابع)، أكمل الكلمة (احفظ ثمّ ابنِ). لا تجسيد لأي
+ * شخصية بشرية، ولا نص مختلق، والمفردات من البيانات المحكومة نفسها.
  */
 import { useState, type KeyboardEvent } from "react";
-import { ArrowLeft, Gamepad2, Puzzle, ShoppingBag, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, BookOpen, Gamepad2, Puzzle, ShoppingBag, Sparkles, Star } from "lucide-react";
 import { Link } from "wouter";
 import { LettersBridgeGame } from "@/visual-golden/components/games-kids/LettersBridgeGame";
 import { LetterMarketGame } from "@/visual-golden/components/games-kids/LetterMarketGame";
+import { WordBuilderGame } from "@/visual-golden/components/games-kids/WordBuilderGame";
 import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
 
-type Mode = "bridge" | "market";
+type Mode = "bridge" | "market" | "words";
+
+const MODES: Mode[] = ["bridge", "market", "words"];
 
 export default function GamesKidsPage() {
   const [mode, setMode] = useState<Mode>("bridge");
@@ -19,9 +23,11 @@ export default function GamesKidsPage() {
 
   const handleTabKey = (event: KeyboardEvent<HTMLDivElement>) => {
     let next: Mode | null = null;
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") next = mode === "bridge" ? "market" : "bridge";
-    if (event.key === "Home") next = "bridge";
-    if (event.key === "End") next = "market";
+    const index = MODES.indexOf(mode);
+    if (event.key === "ArrowLeft") next = MODES[(index + 1) % MODES.length];
+    if (event.key === "ArrowRight") next = MODES[(index + MODES.length - 1) % MODES.length];
+    if (event.key === "Home") next = MODES[0];
+    if (event.key === "End") next = MODES[MODES.length - 1];
     if (!next) return;
     event.preventDefault();
     setMode(next);
@@ -51,8 +57,9 @@ export default function GamesKidsPage() {
               حروف النور
             </h1>
             <p className="text-slate-300 text-lg max-w-2xl">
-              لعبتان حقيقيتان: رتّب الحروف على الجسر، ثم افتح سوق الحروف واختر
-              الطلب الصحيح قبل أن ينطفئ المصباح. كل مرحلة تكملها تضيء نجمة جديدة.
+              ثلاث ألعاب حقيقية: رتّب الحروف على الجسر، ثم افتح سوق الحروف واختر
+              الطلب الصحيح قبل أن ينطفئ المصباح، ثم احفظ الكلمة وابنِها من
+              بطاقاتها. كل مرحلة تكملها تضيء نجمة جديدة.
             </p>
           </div>
           <div className="flex items-center gap-2 text-sm text-slate-400">
@@ -62,7 +69,7 @@ export default function GamesKidsPage() {
         </div>
 
         <div
-          className="mb-8 grid gap-3 sm:grid-cols-2"
+          className="mb-8 grid gap-3 sm:grid-cols-3"
           role="tablist"
           aria-label="اختر اللعبة"
           onKeyDown={handleTabKey}
@@ -107,18 +114,42 @@ export default function GamesKidsPage() {
               <span className="block text-xs text-slate-400">طلبات، تتابع نقاط، وثلاثة مستويات</span>
             </span>
           </button>
+          <button
+            id="game-tab-words"
+            type="button"
+            role="tab"
+            aria-selected={mode === "words"}
+            aria-controls="game-panel"
+            tabIndex={mode === "words" ? 0 : -1}
+            onClick={() => setMode("words")}
+            className={`flex items-center gap-3 rounded-2xl border p-4 text-right transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 ${
+              mode === "words"
+                ? "border-sky-400/60 bg-sky-500/15 shadow-[0_0_24px_rgba(56,189,248,0.18)]"
+                : "border-white/10 bg-white/5 hover:border-white/30"
+            }`}
+          >
+            <BookOpen className="w-6 h-6 shrink-0 text-sky-300" />
+            <span>
+              <span className="block font-bold text-sky-100">أكمل الكلمة</span>
+              <span className="block text-xs text-slate-400">احفظ الكلمة ثمّ ابنِها من البطاقات</span>
+            </span>
+          </button>
         </div>
 
         <SectionHead
-          title={mode === "bridge" ? "جسر الحروف" : "سوق الحروف"}
-          en={mode === "bridge" ? "Letters Bridge" : "Letter Market"}
+          title={mode === "bridge" ? "جسر الحروف" : mode === "market" ? "سوق الحروف" : "أكمل الكلمة"}
+          en={mode === "bridge" ? "Letters Bridge" : mode === "market" ? "Letter Market" : "Complete the Word"}
         />
 
-        <div role="tabpanel">
+        <div id="game-panel" role="tabpanel">
           {mode === "bridge" ? (
             <LettersBridgeGame onComplete={() => setCompleted((value) => value + 1)} />
-          ) : (
+          ) : mode === "market" ? (
             <LetterMarketGame
+              onComplete={() => setCompleted((value) => value + 1)}
+            />
+          ) : (
+            <WordBuilderGame
               onComplete={() => setCompleted((value) => value + 1)}
             />
           )}

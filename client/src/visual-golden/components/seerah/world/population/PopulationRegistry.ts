@@ -179,7 +179,7 @@ export const ANIMAL_SPECIES: Record<string, AnimalSpecies> = {
   "camel-dromedary": {
     id: "camel-dromedary", assetId: "camel-dromedary", nameAr: "جمل أحادي السنام",
     motionMode: "static", rigId: null, heightMeters: 2.2,
-    allowedScenes: ["desert-camp", "hijrah-road", "badr-valley", "tabuk-plain", "khaybar-oasis", "madinah-walk", "makkah-fath", "arafat-plain", "hunayn-valley"],
+    allowedScenes: ["desert-camp", "hijrah-road", "badr-valley", "tabuk-plain", "khaybar-oasis", "madinah-walk", "makkah-fath", "arafat-plain", "hunayn-valley", "uhud-mountain", "khandaq-trench", "makkah-dwellings", "makkah-lanes", "madinah-closing", "hira-cave"],
     clusterRange: { "desktop-high": [1, 4], balanced: [1, 3], "mobile-low": [1, 2] },
     behaviorStates: ["idle", "rest"], terrain: { maxSlopeDeg: 18, groundOffset: 0 }, colliderRadius: 0.9,
     evidenceBasis: "static-glb", staticGlb: true, labelAr: "حيوان ثابت (static)",
@@ -187,7 +187,7 @@ export const ANIMAL_SPECIES: Record<string, AnimalSpecies> = {
   "arabian-horse": {
     id: "arabian-horse", assetId: "arabian-horse", nameAr: "فرس عربية",
     motionMode: "static", rigId: null, heightMeters: 1.6,
-    allowedScenes: ["hijrah-road", "madinah-walk", "badr-valley", "desert-camp", "tabuk-plain", "arafat-plain"],
+    allowedScenes: ["hijrah-road", "madinah-walk", "badr-valley", "desert-camp", "tabuk-plain", "arafat-plain", "uhud-mountain", "khandaq-trench", "hunayn-valley", "makkah-fath", "khaybar-oasis", "madinah-closing"],
     clusterRange: { "desktop-high": [1, 3], balanced: [1, 2], "mobile-low": [1, 1] },
     behaviorStates: ["idle"], terrain: { maxSlopeDeg: 18, groundOffset: 0 }, colliderRadius: 0.8,
     evidenceBasis: "static-glb", staticGlb: true, labelAr: "حيوان ثابت (static)",
@@ -211,7 +211,7 @@ export const ANIMAL_SPECIES: Record<string, AnimalSpecies> = {
   goat: {
     id: "goat", assetId: "goat", nameAr: "ماعز",
     motionMode: "static", rigId: null, heightMeters: 0.8,
-    allowedScenes: ["desert-camp", "khaybar-oasis", "arafat-plain", "badr-valley", "uhud-mountain", "hunayn-valley", "tabuk-plain", "makkah-fath", "makkah-dwellings", "makkah-lanes", "madinah-walk"],
+    allowedScenes: ["desert-camp", "khaybar-oasis", "arafat-plain", "badr-valley", "uhud-mountain", "hunayn-valley", "tabuk-plain", "makkah-fath", "makkah-dwellings", "makkah-lanes", "madinah-walk", "hira-cave"],
     clusterRange: { "desktop-high": [1, 5], balanced: [1, 3], "mobile-low": [1, 2] },
     behaviorStates: ["idle"], terrain: { maxSlopeDeg: 25, groundOffset: 0 }, colliderRadius: 0.35,
     evidenceBasis: "static-glb", staticGlb: true, labelAr: "حيوان ثابت (static)",
@@ -219,7 +219,7 @@ export const ANIMAL_SPECIES: Record<string, AnimalSpecies> = {
   sheep: {
     id: "sheep", assetId: "sheep", nameAr: "غنم",
     motionMode: "static", rigId: null, heightMeters: 0.9,
-    allowedScenes: ["desert-camp", "madinah-walk", "arafat-plain", "badr-valley", "khaybar-oasis", "hijrah-road", "tabuk-plain", "makkah-fath", "makkah-dwellings", "makkah-lanes", "madinah-closing"],
+    allowedScenes: ["desert-camp", "madinah-walk", "arafat-plain", "badr-valley", "khaybar-oasis", "hijrah-road", "tabuk-plain", "makkah-fath", "makkah-dwellings", "makkah-lanes", "madinah-closing", "hunayn-valley", "hira-cave"],
     clusterRange: { "desktop-high": [1, 6], balanced: [1, 4], "mobile-low": [1, 2] },
     behaviorStates: ["idle"], terrain: { maxSlopeDeg: 25, groundOffset: 0 }, colliderRadius: 0.4,
     evidenceBasis: "static-glb", staticGlb: true, labelAr: "حيوان ثابت (static)",
@@ -250,6 +250,24 @@ export const AMBIENT_ANIMAL_FIGURES: Array<{
   { id: "ambient.bird", species: "bird", nameAr: "طيور بعيدة", kind: "bird", motionMode: "procedural-rig", heightMeters: 0.2, labelAr: "طائر إجرائي (صوت/رمز بعيد)" },
 ];
 
+/**
+ * Owner arrival-floor table (correction brief §5, reaffirmed 2026-12-17):
+ * minimum alive counts within 100 m of the scene entry at the default
+ * (balanced) tier. Humans respect SCENE_HUMAN_POLICY — FAR scenes host them
+ * in the ≥80 m band only (instanced silhouettes at that distance). Two scenes
+ * intentionally carry no human floor because the owner's reverent design is a
+ * religious/atmospheric guardrail that outranks the brief's density table:
+ * hira-cave keeps its single silent visitor (sacred solitude) and
+ * madinah-closing keeps 2–4 quiet background figures. Animal floors apply
+ * everywhere and still respect excluded zones (hira: ≥20 m from the cave).
+ */
+export interface ArrivalFloor {
+  /** Minimum anonymous humans within 100 m of the entry (placement is policy-aware). */
+  humans?: number;
+  /** Minimum ambient animals per species within 100 m of the entry. */
+  animals?: Partial<Record<"camel-dromedary" | "arabian-horse" | "sheep" | "goat" | "bird", number>>;
+}
+
 /** Per-scene authored targets (PROPOSAL — derived from Document A §6.3 / B §4). */
 interface SceneRule {
   tiers: Record<PopulationTier, PopulationTierCaps>;
@@ -261,25 +279,40 @@ interface SceneRule {
   routeRoles?: AnonymousRole[];
   /** Explicit exclusion radius around the cave mouth (hira). */
   sacredQuietRadius?: number;
+  /** Owner minimum-alive table within 100 m of the entry (arrival-floor rings/herds). */
+  arrivalFloor?: ArrivalFloor;
 }
 
 export const SCENE_RULES: Record<string, SceneRule> = {
-  "desert-camp": { tiers: { "desktop-high": { maxHumans: 45, maxRiggedAnimals: 0, maxStaticAnimals: 35, maxTotalAgents: 90, activeRadiusMeters: 92 }, balanced: { maxHumans: 25, maxRiggedAnimals: 0, maxStaticAnimals: 20, maxTotalAgents: 55, activeRadiusMeters: 78 }, "mobile-low": { maxHumans: 10, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 25, activeRadiusMeters: 62 } }, presets: ["camp", "caravan", "market", "city"], routeRoles: ["traveller", "caravan_guide", "porter", "camel_driver", "merchant"] },
-  "badr-valley": { tiers: { "desktop-high": { maxHumans: 25, maxRiggedAnimals: 0, maxStaticAnimals: 20, maxTotalAgents: 55, activeRadiusMeters: 92 }, balanced: { maxHumans: 15, maxRiggedAnimals: 0, maxStaticAnimals: 14, maxTotalAgents: 35, activeRadiusMeters: 78 }, "mobile-low": { maxHumans: 6, maxRiggedAnimals: 0, maxStaticAnimals: 8, maxTotalAgents: 18, activeRadiusMeters: 62 } }, presets: ["camp", "caravan", "army"], distantGatheringId: "DISTANT_BADR", routeRoles: ["traveller", "water_carrier", "herder"] },
-  "uhud-mountain": { tiers: { "desktop-high": { maxHumans: 15, maxRiggedAnimals: 0, maxStaticAnimals: 15, maxTotalAgents: 40, activeRadiusMeters: 78 }, balanced: { maxHumans: 10, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 25, activeRadiusMeters: 66 }, "mobile-low": { maxHumans: 4, maxRiggedAnimals: 0, maxStaticAnimals: 5, maxTotalAgents: 12, activeRadiusMeters: 52 } }, presets: ["caravan", "camp", "army"], distantGatheringId: "DISTANT_UHUD", routeRoles: ["traveller", "herder"] },
-  "khandaq-trench": { tiers: { "desktop-high": { maxHumans: 20, maxRiggedAnimals: 0, maxStaticAnimals: 15, maxTotalAgents: 45, activeRadiusMeters: 78 }, balanced: { maxHumans: 12, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 30, activeRadiusMeters: 66 }, "mobile-low": { maxHumans: 6, maxRiggedAnimals: 0, maxStaticAnimals: 6, maxTotalAgents: 18, activeRadiusMeters: 52 } }, presets: ["camp", "army"], distantGatheringId: "DISTANT_KHANDAQ", routeRoles: ["traveller", "camp_attendant", "water_carrier", "builder"] },
-  "madinah-walk": { tiers: { "desktop-high": { maxHumans: 90, maxRiggedAnimals: 0, maxStaticAnimals: 40, maxTotalAgents: 160, activeRadiusMeters: 110 }, balanced: { maxHumans: 50, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 100, activeRadiusMeters: 92 }, "mobile-low": { maxHumans: 20, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 45, activeRadiusMeters: 72 } }, presets: ["market", "camp", "caravan", "city"], routeRoles: ["resident", "traveller", "porter", "water_carrier", "merchant", "mosque_visitor", "gatekeeper", "builder", "weaver"] },
-  "hira-cave": { tiers: { "desktop-high": { maxHumans: 1, maxRiggedAnimals: 0, maxStaticAnimals: 0, maxTotalAgents: 1, activeRadiusMeters: 70 }, balanced: { maxHumans: 1, maxRiggedAnimals: 0, maxStaticAnimals: 0, maxTotalAgents: 1, activeRadiusMeters: 60 }, "mobile-low": { maxHumans: 0, maxRiggedAnimals: 0, maxStaticAnimals: 0, maxTotalAgents: 0, activeRadiusMeters: 50 } }, presets: ["visitor"], sacredQuietRadius: 20 },
-  "hijrah-road": { tiers: { "desktop-high": { maxHumans: 30, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 65, activeRadiusMeters: 96 }, balanced: { maxHumans: 18, maxRiggedAnimals: 0, maxStaticAnimals: 18, maxTotalAgents: 45, activeRadiusMeters: 82 }, "mobile-low": { maxHumans: 8, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 25, activeRadiusMeters: 64 } }, presets: ["caravan", "camp", "city"], distantGatheringId: "DISTANT_HIJRAH", routeRoles: ["traveller", "caravan_guide", "camel_driver", "water_carrier", "merchant"] },
-  "khaybar-oasis": { tiers: { "desktop-high": { maxHumans: 45, maxRiggedAnimals: 0, maxStaticAnimals: 35, maxTotalAgents: 90, activeRadiusMeters: 92 }, balanced: { maxHumans: 25, maxRiggedAnimals: 0, maxStaticAnimals: 22, maxTotalAgents: 55, activeRadiusMeters: 78 }, "mobile-low": { maxHumans: 10, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 30, activeRadiusMeters: 62 } }, presets: ["oasis", "camp", "market", "city"], routeRoles: ["gardener", "water_carrier", "porter", "resident", "merchant", "herder", "builder"] },
-  "hunayn-valley": { tiers: { "desktop-high": { maxHumans: 20, maxRiggedAnimals: 0, maxStaticAnimals: 15, maxTotalAgents: 45, activeRadiusMeters: 78 }, balanced: { maxHumans: 12, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 30, activeRadiusMeters: 66 }, "mobile-low": { maxHumans: 5, maxRiggedAnimals: 0, maxStaticAnimals: 6, maxTotalAgents: 18, activeRadiusMeters: 52 } }, presets: ["caravan", "army"], distantGatheringId: "DISTANT_HUNAYN", routeRoles: ["traveller", "herder"] },
-  "tabuk-plain": { tiers: { "desktop-high": { maxHumans: 25, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 60, activeRadiusMeters: 86 }, balanced: { maxHumans: 16, maxRiggedAnimals: 0, maxStaticAnimals: 18, maxTotalAgents: 45, activeRadiusMeters: 72 }, "mobile-low": { maxHumans: 7, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 28, activeRadiusMeters: 56 } }, presets: ["caravan", "camp", "city"], distantGatheringId: "DISTANT_TABUK", routeRoles: ["traveller", "caravan_guide", "camel_driver", "water_carrier", "merchant"] },
-  "makkah-fath": { tiers: { "desktop-high": { maxHumans: 70, maxRiggedAnimals: 0, maxStaticAnimals: 30, maxTotalAgents: 130, activeRadiusMeters: 100 }, balanced: { maxHumans: 40, maxRiggedAnimals: 0, maxStaticAnimals: 20, maxTotalAgents: 85, activeRadiusMeters: 86 }, "mobile-low": { maxHumans: 18, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 45, activeRadiusMeters: 66 } }, presets: ["market", "camp", "city", "army"], distantGatheringId: "DISTANT_FATH", routeRoles: ["resident", "traveller", "porter", "water_carrier", "merchant", "gatekeeper", "builder"] },
-  "makkah-dwellings": { tiers: { "desktop-high": { maxHumans: 55, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 100, activeRadiusMeters: 92 }, balanced: { maxHumans: 35, maxRiggedAnimals: 0, maxStaticAnimals: 18, maxTotalAgents: 65, activeRadiusMeters: 78 }, "mobile-low": { maxHumans: 15, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 40, activeRadiusMeters: 62 } }, presets: ["market", "camp", "city"], routeRoles: ["resident", "traveller", "water_carrier", "merchant", "builder", "weaver"] },
-  "makkah-lanes": { tiers: { "desktop-high": { maxHumans: 60, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 110, activeRadiusMeters: 96 }, balanced: { maxHumans: 38, maxRiggedAnimals: 0, maxStaticAnimals: 18, maxTotalAgents: 70, activeRadiusMeters: 82 }, "mobile-low": { maxHumans: 16, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 45, activeRadiusMeters: 64 } }, presets: ["market", "city"], routeRoles: ["resident", "traveller", "porter", "water_carrier", "merchant", "builder", "weaver"] },
-  "arafat-plain": { tiers: { "desktop-high": { maxHumans: 70, maxRiggedAnimals: 0, maxStaticAnimals: 35, maxTotalAgents: 130, activeRadiusMeters: 100 }, balanced: { maxHumans: 45, maxRiggedAnimals: 0, maxStaticAnimals: 25, maxTotalAgents: 90, activeRadiusMeters: 86 }, "mobile-low": { maxHumans: 20, maxRiggedAnimals: 0, maxStaticAnimals: 15, maxTotalAgents: 55, activeRadiusMeters: 66 } }, presets: ["camp", "caravan", "city"], distantGatheringId: "DISTANT_ARAFAT", routeRoles: ["traveller", "herder", "visitor", "water_carrier"] },
-  "madinah-closing": { tiers: { "desktop-high": { maxHumans: 4, maxRiggedAnimals: 0, maxStaticAnimals: 4, maxTotalAgents: 8, activeRadiusMeters: 66 }, balanced: { maxHumans: 3, maxRiggedAnimals: 0, maxStaticAnimals: 3, maxTotalAgents: 6, activeRadiusMeters: 58 }, "mobile-low": { maxHumans: 2, maxRiggedAnimals: 0, maxStaticAnimals: 2, maxTotalAgents: 4, activeRadiusMeters: 48 } }, presets: ["closing"], backgroundOnly: true, backgroundMinRadius: 42 },
+  "desert-camp": { tiers: { "desktop-high": { maxHumans: 60, maxRiggedAnimals: 0, maxStaticAnimals: 55, maxTotalAgents: 130, activeRadiusMeters: 100 }, balanced: { maxHumans: 42, maxRiggedAnimals: 0, maxStaticAnimals: 40, maxTotalAgents: 100, activeRadiusMeters: 96 }, "mobile-low": { maxHumans: 16, maxRiggedAnimals: 0, maxStaticAnimals: 14, maxTotalAgents: 36, activeRadiusMeters: 64 } }, presets: ["camp", "caravan", "market", "city"], routeRoles: ["traveller", "caravan_guide", "porter", "camel_driver", "merchant"], arrivalFloor: { humans: 14, animals: { "camel-dromedary": 6, goat: 4, sheep: 4 } } },
+  "badr-valley": { tiers: { "desktop-high": { maxHumans: 52, maxRiggedAnimals: 0, maxStaticAnimals: 48, maxTotalAgents: 110, activeRadiusMeters: 112 }, balanced: { maxHumans: 34, maxRiggedAnimals: 0, maxStaticAnimals: 36, maxTotalAgents: 80, activeRadiusMeters: 110 }, "mobile-low": { maxHumans: 12, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 28, activeRadiusMeters: 62 } }, presets: ["camp", "caravan", "army"], distantGatheringId: "DISTANT_BADR", routeRoles: ["traveller", "water_carrier", "herder"], arrivalFloor: { humans: 12, animals: { "arabian-horse": 6, "camel-dromedary": 8 } } },
+  "uhud-mountain": { tiers: { "desktop-high": { maxHumans: 44, maxRiggedAnimals: 0, maxStaticAnimals: 44, maxTotalAgents: 96, activeRadiusMeters: 112 }, balanced: { maxHumans: 30, maxRiggedAnimals: 0, maxStaticAnimals: 34, maxTotalAgents: 72, activeRadiusMeters: 110 }, "mobile-low": { maxHumans: 10, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 26, activeRadiusMeters: 52 } }, presets: ["caravan", "camp", "army"], distantGatheringId: "DISTANT_UHUD", routeRoles: ["traveller", "herder"], arrivalFloor: { humans: 10, animals: { "arabian-horse": 6, "camel-dromedary": 4, goat: 4 } } },
+  "khandaq-trench": { tiers: { "desktop-high": { maxHumans: 84, maxRiggedAnimals: 0, maxStaticAnimals: 36, maxTotalAgents: 130, activeRadiusMeters: 112 }, balanced: { maxHumans: 58, maxRiggedAnimals: 0, maxStaticAnimals: 28, maxTotalAgents: 96, activeRadiusMeters: 110 }, "mobile-low": { maxHumans: 18, maxRiggedAnimals: 0, maxStaticAnimals: 10, maxTotalAgents: 32, activeRadiusMeters: 52 } }, presets: ["camp", "army"], distantGatheringId: "DISTANT_KHANDAQ", routeRoles: ["traveller", "camp_attendant", "water_carrier", "builder"], arrivalFloor: { humans: 25, animals: { "arabian-horse": 4, "camel-dromedary": 5 } } },
+  "madinah-walk": { tiers: { "desktop-high": { maxHumans: 130, maxRiggedAnimals: 0, maxStaticAnimals: 60, maxTotalAgents: 200, activeRadiusMeters: 110 }, balanced: { maxHumans: 92, maxRiggedAnimals: 0, maxStaticAnimals: 44, maxTotalAgents: 150, activeRadiusMeters: 104 }, "mobile-low": { maxHumans: 26, maxRiggedAnimals: 0, maxStaticAnimals: 16, maxTotalAgents: 48, activeRadiusMeters: 72 } }, presets: ["market", "camp", "caravan", "city"], routeRoles: ["resident", "traveller", "porter", "water_carrier", "merchant", "mosque_visitor", "gatekeeper", "builder", "weaver"], arrivalFloor: { humans: 28, animals: { "arabian-horse": 3, "camel-dromedary": 7, goat: 3, sheep: 3 } } },
+  "hira-cave": { tiers: { "desktop-high": { maxHumans: 1, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 14, activeRadiusMeters: 70 }, balanced: { maxHumans: 1, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 14, activeRadiusMeters: 60 }, "mobile-low": { maxHumans: 0, maxRiggedAnimals: 0, maxStaticAnimals: 0, maxTotalAgents: 0, activeRadiusMeters: 50 } }, presets: ["visitor"], sacredQuietRadius: 20, arrivalFloor: { animals: { "camel-dromedary": 1, goat: 2, sheep: 2 } } },
+  "hijrah-road": { tiers: { "desktop-high": { maxHumans: 48, maxRiggedAnimals: 0, maxStaticAnimals: 40, maxTotalAgents: 96, activeRadiusMeters: 112 }, balanced: { maxHumans: 32, maxRiggedAnimals: 0, maxStaticAnimals: 32, maxTotalAgents: 72, activeRadiusMeters: 110 }, "mobile-low": { maxHumans: 10, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 26, activeRadiusMeters: 64 } }, presets: ["caravan", "camp", "city"], distantGatheringId: "DISTANT_HIJRAH", routeRoles: ["traveller", "caravan_guide", "camel_driver", "water_carrier", "merchant"], arrivalFloor: { humans: 10, animals: { "arabian-horse": 3, "camel-dromedary": 8 } } },
+  "khaybar-oasis": { tiers: { "desktop-high": { maxHumans: 60, maxRiggedAnimals: 0, maxStaticAnimals: 50, maxTotalAgents: 120, activeRadiusMeters: 100 }, balanced: { maxHumans: 40, maxRiggedAnimals: 0, maxStaticAnimals: 38, maxTotalAgents: 88, activeRadiusMeters: 96 }, "mobile-low": { maxHumans: 12, maxRiggedAnimals: 0, maxStaticAnimals: 14, maxTotalAgents: 30, activeRadiusMeters: 62 } }, presets: ["oasis", "camp", "market", "city"], routeRoles: ["gardener", "water_carrier", "porter", "resident", "merchant", "herder", "builder"], arrivalFloor: { humans: 14, animals: { "arabian-horse": 2, "camel-dromedary": 3, goat: 5, sheep: 5 } } },
+  "hunayn-valley": { tiers: { "desktop-high": { maxHumans: 40, maxRiggedAnimals: 0, maxStaticAnimals: 80, maxTotalAgents: 130, activeRadiusMeters: 112 }, balanced: { maxHumans: 28, maxRiggedAnimals: 0, maxStaticAnimals: 64, maxTotalAgents: 104, activeRadiusMeters: 110 }, "mobile-low": { maxHumans: 8, maxRiggedAnimals: 0, maxStaticAnimals: 16, maxTotalAgents: 28, activeRadiusMeters: 52 } }, presets: ["caravan", "army"], distantGatheringId: "DISTANT_HUNAYN", routeRoles: ["traveller", "herder"], arrivalFloor: { humans: 10, animals: { "arabian-horse": 8, "camel-dromedary": 15, goat: 6, sheep: 6 } } },
+  "tabuk-plain": { tiers: { "desktop-high": { maxHumans: 52, maxRiggedAnimals: 0, maxStaticAnimals: 56, maxTotalAgents: 116, activeRadiusMeters: 112 }, balanced: { maxHumans: 36, maxRiggedAnimals: 0, maxStaticAnimals: 44, maxTotalAgents: 88, activeRadiusMeters: 110 }, "mobile-low": { maxHumans: 10, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 26, activeRadiusMeters: 56 } }, presets: ["caravan", "camp", "city"], distantGatheringId: "DISTANT_TABUK", routeRoles: ["traveller", "caravan_guide", "camel_driver", "water_carrier", "merchant"], arrivalFloor: { humans: 14, animals: { "arabian-horse": 6, "camel-dromedary": 12 } } },
+  "makkah-fath": { tiers: { "desktop-high": { maxHumans: 96, maxRiggedAnimals: 0, maxStaticAnimals: 48, maxTotalAgents: 150, activeRadiusMeters: 116 }, balanced: { maxHumans: 64, maxRiggedAnimals: 0, maxStaticAnimals: 36, maxTotalAgents: 110, activeRadiusMeters: 112 }, "mobile-low": { maxHumans: 20, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 36, activeRadiusMeters: 66 } }, presets: ["market", "camp", "city", "army"], distantGatheringId: "DISTANT_FATH", routeRoles: ["resident", "traveller", "porter", "water_carrier", "merchant", "gatekeeper", "builder"], arrivalFloor: { humans: 24, animals: { "arabian-horse": 4, "camel-dromedary": 4, goat: 3, sheep: 3 } } },
+  "makkah-dwellings": { tiers: { "desktop-high": { maxHumans: 64, maxRiggedAnimals: 0, maxStaticAnimals: 44, maxTotalAgents: 116, activeRadiusMeters: 100 }, balanced: { maxHumans: 44, maxRiggedAnimals: 0, maxStaticAnimals: 32, maxTotalAgents: 84, activeRadiusMeters: 96 }, "mobile-low": { maxHumans: 16, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 32, activeRadiusMeters: 62 } }, presets: ["market", "camp", "city"], routeRoles: ["resident", "traveller", "water_carrier", "merchant", "builder", "weaver"], arrivalFloor: { humans: 12, animals: { "camel-dromedary": 3, goat: 4, sheep: 4 } } },
+  "makkah-lanes": { tiers: { "desktop-high": { maxHumans: 68, maxRiggedAnimals: 0, maxStaticAnimals: 34, maxTotalAgents: 110, activeRadiusMeters: 100 }, balanced: { maxHumans: 44, maxRiggedAnimals: 0, maxStaticAnimals: 24, maxTotalAgents: 76, activeRadiusMeters: 96 }, "mobile-low": { maxHumans: 16, maxRiggedAnimals: 0, maxStaticAnimals: 12, maxTotalAgents: 32, activeRadiusMeters: 64 } }, presets: ["market", "city"], routeRoles: ["resident", "traveller", "porter", "water_carrier", "merchant", "builder", "weaver"], arrivalFloor: { humans: 8, animals: { "camel-dromedary": 1, goat: 2, sheep: 2 } } },
+  "arafat-plain": { tiers: { "desktop-high": { maxHumans: 140, maxRiggedAnimals: 0, maxStaticAnimals: 104, maxTotalAgents: 250, activeRadiusMeters: 120 }, balanced: { maxHumans: 96, maxRiggedAnimals: 0, maxStaticAnimals: 84, maxTotalAgents: 190, activeRadiusMeters: 116 }, "mobile-low": { maxHumans: 28, maxRiggedAnimals: 0, maxStaticAnimals: 20, maxTotalAgents: 52, activeRadiusMeters: 66 } }, presets: ["camp", "caravan", "city"], distantGatheringId: "DISTANT_ARAFAT", routeRoles: ["traveller", "herder", "visitor", "water_carrier"], arrivalFloor: { humans: 40, animals: { "arabian-horse": 15, "camel-dromedary": 30 } } },
+  "madinah-closing": { tiers: { "desktop-high": { maxHumans: 4, maxRiggedAnimals: 0, maxStaticAnimals: 8, maxTotalAgents: 14, activeRadiusMeters: 66 }, balanced: { maxHumans: 3, maxRiggedAnimals: 0, maxStaticAnimals: 8, maxTotalAgents: 12, activeRadiusMeters: 58 }, "mobile-low": { maxHumans: 2, maxRiggedAnimals: 0, maxStaticAnimals: 4, maxTotalAgents: 8, activeRadiusMeters: 48 } }, presets: ["closing"], backgroundOnly: true, backgroundMinRadius: 42, arrivalFloor: { animals: { "arabian-horse": 1, "camel-dromedary": 2 } } },
 };
+
+/** Ring spawn multiplier per population tier (floors are calibrated for the default balanced tier). */
+const RING_TIER_FACTOR: Record<PopulationTier, number> = { "desktop-high": 2, balanced: 1.7, "mobile-low": 1 };
+
+/**
+ * Owner arrival floors for a scene (null when the scene authored none).
+ * The two reverent scenes (hira-cave sacred solitude, madinah-closing quiet
+ * background) intentionally carry no human floor — religious/atmospheric
+ * guardrails outrank the brief's density table; their animal floors still apply.
+ */
+export function getArrivalFloor(sceneId: string): ArrivalFloor | null {
+  return SCENE_RULES[sceneId]?.arrivalFloor ?? null;
+}
 
 const ALLOWED_BIBLE_STATES: PopulationState[] = ["idle", "walk", "carry_walk", "work", "work_garden", "gesture", "sit_read", "rest", "tend_animal", "draw_water"];
 
@@ -444,35 +477,35 @@ export function getPopulationProfile(sceneId: string): ScenePopulationProfile | 
 export const DISTANT_GATHERINGS: Record<string, DistantGatheringSpec> = {
   DISTANT_BADR: {
     id: "DISTANT_BADR", sceneId: "badr-valley", kind: "distant-ranks", bearingDeg: 315, distanceMeters: [90, 112],
-    countRange: { "desktop-high": [20, 28], balanced: [12, 18], "mobile-low": [6, 10] },
+    countRange: { "desktop-high": [28, 38], balanced: [24, 32], "mobile-low": [6, 10] },
     presentation: { layers: "instanced-silhouettes", audioBedId: "ambience-gathering-far", maxGain: 0.25 },
     forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
     labelAr: "كتل بعيدة على الأفق — بلا قتال أو أسلحة أو رايات",
   },
   DISTANT_UHUD: {
     id: "DISTANT_UHUD", sceneId: "uhud-mountain", kind: "distant-ranks", bearingDeg: 45, distanceMeters: [92, 112],
-    countRange: { "desktop-high": [10, 16], balanced: [6, 10], "mobile-low": [3, 5] },
+    countRange: { "desktop-high": [26, 34], balanced: [20, 28], "mobile-low": [3, 5] },
     presentation: { layers: "instanced-silhouettes", audioBedId: "ambience-gathering-far", maxGain: 0.2 },
     forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
     labelAr: "ظلال وكتل بعيدة — بلا قتال أو أسلحة أو رايات",
   },
   DISTANT_KHANDAQ: {
     id: "DISTANT_KHANDAQ", sceneId: "khandaq-trench", kind: "distant-camp", bearingDeg: 75, distanceMeters: [82, 104],
-    countRange: { "desktop-high": [14, 20], balanced: [8, 12], "mobile-low": [4, 6] },
+    countRange: { "desktop-high": [22, 30], balanced: [16, 24], "mobile-low": [4, 6] },
     presentation: { layers: "tents+smoke", audioBedId: "ambience-gathering-night", maxGain: 0.18 },
     forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
     labelAr: "مخيم بعيد وخيام داكنة — بلا قتال أو رايات",
   },
   DISTANT_FATH: {
     id: "DISTANT_FATH", sceneId: "makkah-fath", kind: "distant-ranks", bearingDeg: 20, distanceMeters: [92, 114],
-    countRange: { "desktop-high": [18, 26], balanced: [10, 16], "mobile-low": [5, 8] },
+    countRange: { "desktop-high": [28, 38], balanced: [22, 30], "mobile-low": [5, 8] },
     presentation: { layers: "instanced-silhouettes", audioBedId: "ambience-gathering-far", maxGain: 0.22 },
     forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
     labelAr: "كتل بعيدة خارج الجدار — بلا احتفال أو رايات",
   },
   DISTANT_ARAFAT: {
     id: "DISTANT_ARAFAT", sceneId: "arafat-plain", kind: "distant-pilgrims", bearingDeg: 285, distanceMeters: [92, 116],
-    countRange: { "desktop-high": [24, 36], balanced: [14, 20], "mobile-low": [8, 12] },
+    countRange: { "desktop-high": [36, 40], balanced: [30, 40], "mobile-low": [8, 12] },
     presentation: { layers: "instanced-silhouettes", audioBedId: "ambience-gathering-plain", maxGain: 0.18 },
     forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
     labelAr: "كتل بشرية بعيدة على الأفق — بلا تلبية أو شعائر أو فرد بارز",
@@ -481,21 +514,21 @@ export const DISTANT_GATHERINGS: Record<string, DistantGatheringSpec> = {
   // small anonymous groups standing or slowly walking far off, never approaching.
   DISTANT_HIJRAH: {
     id: "DISTANT_HIJRAH", sceneId: "hijrah-road", kind: "distant-travellers", bearingDeg: 200, distanceMeters: [84, 104],
-    countRange: { "desktop-high": [8, 12], balanced: [5, 8], "mobile-low": [3, 4] },
+    countRange: { "desktop-high": [12, 16], balanced: [10, 14], "mobile-low": [3, 4] },
     presentation: { layers: "instanced-silhouettes", audioBedId: "ambience-gathering-far", maxGain: 0.15 },
     forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
     labelAr: "مسافرون بعيدون على الطريق — بلا سلاح أو رايات",
   },
   DISTANT_HUNAYN: {
     id: "DISTANT_HUNAYN", sceneId: "hunayn-valley", kind: "distant-ranks", bearingDeg: 150, distanceMeters: [86, 108],
-    countRange: { "desktop-high": [10, 16], balanced: [6, 10], "mobile-low": [3, 5] },
+    countRange: { "desktop-high": [24, 32], balanced: [20, 28], "mobile-low": [3, 5] },
     presentation: { layers: "instanced-silhouettes", audioBedId: "ambience-gathering-far", maxGain: 0.16 },
     forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
     labelAr: "كتل بعيدة في فم الوادي — بلا قتال أو أسلحة أو رايات",
   },
   DISTANT_TABUK: {
     id: "DISTANT_TABUK", sceneId: "tabuk-plain", kind: "distant-ranks", bearingDeg: 330, distanceMeters: [88, 110],
-    countRange: { "desktop-high": [10, 16], balanced: [6, 10], "mobile-low": [3, 5] },
+    countRange: { "desktop-high": [24, 32], balanced: [20, 28], "mobile-low": [3, 5] },
     presentation: { layers: "instanced-silhouettes", audioBedId: "ambience-gathering-far", maxGain: 0.16 },
     forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"],
     labelAr: "كتل بعيدة على السهل — بلا قتال أو أسلحة أو رايات",
@@ -631,6 +664,25 @@ function tierKey(tier: PopulationTier): "desktop-high" | "balanced" | "mobile-lo
 }
 
 /**
+ * Ring target for the owner arrival-floor table (brief §5). FAR scenes place
+ * their ring in the 86–98 m band (SCENE_HUMAN_POLICY keeps people far away and
+ * at that distance the ring renders as instanced far silhouettes); CIVIL scenes
+ * place theirs in the 16–68 m arrival band. The two reverent scenes are sacred
+ * by owner design and get no human ring (hira: one silent visitor; closing:
+ * 2–4 quiet background figures). mobile-low skips the FAR ring entirely — its
+ * active radius cannot reach the far band.
+ */
+function computeRingHumanTarget(sceneId: string, tier: PopulationTier, maxHumans: number): number {
+  const floor = SCENE_RULES[sceneId]?.arrivalFloor?.humans ?? 0;
+  if (floor <= 0 || maxHumans <= 0) return 0;
+  if (sceneId === "madinah-closing" || sceneId === "hira-cave") return 0;
+  const policy = resolveSceneHumanPolicy(sceneId);
+  if (policy === "OFF") return 0;
+  if (policy === "FAR" && tier === "mobile-low") return 0;
+  return Math.min(maxHumans, Math.ceil(floor * RING_TIER_FACTOR[tier]));
+}
+
+/**
  * Deterministic spawner: builds the full ambient definition list for a scene and
  * device tier from the profile (landmark activity zones + authored routes +
  * static animals + distant gathering is spawned separately by the manager).
@@ -657,7 +709,10 @@ export function createScenePopulationDefinitions(
     .map((zone) => ({ zone, cap: profile.landmarkCaps[zone.landmarkId ?? ""]?.tierCaps[tier].humans ?? 0 }))
     .filter((z) => z.cap > 0);
   const routeReserve = profile.routes.length > 0 && !profile.backgroundOnly && scene.id !== "hira-cave" ? Math.max(1, Math.floor(caps.maxHumans * 0.22)) : 0;
-  const landmarkBudget = Math.max(0, caps.maxHumans - routeReserve - mosqueReserve);
+  // The owner arrival-floor ring reserve is computed before landmark zones spend
+  // the human budget, so the floor guarantee cannot be eaten by zone allocations.
+  const ringHumanTarget = computeRingHumanTarget(scene.id, tier, caps.maxHumans);
+  const landmarkBudget = Math.max(0, caps.maxHumans - routeReserve - mosqueReserve - ringHumanTarget);
   const allocations = allocateBudget(zoneDefs.map((z) => z.cap), landmarkBudget);
 
   let serial = 0;
@@ -878,7 +933,130 @@ export function createScenePopulationDefinitions(
     }
   }
 
+  // ---- 2b) Arrival-floor rings (owner brief §5 human minimums) ---------------
+  // Deterministic guarantee that every registered scene meets its owner human
+  // floor within 100 m of the entry at the default tier:
+  //  - FAR scenes: the ring stands in the 86–98 m band. SCENE_HUMAN_POLICY keeps
+  //    people far away; at that distance the ring renders as instanced far
+  //    silhouettes, so the guarantee costs simulation, not draw calls.
+  //  - CIVIL scenes: everyday anonymous life around the arrival area (street,
+  //    camp, market) — walking, carrying, working, tending animals.
+  // Ring placement, the equal scale band and quiet states keep no individual
+  // prominent; excluded zones (sacred/safety) are never entered.
+  if (ringHumanTarget > 0) {
+    const policy = resolveSceneHumanPolicy(scene.id);
+    const isFar = policy === "FAR";
+    const roles = SCENE_RULES[scene.id]?.routeRoles ?? (["traveller", "resident"] as AnonymousRole[]);
+    const origin = scene.entryPosition;
+    const bandMin = isFar ? 86 : 16;
+    const bandMax = isFar ? 98 : Math.max(bandMin + 2, Math.min(68, caps.activeRadiusMeters - 8));
+    const minGap = isFar ? 3 : 2.6;
+    const placedRing: Array<[number, number]> = [];
+    let ringCount = 0;
+    let guard = 0;
+    while (ringCount < ringHumanTarget && guard < ringHumanTarget * 40) {
+      guard += 1;
+      const humansNow = definitions.reduce((n, d) => n + (d.kind === "human" ? 1 : 0), 0);
+      if (humansNow >= caps.maxHumans) break;
+      const angle = rng() * Math.PI * 2;
+      const radius = bandMin + rng() * (bandMax - bandMin);
+      const x = origin.x + Math.cos(angle) * radius;
+      const z = origin.z + Math.sin(angle) * radius;
+      if (Math.abs(x) > sceneHalf || Math.abs(z) > sceneHalf) continue;
+      if (isInsideExcludedZone(x, z, profile, 1.2)) continue;
+      if (placedRing.some(([px, pz]) => Math.hypot(x - px, z - pz) < minGap)) continue;
+      placedRing.push([x, z]);
+      const role = roles[ringCount % roles.length] ?? "traveller";
+      const walker = isFar ? ringCount % 4 === 0 : ringCount % 3 === 0;
+      let state: AmbientBehaviorState = isFar
+        ? (walker ? "walk" : "idle")
+        : (walker
+            ? (role === "porter" || role === "water_carrier" ? "carry_walk" : "walk")
+            : (ROLE_STATE[role] ?? "idle"));
+      let waypoints: Array<[number, number]> = [];
+      if (walker) {
+        const a2 = angle + (rng() - 0.5) * 0.5;
+        const r2 = Math.max(bandMin, Math.min(bandMax, radius + (rng() - 0.5) * (isFar ? 8 : 10)));
+        const x2 = origin.x + Math.cos(a2) * r2;
+        const z2 = origin.z + Math.sin(a2) * r2;
+        if (!isInsideExcludedZone(x2, z2, profile, 1.2) && Math.hypot(x2 - origin.x, z2 - origin.z) >= bandMin - 2) {
+          waypoints = [[x, z], [x2, z2]];
+        }
+      }
+      if (walker && waypoints.length === 0) state = ROLE_STATE[role] ?? "idle";
+      const moving = waypoints.length > 0;
+      definitions.push({
+        id: `wx_${scene.id}_${isFar ? "farring" : "civilring"}_${String(serial++).padStart(3, "0")}`,
+        preset: (profile.presets[0] ?? "camp") as AmbientEntityDefinition["preset"],
+        role: role as AmbientRole,
+        kind: "human",
+        state,
+        position: [x, z],
+        waypoints,
+        speed: moving ? (isFar ? 0.42 : 0.92 + rng() * 0.3) : 0.5,
+        // Equal-presence band: nobody is taller/larger than anyone else.
+        scale: 0.95 + rng() * 0.08,
+        phase: rng() * Math.PI * 2,
+        zoneId: isFar ? "arrival-far-ring" : "arrival-civil-ring",
+        motionMode: "procedural-rig",
+        religiousReview: "PASS",
+      });
+      ringCount += 1;
+    }
+  }
+
   // ---- 3) Animals (honest static / procedural-rig; never labelled skeletal) --
+  const animalMax = caps.maxStaticAnimals + caps.maxRiggedAnimals;
+  let animalCount = 0;
+
+  // ---- 3a) Arrival-floor herds (owner brief §5 animal minimums) --------------
+  // Deterministic herds inside the 100 m arrival band so every scene meets its
+  // owner animal floor. Species stay inside their screened allowedScenes, never
+  // enter excluded zones (hira: ≥20 m from the cave mouth is enforced by the
+  // sacred-quiet zone), and the closing scene keeps them on the background ring.
+  const herdFloor = SCENE_RULES[scene.id]?.arrivalFloor?.animals;
+  if (herdFloor && animalMax > 0) {
+    const origin = scene.entryPosition;
+    const bandMin = profile.backgroundOnly ? Math.max(12, (profile.backgroundMinRadius ?? 40) + 2) : 12;
+    const bandMax = Math.max(bandMin, Math.min(90, caps.activeRadiusMeters - 4));
+    const factor = RING_TIER_FACTOR[tier];
+    for (const [speciesId, rawMin] of Object.entries(herdFloor)) {
+      const species = ANIMAL_SPECIES[speciesId];
+      if (!species || !species.allowedScenes.includes(scene.id)) continue;
+      const target = Math.ceil((rawMin ?? 0) * factor);
+      let placed = 0;
+      let guard = 0;
+      while (placed < target && guard < target * 40 && animalCount < animalMax) {
+        guard += 1;
+        const angle = rng() * Math.PI * 2;
+        const radius = bandMin + rng() * (bandMax - bandMin);
+        const x = origin.x + Math.cos(angle) * radius;
+        const z = origin.z + Math.sin(angle) * radius;
+        if (Math.abs(x) > sceneHalf || Math.abs(z) > sceneHalf) continue;
+        if (isInsideExcludedZone(x, z, profile, 0.8)) continue;
+        if (profile.backgroundOnly && Math.hypot(x, z) < (profile.backgroundMinRadius ?? 36)) continue;
+        const kind = speciesId === "camel-dromedary" ? "camel" : speciesId === "arabian-horse" ? "horse" : speciesId === "sheep" ? "sheep" : "goat";
+        definitions.push({
+          id: `wx_${scene.id}_herd_${speciesId}_${String(serial++).padStart(3, "0")}`,
+          preset: (profile.presets[0] ?? "camp") as AmbientEntityDefinition["preset"],
+          role: "animal",
+          kind,
+          state: "idle",
+          position: [x, z],
+          waypoints: [],
+          speed: 0,
+          scale: 0.94 + rng() * 0.12,
+          phase: rng() * Math.PI * 2,
+          motionMode: "procedural-rig",
+          species: speciesId,
+          religiousReview: "PASS",
+        });
+        placed += 1;
+        animalCount += 1;
+      }
+    }
+  }
+
   const animalCandidates: Array<{ landmarkId: string; species: string; cap: number; x: number; z: number; radius: number }> = [];
   for (const lm of scene.landmarks ?? []) {
     const cap = profile.landmarkCaps[lm.id];
@@ -890,8 +1068,6 @@ export function createScenePopulationDefinitions(
       animalCandidates.push({ landmarkId: lm.id, species, cap: animalCap, x: lm.position.x, z: lm.position.z, radius: Math.max(3, lm.radius ?? 5) });
     }
   }
-  let animalCount = 0;
-  const animalMax = caps.maxStaticAnimals + caps.maxRiggedAnimals;
   for (const cand of animalCandidates) {
     if (animalCount >= animalMax) break;
     const take = Math.min(cand.cap, animalMax - animalCount, cand.species === "bird" ? 2 : 3);

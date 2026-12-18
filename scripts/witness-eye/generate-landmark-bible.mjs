@@ -63,7 +63,7 @@ const SOUND_RULES = [
 ];
 
 function parseRange(text, fallbackMax = 0) {
-  const m = text.match(/(\d+)\s*[–\-]\s*(\d+)/);
+  const m = text.match(/(\d+)\s*[-]\s*(\d+)/);
   if (m) return [Number(m[1]), Number(m[2])];
   const single = text.match(/\((\d+)\)/);
   if (single) return [Number(single[1]), Number(single[1])];
@@ -78,7 +78,7 @@ function humanCaps(text) {
   }
   const dh = text.match(/desktop-high\s*(\d+)/);
   const ba = text.match(/balanced\s*(\d+)/);
-  const ml = text.match(/mobile-low\s*(\d+)(?:\s*[–\-]\s*(\d+))?/);
+  const ml = text.match(/mobile-low\s*(\d+)(?:\s*[-]\s*(\d+))?/);
   if (dh) {
     const high = Number(dh[1]);
     const balanced = ba ? Number(ba[1]) : Math.max(1, Math.ceil(high * 0.6));
@@ -95,7 +95,7 @@ function animalCaps(text) {
     const edge = /على بُعد|على بعد|الطرف|الحافة|عند الطرف|خارج/.test(text);
     return edge ? { high: 2, balanced: 1, low: 1 } : { high: 0, balanced: 0, low: 0 };
   }
-  const [min, max] = parseRange(text);
+  const [, max] = parseRange(text);
   const high = Math.min(8, max);
   return { high, balanced: Math.max(1, Math.ceil(max * 0.6)), low: Math.max(0, Math.floor(max * 0.35)) };
 }

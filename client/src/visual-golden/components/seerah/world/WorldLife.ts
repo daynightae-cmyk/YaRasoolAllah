@@ -777,8 +777,10 @@ export class WorldLife {
       flames.push(flame);
     }
 
-    // Warm light the fire casts on the ground and nearby props.
-    const light = new THREE.PointLight(0xff9a3c, 2.4 * scale, 16 * scale, 2);
+    // Warm light the fire casts on the ground and nearby props. The pool is
+    // wide enough to read from across a night camp, so the fire is the scene's
+    // warm anchor instead of a single bright pixel.
+    const light = new THREE.PointLight(0xff9a3c, 4.6 * scale, 26 * scale, 2);
     light.position.y = 0.7 * scale;
     group.add(light);
 
@@ -799,7 +801,7 @@ export class WorldLife {
       baseTransforms: new Map([
         ["embers", { position: embers.position.clone(), rotation: embers.rotation.clone(), scale: embers.scale.clone() }],
       ]),
-      customData: { flames, light, baseIntensity: 2.4 * scale },
+      customData: { flames, light, baseIntensity: 4.6 * scale },
     });
 
     // Solid: the fire ring blocks the player.

@@ -71,6 +71,18 @@ export default tseslint.config(
       "scripts/verify-kids-interactions.mjs",
       "scripts/seerah-universe-tour.mjs",
       "scripts/seerah-universe-bench.mjs",
+      "scripts/witness-eye/stage-evidence.mjs",
+      "scripts/witness-eye/kids-word-check.mjs",
+      "scripts/witness-eye/responsive-evidence.mjs",
+      "scripts/witness-eye/scene-angles-evidence.mjs",
+      "scripts/witness-eye/journey-evidence.mjs",
+      "scripts/witness-eye/trace-closing.mjs",
+      "scripts/witness-eye/verify-processed.mjs",
+      "scripts/witness-eye/audit-assets.mjs",
+      "scripts/witness-eye/probe-scene.mjs",
+      "scripts/witness-eye/reshoot.mjs",
+      "scripts/witness-eye/runtime-evidence.mjs",
+      "scripts/witness-eye/webgl-test.mjs",
     ],
     languageOptions: {
       globals: {
