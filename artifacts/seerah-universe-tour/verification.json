@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "seerah-universe-tour-verification",
+  "base": "http://127.0.0.1:3206",
+  "outDir": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\artifacts\\seerah-universe-tour",
+  "startedAt": "2026-12-15T15:22:22.004Z",
+  "generatedAt": "2026-12-15T15:24:44.149Z",
+  "durationMs": 142144,
+  "runs": [
+    {
+      "runId": "run-1",
+      "dir": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\artifacts\\seerah-universe-tour\\run-1",
+      "exitCode": 0,
+      "reportPath": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\artifacts\\seerah-universe-tour\\run-1\\tour.json",
+      "passed": true,
+      "sceneSequence": [
+        "badr-valley",
+        "badr-valley",
+        "desert-camp",
+        "uhud-mountain"
+      ],
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "runId": "run-2",
+      "dir": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\artifacts\\seerah-universe-tour\\run-2",
+      "exitCode": 0,
+      "reportPath": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\artifacts\\seerah-universe-tour\\run-2\\tour.json",
+      "passed": true,
+      "sceneSequence": [
+        "badr-valley",
+        "badr-valley",
+        "desert-camp",
+        "uhud-mountain"
+      ],
+      "consoleErrors": 0,
+      "failedRequests": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "pair": [
+        "run-1",
+        "run-2"
+      ],
+      "ok": true,
+      "differences": [],
+      "compared": {
+        "coordinateTolerance": 0.00001,
+        "travelledTolerance": 1,
+        "minScreenshotBytes": 20000,
+        "steps": 4,
+        "screenshots": 5
+      }
+    }
+  ],
+  "ok": true
+}
