@@ -1,0 +1,1934 @@
+[
+  {
+    "mesh": "BİSMİLLAHİRRAHMA_001",
+    "parent": "Node0",
+    "material": "Color_G01",
+    "tris": 1740,
+    "min": [
+      6.17,
+      3.52,
+      2.49
+    ],
+    "max": [
+      6.38,
+      3.54,
+      2.83
+    ],
+    "size": [
+      0.21,
+      0.02,
+      0.34
+    ]
+  },
+  {
+    "mesh": "Group_069_1",
+    "parent": "Group_069",
+    "material": "11103_PE088356_S4",
+    "tris": 188,
+    "min": [
+      1.9,
+      2.3,
+      3.78
+    ],
+    "max": [
+      2.64,
+      2.98,
+      4.63
+    ],
+    "size": [
+      0.74,
+      0.69,
+      0.85
+    ]
+  },
+  {
+    "mesh": "Group_069_2",
+    "parent": "Group_069",
+    "material": "Color_D01",
+    "tris": 110,
+    "min": [
+      1.83,
+      2.24,
+      3.79
+    ],
+    "max": [
+      2.63,
+      2.3,
+      4.67
+    ],
+    "size": [
+      0.79,
+      0.06,
+      0.88
+    ]
+  },
+  {
+    "mesh": "Group_069_3",
+    "parent": "Group_069",
+    "material": "hkashd",
+    "tris": 122,
+    "min": [
+      1.82,
+      2.3,
+      3.78
+    ],
+    "max": [
+      2.64,
+      3.02,
+      4.69
+    ],
+    "size": [
+      0.82,
+      0.73,
+      0.91
+    ]
+  },
+  {
+    "mesh": "Group_069_4",
+    "parent": "Group_069",
+    "material": "skp_front_default",
+    "tris": 18,
+    "min": [
+      1.83,
+      2.3,
+      3.79
+    ],
+    "max": [
+      2.63,
+      2.98,
+      4.67
+    ],
+    "size": [
+      0.79,
+      0.69,
+      0.88
+    ]
+  },
+  {
+    "mesh": "Group_069_5",
+    "parent": "Group_069",
+    "material": "Metal Panel",
+    "tris": 16,
+    "min": [
+      2.42,
+      2.63,
+      4.07
+    ],
+    "max": [
+      2.46,
+      2.68,
+      4.14
+    ],
+    "size": [
+      0.05,
+      0.05,
+      0.07
+    ]
+  },
+  {
+    "mesh": "Group_068",
+    "parent": "Node0",
+    "material": "skp_front_default",
+    "tris": 277,
+    "min": [
+      1.63,
+      2.24,
+      4.13
+    ],
+    "max": [
+      1.91,
+      3.77,
+      4.71
+    ],
+    "size": [
+      0.29,
+      1.53,
+      0.57
+    ]
+  },
+  {
+    "mesh": "Group_067",
+    "parent": "Node0",
+    "material": "skp_front_default",
+    "tris": 277,
+    "min": [
+      1.62,
+      2.24,
+      4.13
+    ],
+    "max": [
+      1.9,
+      3.77,
+      4.71
+    ],
+    "size": [
+      0.28,
+      1.53,
+      0.58
+    ]
+  },
+  {
+    "mesh": "Group_066",
+    "parent": "Node0",
+    "material": "skp_front_default",
+    "tris": 189,
+    "min": [
+      0.27,
+      2.22,
+      1.76
+    ],
+    "max": [
+      0.56,
+      3.76,
+      2.36
+    ],
+    "size": [
+      0.29,
+      1.54,
+      0.6
+    ]
+  },
+  {
+    "mesh": "Group_065",
+    "parent": "Node0",
+    "material": "skp_front_default",
+    "tris": 189,
+    "min": [
+      0.27,
+      2.22,
+      1.76
+    ],
+    "max": [
+      0.56,
+      3.76,
+      2.36
+    ],
+    "size": [
+      0.29,
+      1.54,
+      0.6
+    ]
+  },
+  {
+    "mesh": "Group_063",
+    "parent": "Node0",
+    "material": "Hacerulesved2",
+    "tris": 8972,
+    "min": [
+      7.9,
+      1.2,
+      4.56
+    ],
+    "max": [
+      8.24,
+      1.98,
+      5.15
+    ],
+    "size": [
+      0.34,
+      0.78,
+      0.59
+    ]
+  },
+  {
+    "mesh": "Vasfi_Beyhan_Ece_001",
+    "parent": "Node0",
+    "material": "Stone_Vein_Gray",
+    "tris": 3046,
+    "min": [
+      1.19,
+      2.24,
+      2.47
+    ],
+    "max": [
+      1.19,
+      2.24,
+      2.47
+    ],
+    "size": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "mesh": "Group_061_1",
+    "parent": "Group_061",
+    "material": "duvarkumas1",
+    "tris": 96,
+    "min": [
+      -4.59,
+      6.48,
+      -3.21
+    ],
+    "max": [
+      7.02,
+      9.14,
+      9.04
+    ],
+    "size": [
+      11.6,
+      2.66,
+      12.25
+    ]
+  },
+  {
+    "mesh": "Group_061_2",
+    "parent": "Group_061",
+    "material": "duvartugla",
+    "tris": 6,
+    "min": [
+      -4.59,
+      6.77,
+      0.8
+    ],
+    "max": [
+      0.39,
+      9.14,
+      9.04
+    ],
+    "size": [
+      4.97,
+      2.37,
+      8.24
+    ]
+  },
+  {
+    "mesh": "capital_017",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 94,
+    "min": [
+      -0.48,
+      6.9,
+      0.03
+    ],
+    "max": [
+      -0.04,
+      6.98,
+      0.46
+    ],
+    "size": [
+      0.44,
+      0.07,
+      0.44
+    ]
+  },
+  {
+    "mesh": "capital_015",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 94,
+    "min": [
+      -0.55,
+      2.78,
+      -0.02
+    ],
+    "max": [
+      0,
+      2.87,
+      0.53
+    ],
+    "size": [
+      0.55,
+      0.09,
+      0.55
+    ]
+  },
+  {
+    "mesh": "base#1_003",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 258,
+    "min": [
+      -0.62,
+      2.77,
+      -0.08
+    ],
+    "max": [
+      0.06,
+      2.78,
+      0.6
+    ],
+    "size": [
+      0.68,
+      0.01,
+      0.68
+    ]
+  },
+  {
+    "mesh": "capital_013",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 94,
+    "min": [
+      -0.52,
+      3.95,
+      0
+    ],
+    "max": [
+      -0.02,
+      4.03,
+      0.5
+    ],
+    "size": [
+      0.5,
+      0.08,
+      0.5
+    ]
+  },
+  {
+    "mesh": "Group_060",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 1770,
+    "min": [
+      -0.58,
+      3.88,
+      -0.06
+    ],
+    "max": [
+      0.04,
+      3.95,
+      0.56
+    ],
+    "size": [
+      0.62,
+      0.07,
+      0.62
+    ]
+  },
+  {
+    "mesh": "Group_058",
+    "parent": "Node0",
+    "material": "Color_D10",
+    "tris": 4200,
+    "min": [
+      -0.52,
+      2.87,
+      0.01
+    ],
+    "max": [
+      -0.03,
+      3.91,
+      0.5
+    ],
+    "size": [
+      0.49,
+      1.04,
+      0.49
+    ]
+  },
+  {
+    "mesh": "Group_057_1",
+    "parent": "Group_057",
+    "material": "Stone_Vein_Gray",
+    "tris": 22,
+    "min": [
+      -0.45,
+      4.03,
+      0.05
+    ],
+    "max": [
+      -0.06,
+      4.03,
+      0.45
+    ],
+    "size": [
+      0.39,
+      0,
+      0.39
+    ]
+  },
+  {
+    "mesh": "Group_057_2",
+    "parent": "Group_057",
+    "material": "Color_D10",
+    "tris": 70,
+    "min": [
+      -0.45,
+      4.03,
+      0.05
+    ],
+    "max": [
+      -0.06,
+      8.71,
+      0.45
+    ],
+    "size": [
+      0.39,
+      4.67,
+      0.39
+    ]
+  },
+  {
+    "mesh": "Group_055_1",
+    "parent": "Group_055",
+    "material": "Stone_Vein_Gray",
+    "tris": 218,
+    "min": [
+      -0.9,
+      2.24,
+      -0.36
+    ],
+    "max": [
+      0.34,
+      2.7,
+      0.92
+    ],
+    "size": [
+      1.24,
+      0.46,
+      1.28
+    ]
+  },
+  {
+    "mesh": "Group_055_2",
+    "parent": "Group_055",
+    "material": "sutundesen",
+    "tris": 737,
+    "min": [
+      -0.79,
+      2.34,
+      -0.24
+    ],
+    "max": [
+      0.23,
+      2.7,
+      0.8
+    ],
+    "size": [
+      1.02,
+      0.36,
+      1.04
+    ]
+  },
+  {
+    "mesh": "Group_055_3",
+    "parent": "Group_055",
+    "material": "Color_D10",
+    "tris": 50,
+    "min": [
+      -0.77,
+      2.34,
+      -0.24
+    ],
+    "max": [
+      0.21,
+      2.69,
+      0.8
+    ],
+    "size": [
+      0.98,
+      0.36,
+      1.04
+    ]
+  },
+  {
+    "mesh": "Group_055_4",
+    "parent": "Group_055",
+    "material": "Stone_Brushed_Khaki",
+    "tris": 151,
+    "min": [
+      -0.9,
+      2.24,
+      -0.36
+    ],
+    "max": [
+      0.34,
+      2.34,
+      0.92
+    ],
+    "size": [
+      1.24,
+      0.1,
+      1.28
+    ]
+  },
+  {
+    "mesh": "Group_054",
+    "parent": "Node0",
+    "material": "Color_D10",
+    "tris": 1100,
+    "min": [
+      -0.67,
+      2.69,
+      -0.17
+    ],
+    "max": [
+      0.12,
+      2.77,
+      0.73
+    ],
+    "size": [
+      0.79,
+      0.08,
+      0.91
+    ]
+  },
+  {
+    "mesh": "capital_011",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 94,
+    "min": [
+      1.02,
+      6.9,
+      2.5
+    ],
+    "max": [
+      1.45,
+      6.98,
+      2.94
+    ],
+    "size": [
+      0.44,
+      0.07,
+      0.44
+    ]
+  },
+  {
+    "mesh": "capital_009",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 94,
+    "min": [
+      0.95,
+      2.78,
+      2.46
+    ],
+    "max": [
+      1.49,
+      2.87,
+      3
+    ],
+    "size": [
+      0.55,
+      0.09,
+      0.55
+    ]
+  },
+  {
+    "mesh": "base#1_002",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 258,
+    "min": [
+      0.88,
+      2.77,
+      2.39
+    ],
+    "max": [
+      1.56,
+      2.78,
+      3.07
+    ],
+    "size": [
+      0.68,
+      0.01,
+      0.68
+    ]
+  },
+  {
+    "mesh": "capital_007",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 94,
+    "min": [
+      0.98,
+      3.95,
+      2.47
+    ],
+    "max": [
+      1.47,
+      4.03,
+      2.97
+    ],
+    "size": [
+      0.5,
+      0.08,
+      0.5
+    ]
+  },
+  {
+    "mesh": "Group_053",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 1770,
+    "min": [
+      0.91,
+      3.88,
+      2.41
+    ],
+    "max": [
+      1.53,
+      3.95,
+      3.03
+    ],
+    "size": [
+      0.62,
+      0.07,
+      0.62
+    ]
+  },
+  {
+    "mesh": "Group_051",
+    "parent": "Node0",
+    "material": "Color_D10",
+    "tris": 4200,
+    "min": [
+      0.97,
+      2.87,
+      2.48
+    ],
+    "max": [
+      1.47,
+      3.91,
+      2.97
+    ],
+    "size": [
+      0.49,
+      1.04,
+      0.49
+    ]
+  },
+  {
+    "mesh": "Group_050_1",
+    "parent": "Group_050",
+    "material": "Stone_Vein_Gray",
+    "tris": 22,
+    "min": [
+      1.04,
+      4.03,
+      2.53
+    ],
+    "max": [
+      1.43,
+      4.03,
+      2.92
+    ],
+    "size": [
+      0.39,
+      0,
+      0.39
+    ]
+  },
+  {
+    "mesh": "Group_050_2",
+    "parent": "Group_050",
+    "material": "Color_D10",
+    "tris": 70,
+    "min": [
+      1.04,
+      4.03,
+      2.53
+    ],
+    "max": [
+      1.43,
+      8.71,
+      2.92
+    ],
+    "size": [
+      0.39,
+      4.67,
+      0.39
+    ]
+  },
+  {
+    "mesh": "Group_048_1",
+    "parent": "Group_048",
+    "material": "Stone_Vein_Gray",
+    "tris": 218,
+    "min": [
+      0.6,
+      2.24,
+      2.12
+    ],
+    "max": [
+      1.83,
+      2.7,
+      3.4
+    ],
+    "size": [
+      1.24,
+      0.46,
+      1.28
+    ]
+  },
+  {
+    "mesh": "Group_048_2",
+    "parent": "Group_048",
+    "material": "sutundesen",
+    "tris": 737,
+    "min": [
+      0.71,
+      2.34,
+      2.23
+    ],
+    "max": [
+      1.72,
+      2.7,
+      3.27
+    ],
+    "size": [
+      1.02,
+      0.36,
+      1.04
+    ]
+  },
+  {
+    "mesh": "Group_048_3",
+    "parent": "Group_048",
+    "material": "Color_D10",
+    "tris": 50,
+    "min": [
+      0.72,
+      2.34,
+      2.23
+    ],
+    "max": [
+      1.71,
+      2.69,
+      3.27
+    ],
+    "size": [
+      0.98,
+      0.36,
+      1.04
+    ]
+  },
+  {
+    "mesh": "Group_048_4",
+    "parent": "Group_048",
+    "material": "Stone_Brushed_Khaki",
+    "tris": 151,
+    "min": [
+      0.6,
+      2.24,
+      2.12
+    ],
+    "max": [
+      1.83,
+      2.34,
+      3.4
+    ],
+    "size": [
+      1.24,
+      0.1,
+      1.28
+    ]
+  },
+  {
+    "mesh": "Group_047",
+    "parent": "Node0",
+    "material": "Color_D10",
+    "tris": 1100,
+    "min": [
+      0.83,
+      2.69,
+      2.3
+    ],
+    "max": [
+      1.61,
+      2.77,
+      3.2
+    ],
+    "size": [
+      0.79,
+      0.08,
+      0.91
+    ]
+  },
+  {
+    "mesh": "Group_046",
+    "parent": "Node0",
+    "material": "Wood_Grain_Light",
+    "tris": 160,
+    "min": [
+      -4.64,
+      8.87,
+      -3.23
+    ],
+    "max": [
+      6.96,
+      8.91,
+      9.02
+    ],
+    "size": [
+      11.6,
+      0.04,
+      12.25
+    ]
+  },
+  {
+    "mesh": "capital_005",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 94,
+    "min": [
+      2.53,
+      6.9,
+      4.97
+    ],
+    "max": [
+      2.97,
+      6.98,
+      5.4
+    ],
+    "size": [
+      0.44,
+      0.07,
+      0.44
+    ]
+  },
+  {
+    "mesh": "capital_003",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 94,
+    "min": [
+      2.46,
+      2.78,
+      4.92
+    ],
+    "max": [
+      3,
+      2.87,
+      5.46
+    ],
+    "size": [
+      0.55,
+      0.09,
+      0.55
+    ]
+  },
+  {
+    "mesh": "base#1_001",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 258,
+    "min": [
+      2.39,
+      2.77,
+      4.85
+    ],
+    "max": [
+      3.07,
+      2.78,
+      5.53
+    ],
+    "size": [
+      0.68,
+      0.01,
+      0.68
+    ]
+  },
+  {
+    "mesh": "capital_001",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 94,
+    "min": [
+      2.49,
+      3.95,
+      4.94
+    ],
+    "max": [
+      2.98,
+      4.03,
+      5.43
+    ],
+    "size": [
+      0.5,
+      0.08,
+      0.5
+    ]
+  },
+  {
+    "mesh": "Group_045",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 1770,
+    "min": [
+      2.42,
+      3.88,
+      4.88
+    ],
+    "max": [
+      3.04,
+      3.95,
+      5.5
+    ],
+    "size": [
+      0.62,
+      0.07,
+      0.62
+    ]
+  },
+  {
+    "mesh": "Group_043",
+    "parent": "Node0",
+    "material": "Color_D10",
+    "tris": 4200,
+    "min": [
+      2.49,
+      2.87,
+      4.94
+    ],
+    "max": [
+      2.98,
+      3.91,
+      5.44
+    ],
+    "size": [
+      0.49,
+      1.04,
+      0.49
+    ]
+  },
+  {
+    "mesh": "Group_042_1",
+    "parent": "Group_042",
+    "material": "Stone_Vein_Gray",
+    "tris": 22,
+    "min": [
+      2.55,
+      4.03,
+      4.99
+    ],
+    "max": [
+      2.94,
+      4.03,
+      5.38
+    ],
+    "size": [
+      0.39,
+      0,
+      0.39
+    ]
+  },
+  {
+    "mesh": "Group_042_2",
+    "parent": "Group_042",
+    "material": "Color_D10",
+    "tris": 70,
+    "min": [
+      2.55,
+      4.03,
+      4.99
+    ],
+    "max": [
+      2.94,
+      8.71,
+      5.38
+    ],
+    "size": [
+      0.39,
+      4.67,
+      0.39
+    ]
+  },
+  {
+    "mesh": "Group_040_1",
+    "parent": "Group_040",
+    "material": "Stone_Vein_Gray",
+    "tris": 218,
+    "min": [
+      2.11,
+      2.24,
+      4.58
+    ],
+    "max": [
+      3.35,
+      2.7,
+      5.86
+    ],
+    "size": [
+      1.24,
+      0.46,
+      1.28
+    ]
+  },
+  {
+    "mesh": "Group_040_2",
+    "parent": "Group_040",
+    "material": "sutundesen",
+    "tris": 737,
+    "min": [
+      2.22,
+      2.34,
+      4.7
+    ],
+    "max": [
+      3.23,
+      2.7,
+      5.74
+    ],
+    "size": [
+      1.02,
+      0.36,
+      1.04
+    ]
+  },
+  {
+    "mesh": "Group_040_3",
+    "parent": "Group_040",
+    "material": "Color_D10",
+    "tris": 50,
+    "min": [
+      2.23,
+      2.34,
+      4.7
+    ],
+    "max": [
+      3.22,
+      2.69,
+      5.74
+    ],
+    "size": [
+      0.98,
+      0.36,
+      1.04
+    ]
+  },
+  {
+    "mesh": "Group_040_4",
+    "parent": "Group_040",
+    "material": "Stone_Brushed_Khaki",
+    "tris": 151,
+    "min": [
+      2.11,
+      2.24,
+      4.58
+    ],
+    "max": [
+      3.35,
+      2.34,
+      5.86
+    ],
+    "size": [
+      1.24,
+      0.1,
+      1.28
+    ]
+  },
+  {
+    "mesh": "Group_039",
+    "parent": "Node0",
+    "material": "Color_D10",
+    "tris": 1100,
+    "min": [
+      2.34,
+      2.69,
+      4.76
+    ],
+    "max": [
+      3.13,
+      2.77,
+      5.67
+    ],
+    "size": [
+      0.79,
+      0.08,
+      0.91
+    ]
+  },
+  {
+    "mesh": "Group_037_1",
+    "parent": "Group_037",
+    "material": "Stone_Vein_Gray",
+    "tris": 10,
+    "min": [
+      -0.43,
+      8.91,
+      4.65
+    ],
+    "max": [
+      6.97,
+      9.16,
+      8.64
+    ],
+    "size": [
+      7.4,
+      0.24,
+      3.99
+    ]
+  },
+  {
+    "mesh": "Group_037_2",
+    "parent": "Group_037",
+    "material": "Wood_Grain_Light",
+    "tris": 478,
+    "min": [
+      -4.63,
+      8.69,
+      -3.23
+    ],
+    "max": [
+      6.97,
+      9.16,
+      9.02
+    ],
+    "size": [
+      11.6,
+      0.47,
+      12.26
+    ]
+  },
+  {
+    "mesh": "Group_035",
+    "parent": "Node0",
+    "material": "Stone_Sandstone_Rectangle",
+    "tris": 676,
+    "min": [
+      0.26,
+      2.16,
+      -3
+    ],
+    "max": [
+      2.67,
+      9.06,
+      -0.82
+    ],
+    "size": [
+      2.41,
+      6.9,
+      2.18
+    ]
+  },
+  {
+    "mesh": "Group_033",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 5300,
+    "min": [
+      -0.83,
+      5.71,
+      -0.55
+    ],
+    "max": [
+      -0.43,
+      6.97,
+      -0.14
+    ],
+    "size": [
+      0.41,
+      1.26,
+      0.41
+    ]
+  },
+  {
+    "mesh": "Group_031",
+    "parent": "Node0",
+    "material": "Metal_Panel",
+    "tris": 5300,
+    "min": [
+      -1.15,
+      5.98,
+      -1.14
+    ],
+    "max": [
+      -0.75,
+      7,
+      -0.73
+    ],
+    "size": [
+      0.41,
+      1.01,
+      0.41
+    ]
+  },
+  {
+    "mesh": "Group_029",
+    "parent": "Node0",
+    "material": "Metal_Rough",
+    "tris": 5300,
+    "min": [
+      0.36,
+      5.96,
+      1.37
+    ],
+    "max": [
+      0.76,
+      6.98,
+      1.77
+    ],
+    "size": [
+      0.41,
+      1.01,
+      0.41
+    ]
+  },
+  {
+    "mesh": "Group_027",
+    "parent": "Node0",
+    "material": "Metal_Panel",
+    "tris": 5300,
+    "min": [
+      0.23,
+      6.41,
+      1.13
+    ],
+    "max": [
+      0.53,
+      6.96,
+      1.43
+    ],
+    "size": [
+      0.3,
+      0.55,
+      0.3
+    ]
+  },
+  {
+    "mesh": "Group_025",
+    "parent": "Node0",
+    "material": "Metal_Seamed",
+    "tris": 5300,
+    "min": [
+      0.11,
+      6.23,
+      0.93
+    ],
+    "max": [
+      0.31,
+      6.97,
+      1.14
+    ],
+    "size": [
+      0.2,
+      0.73,
+      0.2
+    ]
+  },
+  {
+    "mesh": "Group_023",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 5300,
+    "min": [
+      0.68,
+      5.69,
+      1.95
+    ],
+    "max": [
+      1.08,
+      6.96,
+      2.36
+    ],
+    "size": [
+      0.41,
+      1.26,
+      0.41
+    ]
+  },
+  {
+    "mesh": "Group_021",
+    "parent": "Node0",
+    "material": "Metal_Panel",
+    "tris": 5300,
+    "min": [
+      3.22,
+      6.4,
+      6.16
+    ],
+    "max": [
+      3.53,
+      6.95,
+      6.46
+    ],
+    "size": [
+      0.3,
+      0.55,
+      0.3
+    ]
+  },
+  {
+    "mesh": "Group_019",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 5300,
+    "min": [
+      2.97,
+      5.71,
+      5.75
+    ],
+    "max": [
+      3.37,
+      6.97,
+      6.15
+    ],
+    "size": [
+      0.41,
+      1.26,
+      0.41
+    ]
+  },
+  {
+    "mesh": "Group_017",
+    "parent": "Node0",
+    "material": "Metal_Rough",
+    "tris": 5300,
+    "min": [
+      2.24,
+      6.4,
+      4.56
+    ],
+    "max": [
+      2.55,
+      6.95,
+      4.86
+    ],
+    "size": [
+      0.3,
+      0.55,
+      0.3
+    ]
+  },
+  {
+    "mesh": "Group_015",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 5300,
+    "min": [
+      1.36,
+      6.22,
+      3.07
+    ],
+    "max": [
+      1.56,
+      6.95,
+      3.27
+    ],
+    "size": [
+      0.2,
+      0.73,
+      0.2
+    ]
+  },
+  {
+    "mesh": "Group_013",
+    "parent": "Node0",
+    "material": "Metal_Seamed",
+    "tris": 5300,
+    "min": [
+      1.48,
+      6.39,
+      3.26
+    ],
+    "max": [
+      1.78,
+      6.94,
+      3.56
+    ],
+    "size": [
+      0.3,
+      0.55,
+      0.3
+    ]
+  },
+  {
+    "mesh": "Group_011",
+    "parent": "Node0",
+    "material": "Metal_Seamed",
+    "tris": 5300,
+    "min": [
+      3.51,
+      6.23,
+      6.59
+    ],
+    "max": [
+      3.71,
+      6.96,
+      6.79
+    ],
+    "size": [
+      0.2,
+      0.73,
+      0.2
+    ]
+  },
+  {
+    "mesh": "Group_009",
+    "parent": "Node0",
+    "material": "Metal_Rough",
+    "tris": 5300,
+    "min": [
+      1.61,
+      5.95,
+      3.5
+    ],
+    "max": [
+      2.01,
+      6.96,
+      3.9
+    ],
+    "size": [
+      0.41,
+      1.01,
+      0.41
+    ]
+  },
+  {
+    "mesh": "Group_007",
+    "parent": "Node0",
+    "material": "sutundesen",
+    "tris": 5300,
+    "min": [
+      1.93,
+      5.68,
+      4.09
+    ],
+    "max": [
+      2.33,
+      6.94,
+      4.49
+    ],
+    "size": [
+      0.41,
+      1.26,
+      0.41
+    ]
+  },
+  {
+    "mesh": "Group_006_1",
+    "parent": "Group_006",
+    "material": "Stone_Vein_Gray",
+    "tris": 1,
+    "min": [
+      6.91,
+      2.34,
+      2.87
+    ],
+    "max": [
+      6.94,
+      2.34,
+      2.91
+    ],
+    "size": [
+      0.03,
+      0,
+      0.04
+    ]
+  },
+  {
+    "mesh": "Group_006_2",
+    "parent": "Group_006",
+    "material": "Pano01",
+    "tris": 104,
+    "min": [
+      6.15,
+      1.96,
+      1.68
+    ],
+    "max": [
+      7.11,
+      6.76,
+      3.19
+    ],
+    "size": [
+      0.97,
+      4.8,
+      1.51
+    ]
+  },
+  {
+    "mesh": "Group_006_3",
+    "parent": "Group_006",
+    "material": "kabah0000",
+    "tris": 4,
+    "min": [
+      6.15,
+      2.26,
+      1.68
+    ],
+    "max": [
+      7.11,
+      6.76,
+      3.2
+    ],
+    "size": [
+      0.97,
+      4.5,
+      1.52
+    ]
+  },
+  {
+    "mesh": "Group_003_1",
+    "parent": "Group_003",
+    "material": "Stone_Vein_Gray",
+    "tris": 1292,
+    "min": [
+      -9.38,
+      0,
+      -11
+    ],
+    "max": [
+      7.09,
+      10.03,
+      10.1
+    ],
+    "size": [
+      16.47,
+      10.03,
+      21.11
+    ]
+  },
+  {
+    "mesh": "Group_003_2",
+    "parent": "Group_003",
+    "material": "duvarkumas1",
+    "tris": 3,
+    "min": [
+      0.12,
+      6.77,
+      -2.04
+    ],
+    "max": [
+      0.17,
+      9.14,
+      -1.98
+    ],
+    "size": [
+      0.04,
+      2.37,
+      0.06
+    ]
+  },
+  {
+    "mesh": "Group_003_3",
+    "parent": "Group_003",
+    "material": "duvartugla",
+    "tris": 752,
+    "min": [
+      -9.32,
+      0,
+      -10.95
+    ],
+    "max": [
+      8.11,
+      10.03,
+      10.1
+    ],
+    "size": [
+      17.43,
+      10.03,
+      21.05
+    ]
+  },
+  {
+    "mesh": "Group_003_4",
+    "parent": "Group_003",
+    "material": "Stone_Brushed_Khaki",
+    "tris": 3106,
+    "min": [
+      -4.59,
+      2.24,
+      -3.21
+    ],
+    "max": [
+      7.02,
+      6.77,
+      9.04
+    ],
+    "size": [
+      11.6,
+      4.53,
+      12.25
+    ]
+  },
+  {
+    "mesh": "Group_003_5",
+    "parent": "Group_003",
+    "material": "Stone_Sandstone_Rectangle",
+    "tris": 649,
+    "min": [
+      -4.59,
+      0,
+      -3.21
+    ],
+    "max": [
+      7.02,
+      9.78,
+      9.07
+    ],
+    "size": [
+      11.6,
+      9.78,
+      12.28
+    ]
+  },
+  {
+    "mesh": "Group_003_6",
+    "parent": "Group_003",
+    "material": "Color_002",
+    "tris": 616,
+    "min": [
+      -4.59,
+      9.29,
+      -3.21
+    ],
+    "max": [
+      7.02,
+      9.96,
+      9.04
+    ],
+    "size": [
+      11.61,
+      0.67,
+      12.25
+    ]
+  },
+  {
+    "mesh": "Group_003_7",
+    "parent": "Group_003",
+    "material": "Color_009",
+    "tris": 233,
+    "min": [
+      -4.59,
+      9.29,
+      -4.32
+    ],
+    "max": [
+      8.11,
+      10.03,
+      9.66
+    ],
+    "size": [
+      12.7,
+      0.74,
+      13.98
+    ]
+  },
+  {
+    "mesh": "Group_003_8",
+    "parent": "Group_003",
+    "material": "<Concrete walk>",
+    "tris": 1035,
+    "min": [
+      -4.59,
+      8.86,
+      -3.21
+    ],
+    "max": [
+      7.02,
+      9.96,
+      9.04
+    ],
+    "size": [
+      11.61,
+      1.1,
+      12.25
+    ]
+  },
+  {
+    "mesh": "Group_003_9",
+    "parent": "Group_003",
+    "material": "Fencing_Chain_Link",
+    "tris": 64,
+    "min": [
+      0.27,
+      9.14,
+      -3.02
+    ],
+    "max": [
+      2.65,
+      9.53,
+      -0.79
+    ],
+    "size": [
+      2.38,
+      0.4,
+      2.23
+    ]
+  },
+  {
+    "mesh": "Group_003_10",
+    "parent": "Group_003",
+    "material": "kabah0001",
+    "tris": 26,
+    "min": [
+      -5.7,
+      0,
+      -4.32
+    ],
+    "max": [
+      8.11,
+      10.03,
+      10.1
+    ],
+    "size": [
+      13.82,
+      10.03,
+      14.43
+    ]
+  },
+  {
+    "mesh": "Group_003_11",
+    "parent": "Group_003",
+    "material": "[Stone_Brushed_Khaki]1",
+    "tris": 103,
+    "min": [
+      5.25,
+      2.26,
+      1.85
+    ],
+    "max": [
+      6.74,
+      5.96,
+      3.88
+    ],
+    "size": [
+      1.49,
+      3.71,
+      2.03
+    ]
+  },
+  {
+    "mesh": "Group_003_12",
+    "parent": "Group_003",
+    "material": "Stone_Tile_Squares",
+    "tris": 5,
+    "min": [
+      5.81,
+      2.06,
+      1.69
+    ],
+    "max": [
+      7.09,
+      2.26,
+      3.43
+    ],
+    "size": [
+      1.28,
+      0.2,
+      1.73
+    ]
+  },
+  {
+    "mesh": "Group_003_13",
+    "parent": "Group_003",
+    "material": "Material #47",
+    "tris": 260,
+    "min": [
+      -1.2,
+      6.92,
+      -1.28
+    ],
+    "max": [
+      3.74,
+      6.97,
+      6.86
+    ],
+    "size": [
+      4.94,
+      0.06,
+      8.13
+    ]
+  },
+  {
+    "mesh": "Group_001_1",
+    "parent": "Group_001",
+    "material": "skp_front_default",
+    "tris": 1317,
+    "min": [
+      -6.11,
+      0.02,
+      -4.92
+    ],
+    "max": [
+      8.71,
+      0.39,
+      10.37
+    ],
+    "size": [
+      14.82,
+      0.37,
+      15.29
+    ]
+  },
+  {
+    "mesh": "Group_001_2",
+    "parent": "Group_001",
+    "material": "Stone_Vein_Gray",
+    "tris": 204,
+    "min": [
+      -6.18,
+      0.02,
+      -4.93
+    ],
+    "max": [
+      8.76,
+      0.39,
+      10.73
+    ],
+    "size": [
+      14.94,
+      0.37,
+      15.67
+    ]
+  },
+  {
+    "mesh": "Group_001_3",
+    "parent": "Group_001",
+    "material": "duvartugla",
+    "tris": 2,
+    "min": [
+      -5.7,
+      0,
+      -4.32
+    ],
+    "max": [
+      8.11,
+      0,
+      10.1
+    ],
+    "size": [
+      13.82,
+      0,
+      14.43
+    ]
+  },
+  {
+    "mesh": "Group_001_4",
+    "parent": "Group_001",
+    "material": "<Concrete walk>",
+    "tris": 53,
+    "min": [
+      -5.89,
+      0.02,
+      -4.92
+    ],
+    "max": [
+      8.76,
+      0.38,
+      10.73
+    ],
+    "size": [
+      14.65,
+      0.36,
+      15.65
+    ]
+  },
+  {
+    "mesh": "Group_001_5",
+    "parent": "Group_001",
+    "material": "kapı1",
+    "tris": 2,
+    "min": [
+      5.68,
+      2.26,
+      2.24
+    ],
+    "max": [
+      6.44,
+      5.81,
+      3.46
+    ],
+    "size": [
+      0.77,
+      3.55,
+      1.22
+    ]
+  }
+]

@@ -1,0 +1,357 @@
+{
+  "generatedAt": "2026-12-18T19:48:07.502Z",
+  "source": {
+    "path": "K:/New folder (5)/3d-model.glb",
+    "bytes": 9325524,
+    "sha256": "f865eda4fb369d18505a521f1eb76d8cde8f9223c35c1d55fecc8c101f76553e",
+    "triangles": 127175,
+    "nodes": 57,
+    "meshes": 56,
+    "materials": 29,
+    "images": 21,
+    "animations": 0,
+    "skins": 0
+  },
+  "derivative": {
+    "path": "client/public/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+    "bytes": 271404,
+    "sha256": "f7c625c4e03c2b53190544bc2d9f18e2d1b02695f519f0ad6b724a02b5fe59ad",
+    "triangles": 4030,
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 4,
+    "materials": 4,
+    "images": 4,
+    "externalUris": 0,
+    "animations": 0,
+    "skins": 0,
+    "bounds": {
+      "min": [
+        -10.5804,
+        0,
+        -13.8944
+      ],
+      "max": [
+        7.5564,
+        10.0251,
+        7.8413
+      ]
+    },
+    "size": [
+      18.1368,
+      10.0251,
+      21.7358
+    ],
+    "center": [
+      -1.512,
+      5.0126,
+      -3.0266
+    ],
+    "recenterShift": {
+      "x": -1.205,
+      "y": 0,
+      "z": -2.89
+    }
+  },
+  "excludedSourceContent": {
+    "explicitRemovedNodes": [
+      {
+        "name": "BİSMİLLAHİRRAHMA_001",
+        "reason": "unverified calligraphy/inscription geometry (1740 tris); never embedded"
+      },
+      {
+        "name": "Vasfi Beyhan Ece_001",
+        "reason": "author signature mesh (3046 tris, zero-size); never embedded"
+      },
+      {
+        "name": "Group_063",
+        "reason": "Hacerulesved2 Black Stone ornament mesh (8972 tris); unverified relic depiction removed"
+      },
+      {
+        "name": "Group_061",
+        "reason": "interior upper wall lining (duvarkumas1 96 tris + duvartugla 6 tris; inset ~1.1 m behind the outer cloth shell); not exterior"
+      },
+      {
+        "name": "Group_003 / Stone_Sandstone_Rectangle",
+        "reason": "interior wall shell component inset ~1.1 m behind the outer cloth shell (506 tris); hidden"
+      },
+      {
+        "name": "Group_003 / Stone_Brushed_Khaki interior trim",
+        "reason": "three component bands (788+573+502 tris) are inset interior lining (z starts -2.04, inside shell z -4.32); not exterior gold bands"
+      },
+      {
+        "name": "Group_003 / [Stone_Brushed_Khaki]1",
+        "reason": "interior door backing frame (103 tris) sitting behind the door leaf; hidden"
+      },
+      {
+        "name": "Group_003 / kabah0001 cloth overlay",
+        "reason": "26-tri source cloth shell with incomplete/misoriented faces (one exterior face reads as an open bay in the live world); replaced by the complete 644-tri duvartugla wall body, which is the real solid cube geometry"
+      },
+      {
+        "name": "Group_003 / duvartugla small ornaments",
+        "reason": "108 tris of small interior/door-frame ornaments outside the selected full-cube wall component; hidden or unverified detail"
+      },
+      {
+        "name": "Group_046",
+        "reason": "interior ceiling sheet under the roof deck (160 tris); hidden"
+      },
+      {
+        "name": "Group_037 / Stone_Vein_Gray",
+        "reason": "tiny roof fixture pins (10 tris); unverified detail"
+      },
+      {
+        "name": "Group_003 / Fencing_Chain_Link + Material #47 + duvarkumas1",
+        "reason": "loose interior/roof membrane and railing pieces; unverified detail"
+      },
+      {
+        "name": "Group_069/068/067/066/065",
+        "reason": "small interior fixtures; unverified"
+      },
+      {
+        "name": "Group_033..Group_007, columns, capitals, bases, Group_035",
+        "reason": "interior columns/lamps/stairs; not visible, removed to cut 127k tris to architectural subset"
+      },
+      {
+        "name": "Group_001 / skp_front_default (58 studs) + kapı1 + <Concrete walk> residual",
+        "reason": "plinth floor studs (1317 tris), hidden door backing (2 tris) and residual walk strips (48 tris); omitted as unverified/duplicated detail"
+      }
+    ],
+    "generatedTrim": {
+      "part": "plain gold Hizam-style exterior belt",
+      "reason": "Self-authored reconstruction addition (8 tris) around the real extracted outer-shell footprint; the source model's own trim layers are interior. Plain brushed gold with no inscription, no calligraphy, no emblem and no figure.",
+      "yRangeSource": [
+        7,
+        7.44
+      ],
+      "outwardOffset": 0.03
+    },
+    "texturePolicy": "all 21 external SketchUp texture URIs were missing from the source delivery and were not fetched; replaced with 4 embedded self-authored procedural textures (no scripture, no inscription, no figure, no emblem)",
+    "sourceVerification": "Source GLB-005 (3d-model.glb) SHA-256 f865eda4fb369d18505a521f1eb76d8cde8f9223c35c1d55fecc8c101f76553e inspected 2026-12-18: 57 nodes/56 meshes, 127,175 tris, 29 materials, 21 missing external texture URIs, 0 animations, 0 skins; generator ImageToStl.com. Calligraphy mesh, author signature, Black Stone ornament and interior sets excluded before build."
+  },
+  "materials": [
+    {
+      "name": "KiswaCloth_Procedural",
+      "roughness": 0.92,
+      "metallic": 0,
+      "label": "plain black woven cloth skin — no inscription, no emblem"
+    },
+    {
+      "name": "GoldBand_Procedural",
+      "roughness": 0.36,
+      "metallic": 0.35,
+      "label": "plain brushed gold trim / belt / door panels — no inscription"
+    },
+    {
+      "name": "MarbleBase_Procedural",
+      "roughness": 0.78,
+      "metallic": 0,
+      "label": "pale marble plinth, Hateem wall and court floor"
+    },
+    {
+      "name": "RoofStone_Procedural",
+      "roughness": 0.86,
+      "metallic": 0,
+      "label": "plain warm stone/timber roof deck"
+    }
+  ],
+  "keptParts": [
+    {
+      "node": "Group_003",
+      "sourceMaterial": "duvartugla",
+      "targetMaterial": "kiswa-cloth",
+      "label": "outer wall body (solid cube)",
+      "sourcePrimitiveTriangles": 752,
+      "keptTriangles": 644,
+      "radialOffset": null,
+      "components": [
+        {
+          "tris": 644,
+          "min": [
+            -5.7,
+            0,
+            -4.32
+          ],
+          "max": [
+            8.11,
+            9.75,
+            10.1
+          ]
+        }
+      ]
+    },
+    {
+      "node": "Group_003",
+      "sourceMaterial": "Color_009",
+      "targetMaterial": "kiswa-cloth",
+      "label": "roof-edge cloth cornice",
+      "sourcePrimitiveTriangles": 233,
+      "keptTriangles": 233,
+      "radialOffset": null,
+      "components": null
+    },
+    {
+      "node": "Group_006",
+      "sourceMaterial": "Pano01",
+      "targetMaterial": "gold-band",
+      "label": "door leaf",
+      "sourcePrimitiveTriangles": 104,
+      "keptTriangles": 104,
+      "radialOffset": null,
+      "components": null
+    },
+    {
+      "node": "Group_006",
+      "sourceMaterial": "kabah0000",
+      "targetMaterial": "gold-band",
+      "label": "door panel overlay",
+      "sourcePrimitiveTriangles": 4,
+      "keptTriangles": 4,
+      "radialOffset": null,
+      "components": null
+    },
+    {
+      "node": "Group_003",
+      "sourceMaterial": "Stone_Tile_Squares",
+      "targetMaterial": "marble-base",
+      "label": "door threshold",
+      "sourcePrimitiveTriangles": 5,
+      "keptTriangles": 5,
+      "radialOffset": null,
+      "components": null
+    },
+    {
+      "node": "Group_001",
+      "sourceMaterial": "Stone_Vein_Gray",
+      "targetMaterial": "marble-base",
+      "label": "plinth slab",
+      "sourcePrimitiveTriangles": 204,
+      "keptTriangles": 204,
+      "radialOffset": null,
+      "components": null
+    },
+    {
+      "node": "Group_001",
+      "sourceMaterial": "duvartugla",
+      "targetMaterial": "marble-base",
+      "label": "plinth top sheet",
+      "sourcePrimitiveTriangles": 2,
+      "keptTriangles": 2,
+      "radialOffset": null,
+      "components": null
+    },
+    {
+      "node": "Group_001",
+      "sourceMaterial": "<Concrete walk>",
+      "targetMaterial": "marble-base",
+      "label": "plinth steps",
+      "sourcePrimitiveTriangles": 53,
+      "keptTriangles": 53,
+      "radialOffset": null,
+      "components": null
+    },
+    {
+      "node": "Group_003",
+      "sourceMaterial": "Stone_Vein_Gray",
+      "targetMaterial": "marble-base",
+      "label": "Hateem semicircular wall",
+      "sourcePrimitiveTriangles": 1292,
+      "keptTriangles": 620,
+      "radialOffset": null,
+      "components": [
+        {
+          "tris": 620,
+          "min": [
+            -9.38,
+            0,
+            -11
+          ],
+          "max": [
+            1.76,
+            1.12,
+            -1.18
+          ]
+        }
+      ]
+    },
+    {
+      "node": "Group_003",
+      "sourceMaterial": "duvartugla",
+      "targetMaterial": "marble-base",
+      "label": "Hateem floor slab",
+      "sourcePrimitiveTriangles": 752,
+      "keptTriangles": 24,
+      "radialOffset": null,
+      "components": [
+        {
+          "tris": 24,
+          "min": [
+            -9.32,
+            0,
+            -10.95
+          ],
+          "max": [
+            1.69,
+            0,
+            -1.26
+          ]
+        }
+      ]
+    },
+    {
+      "node": "Group_003",
+      "sourceMaterial": "Color_002",
+      "targetMaterial": "roof-stone",
+      "label": "roof panels",
+      "sourcePrimitiveTriangles": 616,
+      "keptTriangles": 616,
+      "radialOffset": null,
+      "components": null
+    },
+    {
+      "node": "Group_003",
+      "sourceMaterial": "<Concrete walk>",
+      "targetMaterial": "roof-stone",
+      "label": "roof deck",
+      "sourcePrimitiveTriangles": 1035,
+      "keptTriangles": 1035,
+      "radialOffset": null,
+      "components": null
+    },
+    {
+      "node": "Group_037",
+      "sourceMaterial": "Wood_Grain_Light",
+      "targetMaterial": "roof-stone",
+      "label": "roof rim/beams",
+      "sourcePrimitiveTriangles": 478,
+      "keptTriangles": 478,
+      "radialOffset": null,
+      "components": null
+    },
+    {
+      "node": "(generated reconstruction trim)",
+      "sourceMaterial": null,
+      "targetMaterial": "gold-band",
+      "label": "plain gold Hizam-style exterior belt (self-authored; no inscription/emblem)",
+      "sourcePrimitiveTriangles": 0,
+      "keptTriangles": 8,
+      "radialOffset": 0.03,
+      "components": [
+        {
+          "tris": 8,
+          "min": [
+            -5.74,
+            7,
+            -4.36
+          ],
+          "max": [
+            8.15,
+            7.44,
+            10.14
+          ]
+        }
+      ]
+    }
+  ],
+  "unmatchedRules": [],
+  "fixtureLabelsAtRuntime": "normalize to targetHeight from manifest; static; 0 animations; 0 skins"
+}

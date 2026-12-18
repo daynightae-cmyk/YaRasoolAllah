@@ -1,0 +1,256 @@
+{
+  "generatedAt": "2026-12-18T18:24:30.758Z",
+  "base": "http://127.0.0.1:3205",
+  "scenes": 1,
+  "ok": 1,
+  "failed": [],
+  "totalGlbOk": 16,
+  "totalGlbRequested": 16,
+  "results": [
+    {
+      "sceneId": "makkah-fath",
+      "ok": true,
+      "error": null,
+      "elapsedMs": 17801,
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "0.85",
+        "threeAdaptiveScale": "0.85",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "3",
+        "worldRoadLength": "294",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingProps": "26/26",
+        "worldDetailCount": "1107",
+        "worldDetailBreakdown": "704:295:108",
+        "worldLandmarkInteractions": "8",
+        "worldLandmarkGenerated": "3",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "70.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-makkah-fath",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "83",
+        "worldAmbientVisible": "83",
+        "worldAmbientFallbacks": "83",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "331",
+        "worldAmbientFrameMs": "69.02",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "47",
+        "worldPopulationAnimals": "36",
+        "worldPopulationDistant": "26",
+        "worldPopulationDistantId": "DISTANT_FATH",
+        "worldAudioBed": "aud.bed.wind_town",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "makkah-fath",
+        "worldEnvPhase": "afternoon",
+        "worldEnvHour": "15.42",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "5.54",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "34.5",
+        "worldEnvVisibility": "165",
+        "worldEnvSunElevation": "30.8",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "المدينة تتنفس بهدوء",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "70.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoLat": "21.421868",
+        "worldGeoLng": "39.826200",
+        "worldGeoPrecision": "city",
+        "worldLivingPropsFailed": "0"
+      },
+      "scene": {
+        "sceneId": null,
+        "player": {
+          "x": 0,
+          "y": 1.64,
+          "z": 70,
+          "yaw": 0
+        },
+        "ambientStats": {
+          "humans": 47,
+          "horses": 7,
+          "camels": 11,
+          "otherAnimals": 18,
+          "activeEntities": 83,
+          "visibleEntities": 83,
+          "animatedEntities": 5,
+          "drawCalls": 331,
+          "triangles": 590390,
+          "fps": 14.488358708880492,
+          "frameTimeMs": 69.02093053418537,
+          "activeAnimationMixers": 0,
+          "qualityTier": "medium",
+          "assetFailures": 0,
+          "paused": false,
+          "reducedMotion": false,
+          "activePresets": [
+            "market"
+          ],
+          "developmentFallbacks": 83,
+          "policy": "anonymous-contextual",
+          "distantGatheringSilhouettes": 26,
+          "distantGatheringId": "DISTANT_FATH"
+        }
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 41107,
+          "method": "GET"
+        },
+        "glbRequested": 16,
+        "glbOk": 16,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200,
+            "bytes": 92940,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/animals/donkey.glb",
+            "status": 200,
+            "bytes": 74836,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/animals/goat.glb",
+            "status": 200,
+            "bytes": 135752,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200,
+            "bytes": 85072,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200,
+            "bytes": 104912,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200,
+            "bytes": 268508,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200,
+            "bytes": 240708,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+            "status": 200,
+            "bytes": 379820,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+            "status": 200,
+            "bytes": 81500,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+            "status": 200,
+            "bytes": 153600,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200,
+            "bytes": 9476,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200,
+            "bytes": 38824,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+            "status": 200,
+            "bytes": 474956,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+            "status": 200,
+            "bytes": 199492,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200,
+            "bytes": 6904,
+            "method": "GET"
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200,
+            "bytes": 308896,
+            "method": "GET"
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "shot": "docs/evidence/witness-eye-20261218/living-world-reconciliation/before/makkah-fath-desktop.png"
+    }
+  ]
+}

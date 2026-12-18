@@ -1,0 +1,554 @@
+[
+  {
+    "name": "BİSMİLLAHİRRAHMA_001",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_069_1",
+    "parent": "Group_069",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_069_2",
+    "parent": "Group_069",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_069_3",
+    "parent": "Group_069",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_069_4",
+    "parent": "Group_069",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_069_5",
+    "parent": "Group_069",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_068",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_067",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_066",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_065",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_063",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Vasfi_Beyhan_Ece_001",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_061_1",
+    "parent": "Group_061",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_061_2",
+    "parent": "Group_061",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "capital_017",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "capital_015",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "base#1_003",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "capital_013",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_060",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_058",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_057_1",
+    "parent": "Group_057",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_057_2",
+    "parent": "Group_057",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_055_1",
+    "parent": "Group_055",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_055_2",
+    "parent": "Group_055",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_055_3",
+    "parent": "Group_055",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_055_4",
+    "parent": "Group_055",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_054",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "capital_011",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "capital_009",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "base#1_002",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "capital_007",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_053",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_051",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_050_1",
+    "parent": "Group_050",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_050_2",
+    "parent": "Group_050",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_048_1",
+    "parent": "Group_048",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_048_2",
+    "parent": "Group_048",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_048_3",
+    "parent": "Group_048",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_048_4",
+    "parent": "Group_048",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_047",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_046",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "capital_005",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "capital_003",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "base#1_001",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "capital_001",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_045",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_043",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_042_1",
+    "parent": "Group_042",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_042_2",
+    "parent": "Group_042",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_040_1",
+    "parent": "Group_040",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_040_2",
+    "parent": "Group_040",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_040_3",
+    "parent": "Group_040",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_040_4",
+    "parent": "Group_040",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_039",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_037_1",
+    "parent": "Group_037",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_037_2",
+    "parent": "Group_037",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_035",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_033",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_031",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_029",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_027",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_025",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_023",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_021",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_019",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_017",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_015",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_013",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_011",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_009",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_007",
+    "parent": "Node0",
+    "parentType": "Object3D",
+    "visible": true
+  },
+  {
+    "name": "Group_006_1",
+    "parent": "Group_006",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_006_2",
+    "parent": "Group_006",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_006_3",
+    "parent": "Group_006",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_1",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_2",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_3",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_4",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_5",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_6",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_7",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_8",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_9",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_10",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_11",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_12",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_003_13",
+    "parent": "Group_003",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_001_1",
+    "parent": "Group_001",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_001_2",
+    "parent": "Group_001",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_001_3",
+    "parent": "Group_001",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_001_4",
+    "parent": "Group_001",
+    "parentType": "Group",
+    "visible": true
+  },
+  {
+    "name": "Group_001_5",
+    "parent": "Group_001",
+    "parentType": "Group",
+    "visible": true
+  }
+]

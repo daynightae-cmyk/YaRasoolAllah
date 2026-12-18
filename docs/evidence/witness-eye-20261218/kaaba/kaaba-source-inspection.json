@@ -1,0 +1,2230 @@
+{
+  "generatedAt": "2026-12-18T18:14:26.758Z",
+  "viewer": "http://127.0.0.1:3199/",
+  "model": "/glb/3d-model.glb",
+  "info": {
+    "ok": true,
+    "loadMs": 535,
+    "meshes": 92,
+    "skinnedMeshes": 0,
+    "triangles": 127175,
+    "materials": 29,
+    "textures": 0,
+    "animations": 0,
+    "animation": null,
+    "bounds": {
+      "min": [
+        -11.538,
+        0,
+        -13.138
+      ],
+      "max": [
+        11.538,
+        10.025,
+        13.138
+      ],
+      "size": [
+        23.076,
+        10.025,
+        26.276
+      ]
+    },
+    "childNames": [
+      "Node0"
+    ]
+  },
+  "detail": {
+    "meshNodes": 92,
+    "totalTris": 127175,
+    "byMaterial": {
+      "Color_G01": {
+        "meshes": 1,
+        "tris": 1740
+      },
+      "11103_PE088356_S4": {
+        "meshes": 1,
+        "tris": 188
+      },
+      "Color_D01": {
+        "meshes": 1,
+        "tris": 110
+      },
+      "hkashd": {
+        "meshes": 1,
+        "tris": 122
+      },
+      "skp_front_default": {
+        "meshes": 6,
+        "tris": 2267
+      },
+      "Metal Panel": {
+        "meshes": 1,
+        "tris": 16
+      },
+      "Hacerulesved2": {
+        "meshes": 1,
+        "tris": 8972
+      },
+      "Stone_Vein_Gray": {
+        "meshes": 11,
+        "tris": 5273
+      },
+      "duvarkumas1": {
+        "meshes": 2,
+        "tris": 99
+      },
+      "duvartugla": {
+        "meshes": 3,
+        "tris": 760
+      },
+      "sutundesen": {
+        "meshes": 23,
+        "tris": 35641
+      },
+      "Color_D10": {
+        "meshes": 12,
+        "tris": 16260
+      },
+      "Stone_Brushed_Khaki": {
+        "meshes": 4,
+        "tris": 3559
+      },
+      "Wood_Grain_Light": {
+        "meshes": 2,
+        "tris": 638
+      },
+      "Stone_Sandstone_Rectangle": {
+        "meshes": 2,
+        "tris": 1325
+      },
+      "Metal_Panel": {
+        "meshes": 3,
+        "tris": 15900
+      },
+      "Metal_Rough": {
+        "meshes": 3,
+        "tris": 15900
+      },
+      "Metal_Seamed": {
+        "meshes": 3,
+        "tris": 15900
+      },
+      "Pano01": {
+        "meshes": 1,
+        "tris": 104
+      },
+      "kabah0000": {
+        "meshes": 1,
+        "tris": 4
+      },
+      "Color_002": {
+        "meshes": 1,
+        "tris": 616
+      },
+      "Color_009": {
+        "meshes": 1,
+        "tris": 233
+      },
+      "<Concrete walk>": {
+        "meshes": 2,
+        "tris": 1088
+      },
+      "Fencing_Chain_Link": {
+        "meshes": 1,
+        "tris": 64
+      },
+      "kabah0001": {
+        "meshes": 1,
+        "tris": 26
+      },
+      "[Stone_Brushed_Khaki]1": {
+        "meshes": 1,
+        "tris": 103
+      },
+      "Stone_Tile_Squares": {
+        "meshes": 1,
+        "tris": 5
+      },
+      "Material #47": {
+        "meshes": 1,
+        "tris": 260
+      },
+      "kapı1": {
+        "meshes": 1,
+        "tris": 2
+      }
+    },
+    "nodes": [
+      {
+        "node": "Group_063",
+        "parent": "Node0",
+        "tris": 8972,
+        "material": "Hacerulesved2",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            7.88,
+            1.2,
+            4.52
+          ],
+          "max": [
+            8.28,
+            1.98,
+            5.18
+          ]
+        }
+      },
+      {
+        "node": "Group_033",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.91,
+            5.71,
+            -0.63
+          ],
+          "max": [
+            -0.35,
+            6.97,
+            -0.07
+          ]
+        }
+      },
+      {
+        "node": "Group_031",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "Metal_Panel",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -1.23,
+            5.98,
+            -1.21
+          ],
+          "max": [
+            -0.67,
+            7,
+            -0.65
+          ]
+        }
+      },
+      {
+        "node": "Group_029",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "Metal_Rough",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.28,
+            5.96,
+            1.29
+          ],
+          "max": [
+            0.84,
+            6.98,
+            1.85
+          ]
+        }
+      },
+      {
+        "node": "Group_027",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "Metal_Panel",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.17,
+            6.41,
+            1.07
+          ],
+          "max": [
+            0.59,
+            6.96,
+            1.49
+          ]
+        }
+      },
+      {
+        "node": "Group_025",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "Metal_Seamed",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.07,
+            6.23,
+            0.9
+          ],
+          "max": [
+            0.35,
+            6.97,
+            1.17
+          ]
+        }
+      },
+      {
+        "node": "Group_023",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.6,
+            5.69,
+            1.88
+          ],
+          "max": [
+            1.16,
+            6.96,
+            2.44
+          ]
+        }
+      },
+      {
+        "node": "Group_021",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "Metal_Panel",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            3.17,
+            6.4,
+            6.1
+          ],
+          "max": [
+            3.58,
+            6.95,
+            6.52
+          ]
+        }
+      },
+      {
+        "node": "Group_019",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.89,
+            5.71,
+            5.67
+          ],
+          "max": [
+            3.45,
+            6.97,
+            6.23
+          ]
+        }
+      },
+      {
+        "node": "Group_017",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "Metal_Rough",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.19,
+            6.4,
+            4.5
+          ],
+          "max": [
+            2.61,
+            6.95,
+            4.92
+          ]
+        }
+      },
+      {
+        "node": "Group_015",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.32,
+            6.22,
+            3.03
+          ],
+          "max": [
+            1.6,
+            6.95,
+            3.31
+          ]
+        }
+      },
+      {
+        "node": "Group_013",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "Metal_Seamed",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.42,
+            6.39,
+            3.2
+          ],
+          "max": [
+            1.84,
+            6.94,
+            3.62
+          ]
+        }
+      },
+      {
+        "node": "Group_011",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "Metal_Seamed",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            3.47,
+            6.23,
+            6.55
+          ],
+          "max": [
+            3.75,
+            6.96,
+            6.83
+          ]
+        }
+      },
+      {
+        "node": "Group_009",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "Metal_Rough",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.53,
+            5.95,
+            3.42
+          ],
+          "max": [
+            2.09,
+            6.96,
+            3.98
+          ]
+        }
+      },
+      {
+        "node": "Group_007",
+        "parent": "Node0",
+        "tris": 5300,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.85,
+            5.68,
+            4.01
+          ],
+          "max": [
+            2.41,
+            6.94,
+            4.57
+          ]
+        }
+      },
+      {
+        "node": "Group_058",
+        "parent": "Node0",
+        "tris": 4200,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.61,
+            2.87,
+            -0.08
+          ],
+          "max": [
+            0.06,
+            3.91,
+            0.59
+          ]
+        }
+      },
+      {
+        "node": "Group_051",
+        "parent": "Node0",
+        "tris": 4200,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.88,
+            2.87,
+            2.39
+          ],
+          "max": [
+            1.56,
+            3.91,
+            3.06
+          ]
+        }
+      },
+      {
+        "node": "Group_043",
+        "parent": "Node0",
+        "tris": 4200,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.39,
+            2.87,
+            4.85
+          ],
+          "max": [
+            3.07,
+            3.91,
+            5.53
+          ]
+        }
+      },
+      {
+        "node": "Group_003_4",
+        "parent": "Group_003",
+        "tris": 3106,
+        "material": "Stone_Brushed_Khaki",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Vasfi_Beyhan_Ece_001",
+        "parent": "Node0",
+        "tris": 3046,
+        "material": "Stone_Vein_Gray",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.19,
+            2.24,
+            2.47
+          ],
+          "max": [
+            1.19,
+            2.24,
+            2.47
+          ]
+        }
+      },
+      {
+        "node": "Group_060",
+        "parent": "Node0",
+        "tris": 1770,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.7,
+            3.88,
+            -0.18
+          ],
+          "max": [
+            0.15,
+            3.95,
+            0.68
+          ]
+        }
+      },
+      {
+        "node": "Group_053",
+        "parent": "Node0",
+        "tris": 1770,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.8,
+            3.88,
+            2.3
+          ],
+          "max": [
+            1.65,
+            3.95,
+            3.15
+          ]
+        }
+      },
+      {
+        "node": "Group_045",
+        "parent": "Node0",
+        "tris": 1770,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.31,
+            3.88,
+            4.76
+          ],
+          "max": [
+            3.16,
+            3.95,
+            5.61
+          ]
+        }
+      },
+      {
+        "node": "BİSMİLLAHİRRAHMA_001",
+        "parent": "Node0",
+        "tris": 1740,
+        "material": "Color_G01",
+        "materialColor": "#00ff00",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            6.17,
+            3.52,
+            2.49
+          ],
+          "max": [
+            6.38,
+            3.54,
+            2.83
+          ]
+        }
+      },
+      {
+        "node": "Group_001_1",
+        "parent": "Group_001",
+        "tris": 1317,
+        "material": "skp_front_default",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -9.11,
+            0,
+            -7.38
+          ],
+          "max": [
+            11.54,
+            5.81,
+            13.14
+          ]
+        }
+      },
+      {
+        "node": "Group_003_1",
+        "parent": "Group_003",
+        "tris": 1292,
+        "material": "Stone_Vein_Gray",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Group_054",
+        "parent": "Node0",
+        "tris": 1100,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.78,
+            2.69,
+            -0.24
+          ],
+          "max": [
+            0.23,
+            2.77,
+            0.8
+          ]
+        }
+      },
+      {
+        "node": "Group_047",
+        "parent": "Node0",
+        "tris": 1100,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.71,
+            2.69,
+            2.23
+          ],
+          "max": [
+            1.73,
+            2.77,
+            3.27
+          ]
+        }
+      },
+      {
+        "node": "Group_039",
+        "parent": "Node0",
+        "tris": 1100,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.22,
+            2.69,
+            4.69
+          ],
+          "max": [
+            3.24,
+            2.77,
+            5.74
+          ]
+        }
+      },
+      {
+        "node": "Group_003_8",
+        "parent": "Group_003",
+        "tris": 1035,
+        "material": "<Concrete walk>",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Group_003_3",
+        "parent": "Group_003",
+        "tris": 752,
+        "material": "duvartugla",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Group_055_2",
+        "parent": "Group_055",
+        "tris": 737,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.9,
+            2.24,
+            -0.36
+          ],
+          "max": [
+            0.34,
+            2.7,
+            0.92
+          ]
+        }
+      },
+      {
+        "node": "Group_048_2",
+        "parent": "Group_048",
+        "tris": 737,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.6,
+            2.24,
+            2.12
+          ],
+          "max": [
+            1.83,
+            2.7,
+            3.4
+          ]
+        }
+      },
+      {
+        "node": "Group_040_2",
+        "parent": "Group_040",
+        "tris": 737,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.11,
+            2.24,
+            4.58
+          ],
+          "max": [
+            3.35,
+            2.7,
+            5.86
+          ]
+        }
+      },
+      {
+        "node": "Group_035",
+        "parent": "Node0",
+        "tris": 676,
+        "material": "Stone_Sandstone_Rectangle",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.26,
+            2.16,
+            -3
+          ],
+          "max": [
+            2.67,
+            9.06,
+            -0.82
+          ]
+        }
+      },
+      {
+        "node": "Group_003_5",
+        "parent": "Group_003",
+        "tris": 649,
+        "material": "Stone_Sandstone_Rectangle",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Group_003_6",
+        "parent": "Group_003",
+        "tris": 616,
+        "material": "Color_002",
+        "materialColor": "#c6c6c6",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Group_037_2",
+        "parent": "Group_037",
+        "tris": 478,
+        "material": "Wood_Grain_Light",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -4.64,
+            8.69,
+            -3.32
+          ],
+          "max": [
+            7.13,
+            9.16,
+            9.03
+          ]
+        }
+      },
+      {
+        "node": "Group_068",
+        "parent": "Node0",
+        "tris": 277,
+        "material": "skp_front_default",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.63,
+            2.24,
+            4.13
+          ],
+          "max": [
+            1.91,
+            3.77,
+            4.71
+          ]
+        }
+      },
+      {
+        "node": "Group_067",
+        "parent": "Node0",
+        "tris": 277,
+        "material": "skp_front_default",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.62,
+            2.24,
+            4.13
+          ],
+          "max": [
+            1.9,
+            3.77,
+            4.71
+          ]
+        }
+      },
+      {
+        "node": "Group_003_13",
+        "parent": "Group_003",
+        "tris": 260,
+        "material": "Material #47",
+        "materialColor": "#969696",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "base#1_003",
+        "parent": "Node0",
+        "tris": 258,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.74,
+            2.77,
+            -0.21
+          ],
+          "max": [
+            0.19,
+            2.78,
+            0.72
+          ]
+        }
+      },
+      {
+        "node": "base#1_002",
+        "parent": "Node0",
+        "tris": 258,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.75,
+            2.77,
+            2.26
+          ],
+          "max": [
+            1.68,
+            2.78,
+            3.2
+          ]
+        }
+      },
+      {
+        "node": "base#1_001",
+        "parent": "Node0",
+        "tris": 258,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.26,
+            2.77,
+            4.73
+          ],
+          "max": [
+            3.2,
+            2.78,
+            5.66
+          ]
+        }
+      },
+      {
+        "node": "Group_003_7",
+        "parent": "Group_003",
+        "tris": 233,
+        "material": "Color_009",
+        "materialColor": "#000000",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Group_055_1",
+        "parent": "Group_055",
+        "tris": 218,
+        "material": "Stone_Vein_Gray",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.9,
+            2.24,
+            -0.36
+          ],
+          "max": [
+            0.34,
+            2.7,
+            0.92
+          ]
+        }
+      },
+      {
+        "node": "Group_048_1",
+        "parent": "Group_048",
+        "tris": 218,
+        "material": "Stone_Vein_Gray",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.6,
+            2.24,
+            2.12
+          ],
+          "max": [
+            1.83,
+            2.7,
+            3.4
+          ]
+        }
+      },
+      {
+        "node": "Group_040_1",
+        "parent": "Group_040",
+        "tris": 218,
+        "material": "Stone_Vein_Gray",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.11,
+            2.24,
+            4.58
+          ],
+          "max": [
+            3.35,
+            2.7,
+            5.86
+          ]
+        }
+      },
+      {
+        "node": "Group_001_2",
+        "parent": "Group_001",
+        "tris": 204,
+        "material": "Stone_Vein_Gray",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -9.11,
+            0,
+            -7.38
+          ],
+          "max": [
+            11.54,
+            5.81,
+            13.14
+          ]
+        }
+      },
+      {
+        "node": "Group_066",
+        "parent": "Node0",
+        "tris": 189,
+        "material": "skp_front_default",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.27,
+            2.22,
+            1.76
+          ],
+          "max": [
+            0.56,
+            3.76,
+            2.36
+          ]
+        }
+      },
+      {
+        "node": "Group_065",
+        "parent": "Node0",
+        "tris": 189,
+        "material": "skp_front_default",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.27,
+            2.22,
+            1.76
+          ],
+          "max": [
+            0.56,
+            3.76,
+            2.36
+          ]
+        }
+      },
+      {
+        "node": "Group_069_1",
+        "parent": "Group_069",
+        "tris": 188,
+        "material": "11103_PE088356_S4",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.82,
+            2.24,
+            3.78
+          ],
+          "max": [
+            2.64,
+            3.02,
+            4.69
+          ]
+        }
+      },
+      {
+        "node": "Group_046",
+        "parent": "Node0",
+        "tris": 160,
+        "material": "Wood_Grain_Light",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -4.64,
+            8.87,
+            -3.32
+          ],
+          "max": [
+            7.12,
+            8.91,
+            9.02
+          ]
+        }
+      },
+      {
+        "node": "Group_055_4",
+        "parent": "Group_055",
+        "tris": 151,
+        "material": "Stone_Brushed_Khaki",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.9,
+            2.24,
+            -0.36
+          ],
+          "max": [
+            0.34,
+            2.7,
+            0.92
+          ]
+        }
+      },
+      {
+        "node": "Group_048_4",
+        "parent": "Group_048",
+        "tris": 151,
+        "material": "Stone_Brushed_Khaki",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.6,
+            2.24,
+            2.12
+          ],
+          "max": [
+            1.83,
+            2.7,
+            3.4
+          ]
+        }
+      },
+      {
+        "node": "Group_040_4",
+        "parent": "Group_040",
+        "tris": 151,
+        "material": "Stone_Brushed_Khaki",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.11,
+            2.24,
+            4.58
+          ],
+          "max": [
+            3.35,
+            2.7,
+            5.86
+          ]
+        }
+      },
+      {
+        "node": "Group_069_3",
+        "parent": "Group_069",
+        "tris": 122,
+        "material": "hkashd",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.82,
+            2.24,
+            3.78
+          ],
+          "max": [
+            2.64,
+            3.02,
+            4.69
+          ]
+        }
+      },
+      {
+        "node": "Group_069_2",
+        "parent": "Group_069",
+        "tris": 110,
+        "material": "Color_D01",
+        "materialColor": "#7f5f00",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.82,
+            2.24,
+            3.78
+          ],
+          "max": [
+            2.64,
+            3.02,
+            4.69
+          ]
+        }
+      },
+      {
+        "node": "Group_006_2",
+        "parent": "Group_006",
+        "tris": 104,
+        "material": "Pano01",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            6.15,
+            1.96,
+            1.67
+          ],
+          "max": [
+            7.11,
+            6.76,
+            3.22
+          ]
+        }
+      },
+      {
+        "node": "Group_003_11",
+        "parent": "Group_003",
+        "tris": 103,
+        "material": "[Stone_Brushed_Khaki]1",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Group_061_1",
+        "parent": "Group_061",
+        "tris": 96,
+        "material": "duvarkumas1",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -6.91,
+            6.48,
+            -5.09
+          ],
+          "max": [
+            9.19,
+            9.14,
+            10.82
+          ]
+        }
+      },
+      {
+        "node": "capital_017",
+        "parent": "Node0",
+        "tris": 94,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.56,
+            6.9,
+            -0.05
+          ],
+          "max": [
+            0.04,
+            6.98,
+            0.55
+          ]
+        }
+      },
+      {
+        "node": "capital_015",
+        "parent": "Node0",
+        "tris": 94,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.65,
+            2.78,
+            -0.12
+          ],
+          "max": [
+            0.1,
+            2.87,
+            0.63
+          ]
+        }
+      },
+      {
+        "node": "capital_013",
+        "parent": "Node0",
+        "tris": 94,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.61,
+            3.95,
+            -0.09
+          ],
+          "max": [
+            0.07,
+            4.03,
+            0.59
+          ]
+        }
+      },
+      {
+        "node": "capital_011",
+        "parent": "Node0",
+        "tris": 94,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.93,
+            6.9,
+            2.42
+          ],
+          "max": [
+            1.54,
+            6.98,
+            3.02
+          ]
+        }
+      },
+      {
+        "node": "capital_009",
+        "parent": "Node0",
+        "tris": 94,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.85,
+            2.78,
+            2.35
+          ],
+          "max": [
+            1.59,
+            2.87,
+            3.1
+          ]
+        }
+      },
+      {
+        "node": "capital_007",
+        "parent": "Node0",
+        "tris": 94,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.88,
+            3.95,
+            2.38
+          ],
+          "max": [
+            1.56,
+            4.03,
+            3.06
+          ]
+        }
+      },
+      {
+        "node": "capital_005",
+        "parent": "Node0",
+        "tris": 94,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.45,
+            6.9,
+            4.88
+          ],
+          "max": [
+            3.05,
+            6.98,
+            5.48
+          ]
+        }
+      },
+      {
+        "node": "capital_003",
+        "parent": "Node0",
+        "tris": 94,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.36,
+            2.78,
+            4.82
+          ],
+          "max": [
+            3.11,
+            2.87,
+            5.57
+          ]
+        }
+      },
+      {
+        "node": "capital_001",
+        "parent": "Node0",
+        "tris": 94,
+        "material": "sutundesen",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.39,
+            3.95,
+            4.85
+          ],
+          "max": [
+            3.07,
+            4.03,
+            5.53
+          ]
+        }
+      },
+      {
+        "node": "Group_057_2",
+        "parent": "Group_057",
+        "tris": 70,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.53,
+            4.03,
+            -0.02
+          ],
+          "max": [
+            0.01,
+            8.71,
+            0.52
+          ]
+        }
+      },
+      {
+        "node": "Group_050_2",
+        "parent": "Group_050",
+        "tris": 70,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.97,
+            4.03,
+            2.46
+          ],
+          "max": [
+            1.51,
+            8.71,
+            2.99
+          ]
+        }
+      },
+      {
+        "node": "Group_042_2",
+        "parent": "Group_042",
+        "tris": 70,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.48,
+            4.03,
+            4.92
+          ],
+          "max": [
+            3.02,
+            8.71,
+            5.46
+          ]
+        }
+      },
+      {
+        "node": "Group_003_9",
+        "parent": "Group_003",
+        "tris": 64,
+        "material": "Fencing_Chain_Link",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Group_001_4",
+        "parent": "Group_001",
+        "tris": 53,
+        "material": "<Concrete walk>",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -9.11,
+            0,
+            -7.38
+          ],
+          "max": [
+            11.54,
+            5.81,
+            13.14
+          ]
+        }
+      },
+      {
+        "node": "Group_055_3",
+        "parent": "Group_055",
+        "tris": 50,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.9,
+            2.24,
+            -0.36
+          ],
+          "max": [
+            0.34,
+            2.7,
+            0.92
+          ]
+        }
+      },
+      {
+        "node": "Group_048_3",
+        "parent": "Group_048",
+        "tris": 50,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.6,
+            2.24,
+            2.12
+          ],
+          "max": [
+            1.83,
+            2.7,
+            3.4
+          ]
+        }
+      },
+      {
+        "node": "Group_040_3",
+        "parent": "Group_040",
+        "tris": 50,
+        "material": "Color_D10",
+        "materialColor": "#5b3720",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.11,
+            2.24,
+            4.58
+          ],
+          "max": [
+            3.35,
+            2.7,
+            5.86
+          ]
+        }
+      },
+      {
+        "node": "Group_003_10",
+        "parent": "Group_003",
+        "tris": 26,
+        "material": "kabah0001",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Group_057_1",
+        "parent": "Group_057",
+        "tris": 22,
+        "material": "Stone_Vein_Gray",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -0.53,
+            4.03,
+            -0.02
+          ],
+          "max": [
+            0.01,
+            8.71,
+            0.52
+          ]
+        }
+      },
+      {
+        "node": "Group_050_1",
+        "parent": "Group_050",
+        "tris": 22,
+        "material": "Stone_Vein_Gray",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            0.97,
+            4.03,
+            2.46
+          ],
+          "max": [
+            1.51,
+            8.71,
+            2.99
+          ]
+        }
+      },
+      {
+        "node": "Group_042_1",
+        "parent": "Group_042",
+        "tris": 22,
+        "material": "Stone_Vein_Gray",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            2.48,
+            4.03,
+            4.92
+          ],
+          "max": [
+            3.02,
+            8.71,
+            5.46
+          ]
+        }
+      },
+      {
+        "node": "Group_069_4",
+        "parent": "Group_069",
+        "tris": 18,
+        "material": "skp_front_default",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.82,
+            2.24,
+            3.78
+          ],
+          "max": [
+            2.64,
+            3.02,
+            4.69
+          ]
+        }
+      },
+      {
+        "node": "Group_069_5",
+        "parent": "Group_069",
+        "tris": 16,
+        "material": "Metal Panel",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            1.82,
+            2.24,
+            3.78
+          ],
+          "max": [
+            2.64,
+            3.02,
+            4.69
+          ]
+        }
+      },
+      {
+        "node": "Group_037_1",
+        "parent": "Group_037",
+        "tris": 10,
+        "material": "Stone_Vein_Gray",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -4.64,
+            8.69,
+            -3.32
+          ],
+          "max": [
+            7.13,
+            9.16,
+            9.03
+          ]
+        }
+      },
+      {
+        "node": "Group_061_2",
+        "parent": "Group_061",
+        "tris": 6,
+        "material": "duvartugla",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -6.91,
+            6.48,
+            -5.09
+          ],
+          "max": [
+            9.19,
+            9.14,
+            10.82
+          ]
+        }
+      },
+      {
+        "node": "Group_003_12",
+        "parent": "Group_003",
+        "tris": 5,
+        "material": "Stone_Tile_Squares",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Group_006_3",
+        "parent": "Group_006",
+        "tris": 4,
+        "material": "kabah0000",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            6.15,
+            1.96,
+            1.67
+          ],
+          "max": [
+            7.11,
+            6.76,
+            3.22
+          ]
+        }
+      },
+      {
+        "node": "Group_003_2",
+        "parent": "Group_003",
+        "tris": 3,
+        "material": "duvarkumas1",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -11.54,
+            0,
+            -13.14
+          ],
+          "max": [
+            9.02,
+            10.03,
+            10.61
+          ]
+        }
+      },
+      {
+        "node": "Group_001_3",
+        "parent": "Group_001",
+        "tris": 2,
+        "material": "duvartugla",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -9.11,
+            0,
+            -7.38
+          ],
+          "max": [
+            11.54,
+            5.81,
+            13.14
+          ]
+        }
+      },
+      {
+        "node": "Group_001_5",
+        "parent": "Group_001",
+        "tris": 2,
+        "material": "kapı1",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            -9.11,
+            0,
+            -7.38
+          ],
+          "max": [
+            11.54,
+            5.81,
+            13.14
+          ]
+        }
+      },
+      {
+        "node": "Group_006_1",
+        "parent": "Group_006",
+        "tris": 1,
+        "material": "Stone_Vein_Gray",
+        "materialColor": "#ffffff",
+        "map": false,
+        "worldBounds": {
+          "min": [
+            6.15,
+            1.96,
+            1.67
+          ],
+          "max": [
+            7.11,
+            6.76,
+            3.22
+          ]
+        }
+      }
+    ]
+  },
+  "shots": [
+    {
+      "name": "front",
+      "az": 35,
+      "el": 14,
+      "zoom": 1,
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-front.png"
+    },
+    {
+      "name": "side",
+      "az": 140,
+      "el": 18,
+      "zoom": 1,
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-side.png"
+    },
+    {
+      "name": "back",
+      "az": 250,
+      "el": 12,
+      "zoom": 1,
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-back.png"
+    },
+    {
+      "name": "top",
+      "az": 20,
+      "el": 62,
+      "zoom": 1,
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-top.png"
+    },
+    {
+      "name": "close",
+      "az": 35,
+      "el": 8,
+      "zoom": 0.5,
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-close.png"
+    },
+    {
+      "name": "close-side",
+      "az": 120,
+      "el": 10,
+      "zoom": 0.5,
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-close-side.png"
+    },
+    {
+      "name": "opposite",
+      "az": 215,
+      "el": 10,
+      "zoom": 0.7,
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-opposite.png"
+    },
+    {
+      "name": "low",
+      "az": 45,
+      "el": -2,
+      "zoom": 0.75,
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-low.png"
+    }
+  ],
+  "subsetShots": [
+    {
+      "name": "bismillah",
+      "nodes": [
+        "BİSMİLLAHİRRAHMA_001"
+      ],
+      "res": {
+        "found": 1,
+        "size": [
+          0.212,
+          0.024,
+          0.337
+        ],
+        "min": [
+          6.171,
+          3.518,
+          2.491
+        ],
+        "max": [
+          6.383,
+          3.542,
+          2.828
+        ]
+      },
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-detail-bismillah.png"
+    },
+    {
+      "name": "signature",
+      "nodes": [
+        "Vasfi_Beyhan_Ece_001"
+      ],
+      "res": {
+        "found": 1,
+        "size": [
+          0.002,
+          0,
+          0
+        ],
+        "min": [
+          1.19,
+          2.238,
+          2.467
+        ],
+        "max": [
+          1.192,
+          2.238,
+          2.468
+        ]
+      },
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-detail-signature.png"
+    },
+    {
+      "name": "door",
+      "nodes": [
+        "Group_006_1",
+        "Group_006_2",
+        "Group_006_3"
+      ],
+      "res": {
+        "found": 3,
+        "size": [
+          0.968,
+          4.797,
+          1.553
+        ],
+        "min": [
+          6.147,
+          1.962,
+          1.665
+        ],
+        "max": [
+          7.115,
+          6.759,
+          3.219
+        ]
+      },
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-detail-door.png"
+    },
+    {
+      "name": "hateem",
+      "nodes": [
+        "Group_063"
+      ],
+      "res": {
+        "found": 1,
+        "size": [
+          0.4,
+          0.786,
+          0.658
+        ],
+        "min": [
+          7.883,
+          1.196,
+          4.518
+        ],
+        "max": [
+          8.284,
+          1.982,
+          5.175
+        ]
+      },
+      "file": "/docs/evidence/witness-eye-20261218/kaaba/kaaba-source-detail-hateem.png"
+    }
+  ],
+  "consoleLines": [
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] THREE.GLTFLoader: Couldn't load texture 11103_PE088356_S4.jpg",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[error] THREE.GLTFLoader: Couldn't load texture hkashd.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture metal-panel.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Hacerulesved1.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture duvarkumas1.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Stone_Vein_Gray.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture duvartugla.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture sutundesen.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Stone_Brushed_Khaki.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Wood_Grain_Light.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Stone_Sandstone_Rectangle.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Metal_Rough.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Metal_Panel.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Metal_Seamed.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Pano01.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture kabah0000.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Concrete walk.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Fencing_Chain_Link.png",
+    "[error] THREE.GLTFLoader: Couldn't load texture kabah0001.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture kapı8.jpg",
+    "[error] THREE.GLTFLoader: Couldn't load texture Stone_Tile_Squares.jpg"
+  ],
+  "failedRequests": [
+    "HTTP 404 http://127.0.0.1:3199/glb/11103_PE088356_S4.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/hkashd.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/metal-panel.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Hacerulesved1.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/duvarkumas1.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Stone_Vein_Gray.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/duvartugla.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/sutundesen.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Stone_Brushed_Khaki.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Wood_Grain_Light.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Stone_Sandstone_Rectangle.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Metal_Rough.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Metal_Panel.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Metal_Seamed.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Pano01.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/kabah0000.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Concrete%20walk.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Fencing_Chain_Link.png",
+    "HTTP 404 http://127.0.0.1:3199/glb/kabah0001.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/kap%C4%B18.jpg",
+    "HTTP 404 http://127.0.0.1:3199/glb/Stone_Tile_Squares.jpg"
+  ]
+}
