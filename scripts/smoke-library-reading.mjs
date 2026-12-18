@@ -15,7 +15,13 @@ mkdirSync(evidenceDir, { recursive: true });
 
 const chrome = spawn(chromePath, [
   "--headless",
-  "--disable-gpu",
+  // The CI runner has no GPU. Chrome 137+ requires the explicit unsafe
+  // SwiftShader opt-in for software WebGL; without it the home/library 3D
+  // backdrop throws a flood of "WebGL context could not be created" errors
+  // that fail this browser smoke before any reading is checked.
+  "--ignore-gpu-blocklist",
+  "--use-angle=swiftshader",
+  "--enable-unsafe-swiftshader",
   "--no-sandbox",
   "--disable-dev-shm-usage",
   "--no-first-run",
