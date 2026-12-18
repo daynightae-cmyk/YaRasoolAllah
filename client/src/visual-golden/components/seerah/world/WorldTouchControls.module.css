@@ -29,6 +29,14 @@
   user-select: none;
 }
 
+/* On mobile, reserve bottom space for the dock/HUD so the look surface
+   doesn't overlap with the scene selector dock or audio transparency bar. */
+@media (pointer: coarse) {
+  .lookZone {
+    bottom: var(--world-bottom-space, 0px);
+  }
+}
+
 .lookHint {
   position: absolute;
   top: 50%;

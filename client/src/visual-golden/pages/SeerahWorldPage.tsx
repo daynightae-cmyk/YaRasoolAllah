@@ -62,6 +62,20 @@ export function SeerahWorldPage({
     [navigate, navigationContext],
   );
 
+  // Expose the dock clearance to portaled content (WorldTouchControls lookZone).
+  // The worldLayer is portaled to document.body, so we set the variable on :root.
+  useEffect(() => {
+    const isHandset = typeof window !== "undefined" &&
+      window.matchMedia("(pointer: coarse)").matches &&
+      window.innerHeight > window.innerWidth &&
+      window.innerHeight <= 844; // phone-sized portrait
+    const value = isHandset ? "208px" : "0px";
+    document.documentElement.style.setProperty("--world-bottom-space", value);
+    return () => {
+      document.documentElement.style.setProperty("--world-bottom-space", "0px");
+    };
+  }, []);
+
   const requestedSceneId = useMemo(
     () => new URLSearchParams(search).get("scene") ?? DEFAULT_WORLD_SCENE.id,
     [search],
@@ -193,8 +207,13 @@ export function SeerahWorldPage({
    */
   const stage = useMemo(() => liveStageById(new URLSearchParams(search).get("stop")), [search]);
   if (stage) {
+    const stageLayer = (
+      <main className={styles.worldLayer} data-visual="seerah-world-layer" role="main" aria-label={`العالم الحي: ${stage.sceneId}`}>
+        <SeerahStopStage stage={stage} />
+      </main>
+    );
     return (
-      <main
+      <div
         className={styles.page}
         data-visual="seerah-world-page"
         data-scene={stage.sceneId}
@@ -203,13 +222,8 @@ export function SeerahWorldPage({
         lang="ar"
       >
         <div className={styles.stage} aria-hidden="true" />
-        {createPortal(
-          <div className={styles.worldLayer} data-visual="seerah-world-layer">
-            <SeerahStopStage stage={stage} />
-          </div>,
-          document.body,
-        )}
-      </main>
+        {createPortal(stageLayer, document.body)}
+      </div>
     );
   }
 
@@ -217,8 +231,10 @@ export function SeerahWorldPage({
   // (dock, exit) must share that layer so it stacks ABOVE the world instead
   // of being buried under it. Portaled to <body> — no ancestor transform can
   // trap the fixed children, and the shell stays mounted underneath.
+  // A <main> landmark is required for accessibility; the stage branch above
+  // already has one, so we mirror it here for the regular world view.
   const stageLayer = (
-    <div className={styles.worldLayer} data-visual="seerah-world-layer">
+    <main className={styles.worldLayer} data-visual="seerah-world-layer" role="main" aria-label={`العالم الحي: ${scene.nameAr}`}>
       <Suspense
         fallback={
           <div className={styles.loading} data-visual="seerah-world-loading" role="status">
@@ -351,11 +367,11 @@ export function SeerahWorldPage({
           </span>
         </p>
       </nav>
-    </div>
+    </main>
   );
 
   return (
-    <main
+    <div
       className={styles.page}
       data-visual="seerah-world-page"
       data-scene={scene.id}
@@ -366,7 +382,7 @@ export function SeerahWorldPage({
           fixed world layer owns the viewport. */}
       <div className={styles.stage} aria-hidden="true" />
       {createPortal(stageLayer, document.body)}
-    </main>
+    </div>
   );
 }
 

@@ -341,7 +341,13 @@ export function WorldHUD({
       </div>
 
       {/* Witness Eye: honest procedural audio transparency + live layers */}
-      <div className={styles.audioTransparency} data-visual="world-audio-transparency" role="status" aria-live="polite">
+      <div
+        className={styles.audioTransparency}
+        data-visual="world-audio-transparency"
+        role="status"
+        aria-live="polite"
+        aria-label="أصوات بيئية مُولَّدة رقمياً — بلا موسيقى أو كلام أو تلاوة"
+      >
         <span className={styles.audioTransparencyTitle}>
           أصوات بيئية مُولَّدة رقمياً — بلا موسيقى أو كلام أو تلاوة
         </span>

@@ -1,0 +1,1796 @@
+{
+  "generatedAt": "2026-12-18T17:33:09.164Z",
+  "base": "http://127.0.0.1:3205",
+  "gpu": {
+    "webgl": true,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (Intel)"
+  },
+  "protocol": {
+    "browser": "Playwright chromium channel=chrome, headless new mode",
+    "gpuArgs": [
+      "--ignore-gpu-blocklist",
+      "--use-angle=d3d11",
+      "--enable-gpu",
+      "--no-sandbox"
+    ],
+    "softwareRenderingAllowed": false,
+    "inputs": "Playwright keyboard/mouse for desktop; CDP Input.dispatchTouchEvent + touchscreen.tap for real touch sequences on phone",
+    "axe": "@axe-core/playwright default ruleset"
+  },
+  "desktop": {
+    "ok": true,
+    "url": "http://127.0.0.1:3205/seerah/world?scene=madinah-walk&diag=1",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "hasTouch": false
+    },
+    "semantics": {
+      "html": {
+        "lang": "ar",
+        "dir": "rtl",
+        "title": "يا رسول الله ﷺ"
+      },
+      "root": {
+        "tag": "section",
+        "ariaLabel": "العالم الحي: شوارع المدينة الأولى",
+        "tabIndex": "0",
+        "dataMotion": "full",
+        "dataTier": "balanced",
+        "className": "_world_1w1du_3 _immersive_1w1du_19 "
+      },
+      "hostDataset": {
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced"
+      },
+      "canvas": {
+        "ariaHidden": "true",
+        "width": 1440,
+        "height": 900,
+        "role": null,
+        "tabIndex": null
+      },
+      "activeElement": {
+        "tag": "section",
+        "dataVisual": "living-seerah-world",
+        "role": null,
+        "ariaLabel": "العالم الحي: شوارع المدينة الأولى",
+        "text": "شمال0°شوارع المدينة الأولىحسّ المكانالضحى · صحوحمام المدينة ",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900
+        }
+      },
+      "buttons": [
+        {
+          "text": "",
+          "ariaLabel": "إعادة افتتاح المؤسسة",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 175,
+            "y": 13,
+            "w": 66,
+            "h": 66
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "المفضلةFavorites",
+          "ariaLabel": null,
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 10,
+            "y": 641,
+            "w": 236,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "ملاحظاتيMy Notes",
+          "ariaLabel": null,
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 10,
+            "y": 687,
+            "w": 236,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "مساريLearning Journey",
+          "ariaLabel": null,
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 10,
+            "y": 733,
+            "w": 236,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "ابحث في الأبواب، الكتب، الموضوعات...Ctrl K",
+          "ariaLabel": "ابحث في الأبواب، الكتب، الموضوعات... Ctrl K — فتح مركز البحث والأوامر",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 551,
+            "y": 12,
+            "w": 560,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "",
+          "ariaLabel": "حالة البيانات",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 1120,
+            "y": 12,
+            "w": 44,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "العتمة الهادئة✓",
+          "ariaLabel": null,
+          "ariaPressed": "true",
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 970,
+            "y": 107,
+            "w": 233,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "ورقية فاتحة",
+          "ariaLabel": null,
+          "ariaPressed": "false",
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 970,
+            "y": 154,
+            "w": 233,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "تباين مرتفع",
+          "ariaLabel": null,
+          "ariaPressed": "false",
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 970,
+            "y": 201,
+            "w": 233,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "حسب النظام✓",
+          "ariaLabel": null,
+          "ariaPressed": "true",
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 970,
+            "y": 279,
+            "w": 233,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "حركة مخفّفة",
+          "ariaLabel": null,
+          "ariaPressed": "false",
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 970,
+            "y": 326,
+            "w": 233,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "حركة كاملة",
+          "ariaLabel": null,
+          "ariaPressed": "false",
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 970,
+            "y": 373,
+            "w": 233,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "عربي|EN",
+          "ariaLabel": null,
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 1221,
+            "y": 12,
+            "w": 105,
+            "h": 44
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "المسني",
+          "ariaLabel": "اسأل أنيس",
+          "ariaPressed": null,
+          "ariaExpanded": "false",
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 1300,
+            "y": 550,
+            "w": 132,
+            "h": 132
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "حسّ المكانالضحى · صحو",
+          "ariaLabel": "حسّ المكان",
+          "ariaPressed": null,
+          "ariaExpanded": "true",
+          "type": "button",
+          "inHud": true,
+          "inTouch": false,
+          "rect": {
+            "x": 1249,
+            "y": 211,
+            "w": 162,
+            "h": 19
+          },
+          "sizeOk24": false
+        },
+        {
+          "text": "المحطات",
+          "ariaLabel": "سجل المحطات",
+          "ariaPressed": null,
+          "ariaExpanded": "false",
+          "type": null,
+          "inHud": true,
+          "inTouch": false,
+          "rect": {
+            "x": 204,
+            "y": 16,
+            "w": 91,
+            "h": 37
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "90%",
+          "ariaLabel": "كتم الصوت",
+          "ariaPressed": "false",
+          "ariaExpanded": null,
+          "type": null,
+          "inHud": true,
+          "inTouch": false,
+          "rect": {
+            "x": 114,
+            "y": 16,
+            "w": 82,
+            "h": 37
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "حساسية",
+          "ariaLabel": "وضع الحساسية المنخفضة للصوت",
+          "ariaPressed": "false",
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": true,
+          "inTouch": false,
+          "rect": {
+            "x": 16,
+            "y": 16,
+            "w": 90,
+            "h": 37
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "خروج",
+          "ariaLabel": "الخروج من العالم الحي",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": null,
+          "inHud": true,
+          "inTouch": false,
+          "rect": {
+            "x": 16,
+            "y": 837,
+            "w": 86,
+            "h": 47
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "درب الصحراء ومعسكر القوافل",
+          "ariaLabel": "درب الصحراء ومعسكر القوافل",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 1256,
+            "y": 745,
+            "w": 146,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "وادي بدر",
+          "ariaLabel": "وادي بدر",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 1183,
+            "y": 745,
+            "w": 65,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "جبل أحد",
+          "ariaLabel": "جبل أحد",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 1111,
+            "y": 745,
+            "w": 64,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "الخندق",
+          "ariaLabel": "الخندق",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 1044,
+            "y": 745,
+            "w": 59,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "شوارع المدينة الأولى",
+          "ariaLabel": "شوارع المدينة الأولى (الحالي)",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 902,
+            "y": 745,
+            "w": 134,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "غار حراء",
+          "ariaLabel": "غار حراء",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 831,
+            "y": 745,
+            "w": 64,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "درب الهجرة",
+          "ariaLabel": "درب الهجرة",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 742,
+            "y": 745,
+            "w": 81,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "غزوة خيبر",
+          "ariaLabel": "غزوة خيبر",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 662,
+            "y": 745,
+            "w": 72,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "غزوة حنين",
+          "ariaLabel": "غزوة حنين",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 578,
+            "y": 745,
+            "w": 76,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "غزوة تبوك",
+          "ariaLabel": "غزوة تبوك",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 493,
+            "y": 745,
+            "w": 77,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "فتح مكة",
+          "ariaLabel": "فتح مكة",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 418,
+            "y": 745,
+            "w": 67,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "المولد النبوي",
+          "ariaLabel": "المولد النبوي",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 322,
+            "y": 745,
+            "w": 88,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "الدعوة السرية",
+          "ariaLabel": "الدعوة السرية",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 219,
+            "y": 745,
+            "w": 94,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "حجة الوداع",
+          "ariaLabel": "حجة الوداع",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 134,
+            "y": 745,
+            "w": 77,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "المرض الأخير",
+          "ariaLabel": "المرض الأخير",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 38,
+            "y": 745,
+            "w": 89,
+            "h": 34
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "المدخل",
+          "ariaLabel": "المدخل — شوارع المدينة الأولى",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 838,
+            "y": 793,
+            "w": 63,
+            "h": 31
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "الطريق",
+          "ariaLabel": "الطريق — شوارع المدينة الأولى",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 773,
+            "y": 793,
+            "w": 59,
+            "h": 31
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "المعلم",
+          "ariaLabel": "المعلم — شوارع المدينة الأولى",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 708,
+            "y": 793,
+            "w": 59,
+            "h": 31
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "المشهد المفتوح",
+          "ariaLabel": "المشهد المفتوح — شوارع المدينة الأولى",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 597,
+            "y": 793,
+            "w": 105,
+            "h": 31
+          },
+          "sizeOk24": true
+        },
+        {
+          "text": "الفناء",
+          "ariaLabel": "الفناء — شوارع المدينة الأولى",
+          "ariaPressed": null,
+          "ariaExpanded": null,
+          "type": "button",
+          "inHud": false,
+          "inTouch": false,
+          "rect": {
+            "x": 539,
+            "y": 793,
+            "w": 52,
+            "h": 31
+          },
+          "sizeOk24": true
+        }
+      ],
+      "regions": [
+        {
+          "role": "group",
+          "ariaLabel": "تفضيلات العرض",
+          "ariaLive": null,
+          "dataVisual": null
+        },
+        {
+          "role": "img",
+          "ariaLabel": null,
+          "ariaLive": null,
+          "dataVisual": null
+        },
+        {
+          "role": "region",
+          "ariaLabel": "واجهة العالم الحي",
+          "ariaLive": null,
+          "dataVisual": "world-hud"
+        },
+        {
+          "role": "status",
+          "ariaLabel": null,
+          "ariaLive": "polite",
+          "dataVisual": "world-audio-transparency"
+        },
+        {
+          "role": "group",
+          "ariaLabel": "مشاهد العالم الحي",
+          "ariaLive": null,
+          "dataVisual": null
+        }
+      ],
+      "statusLiveCount": 1,
+      "buttonsWithoutAccessibleName": 0,
+      "hudButtonCount": 5
+    },
+    "axe": {
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "button[aria-label=\"كتم الصوت\"]"
+              ],
+              "html": "<button class=\"_controlButton_9umgh_521 \" aria-label=\"كتم الصوت\" aria-pressed=\"false\" title=\"كتم الصوت\">",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                "._exitButton_9umgh_877"
+              ],
+              "html": "<button class=\"_exitButton_9umgh_877\" aria-label=\"الخروج من العالم الحي\" title=\"الخروج (Esc)\">",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        },
+        {
+          "id": "landmark-main-is-top-level",
+          "impact": "moderate",
+          "help": "Main landmark should not be contained in another landmark",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "._page_16lkt_5"
+              ],
+              "html": "<main class=\"_page_16lkt_5\" data-visual=\"seerah-world-page\" data-scene=\"madinah-walk\" dir=\"rtl\" lang=\"ar\"><div class=\"_stage_16lkt_21\" aria-hidden=\"true\"></div></main>",
+              "failureSummary": "Fix any of the following:\n  The main landmark is contained in another landmark."
+            }
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-main",
+          "impact": "moderate",
+          "help": "Document should not have more than one main landmark",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#main-content"
+              ],
+              "html": "<main id=\"main-content\" class=\"_content_1gpp3_51\"><div class=\"vg-page-enter\"><main class=\"_page_16lkt_5\" data-visual=\"seerah-world-page\" data-scene=\"madinah-walk\" dir=\"rtl\" lang=\"a",
+              "failureSummary": "Fix any of the following:\n  Document has more than one main landmark"
+            }
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": [
+                "#main-content"
+              ],
+              "html": "<main id=\"main-content\" class=\"_content_1gpp3_51\"><div class=\"vg-page-enter\"><main class=\"_page_16lkt_5\" data-visual=\"seerah-world-page\" data-scene=\"madinah-walk\" dir=\"rtl\" lang=\"a",
+              "failureSummary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": 2
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 43
+        }
+      ],
+      "passes": 43,
+      "inapplicable": 45
+    },
+    "contrast": {
+      "measured": 21,
+      "unmeasurableOverCanvas": 0,
+      "failing": [
+        {
+          "text": "بيئة فنية مُعاد بناؤها — وليست وصفًا تار",
+          "dataVisual": "world-environment",
+          "color": "rgba(245, 239, 230, 0.42)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 8.8,
+          "weight": 400,
+          "ratio": 3.73,
+          "large": false
+        }
+      ],
+      "minRatio": 3.73,
+      "samples": [
+        {
+          "text": "شمال",
+          "dataVisual": "world-hud",
+          "color": "rgb(212, 160, 23)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 13.6,
+          "weight": 700,
+          "ratio": 7.69,
+          "large": false
+        },
+        {
+          "text": "0",
+          "dataVisual": "world-hud",
+          "color": "rgba(245, 239, 230, 0.7)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 10.4,
+          "weight": 400,
+          "ratio": 8.23,
+          "large": false
+        },
+        {
+          "text": "شوارع المدينة الأولى",
+          "dataVisual": "world-hud",
+          "color": "rgb(245, 239, 230)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 13.6,
+          "weight": 700,
+          "ratio": 15.98,
+          "large": false
+        },
+        {
+          "text": "حسّ المكان",
+          "dataVisual": "world-environment",
+          "color": "rgb(212, 160, 23)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 11.52,
+          "weight": 700,
+          "ratio": 7.69,
+          "large": false
+        },
+        {
+          "text": "الضحى",
+          "dataVisual": "world-environment",
+          "color": "rgba(245, 239, 230, 0.62)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 10.24,
+          "weight": 500,
+          "ratio": 6.69,
+          "large": false
+        },
+        {
+          "text": "حمام المدينة يطير فوق الأسطح",
+          "dataVisual": "world-vitality",
+          "color": "rgba(245, 236, 216, 0.9)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 10.56,
+          "weight": 400,
+          "ratio": 12.69,
+          "large": false
+        },
+        {
+          "text": "الوقت",
+          "dataVisual": "world-environment",
+          "color": "rgba(245, 239, 230, 0.55)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 10.88,
+          "weight": 400,
+          "ratio": 5.52,
+          "large": false
+        },
+        {
+          "text": "الضحى",
+          "dataVisual": "world-environment",
+          "color": "rgba(245, 239, 230, 0.92)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 11.52,
+          "weight": 600,
+          "ratio": 13.6,
+          "large": false
+        },
+        {
+          "text": "الجو",
+          "dataVisual": "world-environment",
+          "color": "rgba(245, 239, 230, 0.55)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 10.88,
+          "weight": 400,
+          "ratio": 5.52,
+          "large": false
+        },
+        {
+          "text": "صحو",
+          "dataVisual": "world-environment",
+          "color": "rgba(245, 239, 230, 0.92)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 11.52,
+          "weight": 600,
+          "ratio": 13.6,
+          "large": false
+        },
+        {
+          "text": "الريح",
+          "dataVisual": "world-environment",
+          "color": "rgba(245, 239, 230, 0.55)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 10.88,
+          "weight": 400,
+          "ratio": 5.52,
+          "large": false
+        },
+        {
+          "text": "شمال",
+          "dataVisual": "world-environment",
+          "color": "rgba(245, 239, 230, 0.92)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 11.52,
+          "weight": 600,
+          "ratio": 13.6,
+          "large": false
+        },
+        {
+          "text": "المدى",
+          "dataVisual": "world-environment",
+          "color": "rgba(245, 239, 230, 0.55)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 10.88,
+          "weight": 400,
+          "ratio": 5.52,
+          "large": false
+        },
+        {
+          "text": "175",
+          "dataVisual": "world-environment",
+          "color": "rgba(245, 239, 230, 0.92)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 11.52,
+          "weight": 600,
+          "ratio": 13.6,
+          "large": false
+        },
+        {
+          "text": "بيئة فنية مُعاد بناؤها — وليست وصفًا تار",
+          "dataVisual": "world-environment",
+          "color": "rgba(245, 239, 230, 0.42)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 8.8,
+          "weight": 400,
+          "ratio": 3.73,
+          "large": false
+        },
+        {
+          "text": "المحطات",
+          "dataVisual": "world-hud",
+          "color": "rgb(245, 239, 230)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 11.52,
+          "weight": 700,
+          "ratio": 15.98,
+          "large": false
+        },
+        {
+          "text": "90",
+          "dataVisual": "world-hud",
+          "color": "rgba(245, 239, 230, 0.7)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 10.4,
+          "weight": 400,
+          "ratio": 8.23,
+          "large": false
+        },
+        {
+          "text": "حساسية",
+          "dataVisual": "world-sensory-reduced",
+          "color": "rgb(245, 239, 230)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 11.52,
+          "weight": 700,
+          "ratio": 15.98,
+          "large": false
+        },
+        {
+          "text": "أصوات بيئية مُولَّدة رقمياً — بلا موسيقى",
+          "dataVisual": "world-audio-transparency",
+          "color": "rgba(226, 194, 136, 0.92)",
+          "bg": "rgb(19, 14, 10)",
+          "fontSize": 10.5,
+          "weight": 600,
+          "ratio": 9.6,
+          "large": false
+        },
+        {
+          "text": "الطبقات النشطة: —",
+          "dataVisual": "world-audio-layers",
+          "color": "rgba(244, 236, 220, 0.86)",
+          "bg": "rgb(19, 14, 10)",
+          "fontSize": 10.5,
+          "weight": 400,
+          "ratio": 12.12,
+          "large": false
+        },
+        {
+          "text": "خروج",
+          "dataVisual": "world-hud",
+          "color": "rgb(245, 239, 230)",
+          "bg": "rgb(26, 20, 13)",
+          "fontSize": 15,
+          "weight": 400,
+          "ratio": 15.98,
+          "large": false
+        }
+      ]
+    },
+    "tabOrder": [
+      {
+        "tag": "button",
+        "dataVisual": null,
+        "ariaLabel": "حسّ المكان",
+        "text": "حسّ المكانالضحى · صحو",
+        "focusVisible": true,
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "dataVisual": null,
+        "ariaLabel": "سجل المحطات",
+        "text": "المحطات",
+        "focusVisible": true,
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "dataVisual": null,
+        "ariaLabel": "كتم الصوت",
+        "text": "90%",
+        "focusVisible": true,
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "dataVisual": "world-sensory-reduced",
+        "ariaLabel": "وضع الحساسية المنخفضة للصوت",
+        "text": "حساسية",
+        "focusVisible": true,
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "dataVisual": null,
+        "ariaLabel": "الخروج من العالم الحي",
+        "text": "خروج",
+        "focusVisible": true,
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "dataVisual": null,
+        "ariaLabel": "درب الصحراء ومعسكر القوافل",
+        "text": "درب الصحراء ومعسكر القوافل",
+        "focusVisible": true,
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "dataVisual": null,
+        "ariaLabel": "وادي بدر",
+        "text": "وادي بدر",
+        "focusVisible": true,
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "dataVisual": null,
+        "ariaLabel": "جبل أحد",
+        "text": "جبل أحد",
+        "focusVisible": true,
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "dataVisual": null,
+        "ariaLabel": "الخندق",
+        "text": "الخندق",
+        "focusVisible": true,
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "dataVisual": null,
+        "ariaLabel": "شوارع المدينة الأولى (الحالي)",
+        "text": "شوارع المدينة الأولى",
+        "focusVisible": true,
+        "inViewport": true
+      }
+    ],
+    "keyboard": {
+      "movement": {
+        "start": {
+          "x": 0,
+          "y": 1.8406548500061035,
+          "z": 55,
+          "yaw": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 1.8406548500061035,
+          "z": 51.752217800000054,
+          "yaw": 0
+        },
+        "distanceM": 3.248
+      },
+      "muteKey": {
+        "mutedAfterM": true,
+        "mutedAfterM2": false,
+        "toggled": true
+      }
+    },
+    "sensoryReduced": {
+      "before": {
+        "pressed": "false",
+        "state": {
+          "state": "running",
+          "currentZone": "zone-madinah-city",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "madinah-walk",
+          "bedAssetId": "aud.bed.wind_town",
+          "sensoryReduced": false,
+          "yielding": false,
+          "activeLayers": 3,
+          "emitterCap": 5
+        },
+        "layers": 3
+      },
+      "on": {
+        "pressed": "true",
+        "state": {
+          "state": "running",
+          "currentZone": "zone-madinah-city",
+          "activeOneShots": 0,
+          "unlocked": true,
+          "sceneId": "madinah-walk",
+          "bedAssetId": "aud.bed.wind_town",
+          "sensoryReduced": true,
+          "yielding": false,
+          "activeLayers": 2,
+          "emitterCap": 5
+        },
+        "layers": 2
+      },
+      "off": {
+        "pressed": "false",
+        "sensoryReduced": false
+      }
+    },
+    "stationsDialog": {
+      "dialog": {
+        "ariaLabel": "سجل المحطات",
+        "ariaModal": null,
+        "buttons": 17,
+        "closeButton": true
+      },
+      "closedByKeyboard": true
+    },
+    "escape": {
+      "urlBefore": "http://127.0.0.1:3205/seerah/world?scene=madinah-walk&diag=1",
+      "lockedAfterClick": {
+        "pointerLocked": true,
+        "lockedTag": "CANVAS"
+      },
+      "afterEsc1": {
+        "url": "http://127.0.0.1:3205/seerah/world?scene=madinah-walk&diag=1",
+        "pointerLocked": false,
+        "stillWorld": true
+      },
+      "afterEsc2": {
+        "url": "http://127.0.0.1:3205/seerah?chapter=establishing-state&event=mosque-building",
+        "stillWorld": false
+      }
+    },
+    "errors": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "externalFontFailures": []
+    },
+    "verdict": {
+      "langDirOk": true,
+      "canvasHidden": true,
+      "buttonsNamed": true,
+      "axeViolations": 4,
+      "axeSeriousCritical": 1,
+      "contrastFailingOnOpaque": 1,
+      "keyboardMoved": true,
+      "muteKeyToggled": true,
+      "sensoryToggleWorks": true,
+      "dialogKeyboardWorks": true,
+      "focusReachedControls": true,
+      "focusTrapDetected": false,
+      "escapeWorks": true,
+      "escapeReleasesPointerLock": true,
+      "errorCount": 0
+    }
+  },
+  "reducedMotion": {
+    "ok": true,
+    "url": "http://127.0.0.1:3205/seerah/world?scene=khandaq-trench&diag=1",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "reducedMotion": "reduce"
+    },
+    "stateA": {
+      "reducedMotionMedia": true,
+      "root": {
+        "dataMotion": "reduced",
+        "dataTier": "low",
+        "className": "_world_1w1du_3 _immersive_1w1du_19 _reducedMotion_1w1du_25",
+        "reducedMotionClass": true
+      },
+      "hostDataset": {
+        "threeRuntimeState": "running",
+        "threeMotion": "reduced",
+        "threeGraphicsTier": "low",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "33.3",
+        "worldProfileTier": "low",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.00",
+        "worldProfileFrameIntervalMs": "33.3",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier low",
+        "worldEntryFlight": "none"
+      },
+      "entrance": false,
+      "hud": {
+        "className": "_hud_9umgh_5 _reducedMotion_9umgh_35",
+        "buttonAnimation": "none",
+        "buttonTransition": "0s"
+      },
+      "runtime": {
+        "motion": "reduced",
+        "state": "running",
+        "graphicsTier": "low",
+        "adaptiveScale": 1,
+        "pixelRatio": 1,
+        "frameIntervalMs": 33.333333333333336,
+        "frameIntervalsLength": 0,
+        "frameId": null,
+        "renderFrame": 3,
+        "renderCalls": 105
+      },
+      "stats": {
+        "humans": 0,
+        "horses": 4,
+        "camels": 5,
+        "otherAnimals": 0,
+        "activeEntities": 9,
+        "visibleEntities": 9,
+        "animatedEntities": 0,
+        "drawCalls": 105,
+        "triangles": 46590,
+        "fps": null,
+        "frameTimeMs": null,
+        "activeAnimationMixers": 0,
+        "qualityTier": "low",
+        "assetFailures": 0,
+        "paused": false,
+        "reducedMotion": true,
+        "activePresets": [
+          "camp"
+        ],
+        "developmentFallbacks": 9,
+        "policy": "anonymous-contextual",
+        "distantGatheringSilhouettes": 5,
+        "distantGatheringId": "DISTANT_KHANDAQ"
+      }
+    },
+    "stateB": {
+      "reducedMotionMedia": true,
+      "root": {
+        "dataMotion": "reduced",
+        "dataTier": "low",
+        "className": "_world_1w1du_3 _immersive_1w1du_19 _reducedMotion_1w1du_25",
+        "reducedMotionClass": true
+      },
+      "hostDataset": {
+        "threeRuntimeState": "running",
+        "threeMotion": "reduced",
+        "threeGraphicsTier": "low",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "33.3",
+        "worldProfileTier": "low",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.00",
+        "worldProfileFrameIntervalMs": "33.3",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier low",
+        "worldEntryFlight": "none"
+      },
+      "entrance": false,
+      "hud": {
+        "className": "_hud_9umgh_5 _reducedMotion_9umgh_35",
+        "buttonAnimation": "none",
+        "buttonTransition": "0s"
+      },
+      "runtime": {
+        "motion": "reduced",
+        "state": "running",
+        "graphicsTier": "low",
+        "adaptiveScale": 1,
+        "pixelRatio": 1,
+        "frameIntervalMs": 33.333333333333336,
+        "frameIntervalsLength": 0,
+        "frameId": null,
+        "renderFrame": 3,
+        "renderCalls": 105
+      },
+      "stats": {
+        "humans": 0,
+        "horses": 4,
+        "camels": 5,
+        "otherAnimals": 0,
+        "activeEntities": 9,
+        "visibleEntities": 9,
+        "animatedEntities": 0,
+        "drawCalls": 105,
+        "triangles": 46590,
+        "fps": null,
+        "frameTimeMs": null,
+        "activeAnimationMixers": 0,
+        "qualityTier": "low",
+        "assetFailures": 0,
+        "paused": false,
+        "reducedMotion": true,
+        "activePresets": [
+          "camp"
+        ],
+        "developmentFallbacks": 9,
+        "policy": "anonymous-contextual",
+        "distantGatheringSilhouettes": 5,
+        "distantGatheringId": "DISTANT_KHANDAQ"
+      }
+    },
+    "frameDeltaOver2_6s": 0,
+    "renderedIntervalsLogged": 0,
+    "errors": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "externalFontFailures": []
+    },
+    "verdict": {
+      "mediaMatches": true,
+      "sectionMotionReduced": true,
+      "runtimeMotionReduced": true,
+      "tierLow": true,
+      "noContinuousLoop": true,
+      "discreteFramesOnly": true,
+      "entranceSkipped": true,
+      "errorCount": 0
+    }
+  },
+  "phone": {
+    "ok": true,
+    "url": "http://127.0.0.1:3205/seerah/world?scene=madinah-walk&diag=1",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "layout": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "dpr": 3,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "coarsePointer": true,
+      "touchControls": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 844,
+          "right": 390,
+          "bottom": 844
+        },
+        "visible": true,
+        "inViewport": true,
+        "centerHit": true,
+        "hitTag": "div[world-touch-look]"
+      },
+      "stick": {
+        "rect": {
+          "x": 18,
+          "y": 482,
+          "w": 132,
+          "h": 132,
+          "right": 150,
+          "bottom": 614
+        },
+        "visible": true,
+        "inViewport": true,
+        "centerHit": true,
+        "hitTag": "div[world-touch-stick]"
+      },
+      "look": {
+        "rect": {
+          "x": 172,
+          "y": 0,
+          "w": 218,
+          "h": 844,
+          "right": 390,
+          "bottom": 844
+        },
+        "visible": true,
+        "inViewport": true,
+        "centerHit": true,
+        "hitTag": "div[world-touch-look]"
+      },
+      "sprint": {
+        "rect": {
+          "x": 310,
+          "y": 474,
+          "w": 66,
+          "h": 66,
+          "right": 376,
+          "bottom": 540
+        },
+        "visible": true,
+        "inViewport": true,
+        "centerHit": true,
+        "hitTag": "button[world-touch-sprint]"
+      },
+      "jump": {
+        "rect": {
+          "x": 310,
+          "y": 550,
+          "w": 66,
+          "h": 66,
+          "right": 376,
+          "bottom": 616
+        },
+        "visible": true,
+        "inViewport": true,
+        "centerHit": false,
+        "hitTag": "button"
+      },
+      "envToggle": {
+        "rect": {
+          "x": 115,
+          "y": 67,
+          "w": 256,
+          "h": 19,
+          "right": 371,
+          "bottom": 86
+        },
+        "visible": true,
+        "inViewport": true,
+        "centerHit": true,
+        "hitTag": "span"
+      },
+      "sensory": {
+        "rect": {
+          "x": 8,
+          "y": 8,
+          "w": 40,
+          "h": 44,
+          "right": 48,
+          "bottom": 52
+        },
+        "visible": true,
+        "inViewport": true,
+        "centerHit": true,
+        "hitTag": "path"
+      },
+      "mute": {
+        "rect": {
+          "x": 56,
+          "y": 8,
+          "w": 40,
+          "h": 44,
+          "right": 96,
+          "bottom": 52
+        },
+        "visible": true,
+        "inViewport": true,
+        "centerHit": true,
+        "hitTag": "svg"
+      },
+      "hostDataset": {
+        "threeMotion": "full",
+        "threeGraphicsTier": "low",
+        "worldProfileTier": "low",
+        "worldProfileHandheld": "true",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.00",
+        "worldProfileFrameIntervalMs": "33.3",
+        "worldProfileDetailScale": "0.60",
+        "worldProfileParticleScale": "0.60",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "0.50",
+        "worldProfileReasons": "phone-sized touch viewport | 4 cores"
+      },
+      "root": {
+        "dataMotion": "full",
+        "dataTier": "low"
+      },
+      "buttons": [
+        {
+          "label": "اركض",
+          "dataVisual": "world-touch-sprint",
+          "inTouch": true,
+          "rect": {
+            "x": 310,
+            "y": 474,
+            "w": 66,
+            "h": 66,
+            "right": 376,
+            "bottom": 540
+          },
+          "inViewport": true
+        },
+        {
+          "label": "اقفز",
+          "dataVisual": "world-touch-jump",
+          "inTouch": true,
+          "rect": {
+            "x": 310,
+            "y": 550,
+            "w": 66,
+            "h": 66,
+            "right": 376,
+            "bottom": 616
+          },
+          "inViewport": true
+        },
+        {
+          "label": "حسّ المكان",
+          "dataVisual": null,
+          "inTouch": false,
+          "rect": {
+            "x": 115,
+            "y": 67,
+            "w": 256,
+            "h": 19,
+            "right": 371,
+            "bottom": 86
+          },
+          "inViewport": true
+        },
+        {
+          "label": "سجل المحطات",
+          "dataVisual": null,
+          "inTouch": false,
+          "rect": {
+            "x": 104,
+            "y": 8,
+            "w": 40,
+            "h": 44,
+            "right": 144,
+            "bottom": 52
+          },
+          "inViewport": true
+        },
+        {
+          "label": "كتم الصوت",
+          "dataVisual": null,
+          "inTouch": false,
+          "rect": {
+            "x": 56,
+            "y": 8,
+            "w": 40,
+            "h": 44,
+            "right": 96,
+            "bottom": 52
+          },
+          "inViewport": true
+        },
+        {
+          "label": "وضع الحساسية المنخفضة للصوت",
+          "dataVisual": "world-sensory-reduced",
+          "inTouch": false,
+          "rect": {
+            "x": 8,
+            "y": 8,
+            "w": 40,
+            "h": 44,
+            "right": 48,
+            "bottom": 52
+          },
+          "inViewport": true
+        },
+        {
+          "label": "الخروج من العالم الحي",
+          "dataVisual": null,
+          "inTouch": false,
+          "rect": {
+            "x": 8,
+            "y": 58,
+            "w": 40,
+            "h": 44,
+            "right": 48,
+            "bottom": 102
+          },
+          "inViewport": true
+        }
+      ]
+    },
+    "touch": {
+      "stickDrag": {
+        "start": {
+          "x": 0,
+          "y": 1.7993786334991455,
+          "z": 55,
+          "yaw": 0
+        },
+        "after": {
+          "x": 0,
+          "y": 1.7993786334991455,
+          "z": 50.18268854000003,
+          "yaw": 0
+        },
+        "distanceM": 4.817
+      },
+      "lookDrag": {
+        "yawBefore": 0,
+        "yawAfter": 0,
+        "info": {
+          "point": {
+            "x": 281,
+            "y": 633
+          },
+          "hit": {
+            "tag": "button",
+            "dataVisual": null
+          }
+        }
+      },
+      "sensoryTap": {
+        "point": {
+          "x": 28,
+          "y": 30
+        },
+        "pressed": {
+          "pressed": "true",
+          "sensoryReduced": true
+        },
+        "restored": false
+      },
+      "muteTap": {
+        "point": {
+          "x": 76,
+          "y": 30
+        },
+        "mutedBefore": false,
+        "mutedAfter": true,
+        "toggled": true
+      },
+      "dockTap": {
+        "sceneBefore": "madinah-walk",
+        "target": {
+          "index": 0,
+          "total": 15,
+          "title": "درب الصحراء ومعسكر القوافل",
+          "rect": {
+            "x": 240,
+            "y": 654,
+            "w": 142,
+            "h": 34
+          },
+          "cx": 311,
+          "cy": 671
+        },
+        "after": {
+          "scene": "desert-camp",
+          "ambient": "ready",
+          "url": "/seerah/world?scene=desert-camp&from=madinah-walk",
+          "hit": {
+            "hitVisual": "seerah-world-layer",
+            "hitTag": "span",
+            "isDockButton": true
+          },
+          "changed": true
+        }
+      }
+    },
+    "errors": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailures": [],
+      "externalFontFailures": []
+    },
+    "verdict": {
+      "touchControlsVisible": true,
+      "noHorizontalOverflow": true,
+      "buttonsInViewport": "7/7",
+      "allButtonsInViewport": true,
+      "buttonsSized": false,
+      "hitTestsOk": false,
+      "touchDragMoved": true,
+      "lookChanged": false,
+      "touchTapWorks": true,
+      "muteTapToggled": true,
+      "dockTouchNavigation": true,
+      "errorCount": 0
+    }
+  },
+  "summary": {
+    "desktopOk": true,
+    "reducedMotionOk": true,
+    "phoneOk": true,
+    "totalAppErrors": 0
+  }
+}
