@@ -145,7 +145,7 @@ for (const item of proc.results) {
     static: true,
     targetHeight: item.targetHeight,
     religiousSafety: "NO_PROPHET_DEPICTION",
-    attribution: `Owner-declared free/public model (${item.assetId}, KNOUX 2026-12-17); optimized with gltf-transform 4.5.1`,
+    attribution: `Owner-attested free model source (${item.assetId}); optimized with gltf-transform 4.5.1`,
     rights: "OWNER_DECLARED_FREE_2026-12-17",
     collider: { type: "none" },
     scenes,

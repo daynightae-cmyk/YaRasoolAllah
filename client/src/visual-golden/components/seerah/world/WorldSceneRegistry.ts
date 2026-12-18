@@ -2220,9 +2220,32 @@ function withArrivalLife(config: WorldSceneConfig): WorldSceneConfig {
   (["tent", "camel", "horse", "sheep", "goat", "donkey", "palm", "stall", "rock", "pottery"] as const).forEach((key) => {
     addProps(key, mix[key] ?? 0);
   });
+  const STRUCTURE_CLEARANCE = 1.5;
+  const structureFootprint = (s: (typeof structures)[number]) => {
+    const yaw = s.yaw ?? 0;
+    const cos = Math.cos(yaw);
+    const sin = Math.sin(yaw);
+    const halfW = s.width / 2;
+    const halfD = s.depth / 2;
+    const extentX = Math.abs(cos) * halfW + Math.abs(sin) * halfD;
+    const extentZ = Math.abs(sin) * halfW + Math.abs(cos) * halfD;
+    return { minX: s.x - extentX, maxX: s.x + extentX, minZ: s.z - extentZ, maxZ: s.z + extentZ };
+  };
+  const overlapsExisting = (candidate: (typeof structures)[number]): boolean => {
+    const a = structureFootprint(candidate);
+    return structures.some((other) => {
+      const b = structureFootprint(other);
+      return !(
+        a.maxX + STRUCTURE_CLEARANCE <= b.minX ||
+        a.minX - STRUCTURE_CLEARANCE >= b.maxX ||
+        a.maxZ + STRUCTURE_CLEARANCE <= b.minZ ||
+        a.minZ - STRUCTURE_CLEARANCE >= b.maxZ
+      );
+    });
+  };
   for (let i = 0; i < (mix.house ?? 0); i += 1) {
     const n = seq++;
-    structures.push({
+    const house = {
       x: verges[n % verges.length] * (26 + ((n * 5) % 14)),
       z: spawnZ - (14 + ((n * 11) % 40)),
       yaw: verges[n % verges.length] * 0.3,
@@ -2230,7 +2253,39 @@ function withArrivalLife(config: WorldSceneConfig): WorldSceneConfig {
       height: 3 + (n % 2) * 0.4,
       depth: 7 + (n % 2) * 1.5,
       distant: true,
-    });
+    };
+    // Outskirt houses must not be dropped on top of authored buildings or
+    // across a courtyard doorway: collision boxes are conservative AABBs, so
+    // an overlap reads as an invisible wall even when the meshes look clear.
+    // Keep the authored base spot when free, otherwise search a deterministic
+    // ring of nearby lots at 3m steps until the footprint is clear.
+    const limitX = config.bounds.width / 2 - house.width / 2 - 2;
+    const limitZ = config.bounds.depth / 2 - house.depth / 2 - 2;
+    let chosen = house;
+    if (
+      Math.abs(house.x) > limitX ||
+      Math.abs(house.z) > limitZ ||
+      overlapsExisting(house)
+    ) {
+      let found: typeof house | null = null;
+      for (let ring = 1; ring <= 22 && !found; ring += 1) {
+        const step = ring * 3;
+        const shifts: Array<[number, number]> = [
+          [step, 0], [-step, 0], [0, step], [0, -step],
+          [step, step], [step, -step], [-step, step], [-step, -step],
+        ];
+        for (const [dx, dz] of shifts) {
+          const candidate = { ...house, x: house.x + dx, z: house.z + dz };
+          if (Math.abs(candidate.x) > limitX || Math.abs(candidate.z) > limitZ) continue;
+          if (overlapsExisting(candidate)) continue;
+          found = candidate;
+          break;
+        }
+      }
+      if (!found) continue;
+      chosen = found;
+    }
+    structures.push(chosen);
   }
   return { ...config, livingProps, structures };
 }

@@ -280,17 +280,31 @@ describe("procedural terrain (behavioral)", () => {
     const h0 = sampleTerrainHeight(a.ground, 0, 0);
     assert.ok(Number.isFinite(h0));
 
-    // No heightfield collision boxes: only boundary walls + rock solids.
+    // No heightfield collision boxes: every box is either one of the four
+    // boundary walls or an authored structure collider (plain/distant houses
+    // contribute one solid box each, courtyards five wall segments each).
     const boxes = a.collisionShapes.filter((s) => s.type === "box");
-    assert.equal(boxes.length, 4, "exactly four boundary walls");
-    for (const wall of boxes) {
+    const half = Math.max(DEFAULT_WORLD_SCENE.bounds.width, DEFAULT_WORLD_SCENE.bounds.depth) / 2;
+    const isBoundaryWall = (wall: (typeof boxes)[number]) =>
+      wall.type === "box" &&
+      (Math.abs(Math.abs(wall.center.x) - half) < 1e-6 ||
+        Math.abs(Math.abs(wall.center.z) - half) < 1e-6);
+    const boundaryWalls = boxes.filter(isBoundaryWall);
+    assert.equal(boundaryWalls.length, 4, "exactly four boundary walls");
+    for (const wall of boundaryWalls) {
       if (wall.type !== "box") continue;
-      const half = Math.max(DEFAULT_WORLD_SCENE.bounds.width, DEFAULT_WORLD_SCENE.bounds.depth) / 2;
-      const onEdge =
-        Math.abs(Math.abs(wall.center.x) - half) < 1e-6 ||
-        Math.abs(Math.abs(wall.center.z) - half) < 1e-6;
-      assert.ok(onEdge, "box colliders must sit on the world boundary");
+      assert.ok(isBoundaryWall(wall), "box colliders on the world edge must be the boundary walls");
     }
+    const structures = DEFAULT_WORLD_SCENE.structures ?? [];
+    const expectedStructureBoxes = structures.reduce(
+      (count, structure) => count + (structure.courtyard === true ? 5 : 1),
+      0,
+    );
+    assert.equal(
+      boxes.length - boundaryWalls.length,
+      expectedStructureBoxes,
+      "no extra box colliders beyond the four boundary walls and authored structures",
+    );
     for (const d of a.disposables) d();
     for (const d of b.disposables) d();
   });
@@ -880,8 +894,21 @@ describe("world integration source contracts", () => {
   });
 
   it("has exactly one Escape owner and E-only interaction", () => {
-    const escapeBindings = (world.match(/event\.key !== "Escape"|event\.key === "Escape"/g) ?? []).length;
-    assert.equal(escapeBindings, 1, "world component owns Escape once");
+    // The audio-unlock listener deliberately ignores Escape (and Tab/Shift);
+    // that guard is not a second Escape owner. Only one handler filters for
+    // Escape and performs the exit/release action.
+    assert.match(
+      world,
+      /if \(event\.key === "Escape" \|\| event\.key === "Tab" \|\| event\.key === "Shift"\) return;/,
+      "audio-unlock handler must explicitly ignore Escape",
+    );
+    const escapeOwners = world.match(/if \(event\.key !== "Escape"\) return;/g) ?? [];
+    assert.equal(escapeOwners.length, 1, "world component owns Escape once");
+    assert.equal(
+      (world.match(/event\.key [!=]== "Escape"/g) ?? []).length,
+      2,
+      "Escape is only mentioned by the single owner and the audio-unlock ignore guard",
+    );
     assert.doesNotMatch(hud, /addEventListener\("keydown"/);
     assert.match(interaction, /const INTERACTION_KEYS = \["KeyE"\]/);
   });

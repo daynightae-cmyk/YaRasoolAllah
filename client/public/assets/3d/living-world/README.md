@@ -1,8 +1,8 @@
 # Living-world GLB assets
 
-32 optimized static models used by the existing Seerah world renderer.
+34 optimized static models used by the existing Seerah world renderer (7 P0-08 staging props + 27 screened and owner-attested imports).
 
-- Source files remain unchanged in the existing world-experience staging collection.
+- The P0-08 source files remain unchanged in the existing world-experience staging collection; the owner-attested batch sources remain unchanged in the owner-provided collection named in the attestation.
 - The manifest records stable IDs, local file paths, source/derived SHA-256, byte sizes, scene placement and technical metadata.
 - The import workflow validates GLB structure, geometry, materials, textures, bounds, scale, dependencies and embedded animation clips.
 - **Rights:** owner provenance attestation of 2026-12-17 (`docs/evidence/witness-eye-20261217/OWNER_PROVENANCE_ATTESTATION_20261217.md`) — the inventoried models are free and publicly distributed. That attestation is a rights decision only.
