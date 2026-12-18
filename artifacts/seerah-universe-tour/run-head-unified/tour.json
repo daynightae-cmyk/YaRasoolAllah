@@ -1,0 +1,491 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "seerah-universe-tour",
+  "runId": "head-unified",
+  "base": "http://127.0.0.1:3203",
+  "route": "/seerah/universe?universe=1&scene=badr-valley&view=entry&diag=1",
+  "environment": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "deviceScaleFactor": 1,
+    "locale": "ar",
+    "timezoneId": "Asia/Riyadh",
+    "colorScheme": "dark",
+    "glMode": "swiftshader",
+    "chromePath": null,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+    "browserVersion": "159.0.8154.6"
+  },
+  "startedAt": "2026-12-17T14:44:43.057Z",
+  "steps": [
+    {
+      "id": "badr-entry",
+      "capturedAt": "2026-12-17T14:45:11.695Z",
+      "pathname": "/seerah/universe",
+      "universe": "1",
+      "scene": "badr-valley",
+      "canvasCount": 2,
+      "screenshot": {
+        "file": "00-badr-entry.png",
+        "bytes": 897277,
+        "sha256": "75408b349dcaa7179bf45ed87a506b988dd8441e2b7982f502dfd202dd13b3cf",
+        "width": 1440,
+        "height": 900
+      },
+      "stable": {
+        "phase": "ready",
+        "sceneId": "badr-valley",
+        "loadCount": 1,
+        "readyCount": 1,
+        "unloadCount": 0,
+        "origin": {
+          "travelledMeters": 0,
+          "maxDistanceMeters": 48,
+          "thresholdMeters": 4096,
+          "rebases": 0
+        },
+        "disposals": [],
+        "geo": {
+          "lat": 23.779567,
+          "lng": 38.79,
+          "precision": "landmark"
+        },
+        "runtimeState": "running",
+        "ambientState": "ready"
+      }
+    },
+    {
+      "id": "badr-teleport",
+      "capturedAt": "2026-12-17T14:45:47.458Z",
+      "pathname": "/seerah/universe",
+      "universe": "1",
+      "scene": "badr-valley",
+      "canvasCount": 2,
+      "screenshot": {
+        "file": "01-badr-teleport.png",
+        "bytes": 414657,
+        "sha256": "f00207018655bb81b7f9deade1311da701309c9243c904b89bd9634896b0e42a",
+        "width": 1440,
+        "height": 900
+      },
+      "stable": {
+        "phase": "ready",
+        "sceneId": "badr-valley",
+        "loadCount": 1,
+        "readyCount": 1,
+        "unloadCount": 0,
+        "origin": {
+          "travelledMeters": 93.53,
+          "maxDistanceMeters": 80.273,
+          "thresholdMeters": 4096,
+          "rebases": 0
+        },
+        "disposals": [],
+        "geo": {
+          "lat": 23.78,
+          "lng": 38.789212,
+          "precision": "landmark"
+        },
+        "runtimeState": "running",
+        "ambientState": "ready"
+      },
+      "teleport": {
+        "from": {
+          "x": -80,
+          "z": 0
+        },
+        "target": {
+          "x": -80,
+          "z": 0,
+          "minTravelMeters": 50
+        },
+        "travelledBefore": 0
+      }
+    },
+    {
+      "id": "desert-camp",
+      "capturedAt": "2026-12-17T14:46:08.449Z",
+      "pathname": "/seerah/universe",
+      "universe": "1",
+      "scene": "desert-camp",
+      "canvasCount": 2,
+      "screenshot": {
+        "file": "02-desert-camp.png",
+        "bytes": 638191,
+        "sha256": "faf9e2fa8130953f423f694d45fb8e2722515c99474eaffc015e1aae075530df",
+        "width": 1440,
+        "height": 900
+      },
+      "stable": {
+        "phase": "ready",
+        "sceneId": "desert-camp",
+        "loadCount": 2,
+        "readyCount": 2,
+        "unloadCount": 1,
+        "origin": {
+          "travelledMeters": 93.53,
+          "maxDistanceMeters": 80.273,
+          "thresholdMeters": 4096,
+          "rebases": 0
+        },
+        "disposals": [
+          {
+            "sceneId": "badr-valley",
+            "trackedResources": 58,
+            "disposedResources": 58,
+            "residualGeometries": 0,
+            "residualTextures": 1,
+            "clean": false
+          }
+        ],
+        "geo": {
+          "lat": null,
+          "lng": null,
+          "precision": null
+        },
+        "runtimeState": "running",
+        "ambientState": "ready"
+      },
+      "stationClicked": "درب الصحراء ومعسكر القوافلممر صحراوي يربط بيئات السيرة ومعسكر قوافل على جانب الط"
+    },
+    {
+      "id": "uhud-mountain",
+      "capturedAt": "2026-12-17T14:46:50.338Z",
+      "pathname": "/seerah/universe",
+      "universe": "1",
+      "scene": "uhud-mountain",
+      "canvasCount": 2,
+      "screenshot": {
+        "file": "03-uhud-mountain.png",
+        "bytes": 466420,
+        "sha256": "cb60ad635f9ef2d4a30db4b6f2c50b41dc0f9eec1162010935f3c47e81eccd13",
+        "width": 1440,
+        "height": 900
+      },
+      "stable": {
+        "phase": "ready",
+        "sceneId": "uhud-mountain",
+        "loadCount": 3,
+        "readyCount": 3,
+        "unloadCount": 2,
+        "origin": {
+          "travelledMeters": 0,
+          "maxDistanceMeters": 73.539,
+          "thresholdMeters": 4096,
+          "rebases": 0
+        },
+        "disposals": [
+          {
+            "sceneId": "badr-valley",
+            "trackedResources": 58,
+            "disposedResources": 58,
+            "residualGeometries": 0,
+            "residualTextures": 1,
+            "clean": false
+          },
+          {
+            "sceneId": "desert-camp",
+            "trackedResources": 66,
+            "disposedResources": 66,
+            "residualGeometries": 0,
+            "residualTextures": 1,
+            "clean": false
+          }
+        ],
+        "geo": {
+          "lat": 24.506969,
+          "lng": 39.613213,
+          "precision": "landmark"
+        },
+        "runtimeState": "running",
+        "ambientState": "ready"
+      },
+      "dockClicked": "جبل أحد"
+    }
+  ],
+  "checks": [
+    {
+      "name": "tour entered Badr through the universe shell",
+      "pass": true,
+      "detail": {
+        "pathname": "/seerah/universe",
+        "universe": "1",
+        "scene": "badr-valley",
+        "phase": "ready"
+      }
+    },
+    {
+      "name": "Badr world is ready and rendered",
+      "pass": true,
+      "detail": {
+        "phase": "ready",
+        "sceneId": "badr-valley",
+        "canvasCount": 2,
+        "runtimeState": "running"
+      }
+    },
+    {
+      "name": "fixed teleport produced a measured displacement",
+      "pass": true,
+      "detail": {
+        "teleport": {
+          "from": {
+            "x": -80,
+            "z": 0
+          },
+          "target": {
+            "x": -80,
+            "z": 0,
+            "minTravelMeters": 50
+          },
+          "travelledBefore": 0
+        },
+        "travelled": 93.53,
+        "origin": {
+          "travelledMeters": 93.53,
+          "maxDistanceMeters": 80.273,
+          "thresholdMeters": 4096,
+          "rebases": 0
+        }
+      }
+    },
+    {
+      "name": "Badr coordinates stay on the Badr anchor after teleport",
+      "pass": true,
+      "detail": {
+        "lat": 23.78,
+        "lng": 38.789212,
+        "precision": "landmark"
+      }
+    },
+    {
+      "name": "station travel reached the authored desert-camp scene",
+      "pass": true,
+      "detail": {
+        "stationClicked": "درب الصحراء ومعسكر القوافلممر صحراوي يربط بيئات السيرة ومعسكر قوافل على جانب الط",
+        "sceneId": "desert-camp",
+        "phase": "ready"
+      }
+    },
+    {
+      "name": "station travel kept the universe route and flag",
+      "pass": true,
+      "detail": {
+        "pathname": "/seerah/universe",
+        "universe": "1"
+      }
+    },
+    {
+      "name": "dock travel reached the authored Uhud scene",
+      "pass": true,
+      "detail": {
+        "dockClicked": "جبل أحد",
+        "sceneId": "uhud-mountain",
+        "phase": "ready"
+      }
+    },
+    {
+      "name": "dock travel kept the universe route and flag",
+      "pass": true,
+      "detail": {
+        "pathname": "/seerah/universe",
+        "universe": "1"
+      }
+    },
+    {
+      "name": "two scene unloads emitted disposal reports",
+      "pass": true,
+      "detail": [
+        {
+          "sceneId": "badr-valley",
+          "trackedResources": 58,
+          "disposedResources": 58,
+          "residualGeometries": 0,
+          "residualTextures": 1,
+          "clean": false
+        },
+        {
+          "sceneId": "desert-camp",
+          "trackedResources": 66,
+          "disposedResources": 66,
+          "residualGeometries": 0,
+          "residualTextures": 1,
+          "clean": false
+        }
+      ]
+    },
+    {
+      "name": "every disposal accounted for its tracked resources",
+      "pass": true,
+      "detail": [
+        {
+          "sceneId": "badr-valley",
+          "trackedResources": 58,
+          "disposedResources": 58,
+          "residualGeometries": 0,
+          "residualTextures": 1,
+          "clean": false
+        },
+        {
+          "sceneId": "desert-camp",
+          "trackedResources": 66,
+          "disposedResources": 66,
+          "residualGeometries": 0,
+          "residualTextures": 1,
+          "clean": false
+        }
+      ]
+    },
+    {
+      "name": "known residual texture is recorded without claiming clean disposal",
+      "pass": true,
+      "detail": [
+        {
+          "sceneId": "badr-valley",
+          "residualTextures": 1,
+          "clean": false
+        },
+        {
+          "sceneId": "desert-camp",
+          "residualTextures": 1,
+          "clean": false
+        }
+      ]
+    },
+    {
+      "name": "leaving the shell disposed the world core",
+      "pass": true,
+      "detail": {
+        "href": "http://127.0.0.1:3203/seerah?chapter=battles-conquests&event=uhud",
+        "pathname": "/seerah",
+        "diagnosticsRemoved": true,
+        "phase": "disposed",
+        "loadCount": 3,
+        "unloadCount": 3,
+        "eventTypes": [
+          "load-started",
+          "scene-ready",
+          "origin-measured",
+          "scene-unloaded",
+          "load-started",
+          "scene-ready",
+          "scene-unloaded",
+          "load-started",
+          "scene-ready",
+          "scene-unloaded",
+          "disposed"
+        ],
+        "screenshot": {
+          "file": "04-after-exit.png",
+          "bytes": 1092436,
+          "sha256": "3c06f5b596d4c35d645f73a0ea1e3093eb6dad900aba4cf4a262387d88ddf3fe",
+          "width": 1440,
+          "height": 900
+        }
+      }
+    },
+    {
+      "name": "shell diagnostics were removed after exit",
+      "pass": true,
+      "detail": {
+        "pathname": "/seerah",
+        "diagnosticsRemoved": true
+      }
+    },
+    {
+      "name": "lifecycle log captured load, ready and unload",
+      "pass": true,
+      "detail": [
+        "load-started",
+        "scene-ready",
+        "origin-measured",
+        "scene-unloaded",
+        "load-started",
+        "scene-ready",
+        "scene-unloaded",
+        "load-started",
+        "scene-ready",
+        "scene-unloaded",
+        "disposed"
+      ]
+    },
+    {
+      "name": "all tour screenshots were captured at the fixed viewport",
+      "pass": true,
+      "detail": [
+        {
+          "file": "00-badr-entry.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 897277,
+          "error": null
+        },
+        {
+          "file": "01-badr-teleport.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 414657,
+          "error": null
+        },
+        {
+          "file": "02-desert-camp.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 638191,
+          "error": null
+        },
+        {
+          "file": "03-uhud-mountain.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 466420,
+          "error": null
+        },
+        {
+          "file": "04-after-exit.png",
+          "width": 1440,
+          "height": 900,
+          "bytes": 1092436,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "screenshotErrors": [],
+  "final": {
+    "href": "http://127.0.0.1:3203/seerah?chapter=battles-conquests&event=uhud",
+    "pathname": "/seerah",
+    "diagnosticsRemoved": true,
+    "phase": "disposed",
+    "loadCount": 3,
+    "unloadCount": 3,
+    "eventTypes": [
+      "load-started",
+      "scene-ready",
+      "origin-measured",
+      "scene-unloaded",
+      "load-started",
+      "scene-ready",
+      "scene-unloaded",
+      "load-started",
+      "scene-ready",
+      "scene-unloaded",
+      "disposed"
+    ],
+    "screenshot": {
+      "file": "04-after-exit.png",
+      "bytes": 1092436,
+      "sha256": "3c06f5b596d4c35d645f73a0ea1e3093eb6dad900aba4cf4a262387d88ddf3fe",
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "finishedAt": "2026-12-17T14:46:54.984Z",
+  "durationMs": 131927,
+  "fatal": null,
+  "passed": true
+}

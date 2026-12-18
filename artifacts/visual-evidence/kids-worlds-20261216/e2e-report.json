@@ -1,0 +1,439 @@
+{
+  "generatedAt": "2026-12-16T02:35:03.201Z",
+  "base": "http://localhost:3000",
+  "passed": 44,
+  "failed": 0,
+  "results": [
+    {
+      "step": "creative:page",
+      "ok": true,
+      "detail": {
+        "h1": "مرسم النور",
+        "rtl": true,
+        "overflowPx": 0,
+        "lang": "ar",
+        "core": null,
+        "legacy": null,
+        "points": null,
+        "profile": null
+      }
+    },
+    {
+      "step": "creative:studio-open",
+      "ok": true,
+      "detail": {
+        "launcher": true,
+        "dialogOpen": true
+      }
+    },
+    {
+      "step": "creative:paint",
+      "ok": true,
+      "detail": {
+        "pick": true,
+        "region": true
+      }
+    },
+    {
+      "step": "creative:core-event",
+      "ok": true,
+      "detail": {
+        "creativeEvent": {
+          "id": "creative:creative.coloring.session:completed",
+          "childId": "yra-visitor-child-v1",
+          "world": "creative",
+          "activityKey": "creative.coloring.session",
+          "kind": "completed",
+          "score": 5,
+          "meta": {
+            "studio": "light-coloring"
+          },
+          "createdAt": "2026-12-16T02:33:44.991Z"
+        },
+        "points": [
+          {
+            "id": "creative:creative.coloring.session:completed:ledger",
+            "childId": "yra-visitor-child-v1",
+            "delta": 5,
+            "reason": "creative.creative.coloring.session",
+            "sourceEventId": "creative:creative.coloring.session:completed",
+            "createdAt": "2026-12-16T02:33:44.991Z"
+          }
+        ]
+      }
+    },
+    {
+      "step": "creative:legacy-untouched",
+      "ok": true,
+      "detail": {
+        "legacy": null
+      }
+    },
+    {
+      "step": "values:garden-open",
+      "ok": true,
+      "detail": {
+        "shellText": true,
+        "cards": 6
+      }
+    },
+    {
+      "step": "values:win",
+      "ok": true,
+      "detail": {
+        "pairs": 3,
+        "won": true
+      }
+    },
+    {
+      "step": "values:legacy-event",
+      "ok": true,
+      "detail": [
+        {
+          "id": "games:values-garden:completed",
+          "world": "games",
+          "activityKey": "values-garden",
+          "kind": "completed",
+          "completedAt": "2026-12-16T02:33:49.357Z"
+        }
+      ]
+    },
+    {
+      "step": "values:core-bridge",
+      "ok": true,
+      "detail": {
+        "coreValues": {
+          "id": "values:values.garden.session:completed",
+          "childId": "yra-visitor-child-v1",
+          "world": "values",
+          "activityKey": "values.garden.session",
+          "kind": "completed",
+          "score": 5,
+          "meta": {
+            "source": "kids-progress.values-garden"
+          },
+          "createdAt": "2026-12-16T02:33:49.358Z"
+        }
+      }
+    },
+    {
+      "step": "games:win",
+      "ok": true,
+      "detail": {
+        "won": true
+      }
+    },
+    {
+      "step": "games:core-event",
+      "ok": true,
+      "detail": {
+        "coreGames": {
+          "id": "games:letters.bridge.stage1:perfect",
+          "childId": "yra-visitor-child-v1",
+          "world": "games",
+          "activityKey": "letters.bridge.stage1",
+          "kind": "perfect",
+          "score": 10,
+          "meta": {
+            "mistakes": 0,
+            "stage": 1,
+            "letters": 7
+          },
+          "createdAt": "2026-12-16T02:34:00.723Z"
+        }
+      }
+    },
+    {
+      "step": "games:legacy-preserved",
+      "ok": true,
+      "detail": [
+        "games:values-garden:completed"
+      ]
+    },
+    {
+      "step": "sounds:opened-3",
+      "ok": true,
+      "detail": [
+        "ذكر سبحان الله — مغلق، اضغط لفتحه",
+        "ذكر الحمد لله — مغلق، اضغط لفتحه",
+        "ذكر الله أكبر — مغلق، اضغط لفتحه"
+      ]
+    },
+    {
+      "step": "sounds:core-events",
+      "ok": true,
+      "detail": [
+        "sounds.azkar.1",
+        "sounds.azkar.2",
+        "sounds.azkar.3"
+      ]
+    },
+    {
+      "step": "prophets:card-open",
+      "ok": true,
+      "detail": {
+        "prophetsOpen": "قصة نوح — مغلقة، اضغط لفتحها",
+        "coreProphets": [
+          "prophets.nuh"
+        ]
+      }
+    },
+    {
+      "step": "seerah:chapter-open",
+      "ok": true,
+      "detail": {
+        "seerahOpen": "فصل المولد والنشأة — مغلق، اضغط لفتحه",
+        "coreSeerah": [
+          "seerah.birth-and-upbringing"
+        ]
+      }
+    },
+    {
+      "step": "rewards:titles",
+      "ok": true,
+      "detail": {
+        "أول خطوة": true,
+        "نجم الإبداع": true,
+        "بستان القيم": true,
+        "حروف النور": true,
+        "حديقة الأذكار": true
+      }
+    },
+    {
+      "step": "rewards:earned-count",
+      "ok": true,
+      "detail": {
+        "displayed": "5"
+      }
+    },
+    {
+      "step": "rewards:points",
+      "ok": true,
+      "detail": {
+        "displayed": 45,
+        "ledgerTotal": 45
+      }
+    },
+    {
+      "step": "visual:quran:desktop",
+      "ok": true,
+      "detail": {
+        "h1": "رحلة النور والحروف",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:quran:tablet",
+      "ok": true,
+      "detail": {
+        "h1": "رحلة النور والحروف",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:quran:mobile",
+      "ok": true,
+      "detail": {
+        "h1": "رحلة النور والحروف",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:prophets:desktop",
+      "ok": true,
+      "detail": {
+        "h1": "مسار الأنبياء",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:prophets:tablet",
+      "ok": true,
+      "detail": {
+        "h1": "مسار الأنبياء",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:prophets:mobile",
+      "ok": true,
+      "detail": {
+        "h1": "مسار الأنبياء",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:seerah:desktop",
+      "ok": true,
+      "detail": {
+        "h1": "رحلة السيرة",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:seerah:tablet",
+      "ok": true,
+      "detail": {
+        "h1": "رحلة السيرة",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:seerah:mobile",
+      "ok": true,
+      "detail": {
+        "h1": "رحلة السيرة",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:games:desktop",
+      "ok": true,
+      "detail": {
+        "h1": "حروف النور",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:games:tablet",
+      "ok": true,
+      "detail": {
+        "h1": "حروف النور",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:games:mobile",
+      "ok": true,
+      "detail": {
+        "h1": "حروف النور",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:creative:desktop",
+      "ok": true,
+      "detail": {
+        "h1": "مرسم النور",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:creative:tablet",
+      "ok": true,
+      "detail": {
+        "h1": "مرسم النور",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:creative:mobile",
+      "ok": true,
+      "detail": {
+        "h1": "مرسم النور",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:values:desktop",
+      "ok": true,
+      "detail": {
+        "h1": "بستان القيم",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:values:tablet",
+      "ok": true,
+      "detail": {
+        "h1": "بستان القيم",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:values:mobile",
+      "ok": true,
+      "detail": {
+        "h1": "بستان القيم",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:sounds:desktop",
+      "ok": true,
+      "detail": {
+        "h1": "حديقة الأذكار",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:sounds:tablet",
+      "ok": true,
+      "detail": {
+        "h1": "حديقة الأذكار",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:sounds:mobile",
+      "ok": true,
+      "detail": {
+        "h1": "حديقة الأذكار",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:rewards:desktop",
+      "ok": true,
+      "detail": {
+        "h1": "لوحة الإنجازات",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:rewards:tablet",
+      "ok": true,
+      "detail": {
+        "h1": "لوحة الإنجازات",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "visual:rewards:mobile",
+      "ok": true,
+      "detail": {
+        "h1": "لوحة الإنجازات",
+        "rtl": true,
+        "overflowPx": 0
+      }
+    },
+    {
+      "step": "console:errors",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

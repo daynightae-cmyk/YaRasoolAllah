@@ -1,0 +1,1241 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "seerah-universe-benchmark",
+  "base": "http://127.0.0.1:3203",
+  "route": "/seerah/universe?universe=1&scene=badr-valley&view=entry&diag=1",
+  "startedAt": "2026-12-17T16:13:03.424Z",
+  "protocol": {
+    "scene": "badr-valley",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "deviceScaleFactor": 1,
+    "warmupFrames": 30,
+    "sampleFrames": 120,
+    "glMode": "swiftshader",
+    "colorScheme": "dark",
+    "locale": "ar",
+    "timezoneId": "Asia/Riyadh",
+    "notes": [
+      "Frame intervals are wall-clock requestAnimationFrame deltas, not GPU timestamps.",
+      "SwiftShader is a software rasterizer: these numbers are a harness baseline, not a device FPS claim.",
+      "No target is asserted by this script; see docs/seerah-universe/benchmarks/targets.md."
+    ]
+  },
+  "host": {
+    "platform": "win32",
+    "release": "10.0.19045",
+    "cpu": "Intel(R) Core(TM) i5-4570 CPU @ 3.20GHz",
+    "logicalCores": 4,
+    "totalMemoryBytes": 12769726464,
+    "nodeVersion": "v22.23.4"
+  },
+  "measurements": {
+    "frameIntervalMs": {
+      "count": 120,
+      "min": 216.7,
+      "p50": 949.9,
+      "p95": 1666.7,
+      "p99": 1983.3,
+      "max": 2099.9,
+      "mean": 1047.18
+    },
+    "fpsEstimateFromMedian": 1.05,
+    "drawCalls": {
+      "count": 120,
+      "min": 472,
+      "p50": 477,
+      "p95": 479,
+      "p99": 479,
+      "max": 479,
+      "mean": 476.975
+    },
+    "triangles": {
+      "count": 120,
+      "min": 581612,
+      "p50": 612208,
+      "p95": 613080,
+      "p99": 613080,
+      "max": 613080,
+      "mean": 609116.633
+    },
+    "geometries": {
+      "count": 120,
+      "min": 129,
+      "p50": 131,
+      "p95": 131,
+      "p99": 131,
+      "max": 131,
+      "mean": 130.792
+    },
+    "textures": {
+      "count": 120,
+      "min": 43,
+      "p50": 46,
+      "p95": 46,
+      "p99": 46,
+      "max": 46,
+      "mean": 45.675
+    },
+    "programs": {
+      "count": 120,
+      "min": 37,
+      "p50": 39,
+      "p95": 39,
+      "p99": 39,
+      "max": 39,
+      "mean": 38.792
+    },
+    "jsHeapBytes": {
+      "start": 39600000,
+      "end": 39600000,
+      "stats": {
+        "count": 120,
+        "min": 39600000,
+        "p50": 39600000,
+        "p95": 39600000,
+        "p99": 39600000,
+        "max": 39600000,
+        "mean": 39600000
+      }
+    },
+    "glInfo": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "isWebGL2": true,
+      "maxTextureSize": 8192
+    },
+    "renderer": {
+      "pixelRatio": 1,
+      "width": 1440,
+      "height": 900,
+      "shadowMapEnabled": true,
+      "memory": {
+        "geometries": 131,
+        "textures": 46
+      },
+      "programs": 39
+    },
+    "heap": {
+      "used": 39600000,
+      "total": 53500000,
+      "limit": 3760000000
+    },
+    "finalOrigin": {
+      "sceneId": "badr-valley",
+      "samples": 151,
+      "travelledMeters": 0,
+      "maxDistanceMeters": 48,
+      "lastDistanceMeters": 48,
+      "thresholdMeters": 4096,
+      "rebases": 0,
+      "lastRebaseDistanceMeters": 0,
+      "origin": {
+        "x": 0,
+        "z": 0
+      }
+    },
+    "samples": [
+      {
+        "intervalMs": 883.3000000000029,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 866.6999999999971,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 933.2000000000044,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 950,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 949.8999999999942,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 900,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1033.300000000003,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 899.9000000000015,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.2999999999956,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 933.4000000000015,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 899.9000000000015,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 933.3000000000029,
+        "drawCalls": 472,
+        "triangles": 581612,
+        "geometries": 129,
+        "textures": 43,
+        "programs": 37,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.6999999999971,
+        "drawCalls": 474,
+        "triangles": 582236,
+        "geometries": 130,
+        "textures": 43,
+        "programs": 38,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1233.199999999997,
+        "drawCalls": 476,
+        "triangles": 611772,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1150,
+        "drawCalls": 476,
+        "triangles": 611772,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 900,
+        "drawCalls": 476,
+        "triangles": 611772,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 833.3000000000029,
+        "drawCalls": 476,
+        "triangles": 611772,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 816.5999999999985,
+        "drawCalls": 476,
+        "triangles": 611772,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 866.7000000000044,
+        "drawCalls": 476,
+        "triangles": 611772,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.2999999999956,
+        "drawCalls": 476,
+        "triangles": 611772,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 849.9000000000015,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.1999999999971,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 933.4000000000015,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 849.9000000000015,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 866.6999999999971,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.3000000000029,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 899.9000000000015,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.6999999999971,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 933.2000000000044,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 950.0999999999913,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.2000000000116,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 683.2999999999884,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 866.6000000000058,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 850,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.3999999999942,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 899.9000000000087,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 949.8999999999942,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 866.6999999999971,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 866.7000000000116,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 866.5999999999913,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 866.6000000000058,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.6999999999971,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.6000000000058,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.2999999999884,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 899.9000000000087,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 850,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 899.8999999999942,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.4000000000087,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 866.5999999999913,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 866.6000000000058,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 916.5999999999913,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.6000000000058,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.3000000000029,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1000,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 950,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.6999999999971,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 916.5,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.6999999999971,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 899.9000000000087,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1000,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1033.2999999999884,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 983.3000000000029,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1066.5,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 916.8000000000029,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 949.8999999999942,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 866.7000000000116,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 983.1999999999971,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1033.300000000003,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 916.6999999999971,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.5999999999913,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 949.9000000000087,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 983.3000000000029,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 916.6999999999971,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 949.8999999999942,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.3000000000029,
+        "drawCalls": 477,
+        "triangles": 612208,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 933.3000000000029,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1166.5999999999913,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1466.6000000000058,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 216.6999999999971,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1683.199999999997,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1033.4000000000087,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1083.199999999997,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1533.300000000003,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1450,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1466.5999999999913,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1366.5,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.7000000000116,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 916.5999999999913,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1250,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1500,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.5,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.6000000000058,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 966.6999999999971,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1333.300000000003,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1249.9999999999854,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1799.9000000000233,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 2099.899999999994,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1050,
+        "drawCalls": 478,
+        "triangles": 612644,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1033.1999999999825,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1983.3000000000175,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.2999999999884,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 883.3000000000175,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 916.5999999999767,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 933.3000000000175,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 933.2999999999884,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1049.8999999999942,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1100,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1183.3000000000175,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1349.8999999999942,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1416.7000000000116,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 983.1999999999825,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1733.3000000000175,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1716.5999999999767,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1316.6000000000058,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1599.8999999999942,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1533.3000000000175,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1666.6999999999825,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1183.3000000000175,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1133.1999999999825,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      },
+      {
+        "intervalMs": 1499.9000000000233,
+        "drawCalls": 479,
+        "triangles": 613080,
+        "geometries": 131,
+        "textures": 46,
+        "programs": 39,
+        "heapBytes": 39600000
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "failedRequests": [],
+  "screenshot": {
+    "file": "bench-badr-valley.png",
+    "bytes": 895020,
+    "sha256": "6d61ec0ec30515b3c547bc7520c98c8dee6d5718fa059bfaa5bca83cc7548fe2"
+  },
+  "fatal": null,
+  "passed": true,
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+    "browserVersion": "159.0.8154.6",
+    "hardwareConcurrency": 4,
+    "deviceMemoryGb": 8
+  },
+  "finishedAt": "2026-12-17T16:16:55.555Z",
+  "durationMs": 232130
+}

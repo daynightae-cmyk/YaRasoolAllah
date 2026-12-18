@@ -1,0 +1,40 @@
+[
+  {
+    "name": "preview-1672x941",
+    "width": 1672,
+    "height": 941,
+    "error": "TimeoutError: page.waitForSelector: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-kids-reference=\"REF-05\"]') to be visible\u001b[22m\n",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Provider's accounts list is empty.",
+      "[GSI_LOGGER]: FedCM get() rejects with NetworkError: Error retrieving a token.",
+      "Failed to load resource: the server responded with a status of 429 ()",
+      "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    ]
+  },
+  {
+    "name": "preview-1024x768",
+    "width": 1024,
+    "height": 768,
+    "error": "TimeoutError: page.waitForSelector: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-kids-reference=\"REF-05\"]') to be visible\u001b[22m\n",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Provider's accounts list is empty.",
+      "Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+      "[GSI_LOGGER]: FedCM get() rejects with NetworkError: Error retrieving a token.",
+      "Failed to load resource: the server responded with a status of 429 ()"
+    ]
+  },
+  {
+    "name": "preview-390x844",
+    "width": 390,
+    "height": 844,
+    "error": "TimeoutError: page.waitForSelector: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-kids-reference=\"REF-05\"]') to be visible\u001b[22m\n",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 403 ()",
+      "Provider's accounts list is empty.",
+      "[GSI_LOGGER]: FedCM get() rejects with NetworkError: Error retrieving a token.",
+      "Failed to load resource: the server responded with a status of 429 ()"
+    ]
+  }
+]

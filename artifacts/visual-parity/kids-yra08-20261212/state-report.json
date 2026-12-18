@@ -1,0 +1,1298 @@
+[
+  {
+    "name": "state-1672",
+    "width": 1672,
+    "height": 941,
+    "steps": [
+      {
+        "step": "hub",
+        "doc": {
+          "sh": 941,
+          "ch": 941
+        },
+        "content": {
+          "sh": 941,
+          "ch": 941,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "st": 0
+        },
+        "back": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "text": "العودة إلى عالم الأطفال"
+        },
+        "orb": {
+          "rect": {
+            "x": 1241,
+            "y": 357,
+            "w": 120,
+            "h": 120
+          },
+          "visible": true
+        },
+        "portals": [
+          {
+            "id": "quran",
+            "x": 258,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "self"
+          },
+          {
+            "id": "prophets",
+            "x": 415,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "self"
+          },
+          {
+            "id": "seerah",
+            "x": 572,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "self"
+          },
+          {
+            "id": "games",
+            "x": 729,
+            "y": 502,
+            "w": 147,
+            "h": 128,
+            "hit": "self"
+          },
+          {
+            "id": "craft",
+            "x": 886,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "self"
+          },
+          {
+            "id": "values",
+            "x": 1043,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "self"
+          },
+          {
+            "id": "nasheed",
+            "x": 1200,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "self"
+          },
+          {
+            "id": "challenge",
+            "x": 1357,
+            "y": 502,
+            "w": 147,
+            "h": 128,
+            "hit": "self"
+          },
+          {
+            "id": "adventure",
+            "x": 292,
+            "y": 646,
+            "w": 473,
+            "h": 124,
+            "hit": "self"
+          },
+          {
+            "id": "activity",
+            "x": 775,
+            "y": 646,
+            "w": 256,
+            "h": 124,
+            "hit": "self"
+          },
+          {
+            "id": "video",
+            "x": 1040,
+            "y": 646,
+            "w": 232,
+            "h": 124,
+            "hit": "self"
+          },
+          {
+            "id": "weekly",
+            "x": 1282,
+            "y": 646,
+            "w": 260,
+            "h": 124,
+            "hit": "self"
+          }
+        ],
+        "overflowX": false
+      },
+      {
+        "step": "achievements",
+        "doc": {
+          "sh": 941,
+          "ch": 941
+        },
+        "content": {
+          "sh": 941,
+          "ch": 941,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 175,
+            "y": 66,
+            "w": 1497,
+            "h": 875
+          },
+          "sh": 1398,
+          "ch": 875,
+          "st": 0
+        },
+        "back": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "text": "العودة إلى عالم الأطفال"
+        },
+        "orb": {
+          "rect": {
+            "x": 1241,
+            "y": 357,
+            "w": 120,
+            "h": 120
+          },
+          "visible": true
+        },
+        "portals": [
+          {
+            "id": "quran",
+            "x": 258,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "prophets",
+            "x": 415,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "seerah",
+            "x": 572,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "games",
+            "x": 729,
+            "y": 502,
+            "w": 147,
+            "h": 128,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "craft",
+            "x": 886,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "values",
+            "x": 1043,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "nasheed",
+            "x": 1200,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "challenge",
+            "x": 1357,
+            "y": 502,
+            "w": 147,
+            "h": 128,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "adventure",
+            "x": 292,
+            "y": 646,
+            "w": 473,
+            "h": 124,
+            "hit": "SECTION._exploreRail_1ng84_1359"
+          },
+          {
+            "id": "activity",
+            "x": 775,
+            "y": 646,
+            "w": 256,
+            "h": 124,
+            "hit": "SECTION._exploreRail_1ng84_1359"
+          },
+          {
+            "id": "video",
+            "x": 1040,
+            "y": 646,
+            "w": 232,
+            "h": 124,
+            "hit": "SECTION._exploreRail_1ng84_1359"
+          },
+          {
+            "id": "weekly",
+            "x": 1282,
+            "y": 646,
+            "w": 260,
+            "h": 124,
+            "hit": "SECTION._exploreRail_1ng84_1359"
+          }
+        ],
+        "overflowX": false
+      },
+      {
+        "step": "achievements-scrolled",
+        "doc": {
+          "sh": 941,
+          "ch": 941
+        },
+        "content": {
+          "sh": 941,
+          "ch": 941,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 175,
+            "y": 66,
+            "w": 1497,
+            "h": 875
+          },
+          "sh": 1398,
+          "ch": 875,
+          "st": 523
+        },
+        "back": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "text": "العودة إلى عالم الأطفال"
+        },
+        "orb": {
+          "rect": {
+            "x": 1241,
+            "y": 357,
+            "w": 120,
+            "h": 120
+          },
+          "visible": true
+        },
+        "portals": [
+          {
+            "id": "quran",
+            "x": 258,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "STRONG."
+          },
+          {
+            "id": "prophets",
+            "x": 415,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "A._exploreCard_1ng84_1421"
+          },
+          {
+            "id": "seerah",
+            "x": 572,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "A._exploreCard_1ng84_1421"
+          },
+          {
+            "id": "games",
+            "x": 729,
+            "y": 502,
+            "w": 147,
+            "h": 128,
+            "hit": "DIV._exploreGrid_1ng84_1411"
+          },
+          {
+            "id": "craft",
+            "x": 886,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "DIV._exploreGrid_1ng84_1411"
+          },
+          {
+            "id": "values",
+            "x": 1043,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "DIV._exploreGrid_1ng84_1411"
+          },
+          {
+            "id": "nasheed",
+            "x": 1200,
+            "y": 502,
+            "w": 146,
+            "h": 128,
+            "hit": "DIV._exploreGrid_1ng84_1411"
+          },
+          {
+            "id": "challenge",
+            "x": 1357,
+            "y": 502,
+            "w": 147,
+            "h": 128,
+            "hit": "DIV._exploreGrid_1ng84_1411"
+          },
+          {
+            "id": "adventure",
+            "x": 292,
+            "y": 646,
+            "w": 473,
+            "h": 124,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "activity",
+            "x": 775,
+            "y": 646,
+            "w": 256,
+            "h": 124,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "video",
+            "x": 1040,
+            "y": 646,
+            "w": 232,
+            "h": 124,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "weekly",
+            "x": 1282,
+            "y": 646,
+            "w": 260,
+            "h": 124,
+            "hit": "SECTION._world_1ng84_2781"
+          }
+        ],
+        "overflowX": false
+      }
+    ],
+    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-kids-panel=\"deep\"] button').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"_worldBack_1ng84_3249\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    43 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "name": "state-1024",
+    "width": 1024,
+    "height": 768,
+    "steps": [
+      {
+        "step": "hub",
+        "doc": {
+          "sh": 768,
+          "ch": 768
+        },
+        "content": {
+          "sh": 1371,
+          "ch": 768,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "st": 0
+        },
+        "back": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "text": "العودة إلى عالم الأطفال"
+        },
+        "orb": {
+          "rect": {
+            "x": 945,
+            "y": 71,
+            "w": 68,
+            "h": 68
+          },
+          "visible": true
+        },
+        "portals": [
+          {
+            "id": "quran",
+            "x": 13,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "self"
+          },
+          {
+            "id": "prophets",
+            "x": 264,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "self"
+          },
+          {
+            "id": "seerah",
+            "x": 516,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "self"
+          },
+          {
+            "id": "games",
+            "x": 768,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "self"
+          },
+          {
+            "id": "craft",
+            "x": 13,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "values",
+            "x": 264,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "nasheed",
+            "x": 516,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "challenge",
+            "x": 768,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "adventure",
+            "x": 13,
+            "y": 858,
+            "w": 998,
+            "h": 106,
+            "hit": "offscreen"
+          },
+          {
+            "id": "activity",
+            "x": 13,
+            "y": 972,
+            "w": 998,
+            "h": 93,
+            "hit": "offscreen"
+          },
+          {
+            "id": "video",
+            "x": 13,
+            "y": 1074,
+            "w": 998,
+            "h": 93,
+            "hit": "offscreen"
+          },
+          {
+            "id": "weekly",
+            "x": 13,
+            "y": 1175,
+            "w": 998,
+            "h": 93,
+            "hit": "offscreen"
+          }
+        ],
+        "overflowX": false
+      },
+      {
+        "step": "achievements",
+        "doc": {
+          "sh": 768,
+          "ch": 768
+        },
+        "content": {
+          "sh": 1371,
+          "ch": 768,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 0,
+            "y": 60,
+            "w": 1024,
+            "h": 642
+          },
+          "sh": 1261,
+          "ch": 641,
+          "st": 0
+        },
+        "back": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "text": "العودة إلى عالم الأطفال"
+        },
+        "orb": {
+          "rect": {
+            "x": 945,
+            "y": 71,
+            "w": 68,
+            "h": 68
+          },
+          "visible": true
+        },
+        "portals": [
+          {
+            "id": "quran",
+            "x": 13,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "SPAN."
+          },
+          {
+            "id": "prophets",
+            "x": 264,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "FOOTER._stats_1ng84_769"
+          },
+          {
+            "id": "seerah",
+            "x": 516,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "SPAN."
+          },
+          {
+            "id": "games",
+            "x": 768,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "FOOTER._stats_1ng84_769"
+          },
+          {
+            "id": "craft",
+            "x": 13,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "values",
+            "x": 264,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "nasheed",
+            "x": 516,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "challenge",
+            "x": 768,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "adventure",
+            "x": 13,
+            "y": 858,
+            "w": 998,
+            "h": 106,
+            "hit": "offscreen"
+          },
+          {
+            "id": "activity",
+            "x": 13,
+            "y": 972,
+            "w": 998,
+            "h": 93,
+            "hit": "offscreen"
+          },
+          {
+            "id": "video",
+            "x": 13,
+            "y": 1074,
+            "w": 998,
+            "h": 93,
+            "hit": "offscreen"
+          },
+          {
+            "id": "weekly",
+            "x": 13,
+            "y": 1175,
+            "w": 998,
+            "h": 93,
+            "hit": "offscreen"
+          }
+        ],
+        "overflowX": false
+      },
+      {
+        "step": "achievements-scrolled",
+        "doc": {
+          "sh": 768,
+          "ch": 768
+        },
+        "content": {
+          "sh": 1371,
+          "ch": 768,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 0,
+            "y": 60,
+            "w": 1024,
+            "h": 642
+          },
+          "sh": 1261,
+          "ch": 641,
+          "st": 620
+        },
+        "back": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "text": "العودة إلى عالم الأطفال"
+        },
+        "orb": {
+          "rect": {
+            "x": 945,
+            "y": 71,
+            "w": 68,
+            "h": 68
+          },
+          "visible": true
+        },
+        "portals": [
+          {
+            "id": "quran",
+            "x": 13,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "prophets",
+            "x": 264,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "seerah",
+            "x": 516,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "games",
+            "x": 768,
+            "y": 590,
+            "w": 244,
+            "h": 124,
+            "hit": "SECTION._world_1ng84_2781"
+          },
+          {
+            "id": "craft",
+            "x": 13,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "values",
+            "x": 264,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "nasheed",
+            "x": 516,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "challenge",
+            "x": 768,
+            "y": 722,
+            "w": 244,
+            "h": 124,
+            "hit": "offscreen"
+          },
+          {
+            "id": "adventure",
+            "x": 13,
+            "y": 858,
+            "w": 998,
+            "h": 106,
+            "hit": "offscreen"
+          },
+          {
+            "id": "activity",
+            "x": 13,
+            "y": 972,
+            "w": 998,
+            "h": 93,
+            "hit": "offscreen"
+          },
+          {
+            "id": "video",
+            "x": 13,
+            "y": 1074,
+            "w": 998,
+            "h": 93,
+            "hit": "offscreen"
+          },
+          {
+            "id": "weekly",
+            "x": 13,
+            "y": 1175,
+            "w": 998,
+            "h": 93,
+            "hit": "offscreen"
+          }
+        ],
+        "overflowX": false
+      }
+    ],
+    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-kids-panel=\"deep\"] button').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"_worldBack_1ng84_3249\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    49 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "name": "state-390",
+    "width": 390,
+    "height": 844,
+    "steps": [
+      {
+        "step": "hub",
+        "doc": {
+          "sh": 844,
+          "ch": 844
+        },
+        "content": {
+          "sh": 1519,
+          "ch": 844,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "st": 0
+        },
+        "back": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "text": "العودة إلى عالم الأطفال"
+        },
+        "orb": {
+          "rect": {
+            "x": 311,
+            "y": 71,
+            "w": 68,
+            "h": 68
+          },
+          "visible": true
+        },
+        "portals": [
+          {
+            "id": "quran",
+            "x": 13,
+            "y": 486,
+            "w": 178,
+            "h": 118,
+            "hit": "self"
+          },
+          {
+            "id": "prophets",
+            "x": 199,
+            "y": 486,
+            "w": 178,
+            "h": 118,
+            "hit": "self"
+          },
+          {
+            "id": "seerah",
+            "x": 13,
+            "y": 612,
+            "w": 178,
+            "h": 118,
+            "hit": "self"
+          },
+          {
+            "id": "games",
+            "x": 199,
+            "y": 612,
+            "w": 178,
+            "h": 118,
+            "hit": "self"
+          },
+          {
+            "id": "craft",
+            "x": 13,
+            "y": 738,
+            "w": 178,
+            "h": 118,
+            "hit": "path.[object SVGAnimatedString]"
+          },
+          {
+            "id": "values",
+            "x": 199,
+            "y": 738,
+            "w": 178,
+            "h": 118,
+            "hit": "svg.[object SVGAnimatedString]"
+          },
+          {
+            "id": "nasheed",
+            "x": 13,
+            "y": 864,
+            "w": 178,
+            "h": 118,
+            "hit": "offscreen"
+          },
+          {
+            "id": "challenge",
+            "x": 199,
+            "y": 864,
+            "w": 178,
+            "h": 118,
+            "hit": "offscreen"
+          },
+          {
+            "id": "adventure",
+            "x": 13,
+            "y": 994,
+            "w": 364,
+            "h": 106,
+            "hit": "offscreen"
+          },
+          {
+            "id": "activity",
+            "x": 13,
+            "y": 1108,
+            "w": 364,
+            "h": 98,
+            "hit": "offscreen"
+          },
+          {
+            "id": "video",
+            "x": 13,
+            "y": 1214,
+            "w": 364,
+            "h": 98,
+            "hit": "offscreen"
+          },
+          {
+            "id": "weekly",
+            "x": 13,
+            "y": 1320,
+            "w": 364,
+            "h": 98,
+            "hit": "offscreen"
+          }
+        ],
+        "overflowX": false
+      },
+      {
+        "step": "achievements",
+        "doc": {
+          "sh": 844,
+          "ch": 844
+        },
+        "content": {
+          "sh": 1519,
+          "ch": 844,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 0,
+            "y": 60,
+            "w": 390,
+            "h": 718
+          },
+          "sh": 2008,
+          "ch": 717,
+          "st": 0
+        },
+        "back": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "text": "العودة إلى عالم الأطفال"
+        },
+        "orb": {
+          "rect": {
+            "x": 311,
+            "y": 71,
+            "w": 68,
+            "h": 68
+          },
+          "visible": true
+        },
+        "portals": [
+          {
+            "id": "quran",
+            "x": 13,
+            "y": 486,
+            "w": 178,
+            "h": 118,
+            "hit": "SECTION._panel_1ng84_601"
+          },
+          {
+            "id": "prophets",
+            "x": 199,
+            "y": 486,
+            "w": 178,
+            "h": 118,
+            "hit": "SECTION._panel_1ng84_601"
+          },
+          {
+            "id": "seerah",
+            "x": 13,
+            "y": 612,
+            "w": 178,
+            "h": 118,
+            "hit": "STRONG."
+          },
+          {
+            "id": "games",
+            "x": 199,
+            "y": 612,
+            "w": 178,
+            "h": 118,
+            "hit": "BUTTON._featureCard_1ng84_2941"
+          },
+          {
+            "id": "craft",
+            "x": 13,
+            "y": 738,
+            "w": 178,
+            "h": 118,
+            "hit": "path.[object SVGAnimatedString]"
+          },
+          {
+            "id": "values",
+            "x": 199,
+            "y": 738,
+            "w": 178,
+            "h": 118,
+            "hit": "svg.[object SVGAnimatedString]"
+          },
+          {
+            "id": "nasheed",
+            "x": 13,
+            "y": 864,
+            "w": 178,
+            "h": 118,
+            "hit": "offscreen"
+          },
+          {
+            "id": "challenge",
+            "x": 199,
+            "y": 864,
+            "w": 178,
+            "h": 118,
+            "hit": "offscreen"
+          },
+          {
+            "id": "adventure",
+            "x": 13,
+            "y": 994,
+            "w": 364,
+            "h": 106,
+            "hit": "offscreen"
+          },
+          {
+            "id": "activity",
+            "x": 13,
+            "y": 1108,
+            "w": 364,
+            "h": 98,
+            "hit": "offscreen"
+          },
+          {
+            "id": "video",
+            "x": 13,
+            "y": 1214,
+            "w": 364,
+            "h": 98,
+            "hit": "offscreen"
+          },
+          {
+            "id": "weekly",
+            "x": 13,
+            "y": 1320,
+            "w": 364,
+            "h": 98,
+            "hit": "offscreen"
+          }
+        ],
+        "overflowX": false
+      },
+      {
+        "step": "achievements-scrolled",
+        "doc": {
+          "sh": 844,
+          "ch": 844
+        },
+        "content": {
+          "sh": 1519,
+          "ch": 844,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 0,
+            "y": 60,
+            "w": 390,
+            "h": 718
+          },
+          "sh": 2008,
+          "ch": 717,
+          "st": 900
+        },
+        "back": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "text": "العودة إلى عالم الأطفال"
+        },
+        "orb": {
+          "rect": {
+            "x": 311,
+            "y": 71,
+            "w": 68,
+            "h": 68
+          },
+          "visible": true
+        },
+        "portals": [
+          {
+            "id": "quran",
+            "x": 13,
+            "y": 486,
+            "w": 178,
+            "h": 118,
+            "hit": "A._exploreCard_1ng84_1421"
+          },
+          {
+            "id": "prophets",
+            "x": 199,
+            "y": 486,
+            "w": 178,
+            "h": 118,
+            "hit": "A._exploreCard_1ng84_1421"
+          },
+          {
+            "id": "seerah",
+            "x": 13,
+            "y": 612,
+            "w": 178,
+            "h": 118,
+            "hit": "A._exploreCard_1ng84_1421"
+          },
+          {
+            "id": "games",
+            "x": 199,
+            "y": 612,
+            "w": 178,
+            "h": 118,
+            "hit": "A._exploreCard_1ng84_1421"
+          },
+          {
+            "id": "craft",
+            "x": 13,
+            "y": 738,
+            "w": 178,
+            "h": 118,
+            "hit": "path.[object SVGAnimatedString]"
+          },
+          {
+            "id": "values",
+            "x": 199,
+            "y": 738,
+            "w": 178,
+            "h": 118,
+            "hit": "svg.[object SVGAnimatedString]"
+          },
+          {
+            "id": "nasheed",
+            "x": 13,
+            "y": 864,
+            "w": 178,
+            "h": 118,
+            "hit": "offscreen"
+          },
+          {
+            "id": "challenge",
+            "x": 199,
+            "y": 864,
+            "w": 178,
+            "h": 118,
+            "hit": "offscreen"
+          },
+          {
+            "id": "adventure",
+            "x": 13,
+            "y": 994,
+            "w": 364,
+            "h": 106,
+            "hit": "offscreen"
+          },
+          {
+            "id": "activity",
+            "x": 13,
+            "y": 1108,
+            "w": 364,
+            "h": 98,
+            "hit": "offscreen"
+          },
+          {
+            "id": "video",
+            "x": 13,
+            "y": 1214,
+            "w": 364,
+            "h": 98,
+            "hit": "offscreen"
+          },
+          {
+            "id": "weekly",
+            "x": 13,
+            "y": 1320,
+            "w": 364,
+            "h": 98,
+            "hit": "offscreen"
+          }
+        ],
+        "overflowX": false
+      }
+    ],
+    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-kids-panel=\"deep\"] button').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"_worldBack_1ng84_3249\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    54 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+    "errors": []
+  }
+]

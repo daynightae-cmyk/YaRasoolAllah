@@ -1,0 +1,432 @@
+[
+  {
+    "name": "v2-1672x941",
+    "width": 1672,
+    "height": 941,
+    "ok": true,
+    "title": "يا رسول الله ﷺ",
+    "lang": "ar",
+    "dir": "rtl",
+    "doc": {
+      "sh": 941,
+      "ch": 941,
+      "sw": 1672,
+      "cw": 1672
+    },
+    "body": {
+      "sh": 941,
+      "ch": 941
+    },
+    "content": {
+      "sh": 941,
+      "ch": 941,
+      "overflowY": "auto"
+    },
+    "scene": {
+      "w": 1672,
+      "h": 941,
+      "top": 0
+    },
+    "canvas": {
+      "w": 1497,
+      "h": 875,
+      "top": 66
+    },
+    "dock": {
+      "w": 600,
+      "h": 150,
+      "top": 780
+    },
+    "portals": 12,
+    "overflowX": false,
+    "dockVisible": true,
+    "errors": []
+  },
+  {
+    "name": "v2-1440x900",
+    "width": 1440,
+    "height": 900,
+    "ok": true,
+    "title": "يا رسول الله ﷺ",
+    "lang": "ar",
+    "dir": "rtl",
+    "doc": {
+      "sh": 900,
+      "ch": 900,
+      "sw": 1440,
+      "cw": 1440
+    },
+    "body": {
+      "sh": 900,
+      "ch": 900
+    },
+    "content": {
+      "sh": 900,
+      "ch": 900,
+      "overflowY": "auto"
+    },
+    "scene": {
+      "w": 1440,
+      "h": 900,
+      "top": 0
+    },
+    "canvas": {
+      "w": 1265,
+      "h": 834,
+      "top": 66
+    },
+    "dock": {
+      "w": 507,
+      "h": 143,
+      "top": 747
+    },
+    "portals": 12,
+    "overflowX": false,
+    "dockVisible": true,
+    "errors": []
+  },
+  {
+    "name": "v2-1280x800",
+    "width": 1280,
+    "height": 800,
+    "ok": true,
+    "title": "يا رسول الله ﷺ",
+    "lang": "ar",
+    "dir": "rtl",
+    "doc": {
+      "sh": 800,
+      "ch": 800,
+      "sw": 1280,
+      "cw": 1280
+    },
+    "body": {
+      "sh": 800,
+      "ch": 800
+    },
+    "content": {
+      "sh": 800,
+      "ch": 800,
+      "overflowY": "auto"
+    },
+    "scene": {
+      "w": 1280,
+      "h": 800,
+      "top": 0
+    },
+    "canvas": {
+      "w": 1105,
+      "h": 734,
+      "top": 66
+    },
+    "dock": {
+      "w": 443,
+      "h": 126,
+      "top": 665
+    },
+    "portals": 12,
+    "overflowX": false,
+    "dockVisible": true,
+    "errors": []
+  },
+  {
+    "name": "v2-1024x768",
+    "width": 1024,
+    "height": 768,
+    "ok": true,
+    "title": "يا رسول الله ﷺ",
+    "lang": "ar",
+    "dir": "rtl",
+    "doc": {
+      "sh": 768,
+      "ch": 768,
+      "sw": 1024,
+      "cw": 1024
+    },
+    "body": {
+      "sh": 768,
+      "ch": 768
+    },
+    "content": {
+      "sh": 1371,
+      "ch": 768,
+      "overflowY": "auto"
+    },
+    "scene": {
+      "w": 1024,
+      "h": 1371,
+      "top": 0
+    },
+    "canvas": {
+      "w": 1024,
+      "h": 1311,
+      "top": 60
+    },
+    "dock": {
+      "w": 1024,
+      "h": 66,
+      "top": 702
+    },
+    "portals": 12,
+    "overflowX": false,
+    "dockVisible": true,
+    "errors": []
+  },
+  {
+    "name": "v2-834x1112",
+    "width": 834,
+    "height": 1112,
+    "ok": true,
+    "title": "يا رسول الله ﷺ",
+    "lang": "ar",
+    "dir": "rtl",
+    "doc": {
+      "sh": 1112,
+      "ch": 1112,
+      "sw": 834,
+      "cw": 834
+    },
+    "body": {
+      "sh": 1112,
+      "ch": 1112
+    },
+    "content": {
+      "sh": 1299,
+      "ch": 1112,
+      "overflowY": "auto"
+    },
+    "scene": {
+      "w": 834,
+      "h": 1299,
+      "top": 0
+    },
+    "canvas": {
+      "w": 834,
+      "h": 1239,
+      "top": 60
+    },
+    "dock": {
+      "w": 834,
+      "h": 66,
+      "top": 1046
+    },
+    "portals": 12,
+    "overflowX": false,
+    "dockVisible": true,
+    "errors": []
+  },
+  {
+    "name": "v2-768x1024",
+    "width": 768,
+    "height": 1024,
+    "ok": true,
+    "title": "يا رسول الله ﷺ",
+    "lang": "ar",
+    "dir": "rtl",
+    "doc": {
+      "sh": 1024,
+      "ch": 1024,
+      "sw": 768,
+      "cw": 768
+    },
+    "body": {
+      "sh": 1024,
+      "ch": 1024
+    },
+    "content": {
+      "sh": 1275,
+      "ch": 1024,
+      "overflowY": "auto"
+    },
+    "scene": {
+      "w": 768,
+      "h": 1275,
+      "top": 0
+    },
+    "canvas": {
+      "w": 768,
+      "h": 1215,
+      "top": 60
+    },
+    "dock": {
+      "w": 768,
+      "h": 66,
+      "top": 958
+    },
+    "portals": 12,
+    "overflowX": false,
+    "dockVisible": true,
+    "errors": []
+  },
+  {
+    "name": "v2-430x932",
+    "width": 430,
+    "height": 932,
+    "ok": true,
+    "title": "يا رسول الله ﷺ",
+    "lang": "ar",
+    "dir": "rtl",
+    "doc": {
+      "sh": 932,
+      "ch": 932,
+      "sw": 430,
+      "cw": 430
+    },
+    "body": {
+      "sh": 932,
+      "ch": 932
+    },
+    "content": {
+      "sh": 1549,
+      "ch": 932,
+      "overflowY": "auto"
+    },
+    "scene": {
+      "w": 430,
+      "h": 1549,
+      "top": 0
+    },
+    "canvas": {
+      "w": 430,
+      "h": 1489,
+      "top": 60
+    },
+    "dock": {
+      "w": 430,
+      "h": 66,
+      "top": 866
+    },
+    "portals": 12,
+    "overflowX": false,
+    "dockVisible": true,
+    "errors": []
+  },
+  {
+    "name": "v2-390x844",
+    "width": 390,
+    "height": 844,
+    "ok": true,
+    "title": "يا رسول الله ﷺ",
+    "lang": "ar",
+    "dir": "rtl",
+    "doc": {
+      "sh": 844,
+      "ch": 844,
+      "sw": 390,
+      "cw": 390
+    },
+    "body": {
+      "sh": 844,
+      "ch": 844
+    },
+    "content": {
+      "sh": 1519,
+      "ch": 844,
+      "overflowY": "auto"
+    },
+    "scene": {
+      "w": 390,
+      "h": 1519,
+      "top": 0
+    },
+    "canvas": {
+      "w": 390,
+      "h": 1459,
+      "top": 60
+    },
+    "dock": {
+      "w": 390,
+      "h": 66,
+      "top": 778
+    },
+    "portals": 12,
+    "overflowX": false,
+    "dockVisible": true,
+    "errors": []
+  },
+  {
+    "name": "v2-360x800",
+    "width": 360,
+    "height": 800,
+    "ok": true,
+    "title": "يا رسول الله ﷺ",
+    "lang": "ar",
+    "dir": "rtl",
+    "doc": {
+      "sh": 800,
+      "ch": 800,
+      "sw": 360,
+      "cw": 360
+    },
+    "body": {
+      "sh": 800,
+      "ch": 800
+    },
+    "content": {
+      "sh": 1497,
+      "ch": 800,
+      "overflowY": "auto"
+    },
+    "scene": {
+      "w": 360,
+      "h": 1497,
+      "top": 0
+    },
+    "canvas": {
+      "w": 360,
+      "h": 1437,
+      "top": 60
+    },
+    "dock": {
+      "w": 360,
+      "h": 66,
+      "top": 734
+    },
+    "portals": 12,
+    "overflowX": false,
+    "dockVisible": true,
+    "errors": []
+  },
+  {
+    "name": "v2-land-844x390",
+    "width": 844,
+    "height": 390,
+    "ok": true,
+    "title": "يا رسول الله ﷺ",
+    "lang": "ar",
+    "dir": "rtl",
+    "doc": {
+      "sh": 390,
+      "ch": 390,
+      "sw": 844,
+      "cw": 844
+    },
+    "body": {
+      "sh": 390,
+      "ch": 390
+    },
+    "content": {
+      "sh": 1303,
+      "ch": 390,
+      "overflowY": "auto"
+    },
+    "scene": {
+      "w": 844,
+      "h": 1303,
+      "top": 0
+    },
+    "canvas": {
+      "w": 844,
+      "h": 1243,
+      "top": 60
+    },
+    "dock": {
+      "w": 844,
+      "h": 66,
+      "top": 324
+    },
+    "portals": 12,
+    "overflowX": false,
+    "dockVisible": true,
+    "errors": []
+  }
+]

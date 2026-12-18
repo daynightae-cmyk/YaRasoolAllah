@@ -1,0 +1,545 @@
+[
+  {
+    "name": "interact-1672",
+    "width": 1672,
+    "height": 941,
+    "steps": [
+      {
+        "step": "hub",
+        "doc": {
+          "sh": 941,
+          "ch": 941
+        },
+        "content": {
+          "sh": 941,
+          "ch": 941,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "overflow": "auto",
+          "st": 0
+        },
+        "dock": {
+          "x": 505,
+          "y": 780,
+          "w": 600,
+          "h": 150
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "deep-open",
+        "doc": {
+          "sh": 941,
+          "ch": 941
+        },
+        "content": {
+          "sh": 941,
+          "ch": 941,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 175,
+            "y": 66,
+            "w": 1497,
+            "h": 875
+          },
+          "sh": 5271,
+          "ch": 875,
+          "overflow": "auto",
+          "st": 865
+        },
+        "dock": {
+          "x": 505,
+          "y": 780,
+          "w": 600,
+          "h": 150
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "deep-bottom",
+        "doc": {
+          "sh": 941,
+          "ch": 941
+        },
+        "content": {
+          "sh": 941,
+          "ch": 941,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 175,
+            "y": 66,
+            "w": 1497,
+            "h": 875
+          },
+          "sh": 10873,
+          "ch": 875,
+          "overflow": "auto",
+          "st": 9998
+        },
+        "dock": {
+          "x": 505,
+          "y": 780,
+          "w": 600,
+          "h": 150
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "back",
+        "doc": {
+          "sh": 941,
+          "ch": 941
+        },
+        "content": {
+          "sh": 941,
+          "ch": 941,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "overflow": "auto",
+          "st": 0
+        },
+        "dock": {
+          "x": 505,
+          "y": 780,
+          "w": 600,
+          "h": 150
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "quiz-modal",
+        "dialog": {
+          "label": null,
+          "x": 576,
+          "y": 316,
+          "w": 520,
+          "h": 309,
+          "visible": true
+        },
+        "doc": {
+          "sh": 941,
+          "ch": 941
+        },
+        "content": {
+          "sh": 941,
+          "ch": 941,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "overflow": "auto",
+          "st": 0
+        },
+        "dock": {
+          "x": 505,
+          "y": 780,
+          "w": 600,
+          "h": 150
+        },
+        "dockHit": "DIV._studio_1bh7t_193",
+        "overflowX": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "interact-1024",
+    "width": 1024,
+    "height": 768,
+    "steps": [
+      {
+        "step": "hub",
+        "doc": {
+          "sh": 768,
+          "ch": 768
+        },
+        "content": {
+          "sh": 1371,
+          "ch": 768,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "overflow": "auto",
+          "st": 0
+        },
+        "dock": {
+          "x": 0,
+          "y": 702,
+          "w": 1024,
+          "h": 66
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "deep-open",
+        "doc": {
+          "sh": 768,
+          "ch": 768
+        },
+        "content": {
+          "sh": 1371,
+          "ch": 768,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 0,
+            "y": 60,
+            "w": 1024,
+            "h": 642
+          },
+          "sh": 12999,
+          "ch": 641,
+          "overflow": "auto",
+          "st": 787
+        },
+        "dock": {
+          "x": 0,
+          "y": 702,
+          "w": 1024,
+          "h": 66
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "deep-bottom",
+        "doc": {
+          "sh": 768,
+          "ch": 768
+        },
+        "content": {
+          "sh": 1371,
+          "ch": 768,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 0,
+            "y": 60,
+            "w": 1024,
+            "h": 642
+          },
+          "sh": 12999,
+          "ch": 641,
+          "overflow": "auto",
+          "st": 12358
+        },
+        "dock": {
+          "x": 0,
+          "y": 702,
+          "w": 1024,
+          "h": 66
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "back",
+        "doc": {
+          "sh": 768,
+          "ch": 768
+        },
+        "content": {
+          "sh": 1371,
+          "ch": 768,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "overflow": "auto",
+          "st": 0
+        },
+        "dock": {
+          "x": 0,
+          "y": 702,
+          "w": 1024,
+          "h": 66
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "quiz-modal",
+        "dialog": {
+          "label": null,
+          "x": 252,
+          "y": 229,
+          "w": 520,
+          "h": 309,
+          "visible": true
+        },
+        "doc": {
+          "sh": 768,
+          "ch": 768
+        },
+        "content": {
+          "sh": 1371,
+          "ch": 768,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "overflow": "auto",
+          "st": 0
+        },
+        "dock": {
+          "x": 0,
+          "y": 702,
+          "w": 1024,
+          "h": 66
+        },
+        "dockHit": "DIV._studio_1bh7t_193",
+        "overflowX": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "interact-390",
+    "width": 390,
+    "height": 844,
+    "steps": [
+      {
+        "step": "hub",
+        "doc": {
+          "sh": 844,
+          "ch": 844
+        },
+        "content": {
+          "sh": 1519,
+          "ch": 844,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "overflow": "auto",
+          "st": 0
+        },
+        "dock": {
+          "x": 0,
+          "y": 778,
+          "w": 390,
+          "h": 66
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "deep-open",
+        "doc": {
+          "sh": 844,
+          "ch": 844
+        },
+        "content": {
+          "sh": 1519,
+          "ch": 844,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 0,
+            "y": 60,
+            "w": 390,
+            "h": 718
+          },
+          "sh": 25037,
+          "ch": 717,
+          "overflow": "auto",
+          "st": 1818
+        },
+        "dock": {
+          "x": 0,
+          "y": 778,
+          "w": 390,
+          "h": 66
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "deep-bottom",
+        "doc": {
+          "sh": 844,
+          "ch": 844
+        },
+        "content": {
+          "sh": 1519,
+          "ch": 844,
+          "st": 0
+        },
+        "deep": {
+          "hidden": false,
+          "rect": {
+            "x": 0,
+            "y": 60,
+            "w": 390,
+            "h": 718
+          },
+          "sh": 25037,
+          "ch": 717,
+          "overflow": "auto",
+          "st": 24320
+        },
+        "dock": {
+          "x": 0,
+          "y": 778,
+          "w": 390,
+          "h": 66
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "back",
+        "doc": {
+          "sh": 844,
+          "ch": 844
+        },
+        "content": {
+          "sh": 1519,
+          "ch": 844,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "overflow": "auto",
+          "st": 0
+        },
+        "dock": {
+          "x": 0,
+          "y": 778,
+          "w": 390,
+          "h": 66
+        },
+        "dockHit": "dock",
+        "overflowX": false
+      },
+      {
+        "step": "quiz-modal",
+        "dialog": {
+          "label": null,
+          "x": 16,
+          "y": 204,
+          "w": 358,
+          "h": 436,
+          "visible": true
+        },
+        "doc": {
+          "sh": 844,
+          "ch": 844
+        },
+        "content": {
+          "sh": 1519,
+          "ch": 844,
+          "st": 0
+        },
+        "deep": {
+          "hidden": true,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "sh": 0,
+          "ch": 0,
+          "overflow": "auto",
+          "st": 0
+        },
+        "dock": {
+          "x": 0,
+          "y": 778,
+          "w": 390,
+          "h": 66
+        },
+        "dockHit": "DIV._studio_1bh7t_193",
+        "overflowX": false
+      }
+    ],
+    "errors": []
+  }
+]
