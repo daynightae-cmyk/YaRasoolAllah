@@ -1,0 +1,864 @@
+{
+  "generatedAt": "2026-12-18T08:02:14.613Z",
+  "base": "http://127.0.0.1:3205",
+  "renderer": "Chrome headless + SwiftShader (visual/layout only)",
+  "results": [
+    {
+      "sceneId": "arafat-plain",
+      "ok": true,
+      "error": null,
+      "loadMs": 263156,
+      "entry": {
+        "x": 0,
+        "y": 6.747869438595242,
+        "z": 70,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 421,
+        "visibleEntities": 162,
+        "humans": 78
+      },
+      "afterMove": {
+        "x": 1.0414762330428782,
+        "y": 4.3602386315536386,
+        "z": 19.646108813354704,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 230,
+        "visibleEntities": 164,
+        "humans": 80
+      },
+      "afterTurn": {
+        "x": 1.0414762330428782,
+        "y": 4.24943198981696,
+        "z": 19.031108813354706,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 345,
+        "visibleEntities": 164,
+        "humans": 80
+      },
+      "movement": {
+        "displacementMeters": 50.36,
+        "wallMs": 154800,
+        "sidesteps": 17,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/arafat-plain-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/arafat-plain-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/arafat-plain-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "badr-valley",
+      "ok": true,
+      "error": null,
+      "loadMs": 199774,
+      "entry": {
+        "x": 0,
+        "y": -0.6146931131680807,
+        "z": 48,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 438,
+        "visibleEntities": 58,
+        "humans": 22
+      },
+      "afterMove": {
+        "x": -0.15213963600108393,
+        "y": 6.440019561530968,
+        "z": -2.6058621487175815,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 316,
+        "visibleEntities": 58,
+        "humans": 22
+      },
+      "afterTurn": {
+        "x": -0.15213963600108393,
+        "y": 6.493119906145113,
+        "z": -3.2208621487175817,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 385,
+        "visibleEntities": 58,
+        "humans": 22
+      },
+      "movement": {
+        "displacementMeters": 50.61,
+        "wallMs": 91200,
+        "sidesteps": 0,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/badr-valley-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/badr-valley-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/badr-valley-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "desert-camp",
+      "ok": true,
+      "error": null,
+      "loadMs": 229207,
+      "entry": {
+        "x": -0.5875692597031593,
+        "y": 5.980791280197815,
+        "z": 70,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 507,
+        "visibleEntities": 73,
+        "humans": 38
+      },
+      "afterMove": {
+        "x": -0.29000000000000004,
+        "y": 7.278602116184605,
+        "z": 18.982120160186465,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 479,
+        "visibleEntities": 74,
+        "humans": 39
+      },
+      "afterTurn": {
+        "x": -0.29000000000000004,
+        "y": 7.2465885801121,
+        "z": 18.590120160186466,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 396,
+        "visibleEntities": 74,
+        "humans": 39
+      },
+      "movement": {
+        "displacementMeters": 51.02,
+        "wallMs": 85200,
+        "sidesteps": 0,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/desert-camp-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/desert-camp-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/desert-camp-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "hijrah-road",
+      "ok": true,
+      "error": null,
+      "loadMs": 187950,
+      "entry": {
+        "x": 0,
+        "y": 5.620068550109863,
+        "z": 150,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 335,
+        "visibleEntities": 46,
+        "humans": 20
+      },
+      "afterMove": {
+        "x": 0,
+        "y": 5.620068550109863,
+        "z": 99.65800000000011,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 571,
+        "visibleEntities": 46,
+        "humans": 20
+      },
+      "afterTurn": {
+        "x": 0,
+        "y": 5.620068550109863,
+        "z": 99.04300000000012,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 222,
+        "visibleEntities": 46,
+        "humans": 20
+      },
+      "movement": {
+        "displacementMeters": 50.34,
+        "wallMs": 92400,
+        "sidesteps": 0,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/hijrah-road-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/hijrah-road-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/hijrah-road-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "hira-cave",
+      "ok": true,
+      "error": null,
+      "loadMs": 477435,
+      "entry": {
+        "x": 0,
+        "y": 3.9843223094940186,
+        "z": 40,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 103,
+        "visibleEntities": 11,
+        "humans": 1
+      },
+      "afterMove": {
+        "x": 46.84659037292123,
+        "y": 15.06202053375133,
+        "z": 58.65,
+        "yaw": 9.424800000000014,
+        "pitch": 0,
+        "drawCalls": 46,
+        "visibleEntities": 7,
+        "humans": 1
+      },
+      "afterTurn": {
+        "x": 46.871310795882415,
+        "y": 15.058841973800437,
+        "z": 58.65,
+        "yaw": 12.566400000000014,
+        "pitch": 0,
+        "drawCalls": 94,
+        "visibleEntities": 7,
+        "humans": 1
+      },
+      "movement": {
+        "displacementMeters": 50.42,
+        "wallMs": 168000,
+        "sidesteps": 25,
+        "turnFallbacks": 7,
+        "initialLookDragPx": -374,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/hira-cave-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/hira-cave-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/hira-cave-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "hunayn-valley",
+      "ok": true,
+      "error": null,
+      "loadMs": 184996,
+      "entry": {
+        "x": 0,
+        "y": 0.8028115497695076,
+        "z": 70,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 197,
+        "visibleEntities": 83,
+        "humans": 19
+      },
+      "afterMove": {
+        "x": 1.4914793179915526,
+        "y": 0.3406993236510664,
+        "z": 19.74437888262616,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 244,
+        "visibleEntities": 84,
+        "humans": 20
+      },
+      "afterTurn": {
+        "x": 1.4914793179915526,
+        "y": 0.29960979959208883,
+        "z": 19.129378882626163,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 344,
+        "visibleEntities": 84,
+        "humans": 20
+      },
+      "movement": {
+        "displacementMeters": 50.28,
+        "wallMs": 94800,
+        "sidesteps": 1,
+        "turnFallbacks": 0,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/hunayn-valley-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/hunayn-valley-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/hunayn-valley-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "khandaq-trench",
+      "ok": true,
+      "error": null,
+      "loadMs": 184005,
+      "entry": {
+        "x": 0,
+        "y": -4.6013182912554065,
+        "z": 45,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 266,
+        "visibleEntities": 70,
+        "humans": 48
+      },
+      "afterMove": {
+        "x": 0,
+        "y": -3.9476508211408294,
+        "z": -5.665000000000049,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 213,
+        "visibleEntities": 70,
+        "humans": 48
+      },
+      "afterTurn": {
+        "x": 0,
+        "y": -3.884685927383505,
+        "z": -6.283452800000048,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 184,
+        "visibleEntities": 70,
+        "humans": 48
+      },
+      "movement": {
+        "displacementMeters": 50.67,
+        "wallMs": 88800,
+        "sidesteps": 0,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/khandaq-trench-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/khandaq-trench-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/khandaq-trench-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "khaybar-oasis",
+      "ok": true,
+      "error": null,
+      "loadMs": 249054,
+      "entry": {
+        "x": 0.38112820558249944,
+        "y": 0.3082692381858919,
+        "z": 70,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 322,
+        "visibleEntities": 74,
+        "humans": 36
+      },
+      "afterMove": {
+        "x": 0.5649759686910018,
+        "y": 0.9577183492994767,
+        "z": 19.608238815542567,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 242,
+        "visibleEntities": 74,
+        "humans": 36
+      },
+      "afterTurn": {
+        "x": 0.5649759686910018,
+        "y": 0.8909681756359009,
+        "z": 18.99323881554257,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 312,
+        "visibleEntities": 74,
+        "humans": 36
+      },
+      "movement": {
+        "displacementMeters": 50.39,
+        "wallMs": 128400,
+        "sidesteps": 5,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/khaybar-oasis-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/khaybar-oasis-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/khaybar-oasis-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "madinah-closing",
+      "ok": true,
+      "error": null,
+      "loadMs": 146359,
+      "entry": {
+        "x": 0,
+        "y": 1.2056374417410956,
+        "z": 70,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 136,
+        "visibleEntities": 8,
+        "humans": 2
+      },
+      "afterMove": {
+        "x": -0.22790441372664647,
+        "y": 1.0916299558603635,
+        "z": 19.116990977979373,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 100,
+        "visibleEntities": 6,
+        "humans": 2
+      },
+      "afterTurn": {
+        "x": -0.22790441372664647,
+        "y": 1.0758723487466857,
+        "z": 18.501990977979375,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 88,
+        "visibleEntities": 6,
+        "humans": 2
+      },
+      "movement": {
+        "displacementMeters": 50.88,
+        "wallMs": 80400,
+        "sidesteps": 0,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/madinah-closing-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/madinah-closing-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/madinah-closing-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "madinah-walk",
+      "ok": true,
+      "error": null,
+      "loadMs": 255483,
+      "entry": {
+        "x": 0,
+        "y": 1.8406548500061035,
+        "z": 55,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 1239,
+        "visibleEntities": 135,
+        "humans": 91
+      },
+      "afterMove": {
+        "x": 0.18384776310850237,
+        "y": 1.8406548500061035,
+        "z": 4.340543289325448,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 837,
+        "visibleEntities": 136,
+        "humans": 92
+      },
+      "afterTurn": {
+        "x": 0.18384776310850237,
+        "y": 1.8406548500061035,
+        "z": 3.948543289325448,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 1021,
+        "visibleEntities": 136,
+        "humans": 92
+      },
+      "movement": {
+        "displacementMeters": 50.66,
+        "wallMs": 110400,
+        "sidesteps": 3,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/madinah-walk-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/madinah-walk-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/madinah-walk-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "makkah-dwellings",
+      "ok": true,
+      "error": null,
+      "loadMs": 186985,
+      "entry": {
+        "x": 0.008577974501916675,
+        "y": 1.0752172921852208,
+        "z": 70.0085779745019,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 272,
+        "visibleEntities": 62,
+        "humans": 35
+      },
+      "afterMove": {
+        "x": 1.827589572557206,
+        "y": 1.0671280875124922,
+        "z": 19.601366483896488,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 205,
+        "visibleEntities": 62,
+        "humans": 35
+      },
+      "afterTurn": {
+        "x": 1.827589572557206,
+        "y": 1.0479311803023874,
+        "z": 18.98636648389649,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 185,
+        "visibleEntities": 62,
+        "humans": 35
+      },
+      "movement": {
+        "displacementMeters": 50.44,
+        "wallMs": 87600,
+        "sidesteps": 1,
+        "turnFallbacks": 0,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/makkah-dwellings-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/makkah-dwellings-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/makkah-dwellings-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": [
+        "https://fonts.gstatic.com/s/cairo/v31/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscRiyS.woff2 :: net::ERR_INTERNET_DISCONNECTED",
+        "https://fonts.gstatic.com/s/cairo/v31/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2 :: net::ERR_INTERNET_DISCONNECTED",
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2 :: net::ERR_INTERNET_DISCONNECTED",
+        "https://fonts.gstatic.com/s/amiri/v30/J7acnpd8CGxBHp2VkaY_zp4.woff2 :: net::ERR_INTERNET_DISCONNECTED",
+        "https://fonts.gstatic.com/s/amiri/v30/J7acnpd8CGxBHp2VkaY6zp5yGw.woff2 :: net::ERR_INTERNET_DISCONNECTED",
+        "https://fonts.gstatic.com/s/amiri/v30/J7aRnpd8CGxBHpUutLM.woff2 :: net::ERR_INTERNET_DISCONNECTED",
+        "https://fonts.gstatic.com/s/amiri/v30/J7aRnpd8CGxBHpUrtLMA7w.woff2 :: net::ERR_INTERNET_DISCONNECTED",
+        "https://fonts.gstatic.com/s/tajawal/v12/Iura6YBj_oCad4k1nzGBCw.woff2 :: net::ERR_INTERNET_DISCONNECTED",
+        "https://fonts.gstatic.com/s/tajawal/v12/Iura6YBj_oCad4k1nzSBC45I.woff2 :: net::ERR_INTERNET_DISCONNECTED",
+        "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l4qkHrFpiQ.woff2 :: net::ERR_INTERNET_DISCONNECTED",
+        "https://fonts.gstatic.com/s/tajawal/v12/Iurf6YBj_oCad4k1l4qkHrRpiYlJ.woff2 :: net::ERR_INTERNET_DISCONNECTED"
+      ]
+    },
+    {
+      "sceneId": "makkah-fath",
+      "ok": true,
+      "error": null,
+      "loadMs": 173123,
+      "entry": {
+        "x": 0,
+        "y": 1.643462922837999,
+        "z": 70,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 329,
+        "visibleEntities": 83,
+        "humans": 47
+      },
+      "afterMove": {
+        "x": -0.11031626891445587,
+        "y": 1.300422126437794,
+        "z": 19.040639816022203,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 216,
+        "visibleEntities": 84,
+        "humans": 48
+      },
+      "afterTurn": {
+        "x": -0.11031626891445587,
+        "y": 1.2725249807378574,
+        "z": 18.425639816022205,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 216,
+        "visibleEntities": 84,
+        "humans": 48
+      },
+      "movement": {
+        "displacementMeters": 50.96,
+        "wallMs": 91200,
+        "sidesteps": 0,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/makkah-fath-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/makkah-fath-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/makkah-fath-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "makkah-lanes",
+      "ok": true,
+      "error": null,
+      "loadMs": 168129,
+      "entry": {
+        "x": 0,
+        "y": 0.6753639534530408,
+        "z": 69.40841973103583,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 270,
+        "visibleEntities": 48,
+        "humans": 28
+      },
+      "afterMove": {
+        "x": 0.5543306047185235,
+        "y": 1.134163082071222,
+        "z": 18.58059695455498,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 260,
+        "visibleEntities": 48,
+        "humans": 28
+      },
+      "afterTurn": {
+        "x": 0.5543306047185235,
+        "y": 1.1280394809295398,
+        "z": 17.965596954554982,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 172,
+        "visibleEntities": 49,
+        "humans": 29
+      },
+      "movement": {
+        "displacementMeters": 50.83,
+        "wallMs": 93600,
+        "sidesteps": 1,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/makkah-lanes-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/makkah-lanes-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/makkah-lanes-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "tabuk-plain",
+      "ok": true,
+      "error": null,
+      "loadMs": 176827,
+      "entry": {
+        "x": 0,
+        "y": 5.0848720338609485,
+        "z": 70,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 233,
+        "visibleEntities": 73,
+        "humans": 29
+      },
+      "afterMove": {
+        "x": 0,
+        "y": 4.479137662251798,
+        "z": 19.33500000000006,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 286,
+        "visibleEntities": 74,
+        "humans": 30
+      },
+      "afterTurn": {
+        "x": 0,
+        "y": 4.412434043884284,
+        "z": 18.720000000000063,
+        "yaw": 3.141600000000002,
+        "pitch": 0,
+        "drawCalls": 266,
+        "visibleEntities": 74,
+        "humans": 30
+      },
+      "movement": {
+        "displacementMeters": 50.66,
+        "wallMs": 94800,
+        "sidesteps": 0,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/tabuk-plain-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/tabuk-plain-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/tabuk-plain-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    },
+    {
+      "sceneId": "uhud-mountain",
+      "ok": true,
+      "error": null,
+      "loadMs": 363769,
+      "entry": {
+        "x": 0,
+        "y": 4.670865535736084,
+        "z": 55,
+        "yaw": 0,
+        "pitch": 0,
+        "drawCalls": 285,
+        "visibleEntities": 51,
+        "humans": 17
+      },
+      "afterMove": {
+        "x": -45.50345187794821,
+        "y": 8.190438219354085,
+        "z": 32.46051652096699,
+        "yaw": 1.5707999999999995,
+        "pitch": 0,
+        "drawCalls": 177,
+        "visibleEntities": 51,
+        "humans": 17
+      },
+      "afterTurn": {
+        "x": -46.11845187794406,
+        "y": 8.253797056192866,
+        "z": 32.46051877998812,
+        "yaw": 4.712399999999999,
+        "pitch": 0,
+        "drawCalls": 348,
+        "visibleEntities": 51,
+        "humans": 17
+      },
+      "movement": {
+        "displacementMeters": 50.78,
+        "wallMs": 118800,
+        "sidesteps": 9,
+        "turnFallbacks": 1,
+        "reachedTarget": true
+      },
+      "rotation": {
+        "yawDeltaDegrees": 180,
+        "drags": 2,
+        "reachedTarget": true
+      },
+      "screenshots": {
+        "entry": "docs/evidence/witness-eye-20261218/angles/screenshots/uhud-mountain-angle-1-entry.png",
+        "move50": "docs/evidence/witness-eye-20261218/angles/screenshots/uhud-mountain-angle-2-move50.png",
+        "turn180": "docs/evidence/witness-eye-20261218/angles/screenshots/uhud-mountain-angle-3-turn180.png"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "externalFontRequests": []
+    }
+  ]
+}

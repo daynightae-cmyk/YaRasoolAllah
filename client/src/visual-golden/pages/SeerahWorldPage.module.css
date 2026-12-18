@@ -275,10 +275,12 @@
     --world-bottom-space: 208px;
   }
 
-  /* In landscape the handset dock is a full-width bar at the bottom, so the
-     bottom-anchored clearance is meaningless; controls are re-pinned to the
-     top edges in WorldTouchControls and the world keeps full vertical room. */
-  @media (pointer: coarse) and (orientation: landscape) {
+  /* In handset landscape (short viewport) the dock is a full-width bar at the
+     bottom, so the bottom-anchored clearance is meaningless; controls are
+     re-pinned to the top edges in WorldTouchControls and the world keeps full
+     vertical room. Tablets in landscape (height > 560px) keep the dock
+     clearance so their controls never cover the compass or audio cluster. */
+  @media (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
     .worldLayer {
       --world-bottom-space: 0px;
     }

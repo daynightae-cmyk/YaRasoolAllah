@@ -556,6 +556,13 @@
   .compassCard {
     padding: 14px 18px;
   }
+
+  /* Tablets keep the bottom dock; lift the exit button clear of it and of
+     the movement stick (the phone layout below re-pins it to the top-left). */
+  .bottomRight {
+    bottom: calc(var(--world-bottom-space, 0px) + 16px);
+    left: 170px;
+  }
 }
 
 /* --- Phone layout: the interface steps aside for the place ---------------- */
@@ -754,6 +761,22 @@
 .landmarkDisclosure { margin: 8px 0 0; font-size: 10.5px; line-height: 1.6; color: rgba(243, 234, 217, 0.62); }
 
 @media (max-width: 640px) {
-  .audioTransparency { top: 58px; inset-inline-end: 8px; font-size: 9.5px; max-width: 70vw; }
+  /* Stay in the left column under the exit button: narrow enough to clear
+     the compass/environment cards that start at 104px from the right edge. */
+  .audioTransparency {
+    top: 110px;
+    inset-inline-end: 8px;
+    width: 88px;
+    max-width: 88px;
+    padding: 4px 6px;
+    font-size: 8.5px;
+    line-height: 1.45;
+  }
+  .audioLayersLine {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
   .landmarkCard { bottom: 120px; inset-inline-start: 8px; width: calc(100vw - 16px); max-height: 46vh; }
 }

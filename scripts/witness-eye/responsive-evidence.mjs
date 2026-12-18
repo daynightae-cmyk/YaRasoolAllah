@@ -24,10 +24,29 @@ const VIEWPORTS = [
   { id: "desktop-1440x900", width: 1440, height: 900, mobile: false },
 ];
 
+async function dismissEntryCeremony(page) {
+  // First visit in a fresh context opens the portal ceremony. Its "ادخل"
+  // button only exists between its 1.3 s fade-in and its 4.7 s auto-exit, so a
+  // delayed click under SwiftShader could race the auto-dismiss. Click it when
+  // possible, otherwise let the ceremony finish, and always wait until the
+  // dialog is detached (and the seen-flag stored) before capturing the route.
+  const splash = page.locator('[data-ceremony="splash"]');
+  await splash.waitFor({ state: "visible", timeout: 15000 }).catch(() => {});
+  if (!(await splash.isVisible().catch(() => false))) return;
+  try {
+    const enterButton = page.getByRole("button", { name: /^ادخل$/ });
+    await enterButton.waitFor({ state: "visible", timeout: 2500 });
+    await enterButton.click({ timeout: 2000, noWaitAfter: true });
+  } catch {
+    // The ceremony's own timer closes it; wait for that below.
+  }
+  await splash.waitFor({ state: "detached", timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(300);
+}
+
 async function captureSurface(page, base, route, id, outDir) {
   await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded", timeout: 60000 });
-  const enterButton = page.getByRole("button", { name: /^ادخل$/ });
-  if (await enterButton.isVisible().catch(() => false)) await enterButton.click();
+  await dismissEntryCeremony(page);
   await page.waitForTimeout(700);
   const layout = await page.evaluate(() => ({
     innerWidth,
@@ -108,7 +127,8 @@ for (const viewport of VIEWPORTS) {
   });
   await page.waitForFunction(
     () => document.querySelector("[data-world-ambient-state]")?.getAttribute("data-world-ambient-state") === "ready",
-    { timeout: 90000 },
+    undefined,
+    { timeout: 120000 },
   );
   await page.waitForTimeout(1000);
   const world = await page.evaluate(() => {

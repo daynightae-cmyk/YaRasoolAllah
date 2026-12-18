@@ -161,7 +161,7 @@
 /* Handset LANDSCAPE: the dock swallows ~44% of the short axis at the bottom,
    so pin the visible controls to the top edges instead of fighting it.
    Portrait (26 px clearance) is left untouched and stays verified. */
-@media (pointer: coarse) and (orientation: landscape) {
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
   .lookZone {
     width: 42%;
     top: 0;
