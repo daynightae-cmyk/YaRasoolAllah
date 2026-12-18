@@ -16,9 +16,9 @@ const getArg = (name, fallback) => {
 };
 const BASE = getArg("base", "http://127.0.0.1:3000");
 const ONLY = getArg("only", "").split(",").filter(Boolean);
-const OUT_DIR = "docs/evidence/witness-eye-20261216/screenshots";
-const CONSOLE_DIR = "docs/evidence/witness-eye-20261216/console";
-const PERF_DIR = "docs/evidence/witness-eye-20261216/performance";
+const OUT_DIR = process.env.WITNESS_EYE_OUT_DIR ?? "docs/evidence/witness-eye-20261216/screenshots";
+const CONSOLE_DIR = process.env.WITNESS_EYE_CONSOLE_DIR ?? "docs/evidence/witness-eye-20261216/console";
+const PERF_DIR = process.env.WITNESS_EYE_PERF_DIR ?? "docs/evidence/witness-eye-20261216/performance";
 mkdirSync(OUT_DIR, { recursive: true });
 mkdirSync(CONSOLE_DIR, { recursive: true });
 mkdirSync(PERF_DIR, { recursive: true });
@@ -46,6 +46,34 @@ async function waitReady(page, timeoutMs = 90000) {
   throw new Error(`world not ready after ${timeoutMs}ms (last=${JSON.stringify(last)})`);
 }
 
+async function waitLivingPropsSettled(page, sceneId, timeoutMs = 45000) {
+  const deadline = Date.now() + timeoutMs;
+  let last = null;
+  while (Date.now() < deadline) {
+    last = await page.evaluate((id) => {
+      const scene = document.querySelector('[data-visual="living-seerah-world"]');
+      const host = document.querySelector('[data-visual="world-canvas"]');
+      const dataset = host instanceof HTMLElement ? host.dataset : null;
+      const [loaded = 0, requested = 0] = (dataset?.worldLivingProps ?? "0/0").split("/").map(Number);
+      const failed = Number(dataset?.worldLivingPropsFailed ?? 0);
+      return {
+        sceneMatches: scene?.getAttribute("data-scene") === id,
+        livingSceneMatches: dataset?.worldLivingScene === id,
+        loaded, requested, failed,
+      };
+    }, sceneId).catch(() => null);
+    if (last?.sceneMatches && last?.livingSceneMatches
+      && last.loaded + last.failed >= last.requested) {
+      if (last.failed > 0 || last.loaded !== last.requested) {
+        throw new Error(`living-world GLB props did not all load: ${JSON.stringify(last)}`);
+      }
+      return last;
+    }
+    await page.waitForTimeout(250);
+  }
+  throw new Error(`living-world GLB props did not settle after ${timeoutMs}ms: ${JSON.stringify(last)}`);
+}
+
 const facts = JSON.parse(readFileSync("docs/evidence/witness-eye-20261216/forensic/registry-facts.json", "utf8"));
 const sceneIds = facts.scenes.map((s) => s.id).filter((id) => ONLY.length === 0 || ONLY.includes(id));
 
@@ -56,6 +84,18 @@ const browser = await chromium.launch({
 });
 
 const results = [];
+// A true handset context is required: changing only the viewport does not
+// change matchMedia("(pointer: coarse)") or mount the world's touch controls.
+const mobileContext = await browser.newContext({
+  viewport: { width: 390, height: 844 },
+  deviceScaleFactor: 1,
+  isMobile: true,
+  hasTouch: true,
+  locale: "ar",
+  timezoneId: "Asia/Dubai",
+  colorScheme: "dark",
+});
+
 for (const sceneId of sceneIds) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const page = await context.newPage();
@@ -68,10 +108,12 @@ for (const sceneId of sceneIds) {
 
   const started = Date.now();
   let diag = null;
+  let mobileDiagnostics = null;
   let error = null;
   try {
     await page.goto(`${BASE}/seerah/world?scene=${encodeURIComponent(sceneId)}&diag=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await waitReady(page);
+    const livingProps = await waitLivingPropsSettled(page, sceneId);
     // Let the scene settle (quality tier, LOD, distant gathering, HUD datasets).
     await page.waitForTimeout(4500);
     // Capture the authored vantage points too — entry is dark in some scenes
@@ -96,31 +138,70 @@ for (const sceneId of sceneIds) {
         audioState: typeof d.getAudioState === "function" ? d.getAudioState() : null,
         audioLayers: typeof d.getAudioLayers === "function" ? d.getAudioLayers().map((l) => ({ id: l.id, layer: l.layer, gain: Number(l.gain.toFixed(2)) })) : [],
         landmarkInteractions: typeof d.getLandmarkInteractionIds === "function" ? d.getLandmarkInteractionIds().length : 0,
+        livingProps,
         dataset: ds,
       };
     });
     await page.screenshot({ path: `${OUT_DIR}/${sceneId}-desktop.png`, timeout: 30000 });
-    // Mobile viewport pass for responsive evidence.
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForTimeout(1200);
-    await page.screenshot({ path: `${OUT_DIR}/${sceneId}-mobile.png`, timeout: 30000 });
+    // Real handset pass: a new Playwright context enables touch + coarse
+    // pointer before React mounts, so the actual thumb controls are rendered.
+    const mobilePage = await mobileContext.newPage();
+    mobilePage.on("console", (msg) => { if (msg.type() === "error") consoleErrors.push(`mobile: ${msg.text()}`); });
+    mobilePage.on("pageerror", (err) => pageErrors.push(`mobile: ${String(err)}`));
+    mobilePage.on("requestfailed", (req) => failedRequests.push(`mobile: ${req.url()} :: ${req.failure()?.errorText ?? ""}`));
+    await mobilePage.goto(`${BASE}/seerah/world?scene=${encodeURIComponent(sceneId)}&diag=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await waitReady(mobilePage);
+    const mobileLivingProps = await waitLivingPropsSettled(mobilePage, sceneId);
+    await mobilePage.waitForTimeout(1200);
+    mobileDiagnostics = await mobilePage.evaluate(() => {
+      const dock = document.querySelector('[data-world-dock="true"]');
+      const rails = dock ? [...dock.querySelectorAll("[data-world-rail]")] : [];
+      return {
+        viewport: { width: window.innerWidth, height: window.innerHeight },
+        primaryPointerCoarse: window.matchMedia("(pointer: coarse)").matches,
+        anyPointerCoarse: window.matchMedia("(any-pointer: coarse)").matches,
+        maxTouchPoints: navigator.maxTouchPoints,
+        touchControls: Boolean(document.querySelector('[data-visual="world-touch-controls"]')),
+        movementStick: Boolean(document.querySelector('[data-visual="world-touch-stick"]')),
+        lookSurface: Boolean(document.querySelector('[data-visual="world-touch-look"]')),
+        dockRails: rails.map((element) => ({
+          name: element.dataset.worldRail ?? "unknown",
+          flexWrap: getComputedStyle(element).flexWrap,
+          overflowX: getComputedStyle(element).overflowX,
+          scrollWidth: element.scrollWidth,
+          clientWidth: element.clientWidth,
+        })),
+      };
+    });
+    if (!mobileDiagnostics.primaryPointerCoarse || mobileDiagnostics.maxTouchPoints < 1
+      || !mobileDiagnostics.touchControls || !mobileDiagnostics.movementStick || !mobileDiagnostics.lookSurface) {
+      throw new Error(`true mobile input was not mounted: ${JSON.stringify(mobileDiagnostics)}`);
+    }
+    mobileDiagnostics.livingProps = mobileLivingProps;
+    if (mobileDiagnostics.dockRails.length !== 3
+      || mobileDiagnostics.dockRails.some((rail) => rail.flexWrap !== "nowrap" || rail.overflowX !== "auto")) {
+      throw new Error(`mobile scene dock is not horizontally scrollable: ${JSON.stringify(mobileDiagnostics.dockRails)}`);
+    }
+    await mobilePage.screenshot({ path: `${OUT_DIR}/${sceneId}-mobile.png`, timeout: 30000 });
+    await mobilePage.close();
   } catch (e) {
     error = String(e);
   }
   const loadMs = Date.now() - started;
-  const rec = { sceneId, ok: !error, error, loadMs, diag, consoleErrors, pageErrors, failedRequests };
+  const rec = { sceneId, ok: !error, error, loadMs, diag, mobile: mobileDiagnostics, consoleErrors, pageErrors, failedRequests };
   results.push(rec);
   writeFileSync(`${CONSOLE_DIR}/${sceneId}.json`, JSON.stringify({ sceneId, consoleErrors, pageErrors, failedRequests }, null, 2), "utf8");
   writeFileSync(`${PERF_DIR}/${sceneId}.json`, JSON.stringify({ sceneId, loadMs, stats: diag?.stats ?? null, audio: diag?.audioState ?? null, audioLayers: diag?.audioLayers ?? null }, null, 2), "utf8");
   const s = diag?.stats;
-  console.log(`${sceneId}: ${error ? `FAIL ${error}` : `ok ${loadMs}ms`} ${s ? `policy=${s.policy} humans=${s.humans} camels=${s.camels} horses=${s.horses} other=${s.otherAnimals} total=${s.total} distant=${s.distantGatheringSilhouettes ?? 0} quality=${s.qualityTier} drawCalls=${s.drawCalls} interactions=${diag.landmarkInteractions}` : ""} errs=${consoleErrors.length + pageErrors.length}`);
+  console.log(`${sceneId}: ${error ? `FAIL ${error}` : `ok ${loadMs}ms`} ${s ? `policy=${s.policy} humans=${s.humans} camels=${s.camels} horses=${s.horses} other=${s.otherAnimals} total=${s.total} distant=${s.distantGatheringSilhouettes ?? 0} quality=${s.qualityTier} drawCalls=${s.drawCalls} interactions=${diag.landmarkInteractions}` : ""} mobileCoarse=${mobileDiagnostics?.primaryPointerCoarse ?? false} touchControls=${mobileDiagnostics?.touchControls ?? false} errs=${consoleErrors.length + pageErrors.length}`);
   await context.close();
 }
+await mobileContext.close();
 await browser.close();
 
 // Merge with any previous run so a partial re-run (--only) never discards the
 // evidence already captured for the scenes it did not visit.
-const SUMMARY_PATH = "docs/evidence/witness-eye-20261216/performance/runtime-summary.json";
+const SUMMARY_PATH = process.env.WITNESS_EYE_SUMMARY_PATH ?? "docs/evidence/witness-eye-20261216/performance/runtime-summary.json";
 let merged = results;
 if (existsSync(SUMMARY_PATH)) {
   try {

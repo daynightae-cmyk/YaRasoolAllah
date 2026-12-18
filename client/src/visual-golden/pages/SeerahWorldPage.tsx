@@ -261,7 +261,7 @@ export function SeerahWorldPage({
 
       {/* Scene selector dock */}
       <nav className={styles.dock} aria-label="بيئات العالم الحي" data-world-dock="true">
-        <div className={styles.dockScenes}>
+        <div className={styles.dockScenes} data-world-rail="scenes">
           {allSceneIds.map((sceneId) => {
             const s = getWorldScene(sceneId);
             if (!s) return null;
@@ -282,7 +282,7 @@ export function SeerahWorldPage({
           })}
         </div>
 
-        <div className={styles.dockViews} role="group" aria-label="مشاهد العالم الحي">
+        <div className={styles.dockViews} role="group" aria-label="مشاهد العالم الحي" data-world-rail="views">
           {availableViewpoints.map((viewId) => (
             <button
               key={viewId}
@@ -299,7 +299,7 @@ export function SeerahWorldPage({
           ))}
         </div>
 
-        <div className={styles.dockLinks}>
+        <div className={styles.dockLinks} data-world-rail="links">
           {universeShell ? (
             <>
               <Link

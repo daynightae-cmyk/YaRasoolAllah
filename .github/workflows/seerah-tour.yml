@@ -14,6 +14,7 @@ on:
       - "scripts/seerah-universe-tour-compare.mjs"
       - "scripts/verify-seerah-universe-tour.mjs"
       - "scripts/seerah-universe-bench.mjs"
+      - "scripts/witness-eye/runtime-evidence.mjs"
       - "scripts/seerah-universe-tour.test.mjs"
       - "docs/seerah-universe/benchmarks/targets.md"
       - ".github/workflows/seerah-tour.yml"
@@ -71,6 +72,14 @@ jobs:
           fi
           echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
 
+      - name: Witness Eye real touch smoke (3 critical scenes)
+        env:
+          WITNESS_EYE_OUT_DIR: artifacts/witness-eye-touch-smoke/screenshots
+          WITNESS_EYE_CONSOLE_DIR: artifacts/witness-eye-touch-smoke/console
+          WITNESS_EYE_PERF_DIR: artifacts/witness-eye-touch-smoke/performance
+          WITNESS_EYE_SUMMARY_PATH: artifacts/witness-eye-touch-smoke/runtime-summary.json
+        run: node scripts/witness-eye/runtime-evidence.mjs --base http://127.0.0.1:3000 --only desert-camp,makkah-fath,hijrah-road
+
       - name: Deterministic scene tour (2 runs)
         env:
           BASE_URL: http://127.0.0.1:3000
@@ -94,6 +103,7 @@ jobs:
           path: |
             artifacts/seerah-universe-tour
             artifacts/seerah-universe-bench
+            artifacts/witness-eye-touch-smoke
           if-no-files-found: warn
           retention-days: 14
 

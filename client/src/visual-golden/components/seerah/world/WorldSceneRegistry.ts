@@ -14,7 +14,7 @@
  */
 
 import * as THREE from "three";
-import type { WorldSceneConfig, WorldInteractionPoint, WorldAudioZone, WorldParticleSystemConfig, LivingPropKind } from "./world-types";
+import type { WorldSceneConfig, WorldInteractionPoint, WorldAudioZone, WorldParticleSystemConfig } from "./world-types";
 import { getTerrainScene } from "@/visual-golden/services/seerah-terrain";
 import { getGhazawatScene } from "@/visual-golden/services/seerah-ghazawat";
 import badrValleyManifest from "../../../../../../scene-packages/badr-valley/scene.manifest.json";
@@ -124,62 +124,36 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
   // Static manifest-verified living props beside the caravan track — never on
   // the roads, never at an interaction anchor (collider: none by contract).
   livingProps: [
-    { id: "lp-camp-camel", kind: "camel-dromedary", position: new THREE.Vector3(16, 2, -6), yaw: 2.1 },
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
+    { id: "lp-camp-camel", kind: "camel-dromedary", position: new THREE.Vector3(16, 2, 42), yaw: 2.1 },
     { id: "lp-camp-sheep-1", kind: "sheep", position: new THREE.Vector3(21, 2, -21), yaw: 0.8 },
     { id: "lp-camp-sheep-2", kind: "sheep", position: new THREE.Vector3(-27, 2, 25), yaw: 2.9 },
     { id: "lp-camp-goat", kind: "goat", position: new THREE.Vector3(-31, 2, 31), yaw: 1.2 },
     { id: "lp-camp-palm-1", kind: "date-palm", position: new THREE.Vector3(25, 2, -13), yaw: 0.4 },
     { id: "lp-camp-palm-2", kind: "date-palm", position: new THREE.Vector3(31, 2, -21), yaw: 2.6 },
     { id: "lp-camp-tent", kind: "bedouin-tent", position: new THREE.Vector3(-10, 2, 23), yaw: 0.4 },
-    { id: "lp-camp-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(19, 2, -11), yaw: 2.6 },
+    { id: "lp-camp-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(19, 2, 25), yaw: 2.6 },
     { id: "lp-camp-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-23, 2, 14), yaw: 0.25 },
     { id: "lp-camp-rock", kind: "desert-rock-formation", position: new THREE.Vector3(-44, 2, -15), yaw: 1.1 },
-    // Caravan stock on the east verge: pack horses and a lead camel beside
-    // the road, clear of the walkway — a working stop reads as inhabited.
-    { id: "lp-camp-horse-east", kind: "arabian-horse", position: new THREE.Vector3(26, 2, -2), yaw: 1.4 },
-    { id: "lp-camp-camel-east", kind: "camel-dromedary", position: new THREE.Vector3(30, 2, -10), yaw: 2.2 },
-    { id: "lp-camp-donkey-east", kind: "donkey", position: new THREE.Vector3(24, 2, 20), yaw: 0.6 },
-    // Grazing flock on the west side, beside the grove and the well.
-    { id: "lp-camp-goat-west", kind: "goat", position: new THREE.Vector3(-34, 2, 18), yaw: 2.9 },
-    { id: "lp-camp-sheep-west-1", kind: "sheep", position: new THREE.Vector3(-30, 2, 8), yaw: 1.1 },
-    { id: "lp-camp-sheep-west-2", kind: "sheep", position: new THREE.Vector3(-36, 2, 12), yaw: 0.4 },
-    { id: "lp-camp-sheep-west-3", kind: "sheep", position: new THREE.Vector3(-28, 2, 22), yaw: 1.8 },
-    // Additional camp tents flanking the market stalls.
-    { id: "lp-camp-tent-east", kind: "bedouin-tent", position: new THREE.Vector3(-2, 2, 26), yaw: 1.9 },
-    { id: "lp-camp-tent-west", kind: "bedouin-tent", position: new THREE.Vector3(-20, 2, 32), yaw: 0.3 },
-    // Carved market stall beside the main stall row.
-    { id: "lp-camp-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-12, 2, 24), yaw: 2.1 },
-    // Arabian market cluster near the well — shaded awnings and trade goods.
-    { id: "lp-camp-market-cluster", kind: "arabian-market", position: new THREE.Vector3(-8, 2, 20), yaw: 1.57 },
-    // Mud-brick houses from the owner-attested free source (GLB-009/029),
-    // processed under rights OWNER_DECLARED_FREE_2026-12-17. Set back from
-    // the carriageway and from every interaction anchor.
-    { id: "lp-camp-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-40, 2, 42), yaw: 0.35 },
-    { id: "lp-camp-house-square", kind: "mud-house-square", position: new THREE.Vector3(40, 2, 42), yaw: -0.35 },
-  ],
-  // Mud-brick settlement around the camp: low houses fronting the carriageway
-  // on both sides, with courtyard houses set back behind them. The road stays
-  // open at x=0; buildings stand off the road at x ≈ ±20 to ±40 so the
-  // traveller walks through a living settlement, not empty sand.
-  structures: [
-    { x: -34, z: 26, yaw: 0.4, width: 6, height: 3.2, depth: 8 },
-    { x: -32, z: 14, yaw: 0.3, width: 5.5, height: 3.0, depth: 7 },
-    { x: -30, z: 2, yaw: 0.2, width: 6.5, height: 3.4, depth: 9 },
-    { x: -28, z: -10, yaw: 0.1, width: 5.5, height: 3.0, depth: 7 },
-    { x: -26, z: -22, yaw: 0.0, width: 6, height: 3.2, depth: 8 },
-    { x: 34, z: 26, yaw: -0.4, width: 6, height: 3.2, depth: 8 },
-    { x: 32, z: 14, yaw: -0.3, width: 5.5, height: 3.0, depth: 7 },
-    { x: 30, z: 2, yaw: -0.2, width: 6.5, height: 3.4, depth: 9 },
-    { x: 28, z: -10, yaw: -0.1, width: 5.5, height: 3.0, depth: 7 },
-    { x: 26, z: -22, yaw: 0.0, width: 6, height: 3.2, depth: 8 },
-    { x: -44, z: 18, yaw: 0.5, width: 7, height: 3.4, depth: 9, courtyard: true },
-    { x: -44, z: 0, yaw: 0.3, width: 6, height: 3.0, depth: 7 },
-    { x: 44, z: 18, yaw: -0.5, width: 7, height: 3.4, depth: 9, courtyard: true },
-    { x: 44, z: 0, yaw: -0.3, width: 6, height: 3.0, depth: 7 },
-    { x: -52, z: -12, yaw: 0.2, width: 5.5, height: 2.9, depth: 6 },
-    { x: -52, z: -26, yaw: 0.1, width: 5, height: 2.8, depth: 6 },
-    { x: 52, z: -12, yaw: -0.2, width: 5.5, height: 2.9, depth: 6 },
-    { x: 52, z: -26, yaw: -0.1, width: 5, height: 2.8, depth: 6 },
   ],
   exits: [
     createInteraction(
@@ -481,38 +455,27 @@ export const SCENE_UHUD_MOUNTAIN: WorldSceneConfig = {
     { id: "lm-uhud-grove", kind: "palm-grove", nameAr: "سهل نخيل أحد", position: new THREE.Vector3(-30, 2, 28), radius: 10, count: 4 },
   ],
   livingProps: [
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
     { id: "lp-uhud-rock", kind: "desert-rock-formation", position: new THREE.Vector3(15, 2, -12), yaw: 0.8 },
-    // Supply-train animals beside the lower-plain camp: pack camels and
-    // horses tethered off the approach road, clear of the ridge trail.
-    { id: "lp-uhud-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(-28, 2, -4), yaw: 1.1 },
-    { id: "lp-uhud-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(-32, 2, -10), yaw: 2.4 },
-    { id: "lp-uhud-horse-1", kind: "arabian-horse", position: new THREE.Vector3(-24, 2, 2), yaw: 0.7 },
-    { id: "lp-uhud-horse-2", kind: "arabian-horse", position: new THREE.Vector3(-20, 2, -8), yaw: 1.9 },
-    { id: "lp-uhud-donkey", kind: "donkey", position: new THREE.Vector3(-30, 2, 6), yaw: 0.3 },
-    { id: "lp-uhud-goat", kind: "goat", position: new THREE.Vector3(-34, 2, 14), yaw: 2.1 },
-    { id: "lp-uhud-sheep-1", kind: "sheep", position: new THREE.Vector3(-32, 2, 20), yaw: 1.0 },
-    { id: "lp-uhud-sheep-2", kind: "sheep", position: new THREE.Vector3(-28, 2, 24), yaw: 0.5 },
-    // Additional supply tents beside the campfire, off the carriageway.
-    { id: "lp-uhud-tent-2", kind: "bedouin-tent", position: new THREE.Vector3(-16, 2, -18), yaw: 1.4 },
-    { id: "lp-uhud-tent-3", kind: "bedouin-tent", position: new THREE.Vector3(-12, 2, -24), yaw: 2.7 },
-    // Market stall cluster beside the supply camp — shaded canopies and trade goods.
-    { id: "lp-uhud-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-26, 2, -16), yaw: 0.5 },
-    { id: "lp-uhud-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-18, 2, -20), yaw: 2.2 },
-    // Low mud dwellings beyond the supply camp, off the mountain path.
-    { id: "lp-uhud-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(32, 2, 32), yaw: -0.4 },
-    { id: "lp-uhud-house-square", kind: "mud-house-square", position: new THREE.Vector3(-40, 2, -32), yaw: 0.6 },
-  ],
-  // Mud-brick settlement edge around the supply camp: low houses fronting the
-  // ridge trail, keeping the road and the archers' vantage clear.
-  structures: [
-    { x: -42, z: -4, yaw: 0.6, width: 6, height: 3.2, depth: 8 },
-    { x: -40, z: -16, yaw: 0.5, width: 5.5, height: 3.0, depth: 7 },
-    { x: -38, z: -28, yaw: 0.4, width: 6.5, height: 3.4, depth: 9 },
-    { x: -36, z: -40, yaw: 0.3, width: 5.5, height: 3.0, depth: 7 },
-    { x: -34, z: -52, yaw: 0.2, width: 6, height: 3.2, depth: 8 },
-    { x: -44, z: 6, yaw: 0.8, width: 7, height: 3.4, depth: 9, courtyard: true },
-    { x: -46, z: -8, yaw: 0.7, width: 5.5, height: 2.9, depth: 6 },
-    { x: -48, z: -20, yaw: 0.6, width: 6, height: 3.1, depth: 7 },
   ],
   exits: [
     createInteraction(
@@ -623,8 +586,8 @@ export const SCENE_KHANDAQ: WorldSceneConfig = {
   bounds: { width: 140, depth: 140, height: 30 },
   skyColor: "#0b1020",
   fogColor: "#131a2e",
-  fogNear: 34,
-  fogFar: 150,
+  fogNear: 20,
+  fogFar: 96,
   sunPosition: new THREE.Vector3(-20, 35, 10),
   sunColor: "#9fb4ff",
   sunIntensity: 1.6,
@@ -657,38 +620,27 @@ export const SCENE_KHANDAQ: WorldSceneConfig = {
     { id: "lm-khandaq-outcrop", kind: "rock-outcrop", nameAr: "صخر الخندق", position: new THREE.Vector3(22, 2, 18), radius: 8, count: 5 },
   ],
   livingProps: [
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
     { id: "lp-khandaq-tent", kind: "bedouin-tent", position: new THREE.Vector3(13, 2, -7), yaw: 1.15 },
-    // Camp animals beside the trench rim: pack camels and horses tethered
-    // behind the earthwork, clear of the ditch edge.
-    { id: "lp-khandaq-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(-16, 2, -12), yaw: 1.3 },
-    { id: "lp-khandaq-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(-20, 2, -20), yaw: 2.5 },
-    { id: "lp-khandaq-horse-1", kind: "arabian-horse", position: new THREE.Vector3(-12, 2, -4), yaw: 0.8 },
-    { id: "lp-khandaq-horse-2", kind: "arabian-horse", position: new THREE.Vector3(-8, 2, -14), yaw: 2.1 },
-    { id: "lp-khandaq-donkey", kind: "donkey", position: new THREE.Vector3(-14, 2, 2), yaw: 0.5 },
-    { id: "lp-khandaq-goat", kind: "goat", position: new THREE.Vector3(-22, 2, 10), yaw: 1.9 },
-    { id: "lp-khandaq-sheep-1", kind: "sheep", position: new THREE.Vector3(-24, 2, 16), yaw: 0.9 },
-    { id: "lp-khandaq-sheep-2", kind: "sheep", position: new THREE.Vector3(-20, 2, 22), yaw: 0.3 },
-    // Night tents along the rim, one per watch station.
-    { id: "lp-khandaq-tent-2", kind: "bedouin-tent", position: new THREE.Vector3(8, 2, -18), yaw: 0.6 },
-    { id: "lp-khandaq-tent-3", kind: "bedouin-tent", position: new THREE.Vector3(18, 2, -24), yaw: 1.9 },
-    // Market stall cluster beside the campfire — shaded canopies and trade goods.
-    { id: "lp-khandaq-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(4, 2, -10), yaw: 2.4 },
-    { id: "lp-khandaq-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(10, 2, -6), yaw: 0.8 },
-    // Houses on the Madinah edge of the trench, behind the earthwork.
-    { id: "lp-khandaq-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-34, 2, 34), yaw: 0.25 },
-    { id: "lp-khandaq-house-square", kind: "mud-house-square", position: new THREE.Vector3(34, 2, 34), yaw: -0.25 },
-  ],
-  // Mud-brick settlement edge along the trench rim: low houses set back from
-  // the ditch, behind the earthwork and the campfire, keeping the carriageway open.
-  structures: [
-    { x: -44, z: -8, yaw: 0.5, width: 6, height: 3.2, depth: 8 },
-    { x: -42, z: -20, yaw: 0.4, width: 5.5, height: 3.0, depth: 7 },
-    { x: -40, z: -32, yaw: 0.3, width: 6.5, height: 3.4, depth: 9 },
-    { x: -38, z: -44, yaw: 0.2, width: 5.5, height: 3.0, depth: 7 },
-    { x: -36, z: -56, yaw: 0.1, width: 6, height: 3.2, depth: 8 },
-    { x: -46, z: 4, yaw: 0.7, width: 7, height: 3.4, depth: 9, courtyard: true },
-    { x: -48, z: -10, yaw: 0.6, width: 5.5, height: 2.9, depth: 6 },
-    { x: -50, z: -22, yaw: 0.5, width: 6, height: 3.1, depth: 7 },
   ],
   props: [
     { id: "prop-fire-khandaq", type: "campfire", position: new THREE.Vector3(5, 2, 9) },
@@ -1101,6 +1053,26 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
   vistaCorridor: { halfWidth: 7, length: 120 },
   // Static animals and palms beside the boulevard — off the vista corridor.
   livingProps: [
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
     { id: "lp-madinah-sheep-1", kind: "sheep", position: new THREE.Vector3(14, 2, 38), yaw: 1.4 },
     { id: "lp-madinah-sheep-2", kind: "sheep", position: new THREE.Vector3(-16, 2, 30), yaw: 2.7 },
     { id: "lp-madinah-horse", kind: "arabian-horse", position: new THREE.Vector3(-20, 2, 44), yaw: 1.9 },
@@ -1110,12 +1082,6 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { id: "lp-madinah-market-cluster", kind: "arabian-market", position: new THREE.Vector3(14, 2, 14), yaw: 1.57 },
     { id: "lp-madinah-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(-58, 2, 62), yaw: 0.8 },
     { id: "lp-madinah-black-horse", kind: "black-horse", position: new THREE.Vector3(21, 2, 46), yaw: 2.4 },
-    // Mud-brick homes line the outer streets; all sit beyond the market and
-    // mosque approaches, never on a footpath or an interaction radius.
-    { id: "lp-madinah-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(18, 2, -34), yaw: -0.3 },
-    { id: "lp-madinah-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(-18, 2, -40), yaw: 0.3 },
-    { id: "lp-madinah-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(42, 2, 24), yaw: 1.2 },
-    { id: "lp-madinah-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -24), yaw: -1.2 },
   ],
   exits: [
     createInteraction(
@@ -1290,17 +1256,6 @@ export const SCENE_HIRA_CAVE: WorldSceneConfig = {
   ],
   props: [
   ],
-  // Distant Makkah dwellings in the valley below the mountain. The nearest
-  // house is >45 m from the cave mouth and >70 m from the arrival direction,
-  // so the 20 m sanctuary around the cave remains untouched.
-  livingProps: [
-    { id: "lp-hira-house-1", kind: "mud-house-square", position: new THREE.Vector3(-40, 2, -42), yaw: 0.4 },
-    { id: "lp-hira-house-2", kind: "mud-house-square", position: new THREE.Vector3(-50, 2, -50), yaw: -0.2 },
-    { id: "lp-hira-house-3", kind: "mud-house-square", position: new THREE.Vector3(38, 2, -46), yaw: 0.8 },
-    { id: "lp-hira-house-4", kind: "mud-house-square", position: new THREE.Vector3(50, 2, -54), yaw: -0.6 },
-    { id: "lp-hira-house-5", kind: "mud-house-square", position: new THREE.Vector3(-30, 2, -56), yaw: 1.1 },
-    { id: "lp-hira-house-6", kind: "mud-house-square", position: new THREE.Vector3(28, 2, -58), yaw: -1.1 },
-  ],
   exits: [
     createInteraction(
       "exit-to-reading",
@@ -1447,38 +1402,32 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
   // Resting animals beside the road halts — the grove flanks, never the
   // carriageway (the road corridor keeps halfWidth 9 around x≈0).
   livingProps: [
-    { id: "lp-hijrah-camel", kind: "camel-dromedary", position: new THREE.Vector3(14, 2, 84), yaw: 2.4 },
-    { id: "lp-hijrah-horse", kind: "arabian-horse", position: new THREE.Vector3(-16, 2, 40), yaw: 1.6 },
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
+    { id: "lp-hijrah-camel", kind: "camel-dromedary", position: new THREE.Vector3(14, 2, 124), yaw: 2.4 },
+    { id: "lp-hijrah-horse", kind: "arabian-horse", position: new THREE.Vector3(-16, 2, 112), yaw: 1.6 },
     { id: "lp-hijrah-palm", kind: "date-palm", position: new THREE.Vector3(24, 2, 104), yaw: 0.7 },
     { id: "lp-hijrah-tent", kind: "bedouin-tent", position: new THREE.Vector3(14, 2, 13), yaw: 0.9 },
-    { id: "lp-hijrah-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(18, 2, 21), yaw: 2.0 },
-    { id: "lp-hijrah-black-horse", kind: "black-horse", position: new THREE.Vector3(15, 2, 7), yaw: 2.6 },
-    // Additional travel animals at the rest halt: pack camels and horses
-    // tethered off the carriageway, clear of the vista corridor.
-    { id: "lp-hijrah-camel-rest", kind: "camel-dromedary", position: new THREE.Vector3(-24, 2, 50), yaw: 1.2 },
-    { id: "lp-hijrah-horse-rest", kind: "arabian-horse", position: new THREE.Vector3(-20, 2, 56), yaw: 0.5 },
-    { id: "lp-hijrah-donkey-rest", kind: "donkey", position: new THREE.Vector3(-28, 2, 44), yaw: 2.3 },
-    { id: "lp-hijrah-goat-rest", kind: "goat", position: new THREE.Vector3(-32, 2, 60), yaw: 0.8 },
-    { id: "lp-hijrah-sheep-rest-1", kind: "sheep", position: new THREE.Vector3(-30, 2, 66), yaw: 1.5 },
-    { id: "lp-hijrah-sheep-rest-2", kind: "sheep", position: new THREE.Vector3(-26, 2, 72), yaw: 0.4 },
-    // Rest-halt tents beside the campfire, off the road.
-    { id: "lp-hijrah-tent-rest", kind: "bedouin-tent", position: new THREE.Vector3(-18, 2, 58), yaw: 1.9 },
-    { id: "lp-hijrah-tent-quba", kind: "bedouin-tent", position: new THREE.Vector3(-24, 2, -80), yaw: 0.3 },
-    // Market stall cluster at the rest halt — shaded canopies and trade goods for travellers.
-    { id: "lp-hijrah-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-12, 2, 54), yaw: 2.1 },
-    { id: "lp-hijrah-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-6, 2, 60), yaw: 0.7 },
-  ],
-  // Mud-brick way-stations at the road's halts: low houses behind the rest
-  // stop and near Quba, set back from the carriageway so the road corridor stays open.
-  structures: [
-    { x: -34, z: 44, yaw: 0.6, width: 6, height: 3.2, depth: 8 },
-    { x: -32, z: 56, yaw: 0.5, width: 5.5, height: 3.0, depth: 7 },
-    { x: -30, z: 68, yaw: 0.4, width: 6.5, height: 3.4, depth: 9 },
-    { x: -38, z: 32, yaw: 0.7, width: 5.5, height: 2.9, depth: 6 },
-    { x: -40, z: 20, yaw: 0.8, width: 6, height: 3.1, depth: 7 },
-    { x: -42, z: -72, yaw: 0.3, width: 7, height: 3.4, depth: 9, courtyard: true },
-    { x: -40, z: -84, yaw: 0.2, width: 5.5, height: 3.0, depth: 7 },
-    { x: -36, z: -96, yaw: 0.1, width: 6, height: 3.2, depth: 8 },
+    { id: "lp-hijrah-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(18, 2, 84), yaw: 2.0 },
+    { id: "lp-hijrah-black-horse", kind: "black-horse", position: new THREE.Vector3(15, 2, 98), yaw: 2.6 },
   ],
   exits: [
     createInteraction(
@@ -1838,19 +1787,32 @@ export const SCENE_KHAYBAR_OASIS = buildGhazawatWorld({
   ],
   // Palms, a donkey and goats resting between the grove and the spring.
   livingProps: [
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
     { id: "lp-khaybar-palm-1", kind: "date-palm", position: new THREE.Vector3(-36, 2, -14), yaw: 1.5 },
     { id: "lp-khaybar-palm-2", kind: "date-palm", position: new THREE.Vector3(-26, 2, -2), yaw: 2.9 },
     { id: "lp-khaybar-donkey", kind: "donkey", position: new THREE.Vector3(-24, 2, 18), yaw: 0.9 },
     { id: "lp-khaybar-goat", kind: "goat", position: new THREE.Vector3(-35, 2, 27), yaw: 1.8 },
     { id: "lp-khaybar-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(-46, 2, 22), yaw: 0.9 },
     { id: "lp-khaybar-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(-23, 2, -4), yaw: 2.8 },
-    // Oasis-market animals: pack camels, horses and grazing flock beside the trading post and grove.
-    { id: "lp-khaybar-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(-30, 2, 14), yaw: 1.5 },
-    { id: "lp-khaybar-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(-26, 2, 6), yaw: 2.7 },
-    { id: "lp-khaybar-horse-1", kind: "arabian-horse", position: new THREE.Vector3(-28, 2, 20), yaw: 0.9 },
-    { id: "lp-khaybar-horse-2", kind: "arabian-horse", position: new THREE.Vector3(-24, 2, 12), yaw: 2.1 },
-    { id: "lp-khaybar-sheep-1", kind: "sheep", position: new THREE.Vector3(-34, 2, 32), yaw: 1.0 },
-    { id: "lp-khaybar-sheep-2", kind: "sheep", position: new THREE.Vector3(-30, 2, 38), yaw: 0.3 },
   ],
   life: [
     { id: "khaybar-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1867,108 +1829,11 @@ export const SCENE_HUNAYN_VALLEY = buildGhazawatWorld({
     { id: "lm-hunayn-cairn", kind: "waypoint-cairn", nameAr: "دليل حنين", position: new THREE.Vector3(0, 2, 12), radius: 1.2 },
   ],
   livingProps: [
-    { id: "lp-hunayn-rock", kind: "desert-rock-formation", position: new THREE.Vector3(-25, 2, 13), yaw: 0.4 },
-    // Valley-edge animals: grazing flock and pack animals beside the rock outcrops.
-    { id: "lp-hunayn-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(-34, 2, 2), yaw: 1.4 },
-    { id: "lp-hunayn-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(-30, 2, -10), yaw: 2.6 },
-    { id: "lp-hunayn-horse-1", kind: "arabian-horse", position: new THREE.Vector3(-26, 2, 6), yaw: 0.9 },
-    { id: "lp-hunayn-horse-2", kind: "arabian-horse", position: new THREE.Vector3(-22, 2, -4), yaw: 2.1 },
-    { id: "lp-hunayn-donkey", kind: "donkey", position: new THREE.Vector3(-36, 2, 10), yaw: 0.5 },
-    { id: "lp-hunayn-goat", kind: "goat", position: new THREE.Vector3(-40, 2, 16), yaw: 1.8 },
-    { id: "lp-hunayn-sheep-1", kind: "sheep", position: new THREE.Vector3(-38, 2, 22), yaw: 1.0 },
-    { id: "lp-hunayn-sheep-2", kind: "sheep", position: new THREE.Vector3(-34, 2, 28), yaw: 0.3 },
-    // Valley-edge tents beside the north outcrop, off the centre floor.
-    { id: "lp-hunayn-tent-1", kind: "bedouin-tent", position: new THREE.Vector3(-42, 2, 6), yaw: 0.8 },
-    { id: "lp-hunayn-tent-2", kind: "bedouin-tent", position: new THREE.Vector3(-38, 2, -6), yaw: 2.2 },
-    // Market stall cluster beside the cairn — shaded canopies and trade goods.
-    { id: "lp-hunayn-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-6, 2, 14), yaw: 1.57 },
-    { id: "lp-hunayn-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(2, 2, 20), yaw: 0.4 },
-  ],
-  // Mud-brick valley-edge shelters along the north rim: low houses set back
-  // from the centre floor, keeping the valley passage open.
-  structures: [
-    { x: -52, z: 0, yaw: 0.5, width: 6, height: 3.2, depth: 8 },
-    { x: -50, z: -12, yaw: 0.4, width: 5.5, height: 3.0, depth: 7 },
-    { x: -48, z: -24, yaw: 0.3, width: 6.5, height: 3.4, depth: 9 },
-    { x: -46, z: -36, yaw: 0.2, width: 5.5, height: 3.0, depth: 7 },
-  ],
-});
-
-export const SCENE_TABUK_PLAIN = buildGhazawatWorld({
-  id: "tabuk-plain",
-  eventId: "tabuk",
-  landmarks: [
-    { id: "lm-tabuk-outcrop", kind: "rock-outcrop", nameAr: "صخر تبوك", position: new THREE.Vector3(-34, 2, 10), radius: 8, count: 5 },
-    { id: "lm-tabuk-cairn", kind: "waypoint-cairn", nameAr: "دليل تبوك", position: new THREE.Vector3(2, 2, -6), radius: 1.2 },
-    { id: "lm-tabuk-grove", kind: "palm-grove", nameAr: "نخيل تبوك", position: new THREE.Vector3(34, 2, -20), radius: 12, count: 6 },
-  ],
-  livingProps: [
-    { id: "lp-tabuk-tent", kind: "bedouin-tent", position: new THREE.Vector3(9, 2, 17), yaw: 0.5 },
-    { id: "lp-tabuk-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(12, 2, 22), yaw: 2.3 },
-    { id: "lp-tabuk-black-horse", kind: "black-horse", position: new THREE.Vector3(15, 2, 11), yaw: 2.8 },
-    // Additional plain-edge animals: pack camels and horses beside the tents.
-    { id: "lp-tabuk-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(4, 2, 10), yaw: 1.1 },
-    { id: "lp-tabuk-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(2, 2, 2), yaw: 2.4 },
-    { id: "lp-tabuk-horse-1", kind: "arabian-horse", position: new THREE.Vector3(6, 2, 16), yaw: 0.7 },
-    { id: "lp-tabuk-horse-2", kind: "arabian-horse", position: new THREE.Vector3(10, 2, 24), yaw: 1.9 },
-    { id: "lp-tabuk-donkey", kind: "donkey", position: new THREE.Vector3(0, 2, 28), yaw: 0.3 },
-    { id: "lp-tabuk-goat", kind: "goat", position: new THREE.Vector3(-2, 2, 34), yaw: 2.1 },
-    { id: "lp-tabuk-sheep-1", kind: "sheep", position: new THREE.Vector3(-4, 2, 40), yaw: 1.0 },
-    { id: "lp-tabuk-sheep-2", kind: "sheep", position: new THREE.Vector3(0, 2, 46), yaw: 0.5 },
-    // Additional plain tents along the edge.
-    { id: "lp-tabuk-tent-2", kind: "bedouin-tent", position: new THREE.Vector3(4, 2, 28), yaw: 1.4 },
-    { id: "lp-tabuk-tent-3", kind: "bedouin-tent", position: new THREE.Vector3(10, 2, 36), yaw: 2.7 },
-    // Market stall cluster beside the cairn — shaded canopies and trade goods.
-    { id: "lp-tabuk-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(14, 2, 2), yaw: 0.5 },
-    { id: "lp-tabuk-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(18, 2, 8), yaw: 2.2 },
-  ],
-  // Mud-brick plain-edge shelters along the rim: low houses set back from the
-  // open centre, keeping the plain passage clear.
-  structures: [
-    { x: 44, z: 4, yaw: -0.5, width: 6, height: 3.2, depth: 8 },
-    { x: 42, z: -8, yaw: -0.4, width: 5.5, height: 3.0, depth: 7 },
-    { x: 40, z: -20, yaw: -0.3, width: 6.5, height: 3.4, depth: 9 },
-    { x: 38, z: -32, yaw: -0.2, width: 5.5, height: 3.0, depth: 7 },
-  ],
-});
-
-export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
-  id: "makkah-fath",
-  eventId: "mecca-conquest",
-  landmarks: [
-    { id: "lm-fath-wall", kind: "mud-wall", nameAr: "سور مكة", position: new THREE.Vector3(-30, 2, 0), radius: 16 },
-    { id: "lm-fath-market", kind: "market-stalls", nameAr: "سوق الفتح", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: 0.3 },
-    // Environmental reconstruction: the authored court landmark below keeps
-    // the open tawaf paving + collision box; the sanctuary geometry itself is
-    // the static, religiously sanitized `kaaba-sanctuary` GLB living prop
-    // placed on the same spot/yaw. No figure, no scripture, no calligraphy, no
-    // claim of surveyed accuracy; the scene disclosure covers it like every
-    // other landmark.
-    { id: "lm-fath-outcrop", kind: "kaaba-cube", nameAr: "المطاف — إعادة بناء بيئية", position: new THREE.Vector3(-14, 2, -36), radius: 10, yaw: 0.2 },
-  ],
-  // Mud-brick settlement around the market: shallow shop-fronts lining the
-  // carriageway, courtyard houses behind them, and a few flanking blocks.
-  structures: [
-    { x: 14, z: 4, yaw: 1.5, width: 6, height: 3.2, depth: 7 },
-    { x: 13, z: -4, yaw: 1.5, width: 5.5, height: 3.0, depth: 6 },
-    { x: -14, z: 4, yaw: -1.5, width: 7, height: 3.4, depth: 8 },
-    { x: -13, z: -8, yaw: -1.5, width: 6, height: 3.1, depth: 7 },
-    { x: 30, z: 10, yaw: 2.0, width: 7, height: 3.5, depth: 9 },
-    { x: 32, z: -4, yaw: 2.2, width: 6, height: 3.2, depth: 7 },
-    { x: -28, z: 14, yaw: -0.8, width: 6.5, height: 3.3, depth: 8 },
-    { x: -26, z: -16, yaw: -1.0, width: 7, height: 3.4, depth: 9 },
-    { x: 8, z: -16, yaw: 0.3, width: 6, height: 3.0, depth: 7, courtyard: true },
-    { x: -8, z: -18, yaw: -0.4, width: 6.5, height: 3.2, depth: 8, courtyard: true },
-  ],
-  livingProps: [
     // Sanitized static architectural derivative of owner-supplied GLB-005
     // (see client/public/assets/3d/living-world/README.md). Same authored
     // position and yaw as the `lm-fath-outcrop` court landmark so the paving
     // and collider line up with the real model footprint.
     { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
-    { id: "lp-fath-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(16, 2, 4), yaw: 2.4 },
-    { id: "lp-fath-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-14, 2, 8), yaw: 0.6 },
-    { id: "lp-fath-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(44, 2, -28), yaw: 1.2 },
     // Conquest-market animals: pack camels and horses beside the stalls and trading post.
     { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
     { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
@@ -1984,6 +1849,92 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
     { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
     { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
     { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
+    { id: "lp-hunayn-rock", kind: "desert-rock-formation", position: new THREE.Vector3(-25, 2, 13), yaw: 0.4 },
+  ],
+});
+
+export const SCENE_TABUK_PLAIN = buildGhazawatWorld({
+  id: "tabuk-plain",
+  eventId: "tabuk",
+  landmarks: [
+    { id: "lm-tabuk-outcrop", kind: "rock-outcrop", nameAr: "صخر تبوك", position: new THREE.Vector3(-34, 2, 10), radius: 8, count: 5 },
+    { id: "lm-tabuk-cairn", kind: "waypoint-cairn", nameAr: "دليل تبوك", position: new THREE.Vector3(2, 2, -6), radius: 1.2 },
+    { id: "lm-tabuk-grove", kind: "palm-grove", nameAr: "نخيل تبوك", position: new THREE.Vector3(34, 2, -20), radius: 12, count: 6 },
+  ],
+  livingProps: [
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
+    { id: "lp-tabuk-tent", kind: "bedouin-tent", position: new THREE.Vector3(9, 2, 17), yaw: 0.5 },
+    { id: "lp-tabuk-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(12, 2, 22), yaw: 2.3 },
+    { id: "lp-tabuk-black-horse", kind: "black-horse", position: new THREE.Vector3(15, 2, 11), yaw: 2.8 },
+  ],
+});
+
+export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
+  id: "makkah-fath",
+  eventId: "mecca-conquest",
+  landmarks: [
+    { id: "lm-fath-wall", kind: "mud-wall", nameAr: "سور مكة", position: new THREE.Vector3(-30, 2, 0), radius: 16 },
+    { id: "lm-fath-market", kind: "market-stalls", nameAr: "سوق الفتح", position: new THREE.Vector3(24, 2, 12), radius: 7, count: 3, yaw: 0.3 },
+    { id: "lm-fath-outcrop", kind: "rock-outcrop", nameAr: "صخر مكة", position: new THREE.Vector3(30, 2, -32), radius: 8, count: 5 },
+  ],
+  // Mud-brick settlement around the market: shallow shop-fronts lining the
+  // carriageway, courtyard houses behind them, and a few flanking blocks.
+  structures: [
+    { x: 20, z: 54, yaw: 1.5, width: 6, height: 3.2, depth: 7 },
+    { x: 20, z: 38, yaw: 1.5, width: 5.5, height: 3.0, depth: 6 },
+    { x: -20, z: 54, yaw: -1.5, width: 7, height: 3.4, depth: 8 },
+    { x: -20, z: 38, yaw: -1.5, width: 6, height: 3.1, depth: 7 },
+    { x: 30, z: 10, yaw: 2.0, width: 7, height: 3.5, depth: 9 },
+    { x: 32, z: -4, yaw: 2.2, width: 6, height: 3.2, depth: 7 },
+    { x: -28, z: 14, yaw: -0.8, width: 6.5, height: 3.3, depth: 8 },
+    { x: -26, z: -16, yaw: -1.0, width: 7, height: 3.4, depth: 9 },
+    { x: 8, z: -16, yaw: 0.3, width: 6, height: 3.0, depth: 7, courtyard: true },
+    { x: -8, z: -18, yaw: -0.4, width: 6.5, height: 3.2, depth: 8, courtyard: true },
+  ],
+  livingProps: [
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
+    { id: "lp-fath-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(14, 2, 30), yaw: 2.4 },
+    { id: "lp-fath-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(-14, 2, 30), yaw: 0.6 },
+    { id: "lp-fath-camel", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, 52), yaw: 2.4 },
+    { id: "lp-fath-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(44, 2, -28), yaw: 1.2 },
   ],
   life: [
     { id: "fath-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -2017,17 +1968,28 @@ export const SCENE_MAKKAH_DWELLINGS = buildChapterWorld({
     { x: -4, z: -14, yaw: -0.4, width: 6, height: 3.1, depth: 7, courtyard: true },
   ],
   livingProps: [
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
     { id: "lp-dwellings-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(10, 2, 13), yaw: 0.5 },
     { id: "lp-dwellings-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-12, 2, 10), yaw: 2.2 },
-    // Dwelling-market animals: pack camels and horses beside the stalls.
-    { id: "lp-dwellings-camel", kind: "camel-dromedary", position: new THREE.Vector3(16, 2, 12), yaw: 1.5 },
-    { id: "lp-dwellings-horse", kind: "arabian-horse", position: new THREE.Vector3(14, 2, 6), yaw: 0.9 },
-    { id: "lp-dwellings-donkey", kind: "donkey", position: new THREE.Vector3(12, 2, 0), yaw: 0.5 },
-    { id: "lp-dwellings-goat", kind: "goat", position: new THREE.Vector3(22, 2, 18), yaw: 1.8 },
-    { id: "lp-dwellings-sheep-1", kind: "sheep", position: new THREE.Vector3(24, 2, 24), yaw: 1.0 },
-    { id: "lp-dwellings-sheep-2", kind: "sheep", position: new THREE.Vector3(20, 2, 30), yaw: 0.3 },
-    { id: "lp-dwellings-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-26, 2, 28), yaw: 0.4 },
-    { id: "lp-dwellings-house-square", kind: "mud-house-square", position: new THREE.Vector3(26, 2, -28), yaw: -0.4 },
   ],
   life: [
     { id: "dwellings-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -2059,18 +2021,28 @@ export const SCENE_MAKKAH_LANES = buildChapterWorld({
     { x: -2, z: -12, yaw: -0.4, width: 5, height: 2.9, depth: 7, courtyard: true },
   ],
   livingProps: [
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
     { id: "lp-lanes-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(9, 2, 11), yaw: 0.8 },
     { id: "lp-lanes-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-10, 2, 7), yaw: 2.0 },
-    // Lane-market animals: pack camels and horses beside the stalls.
-    { id: "lp-lanes-camel", kind: "camel-dromedary", position: new THREE.Vector3(14, 2, 10), yaw: 1.5 },
-    { id: "lp-lanes-horse", kind: "arabian-horse", position: new THREE.Vector3(12, 2, 4), yaw: 0.9 },
-    { id: "lp-lanes-donkey", kind: "donkey", position: new THREE.Vector3(10, 2, -2), yaw: 0.5 },
-    { id: "lp-lanes-goat", kind: "goat", position: new THREE.Vector3(18, 2, 16), yaw: 1.8 },
-    { id: "lp-lanes-sheep-1", kind: "sheep", position: new THREE.Vector3(20, 2, 22), yaw: 1.0 },
-    { id: "lp-lanes-sheep-2", kind: "sheep", position: new THREE.Vector3(16, 2, 28), yaw: 0.3 },
-    // Narrow-lane frontage: houses only, no figures singled out.
-    { id: "lp-lanes-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-22, 2, -24), yaw: 0.6 },
-    { id: "lp-lanes-house-square", kind: "mud-house-square", position: new THREE.Vector3(22, 2, 24), yaw: -0.6 },
   ],
 });
 
@@ -2093,18 +2065,30 @@ export const SCENE_ARAFAT_PLAIN = buildChapterWorld({
   ],
   // Quiet grazing flocks for the plain — deliberately peaceful.
   livingProps: [
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
     { id: "lp-arafat-sheep", kind: "sheep", position: new THREE.Vector3(28, 2, 14), yaw: 1.4 },
     { id: "lp-arafat-goat", kind: "goat", position: new THREE.Vector3(-28, 2, 18), yaw: 2.2 },
     { id: "lp-arafat-tent", kind: "bedouin-tent", position: new THREE.Vector3(-15, 2, 21), yaw: 0.3 },
     { id: "lp-arafat-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(18, 2, 17), yaw: 2.5 },
-    // Pilgrim-flock animals: more grazing sheep and goats around the tents and edge shelters.
-    { id: "lp-arafat-sheep-2", kind: "sheep", position: new THREE.Vector3(24, 2, 8), yaw: 1.4 },
-    { id: "lp-arafat-sheep-3", kind: "sheep", position: new THREE.Vector3(32, 2, 20), yaw: 0.6 },
-    { id: "lp-arafat-goat-2", kind: "goat", position: new THREE.Vector3(-24, 2, 12), yaw: 2.2 },
-    { id: "lp-arafat-goat-3", kind: "goat", position: new THREE.Vector3(-32, 2, 24), yaw: 0.8 },
-    // Additional tents at the plain's edge.
-    { id: "lp-arafat-tent-2", kind: "bedouin-tent", position: new THREE.Vector3(-10, 2, 28), yaw: 1.4 },
-    { id: "lp-arafat-tent-3", kind: "bedouin-tent", position: new THREE.Vector3(12, 2, 24), yaw: 2.2 },
   ],
 });
 
@@ -2119,184 +2103,33 @@ export const SCENE_MADINAH_CLOSING = buildChapterWorld({
   ],
   // A foal grazing near the palms on the settlement's quiet edge.
   livingProps: [
+    // Sanitized static architectural derivative of owner-supplied GLB-005
+    // (see client/public/assets/3d/living-world/README.md). Same authored
+    // position and yaw as the `lm-fath-outcrop` court landmark so the paving
+    // and collider line up with the real model footprint.
+    { id: "lp-fath-kaaba", kind: "kaaba-sanctuary", position: new THREE.Vector3(-14, 2, -36), yaw: 0.2 },
+    // Conquest-market animals: pack camels and horses beside the stalls and trading post.
+    { id: "lp-fath-camel-1", kind: "camel-dromedary", position: new THREE.Vector3(20, 2, 0), yaw: 1.5 },
+    { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
+    { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
+    { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
+    { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
+    { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
+    { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
+    // Residential frontage along the approach: quiet mud houses, no banners,
+    // no weapons, no named individuals.
+    { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
+    { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
+    { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
+    { id: "lp-fath-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(42, 2, -28), yaw: -1.1 },
     { id: "lp-closing-palm", kind: "date-palm", position: new THREE.Vector3(34, 2, 26), yaw: 2.0 },
     { id: "lp-closing-foal", kind: "horse-foal", position: new THREE.Vector3(-36, 2, 30), yaw: 1.1 },
-    { id: "lp-closing-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(38, 2, -26), yaw: -0.5 },
-    { id: "lp-closing-house-square-2", kind: "mud-house-square", position: new THREE.Vector3(-38, 2, -26), yaw: 0.5 },
-  ],
-  // Mud-brick settlement edge around the mosque arcade: low houses set back
-  // from the open court, keeping the arcade approachable and the edges inhabited.
-  structures: [
-    { x: 30, z: 6, yaw: -0.5, width: 6, height: 3.2, depth: 8 },
-    { x: 28, z: -6, yaw: -0.4, width: 5.5, height: 3.0, depth: 7 },
-    { x: 26, z: -18, yaw: -0.3, width: 6.5, height: 3.4, depth: 9 },
-    { x: 24, z: -30, yaw: -0.2, width: 5.5, height: 3.0, depth: 7 },
   ],
   life: [
     { id: "closing-palm-1", animationType: "sway", animationSpeed: 0.24, cullDistance: 100 },
   ],
 });
-
-/**
- * Arrival-zone life. The visitor spawns at +Z facing -Z; the medium quality
- * tier only resolves fine detail out to ~22m (mid models to ~52m). Anything
- * authored near the world centre (z ≈ 0) therefore reads as empty sand for
- * the first minute of play. These placements sit in the 8–55m arrival band
- * on both verges of the road (x = ±12…±42), never on the carriageway and
- * never on a travel gate or interaction anchor.
- *
- * Only manifest-verified STATIC GLB kinds are used; no prop depicts a person.
- * Sacred-quiet Hira and the quiet closing scene are deliberately excluded.
- */
-type ArrivalMix = {
-  tent?: number;
-  camel?: number;
-  horse?: number;
-  sheep?: number;
-  goat?: number;
-  donkey?: number;
-  palm?: number;
-  stall?: number;
-  rock?: number;
-  house?: number;
-  /** Pottery jars cluster beside stalls/doorways (kisrah detail, ~0.8 m). */
-  pottery?: number;
-};
-
-const ARRIVAL_MIX: Record<string, ArrivalMix> = {
-  "desert-camp": { tent: 2, camel: 3, horse: 2, sheep: 2, goat: 1, donkey: 1, palm: 2, stall: 2, rock: 1, pottery: 2 },
-  "badr-valley": { tent: 2, camel: 2, horse: 2, sheep: 1, rock: 2 },
-  "uhud-mountain": { tent: 1, camel: 2, horse: 1, goat: 2, rock: 2, house: 2 },
-  "khandaq-trench": { tent: 2, camel: 2, donkey: 1, rock: 2, house: 3 },
-  "madinah-walk": { palm: 3, camel: 2, donkey: 2, sheep: 2, stall: 3, house: 4, pottery: 2 },
-  "hijrah-road": { tent: 2, camel: 3, horse: 2, rock: 2 },
-  "khaybar-oasis": { tent: 2, camel: 2, donkey: 2, goat: 3, sheep: 2, palm: 3, stall: 2, house: 2, pottery: 2 },
-  "hunayn-valley": { tent: 2, camel: 3, horse: 2, goat: 2, rock: 2 },
-  "tabuk-plain": { tent: 3, camel: 3, horse: 2, rock: 2 },
-  "makkah-fath": { camel: 2, horse: 1, sheep: 2, stall: 2, house: 4, palm: 2, pottery: 2 },
-  "makkah-dwellings": { camel: 1, goat: 2, sheep: 2, stall: 2, house: 4, palm: 1, pottery: 1 },
-  "makkah-lanes": { donkey: 2, goat: 1, stall: 2, house: 5, pottery: 1 },
-  "arafat-plain": { tent: 4, camel: 3, sheep: 3, goat: 2, rock: 1 },
-  // hira-cave: intentionally absent — sacredQuietRadius 20, no life near the cave.
-  // madinah-closing: intentionally absent — backgroundOnly, quiet edge figures.
-};
-
-const ARRIVAL_PROP_KINDS: Partial<Record<keyof ArrivalMix, LivingPropKind[]>> = {
-  tent: ["bedouin-tent"],
-  // Rotating breed/colour variety from the rights-cleared manifest (2026-12-17
-  // owner provenance attestation): the same old black horse everywhere read as
-  // a copy-paste world; the caravan now mixes camels and the picket line mixes
-  // coats. camel-trio (a group of three) appears once per rotation cycle.
-  camel: ["camel-dromedary-lowpoly", "camel-single", "camel-golden", "camel-trio"],
-  horse: ["black-horse", "horse-brown-standing", "horse-chestnut", "horse-piebald"],
-  sheep: ["sheep"],
-  goat: ["goat"],
-  donkey: ["donkey"],
-  palm: ["date-palm", "palm-coconut"],
-  stall: ["market-stall-striped", "market-stall-carved"],
-  rock: ["desert-rock-formation", "rock-singular", "stone-piles"],
-  pottery: ["pottery-jars"],
-};
-
-function withArrivalLife(config: WorldSceneConfig): WorldSceneConfig {
-  const mix = ARRIVAL_MIX[config.id];
-  if (!mix) return config;
-  const spawnZ = config.entryPosition.z;
-  // Verges alternate left/right; distances step outward from 12m to 55m in
-  // front of the visitor. No placement is inside the 8m road half-width.
-  const verges = [-1, 1, -1, 1, -1, 1];
-  const propLane = (i: number): number => 12 + ((i * 7) % 26);
-  const propDepth = (i: number): number => 10 + ((i * 9) % 45);
-  const livingProps = [...(config.livingProps ?? [])];
-  const structures = [...(config.structures ?? [])];
-  let seq = 0;
-  const addProps = (key: keyof ArrivalMix, count: number): void => {
-    const kinds = ARRIVAL_PROP_KINDS[key];
-    if (!kinds || kinds.length === 0) return;
-    for (let i = 0; i < count; i += 1) {
-      const n = seq++;
-      const kind = kinds[n % kinds.length];
-      const offset = key === "pottery" ? verges[(n + 1) % verges.length] * 5.2 : 0;
-      livingProps.push({
-        id: `arrival-${config.id}-${key}-${i}`,
-        kind,
-        position: new THREE.Vector3(verges[n % verges.length] * propLane(n) + offset, 2, spawnZ - propDepth(n)),
-        yaw: (n * 0.7) % (Math.PI * 2),
-      });
-    }
-  };
-  (["tent", "camel", "horse", "sheep", "goat", "donkey", "palm", "stall", "rock", "pottery"] as const).forEach((key) => {
-    addProps(key, mix[key] ?? 0);
-  });
-  const STRUCTURE_CLEARANCE = 1.5;
-  const structureFootprint = (s: (typeof structures)[number]) => {
-    const yaw = s.yaw ?? 0;
-    const cos = Math.cos(yaw);
-    const sin = Math.sin(yaw);
-    const halfW = s.width / 2;
-    const halfD = s.depth / 2;
-    const extentX = Math.abs(cos) * halfW + Math.abs(sin) * halfD;
-    const extentZ = Math.abs(sin) * halfW + Math.abs(cos) * halfD;
-    return { minX: s.x - extentX, maxX: s.x + extentX, minZ: s.z - extentZ, maxZ: s.z + extentZ };
-  };
-  const overlapsExisting = (candidate: (typeof structures)[number]): boolean => {
-    const a = structureFootprint(candidate);
-    return structures.some((other) => {
-      const b = structureFootprint(other);
-      return !(
-        a.maxX + STRUCTURE_CLEARANCE <= b.minX ||
-        a.minX - STRUCTURE_CLEARANCE >= b.maxX ||
-        a.maxZ + STRUCTURE_CLEARANCE <= b.minZ ||
-        a.minZ - STRUCTURE_CLEARANCE >= b.maxZ
-      );
-    });
-  };
-  for (let i = 0; i < (mix.house ?? 0); i += 1) {
-    const n = seq++;
-    const house = {
-      x: verges[n % verges.length] * (26 + ((n * 5) % 14)),
-      z: spawnZ - (14 + ((n * 11) % 40)),
-      yaw: verges[n % verges.length] * 0.3,
-      width: 5.5 + (n % 3) * 0.7,
-      height: 3 + (n % 2) * 0.4,
-      depth: 7 + (n % 2) * 1.5,
-      distant: true,
-    };
-    // Outskirt houses must not be dropped on top of authored buildings or
-    // across a courtyard doorway: collision boxes are conservative AABBs, so
-    // an overlap reads as an invisible wall even when the meshes look clear.
-    // Keep the authored base spot when free, otherwise search a deterministic
-    // ring of nearby lots at 3m steps until the footprint is clear.
-    const limitX = config.bounds.width / 2 - house.width / 2 - 2;
-    const limitZ = config.bounds.depth / 2 - house.depth / 2 - 2;
-    let chosen = house;
-    if (
-      Math.abs(house.x) > limitX ||
-      Math.abs(house.z) > limitZ ||
-      overlapsExisting(house)
-    ) {
-      let found: typeof house | null = null;
-      for (let ring = 1; ring <= 22 && !found; ring += 1) {
-        const step = ring * 3;
-        const shifts: Array<[number, number]> = [
-          [step, 0], [-step, 0], [0, step], [0, -step],
-          [step, step], [step, -step], [-step, step], [-step, -step],
-        ];
-        for (const [dx, dz] of shifts) {
-          const candidate = { ...house, x: house.x + dx, z: house.z + dz };
-          if (Math.abs(candidate.x) > limitX || Math.abs(candidate.z) > limitZ) continue;
-          if (overlapsExisting(candidate)) continue;
-          found = candidate;
-          break;
-        }
-      }
-      if (!found) continue;
-      chosen = found;
-    }
-    structures.push(chosen);
-  }
-  return { ...config, livingProps, structures };
-}
 
 /** All scenes registry. */
 export const WORLD_SCENES: WorldSceneConfig[] = [
@@ -2315,7 +2148,7 @@ export const WORLD_SCENES: WorldSceneConfig[] = [
   SCENE_MAKKAH_LANES,
   SCENE_ARAFAT_PLAIN,
   SCENE_MADINAH_CLOSING,
-].map(withArrivalLife);
+];
 
 /** Get scene by ID. */
 export function getWorldScene(id: string): WorldSceneConfig | null {

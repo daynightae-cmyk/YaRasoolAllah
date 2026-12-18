@@ -540,6 +540,59 @@ describe("Witness Eye 75-landmark interaction coverage", () => {
 // ---------------------------------------------------------------------------
 // Distant gathering layer + scene population profile policy
 // ---------------------------------------------------------------------------
+describe("Witness Eye near-field Makkah settlement", () => {
+  it("keeps four mud-brick house fronts visible from the Fath arrival without blocking the road", () => {
+    const scene = WORLD_SCENES.find((candidate) => candidate.id === "makkah-fath");
+    assert.ok(scene, "makkah-fath scene must exist");
+    const nearField = (scene!.structures ?? []).filter((structure) => {
+      const distance = Math.hypot(
+        structure.x - scene!.entryPosition.x,
+        structure.z - scene!.entryPosition.z,
+      );
+      return distance <= 48 && Math.abs(structure.x - scene!.entryPosition.x) >= 14;
+    });
+    assert.ok(
+      nearField.length >= 4,
+      `expected 4+ near-field houses at the Makkah Fath arrival; found ${nearField.length}`,
+    );
+  });
+});
+
+describe("Witness Eye near-field animal visibility", () => {
+  it("places existing caravan animals within arrival sight while keeping them outside the road corridor", () => {
+    const required = [
+      { sceneId: "desert-camp", propId: "lp-camp-camel", maxDistance: 36 },
+      { sceneId: "makkah-fath", propId: "lp-fath-camel", maxDistance: 32 },
+      { sceneId: "hijrah-road", propId: "lp-hijrah-camel", maxDistance: 34 },
+      { sceneId: "hijrah-road", propId: "lp-hijrah-horse", maxDistance: 43 },
+    ] as const;
+
+    for (const item of required) {
+      const scene = WORLD_SCENES.find((candidate) => candidate.id === item.sceneId);
+      assert.ok(scene, `scene ${item.sceneId} must exist`);
+      const prop = scene!.livingProps?.find((candidate) => candidate.id === item.propId);
+      assert.ok(prop, `${item.sceneId}/${item.propId} must remain a registered living prop`);
+
+      const distance = Math.hypot(
+        prop!.position.x - scene!.entryPosition.x,
+        prop!.position.z - scene!.entryPosition.z,
+      );
+      assert.ok(
+        distance <= item.maxDistance,
+        `${item.propId} is ${distance.toFixed(1)}m from the entry; expected ≤${item.maxDistance}m`,
+      );
+      assert.ok(
+        Math.abs(prop!.position.x) >= 12,
+        `${item.propId} must stay outside the main road corridor (|x| ≥ 12m)`,
+      );
+      assert.ok(
+        ["camel-dromedary", "camel-dromedary-lowpoly", "arabian-horse", "black-horse"].includes(prop!.kind),
+        `${item.propId} must resolve to an approved static caravan animal`,
+      );
+    }
+  });
+});
+
 describe("Witness Eye distant gathering and population profile policy", () => {
   it("registers exactly the eight permitted distant-gathering scenes", () => {
     const sceneIds = Object.values(DISTANT_GATHERINGS).map((g) => g.sceneId).sort();

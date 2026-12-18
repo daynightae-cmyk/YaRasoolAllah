@@ -613,12 +613,17 @@ export function LivingSeerahWorld({
     const livingProps = createWorldLivingProps(config.livingProps ?? [], ground, {
       shadowsEnabled,
       onSettled: (stats) => {
+        host.dataset.worldLivingScene = config.id;
         host.dataset.worldLivingProps = `${stats.loaded}/${stats.requested}`;
         host.dataset.worldLivingPropsFailed = String(stats.failed);
       },
     });
     scene.add(livingProps.group);
+    // Tie asynchronous asset counts to the active scene so the evidence
+    // harness cannot accidentally accept the previous scene's completed count.
+    host.dataset.worldLivingScene = config.id;
     host.dataset.worldLivingProps = `0/${livingProps.stats.requested}`;
+    host.dataset.worldLivingPropsFailed = "0";
     registerDisposable(() => livingProps.dispose());
 
     // ---- PARTICLES ----

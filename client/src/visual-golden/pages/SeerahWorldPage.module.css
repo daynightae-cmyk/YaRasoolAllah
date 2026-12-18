@@ -265,8 +265,9 @@
   outline-offset: 2px;
 }
 
-/* Mobile adjustments */
-@media (pointer: coarse) {
+/* Phone / touch layouts: keep the scene dock to compact horizontal
+   rails so it never grows into a tall wall over the rendered world. */
+@media (pointer: coarse), (max-width: 700px) {
   .worldLayer {
     /* The dock becomes three thin scrolling strips plus the reconstruction
        plaque. Measured on a 390×664 handset (iPhone 13 profile): the dock
@@ -275,11 +276,9 @@
     --world-bottom-space: 208px;
   }
 
-  /* In handset landscape (short viewport) the dock is a full-width bar at the
-     bottom, so the bottom-anchored clearance is meaningless; controls are
-     re-pinned to the top edges in WorldTouchControls and the world keeps full
-     vertical room. Tablets in landscape (height > 560px) keep the dock
-     clearance so their controls never cover the compass or audio cluster. */
+  /* In landscape the handset dock is a full-width bar at the bottom, so the
+     bottom-anchored clearance is meaningless; controls are re-pinned to the
+     top edges in WorldTouchControls and the world keeps full vertical room. */
   @media (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
     .worldLayer {
       --world-bottom-space: 0px;
