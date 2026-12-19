@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "u3-after-evidence",
+  "unit": "U3 — Quran wing: floating dock capsule, snapping section rail, glass player, mobile fit",
+  "base": "http://127.0.0.1:3205",
+  "records": [
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-desktop-u3.png",
+      "bytes": 957545,
+      "sha256": "e98a78d2c75b3f423f9f922638aa8cbb568eb96fd5c6c1adee5645c79e6a167d",
+      "capturedAt": "2026-12-19T17:49:09.446Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-desktop-player-u3.png",
+      "bytes": 958944,
+      "sha256": "94d0818010378b0826371984b833b44a5ea5c4e5389aedcec47431454defc384",
+      "capturedAt": "2026-12-19T17:49:14.070Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-desktop-tafsir-u3.png",
+      "bytes": 847516,
+      "sha256": "c52b38a873984a1d7653060b134ebd0f5ee20a9dee020069fd7c46cc96f91bfe",
+      "capturedAt": "2026-12-19T17:49:19.315Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-desktop-study-u3.png",
+      "bytes": 810593,
+      "sha256": "73ba859726d80a970572026503b4046b57d2622bf86aac4c7f5cb22badc775a3",
+      "capturedAt": "2026-12-19T17:49:24.675Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-desktop-baqarah-u3.png",
+      "bytes": 916091,
+      "sha256": "2e7ddd4e3cda0562d8853df5e0125204b9b354dacd44af14f8f75366338305f3",
+      "capturedAt": "2026-12-19T17:49:28.623Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-tablet-u3.png",
+      "bytes": 710623,
+      "sha256": "f337a031613c1754af8b663bfd3e09d1c27ad10db9467bea29491d9e08ec43ea",
+      "capturedAt": "2026-12-19T17:49:31.980Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-tablet-player-u3.png",
+      "bytes": 706920,
+      "sha256": "5cfbd314ed495ef2dfec03c335f1b3564c775f31a7b42bfaa372fca82fadf363",
+      "capturedAt": "2026-12-19T17:49:36.213Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-phone-u3.png",
+      "bytes": 278624,
+      "sha256": "f7393dd73c6f9ec1a6a2ef580d2035de82907f694925a09d489b7b6d74f7d3a3",
+      "capturedAt": "2026-12-19T17:49:39.410Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-phone-player-u3.png",
+      "bytes": 224941,
+      "sha256": "bb3a340d70b9f8b9de9dab76cf14495881521fc4be019c5db7ccdd1a5ac32b86",
+      "capturedAt": "2026-12-19T17:49:43.207Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-phone-tafsir-u3.png",
+      "bytes": 228099,
+      "sha256": "e438fdef514566298b5516b416e53b229812b15755d2699bb4bcbc6dc59b1f9d",
+      "capturedAt": "2026-12-19T17:49:47.582Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-phone-tabs-u3.png",
+      "bytes": 253344,
+      "sha256": "2a31b6e3d0213d82f6b5320292832d9d7eb671f998f6f0e033b4cc3cf1e352fc",
+      "capturedAt": "2026-12-19T17:49:51.777Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u3/quran-phone-study-u3.png",
+      "bytes": 283483,
+      "sha256": "a268acc9e847614e70fa0992236b7c70b5a69bbb82132b4cba8f7c556a3b9c42",
+      "capturedAt": "2026-12-19T17:49:56.369Z"
+    }
+  ],
+  "consoleErrors": [],
+  "capturedAt": "2026-12-19T17:49:56.652Z"
+}

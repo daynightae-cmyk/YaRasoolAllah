@@ -1,5 +1,5 @@
 {
-  "base": "http://localhost:3000",
+  "base": "http://127.0.0.1:3205",
   "results": [
     {
       "name": "the deep link opens the requested surah in the mushaf",
@@ -32,6 +32,16 @@
       "detail": "سورة الإخلاص الآية 3 من 4"
     },
     {
+      "name": "the tafsir panel states the provider situation",
+      "ok": true,
+      "detail": "التفسير الميسر: ليس له ولد ولا والد ولا صاحبة. QuranEnc.com · التفسير الميسر · لا ينشر المصدر رقم إصدار لهذه ا"
+    },
+    {
+      "name": "the tafsir panel is never blank",
+      "ok": true,
+      "detail": "116 characters"
+    },
+    {
       "name": "the study panel states the translation and tafsir situation",
       "ok": true,
       "detail": "الترجمة: He neither begets nor is born, Translation: Saheeh International via AlQuran Cloud · en.sahih English"
@@ -59,7 +69,7 @@
     {
       "name": "the reading controls really change the reading",
       "ok": true,
-      "detail": "26.4px → 27.72px; الخط 100% → الخط 105%"
+      "detail": "scale 1 → 1.05; leading 2.35 → 2.45; الخط 100% → الخط 105%"
     },
     {
       "name": "the bookmark is stored locally with its real key",
@@ -79,7 +89,7 @@
     {
       "name": "the recitation surface either carries a real stream or states the boundary",
       "ok": true,
-      "detail": "https://cdn.mp3quran.net/audio/ibrahim-akhdar/r1/112.mp3"
+      "detail": "https://cdn.mp3quran.net/audio/fares-abbad/r1/112.mp3"
     },
     {
       "name": "desktop viewport has no horizontal overflow",
@@ -94,7 +104,7 @@
     {
       "name": "the mushaf keeps a real reading box on a phone",
       "ok": true,
-      "detail": "364x833"
+      "detail": "364x549"
     },
     {
       "name": "no first-party runtime errors or console errors",
