@@ -1,0 +1,63 @@
+.thread {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  z-index: 1900;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rope {
+  position: absolute;
+  inset: 0;
+  transform-origin: right center;
+  background: linear-gradient(90deg, var(--mr-copper, #c47b3d), var(--mr-copper-bright, #f0b268));
+  transition: opacity var(--mr-duration-medium, 320ms) var(--mr-ease-standard, ease),
+    transform var(--mr-duration-medium, 320ms) var(--mr-ease-standard, ease);
+}
+
+.active .rope {
+  opacity: 0.32;
+  transform: scaleX(1);
+}
+
+.complete .rope {
+  opacity: 1;
+  transform: scaleX(1);
+  animation: ropeFinish 460ms var(--mr-ease-standard, ease) forwards;
+}
+
+.pull {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, var(--mr-copper-bright, #f0b268), transparent);
+  opacity: 0;
+}
+
+.active .pull {
+  opacity: 1;
+  animation: ropePull 1100ms var(--mr-ease-standard, ease) infinite;
+}
+
+.complete .pull {
+  opacity: 0;
+}
+
+@keyframes ropePull {
+  from { transform: translateX(220%); }
+  to { transform: translateX(-320%); }
+}
+
+@keyframes ropeFinish {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active .pull { animation: none; opacity: 0.6; }
+  .complete .rope { animation: none; }
+}

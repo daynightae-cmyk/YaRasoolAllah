@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "u0-after-evidence",
+  "base": "http://127.0.0.1:3205",
+  "unit": "U0 — Design Tokens + Motion + Loading + Transitions + Icons",
+  "records": [
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u0/migration-loader.png",
+      "bytes": 154994,
+      "sha256": "aa9ac479a312d6e49674cf48e59ea2da3403768a2c34256befd7f66bf9271490",
+      "capturedAt": "2026-12-19T09:29:09.040Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u0/home-after-u0.png",
+      "bytes": 1308594,
+      "sha256": "ea45a34797b850075268a1963d981b0f6d77806dc94a8687603fd85139b901e8",
+      "capturedAt": "2026-12-19T09:29:16.221Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u0/route-sweep-seerah.png",
+      "bytes": 1023965,
+      "sha256": "cbfafd4ddc8ddffe3c0b15b8c226be3dafb9d53a47f9c27f6762ab108c25868e",
+      "capturedAt": "2026-12-19T09:29:17.550Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u0/not-found-404.png",
+      "bytes": 239703,
+      "sha256": "8d9fb63d8f8f34e18a58eb21590be989d8a7222931ecc9445226fe5bf456c75f",
+      "capturedAt": "2026-12-19T09:29:27.750Z"
+    }
+  ],
+  "consoleErrors": [],
+  "capturedAt": "2026-12-19T09:29:27.779Z"
+}
