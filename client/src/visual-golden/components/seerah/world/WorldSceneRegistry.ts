@@ -1871,12 +1871,36 @@ export const SCENE_MAKKAH_DWELLINGS = buildChapterWorld({
     { x: -22, z: -12, yaw: -1.0, width: 7, height: 3.4, depth: 9 },
     { x: 4, z: -12, yaw: 0.3, width: 5.5, height: 2.9, depth: 6, courtyard: true },
     { x: -4, z: -14, yaw: -0.4, width: 6, height: 3.1, depth: 7, courtyard: true },
+    // W3 (2026-12-19): connected mud neighborhoods — a north-west terrace
+    // row with party walls and courtyard houses behind, a north-east block
+    // behind the branch road, and a south-west row along the west branch.
+    // Every placement passed the W3 QA (0 violations):
+    // scripts/witness-eye/w3-placement-qa.ts.
+    { x: -20, z: -30, yaw: 0.1, width: 6, height: 3.2, depth: 7 },
+    { x: -13, z: -31, yaw: -0.05, width: 5.5, height: 3.0, depth: 6.5 },
+    { x: -26.5, z: -29, yaw: 0.15, width: 6, height: 3.3, depth: 7 },
+    { x: -19, z: -39, yaw: 0.05, width: 7, height: 3.4, depth: 8, courtyard: true },
+    { x: -11.5, z: -40, yaw: -0.1, width: 6, height: 3.1, depth: 7 },
+    { x: 18, z: -23, yaw: -0.5, width: 6, height: 3.2, depth: 7 },
+    { x: 23, z: -17, yaw: -0.6, width: 5.5, height: 3.0, depth: 6.5 },
+    { x: 18, z: -32, yaw: -0.3, width: 6.5, height: 3.3, depth: 7.5 },
+    { x: 11, z: -35, yaw: -0.2, width: 6, height: 3.1, depth: 7, courtyard: true },
+    { x: -28, z: 21, yaw: -0.9, width: 6, height: 3.2, depth: 7 },
+    { x: -12, z: 27, yaw: -1.1, width: 5.5, height: 3.0, depth: 6.5 },
+    { x: -30, z: 31, yaw: -0.8, width: 6, height: 3.3, depth: 7 },
+    { x: -18, z: 35, yaw: -1.0, width: 6.5, height: 3.2, depth: 7.5 },
   ],
   livingProps: [
     { id: "lp-dwellings-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(10, 2, 13), yaw: 0.5 },
     { id: "lp-dwellings-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-12, 2, 10), yaw: 2.2 },
     // W1 (2026-12-19): manifest-declared inventory assets wired to real placements.
     { id: "lp-dwellings-pottery", kind: "pottery-jars", position: new THREE.Vector3(-20, 2, 24), yaw: -0.52 },
+    // W3 (2026-12-19): the neighborhood's GLB anchors (the two W3-owned
+    // manifest pairs) plus a second market stall serving the north-west
+    // quarter. QA: scripts/witness-eye/w3-placement-qa.ts (0 violations).
+    { id: "lp-dwellings-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-16, 2, -24), yaw: 0.4 },
+    { id: "lp-dwellings-house-square", kind: "mud-house-square", position: new THREE.Vector3(10, 2, -24), yaw: -0.4 },
+    { id: "lp-dwellings-stall-nw", kind: "market-stall-striped", position: new THREE.Vector3(-22, 2, -20), yaw: 2.2 },
   ],
   life: [
     { id: "dwellings-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1906,12 +1930,26 @@ export const SCENE_MAKKAH_LANES = buildChapterWorld({
     { x: -16, z: -10, yaw: -1.0, width: 5.5, height: 3.0, depth: 8 },
     { x: 2, z: -10, yaw: 0.3, width: 4.5, height: 2.7, depth: 6, courtyard: true },
     { x: -2, z: -12, yaw: -0.4, width: 5, height: 2.9, depth: 7, courtyard: true },
+    // W3 (2026-12-19): the lanes' connected mud fabric — a west alley row
+    // opening onto the narrow passage and a north-east row behind the branch
+    // road. QA: scripts/witness-eye/w3-placement-qa.ts (0 violations).
+    { x: -16, z: -18, yaw: -1.4, width: 5, height: 2.9, depth: 7 },
+    { x: -13, z: -26, yaw: -1.3, width: 4.5, height: 2.8, depth: 6 },
+    { x: -11, z: -34, yaw: -1.2, width: 5, height: 2.9, depth: 7 },
+    { x: 16, z: -22, yaw: -0.7, width: 5.5, height: 3.0, depth: 7 },
+    { x: 24, z: -16, yaw: -0.6, width: 5, height: 2.8, depth: 6.5 },
+    { x: 21, z: -30, yaw: -0.4, width: 6, height: 3.0, depth: 7 },
+    { x: 14, z: -8, yaw: -0.2, width: 5, height: 2.9, depth: 6.5 },
   ],
   livingProps: [
     { id: "lp-lanes-stall-striped", kind: "market-stall-striped", position: new THREE.Vector3(9, 2, 11), yaw: 0.8 },
     { id: "lp-lanes-stall-carved", kind: "market-stall-carved", position: new THREE.Vector3(-10, 2, 7), yaw: 2.0 },
     // W1 (2026-12-19): manifest-declared inventory assets wired to real placements.
     { id: "lp-lanes-pottery", kind: "pottery-jars", position: new THREE.Vector3(16, 2, 26), yaw: 0.44 },
+    // W3 (2026-12-19): GLB neighborhood anchors (the two W3-owned manifest
+    // pairs). QA: scripts/witness-eye/w3-placement-qa.ts (0 violations).
+    { id: "lp-lanes-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-20, 2, -24), yaw: 0.5 },
+    { id: "lp-lanes-house-square", kind: "mud-house-square", position: new THREE.Vector3(12, 2, -30), yaw: -0.5 },
   ],
 });
 

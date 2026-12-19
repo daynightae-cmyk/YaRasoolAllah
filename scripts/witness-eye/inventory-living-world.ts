@@ -294,11 +294,10 @@ function pairStatus(assetId: string, sceneId: string): InventoryPairRecord {
   if (sceneId === "hira-cave" && assetId === "mud-house-square") {
     return { scene: sceneId, status: "skipped", owner: "W5", reason: "historical fit: no mud-brick dwellings on Jabal al-Nur; hira-cave keeps natural detail only (W5 owns the scene design)." };
   }
-  if (sceneId === "makkah-dwellings" || sceneId === "makkah-lanes") {
-    if (assetId === "mud-house-arab" || assetId === "mud-house-square") {
-      return { scene: sceneId, status: "awaiting", owner: "W3", reason: "makkah dwellings/lanes settlement design belongs to the W3 unit." };
-    }
-  }
+  // W3 (2026-12-19) delivered: mud-house-arab and mud-house-square are now
+  // placed in makkah-dwellings and makkah-lanes (connected neighborhoods),
+  // so the former W3 awaiting branch is gone — placed pairs never reach
+  // pairStatus. The remaining mud-house owners below are untouched.
   if ((sceneId === "madinah-walk" || sceneId === "madinah-closing") && (assetId === "mud-house-arab" || assetId === "mud-house-square")) {
     return { scene: sceneId, status: "awaiting", owner: "W6", reason: "madinah settlement design belongs to the W6 unit." };
   }

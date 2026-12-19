@@ -129,7 +129,10 @@ describe("W1 living-world inventory contract", () => {
     assert.deepEqual(inventory.anomalies.undeclaredPlacements, []);
     // W1 baseline: 52 new placements registered on top of the 69 pre-existing
     // (55 authored minus the 3 withheld horse-trot placements).
-    assert.equal(inventory.totals.placementsRegistered, 121, "the W1 placement baseline is 69 + 52");
+    // W3 (2026-12-19): +5 — the four W3-owned mud-house pairs placed in
+    // makkah-dwellings and makkah-lanes (connected neighborhoods), plus the
+    // north-west market stall serving the new quarter.
+    assert.equal(inventory.totals.placementsRegistered, 126, "the W3 placement baseline is 121 + 5");
   });
 
   it("keeps the sanitized Kaaba derivative scoped to makkah-fath in the matrix", () => {

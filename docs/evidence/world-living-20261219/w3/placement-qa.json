@@ -1,0 +1,10 @@
+{
+  "generatedAt": "2026-12-19T14:16:27.042Z",
+  "unit": "W3 Makkah settlement",
+  "violations": [],
+  "checked": 25,
+  "scenes": [
+    "makkah-dwellings",
+    "makkah-lanes"
+  ]
+}

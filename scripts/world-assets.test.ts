@@ -316,6 +316,17 @@ const W1_PLACEMENT_IDS = new Set([
 ]);
 
 /**
+ * W3 (2026-12-19) placements — the Makkah neighborhood GLB anchors. They are
+ * held to the same distance rules as the W1 entries (the full W3 QA, including
+ * structure footprint overlaps, lives in scripts/witness-eye/w3-placement-qa.ts
+ * with its evidence in docs/evidence/world-living-20261219/w3/).
+ */
+const W3_PLACEMENT_IDS = new Set([
+  "lp-dwellings-house-arab", "lp-dwellings-house-square", "lp-dwellings-stall-nw",
+  "lp-lanes-house-arab", "lp-lanes-house-square",
+]);
+
+/**
  * Documented landmark exemptions (recorded in the W1 inventory evidence):
  * the oasis-edge palm+water cluster intentionally sits INSIDE the palm-grove
  * area it expands.
@@ -441,12 +452,12 @@ describe("W1 placement reconciliation", () => {
     }
   });
 
-  it("keeps every W1 placement off roads, anchors, landmarks, props and scene edges", () => {
+  it("keeps every W1/W3 placement off roads, anchors, landmarks, props and scene edges", () => {
     for (const scene of scenes) {
       const halfWidth = scene.bounds.width / 2;
       const halfDepth = scene.bounds.depth / 2;
       for (const lp of scene.livingProps) {
-        if (!W1_PLACEMENT_IDS.has(lp.id)) continue;
+        if (!W1_PLACEMENT_IDS.has(lp.id) && !W3_PLACEMENT_IDS.has(lp.id)) continue;
         const where = `${scene.id}/${lp.id}`;
         const x = lp.position.x;
         const z = lp.position.z;
