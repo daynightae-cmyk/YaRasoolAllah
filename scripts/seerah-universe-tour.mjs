@@ -42,7 +42,7 @@ const SETTLE_MS = Number(process.env.TOUR_SETTLE_MS ?? 1200);
 const VIEWPORT = { width: 1440, height: 900 };
 const DEVICE_SCALE_FACTOR = 1;
 const ROUTE = "/seerah/universe?universe=1&scene=badr-valley&view=entry&diag=1";
-const TELEPORT = { x: -80, z: 0, minTravelMeters: 50 };
+const TELEPORT = { x: 8, z: -15, minTravelMeters: 50 };
 const READY_TIMEOUT_MS = 120000;
 
 mkdirSync(OUT, { recursive: true });
@@ -189,14 +189,14 @@ async function waitForScene(sceneId, timeout = READY_TIMEOUT_MS) {
     sceneId,
     { timeout: 45000, polling: 250 },
   );
-  const propResult = await page.evaluate((id) => {
+  const propResult = await page.evaluate(() => {
     const scene = document.querySelector('[data-visual="living-seerah-world"]');
     const host = document.querySelector('[data-visual="world-canvas"]');
     const dataset = host instanceof HTMLElement ? host.dataset : null;
     const [loaded = 0, requested = 0] = (dataset?.worldLivingProps ?? "0/0").split("/").map(Number);
     const failed = Number(dataset?.worldLivingPropsFailed ?? 0);
     return { sceneId: scene?.getAttribute("data-scene") ?? null, livingScene: dataset?.worldLivingScene ?? null, loaded, requested, failed };
-  }, sceneId);
+  });
   if (propResult.failed > 0 || propResult.loaded !== propResult.requested) {
     throw new Error(`living-world GLB props failed to settle: ${JSON.stringify(propResult)}`);
   }
@@ -213,6 +213,7 @@ function stableOf(snapshot, dataset) {
     origin: snapshot?.origin
       ? {
           travelledMeters: round(snapshot.origin.travelledMeters),
+          maxDistanceMeters: round(snapshot.origin.maxDistanceMeters),
           thresholdMeters: snapshot.origin.thresholdMeters ?? null,
           rebases: snapshot.origin.rebases ?? null,
         }
@@ -340,17 +341,14 @@ try {
     teleported.stable.geo,
   );
 
-  await page.evaluate(() => {
-    const button = document.querySelector('[aria-label="سجل المحطات"]');
-    if (button instanceof HTMLElement) button.click();
-  });
-  await page.waitForTimeout(600);
   const stationClicked = await page.evaluate(() => {
-    const buttons = [...document.querySelectorAll("button")];
-    const target = buttons.find((button) => button.textContent?.includes("درب الصحراء"));
+    const buttons = [...document.querySelectorAll('[data-world-dock="true"] button')];
+    const target = buttons.find((button) =>
+      button.getAttribute("aria-label")?.startsWith("درب الصحراء"),
+    );
     if (!target) return null;
     target.click();
-    return target.textContent?.trim().slice(0, 80) ?? "clicked";
+    return target.getAttribute("aria-label")?.trim() ?? "clicked";
   });
   if (stationClicked) await waitForScene("desert-camp");
   const desert = await captureStep("desert-camp", { stationClicked });
