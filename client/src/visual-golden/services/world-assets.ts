@@ -117,11 +117,21 @@ export async function loadWorldGltf(url: string): Promise<{
 
 const prototypeCache = new Map<string, Promise<import("three").Object3D>>();
 const inFlight = new Set<Promise<unknown>>();
-const MAX_CONCURRENT_LOADS = 2;
+export const MAX_CONCURRENT_LOADS = 2;
 
-async function gate<T>(task: () => Promise<T>): Promise<T> {
+/**
+ * Concurrency gate for living-world GLB downloads.
+ *
+ * W1 (2026-12-19) fix: waiting slots must NOT inherit a sibling's rejection.
+ * The previous `Promise.race(inFlight)` let one failing asset (e.g. the
+ * runtime-invalid horse-trot container) throw its error into unrelated queued
+ * loads, which then "failed" without ever hitting the network. Settled
+ * shadows keep the slot accounting exact while isolating failures.
+ * Exported for the isolation contract test (scripts/world-asset-inventory.test.ts).
+ */
+export async function gateConcurrent<T>(task: () => Promise<T>): Promise<T> {
   while (inFlight.size >= MAX_CONCURRENT_LOADS) {
-    await Promise.race(inFlight);
+    await Promise.race([...inFlight].map((pending) => pending.then(() => undefined, () => undefined)));
   }
   const promise = task();
   inFlight.add(promise);
@@ -139,7 +149,7 @@ export async function loadWorldAssetPrototype(
   const cached = prototypeCache.get(entry.id);
   if (cached) return cached;
 
-  const promise = gate(async () => {
+  const promise = gateConcurrent(async () => {
     if (signal?.aborted) throw new DOMException("aborted", "AbortError");
     const gltf = await loadWorldGltf(entry.file);
     // Detach the scene graph root: callers own the clone lifecycle.

@@ -612,6 +612,11 @@ export function LivingSeerahWorld({
     // the procedural world untouched.
     const livingProps = createWorldLivingProps(config.livingProps ?? [], ground, {
       shadowsEnabled,
+      // W1 (2026-12-19): distance LOD for the manifest-verified GLB props.
+      // The camera lives in this effect's scope; the resolver is pure and
+      // contract-tested (scripts/world-assets.test.ts).
+      getCameraPosition: () => camera.position,
+      lodTier: profile.tier,
       onSettled: (stats) => {
         host.dataset.worldLivingScene = config.id;
         host.dataset.worldLivingProps = `${stats.loaded}/${stats.requested}`;

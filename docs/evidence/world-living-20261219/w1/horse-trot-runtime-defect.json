@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-19",
+  "unit": "W1",
+  "assetId": "horse-trot",
+  "glbId": "GLB-028",
+  "file": "/assets/3d/living-world/incoming/horse-trot.glb",
+  "sha256": "f663a7be49ce780777175b2c8b3981ab3cd3e8c2e187dc13574f15afded03545",
+  "bytes": 299580,
+  "discoveredBy": "W1 appearance probe (first runtime load ever: horse-trot had zero placements before W1)",
+  "defect": {
+    "type": "GLB container header over-declaration",
+    "headerDeclaredTotalLength": 299744,
+    "actualFileSize": 299580,
+    "overDeclaredBytes": 164,
+    "chunks": [
+      { "type": "JSON", "declaredLength": 19268, "physicallyComplete": true },
+      { "type": "BIN", "declaredLength": 280284, "physicallyComplete": true }
+    ],
+    "threeJsContainerWalk": {
+      "simulation": "exact replay of GLTFBinaryExtension (chunkContentsLength = header.length - 12; chunk walk; JSON Uint8Array construction)",
+      "originalResult": "THROWS RangeError: Offset is outside the bounds of the DataView (getUint32 at chunkIndex 299568)",
+      "patchedCopyResult": "PASS (declared 299580 == actual; leftover 0; JSON+BIN chunks intact)",
+      "patchScope": "4 bytes at offset 8..12 only; every other byte identical",
+      "patchedCopySha256": "99659c50c47ca3854b5552aff5e769b8252dcd0398e9adbdfde2e48813df1533",
+      "note": "The patched copy was a diagnostic only (D:/Temp); the shipped hash-pinned file was NOT modified."
+    }
+  },
+  "runtimeEvidence": {
+    "smokeProbeWarnings": [
+      "[world] living prop \"lp-hunayn-horse-trot\" unavailable RangeError: Offset is outside the bounds of the DataView at DataView.prototype.getUint32 (<anonymous>) at new GLTFBinaryExtension",
+      "[world] living prop \"lp-hunayn-rock-singular\" unavailable RangeError: (same error — contamination, see below)",
+      "[world] living prop \"lp-hunayn-rugged-mountain\" unavailable RangeError: (same error — contamination)",
+      "[world] living prop \"lp-hunayn-stone-piles\" unavailable RangeError: (same error — contamination)"
+    ],
+    "httpObservation": "rock-singular, rugged-mountain and stone-piles were NEVER fetched (6 GLB responses recorded for 9 props) yet failed with horse-trot's exact error"
+  },
+  "contaminationDefect": {
+    "file": "client/src/visual-golden/services/world-assets.ts",
+    "cause": "gate() awaited Promise.race(inFlight): a rejecting sibling (horse-trot) threw its error into unrelated QUEUED loads, which then failed without ever hitting the network",
+    "fix": "gateConcurrent() now races settled shadows (pending.then(noop, noop)) so a sibling failure can never cancel or corrupt another load; slot accounting unchanged (MAX_CONCURRENT_LOADS = 2)",
+    "test": "scripts/world-asset-inventory.test.ts — 'lets queued loads run when a sibling load rejects' (4 tasks, 1 rejects, 3 must still run and fulfil)"
+  },
+  "resolution": {
+    "status": "QUARANTINED_PENDING_OWNER_DECISION",
+    "actionsTaken": [
+      "All three horse-trot placements withheld from the registry with in-code notes (hunayn-valley, tabuk-plain, hijrah-road)",
+      "Inventory marks horse-trot TECH_INVALID (threeJsContainerWalk=false) while VISUAL_FIT stays PASS (December 2026 audit evidence is independent)",
+      "The file remains shipped, hash-pinned in manifest+ledger, and inert (never fetched while unplaced)",
+      "Gate contamination fixed + contract-tested"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "label": "Re-export from the owner source and re-run the full import pipeline (inventory -> technical -> visual -> religious -> historical fit)",
+        "note": "Cleanest audit trail; matches the GLB-048 B-07 precedent"
+      },
+      {
+        "id": "B",
+        "label": "Apply the verified 4-byte header patch (299744 -> 299580) to the derivative and re-pin the SHA-256 in manifest+ledger",
+        "note": "Proven to produce a spec-compliant, parseable container with byte-identical content otherwise; requires owner authorization because it changes a hash-pinned shipped file"
+      },
+      {
+        "id": "C",
+        "label": "Keep permanent quarantine (remove from public/ after owner confirmation)",
+        "note": "Removes ~293 KB of dead weight; deletion needs owner approval per the preserve-first constitution"
+      }
+    ]
+  }
+}
