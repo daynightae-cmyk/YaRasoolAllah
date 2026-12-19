@@ -113,9 +113,11 @@ try {
   await shot(page, "desktop-mushaf");
 
   // --- Selecting another verse moves the reading ---------------------------
-  await page.locator('[data-ayah="112:3"]').click();
+  // The interactive ayah ids are unique; the fit probe and the turning leaf
+  // clone the same verse markup as inert copies during a measurement/turn.
+  await page.locator("#quran-ayah-112-3").click();
   await page.waitForFunction(
-    () => document.querySelector('[data-ayah="112:3"]')?.getAttribute("aria-pressed") === "true",
+    () => document.querySelector("#quran-ayah-112-3")?.getAttribute("aria-pressed") === "true",
     null,
     { timeout: 10000 },
   );
@@ -128,14 +130,15 @@ try {
 
   // --- Study mode: real material or a settled honest boundary --------------
   await page.getByRole("tab", { name: "دراسة" }).click();
-  await page.locator('select[aria-label="اختيار ترجمة القرآن"]').waitFor({ timeout: 15000 });
   // A spinner is not an answer. The panel must reach a terminal state: real
   // material, or the provider's honest boundary. Waiting for it also keeps
   // the assertion from passing on a half-loaded board.
   await page
     .waitForFunction(
       () => {
-        const box = document.querySelector('[class*="tafsirBox"]');
+        const panel = document.querySelector('[data-visual="quran-tafsir-panel"]');
+        if (!panel || panel.hidden) return false;
+        const box = panel.querySelector('[class*="tafsirBox"]');
         if (!box) return false;
         const text = box.textContent ?? "";
         if (/جارٍ تحميل/.test(text)) return false;
@@ -145,18 +148,51 @@ try {
       { timeout: 30000 },
     )
     .catch(() => undefined);
-  const panelText = await page.locator('[class*="tafsirBox"]').innerText();
+  const tafsirPanelText = await page
+    .locator('[data-visual="quran-tafsir-panel"] [class*="tafsirBox"]')
+    .innerText()
+    .catch(() => "");
   // A settled panel states one of two truths: real provider material, or
   // the boundary that says the provider did not answer. A loading
   // placeholder is neither, so it is not accepted.
-  const honestMarkers = ["غير متاحة", "لا تتوفر", "تعذر", "لا يتوفر", "لم يُعثر", "غير ميسّر"];
+  const honestMarkers = ["غير متاحة", "لا تتوفر", "تعذر", "لا يتوفر", "لم يُعثر", "غير ميسّر", "غير متاح"];
+  const hasHonestState = (text) => honestMarkers.some((marker) => text.includes(marker));
+  const tafsirSection = tafsirPanelText.includes("التفسير") || tafsirPanelText.includes("QuranEnc");
+  const tafsirReady = tafsirPanelText.includes("التفسير الميسر:");
+  record(
+    "the tafsir panel states the provider situation",
+    tafsirSection && (tafsirReady || hasHonestState(tafsirPanelText)),
+    tafsirPanelText.replace(/\s+/g, " ").slice(0, 110),
+  );
+  record(
+    "the tafsir panel is never blank",
+    tafsirPanelText.trim().length > 20,
+    `${tafsirPanelText.trim().length} characters`,
+  );
+
+  // The hub keeps the full translation/tafsir/source toolkit in its own tab.
+  await page.locator('nav[aria-label="أقسام القرآن"] button', { hasText: "أدوات الدراسة" }).click();
+  await page.locator('select[aria-label="اختيار ترجمة القرآن"]').waitFor({ timeout: 15000 });
+  await page
+    .waitForFunction(
+      () => {
+        const box = document.querySelector('[class*="auxBody"]:not([hidden]) [class*="tafsirBox"]');
+        if (!box) return false;
+        const text = box.textContent ?? "";
+        if (/جارٍ تحميل/.test(text)) return false;
+        return /الترجمة|التفسير/.test(text);
+      },
+      null,
+      { timeout: 30000 },
+    )
+    .catch(() => undefined);
+  const panelText = await page.locator('[class*="auxBody"]:not([hidden]) [class*="tafsirBox"]').innerText();
   const hasTranslationSection = panelText.includes("الترجمة");
   const hasTafsirSection = panelText.includes("التفسير") || panelText.includes("QuranEnc");
-  const hasHonestState = honestMarkers.some((marker) => panelText.includes(marker));
   const hasRealMaterial = panelText.includes("الترجمة:") || panelText.includes("التفسير الميسر:");
   record(
     "the study panel states the translation and tafsir situation",
-    hasTranslationSection && hasTafsirSection && (hasHonestState || hasRealMaterial),
+    hasTranslationSection && hasTafsirSection && (hasHonestState(panelText) || hasRealMaterial),
     panelText.replace(/\s+/g, " ").slice(0, 110),
   );
   record(
@@ -200,24 +236,40 @@ try {
   // --- Back to Al-Ikhlas for the reading controls --------------------------
   await page.goto(`${BASE}/quran?surah=112&ayah=1`, { waitUntil: "domcontentloaded" });
   await mushaf.waitFor({ timeout: 45000 });
-  const ayahNode = page.locator('[data-ayah="112:1"] .ayahText, [data-ayah="112:1"] span').first();
-  const fontBefore = await ayahNode.evaluate((node) => getComputedStyle(node).fontSize);
+  await page.locator("#quran-ayah-112-1").waitFor({ timeout: 15000 });
+  // The mushaf prints at the reader's chosen scale and leading: the page's CSS
+  // variables and the persisted settings are the honest proof the controls act.
+  const readingState = () => page.evaluate(() => {
+    const pageFace = document.querySelector('[data-quran-page="right"]');
+    if (!pageFace) return null;
+    const pageStyle = getComputedStyle(pageFace);
+    return {
+      fontScale: pageStyle.getPropertyValue("--mushaf-font-scale").trim(),
+      lineHeight: pageStyle.getPropertyValue("--mushaf-line-height").trim(),
+    };
+  });
+  const readingBefore = await readingState();
   const scaleBefore = await page.locator('[aria-label="ضبط عرض القرآن"] span').first().innerText();
   await page.getByRole("button", { name: "تكبير خط القرآن" }).click();
   await page.getByRole("button", { name: "زيادة تباعد السطور" }).click();
   await page.waitForTimeout(400);
-  const fontAfter = await ayahNode.evaluate((node) => getComputedStyle(node).fontSize);
+  const readingAfter = await readingState();
   const scaleAfter = await page.locator('[aria-label="ضبط عرض القرآن"] span').first().innerText();
+  const storedSettings = await page.evaluate(() => localStorage.getItem("quran-reading-settings-v1"));
   record(
     "the reading controls really change the reading",
-    parseFloat(fontAfter) > parseFloat(fontBefore) && scaleBefore !== scaleAfter,
-    `${fontBefore} → ${fontAfter}; ${scaleBefore.trim()} → ${scaleAfter.trim()}`,
+    Number(readingAfter?.fontScale) > Number(readingBefore?.fontScale)
+      && Number(readingAfter?.lineHeight) > Number(readingBefore?.lineHeight)
+      && scaleBefore !== scaleAfter
+      && (storedSettings ?? "").includes('"fontScale":1.05')
+      && (storedSettings ?? "").includes('"lineHeight":2.45'),
+    `scale ${readingBefore?.fontScale} → ${readingAfter?.fontScale}; leading ${readingBefore?.lineHeight} → ${readingAfter?.lineHeight}; ${scaleBefore.trim()} → ${scaleAfter.trim()}`,
   );
 
   // --- Bookmarks survive a reload ------------------------------------------
-  await page.locator('[data-ayah="112:2"]').click();
+  await page.locator("#quran-ayah-112-2").click();
   await page.waitForFunction(
-    () => document.querySelector('[data-ayah="112:2"]')?.getAttribute("aria-pressed") === "true",
+    () => document.querySelector("#quran-ayah-112-2")?.getAttribute("aria-pressed") === "true",
     null,
     { timeout: 10000 },
   );
@@ -229,16 +281,16 @@ try {
     stored ?? "null",
   );
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.locator('[data-ayah="112:2"]').waitFor({ timeout: 45000 });
-  await page.locator('[data-ayah="112:2"]').click();
+  await page.locator("#quran-ayah-112-2").waitFor({ timeout: 45000 });
+  await page.locator("#quran-ayah-112-2").click();
   await page.waitForFunction(
-    () => document.querySelector('[data-ayah="112:2"]')?.getAttribute("aria-pressed") === "true",
+    () => document.querySelector("#quran-ayah-112-2")?.getAttribute("aria-pressed") === "true",
     null,
     { timeout: 15000 },
   );
   const savedLabel = await page.getByRole("button", { name: "محفوظة", exact: true }).count();
   record("the bookmark is still marked after a reload", savedLabel === 1, `${savedLabel} saved control`);
-  const footer = await page.locator("footer").innerText();
+  const footer = await page.locator('[data-visual="quran-footer"]').innerText();
   record(
     "the reader reports the number of stored marks",
     footer.includes("العلامات المحفوظة: 1"),

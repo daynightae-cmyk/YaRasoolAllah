@@ -1848,3 +1848,429 @@
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   U3 — QURAN WING POLISH (2026-12-19)
+   Glass stratification on the reference landing: a dock that yields to the
+   hero title, a touch-sized scroll rail, a player with real breathing room,
+   readable light-theme surfaces and a calmer footer. Behaviour is unchanged.
+   ========================================================================== */
+
+/* --- Focus/lamp dock: glass capsule instead of loose floating buttons --- */
+.focusDock > div {
+  gap: 0.3rem;
+  padding: 0.2rem;
+  border: 1px solid rgba(232, 197, 71, 0.26);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(5, 26, 21, 0.72), rgba(3, 14, 11, 0.86));
+  box-shadow: 0 16px 34px -24px #000, inset 0 1px rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px) saturate(1.12);
+  -webkit-backdrop-filter: blur(12px) saturate(1.12);
+}
+.page.page.page .focusDock button {
+  min-height: 28px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.01em;
+  transition: background 180ms var(--ease-smooth), border-color 180ms var(--ease-smooth), color 180ms var(--ease-smooth);
+}
+[data-theme="light"] .focusDock > div {
+  border-color: rgba(161, 98, 7, 0.24);
+  background: linear-gradient(180deg, rgba(255, 251, 240, 0.86), rgba(246, 236, 214, 0.92));
+  box-shadow: 0 16px 34px -26px rgba(0, 0, 0, 0.45), inset 0 1px rgba(255, 255, 255, 0.7);
+}
+
+/* --- Section rail: smooth snap + light-theme contrast --- */
+.modeTabs {
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.modeTab { scroll-snap-align: center; }
+.modeTab:focus-visible { outline: 2px solid #f5e6b8; outline-offset: 2px; }
+.modeTabOn { box-shadow: 0 6px 18px -10px #000, inset 0 1px rgba(255, 255, 255, 0.55); }
+[data-theme="light"] .modeTabs {
+  border-color: rgba(161, 98, 7, 0.3);
+  background: linear-gradient(180deg, rgba(255, 251, 241, 0.95), rgba(244, 234, 212, 0.97));
+  box-shadow: 0 14px 34px -26px rgba(0, 0, 0, 0.4), inset 0 1px rgba(255, 255, 255, 0.8);
+}
+[data-theme="light"] .modeTab { color: #5b4a2f; }
+[data-theme="light"] .modeTab:hover:not(:disabled) { color: #8a5a09; background: rgba(161, 98, 7, 0.1); }
+[data-theme="light"] .modeTabOn { color: #241a0a; }
+[data-theme="light"] .modeTab:focus-visible { outline-color: #92400e; }
+
+/* --- Reader bar: status dot, compact surah-index jump --- */
+.readerBar { flex-wrap: wrap; row-gap: 0.35rem; }
+.readerHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.64rem;
+  letter-spacing: 0.01em;
+}
+.readerHint::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--state-available, #34d399);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.14);
+}
+.readerBar .catalogJump {
+  margin: 0;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  background: var(--bg-glass);
+  font-size: 0.64rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.readerBar .catalogJump:hover { background: rgba(212, 160, 23, 0.14); }
+
+/* --- Reader head: deep emerald glass band with a woven sheen --- */
+.reader .sheetHead {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(232, 197, 71, 0.34);
+  background:
+    radial-gradient(120% 170% at 50% 0%, rgba(232, 197, 71, 0.18), transparent 58%),
+    linear-gradient(90deg, rgba(5, 68, 52, 0.96), rgba(9, 118, 88, 0.92) 50%, rgba(5, 68, 52, 0.96));
+  box-shadow:
+    0 18px 36px -26px #000,
+    inset 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 -1px rgba(0, 0, 0, 0.32);
+}
+.reader .sheetHead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 8px);
+  mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent);
+}
+.reader .sheetHead > * { position: relative; z-index: 1; }
+.reader .sheetTitle h2 { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.42); letter-spacing: 0.01em; }
+.reader .sheetPlace,
+.reader .sheetCount {
+  padding: 0.12rem 0.5rem;
+  border: 1px solid rgba(232, 197, 71, 0.28);
+  border-radius: 999px;
+  background: rgba(2, 17, 15, 0.34);
+  color: #ffe7ae;
+  font-size: 0.62rem;
+  line-height: 1.55;
+}
+.reader .sheetNavButton {
+  border: 1px solid rgba(255, 233, 179, 0.55);
+  background: rgba(2, 17, 15, 0.35);
+  color: #ffe9b3;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.14);
+  transition: background 180ms var(--ease-smooth), transform 180ms var(--ease-smooth);
+}
+.reader .sheetNavButton:hover:not(:disabled) { background: rgba(255, 233, 179, 0.22); transform: translateY(-1px); }
+
+/* --- Listening player: two-deck glass rail (identity • transport • seek) --- */
+.auxArea .player {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.6rem 0.65rem 0.55rem;
+  border: 1px solid rgba(232, 197, 71, 0.24);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgba(232, 197, 71, 0.12), transparent 56%),
+    linear-gradient(180deg, rgba(8, 35, 28, 0.88), rgba(3, 15, 12, 0.95));
+  box-shadow:
+    0 24px 48px -32px #000,
+    inset 0 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  container-type: inline-size;
+}
+.auxArea .playerMain {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+  min-width: 0;
+}
+.auxArea .player .playerArt {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 1px solid rgba(232, 197, 71, 0.34);
+  border-radius: 11px;
+  object-fit: cover;
+  box-shadow: 0 10px 20px -12px #000;
+}
+.auxArea .player .playerCopy {
+  display: grid;
+  gap: 0.22rem;
+  min-width: 0;
+}
+.auxArea .player .playerCopy strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.playerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+}
+.auxArea .player .reciterSelect {
+  flex: 1 1 180px;
+  width: auto;
+  max-width: min(100%, 290px);
+  min-width: 0;
+  margin: 0;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid rgba(232, 197, 71, 0.42);
+  border-radius: 999px;
+  background: rgba(2, 17, 15, 0.55);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+}
+.auxArea .player .reciterSelect:focus-visible { outline: 2px solid #f5e6b8; outline-offset: 2px; }
+.player .liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.6rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.player .liveBadge::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--state-available, #34d399);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+}
+.player .playerStatus {
+  color: var(--text-muted);
+  font-size: 0.64rem;
+  line-height: 1.55;
+}
+.player .playerError {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  border-radius: 999px;
+  background: rgba(127, 29, 29, 0.34);
+  color: #fecdd3;
+  font-size: 0.62rem;
+  line-height: 1.5;
+}
+.page.page.page .player .audioPlay {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 236, 178, 0.85);
+  color: #221708;
+  background: radial-gradient(circle at 35% 28%, #fff2c8, #e8bf60 56%, #c38c24);
+  box-shadow: 0 0 0 4px rgba(232, 197, 71, 0.1), 0 14px 26px -14px rgba(232, 197, 71, 0.6);
+  transition: transform 180ms var(--ease-smooth), box-shadow 180ms var(--ease-smooth), background 180ms var(--ease-smooth);
+}
+.page.page.page .player .audioPlay:hover:not(:disabled) {
+  background: radial-gradient(circle at 35% 28%, #fff8dc, #f0ca72 56%, #cc962c);
+  transform: scale(1.06);
+}
+.page.page.page .player .audioPlay:active:not(:disabled) { transform: scale(0.96); }
+.page.page.page .player .audioPlay[data-playing="true"] {
+  box-shadow: 0 0 0 5px rgba(232, 197, 71, 0.18), 0 0 26px -2px rgba(232, 197, 71, 0.5);
+}
+.page.page.page .player .audioPlay:disabled { opacity: 0.45; cursor: not-allowed; }
+.page.page.page .player .audioToggle { width: 32px; height: 32px; }
+.page.page.page .player .audioToggle.audioToggleOn {
+  border-color: #f2c368;
+  background: linear-gradient(180deg, #ffe9b3, #d7a94c);
+  color: #241a0a;
+  box-shadow: 0 0 0 3px rgba(232, 197, 71, 0.14);
+}
+.auxArea .player .inlineAudioControls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  min-width: 0;
+}
+.auxArea .player .audioLink {
+  height: 30px;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  gap: 0.3rem;
+}
+.auxArea .player .rateControl select { padding: 0.2rem 0.35rem; font-size: 0.64rem; }
+.auxArea .player .seekRow {
+  margin-top: 0;
+  gap: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(232, 197, 71, 0.14);
+}
+.page.page.page .auxArea .player .seekBar { height: 18px; accent-color: var(--accent-gold); }
+.auxArea .player .seekTime {
+  min-width: 2.5rem;
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 600px) {
+  .auxArea .player .playerMain { grid-template-columns: auto auto minmax(0, 1fr); row-gap: 0.5rem; }
+  .auxArea .player .inlineAudioControls {
+    grid-column: 1 / -1;
+    justify-content: center;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(232, 197, 71, 0.14);
+  }
+}
+
+/* Light-theme surfaces: the landing keeps its emerald identity, while the
+   chrome that carries text on light parchment switches to a legible glass. */
+[data-theme="light"] .auxArea .player {
+  border-color: rgba(161, 98, 7, 0.28);
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgba(212, 160, 23, 0.12), transparent 56%),
+    linear-gradient(180deg, rgba(255, 252, 244, 0.94), rgba(246, 238, 220, 0.96));
+  box-shadow: 0 24px 48px -34px rgba(0, 0, 0, 0.45), inset 0 1px rgba(255, 255, 255, 0.8);
+}
+[data-theme="light"] .auxArea .player .reciterSelect {
+  border-color: rgba(161, 98, 7, 0.35);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text-primary);
+}
+[data-theme="light"] .player .playerError {
+  border-color: rgba(190, 18, 60, 0.25);
+  background: rgba(190, 18, 60, 0.08);
+  color: #9f1239;
+}
+[data-theme="light"] .auxArea .player .inlineAudioControls,
+[data-theme="light"] .auxArea .player .seekRow,
+[data-theme="light"] .auxArea .player .audioLink { border-color: rgba(161, 98, 7, 0.18); }
+
+/* --- Reciter strip, tafsir mini and side panels: same glass language --- */
+.auxArea .listenStack .reciterStrip,
+.auxArea .listenStack .tafsirMini {
+  border-radius: 16px;
+  border: 1px solid var(--border-panel);
+  background: linear-gradient(180deg, var(--bg-glass), transparent 55%), var(--bg-panel);
+  box-shadow: 0 18px 38px -30px rgba(0, 0, 0, 0.7), inset 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px) saturate(1.06);
+  -webkit-backdrop-filter: blur(12px) saturate(1.06);
+}
+.leftRail .railPanel,
+.workspace > .surahNav {
+  border-color: var(--border-panel);
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(232, 197, 71, 0.07), transparent 55%),
+    var(--bg-panel);
+  box-shadow: 0 22px 44px -32px rgba(0, 0, 0, 0.75), inset 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px) saturate(1.08);
+  -webkit-backdrop-filter: blur(14px) saturate(1.08);
+}
+.miniTools button:hover,
+.helpAction:hover {
+  background: linear-gradient(180deg, rgba(232, 197, 71, 0.16), rgba(232, 197, 71, 0.05));
+}
+.modeTabs .modeTabOn:hover:not(:disabled) { color: #241a0a; background: linear-gradient(180deg, #ffe9b3, #d7a94c); }
+
+/* --- Footer: centered colophon strip instead of a ragged row --- */
+footer.progress {
+  justify-content: center;
+  gap: 0.3rem 1rem;
+  margin-top: 0.35rem;
+  padding: 0.65rem 1rem 0.8rem;
+  border-top: 1px solid rgba(232, 197, 71, 0.18);
+  background: linear-gradient(180deg, rgba(2, 14, 11, 0), rgba(2, 14, 11, 0.38));
+  color: var(--text-muted);
+  font-size: 0.64rem;
+  text-align: center;
+}
+footer.progress span { white-space: nowrap; }
+footer.progress b { color: var(--text-gold); font-weight: 700; }
+[data-theme="light"] footer.progress {
+  border-top-color: rgba(161, 98, 7, 0.18);
+  background: linear-gradient(180deg, rgba(161, 98, 7, 0), rgba(161, 98, 7, 0.07));
+}
+
+/* --- Responsive refinements: dock reflows before it can touch the title --- */
+@media (max-width: 760px) {
+  .focusDock {
+    position: relative;
+    top: auto;
+    inset-inline-end: auto;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+    margin: 0.45rem auto 0;
+  }
+  .page.page.page .focusDock button { min-height: 34px; padding: 0.3rem 0.8rem; font-size: 0.72rem; }
+  .modeTabs { margin: 0.5rem auto 0.35rem; }
+}
+@media (max-width: 640px) {
+  .modeTabs {
+    border-radius: 18px;
+    padding: 0.3rem;
+    scroll-padding-inline: 0.75rem;
+    mask-image: linear-gradient(to left, #000 calc(100% - 22px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 22px), transparent 100%);
+  }
+  [dir="ltr"] .modeTabs {
+    mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent 100%);
+  }
+  .page.page.page .modeTab {
+    height: 40px;
+    padding: 0.2rem 0.85rem;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+  }
+  .reader .sheetHead { padding: 0.4rem 0.5rem; }
+  .reader .sheetTitle { gap: 0.35rem; }
+  .reader .sheetTitle h2 { font-size: 0.98rem; }
+  .reader .sheetCount { padding: 0.08rem 0.4rem; font-size: 0.58rem; }
+  .reader .sheetNavButton { width: 32px; height: 32px; }
+  .auxArea .player { padding: 0.55rem 0.55rem 0.5rem; }
+  .auxArea .player .playerMain { grid-template-columns: auto auto minmax(0, 1fr); row-gap: 0.5rem; }
+  /* A legacy flex rule set `order: 3` on the copy; in this grid the copy
+     belongs in row 1 beside the transport, above the control bar. */
+  .auxArea .player .playerCopy { order: 0; flex-basis: auto; }
+  .auxArea .player .inlineAudioControls {
+    grid-column: 1 / -1;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(232, 197, 71, 0.14);
+  }
+  .auxArea .player .reciterSelect { flex: 1 1 100%; max-width: 100%; padding: 0.35rem 0.6rem; font-size: 0.74rem; }
+  .player .liveBadge { font-size: 0.62rem; }
+  .auxArea .player .audioLink { display: none; }
+  footer.progress { gap: 0.25rem 0.7rem; padding-inline: 0.8rem; font-size: 0.62rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modeTabs { scroll-behavior: auto; }
+  .page.page.page .focusDock button,
+  .page.page.page .player .audioPlay,
+  .page.page.page .player .audioToggle,
+  .reader .sheetNavButton { transition: none !important; }
+  .page.page.page .player .audioPlay:hover:not(:disabled),
+  .reader .sheetNavButton:hover:not(:disabled) { transform: none; }
+}

@@ -239,6 +239,7 @@ export function QuranPage() {
   // Set only when playback ends naturally with auto-advance active; cleared
   // on every user-initiated selection so manual browsing never auto-plays.
   const autoAdvanceRef = useRef(false);
+  const modeTabsRef = useRef<HTMLElement>(null);
   const [translationKey, setTranslationKey] = useState<QuranEncTranslationKey>("english_rwwad");
   const [quranEncState, setQuranEncState] = useState<QuranEncTranslationState>({ state: "idle" });
   const [fontScale, setFontScale] = useState(() => safeReadReadingSettings().fontScale);
@@ -473,8 +474,10 @@ export function QuranPage() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+    // Changing the governed stream URL already makes the media element run
+    // its own resource-selection step; calling load() here would abort that
+    // first metadata fetch (net::ERR_ABORTED) and start a duplicate one.
     audio.pause();
-    audio.load();
     setAudioPlaying(false);
     setAudioStreamError(null);
     setAudioTime(0);
@@ -730,6 +733,16 @@ export function QuranPage() {
 
   const noteCount = Object.keys(notes).length;
   const effectiveTab: QuranSection = readingMode === "study" ? "tafsir" : activeTab;
+  // On narrow screens the section rail scrolls horizontally: keep the active
+  // section in view when it changes from outside the rail.
+  useEffect(() => {
+    const rail = modeTabsRef.current;
+    if (!rail || rail.scrollWidth <= rail.clientWidth + 4) return;
+    rail.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')?.scrollIntoView({
+      block: "nearest",
+      inline: "center",
+    });
+  }, [effectiveTab]);
   const sectionTabs: { id: QuranSection; label: string; icon: LucideIcon; disabled?: boolean }[] = [
     { id: "listen", label: "تلاوة واستماع", icon: Headphones },
     { id: "tafsir", label: "التفسير", icon: BookMarked },
@@ -880,7 +893,7 @@ export function QuranPage() {
       ) : null}
 
       {!studioOpen && !showSanctuary && !focus ? (
-        <nav className={styles.modeTabs} aria-label="أقسام القرآن">
+        <nav ref={modeTabsRef} className={styles.modeTabs} aria-label="أقسام القرآن">
           {sectionTabs.map(({ id, label, icon: Icon, disabled }) => (
             <button
               key={id}
@@ -1127,7 +1140,11 @@ export function QuranPage() {
                 <audio
                   ref={audioRef}
                   src={selectedReciter?.streamUrl}
-                  preload="metadata"
+                  // No media request until the listener presses play: a
+                  // `metadata` preload made Chromium cancel its own partial
+                  // fetch (net::ERR_ABORTED) on long surahs. Playback itself
+                  // still proves the duration through onLoadedMetadata.
+                  preload="none"
                   loop={audioRepeat}
                   onPlay={() => { setAudioPlaying(true); setAudioStreamError(null); }}
                   onPause={() => setAudioPlaying(false)}
@@ -1143,39 +1160,42 @@ export function QuranPage() {
                   <button
                     type="button"
                     className={styles.audioPlay}
+                    data-playing={audioPlaying ? "true" : "false"}
                     onClick={() => void toggleAudio()}
                     disabled={!selectedReciter}
                     aria-label={audioPlaying ? "إيقاف التلاوة مؤقتًا" : "تشغيل التلاوة"}
                   >
                     {audioPlaying ? <Pause size={17} /> : <Play size={17} />}
                   </button>
-                  <img src={art.kaaba} alt="" />
+                  <img className={styles.playerArt} src={art.kaaba} alt="" />
                   <div className={styles.playerCopy}>
                     <strong>تلاوة سورة {currentChapter?.arabicName ?? "القرآن"}</strong>
-                    {recitationState.state === "loading" ? (
-                      <span>جارٍ تحميل القراء المتاحين من MP3Quran…</span>
-                    ) : recitationState.state === "error" ? (
-                      <span role="alert">{recitationState.message}</span>
-                    ) : selectedReciter ? (
-                      <>
-                        <select
-                          className={styles.reciterSelect}
-                          value={selectedReciterKey ?? ""}
-                          onChange={(event) => chooseReciter(event.target.value)}
-                          aria-label="اختيار قارئ السورة"
-                        >
-                          {recitationState.state === "ready" ? recitationState.payload.reciters.map((item) => (
-                            <option key={`${item.id}:${item.moshafId}`} value={`${item.id}:${item.moshafId}`}>
-                              {item.name} · {item.reading}
-                            </option>
-                          )) : null}
-                        </select>
-                        <span>بث مباشر داخل المنصة · MP3Quran.net</span>
-                        {audioStreamError ? <span role="alert">{audioStreamError}</span> : null}
-                      </>
-                    ) : (
-                      <span>لا توجد تلاوة متاحة لهذه السورة في استجابة المزوّد الآن.</span>
-                    )}
+                    <div className={styles.playerMeta}>
+                      {recitationState.state === "loading" ? (
+                        <span className={styles.playerStatus}>جارٍ تحميل القراء المتاحين من MP3Quran…</span>
+                      ) : recitationState.state === "error" ? (
+                        <span className={styles.playerError} role="alert">{recitationState.message}</span>
+                      ) : selectedReciter ? (
+                        <>
+                          <select
+                            className={styles.reciterSelect}
+                            value={selectedReciterKey ?? ""}
+                            onChange={(event) => chooseReciter(event.target.value)}
+                            aria-label="اختيار قارئ السورة"
+                          >
+                            {recitationState.state === "ready" ? recitationState.payload.reciters.map((item) => (
+                              <option key={`${item.id}:${item.moshafId}`} value={`${item.id}:${item.moshafId}`}>
+                                {item.name} · {item.reading}
+                              </option>
+                            )) : null}
+                          </select>
+                          <span className={styles.liveBadge}>بث مباشر داخل المنصة · MP3Quran.net</span>
+                          {audioStreamError ? <span className={styles.playerError} role="alert">{audioStreamError}</span> : null}
+                        </>
+                      ) : (
+                        <span className={styles.playerStatus}>لا توجد تلاوة متاحة لهذه السورة في استجابة المزوّد الآن.</span>
+                      )}
+                    </div>
                   </div>
                   <div className={styles.inlineAudioControls}>
                     <button
@@ -1737,7 +1757,7 @@ export function QuranPage() {
         </div>
 
         {focus ? null : (
-          <footer className={styles.progress}>
+          <footer className={styles.progress} data-visual="quran-footer">
             <span>المصحف المحلي الموثق</span>
             <b>{chapters.length ? `${chapters.length} سورة` : "السور: —"}</b>
             <span>{totalAyahs ? `${totalAyahs} آية` : "الآيات: —"}</span>
