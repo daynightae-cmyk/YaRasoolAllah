@@ -506,11 +506,22 @@
   bottom: 16%;
 }
 
-.portal:hover .portalShelf i {
-  transform: translateY(-2px);
+.portal:hover .portalShelf i,
+.portal:focus-visible .portalShelf i {
+  transform: translateY(-2px) rotate(-2deg);
 }
-.portal:hover .portalShelf i:nth-child(4) {
-  transform: translateY(-2px) rotate(-5deg);
+.portal:hover .portalShelf i:nth-child(2),
+.portal:focus-visible .portalShelf i:nth-child(2) {
+  transform: translateY(-4px) rotate(2deg);
+}
+.portal:hover .portalShelf i:nth-child(3),
+.portal:focus-visible .portalShelf i:nth-child(3) {
+  transform: translateY(-3px) rotate(-3deg);
+}
+.portal:hover .portalShelf i:nth-child(4),
+.portal:focus-visible .portalShelf i:nth-child(4) {
+  transform: translateY(-7px) rotate(-9deg) scale(1.06);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.2), 0 8px 12px -5px #000;
 }
 
 .portalLedge {
@@ -522,6 +533,71 @@
   border-top: 1px solid rgba(232, 197, 71, 0.55);
   background: linear-gradient(180deg, #8a5a22, #4a2a0f 55%, #2a1608);
   box-shadow: 0 5px 10px -3px rgba(0, 0, 0, 0.7);
+}
+
+/* Book spines stay visible in the compact portal row; they lean when reached. */
+.portalSpines {
+  position: absolute;
+  inset-inline-start: 4px;
+  bottom: 3px;
+  width: 16px;
+  height: 58%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  opacity: 0.62;
+  pointer-events: none;
+  z-index: 1;
+}
+.portalSpines i {
+  display: block;
+  width: 4px;
+  height: var(--spine-h);
+  border: 1px solid rgba(0, 0, 0, 0.45);
+  border-radius: 1px 1px 0 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0.12) 55%, rgba(0, 0, 0, 0.3)),
+    linear-gradient(180deg, var(--bind, #1d4c3d), var(--bind-deep, #07241d));
+  transform-origin: bottom center;
+  transition: transform 220ms var(--ease-smooth);
+}
+.portalSpines i:nth-child(1) { --spine-h: 58%; }
+.portalSpines i:nth-child(2) { --spine-h: 82%; }
+.portalSpines i:nth-child(3) { --spine-h: 68%; }
+.portal:hover .portalSpines i,
+.portal:focus-visible .portalSpines i {
+  transform: translateY(-2px) rotate(-4deg);
+}
+.portal:hover .portalSpines i:nth-child(2),
+.portal:focus-visible .portalSpines i:nth-child(2) {
+  transform: translateY(-4px) rotate(5deg);
+}
+.portal:hover .portalSpines i:nth-child(3),
+.portal:focus-visible .portalSpines i:nth-child(3) {
+  transform: translateY(-3px) rotate(-7deg);
+}
+
+/* A brass shelf ladder slides past the bay when the reader reaches for it. */
+.portalLadder {
+  position: absolute;
+  inset-inline-end: 3px;
+  bottom: 3px;
+  width: 8px;
+  height: 68%;
+  opacity: 0;
+  transform: translateY(36%);
+  transition: transform 320ms var(--ease-smooth), opacity 220ms var(--ease-smooth);
+  border-inline: 1px solid rgba(232, 197, 71, 0.65);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 10px, rgba(232, 197, 71, 0.68) 10px 11px, transparent 11px 18px);
+  filter: drop-shadow(0 0 5px rgba(232, 197, 71, 0.25));
+  pointer-events: none;
+  z-index: 3;
+}
+.portal:hover .portalLadder,
+.portal:focus-visible .portalLadder {
+  opacity: 0.85;
+  transform: translateY(-12%);
 }
 
 .portalName {
@@ -584,14 +660,30 @@
 }
 
 .metrics li {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.42rem 0.55rem;
   border: 1px solid rgba(212, 160, 23, 0.22);
   border-radius: 12px;
-  background: rgba(9, 40, 33, 0.55);
+  background:
+    linear-gradient(180deg, rgba(255, 236, 180, 0.05), transparent 38%),
+    linear-gradient(90deg, rgba(74, 42, 15, 0.32), rgba(9, 40, 33, 0.72) 22%, rgba(9, 40, 33, 0.55));
   font-size: 0.7rem;
+  box-shadow: inset 0 -1px rgba(0, 0, 0, 0.35);
+}
+/* A small brass pull turns each statistic into a catalogue drawer. */
+.metrics li::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0.55rem;
+  bottom: 0.18rem;
+  width: 26px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(232, 197, 71, 0.55), transparent);
+  pointer-events: none;
 }
 
 .metricIcon {
@@ -657,6 +749,9 @@
 
 /* --- Gold baseline -------------------------------------------------------- */
 .baseline {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
@@ -672,6 +767,18 @@
   box-shadow: var(--shadow-panel);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+}
+
+/* The action rail reads as a reading table lit from above. */
+.baseline::before {
+  content: "";
+  position: absolute;
+  inset: auto 4% -22px;
+  height: 30px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(232, 197, 71, 0.28), transparent 70%);
+  pointer-events: none;
 }
 
 .baseline button,
@@ -737,12 +844,17 @@
   .searchHint {
     display: none;
   }
+  .portalSpines {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .portal,
   .portalArch,
   .portalShelf i,
+  .portalSpines i,
+  .portalLadder,
   .baseline button,
   .baselineLink {
     transition: none;
@@ -752,11 +864,22 @@
     transform: none;
   }
   .portal:hover .portalShelf i,
-  .portal:hover .portalShelf i:nth-child(4) {
+  .portal:focus-visible .portalShelf i,
+  .portal:hover .portalShelf i:nth-child(4),
+  .portal:focus-visible .portalShelf i:nth-child(4) {
     transform: none;
   }
-  .portal:hover .portalShelf i:nth-child(4) {
+  .portal:hover .portalShelf i:nth-child(4),
+  .portal:focus-visible .portalShelf i:nth-child(4) {
     transform: rotate(-5deg);
+  }
+  .portal:hover .portalLadder,
+  .portal:focus-visible .portalLadder {
+    transform: none;
+  }
+  .portal:hover .portalSpines i,
+  .portal:focus-visible .portalSpines i {
+    transform: none;
   }
   .motes span {
     animation: none;
@@ -820,7 +943,7 @@
 .recentTitle { display: none; }
 .portals { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; }
 .portal { padding: 0.2rem 0.3rem; border-radius: 10px; }
-.portalArch, .portalHalo, .portalLedge, .portalShelf { display: none; }
+.portalArch, .portalHalo, .portalLedge, .portalShelf, .portalLadder { display: none; }
 .portalMark { width: 14px; height: 14px; }
 .portalName { font-size: 0.6rem; }
 .portalCount { font-size: 0.52rem; }
