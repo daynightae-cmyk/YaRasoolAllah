@@ -291,12 +291,18 @@ export function LibraryHub({
                   </span>
                   <span className={styles.portalLedge} />
                 </span>
+                <span className={styles.portalSpines} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
                 <span className={styles.portalName}>
                   {ar ? domain.titleAr : domain.titleEn}
                 </span>
                 <span className={styles.portalCount}>
                   <b>+{formatCount(count)}</b> {copy.unit}
                 </span>
+                <span className={styles.portalLadder} aria-hidden="true" />
               </button>
             );
           })}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "u2-after-evidence",
+  "unit": "U2 — Library: shelf ladder, book pull, drawer metrics, table light",
+  "base": "http://127.0.0.1:3205",
+  "records": [
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u2/library-desktop-u2.png",
+      "bytes": 952583,
+      "sha256": "f24de46103ade3d7117f6b7b76d07bc33ac3432736fd186427a87ca5f7fd18d4",
+      "capturedAt": "2026-12-19T10:00:10.286Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u2/library-portal-hover-u2.png",
+      "bytes": 962762,
+      "sha256": "220ba0e09fc3f410000c21c14022b6e2bdd3a95e352030f243befeedb991d299",
+      "capturedAt": "2026-12-19T10:00:12.214Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u2/library-phone-u2.png",
+      "bytes": 316270,
+      "sha256": "2ac5048c18bc3c194c42faddbd2e9d1ea7b30c67492cab248ff9a99b34f0049d",
+      "capturedAt": "2026-12-19T10:00:17.740Z"
+    }
+  ],
+  "consoleErrors": [],
+  "capturedAt": "2026-12-19T10:00:17.753Z"
+}
