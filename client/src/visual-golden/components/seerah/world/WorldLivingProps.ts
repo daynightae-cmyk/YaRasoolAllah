@@ -16,6 +16,7 @@
  */
 import * as THREE from "three";
 import type { WorldCollisionShape, WorldLivingPropConfig } from "./world-types";
+import type { WorldProfileTier } from "./world-graphics-profile";
 import { sampleTerrainHeight } from "./WorldTerrain";
 import {
   loadWorldAssetManifest,
@@ -23,6 +24,17 @@ import {
   loadWorldAssetPrototype,
   worldPropsDisabled,
 } from "../../../services/world-assets";
+
+// W1 (2026-12-19): the LOD policy itself lives in the dependency-free
+// living-prop-lod module so it stays contract-testable without a GPU; this
+// module only wires it to the live scene graph.
+import {
+  LIVING_PROP_LOD_INTERVAL_SECONDS,
+  resolveLivingPropLod,
+} from "./living-prop-lod";
+
+export { resolveLivingPropLod };
+export type { LivingPropLodState } from "./living-prop-lod";
 
 export interface WorldLivingPropsStats {
   requested: number;
@@ -41,7 +53,21 @@ export interface WorldLivingPropsBuild {
 
 export interface WorldLivingPropsOptions {
   shadowsEnabled: boolean;
+  /**
+   * Camera position provider for distance LOD. When absent (tests, headless
+   * builds) the LOD pass is skipped and every prop stays visible exactly as
+   * before — loading behaviour never depends on the camera.
+   */
+  getCameraPosition?: () => THREE.Vector3;
+  /** World graphics tier that selects the LOD distance thresholds. */
+  lodTier?: WorldProfileTier;
   onSettled?: (stats: WorldLivingPropsStats) => void;
+}
+
+interface LivingPropLodTarget {
+  anchor: THREE.Group;
+  /** Set once the prototype clone has been attached to the anchor. */
+  instance: THREE.Object3D | null;
 }
 
 interface PropMotion {
@@ -59,6 +85,8 @@ export function createWorldLivingProps(
   group.name = "world-living-props";
   const collisionShapes: WorldCollisionShape[] = [];
   const motions: PropMotion[] = [];
+  const lodTargets: LivingPropLodTarget[] = [];
+  let lodTimer = LIVING_PROP_LOD_INTERVAL_SECONDS;
   const stats: WorldLivingPropsStats = {
     requested: worldPropsDisabled() ? 0 : configs.length,
     loaded: 0,
@@ -90,6 +118,8 @@ export function createWorldLivingProps(
           anchor.rotation.y = config.yaw ?? 0;
           group.add(anchor);
           motions.push({ anchor, baseY, phase: x * 0.41 + z * 0.13 });
+          const lodTarget: LivingPropLodTarget = { anchor, instance: null };
+          lodTargets.push(lodTarget);
 
           loadWorldAssetPrototype(asset)
             .then((prototype) => {
@@ -109,6 +139,7 @@ export function createWorldLivingProps(
                 }
               });
               anchor.add(instance);
+              lodTarget.instance = instance;
               stats.loaded += 1;
               options.onSettled?.({ ...stats });
             })
@@ -137,9 +168,25 @@ export function createWorldLivingProps(
     collisionShapes,
     stats,
     update(_delta: number, elapsed: number) {
-      if (disposed || reducedMotion) return;
-      for (const motion of motions) {
-        motion.anchor.position.y = motion.baseY + Math.sin(elapsed * 0.5 + motion.phase) * 0.005;
+      if (disposed) return;
+      if (!reducedMotion) {
+        for (const motion of motions) {
+          motion.anchor.position.y = motion.baseY + Math.sin(elapsed * 0.5 + motion.phase) * 0.005;
+        }
+      }
+      // Distance LOD (visibility + shadow tiers). Runs on its own slow clock,
+      // independently of reduced motion: culling is a budget policy, not an
+      // animation. Without a camera provider nothing is culled.
+      lodTimer += _delta;
+      const getCameraPosition = options.getCameraPosition;
+      if (lodTimer < LIVING_PROP_LOD_INTERVAL_SECONDS || !getCameraPosition || lodTargets.length === 0) return;
+      lodTimer = 0;
+      const cameraPosition = getCameraPosition();
+      const tier = options.lodTier ?? "high";
+      for (const target of lodTargets) {
+        const state = resolveLivingPropLod(cameraPosition.distanceTo(target.anchor.position), tier);
+        target.anchor.visible = state.visible;
+        if (target.instance) target.instance.castShadow = state.castShadow && options.shadowsEnabled;
       }
     },
     setReducedMotion(reduced: boolean) {

@@ -1,0 +1,4365 @@
+{
+  "generatedAt": "2026-12-19T12:52:44.559Z",
+  "base": "http://127.0.0.1:3205",
+  "scenes": [
+    {
+      "sceneId": "hijrah-road",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+          "status": 200,
+          "bytes": 92940
+        },
+        {
+          "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+          "status": 200,
+          "bytes": 104912
+        },
+        {
+          "url": "/assets/3d/living-world/nature/date-palm.glb",
+          "status": 200,
+          "bytes": 308896
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+          "status": 200,
+          "bytes": 399104
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+          "status": 200,
+          "bytes": 268508
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/black-horse.glb",
+          "status": 200,
+          "bytes": 233904
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-single.glb",
+          "status": 200,
+          "bytes": 240708
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+          "status": 200,
+          "bytes": 182196
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+          "status": 200,
+          "bytes": 1580036
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+          "status": 200,
+          "bytes": 379820
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "7",
+        "worldRoadLength": "440",
+        "worldLandmarkCount": "5",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "hijrah-road",
+        "worldLivingProps": "10/10",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1953",
+        "worldDetailBreakdown": "883:826:244",
+        "worldLandmarkInteractions": "12",
+        "worldLandmarkGenerated": "4",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "150.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-hijrah-desert",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "46",
+        "worldAmbientVisible": "46",
+        "worldAmbientFallbacks": "46",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "310",
+        "worldAmbientFrameMs": "152.28",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "20",
+        "worldPopulationAnimals": "26",
+        "worldPopulationDistant": "12",
+        "worldPopulationDistantId": "DISTANT_HIJRAH",
+        "worldAudioBed": "aud.bed.wind_night",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "hijrah-road",
+        "worldEnvPhase": "night",
+        "worldEnvHour": "1.60",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "2.95",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "23.3",
+        "worldEnvVisibility": "119",
+        "worldEnvSunElevation": "-10.0",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "ليل الصحراء يلمع بالنجوم",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "150.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "false"
+      },
+      "graph": {
+        "found": true,
+        "count": 10,
+        "anchors": [
+          {
+            "anchorId": "lp-hijrah-camel",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hijrah-camel",
+            "position": [
+              14,
+              4.15,
+              124
+            ]
+          },
+          {
+            "anchorId": "lp-hijrah-horse",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hijrah-horse",
+            "position": [
+              -16,
+              7.97,
+              112
+            ]
+          },
+          {
+            "anchorId": "lp-hijrah-palm",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hijrah-palm",
+            "position": [
+              24,
+              6.34,
+              104
+            ]
+          },
+          {
+            "anchorId": "lp-hijrah-tent",
+            "anchorVisible": false,
+            "instanceName": "living-lp-hijrah-tent",
+            "position": [
+              14,
+              4.72,
+              13
+            ]
+          },
+          {
+            "anchorId": "lp-hijrah-camel-lowpoly",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hijrah-camel-lowpoly",
+            "position": [
+              18,
+              4.85,
+              84
+            ]
+          },
+          {
+            "anchorId": "lp-hijrah-black-horse",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hijrah-black-horse",
+            "position": [
+              15,
+              6.7,
+              98
+            ]
+          },
+          {
+            "anchorId": "lp-hijrah-camel-single",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hijrah-camel-single",
+            "position": [
+              -24,
+              7.64,
+              96
+            ]
+          },
+          {
+            "anchorId": "lp-hijrah-camel-golden",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hijrah-camel-golden",
+            "position": [
+              22,
+              5.49,
+              60
+            ]
+          },
+          {
+            "anchorId": "lp-hijrah-camel-trio",
+            "anchorVisible": false,
+            "instanceName": "living-lp-hijrah-camel-trio",
+            "position": [
+              -20,
+              1.56,
+              -40
+            ]
+          },
+          {
+            "anchorId": "lp-hijrah-horse-chestnut",
+            "anchorVisible": false,
+            "instanceName": "living-lp-hijrah-horse-chestnut",
+            "position": [
+              18,
+              2.86,
+              -70
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/hijrah-road-overview.png",
+      "elapsedMs": 19627,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 10,
+        "glbOk": 10,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200,
+            "bytes": 92940
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200,
+            "bytes": 104912
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200,
+            "bytes": 399104
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/black-horse.glb",
+            "status": 200,
+            "bytes": 233904
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200,
+            "bytes": 268508
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+            "status": 200,
+            "bytes": 182196
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200,
+            "bytes": 240708
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+            "status": 200,
+            "bytes": 1580036
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+            "status": 200,
+            "bytes": 379820
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200,
+            "bytes": 308896
+          }
+        ]
+      },
+      "population": {
+        "requested": 10,
+        "loaded": 10,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 10,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "madinah-walk",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+          "status": 200,
+          "bytes": 104912
+        },
+        {
+          "url": "/assets/3d/living-world/animals/sheep.glb",
+          "status": 200,
+          "bytes": 85072
+        },
+        {
+          "url": "/assets/3d/living-world/nature/date-palm.glb",
+          "status": 200,
+          "bytes": 308896
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+          "status": 200,
+          "bytes": 81500
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/arabian-market.glb",
+          "status": 200,
+          "bytes": 592392
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+          "status": 200,
+          "bytes": 474956
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/black-horse.glb",
+          "status": 200,
+          "bytes": 233904
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+          "status": 200,
+          "bytes": 65768
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/horse-piebald.glb",
+          "status": 200,
+          "bytes": 1435692
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+          "status": 200,
+          "bytes": 308316
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+          "status": 200,
+          "bytes": 199492
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+          "status": 200,
+          "bytes": 6904
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "0.85",
+        "threeAdaptiveScale": "0.85",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "31",
+        "worldRoadLength": "1997",
+        "worldLandmarkCount": "25",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "madinah-walk",
+        "worldLivingProps": "14/14",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "2310",
+        "worldDetailBreakdown": "1470:615:225",
+        "worldLandmarkInteractions": "32",
+        "worldLandmarkGenerated": "24",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "55.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-madinah-city",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "135",
+        "worldAmbientVisible": "135",
+        "worldAmbientFallbacks": "135",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "1229",
+        "worldAmbientFrameMs": "83.86",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "91",
+        "worldPopulationAnimals": "44",
+        "worldPopulationDistant": "0",
+        "worldPopulationDistantId": "",
+        "worldAudioBed": "aud.bed.wind_town",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "madinah-walk",
+        "worldEnvPhase": "morning",
+        "worldEnvHour": "7.42",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "1.27",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "30.0",
+        "worldEnvVisibility": "175",
+        "worldEnvSunElevation": "18.8",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "حمام المدينة يطير فوق الأسطح",
+        "worldVitalityBirds": "16",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "55.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "true",
+        "worldGeoLat": "24.466703",
+        "worldGeoLng": "39.611100",
+        "worldGeoPrecision": "city"
+      },
+      "graph": {
+        "found": true,
+        "count": 14,
+        "anchors": [
+          {
+            "anchorId": "lp-madinah-sheep-1",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-sheep-1",
+            "position": [
+              14,
+              1.67,
+              38
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-sheep-2",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-sheep-2",
+            "position": [
+              -16,
+              1.75,
+              30
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-horse",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-horse",
+            "position": [
+              -20,
+              1.89,
+              44
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-palm-1",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-palm-1",
+            "position": [
+              18,
+              1.17,
+              -26
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-palm-2",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-palm-2",
+            "position": [
+              -24,
+              1.29,
+              -32
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-stall-carved",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-stall-carved",
+            "position": [
+              -12,
+              1.61,
+              27
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-market-cluster",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-market-cluster",
+            "position": [
+              14,
+              1.25,
+              14
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-trading-post",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-trading-post",
+            "position": [
+              -58,
+              1.06,
+              62
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-black-horse",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-black-horse",
+            "position": [
+              21,
+              1.54,
+              46
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-horse-brown",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-horse-brown",
+            "position": [
+              -40,
+              1.52,
+              50
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-horse-piebald",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-horse-piebald",
+            "position": [
+              40,
+              1.52,
+              -8
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-oasis-palm-water",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-oasis-palm-water",
+            "position": [
+              -44,
+              1.73,
+              -8
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-palm-coconut",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-palm-coconut",
+            "position": [
+              30,
+              1.27,
+              -40
+            ]
+          },
+          {
+            "anchorId": "lp-madinah-pottery",
+            "anchorVisible": true,
+            "instanceName": "living-lp-madinah-pottery",
+            "position": [
+              26,
+              1.3,
+              50
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/madinah-walk-overview.png",
+      "elapsedMs": 24114,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 12,
+        "glbOk": 12,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200,
+            "bytes": 85072
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200,
+            "bytes": 104912
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/arabian-market.glb",
+            "status": 200,
+            "bytes": 592392
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/black-horse.glb",
+            "status": 200,
+            "bytes": 233904
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+            "status": 200,
+            "bytes": 65768
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-piebald.glb",
+            "status": 200,
+            "bytes": 1435692
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+            "status": 200,
+            "bytes": 81500
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+            "status": 200,
+            "bytes": 308316
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+            "status": 200,
+            "bytes": 474956
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+            "status": 200,
+            "bytes": 199492
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200,
+            "bytes": 6904
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200,
+            "bytes": 308896
+          }
+        ]
+      },
+      "population": {
+        "requested": 14,
+        "loaded": 14,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 14,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "badr-valley",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+          "status": 200,
+          "bytes": 104912
+        },
+        {
+          "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+          "status": 200,
+          "bytes": 92940
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+          "status": 200,
+          "bytes": 399104
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+          "status": 200,
+          "bytes": 268508
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+          "status": 200,
+          "bytes": 91468
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "4",
+        "worldRoadLength": "221",
+        "worldLandmarkCount": "5",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "1/1",
+        "worldLivingScene": "badr-valley",
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1605",
+        "worldDetailBreakdown": "810:579:216",
+        "worldLandmarkInteractions": "10",
+        "worldLandmarkGenerated": "4",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "48.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-badr-desert",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "58",
+        "worldAmbientVisible": "58",
+        "worldAmbientFallbacks": "58",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "458",
+        "worldAmbientFrameMs": "105.51",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "22",
+        "worldPopulationAnimals": "36",
+        "worldPopulationDistant": "28",
+        "worldPopulationDistantId": "DISTANT_BADR",
+        "worldAudioBed": "aud.bed.wind_wadi",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "badr-valley",
+        "worldEnvPhase": "morning",
+        "worldEnvHour": "9.41",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "1.98",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "29.5",
+        "worldEnvVisibility": "155",
+        "worldEnvSunElevation": "42.2",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "ماء الوادي يلمع في السكون",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "48.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "true",
+        "worldGeoLat": "23.779567",
+        "worldGeoLng": "38.790000",
+        "worldGeoPrecision": "landmark",
+        "worldImportedPropsFailed": "0"
+      },
+      "graph": {
+        "found": true,
+        "count": 5,
+        "anchors": [
+          {
+            "anchorId": "lp-badr-horse",
+            "anchorVisible": true,
+            "instanceName": "living-lp-badr-horse",
+            "position": [
+              -24,
+              2.5,
+              16
+            ]
+          },
+          {
+            "anchorId": "lp-badr-camel",
+            "anchorVisible": true,
+            "instanceName": "living-lp-badr-camel",
+            "position": [
+              18,
+              7.66,
+              -14
+            ]
+          },
+          {
+            "anchorId": "lp-badr-tent",
+            "anchorVisible": true,
+            "instanceName": "living-lp-badr-tent",
+            "position": [
+              -20,
+              6.44,
+              -10
+            ]
+          },
+          {
+            "anchorId": "lp-badr-camel-lowpoly",
+            "anchorVisible": true,
+            "instanceName": "living-lp-badr-camel-lowpoly",
+            "position": [
+              -22,
+              0.66,
+              26
+            ]
+          },
+          {
+            "anchorId": "lp-badr-rock",
+            "anchorVisible": true,
+            "instanceName": "living-lp-badr-rock",
+            "position": [
+              24,
+              14.93,
+              -28
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/badr-valley-overview.png",
+      "elapsedMs": 10083,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 5,
+        "glbOk": 5,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200,
+            "bytes": 92940
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200,
+            "bytes": 104912
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200,
+            "bytes": 399104
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200,
+            "bytes": 268508
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200,
+            "bytes": 91468
+          }
+        ]
+      },
+      "population": {
+        "requested": 5,
+        "loaded": 5,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 5,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "makkah-fath",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+          "status": 200,
+          "bytes": 92940
+        },
+        {
+          "url": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+          "status": 200,
+          "bytes": 271404
+        },
+        {
+          "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+          "status": 200,
+          "bytes": 104912
+        },
+        {
+          "url": "/assets/3d/living-world/animals/donkey.glb",
+          "status": 200,
+          "bytes": 74836
+        },
+        {
+          "url": "/assets/3d/living-world/animals/goat.glb",
+          "status": 200,
+          "bytes": 135752
+        },
+        {
+          "url": "/assets/3d/living-world/animals/sheep.glb",
+          "status": 200,
+          "bytes": 85072
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+          "status": 200,
+          "bytes": 9476
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+          "status": 200,
+          "bytes": 38824
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+          "status": 200,
+          "bytes": 81500
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+          "status": 200,
+          "bytes": 153600
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+          "status": 200,
+          "bytes": 474956
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+          "status": 200,
+          "bytes": 6904
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "3",
+        "worldRoadLength": "294",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "makkah-fath",
+        "worldLivingProps": "18/18",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1107",
+        "worldDetailBreakdown": "704:295:108",
+        "worldLandmarkInteractions": "8",
+        "worldLandmarkGenerated": "3",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "70.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-makkah-fath",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "83",
+        "worldAmbientVisible": "83",
+        "worldAmbientFallbacks": "83",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "313",
+        "worldAmbientFrameMs": "77.00",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "47",
+        "worldPopulationAnimals": "36",
+        "worldPopulationDistant": "26",
+        "worldPopulationDistantId": "DISTANT_FATH",
+        "worldAudioBed": "aud.bed.wind_town",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "makkah-fath",
+        "worldEnvPhase": "afternoon",
+        "worldEnvHour": "15.41",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "5.12",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "31.5",
+        "worldEnvVisibility": "165",
+        "worldEnvSunElevation": "30.9",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "المدينة تتنفس بهدوء",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "70.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "true",
+        "worldGeoLat": "21.421868",
+        "worldGeoLng": "39.826200",
+        "worldGeoPrecision": "city"
+      },
+      "graph": {
+        "found": true,
+        "count": 18,
+        "anchors": [
+          {
+            "anchorId": "lp-fath-kaaba",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-kaaba",
+            "position": [
+              -14,
+              1.17,
+              -36
+            ]
+          },
+          {
+            "anchorId": "lp-fath-camel-1",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-camel-1",
+            "position": [
+              20,
+              1.15,
+              0
+            ]
+          },
+          {
+            "anchorId": "lp-fath-camel-2",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-camel-2",
+            "position": [
+              24,
+              1.23,
+              -8
+            ]
+          },
+          {
+            "anchorId": "lp-fath-horse-1",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-horse-1",
+            "position": [
+              18,
+              1.05,
+              10
+            ]
+          },
+          {
+            "anchorId": "lp-fath-horse-2",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-horse-2",
+            "position": [
+              22,
+              1.19,
+              2
+            ]
+          },
+          {
+            "anchorId": "lp-fath-donkey",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-donkey",
+            "position": [
+              16,
+              1.01,
+              -4
+            ]
+          },
+          {
+            "anchorId": "lp-fath-goat",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-goat",
+            "position": [
+              30,
+              1.37,
+              6
+            ]
+          },
+          {
+            "anchorId": "lp-fath-sheep-1",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-sheep-1",
+            "position": [
+              32,
+              1.38,
+              12
+            ]
+          },
+          {
+            "anchorId": "lp-fath-sheep-2",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-sheep-2",
+            "position": [
+              28,
+              1.3,
+              18
+            ]
+          },
+          {
+            "anchorId": "lp-fath-house-arab-1",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-house-arab-1",
+            "position": [
+              -36,
+              1.05,
+              32
+            ]
+          },
+          {
+            "anchorId": "lp-fath-house-arab-2",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-house-arab-2",
+            "position": [
+              36,
+              0.83,
+              32
+            ]
+          },
+          {
+            "anchorId": "lp-fath-house-square-1",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-house-square-1",
+            "position": [
+              -42,
+              1.5,
+              -28
+            ]
+          },
+          {
+            "anchorId": "lp-fath-house-square-2",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-house-square-2",
+            "position": [
+              42,
+              1.42,
+              -28
+            ]
+          },
+          {
+            "anchorId": "lp-fath-stall-carved",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-stall-carved",
+            "position": [
+              14,
+              1.29,
+              30
+            ]
+          },
+          {
+            "anchorId": "lp-fath-stall-striped",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-stall-striped",
+            "position": [
+              -14,
+              1.47,
+              30
+            ]
+          },
+          {
+            "anchorId": "lp-fath-camel",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-camel",
+            "position": [
+              24,
+              1.54,
+              52
+            ]
+          },
+          {
+            "anchorId": "lp-fath-trading-post",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-trading-post",
+            "position": [
+              44,
+              1.43,
+              -28
+            ]
+          },
+          {
+            "anchorId": "lp-fath-pottery",
+            "anchorVisible": true,
+            "instanceName": "living-lp-fath-pottery",
+            "position": [
+              -20,
+              1.22,
+              24
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/makkah-fath-overview.png",
+      "elapsedMs": 11055,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 12,
+        "glbOk": 12,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200,
+            "bytes": 92940
+          },
+          {
+            "url": "/assets/3d/living-world/animals/donkey.glb",
+            "status": 200,
+            "bytes": 74836
+          },
+          {
+            "url": "/assets/3d/living-world/animals/goat.glb",
+            "status": 200,
+            "bytes": 135752
+          },
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200,
+            "bytes": 85072
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200,
+            "bytes": 104912
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+            "status": 200,
+            "bytes": 81500
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+            "status": 200,
+            "bytes": 153600
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200,
+            "bytes": 9476
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200,
+            "bytes": 38824
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+            "status": 200,
+            "bytes": 474956
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200,
+            "bytes": 6904
+          },
+          {
+            "url": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+            "status": 200,
+            "bytes": 271404
+          }
+        ]
+      },
+      "population": {
+        "requested": 18,
+        "loaded": 18,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 18,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "desert-camp",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/animals/sheep.glb",
+          "status": 200,
+          "bytes": 85072
+        },
+        {
+          "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+          "status": 200,
+          "bytes": 92940
+        },
+        {
+          "url": "/assets/3d/living-world/nature/date-palm.glb",
+          "status": 200,
+          "bytes": 308896
+        },
+        {
+          "url": "/assets/3d/living-world/animals/goat.glb",
+          "status": 200,
+          "bytes": 135752
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+          "status": 200,
+          "bytes": 268508
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+          "status": 200,
+          "bytes": 399104
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+          "status": 200,
+          "bytes": 153600
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+          "status": 200,
+          "bytes": 91468
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+          "status": 200,
+          "bytes": 9476
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+          "status": 200,
+          "bytes": 38824
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+          "status": 200,
+          "bytes": 182196
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+          "status": 200,
+          "bytes": 1580036
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+          "status": 200,
+          "bytes": 6904
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+          "status": 200,
+          "bytes": 237240
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+          "status": 200,
+          "bytes": 5972
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+          "status": 200,
+          "bytes": 89252
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "0.85",
+        "threeAdaptiveScale": "0.85",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "9",
+        "worldRoadLength": "505",
+        "worldLandmarkCount": "6",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "desert-camp",
+        "worldLivingProps": "18/18",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1525",
+        "worldDetailBreakdown": "690:645:190",
+        "worldLandmarkInteractions": "23",
+        "worldLandmarkGenerated": "4",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "-0.59",
+        "worldPlayerZ": "70.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-desert",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "73",
+        "worldAmbientVisible": "73",
+        "worldAmbientFallbacks": "73",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "376",
+        "worldAmbientFrameMs": "76.84",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "38",
+        "worldPopulationAnimals": "35",
+        "worldPopulationDistant": "0",
+        "worldPopulationDistantId": "",
+        "worldAudioBed": "aud.bed.wind_desert",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "desert-camp",
+        "worldEnvPhase": "afternoon",
+        "worldEnvHour": "16.42",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "2.99",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "33.2",
+        "worldEnvVisibility": "165",
+        "worldEnvSunElevation": "20.2",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "طيور الصحراء تعود مع آخر الضوء",
+        "worldVitalityBirds": "16",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "70.0",
+        "worldOriginTravelled": "0.6",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "false"
+      },
+      "graph": {
+        "found": true,
+        "count": 18,
+        "anchors": [
+          {
+            "anchorId": "lp-camp-camel",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-camel",
+            "position": [
+              16,
+              7.01,
+              42
+            ]
+          },
+          {
+            "anchorId": "lp-camp-sheep-1",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-sheep-1",
+            "position": [
+              21,
+              7.05,
+              -21
+            ]
+          },
+          {
+            "anchorId": "lp-camp-sheep-2",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-sheep-2",
+            "position": [
+              -27,
+              1.14,
+              25
+            ]
+          },
+          {
+            "anchorId": "lp-camp-goat",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-goat",
+            "position": [
+              -31,
+              1.78,
+              31
+            ]
+          },
+          {
+            "anchorId": "lp-camp-palm-1",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-palm-1",
+            "position": [
+              25,
+              7.01,
+              -13
+            ]
+          },
+          {
+            "anchorId": "lp-camp-palm-2",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-palm-2",
+            "position": [
+              31,
+              6.87,
+              -21
+            ]
+          },
+          {
+            "anchorId": "lp-camp-tent",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-tent",
+            "position": [
+              -10,
+              4.72,
+              23
+            ]
+          },
+          {
+            "anchorId": "lp-camp-camel-lowpoly",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-camel-lowpoly",
+            "position": [
+              19,
+              8.66,
+              25
+            ]
+          },
+          {
+            "anchorId": "lp-camp-stall-striped",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-stall-striped",
+            "position": [
+              -23,
+              1.11,
+              14
+            ]
+          },
+          {
+            "anchorId": "lp-camp-rock",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-rock",
+            "position": [
+              -44,
+              0.69,
+              -15
+            ]
+          },
+          {
+            "anchorId": "lp-camp-house-arab",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-house-arab",
+            "position": [
+              -20,
+              4.38,
+              52
+            ]
+          },
+          {
+            "anchorId": "lp-camp-house-square",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-house-square",
+            "position": [
+              24,
+              6.82,
+              54
+            ]
+          },
+          {
+            "anchorId": "lp-camp-camel-golden",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-camel-golden",
+            "position": [
+              -34,
+              0.28,
+              8
+            ]
+          },
+          {
+            "anchorId": "lp-camp-camel-trio",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-camel-trio",
+            "position": [
+              42,
+              8.11,
+              -20
+            ]
+          },
+          {
+            "anchorId": "lp-camp-pottery",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-pottery",
+            "position": [
+              -28,
+              0.84,
+              10
+            ]
+          },
+          {
+            "anchorId": "lp-camp-rock-singular",
+            "anchorVisible": false,
+            "instanceName": "living-lp-camp-rock-singular",
+            "position": [
+              -50,
+              -0.31,
+              -34
+            ]
+          },
+          {
+            "anchorId": "lp-camp-stone-piles",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-stone-piles",
+            "position": [
+              8,
+              6.97,
+              34
+            ]
+          },
+          {
+            "anchorId": "lp-camp-grass",
+            "anchorVisible": true,
+            "instanceName": "living-lp-camp-grass",
+            "position": [
+              -14,
+              2.91,
+              -8
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/desert-camp-overview.png",
+      "elapsedMs": 27132,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 16,
+        "glbOk": 16,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200,
+            "bytes": 92940
+          },
+          {
+            "url": "/assets/3d/living-world/animals/goat.glb",
+            "status": 200,
+            "bytes": 135752
+          },
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200,
+            "bytes": 85072
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200,
+            "bytes": 399104
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200,
+            "bytes": 268508
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+            "status": 200,
+            "bytes": 182196
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+            "status": 200,
+            "bytes": 1580036
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200,
+            "bytes": 91468
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+            "status": 200,
+            "bytes": 153600
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200,
+            "bytes": 9476
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200,
+            "bytes": 38824
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200,
+            "bytes": 6904
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+            "status": 200,
+            "bytes": 237240
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200,
+            "bytes": 5972
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+            "status": 200,
+            "bytes": 89252
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200,
+            "bytes": 308896
+          }
+        ]
+      },
+      "population": {
+        "requested": 18,
+        "loaded": 18,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 18,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "khandaq-trench",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+          "status": 200,
+          "bytes": 399104
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-single.glb",
+          "status": 200,
+          "bytes": 240708
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+          "status": 200,
+          "bytes": 5972
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "4",
+        "worldRoadLength": "252",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "khandaq-trench",
+        "worldLivingProps": "3/3",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "971",
+        "worldDetailBreakdown": "490:350:131",
+        "worldLandmarkInteractions": "8",
+        "worldLandmarkGenerated": "2",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "45.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-khandaq-night",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "70",
+        "worldAmbientVisible": "70",
+        "worldAmbientFallbacks": "70",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "174",
+        "worldAmbientFrameMs": "76.44",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "48",
+        "worldPopulationAnimals": "22",
+        "worldPopulationDistant": "20",
+        "worldPopulationDistantId": "DISTANT_KHANDAQ",
+        "worldAudioBed": "aud.bed.wind_night",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "khandaq-trench",
+        "worldEnvPhase": "night",
+        "worldEnvHour": "22.40",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "1.30",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "21.5",
+        "worldEnvVisibility": "56",
+        "worldEnvSunElevation": "-52.5",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "ليل الوادي يسكن بين الصخور",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "45.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "true",
+        "worldGeoLat": "24.477594",
+        "worldGeoLng": "39.600000",
+        "worldGeoPrecision": "city"
+      },
+      "graph": {
+        "found": true,
+        "count": 3,
+        "anchors": [
+          {
+            "anchorId": "lp-khandaq-tent",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khandaq-tent",
+            "position": [
+              13,
+              0.95,
+              -7
+            ]
+          },
+          {
+            "anchorId": "lp-khandaq-camel-single",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khandaq-camel-single",
+            "position": [
+              -16,
+              1.08,
+              20
+            ]
+          },
+          {
+            "anchorId": "lp-khandaq-stone-piles",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khandaq-stone-piles",
+            "position": [
+              20,
+              0.83,
+              -22
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/khandaq-trench-overview.png",
+      "elapsedMs": 13117,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 3,
+        "glbOk": 3,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200,
+            "bytes": 399104
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200,
+            "bytes": 240708
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200,
+            "bytes": 5972
+          }
+        ]
+      },
+      "population": {
+        "requested": 3,
+        "loaded": 3,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 3,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "tabuk-plain",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+          "status": 200,
+          "bytes": 268508
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+          "status": 200,
+          "bytes": 399104
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/black-horse.glb",
+          "status": 200,
+          "bytes": 233904
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+          "status": 200,
+          "bytes": 182196
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-single.glb",
+          "status": 200,
+          "bytes": 240708
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+          "status": 200,
+          "bytes": 379820
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+          "status": 200,
+          "bytes": 1580036
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "0.85",
+        "threeAdaptiveScale": "0.85",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "3",
+        "worldRoadLength": "294",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "tabuk-plain",
+        "worldLivingProps": "7/7",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1236",
+        "worldDetailBreakdown": "559:523:154",
+        "worldLandmarkInteractions": "8",
+        "worldLandmarkGenerated": "3",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "70.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-tabuk-plain",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "73",
+        "worldAmbientVisible": "73",
+        "worldAmbientFallbacks": "73",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "149",
+        "worldAmbientFrameMs": "63.07",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "29",
+        "worldPopulationAnimals": "44",
+        "worldPopulationDistant": "24",
+        "worldPopulationDistantId": "DISTANT_TABUK",
+        "worldAudioBed": "aud.bed.wind_plain",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "tabuk-plain",
+        "worldEnvPhase": "afternoon",
+        "worldEnvHour": "15.41",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "3.86",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "32.5",
+        "worldEnvVisibility": "165",
+        "worldEnvSunElevation": "30.8",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "الرمل ساكن ينتظر الريح",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "70.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "true",
+        "worldGeoLat": "28.383168",
+        "worldGeoLng": "36.555000",
+        "worldGeoPrecision": "city"
+      },
+      "graph": {
+        "found": true,
+        "count": 7,
+        "anchors": [
+          {
+            "anchorId": "lp-tabuk-tent",
+            "anchorVisible": true,
+            "instanceName": "living-lp-tabuk-tent",
+            "position": [
+              9,
+              5.48,
+              17
+            ]
+          },
+          {
+            "anchorId": "lp-tabuk-camel-lowpoly",
+            "anchorVisible": true,
+            "instanceName": "living-lp-tabuk-camel-lowpoly",
+            "position": [
+              12,
+              6.19,
+              22
+            ]
+          },
+          {
+            "anchorId": "lp-tabuk-black-horse",
+            "anchorVisible": true,
+            "instanceName": "living-lp-tabuk-black-horse",
+            "position": [
+              15,
+              7.45,
+              11
+            ]
+          },
+          {
+            "anchorId": "lp-tabuk-camel-golden",
+            "anchorVisible": true,
+            "instanceName": "living-lp-tabuk-camel-golden",
+            "position": [
+              -28,
+              3.98,
+              40
+            ]
+          },
+          {
+            "anchorId": "lp-tabuk-camel-single",
+            "anchorVisible": false,
+            "instanceName": "living-lp-tabuk-camel-single",
+            "position": [
+              24,
+              5.33,
+              -48
+            ]
+          },
+          {
+            "anchorId": "lp-tabuk-camel-trio",
+            "anchorVisible": false,
+            "instanceName": "living-lp-tabuk-camel-trio",
+            "position": [
+              -44,
+              0.06,
+              -36
+            ]
+          },
+          {
+            "anchorId": "lp-tabuk-horse-chestnut",
+            "anchorVisible": true,
+            "instanceName": "living-lp-tabuk-horse-chestnut",
+            "position": [
+              40,
+              8.91,
+              36
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/tabuk-plain-overview.png",
+      "elapsedMs": 18719,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 7,
+        "glbOk": 7,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200,
+            "bytes": 399104
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/black-horse.glb",
+            "status": 200,
+            "bytes": 233904
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200,
+            "bytes": 268508
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+            "status": 200,
+            "bytes": 182196
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200,
+            "bytes": 240708
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+            "status": 200,
+            "bytes": 1580036
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+            "status": 200,
+            "bytes": 379820
+          }
+        ]
+      },
+      "population": {
+        "requested": 7,
+        "loaded": 7,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 7,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "arafat-plain",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/animals/goat.glb",
+          "status": 200,
+          "bytes": 135752
+        },
+        {
+          "url": "/assets/3d/living-world/animals/sheep.glb",
+          "status": 200,
+          "bytes": 85072
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+          "status": 200,
+          "bytes": 399104
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+          "status": 200,
+          "bytes": 268508
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+          "status": 200,
+          "bytes": 182196
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-single.glb",
+          "status": 200,
+          "bytes": 240708
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+          "status": 200,
+          "bytes": 379820
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+          "status": 200,
+          "bytes": 1580036
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/rugged-mountain.glb",
+          "status": 200,
+          "bytes": 196492
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/mountain-terrain.glb",
+          "status": 200,
+          "bytes": 4558296
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "0.85",
+        "threeAdaptiveScale": "0.85",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "3",
+        "worldRoadLength": "294",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "arafat-plain",
+        "worldLivingProps": "10/10",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1236",
+        "worldDetailBreakdown": "559:523:154",
+        "worldLandmarkInteractions": "8",
+        "worldLandmarkGenerated": "3",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "70.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-arafat-plain",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "162",
+        "worldAmbientVisible": "162",
+        "worldAmbientFallbacks": "162",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "324",
+        "worldAmbientFrameMs": "63.52",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "78",
+        "worldPopulationAnimals": "84",
+        "worldPopulationDistant": "35",
+        "worldPopulationDistantId": "DISTANT_ARAFAT",
+        "worldAudioBed": "aud.bed.wind_plain",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "arafat-plain",
+        "worldEnvPhase": "afternoon",
+        "worldEnvHour": "15.42",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "5.21",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "35.1",
+        "worldEnvVisibility": "165",
+        "worldEnvSunElevation": "30.8",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "الرمل ساكن ينتظر الريح",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "70.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "true",
+        "worldGeoLat": "21.354268",
+        "worldGeoLng": "39.984100",
+        "worldGeoPrecision": "landmark"
+      },
+      "graph": {
+        "found": true,
+        "count": 10,
+        "anchors": [
+          {
+            "anchorId": "lp-arafat-sheep",
+            "anchorVisible": true,
+            "instanceName": "living-lp-arafat-sheep",
+            "position": [
+              28,
+              7.91,
+              14
+            ]
+          },
+          {
+            "anchorId": "lp-arafat-goat",
+            "anchorVisible": true,
+            "instanceName": "living-lp-arafat-goat",
+            "position": [
+              -28,
+              2.61,
+              18
+            ]
+          },
+          {
+            "anchorId": "lp-arafat-tent",
+            "anchorVisible": true,
+            "instanceName": "living-lp-arafat-tent",
+            "position": [
+              -15,
+              2.71,
+              21
+            ]
+          },
+          {
+            "anchorId": "lp-arafat-camel-lowpoly",
+            "anchorVisible": true,
+            "instanceName": "living-lp-arafat-camel-lowpoly",
+            "position": [
+              18,
+              7.62,
+              17
+            ]
+          },
+          {
+            "anchorId": "lp-arafat-camel-golden",
+            "anchorVisible": true,
+            "instanceName": "living-lp-arafat-camel-golden",
+            "position": [
+              -30,
+              2.92,
+              44
+            ]
+          },
+          {
+            "anchorId": "lp-arafat-camel-single",
+            "anchorVisible": true,
+            "instanceName": "living-lp-arafat-camel-single",
+            "position": [
+              34,
+              9.43,
+              48
+            ]
+          },
+          {
+            "anchorId": "lp-arafat-camel-trio",
+            "anchorVisible": false,
+            "instanceName": "living-lp-arafat-camel-trio",
+            "position": [
+              -48,
+              2.28,
+              -40
+            ]
+          },
+          {
+            "anchorId": "lp-arafat-horse-chestnut",
+            "anchorVisible": false,
+            "instanceName": "living-lp-arafat-horse-chestnut",
+            "position": [
+              48,
+              6.84,
+              -44
+            ]
+          },
+          {
+            "anchorId": "lp-arafat-mountain-terrain",
+            "anchorVisible": false,
+            "instanceName": "living-lp-arafat-mountain-terrain",
+            "position": [
+              -62,
+              3.27,
+              -62
+            ]
+          },
+          {
+            "anchorId": "lp-arafat-rugged-mountain",
+            "anchorVisible": false,
+            "instanceName": "living-lp-arafat-rugged-mountain",
+            "position": [
+              60,
+              4.38,
+              -60
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/arafat-plain-overview.png",
+      "elapsedMs": 22688,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 10,
+        "glbOk": 10,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/goat.glb",
+            "status": 200,
+            "bytes": 135752
+          },
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200,
+            "bytes": 85072
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200,
+            "bytes": 399104
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200,
+            "bytes": 268508
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+            "status": 200,
+            "bytes": 182196
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200,
+            "bytes": 240708
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+            "status": 200,
+            "bytes": 1580036
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+            "status": 200,
+            "bytes": 379820
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mountain-terrain.glb",
+            "status": 200,
+            "bytes": 4558296
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rugged-mountain.glb",
+            "status": 200,
+            "bytes": 196492
+          }
+        ]
+      },
+      "population": {
+        "requested": 10,
+        "loaded": 10,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 10,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "khaybar-oasis",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/animals/donkey.glb",
+          "status": 200,
+          "bytes": 74836
+        },
+        {
+          "url": "/assets/3d/living-world/nature/date-palm.glb",
+          "status": 200,
+          "bytes": 308896
+        },
+        {
+          "url": "/assets/3d/living-world/animals/goat.glb",
+          "status": 200,
+          "bytes": 135752
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+          "status": 200,
+          "bytes": 474956
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+          "status": 200,
+          "bytes": 268508
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+          "status": 200,
+          "bytes": 308316
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+          "status": 200,
+          "bytes": 199492
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/lion-golden-far.glb",
+          "status": 200,
+          "bytes": 173136
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+          "status": 200,
+          "bytes": 6904
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+          "status": 200,
+          "bytes": 89252
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "3",
+        "worldRoadLength": "294",
+        "worldLandmarkCount": "4",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "1/1",
+        "worldLivingScene": "khaybar-oasis",
+        "worldLivingProps": "11/11",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1236",
+        "worldDetailBreakdown": "559:523:154",
+        "worldLandmarkInteractions": "9",
+        "worldLandmarkGenerated": "4",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.38",
+        "worldPlayerZ": "70.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-khaybar-oasis",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "74",
+        "worldAmbientVisible": "74",
+        "worldAmbientFallbacks": "74",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "330",
+        "worldAmbientFrameMs": "127.22",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "36",
+        "worldPopulationAnimals": "38",
+        "worldPopulationDistant": "0",
+        "worldPopulationDistantId": "",
+        "worldAudioBed": "ambience-oasis",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "khaybar-oasis",
+        "worldEnvPhase": "afternoon",
+        "worldEnvHour": "15.41",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "4.98",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "30.0",
+        "worldEnvVisibility": "165",
+        "worldEnvSunElevation": "30.9",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "النخيل يصغي إلى الماء",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "70.0",
+        "worldOriginTravelled": "0.4",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "true",
+        "worldGeoLat": "25.699368",
+        "worldGeoLng": "39.300004",
+        "worldGeoPrecision": "landmark",
+        "worldImportedPropsFailed": "0"
+      },
+      "graph": {
+        "found": true,
+        "count": 11,
+        "anchors": [
+          {
+            "anchorId": "lp-khaybar-palm-1",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khaybar-palm-1",
+            "position": [
+              -36,
+              1.89,
+              -14
+            ]
+          },
+          {
+            "anchorId": "lp-khaybar-palm-2",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khaybar-palm-2",
+            "position": [
+              -26,
+              2.68,
+              -2
+            ]
+          },
+          {
+            "anchorId": "lp-khaybar-donkey",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khaybar-donkey",
+            "position": [
+              -24,
+              2,
+              18
+            ]
+          },
+          {
+            "anchorId": "lp-khaybar-goat",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khaybar-goat",
+            "position": [
+              -35,
+              2.19,
+              27
+            ]
+          },
+          {
+            "anchorId": "lp-khaybar-trading-post",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khaybar-trading-post",
+            "position": [
+              -46,
+              1.59,
+              22
+            ]
+          },
+          {
+            "anchorId": "lp-khaybar-camel-lowpoly",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khaybar-camel-lowpoly",
+            "position": [
+              -23,
+              2.43,
+              -4
+            ]
+          },
+          {
+            "anchorId": "lp-khaybar-lion-far",
+            "anchorVisible": false,
+            "instanceName": "living-lp-khaybar-lion-far",
+            "position": [
+              -60,
+              1.14,
+              -50
+            ]
+          },
+          {
+            "anchorId": "lp-khaybar-oasis-palm-water",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khaybar-oasis-palm-water",
+            "position": [
+              -38,
+              1.57,
+              -22
+            ]
+          },
+          {
+            "anchorId": "lp-khaybar-palm-coconut",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khaybar-palm-coconut",
+            "position": [
+              -16,
+              1.74,
+              -34
+            ]
+          },
+          {
+            "anchorId": "lp-khaybar-pottery",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khaybar-pottery",
+            "position": [
+              -52,
+              1.34,
+              16
+            ]
+          },
+          {
+            "anchorId": "lp-khaybar-grass",
+            "anchorVisible": true,
+            "instanceName": "living-lp-khaybar-grass",
+            "position": [
+              -12,
+              1.01,
+              40
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/khaybar-oasis-overview.png",
+      "elapsedMs": 18734,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 10,
+        "glbOk": 10,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/donkey.glb",
+            "status": 200,
+            "bytes": 74836
+          },
+          {
+            "url": "/assets/3d/living-world/animals/goat.glb",
+            "status": 200,
+            "bytes": 135752
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200,
+            "bytes": 268508
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/lion-golden-far.glb",
+            "status": 200,
+            "bytes": 173136
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+            "status": 200,
+            "bytes": 308316
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+            "status": 200,
+            "bytes": 474956
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+            "status": 200,
+            "bytes": 199492
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200,
+            "bytes": 6904
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+            "status": 200,
+            "bytes": 89252
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200,
+            "bytes": 308896
+          }
+        ]
+      },
+      "population": {
+        "requested": 11,
+        "loaded": 11,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 11,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "hunayn-valley",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/camel-single.glb",
+          "status": 200,
+          "bytes": 240708
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+          "status": 200,
+          "bytes": 91468
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+          "status": 200,
+          "bytes": 379820
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/horse-rearing.glb",
+          "status": 200,
+          "bytes": 75320
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/mountain-terrain.glb",
+          "status": 200,
+          "bytes": 4558296
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+          "status": 200,
+          "bytes": 237240
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/rugged-mountain.glb",
+          "status": 200,
+          "bytes": 196492
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+          "status": 200,
+          "bytes": 5972
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "3",
+        "worldRoadLength": "294",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "hunayn-valley",
+        "worldLivingProps": "8/8",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1605",
+        "worldDetailBreakdown": "810:579:216",
+        "worldLandmarkInteractions": "8",
+        "worldLandmarkGenerated": "3",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "70.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-hunayn-valley",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "83",
+        "worldAmbientVisible": "83",
+        "worldAmbientFallbacks": "83",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "165",
+        "worldAmbientFrameMs": "53.71",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "19",
+        "worldPopulationAnimals": "64",
+        "worldPopulationDistant": "24",
+        "worldPopulationDistantId": "DISTANT_HUNAYN",
+        "worldAudioBed": "aud.bed.wind_wadi",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "hunayn-valley",
+        "worldEnvPhase": "afternoon",
+        "worldEnvHour": "15.41",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "5.15",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "31.8",
+        "worldEnvVisibility": "165",
+        "worldEnvSunElevation": "30.9",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "ماء الوادي يلمع في السكون",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "70.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "false"
+      },
+      "graph": {
+        "found": true,
+        "count": 8,
+        "anchors": [
+          {
+            "anchorId": "lp-hunayn-rock",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hunayn-rock",
+            "position": [
+              -25,
+              1.06,
+              13
+            ]
+          },
+          {
+            "anchorId": "lp-hunayn-camel-single",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hunayn-camel-single",
+            "position": [
+              -24,
+              0.05,
+              40
+            ]
+          },
+          {
+            "anchorId": "lp-hunayn-horse-chestnut",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hunayn-horse-chestnut",
+            "position": [
+              28,
+              2.58,
+              44
+            ]
+          },
+          {
+            "anchorId": "lp-hunayn-horse-rearing",
+            "anchorVisible": false,
+            "instanceName": "living-lp-hunayn-horse-rearing",
+            "position": [
+              -48,
+              1.03,
+              -30
+            ]
+          },
+          {
+            "anchorId": "lp-hunayn-mountain-terrain",
+            "anchorVisible": false,
+            "instanceName": "living-lp-hunayn-mountain-terrain",
+            "position": [
+              -58,
+              2.18,
+              -58
+            ]
+          },
+          {
+            "anchorId": "lp-hunayn-rock-singular",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hunayn-rock-singular",
+            "position": [
+              44,
+              3.08,
+              30
+            ]
+          },
+          {
+            "anchorId": "lp-hunayn-rugged-mountain",
+            "anchorVisible": false,
+            "instanceName": "living-lp-hunayn-rugged-mountain",
+            "position": [
+              58,
+              1.86,
+              -52
+            ]
+          },
+          {
+            "anchorId": "lp-hunayn-stone-piles",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hunayn-stone-piles",
+            "position": [
+              -14,
+              1.55,
+              -30
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/hunayn-valley-overview.png",
+      "elapsedMs": 19770,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 8,
+        "glbOk": 8,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200,
+            "bytes": 240708
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200,
+            "bytes": 91468
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+            "status": 200,
+            "bytes": 379820
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-rearing.glb",
+            "status": 200,
+            "bytes": 75320
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mountain-terrain.glb",
+            "status": 200,
+            "bytes": 4558296
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+            "status": 200,
+            "bytes": 237240
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rugged-mountain.glb",
+            "status": 200,
+            "bytes": 196492
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200,
+            "bytes": 5972
+          }
+        ]
+      },
+      "population": {
+        "requested": 8,
+        "loaded": 8,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 8,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "madinah-closing",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/horses/horse-foal.glb",
+          "status": 200,
+          "bytes": 85336
+        },
+        {
+          "url": "/assets/3d/living-world/nature/date-palm.glb",
+          "status": 200,
+          "bytes": 308896
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+          "status": 200,
+          "bytes": 308316
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+          "status": 200,
+          "bytes": 199492
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "3",
+        "worldRoadLength": "294",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "madinah-closing",
+        "worldLivingProps": "4/4",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1107",
+        "worldDetailBreakdown": "704:295:108",
+        "worldLandmarkInteractions": "8",
+        "worldLandmarkGenerated": "3",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "70.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-madinah-closing",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "8",
+        "worldAmbientVisible": "8",
+        "worldAmbientFallbacks": "8",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "121",
+        "worldAmbientFrameMs": "61.97",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "2",
+        "worldPopulationAnimals": "6",
+        "worldPopulationDistant": "0",
+        "worldPopulationDistantId": "",
+        "worldAudioBed": "aud.bed.wind_soft",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "madinah-closing",
+        "worldEnvPhase": "afternoon",
+        "worldEnvHour": "15.40",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "3.37",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "28.0",
+        "worldEnvVisibility": "165",
+        "worldEnvSunElevation": "30.9",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "المدينة تتنفس بهدوء",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "70.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "true",
+        "worldGeoLat": "24.466568",
+        "worldGeoLng": "39.611100",
+        "worldGeoPrecision": "city"
+      },
+      "graph": {
+        "found": true,
+        "count": 4,
+        "anchors": [
+          {
+            "anchorId": "lp-closing-palm",
+            "anchorVisible": true,
+            "instanceName": "living-lp-closing-palm",
+            "position": [
+              34,
+              1.91,
+              26
+            ]
+          },
+          {
+            "anchorId": "lp-closing-foal",
+            "anchorVisible": true,
+            "instanceName": "living-lp-closing-foal",
+            "position": [
+              -36,
+              1.6,
+              30
+            ]
+          },
+          {
+            "anchorId": "lp-closing-oasis-palm-water",
+            "anchorVisible": false,
+            "instanceName": "living-lp-closing-oasis-palm-water",
+            "position": [
+              -48,
+              1.36,
+              -36
+            ]
+          },
+          {
+            "anchorId": "lp-closing-palm-coconut",
+            "anchorVisible": true,
+            "instanceName": "living-lp-closing-palm-coconut",
+            "position": [
+              44,
+              1.88,
+              40
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/madinah-closing-overview.png",
+      "elapsedMs": 10203,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 4,
+        "glbOk": 4,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/horses/horse-foal.glb",
+            "status": 200,
+            "bytes": 85336
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+            "status": 200,
+            "bytes": 308316
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+            "status": 200,
+            "bytes": 199492
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200,
+            "bytes": 308896
+          }
+        ]
+      },
+      "population": {
+        "requested": 4,
+        "loaded": 4,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 4,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "uhud-mountain",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+          "status": 200,
+          "bytes": 237240
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+          "status": 200,
+          "bytes": 91468
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+          "status": 200,
+          "bytes": 89252
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+          "status": 200,
+          "bytes": 5972
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "4",
+        "worldRoadLength": "275",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "uhud-mountain",
+        "worldLivingProps": "4/4",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1282",
+        "worldDetailBreakdown": "753:346:183",
+        "worldLandmarkInteractions": "7",
+        "worldLandmarkGenerated": "1",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "55.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-uhud-mountain",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "51",
+        "worldAmbientVisible": "51",
+        "worldAmbientFallbacks": "51",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "246",
+        "worldAmbientFrameMs": "47.32",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "17",
+        "worldPopulationAnimals": "34",
+        "worldPopulationDistant": "24",
+        "worldPopulationDistantId": "DISTANT_UHUD",
+        "worldAudioBed": "aud.bed.wind_mountain",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "uhud-mountain",
+        "worldEnvPhase": "morning",
+        "worldEnvHour": "8.30",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "1.19",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "26.8",
+        "worldEnvVisibility": "195",
+        "worldEnvSunElevation": "32.4",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "الحرة ساكنة تحت الشمس",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "55.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "true",
+        "worldGeoLat": "24.506003",
+        "worldGeoLng": "39.612700",
+        "worldGeoPrecision": "landmark"
+      },
+      "graph": {
+        "found": true,
+        "count": 4,
+        "anchors": [
+          {
+            "anchorId": "lp-uhud-rock",
+            "anchorVisible": true,
+            "instanceName": "living-lp-uhud-rock",
+            "position": [
+              15,
+              52.44,
+              -12
+            ]
+          },
+          {
+            "anchorId": "lp-uhud-rock-singular",
+            "anchorVisible": true,
+            "instanceName": "living-lp-uhud-rock-singular",
+            "position": [
+              -24,
+              31.08,
+              8
+            ]
+          },
+          {
+            "anchorId": "lp-uhud-stone-piles",
+            "anchorVisible": true,
+            "instanceName": "living-lp-uhud-stone-piles",
+            "position": [
+              18,
+              21.2,
+              22
+            ]
+          },
+          {
+            "anchorId": "lp-uhud-grass",
+            "anchorVisible": true,
+            "instanceName": "living-lp-uhud-grass",
+            "position": [
+              -8,
+              10.36,
+              38
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/uhud-mountain-overview.png",
+      "elapsedMs": 12288,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 4,
+        "glbOk": 4,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200,
+            "bytes": 91468
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+            "status": 200,
+            "bytes": 237240
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200,
+            "bytes": 5972
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+            "status": 200,
+            "bytes": 89252
+          }
+        ]
+      },
+      "population": {
+        "requested": 4,
+        "loaded": 4,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 4,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "makkah-dwellings",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+          "status": 200,
+          "bytes": 81500
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+          "status": 200,
+          "bytes": 153600
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+          "status": 200,
+          "bytes": 6904
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "3",
+        "worldRoadLength": "294",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "makkah-dwellings",
+        "worldLivingProps": "3/3",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1107",
+        "worldDetailBreakdown": "704:295:108",
+        "worldLandmarkInteractions": "8",
+        "worldLandmarkGenerated": "3",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.01",
+        "worldPlayerZ": "70.01",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-makkah-dwellings",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "62",
+        "worldAmbientVisible": "62",
+        "worldAmbientFallbacks": "62",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "247",
+        "worldAmbientFrameMs": "67.86",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "35",
+        "worldPopulationAnimals": "27",
+        "worldPopulationDistant": "0",
+        "worldPopulationDistantId": "",
+        "worldAudioBed": "aud.bed.wind_town",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "makkah-dwellings",
+        "worldEnvPhase": "afternoon",
+        "worldEnvHour": "15.40",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "2.19",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "28.0",
+        "worldEnvVisibility": "165",
+        "worldEnvSunElevation": "30.9",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "المدينة تتنفس بهدوء",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "70.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "true",
+        "worldGeoLat": "21.421868",
+        "worldGeoLng": "39.826200",
+        "worldGeoPrecision": "city"
+      },
+      "graph": {
+        "found": true,
+        "count": 3,
+        "anchors": [
+          {
+            "anchorId": "lp-dwellings-stall-striped",
+            "anchorVisible": true,
+            "instanceName": "living-lp-dwellings-stall-striped",
+            "position": [
+              10,
+              1.03,
+              13
+            ]
+          },
+          {
+            "anchorId": "lp-dwellings-stall-carved",
+            "anchorVisible": true,
+            "instanceName": "living-lp-dwellings-stall-carved",
+            "position": [
+              -12,
+              1.05,
+              10
+            ]
+          },
+          {
+            "anchorId": "lp-dwellings-pottery",
+            "anchorVisible": true,
+            "instanceName": "living-lp-dwellings-pottery",
+            "position": [
+              -20,
+              1.62,
+              24
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/makkah-dwellings-overview.png",
+      "elapsedMs": 8592,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 3,
+        "glbOk": 3,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+            "status": 200,
+            "bytes": 81500
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+            "status": 200,
+            "bytes": 153600
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200,
+            "bytes": 6904
+          }
+        ]
+      },
+      "population": {
+        "requested": 3,
+        "loaded": 3,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 3,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "makkah-lanes",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+          "status": 200,
+          "bytes": 153600
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+          "status": 200,
+          "bytes": 81500
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+          "status": 200,
+          "bytes": 6904
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "3",
+        "worldRoadLength": "294",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "makkah-lanes",
+        "worldLivingProps": "3/3",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "1107",
+        "worldDetailBreakdown": "704:295:108",
+        "worldLandmarkInteractions": "8",
+        "worldLandmarkGenerated": "3",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "70.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready"
+      },
+      "graph": {
+        "found": true,
+        "count": 3,
+        "anchors": [
+          {
+            "anchorId": "lp-lanes-stall-striped",
+            "anchorVisible": true,
+            "instanceName": "living-lp-lanes-stall-striped",
+            "position": [
+              9,
+              1.03,
+              11
+            ]
+          },
+          {
+            "anchorId": "lp-lanes-stall-carved",
+            "anchorVisible": true,
+            "instanceName": "living-lp-lanes-stall-carved",
+            "position": [
+              -10,
+              1.14,
+              7
+            ]
+          },
+          {
+            "anchorId": "lp-lanes-pottery",
+            "anchorVisible": true,
+            "instanceName": "living-lp-lanes-pottery",
+            "position": [
+              16,
+              1.12,
+              26
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/makkah-lanes-overview.png",
+      "elapsedMs": 8710,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 3,
+        "glbOk": 3,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+            "status": 200,
+            "bytes": 81500
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+            "status": 200,
+            "bytes": 153600
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200,
+            "bytes": 6904
+          }
+        ]
+      },
+      "population": {
+        "requested": 3,
+        "loaded": 3,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 3,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    },
+    {
+      "sceneId": "hira-cave",
+      "ok": true,
+      "error": null,
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "assetResponses": [
+        {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+          "status": 200,
+          "bytes": 237240
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/mountain-terrain.glb",
+          "status": 200,
+          "bytes": 4558296
+        },
+        {
+          "url": "/assets/3d/living-world/incoming/rugged-mountain.glb",
+          "status": 200,
+          "bytes": 196492
+        }
+      ],
+      "dataset": {
+        "visual": "world-canvas",
+        "threeRuntimeState": "running",
+        "threeMotion": "full",
+        "threeGraphicsTier": "balanced",
+        "threeInView": "true",
+        "threeCanRender": "true",
+        "threePixelRatio": "1.00",
+        "threeAdaptiveScale": "1.00",
+        "threeFrameIntervalMs": "22.2",
+        "worldProfileTier": "balanced",
+        "worldProfileHandheld": "false",
+        "worldProfileTablet": "false",
+        "worldProfilePixelRatio": "1.25",
+        "worldProfileFrameIntervalMs": "22.2",
+        "worldProfileDetailScale": "1.00",
+        "worldProfileParticleScale": "1.00",
+        "worldProfileAmbientScale": "1.00",
+        "worldProfileTextureScale": "1.00",
+        "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+        "worldRoadCount": "4",
+        "worldRoadLength": "223",
+        "worldLandmarkCount": "3",
+        "worldViewpoint": "entry",
+        "worldStage": "",
+        "worldExposure": "1.15",
+        "worldImportedProps": "0/0",
+        "worldLivingScene": "hira-cave",
+        "worldLivingProps": "3/3",
+        "worldLivingPropsFailed": "0",
+        "worldDetailCount": "828",
+        "worldDetailBreakdown": "450:248:130",
+        "worldLandmarkInteractions": "7",
+        "worldLandmarkGenerated": "1",
+        "worldEntryFlight": "none",
+        "worldPlayerX": "0.00",
+        "worldPlayerZ": "40.00",
+        "worldPlayerYaw": "0.000",
+        "worldAmbientState": "ready",
+        "worldOnGround": "true",
+        "worldAudioZone": "zone-hira-mountain",
+        "worldAudioState": "running",
+        "worldPrompt": "",
+        "worldAmbientActive": "11",
+        "worldAmbientVisible": "11",
+        "worldAmbientFallbacks": "11",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "71",
+        "worldAmbientFrameMs": "107.86",
+        "worldPopulationPolicy": "anonymous-contextual",
+        "worldPopulationHumans": "1",
+        "worldPopulationAnimals": "10",
+        "worldPopulationDistant": "0",
+        "worldPopulationDistantId": "",
+        "worldAudioBed": "aud.bed.wind_dawn",
+        "worldAudioLayers": "0",
+        "worldAudioSensory": "false",
+        "worldAudioYielding": "false",
+        "worldRealismProfile": "hira-cave",
+        "worldEnvPhase": "night",
+        "worldEnvHour": "4.20",
+        "worldEnvWeather": "clear",
+        "worldEnvWind": "0.98",
+        "worldEnvWindDirection": "شمال",
+        "worldEnvTemperature": "23.0",
+        "worldEnvVisibility": "50",
+        "worldEnvSunElevation": "-26.8",
+        "worldEnvSandCurtain": "-1.0",
+        "worldVitality": "ليل الممر صافٍ وبارد",
+        "worldVitalityBirds": "0",
+        "worldVitalityDevils": "0",
+        "worldVitalityMist": "0",
+        "worldVitalityMeteor": "false",
+        "worldOriginMaxDistance": "40.0",
+        "worldOriginTravelled": "0.0",
+        "worldOriginThreshold": "4096",
+        "worldOriginRebases": "0",
+        "worldOriginX": "0.00",
+        "worldOriginZ": "0.00",
+        "worldGeoAnchored": "true",
+        "worldGeoLat": "21.457139",
+        "worldGeoLng": "39.859000",
+        "worldGeoPrecision": "landmark"
+      },
+      "graph": {
+        "found": true,
+        "count": 3,
+        "anchors": [
+          {
+            "anchorId": "lp-hira-rock-singular",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hira-rock-singular",
+            "position": [
+              -24,
+              32.2,
+              -20
+            ]
+          },
+          {
+            "anchorId": "lp-hira-mountain-terrain",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hira-mountain-terrain",
+            "position": [
+              -30,
+              18.84,
+              -30
+            ]
+          },
+          {
+            "anchorId": "lp-hira-rugged-mountain",
+            "anchorVisible": true,
+            "instanceName": "living-lp-hira-rugged-mountain",
+            "position": [
+              30,
+              17.79,
+              -38
+            ]
+          }
+        ]
+      },
+      "webgl": {
+        "canvas": [
+          132,
+          132
+        ],
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w1/shots/hira-cave-overview.png",
+      "elapsedMs": 10884,
+      "assets": {
+        "manifest": {
+          "url": "/assets/3d/living-world/manifest.json",
+          "status": 200,
+          "bytes": 44267
+        },
+        "glbRequested": 3,
+        "glbOk": 3,
+        "glbFailed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/mountain-terrain.glb",
+            "status": 200,
+            "bytes": 4558296
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+            "status": 200,
+            "bytes": 237240
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rugged-mountain.glb",
+            "status": 200,
+            "bytes": 196492
+          }
+        ]
+      },
+      "population": {
+        "requested": 3,
+        "loaded": 3,
+        "failed": 0,
+        "settled": true,
+        "propsFullyLoaded": true,
+        "instancesInSceneGraph": 3,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedRequests": 0
+      }
+    }
+  ]
+}
