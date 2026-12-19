@@ -1,0 +1,1294 @@
+{
+  "generatedAt": "2026-12-19T12:52:44.563Z",
+  "base": "http://127.0.0.1:3205",
+  "assets": [
+    {
+      "assetId": "camel-golden",
+      "file": "/assets/3d/living-world/incoming/camel-golden.glb",
+      "sha256": "e2a8ab218fb85199280bdb2a4d0b29ac1b8fb169d19fb57083d4be92bb70a181",
+      "placements": [
+        {
+          "scene": "hijrah-road",
+          "propId": "lp-hijrah-camel-golden",
+          "declaredPosition": [
+            22,
+            60
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 182196
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.218,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hijrah-road__lp-hijrah-camel-golden.png",
+          "error": null
+        },
+        {
+          "scene": "desert-camp",
+          "propId": "lp-camp-camel-golden",
+          "declaredPosition": [
+            -34,
+            8
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 182196
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.41,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/desert-camp__lp-camp-camel-golden.png",
+          "error": null
+        },
+        {
+          "scene": "tabuk-plain",
+          "propId": "lp-tabuk-camel-golden",
+          "declaredPosition": [
+            -28,
+            40
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 182196
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.129,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/tabuk-plain__lp-tabuk-camel-golden.png",
+          "error": null
+        },
+        {
+          "scene": "arafat-plain",
+          "propId": "lp-arafat-camel-golden",
+          "declaredPosition": [
+            -30,
+            44
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 182196
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            -0.025,
+            -0.277,
+            0.976
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/arafat-plain__lp-arafat-camel-golden.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "camel-single",
+      "file": "/assets/3d/living-world/incoming/camel-single.glb",
+      "sha256": "1afe181a24092a7166844271d21e0d4bc74586c9ab9dca1c53572e4a40971b48",
+      "placements": [
+        {
+          "scene": "hijrah-road",
+          "propId": "lp-hijrah-camel-single",
+          "declaredPosition": [
+            -24,
+            96
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 240708
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.152,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hijrah-road__lp-hijrah-camel-single.png",
+          "error": null
+        },
+        {
+          "scene": "khandaq-trench",
+          "propId": "lp-khandaq-camel-single",
+          "declaredPosition": [
+            -16,
+            20
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 240708
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.82,
+            0.976
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/khandaq-trench__lp-khandaq-camel-single.png",
+          "error": null
+        },
+        {
+          "scene": "tabuk-plain",
+          "propId": "lp-tabuk-camel-single",
+          "declaredPosition": [
+            24,
+            -48
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 240708
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.245,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/tabuk-plain__lp-tabuk-camel-single.png",
+          "error": null
+        },
+        {
+          "scene": "arafat-plain",
+          "propId": "lp-arafat-camel-single",
+          "declaredPosition": [
+            34,
+            48
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 240708
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.058,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/arafat-plain__lp-arafat-camel-single.png",
+          "error": null
+        },
+        {
+          "scene": "hunayn-valley",
+          "propId": "lp-hunayn-camel-single",
+          "declaredPosition": [
+            -24,
+            40
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 240708
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.234,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hunayn-valley__lp-hunayn-camel-single.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "camel-trio",
+      "file": "/assets/3d/living-world/incoming/camel-trio.glb",
+      "sha256": "1fd742da208f08187c8bdfac80900eb5ea284220d71c62aa8005f64ee58a299a",
+      "placements": [
+        {
+          "scene": "hijrah-road",
+          "propId": "lp-hijrah-camel-trio",
+          "declaredPosition": [
+            -20,
+            -40
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 1580036
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.284,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hijrah-road__lp-hijrah-camel-trio.png",
+          "error": null
+        },
+        {
+          "scene": "desert-camp",
+          "propId": "lp-camp-camel-trio",
+          "declaredPosition": [
+            42,
+            -20
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 1580036
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.167,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/desert-camp__lp-camp-camel-trio.png",
+          "error": null
+        },
+        {
+          "scene": "tabuk-plain",
+          "propId": "lp-tabuk-camel-trio",
+          "declaredPosition": [
+            -44,
+            -36
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 1580036
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.32,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/tabuk-plain__lp-tabuk-camel-trio.png",
+          "error": null
+        },
+        {
+          "scene": "arafat-plain",
+          "propId": "lp-arafat-camel-trio",
+          "declaredPosition": [
+            -48,
+            -40
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 1580036
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.621,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/arafat-plain__lp-arafat-camel-trio.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "horse-chestnut",
+      "file": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+      "sha256": "48e23f48a7308e6cbb98a743dcbeaa4cafc6310545081e3bd9c739fafb46da50",
+      "placements": [
+        {
+          "scene": "hijrah-road",
+          "propId": "lp-hijrah-horse-chestnut",
+          "declaredPosition": [
+            18,
+            -70
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 379820
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.315,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hijrah-road__lp-hijrah-horse-chestnut.png",
+          "error": null
+        },
+        {
+          "scene": "tabuk-plain",
+          "propId": "lp-tabuk-horse-chestnut",
+          "declaredPosition": [
+            40,
+            36
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 379820
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0.064,
+            -0.473,
+            0.977
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/tabuk-plain__lp-tabuk-horse-chestnut.png",
+          "error": null
+        },
+        {
+          "scene": "arafat-plain",
+          "propId": "lp-arafat-horse-chestnut",
+          "declaredPosition": [
+            48,
+            -44
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 379820
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.501,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/arafat-plain__lp-arafat-horse-chestnut.png",
+          "error": null
+        },
+        {
+          "scene": "hunayn-valley",
+          "propId": "lp-hunayn-horse-chestnut",
+          "declaredPosition": [
+            28,
+            44
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 379820
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.192,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hunayn-valley__lp-hunayn-horse-chestnut.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "horse-brown-standing",
+      "file": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+      "sha256": "aae80b9fd869d16d7e4811b7e630b9bfa739d1e046236ed8bff17e9d05e1f845",
+      "placements": [
+        {
+          "scene": "madinah-walk",
+          "propId": "lp-madinah-horse-brown",
+          "declaredPosition": [
+            -40,
+            50
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 65768
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0.08,
+            -0.316,
+            0.977
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/madinah-walk__lp-madinah-horse-brown.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "horse-piebald",
+      "file": "/assets/3d/living-world/incoming/horse-piebald.glb",
+      "sha256": "b3ade3e16e09486aad8492331cda46dee420c39d79100df27072939176081fae",
+      "placements": [
+        {
+          "scene": "madinah-walk",
+          "propId": "lp-madinah-horse-piebald",
+          "declaredPosition": [
+            40,
+            -8
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 1435692
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.267,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/madinah-walk__lp-madinah-horse-piebald.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "oasis-palm-water",
+      "file": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+      "sha256": "22c511671f93319642f6a5a001e639a0aa2aa0ee6cf67ee47fd05f48e56c175e",
+      "placements": [
+        {
+          "scene": "madinah-walk",
+          "propId": "lp-madinah-oasis-palm-water",
+          "declaredPosition": [
+            -44,
+            -8
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 308316
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            -0.07,
+            -0.3,
+            0.977
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/madinah-walk__lp-madinah-oasis-palm-water.png",
+          "error": null
+        },
+        {
+          "scene": "khaybar-oasis",
+          "propId": "lp-khaybar-oasis-palm-water",
+          "declaredPosition": [
+            -38,
+            -22
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 308316
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.29,
+            0.977
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/khaybar-oasis__lp-khaybar-oasis-palm-water.png",
+          "error": null
+        },
+        {
+          "scene": "madinah-closing",
+          "propId": "lp-closing-oasis-palm-water",
+          "declaredPosition": [
+            -48,
+            -36
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 308316
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.285,
+            0.977
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/madinah-closing__lp-closing-oasis-palm-water.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "palm-coconut",
+      "file": "/assets/3d/living-world/incoming/palm-coconut.glb",
+      "sha256": "176b1b89a6479f072d184d0fa2456f85f917778222d00d880158c6ed10c9ce8d",
+      "placements": [
+        {
+          "scene": "madinah-walk",
+          "propId": "lp-madinah-palm-coconut",
+          "declaredPosition": [
+            30,
+            -40
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 199492
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.289,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/madinah-walk__lp-madinah-palm-coconut.png",
+          "error": null
+        },
+        {
+          "scene": "khaybar-oasis",
+          "propId": "lp-khaybar-palm-coconut",
+          "declaredPosition": [
+            -16,
+            -34
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 199492
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.389,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/khaybar-oasis__lp-khaybar-palm-coconut.png",
+          "error": null
+        },
+        {
+          "scene": "madinah-closing",
+          "propId": "lp-closing-palm-coconut",
+          "declaredPosition": [
+            44,
+            40
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 199492
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.296,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/madinah-closing__lp-closing-palm-coconut.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "pottery-jars",
+      "file": "/assets/3d/living-world/incoming/pottery-jars.glb",
+      "sha256": "b3916521bec3c53fad9b89f6a11d14c3b9749d24e5a89c54f62767ea699e47ef",
+      "placements": [
+        {
+          "scene": "madinah-walk",
+          "propId": "lp-madinah-pottery",
+          "declaredPosition": [
+            26,
+            50
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 6904
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.352,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/madinah-walk__lp-madinah-pottery.png",
+          "error": null
+        },
+        {
+          "scene": "makkah-fath",
+          "propId": "lp-fath-pottery",
+          "declaredPosition": [
+            -20,
+            24
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 6904
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.256,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/makkah-fath__lp-fath-pottery.png",
+          "error": null
+        },
+        {
+          "scene": "desert-camp",
+          "propId": "lp-camp-pottery",
+          "declaredPosition": [
+            -28,
+            10
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 6904
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.393,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/desert-camp__lp-camp-pottery.png",
+          "error": null
+        },
+        {
+          "scene": "khaybar-oasis",
+          "propId": "lp-khaybar-pottery",
+          "declaredPosition": [
+            -52,
+            16
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 6904
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.358,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/khaybar-oasis__lp-khaybar-pottery.png",
+          "error": null
+        },
+        {
+          "scene": "makkah-dwellings",
+          "propId": "lp-dwellings-pottery",
+          "declaredPosition": [
+            -20,
+            24
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 6904
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.242,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/makkah-dwellings__lp-dwellings-pottery.png",
+          "error": null
+        },
+        {
+          "scene": "makkah-lanes",
+          "propId": "lp-lanes-pottery",
+          "declaredPosition": [
+            16,
+            26
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 6904
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.296,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/makkah-lanes__lp-lanes-pottery.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "mud-house-arab",
+      "file": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+      "sha256": "fd6df4a4b03db40ac2483488a1a18b55f22401b5630e48e8ef0946f32459f403",
+      "placements": [
+        {
+          "scene": "desert-camp",
+          "propId": "lp-camp-house-arab",
+          "declaredPosition": [
+            -20,
+            52
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 9476
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.212,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/desert-camp__lp-camp-house-arab.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "mud-house-square",
+      "file": "/assets/3d/living-world/incoming/mud-house-square.glb",
+      "sha256": "4ae0b554c75907f8eae252e537d062fb6295cb0786282ade499e0116b466b752",
+      "placements": [
+        {
+          "scene": "desert-camp",
+          "propId": "lp-camp-house-square",
+          "declaredPosition": [
+            24,
+            54
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 38824
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.414,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/desert-camp__lp-camp-house-square.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "rock-singular",
+      "file": "/assets/3d/living-world/incoming/rock-singular.glb",
+      "sha256": "3078e3165020a5a22c4511a6342a9ca00fa28110bc1a7fbb0d103fd8f91928ad",
+      "placements": [
+        {
+          "scene": "desert-camp",
+          "propId": "lp-camp-rock-singular",
+          "declaredPosition": [
+            -50,
+            -34
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 237240
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.384,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/desert-camp__lp-camp-rock-singular.png",
+          "error": null
+        },
+        {
+          "scene": "hunayn-valley",
+          "propId": "lp-hunayn-rock-singular",
+          "declaredPosition": [
+            44,
+            30
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 237240
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.283,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hunayn-valley__lp-hunayn-rock-singular.png",
+          "error": null
+        },
+        {
+          "scene": "uhud-mountain",
+          "propId": "lp-uhud-rock-singular",
+          "declaredPosition": [
+            -24,
+            8
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 237240
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.743,
+            0.976
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/uhud-mountain__lp-uhud-rock-singular.png",
+          "error": null
+        },
+        {
+          "scene": "hira-cave",
+          "propId": "lp-hira-rock-singular",
+          "declaredPosition": [
+            -24,
+            -20
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 237240
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.704,
+            0.976
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hira-cave__lp-hira-rock-singular.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "stone-piles",
+      "file": "/assets/3d/living-world/incoming/stone-piles.glb",
+      "sha256": "159a9fc41f4cf46bbf8e5cb433d4781aac512aa9a459de01e243f20dec513fd9",
+      "placements": [
+        {
+          "scene": "desert-camp",
+          "propId": "lp-camp-stone-piles",
+          "declaredPosition": [
+            8,
+            34
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 5972
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.34,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/desert-camp__lp-camp-stone-piles.png",
+          "error": null
+        },
+        {
+          "scene": "khandaq-trench",
+          "propId": "lp-khandaq-stone-piles",
+          "declaredPosition": [
+            20,
+            -22
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 5972
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.292,
+            0.976
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/khandaq-trench__lp-khandaq-stone-piles.png",
+          "error": null
+        },
+        {
+          "scene": "hunayn-valley",
+          "propId": "lp-hunayn-stone-piles",
+          "declaredPosition": [
+            -14,
+            -30
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 5972
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.07,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hunayn-valley__lp-hunayn-stone-piles.png",
+          "error": null
+        },
+        {
+          "scene": "uhud-mountain",
+          "propId": "lp-uhud-stone-piles",
+          "declaredPosition": [
+            18,
+            22
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 5972
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -1.155,
+            0.976
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/uhud-mountain__lp-uhud-stone-piles.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "stylized-grass",
+      "file": "/assets/3d/living-world/incoming/stylized-grass.glb",
+      "sha256": "82f6eb469aea1f90f005a6cca250cdfb9571531d3d763e0e5130b6d18f94b99a",
+      "placements": [
+        {
+          "scene": "desert-camp",
+          "propId": "lp-camp-grass",
+          "declaredPosition": [
+            -14,
+            -8
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 89252
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.65,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/desert-camp__lp-camp-grass.png",
+          "error": null
+        },
+        {
+          "scene": "khaybar-oasis",
+          "propId": "lp-khaybar-grass",
+          "declaredPosition": [
+            -12,
+            40
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 89252
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.291,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/khaybar-oasis__lp-khaybar-grass.png",
+          "error": null
+        },
+        {
+          "scene": "uhud-mountain",
+          "propId": "lp-uhud-grass",
+          "declaredPosition": [
+            -8,
+            38
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 89252
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -1.172,
+            0.976
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/uhud-mountain__lp-uhud-grass.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "mountain-terrain",
+      "file": "/assets/3d/living-world/incoming/mountain-terrain.glb",
+      "sha256": "a28b1e505e358f4242ea11ed1d5c6fb1fce6e3fd50ec62af993e7468d2a63ec2",
+      "placements": [
+        {
+          "scene": "arafat-plain",
+          "propId": "lp-arafat-mountain-terrain",
+          "declaredPosition": [
+            -62,
+            -62
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 4558296
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.116,
+            0.992
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/arafat-plain__lp-arafat-mountain-terrain.png",
+          "error": null
+        },
+        {
+          "scene": "hunayn-valley",
+          "propId": "lp-hunayn-mountain-terrain",
+          "declaredPosition": [
+            -58,
+            -58
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 4558296
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            0.021,
+            0.992
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hunayn-valley__lp-hunayn-mountain-terrain.png",
+          "error": null
+        },
+        {
+          "scene": "hira-cave",
+          "propId": "lp-hira-mountain-terrain",
+          "declaredPosition": [
+            -30,
+            -30
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 4558296
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.456,
+            0.993
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hira-cave__lp-hira-mountain-terrain.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "rugged-mountain",
+      "file": "/assets/3d/living-world/incoming/rugged-mountain.glb",
+      "sha256": "94968bc8b3f592d20cdaac9c5c5a75e7d625f0552affaa505227e90cccb2da1e",
+      "placements": [
+        {
+          "scene": "arafat-plain",
+          "propId": "lp-arafat-rugged-mountain",
+          "declaredPosition": [
+            60,
+            -60
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 196492
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.274,
+            0.991
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/arafat-plain__lp-arafat-rugged-mountain.png",
+          "error": null
+        },
+        {
+          "scene": "hunayn-valley",
+          "propId": "lp-hunayn-rugged-mountain",
+          "declaredPosition": [
+            58,
+            -52
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 196492
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.15,
+            0.991
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hunayn-valley__lp-hunayn-rugged-mountain.png",
+          "error": null
+        },
+        {
+          "scene": "hira-cave",
+          "propId": "lp-hira-rugged-mountain",
+          "declaredPosition": [
+            30,
+            -38
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 196492
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -1.17,
+            0.991
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hira-cave__lp-hira-rugged-mountain.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "lion-golden-far",
+      "file": "/assets/3d/living-world/incoming/lion-golden-far.glb",
+      "sha256": "527228160d3cb842a352ea7b5c4e23eb0330d3ef5fdd97e5d464ee81f2cbfd37",
+      "placements": [
+        {
+          "scene": "khaybar-oasis",
+          "propId": "lp-khaybar-lion-far",
+          "declaredPosition": [
+            -60,
+            -50
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 173136
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.295,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/khaybar-oasis__lp-khaybar-lion-far.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    },
+    {
+      "assetId": "horse-rearing",
+      "file": "/assets/3d/living-world/incoming/horse-rearing.glb",
+      "sha256": "a1a2803a549a3329614a9ca3d7346e80dad306f70f498e4f10ac5020314aa910",
+      "placements": [
+        {
+          "scene": "hunayn-valley",
+          "propId": "lp-hunayn-horse-rearing",
+          "declaredPosition": [
+            -48,
+            -30
+          ],
+          "http": {
+            "status": 200,
+            "bytes": 75320
+          },
+          "instancePresent": true,
+          "anchorVisible": true,
+          "inFrame": true,
+          "ndc": [
+            0,
+            -0.14,
+            0.975
+          ],
+          "shot": "docs/evidence/world-living-20261219/w1/shots/hunayn-valley__lp-hunayn-horse-rearing.png",
+          "error": null
+        }
+      ],
+      "appearedEverywhere": true
+    }
+  ]
+}
