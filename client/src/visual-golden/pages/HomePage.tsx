@@ -1,4 +1,12 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { Link, useLocation } from "wouter";
 import {
   ArrowLeft,
@@ -151,6 +159,55 @@ const decks: { id: DeckView; ar: string; en: string }[] = [
   { id: "ledger", ar: "سجلّي", en: "Journal" },
 ];
 
+type HomeLight = {
+  key: string;
+  ar: string;
+  en: string;
+  x: number;
+  y: number;
+  wash: string;
+  glow: string;
+  opacity: number;
+};
+
+/** Ambient light derived from the visitor's local clock — decorative only. */
+function homeLightAt(hour: number): HomeLight {
+  if (hour >= 5 && hour < 8) {
+    return {
+      key: "fajr", ar: "إضاءة الفجر", en: "First light",
+      x: 82, y: 70, wash: "rgba(214, 146, 112, 0.20)", glow: "rgba(255, 194, 138, 0.36)", opacity: 0.9,
+    };
+  }
+  if (hour >= 8 && hour < 12) {
+    return {
+      key: "morning", ar: "إضاءة الصباح", en: "Morning light",
+      x: 74, y: 52, wash: "rgba(236, 196, 124, 0.16)", glow: "rgba(255, 224, 165, 0.30)", opacity: 0.78,
+    };
+  }
+  if (hour >= 12 && hour < 16) {
+    return {
+      key: "noon", ar: "إضاءة الظهيرة", en: "Midday light",
+      x: 64, y: 32, wash: "rgba(245, 226, 168, 0.12)", glow: "rgba(255, 243, 205, 0.24)", opacity: 0.7,
+    };
+  }
+  if (hour >= 16 && hour < 19) {
+    return {
+      key: "asr", ar: "إضاءة العصر", en: "Afternoon light",
+      x: 54, y: 58, wash: "rgba(232, 168, 104, 0.18)", glow: "rgba(255, 206, 138, 0.32)", opacity: 0.84,
+    };
+  }
+  if (hour >= 19 && hour < 21) {
+    return {
+      key: "maghrib", ar: "إضاءة الغروب", en: "Evening light",
+      x: 44, y: 74, wash: "rgba(196, 112, 88, 0.20)", glow: "rgba(255, 168, 112, 0.34)", opacity: 0.88,
+    };
+  }
+  return {
+    key: "night", ar: "إضاءة الليل", en: "Night light",
+    x: 30, y: 82, wash: "rgba(74, 104, 156, 0.18)", glow: "rgba(146, 178, 226, 0.22)", opacity: 0.82,
+  };
+}
+
 export function HomePage() {
   const [mode, setMode] = useState<ViewMode>("cards");
   const [deck, setDeck] = useState<DeckView>("home");
@@ -158,6 +215,17 @@ export function HomePage() {
   const [heroQ, setHeroQ] = useState("");
   const [chapters, setChapters] = useState<QuranChapter[]>([]);
   const [daily, setDaily] = useState<DailyVerse | null>(null);
+  const [now, setNow] = useState(() => new Date());
+  const gatewayRef = useRef<HTMLElement>(null);
+  const parallaxFrame = useRef(0);
+  const light = useMemo(() => homeLightAt(now.getHours()), [now]);
+  const lightStyle = {
+    "--home-light-x": `${light.x}%`,
+    "--home-light-y": `${light.y}%`,
+    "--home-light-wash": light.wash,
+    "--home-light-glow": light.glow,
+    "--home-light-opacity": light.opacity,
+  } as CSSProperties;
   // Live reciter count from the governed provider — null until proven, never
   // a sample statistic. Failure keeps the honest "provider unavailable" state.
   const [reciterCount, setReciterCount] = useState<number | null>(null);
@@ -221,6 +289,35 @@ export function HomePage() {
       controller.abort();
     };
   }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => () => cancelAnimationFrame(parallaxFrame.current), []);
+
+  const onGatewayPointerMove = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = gatewayRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+    cancelAnimationFrame(parallaxFrame.current);
+    parallaxFrame.current = requestAnimationFrame(() => {
+      el.style.setProperty("--home-parallax-x", `${x.toFixed(2)}px`);
+      el.style.setProperty("--home-parallax-y", `${y.toFixed(2)}px`);
+    });
+  };
+
+  const resetGatewayParallax = () => {
+    const el = gatewayRef.current;
+    if (!el) return;
+    cancelAnimationFrame(parallaxFrame.current);
+    el.style.setProperty("--home-parallax-x", "0px");
+    el.style.setProperty("--home-parallax-y", "0px");
+  };
 
   // The home is one contained workspace: it must occupy exactly the space the
   // shell leaves between the rendered header, language notice and footer.
@@ -325,8 +422,13 @@ export function HomePage() {
         {/* The gateway: identity, entrance actions and the live registry ticker
             share one framed block rather than a full-height standalone hero. */}
         <section
+          ref={gatewayRef}
           className={`${styles.block} ${styles.gateway}`}
           data-visual="home-gateway"
+          data-light={light.key}
+          style={lightStyle}
+          onPointerMove={onGatewayPointerMove}
+          onPointerLeave={resetGatewayParallax}
           dir="rtl"
           lang="ar"
           aria-labelledby="home-hero-title"
@@ -338,6 +440,10 @@ export function HomePage() {
               card or control. The span is a measurement seat only. */}
           <span className={styles.aneesSeat} data-anees-park="" aria-hidden="true" />
           <div className={styles.gatewayVeil} aria-hidden />
+          <div className={styles.gatewayLight} data-light={light.key}>
+            <span className={styles.gatewayLightOrb} aria-hidden="true" />
+            <span>{lang === "ar" ? light.ar : light.en}</span>
+          </div>
           <div className={styles.gatewayCopy}>
             <p className={styles.gatewayKicker}>
               <span className={styles.gatewayRule} aria-hidden />
@@ -549,7 +655,7 @@ export function HomePage() {
             {mode === "cards" ? (
               <nav className={styles.wingRail} aria-label={lang === "ar" ? "أجنحة المعرفة" : "Knowledge wings"}>
                 {gateways.map((g, i) => (
-                  <Link key={g.to} href={g.to} className={styles.wingTile}>
+                  <Link key={g.to} href={g.to} className={styles.wingTile} data-accent={g.color}>
                     <img src={g.img} alt="" />
                     <span className={styles.wingShade} aria-hidden="true" />
                     <span className={styles.wingIndex}>
@@ -568,7 +674,7 @@ export function HomePage() {
             {mode === "panorama" ? (
               <div className={`${styles.wingRail} ${styles.wingRailScroll}`}>
                 {gateways.map((g, i) => (
-                  <Link key={g.to} href={g.to} className={`${styles.wingTile} ${styles.wingTileWide}`}>
+                  <Link key={g.to} href={g.to} className={`${styles.wingTile} ${styles.wingTileWide}`} data-accent={g.color}>
                     <img src={g.img} alt="" />
                     <span className={styles.wingShade} aria-hidden="true" />
                     <span className={styles.wingIndex}>
@@ -589,7 +695,7 @@ export function HomePage() {
                 {gateways.map((g, i) => (
                   <li key={g.to} className={styles.pathStep}>
                     <span className={styles.pathNum}>{i + 1}</span>
-                    <Link href={g.to} className={styles.pathCard}>
+                    <Link href={g.to} className={styles.pathCard} data-accent={g.color}>
                       <img src={g.img} alt="" />
                       <span className={styles.pathShade} aria-hidden="true" />
                       <span className={styles.pathName}>{lang === "ar" ? g.title : g.en}</span>
