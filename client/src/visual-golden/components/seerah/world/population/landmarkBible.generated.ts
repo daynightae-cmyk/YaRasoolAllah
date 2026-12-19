@@ -2209,7 +2209,7 @@ export const LANDMARK_BIBLE: LandmarkBibleEntry[] = [
     "id": "lm-hijrah-quba",
     "index": 48,
     "sceneId": "hijrah-road",
-    "nameAr": "م躲避 القبة",
+    "nameAr": "مشارف قباء",
     "kind": "waypoint-cairn",
     "kindLabel": "hijrah-road",
     "x": -10,

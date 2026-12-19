@@ -66,7 +66,7 @@ const NAMES = {
   // hijrah
   "lm-hijrah-start": "منطلق درب الهجرة",
   "lm-hijrah-rest": "استراحة درب الهجرة",
-  "lm-hijrah-quba": "م躲避 القبة",
+  "lm-hijrah-quba": "مشارف قباء",
   "lm-hijrah-grove-north": "نخيل الهجرة الشمالي",
   "lm-hijrah-grove-south": "نخيل الهجرة الجنوبي",
   // khaybar

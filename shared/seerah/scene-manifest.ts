@@ -246,6 +246,13 @@ const livingPropSchema = z
       "arabian-market",
       "desert-rock-formation",
       "market-stall-striped",
+      // W8 badr-valley settlement/livestock props (manifest-declared inventory
+      // assets; the Badr manifest wires them to real placements).
+      "camel-single",
+      "horse-brown-standing",
+      "horse-chestnut",
+      "horse-piebald",
+      "horse-rearing",
     ]),
     position: vec3Schema,
     yaw: z.number().optional(),

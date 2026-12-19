@@ -1,0 +1,5632 @@
+{
+  "capturedAt": "2026-12-19T15:26:06.837Z",
+  "sourceSha": "46667517f4aa1f0171e979a93b6c0a83128d5cf6",
+  "manifestVersion": 1,
+  "totals": {
+    "glbFilesOnDisk": 37,
+    "shippedAssets": 35,
+    "stagingCopies": 2,
+    "unknownFiles": 0,
+    "techValid": 34,
+    "techInvalid": 1,
+    "quarantinedAssets": 1,
+    "visualFitPass": 35,
+    "visualNotReviewed": 0,
+    "placementsRegistered": 140,
+    "declaredPairs": 135,
+    "placedPairs": 128
+  },
+  "files": [
+    {
+      "path": "animals/camel-dromedary.glb",
+      "bytes": 92940,
+      "sha256": "851dba8b5e65fc8c601fbcd4ed5b35a86713359691bbe995eb715e328aaaee36",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 5923,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -27239,
+        "boundsMaxY": 27239
+      }
+    },
+    {
+      "path": "animals/donkey.glb",
+      "bytes": 74836,
+      "sha256": "946f321af5bc6af414dcd18d99da4ac4b049183263f8713a05ebec7c3c38fbf7",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 4977,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -23922,
+        "boundsMaxY": 23922
+      }
+    },
+    {
+      "path": "animals/goat.glb",
+      "bytes": 135752,
+      "sha256": "e479a9d59a2a62cab960c90dec5a9254c2ea0b5efe9bc5b68d5688f6ba8eb578",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 9316,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -27111,
+        "boundsMaxY": 27111
+      }
+    },
+    {
+      "path": "animals/sheep.glb",
+      "bytes": 85072,
+      "sha256": "22d6f679f7c58378418bf7d011c89a4c202379df0a42017c0eae1bd2cc958702",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 6637,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -27499,
+        "boundsMaxY": 27499
+      }
+    },
+    {
+      "path": "horses/arabian-horse.glb",
+      "bytes": 104912,
+      "sha256": "2c1554d69d34981fe09d4d2d0582a934a9319faebe4cd6fdf338a488c851e40f",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 8028,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -27963,
+        "boundsMaxY": 27963
+      }
+    },
+    {
+      "path": "horses/horse-foal.glb",
+      "bytes": 85336,
+      "sha256": "b32282aab28ecf5acd512fd586683142017ff12c9ea5e139023e2d6a13a772d7",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 8264,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -31743,
+        "boundsMaxY": 31743
+      }
+    },
+    {
+      "path": "incoming/arabian-market.glb",
+      "bytes": 592392,
+      "sha256": "040bf76241e098ae1907670ab583478879b4eef4638dac21aef8e70cd32079bf",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 10968,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 36,
+        "materials": 6,
+        "images": 15,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -32767,
+        "boundsMaxY": 32767
+      }
+    },
+    {
+      "path": "incoming/bedouin-tent.glb",
+      "bytes": 399104,
+      "sha256": "4bce4ed73120afd135b50e3d3e2510c0f92d90b104201b67b3bced781cf40d6f",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 5554,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 5,
+        "images": 15,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -10597,
+        "boundsMaxY": 10597
+      }
+    },
+    {
+      "path": "incoming/black-horse.glb",
+      "bytes": 233904,
+      "sha256": "e702b1e1264e8e1c543dcfb1fb8f3c3a54158c73fc7ff759e5f7dda1a45ffc70",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 14279,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -28711,
+        "boundsMaxY": 28711
+      }
+    },
+    {
+      "path": "incoming/camel-dromedary-lowpoly.glb",
+      "bytes": 268508,
+      "sha256": "b6444127d4c0175ea993f222b48ee19433cb6d1c81ad5aece8a4f136e23dcdc5",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 14742,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -28535,
+        "boundsMaxY": 28535
+      }
+    },
+    {
+      "path": "incoming/camel-golden.glb",
+      "bytes": 182196,
+      "sha256": "e2a8ab218fb85199280bdb2a4d0b29ac1b8fb169d19fb57083d4be92bb70a181",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 7450,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -27559,
+        "boundsMaxY": 27559
+      }
+    },
+    {
+      "path": "incoming/camel-single.glb",
+      "bytes": 240708,
+      "sha256": "1afe181a24092a7166844271d21e0d4bc74586c9ab9dca1c53572e4a40971b48",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 10394,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 4,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -26375,
+        "boundsMaxY": 26375
+      }
+    },
+    {
+      "path": "incoming/camel-trio.glb",
+      "bytes": 1580036,
+      "sha256": "1fd742da208f08187c8bdfac80900eb5ea284220d71c62aa8005f64ee58a299a",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 109902,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -29955,
+        "boundsMaxY": 29955
+      }
+    },
+    {
+      "path": "incoming/desert-rock-formation.glb",
+      "bytes": 91468,
+      "sha256": "24977a6a6cc34f43ee19bb5c15097a3a2ba05b3549a760bccc1abf73606b9cd4",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 3221,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -23630,
+        "boundsMaxY": 23630
+      }
+    },
+    {
+      "path": "incoming/horse-brown-standing.glb",
+      "bytes": 65768,
+      "sha256": "aae80b9fd869d16d7e4811b7e630b9bfa739d1e046236ed8bff17e9d05e1f845",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 2148,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 2,
+        "materials": 2,
+        "images": 2,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -19990,
+        "boundsMaxY": 19990
+      }
+    },
+    {
+      "path": "incoming/horse-chestnut.glb",
+      "bytes": 379820,
+      "sha256": "48e23f48a7308e6cbb98a743dcbeaa4cafc6310545081e3bd9c739fafb46da50",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 22546,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -28519,
+        "boundsMaxY": 28519
+      }
+    },
+    {
+      "path": "incoming/horse-piebald.glb",
+      "bytes": 1435692,
+      "sha256": "b3ade3e16e09486aad8492331cda46dee420c39d79100df27072939176081fae",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 93702,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 4,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -32767,
+        "boundsMaxY": 32767
+      }
+    },
+    {
+      "path": "incoming/horse-rearing.glb",
+      "bytes": 75320,
+      "sha256": "a1a2803a549a3329614a9ca3d7346e80dad306f70f498e4f10ac5020314aa910",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 3402,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -27335,
+        "boundsMaxY": 27335
+      }
+    },
+    {
+      "path": "incoming/horse-trot.glb",
+      "bytes": 299580,
+      "sha256": "f663a7be49ce780777175b2c8b3981ab3cd3e8c2e187dc13574f15afded03545",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 164,
+        "containerWalkOk": false,
+        "containerWalkError": "Offset is outside the bounds of the DataView",
+        "triangles": 2100,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 2,
+        "materials": 2,
+        "images": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -8477,
+        "boundsMaxY": 16213
+      }
+    },
+    {
+      "path": "incoming/lion-golden-far.glb",
+      "bytes": 173136,
+      "sha256": "527228160d3cb842a352ea7b5c4e23eb0330d3ef5fdd97e5d464ee81f2cbfd37",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 6716,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -23214,
+        "boundsMaxY": 23214
+      }
+    },
+    {
+      "path": "incoming/market-stall-carved.glb",
+      "bytes": 81500,
+      "sha256": "675109530c982e93a901c738a3246431db06f9a6e71490507c84c65eb0f4d253",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 2752,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -31931,
+        "boundsMaxY": 31931
+      }
+    },
+    {
+      "path": "incoming/market-stall-striped.glb",
+      "bytes": 153600,
+      "sha256": "4edf4548797fcd20788a744ca1be9a74dd2c74c2b43fac335447bc9d988ab027",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 7584,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -28847,
+        "boundsMaxY": 28847
+      }
+    },
+    {
+      "path": "incoming/mountain-terrain.glb",
+      "bytes": 4558296,
+      "sha256": "a28b1e505e358f4242ea11ed1d5c6fb1fce6e3fd50ec62af993e7468d2a63ec2",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 367902,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 2,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -32767,
+        "boundsMaxY": 32767
+      }
+    },
+    {
+      "path": "incoming/mud-house-arab.glb",
+      "bytes": 9476,
+      "sha256": "fd6df4a4b03db40ac2483488a1a18b55f22401b5630e48e8ef0946f32459f403",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 739,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -29019,
+        "boundsMaxY": 29019
+      }
+    },
+    {
+      "path": "incoming/mud-house-square.glb",
+      "bytes": 38824,
+      "sha256": "4ae0b554c75907f8eae252e537d062fb6295cb0786282ade499e0116b466b752",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 3524,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 3,
+        "images": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -18298,
+        "boundsMaxY": 18298
+      }
+    },
+    {
+      "path": "incoming/oasis-palm-water.glb",
+      "bytes": 308316,
+      "sha256": "22c511671f93319642f6a5a001e639a0aa2aa0ee6cf67ee47fd05f48e56c175e",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 19536,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -8172,
+        "boundsMaxY": 8172
+      }
+    },
+    {
+      "path": "incoming/oasis-trading-post.glb",
+      "bytes": 474956,
+      "sha256": "7e4fd573b91e2c276bf4a1ffeba477641e67dbb0e2f7ab948970570cbce3e84d",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 23894,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -32767,
+        "boundsMaxY": 32767
+      }
+    },
+    {
+      "path": "incoming/palm-coconut.glb",
+      "bytes": 199492,
+      "sha256": "176b1b89a6479f072d184d0fa2456f85f917778222d00d880158c6ed10c9ce8d",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 7218,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -29819,
+        "boundsMaxY": 29819
+      }
+    },
+    {
+      "path": "incoming/pottery-jars.glb",
+      "bytes": 6904,
+      "sha256": "b3916521bec3c53fad9b89f6a11d14c3b9749d24e5a89c54f62767ea699e47ef",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 681,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -32767,
+        "boundsMaxY": 32767
+      }
+    },
+    {
+      "path": "incoming/rock-singular.glb",
+      "bytes": 237240,
+      "sha256": "3078e3165020a5a22c4511a6342a9ca00fa28110bc1a7fbb0d103fd8f91928ad",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 14768,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 3,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -11781,
+        "boundsMaxY": 11781
+      }
+    },
+    {
+      "path": "incoming/rugged-mountain.glb",
+      "bytes": 196492,
+      "sha256": "94968bc8b3f592d20cdaac9c5c5a75e7d625f0552affaa505227e90cccb2da1e",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 5310,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 4,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -4100,
+        "boundsMaxY": 4100
+      }
+    },
+    {
+      "path": "incoming/stone-piles.glb",
+      "bytes": 5972,
+      "sha256": "159a9fc41f4cf46bbf8e5cb433d4781aac512aa9a459de01e243f20dec513fd9",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 312,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 0,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -7092,
+        "boundsMaxY": 7092
+      }
+    },
+    {
+      "path": "incoming/stylized-grass.glb",
+      "bytes": 89252,
+      "sha256": "82f6eb469aea1f90f005a6cca250cdfb9571531d3d763e0e5130b6d18f94b99a",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 182,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -5476,
+        "boundsMaxY": 5476
+      }
+    },
+    {
+      "path": "incoming/_sanitized/mud-house-arab.glb",
+      "bytes": 52848,
+      "sha256": "8703fffc2543b831d34959007d48cb984f52e88a6ca544f4ec3a3a30e1e161fe",
+      "classification": "staging-copy",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 750,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 0,
+        "extensionsRequired": [],
+        "boundsMinY": -1.0280485,
+        "boundsMaxY": 1.0252571
+      }
+    },
+    {
+      "path": "incoming/_sanitized/mud-house-square.glb",
+      "bytes": 365652,
+      "sha256": "bc0ff4bf998a98c40a5564792fadb0ceefcdea2625246aece868b34eba8749b2",
+      "classification": "staging-copy",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 6183,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 6,
+        "images": 0,
+        "extensionsRequired": [],
+        "boundsMinY": -0.2702007,
+        "boundsMaxY": 3.2423966
+      }
+    },
+    {
+      "path": "landmarks/kaaba-sanctuary.glb",
+      "bytes": 271404,
+      "sha256": "f7c625c4e03c2b53190544bc2d9f18e2d1b02695f519f0ad6b724a02b5fe59ad",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 4030,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 4,
+        "images": 4,
+        "extensionsRequired": [],
+        "boundsMinY": 0,
+        "boundsMaxY": 10.02511
+      }
+    },
+    {
+      "path": "nature/date-palm.glb",
+      "bytes": 308896,
+      "sha256": "72e014feb9b202970860a663c098ec49705f3eb5c9fb710fee917c695ce3b82b",
+      "classification": "shipped",
+      "structure": {
+        "ok": true,
+        "version": 2,
+        "headerLengthDelta": 0,
+        "containerWalkOk": true,
+        "triangles": 27875,
+        "animations": 0,
+        "skins": 0,
+        "meshes": 1,
+        "materials": 1,
+        "images": 1,
+        "extensionsRequired": [
+          "EXT_meshopt_compression",
+          "EXT_texture_webp",
+          "KHR_mesh_quantization"
+        ],
+        "boundsMinY": -32767,
+        "boundsMaxY": 32767
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "arabian-horse",
+      "file": "/assets/3d/living-world/horses/arabian-horse.glb",
+      "recordedSha256": "2c1554d69d34981fe09d4d2d0582a934a9319faebe4cd6fdf338a488c851e40f",
+      "actualSha256": "2c1554d69d34981fe09d4d2d0582a934a9319faebe4cd6fdf338a488c851e40f",
+      "hashMatch": true,
+      "bytesRecorded": 104912,
+      "bytesActual": 104912,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "P0-08 staging contract (predates the 20261216 import viewer audit)",
+        "evidence": [
+          "artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md",
+          "scripts/world-assets.test.ts (staging triangle parity gate)"
+        ],
+        "notes": "Generated (NVIDIA TRELLIS) staging prop; visually reviewed in the P0-08 phase and re-gated by the triangle-parity contract test."
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "hijrah-road",
+        "madinah-walk",
+        "badr-valley",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "hijrah-road",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 1.6
+    },
+    {
+      "id": "arabian-market",
+      "file": "/assets/3d/living-world/incoming/arabian-market.glb",
+      "recordedSha256": "040bf76241e098ae1907670ab583478879b4eef4638dac21aef8e70cd32079bf",
+      "actualSha256": "040bf76241e098ae1907670ab583478879b4eef4638dac21aef8e70cd32079bf",
+      "hashMatch": true,
+      "bytesRecorded": 592392,
+      "bytesActual": 592392,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-010)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-010-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-010-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-010-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "madinah-walk"
+      ],
+      "placedScenes": [
+        "madinah-walk"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 1.9
+    },
+    {
+      "id": "bedouin-tent",
+      "file": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+      "recordedSha256": "4bce4ed73120afd135b50e3d3e2510c0f92d90b104201b67b3bced781cf40d6f",
+      "actualSha256": "4bce4ed73120afd135b50e3d3e2510c0f92d90b104201b67b3bced781cf40d6f",
+      "hashMatch": true,
+      "bytesRecorded": 399104,
+      "bytesActual": 399104,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-046)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-046-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-046-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-046-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "badr-valley",
+        "khandaq-trench",
+        "hijrah-road",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "badr-valley",
+        "desert-camp",
+        "hijrah-road",
+        "khandaq-trench",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 2.6
+    },
+    {
+      "id": "black-horse",
+      "file": "/assets/3d/living-world/incoming/black-horse.glb",
+      "recordedSha256": "e702b1e1264e8e1c543dcfb1fb8f3c3a54158c73fc7ff759e5f7dda1a45ffc70",
+      "actualSha256": "e702b1e1264e8e1c543dcfb1fb8f3c3a54158c73fc7ff759e5f7dda1a45ffc70",
+      "hashMatch": true,
+      "bytesRecorded": 233904,
+      "bytesActual": 233904,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-025)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-025-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-025-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-025-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "madinah-walk",
+        "hijrah-road",
+        "tabuk-plain"
+      ],
+      "placedScenes": [
+        "hijrah-road",
+        "madinah-walk",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 1.65
+    },
+    {
+      "id": "camel-dromedary",
+      "file": "/assets/3d/living-world/animals/camel-dromedary.glb",
+      "recordedSha256": "851dba8b5e65fc8c601fbcd4ed5b35a86713359691bbe995eb715e328aaaee36",
+      "actualSha256": "851dba8b5e65fc8c601fbcd4ed5b35a86713359691bbe995eb715e328aaaee36",
+      "hashMatch": true,
+      "bytesRecorded": 92940,
+      "bytesActual": 92940,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "P0-08 staging contract (predates the 20261216 import viewer audit)",
+        "evidence": [
+          "artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md",
+          "scripts/world-assets.test.ts (staging triangle parity gate)"
+        ],
+        "notes": "Generated (NVIDIA TRELLIS) staging prop; visually reviewed in the P0-08 phase and re-gated by the triangle-parity contract test."
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "hijrah-road",
+        "badr-valley",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "desert-camp",
+        "hijrah-road",
+        "makkah-fath"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 2.2
+    },
+    {
+      "id": "camel-dromedary-lowpoly",
+      "file": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+      "recordedSha256": "b6444127d4c0175ea993f222b48ee19433cb6d1c81ad5aece8a4f136e23dcdc5",
+      "actualSha256": "b6444127d4c0175ea993f222b48ee19433cb6d1c81ad5aece8a4f136e23dcdc5",
+      "hashMatch": true,
+      "bytesRecorded": 268508,
+      "bytesActual": 268508,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-031)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-031-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-031-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-031-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "badr-valley",
+        "hijrah-road",
+        "khaybar-oasis",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "badr-valley",
+        "desert-camp",
+        "hijrah-road",
+        "khaybar-oasis",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 1.85
+    },
+    {
+      "id": "camel-golden",
+      "file": "/assets/3d/living-world/incoming/camel-golden.glb",
+      "recordedSha256": "e2a8ab218fb85199280bdb2a4d0b29ac1b8fb169d19fb57083d4be92bb70a181",
+      "actualSha256": "e2a8ab218fb85199280bdb2a4d0b29ac1b8fb169d19fb57083d4be92bb70a181",
+      "hashMatch": true,
+      "bytesRecorded": 182196,
+      "bytesActual": 182196,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-023)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-023-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-023-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-023-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "hijrah-road",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "desert-camp",
+        "hijrah-road",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 2
+    },
+    {
+      "id": "camel-single",
+      "file": "/assets/3d/living-world/incoming/camel-single.glb",
+      "recordedSha256": "1afe181a24092a7166844271d21e0d4bc74586c9ab9dca1c53572e4a40971b48",
+      "actualSha256": "1afe181a24092a7166844271d21e0d4bc74586c9ab9dca1c53572e4a40971b48",
+      "hashMatch": true,
+      "bytesRecorded": 240708,
+      "bytesActual": 240708,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-013)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-013-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-013-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-013-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "badr-valley",
+        "hijrah-road",
+        "hunayn-valley",
+        "tabuk-plain",
+        "arafat-plain",
+        "khandaq-trench"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "badr-valley",
+        "desert-camp",
+        "hijrah-road",
+        "hunayn-valley",
+        "khandaq-trench",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 2
+    },
+    {
+      "id": "camel-trio",
+      "file": "/assets/3d/living-world/incoming/camel-trio.glb",
+      "recordedSha256": "1fd742da208f08187c8bdfac80900eb5ea284220d71c62aa8005f64ee58a299a",
+      "actualSha256": "1fd742da208f08187c8bdfac80900eb5ea284220d71c62aa8005f64ee58a299a",
+      "hashMatch": true,
+      "bytesRecorded": 1580036,
+      "bytesActual": 1580036,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-012)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-012-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-012-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-012-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "hijrah-road",
+        "arafat-plain",
+        "tabuk-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "desert-camp",
+        "hijrah-road",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 2.1
+    },
+    {
+      "id": "date-palm",
+      "file": "/assets/3d/living-world/nature/date-palm.glb",
+      "recordedSha256": "72e014feb9b202970860a663c098ec49705f3eb5c9fb710fee917c695ce3b82b",
+      "actualSha256": "72e014feb9b202970860a663c098ec49705f3eb5c9fb710fee917c695ce3b82b",
+      "hashMatch": true,
+      "bytesRecorded": 308896,
+      "bytesActual": 308896,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "P0-08 staging contract (predates the 20261216 import viewer audit)",
+        "evidence": [
+          "artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md",
+          "scripts/world-assets.test.ts (staging triangle parity gate)"
+        ],
+        "notes": "Generated (NVIDIA TRELLIS) staging prop; visually reviewed in the P0-08 phase and re-gated by the triangle-parity contract test."
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "hijrah-road",
+        "khaybar-oasis",
+        "madinah-walk",
+        "madinah-closing"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "hijrah-road",
+        "khaybar-oasis",
+        "madinah-closing",
+        "madinah-walk"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 7
+    },
+    {
+      "id": "desert-rock-formation",
+      "file": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+      "recordedSha256": "24977a6a6cc34f43ee19bb5c15097a3a2ba05b3549a760bccc1abf73606b9cd4",
+      "actualSha256": "24977a6a6cc34f43ee19bb5c15097a3a2ba05b3549a760bccc1abf73606b9cd4",
+      "hashMatch": true,
+      "bytesRecorded": 91468,
+      "bytesActual": 91468,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-017)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-017-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-017-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-017-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "badr-valley",
+        "uhud-mountain",
+        "hunayn-valley"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "desert-camp",
+        "hunayn-valley",
+        "uhud-mountain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 2.6
+    },
+    {
+      "id": "donkey",
+      "file": "/assets/3d/living-world/animals/donkey.glb",
+      "recordedSha256": "946f321af5bc6af414dcd18d99da4ac4b049183263f8713a05ebec7c3c38fbf7",
+      "actualSha256": "946f321af5bc6af414dcd18d99da4ac4b049183263f8713a05ebec7c3c38fbf7",
+      "hashMatch": true,
+      "bytesRecorded": 74836,
+      "bytesActual": 74836,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "P0-08 staging contract (predates the 20261216 import viewer audit)",
+        "evidence": [
+          "artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md",
+          "scripts/world-assets.test.ts (staging triangle parity gate)"
+        ],
+        "notes": "Generated (NVIDIA TRELLIS) staging prop; visually reviewed in the P0-08 phase and re-gated by the triangle-parity contract test."
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "khaybar-oasis",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "khaybar-oasis",
+        "makkah-fath"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 1.3
+    },
+    {
+      "id": "goat",
+      "file": "/assets/3d/living-world/animals/goat.glb",
+      "recordedSha256": "e479a9d59a2a62cab960c90dec5a9254c2ea0b5efe9bc5b68d5688f6ba8eb578",
+      "actualSha256": "e479a9d59a2a62cab960c90dec5a9254c2ea0b5efe9bc5b68d5688f6ba8eb578",
+      "hashMatch": true,
+      "bytesRecorded": 135752,
+      "bytesActual": 135752,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "P0-08 staging contract (predates the 20261216 import viewer audit)",
+        "evidence": [
+          "artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md",
+          "scripts/world-assets.test.ts (staging triangle parity gate)"
+        ],
+        "notes": "Generated (NVIDIA TRELLIS) staging prop; visually reviewed in the P0-08 phase and re-gated by the triangle-parity contract test."
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "khaybar-oasis",
+        "arafat-plain",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "desert-camp",
+        "khaybar-oasis",
+        "makkah-fath"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 0.8
+    },
+    {
+      "id": "horse-brown-standing",
+      "file": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+      "recordedSha256": "aae80b9fd869d16d7e4811b7e630b9bfa739d1e046236ed8bff17e9d05e1f845",
+      "actualSha256": "aae80b9fd869d16d7e4811b7e630b9bfa739d1e046236ed8bff17e9d05e1f845",
+      "hashMatch": true,
+      "bytesRecorded": 65768,
+      "bytesActual": 65768,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-027)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-027-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-027-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-027-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "badr-valley",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 1.65
+    },
+    {
+      "id": "horse-chestnut",
+      "file": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+      "recordedSha256": "48e23f48a7308e6cbb98a743dcbeaa4cafc6310545081e3bd9c739fafb46da50",
+      "actualSha256": "48e23f48a7308e6cbb98a743dcbeaa4cafc6310545081e3bd9c739fafb46da50",
+      "hashMatch": true,
+      "bytesRecorded": 379820,
+      "bytesActual": 379820,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-015)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-015-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-015-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-015-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "badr-valley",
+        "hijrah-road",
+        "hunayn-valley",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "badr-valley",
+        "hijrah-road",
+        "hunayn-valley",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 1.7
+    },
+    {
+      "id": "horse-foal",
+      "file": "/assets/3d/living-world/horses/horse-foal.glb",
+      "recordedSha256": "b32282aab28ecf5acd512fd586683142017ff12c9ea5e139023e2d6a13a772d7",
+      "actualSha256": "b32282aab28ecf5acd512fd586683142017ff12c9ea5e139023e2d6a13a772d7",
+      "hashMatch": true,
+      "bytesRecorded": 85336,
+      "bytesActual": 85336,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "P0-08 staging contract (predates the 20261216 import viewer audit)",
+        "evidence": [
+          "artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md",
+          "scripts/world-assets.test.ts (staging triangle parity gate)"
+        ],
+        "notes": "Generated (NVIDIA TRELLIS) staging prop; visually reviewed in the P0-08 phase and re-gated by the triangle-parity contract test."
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "madinah-closing"
+      ],
+      "placedScenes": [
+        "madinah-closing"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 1
+    },
+    {
+      "id": "horse-piebald",
+      "file": "/assets/3d/living-world/incoming/horse-piebald.glb",
+      "recordedSha256": "b3ade3e16e09486aad8492331cda46dee420c39d79100df27072939176081fae",
+      "actualSha256": "b3ade3e16e09486aad8492331cda46dee420c39d79100df27072939176081fae",
+      "hashMatch": true,
+      "bytesRecorded": 1435692,
+      "bytesActual": 1435692,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-026)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-026-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-026-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-026-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "badr-valley",
+        "madinah-walk"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "madinah-walk"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 1.7
+    },
+    {
+      "id": "horse-rearing",
+      "file": "/assets/3d/living-world/incoming/horse-rearing.glb",
+      "recordedSha256": "a1a2803a549a3329614a9ca3d7346e80dad306f70f498e4f10ac5020314aa910",
+      "actualSha256": "a1a2803a549a3329614a9ca3d7346e80dad306f70f498e4f10ac5020314aa910",
+      "hashMatch": true,
+      "bytesRecorded": 75320,
+      "bytesActual": 75320,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-006)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-006-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-006-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-006-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "badr-valley",
+        "hunayn-valley"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "hunayn-valley"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 2.2
+    },
+    {
+      "id": "horse-trot",
+      "file": "/assets/3d/living-world/incoming/horse-trot.glb",
+      "recordedSha256": "f663a7be49ce780777175b2c8b3981ab3cd3e8c2e187dc13574f15afded03545",
+      "actualSha256": "f663a7be49ce780777175b2c8b3981ab3cd3e8c2e187dc13574f15afded03545",
+      "hashMatch": true,
+      "bytesRecorded": 299580,
+      "bytesActual": 299580,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": false,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": false,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": [
+          "three.js container walk fails: Offset is outside the bounds of the DataView. The GLB header over-declares the file by 164 bytes; the runtime loader throws RangeError and the asset can never render. Quarantined: zero placements until an owner-approved resolution (re-export, or the verified 4-byte header patch recorded in docs/evidence/world-living-20261219/w1/horse-trot-runtime-defect.json) re-pins the hash."
+        ]
+      },
+      "techValid": "TECH_INVALID",
+      "quarantined": true,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-028)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-028-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-028-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-028-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "hijrah-road",
+        "hunayn-valley",
+        "tabuk-plain"
+      ],
+      "placedScenes": [],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 1.65
+    },
+    {
+      "id": "kaaba-sanctuary",
+      "file": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+      "recordedSha256": "f7c625c4e03c2b53190544bc2d9f18e2d1b02695f519f0ad6b724a02b5fe59ad",
+      "actualSha256": "f7c625c4e03c2b53190544bc2d9f18e2d1b02695f519f0ad6b724a02b5fe59ad",
+      "hashMatch": true,
+      "bytesRecorded": 271404,
+      "bytesActual": 271404,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "religiously sanitized GLB-005 derivative with build + in-world evidence",
+        "evidence": [
+          "docs/evidence/witness-eye-20261218/kaaba/kaaba-derivative-build.json",
+          "docs/evidence/witness-eye-20261218/living-world-reconciliation/"
+        ],
+        "notes": "manifest inspection visual=PASS; derivative build recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "makkah-fath"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 10
+    },
+    {
+      "id": "lion-golden-far",
+      "file": "/assets/3d/living-world/incoming/lion-golden-far.glb",
+      "recordedSha256": "527228160d3cb842a352ea7b5c4e23eb0330d3ef5fdd97e5d464ee81f2cbfd37",
+      "actualSha256": "527228160d3cb842a352ea7b5c4e23eb0330d3ef5fdd97e5d464ee81f2cbfd37",
+      "hashMatch": true,
+      "bytesRecorded": 173136,
+      "bytesActual": 173136,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-024)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-024-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-024-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-024-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "khaybar-oasis"
+      ],
+      "placedScenes": [
+        "khaybar-oasis"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 1.2
+    },
+    {
+      "id": "market-stall-carved",
+      "file": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+      "recordedSha256": "675109530c982e93a901c738a3246431db06f9a6e71490507c84c65eb0f4d253",
+      "actualSha256": "675109530c982e93a901c738a3246431db06f9a6e71490507c84c65eb0f4d253",
+      "hashMatch": true,
+      "bytesRecorded": 81500,
+      "bytesActual": 81500,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-051)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-051-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-051-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-051-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "madinah-walk",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes"
+      ],
+      "placedScenes": [
+        "madinah-walk",
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 2.5
+    },
+    {
+      "id": "market-stall-striped",
+      "file": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+      "recordedSha256": "4edf4548797fcd20788a744ca1be9a74dd2c74c2b43fac335447bc9d988ab027",
+      "actualSha256": "4edf4548797fcd20788a744ca1be9a74dd2c74c2b43fac335447bc9d988ab027",
+      "hashMatch": true,
+      "bytesRecorded": 153600,
+      "bytesActual": 153600,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-003)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-003-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-003-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-003-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 2.5
+    },
+    {
+      "id": "mountain-terrain",
+      "file": "/assets/3d/living-world/incoming/mountain-terrain.glb",
+      "recordedSha256": "a28b1e505e358f4242ea11ed1d5c6fb1fce6e3fd50ec62af993e7468d2a63ec2",
+      "actualSha256": "a28b1e505e358f4242ea11ed1d5c6fb1fce6e3fd50ec62af993e7468d2a63ec2",
+      "hashMatch": true,
+      "bytesRecorded": 4558296,
+      "bytesActual": 4558296,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-020)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-020-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-020-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-020-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "uhud-mountain",
+        "hira-cave",
+        "badr-valley",
+        "hunayn-valley",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "hira-cave",
+        "hunayn-valley"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 26
+    },
+    {
+      "id": "mud-house-arab",
+      "file": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+      "recordedSha256": "fd6df4a4b03db40ac2483488a1a18b55f22401b5630e48e8ef0946f32459f403",
+      "actualSha256": "fd6df4a4b03db40ac2483488a1a18b55f22401b5630e48e8ef0946f32459f403",
+      "hashMatch": true,
+      "bytesRecorded": 9476,
+      "bytesActual": 9476,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-009)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-009-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-009-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-009-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "madinah-walk",
+        "khandaq-trench",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "khandaq-trench",
+        "madinah-walk",
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes",
+        "uhud-mountain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 4.2
+    },
+    {
+      "id": "mud-house-square",
+      "file": "/assets/3d/living-world/incoming/mud-house-square.glb",
+      "recordedSha256": "4ae0b554c75907f8eae252e537d062fb6295cb0786282ade499e0116b466b752",
+      "actualSha256": "4ae0b554c75907f8eae252e537d062fb6295cb0786282ade499e0116b466b752",
+      "hashMatch": true,
+      "bytesRecorded": 38824,
+      "bytesActual": 38824,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-029)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-029-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-029-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-029-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "madinah-walk",
+        "khandaq-trench",
+        "hira-cave",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes",
+        "madinah-closing"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "khandaq-trench",
+        "madinah-closing",
+        "madinah-walk",
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes",
+        "uhud-mountain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 4
+    },
+    {
+      "id": "oasis-palm-water",
+      "file": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+      "recordedSha256": "22c511671f93319642f6a5a001e639a0aa2aa0ee6cf67ee47fd05f48e56c175e",
+      "actualSha256": "22c511671f93319642f6a5a001e639a0aa2aa0ee6cf67ee47fd05f48e56c175e",
+      "hashMatch": true,
+      "bytesRecorded": 308316,
+      "bytesActual": 308316,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-004)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-004-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-004-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-004-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "khaybar-oasis",
+        "madinah-walk",
+        "madinah-closing"
+      ],
+      "placedScenes": [
+        "khaybar-oasis",
+        "madinah-closing",
+        "madinah-walk"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 9
+    },
+    {
+      "id": "oasis-trading-post",
+      "file": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+      "recordedSha256": "7e4fd573b91e2c276bf4a1ffeba477641e67dbb0e2f7ab948970570cbce3e84d",
+      "actualSha256": "7e4fd573b91e2c276bf4a1ffeba477641e67dbb0e2f7ab948970570cbce3e84d",
+      "hashMatch": true,
+      "bytesRecorded": 474956,
+      "bytesActual": 474956,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-036)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-036-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-036-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-036-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "madinah-walk",
+        "khaybar-oasis",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "khaybar-oasis",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 7.5
+    },
+    {
+      "id": "palm-coconut",
+      "file": "/assets/3d/living-world/incoming/palm-coconut.glb",
+      "recordedSha256": "176b1b89a6479f072d184d0fa2456f85f917778222d00d880158c6ed10c9ce8d",
+      "actualSha256": "176b1b89a6479f072d184d0fa2456f85f917778222d00d880158c6ed10c9ce8d",
+      "hashMatch": true,
+      "bytesRecorded": 199492,
+      "bytesActual": 199492,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-030)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-030-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-030-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-030-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "khaybar-oasis",
+        "madinah-walk",
+        "madinah-closing"
+      ],
+      "placedScenes": [
+        "khaybar-oasis",
+        "madinah-closing",
+        "madinah-walk"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 7
+    },
+    {
+      "id": "pottery-jars",
+      "file": "/assets/3d/living-world/incoming/pottery-jars.glb",
+      "recordedSha256": "b3916521bec3c53fad9b89f6a11d14c3b9749d24e5a89c54f62767ea699e47ef",
+      "actualSha256": "b3916521bec3c53fad9b89f6a11d14c3b9749d24e5a89c54f62767ea699e47ef",
+      "hashMatch": true,
+      "bytesRecorded": 6904,
+      "bytesActual": 6904,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-040)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-040-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-040-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-040-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "madinah-walk",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes",
+        "khaybar-oasis"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "khaybar-oasis",
+        "madinah-walk",
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 0.8
+    },
+    {
+      "id": "rock-singular",
+      "file": "/assets/3d/living-world/incoming/rock-singular.glb",
+      "recordedSha256": "3078e3165020a5a22c4511a6342a9ca00fa28110bc1a7fbb0d103fd8f91928ad",
+      "actualSha256": "3078e3165020a5a22c4511a6342a9ca00fa28110bc1a7fbb0d103fd8f91928ad",
+      "hashMatch": true,
+      "bytesRecorded": 237240,
+      "bytesActual": 237240,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-007)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-007-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-007-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-007-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "hira-cave",
+        "hunayn-valley"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "hira-cave",
+        "hunayn-valley",
+        "uhud-mountain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 3.2
+    },
+    {
+      "id": "rugged-mountain",
+      "file": "/assets/3d/living-world/incoming/rugged-mountain.glb",
+      "recordedSha256": "94968bc8b3f592d20cdaac9c5c5a75e7d625f0552affaa505227e90cccb2da1e",
+      "actualSha256": "94968bc8b3f592d20cdaac9c5c5a75e7d625f0552affaa505227e90cccb2da1e",
+      "hashMatch": true,
+      "bytesRecorded": 196492,
+      "bytesActual": 196492,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-044)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-044-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-044-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-044-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "uhud-mountain",
+        "hira-cave",
+        "hunayn-valley",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "hira-cave",
+        "hunayn-valley"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 22
+    },
+    {
+      "id": "sheep",
+      "file": "/assets/3d/living-world/animals/sheep.glb",
+      "recordedSha256": "22d6f679f7c58378418bf7d011c89a4c202379df0a42017c0eae1bd2cc958702",
+      "actualSha256": "22d6f679f7c58378418bf7d011c89a4c202379df0a42017c0eae1bd2cc958702",
+      "hashMatch": true,
+      "bytesRecorded": 85072,
+      "bytesActual": 85072,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "P0-08 staging contract (predates the 20261216 import viewer audit)",
+        "evidence": [
+          "artifacts/production-audit-20261210/07_LIVING_WORLD_ASSET_CONTRACT.md",
+          "scripts/world-assets.test.ts (staging triangle parity gate)"
+        ],
+        "notes": "Generated (NVIDIA TRELLIS) staging prop; visually reviewed in the P0-08 phase and re-gated by the triangle-parity contract test."
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "madinah-walk",
+        "arafat-plain",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "desert-camp",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 0.9
+    },
+    {
+      "id": "stone-piles",
+      "file": "/assets/3d/living-world/incoming/stone-piles.glb",
+      "recordedSha256": "159a9fc41f4cf46bbf8e5cb433d4781aac512aa9a459de01e243f20dec513fd9",
+      "actualSha256": "159a9fc41f4cf46bbf8e5cb433d4781aac512aa9a459de01e243f20dec513fd9",
+      "hashMatch": true,
+      "bytesRecorded": 5972,
+      "bytesActual": 5972,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-045)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-045-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-045-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-045-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "khandaq-trench",
+        "hunayn-valley"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "hunayn-valley",
+        "khandaq-trench",
+        "uhud-mountain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 0.9
+    },
+    {
+      "id": "stylized-grass",
+      "file": "/assets/3d/living-world/incoming/stylized-grass.glb",
+      "recordedSha256": "82f6eb469aea1f90f005a6cca250cdfb9571531d3d763e0e5130b6d18f94b99a",
+      "actualSha256": "82f6eb469aea1f90f005a6cca250cdfb9571531d3d763e0e5130b6d18f94b99a",
+      "hashMatch": true,
+      "bytesRecorded": 89252,
+      "bytesActual": 89252,
+      "bytesMatch": true,
+      "ledgerPresent": true,
+      "ledgerSync": true,
+      "tech": {
+        "valid": true,
+        "checks": {
+          "parsesAsGlb2": true,
+          "staticZeroAnimations": true,
+          "staticZeroSkins": true,
+          "trianglesPositive": true,
+          "extensionsAllowed": true,
+          "boundsFinite": true,
+          "threeJsContainerWalk": true,
+          "manifestHashMatchesDisk": true,
+          "manifestBytesMatchesDisk": true,
+          "manifestTrianglesMatchesDisk": true,
+          "manifestStaticFlagsMatchDisk": true,
+          "ledgerInSync": true,
+          "noProphetDepictionPolicy": true,
+          "notQuarantinedGlb048": true
+        },
+        "notes": []
+      },
+      "techValid": "TECH_VALID",
+      "quarantined": false,
+      "visualFit": {
+        "status": "PASS",
+        "basis": "20261216 asset-audit visual review (GLB-021)",
+        "evidence": [
+          "docs/evidence/witness-eye-20261216/asset-audit/visual.json",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-021-a.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-021-b.png",
+          "docs/evidence/witness-eye-20261216/asset-audit/shots/GLB-021-c.png"
+        ],
+        "notes": "viewer load ok; 3-angle shots recorded"
+      },
+      "visualFitVerdict": "VISUAL_FIT",
+      "declaredScenes": [
+        "khaybar-oasis",
+        "desert-camp",
+        "uhud-mountain"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "khaybar-oasis",
+        "uhud-mountain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "targetHeight": 0.5
+    }
+  ],
+  "placementMatrix": [
+    {
+      "id": "arabian-horse",
+      "declaredScenes": [
+        "hijrah-road",
+        "madinah-walk",
+        "badr-valley",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "hijrah-road",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "pairs": [
+        {
+          "scene": "hijrah-road",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hijrah-horse",
+              "position": [
+                -16,
+                112
+              ],
+              "yaw": 1.6
+            }
+          ]
+        },
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-horse",
+              "position": [
+                -20,
+                44
+              ],
+              "yaw": 1.9
+            }
+          ]
+        },
+        {
+          "scene": "badr-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-badr-horse",
+              "position": [
+                -24,
+                16
+              ],
+              "yaw": 1.1
+            }
+          ]
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-horse-1",
+              "position": [
+                18,
+                10
+              ],
+              "yaw": 0.9
+            },
+            {
+              "propId": "lp-fath-horse-2",
+              "position": [
+                22,
+                2
+              ],
+              "yaw": 2.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arabian-market",
+      "declaredScenes": [
+        "madinah-walk"
+      ],
+      "placedScenes": [
+        "madinah-walk"
+      ],
+      "pairs": [
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-market-cluster",
+              "position": [
+                14,
+                14
+              ],
+              "yaw": 1.57
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bedouin-tent",
+      "declaredScenes": [
+        "desert-camp",
+        "badr-valley",
+        "khandaq-trench",
+        "hijrah-road",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "badr-valley",
+        "desert-camp",
+        "hijrah-road",
+        "khandaq-trench",
+        "tabuk-plain"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-tent",
+              "position": [
+                -10,
+                23
+              ],
+              "yaw": 0.4
+            }
+          ]
+        },
+        {
+          "scene": "badr-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-badr-tent",
+              "position": [
+                -20,
+                -10
+              ],
+              "yaw": 0.6
+            }
+          ]
+        },
+        {
+          "scene": "khandaq-trench",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khandaq-tent",
+              "position": [
+                13,
+                -7
+              ],
+              "yaw": 1.15
+            }
+          ]
+        },
+        {
+          "scene": "hijrah-road",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hijrah-tent",
+              "position": [
+                14,
+                13
+              ],
+              "yaw": 0.9
+            }
+          ]
+        },
+        {
+          "scene": "tabuk-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-tabuk-tent",
+              "position": [
+                9,
+                17
+              ],
+              "yaw": 0.5
+            }
+          ]
+        },
+        {
+          "scene": "arafat-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-arafat-tent",
+              "position": [
+                -15,
+                21
+              ],
+              "yaw": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "black-horse",
+      "declaredScenes": [
+        "madinah-walk",
+        "hijrah-road",
+        "tabuk-plain"
+      ],
+      "placedScenes": [
+        "hijrah-road",
+        "madinah-walk",
+        "tabuk-plain"
+      ],
+      "pairs": [
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-black-horse",
+              "position": [
+                21,
+                46
+              ],
+              "yaw": 2.4
+            }
+          ]
+        },
+        {
+          "scene": "hijrah-road",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hijrah-black-horse",
+              "position": [
+                15,
+                98
+              ],
+              "yaw": 2.6
+            }
+          ]
+        },
+        {
+          "scene": "tabuk-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-tabuk-black-horse",
+              "position": [
+                15,
+                11
+              ],
+              "yaw": 2.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camel-dromedary",
+      "declaredScenes": [
+        "desert-camp",
+        "hijrah-road",
+        "badr-valley",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "desert-camp",
+        "hijrah-road",
+        "makkah-fath"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-camel",
+              "position": [
+                16,
+                42
+              ],
+              "yaw": 2.1
+            }
+          ]
+        },
+        {
+          "scene": "hijrah-road",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hijrah-camel",
+              "position": [
+                14,
+                124
+              ],
+              "yaw": 2.4
+            }
+          ]
+        },
+        {
+          "scene": "badr-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-badr-camel",
+              "position": [
+                18,
+                -14
+              ],
+              "yaw": 2.8
+            }
+          ]
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-camel-1",
+              "position": [
+                20,
+                0
+              ],
+              "yaw": 1.5
+            },
+            {
+              "propId": "lp-fath-camel-2",
+              "position": [
+                24,
+                -8
+              ],
+              "yaw": 2.7
+            },
+            {
+              "propId": "lp-fath-camel",
+              "position": [
+                24,
+                52
+              ],
+              "yaw": 2.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camel-dromedary-lowpoly",
+      "declaredScenes": [
+        "desert-camp",
+        "badr-valley",
+        "hijrah-road",
+        "khaybar-oasis",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "badr-valley",
+        "desert-camp",
+        "hijrah-road",
+        "khaybar-oasis",
+        "tabuk-plain"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-camel-lowpoly",
+              "position": [
+                19,
+                25
+              ],
+              "yaw": 2.6
+            }
+          ]
+        },
+        {
+          "scene": "badr-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-badr-camel-lowpoly",
+              "position": [
+                -22,
+                26
+              ],
+              "yaw": 2.2
+            }
+          ]
+        },
+        {
+          "scene": "hijrah-road",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hijrah-camel-lowpoly",
+              "position": [
+                18,
+                84
+              ],
+              "yaw": 2
+            }
+          ]
+        },
+        {
+          "scene": "khaybar-oasis",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khaybar-camel-lowpoly",
+              "position": [
+                -23,
+                -4
+              ],
+              "yaw": 2.8
+            }
+          ]
+        },
+        {
+          "scene": "tabuk-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-tabuk-camel-lowpoly",
+              "position": [
+                12,
+                22
+              ],
+              "yaw": 2.3
+            }
+          ]
+        },
+        {
+          "scene": "arafat-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-arafat-camel-lowpoly",
+              "position": [
+                18,
+                17
+              ],
+              "yaw": 2.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camel-golden",
+      "declaredScenes": [
+        "desert-camp",
+        "hijrah-road",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "desert-camp",
+        "hijrah-road",
+        "tabuk-plain"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-camel-golden",
+              "position": [
+                -34,
+                8
+              ],
+              "yaw": -1.6
+            }
+          ]
+        },
+        {
+          "scene": "hijrah-road",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hijrah-camel-golden",
+              "position": [
+                22,
+                60
+              ],
+              "yaw": 1.39
+            }
+          ]
+        },
+        {
+          "scene": "tabuk-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-tabuk-camel-golden",
+              "position": [
+                -28,
+                40
+              ],
+              "yaw": -1.05
+            }
+          ]
+        },
+        {
+          "scene": "arafat-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-arafat-camel-golden",
+              "position": [
+                -30,
+                44
+              ],
+              "yaw": -0.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camel-single",
+      "declaredScenes": [
+        "desert-camp",
+        "badr-valley",
+        "hijrah-road",
+        "hunayn-valley",
+        "tabuk-plain",
+        "arafat-plain",
+        "khandaq-trench"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "badr-valley",
+        "desert-camp",
+        "hijrah-road",
+        "hunayn-valley",
+        "khandaq-trench",
+        "tabuk-plain"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-camel-single",
+              "position": [
+                36,
+                32
+              ],
+              "yaw": 2.2
+            }
+          ]
+        },
+        {
+          "scene": "badr-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-badr-camel-single",
+              "position": [
+                13,
+                6
+              ],
+              "yaw": 2.6
+            }
+          ]
+        },
+        {
+          "scene": "hijrah-road",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hijrah-camel-single",
+              "position": [
+                -24,
+                96
+              ],
+              "yaw": -1.25
+            }
+          ]
+        },
+        {
+          "scene": "hunayn-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hunayn-camel-single",
+              "position": [
+                -24,
+                40
+              ],
+              "yaw": -1.18
+            }
+          ]
+        },
+        {
+          "scene": "tabuk-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-tabuk-camel-single",
+              "position": [
+                24,
+                -48
+              ],
+              "yaw": 2.36
+            }
+          ]
+        },
+        {
+          "scene": "arafat-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-arafat-camel-single",
+              "position": [
+                34,
+                48
+              ],
+              "yaw": 0.96
+            }
+          ]
+        },
+        {
+          "scene": "khandaq-trench",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khandaq-camel-single",
+              "position": [
+                -16,
+                20
+              ],
+              "yaw": -1.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camel-trio",
+      "declaredScenes": [
+        "desert-camp",
+        "hijrah-road",
+        "arafat-plain",
+        "tabuk-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "desert-camp",
+        "hijrah-road",
+        "tabuk-plain"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-camel-trio",
+              "position": [
+                42,
+                -20
+              ],
+              "yaw": 1.81
+            }
+          ]
+        },
+        {
+          "scene": "hijrah-road",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hijrah-camel-trio",
+              "position": [
+                -20,
+                -40
+              ],
+              "yaw": -1.57
+            }
+          ]
+        },
+        {
+          "scene": "arafat-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-arafat-camel-trio",
+              "position": [
+                -48,
+                -40
+              ],
+              "yaw": -2.28
+            }
+          ]
+        },
+        {
+          "scene": "tabuk-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-tabuk-camel-trio",
+              "position": [
+                -44,
+                -36
+              ],
+              "yaw": -1.84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "date-palm",
+      "declaredScenes": [
+        "desert-camp",
+        "hijrah-road",
+        "khaybar-oasis",
+        "madinah-walk",
+        "madinah-closing"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "hijrah-road",
+        "khaybar-oasis",
+        "madinah-closing",
+        "madinah-walk"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-palm-1",
+              "position": [
+                25,
+                -13
+              ],
+              "yaw": 0.4
+            },
+            {
+              "propId": "lp-camp-palm-2",
+              "position": [
+                31,
+                -21
+              ],
+              "yaw": 2.6
+            }
+          ]
+        },
+        {
+          "scene": "hijrah-road",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hijrah-palm",
+              "position": [
+                24,
+                104
+              ],
+              "yaw": 0.7
+            }
+          ]
+        },
+        {
+          "scene": "khaybar-oasis",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khaybar-palm-1",
+              "position": [
+                -36,
+                -14
+              ],
+              "yaw": 1.5
+            },
+            {
+              "propId": "lp-khaybar-palm-2",
+              "position": [
+                -26,
+                -2
+              ],
+              "yaw": 2.9
+            }
+          ]
+        },
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-palm-1",
+              "position": [
+                18,
+                -26
+              ],
+              "yaw": 0.5
+            },
+            {
+              "propId": "lp-madinah-palm-2",
+              "position": [
+                -24,
+                -32
+              ],
+              "yaw": 2.3
+            }
+          ]
+        },
+        {
+          "scene": "madinah-closing",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-closing-palm",
+              "position": [
+                34,
+                26
+              ],
+              "yaw": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desert-rock-formation",
+      "declaredScenes": [
+        "desert-camp",
+        "badr-valley",
+        "uhud-mountain",
+        "hunayn-valley"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "desert-camp",
+        "hunayn-valley",
+        "uhud-mountain"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-rock",
+              "position": [
+                -44,
+                -15
+              ],
+              "yaw": 1.1
+            }
+          ]
+        },
+        {
+          "scene": "badr-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-badr-rock",
+              "position": [
+                24,
+                -28
+              ],
+              "yaw": 0.3
+            }
+          ]
+        },
+        {
+          "scene": "uhud-mountain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-uhud-rock",
+              "position": [
+                15,
+                -12
+              ],
+              "yaw": 0.8
+            }
+          ]
+        },
+        {
+          "scene": "hunayn-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hunayn-rock",
+              "position": [
+                -25,
+                13
+              ],
+              "yaw": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "donkey",
+      "declaredScenes": [
+        "khaybar-oasis",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "khaybar-oasis",
+        "makkah-fath"
+      ],
+      "pairs": [
+        {
+          "scene": "khaybar-oasis",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khaybar-donkey",
+              "position": [
+                -24,
+                18
+              ],
+              "yaw": 0.9
+            }
+          ]
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-donkey",
+              "position": [
+                16,
+                -4
+              ],
+              "yaw": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goat",
+      "declaredScenes": [
+        "desert-camp",
+        "khaybar-oasis",
+        "arafat-plain",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "desert-camp",
+        "khaybar-oasis",
+        "makkah-fath"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-goat",
+              "position": [
+                -31,
+                31
+              ],
+              "yaw": 1.2
+            }
+          ]
+        },
+        {
+          "scene": "khaybar-oasis",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khaybar-goat",
+              "position": [
+                -35,
+                27
+              ],
+              "yaw": 1.8
+            }
+          ]
+        },
+        {
+          "scene": "arafat-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-arafat-goat",
+              "position": [
+                -28,
+                18
+              ],
+              "yaw": 2.2
+            }
+          ]
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-goat",
+              "position": [
+                30,
+                6
+              ],
+              "yaw": 1.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "horse-brown-standing",
+      "declaredScenes": [
+        "badr-valley",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "pairs": [
+        {
+          "scene": "badr-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-badr-horse-brown",
+              "position": [
+                9,
+                14
+              ],
+              "yaw": 1.1
+            }
+          ]
+        },
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-horse-brown",
+              "position": [
+                -40,
+                50
+              ],
+              "yaw": -1.5
+            }
+          ]
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-horse-brown",
+              "position": [
+                12,
+                21
+              ],
+              "yaw": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "horse-chestnut",
+      "declaredScenes": [
+        "badr-valley",
+        "hijrah-road",
+        "hunayn-valley",
+        "tabuk-plain",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "badr-valley",
+        "hijrah-road",
+        "hunayn-valley",
+        "tabuk-plain"
+      ],
+      "pairs": [
+        {
+          "scene": "badr-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-badr-horse-chestnut",
+              "position": [
+                8,
+                38
+              ],
+              "yaw": 0.8
+            }
+          ]
+        },
+        {
+          "scene": "hijrah-road",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hijrah-horse-chestnut",
+              "position": [
+                18,
+                -70
+              ],
+              "yaw": 1.57
+            }
+          ]
+        },
+        {
+          "scene": "hunayn-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hunayn-horse-chestnut",
+              "position": [
+                28,
+                44
+              ],
+              "yaw": 0.95
+            }
+          ]
+        },
+        {
+          "scene": "tabuk-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-tabuk-horse-chestnut",
+              "position": [
+                40,
+                36
+              ],
+              "yaw": 1.28
+            }
+          ]
+        },
+        {
+          "scene": "arafat-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-arafat-horse-chestnut",
+              "position": [
+                48,
+                -44
+              ],
+              "yaw": 2.21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "horse-foal",
+      "declaredScenes": [
+        "madinah-closing"
+      ],
+      "placedScenes": [
+        "madinah-closing"
+      ],
+      "pairs": [
+        {
+          "scene": "madinah-closing",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-closing-foal",
+              "position": [
+                -36,
+                30
+              ],
+              "yaw": 1.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "horse-piebald",
+      "declaredScenes": [
+        "badr-valley",
+        "madinah-walk"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "madinah-walk"
+      ],
+      "pairs": [
+        {
+          "scene": "badr-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-badr-horse-piebald",
+              "position": [
+                -9,
+                38
+              ],
+              "yaw": 2.6
+            }
+          ]
+        },
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-horse-piebald",
+              "position": [
+                40,
+                -8
+              ],
+              "yaw": 1.64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "horse-rearing",
+      "declaredScenes": [
+        "badr-valley",
+        "hunayn-valley"
+      ],
+      "placedScenes": [
+        "badr-valley",
+        "hunayn-valley"
+      ],
+      "pairs": [
+        {
+          "scene": "badr-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-badr-horse-rearing",
+              "position": [
+                -9,
+                47
+              ],
+              "yaw": 1.9
+            }
+          ]
+        },
+        {
+          "scene": "hunayn-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hunayn-horse-rearing",
+              "position": [
+                -48,
+                -30
+              ],
+              "yaw": -2.09
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "horse-trot",
+      "declaredScenes": [
+        "hijrah-road",
+        "hunayn-valley",
+        "tabuk-plain"
+      ],
+      "placedScenes": [],
+      "pairs": [
+        {
+          "scene": "hijrah-road",
+          "status": "quarantined",
+          "owner": "owner-decision",
+          "reason": "TECH_INVALID at runtime (three.js container walk fails) — zero placements until an owner-approved resolution re-pins the hash; see docs/evidence/world-living-20261219/w1/horse-trot-runtime-defect.json."
+        },
+        {
+          "scene": "hunayn-valley",
+          "status": "quarantined",
+          "owner": "owner-decision",
+          "reason": "TECH_INVALID at runtime (three.js container walk fails) — zero placements until an owner-approved resolution re-pins the hash; see docs/evidence/world-living-20261219/w1/horse-trot-runtime-defect.json."
+        },
+        {
+          "scene": "tabuk-plain",
+          "status": "quarantined",
+          "owner": "owner-decision",
+          "reason": "TECH_INVALID at runtime (three.js container walk fails) — zero placements until an owner-approved resolution re-pins the hash; see docs/evidence/world-living-20261219/w1/horse-trot-runtime-defect.json."
+        }
+      ]
+    },
+    {
+      "id": "kaaba-sanctuary",
+      "declaredScenes": [
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "makkah-fath"
+      ],
+      "pairs": [
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-kaaba",
+              "position": [
+                -14,
+                -36
+              ],
+              "yaw": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lion-golden-far",
+      "declaredScenes": [
+        "khaybar-oasis"
+      ],
+      "placedScenes": [
+        "khaybar-oasis"
+      ],
+      "pairs": [
+        {
+          "scene": "khaybar-oasis",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khaybar-lion-far",
+              "position": [
+                -60,
+                -50
+              ],
+              "yaw": -2.27
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market-stall-carved",
+      "declaredScenes": [
+        "madinah-walk",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes"
+      ],
+      "placedScenes": [
+        "madinah-walk",
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes"
+      ],
+      "pairs": [
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-stall-carved",
+              "position": [
+                -12,
+                27
+              ],
+              "yaw": 0.55
+            }
+          ]
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-stall-carved",
+              "position": [
+                14,
+                30
+              ],
+              "yaw": 2.4
+            }
+          ]
+        },
+        {
+          "scene": "makkah-dwellings",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-dwellings-stall-carved",
+              "position": [
+                -12,
+                10
+              ],
+              "yaw": 2.2
+            }
+          ]
+        },
+        {
+          "scene": "makkah-lanes",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-lanes-stall-carved",
+              "position": [
+                -10,
+                7
+              ],
+              "yaw": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market-stall-striped",
+      "declaredScenes": [
+        "desert-camp",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-stall-striped",
+              "position": [
+                -23,
+                14
+              ],
+              "yaw": 0.25
+            }
+          ]
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-stall-striped",
+              "position": [
+                -14,
+                30
+              ],
+              "yaw": 0.6
+            }
+          ]
+        },
+        {
+          "scene": "makkah-dwellings",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-dwellings-stall-striped",
+              "position": [
+                10,
+                13
+              ],
+              "yaw": 0.5
+            },
+            {
+              "propId": "lp-dwellings-stall-nw",
+              "position": [
+                -22,
+                -20
+              ],
+              "yaw": 2.2
+            }
+          ]
+        },
+        {
+          "scene": "makkah-lanes",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-lanes-stall-striped",
+              "position": [
+                9,
+                11
+              ],
+              "yaw": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mountain-terrain",
+      "declaredScenes": [
+        "uhud-mountain",
+        "hira-cave",
+        "badr-valley",
+        "hunayn-valley",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "hira-cave",
+        "hunayn-valley"
+      ],
+      "pairs": [
+        {
+          "scene": "uhud-mountain",
+          "status": "skipped",
+          "owner": "W8",
+          "reason": "the procedural Uhud massif (authoredMountains, 78 m) is the scene's identity; a GLB mountain would clash. W8 decides."
+        },
+        {
+          "scene": "hira-cave",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hira-mountain-terrain",
+              "position": [
+                -30,
+                -30
+              ],
+              "yaw": -1.95
+            }
+          ]
+        },
+        {
+          "scene": "badr-valley",
+          "status": "skipped",
+          "owner": "W8",
+          "reason": "the GLB is a 175 m × 173 m terrain slab (26 m high) on a 180 m scene; a runtime placement roofed the whole wadi. Badr's authoredMountains already define the terrain; W8 evidence shows the occluding placement and its removal."
+        },
+        {
+          "scene": "hunayn-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hunayn-mountain-terrain",
+              "position": [
+                -58,
+                -58
+              ],
+              "yaw": -2.36
+            }
+          ]
+        },
+        {
+          "scene": "arafat-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-arafat-mountain-terrain",
+              "position": [
+                -62,
+                -62
+              ],
+              "yaw": -2.37
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mud-house-arab",
+      "declaredScenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "madinah-walk",
+        "khandaq-trench",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "khandaq-trench",
+        "madinah-walk",
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes",
+        "uhud-mountain"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-house-arab",
+              "position": [
+                -20,
+                52
+              ],
+              "yaw": -1.2
+            }
+          ]
+        },
+        {
+          "scene": "uhud-mountain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-uhud-house-arab",
+              "position": [
+                -52,
+                50
+              ],
+              "yaw": 0.6
+            }
+          ]
+        },
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-house-arab",
+              "position": [
+                -14,
+                -63
+              ],
+              "yaw": 0.2
+            }
+          ]
+        },
+        {
+          "scene": "khandaq-trench",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khandaq-house-arab",
+              "position": [
+                -31,
+                -5
+              ],
+              "yaw": 0.5
+            }
+          ]
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-house-arab-1",
+              "position": [
+                -36,
+                32
+              ],
+              "yaw": 0.5
+            },
+            {
+              "propId": "lp-fath-house-arab-2",
+              "position": [
+                36,
+                32
+              ],
+              "yaw": -0.5
+            }
+          ]
+        },
+        {
+          "scene": "makkah-dwellings",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-dwellings-house-arab",
+              "position": [
+                -16,
+                -24
+              ],
+              "yaw": 0.4
+            }
+          ]
+        },
+        {
+          "scene": "makkah-lanes",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-lanes-house-arab",
+              "position": [
+                -20,
+                -24
+              ],
+              "yaw": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mud-house-square",
+      "declaredScenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "madinah-walk",
+        "khandaq-trench",
+        "hira-cave",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes",
+        "madinah-closing"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "khandaq-trench",
+        "madinah-closing",
+        "madinah-walk",
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes",
+        "uhud-mountain"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-house-square",
+              "position": [
+                24,
+                54
+              ],
+              "yaw": 1.33
+            }
+          ]
+        },
+        {
+          "scene": "uhud-mountain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-uhud-house-square",
+              "position": [
+                -42,
+                52
+              ],
+              "yaw": 0.9
+            }
+          ]
+        },
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-house-square",
+              "position": [
+                35,
+                -65
+              ],
+              "yaw": -0.2
+            }
+          ]
+        },
+        {
+          "scene": "khandaq-trench",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khandaq-house-square",
+              "position": [
+                -20,
+                -15
+              ],
+              "yaw": 0.8
+            }
+          ]
+        },
+        {
+          "scene": "hira-cave",
+          "status": "skipped",
+          "owner": "W5",
+          "reason": "historical fit: no mud-brick dwellings on Jabal al-Nur; hira-cave keeps natural detail only (W5 owns the scene design)."
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-house-square-1",
+              "position": [
+                -42,
+                -28
+              ],
+              "yaw": 1.1
+            },
+            {
+              "propId": "lp-fath-house-square-2",
+              "position": [
+                42,
+                -28
+              ],
+              "yaw": -1.1
+            }
+          ]
+        },
+        {
+          "scene": "makkah-dwellings",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-dwellings-house-square",
+              "position": [
+                10,
+                -24
+              ],
+              "yaw": -0.4
+            }
+          ]
+        },
+        {
+          "scene": "makkah-lanes",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-lanes-house-square",
+              "position": [
+                12,
+                -30
+              ],
+              "yaw": -0.5
+            }
+          ]
+        },
+        {
+          "scene": "madinah-closing",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-closing-house-square",
+              "position": [
+                18,
+                39
+              ],
+              "yaw": 0.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oasis-palm-water",
+      "declaredScenes": [
+        "khaybar-oasis",
+        "madinah-walk",
+        "madinah-closing"
+      ],
+      "placedScenes": [
+        "khaybar-oasis",
+        "madinah-closing",
+        "madinah-walk"
+      ],
+      "pairs": [
+        {
+          "scene": "khaybar-oasis",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khaybar-oasis-palm-water",
+              "position": [
+                -38,
+                -22
+              ],
+              "yaw": -2.55
+            }
+          ]
+        },
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-oasis-palm-water",
+              "position": [
+                -44,
+                -8
+              ],
+              "yaw": -1.77
+            }
+          ]
+        },
+        {
+          "scene": "madinah-closing",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-closing-oasis-palm-water",
+              "position": [
+                -48,
+                -36
+              ],
+              "yaw": -2.31
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oasis-trading-post",
+      "declaredScenes": [
+        "madinah-walk",
+        "khaybar-oasis",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "khaybar-oasis",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "pairs": [
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-trading-post",
+              "position": [
+                -58,
+                62
+              ],
+              "yaw": 0.8
+            }
+          ]
+        },
+        {
+          "scene": "khaybar-oasis",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khaybar-trading-post",
+              "position": [
+                -46,
+                22
+              ],
+              "yaw": 0.9
+            }
+          ]
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-trading-post",
+              "position": [
+                44,
+                -28
+              ],
+              "yaw": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "palm-coconut",
+      "declaredScenes": [
+        "khaybar-oasis",
+        "madinah-walk",
+        "madinah-closing"
+      ],
+      "placedScenes": [
+        "khaybar-oasis",
+        "madinah-closing",
+        "madinah-walk"
+      ],
+      "pairs": [
+        {
+          "scene": "khaybar-oasis",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khaybar-palm-coconut",
+              "position": [
+                -16,
+                -34
+              ],
+              "yaw": 2.61
+            }
+          ]
+        },
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-palm-coconut",
+              "position": [
+                30,
+                -40
+              ],
+              "yaw": 1.41
+            }
+          ]
+        },
+        {
+          "scene": "madinah-closing",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-closing-palm-coconut",
+              "position": [
+                44,
+                40
+              ],
+              "yaw": 0.57
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pottery-jars",
+      "declaredScenes": [
+        "desert-camp",
+        "madinah-walk",
+        "makkah-fath",
+        "makkah-dwellings",
+        "makkah-lanes",
+        "khaybar-oasis"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "khaybar-oasis",
+        "madinah-walk",
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-pottery",
+              "position": [
+                -28,
+                10
+              ],
+              "yaw": -2.2
+            }
+          ]
+        },
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-pottery",
+              "position": [
+                26,
+                50
+              ],
+              "yaw": 0.9
+            }
+          ]
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-pottery",
+              "position": [
+                -20,
+                24
+              ],
+              "yaw": -1.3
+            }
+          ]
+        },
+        {
+          "scene": "makkah-dwellings",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-dwellings-pottery",
+              "position": [
+                -20,
+                24
+              ],
+              "yaw": -0.52
+            }
+          ]
+        },
+        {
+          "scene": "makkah-lanes",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-lanes-pottery",
+              "position": [
+                16,
+                26
+              ],
+              "yaw": 0.44
+            }
+          ]
+        },
+        {
+          "scene": "khaybar-oasis",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khaybar-pottery",
+              "position": [
+                -52,
+                16
+              ],
+              "yaw": -2.36
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rock-singular",
+      "declaredScenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "hira-cave",
+        "hunayn-valley"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "hira-cave",
+        "hunayn-valley",
+        "uhud-mountain"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-rock-singular",
+              "position": [
+                -50,
+                -34
+              ],
+              "yaw": -1.85
+            }
+          ]
+        },
+        {
+          "scene": "uhud-mountain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-uhud-rock-singular",
+              "position": [
+                -24,
+                8
+              ],
+              "yaw": -1.65
+            }
+          ]
+        },
+        {
+          "scene": "hira-cave",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hira-rock-singular",
+              "position": [
+                -24,
+                -20
+              ],
+              "yaw": -1.73
+            }
+          ]
+        },
+        {
+          "scene": "hunayn-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hunayn-rock-singular",
+              "position": [
+                44,
+                30
+              ],
+              "yaw": 1.18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rugged-mountain",
+      "declaredScenes": [
+        "uhud-mountain",
+        "hira-cave",
+        "hunayn-valley",
+        "arafat-plain"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "hira-cave",
+        "hunayn-valley"
+      ],
+      "pairs": [
+        {
+          "scene": "uhud-mountain",
+          "status": "skipped",
+          "owner": "W8",
+          "reason": "the procedural Uhud massif (authoredMountains, 78 m) is the scene's identity; a GLB mountain would clash. W8 decides."
+        },
+        {
+          "scene": "hira-cave",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hira-rugged-mountain",
+              "position": [
+                30,
+                -38
+              ],
+              "yaw": 2.38
+            }
+          ]
+        },
+        {
+          "scene": "hunayn-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hunayn-rugged-mountain",
+              "position": [
+                58,
+                -52
+              ],
+              "yaw": 2.3
+            }
+          ]
+        },
+        {
+          "scene": "arafat-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-arafat-rugged-mountain",
+              "position": [
+                60,
+                -60
+              ],
+              "yaw": 2.33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sheep",
+      "declaredScenes": [
+        "desert-camp",
+        "madinah-walk",
+        "arafat-plain",
+        "makkah-fath"
+      ],
+      "placedScenes": [
+        "arafat-plain",
+        "desert-camp",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-sheep-1",
+              "position": [
+                21,
+                -21
+              ],
+              "yaw": 0.8
+            },
+            {
+              "propId": "lp-camp-sheep-2",
+              "position": [
+                -27,
+                25
+              ],
+              "yaw": 2.9
+            }
+          ]
+        },
+        {
+          "scene": "madinah-walk",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-madinah-sheep-1",
+              "position": [
+                14,
+                38
+              ],
+              "yaw": 1.4
+            },
+            {
+              "propId": "lp-madinah-sheep-2",
+              "position": [
+                -16,
+                30
+              ],
+              "yaw": 2.7
+            }
+          ]
+        },
+        {
+          "scene": "arafat-plain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-arafat-sheep",
+              "position": [
+                28,
+                14
+              ],
+              "yaw": 1.4
+            }
+          ]
+        },
+        {
+          "scene": "makkah-fath",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-fath-sheep-1",
+              "position": [
+                32,
+                12
+              ],
+              "yaw": 1
+            },
+            {
+              "propId": "lp-fath-sheep-2",
+              "position": [
+                28,
+                18
+              ],
+              "yaw": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stone-piles",
+      "declaredScenes": [
+        "desert-camp",
+        "uhud-mountain",
+        "khandaq-trench",
+        "hunayn-valley"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "hunayn-valley",
+        "khandaq-trench",
+        "uhud-mountain"
+      ],
+      "pairs": [
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-stone-piles",
+              "position": [
+                8,
+                34
+              ],
+              "yaw": 0.32
+            }
+          ]
+        },
+        {
+          "scene": "uhud-mountain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-uhud-stone-piles",
+              "position": [
+                18,
+                22
+              ],
+              "yaw": 1.85
+            }
+          ]
+        },
+        {
+          "scene": "khandaq-trench",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khandaq-stone-piles",
+              "position": [
+                20,
+                -22
+              ],
+              "yaw": 1.19
+            }
+          ]
+        },
+        {
+          "scene": "hunayn-valley",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-hunayn-stone-piles",
+              "position": [
+                -14,
+                -30
+              ],
+              "yaw": -1.97
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stylized-grass",
+      "declaredScenes": [
+        "khaybar-oasis",
+        "desert-camp",
+        "uhud-mountain"
+      ],
+      "placedScenes": [
+        "desert-camp",
+        "khaybar-oasis",
+        "uhud-mountain"
+      ],
+      "pairs": [
+        {
+          "scene": "khaybar-oasis",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-khaybar-grass",
+              "position": [
+                -12,
+                40
+              ],
+              "yaw": 0
+            }
+          ]
+        },
+        {
+          "scene": "desert-camp",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-camp-grass",
+              "position": [
+                -14,
+                -8
+              ],
+              "yaw": 0
+            }
+          ]
+        },
+        {
+          "scene": "uhud-mountain",
+          "status": "placed",
+          "placements": [
+            {
+              "propId": "lp-uhud-grass",
+              "position": [
+                -8,
+                38
+              ],
+              "yaw": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "anomalies": {
+    "unknownFiles": [],
+    "missingFiles": [],
+    "hashDrift": [],
+    "bytesDrift": [],
+    "ledgerDrift": [],
+    "techInvalid": [
+      "horse-trot"
+    ],
+    "visualNotReviewed": [],
+    "unplacedAssets": [],
+    "undeclaredPlacements": [],
+    "quarantined": [
+      "horse-trot"
+    ],
+    "quarantinedButPlaced": []
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "generatedAt": "2026-12-19T15:26:03.502Z",
+  "unit": "W4-W11 remaining living-world placements",
+  "candidates": [
+    {
+      "scene": "makkah-fath",
+      "id": "lp-fath-horse-brown",
+      "unit": "W4",
+      "type": "glb",
+      "kind": "horse-brown-standing",
+      "x": 12,
+      "z": 21
+    },
+    {
+      "scene": "madinah-walk",
+      "id": "lp-madinah-house-arab",
+      "unit": "W6",
+      "type": "glb",
+      "kind": "mud-house-arab",
+      "x": -14,
+      "z": -63
+    },
+    {
+      "scene": "madinah-walk",
+      "id": "lp-madinah-house-square",
+      "unit": "W6",
+      "type": "glb",
+      "kind": "mud-house-square",
+      "x": 35,
+      "z": -65
+    },
+    {
+      "scene": "madinah-closing",
+      "id": "st-closing-e1",
+      "unit": "W6",
+      "type": "structure",
+      "x": 13,
+      "z": 27
+    },
+    {
+      "scene": "madinah-closing",
+      "id": "st-closing-e2",
+      "unit": "W6",
+      "type": "structure",
+      "x": 10,
+      "z": 50
+    },
+    {
+      "scene": "madinah-closing",
+      "id": "st-closing-e3",
+      "unit": "W6",
+      "type": "structure",
+      "x": 28,
+      "z": 54
+    },
+    {
+      "scene": "madinah-closing",
+      "id": "st-closing-w1",
+      "unit": "W6",
+      "type": "structure",
+      "x": -18,
+      "z": 33
+    },
+    {
+      "scene": "madinah-closing",
+      "id": "st-closing-w2",
+      "unit": "W6",
+      "type": "structure",
+      "x": -29,
+      "z": 39
+    },
+    {
+      "scene": "madinah-closing",
+      "id": "lp-closing-house-square",
+      "unit": "W6",
+      "type": "glb",
+      "kind": "mud-house-square",
+      "x": 18,
+      "z": 39
+    },
+    {
+      "scene": "badr-valley",
+      "id": "lp-badr-camel-single",
+      "unit": "W8",
+      "type": "glb",
+      "kind": "camel-single",
+      "x": 13,
+      "z": 6
+    },
+    {
+      "scene": "badr-valley",
+      "id": "lp-badr-horse-brown",
+      "unit": "W8",
+      "type": "glb",
+      "kind": "horse-brown-standing",
+      "x": 9,
+      "z": 14
+    },
+    {
+      "scene": "badr-valley",
+      "id": "lp-badr-horse-chestnut",
+      "unit": "W8",
+      "type": "glb",
+      "kind": "horse-chestnut",
+      "x": 8,
+      "z": 38
+    },
+    {
+      "scene": "badr-valley",
+      "id": "lp-badr-horse-piebald",
+      "unit": "W8",
+      "type": "glb",
+      "kind": "horse-piebald",
+      "x": -9,
+      "z": 38
+    },
+    {
+      "scene": "badr-valley",
+      "id": "lp-badr-horse-rearing",
+      "unit": "W8",
+      "type": "glb",
+      "kind": "horse-rearing",
+      "x": -9,
+      "z": 47
+    },
+    {
+      "scene": "uhud-mountain",
+      "id": "lp-uhud-house-arab",
+      "unit": "W8",
+      "type": "glb",
+      "kind": "mud-house-arab",
+      "x": -52,
+      "z": 50
+    },
+    {
+      "scene": "uhud-mountain",
+      "id": "lp-uhud-house-square",
+      "unit": "W8",
+      "type": "glb",
+      "kind": "mud-house-square",
+      "x": -42,
+      "z": 52
+    },
+    {
+      "scene": "khandaq-trench",
+      "id": "st-khandaq-w1",
+      "unit": "W9",
+      "type": "structure",
+      "x": -31,
+      "z": -18
+    },
+    {
+      "scene": "khandaq-trench",
+      "id": "st-khandaq-w2",
+      "unit": "W9",
+      "type": "structure",
+      "x": -40,
+      "z": -13
+    },
+    {
+      "scene": "khandaq-trench",
+      "id": "st-khandaq-w3",
+      "unit": "W9",
+      "type": "structure",
+      "x": -40,
+      "z": -23
+    },
+    {
+      "scene": "khandaq-trench",
+      "id": "st-khandaq-w4",
+      "unit": "W9",
+      "type": "structure",
+      "x": -48,
+      "z": -30
+    },
+    {
+      "scene": "khandaq-trench",
+      "id": "st-khandaq-w5",
+      "unit": "W9",
+      "type": "structure",
+      "x": -51,
+      "z": -20
+    },
+    {
+      "scene": "khandaq-trench",
+      "id": "lp-khandaq-house-arab",
+      "unit": "W9",
+      "type": "glb",
+      "kind": "mud-house-arab",
+      "x": -31,
+      "z": -5
+    },
+    {
+      "scene": "khandaq-trench",
+      "id": "lp-khandaq-house-square",
+      "unit": "W9",
+      "type": "glb",
+      "kind": "mud-house-square",
+      "x": -20,
+      "z": -15
+    },
+    {
+      "scene": "desert-camp",
+      "id": "lp-camp-camel-single",
+      "unit": "W10",
+      "type": "glb",
+      "kind": "camel-single",
+      "x": 36,
+      "z": 32
+    }
+  ],
+  "violations": [],
+  "checked": 24,
+  "scenes": [
+    "makkah-fath",
+    "madinah-walk",
+    "madinah-closing",
+    "badr-valley",
+    "uhud-mountain",
+    "khandaq-trench",
+    "desert-camp"
+  ],
+  "perScene": {
+    "makkah-fath": {
+      "glb": 1,
+      "structures": 0,
+      "units": [
+        "W4"
+      ]
+    },
+    "madinah-walk": {
+      "glb": 2,
+      "structures": 0,
+      "units": [
+        "W6"
+      ]
+    },
+    "madinah-closing": {
+      "glb": 1,
+      "structures": 5,
+      "units": [
+        "W6"
+      ]
+    },
+    "badr-valley": {
+      "glb": 5,
+      "structures": 0,
+      "units": [
+        "W8"
+      ]
+    },
+    "uhud-mountain": {
+      "glb": 2,
+      "structures": 0,
+      "units": [
+        "W8"
+      ]
+    },
+    "khandaq-trench": {
+      "glb": 2,
+      "structures": 5,
+      "units": [
+        "W9"
+      ]
+    },
+    "desert-camp": {
+      "glb": 1,
+      "structures": 0,
+      "units": [
+        "W10"
+      ]
+    }
+  },
+  "perUnit": {
+    "W4": 1,
+    "W6": 8,
+    "W8": 7,
+    "W9": 7,
+    "W10": 1
+  }
+}

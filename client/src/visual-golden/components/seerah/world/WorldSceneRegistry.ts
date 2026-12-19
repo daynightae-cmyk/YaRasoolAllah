@@ -143,6 +143,9 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
     { id: "lp-camp-rock-singular", kind: "rock-singular", position: new THREE.Vector3(-50, 2, -34), yaw: -1.85 },
     { id: "lp-camp-stone-piles", kind: "stone-piles", position: new THREE.Vector3(8, 2, 34), yaw: 0.32 },
     { id: "lp-camp-grass", kind: "stylized-grass", position: new THREE.Vector3(-14, 2, -8), yaw: 0 },
+    // W4+ (2026-12-19): the remaining manifest-declared pack camel joins the
+    // camp caravan east of the tents. QA: scripts/witness-eye/w4-w11-placement-qa.ts.
+    { id: "lp-camp-camel-single", kind: "camel-single", position: new THREE.Vector3(36, 2, 32), yaw: 2.2 },
   ],
   exits: [
     createInteraction(
@@ -449,6 +452,11 @@ export const SCENE_UHUD_MOUNTAIN: WorldSceneConfig = {
     { id: "lp-uhud-rock-singular", kind: "rock-singular", position: new THREE.Vector3(-24, 2, 8), yaw: -1.65 },
     { id: "lp-uhud-stone-piles", kind: "stone-piles", position: new THREE.Vector3(18, 2, 22), yaw: 1.85 },
     { id: "lp-uhud-grass", kind: "stylized-grass", position: new THREE.Vector3(-8, 2, 38), yaw: 0 },
+    // W8 (2026-12-19): a quiet mud-brick farmstead by the palm grove on the
+    // western slope — the remaining manifest-declared Uhud pairs.
+    // QA: scripts/witness-eye/w4-w11-placement-qa.ts.
+    { id: "lp-uhud-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-52, 2, 50), yaw: 0.6 },
+    { id: "lp-uhud-house-square", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, 52), yaw: 0.9 },
   ],
   exits: [
     createInteraction(
@@ -592,11 +600,26 @@ export const SCENE_KHANDAQ: WorldSceneConfig = {
     { id: "lm-khandaq-earthwork", kind: "mud-wall", nameAr: "ساتر الخندق الترابي", position: new THREE.Vector3(-28, 2, -40), radius: 13, yaw: 0.5 },
     { id: "lm-khandaq-outcrop", kind: "rock-outcrop", nameAr: "صخر الخندق", position: new THREE.Vector3(22, 2, 18), radius: 8, count: 5 },
   ],
+  // W9 (2026-12-19): the city-side quarter behind the trench — a row of
+  // mud-brick dwellings and courtyards on the western (Madinah-facing) bank,
+  // clear of the ditch line and its rim track. Every placement passed the
+  // W4+ QA (0 violations): scripts/witness-eye/w4-w11-placement-qa.ts.
+  structures: [
+    { x: -31, z: -18, yaw: -0.25, width: 6, height: 3.1, depth: 7.5 },
+    { x: -40, z: -13, yaw: -0.4, width: 5.5, height: 3.0, depth: 6.5 },
+    { x: -40, z: -23, yaw: -0.3, width: 7, height: 3.3, depth: 8, courtyard: true },
+    { x: -48, z: -30, yaw: -0.2, width: 6, height: 3.0, depth: 7.5 },
+    { x: -51, z: -20, yaw: -0.5, width: 6, height: 3.2, depth: 7 },
+  ],
   livingProps: [
     { id: "lp-khandaq-tent", kind: "bedouin-tent", position: new THREE.Vector3(13, 2, -7), yaw: 1.15 },
     // W1 (2026-12-19): manifest-declared inventory assets wired to real placements.
     { id: "lp-khandaq-camel-single", kind: "camel-single", position: new THREE.Vector3(-16, 2, 20), yaw: -1.01 },
     { id: "lp-khandaq-stone-piles", kind: "stone-piles", position: new THREE.Vector3(20, 2, -22), yaw: 1.19 },
+    // W9 (2026-12-19): manifest-declared mud houses anchoring the city-side
+    // quarter. QA: scripts/witness-eye/w4-w11-placement-qa.ts (0 violations).
+    { id: "lp-khandaq-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-31, 2, -5), yaw: 0.5 },
+    { id: "lp-khandaq-house-square", kind: "mud-house-square", position: new THREE.Vector3(-20, 2, -15), yaw: 0.8 },
   ],
   props: [
     { id: "prop-fire-khandaq", type: "campfire", position: new THREE.Vector3(5, 2, 9) },
@@ -1024,6 +1047,11 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     { id: "lp-madinah-oasis-palm-water", kind: "oasis-palm-water", position: new THREE.Vector3(-44, 2, -8), yaw: -1.77 },
     { id: "lp-madinah-palm-coconut", kind: "palm-coconut", position: new THREE.Vector3(30, 2, -40), yaw: 1.41 },
     { id: "lp-madinah-pottery", kind: "pottery-jars", position: new THREE.Vector3(26, 2, 50), yaw: 0.9 },
+    // W6 (2026-12-19): the last two manifest-declared mud houses complete the
+    // city's inner north lane behind the street wall. QA:
+    // scripts/witness-eye/w4-w11-placement-qa.ts (0 violations).
+    { id: "lp-madinah-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-14, 2, -63), yaw: 0.2 },
+    { id: "lp-madinah-house-square", kind: "mud-house-square", position: new THREE.Vector3(35, 2, -65), yaw: -0.2 },
   ],
   exits: [
     createInteraction(
@@ -1342,7 +1370,7 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
   landmarks: [
     { id: "lm-hijrah-start", kind: "waypoint-cairn", nameAr: "منطلق درب الهجرة", position: new THREE.Vector3(2, 2, 128), radius: 1.3 },
     { id: "lm-hijrah-rest", kind: "waypoint-cairn", nameAr: "استراحة درب الهجرة", position: new THREE.Vector3(-5, 2, 54), radius: 1.3 },
-    { id: "lm-hijrah-quba", kind: "waypoint-cairn", nameAr: "م躲避 القبة", position: new THREE.Vector3(-10, 2, -78), radius: 1.3 },
+    { id: "lm-hijrah-quba", kind: "waypoint-cairn", nameAr: "مشارف قباء", position: new THREE.Vector3(-10, 2, -78), radius: 1.3 },
     { id: "lm-hijrah-grove-north", kind: "palm-grove", nameAr: "نخيل الهجرة الشمالي", position: new THREE.Vector3(20, 2, 110), radius: 12, count: 5 },
     { id: "lm-hijrah-grove-south", kind: "palm-grove", nameAr: "نخيل الهجرة الجنوبي", position: new THREE.Vector3(24, 2, -30), radius: 10, count: 4 },
   ],
@@ -1824,6 +1852,9 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
     { id: "lp-fath-camel-2", kind: "camel-dromedary", position: new THREE.Vector3(24, 2, -8), yaw: 2.7 },
     { id: "lp-fath-horse-1", kind: "arabian-horse", position: new THREE.Vector3(18, 2, 10), yaw: 0.9 },
     { id: "lp-fath-horse-2", kind: "arabian-horse", position: new THREE.Vector3(22, 2, 2), yaw: 2.1 },
+    // W4 (2026-12-19): the manifest-declared brown horse joins the market
+    // approach beside the stalls. QA: scripts/witness-eye/w4-w11-placement-qa.ts.
+    { id: "lp-fath-horse-brown", kind: "horse-brown-standing", position: new THREE.Vector3(12, 2, 21), yaw: 0.7 },
     { id: "lp-fath-donkey", kind: "donkey", position: new THREE.Vector3(16, 2, -4), yaw: 0.5 },
     { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
     { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
@@ -1995,6 +2026,16 @@ export const SCENE_MADINAH_CLOSING = buildChapterWorld({
     { id: "lm-closing-arcade", kind: "mosque-arcade", nameAr: "رواق الختام", position: new THREE.Vector3(26, 2, 12), radius: 9 },
     { id: "lm-closing-outcrop", kind: "rock-outcrop", nameAr: "صخر الختام", position: new THREE.Vector3(32, 2, -30), radius: 8, count: 5 },
   ],
+  // W6 (2026-12-19): a quiet residential lane around the closing arcade —
+  // mud-brick houses opening toward the courtyard on both sides of the path.
+  // QA: scripts/witness-eye/w4-w11-placement-qa.ts (0 violations).
+  structures: [
+    { x: 13, z: 27, yaw: 1.45, width: 6, height: 3.1, depth: 7.5 },
+    { x: 10, z: 50, yaw: 1.5, width: 7, height: 3.3, depth: 8 },
+    { x: 28, z: 54, yaw: 1.2, width: 7, height: 3.4, depth: 8 },
+    { x: -18, z: 33, yaw: -1.3, width: 6, height: 3.1, depth: 7.5 },
+    { x: -29, z: 39, yaw: -1.1, width: 6, height: 3.4, depth: 7 },
+  ],
   // A foal grazing near the palms on the settlement's quiet edge.
   livingProps: [
     { id: "lp-closing-palm", kind: "date-palm", position: new THREE.Vector3(34, 2, 26), yaw: 2.0 },
@@ -2002,6 +2043,9 @@ export const SCENE_MADINAH_CLOSING = buildChapterWorld({
     // W1 (2026-12-19): manifest-declared inventory assets wired to real placements.
     { id: "lp-closing-oasis-palm-water", kind: "oasis-palm-water", position: new THREE.Vector3(-48, 2, -36), yaw: -2.31 },
     { id: "lp-closing-palm-coconut", kind: "palm-coconut", position: new THREE.Vector3(44, 2, 40), yaw: 0.57 },
+    // W6 (2026-12-19): the last manifest-declared mud house anchors the new
+    // residential lane. QA: scripts/witness-eye/w4-w11-placement-qa.ts.
+    { id: "lp-closing-house-square", kind: "mud-house-square", position: new THREE.Vector3(18, 2, 39), yaw: 0.4 },
   ],
   life: [
     { id: "closing-palm-1", animationType: "sway", animationSpeed: 0.24, cullDistance: 100 },

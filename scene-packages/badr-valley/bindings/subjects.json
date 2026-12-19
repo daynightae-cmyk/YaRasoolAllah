@@ -179,11 +179,46 @@
       "label": "living: camel-dromedary-lowpoly"
     },
     {
+      "id": "prop:badr-valley:lp-badr-camel-single",
+      "category": "prop",
+      "sceneId": "badr-valley",
+      "localId": "lp-badr-camel-single",
+      "label": "living: camel-single"
+    },
+    {
       "id": "prop:badr-valley:lp-badr-horse",
       "category": "prop",
       "sceneId": "badr-valley",
       "localId": "lp-badr-horse",
       "label": "living: arabian-horse"
+    },
+    {
+      "id": "prop:badr-valley:lp-badr-horse-brown",
+      "category": "prop",
+      "sceneId": "badr-valley",
+      "localId": "lp-badr-horse-brown",
+      "label": "living: horse-brown-standing"
+    },
+    {
+      "id": "prop:badr-valley:lp-badr-horse-chestnut",
+      "category": "prop",
+      "sceneId": "badr-valley",
+      "localId": "lp-badr-horse-chestnut",
+      "label": "living: horse-chestnut"
+    },
+    {
+      "id": "prop:badr-valley:lp-badr-horse-piebald",
+      "category": "prop",
+      "sceneId": "badr-valley",
+      "localId": "lp-badr-horse-piebald",
+      "label": "living: horse-piebald"
+    },
+    {
+      "id": "prop:badr-valley:lp-badr-horse-rearing",
+      "category": "prop",
+      "sceneId": "badr-valley",
+      "localId": "lp-badr-horse-rearing",
+      "label": "living: horse-rearing"
     },
     {
       "id": "prop:badr-valley:lp-badr-rock",

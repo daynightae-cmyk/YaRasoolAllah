@@ -285,27 +285,30 @@ export function parseGlbStructure(file: string): GlbStructure {
 const ALLOWED_EXTENSIONS = new Set(["EXT_meshopt_compression", "EXT_texture_webp", "KHR_mesh_quantization"]);
 
 function pairStatus(assetId: string, sceneId: string): InventoryPairRecord {
-  if (sceneId === "badr-valley") {
-    return { scene: sceneId, status: "awaiting", owner: "W8", reason: "badr-valley is driven by scene-packages/badr-valley/scene.manifest.json; placement lands with the W8 badr unit (shared livingPropSchema enum extension included)." };
+  // W3 (2026-12-19) delivered: mud-house-arab and mud-house-square are now
+  // placed in makkah-dwellings and makkah-lanes (connected neighborhoods).
+  // W4–W10 (2026-12-19) delivered every remaining awaiting pair:
+  //   makkah-fath (horse-brown-standing), desert-camp (camel-single),
+  //   uhud-mountain (mud-house-arab + mud-house-square — grove farmstead),
+  //   madinah-walk (mud-house-arab + mud-house-square),
+  //   madinah-closing (mud-house-square + residential lane),
+  //   khandaq-trench (mud-house-arab + mud-house-square + city-side quarter),
+  //   badr-valley (camel-single + 4 horses, authored in the governed scene
+  //   manifest; the shared livingPropSchema enum now covers them).
+  //   badr-valley × mountain-terrain is skipped below: the GLB is a 175 m ×
+  //   173 m terrain slab (targetHeight 26 m) — as wide as the entire 180 m
+  //   scene bounds; placing it on the valley roofed the playable wadi. Badr's
+  //   own authoredMountains already define its terrain.
+  // Placed pairs never reach pairStatus. Only the documented skips remain
+  // below; quarantined pairs are produced by the inventory loop itself.
+  if (sceneId === "badr-valley" && assetId === "mountain-terrain") {
+    return { scene: sceneId, status: "skipped", owner: "W8", reason: "the GLB is a 175 m × 173 m terrain slab (26 m high) on a 180 m scene; a runtime placement roofed the whole wadi. Badr's authoredMountains already define the terrain; W8 evidence shows the occluding placement and its removal." };
   }
   if (sceneId === "uhud-mountain" && (assetId === "mountain-terrain" || assetId === "rugged-mountain")) {
     return { scene: sceneId, status: "skipped", owner: "W8", reason: "the procedural Uhud massif (authoredMountains, 78 m) is the scene's identity; a GLB mountain would clash. W8 decides." };
   }
   if (sceneId === "hira-cave" && assetId === "mud-house-square") {
     return { scene: sceneId, status: "skipped", owner: "W5", reason: "historical fit: no mud-brick dwellings on Jabal al-Nur; hira-cave keeps natural detail only (W5 owns the scene design)." };
-  }
-  // W3 (2026-12-19) delivered: mud-house-arab and mud-house-square are now
-  // placed in makkah-dwellings and makkah-lanes (connected neighborhoods),
-  // so the former W3 awaiting branch is gone — placed pairs never reach
-  // pairStatus. The remaining mud-house owners below are untouched.
-  if ((sceneId === "madinah-walk" || sceneId === "madinah-closing") && (assetId === "mud-house-arab" || assetId === "mud-house-square")) {
-    return { scene: sceneId, status: "awaiting", owner: "W6", reason: "madinah settlement design belongs to the W6 unit." };
-  }
-  if (sceneId === "khandaq-trench" && (assetId === "mud-house-arab" || assetId === "mud-house-square")) {
-    return { scene: sceneId, status: "awaiting", owner: "W9", reason: "khandaq settlement design belongs to the W9 unit." };
-  }
-  if (sceneId === "makkah-fath" && assetId === "horse-brown-standing") {
-    return { scene: sceneId, status: "awaiting", owner: "W4", reason: "makkah-fath horses belong to the W4 conquest-crowd unit." };
   }
   return { scene: sceneId, status: "awaiting", reason: "declared assignment without a runtime placement yet; the owning scene unit wires it." };
 }

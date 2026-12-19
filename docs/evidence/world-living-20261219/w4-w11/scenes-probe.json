@@ -1,0 +1,2695 @@
+{
+  "generatedAt": "2026-12-19T15:18:59.429Z",
+  "base": "http://127.0.0.1:3205",
+  "unit": "W4–W11 living-world scenes",
+  "scenes": [
+    {
+      "sceneId": "makkah-fath",
+      "unit": "W4",
+      "viewport": "desktop",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [
+        {
+          "id": "lp-fath-horse-brown",
+          "kind": "horse-brown-standing",
+          "x": 12,
+          "z": 21,
+          "cam": {
+            "x": 0,
+            "z": 33
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              -0.185,
+              0.989
+            ],
+            "inFrame": true,
+            "world": [
+              12,
+              1.12,
+              21
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/makkah-fath-desktop-lp-fath-horse-brown.png"
+        }
+      ],
+      "dataset": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "makkah-fath",
+        "worldPopulationHumans": "47",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "GRAND_FATH",
+        "worldGrandCrowdHumans": "900",
+        "worldGrandCrowdBanners": "10",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "351",
+        "worldAmbientFrameMs": "55.55",
+        "threeGraphicsTier": "balanced"
+      },
+      "graph": {
+        "found": true,
+        "totalAnchors": 19,
+        "perAnchor": {
+          "lp-fath-horse-brown": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 1.13
+          }
+        }
+      },
+      "budget": {
+        "drawCalls": 291,
+        "triangles": 465036,
+        "fps": 29.644268718832063,
+        "frameTimeMs": 33.73333339691162,
+        "qualityTier": "low",
+        "humans": 48,
+        "camels": 11,
+        "horses": 7,
+        "otherAnimals": 18,
+        "grandCrowdId": "GRAND_FATH",
+        "grandCrowdHumans": 900,
+        "grandCrowdBanners": 10
+      },
+      "datasetAfter": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "makkah-fath",
+        "worldPopulationHumans": "48",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "GRAND_FATH",
+        "worldGrandCrowdHumans": "900",
+        "worldGrandCrowdBanners": "10",
+        "worldAmbientQuality": "low",
+        "worldAmbientDrawCalls": "291",
+        "worldAmbientFrameMs": "33.70",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/makkah-fath-desktop-overview.png",
+      "glb": {
+        "requested": 13,
+        "ok": 13,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/donkey.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/goat.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "makkah-fath",
+      "unit": "W4",
+      "viewport": "tablet",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "makkah-fath",
+        "worldPopulationHumans": "47",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "GRAND_FATH",
+        "worldGrandCrowdHumans": "900",
+        "worldGrandCrowdBanners": "10",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "323",
+        "worldAmbientFrameMs": "46.11",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 297,
+        "triangles": 436474,
+        "fps": 27.801804038000938,
+        "frameTimeMs": 35.96888887617323,
+        "qualityTier": "medium",
+        "humans": 47,
+        "camels": 11,
+        "horses": 7,
+        "otherAnimals": 18,
+        "grandCrowdId": "GRAND_FATH",
+        "grandCrowdHumans": 900,
+        "grandCrowdBanners": 10
+      },
+      "datasetAfter": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "makkah-fath",
+        "worldPopulationHumans": "47",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "GRAND_FATH",
+        "worldGrandCrowdHumans": "900",
+        "worldGrandCrowdBanners": "10",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "297",
+        "worldAmbientFrameMs": "35.97",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/makkah-fath-tablet-overview.png",
+      "glb": {
+        "requested": 13,
+        "ok": 13,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/donkey.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/goat.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "makkah-fath",
+      "unit": "W4",
+      "viewport": "phone",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "makkah-fath",
+        "worldPopulationHumans": "47",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "GRAND_FATH",
+        "worldGrandCrowdHumans": "900",
+        "worldGrandCrowdBanners": "10",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "300",
+        "worldAmbientFrameMs": "36.95",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 266,
+        "triangles": 412975,
+        "fps": 28.5759644214941,
+        "frameTimeMs": 34.99444446563721,
+        "qualityTier": "medium",
+        "humans": 47,
+        "camels": 11,
+        "horses": 7,
+        "otherAnimals": 18,
+        "grandCrowdId": "GRAND_FATH",
+        "grandCrowdHumans": 900,
+        "grandCrowdBanners": 10
+      },
+      "datasetAfter": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "makkah-fath",
+        "worldPopulationHumans": "47",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "GRAND_FATH",
+        "worldGrandCrowdHumans": "900",
+        "worldGrandCrowdBanners": "10",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "266",
+        "worldAmbientFrameMs": "34.99",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/makkah-fath-phone-overview.png",
+      "glb": {
+        "requested": 13,
+        "ok": 13,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/donkey.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/goat.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "madinah-walk",
+      "unit": "W6",
+      "viewport": "desktop",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [
+        {
+          "id": "lp-madinah-house-arab",
+          "kind": "mud-house-arab",
+          "x": -14,
+          "z": -63,
+          "cam": {
+            "x": 0,
+            "z": -58
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              -0.19,
+              0.987
+            ],
+            "inFrame": true,
+            "world": [
+              -14,
+              1.47,
+              -63
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/madinah-walk-desktop-lp-madinah-house-arab.png"
+        },
+        {
+          "id": "lp-madinah-house-square",
+          "kind": "mud-house-square",
+          "x": 35,
+          "z": -65,
+          "cam": {
+            "x": 30,
+            "z": -52
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0.042,
+              -0.157,
+              0.986
+            ],
+            "inFrame": true,
+            "world": [
+              35,
+              1.49,
+              -65
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/madinah-walk-desktop-lp-madinah-house-square.png"
+        }
+      ],
+      "dataset": {
+        "worldLivingProps": "16/16",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-walk",
+        "worldPopulationHumans": "91",
+        "worldPopulationAnimals": "44",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "1225",
+        "worldAmbientFrameMs": "62.26",
+        "threeGraphicsTier": "balanced"
+      },
+      "graph": {
+        "found": true,
+        "totalAnchors": 16,
+        "perAnchor": {
+          "lp-madinah-house-arab": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": false,
+            "worldY": 1.47
+          },
+          "lp-madinah-house-square": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": false,
+            "worldY": 1.5
+          }
+        }
+      },
+      "budget": {
+        "drawCalls": 647,
+        "triangles": 778912,
+        "fps": 28.390271477277988,
+        "frameTimeMs": 35.22333348592122,
+        "qualityTier": "low",
+        "humans": 68,
+        "camels": 10,
+        "horses": 2,
+        "otherAnimals": 15,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "16/16",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-walk",
+        "worldPopulationHumans": "68",
+        "worldPopulationAnimals": "27",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "low",
+        "worldAmbientDrawCalls": "647",
+        "worldAmbientFrameMs": "35.35",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/madinah-walk-desktop-overview.png",
+      "glb": {
+        "requested": 14,
+        "ok": 14,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/arabian-market.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/black-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-piebald.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "madinah-walk",
+      "unit": "W6",
+      "viewport": "tablet",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "16/16",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-walk",
+        "worldPopulationHumans": "91",
+        "worldPopulationAnimals": "44",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "low",
+        "worldAmbientDrawCalls": "1068",
+        "worldAmbientFrameMs": "43.98",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 645,
+        "triangles": 775730,
+        "fps": 28.169014084507044,
+        "frameTimeMs": 35.5,
+        "qualityTier": "low",
+        "humans": 77,
+        "camels": 13,
+        "horses": 4,
+        "otherAnimals": 16,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "16/16",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-walk",
+        "worldPopulationHumans": "77",
+        "worldPopulationAnimals": "33",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "low",
+        "worldAmbientDrawCalls": "645",
+        "worldAmbientFrameMs": "35.50",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/madinah-walk-tablet-overview.png",
+      "glb": {
+        "requested": 14,
+        "ok": 14,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/arabian-market.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/black-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-piebald.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "madinah-walk",
+      "unit": "W6",
+      "viewport": "phone",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "16/16",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-walk",
+        "worldPopulationHumans": "91",
+        "worldPopulationAnimals": "44",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "975",
+        "worldAmbientFrameMs": "43.59",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 625,
+        "triangles": 772618,
+        "fps": 29.182879359383296,
+        "frameTimeMs": 34.26666668785943,
+        "qualityTier": "low",
+        "humans": 77,
+        "camels": 13,
+        "horses": 4,
+        "otherAnimals": 16,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "16/16",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-walk",
+        "worldPopulationHumans": "77",
+        "worldPopulationAnimals": "33",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "low",
+        "worldAmbientDrawCalls": "625",
+        "worldAmbientFrameMs": "34.24",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/madinah-walk-phone-overview.png",
+      "glb": {
+        "requested": 14,
+        "ok": 14,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/arabian-market.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/black-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-piebald.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "madinah-closing",
+      "unit": "W6",
+      "viewport": "desktop",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [
+        {
+          "id": "lp-closing-house-square",
+          "kind": "mud-house-square",
+          "x": 18,
+          "z": 39,
+          "cam": {
+            "x": 2,
+            "z": 33
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              -0.111,
+              0.989
+            ],
+            "inFrame": true,
+            "world": [
+              18,
+              1.63,
+              39
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/madinah-closing-desktop-lp-closing-house-square.png"
+        }
+      ],
+      "dataset": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-closing",
+        "worldPopulationHumans": "2",
+        "worldPopulationAnimals": "6",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "153",
+        "worldAmbientFrameMs": "46.16",
+        "threeGraphicsTier": "balanced"
+      },
+      "graph": {
+        "found": true,
+        "totalAnchors": 5,
+        "perAnchor": {
+          "lp-closing-house-square": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 1.63
+          }
+        }
+      },
+      "budget": {
+        "drawCalls": 103,
+        "triangles": 328834,
+        "fps": 29.41945615132078,
+        "frameTimeMs": 33.991111013624405,
+        "qualityTier": "low",
+        "humans": 2,
+        "camels": 4,
+        "horses": 2,
+        "otherAnimals": 0,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-closing",
+        "worldPopulationHumans": "2",
+        "worldPopulationAnimals": "6",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "low",
+        "worldAmbientDrawCalls": "103",
+        "worldAmbientFrameMs": "33.99",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/madinah-closing-desktop-overview.png",
+      "glb": {
+        "requested": 5,
+        "ok": 5,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/horses/horse-foal.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "madinah-closing",
+      "unit": "W6",
+      "viewport": "tablet",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-closing",
+        "worldPopulationHumans": "2",
+        "worldPopulationAnimals": "6",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "148",
+        "worldAmbientFrameMs": "36.92",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 100,
+        "triangles": 326156,
+        "fps": 27.423974606618803,
+        "frameTimeMs": 36.46444449954563,
+        "qualityTier": "medium",
+        "humans": 2,
+        "camels": 4,
+        "horses": 2,
+        "otherAnimals": 0,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-closing",
+        "worldPopulationHumans": "2",
+        "worldPopulationAnimals": "6",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "100",
+        "worldAmbientFrameMs": "36.94",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/madinah-closing-tablet-overview.png",
+      "glb": {
+        "requested": 5,
+        "ok": 5,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/horses/horse-foal.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "madinah-closing",
+      "unit": "W6",
+      "viewport": "phone",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-closing",
+        "worldPopulationHumans": "2",
+        "worldPopulationAnimals": "6",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "145",
+        "worldAmbientFrameMs": "35.42",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 95,
+        "triangles": 325332,
+        "fps": 29.662832597714665,
+        "frameTimeMs": 33.71222207811144,
+        "qualityTier": "medium",
+        "humans": 2,
+        "camels": 4,
+        "horses": 2,
+        "otherAnimals": 0,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "madinah-closing",
+        "worldPopulationHumans": "2",
+        "worldPopulationAnimals": "6",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "95",
+        "worldAmbientFrameMs": "33.79",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/madinah-closing-phone-overview.png",
+      "glb": {
+        "requested": 5,
+        "ok": 5,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/horses/horse-foal.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/palm-coconut.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "badr-valley",
+      "unit": "W8",
+      "viewport": "desktop",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [
+        {
+          "id": "lp-badr-camel-single",
+          "kind": "camel-single",
+          "x": 13,
+          "z": 6,
+          "cam": {
+            "x": 3,
+            "z": 14
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              0.097,
+              0.985
+            ],
+            "inFrame": true,
+            "world": [
+              13,
+              5.79,
+              6
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/badr-valley-desktop-lp-badr-camel-single.png"
+        },
+        {
+          "id": "lp-badr-horse-brown",
+          "kind": "horse-brown-standing",
+          "x": 9,
+          "z": 14,
+          "cam": {
+            "x": 1,
+            "z": 23
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0.009,
+              0.02,
+              0.984
+            ],
+            "inFrame": true,
+            "world": [
+              9,
+              4.49,
+              14
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/badr-valley-desktop-lp-badr-horse-brown.png"
+        },
+        {
+          "id": "lp-badr-horse-chestnut",
+          "kind": "horse-chestnut",
+          "x": 8,
+          "z": 38,
+          "cam": {
+            "x": 0,
+            "z": 45
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              -0.058,
+              0.982
+            ],
+            "inFrame": true,
+            "world": [
+              8,
+              1.2,
+              38
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/badr-valley-desktop-lp-badr-horse-chestnut.png"
+        },
+        {
+          "id": "lp-badr-horse-piebald",
+          "kind": "horse-piebald",
+          "x": -9,
+          "z": 38,
+          "cam": {
+            "x": 0,
+            "z": 43
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              -0.216,
+              0.981
+            ],
+            "inFrame": true,
+            "world": [
+              -9,
+              0.55,
+              38
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/badr-valley-desktop-lp-badr-horse-piebald.png"
+        },
+        {
+          "id": "lp-badr-horse-rearing",
+          "kind": "horse-rearing",
+          "x": -9,
+          "z": 47,
+          "cam": {
+            "x": 1,
+            "z": 55
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              -0.05,
+              0.985
+            ],
+            "inFrame": true,
+            "world": [
+              -9,
+              0.26,
+              47
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/badr-valley-desktop-lp-badr-horse-rearing.png"
+        }
+      ],
+      "dataset": {
+        "worldLivingProps": "10/10",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "badr-valley",
+        "worldPopulationHumans": "22",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "470",
+        "worldAmbientFrameMs": "54.31",
+        "threeGraphicsTier": "balanced"
+      },
+      "graph": {
+        "found": true,
+        "totalAnchors": 10,
+        "perAnchor": {
+          "lp-badr-camel-single": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 5.79
+          },
+          "lp-badr-horse-brown": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 4.5
+          },
+          "lp-badr-horse-chestnut": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 1.2
+          },
+          "lp-badr-horse-piebald": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 0.55
+          },
+          "lp-badr-horse-rearing": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 0.25
+          }
+        }
+      },
+      "budget": {
+        "drawCalls": 407,
+        "triangles": 666795,
+        "fps": 24.63998243706113,
+        "frameTimeMs": 40.584444512261285,
+        "qualityTier": "low",
+        "humans": 22,
+        "camels": 17,
+        "horses": 13,
+        "otherAnimals": 6,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "10/10",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "badr-valley",
+        "worldPopulationHumans": "22",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "low",
+        "worldAmbientDrawCalls": "407",
+        "worldAmbientFrameMs": "41.35",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/badr-valley-desktop-overview.png",
+      "glb": {
+        "requested": 10,
+        "ok": 10,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-piebald.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-rearing.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "badr-valley",
+      "unit": "W8",
+      "viewport": "tablet",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "10/10",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "badr-valley",
+        "worldPopulationHumans": "22",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "435",
+        "worldAmbientFrameMs": "53.46",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 424,
+        "triangles": 546973,
+        "fps": 26.676942314058895,
+        "frameTimeMs": 37.48555543687608,
+        "qualityTier": "medium",
+        "humans": 22,
+        "camels": 17,
+        "horses": 13,
+        "otherAnimals": 6,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "10/10",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "badr-valley",
+        "worldPopulationHumans": "22",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "424",
+        "worldAmbientFrameMs": "37.54",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/badr-valley-tablet-overview.png",
+      "glb": {
+        "requested": 10,
+        "ok": 10,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-piebald.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-rearing.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "badr-valley",
+      "unit": "W8",
+      "viewport": "phone",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "10/10",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "badr-valley",
+        "worldPopulationHumans": "22",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "363",
+        "worldAmbientFrameMs": "39.64",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 313,
+        "triangles": 475288,
+        "fps": 29.97402239577045,
+        "frameTimeMs": 33.36222235361735,
+        "qualityTier": "medium",
+        "humans": 22,
+        "camels": 17,
+        "horses": 13,
+        "otherAnimals": 6,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "10/10",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "badr-valley",
+        "worldPopulationHumans": "22",
+        "worldPopulationAnimals": "36",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "313",
+        "worldAmbientFrameMs": "33.37",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/badr-valley-phone-overview.png",
+      "glb": {
+        "requested": 10,
+        "ok": 10,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-chestnut.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-piebald.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/horse-rearing.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "uhud-mountain",
+      "unit": "W8",
+      "viewport": "desktop",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [
+        {
+          "id": "lp-uhud-house-arab",
+          "kind": "mud-house-arab",
+          "x": -52,
+          "z": 50,
+          "cam": {
+            "x": -36,
+            "z": 40
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              -0.234,
+              0.99
+            ],
+            "inFrame": true,
+            "world": [
+              -52,
+              3.09,
+              50
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/uhud-mountain-desktop-lp-uhud-house-arab.png"
+        },
+        {
+          "id": "lp-uhud-house-square",
+          "kind": "mud-house-square",
+          "x": -42,
+          "z": 52,
+          "cam": {
+            "x": -30,
+            "z": 42
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              -0.405,
+              0.988
+            ],
+            "inFrame": true,
+            "world": [
+              -42,
+              2.47,
+              52
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/uhud-mountain-desktop-lp-uhud-house-square.png"
+        }
+      ],
+      "dataset": {
+        "worldLivingProps": "6/6",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "uhud-mountain",
+        "worldPopulationHumans": "17",
+        "worldPopulationAnimals": "34",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "260",
+        "worldAmbientFrameMs": "69.85",
+        "threeGraphicsTier": "balanced"
+      },
+      "graph": {
+        "found": true,
+        "totalAnchors": 6,
+        "perAnchor": {
+          "lp-uhud-house-arab": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 3.09
+          },
+          "lp-uhud-house-square": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 2.48
+          }
+        }
+      },
+      "budget": {
+        "drawCalls": 149,
+        "triangles": 236141,
+        "fps": 29.615004954421238,
+        "frameTimeMs": 33.766666645473904,
+        "qualityTier": "low",
+        "humans": 17,
+        "camels": 9,
+        "horses": 13,
+        "otherAnimals": 12,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "6/6",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "uhud-mountain",
+        "worldPopulationHumans": "17",
+        "worldPopulationAnimals": "34",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "low",
+        "worldAmbientDrawCalls": "149",
+        "worldAmbientFrameMs": "33.75",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/uhud-mountain-desktop-overview.png",
+      "glb": {
+        "requested": 6,
+        "ok": 6,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "uhud-mountain",
+      "unit": "W8",
+      "viewport": "tablet",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "6/6",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "uhud-mountain",
+        "worldPopulationHumans": "17",
+        "worldPopulationAnimals": "34",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "279",
+        "worldAmbientFrameMs": "43.76",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 180,
+        "triangles": 193729,
+        "fps": 26.208503188704498,
+        "frameTimeMs": 38.15555557674832,
+        "qualityTier": "medium",
+        "humans": 17,
+        "camels": 9,
+        "horses": 13,
+        "otherAnimals": 12,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "6/6",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "uhud-mountain",
+        "worldPopulationHumans": "17",
+        "worldPopulationAnimals": "34",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "180",
+        "worldAmbientFrameMs": "40.20",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/uhud-mountain-tablet-overview.png",
+      "glb": {
+        "requested": 6,
+        "ok": 6,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "uhud-mountain",
+      "unit": "W8",
+      "viewport": "phone",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "6/6",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "uhud-mountain",
+        "worldPopulationHumans": "17",
+        "worldPopulationAnimals": "34",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "263",
+        "worldAmbientFrameMs": "34.73",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 180,
+        "triangles": 193729,
+        "fps": 28.580501538851774,
+        "frameTimeMs": 34.98888914320204,
+        "qualityTier": "medium",
+        "humans": 17,
+        "camels": 9,
+        "horses": 13,
+        "otherAnimals": 12,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "6/6",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "uhud-mountain",
+        "worldPopulationHumans": "17",
+        "worldPopulationAnimals": "34",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "180",
+        "worldAmbientFrameMs": "35.32",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/uhud-mountain-phone-overview.png",
+      "glb": {
+        "requested": 6,
+        "ok": 6,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "khandaq-trench",
+      "unit": "W9",
+      "viewport": "desktop",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [
+        {
+          "id": "lp-khandaq-house-arab",
+          "kind": "mud-house-arab",
+          "x": -31,
+          "z": -5,
+          "cam": {
+            "x": -31,
+            "z": 7
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              -0.192,
+              0.984
+            ],
+            "inFrame": true,
+            "world": [
+              -31,
+              1.77,
+              -5
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/khandaq-trench-desktop-lp-khandaq-house-arab.png"
+        },
+        {
+          "id": "lp-khandaq-house-square",
+          "kind": "mud-house-square",
+          "x": -20,
+          "z": -15,
+          "cam": {
+            "x": -18,
+            "z": -1
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              -0.114,
+              0.986
+            ],
+            "inFrame": true,
+            "world": [
+              -20,
+              1.8,
+              -15
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/khandaq-trench-desktop-lp-khandaq-house-square.png"
+        }
+      ],
+      "dataset": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "khandaq-trench",
+        "worldPopulationHumans": "48",
+        "worldPopulationAnimals": "22",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "205",
+        "worldAmbientFrameMs": "46.72",
+        "threeGraphicsTier": "balanced"
+      },
+      "graph": {
+        "found": true,
+        "totalAnchors": 5,
+        "perAnchor": {
+          "lp-khandaq-house-arab": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 1.77
+          },
+          "lp-khandaq-house-square": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 1.8
+          }
+        }
+      },
+      "budget": {
+        "drawCalls": 108,
+        "triangles": 109561,
+        "fps": 29.677504354564462,
+        "frameTimeMs": 33.69555566575792,
+        "qualityTier": "low",
+        "humans": 48,
+        "camels": 11,
+        "horses": 7,
+        "otherAnimals": 4,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "khandaq-trench",
+        "worldPopulationHumans": "48",
+        "worldPopulationAnimals": "22",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "low",
+        "worldAmbientDrawCalls": "108",
+        "worldAmbientFrameMs": "33.68",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/khandaq-trench-desktop-overview.png",
+      "glb": {
+        "requested": 5,
+        "ok": 5,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "khandaq-trench",
+      "unit": "W9",
+      "viewport": "tablet",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "khandaq-trench",
+        "worldPopulationHumans": "48",
+        "worldPopulationAnimals": "22",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "181",
+        "worldAmbientFrameMs": "44.07",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 152,
+        "triangles": 107929,
+        "fps": 23.525680197151573,
+        "frameTimeMs": 42.50674121299487,
+        "qualityTier": "medium",
+        "humans": 48,
+        "camels": 11,
+        "horses": 7,
+        "otherAnimals": 4,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "khandaq-trench",
+        "worldPopulationHumans": "48",
+        "worldPopulationAnimals": "22",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "152",
+        "worldAmbientFrameMs": "42.49",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/khandaq-trench-tablet-overview.png",
+      "glb": {
+        "requested": 5,
+        "ok": 5,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "khandaq-trench",
+      "unit": "W9",
+      "viewport": "phone",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "khandaq-trench",
+        "worldPopulationHumans": "48",
+        "worldPopulationAnimals": "22",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "148",
+        "worldAmbientFrameMs": "35.35",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 142,
+        "triangles": 106353,
+        "fps": 29.810208374133097,
+        "frameTimeMs": 33.54555551740858,
+        "qualityTier": "medium",
+        "humans": 48,
+        "camels": 11,
+        "horses": 7,
+        "otherAnimals": 4,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "5/5",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "khandaq-trench",
+        "worldPopulationHumans": "48",
+        "worldPopulationAnimals": "22",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "142",
+        "worldAmbientFrameMs": "33.52",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/khandaq-trench-phone-overview.png",
+      "glb": {
+        "requested": 5,
+        "ok": 5,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "desert-camp",
+      "unit": "W10",
+      "viewport": "desktop",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [
+        {
+          "id": "lp-camp-camel-single",
+          "kind": "camel-single",
+          "x": 36,
+          "z": 32,
+          "cam": {
+            "x": 26,
+            "z": 44
+          },
+          "http": {
+            "status": 200
+          },
+          "instance": {
+            "present": true,
+            "ndc": [
+              0,
+              -0.036,
+              0.988
+            ],
+            "inFrame": true,
+            "world": [
+              36,
+              10.02,
+              32
+            ]
+          },
+          "shot": "docs/evidence/world-living-20261219/w4-w11/shots/desert-camp-desktop-lp-camp-camel-single.png"
+        }
+      ],
+      "dataset": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "desert-camp",
+        "worldPopulationHumans": "38",
+        "worldPopulationAnimals": "35",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "400",
+        "worldAmbientFrameMs": "47.96",
+        "threeGraphicsTier": "balanced"
+      },
+      "graph": {
+        "found": true,
+        "totalAnchors": 19,
+        "perAnchor": {
+          "lp-camp-camel-single": {
+            "anchorPresent": true,
+            "instancePresent": true,
+            "anchorVisible": true,
+            "worldY": 10.02
+          }
+        }
+      },
+      "budget": {
+        "drawCalls": 228,
+        "triangles": 477448,
+        "fps": 28.715461726246897,
+        "frameTimeMs": 34.82444438934326,
+        "qualityTier": "low",
+        "humans": 38,
+        "camels": 12,
+        "horses": 0,
+        "otherAnimals": 23,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "desert-camp",
+        "worldPopulationHumans": "38",
+        "worldPopulationAnimals": "35",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "low",
+        "worldAmbientDrawCalls": "228",
+        "worldAmbientFrameMs": "34.81",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/desert-camp-desktop-overview.png",
+      "glb": {
+        "requested": 17,
+        "ok": 17,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/goat.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "desert-camp",
+      "unit": "W10",
+      "viewport": "tablet",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "desert-camp",
+        "worldPopulationHumans": "38",
+        "worldPopulationAnimals": "35",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "385",
+        "worldAmbientFrameMs": "43.87",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 191,
+        "triangles": 464805,
+        "fps": 28.58140928064234,
+        "frameTimeMs": 34.987777900695804,
+        "qualityTier": "medium",
+        "humans": 38,
+        "camels": 12,
+        "horses": 0,
+        "otherAnimals": 23,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "desert-camp",
+        "worldPopulationHumans": "38",
+        "worldPopulationAnimals": "35",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "191",
+        "worldAmbientFrameMs": "34.96",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/desert-camp-tablet-overview.png",
+      "glb": {
+        "requested": 17,
+        "ok": 17,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/goat.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    },
+    {
+      "sceneId": "desert-camp",
+      "unit": "W10",
+      "viewport": "phone",
+      "ok": true,
+      "error": null,
+      "consoleWarnings": [],
+      "anchorRecords": [],
+      "dataset": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "desert-camp",
+        "worldPopulationHumans": "38",
+        "worldPopulationAnimals": "35",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "363",
+        "worldAmbientFrameMs": "35.41",
+        "threeGraphicsTier": "balanced"
+      },
+      "budget": {
+        "drawCalls": 186,
+        "triangles": 403003,
+        "fps": 29.513034905298692,
+        "frameTimeMs": 33.883333354526094,
+        "qualityTier": "medium",
+        "humans": 38,
+        "camels": 12,
+        "horses": 0,
+        "otherAnimals": 23,
+        "grandCrowdId": null,
+        "grandCrowdHumans": 0,
+        "grandCrowdBanners": 0
+      },
+      "datasetAfter": {
+        "worldLivingProps": "19/19",
+        "worldLivingPropsFailed": "0",
+        "worldLivingScene": "desert-camp",
+        "worldPopulationHumans": "38",
+        "worldPopulationAnimals": "35",
+        "worldGrandCrowdId": "",
+        "worldGrandCrowdHumans": "0",
+        "worldGrandCrowdBanners": "0",
+        "worldAmbientQuality": "medium",
+        "worldAmbientDrawCalls": "186",
+        "worldAmbientFrameMs": "33.90",
+        "threeGraphicsTier": "balanced"
+      },
+      "overviewShot": "docs/evidence/world-living-20261219/w4-w11/shots/desert-camp-phone-overview.png",
+      "glb": {
+        "requested": 17,
+        "ok": 17,
+        "failed": 0,
+        "glbs": [
+          {
+            "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/goat.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/animals/sheep.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-single.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+            "status": 200
+          },
+          {
+            "url": "/assets/3d/living-world/nature/date-palm.glb",
+            "status": 200
+          }
+        ]
+      },
+      "consoleErrorSamples": [],
+      "pageErrorSamples": [],
+      "failedRequestSamples": [],
+      "errorCount": 0
+    }
+  ]
+}

@@ -327,6 +327,24 @@ const W3_PLACEMENT_IDS = new Set([
 ]);
 
 /**
+ * W4–W11 (2026-12-19) placements — the remaining manifest-declared GLB pairs
+ * closed across seven scenes. Same distance rules; full QA (including the new
+ * residential structure footprints in madinah-closing and khandaq-trench)
+ * lives in scripts/witness-eye/w4-w11-placement-qa.ts with its evidence in
+ * docs/evidence/world-living-20261219/w4-w11/.
+ */
+const W4_PLACEMENT_IDS = new Set([
+  "lp-fath-horse-brown",
+  "lp-camp-camel-single",
+  "lp-madinah-house-arab", "lp-madinah-house-square",
+  "lp-closing-house-square",
+  "lp-uhud-house-arab", "lp-uhud-house-square",
+  "lp-khandaq-house-arab", "lp-khandaq-house-square",
+  "lp-badr-camel-single", "lp-badr-horse-brown", "lp-badr-horse-chestnut",
+  "lp-badr-horse-piebald", "lp-badr-horse-rearing",
+]);
+
+/**
  * Documented landmark exemptions (recorded in the W1 inventory evidence):
  * the oasis-edge palm+water cluster intentionally sits INSIDE the palm-grove
  * area it expands.
@@ -457,7 +475,7 @@ describe("W1 placement reconciliation", () => {
       const halfWidth = scene.bounds.width / 2;
       const halfDepth = scene.bounds.depth / 2;
       for (const lp of scene.livingProps) {
-        if (!W1_PLACEMENT_IDS.has(lp.id) && !W3_PLACEMENT_IDS.has(lp.id)) continue;
+        if (!W1_PLACEMENT_IDS.has(lp.id) && !W3_PLACEMENT_IDS.has(lp.id) && !W4_PLACEMENT_IDS.has(lp.id)) continue;
         const where = `${scene.id}/${lp.id}`;
         const x = lp.position.x;
         const z = lp.position.z;

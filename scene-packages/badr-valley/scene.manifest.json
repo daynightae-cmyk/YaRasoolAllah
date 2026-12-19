@@ -618,6 +618,56 @@
             -28
           ],
           "yaw": 0.3
+        },
+        {
+          "id": "lp-badr-camel-single",
+          "kind": "camel-single",
+          "position": [
+            13,
+            2,
+            6
+          ],
+          "yaw": 2.6
+        },
+        {
+          "id": "lp-badr-horse-brown",
+          "kind": "horse-brown-standing",
+          "position": [
+            9,
+            2,
+            14
+          ],
+          "yaw": 1.1
+        },
+        {
+          "id": "lp-badr-horse-chestnut",
+          "kind": "horse-chestnut",
+          "position": [
+            8,
+            2,
+            38
+          ],
+          "yaw": 0.8
+        },
+        {
+          "id": "lp-badr-horse-piebald",
+          "kind": "horse-piebald",
+          "position": [
+            -9,
+            2,
+            38
+          ],
+          "yaw": 2.6
+        },
+        {
+          "id": "lp-badr-horse-rearing",
+          "kind": "horse-rearing",
+          "position": [
+            -9,
+            2,
+            47
+          ],
+          "yaw": 1.9
         }
       ],
       "particles": [
