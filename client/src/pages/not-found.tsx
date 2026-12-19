@@ -1,27 +1,37 @@
 import { Link } from "wouter";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Compass } from "lucide-react";
+import styles from "./not-found.module.css";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-background px-4" dir="auto">
-      <Card className="w-full max-w-md">
-        <CardContent className="pt-6 text-center space-y-4">
-          <div className="mx-auto w-12 h-12 rounded-2xl bg-emerald-700/10 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
-            <Compass className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <h1 className="text-2xl font-amiri font-bold text-foreground">
-            الصفحة غير موجودة
-          </h1>
-          <p className="text-sm font-tajawal text-muted-foreground leading-relaxed">
-            الرابط الذي فتحته لا يقود إلى صفحة في الصرح. ربما تغيّر المسار أو كُتب بغير قصد.
-          </p>
-          <Button asChild className="font-cairo">
-            <Link href="/">العودة إلى بوابة النور</Link>
-          </Button>
-        </CardContent>
-      </Card>
-    </div>
+    <main className={styles.page} dir="rtl" lang="ar">
+      <div className={styles.stars} aria-hidden="true" />
+      <section className={styles.card} aria-labelledby="not-found-title">
+        <svg viewBox="0 0 120 120" className={styles.compass} aria-hidden="true">
+          <defs>
+            <linearGradient id="nfCopper" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#f0b268" />
+              <stop offset="1" stopColor="#c47b3d" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="url(#nfCopper)" strokeWidth="2" opacity="0.7" />
+          <circle cx="60" cy="60" r="41" fill="none" stroke="url(#nfCopper)" strokeWidth="1" opacity="0.35" />
+          <g className={styles.needle}>
+            <path d="M60 20 L70 60 L60 100 L50 60 Z" fill="url(#nfCopper)" />
+            <path d="M20 60 L60 50 L100 60 L60 70 Z" fill="#f3e7c8" opacity="0.4" />
+          </g>
+          <circle cx="60" cy="60" r="5" fill="#f3e7c8" />
+        </svg>
+        <p className={styles.kicker}>بوابة النور</p>
+        <h1 id="not-found-title" className={styles.title}>ضلّت القافلة الطريق</h1>
+        <p className={styles.body}>
+          المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛
+          البوصلة معك، ولنعُد بك إلى بوابة النور.
+        </p>
+        <Button asChild className={`font-cairo ${styles.cta}`}>
+          <Link href="/">العودة إلى بوابة النور</Link>
+        </Button>
+      </section>
+    </main>
   );
 }

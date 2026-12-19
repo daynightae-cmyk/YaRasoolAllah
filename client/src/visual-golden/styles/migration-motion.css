@@ -1,0 +1,74 @@
+/* ==========================================================================
+   U0 — Migration Road creative direction (owner mandate §14.1 / §14.3 / §14.4)
+   Tokens only: builds on visual-base.css, never replaces its palette.
+   ========================================================================== */
+
+:root {
+  /* Migration-road pigments: dawn sand, night indigo, palm green,
+     lantern copper, parchment & vellum. */
+  --mr-sand-dawn: #e6c98f;
+  --mr-sand-light: #f4e3bb;
+  --mr-indigo-night: #0b1026;
+  --mr-indigo-deep: #060a1a;
+  --mr-palm: #2f6b4f;
+  --mr-palm-soft: #7fb894;
+  --mr-copper: #c47b3d;
+  --mr-copper-bright: #f0b268;
+  --mr-parchment: #f3e7c8;
+  --mr-vellum: #e8d7ac;
+  --mr-ink: #2a1f14;
+
+  /* Unified motion curves and durations (§14.1). */
+  --mr-ease-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --mr-ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --mr-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --mr-duration-fast: 180ms;
+  --mr-duration-medium: 320ms;
+  --mr-duration-slow: 600ms;
+
+  /* Per-wing accent hues within the same identity. */
+  --mr-accent-seerah: #c47b3d;
+  --mr-accent-library: #b98a4a;
+  --mr-accent-sources: #9a7b52;
+  --mr-accent-quran: #2f6b4f;
+  --mr-accent-hadith: #a8894a;
+  --mr-accent-atlas: #4f6ea8;
+  --mr-accent-kids: #d98a5b;
+  --mr-accent-default: #c47b3d;
+}
+
+/* Parchment skeletons instead of flat grey (§14.4). */
+.mr-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, rgba(243, 231, 200, 0.16), rgba(232, 215, 172, 0.07)),
+    rgba(255, 255, 255, 0.03);
+}
+.mr-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(244, 227, 187, 0.22) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: mr-skeleton-sweep 1400ms var(--mr-ease-standard) infinite;
+}
+@keyframes mr-skeleton-sweep {
+  to { transform: translateX(100%); }
+}
+
+/* View Transitions API progressive enhancement (§14.3): the app keeps a plain
+   instant swap where the API is unavailable. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--mr-duration-medium);
+  animation-timing-function: var(--mr-ease-standard);
+}
+
+/* Nothing decorative may fight reduced motion (§14.1 / §14.2). */
+@media (prefers-reduced-motion: reduce) {
+  .mr-skeleton::after { animation: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useState, useEffect, useCallback, type ReactNode } from "react";
 import { Switch, Route, Router, Redirect, useLocation } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./lib/queryClient";
@@ -13,6 +13,14 @@ import { DepthProvider } from "./components/Institution/LearningDepthSelector";
 import { InstitutionShell as VisualInstitutionShell } from "@/visual-golden/components/shell/InstitutionShell";
 import { isCanonicalVisualPath } from "@/visual-golden/lib/public-shell";
 import "@/visual-golden/visual-base.css";
+import "@/visual-golden/styles/migration-motion.css";
+import { MigrationLoader } from "@/visual-golden/components/motion/MigrationLoader";
+import { NavigationThread } from "@/visual-golden/components/motion/NavigationThread";
+import { RouteSweep } from "@/visual-golden/components/motion/RouteSweep";
+import { RouteReady } from "@/visual-golden/components/motion/RouteReady";
+import { OfflineTent } from "@/visual-golden/components/motion/OfflineTent";
+import { useBootProgress } from "@/visual-golden/lib/boot-progress";
+import { routeLoadStarted, routeLoadFinished } from "@/visual-golden/lib/route-progress";
 
 const AppLayout = lazy(() => import("./components/Layout/AppLayout"));
 const BabAlsamaa = lazy(() => import("./components/BabAlsamaa/BabAlsamaa"));
@@ -77,6 +85,7 @@ function VisualRoute({ children }: { children: ReactNode }) {
     <VisualInstitutionShell>
       <Suspense fallback={<div className="vg-page-loading" role="status">جاري فتح الباب…</div>}>
         {children}
+        <RouteReady />
       </Suspense>
     </VisualInstitutionShell>
   );
@@ -88,6 +97,16 @@ function AppContent() {
   const isVisualRoute = isCanonicalVisualPath(location);
   const isAccessRoute = location === "/access" || location === "/login";
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
+  const { progress: bootProgress, done: bootDone } = useBootProgress();
+  const [booted, setBooted] = useState(false);
+  const finishBoot = useCallback(() => setBooted(true), []);
+
+  useEffect(() => {
+    // The rope thread reflects real route loading only; the destination's
+    // RouteReady beacon completes it once the chunk has actually rendered.
+    if (isVisualRoute) routeLoadStarted();
+    else routeLoadFinished();
+  }, [location, isVisualRoute]);
 
   useEffect(() => {
     // The admin console is a working tool, not a tour: it opens directly.
@@ -333,6 +352,12 @@ function AppContent() {
         </>
         </Suspense>
       )}
+      <RouteSweep location={location} />
+      <NavigationThread />
+      <OfflineTent />
+      {!booted ? (
+        <MigrationLoader progress={bootProgress} done={bootDone} onFinished={finishBoot} />
+      ) : null}
     </>
   );
 }
