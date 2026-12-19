@@ -1314,3 +1314,28 @@
     transform: none;
   }
 }
+
+/* ==========================================================================
+   U4 — SOURCES WING POLISH (2026-12-20)
+   The registry is an immersive reference room like the hadith wisdom hall:
+   in light mode the shell restores the dark study palette inside its content
+   (see shell.module.css), and the page paints its own dark ground so the
+   composition gaps never flash pale between the dark panels. Dense desktop
+   controls keep their opt-out sizes; they only gain visible focus rings.
+   ========================================================================== */
+[data-theme="light"] .page {
+  background:
+    radial-gradient(ellipse at 70% 0%, rgba(180, 83, 9, 0.07), transparent 46%),
+    linear-gradient(180deg, #06130f 0%, #04100d 58%, #03100e 100%);
+}
+/* A hairline of light on the hero's top edge anchors the plate to the gold
+   identity in both themes without touching the approved composition. */
+.hero {
+  box-shadow: var(--shadow-panel), inset 0 1px 0 rgba(255, 240, 180, 0.1);
+}
+.viewToggle button:focus-visible,
+.pagination button:focus-visible,
+.tableTools button:focus-visible {
+  outline: 2px solid var(--border-gold);
+  outline-offset: 2px;
+}

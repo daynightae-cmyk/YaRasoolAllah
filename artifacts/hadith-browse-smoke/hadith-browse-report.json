@@ -1,23 +1,60 @@
 {
-  "origin": "http://127.0.0.1:5000",
-  "baseline": [
-    "bukhari-1",
-    "bukhari-13",
-    "muslim-2577",
-    "tirmidhi-1924"
+  "base": "http://127.0.0.1:3205",
+  "tabCount": 7,
+  "recordCount": 306,
+  "firstNumber": "3",
+  "results": [
+    {
+      "name": "the corpus shelf mounts with real collection tabs",
+      "ok": true,
+      "detail": "7 tabs"
+    },
+    {
+      "name": "the default collection is Sahih al-Bukhari",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the Muslim tab swaps the books rail to its own books",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the selected book lists real governed records",
+      "ok": true,
+      "detail": "306 records"
+    },
+    {
+      "name": "the saved filter answers with an honest empty state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "clearing the saved filter restores the record list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "opening a record shows the edition matn in the reader",
+      "ok": true,
+      "detail": "hadith 3 · 356 chars"
+    },
+    {
+      "name": "the study drawer keeps its honesty labels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow at 1440x1000",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught runtime errors or console errors",
+      "ok": true,
+      "detail": ""
+    }
   ],
-  "sahihIds": [
-    "bukhari-1",
-    "bukhari-13",
-    "muslim-2577",
-    "tirmidhi-1924"
-  ],
-  "savedIds": true,
-  "study": {
-    "hasSampleLabel": true,
-    "hasGrade": true,
-    "hasIsnadHonesty": true
-  },
-  "overflow": false,
-  "runtimeErrors": []
+  "errors": [],
+  "overflow": false
 }

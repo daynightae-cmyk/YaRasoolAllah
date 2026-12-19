@@ -1114,12 +1114,18 @@
 
 /* Immersive wings keep a dark study surface even when the surrounding
    chrome becomes warm parchment. Restore the complete dark palette inside
-   them so every glass panel, input and button stays legible. */
+   them so every glass panel, input and button stays legible. The hadith and
+   sources wings belong here too: their reference compositions (wisdom hall,
+   treasury registry) paint dark hero and hall surfaces, so token-based glass
+   inside them must stay dark instead of flipping to white cards on a dark
+   room. */
 .shell[data-theme="light"][data-wing="audio"] .content,
 .shell[data-theme="light"][data-wing="atlas"] .content,
 .shell[data-theme="light"][data-wing="daily"] .content,
 .shell[data-theme="light"][data-wing="tafsir"] .content,
-.shell[data-theme="light"][data-wing="basirah"] .content {
+.shell[data-theme="light"][data-wing="basirah"] .content,
+.shell[data-theme="light"][data-wing="hadith"] .content,
+.shell[data-theme="light"][data-wing="sources"] .content {
   --bg-primary: #020617;
   --bg-secondary: #0a1628;
   --bg-tertiary: #0f1f33;
@@ -1149,11 +1155,10 @@
   --shadow-card: 0 12px 40px -12px rgba(0, 0, 0, 0.45);
 }
 
-/* The library and hadith wings are built from token-based glass surfaces,
-   so in light mode they become genuine parchment reading rooms instead of
-   dark ink on a dark background. */
-.shell[data-theme="light"][data-wing="library"] .content,
-.shell[data-theme="light"][data-wing="hadith"] .content {
+/* The library wing is built from token-based glass surfaces, so in light
+   mode it becomes a genuine parchment reading room instead of dark ink on a
+   dark background. */
+.shell[data-theme="light"][data-wing="library"] .content {
   background:
     radial-gradient(ellipse at 70% 0%, rgba(180, 83, 9, 0.07), transparent 46%),
     #f7f1e3;

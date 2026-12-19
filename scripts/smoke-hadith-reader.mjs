@@ -52,8 +52,13 @@ page.on("console", (message) => {
 
 try {
   await page.goto(`${BASE}/hadith`, { waitUntil: "domcontentloaded" });
-  await page.locator('[data-visual="hadith-collection-gallery"]').waitFor();
-  await page.locator('[aria-label="افتح قاعة صحيح البخاري"]').click();
+  await page.locator('[class*="referenceStage"]').waitFor({ timeout: 60000 });
+  // The collections gallery now lives inside the collapsed study drawer, so
+  // the hall entry opens it first; the circular shelf labels its slots
+  // "افتح <collection>" (the dedicated-hall wording predates the hub).
+  await page.locator('button[aria-controls="hadith-study-drawer"]').click();
+  await page.locator('[data-visual="hadith-collection-gallery"]').waitFor({ state: "visible" });
+  await page.locator('[aria-label="افتح صحيح البخاري"]').click();
   await page.locator('[data-visual="hadith-collection-hall"]').waitFor();
   record("Bukhari collection opens as a dedicated hall", true);
 
