@@ -42,7 +42,7 @@ const SETTLE_MS = Number(process.env.TOUR_SETTLE_MS ?? 1200);
 const VIEWPORT = { width: 1440, height: 900 };
 const DEVICE_SCALE_FACTOR = 1;
 const ROUTE = "/seerah/universe?universe=1&scene=badr-valley&view=entry&diag=1";
-const TELEPORT = { x: 8, z: -15, minTravelMeters: 50 };
+const TELEPORT = { x: -80, z: 0, minTravelMeters: 50 };
 const READY_TIMEOUT_MS = 120000;
 
 mkdirSync(OUT, { recursive: true });
@@ -153,20 +153,27 @@ async function waitForScene(sceneId, timeout = READY_TIMEOUT_MS) {
     { timeout, polling: 250 },
   );
   // World Core readiness and the page's WGS84 publication are separate
-  // commits. Wait for the destination's own anchor before capturing it; a
-  // previous scene's dataset or an early null must never enter the comparison.
+  // commits. Wait for the destination's own anchor state before capturing it:
+  // an anchored scene must publish its coordinates, and an unanchored scene
+  // must publish the explicit no-claim (no coordinates inherited from the
+  // previous scene). A previous scene's dataset or an early null must never
+  // enter the comparison.
   await page.waitForFunction(
     (id) => {
       const snapshot = globalThis.__seerahUniverseP02?.snapshot?.();
       const scene = document.querySelector('[data-visual="living-seerah-world"]');
       const host = document.querySelector('[data-visual="world-canvas"]');
       const dataset = host instanceof HTMLElement ? host.dataset : null;
+      if (!dataset) return false;
+      const anchored = dataset.worldGeoAnchored;
+      const hasGeo = Number.isFinite(Number(dataset.worldGeoLat))
+        && Number.isFinite(Number(dataset.worldGeoLng))
+        && Boolean(dataset.worldGeoPrecision);
+      const noClaim = !dataset.worldGeoLat && !dataset.worldGeoLng && !dataset.worldGeoPrecision;
       return snapshot?.phase === "ready"
         && snapshot?.sceneId === id
         && scene?.getAttribute("data-scene") === id
-        && Number.isFinite(Number(dataset?.worldGeoLat))
-        && Number.isFinite(Number(dataset?.worldGeoLng))
-        && Boolean(dataset?.worldGeoPrecision);
+        && (anchored === "true" ? hasGeo : anchored === "false" && noClaim);
     },
     sceneId,
     { timeout, polling: 250 },
@@ -341,14 +348,17 @@ try {
     teleported.stable.geo,
   );
 
+  await page.evaluate(() => {
+    const button = document.querySelector('[aria-label="سجل المحطات"]');
+    if (button instanceof HTMLElement) button.click();
+  });
+  await page.waitForTimeout(600);
   const stationClicked = await page.evaluate(() => {
-    const buttons = [...document.querySelectorAll('[data-world-dock="true"] button')];
-    const target = buttons.find((button) =>
-      button.getAttribute("aria-label")?.startsWith("درب الصحراء"),
-    );
+    const buttons = [...document.querySelectorAll("button")];
+    const target = buttons.find((button) => button.textContent?.includes("درب الصحراء"));
     if (!target) return null;
     target.click();
-    return target.getAttribute("aria-label")?.trim() ?? "clicked";
+    return target.textContent?.trim().slice(0, 80) ?? "clicked";
   });
   if (stationClicked) await waitForScene("desert-camp");
   const desert = await captureStep("desert-camp", { stationClicked });
