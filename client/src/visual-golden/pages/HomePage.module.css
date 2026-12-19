@@ -239,8 +239,10 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform: scaleX(-1);
+  transform: translate3d(var(--home-parallax-x, 0px), var(--home-parallax-y, 0px), 0) scale(1.05) scaleX(-1);
   filter: saturate(1.12) brightness(1.06);
+  transition: transform 520ms var(--ease-smooth, ease);
+  will-change: transform;
   z-index: 0;
 }
 .gatewayArch {
@@ -251,6 +253,8 @@
   object-fit: cover;
   object-position: center top;
   opacity: 0.9;
+  transform: translate3d(calc(var(--home-parallax-x, 0px) * -0.55), calc(var(--home-parallax-y, 0px) * -0.45), 0);
+  transition: transform 640ms var(--ease-smooth, ease);
   mask-image: linear-gradient(to right, transparent, #000 18%), linear-gradient(to bottom, #000 72%, transparent);
   mask-composite: intersect;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 18%), linear-gradient(to bottom, #000 72%, transparent);
@@ -265,6 +269,8 @@
   height: 52%;
   object-fit: cover;
   opacity: 0.95;
+  transform: translate3d(calc(var(--home-parallax-x, 0px) * -0.28), calc(var(--home-parallax-y, 0px) * -0.22), 0);
+  transition: transform 720ms var(--ease-smooth, ease);
   mask-image: linear-gradient(to left, transparent, #000 30%), linear-gradient(to bottom, transparent, #000 26%);
   mask-composite: intersect;
   -webkit-mask-image: linear-gradient(to left, transparent, #000 30%), linear-gradient(to bottom, transparent, #000 26%);
@@ -280,6 +286,49 @@
   background:
     linear-gradient(90deg, rgba(2, 12, 9, 0.94) 0%, rgba(2, 14, 10, 0.82) 30%, rgba(4, 22, 16, 0.4) 60%, rgba(4, 22, 16, 0.06) 88%),
     linear-gradient(180deg, rgba(2, 10, 8, 0.24) 0%, transparent 34%, rgba(2, 10, 8, 0.62) 100%);
+}
+/* Local-clock ambience: the horizon glow moves with the visitor's day phase. */
+.gatewayVeil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    58% 74% at var(--home-light-x, 60%) var(--home-light-y, 60%),
+    var(--home-light-glow, transparent),
+    transparent 72%
+  );
+  opacity: var(--home-light-opacity, 0.8);
+  mix-blend-mode: screen;
+  transition: background 900ms var(--ease-smooth, ease), opacity 900ms var(--ease-smooth, ease);
+}
+.gatewayLight {
+  position: absolute;
+  inset-block-start: clamp(8px, 1.2vh, 15px);
+  inset-inline-start: clamp(8px, 1vw, 15px);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid var(--home-edge);
+  border-radius: 999px;
+  background: rgba(3, 17, 13, 0.72);
+  box-shadow: 0 8px 20px -12px #000;
+  backdrop-filter: blur(6px);
+  font-size: clamp(0.5rem, 0.58vw, 0.6rem);
+  color: var(--home-gold-soft);
+  pointer-events: none;
+}
+.gatewayLightOrb {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--home-light-glow, #f4dc92);
+  box-shadow: 0 0 9px var(--home-light-glow, #f4dc92);
+}
+.gatewayLight[data-light="night"] .gatewayLightOrb {
+  background: #b8cbea;
+  box-shadow: 0 0 9px #b8cbea;
 }
 /* Parking seat for the Anees companion on pure artwork (no control, no text).
    In RTL inline-start is the visual right — the gateway's arch side. */
@@ -683,6 +732,22 @@
   height: 100%;
   min-height: 0;
 }
+/* Each wing keeps its own copper family while sharing one geometry. */
+.wingTile,
+.pathCard { --wing-accent: #e8c547; }
+.wingTile[data-accent="teal"],
+.pathCard[data-accent="teal"] { --wing-accent: #6fd1bb; }
+.wingTile[data-accent="cyan"],
+.pathCard[data-accent="cyan"] { --wing-accent: #74c8e6; }
+.wingTile[data-accent="violet"],
+.pathCard[data-accent="violet"] { --wing-accent: #b9a4ea; }
+.wingTile[data-accent="rose"],
+.pathCard[data-accent="rose"] { --wing-accent: #e8a4a4; }
+.wingTile[data-accent="emerald"],
+.pathCard[data-accent="emerald"] { --wing-accent: #7fd3a8; }
+.wingTile[data-accent="slate"],
+.pathCard[data-accent="slate"] { --wing-accent: #aebed0; }
+
 .wingTile {
   position: relative;
   display: block;
@@ -690,7 +755,7 @@
   min-height: 0;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid rgba(232, 197, 71, 0.32);
+  border: 1px solid color-mix(in srgb, var(--wing-accent) 34%, transparent);
   border-radius: 46% 46% 9px 9px / 26% 26% 9px 9px;
   background: #041b14;
   color: var(--home-ink);
@@ -702,7 +767,7 @@
   position: absolute;
   inset: 3px;
   border-radius: inherit;
-  border: 1px solid rgba(232, 197, 71, 0.24);
+  border: 1px solid color-mix(in srgb, var(--wing-accent) 26%, transparent);
   pointer-events: none;
   z-index: 3;
 }
@@ -724,8 +789,11 @@
     radial-gradient(90% 60% at 50% 0%, rgba(232, 197, 71, 0.12), transparent 70%);
 }
 .wingTile:hover {
-  border-color: var(--home-gold);
-  box-shadow: 0 0 0 1px rgba(232, 197, 71, 0.26), 0 0 26px rgba(232, 197, 71, 0.22), inset 0 0 20px rgba(232, 197, 71, 0.08);
+  border-color: var(--wing-accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--wing-accent) 30%, transparent),
+    0 0 26px color-mix(in srgb, var(--wing-accent) 24%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--wing-accent) 10%, transparent);
 }
 .wingTile:hover img { transform: scale(1.07); filter: brightness(1.1); }
 .wingTile:focus-visible { outline: 2px solid var(--home-gold); outline-offset: 2px; }
@@ -739,7 +807,7 @@
   font-size: 0.48rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: rgba(232, 197, 71, 0.9);
+  color: color-mix(in srgb, var(--wing-accent) 88%, white);
   text-shadow: 0 1px 6px #000;
   white-space: nowrap;
 }
@@ -779,7 +847,7 @@
   font-style: normal;
   font-size: 0.47rem;
   line-height: 1.35;
-  color: rgba(232, 197, 71, 0.72);
+  color: color-mix(in srgb, var(--wing-accent) 74%, white);
 }
 .wingGo { display: none; }
 
@@ -839,7 +907,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid rgba(232, 197, 71, 0.34);
+  border: 1px solid color-mix(in srgb, var(--wing-accent) 36%, transparent);
   border-radius: 10px;
   text-decoration: none;
   color: var(--home-ink);
@@ -862,7 +930,10 @@
   font-weight: 700;
   color: var(--home-ink-strong);
 }
-.pathCard:hover { border-color: var(--home-gold); box-shadow: 0 0 18px rgba(232, 197, 71, 0.2); }
+.pathCard:hover {
+  border-color: var(--wing-accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--wing-accent) 22%, transparent);
+}
 
 /* ==========================================================================
    DISCOVER
@@ -1209,4 +1280,15 @@
   .additionsBlock { padding: 7px; }
   .additions strong { font-size: 0.64rem; }
   .journeyBlock { padding: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gatewayBg,
+  .gatewayArch,
+  .gatewayForeground,
+  .gatewayVeil::after {
+    transform: none;
+    transition: none;
+  }
+  .gatewayBg { transform: scaleX(-1); }
 }

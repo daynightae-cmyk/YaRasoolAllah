@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "u1-after-evidence",
+  "unit": "U1 — Homepage: local-time light, parallax, per-wing accents",
+  "base": "http://127.0.0.1:3205",
+  "records": [
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u1/home-desktop-u1.png",
+      "bytes": 1314426,
+      "sha256": "29434a27e04d2552923f09b49527224a130e5c36b536a7737159bdc081427efe",
+      "capturedAt": "2026-12-19T09:43:15.261Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u1/home-tablet-u1.png",
+      "bytes": 1135268,
+      "sha256": "f352f2e7619f8930305f117f8edfa695ea6127bd105b0b61d39af47c5a7c8b30",
+      "capturedAt": "2026-12-19T09:43:20.392Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u1/wings-tablet-u1.png",
+      "bytes": 854399,
+      "sha256": "4d8a17dd325afb6615b6778d75cee3de1eaa2eca1c0853fbf3bbfb00ee7aa755",
+      "capturedAt": "2026-12-19T09:43:21.725Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u1/home-phone-u1.png",
+      "bytes": 369621,
+      "sha256": "018b029c58307fd951d5c2ad34e6a019bb323b7ec2140676292c4231e982cec2",
+      "capturedAt": "2026-12-19T09:43:26.251Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u1/wings-phone-u1.png",
+      "bytes": 378397,
+      "sha256": "d72cd85e1ba3b109bcd0388691f336ce7c9f183c323c89a1a64b959adeca307f",
+      "capturedAt": "2026-12-19T09:43:27.170Z"
+    }
+  ],
+  "consoleErrors": [],
+  "capturedAt": "2026-12-19T09:43:27.192Z"
+}
