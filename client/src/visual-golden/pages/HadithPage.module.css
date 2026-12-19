@@ -1589,3 +1589,37 @@
 .railChips .railList button > svg {
   display: none;
 }
+
+/* ==========================================================================
+   U4 — HADITH WING POLISH (2026-12-20)
+   The wing keeps its approved dark reference composition in both themes: in
+   light mode the shell restores the dark study palette inside its content
+   (see shell.module.css), so the wisdom hall and treasury surfaces never
+   flip to white cards on a dark room. These are the last tactile gaps —
+   press feedback on the action band and spread nav, focus rings on the dense
+   feed controls, and a gold hairline tying the study drawer to the toolbar.
+   ========================================================================== */
+.studyDrawer {
+  border-top-color: color-mix(in srgb, var(--accent-gold) 34%, transparent);
+}
+.actionBand button:active {
+  transform: translateY(0) scale(0.985);
+}
+.bookSpreadNav:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.feedTab:focus-visible,
+.feedTabOn:focus-visible,
+.feedSave:focus-visible,
+.feedSaveOn:focus-visible,
+.feedOpen:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .actionBand button:active,
+  .bookSpreadNav:active {
+    transform: none !important;
+  }
+}

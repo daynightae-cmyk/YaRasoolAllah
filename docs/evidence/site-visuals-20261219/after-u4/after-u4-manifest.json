@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "u4-after-evidence",
+  "unit": "U4 — Hadith & sources wings: immersive dark study rooms, focus rings, light-theme consistency",
+  "base": "http://127.0.0.1:3205",
+  "records": [
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u4/hadith-desktop-u4.png",
+      "bytes": 1323450,
+      "sha256": "83a1f6017794de9af92b1d78a69fb04b4b37a4817d44b3c2ab590a10913b82a5",
+      "capturedAt": "2026-12-19T20:47:00.561Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u4/hadith-desktop-drawer-u4.png",
+      "bytes": 1114637,
+      "sha256": "392e149309cca313dc1bc15843732652ffaa41fdb89cb0499d7cae5de0dd5bac",
+      "capturedAt": "2026-12-19T20:47:05.266Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u4/hadith-tablet-u4.png",
+      "bytes": 809463,
+      "sha256": "e9ab4ed6216b3ed612355093487c60a1b72880667616392fce14f80f6b6172cb",
+      "capturedAt": "2026-12-19T20:47:08.199Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u4/hadith-phone-u4.png",
+      "bytes": 314199,
+      "sha256": "3c7526f7fcfb1c4ce51b38f6ef5a31648a466594cba86924313662f802339e15",
+      "capturedAt": "2026-12-19T20:47:11.603Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u4/sources-desktop-u4.png",
+      "bytes": 1002491,
+      "sha256": "9954a10de1bd998563ce6102f905127886bcaf6ea9cac8c5aacd6a8a84c6ce67",
+      "capturedAt": "2026-12-19T20:47:15.457Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u4/sources-phone-u4.png",
+      "bytes": 285309,
+      "sha256": "e14c59b6397b5d575eddaab3cb7701434a9a8de10aa2ff032097bc105bdfc07d",
+      "capturedAt": "2026-12-19T20:47:18.174Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u4/hadith-desktop-light-u4.png",
+      "bytes": 1318936,
+      "sha256": "3a995620d49c94138f0554d1c4b0ca19cd58434e2ebaf8d544c52d95e413bf19",
+      "capturedAt": "2026-12-19T20:47:21.306Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u4/sources-desktop-light-u4.png",
+      "bytes": 712241,
+      "sha256": "8815e960c24d8e762738eb0919032c20b32bc2f405fe78f9aed86db99811af06",
+      "capturedAt": "2026-12-19T20:47:24.638Z"
+    }
+  ],
+  "consoleErrors": [],
+  "capturedAt": "2026-12-19T20:47:25.055Z"
+}
