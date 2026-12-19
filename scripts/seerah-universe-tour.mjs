@@ -153,20 +153,27 @@ async function waitForScene(sceneId, timeout = READY_TIMEOUT_MS) {
     { timeout, polling: 250 },
   );
   // World Core readiness and the page's WGS84 publication are separate
-  // commits. Wait for the destination's own anchor before capturing it; a
-  // previous scene's dataset or an early null must never enter the comparison.
+  // commits. Wait for the destination's own anchor state before capturing it:
+  // an anchored scene must publish its coordinates, and an unanchored scene
+  // must publish the explicit no-claim (no coordinates inherited from the
+  // previous scene). A previous scene's dataset or an early null must never
+  // enter the comparison.
   await page.waitForFunction(
     (id) => {
       const snapshot = globalThis.__seerahUniverseP02?.snapshot?.();
       const scene = document.querySelector('[data-visual="living-seerah-world"]');
       const host = document.querySelector('[data-visual="world-canvas"]');
       const dataset = host instanceof HTMLElement ? host.dataset : null;
+      if (!dataset) return false;
+      const anchored = dataset.worldGeoAnchored;
+      const hasGeo = Number.isFinite(Number(dataset.worldGeoLat))
+        && Number.isFinite(Number(dataset.worldGeoLng))
+        && Boolean(dataset.worldGeoPrecision);
+      const noClaim = !dataset.worldGeoLat && !dataset.worldGeoLng && !dataset.worldGeoPrecision;
       return snapshot?.phase === "ready"
         && snapshot?.sceneId === id
         && scene?.getAttribute("data-scene") === id
-        && Number.isFinite(Number(dataset?.worldGeoLat))
-        && Number.isFinite(Number(dataset?.worldGeoLng))
-        && Boolean(dataset?.worldGeoPrecision);
+        && (anchored === "true" ? hasGeo : anchored === "false" && noClaim);
     },
     sceneId,
     { timeout, polling: 250 },
@@ -189,14 +196,14 @@ async function waitForScene(sceneId, timeout = READY_TIMEOUT_MS) {
     sceneId,
     { timeout: 45000, polling: 250 },
   );
-  const propResult = await page.evaluate((id) => {
+  const propResult = await page.evaluate(() => {
     const scene = document.querySelector('[data-visual="living-seerah-world"]');
     const host = document.querySelector('[data-visual="world-canvas"]');
     const dataset = host instanceof HTMLElement ? host.dataset : null;
     const [loaded = 0, requested = 0] = (dataset?.worldLivingProps ?? "0/0").split("/").map(Number);
     const failed = Number(dataset?.worldLivingPropsFailed ?? 0);
     return { sceneId: scene?.getAttribute("data-scene") ?? null, livingScene: dataset?.worldLivingScene ?? null, loaded, requested, failed };
-  }, sceneId);
+  });
   if (propResult.failed > 0 || propResult.loaded !== propResult.requested) {
     throw new Error(`living-world GLB props failed to settle: ${JSON.stringify(propResult)}`);
   }
@@ -213,6 +220,7 @@ function stableOf(snapshot, dataset) {
     origin: snapshot?.origin
       ? {
           travelledMeters: round(snapshot.origin.travelledMeters),
+          maxDistanceMeters: round(snapshot.origin.maxDistanceMeters),
           thresholdMeters: snapshot.origin.thresholdMeters ?? null,
           rebases: snapshot.origin.rebases ?? null,
         }

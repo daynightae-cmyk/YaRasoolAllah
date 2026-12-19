@@ -95,7 +95,7 @@ function animalCaps(text) {
     const edge = /على بُعد|على بعد|الطرف|الحافة|عند الطرف|خارج/.test(text);
     return edge ? { high: 2, balanced: 1, low: 1 } : { high: 0, balanced: 0, low: 0 };
   }
-  const [min, max] = parseRange(text);
+  const max = parseRange(text)[1];
   const high = Math.min(8, max);
   return { high, balanced: Math.max(1, Math.ceil(max * 0.6)), low: Math.max(0, Math.floor(max * 0.35)) };
 }

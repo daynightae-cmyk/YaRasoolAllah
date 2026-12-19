@@ -1288,12 +1288,14 @@ export function LivingSeerahWorld({
           const geoAnchor = getSceneGeoAnchor(config.id);
           if (geoAnchor) {
             const geo = threePositionToWgs84(state.position, geoAnchor);
+            host.dataset.worldGeoAnchored = "true";
             host.dataset.worldGeoLat = geo.lat.toFixed(6);
             host.dataset.worldGeoLng = geo.lng.toFixed(6);
             host.dataset.worldGeoPrecision = geoAnchor.precision;
           } else {
             // Unanchored scenes must not inherit the previous scene's
             // coordinates; no anchor means no coordinate claim at all.
+            host.dataset.worldGeoAnchored = "false";
             delete host.dataset.worldGeoLat;
             delete host.dataset.worldGeoLng;
             delete host.dataset.worldGeoPrecision;
