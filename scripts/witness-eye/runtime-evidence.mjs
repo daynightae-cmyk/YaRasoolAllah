@@ -128,7 +128,7 @@ for (const sceneId of sceneIds) {
     await page.goto(`${BASE}/seerah/world?scene=${encodeURIComponent(sceneId)}&diag=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
     await waitReady(page);
     await page.waitForTimeout(3000);
-    diag = await page.evaluate(() => {
+    diag = await page.evaluate((livingProps) => {
       const d = window.__seerahWorldDiag;
       const stats = typeof d.getAmbientStats === "function" ? d.getAmbientStats() : null;
       const host = document.querySelector("[data-scene]");
@@ -141,7 +141,7 @@ for (const sceneId of sceneIds) {
         livingProps,
         dataset: ds,
       };
-    });
+    }, livingProps);
     await page.screenshot({ path: `${OUT_DIR}/${sceneId}-desktop.png`, timeout: 30000 });
     // Real handset pass: a new Playwright context enables touch + coarse
     // pointer before React mounts, so the actual thumb controls are rendered.
