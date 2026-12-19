@@ -12,12 +12,15 @@ import { createAmbientPresetDefinitions } from "./AmbientPresetRegistry";
 import {
   applySeerahPopulationPolicy,
   createScenePopulationDefinitions,
+  farHumanMinRadiusMeters,
   getDistantGathering,
   getPopulationProfile,
   hashSeed,
   isInsideExcludedZone,
 } from "../population/PopulationRegistry";
 import type { PopulationTier, ScenePopulationProfile } from "../population/population-types";
+import { buildGrandCrowdField, type GrandCrowdFieldHandle, type GrandCrowdFieldStats } from "./GrandCrowdField";
+import { getGrandCrowdSpec, livingPropObstacleRadius } from "./GrandCrowdSpecs";
 import type {
   AmbientAssetLoader,
   AmbientCrowdManagerContract,
@@ -117,6 +120,10 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
   private gatheringGroup: THREE.Group | null = null;
   private gatheringCount = 0;
   private gatheringSpecId: string | null = null;
+  /** W2 grand crowd field (large-gathering scenes only; null elsewhere). */
+  private grandCrowd: GrandCrowdFieldHandle | null = null;
+  private grandCrowdStats: GrandCrowdFieldStats | null = null;
+  private grandClock = 0;
 
   constructor(options: AmbientCrowdManagerOptions) {
     this.sceneConfig = options.sceneConfig;
@@ -229,9 +236,76 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     await Promise.all(workers);
     if (!this.disposed && generation === this.generation) {
       this.spawnDistantGathering();
+      this.spawnGrandCrowdField();
       this.applyQualityVisibility();
       this.updateLOD(0.2);
       this.context.invalidate();
+    }
+  }
+
+  /**
+   * W2 grand crowd field (2026-12-19): the large-gathering layer for scenes
+   * whose history is a mass anonymous presence (makkah-fath). Deterministic
+   * instanced rows/groups/animals/plain-banners around the sanctioned focus,
+   * ≥80 m from the entry, outside every excluded zone and structure. Never
+   * moves toward the visitor; no combat, no weapons, no named individual.
+   */
+  private spawnGrandCrowdField(): void {
+    if (this.grandCrowd) {
+      this.grandCrowd.dispose();
+      this.grandCrowd = null;
+      this.grandCrowdStats = null;
+    }
+    const spec = getGrandCrowdSpec(this.sceneConfig.id);
+    const profile = this.profile;
+    if (!spec || !profile) return;
+    const half = Math.min(this.sceneConfig.bounds.width, this.sceneConfig.bounds.depth) / 2;
+    const obstacles: Array<{ x: number; z: number; radius: number }> = [];
+    for (const prop of this.sceneConfig.livingProps ?? []) {
+      obstacles.push({
+        x: prop.position.x,
+        z: prop.position.z,
+        radius: livingPropObstacleRadius(prop.kind),
+      });
+    }
+    for (const structure of this.sceneConfig.structures ?? []) {
+      obstacles.push({
+        x: structure.x,
+        z: structure.z,
+        radius: Math.max(structure.width, structure.depth) / 2 + 1.2,
+      });
+    }
+    for (const landmark of this.sceneConfig.landmarks ?? []) {
+      if (landmark.kind === "market-stalls") {
+        obstacles.push({
+          x: landmark.position.x,
+          z: landmark.position.z,
+          radius: (landmark.radius ?? 6) + 2,
+        });
+      }
+    }
+    try {
+      this.grandCrowd = buildGrandCrowdField({
+        spec,
+        tier: this.populationTier,
+        boundsHalf: half,
+        groundHeightAt: this.groundHeightAt,
+        entry: {
+          x: this.sceneConfig.entryPosition.x,
+          z: this.sceneConfig.entryPosition.z,
+        },
+        farMinRadius: farHumanMinRadiusMeters(this.sceneConfig.id),
+        isExcluded: (x, z) => isInsideExcludedZone(x, z, profile, 1.2),
+        obstacles,
+        seed: this.sceneConfig.seed,
+      });
+      this.grandCrowdStats = this.grandCrowd.getStats();
+      this.context.scene.add(this.grandCrowd.group);
+    } catch (error) {
+      // An optional layer must never tear down the living world.
+      this.grandCrowd = null;
+      this.grandCrowdStats = null;
+      console.warn("[AmbientWorld] Grand crowd field isolated:", error);
     }
   }
 
@@ -465,6 +539,8 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     }
 
     this.animatedEntities = 0;
+    this.grandClock += dt;
+    this.grandCrowd?.update(dt, this.grandClock, player, this.reducedMotion);
     for (const entity of this.entities) {
       if (!entity.enabled) continue;
       const { definition, visual } = entity;
@@ -759,6 +835,11 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
       policy: this.profile?.policy ?? "no-profile",
       distantGatheringSilhouettes: this.gatheringCount,
       distantGatheringId: this.gatheringSpecId,
+      grandCrowdId: this.grandCrowdStats?.specId ?? null,
+      grandCrowdHumans: this.grandCrowdStats?.humans ?? 0,
+      grandCrowdAnimals: this.grandCrowdStats ? this.grandCrowdStats.horses + this.grandCrowdStats.camels : 0,
+      grandCrowdBanners: this.grandCrowdStats?.banners ?? 0,
+      grandCrowdChunks: this.grandCrowdStats?.chunks ?? 0,
     };
   }
 
@@ -809,6 +890,11 @@ export class AmbientCrowdManager implements AmbientCrowdManagerContract {
     }
     this.gatheringCount = 0;
     this.gatheringSpecId = null;
+    if (this.grandCrowd) {
+      this.grandCrowd.dispose();
+      this.grandCrowd = null;
+      this.grandCrowdStats = null;
+    }
     this.root.removeFromParent();
     for (const mesh of this.farMeshes.values()) mesh.dispose();
     this.farMeshes.clear();

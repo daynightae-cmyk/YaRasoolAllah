@@ -1249,6 +1249,12 @@ export function LivingSeerahWorld({
           host.dataset.worldPopulationAnimals = String(ambientStats.camels + ambientStats.horses + ambientStats.otherAnimals);
           host.dataset.worldPopulationDistant = String(ambientStats.distantGatheringSilhouettes ?? 0);
           host.dataset.worldPopulationDistantId = ambientStats.distantGatheringId ?? "";
+          // W2 grand crowd field (large-gathering scenes) — browser evidence.
+          host.dataset.worldGrandCrowdId = ambientStats.grandCrowdId ?? "";
+          host.dataset.worldGrandCrowdHumans = String(ambientStats.grandCrowdHumans ?? 0);
+          host.dataset.worldGrandCrowdAnimals = String(ambientStats.grandCrowdAnimals ?? 0);
+          host.dataset.worldGrandCrowdBanners = String(ambientStats.grandCrowdBanners ?? 0);
+          host.dataset.worldGrandCrowdChunks = String(ambientStats.grandCrowdChunks ?? 0);
           const audioInfo = audio.getState();
           host.dataset.worldAudioBed = audioInfo.bedAssetId ?? "";
           host.dataset.worldAudioLayers = String(audioInfo.activeLayers);

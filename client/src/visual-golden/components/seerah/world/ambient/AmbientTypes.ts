@@ -98,6 +98,12 @@ export interface AmbientStats {
   policy?: string;
   distantGatheringSilhouettes?: number;
   distantGatheringId?: string | null;
+  /** W2 (2026-12-19) — grand crowd field diagnostics (large-gathering scenes). */
+  grandCrowdId?: string | null;
+  grandCrowdHumans?: number;
+  grandCrowdAnimals?: number;
+  grandCrowdBanners?: number;
+  grandCrowdChunks?: number;
 }
 
 export interface AmbientAssetResult {

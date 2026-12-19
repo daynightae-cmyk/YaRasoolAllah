@@ -1,0 +1,1842 @@
+{
+  "generatedAt": "2026-12-19T14:02:21.605Z",
+  "base": "http://127.0.0.1:3205",
+  "unit": "W2 grand crowd field (makkah-fath)",
+  "disclosure": {
+    "nativeRun": "real device signals",
+    "desktopClassRun": "simulated hardwareConcurrency=8 + deviceMemory=8 in headless Chrome"
+  },
+  "desktopNative": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "assetResponses": [
+      {
+        "url": "/assets/3d/living-world/manifest.json",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/donkey.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/goat.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/sheep.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+        "status": 200
+      }
+    ],
+    "simulateDesktopClass": false,
+    "datasetEarly": {
+      "visual": "world-canvas",
+      "threeRuntimeState": "running",
+      "threeMotion": "full",
+      "threeGraphicsTier": "balanced",
+      "threeInView": "true",
+      "threeCanRender": "true",
+      "threePixelRatio": "1.00",
+      "threeAdaptiveScale": "1.00",
+      "threeFrameIntervalMs": "22.2",
+      "worldProfileTier": "balanced",
+      "worldProfileHandheld": "false",
+      "worldProfileTablet": "false",
+      "worldProfilePixelRatio": "1.25",
+      "worldProfileFrameIntervalMs": "22.2",
+      "worldProfileDetailScale": "1.00",
+      "worldProfileParticleScale": "1.00",
+      "worldProfileAmbientScale": "1.00",
+      "worldProfileTextureScale": "1.00",
+      "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+      "worldRoadCount": "3",
+      "worldRoadLength": "294",
+      "worldLandmarkCount": "3",
+      "worldViewpoint": "entry",
+      "worldStage": "",
+      "worldExposure": "1.15",
+      "worldImportedProps": "0/0",
+      "worldLivingScene": "makkah-fath",
+      "worldLivingProps": "18/18",
+      "worldLivingPropsFailed": "0",
+      "worldDetailCount": "1107",
+      "worldDetailBreakdown": "704:295:108",
+      "worldLandmarkInteractions": "8",
+      "worldLandmarkGenerated": "3",
+      "worldEntryFlight": "none",
+      "worldPlayerX": "0.00",
+      "worldPlayerZ": "70.00",
+      "worldPlayerYaw": "0.000",
+      "worldAmbientState": "ready",
+      "worldOnGround": "true",
+      "worldAudioZone": "zone-makkah-fath",
+      "worldAudioState": "running",
+      "worldPrompt": "",
+      "worldAmbientActive": "83",
+      "worldAmbientVisible": "83",
+      "worldAmbientFallbacks": "83",
+      "worldAmbientQuality": "medium",
+      "worldAmbientDrawCalls": "346",
+      "worldAmbientFrameMs": "106.95",
+      "worldPopulationPolicy": "anonymous-contextual",
+      "worldPopulationHumans": "47",
+      "worldPopulationAnimals": "36",
+      "worldPopulationDistant": "26",
+      "worldPopulationDistantId": "DISTANT_FATH",
+      "worldGrandCrowdId": "GRAND_FATH",
+      "worldGrandCrowdHumans": "900",
+      "worldGrandCrowdAnimals": "29",
+      "worldGrandCrowdBanners": "10",
+      "worldGrandCrowdChunks": "32",
+      "worldAudioBed": "aud.bed.wind_town",
+      "worldAudioLayers": "0",
+      "worldAudioSensory": "false",
+      "worldAudioYielding": "false",
+      "worldRealismProfile": "makkah-fath",
+      "worldEnvPhase": "afternoon",
+      "worldEnvHour": "15.41",
+      "worldEnvWeather": "clear",
+      "worldEnvWind": "4.55",
+      "worldEnvWindDirection": "شمال",
+      "worldEnvTemperature": "30.0",
+      "worldEnvVisibility": "165",
+      "worldEnvSunElevation": "30.9",
+      "worldEnvSandCurtain": "-1.0",
+      "worldVitality": "المدينة تتنفس بهدوء",
+      "worldVitalityBirds": "0",
+      "worldVitalityDevils": "0",
+      "worldVitalityMist": "0",
+      "worldVitalityMeteor": "false",
+      "worldOriginMaxDistance": "70.0",
+      "worldOriginTravelled": "0.0",
+      "worldOriginThreshold": "4096",
+      "worldOriginRebases": "0",
+      "worldOriginX": "0.00",
+      "worldOriginZ": "0.00",
+      "worldGeoAnchored": "true",
+      "worldGeoLat": "21.421868",
+      "worldGeoLng": "39.826200",
+      "worldGeoPrecision": "city"
+    },
+    "graphicsTier": "balanced",
+    "dataset": {
+      "visual": "world-canvas",
+      "threeRuntimeState": "running",
+      "threeMotion": "full",
+      "threeGraphicsTier": "balanced",
+      "threeInView": "true",
+      "threeCanRender": "true",
+      "threePixelRatio": "1.00",
+      "threeAdaptiveScale": "1.00",
+      "threeFrameIntervalMs": "22.2",
+      "worldProfileTier": "balanced",
+      "worldProfileHandheld": "false",
+      "worldProfileTablet": "false",
+      "worldProfilePixelRatio": "1.25",
+      "worldProfileFrameIntervalMs": "22.2",
+      "worldProfileDetailScale": "1.00",
+      "worldProfileParticleScale": "1.00",
+      "worldProfileAmbientScale": "1.00",
+      "worldProfileTextureScale": "1.00",
+      "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+      "worldRoadCount": "3",
+      "worldRoadLength": "294",
+      "worldLandmarkCount": "3",
+      "worldViewpoint": "entry",
+      "worldStage": "",
+      "worldExposure": "1.15",
+      "worldImportedProps": "0/0",
+      "worldLivingScene": "makkah-fath",
+      "worldLivingProps": "18/18",
+      "worldLivingPropsFailed": "0",
+      "worldDetailCount": "1107",
+      "worldDetailBreakdown": "704:295:108",
+      "worldLandmarkInteractions": "8",
+      "worldLandmarkGenerated": "3",
+      "worldEntryFlight": "none",
+      "worldPlayerX": "0.00",
+      "worldPlayerZ": "70.00",
+      "worldPlayerYaw": "0.000",
+      "worldAmbientState": "ready",
+      "worldOnGround": "true",
+      "worldAudioZone": "zone-makkah-fath",
+      "worldAudioState": "running",
+      "worldPrompt": "",
+      "worldAmbientActive": "83",
+      "worldAmbientVisible": "83",
+      "worldAmbientFallbacks": "83",
+      "worldAmbientQuality": "medium",
+      "worldAmbientDrawCalls": "346",
+      "worldAmbientFrameMs": "106.95",
+      "worldPopulationPolicy": "anonymous-contextual",
+      "worldPopulationHumans": "47",
+      "worldPopulationAnimals": "36",
+      "worldPopulationDistant": "26",
+      "worldPopulationDistantId": "DISTANT_FATH",
+      "worldGrandCrowdId": "GRAND_FATH",
+      "worldGrandCrowdHumans": "900",
+      "worldGrandCrowdAnimals": "29",
+      "worldGrandCrowdBanners": "10",
+      "worldGrandCrowdChunks": "32",
+      "worldAudioBed": "aud.bed.wind_town",
+      "worldAudioLayers": "0",
+      "worldAudioSensory": "false",
+      "worldAudioYielding": "false",
+      "worldRealismProfile": "makkah-fath",
+      "worldEnvPhase": "afternoon",
+      "worldEnvHour": "15.41",
+      "worldEnvWeather": "clear",
+      "worldEnvWind": "4.55",
+      "worldEnvWindDirection": "شمال",
+      "worldEnvTemperature": "30.0",
+      "worldEnvVisibility": "165",
+      "worldEnvSunElevation": "30.9",
+      "worldEnvSandCurtain": "-1.0",
+      "worldVitality": "المدينة تتنفس بهدوء",
+      "worldVitalityBirds": "0",
+      "worldVitalityDevils": "0",
+      "worldVitalityMist": "0",
+      "worldVitalityMeteor": "false",
+      "worldOriginMaxDistance": "70.0",
+      "worldOriginTravelled": "0.0",
+      "worldOriginThreshold": "4096",
+      "worldOriginRebases": "0",
+      "worldOriginX": "0.00",
+      "worldOriginZ": "0.00",
+      "worldGeoAnchored": "true",
+      "worldGeoLat": "21.421868",
+      "worldGeoLng": "39.826200",
+      "worldGeoPrecision": "city"
+    },
+    "expectedHumans": 850,
+    "graph": {
+      "found": true,
+      "groupName": "grand-crowd-GRAND_FATH",
+      "groupUserData": {
+        "forbidden": [
+          "combat",
+          "blood",
+          "weapons-display",
+          "prominent-individual",
+          "named-individual"
+        ],
+        "noProminentIndividual": true
+      },
+      "meshCount": 32,
+      "humans": 900,
+      "horses": 13,
+      "camels": 16,
+      "bannerInstances": 20,
+      "meshes": [
+        {
+          "name": "grand-crowd-GRAND_FATH-banner-cloth-a",
+          "count": 5,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "banner"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-banner-cloth-b",
+          "count": 5,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "banner"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-banner-poles",
+          "count": 10,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "banner"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-camel",
+          "count": 16,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "camel"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-horse",
+          "count": 13,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "horse"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s0-figure",
+          "count": 19,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s0-silhouette",
+          "count": 12,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s1-figure",
+          "count": 16,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s1-silhouette",
+          "count": 45,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s10-figure",
+          "count": 21,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s10-horizon",
+          "count": 24,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s10-silhouette",
+          "count": 39,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s11-figure",
+          "count": 15,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s11-silhouette",
+          "count": 52,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s2-figure",
+          "count": 14,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s2-horizon",
+          "count": 59,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s2-silhouette",
+          "count": 47,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s3-figure",
+          "count": 18,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s3-horizon",
+          "count": 71,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s3-silhouette",
+          "count": 15,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s4-figure",
+          "count": 14,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s4-horizon",
+          "count": 9,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s4-silhouette",
+          "count": 5,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s6-figure",
+          "count": 17,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s7-figure",
+          "count": 7,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s7-horizon",
+          "count": 25,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s7-silhouette",
+          "count": 26,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s8-figure",
+          "count": 18,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s8-horizon",
+          "count": 79,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s9-figure",
+          "count": 11,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s9-horizon",
+          "count": 123,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s9-silhouette",
+          "count": 99,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        }
+      ]
+    },
+    "budgetAtEntry": {
+      "drawCalls": 346,
+      "triangles": 486278,
+      "fps": 10.387451970382772,
+      "frameTimeMs": 96.26999988555909,
+      "qualityTier": "medium",
+      "grandCrowdId": "GRAND_FATH",
+      "grandCrowdHumans": 900,
+      "grandCrowdAnimals": 29,
+      "grandCrowdBanners": 10,
+      "grandCrowdChunks": 32
+    },
+    "consoleWarningCount": 0
+  },
+  "desktopDesktopClass": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "assetResponses": [
+      {
+        "url": "/assets/3d/living-world/manifest.json",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/donkey.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/sheep.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/goat.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+        "status": 200
+      }
+    ],
+    "simulateDesktopClass": true,
+    "datasetEarly": {
+      "visual": "world-canvas",
+      "threeRuntimeState": "running",
+      "threeMotion": "full",
+      "threeGraphicsTier": "high",
+      "threeInView": "true",
+      "threeCanRender": "true",
+      "threePixelRatio": "0.85",
+      "threeAdaptiveScale": "0.85",
+      "threeFrameIntervalMs": "16.7",
+      "worldProfileTier": "high",
+      "worldProfileHandheld": "false",
+      "worldProfileTablet": "false",
+      "worldProfilePixelRatio": "1.50",
+      "worldProfileFrameIntervalMs": "16.7",
+      "worldProfileDetailScale": "1.00",
+      "worldProfileParticleScale": "1.00",
+      "worldProfileAmbientScale": "1.00",
+      "worldProfileTextureScale": "1.00",
+      "worldProfileReasons": "viewport is not phone-sized — runtime tier high",
+      "worldRoadCount": "3",
+      "worldRoadLength": "294",
+      "worldLandmarkCount": "3",
+      "worldViewpoint": "entry",
+      "worldStage": "",
+      "worldExposure": "1.15",
+      "worldImportedProps": "0/0",
+      "worldLivingScene": "makkah-fath",
+      "worldLivingProps": "18/18",
+      "worldLivingPropsFailed": "0",
+      "worldDetailCount": "1495",
+      "worldDetailBreakdown": "951:398:146",
+      "worldLandmarkInteractions": "8",
+      "worldLandmarkGenerated": "3",
+      "worldEntryFlight": "none",
+      "worldPlayerX": "0.00",
+      "worldPlayerZ": "70.00",
+      "worldPlayerYaw": "0.000",
+      "worldAmbientState": "ready",
+      "worldOnGround": "true",
+      "worldAudioZone": "zone-makkah-fath",
+      "worldAudioState": "running",
+      "worldPrompt": "",
+      "worldAmbientActive": "96",
+      "worldAmbientVisible": "96",
+      "worldAmbientFallbacks": "96",
+      "worldAmbientQuality": "high",
+      "worldAmbientDrawCalls": "324",
+      "worldAmbientFrameMs": "53.75",
+      "worldPopulationPolicy": "anonymous-contextual",
+      "worldPopulationHumans": "58",
+      "worldPopulationAnimals": "38",
+      "worldPopulationDistant": "33",
+      "worldPopulationDistantId": "DISTANT_FATH",
+      "worldGrandCrowdId": "GRAND_FATH",
+      "worldGrandCrowdHumans": "1640",
+      "worldGrandCrowdAnimals": "48",
+      "worldGrandCrowdBanners": "14",
+      "worldGrandCrowdChunks": "34",
+      "worldAudioBed": "aud.bed.wind_town",
+      "worldAudioLayers": "0",
+      "worldAudioSensory": "false",
+      "worldAudioYielding": "false",
+      "worldRealismProfile": "makkah-fath",
+      "worldEnvPhase": "afternoon",
+      "worldEnvHour": "15.41",
+      "worldEnvWeather": "clear",
+      "worldEnvWind": "5.22",
+      "worldEnvWindDirection": "شمال",
+      "worldEnvTemperature": "33.3",
+      "worldEnvVisibility": "165",
+      "worldEnvSunElevation": "30.9",
+      "worldEnvSandCurtain": "-1.0",
+      "worldVitality": "المدينة تتنفس بهدوء",
+      "worldVitalityBirds": "0",
+      "worldVitalityDevils": "0",
+      "worldVitalityMist": "0",
+      "worldVitalityMeteor": "false",
+      "worldOriginMaxDistance": "70.0",
+      "worldOriginTravelled": "0.0",
+      "worldOriginThreshold": "4096",
+      "worldOriginRebases": "0",
+      "worldOriginX": "0.00",
+      "worldOriginZ": "0.00",
+      "worldGeoAnchored": "true",
+      "worldGeoLat": "21.421868",
+      "worldGeoLng": "39.826200",
+      "worldGeoPrecision": "city"
+    },
+    "graphicsTier": "high",
+    "dataset": {
+      "visual": "world-canvas",
+      "threeRuntimeState": "running",
+      "threeMotion": "full",
+      "threeGraphicsTier": "high",
+      "threeInView": "true",
+      "threeCanRender": "true",
+      "threePixelRatio": "0.85",
+      "threeAdaptiveScale": "0.85",
+      "threeFrameIntervalMs": "16.7",
+      "worldProfileTier": "high",
+      "worldProfileHandheld": "false",
+      "worldProfileTablet": "false",
+      "worldProfilePixelRatio": "1.50",
+      "worldProfileFrameIntervalMs": "16.7",
+      "worldProfileDetailScale": "1.00",
+      "worldProfileParticleScale": "1.00",
+      "worldProfileAmbientScale": "1.00",
+      "worldProfileTextureScale": "1.00",
+      "worldProfileReasons": "viewport is not phone-sized — runtime tier high",
+      "worldRoadCount": "3",
+      "worldRoadLength": "294",
+      "worldLandmarkCount": "3",
+      "worldViewpoint": "entry",
+      "worldStage": "",
+      "worldExposure": "1.15",
+      "worldImportedProps": "0/0",
+      "worldLivingScene": "makkah-fath",
+      "worldLivingProps": "18/18",
+      "worldLivingPropsFailed": "0",
+      "worldDetailCount": "1495",
+      "worldDetailBreakdown": "951:398:146",
+      "worldLandmarkInteractions": "8",
+      "worldLandmarkGenerated": "3",
+      "worldEntryFlight": "none",
+      "worldPlayerX": "0.00",
+      "worldPlayerZ": "70.00",
+      "worldPlayerYaw": "0.000",
+      "worldAmbientState": "ready",
+      "worldOnGround": "true",
+      "worldAudioZone": "zone-makkah-fath",
+      "worldAudioState": "running",
+      "worldPrompt": "",
+      "worldAmbientActive": "96",
+      "worldAmbientVisible": "96",
+      "worldAmbientFallbacks": "96",
+      "worldAmbientQuality": "high",
+      "worldAmbientDrawCalls": "324",
+      "worldAmbientFrameMs": "53.75",
+      "worldPopulationPolicy": "anonymous-contextual",
+      "worldPopulationHumans": "58",
+      "worldPopulationAnimals": "38",
+      "worldPopulationDistant": "33",
+      "worldPopulationDistantId": "DISTANT_FATH",
+      "worldGrandCrowdId": "GRAND_FATH",
+      "worldGrandCrowdHumans": "1640",
+      "worldGrandCrowdAnimals": "48",
+      "worldGrandCrowdBanners": "14",
+      "worldGrandCrowdChunks": "34",
+      "worldAudioBed": "aud.bed.wind_town",
+      "worldAudioLayers": "0",
+      "worldAudioSensory": "false",
+      "worldAudioYielding": "false",
+      "worldRealismProfile": "makkah-fath",
+      "worldEnvPhase": "afternoon",
+      "worldEnvHour": "15.41",
+      "worldEnvWeather": "clear",
+      "worldEnvWind": "5.22",
+      "worldEnvWindDirection": "شمال",
+      "worldEnvTemperature": "33.3",
+      "worldEnvVisibility": "165",
+      "worldEnvSunElevation": "30.9",
+      "worldEnvSandCurtain": "-1.0",
+      "worldVitality": "المدينة تتنفس بهدوء",
+      "worldVitalityBirds": "0",
+      "worldVitalityDevils": "0",
+      "worldVitalityMist": "0",
+      "worldVitalityMeteor": "false",
+      "worldOriginMaxDistance": "70.0",
+      "worldOriginTravelled": "0.0",
+      "worldOriginThreshold": "4096",
+      "worldOriginRebases": "0",
+      "worldOriginX": "0.00",
+      "worldOriginZ": "0.00",
+      "worldGeoAnchored": "true",
+      "worldGeoLat": "21.421868",
+      "worldGeoLng": "39.826200",
+      "worldGeoPrecision": "city"
+    },
+    "expectedHumans": 1500,
+    "graph": {
+      "found": true,
+      "groupName": "grand-crowd-GRAND_FATH",
+      "groupUserData": {
+        "forbidden": [
+          "combat",
+          "blood",
+          "weapons-display",
+          "prominent-individual",
+          "named-individual"
+        ],
+        "noProminentIndividual": true
+      },
+      "meshCount": 34,
+      "humans": 1640,
+      "horses": 22,
+      "camels": 26,
+      "bannerInstances": 28,
+      "meshes": [
+        {
+          "name": "grand-crowd-GRAND_FATH-banner-cloth-a",
+          "count": 7,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "banner"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-banner-cloth-b",
+          "count": 7,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "banner"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-banner-poles",
+          "count": 14,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "banner"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-camel",
+          "count": 26,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "camel"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-horse",
+          "count": 22,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "horse"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s0-figure",
+          "count": 35,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s0-silhouette",
+          "count": 8,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s1-figure",
+          "count": 18,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s1-horizon",
+          "count": 232,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s1-silhouette",
+          "count": 96,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s10-figure",
+          "count": 16,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s10-horizon",
+          "count": 3,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s10-silhouette",
+          "count": 77,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s11-figure",
+          "count": 30,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s11-silhouette",
+          "count": 27,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s2-figure",
+          "count": 23,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s2-horizon",
+          "count": 155,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s2-silhouette",
+          "count": 74,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s3-figure",
+          "count": 57,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s3-horizon",
+          "count": 155,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s3-silhouette",
+          "count": 56,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s4-figure",
+          "count": 19,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s4-silhouette",
+          "count": 20,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s5-figure",
+          "count": 2,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s6-figure",
+          "count": 8,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s7-figure",
+          "count": 38,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s7-horizon",
+          "count": 56,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s7-silhouette",
+          "count": 76,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s8-figure",
+          "count": 21,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s8-horizon",
+          "count": 17,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s8-silhouette",
+          "count": 89,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s9-figure",
+          "count": 33,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s9-horizon",
+          "count": 102,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s9-silhouette",
+          "count": 97,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        }
+      ]
+    },
+    "budgetAtEntry": {
+      "drawCalls": 325,
+      "triangles": 658606,
+      "fps": 19.04580515449443,
+      "frameTimeMs": 52.505000019073485,
+      "qualityTier": "high",
+      "grandCrowdId": "GRAND_FATH",
+      "grandCrowdHumans": 1640,
+      "grandCrowdAnimals": 48,
+      "grandCrowdBanners": 14,
+      "grandCrowdChunks": 34
+    },
+    "entryInFrame": {
+      "sampled": 60,
+      "inFrame": 60,
+      "inFrameShare": 1,
+      "perBand": {
+        "figure": {
+          "sampled": 41,
+          "inFrame": 41
+        },
+        "silhouette": {
+          "sampled": 19,
+          "inFrame": 19
+        },
+        "horizon": {
+          "sampled": 0,
+          "inFrame": 0
+        }
+      }
+    },
+    "entryShot": "docs/evidence/world-living-20261219/w2/shots/makkah-fath-w2-desktopDesktopClass-entry.png",
+    "approachInFrame": {
+      "sampled": 60,
+      "inFrame": 53,
+      "inFrameShare": 0.883,
+      "perBand": {
+        "figure": {
+          "sampled": 41,
+          "inFrame": 41
+        },
+        "silhouette": {
+          "sampled": 19,
+          "inFrame": 12
+        },
+        "horizon": {
+          "sampled": 0,
+          "inFrame": 0
+        }
+      }
+    },
+    "approachGraph": {
+      "found": true,
+      "groupName": "grand-crowd-GRAND_FATH",
+      "groupUserData": {
+        "forbidden": [
+          "combat",
+          "blood",
+          "weapons-display",
+          "prominent-individual",
+          "named-individual"
+        ],
+        "noProminentIndividual": true
+      },
+      "meshCount": 34,
+      "humans": 1640,
+      "horses": 22,
+      "camels": 26,
+      "bannerInstances": 28,
+      "meshes": [
+        {
+          "name": "grand-crowd-GRAND_FATH-banner-cloth-a",
+          "count": 7,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "banner"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-banner-cloth-b",
+          "count": 7,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "banner"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-banner-poles",
+          "count": 14,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "banner"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-camel",
+          "count": 26,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "camel"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-horse",
+          "count": 22,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "horse"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s0-figure",
+          "count": 35,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s0-silhouette",
+          "count": 8,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s1-figure",
+          "count": 18,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s1-horizon",
+          "count": 232,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s1-silhouette",
+          "count": 96,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s10-figure",
+          "count": 16,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s10-horizon",
+          "count": 3,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s10-silhouette",
+          "count": 77,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s11-figure",
+          "count": 30,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s11-silhouette",
+          "count": 27,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s2-figure",
+          "count": 23,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s2-horizon",
+          "count": 155,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s2-silhouette",
+          "count": 74,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s3-figure",
+          "count": 57,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s3-horizon",
+          "count": 155,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s3-silhouette",
+          "count": 56,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s4-figure",
+          "count": 19,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s4-silhouette",
+          "count": 20,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s5-figure",
+          "count": 2,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s6-figure",
+          "count": 8,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s7-figure",
+          "count": 38,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s7-horizon",
+          "count": 56,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s7-silhouette",
+          "count": 76,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s8-figure",
+          "count": 21,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s8-horizon",
+          "count": 17,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s8-silhouette",
+          "count": 89,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s9-figure",
+          "count": 33,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s9-horizon",
+          "count": 102,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        },
+        {
+          "name": "grand-crowd-GRAND_FATH-s9-silhouette",
+          "count": 97,
+          "visible": true,
+          "frustumCulled": true,
+          "category": "human"
+        }
+      ]
+    },
+    "sway": {
+      "before": "-0.15577|0.01664|1.02122|0.00000|-0.00325|1.03302|-0.01732|0.000",
+      "moved": true
+    },
+    "bannerInFrame": {
+      "sampled": 14,
+      "inFrame": 14
+    },
+    "approachShot": "docs/evidence/world-living-20261219/w2/shots/makkah-fath-w2-desktopDesktopClass-kaaba-approach.png",
+    "budgetAfter": {
+      "drawCalls": 349,
+      "triangles": 549600,
+      "fps": 40.245047551223536,
+      "frameTimeMs": 24.84777782228258,
+      "qualityTier": "high",
+      "grandCrowdId": "GRAND_FATH",
+      "grandCrowdHumans": 1640,
+      "grandCrowdAnimals": 48,
+      "grandCrowdBanners": 14,
+      "grandCrowdChunks": 34
+    },
+    "glb": {
+      "requested": 12,
+      "ok": 12,
+      "failed": 0
+    },
+    "consoleWarningCount": 0
+  },
+  "tablet": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "assetResponses": [
+      {
+        "url": "/assets/3d/living-world/manifest.json",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/donkey.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/goat.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/sheep.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+        "status": 200
+      }
+    ],
+    "dataset": {
+      "visual": "world-canvas",
+      "threeRuntimeState": "running",
+      "threeMotion": "full",
+      "threeGraphicsTier": "balanced",
+      "threeInView": "true",
+      "threeCanRender": "true",
+      "threePixelRatio": "1.00",
+      "threeAdaptiveScale": "1.00",
+      "threeFrameIntervalMs": "33.3",
+      "worldProfileTier": "balanced",
+      "worldProfileHandheld": "false",
+      "worldProfileTablet": "true",
+      "worldProfilePixelRatio": "1.00",
+      "worldProfileFrameIntervalMs": "33.3",
+      "worldProfileDetailScale": "0.82",
+      "worldProfileParticleScale": "0.72",
+      "worldProfileAmbientScale": "1.00",
+      "worldProfileTextureScale": "0.82",
+      "worldProfileReasons": "touch-first tablet viewport — runtime content tier balanced",
+      "worldRoadCount": "3",
+      "worldRoadLength": "294",
+      "worldLandmarkCount": "3",
+      "worldViewpoint": "entry",
+      "worldStage": "",
+      "worldExposure": "1.15",
+      "worldImportedProps": "0/0",
+      "worldLivingScene": "makkah-fath",
+      "worldLivingProps": "18/18",
+      "worldLivingPropsFailed": "0",
+      "worldDetailCount": "909",
+      "worldDetailBreakdown": "578:242:89",
+      "worldLandmarkInteractions": "8",
+      "worldLandmarkGenerated": "3",
+      "worldEntryFlight": "none",
+      "worldPlayerX": "0.00",
+      "worldPlayerZ": "70.00",
+      "worldPlayerYaw": "0.000",
+      "worldAmbientState": "ready",
+      "worldOnGround": "true",
+      "worldAudioZone": "zone-makkah-fath",
+      "worldAudioState": "running",
+      "worldPrompt": "",
+      "worldAmbientActive": "83",
+      "worldAmbientVisible": "83",
+      "worldAmbientFallbacks": "83",
+      "worldAmbientQuality": "medium",
+      "worldAmbientDrawCalls": "317",
+      "worldAmbientFrameMs": "51.28",
+      "worldPopulationPolicy": "anonymous-contextual",
+      "worldPopulationHumans": "47",
+      "worldPopulationAnimals": "36",
+      "worldPopulationDistant": "26",
+      "worldPopulationDistantId": "DISTANT_FATH",
+      "worldGrandCrowdId": "GRAND_FATH",
+      "worldGrandCrowdHumans": "900",
+      "worldGrandCrowdAnimals": "29",
+      "worldGrandCrowdBanners": "10",
+      "worldGrandCrowdChunks": "32",
+      "worldAudioBed": "aud.bed.wind_town",
+      "worldAudioLayers": "0",
+      "worldAudioSensory": "false",
+      "worldAudioYielding": "false",
+      "worldRealismProfile": "makkah-fath",
+      "worldEnvPhase": "afternoon",
+      "worldEnvHour": "15.41",
+      "worldEnvWeather": "clear",
+      "worldEnvWind": "4.27",
+      "worldEnvWindDirection": "شمال",
+      "worldEnvTemperature": "29.6",
+      "worldEnvVisibility": "165",
+      "worldEnvSunElevation": "30.9",
+      "worldEnvSandCurtain": "-1.0",
+      "worldVitality": "المدينة تتنفس بهدوء",
+      "worldVitalityBirds": "0",
+      "worldVitalityDevils": "0",
+      "worldVitalityMist": "0",
+      "worldVitalityMeteor": "false",
+      "worldOriginMaxDistance": "70.0",
+      "worldOriginTravelled": "0.0",
+      "worldOriginThreshold": "4096",
+      "worldOriginRebases": "0",
+      "worldOriginX": "0.00",
+      "worldOriginZ": "0.00",
+      "worldGeoAnchored": "true",
+      "worldGeoLat": "21.421868",
+      "worldGeoLng": "39.826200",
+      "worldGeoPrecision": "city"
+    },
+    "budget": {
+      "drawCalls": 317,
+      "triangles": 445586,
+      "fps": 19.636720869904174,
+      "frameTimeMs": 50.924999475479126,
+      "qualityTier": "medium",
+      "grandCrowdId": "GRAND_FATH",
+      "grandCrowdHumans": 900,
+      "grandCrowdAnimals": 29,
+      "grandCrowdBanners": 10,
+      "grandCrowdChunks": 32
+    },
+    "shot": "docs/evidence/world-living-20261219/w2/shots/makkah-fath-w2-tablet.png"
+  },
+  "phone": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "assetResponses": [
+      {
+        "url": "/assets/3d/living-world/manifest.json",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/horses/arabian-horse.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/goat.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/donkey.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/sheep.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/market-stall-carved.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+        "status": 200
+      }
+    ],
+    "dataset": {
+      "visual": "world-canvas",
+      "threeRuntimeState": "running",
+      "threeMotion": "full",
+      "threeGraphicsTier": "low",
+      "threeInView": "true",
+      "threeCanRender": "true",
+      "threePixelRatio": "1.00",
+      "threeAdaptiveScale": "1.00",
+      "threeFrameIntervalMs": "33.3",
+      "worldProfileTier": "low",
+      "worldProfileHandheld": "true",
+      "worldProfileTablet": "false",
+      "worldProfilePixelRatio": "1.00",
+      "worldProfileFrameIntervalMs": "33.3",
+      "worldProfileDetailScale": "0.60",
+      "worldProfileParticleScale": "0.60",
+      "worldProfileAmbientScale": "1.00",
+      "worldProfileTextureScale": "0.50",
+      "worldProfileReasons": "phone-sized touch viewport | 4 cores",
+      "worldRoadCount": "3",
+      "worldRoadLength": "294",
+      "worldLandmarkCount": "3",
+      "worldViewpoint": "entry",
+      "worldStage": "",
+      "worldExposure": "1.15",
+      "worldImportedProps": "0/0",
+      "worldLivingScene": "makkah-fath",
+      "worldLivingProps": "18/18",
+      "worldLivingPropsFailed": "0",
+      "worldDetailCount": "371",
+      "worldDetailBreakdown": "232:97:42",
+      "worldLandmarkInteractions": "8",
+      "worldLandmarkGenerated": "3",
+      "worldEntryFlight": "none",
+      "worldPlayerX": "0.00",
+      "worldPlayerZ": "70.00",
+      "worldPlayerYaw": "0.000",
+      "worldAmbientState": "ready",
+      "worldOnGround": "true",
+      "worldAudioZone": "zone-makkah-fath",
+      "worldAudioState": "running",
+      "worldPrompt": "",
+      "worldAmbientActive": "12",
+      "worldAmbientVisible": "12",
+      "worldAmbientFallbacks": "12",
+      "worldAmbientQuality": "low",
+      "worldAmbientDrawCalls": "137",
+      "worldAmbientFrameMs": "49.64",
+      "worldPopulationPolicy": "anonymous-contextual",
+      "worldPopulationHumans": "0",
+      "worldPopulationAnimals": "12",
+      "worldPopulationDistant": "7",
+      "worldPopulationDistantId": "DISTANT_FATH",
+      "worldGrandCrowdId": "GRAND_FATH",
+      "worldGrandCrowdHumans": "340",
+      "worldGrandCrowdAnimals": "15",
+      "worldGrandCrowdBanners": "6",
+      "worldGrandCrowdChunks": "25",
+      "worldAudioBed": "aud.bed.wind_town",
+      "worldAudioLayers": "0",
+      "worldAudioSensory": "false",
+      "worldAudioYielding": "false",
+      "worldRealismProfile": "makkah-fath",
+      "worldEnvPhase": "afternoon",
+      "worldEnvHour": "15.41",
+      "worldEnvWeather": "clear",
+      "worldEnvWind": "4.65",
+      "worldEnvWindDirection": "شمال",
+      "worldEnvTemperature": "30.6",
+      "worldEnvVisibility": "165",
+      "worldEnvSunElevation": "30.9",
+      "worldEnvSandCurtain": "-1.0",
+      "worldVitality": "المدينة تتنفس بهدوء",
+      "worldVitalityBirds": "0",
+      "worldVitalityDevils": "0",
+      "worldVitalityMist": "0",
+      "worldVitalityMeteor": "false",
+      "worldOriginMaxDistance": "70.0",
+      "worldOriginTravelled": "0.0",
+      "worldOriginThreshold": "4096",
+      "worldOriginRebases": "0",
+      "worldOriginX": "0.00",
+      "worldOriginZ": "0.00",
+      "worldGeoAnchored": "true",
+      "worldGeoLat": "21.421868",
+      "worldGeoLng": "39.826200",
+      "worldGeoPrecision": "city"
+    },
+    "budget": {
+      "drawCalls": 137,
+      "triangles": 145262,
+      "fps": 21.59827223461855,
+      "frameTimeMs": 46.29999979337057,
+      "qualityTier": "low",
+      "grandCrowdId": "GRAND_FATH",
+      "grandCrowdHumans": 340,
+      "grandCrowdAnimals": 15,
+      "grandCrowdBanners": 6,
+      "grandCrowdChunks": 25
+    },
+    "shot": "docs/evidence/world-living-20261219/w2/shots/makkah-fath-w2-phone.png"
+  },
+  "control": {
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "assetResponses": [
+      {
+        "url": "/assets/3d/living-world/manifest.json",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/camel-dromedary.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/sheep.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/animals/goat.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/nature/date-palm.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/bedouin-tent.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/market-stall-striped.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/mud-house-arab.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/mud-house-square.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/camel-trio.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/camel-golden.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/rock-singular.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/pottery-jars.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/stone-piles.glb",
+        "status": 200
+      },
+      {
+        "url": "/assets/3d/living-world/incoming/stylized-grass.glb",
+        "status": 200
+      }
+    ],
+    "dataset": {
+      "visual": "world-canvas",
+      "threeRuntimeState": "running",
+      "threeMotion": "full",
+      "threeGraphicsTier": "balanced",
+      "threeInView": "true",
+      "threeCanRender": "true",
+      "threePixelRatio": "1.00",
+      "threeAdaptiveScale": "1.00",
+      "threeFrameIntervalMs": "22.2",
+      "worldProfileTier": "balanced",
+      "worldProfileHandheld": "false",
+      "worldProfileTablet": "false",
+      "worldProfilePixelRatio": "1.25",
+      "worldProfileFrameIntervalMs": "22.2",
+      "worldProfileDetailScale": "1.00",
+      "worldProfileParticleScale": "1.00",
+      "worldProfileAmbientScale": "1.00",
+      "worldProfileTextureScale": "1.00",
+      "worldProfileReasons": "viewport is not phone-sized — runtime tier balanced",
+      "worldRoadCount": "9",
+      "worldRoadLength": "505",
+      "worldLandmarkCount": "6",
+      "worldViewpoint": "entry",
+      "worldStage": "",
+      "worldExposure": "1.15",
+      "worldImportedProps": "0/0",
+      "worldLivingScene": "desert-camp",
+      "worldLivingProps": "18/18",
+      "worldLivingPropsFailed": "0",
+      "worldDetailCount": "1525",
+      "worldDetailBreakdown": "690:645:190",
+      "worldLandmarkInteractions": "23",
+      "worldLandmarkGenerated": "4",
+      "worldEntryFlight": "none",
+      "worldPlayerX": "-0.59",
+      "worldPlayerZ": "70.00",
+      "worldPlayerYaw": "0.000",
+      "worldAmbientState": "ready",
+      "worldOnGround": "true",
+      "worldAudioZone": "zone-desert",
+      "worldAudioState": "running",
+      "worldPrompt": "",
+      "worldAmbientActive": "73",
+      "worldAmbientVisible": "73",
+      "worldAmbientFallbacks": "73",
+      "worldAmbientQuality": "medium",
+      "worldAmbientDrawCalls": "381",
+      "worldAmbientFrameMs": "85.78",
+      "worldPopulationPolicy": "anonymous-contextual",
+      "worldPopulationHumans": "38",
+      "worldPopulationAnimals": "35",
+      "worldPopulationDistant": "0",
+      "worldPopulationDistantId": "",
+      "worldGrandCrowdId": "",
+      "worldGrandCrowdHumans": "0",
+      "worldGrandCrowdAnimals": "0",
+      "worldGrandCrowdBanners": "0",
+      "worldGrandCrowdChunks": "0",
+      "worldAudioBed": "aud.bed.wind_desert",
+      "worldAudioLayers": "0",
+      "worldAudioSensory": "false",
+      "worldAudioYielding": "false",
+      "worldRealismProfile": "desert-camp",
+      "worldEnvPhase": "afternoon",
+      "worldEnvHour": "16.41",
+      "worldEnvWeather": "clear",
+      "worldEnvWind": "3.20",
+      "worldEnvWindDirection": "شمال",
+      "worldEnvTemperature": "31.7",
+      "worldEnvVisibility": "165",
+      "worldEnvSunElevation": "20.3",
+      "worldEnvSandCurtain": "-1.0",
+      "worldVitality": "طيور الصحراء تعود مع آخر الضوء",
+      "worldVitalityBirds": "16",
+      "worldVitalityDevils": "0",
+      "worldVitalityMist": "0",
+      "worldVitalityMeteor": "false",
+      "worldOriginMaxDistance": "70.0",
+      "worldOriginTravelled": "0.6",
+      "worldOriginThreshold": "4096",
+      "worldOriginRebases": "0",
+      "worldOriginX": "0.00",
+      "worldOriginZ": "0.00",
+      "worldGeoAnchored": "false"
+    },
+    "graph": {
+      "found": false,
+      "groupName": null,
+      "groupUserData": null,
+      "meshCount": 0,
+      "humans": 0,
+      "horses": 0,
+      "camels": 0,
+      "bannerInstances": 0,
+      "meshes": []
+    }
+  }
+}
