@@ -1858,8 +1858,9 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
     { id: "lp-fath-goat", kind: "goat", position: new THREE.Vector3(30, 2, 6), yaw: 1.8 },
     { id: "lp-fath-sheep-1", kind: "sheep", position: new THREE.Vector3(32, 2, 12), yaw: 1.0 },
     { id: "lp-fath-sheep-2", kind: "sheep", position: new THREE.Vector3(28, 2, 18), yaw: 0.3 },
-    // Residential frontage along the approach: quiet mud houses, no banners,
-    // no weapons, no named individuals.
+    // Residential frontage along the approach: mud houses. Banners and
+    // weapons are owner-authorized world elements (2026-12-20 decision);
+    // named individuals are never represented.
     { id: "lp-fath-house-arab-1", kind: "mud-house-arab", position: new THREE.Vector3(-36, 2, 32), yaw: 0.5 },
     { id: "lp-fath-house-arab-2", kind: "mud-house-arab", position: new THREE.Vector3(36, 2, 32), yaw: -0.5 },
     { id: "lp-fath-house-square-1", kind: "mud-house-square", position: new THREE.Vector3(-42, 2, -28), yaw: 1.1 },
