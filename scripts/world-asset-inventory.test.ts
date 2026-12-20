@@ -37,22 +37,12 @@ describe("W1 living-world inventory contract", () => {
     assert.equal(inventory.assets.length, 35);
     assert.equal(inventory.totals.shippedAssets, 35);
     for (const asset of inventory.assets) {
-      // W1 runtime quarantine: horse-trot's GLB container over-declares its
-      // header length by 164 bytes and the exact three.js walk throws
-      // RangeError. It is the only TECH_INVALID asset and carries evidence +
-      // an owner decision path; every other asset must be TECH_VALID.
-      if (asset.id === "horse-trot") {
-        assert.equal(asset.techValid, "TECH_INVALID");
-        assert.equal(asset.quarantined, true);
-        assert.equal(asset.tech.checks.threeJsContainerWalk, false);
-        assert.ok(asset.tech.notes.some((note) => note.includes("container walk fails")));
-      } else {
-        assert.equal(asset.techValid, "TECH_VALID", `${asset.id} must be technically valid`);
-        assert.equal(asset.quarantined, false);
-        assert.equal(asset.tech.checks.threeJsContainerWalk, true, `${asset.id} must survive the three.js container walk`);
-      }
-      // VISUAL_FIT is an INDEPENDENT verdict: horse-trot passed the December
-      // visual audit and stays visually fitted even though it is tech-invalid.
+      // W2 (2026-12-20): the horse-trot header defect is repaired, so every
+      // shipped asset must now be TECH_VALID and none is quarantined.
+      assert.equal(asset.techValid, "TECH_VALID", `${asset.id} must be technically valid`);
+      assert.equal(asset.quarantined, false);
+      assert.equal(asset.tech.checks.threeJsContainerWalk, true, `${asset.id} must survive the three.js container walk`);
+      // VISUAL_FIT is an INDEPENDENT verdict from dated evidence.
       assert.equal(asset.visualFitVerdict, "VISUAL_FIT", `${asset.id} must carry a visual-fit verdict from dated evidence`);
       assert.equal(asset.ledgerPresent, true);
       assert.equal(asset.ledgerSync, true);
@@ -62,11 +52,11 @@ describe("W1 living-world inventory contract", () => {
       assert.ok(["PASS", "FAIL", "NOT_REVIEWED"].includes(asset.visualFit.status));
       assert.ok(asset.visualFit.evidence.length > 0, `${asset.id} visualFit must cite evidence`);
     }
-    assert.deepEqual(inventory.anomalies.techInvalid, ["horse-trot"]);
-    assert.deepEqual(inventory.anomalies.quarantined, ["horse-trot"]);
+    assert.deepEqual(inventory.anomalies.techInvalid, []);
+    assert.deepEqual(inventory.anomalies.quarantined, []);
     assert.deepEqual(inventory.anomalies.quarantinedButPlaced, []);
     assert.deepEqual(inventory.anomalies.visualNotReviewed, []);
-    assert.equal(inventory.totals.quarantinedAssets, 1);
+    assert.equal(inventory.totals.quarantinedAssets, 0);
   });
 
   it("classifies exactly the two _sanitized staging copies and no unknown files", () => {
@@ -135,10 +125,11 @@ describe("W1 living-world inventory contract", () => {
     // W4–W11 (2026-12-19): +14 — every remaining awaiting manifest pair placed
     // across makkah-fath (1), desert-camp (1), uhud-mountain (2), madinah-walk
     // (2), madinah-closing (1), khandaq-trench (2) and badr-valley (5 livestock).
-    // The matrix now has 128 placed pairs, 4 documented skips (Uhud mountains,
-    // hira-cave mud house, badr-valley mountain-terrain) and 3 quarantined
-    // horse-trot pairs; zero awaiting.
-    assert.equal(inventory.totals.placementsRegistered, 140, "the W4–W11 placement baseline is 126 + 14");
+    // The matrix now has 131 placed pairs (128 + the 3 restored horse-trot
+    // placements, W2 2026-12-20), 4 documented skips (Uhud mountains,
+    // hira-cave mud house, badr-valley mountain-terrain) and 0 quarantined;
+    // zero awaiting.
+    assert.equal(inventory.totals.placementsRegistered, 143, "the W4-W11 placement baseline is 126 + 17");
   });
 
   it("keeps the sanitized Kaaba derivative scoped to makkah-fath in the matrix", () => {
