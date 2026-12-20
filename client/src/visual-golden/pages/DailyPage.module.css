@@ -898,3 +898,48 @@
   font-weight: 700;
   text-decoration: none;
 }
+
+/* ==========================================================================
+   U7 — DAILY WING POLISH (2026-12-20)
+   The observatory already has focus rings on its main cards; this adds the
+   missing press feedback on every live control plus focus on the toggles and
+   counters that lacked it, with a reduced-motion guard.
+   ========================================================================== */
+.moreToggle:focus-visible,
+.adhkarCount:focus-visible,
+.counter button:focus-visible,
+.presets button:focus-visible,
+.heroCardLink:focus-visible {
+  outline: 3px solid var(--border-gold);
+  outline-offset: 2px;
+}
+.heroPrimary:active,
+.heroGhost:active,
+.lessonCard:active,
+.toolItem:active,
+.routineItem:active,
+.rhythmItem:active,
+.moreToggle:active,
+.adhkarCount:active,
+.counter button:active,
+.presets button:active,
+.heroCardLink:active,
+.rowThree :global(.btn-gold):active,
+.rowThree :global(.btn-outline):active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroPrimary:active,
+  .heroGhost:active,
+  .lessonCard:active,
+  .toolItem:active,
+  .routineItem:active,
+  .rhythmItem:active,
+  .moreToggle:active,
+  .adhkarCount:active,
+  .counter button:active,
+  .presets button:active,
+  .heroCardLink:active {
+    transform: none !important;
+  }
+}

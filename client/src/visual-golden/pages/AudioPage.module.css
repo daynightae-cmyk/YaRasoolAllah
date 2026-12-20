@@ -1063,3 +1063,36 @@
 @media (prefers-reduced-motion: reduce) {
   .heroPrimary:hover:not(:disabled), .heroGhost:hover { transform: none !important; }
 }
+
+/* ==========================================================================
+   U7 — AUDIO WING POLISH (2026-12-20)
+   The studio already has focus rings on its main controls and a press state
+   on the play button; this extends press feedback across the remaining live
+   controls with a reduced-motion guard.
+   ========================================================================== */
+.heroPrimary:active:not(:disabled),
+.heroGhost:active,
+.studioEnter:active,
+.segmentBtn:active:not(:disabled),
+.segmentClear:active:not(:disabled),
+.track:active,
+.reciter:active,
+.reciterDiscovery > button:active:not(:disabled),
+.reciterDiscovery a:active,
+.textLink:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroPrimary:active:not(:disabled),
+  .heroGhost:active,
+  .studioEnter:active,
+  .segmentBtn:active:not(:disabled),
+  .segmentClear:active:not(:disabled),
+  .track:active,
+  .reciter:active,
+  .reciterDiscovery > button:active:not(:disabled),
+  .reciterDiscovery a:active,
+  .textLink:active {
+    transform: none !important;
+  }
+}

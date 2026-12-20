@@ -459,3 +459,49 @@
     gap: 0.4rem;
   }
 }
+
+/* ==========================================================================
+   U7 — BASIRAH RESEARCH DESK POLISH (2026-12-20)
+   The desk had no visible focus or press states at all; every live control
+   now shows a gold focus ring and answers the hand, with a reduced-motion
+   guard.
+   ========================================================================== */
+.search button:focus-visible,
+.scopes button:focus-visible,
+.modes button:focus-visible,
+.actions button:focus-visible,
+.actions a:focus-visible,
+.card:focus-visible,
+.moreBtn:focus-visible,
+.resultCard:focus-visible,
+.relatedClose:focus-visible,
+.relatedItem:focus-visible {
+  outline: 3px solid var(--gold-300, #e8c547);
+  outline-offset: 2px;
+}
+.search button:active,
+.scopes button:active,
+.modes button:active,
+.actions button:active,
+.actions a:active,
+.card:active,
+.moreBtn:active,
+.resultCard:active,
+.relatedClose:active,
+.relatedItem:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .search button:active,
+  .scopes button:active,
+  .modes button:active,
+  .actions button:active,
+  .actions a:active,
+  .card:active,
+  .moreBtn:active,
+  .resultCard:active,
+  .relatedClose:active,
+  .relatedItem:active {
+    transform: none !important;
+  }
+}

@@ -345,3 +345,29 @@
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before, .page *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ==========================================================================
+   U7 — NOOR THEATRE POLISH (2026-12-20)
+   Focus is already covered by the page-wide :is() rule and the remote has
+   its own press state; this extends press feedback to the hall controls.
+   ========================================================================== */
+.viewControls button:active,
+.textLink:active,
+.sourceButton:active,
+.detailButton:active,
+.goldButton:active,
+.playButton:active,
+.resumeButton:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewControls button:active,
+  .textLink:active,
+  .sourceButton:active,
+  .detailButton:active,
+  .goldButton:active,
+  .playButton:active,
+  .resumeButton:active {
+    transform: none !important;
+  }
+}
