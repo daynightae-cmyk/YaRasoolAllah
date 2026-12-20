@@ -67,9 +67,18 @@ export function buildKidsQuiz(chapters: readonly QuranChapter[], seed: number): 
     const kind: KidsQuizKind = index % 2 === 0 ? "ayah-count" : "name-match";
     if (kind === "ayah-count") {
       // Distractors: real ayah counts of other chapters, distinct values.
+      // Real chapters can share an ayah count (e.g. two surahs of 5 آية), so
+      // the target's own count must be excluded too — otherwise two identical
+      // options would render (and React would warn about the duplicate key).
       const distractors = new Set<number>();
       for (const other of shuffle([...chapters], rng)) {
-        if (other.number === chapter.number || distractors.has(other.ayahCount)) continue;
+        if (
+          other.number === chapter.number ||
+          other.ayahCount === chapter.ayahCount ||
+          distractors.has(other.ayahCount)
+        ) {
+          continue;
+        }
         distractors.add(other.ayahCount);
         if (distractors.size === 3) break;
       }

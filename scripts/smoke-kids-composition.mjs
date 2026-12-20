@@ -1,10 +1,16 @@
 /**
- * Children & family composition interaction smoke — proves the new hero,
- * interest rail, safety band and explore rail are genuinely wired: the hero
- * CTA reveals the governed adaptations series, the parent CTA switches to the
- * parent room, interest chips reset the age filter or switch rooms, every
- * rail destination is internal, and the page stays free of overflow and
- * runtime errors.
+ * Children & family composition smoke — proves the REF-05 kids world is
+ * genuinely wired end to end: the painted scene, safety band, explore rail,
+ * age filter, topic rail, dock and arcade cards all mount with real content,
+ * the single h1 is the page title, every explore destination is an internal
+ * canonical route, the stories world opens with its governed shelf drawer
+ * ready, the age filter actually moves the selection, and the page stays free
+ * of horizontal overflow and runtime errors.
+ *
+ * Usage:
+ *   $env:CHROME_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"
+ *   $env:VISUAL_BASE_URL="http://127.0.0.1:3205"
+ *   node scripts/smoke-kids-composition.mjs
  */
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
@@ -126,16 +132,6 @@ async function screenshot(session, name) {
   writeFileSync(join(evidenceDir, name), Buffer.from(shot.data, "base64"));
 }
 
-const clickByText = (scope, text) => `(() => {
-  const root = ${scope};
-  if (!root) throw new Error("Scope missing for: ${text}");
-  const target = [...root.querySelectorAll("a, button, select")].find((item) =>
-    item.textContent?.includes(${JSON.stringify(text)}) || item.getAttribute("aria-label")?.includes(${JSON.stringify(text)}));
-  if (!target) throw new Error("Target not found: ${text}");
-  target.click();
-  return true;
-})()`;
-
 let session;
 try {
   session = new DevToolsSession(await waitForDebugger());
@@ -159,102 +155,112 @@ try {
     session,
     `localStorage.setItem("institution-welcome-seen", "true");
      localStorage.setItem("preferred-language", "ar");
+     localStorage.setItem("divine-mode", "heaven");
+     localStorage.setItem("yra-visual-golden-v1", JSON.stringify({ theme: "dark", lang: "ar" }));
      sessionStorage.setItem("yra-splash", "1");
      true;`,
   );
   await session.send("Page.navigate", { url: `${origin}/kids` });
   await waitFor(session, "document.readyState === 'complete' && location.pathname === '/kids'", "kids route");
 
-  // 1. Hero, interest rail, safety band and explore rail all mount.
+  // 1. The REF-05 scene and every governed band mount with real content.
   const composition = await waitFor(
     session,
     `(() => {
-      const hero = document.querySelector('[data-visual="kids-hero"]');
-      const interest = document.querySelector('[data-visual="kids-interest-rail"]');
+      const scene = document.querySelector('[data-kids-reference="REF-05"]');
       const safety = document.querySelector('[data-visual="kids-safety-band"]');
       const explore = document.querySelector('[data-visual="kids-explore-rail"]');
-      if (!hero || !interest || !safety || !explore) return null;
+      const ageFilter = document.querySelector('[data-visual="kids-age-filter"]');
+      const topicRail = document.querySelector('[data-visual="kids-topic-rail"]');
+      if (!scene || !safety || !explore || !ageFilter || !topicRail) return null;
       return {
-        ledger: [...hero.querySelectorAll("dd")].map((item) => item.textContent?.trim()),
-        pledges: hero.querySelectorAll("ul[aria-label] li").length,
-        ctas: hero.querySelectorAll("div[class*='heroCtas'] button").length,
+        sceneLang: scene.getAttribute("data-lang"),
         h1Count: document.querySelectorAll("h1").length,
-        interestChips: interest.querySelectorAll("button, a").length,
         safetyItems: safety.querySelectorAll("ul li").length,
+        safetyHeading: safety.querySelector("h2")?.textContent?.trim() ?? "",
         exploreHrefs: [...explore.querySelectorAll("a")].map((a) => a.getAttribute("href")),
+        ageChips: [...ageFilter.querySelectorAll("button")].map((b) => ({
+          text: b.textContent?.trim() ?? "",
+          pressed: b.getAttribute("aria-pressed"),
+        })),
+        topicCount: topicRail.querySelectorAll("button, a").length,
+        dock: [...document.querySelectorAll("[data-kids-dock]")].map((n) => n.getAttribute("data-kids-dock")),
+        cards: [...document.querySelectorAll("[data-kids-card]")].map((n) => n.getAttribute("data-kids-card")),
         adaptGrid: Boolean(document.getElementById("kids-adapt-grid")),
         activities: Boolean(document.getElementById("kids-activities")),
+        storiesDrawer: Boolean(document.getElementById("kids-stories-drawer")),
       };
     })()`,
     "kids composition mounts",
   );
   if (composition.h1Count !== 1) throw new Error(`Expected a single h1, found ${composition.h1Count}`);
-  if (composition.ledger.length !== 4 || composition.ledger.some((value) => value === "" || value === undefined)) {
-    throw new Error(`Hero ledger incomplete: ${JSON.stringify(composition.ledger)}`);
-  }
-  if (composition.pledges !== 3) throw new Error(`Expected three commitments, got ${composition.pledges}`);
-  if (composition.ctas !== 2) throw new Error(`Expected two entry CTAs, got ${composition.ctas}`);
-  if (composition.safetyItems !== 4) throw new Error(`Expected four safety commitments, got ${composition.safetyItems}`);
-  if (composition.interestChips < 6) throw new Error(`Interest rail too thin: ${composition.interestChips}`);
-  if (!composition.adaptGrid || !composition.activities) throw new Error("In-page targets missing");
-
-  // 2. The family CTA reveals the governed adaptations series.
-  const scrollBefore = await evaluate(session, "window.scrollY");
-  await evaluate(session, clickByText(`document.querySelector('[data-visual="kids-hero"]')`, "ابدأ الرحلة العائلية"));
-  const seriesRevealed = await waitFor(
-    session,
-    `(() => {
-      const grid = document.getElementById("kids-adapt-grid");
-      const select = document.getElementById("kids-adaptation-select");
-      if (!grid || !select) return null;
-      const rect = grid.getBoundingClientRect();
-      return { scrollY: Math.round(window.scrollY), options: select.options.length, visible: rect.top < innerHeight };
-    })()`,
-    "adaptations series revealed",
-  );
-  if (seriesRevealed.options < 2) throw new Error("Selector lost its registered options");
-  if (seriesRevealed.scrollY <= scrollBefore && !seriesRevealed.visible) {
-    throw new Error(`Family CTA did not move to the series: ${JSON.stringify(seriesRevealed)}`);
+  if (composition.sceneLang !== "ar") throw new Error(`Scene language is not Arabic: ${composition.sceneLang}`);
+  if (composition.safetyItems !== 5) throw new Error(`Expected five safety commitments, got ${composition.safetyItems}`);
+  if (!composition.safetyHeading) throw new Error("Safety band lost its heading");
+  if (composition.ageChips.length !== 4) throw new Error(`Expected four age bands, got ${composition.ageChips.length}`);
+  if (composition.ageChips[0].pressed !== "true") throw new Error("The full age range must be selected at rest");
+  if (composition.topicCount < 6) throw new Error(`Topic rail too thin: ${composition.topicCount}`);
+  if (composition.dock.length !== 5) throw new Error(`Expected five dock medallions, got ${composition.dock.length}`);
+  if (composition.cards.length < 8) throw new Error(`Arcade too thin: ${composition.cards.length}`);
+  if (!composition.adaptGrid || !composition.activities || !composition.storiesDrawer) {
+    throw new Error("In-page governed targets missing");
   }
 
-  // 3. The interest chip filters/sections behave: parent room switch works.
-  await evaluate(session, clickByText(`document.querySelector('[data-visual="kids-hero"]')`, "دليل ولي الأمر"));
-  const parentRoom = await waitFor(
-    session,
-    `(() => {
-      const title = document.getElementById("parent-sources-title");
-      const pressed = [...document.querySelectorAll('button[aria-pressed="true"]')].find((b) => b.textContent?.includes("دليل الوالدين للرسوم"));
-      if (!title || !pressed) return null;
-      return { heading: title.textContent?.trim() ?? "" };
-    })()`,
-    "parent room opened from the hero CTA",
-  );
-
-  // 4. Interest chip resets the age filter back to "all".
-  await evaluate(session, clickByText(`document.querySelector('[data-visual="kids-interest-rail"]')`, "الأسرة والتربية"));
-  const stillParents = await waitFor(
-    session,
-    `document.getElementById("parent-sources-title") !== null ? { ok: true } : null`,
-    "interest chip keeps the parent room",
-  );
-  await evaluate(session, clickByText(`document.querySelector('[data-visual="kids-hero"]')`, "مسرح النور"));
-  const backToStories = await waitFor(
-    session,
-    `(() => {
-      const grid = document.getElementById("kids-adapt-grid");
-      const allChip = [...document.querySelectorAll('[data-visual="kids-age-filter"] button')].find((b) => b.textContent?.includes("الكل"));
-      if (!grid || !allChip) return null;
-      return { allSelected: allChip.getAttribute("aria-pressed") === "true" };
-    })()`,
-    "stories room with the full age range selected",
-  );
-
-  // 5. Every explore destination is an internal canonical route.
+  // 2. Every explore destination is an internal canonical route.
   for (const href of composition.exploreHrefs) {
     if (!href || !href.startsWith("/")) throw new Error(`Explore link is not internal: ${href}`);
   }
 
   await screenshot(session, "kids-composition-smoke.jpg");
+
+  // 3. "ابدأ التعلم" opens the stories world with its governed shelf drawer ready.
+  await evaluate(
+    session,
+    `(() => {
+      const btn = [...document.querySelectorAll("button")].find((b) => b.textContent?.includes("ابدأ التعلم"));
+      if (!btn) throw new Error("Start-learning button missing");
+      btn.scrollIntoView({ block: "center" });
+      btn.click();
+      return true;
+    })()`,
+  );
+  const drawerReady = await waitFor(
+    session,
+    `(() => {
+      const drawer = document.getElementById("kids-stories-drawer");
+      if (!drawer || drawer.hidden) return null;
+      const rect = drawer.getBoundingClientRect();
+      return rect.height > 0 ? { height: Math.round(rect.height) } : null;
+    })()`,
+    "stories drawer ready",
+  );
+
+  // 4. The age filter actually moves the selection off the full range.
+  await evaluate(
+    session,
+    `(() => {
+      const filter = document.querySelector('[data-visual="kids-age-filter"]');
+      const target = [...filter.querySelectorAll("button")].find((b) => b.textContent?.includes("6-8"));
+      if (!target) throw new Error("Age band 6-8 missing");
+      target.scrollIntoView({ block: "center" });
+      target.click();
+      return true;
+    })()`,
+  );
+  const ageFiltered = await waitFor(
+    session,
+    `(() => {
+      const filter = document.querySelector('[data-visual="kids-age-filter"]');
+      const chips = [...filter.querySelectorAll("button")];
+      const all = chips.find((b) => b.textContent?.includes("الكل"));
+      const band = chips.find((b) => b.textContent?.includes("6-8"));
+      if (!all || !band) return null;
+      return all.getAttribute("aria-pressed") === "false" && band.getAttribute("aria-pressed") === "true"
+        ? { ok: true }
+        : null;
+    })()`,
+    "age filter selection moved to the 6-8 band",
+  );
 
   const runtimeErrors = session.events
     .filter((event) => event.method === "Runtime.exceptionThrown")
@@ -264,10 +270,8 @@ try {
   const report = {
     origin,
     composition,
-    seriesRevealed,
-    parentRoom,
-    stillParents,
-    backToStories,
+    drawerReady,
+    ageFiltered,
     overflow,
     runtimeErrors,
   };

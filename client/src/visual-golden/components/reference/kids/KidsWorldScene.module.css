@@ -1499,3 +1499,39 @@
     border: 1px solid CanvasText;
   }
 }
+
+/* ==========================================================================
+   U5 — KIDS WORLD SCENE POLISH (2026-12-20)
+   The painted room keeps its dark ground in both themes (the shell restores
+   the dark study palette inside the kids wing in light mode — see
+   shell.module.css). These are the missing tactile states over the painted
+   art: visible focus rings on every live control, and press feedback on the
+   dock medallions, bottom CTAs and the section toolbar so each one answers
+   the hand. The arcade cards already carried their own press state.
+   ========================================================================== */
+.sectionLink:focus-visible,
+.arcadeCard:focus-visible,
+.bottomCta:focus-visible,
+.dockItem:focus-visible,
+.dockPrimary:focus-visible {
+  outline: 3px solid var(--kids-gold, #f2c66a);
+  outline-offset: 3px;
+}
+.dockItem:active,
+.dockPrimary:active {
+  transform: scale(0.96);
+}
+.bottomCta:active {
+  transform: translateY(1px) scale(0.98);
+}
+.sectionLink:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dockItem:active,
+  .dockPrimary:active,
+  .bottomCta:active,
+  .sectionLink:active {
+    transform: none !important;
+  }
+}

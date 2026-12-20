@@ -1,41 +1,76 @@
 {
-  "origin": "http://127.0.0.1:3000",
+  "origin": "http://127.0.0.1:3205",
   "composition": {
-    "ledger": [
-      "45",
-      "869",
-      "3",
-      "5"
-    ],
-    "pledges": 3,
-    "ctas": 2,
+    "sceneLang": "ar",
     "h1Count": 1,
-    "interestChips": 7,
-    "safetyItems": 4,
+    "safetyItems": 5,
+    "safetyHeading": "التزاماتنا قبل أن يبدأ طفلك",
     "exploreHrefs": [
+      "/kids/library",
       "/seerah",
       "/quran",
+      "/quran-kids",
+      "/prophets-kids",
+      "/seerah-kids",
+      "/games-kids",
+      "/creative-kids",
+      "/values-kids",
+      "/sounds-kids",
+      "/rewards-kids",
       "/hadith",
       "/daily",
       "/audio",
       "/sources"
     ],
+    "ageChips": [
+      {
+        "text": "الكل (45)",
+        "pressed": "true"
+      },
+      {
+        "text": "⁦6-8⁧ سنوات (14)",
+        "pressed": "false"
+      },
+      {
+        "text": "⁦9-12⁧ سنوات (18)",
+        "pressed": "false"
+      },
+      {
+        "text": "⁦13-15⁧ سنوات (13)",
+        "pressed": "false"
+      }
+    ],
+    "topicCount": 13,
+    "dock": [
+      "rank",
+      "gifts",
+      "start",
+      "library",
+      "badges"
+    ],
+    "cards": [
+      "quran",
+      "prophets",
+      "seerah",
+      "games",
+      "craft",
+      "values",
+      "nasheed",
+      "challenge",
+      "adventure",
+      "activity",
+      "video",
+      "weekly"
+    ],
     "adaptGrid": true,
-    "activities": true
+    "activities": true,
+    "storiesDrawer": true
   },
-  "seriesRevealed": {
-    "scrollY": 0,
-    "options": 46,
-    "visible": true
+  "drawerReady": {
+    "height": 6268
   },
-  "parentRoom": {
-    "heading": "مصادر الرسوم من الناشرين"
-  },
-  "stillParents": {
+  "ageFiltered": {
     "ok": true
-  },
-  "backToStories": {
-    "allSelected": true
   },
   "overflow": false,
   "runtimeErrors": []
