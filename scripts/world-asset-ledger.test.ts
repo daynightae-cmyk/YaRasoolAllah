@@ -50,7 +50,9 @@ describe("P04 asset ledger", () => {
     const result = validateAssetLedger(ledgerRaw, options);
     assert.deepEqual(result.errors, [], `unexpected validation errors:\n${result.errors.join("\n")}`);
     assert.equal(result.recordCount, 35);
-    assert.deepEqual(result.byLifecycle, { candidate: 35 });
+    // W1 (2026-12-20): every ledger asset is placed by a scene, so its
+    // lifecycle is accepted (it was candidate while placement was unrecorded).
+    assert.deepEqual(result.byLifecycle, { accepted: 35 });
     assert.deepEqual(result.blocked, []);
   });
 

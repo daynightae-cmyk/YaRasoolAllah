@@ -6,7 +6,7 @@
     {
       "id": "arabian-horse",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/horses/arabian-horse.glb",
       "sourceFile": "04_HORSES_AND_EQUINES/assets/arabian_horse_generated.glb",
@@ -56,7 +56,7 @@
     {
       "id": "camel-dromedary",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/animals/camel-dromedary.glb",
       "sourceFile": "05_CAMELS_AND_ANIMALS/assets/camel_dromedary_generated.glb",
@@ -106,7 +106,7 @@
     {
       "id": "date-palm",
       "assetClass": "vegetation",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/nature/date-palm.glb",
       "sourceFile": "06_TREES_PLANTS_AND_NATURE/assets/date_palm_generated.glb",
@@ -157,7 +157,7 @@
     {
       "id": "donkey",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/animals/donkey.glb",
       "sourceFile": "05_CAMELS_AND_ANIMALS/assets/domestic_donkey_generated.glb",
@@ -205,7 +205,7 @@
     {
       "id": "goat",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/animals/goat.glb",
       "sourceFile": "05_CAMELS_AND_ANIMALS/assets/domestic_goat_generated.glb",
@@ -255,7 +255,7 @@
     {
       "id": "horse-foal",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/horses/horse-foal.glb",
       "sourceFile": "04_HORSES_AND_EQUINES/assets/horse_foal_generated.glb",
@@ -302,7 +302,7 @@
     {
       "id": "sheep",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/animals/sheep.glb",
       "sourceFile": "05_CAMELS_AND_ANIMALS/assets/domestic_sheep_generated.glb",
@@ -352,7 +352,7 @@
     {
       "id": "bedouin-tent",
       "assetClass": "architecture",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/bedouin-tent.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -404,7 +404,7 @@
     {
       "id": "camel-dromedary-lowpoly",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/camel-dromedary-lowpoly.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -456,7 +456,7 @@
     {
       "id": "black-horse",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/black-horse.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -505,7 +505,7 @@
     {
       "id": "oasis-trading-post",
       "assetClass": "architecture",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/oasis-trading-post.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -554,7 +554,7 @@
     {
       "id": "market-stall-carved",
       "assetClass": "architecture",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/market-stall-carved.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -604,7 +604,7 @@
     {
       "id": "arabian-market",
       "assetClass": "architecture",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/arabian-market.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -651,7 +651,7 @@
     {
       "id": "desert-rock-formation",
       "assetClass": "terrain-material",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/desert-rock-formation.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -701,7 +701,7 @@
     {
       "id": "market-stall-striped",
       "assetClass": "architecture",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/market-stall-striped.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -751,7 +751,7 @@
     {
       "id": "oasis-palm-water",
       "assetClass": "terrain-material",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/oasis-palm-water.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -800,7 +800,7 @@
     {
       "id": "horse-rearing",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/horse-rearing.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -848,7 +848,7 @@
     {
       "id": "rock-singular",
       "assetClass": "terrain-material",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/rock-singular.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -898,7 +898,7 @@
     {
       "id": "camel-trio",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/camel-trio.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -948,7 +948,7 @@
     {
       "id": "camel-single",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/camel-single.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1001,7 +1001,7 @@
     {
       "id": "horse-chestnut",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/horse-chestnut.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1052,7 +1052,7 @@
     {
       "id": "mountain-terrain",
       "assetClass": "terrain-material",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/mountain-terrain.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1103,7 +1103,7 @@
     {
       "id": "stylized-grass",
       "assetClass": "prop",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/stylized-grass.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1152,7 +1152,7 @@
     {
       "id": "camel-golden",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/camel-golden.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1202,7 +1202,7 @@
     {
       "id": "lion-golden-far",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/lion-golden-far.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1249,7 +1249,7 @@
     {
       "id": "horse-piebald",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/horse-piebald.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1297,7 +1297,7 @@
     {
       "id": "horse-brown-standing",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/horse-brown-standing.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1346,7 +1346,7 @@
     {
       "id": "horse-trot",
       "assetClass": "animal",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/horse-trot.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1395,7 +1395,7 @@
     {
       "id": "palm-coconut",
       "assetClass": "vegetation",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/palm-coconut.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1444,7 +1444,7 @@
     {
       "id": "pottery-jars",
       "assetClass": "prop",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/pottery-jars.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1496,7 +1496,7 @@
     {
       "id": "rugged-mountain",
       "assetClass": "terrain-material",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/rugged-mountain.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1546,7 +1546,7 @@
     {
       "id": "stone-piles",
       "assetClass": "terrain-material",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/stone-piles.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1596,7 +1596,7 @@
     {
       "id": "mud-house-arab",
       "assetClass": "architecture",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/mud-house-arab.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1649,7 +1649,7 @@
     {
       "id": "mud-house-square",
       "assetClass": "architecture",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/incoming/mud-house-square.glb",
       "sourceFile": "incoming-20261216/undefined",
@@ -1704,7 +1704,7 @@
     {
       "id": "kaaba-sanctuary",
       "assetClass": "architecture",
-      "lifecycle": "candidate",
+      "lifecycle": "accepted",
       "format": "glb",
       "file": "/assets/3d/living-world/landmarks/kaaba-sanctuary.glb",
       "sourceFile": "owner-supplied-20261218/3d-model.glb",
