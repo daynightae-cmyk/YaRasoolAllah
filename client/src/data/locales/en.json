@@ -341,5 +341,45 @@
     "inshaaAllah": "God willing",
     "mashaaAllah": "What Allah has willed",
     "allahummaBarik": "O Allah, bless"
+  },
+  "kidsWorlds": {
+    "mascot": {
+      "label": "The little camel"
+    },
+    "sound": {
+      "full": "Full sound",
+      "voice": "Recitation & adhkar",
+      "mute": "Silent",
+      "aria": "Sound: {mode} — tap to switch"
+    },
+    "shell": {
+      "exitAria": "Leave the world",
+      "datesAria": "Date seeds: {count}"
+    },
+    "exit": {
+      "title": "Well done! 🌟",
+      "learned": "What I learned today",
+      "empty": "You explored the world today; next time we will learn something new together.",
+      "skills": "Future skills",
+      "duaLabel": "Farewell supplication",
+      "stay": "Keep playing",
+      "leave": "Farewell, my friend 👋"
+    },
+    "parent": {
+      "title": "For parents only",
+      "prompt": "What is {a} × {b}?",
+      "inputAria": "Type the multiplication result",
+      "wrong": "That is not the answer, try again calmly.",
+      "cancel": "Back",
+      "enter": "Enter"
+    },
+    "loader": {
+      "aria": "Loading"
+    },
+    "splash": {
+      "skip": "Skip",
+      "brand": "Ya Rasool Allah ﷺ",
+      "logoAria": "Ya Rasool Allah emblem"
+    }
   }
 }
