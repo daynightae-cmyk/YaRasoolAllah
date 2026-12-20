@@ -601,14 +601,16 @@ describe("Witness Eye distant gathering and population profile policy", () => {
     ]);
   });
 
-  it("keeps every distant gathering beyond 80 m and free of weapons or identity", () => {
+  it("keeps every distant gathering beyond 80 m, identity-free and non-combatant while allowing owner-authorized weapons and banners", () => {
     for (const gathering of Object.values(DISTANT_GATHERINGS)) {
       assert.ok(gathering.distanceMeters[0] >= 80, `${gathering.sceneId} gathering must start at or beyond 80 m`);
       assert.ok(gathering.countRange["desktop-high"][0] >= 6, `${gathering.sceneId} gathering must carry a readable distant layer`);
-      assert.ok(gathering.forbidden.includes("weapons-display"));
       assert.ok(gathering.forbidden.includes("prominent-individual"));
       assert.ok(gathering.forbidden.includes("combat"));
-      assert.ok(gathering.forbidden.includes("victory-flags"));
+      assert.ok(gathering.forbidden.includes("blood"));
+      // Owner decision 2026-12-20: weapons and banners are authorized.
+      assert.equal(gathering.forbidden.includes("weapons-display"), false);
+      assert.equal(gathering.forbidden.includes("victory-flags"), false);
     }
   });
 

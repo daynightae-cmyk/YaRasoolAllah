@@ -196,7 +196,7 @@ export interface DistantGatheringSpec {
     audioBedId: string;
     maxGain: number;
   };
-  forbidden: ["combat", "blood", "weapons-display", "victory-flags", "prominent-individual"];
+  forbidden: ["combat", "blood", "prominent-individual"];
   labelAr: string;
 }
 

@@ -239,9 +239,12 @@ describe("W2 grand crowd field contract", () => {
 
   it("records the forbidden invariants and the Arabic label on every spec", () => {
     for (const spec of Object.values(GRAND_CROWD_SPECS)) {
-      for (const invariant of ["combat", "blood", "weapons-display", "prominent-individual", "named-individual"]) {
+      // Owner decision 2026-12-20: weapons and banners are authorized, so the
+      // invariants that remain are the non-combatant and anonymity ones.
+      for (const invariant of ["combat", "blood", "prominent-individual", "named-individual"]) {
         assert.ok(spec.forbidden.includes(invariant), `${spec.id} must forbid ${invariant}`);
       }
+      assert.equal(spec.forbidden.includes("weapons-display"), false, `${spec.id} must allow weapons`);
       assert.ok(spec.ownerDirective.length > 20, `${spec.id} must cite its owner directive`);
       assert.ok(spec.labelAr.length > 10, `${spec.id} must carry an Arabic label`);
       assert.ok(spec.sectors >= 4, `${spec.id} must chunk for frustum culling`);

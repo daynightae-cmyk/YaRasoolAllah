@@ -113,6 +113,20 @@ function readGlbJson(file: string): { header: GlbHeader } {
   const buf = readFileSync(file);
   assert.equal(buf.subarray(0, 4).toString("latin1"), "glTF", `${file} must start with the glTF magic`);
   assert.equal(buf.readUInt32LE(4), 2, `${file} must be glTF version 2`);
+  // The header's declared total length must match the file exactly and every
+  // chunk must be complete: an over-declared length makes three.js reject the
+  // container at parse time (this caught the horse-trot header defect).
+  assert.equal(buf.readUInt32LE(8), buf.length, `${file} declared length must equal its real size`);
+  let chunkOffset = 12;
+  while (chunkOffset + 8 <= buf.length) {
+    const chunkLength = buf.readUInt32LE(chunkOffset);
+    assert.ok(
+      chunkOffset + 8 + chunkLength <= buf.length,
+      `${file} chunk at ${chunkOffset} overruns the file`,
+    );
+    chunkOffset += 8 + chunkLength;
+  }
+  assert.equal(chunkOffset, buf.length, `${file} chunks must cover the whole file`);
   const jsonLen = buf.readUInt32LE(12);
   assert.equal(buf.subarray(16, 20).toString("latin1"), "JSON", `${file} first chunk must be JSON`);
   const json = JSON.parse(buf.subarray(20, 20 + jsonLen).toString("utf8")) as {
@@ -282,14 +296,14 @@ describe("living-world asset manifest", () => {
 // ---------------------------------------------------------------------------
 
 /**
- * W1 runtime quarantine: horse-trot's shipped GLB container over-declares its
- * header length by 164 bytes; the exact three.js GLTFBinaryExtension walk
- * throws RangeError, so the asset can never render. Its three W1 placements
- * were withheld with evidence (docs/evidence/world-living-20261219/w1/) and
- * the file stays hash-pinned but unused. A future fix (re-export or the
- * verified 4-byte header patch) must re-pin the hash before re-placement.
+ * W2 (2026-12-20): the horse-trot quarantine is resolved. Its GLB container
+ * over-declared the header length by 164 bytes while both chunks were already
+ * complete, so the verified 4-byte header patch was applied, the file was
+ * re-pinned in the manifest and ledger, and its three scene placements were
+ * restored. The container-consistency assertions in readGlbJson now guard
+ * against the defect returning.
  */
-const RUNTIME_QUARANTINED_ASSETS = new Set(["horse-trot"]);
+const RUNTIME_QUARANTINED_ASSETS = new Set<string>([]);
 
 /** The W1 placements added by the unit (ids are stable registry data). */
 const W1_PLACEMENT_IDS = new Set([
