@@ -1120,7 +1120,10 @@
    inside them must stay dark instead of flipping to white cards on a dark
    room. The kids wing joins for the same reason: its REF-05 world scene is a
    painted dark room (night sky, starfield, gold frame) whose live DOM cards
-   and panels ride token-based glass over that art. */
+   and panels ride token-based glass over that art. The seerah wing joins
+   too: its hub hero paints a dark #061410 ground and its timeline stages are
+   dark theatre surfaces, so the light theme must not flip their headings to
+   dark ink. */
 .shell[data-theme="light"][data-wing="audio"] .content,
 .shell[data-theme="light"][data-wing="atlas"] .content,
 .shell[data-theme="light"][data-wing="daily"] .content,
@@ -1128,7 +1131,8 @@
 .shell[data-theme="light"][data-wing="basirah"] .content,
 .shell[data-theme="light"][data-wing="hadith"] .content,
 .shell[data-theme="light"][data-wing="sources"] .content,
-.shell[data-theme="light"][data-wing="kids"] .content {
+.shell[data-theme="light"][data-wing="kids"] .content,
+.shell[data-theme="light"][data-wing="seerah"] .content {
   --bg-primary: #020617;
   --bg-secondary: #0a1628;
   --bg-tertiary: #0f1f33;

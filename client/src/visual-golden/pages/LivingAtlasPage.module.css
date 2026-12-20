@@ -2069,3 +2069,51 @@
   .theatreDividerRule { display: none; }
   .theatreDivider { padding-inline: 0.9rem; }
 }
+
+/* ==========================================================================
+   U6 — ATLAS WING POLISH (2026-12-20)
+   Closes the last gaps on the educational map: visible focus rings on the
+   era rail, featured/special shelves and watch controls that lacked them,
+   and press feedback across every live control.
+   ========================================================================== */
+.eraRail button:focus-visible,
+.eraRailControls button:focus-visible,
+.featuredGrid button:focus-visible,
+.specialGrid button:focus-visible,
+.specialLink:focus-visible,
+.watchBtn:focus-visible {
+  outline: 3px solid var(--gold-300, #e8c547);
+  outline-offset: 3px;
+}
+.placeEvent:active,
+.atlasCtaPrimary:active,
+.atlasCtaGhost:active,
+.eraRail button:active,
+.eraRailControls button:active,
+.latestList a:active,
+.featuredGrid button:active,
+.specialGrid button:active,
+.specialLink:active,
+.watchBtn:active,
+.immersiveSoundBtn:active,
+.immersiveClose:active,
+.immersiveTimeline a:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .placeEvent:active,
+  .atlasCtaPrimary:active,
+  .atlasCtaGhost:active,
+  .eraRail button:active,
+  .eraRailControls button:active,
+  .latestList a:active,
+  .featuredGrid button:active,
+  .specialGrid button:active,
+  .specialLink:active,
+  .watchBtn:active,
+  .immersiveSoundBtn:active,
+  .immersiveClose:active,
+  .immersiveTimeline a:active {
+    transform: none !important;
+  }
+}

@@ -2565,3 +2565,64 @@
   border-color: var(--gold-300);
   color: var(--gold-300);
 }
+
+/* ==========================================================================
+   U6 — SEERAH WING POLISH (2026-12-20)
+   The wing already carries visible focus rings across its controls and a
+   reduced-motion guard; this adds the missing press feedback so every live
+   control answers the hand.
+   ========================================================================== */
+.heroPrimary:active,
+.heroGhost:active,
+.ledgerButton:active,
+.bandCta:active,
+.chapterPrimary:active,
+.chapterGhost:active,
+.passportPrimary:active,
+.passportGhost:active,
+.passportEnter:active,
+.allChapters:active,
+.chapterChip:active,
+.railArrow:active,
+.readToggle:active,
+.exploreCard:active,
+.graphButton:active {
+  transform: scale(0.97);
+}
+.pathNode:active .nodeIcon,
+.stationList button:active,
+.panelButton:active,
+.mediaPlay:active,
+.dialogClose:active,
+.readerList button:active,
+.readerBack:active,
+.readerLink:active {
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroPrimary:active,
+  .heroGhost:active,
+  .ledgerButton:active,
+  .bandCta:active,
+  .chapterPrimary:active,
+  .chapterGhost:active,
+  .passportPrimary:active,
+  .passportGhost:active,
+  .passportEnter:active,
+  .allChapters:active,
+  .chapterChip:active,
+  .railArrow:active,
+  .readToggle:active,
+  .exploreCard:active,
+  .graphButton:active,
+  .pathNode:active .nodeIcon,
+  .stationList button:active,
+  .panelButton:active,
+  .mediaPlay:active,
+  .dialogClose:active,
+  .readerList button:active,
+  .readerBack:active,
+  .readerLink:active {
+    transform: none !important;
+  }
+}

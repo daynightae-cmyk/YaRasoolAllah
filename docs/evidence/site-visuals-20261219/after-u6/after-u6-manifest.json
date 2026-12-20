@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "u6-after-evidence",
+  "unit": "U6 — Seerah/atlas/islamic-knowledge wings: press feedback, missing focus rings, seerah light-theme restoration",
+  "base": "http://127.0.0.1:3205",
+  "records": [
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u6/seerah-desktop-u6.png",
+      "bytes": 1037674,
+      "sha256": "b73fc740cfa92ad5d7a8b7f63d98cf4e6eda0813e6d9f135d2b3e775a2b49bfb",
+      "capturedAt": "2026-12-20T01:58:02.538Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u6/seerah-tablet-u6.png",
+      "bytes": 723413,
+      "sha256": "31bdf4de65a11023440b2cc13228a4048d43299aaeb4996d4cf18d9b4ca4c16d",
+      "capturedAt": "2026-12-20T01:58:06.098Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u6/seerah-phone-u6.png",
+      "bytes": 357752,
+      "sha256": "6a2a5abc86465cc1b50f29db35902acea83be76e554f28326818e9b3a63f25d1",
+      "capturedAt": "2026-12-20T01:58:10.122Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u6/seerah-desktop-light-u6.png",
+      "bytes": 1028696,
+      "sha256": "b3573b36d2d486f24d9dd3d782f3414cb8f996b2759e63fa1c764b23ee17494b",
+      "capturedAt": "2026-12-20T01:58:16.181Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u6/atlas-desktop-u6.png",
+      "bytes": 1496971,
+      "sha256": "dba850d0c8959b575fedf24cfcff21c30f1f0514b9c825b14cd5a69358fe42f8",
+      "capturedAt": "2026-12-20T01:58:22.192Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u6/islamic-knowledge-desktop-u6.png",
+      "bytes": 904538,
+      "sha256": "9da54f9e6df4fa6e2430d86ce38fa91666e5f5f8cc3c77acab83ca7f444e052d",
+      "capturedAt": "2026-12-20T01:58:26.811Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u6/relationships-desktop-u6.png",
+      "bytes": 973916,
+      "sha256": "8c9c45fab2b4e027323ef1dc527a56180e07b3fcc33f4ff9c9b7954b04c24f08",
+      "capturedAt": "2026-12-20T01:58:30.705Z"
+    }
+  ],
+  "consoleErrors": [],
+  "capturedAt": "2026-12-20T01:58:31.328Z"
+}
