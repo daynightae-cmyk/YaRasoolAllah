@@ -1391,8 +1391,8 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
     { id: "lp-hijrah-camel-golden", kind: "camel-golden", position: new THREE.Vector3(22, 2, 60), yaw: 1.39 },
     { id: "lp-hijrah-camel-trio", kind: "camel-trio", position: new THREE.Vector3(-20, 2, -40), yaw: -1.57 },
     { id: "lp-hijrah-horse-chestnut", kind: "horse-chestnut", position: new THREE.Vector3(18, 2, -70), yaw: 1.57 },
-    // horse-trot placement withheld (W1): runtime-invalid GLB container — see
-    // the hunayn-valley note and docs/evidence/world-living-20261219/w1/.
+    // W2 (2026-12-20): repaired horse-trot container, placed again.
+    { id: "lp-hijrah-horse-trot", kind: "horse-trot", position: new THREE.Vector3(24, 2, -74), yaw: -0.6 },
   ],
   exits: [
     createInteraction(
@@ -1785,11 +1785,10 @@ export const SCENE_HUNAYN_VALLEY = buildGhazawatWorld({
     { id: "lp-hunayn-camel-single", kind: "camel-single", position: new THREE.Vector3(-24, 2, 40), yaw: -1.18 },
     { id: "lp-hunayn-horse-chestnut", kind: "horse-chestnut", position: new THREE.Vector3(28, 2, 44), yaw: 0.95 },
     { id: "lp-hunayn-horse-rearing", kind: "horse-rearing", position: new THREE.Vector3(-48, 2, -30), yaw: -2.09 },
-    // horse-trot placement withheld (W1): the shipped GLB container over-declares
-    // its header length by 164 bytes and three.js rejects it at parse time.
-    // Evidence: docs/evidence/world-living-20261219/w1/ (inventory tech checks +
-    // appearance probe). Quarantined pending an owner decision (re-export or
-    // authorized header patch); the asset file stays hash-pinned and unused.
+    // W2 (2026-12-20): the horse-trot GLB header over-declared its length by
+    // 164 bytes; the length field is now patched to the real file size (both
+    // chunks were already complete) and the trotting horse is placed again.
+    { id: "lp-hunayn-horse-trot", kind: "horse-trot", position: new THREE.Vector3(-42, 2, -25), yaw: 0.7 },
     { id: "lp-hunayn-mountain-terrain", kind: "mountain-terrain", position: new THREE.Vector3(-58, 2, -58), yaw: -2.36 },
     { id: "lp-hunayn-rock-singular", kind: "rock-singular", position: new THREE.Vector3(44, 2, 30), yaw: 1.18 },
     { id: "lp-hunayn-rugged-mountain", kind: "rugged-mountain", position: new THREE.Vector3(58, 2, -52), yaw: 2.3 },
@@ -1814,8 +1813,8 @@ export const SCENE_TABUK_PLAIN = buildGhazawatWorld({
     { id: "lp-tabuk-camel-single", kind: "camel-single", position: new THREE.Vector3(24, 2, -48), yaw: 2.36 },
     { id: "lp-tabuk-camel-trio", kind: "camel-trio", position: new THREE.Vector3(-44, 2, -36), yaw: -1.84 },
     { id: "lp-tabuk-horse-chestnut", kind: "horse-chestnut", position: new THREE.Vector3(40, 2, 36), yaw: 1.28 },
-    // horse-trot placement withheld (W1): runtime-invalid GLB container — see
-    // the hunayn-valley note and docs/evidence/world-living-20261219/w1/.
+    // W2 (2026-12-20): repaired horse-trot container, placed again.
+    { id: "lp-tabuk-horse-trot", kind: "horse-trot", position: new THREE.Vector3(45, 2, 32), yaw: 2.1 },
   ],
 });
 

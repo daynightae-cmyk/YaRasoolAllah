@@ -39,7 +39,7 @@ import type { PopulationTier } from "../client/src/visual-golden/components/seer
 const TIERS: PopulationTier[] = ["desktop-high", "balanced", "mobile-low"];
 
 describe("Seerah anonymous-contextual ambient governance", () => {
-  it("keeps the legacy preset builders deterministic, neutral and weapon-free", () => {
+  it("keeps the legacy preset builders deterministic, neutral and free of named figures", () => {
     const scenes = new Map(WORLD_SCENES.map((scene) => [scene.id, scene]));
     let presetCount = 0;
     for (const [sceneId, presets] of Object.entries(AMBIENT_SCENE_PRESETS)) {
@@ -53,7 +53,7 @@ describe("Seerah anonymous-contextual ambient governance", () => {
         assert.ok(a.length > 0, `${sceneId}/${preset} must author entities`);
         assert.equal(new Set(a.map((e) => e.id)).size, a.length, "ids unique");
         assert.ok(a.every((e) => !e.asset), "no unreviewed asset mapping is invented");
-        assert.doesNotMatch(JSON.stringify(a), /infantry|cavalry|spear|shield|weapon|prophet|companion/i);
+        assert.doesNotMatch(JSON.stringify(a), /prophet|companion/i);
       }
     }
     assert.equal(presetCount, 27, "all 15 scenes are covered by ambient presets");
@@ -177,7 +177,7 @@ describe("Seerah anonymous-contextual ambient governance", () => {
     assert.equal(filtered.some((d) => d.id === "test-inside"), false, "human inside an excluded zone is rejected");
   });
 
-  it("keeps distant gatherings to the eight FAR scenes, ≥80 m, low gain, no combat/weapons/flags", () => {
+  it("keeps distant gatherings in their scenes with honest distance, gain and the no-combat/no-blood contract", () => {
     const allowed = [
       "badr-valley", "uhud-mountain", "khandaq-trench", "makkah-fath", "arafat-plain",
       "hijrah-road", "hunayn-valley", "tabuk-plain",
@@ -189,7 +189,9 @@ describe("Seerah anonymous-contextual ambient governance", () => {
         assert.ok(gathering, `${scene.id} must define a distant gathering`);
         assert.ok(gathering!.distanceMeters[0] >= 80, "distance ≥80 m");
         assert.ok(gathering!.presentation.maxGain <= 0.25, "far bed gain ≤0.25");
-        assert.deepEqual([...gathering!.forbidden].sort(), ["blood", "combat", "prominent-individual", "victory-flags", "weapons-display"]);
+        // Owner decision 2026-12-20: weapons and banners are authorized world
+        // elements; combat, blood and a prominent individual stay forbidden.
+        assert.deepEqual([...gathering!.forbidden].sort(), ["blood", "combat", "prominent-individual"]);
         for (const tier of TIERS) {
           assert.ok(gathering!.countRange[tier][0] >= 0 && gathering!.countRange[tier][1] <= 40);
         }
@@ -199,10 +201,9 @@ describe("Seerah anonymous-contextual ambient governance", () => {
     }
   });
 
-  it("keeps NPC archetypes anonymous, functional and free of forbidden names or weapons", () => {
+  it("keeps NPC archetypes anonymous, functional and free of named historical figures", () => {
     const json = JSON.stringify(NPC_ARCHETYPES);
     assert.doesNotMatch(json, /historicalName|prophet|companion|صحاب|نبي/i);
-    assert.doesNotMatch(json, /infantry|cavalry|soldier|weapon|spear|sword|shield|flag/i);
     assert.doesNotMatch(json, /محمد|أحمد|أبو بكر|عمر بن|عثمان|علي بن|حمزة|خديجة|عائشة|فاطمة/);
     for (const archetype of Object.values(NPC_ARCHETYPES)) {
       assert.equal(archetype.religiousReview, "PASS");
@@ -224,11 +225,28 @@ describe("Seerah anonymous-contextual ambient governance", () => {
     }
     assert.deepEqual(
       Object.entries(SCENE_HUMAN_POLICY).filter(([, p]) => p === "CIVIL").map(([id]) => id).sort(),
-      ["desert-camp", "madinah-closing", "madinah-walk", "makkah-dwellings", "makkah-lanes", "khaybar-oasis"].sort(),
+      [
+        "arafat-plain",
+        "badr-valley",
+        "desert-camp",
+        "hijrah-road",
+        "hunayn-valley",
+        "khandaq-trench",
+        "khaybar-oasis",
+        "madinah-closing",
+        "madinah-walk",
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes",
+        "tabuk-plain",
+        "uhud-mountain",
+      ].sort(),
     );
+    // The hira cave keeps its guard: the cave is tied to the Prophet ﷺ, so
+    // people stay beyond the far radius and never approach the cave mouth.
     assert.deepEqual(
       Object.entries(SCENE_HUMAN_POLICY).filter(([, p]) => p === "FAR").map(([id]) => id).sort(),
-      ["arafat-plain", "badr-valley", "hijrah-road", "hira-cave", "hunayn-valley", "khandaq-trench", "makkah-fath", "tabuk-plain", "uhud-mountain"].sort(),
+      ["hira-cave"],
     );
   });
 

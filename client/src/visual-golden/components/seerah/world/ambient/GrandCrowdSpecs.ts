@@ -7,15 +7,12 @@
  * field of distant human representations (rows, groups, animals and plain
  * banners) that reads as a living gathering from the visitor's vantage.
  *
- * Governance (unchanged from the distant-gathering layer):
- * - No combat, no blood, no weapons, no prominent individual, no named person.
+ * Governance (owner decision 2026-12-20):
+ * - No combat, no blood, no prominent individual, no named person.
+ * - Weapons, banners and formations are authorized world elements; banners
+ *   stay plain cloth (no inscription, no emblem, no name).
  * - No depiction of the Prophet ﷺ or of any Companion.
- * - Humans stay ≥ FAR_HUMAN_MIN_RADIUS_METERS from the scene entry and never
- *   move toward the visitor.
- * - Banners are plain cloth on poles: NO inscription, NO emblem, NO name.
- *   They exist only in scenes where the owner explicitly directed them
- *   (makkah-fath, owner prompt 2026-12-19 §3: «صفوف ومجموعات وخيل وجمال
- *   ورايات»). Every other scene keeps `victory-flags` forbidden.
+ * - Humans never move toward the visitor in a hostile way.
  */
 import type { PopulationTier } from "../population/population-types";
 
@@ -125,11 +122,11 @@ const FATH_SPEC: GrandCrowdSpec = {
     heightMeters: 3.4,
   },
   animals: { horse: 22, camel: 26 },
-  forbidden: ["combat", "blood", "weapons-display", "prominent-individual", "named-individual"],
+  forbidden: ["combat", "blood", "prominent-individual", "named-individual"],
   ownerDirective:
     "Owner prompt 2026-12-19 (NO FAKE 3D COMPLETION §3 makkah-fath): rows, groups, horses, camels and plain banners; 1500+ human entities represented efficiently on desktop via instancing, LOD and culling. Banners carry no inscription, no emblem and no name.",
   labelAr:
-    "جموع بعيدة متدرجة الكثافة حول الكعبة — صفوف ومجموعات وخيل وجمال ورايات سادة بلا كتابة أو شعار؛ بلا قتال ولا سلاح ولا فرد بارز",
+    "جموع متدرجة الكثافة حول الكعبة — صفوف ومجموعات وخيل وجمال ورايات سادة بلا كتابة أو شعار؛ بلا قتال ولا دماء ولا فرد بارز",
 };
 
 export const GRAND_CROWD_SPECS: Record<string, GrandCrowdSpec> = {
