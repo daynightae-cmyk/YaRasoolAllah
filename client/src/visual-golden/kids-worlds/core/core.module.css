@@ -1,0 +1,430 @@
+/* Shared styles for WorldShell, ExitRitual, ParentGate, Mascot and SoundToggle. */
+
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--header-height, 68px));
+  background: var(--w-bg, var(--kw-ivory));
+  color: var(--w-ink, var(--kw-ink));
+  font-family: var(--kw-font-ui);
+  overflow-x: clip;
+}
+
+.shell [lang="ar"],
+.duaText {
+  font-family: var(--kw-font-title);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--w-ink, #1B2430) 14%, transparent);
+  background: color-mix(in srgb, var(--w-bg, #F6EEDC) 78%, transparent);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(6px);
+}
+
+.iconBtn {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--kw-tap);
+  min-height: var(--kw-tap);
+  padding: 0 14px;
+  border-radius: var(--kw-radius-md);
+  border: 1px solid color-mix(in srgb, var(--w-ink, #1B2430) 26%, transparent);
+  background: color-mix(in srgb, var(--kw-ivory, #F6EEDC) 72%, transparent);
+  color: var(--w-ink, var(--kw-ink));
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 160ms var(--kw-ease-slow), background 160ms ease;
+}
+
+.iconBtn:hover {
+  background: color-mix(in srgb, var(--kw-ivory, #F6EEDC) 92%, transparent);
+}
+
+.iconBtn:active {
+  transform: scale(0.97);
+}
+
+.iconBtn:focus-visible,
+.btn:focus-visible,
+.soundBtn:focus-visible,
+.overlay button:focus-visible,
+.overlay input:focus-visible,
+.card button:focus-visible,
+.card input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--w-accent, #C9A24B) 70%, #000);
+  outline-offset: 2px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  line-height: 1.35;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.headerSpacer {
+  margin-inline-start: auto;
+}
+
+.dates {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--kw-ivory, #F6EEDC) 74%, transparent);
+  color: var(--w-ink, var(--kw-ink));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.datesIcon {
+  font-size: 1.1em;
+}
+
+.soundBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: var(--kw-tap);
+  min-height: var(--kw-tap);
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--w-ink, #1B2430) 26%, transparent);
+  background: color-mix(in srgb, var(--kw-ivory, #F6EEDC) 74%, transparent);
+  color: var(--w-ink, var(--kw-ink));
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.soundBtn[data-mode="mute"] {
+  opacity: 0.82;
+}
+
+.soundLabel {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .soundLabel {
+    display: inline;
+  }
+}
+
+.main {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: clamp(14px, 3vw, 28px);
+  box-sizing: border-box;
+}
+
+.subtitleBar {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 10px clamp(14px, 3vw, 28px) 0;
+  box-sizing: border-box;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 0.88;
+}
+
+/* ------------------------------- Mascot -------------------------------- */
+
+.mascot {
+  display: block;
+  flex: 0 0 auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.breath {
+  animation: kwBreath 3.2s ease-in-out infinite;
+  transform-origin: 100px 150px;
+}
+
+.hop {
+  animation: kwHop 700ms ease-in-out infinite;
+  transform-origin: 100px 150px;
+}
+
+@keyframes kwBreath {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.025); }
+}
+
+@keyframes kwHop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* ------------------------------ Dialog base ---------------------------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(7 13 28 / .55);
+  animation: kwFade 220ms ease both;
+}
+
+.card {
+  width: min(92vw, 540px);
+  max-height: 90dvh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: clamp(18px, 4vw, 28px);
+  border-radius: var(--kw-radius-lg);
+  background: var(--kw-ivory);
+  color: var(--kw-ink);
+  box-shadow: var(--kw-shadow-soft);
+  text-align: center;
+  animation: kwRise 320ms var(--kw-ease-slow) both;
+  overflow-wrap: anywhere;
+}
+
+@keyframes kwFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kwRise {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.cardMascot {
+  display: grid;
+  place-items: center;
+}
+
+.cardTitle {
+  margin: 6px 0 4px;
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.4;
+}
+
+.sectionTitle {
+  margin: 14px 0 4px;
+  font-family: var(--kw-font-title);
+  font-size: 1.15rem;
+  color: var(--kw-emerald);
+}
+
+.learnedLine {
+  margin: 6px 0;
+  padding: 10px 14px;
+  border-radius: var(--kw-radius-md);
+  background: #fffaf0;
+  border: 1px solid rgb(15 91 74 / .18);
+  font-family: var(--kw-font-title);
+  font-size: 1.08rem;
+  line-height: 1.9;
+}
+
+.mutedLine {
+  margin: 8px 0;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  opacity: 0.86;
+}
+
+.skillsLabel {
+  margin: 12px 0 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skillChip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fffaf0;
+  border: 1.5px solid #b98b2f;
+  color: #3b2410;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.dua {
+  margin: 14px 0 4px;
+  padding: 12px 16px;
+  border-radius: var(--kw-radius-md);
+  background: #0f5b4a;
+  color: #f6eedc;
+  line-height: 1.9;
+}
+
+.duaText {
+  margin: 0;
+  font-size: clamp(1.05rem, 3.4vw, 1.3rem);
+}
+
+.duaRef {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  opacity: 0.86;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn {
+  min-height: var(--kw-tap);
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 160ms var(--kw-ease-slow), background 160ms ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.primaryBtn {
+  background: #0f5b4a;
+  color: #fffaf0;
+}
+
+.primaryBtn:hover {
+  background: #0b4a3c;
+}
+
+.ghostBtn {
+  background: transparent;
+  color: #1b2430;
+  border-color: rgb(27 36 48 / .35);
+}
+
+.ghostBtn:hover {
+  background: rgb(27 36 48 / .06);
+}
+
+/* ------------------------------ Parent gate ---------------------------- */
+
+.parentCard {
+  text-align: start;
+}
+
+.parentTitle {
+  margin: 0 0 6px;
+  font-family: var(--kw-font-title);
+  font-size: 1.35rem;
+  color: var(--kw-emerald);
+}
+
+.parentPrompt {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.parentInput {
+  width: 100%;
+  min-height: var(--kw-tap);
+  box-sizing: border-box;
+  padding: 8px 14px;
+  border-radius: var(--kw-radius-md);
+  border: 1.5px solid rgb(27 36 48 / .35);
+  background: #fffaf0;
+  color: var(--kw-ink);
+  font: inherit;
+  font-size: 1.25rem;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+.parentError {
+  margin: 8px 0 0;
+  min-height: 1.4em;
+  color: #8a3b1c;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.parentActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+@media (max-width: 520px) {
+  .header {
+    gap: 6px;
+    padding: 10px 12px;
+  }
+  .title {
+    flex: 1 1 140px;
+    font-size: 1.2rem;
+  }
+  .headerSpacer {
+    display: none;
+  }
+  .actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breath,
+  .hop,
+  .overlay,
+  .card {
+    animation: none;
+  }
+  .iconBtn,
+  .btn,
+  .soundBtn {
+    transition: none;
+  }
+}
