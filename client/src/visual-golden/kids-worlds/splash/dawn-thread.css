@@ -1,0 +1,156 @@
+/* Dawn Thread splash — kids-only first arrival (section 5).
+   Animation uses transform/opacity + stroke-dashoffset (two SVG paths max). */
+.kw-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #070D1C 0%, #0E1A33 58%, #16264D 100%);
+  transition: opacity 700ms var(--kw-ease-slow, ease), transform 700ms var(--kw-ease-slow, ease);
+}
+
+.kw-splash-leaving {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.kw-splash-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 20%, rgb(255 255 255 / .55), transparent),
+    radial-gradient(1px 1px at 70% 30%, rgb(255 255 255 / .6), transparent),
+    radial-gradient(1.5px 1.5px at 40% 65%, rgb(255 255 255 / .45), transparent),
+    radial-gradient(1px 1px at 85% 75%, rgb(255 255 255 / .5), transparent),
+    radial-gradient(1px 1px at 25% 80%, rgb(255 255 255 / .4), transparent),
+    radial-gradient(1.5px 1.5px at 58% 12%, rgb(255 255 255 / .5), transparent);
+  animation: kwFadeStars 3400ms ease forwards;
+}
+
+@keyframes kwFadeStars {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 0.9; }
+  100% { opacity: 0.25; }
+}
+
+/* The dawn thread: a thin horizontal line that widens with transform only. */
+.kw-splash-dawn {
+  position: absolute;
+  inset-inline: 0;
+  top: 62%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #E8D3A0, transparent);
+  box-shadow: 0 0 24px 6px rgb(201 162 75 / .33);
+  transform: scaleX(0.05);
+  opacity: 0;
+  animation: kwDawnOpen 2600ms var(--kw-ease-slow, ease) 200ms forwards;
+}
+
+@keyframes kwDawnOpen {
+  0% { transform: scaleX(0.05); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+/* Horizon glow rises after the thread — opacity/transform only. */
+.kw-splash-glow {
+  position: absolute;
+  inset-inline: 0;
+  top: 62%;
+  height: 38%;
+  transform-origin: top;
+  transform: scaleY(0);
+  opacity: 0;
+  background: linear-gradient(180deg, rgb(201 162 75 / 0), rgb(232 211 160 / .27) 60%, rgb(246 238 220 / .2));
+  animation: kwGlowRise 2400ms var(--kw-ease-slow, ease) 1400ms forwards;
+}
+
+@keyframes kwGlowRise {
+  to { transform: scaleY(1); opacity: 0.6; }
+}
+
+.kw-splash-star {
+  position: relative;
+  width: min(34vw, 150px);
+  filter: drop-shadow(0 0 12px rgb(201 162 75 / .4));
+}
+
+.kw-splash-draw,
+.kw-splash-draw2 {
+  fill: none;
+  stroke: #E8D3A0;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: kwDraw 2200ms ease-in-out 900ms forwards;
+}
+
+.kw-splash-draw2 {
+  animation-delay: 1500ms;
+  stroke: #C9A24B;
+}
+
+@keyframes kwDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.kw-splash-name {
+  position: absolute;
+  bottom: 16%;
+  color: #F6EEDC;
+  font-family: var(--kw-font-title, serif);
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  letter-spacing: 0.02em;
+  opacity: 0;
+  animation: kwNameIn 1400ms ease 2000ms forwards;
+}
+
+@keyframes kwNameIn {
+  to { opacity: 1; }
+}
+
+.kw-splash-skip {
+  position: absolute;
+  bottom: var(--kw-sp-6, 24px);
+  inset-inline-end: var(--kw-sp-6, 24px);
+  min-width: var(--kw-tap, 56px);
+  min-height: var(--kw-tap, 56px);
+  padding: var(--kw-sp-2, 8px) var(--kw-sp-4, 16px);
+  background: transparent;
+  color: #F6EEDC;
+  border: 1px solid rgb(246 238 220 / .4);
+  border-radius: 999px;
+  font: inherit;
+  font-size: var(--kw-fs-sm, 1.125rem);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.kw-splash-skip:focus-visible {
+  outline: 3px solid #E8D3A0;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-splash-stars,
+  .kw-splash-dawn,
+  .kw-splash-glow,
+  .kw-splash-name {
+    animation: none;
+  }
+  .kw-splash-draw,
+  .kw-splash-draw2 {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .kw-splash-dawn { opacity: 0.6; transform: none; }
+  .kw-splash-glow { opacity: 0.5; transform: none; }
+  .kw-splash-name { opacity: 1; }
+  .kw-splash-stars { opacity: 0.8; }
+}

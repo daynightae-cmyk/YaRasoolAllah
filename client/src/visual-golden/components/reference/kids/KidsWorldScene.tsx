@@ -167,12 +167,12 @@ export function KidsWorldScene({
   const sideNav: NavItem[] = [
     { id: "s-home", labelAr: "الرئيسية", labelEn: "Home", Icon: Home, run: onHome, active: true },
     { id: "s-prophets", labelAr: "قصص الأنبياء", labelEn: "Prophets' Stories", Icon: BookOpen, href: "/kids/library" },
-    { id: "s-seerah", labelAr: "السيرة النبوية", labelEn: "The Seerah", Icon: MoonStar, href: "/seerah" },
-    { id: "s-quran", labelAr: "القرآن للأطفال", labelEn: "Quran for Kids", Icon: BookOpen, href: "/quran" },
+    { id: "s-seerah", labelAr: "السيرة النبوية", labelEn: "The Seerah", Icon: MoonStar, href: "/seerah-kids" },
+    { id: "s-quran", labelAr: "القرآن للأطفال", labelEn: "Quran for Kids", Icon: BookOpen, href: "/quran-kids" },
     { id: "s-games", labelAr: "الألعاب التعليمية", labelEn: "Learning Games", Icon: Gamepad2, run: onGames },
     { id: "s-craft", labelAr: "الأنشطة الإبداعية", labelEn: "Creative Activities", Icon: Palette, run: () => onTool("craft") },
-    { id: "s-nasheed", labelAr: "الأناشيد والأدعية", labelEn: "Songs & Duas", Icon: Music4, href: "/audio" },
-    { id: "s-values", labelAr: "القيم والأخلاق", labelEn: "Values & Manners", Icon: Scale, href: "/character" },
+    { id: "s-nasheed", labelAr: "الأناشيد والأدعية", labelEn: "Songs & Duas", Icon: Music4, href: "/sounds-kids" },
+    { id: "s-values", labelAr: "القيم والأخلاق", labelEn: "Values & Manners", Icon: Scale, href: "/values-kids" },
     { id: "s-awards", labelAr: "التحديات والإنجازات", labelEn: "Challenges", Icon: Trophy, run: onAchievements },
     { id: "s-parents", labelAr: "دليل ولي الأمر", labelEn: "Parent guide", Icon: Users, run: onGuide },
   ];
@@ -188,7 +188,7 @@ export function KidsWorldScene({
       art: layout.artTiles.arcadeIcons.files[0],
       bandA: "#1d6f33",
       bandB: "#0c3a1b",
-      href: "/quran",
+      href: "/quran-kids",
     },
     {
       id: "prophets",
@@ -206,7 +206,7 @@ export function KidsWorldScene({
       art: layout.artTiles.arcadeIcons.files[2],
       bandA: "#b3852e",
       bandB: "#63430f",
-      href: "/seerah",
+      href: "/seerah-kids",
     },
     {
       id: "games",
@@ -224,7 +224,7 @@ export function KidsWorldScene({
       art: layout.artTiles.arcadeIcons.files[4],
       bandA: "#8f2a56",
       bandB: "#46102c",
-      run: () => onTool("craft"),
+      href: "/creative-kids",
     },
     {
       id: "values",
@@ -233,7 +233,7 @@ export function KidsWorldScene({
       art: layout.artTiles.arcadeIcons.files[5],
       bandA: "#5c2114",
       bandB: "#2e0f08",
-      href: "/character",
+      href: "/values-kids",
     },
     {
       id: "nasheed",
@@ -242,7 +242,7 @@ export function KidsWorldScene({
       art: layout.artTiles.arcadeIcons.files[6],
       bandA: "#5b2a9c",
       bandB: "#2c0f56",
-      href: "/audio",
+      href: "/sounds-kids",
     },
     {
       id: "challenge",
@@ -251,7 +251,7 @@ export function KidsWorldScene({
       art: layout.artTiles.arcadeIcons.files[7],
       bandA: "#7c5a17",
       bandB: "#3c2a06",
-      run: () => onTool("challenge"),
+      href: "/rewards-kids",
     },
   ];
 

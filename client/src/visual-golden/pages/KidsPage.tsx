@@ -1254,12 +1254,12 @@ export function KidsPage() {
               <strong>حديقة الحكايات</strong>
               <small>قصص الأطفال المسجّلة في حديقة تفاعلية</small>
             </Link>
-            <Link href="/seerah" className={styles.exploreCard}>
+            <Link href="/seerah-kids" className={styles.exploreCard}>
               <Heart size={17} aria-hidden="true" />
               <strong>سيرة النبي صلى الله عليه وسلم</strong>
               <small>فصول ومحطات مسجّلة، بلا مواضع مساحية</small>
             </Link>
-            <Link href="/quran" className={styles.exploreCard}>
+            <Link href="/quran-kids" className={styles.exploreCard}>
               <BookOpen size={17} aria-hidden="true" />
               <strong>القرآن الكريم</strong>
               <small>قراءة وسور من الفهارس المحكومة</small>

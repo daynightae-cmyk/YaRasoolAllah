@@ -10,6 +10,10 @@ import { PlatformAssistant } from "@/visual-golden/components/assistant/Platform
 import { Spotlight } from "@/visual-golden/components/present/Spotlight";
 import { ContentLanguageNotice } from "./ContentLanguageNotice";
 import { SplashCeremony } from "@/visual-golden/components/ceremony/SplashCeremony";
+import {
+  DawnThreadSplash,
+  isKidsCeremonyPath,
+} from "@/visual-golden/kids-worlds/splash/DawnThreadSplash";
 import { AmbientSound } from "@/visual-golden/audio/AmbientSound";
 import { WorldBackdrop } from "./WorldBackdrop";
 import { BodyPortal } from "@/visual-golden/components/shared/BodyPortal";
@@ -51,6 +55,17 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   const [discover, setDiscover] = useState(false);
   const [splashSettled, setSplashSettled] = useState(() => !shouldShowSplash());
   const [pathname] = useLocation();
+  // Kids routes get the Dawn Thread ceremony instead of the adult portal
+  // ceremony; both share the `yra-splash` session key so they never stack (D-AUTO-4).
+  const kidsCeremony = isKidsCeremonyPath(pathname);
+  const [kidsSplashSettled, setKidsSplashSettled] = useState(() => {
+    try {
+      return sessionStorage.getItem("yra-splash") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [kidsAppReady, setKidsAppReady] = useState(false);
   const contentRef = useRef<HTMLElement>(null);
   const theme = useInstitution((state) => state.theme);
   const lang = useInstitution((state) => state.lang);
@@ -62,10 +77,13 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   const effectiveMotion = useEffectiveMotion();
   const reducedMotion = effectiveMotion === "reduced";
 
-  // One render decision: the ceremony is either closed for this session or
-  // open. It is mounted in a body portal so the fixed layer is never clipped
-  // by the shell's transformed page wrapper.
-  const splash = !splashSettled;
+  // Kids routes get the Dawn Thread ceremony; adult routes keep the portal
+  // ceremony. They share the `yra-splash` session key, so exactly one arrival
+  // ceremony plays per session and they never stack (D-AUTO-4). Each is mounted
+  // in a body portal so the fixed layer is never clipped by the shell wrapper.
+  const kidsCeremonyActive = kidsCeremony && !kidsSplashSettled;
+  const adultCeremonyActive = !kidsCeremony && !splashSettled;
+  const ceremonyActive = kidsCeremonyActive || adultCeremonyActive;
 
   const closeSplash = useCallback(() => {
     try {
@@ -77,21 +95,30 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
     setSplashSettled(true);
   }, []);
 
+  const closeKidsSplash = useCallback(() => {
+    try {
+      sessionStorage.setItem("yra-splash", "1");
+    } catch {
+      // Storage can be unavailable; the ceremony may still close.
+    }
+    setKidsSplashSettled(true);
+  }, []);
+
   const closeSidebar = useCallback(() => setSidebarOpen(false), []);
 
   const openMenu = useCallback(() => {
-    if (splash) return;
+    if (ceremonyActive) return;
     setDiscover(false);
     setPanel(null);
     setSidebarOpen(true);
-  }, [setPanel, splash]);
+  }, [setPanel, ceremonyActive]);
 
   const openDiscover = useCallback(() => {
-    if (splash) return;
+    if (ceremonyActive) return;
     setSidebarOpen(false);
     setPanel(null);
     setDiscover(true);
-  }, [setPanel, splash]);
+  }, [setPanel, ceremonyActive]);
 
   const closeDiscover = useCallback(() => setDiscover(false), []);
 
@@ -99,8 +126,12 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
     setSidebarOpen(false);
     setDiscover(false);
     setPanel(null);
-    setSplashSettled(false);
-  }, [setPanel]);
+    if (kidsCeremony) {
+      setKidsSplashSettled(false);
+    } else {
+      setSplashSettled(false);
+    }
+  }, [setPanel, kidsCeremony]);
 
   useEffect(() => {
     hydrate();
@@ -125,7 +156,7 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (splash || isEditingTarget(event.target)) return;
+      if (ceremonyActive || isEditingTarget(event.target)) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         if (discover) {
@@ -137,7 +168,26 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [closeDiscover, discover, openDiscover, splash]);
+  }, [closeDiscover, discover, openDiscover, ceremonyActive]);
+
+  // The Dawn Thread waits for the core fonts before it may finish; the shell's
+  // own first paint is the readiness signal. The component's 6s valve (D10) is
+  // the backstop if fonts never settle.
+  useEffect(() => {
+    if (!kidsCeremony || kidsAppReady) return;
+    let cancelled = false;
+    const markReady = () => {
+      if (!cancelled) setKidsAppReady(true);
+    };
+    const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
+    if (fonts?.ready) fonts.ready.then(markReady).catch(markReady);
+    else markReady();
+    const fallback = window.setTimeout(markReady, 2500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(fallback);
+    };
+  }, [kidsCeremony, kidsAppReady]);
 
   useEffect(() => {
     if (!panel) return;
@@ -183,7 +233,11 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
       <DiscoveryPalette open={discover} onClose={() => setDiscover(false)} />
       <ShellDrawer />
       <PlatformAssistant />
-      {splash ? (
+      {kidsCeremonyActive ? (
+        <BodyPortal lockScroll>
+          <DawnThreadSplash appReady={kidsAppReady} onDone={closeKidsSplash} />
+        </BodyPortal>
+      ) : adultCeremonyActive ? (
         <BodyPortal lockScroll>
           <SplashCeremony onDone={closeSplash} reducedMotion={reducedMotion} />
         </BodyPortal>
