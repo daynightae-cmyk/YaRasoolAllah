@@ -272,3 +272,34 @@
   .itemsGrid { grid-template-columns: 1fr; }
   .toolbar { flex-direction: column; align-items: stretch; }
 }
+
+/* ==========================================================================
+   U6 — ISLAMIC KNOWLEDGE POLISH (2026-12-20)
+   The catalog already styles hover and two focus rings; these close the
+   remaining tactile gaps: visible focus on the chips, detail close button
+   and source link, press feedback on every live control, and a
+   reduced-motion guard.
+   ========================================================================== */
+.chip:focus-visible,
+.closeBtn:focus-visible,
+.sourceLink:focus-visible {
+  outline: 3px solid #e8c547;
+  outline-offset: 2px;
+}
+.chip:active,
+.itemCard:active,
+.markBtn:active,
+.closeBtn:active,
+.sourceLink:active {
+  transform: scale(0.98);
+}
+.itemCard:active { transform: translateY(0) scale(0.99); }
+@media (prefers-reduced-motion: reduce) {
+  .chip:active,
+  .itemCard:active,
+  .markBtn:active,
+  .closeBtn:active,
+  .sourceLink:active {
+    transform: none !important;
+  }
+}
