@@ -1,5 +1,5 @@
 {
-  "base": "http://localhost:3000",
+  "base": "http://127.0.0.1:3205",
   "checks": [
     {
       "id": "anees",
@@ -7,19 +7,44 @@
       "detail": "assistant dialog visible after clicking the hero companion"
     },
     {
-      "id": "games",
+      "id": "anees-closes",
       "ok": true,
-      "detail": "quiz dialog visible"
+      "detail": "assistant dialog closes with Escape"
     },
     {
-      "id": "craft",
+      "id": "games-world",
       "ok": true,
-      "detail": "craft tool dialog visible"
+      "detail": "games world opens in the deep panel at its activities band"
+    },
+    {
+      "id": "games-quiz",
+      "ok": true,
+      "detail": "quiz dialog visible from the games world"
+    },
+    {
+      "id": "games-quiz-closes",
+      "ok": true,
+      "detail": "quiz dialog closes with Escape"
+    },
+    {
+      "id": "back-to-hub",
+      "ok": true,
+      "detail": "world back control returns to the hub"
+    },
+    {
+      "id": "craft-tool",
+      "ok": true,
+      "detail": "local craft tool dialog visible"
+    },
+    {
+      "id": "craft-closes",
+      "ok": true,
+      "detail": "local tool dialog closes through its own button"
     },
     {
       "id": "start-learning",
       "ok": true,
-      "detail": "governed adaptation shelf is scrolled into view"
+      "detail": "stories world opens with the governed shelf drawer ready"
     }
   ],
   "hrefs": [

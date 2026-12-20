@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "u5-after-evidence",
+  "unit": "U5 — Kids wing: immersive painted room in both themes, focus rings and press feedback over the REF-05 scene",
+  "base": "http://127.0.0.1:3205",
+  "records": [
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u5/kids-desktop-u5.png",
+      "bytes": 1827891,
+      "sha256": "f25d9f6aa724a7e4ce6308d9b7609ce6ddef9af87c61d91b2a822a917438e4ae",
+      "capturedAt": "2026-12-19T22:31:16.724Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u5/kids-desktop-stories-u5.png",
+      "bytes": 1057877,
+      "sha256": "5daa6d4941109d8f86eb289e56070a0f6fe6b8853c43e88a3b2de82519ccadd0",
+      "capturedAt": "2026-12-19T22:31:22.652Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u5/kids-tablet-u5.png",
+      "bytes": 1253906,
+      "sha256": "5d76b5074a7db6735785b7c1ddb97320dff17327c4d7522acfa064cf2d29515f",
+      "capturedAt": "2026-12-19T22:31:25.491Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u5/kids-phone-u5.png",
+      "bytes": 457999,
+      "sha256": "59de0c8671d35bed344b91e83c67693f5d90412438c3f3053f8b10ed3ae97468",
+      "capturedAt": "2026-12-19T22:31:28.034Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u5/kids-desktop-light-u5.png",
+      "bytes": 1802242,
+      "sha256": "fc81e681c58e86b528d4c695bb5e358bdac3e359acb00c923f30fd23f080a7e4",
+      "capturedAt": "2026-12-19T22:31:30.976Z"
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u5/kids-phone-light-u5.png",
+      "bytes": 451459,
+      "sha256": "5c701f8e7549092f2cb997e298333f1bcfa52ba4c735a2d5b47ad41045c7dfbd",
+      "capturedAt": "2026-12-19T22:31:33.534Z"
+    }
+  ],
+  "consoleErrors": [],
+  "capturedAt": "2026-12-19T22:31:34.040Z"
+}

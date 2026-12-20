@@ -2073,3 +2073,42 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   U5 — KIDS WING POLISH (2026-12-20)
+   The world scene keeps its painted dark room in both themes (the shell
+   restores the dark study palette inside the kids wing in light mode — see
+   shell.module.css). The hub controls already carry hover and focus states;
+   this closes the last tactile gaps: press feedback on the portal, feature
+   and explore cards, the hub CTAs, the shelf handle and the filter chips,
+   plus a faint gold hairline anchoring the explore rail to the identity.
+   ========================================================================== */
+.portalCard:active,
+.featureCard:active,
+.exploreCard:active {
+  transform: translateY(0) scale(0.985);
+}
+.hubCardCta:active {
+  transform: scale(0.97);
+}
+.shelfHandle:active {
+  transform: translateY(0) scale(0.99);
+}
+.ageChip:active,
+.ageChipActive:active {
+  transform: scale(0.96);
+}
+.exploreRail {
+  box-shadow: var(--shadow-panel), inset 0 1px 0 rgba(255, 240, 180, 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .portalCard:active,
+  .featureCard:active,
+  .exploreCard:active,
+  .hubCardCta:active,
+  .shelfHandle:active,
+  .ageChip:active,
+  .ageChipActive:active {
+    transform: none !important;
+  }
+}

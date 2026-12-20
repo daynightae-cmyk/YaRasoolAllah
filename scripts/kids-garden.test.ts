@@ -52,6 +52,38 @@ describe("kids quiz is built from real governed data only", () => {
     }
   });
 
+  it("never offers two identical options when real chapters share an ayah count", () => {
+    // The real registry contains surahs that share an ayah count (here: two
+    // of 5 and two of 3). The builder must exclude the target's own count
+    // from the distractor pool, or a question would render two identical
+    // options — a duplicate React key and an unanswerable choice.
+    const shared: QuranChapter[] = [
+      { number: 1, name: "الفاتحة", arabicName: "الفاتحة", englishName: "Al-Fatihah", ayahCount: 7, revelationType: "meccan" },
+      { number: 97, name: "القدر", arabicName: "القدر", englishName: "Al-Qadr", ayahCount: 5, revelationType: "meccan" },
+      { number: 113, name: "الفلق", arabicName: "الفلق", englishName: "Al-Falaq", ayahCount: 5, revelationType: "meccan" },
+      { number: 110, name: "النصر", arabicName: "النصر", englishName: "An-Nasr", ayahCount: 3, revelationType: "medinan" },
+      { number: 108, name: "الكوثر", arabicName: "الكوثر", englishName: "Al-Kawthar", ayahCount: 3, revelationType: "meccan" },
+      { number: 112, name: "الإخلاص", arabicName: "الإخلاص", englishName: "Al-Ikhlas", ayahCount: 4, revelationType: "meccan" },
+    ];
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const quiz = buildKidsQuiz(shared, seed);
+      assert.ok(quiz, `a quiz must build from shared-count chapters (seed ${seed})`);
+      for (const question of quiz!.questions) {
+        assert.equal(
+          new Set(question.options).size,
+          4,
+          `options must be distinct (seed ${seed}, ${question.id})`,
+        );
+        const correct = question.options[question.correctIndex];
+        assert.equal(
+          question.options.filter((option) => option === correct).length,
+          1,
+          `the correct option must be unique (seed ${seed}, ${question.id})`,
+        );
+      }
+    }
+  });
+
   it("is deterministic per seed and refuses to build without enough real data", () => {
     const a = buildKidsQuiz(CHAPTERS, 7);
     const b = buildKidsQuiz(CHAPTERS, 7);
@@ -156,8 +188,9 @@ describe("the garden wires the activity honestly", () => {
     assert.match(page, /الشخصيات التعليمية افتراضية لا تُنسب\s*إلى وقائع دينية/);
     assert.match(page, /لا ندّعي اعتمادًا\s*علميًا أو شهادة سلامة محتوى/);
     assert.match(page, /القراءة الصوتية بصوت الجهاز اختيارية ولا تعمل تلقائيًا/);
-    // Garden paths lead to real wings where they exist.
-    assert.match(page, /<Link role="listitem" href="\/seerah">/);
-    assert.match(page, /<Link role="listitem" href="\/quran">/);
+    // Garden paths lead to real wings where they exist (the explore rail
+    // cards; the old listitem portal row was rebuilt into the world scene).
+    assert.match(page, /<Link href="\/seerah" className=\{styles\.exploreCard\}>/);
+    assert.match(page, /<Link href="\/quran" className=\{styles\.exploreCard\}>/);
   });
 });

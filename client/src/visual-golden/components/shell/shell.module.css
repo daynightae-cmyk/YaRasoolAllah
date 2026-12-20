@@ -1118,14 +1118,17 @@
    sources wings belong here too: their reference compositions (wisdom hall,
    treasury registry) paint dark hero and hall surfaces, so token-based glass
    inside them must stay dark instead of flipping to white cards on a dark
-   room. */
+   room. The kids wing joins for the same reason: its REF-05 world scene is a
+   painted dark room (night sky, starfield, gold frame) whose live DOM cards
+   and panels ride token-based glass over that art. */
 .shell[data-theme="light"][data-wing="audio"] .content,
 .shell[data-theme="light"][data-wing="atlas"] .content,
 .shell[data-theme="light"][data-wing="daily"] .content,
 .shell[data-theme="light"][data-wing="tafsir"] .content,
 .shell[data-theme="light"][data-wing="basirah"] .content,
 .shell[data-theme="light"][data-wing="hadith"] .content,
-.shell[data-theme="light"][data-wing="sources"] .content {
+.shell[data-theme="light"][data-wing="sources"] .content,
+.shell[data-theme="light"][data-wing="kids"] .content {
   --bg-primary: #020617;
   --bg-secondary: #0a1628;
   --bg-tertiary: #0f1f33;
