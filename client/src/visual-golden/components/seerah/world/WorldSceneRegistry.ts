@@ -1231,6 +1231,10 @@ export const SCENE_HIRA_CAVE: WorldSceneConfig = {
   // could suggest any presence in the cave (NO_PROPHET_DEPICTION guard).
   livingProps: [
     { id: "lp-hira-rock-singular", kind: "rock-singular", position: new THREE.Vector3(-24, 2, -20), yaw: -1.73 },
+    // W5 (2026-12-20): more natural Jabal al-Nur rock detail, all outside the
+    // 20 m sacred quiet radius around the cave mouth (the Prophet guard).
+    { id: "lp-hira-rock-east", kind: "rock-singular", position: new THREE.Vector3(22, 2, 8), yaw: 0.8 },
+    { id: "lp-hira-mountain-north", kind: "mountain-terrain", position: new THREE.Vector3(20, 2, -34), yaw: -0.4 },
     { id: "lp-hira-mountain-terrain", kind: "mountain-terrain", position: new THREE.Vector3(-30, 2, -30), yaw: -1.95 },
     { id: "lp-hira-rugged-mountain", kind: "rugged-mountain", position: new THREE.Vector3(30, 2, -38), yaw: 2.38 },
   ],
@@ -1376,6 +1380,9 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
   ],
   props: [
     { id: "prop-rest-fire", type: "campfire", position: new THREE.Vector3(-8, 2, 50) },
+    // W5 (2026-12-20): wells at two road stations - the caravan waters here.
+    { id: "prop-well-station", type: "well", position: new THREE.Vector3(12, 2, 30) },
+    { id: "prop-well-quba", type: "well", position: new THREE.Vector3(-14, 2, -20) },
   ],
   // Resting animals beside the road halts — the grove flanks, never the
   // carriageway (the road corridor keeps halfWidth 9 around x≈0).
@@ -1384,6 +1391,9 @@ export const SCENE_HIJRAH_ROAD: WorldSceneConfig = {
     { id: "lp-hijrah-horse", kind: "arabian-horse", position: new THREE.Vector3(-16, 2, 112), yaw: 1.6 },
     { id: "lp-hijrah-palm", kind: "date-palm", position: new THREE.Vector3(24, 2, 104), yaw: 0.7 },
     { id: "lp-hijrah-tent", kind: "bedouin-tent", position: new THREE.Vector3(14, 2, 13), yaw: 0.9 },
+    // W5 (2026-12-20): rest tents at the road stations beside the wells.
+    { id: "lp-hijrah-tent-rest", kind: "bedouin-tent", position: new THREE.Vector3(-16, 2, 46), yaw: -0.7 },
+    { id: "lp-hijrah-tent-south", kind: "bedouin-tent", position: new THREE.Vector3(18, 2, -20), yaw: 1.9 },
     { id: "lp-hijrah-camel-lowpoly", kind: "camel-dromedary-lowpoly", position: new THREE.Vector3(18, 2, 84), yaw: 2.0 },
     { id: "lp-hijrah-black-horse", kind: "black-horse", position: new THREE.Vector3(15, 2, 98), yaw: 2.6 },
     // W1 (2026-12-19): manifest-declared inventory assets wired to real placements.
