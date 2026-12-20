@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "u7-after-evidence",
+  "unit": "U7 — Audio/basirah/daily/noor wings: press feedback, missing focus rings, reduced-motion guards",
+  "base": "http://127.0.0.1:3205",
+  "records": [
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u7/audio-desktop-u7.png",
+      "bytes": 1023618,
+      "sha256": "e25206359dbc62a26b15168c456f463930cff85d6f8a1176d0df7fe8ae1e8e48",
+      "capturedAt": "2026-12-20T02:24:25.662Z",
+      "benignEvents": [
+        "media https://cdn.mp3quran.net/audio/fares-abbad/r1/001.mp3 :: net::ERR_ABORTED"
+      ]
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u7/audio-phone-u7.png",
+      "bytes": 266863,
+      "sha256": "8843e7153fdedfaa6ee438a3889cce6d4479c45c0f576d86bb4206668b1c3a95",
+      "capturedAt": "2026-12-20T02:24:29.145Z",
+      "benignEvents": []
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u7/basirah-desktop-u7.png",
+      "bytes": 706622,
+      "sha256": "4ba5ffa1b7e5a67f81cb219246403a9ac51bc894bc95cc987d7babc0cbbead4a",
+      "capturedAt": "2026-12-20T02:24:33.254Z",
+      "benignEvents": []
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u7/daily-desktop-u7.png",
+      "bytes": 691794,
+      "sha256": "34f18513d95936158edba2821014dab7eef191d91dfa275b18e56c4b07d6a017",
+      "capturedAt": "2026-12-20T02:24:36.707Z",
+      "benignEvents": []
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u7/daily-phone-u7.png",
+      "bytes": 254579,
+      "sha256": "2b5f0dd7c4f0a2b1e502b5f08b111346c1f760cc7bd26650461e0db4c1b9fa51",
+      "capturedAt": "2026-12-20T02:24:39.663Z",
+      "benignEvents": []
+    },
+    {
+      "file": "docs/evidence/site-visuals-20261219/after-u7/noor-desktop-u7.png",
+      "bytes": 991472,
+      "sha256": "f9c9d643ead75dbae8a5a633cbd9ffe88669b7d65eba57761273e5f9f427b658",
+      "capturedAt": "2026-12-20T02:24:46.403Z",
+      "benignEvents": []
+    }
+  ],
+  "consoleErrors": [],
+  "capturedAt": "2026-12-20T02:24:46.843Z"
+}
