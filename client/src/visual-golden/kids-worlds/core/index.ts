@@ -1,16 +1,29 @@
 /**
- * Kids Worlds — shared core exports.
- *
- * K0 foundation: tokens, eight-world registry, real local progress ledger,
- * date-seed economy, sound policy, motion/reduced-motion rules, the camel
- * mascot, the world shell and the Exit Promise farewell ritual.
+ * Kids Worlds — shared core exports (V2).
  */
-export { WORLDS, WORLD_IDS, WORLD_LIST, SKILL_LABELS, isWorldId } from "./worlds.config";
-export type { WorldId, WorldDef, WorldSkill, WorldSkin } from "./worlds.config";
+export { luminance, contrast, onAccent, deltaE } from "./color";
+export {
+  WORLDS,
+  WORLD_IDS,
+  WORLD_LIST,
+  SKILL_LABELS,
+  isWorldId,
+  worldStyleVars,
+} from "./worlds.config";
+export type {
+  WorldId,
+  WorldDef,
+  WorldSkill,
+  WorldSkin,
+  LayoutPattern,
+  WorldTheme,
+  WorldIdentity,
+} from "./worlds.config";
 export {
   KIDS_WORLDS_PROGRESS_KEY,
   KIDS_WORLDS_STORAGE_EVENT,
   MAX_EVENTS,
+  MAX_UNIQ_PER_KIND,
   MAX_GALLERY_ITEMS,
   MAX_GALLERY_DATA_CHARS,
   emptyProgress,
@@ -28,6 +41,7 @@ export type { KidsProgress, ProgressEvent, MemorizedEntry, GalleryItem, ReviewBo
 export {
   progressStore,
   createProgressStore,
+  isMemoryOnly,
   record,
   saveGalleryItem,
   markMemorized,

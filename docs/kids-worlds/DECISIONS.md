@@ -1,0 +1,16 @@
+# Kids Worlds — Decisions Ledger (DECISIONS.md)
+
+| ID | Date | Unit | Context | Decision | Verification |
+|---|---|---|---|---|---|
+| D01 | 2026-12-21 | K11 | `KidsWorldScene.tsx` links children to `/quran`, `/seerah`, `/character`, `/audio` (adult routes) | Rewire links to `/quran-kids`, `/seerah-kids`, `/values-kids`, `/sounds-kids` and keep adult routes untouched | Link audit test + Playwright |
+| D06 | 2026-12-21 | K3 | Standalone salawat phrase is not stored in `client/src/data/` | `IlluminatedGate` displays `ﷺ` only and logs `PENDING_SOURCE` (R2: zero hand-typed religious text) | `kids-worlds-seerah-guard.test.ts` |
+| D06-b | 2026-12-21 | K9 | Prophetic narrated morning/evening adhkar collection is under editorial review in `hadithData.ts` | Reuse verified `AZKAR_DATA` (5 items) + `QuranDuas` refs (6) + `QuranAdhkar` refs (6) from `UTHMANI_VERSES` (17 real sourced items); flag additional prophetic adhkar as `PENDING_SOURCE` | SHA-256 source hash test |
+| D08 | 2026-12-21 | K0–K11 | Existing kids pages (`QuranKidsPage` etc.) exist on `main` using uniform dark Tailwind theme | Reuse governed data/components (`UTHMANI_VERSES`, `AZKAR_DATA`, `seerahChapters`, `SEERAH_PLACES`, `PROPHET_STORIES`, `ARABIC_LETTERS`, `ColoringStudio`, `KidsGames`) inside the new V2 `WorldShell` worlds with unique materials, layouts, and themes | `kids-worlds-design.test.ts` |
+| D09 | 2026-12-21 | KQA | Splash affects LCP measurements | Set `sessionStorage["yra-splash"]="1"` before performance traces | Playwright trace |
+| D10 | 2026-12-21 | K1 | `appReady` might stall on slow/broken font or chunk | Force-complete `DawnThreadSplash` after 6000ms | Unit/Playwright check |
+| D11 | 2026-12-21 | K2 | A loading promise might fail or hang | Count failed promises as done (`finally`) and show content after 8000ms | Unit/Playwright check |
+| D12 | 2026-12-21 | K0 | `localStorage` may be full or disabled | `createProgressStore` sets `memoryOnly = true` and keeps working in memory; surfaced only in Parent corner | `kids-worlds-design.test.ts` |
+| D22 | 2026-12-21 | K0 | Daily reward deduplication across timezones & reloads | Use `new Date(t).toLocaleDateString("sv")` (`YYYY-MM-DD`) and persist `yra-kw-awarded-YYYY-MM-DD` with automatic cleanup of older day keys | `kids-worlds-design.test.ts` |
+| D-AUTO-1 | 2026-12-21 | K0 | `client/src/core/kids-progress.ts` already owns `yra-kids-progress-v1` (pinned by `scripts/kids-core-store.test.ts`) | Keep Kids Worlds ledger on `yra-kids-worlds-progress-v1` (inherited from PR #197) while adding V2 `counts` and `uniq` fields and upgrading V1 records seamlessly | `scripts/kids-core-store.test.ts` + `scripts/kids-worlds-design.test.ts` |
+| D-AUTO-2 | 2026-12-21 | K4 | `scripts/kids-worlds-safety.test.ts` forbids `fetch(` inside `kids-worlds/**` | Read Quran verses directly from the bundled governed local corpus `UTHMANI_VERSES` (zero network fetch, offline-safe, hash-verified) | `kids-worlds-safety.test.ts` + source hash test |
+| D-AUTO-3 | 2026-12-21 | K0 | Canonical checkout is on `main` (`AGENTS.md`); remote branch PR #197 already landed K0 V1 | Build V2 on canonical `main` in verified increments; push directly or via minimal PR if branch protection rejects direct push | `git rev-parse` / remote verify |

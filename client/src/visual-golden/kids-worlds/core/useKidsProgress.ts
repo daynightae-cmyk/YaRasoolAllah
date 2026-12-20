@@ -1,9 +1,9 @@
 /**
- * Kids Worlds progress store (browser, localStorage) + React binding.
+ * Kids Worlds progress store (browser, localStorage) + React binding (V2).
  *
  * Every number shown to a child is derived from this ledger. Writes are
- * defensive: full/disabled storage degrades to an in-memory ledger and never
- * crashes a world.
+ * defensive: full/disabled storage degrades to an in-memory ledger (`memoryOnly`)
+ * and never crashes a world (D12).
  */
 import { useSyncExternalStore } from "react";
 import {
@@ -25,6 +25,8 @@ import type { WorldId } from "./worlds.config";
 
 export type StoragePort = Pick<Storage, "getItem" | "setItem"> & {
   removeItem?: (key: string) => void;
+  length?: number;
+  key?: (index: number) => string | null;
 };
 
 function defaultStorage(): StoragePort | null {
@@ -38,6 +40,7 @@ function defaultStorage(): StoragePort | null {
 
 export interface ProgressStore {
   get(): KidsProgress;
+  isMemoryOnly(): boolean;
   subscribe(cb: () => void): () => void;
   record(world: WorldId, kind: string, ref: string, dates?: number, now?: number): ProgressEvent;
   saveGallery(item: GalleryItem): boolean;
@@ -46,7 +49,6 @@ export interface ProgressStore {
   replace(next: KidsProgress): void;
   clear(): void;
   exportJson(): string;
-  /** Re-reads storage (used by the cross-tab storage listener). */
   reload(): void;
 }
 
@@ -55,14 +57,19 @@ export function createProgressStore(
   now: () => number = Date.now,
 ): ProgressStore {
   const subscribers = new Set<() => void>();
+  let memoryOnly = storage === null;
 
   const load = (): KidsProgress => {
-    if (!storage) return emptyProgress();
+    if (!storage) {
+      memoryOnly = true;
+      return emptyProgress();
+    }
     try {
       const raw = storage.getItem(KIDS_WORLDS_PROGRESS_KEY);
       if (!raw) return emptyProgress();
       return sanitizeProgress(JSON.parse(raw));
     } catch {
+      memoryOnly = true;
       return emptyProgress();
     }
   };
@@ -88,11 +95,11 @@ export function createProgressStore(
 
   const commit = (next: KidsProgress) => {
     cache = next;
-    if (storage) {
+    if (storage && !memoryOnly) {
       try {
         storage.setItem(KIDS_WORLDS_PROGRESS_KEY, JSON.stringify(next));
       } catch {
-        // Storage is full or blocked: keep the in-memory ledger alive.
+        memoryOnly = true;
       }
     }
     emit();
@@ -100,6 +107,7 @@ export function createProgressStore(
 
   return {
     get: () => cache,
+    isMemoryOnly: () => memoryOnly,
     subscribe(cb) {
       subscribers.add(cb);
       return () => {
@@ -129,7 +137,7 @@ export function createProgressStore(
       try {
         storage?.removeItem?.(KIDS_WORLDS_PROGRESS_KEY);
       } catch {
-        // Ignore unavailable storage; the cache below is still cleared.
+        memoryOnly = true;
       }
       cache = emptyProgress();
       emit();
@@ -154,6 +162,10 @@ if (typeof window !== "undefined") {
   } catch {
     // Storage events are optional.
   }
+}
+
+export function isMemoryOnly(): boolean {
+  return progressStore.isMemoryOnly();
 }
 
 export function record(world: WorldId, kind: string, ref: string, dates = 0): ProgressEvent {

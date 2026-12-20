@@ -1,9 +1,13 @@
 /**
- * Kids Worlds — the eight worlds registry.
+ * Kids Worlds — single source of truth for the eight worlds' routes, themes,
+ * and unique identities (section 4.4).
  *
  * Routes are the children routes that already exist in client/src/App.tsx.
  * They are referenced here, never redefined or moved.
  */
+import type { CSSProperties } from "react";
+import { onAccent } from "./color";
+
 export type WorldId =
   | "quran"
   | "prophets"
@@ -24,23 +28,48 @@ export type WorldSkill =
   | "focus"
   | "gratitude";
 
-/** Ink-thread loader skin and world accent vocabulary. */
-export type WorldSkin = "leaf" | "scroll" | "star" | "date" | "caravan" | "pattern" | "tree" | "lantern";
+export type LayoutPattern =
+  | "gates-garden"
+  | "drawers-cabinet"
+  | "scroll-map"
+  | "market-stalls"
+  | "workshop-tables"
+  | "orchard-trees"
+  | "star-dome"
+  | "trail-path";
+
+/** Ink-thread loader skin vocabulary (five distinct skins per section 6). */
+export type WorldSkin = "leaf" | "scroll" | "star" | "date" | "caravan";
+
+export interface WorldTheme {
+  bgFrom: string;
+  bgTo: string;
+  ink: string;
+  accent: string;
+}
+
+export interface WorldIdentity {
+  material: string;
+  layout: LayoutPattern;
+  signatureMoment: string;
+  surprise: string;
+  sound: "nature" | "voice" | "soft-fx" | "silence";
+}
 
 export interface WorldDef {
   id: WorldId;
   /** Existing children route — never changed by this module. */
   route: string;
   titleAr: string;
-  /** English interface title, used when the interface language is not Arabic. */
   titleEn: string;
-  /** Short Arabic line shown on the hub tile. */
   tagline: string;
   taglineEn: string;
   skills: WorldSkill[];
-  /** true = a reverent world: no loud games or music (the Seerah). */
+  /** true = a reverent world: no loud games, hopping mascot, or music. */
   minimumCalm: boolean;
   skin: WorldSkin;
+  theme: WorldTheme;
+  identity: WorldIdentity;
 }
 
 export const WORLDS: Record<WorldId, WorldDef> = {
@@ -54,6 +83,14 @@ export const WORLDS: Record<WorldId, WorldDef> = {
     skills: ["reading", "memory", "focus"],
     minimumCalm: false,
     skin: "leaf",
+    theme: { bgFrom: "#EAF6E4", bgTo: "#CFE9C6", ink: "#1D3A22", accent: "#2F7D3A" },
+    identity: {
+      material: "أوراق نبات وحروف نامية",
+      layout: "gates-garden",
+      signatureMoment: "الحرف المُتلوّ ينبت ورقة تحت إصبع الطفل",
+      surprise: "زهرة نادرة تتفتح عند إكمال سورة",
+      sound: "voice",
+    },
   },
   prophets: {
     id: "prophets",
@@ -65,6 +102,14 @@ export const WORLDS: Record<WorldId, WorldDef> = {
     skills: ["reading", "empathy"],
     minimumCalm: false,
     skin: "scroll",
+    theme: { bgFrom: "#F3E4C6", bgTo: "#E3C99A", ink: "#3B2410", accent: "#9A5B1F" },
+    identity: {
+      material: "ورق مقصوص متعدد الطبقات وخشب",
+      layout: "drawers-cabinet",
+      signatureMoment: "سحب الدرج فتظهر طبقات المشهد بعمق",
+      surprise: "درج مخفي يُفتح بإكمال أدراج الأسبوع",
+      sound: "soft-fx",
+    },
   },
   seerah: {
     id: "seerah",
@@ -76,6 +121,14 @@ export const WORLDS: Record<WorldId, WorldDef> = {
     skills: ["reading", "planning", "gratitude"],
     minimumCalm: true,
     skin: "scroll",
+    theme: { bgFrom: "#0E1A33", bgTo: "#142547", ink: "#F6EEDC", accent: "#C9A24B" },
+    identity: {
+      material: "رق مخطوطة وذهب مطفأ ومقرنصات",
+      layout: "scroll-map",
+      signatureMoment: "ظهور الصلاة على النبي ﷺ كلمة كلمة ثم انفتاح الدرج",
+      surprise: "قنديل يُضاء في محطة لم تُزر بعد عند إنهاء الأخيرة",
+      sound: "nature",
+    },
   },
   games: {
     id: "games",
@@ -87,6 +140,14 @@ export const WORLDS: Record<WorldId, WorldDef> = {
     skills: ["logic", "memory", "planning"],
     minimumCalm: false,
     skin: "date",
+    theme: { bgFrom: "#FFE9C7", bgTo: "#FFD08A", ink: "#4A2B10", accent: "#F08A3C" },
+    identity: {
+      material: "أقمشة أكشاك وحبال وسلال",
+      layout: "market-stalls",
+      signatureMoment: "مرور القافلة الصغيرة بين الأكشاك عند الفوز",
+      surprise: "كشك سري يظهر بعد فوز في 4 أكشاك مختلفة",
+      sound: "soft-fx",
+    },
   },
   creative: {
     id: "creative",
@@ -97,7 +158,15 @@ export const WORLDS: Record<WorldId, WorldDef> = {
     taglineEn: "Draw, build and pattern",
     skills: ["creativity", "focus"],
     minimumCalm: false,
-    skin: "pattern",
+    skin: "star",
+    theme: { bgFrom: "#EDE6FA", bgTo: "#D8CCF2", ink: "#2A1F4A", accent: "#6B49C0" },
+    identity: {
+      material: "خشب نجّار وحبر وخطوط هندسية",
+      layout: "workshop-tables",
+      signatureMoment: "خطّ الطفل يتكرر تناظريًا فتتشكل نجمة أمامه",
+      surprise: "إطار ذهبي يعلّق العمل الثالث في معرضي",
+      sound: "soft-fx",
+    },
   },
   values: {
     id: "values",
@@ -108,7 +177,15 @@ export const WORLDS: Record<WorldId, WorldDef> = {
     taglineEn: "Grow a beautiful character",
     skills: ["empathy", "gratitude"],
     minimumCalm: false,
-    skin: "tree",
+    skin: "leaf",
+    theme: { bgFrom: "#E6F4EC", bgTo: "#C9E7D5", ink: "#123B30", accent: "#0F5B4A" },
+    identity: {
+      material: "أغصان وثمار وضوء شمس لطيف",
+      layout: "orchard-trees",
+      signatureMoment: "تأكيد الوالد فعلًا طيبًا فتثمر الشجرة أمام الطفل",
+      surprise: "عصفور يزور الشجرة المكتملة",
+      sound: "nature",
+    },
   },
   sounds: {
     id: "sounds",
@@ -118,8 +195,16 @@ export const WORLDS: Record<WorldId, WorldDef> = {
     tagline: "رتّل وأضئ النجوم",
     taglineEn: "Recite and light the stars",
     skills: ["memory", "gratitude", "focus"],
-    minimumCalm: false,
+    minimumCalm: true,
     skin: "star",
+    theme: { bgFrom: "#0B1330", bgTo: "#1B2A5C", ink: "#EAF0FF", accent: "#9FB7FF" },
+    identity: {
+      material: "سماء ليلية ونجوم وخيوط كوكبات",
+      layout: "star-dome",
+      signatureMoment: "الكلمة المُرتَّلة تضيء ثم تلتحق نجمتها بكوكبة الطفل",
+      surprise: "شهاب هادئ يعبر عند إكمال أذكار اليوم الثلاثة",
+      sound: "voice",
+    },
   },
   rewards: {
     id: "rewards",
@@ -130,7 +215,15 @@ export const WORLDS: Record<WorldId, WorldDef> = {
     taglineEn: "See what you have achieved",
     skills: ["planning"],
     minimumCalm: false,
-    skin: "lantern",
+    skin: "caravan",
+    theme: { bgFrom: "#FFF3D6", bgTo: "#F5D98F", ink: "#4A3910", accent: "#24739B" },
+    identity: {
+      material: "نحاس وخزف وحجارة درب",
+      layout: "trail-path",
+      signatureMoment: "الجمل الصغير يتقدّم على الدرب إلى المحطة الجديدة",
+      surprise: "محطة ذهبية خفية عند إتمام كل تحديات الأسبوع",
+      sound: "soft-fx",
+    },
   },
 };
 
@@ -139,6 +232,19 @@ export const WORLD_LIST: WorldDef[] = WORLD_IDS.map((id) => WORLDS[id]);
 
 export function isWorldId(value: unknown): value is WorldId {
   return typeof value === "string" && (WORLD_IDS as string[]).includes(value);
+}
+
+/** Generate CSS custom properties for a world from the single source of truth. */
+export function worldStyleVars(id: WorldId): CSSProperties {
+  const { theme } = WORLDS[id];
+  return {
+    ["--w-bg-from" as string]: theme.bgFrom,
+    ["--w-bg-to" as string]: theme.bgTo,
+    ["--w-ink" as string]: theme.ink,
+    ["--w-accent" as string]: theme.accent,
+    ["--w-on-accent" as string]: onAccent(theme.accent),
+    ["--w-bg" as string]: `linear-gradient(${theme.bgFrom}, ${theme.bgTo})`,
+  };
 }
 
 export const SKILL_LABELS: Record<WorldSkill, { ar: string; en: string }> = {

@@ -1,15 +1,14 @@
 /**
- * Pure schema + reducers for the Kids Worlds local progress ledger.
+ * Pure schema + reducers for the Kids Worlds local progress ledger (V2).
  *
  * No DOM, no React, no storage access here so every rule is testable in Node.
- * The browser store lives in useKidsProgress.ts.
+ * Long-term badges read permanent `counts` and `uniq` (never affected when
+ * `events` is trimmed to MAX_EVENTS). Weekly challenges read `events`.
  *
  * Storage key note:
  *   The canonical legacy kids-hub ledger (`client/src/core/kids-progress.ts`)
- *   already owns `yra-kids-progress-v1` with a different record shape and is
- *   pinned by scripts/kids-progress.test.ts and scripts/kids-core-store.test.ts.
- *   Kids Worlds therefore uses its own versioned key and never reads or writes
- *   the legacy ledger.
+ *   already owns `yra-kids-progress-v1` with a different record shape.
+ *   Kids Worlds keeps its own versioned key and never touches the legacy ledger.
  */
 import { isWorldId, type WorldId } from "./worlds.config";
 
@@ -17,8 +16,9 @@ export const KIDS_WORLDS_PROGRESS_KEY = "yra-kids-worlds-progress-v1";
 export const KIDS_WORLDS_STORAGE_EVENT = "yra:kids-worlds-progress";
 
 export const MAX_EVENTS = 2000;
-export const MAX_GALLERY_ITEMS = 40;
-/** Hard ceiling for one stored artwork (SVG originals stay well below this). */
+export const MAX_UNIQ_PER_KIND = 300;
+export const MAX_GALLERY_ITEMS = 30;
+/** Hard ceiling for one stored artwork (20KB target for Workshop saves). */
 export const MAX_GALLERY_DATA_CHARS = 240_000;
 
 export type ReviewBox = 0 | 1 | 2 | 3 | 4;
@@ -50,6 +50,10 @@ export interface KidsProgress {
   dates: number;
   /** Append-only event log, capped at MAX_EVENTS. */
   events: ProgressEvent[];
+  /** Permanent counter per event kind (never clipped by MAX_EVENTS). */
+  counts: Record<string, number>;
+  /** Permanent unique refs per event kind (capped at MAX_UNIQ_PER_KIND). */
+  uniq: Record<string, string[]>;
   /** "surah:ayah" -> spaced-repetition box. */
   memorized: Record<string, MemorizedEntry>;
   /** Earned badge ids. */
@@ -62,6 +66,8 @@ export const emptyProgress = (): KidsProgress => ({
   v: 1,
   dates: 0,
   events: [],
+  counts: {},
+  uniq: {},
   memorized: {},
   badges: [],
   gallery: [],
@@ -83,6 +89,32 @@ function sanitizeEvent(raw: unknown): ProgressEvent | null {
   if (typeof e.kind !== "string" || !KIND_RE.test(e.kind)) return null;
   if (typeof e.ref !== "string" || e.ref.length === 0 || e.ref.length > REF_MAX) return null;
   return { t: Math.floor(e.t), world: e.world, kind: e.kind, ref: e.ref };
+}
+
+function sanitizeCounts(raw: unknown): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (!KIND_RE.test(key)) continue;
+    if (isFiniteNumber(value) && value >= 0) out[key] = Math.floor(value);
+  }
+  return out;
+}
+
+function sanitizeUniq(raw: unknown): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (!KIND_RE.test(key) || !Array.isArray(value)) continue;
+    const seen = new Set<string>();
+    for (const item of value) {
+      if (typeof item === "string" && item.length > 0 && item.length <= REF_MAX) {
+        seen.add(item);
+      }
+    }
+    if (seen.size > 0) out[key] = [...seen].slice(-MAX_UNIQ_PER_KIND);
+  }
+  return out;
 }
 
 function sanitizeMemorized(raw: unknown): Record<string, MemorizedEntry> {
@@ -125,6 +157,29 @@ function sanitizeGallery(raw: unknown): GalleryItem[] {
   return [...byId.values()].slice(-MAX_GALLERY_ITEMS);
 }
 
+/** Backfill counts/uniq from events if upgrading a V1 record that lacked them. */
+function deriveCountsFromEvents(events: readonly ProgressEvent[]): {
+  counts: Record<string, number>;
+  uniq: Record<string, string[]>;
+} {
+  const counts: Record<string, number> = {};
+  const uniqSets = new Map<string, Set<string>>();
+  for (const event of events) {
+    counts[event.kind] = (counts[event.kind] ?? 0) + 1;
+    let set = uniqSets.get(event.kind);
+    if (!set) {
+      set = new Set();
+      uniqSets.set(event.kind, set);
+    }
+    set.add(event.ref);
+  }
+  const uniq: Record<string, string[]> = {};
+  uniqSets.forEach((set, kind) => {
+    uniq[kind] = [...set].slice(-MAX_UNIQ_PER_KIND);
+  });
+  return { counts, uniq };
+}
+
 /** Fail-closed parser: malformed input can never throw or poison the UI. */
 export function sanitizeProgress(raw: unknown): KidsProgress {
   if (!raw || typeof raw !== "object") return emptyProgress();
@@ -137,21 +192,26 @@ export function sanitizeProgress(raw: unknown): KidsProgress {
       if (event) events.push(event);
     }
   }
+  const clippedEvents = events.slice(-MAX_EVENTS);
+  const hasCounts = p.counts && typeof p.counts === "object" && !Array.isArray(p.counts);
+  const hasUniq = p.uniq && typeof p.uniq === "object" && !Array.isArray(p.uniq);
+  const derived = hasCounts && hasUniq ? null : deriveCountsFromEvents(clippedEvents);
+
   return {
     v: 1,
     dates: isFiniteNumber(p.dates) && p.dates > 0 ? Math.floor(p.dates) : 0,
-    events: events.slice(-MAX_EVENTS),
+    events: clippedEvents,
+    counts: hasCounts ? sanitizeCounts(p.counts) : derived!.counts,
+    uniq: hasUniq ? sanitizeUniq(p.uniq) : derived!.uniq,
     memorized: sanitizeMemorized(p.memorized),
     badges: sanitizeBadges(p.badges),
     gallery: sanitizeGallery(p.gallery),
   };
 }
 
-/** Local calendar day key (YYYY-MM-DD) so "today" follows the child's clock. */
+/** Local calendar day key (YYYY-MM-DD) using device local timezone (D22). */
 export function localDayKey(t: number = Date.now()): string {
-  const d = new Date(t);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  return new Date(t).toLocaleDateString("sv");
 }
 
 export function alreadyAwardedToday(
@@ -175,10 +235,20 @@ export function appendEvent(
   dates = 0,
 ): KidsProgress {
   const safeDates = isFiniteNumber(dates) && dates > 0 ? Math.floor(dates) : 0;
+  const counts = {
+    ...progress.counts,
+    [event.kind]: (progress.counts[event.kind] ?? 0) + 1,
+  };
+  const prevList = progress.uniq[event.kind] ?? [];
+  const nextUniq = prevList.includes(event.ref)
+    ? prevList
+    : [...prevList, event.ref].slice(-MAX_UNIQ_PER_KIND);
   return {
     ...progress,
     dates: progress.dates + safeDates,
     events: [...progress.events, event].slice(-MAX_EVENTS),
+    counts,
+    uniq: { ...progress.uniq, [event.kind]: nextUniq },
   };
 }
 

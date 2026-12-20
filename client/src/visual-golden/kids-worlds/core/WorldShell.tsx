@@ -1,13 +1,14 @@
 /**
  * WorldShell — every kids world is wrapped in this single shell:
- * header (leave · title · date seeds from the real ledger · sound switch ·
- * still little camel), main content, and the Exit Promise farewell ritual.
+ * header (leave · title · date seeds from the real ledger · optional extra ·
+ * sound switch · little camel), main content, and the Exit Promise farewell ritual.
  *
+ * Colors come solely from worlds.config.ts via worldStyleVars(id).
  * Leaving never happens on the first tap: the child sees what they learned
  * today and can always choose "Keep playing" or "Farewell".
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { WORLDS, type WorldId } from "./worlds.config";
+import { WORLDS, worldStyleVars, type WorldId } from "./worlds.config";
 import { Mascot } from "./Mascot";
 import { ExitRitual } from "./ExitRitual";
 import { SoundToggle } from "./SoundToggle";
@@ -21,11 +22,13 @@ export interface WorldShellProps {
   children: ReactNode;
   /** Optional sub-line under the title (world-specific context). */
   subtitle?: ReactNode;
+  /** Optional control rendered in the header (e.g. K12 mini Qibla compass). */
+  headerExtra?: ReactNode;
   /** Override the heading text; defaults to the registry title. */
   title?: string;
 }
 
-export function WorldShell({ id, children, subtitle, title }: WorldShellProps) {
+export function WorldShell({ id, children, subtitle, headerExtra, title }: WorldShellProps) {
   const world = WORLDS[id];
   const { t, pick, isAr, dir } = useKidsText();
   const startedAt = useRef(Date.now());
@@ -47,6 +50,7 @@ export function WorldShell({ id, children, subtitle, title }: WorldShellProps) {
       data-world={id}
       data-kw-world={id}
       className={styles.shell}
+      style={worldStyleVars(id)}
     >
       <header className={styles.header}>
         <button
@@ -74,8 +78,9 @@ export function WorldShell({ id, children, subtitle, title }: WorldShellProps) {
           <span className={styles.datesIcon} aria-hidden="true">🌴</span>
           <span>{progress.dates}</span>
         </span>
+        {headerExtra ?? null}
         <SoundToggle />
-        <Mascot size={54} mood="idle" still />
+        <Mascot size={54} mood="idle" still={world.minimumCalm} />
       </header>
       {subtitle ? <div className={styles.subtitleBar}>{subtitle}</div> : null}
       <main className={styles.main}>{children}</main>

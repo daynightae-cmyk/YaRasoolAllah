@@ -1,5 +1,6 @@
-/* Kids Worlds — shared design tokens.
-   Every world defines only its own --w-* theme; everything else is inherited. */
+/* Kids Worlds — shared design tokens (section 4.3).
+   Per-world colors (--w-bg-from/--w-bg-to/--w-ink/--w-accent/--w-on-accent)
+   live solely in worlds.config.ts and are injected by WorldShell / hub tiles. */
 :root {
   --kw-ivory: #F6EEDC;
   --kw-ink: #1B2430;
@@ -19,20 +20,45 @@
   --kw-dur-slow: 1400ms;
   --kw-dur-mid: 600ms;
   --kw-tap: 56px;            /* smallest safe touch target for a child */
+
+  /* Spacing scale — only these values may be used in kids-worlds CSS */
+  --kw-sp-1: 4px;
+  --kw-sp-2: 8px;
+  --kw-sp-3: 12px;
+  --kw-sp-4: 16px;
+  --kw-sp-5: 20px;
+  --kw-sp-6: 24px;
+  --kw-sp-8: 32px;
+  --kw-sp-10: 40px;
+  --kw-sp-12: 48px;
+  --kw-sp-16: 64px;
+
+  /* Font scale — minimum body text for children is 1.125rem (18px) */
+  --kw-fs-sm: 1.125rem;
+  --kw-fs-md: 1.25rem;
+  --kw-fs-lg: 1.6rem;
+  --kw-fs-xl: 2.2rem;
+  --kw-fs-2xl: 3rem;
+
+  /* Duration scale */
+  --kw-dur-micro: 180ms;
+  --kw-dur-ui: 500ms;
+  --kw-dur-scene: 1200ms;
+  --kw-dur-ambient: 5000ms;
+
   --kw-font-title: "Noto Naskh Arabic","Amiri",serif;
   --kw-font-ui: "Noto Kufi Arabic","Tajawal",system-ui,sans-serif;
 }
 
-/* World themes — set on the world root through data-world. */
-[data-world="quran"]    { --w-bg: linear-gradient(#EAF6E4,#CFE9C6); --w-accent: var(--kw-leaf);    --w-ink: #1D3A22; }
-[data-world="prophets"] { --w-bg: linear-gradient(#F3E4C6,#E3C99A); --w-accent: #B7793A;          --w-ink: #3B2410; }
-[data-world="seerah"]   { --w-bg: linear-gradient(#0E1A33,#142547); --w-accent: var(--kw-gold);    --w-ink: var(--kw-ivory); }
-[data-world="games"]    { --w-bg: linear-gradient(#FFE9C7,#FFD08A); --w-accent: #E07B39;          --w-ink: #4A2B10; }
-[data-world="creative"] { --w-bg: linear-gradient(#EDE6FA,#D8CCF2); --w-accent: #7A5BC4;          --w-ink: #2A1F4A; }
-[data-world="values"]   { --w-bg: linear-gradient(#E6F4EC,#C9E7D5); --w-accent: var(--kw-emerald); --w-ink: #123B30; }
-[data-world="sounds"]   { --w-bg: linear-gradient(#0B1330,#1B2A5C); --w-accent: #9FB7FF;          --w-ink: #EAF0FF; }
-[data-world="rewards"]  { --w-bg: linear-gradient(#FFF3D6,#F5D98F); --w-accent: var(--kw-gold);    --w-ink: #4A3910; }
+[data-world] {
+  --w-bg: linear-gradient(var(--w-bg-from), var(--w-bg-to));
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
