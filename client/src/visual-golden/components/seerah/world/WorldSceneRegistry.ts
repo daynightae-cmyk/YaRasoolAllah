@@ -1931,6 +1931,13 @@ export const SCENE_MAKKAH_DWELLINGS = buildChapterWorld({
     { id: "lp-dwellings-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-16, 2, -24), yaw: 0.4 },
     { id: "lp-dwellings-house-square", kind: "mud-house-square", position: new THREE.Vector3(10, 2, -24), yaw: -0.4 },
     { id: "lp-dwellings-stall-nw", kind: "market-stall-striped", position: new THREE.Vector3(-22, 2, -20), yaw: 2.2 },
+    // W3 (2026-12-20): the owner-listed market life of Makkah - camels,
+    // horses, donkeys and livestock among the stalls and courtyards.
+    { id: "lp-dwellings-donkey", kind: "donkey", position: new THREE.Vector3(18, 2, 16), yaw: 0.9 },
+    { id: "lp-dwellings-camel", kind: "camel-dromedary", position: new THREE.Vector3(30, 2, 18), yaw: -0.7 },
+    { id: "lp-dwellings-horse", kind: "horse-chestnut", position: new THREE.Vector3(-6, 2, 2), yaw: 1.2 },
+    { id: "lp-dwellings-sheep", kind: "sheep", position: new THREE.Vector3(-10, 2, 34), yaw: 0.3 },
+    { id: "lp-dwellings-goat", kind: "goat", position: new THREE.Vector3(-4, 2, 30), yaw: -1.1 },
   ],
   life: [
     { id: "dwellings-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1980,6 +1987,12 @@ export const SCENE_MAKKAH_LANES = buildChapterWorld({
     // pairs). QA: scripts/witness-eye/w3-placement-qa.ts (0 violations).
     { id: "lp-lanes-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-20, 2, -24), yaw: 0.5 },
     { id: "lp-lanes-house-square", kind: "mud-house-square", position: new THREE.Vector3(12, 2, -30), yaw: -0.5 },
+    // W3 (2026-12-20): lane market life - animals and goods in the alleys.
+    { id: "lp-lanes-donkey", kind: "donkey", position: new THREE.Vector3(14, 2, 8), yaw: -0.4 },
+    { id: "lp-lanes-camel", kind: "camel-dromedary", position: new THREE.Vector3(26, 2, 16), yaw: 1.4 },
+    { id: "lp-lanes-horse", kind: "horse-chestnut", position: new THREE.Vector3(-14, 2, 2), yaw: 0.6 },
+    { id: "lp-lanes-sheep", kind: "sheep", position: new THREE.Vector3(6, 2, -2), yaw: 2.2 },
+    { id: "lp-lanes-goat", kind: "goat", position: new THREE.Vector3(-18, 2, 14), yaw: -0.9 },
   ],
 });
 

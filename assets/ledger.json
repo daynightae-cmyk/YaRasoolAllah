@@ -92,10 +92,12 @@
         "mobile"
       ],
       "scenes": [
+        "badr-valley",
         "desert-camp",
         "hijrah-road",
-        "badr-valley",
-        "makkah-fath"
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes"
       ],
       "validation": {
         "gltf": "pass",
@@ -194,7 +196,9 @@
       ],
       "scenes": [
         "khaybar-oasis",
-        "makkah-fath"
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes"
       ],
       "validation": {
         "gltf": "pass",
@@ -241,10 +245,12 @@
         "mobile"
       ],
       "scenes": [
+        "arafat-plain",
         "desert-camp",
         "khaybar-oasis",
-        "arafat-plain",
-        "makkah-fath"
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes"
       ],
       "validation": {
         "gltf": "pass",
@@ -338,10 +344,12 @@
         "mobile"
       ],
       "scenes": [
+        "arafat-plain",
         "desert-camp",
         "madinah-walk",
-        "arafat-plain",
-        "makkah-fath"
+        "makkah-dwellings",
+        "makkah-fath",
+        "makkah-lanes"
       ],
       "validation": {
         "gltf": "pass",
@@ -1037,11 +1045,13 @@
         "mobile"
       ],
       "scenes": [
+        "arafat-plain",
         "badr-valley",
         "hijrah-road",
         "hunayn-valley",
-        "tabuk-plain",
-        "arafat-plain"
+        "makkah-dwellings",
+        "makkah-lanes",
+        "tabuk-plain"
       ],
       "validation": {
         "gltf": "pass",

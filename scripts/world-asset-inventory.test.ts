@@ -125,11 +125,11 @@ describe("W1 living-world inventory contract", () => {
     // W4–W11 (2026-12-19): +14 — every remaining awaiting manifest pair placed
     // across makkah-fath (1), desert-camp (1), uhud-mountain (2), madinah-walk
     // (2), madinah-closing (1), khandaq-trench (2) and badr-valley (5 livestock).
-    // The matrix now has 131 placed pairs (128 + the 3 restored horse-trot
-    // placements, W2 2026-12-20), 4 documented skips (Uhud mountains,
-    // hira-cave mud house, badr-valley mountain-terrain) and 0 quarantined;
-    // zero awaiting.
-    assert.equal(inventory.totals.placementsRegistered, 143, "the W4-W11 placement baseline is 126 + 17");
+    // The matrix now has 141 placed pairs (131 + 10 W3 market animals in
+    // makkah-dwellings/makkah-lanes, 2026-12-20), 4 documented skips (Uhud
+    // mountains, hira-cave mud house, badr-valley mountain-terrain) and 0
+    // quarantined; zero awaiting.
+    assert.equal(inventory.totals.placementsRegistered, 153, "the W4-W11 placement baseline is 126 + 27");
   });
 
   it("keeps the sanitized Kaaba derivative scoped to makkah-fath in the matrix", () => {
