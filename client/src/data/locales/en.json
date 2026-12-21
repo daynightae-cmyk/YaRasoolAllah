@@ -437,6 +437,37 @@
       "hiddenReady": "The hidden drawer — pull to read",
       "hiddenFound": "You found the hidden drawer!",
       "hiddenNote": "You opened the hidden drawer after reading every drawer of the week."
+    },
+    "games": {
+      "gateAria": "The Caravan Market gate",
+      "enter": "Enter",
+      "marketAria": "Caravan Market — game stalls",
+      "stallAria": "Stall {name} — play",
+      "stallDoneAria": "Stall {name} — won",
+      "progress": "The caravan walked past {done} of {total} stalls",
+      "secretName": "The secret stall",
+      "secretLocked": "A locked secret stall — win at four stalls to reveal it",
+      "secretReady": "The secret stall — open it",
+      "secretFound": "You found the secret stall!",
+      "secretNote": "This stall appeared because you won at four different stalls. Here is a golden date palm as a gift.",
+      "stallMemory": "Market memory",
+      "stallRiddles": "Caravan riddles",
+      "stallLetters": "Market letters",
+      "stallDates": "Date basket",
+      "memoryPrompt": "Flip two cards and look for a matching pair.",
+      "memoryPairs": "You matched {n} pairs",
+      "memoryWon": "Well done! You matched every pair.",
+      "cardHiddenAria": "Face-down card — flip it",
+      "riddlesWon": "Well done! You answered every question.",
+      "tryAgain": "Close! Try once more.",
+      "lettersPrompt": "What is the first letter of this word?",
+      "lettersWon": "Well done! You knew every letter.",
+      "datesPrompt": "Collect the date seeds one by one into the basket.",
+      "dateAria": "Date seed {n}",
+      "datesCount": "You collected {n} seeds",
+      "datesWon": "Well done! Surah {name}: {n} ayahs.",
+      "doneNote": "You played this game before — play again any time.",
+      "close": "Close the stall"
     }
   }
 }

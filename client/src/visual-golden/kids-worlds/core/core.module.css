@@ -67,13 +67,16 @@
   outline-offset: 2px;
 }
 
-.title {
+.header .title {
   margin: 0;
   font-family: var(--kw-font-title);
   font-size: clamp(1.35rem, 4vw, 2rem);
   line-height: 1.4;
   min-width: 0;
   overflow-wrap: anywhere;
+  /* Beats the app shell's `.vg-shell h1 { color: var(--text-primary) }` rule:
+     the shell's near-white text is unreadable on the worlds' light grounds. */
+  color: var(--w-ink, var(--kw-ink));
 }
 
 .headerSpacer {
@@ -228,14 +231,15 @@
   place-items: center;
 }
 
-.cardTitle {
+.card .cardTitle {
   margin: var(--kw-sp-2) 0 var(--kw-sp-1);
   font-family: var(--kw-font-title);
   font-size: clamp(1.5rem, 5vw, 2rem);
   line-height: 1.4;
+  color: var(--w-ink, var(--kw-ink));
 }
 
-.sectionTitle {
+.card .sectionTitle {
   margin: var(--kw-sp-4) 0 var(--kw-sp-1);
   font-family: var(--kw-font-title);
   font-size: var(--kw-fs-md);
@@ -361,7 +365,7 @@
   text-align: start;
 }
 
-.parentTitle {
+.overlay .parentTitle {
   margin: 0 0 var(--kw-sp-2);
   font-family: var(--kw-font-title);
   font-size: var(--kw-fs-lg);

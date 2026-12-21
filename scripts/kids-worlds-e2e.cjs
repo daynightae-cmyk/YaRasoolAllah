@@ -195,40 +195,68 @@ async function pageState(page) {
     );
     record("values:core-bridge", !!coreValues, { coreValues: coreValues || null });
 
-    /* ---------- Flow 3: games letters bridge writes core, legacy intact ---------- */
+    /* ---------- Flow 3: games market stall writes the worlds ledger ---------- */
     await open(page, "/games-kids");
+    // The gate is a real control; wait for it instead of racing its entrance.
+    await page
+      .waitForFunction(
+        () => {
+          const btn = [...document.querySelectorAll("button")].find(
+            (b) => (b.textContent || "").trim() === "ادخل",
+          );
+          return Boolean(btn && !btn.disabled);
+        },
+        undefined,
+        { timeout: 15000 },
+      )
+      .catch(() => {});
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("button")].find(
+        (b) => (b.textContent || "").trim() === "ادخل",
+      );
+      if (btn && !btn.disabled) btn.click();
+    });
+    await page.waitForSelector('[data-kids-games-market="true"]', { timeout: 15000 }).catch(() => {});
+    await page.evaluate(() => {
+      document.querySelector('[data-kids-games-stall="letters"]')?.click();
+    });
+    await page.waitForSelector('[data-kids-games-card="letters"]', { timeout: 10000 }).catch(() => {});
     const gamesRun = await page.evaluate(async () => {
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-      const letters = ["ا", "ب", "ت", "ث", "ج", "ح", "خ"];
-      for (let i = 0; i < letters.length; i += 1) {
-        const b = [...document.querySelectorAll("button[aria-label]")].find(
-          (x) => x.offsetParent && (x.getAttribute("aria-label") || "").startsWith(`حرف "${letters[i]}"`),
+      for (let round = 0; round < 12; round += 1) {
+        const status = document.querySelector('[data-kids-games-letters] p[aria-live]');
+        if (status && status.textContent.includes("أحسنت")) break;
+        const wordEl = document.querySelector("[data-kids-games-word]");
+        if (!wordEl) return { fail: "no word" };
+        const word = wordEl.getAttribute("data-kids-games-word") || "";
+        const first = word.replace(/[\u064B-\u065F\u0670\u0640]/g, "")[0];
+        const btn = [...document.querySelectorAll("[data-kids-games-letter]")].find(
+          (b) => b.getAttribute("data-kids-games-letter") === first,
         );
-        if (!b) return { fail: `letter ${letters[i]}` };
-        b.click();
+        if (!btn) return { fail: `letter ${first}` };
+        btn.click();
         await wait(150);
-        const slot = [...document.querySelectorAll('[role="button"][aria-label]')].find(
-          (x) => (x.getAttribute("aria-label") || "").includes(`الموضع ${i + 1}`),
-        );
-        if (!slot) return { fail: `slot ${i + 1}` };
-        slot.click();
-        await wait(200);
       }
-      await wait(900);
-      return { won: document.body.innerText.includes("عبرت القارب") };
+      await wait(500);
+      const status = document.querySelector('[data-kids-games-letters] p[aria-live]');
+      return { won: Boolean(status && status.textContent.includes("أحسنت")) };
     });
     st = await pageState(page);
-    const coreGames = Array.isArray(st.core)
-      ? st.core.find((e) => e.world === "games" && e.activityKey === "letters.bridge.stage1")
-      : null;
-    const legacyAfterCoreWrite = Array.isArray(st.legacy) ? st.legacy : [];
+    const worldsGames = Array.isArray(st.worlds?.events)
+      ? st.worlds.events.filter((e) => e.world === "games")
+      : [];
     record("games:win", gamesRun.won === true, gamesRun);
-    record("games:core-event", !!coreGames, { coreGames: coreGames || null });
     record(
-      "games:legacy-preserved",
-      legacyAfterCoreWrite.filter((e) => e && typeof e.completedAt === "string").length >= 1 &&
-        legacyAfterCoreWrite.every((e) => e && e.childId === undefined),
-      legacyAfterCoreWrite.map((e) => e && e.id),
+      "games:worlds-event",
+      worldsGames.some((e) => e.kind === "game.won" && e.ref === "stall:letters"),
+      worldsGames.map((e) => `${e.kind}:${e.ref}`),
+    );
+    record(
+      "games:secret-still-locked",
+      await page.evaluate(
+        () => document.querySelector('[data-kids-games-stall="secret"]')?.disabled === true,
+      ),
+      "one win is not four",
     );
 
     /* ---------- Flow 4: sounds azkar (3 cards) ---------- */
@@ -255,24 +283,53 @@ async function pageState(page) {
     record("sounds:opened-3", azkarRun.length === 3, azkarRun);
     record("sounds:core-events", coreSounds.length === 3, coreSounds.map((e) => e.activityKey));
 
-    /* ---------- Flow 5: prophets first card ---------- */
+    /* ---------- Flow 5: prophets story cabinet drawer ---------- */
     await open(page, "/prophets-kids");
-    const prophetsOpen = await page.evaluate(() => {
-      const card = [...document.querySelectorAll('[role="button"][aria-label]')].find(
-        (x) => x.offsetParent && (x.getAttribute("aria-label") || "").includes("اضغط لفتحه"),
+    await page
+      .waitForFunction(
+        () => {
+          const btn = [...document.querySelectorAll("button")].find(
+            (b) => (b.textContent || "").trim() === "ادخل",
+          );
+          return Boolean(btn && !btn.disabled);
+        },
+        undefined,
+        { timeout: 15000 },
+      )
+      .catch(() => {});
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("button")].find(
+        (b) => (b.textContent || "").trim() === "ادخل",
       );
+      if (btn && !btn.disabled) btn.click();
+    });
+    await page.waitForSelector('[data-kids-prophets-cabinet="true"]', { timeout: 15000 }).catch(() => {});
+    await page.evaluate(() => {
+      document.querySelector('[data-kids-prophets-drawer="nuh"]')?.click();
+    });
+    await page.waitForSelector('[data-kids-prophets-card="nuh"]', { timeout: 10000 }).catch(() => {});
+    const prophetsOpen = await page.evaluate(async () => {
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const card = document.querySelector('[data-kids-prophets-card="nuh"]');
       if (!card) return null;
-      const label = (card.getAttribute("aria-label") || "").slice(0, 60);
-      card.click();
-      return label;
+      const option = card.querySelector('[data-kids-prophets-quiz-option="nuh"]');
+      if (option) option.click();
+      await wait(500);
+      return {
+        title: card.querySelector("h2")?.textContent?.slice(0, 40) ?? "",
+        verses: card.querySelectorAll("[data-kids-prophets-verse]").length,
+      };
     });
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(600);
     st = await pageState(page);
-    const coreProphets = Array.isArray(st.core) ? st.core.filter((e) => e.world === "prophets") : [];
-    record("prophets:card-open", !!prophetsOpen && coreProphets.length >= 1, {
-      prophetsOpen,
-      coreProphets: coreProphets.map((e) => e.activityKey),
-    });
+    const worldsProphets = Array.isArray(st.worlds?.events)
+      ? st.worlds.events.filter((e) => e.world === "prophets")
+      : [];
+    record(
+      "prophets:card-open",
+      Boolean(prophetsOpen) && prophetsOpen.verses >= 1 && worldsProphets.length >= 1,
+      { prophetsOpen, worldsProphets: worldsProphets.map((e) => `${e.kind}:${e.ref}`) },
+    );
 
     /* ---------- Flow 6: seerah illuminated gate + first station ---------- */
     await open(page, "/seerah-kids");
@@ -303,7 +360,8 @@ async function pageState(page) {
       );
       if (!station) return null;
       const label = (station.getAttribute("aria-label") || "").slice(0, 60);
-      station.click();
+      // SVG elements have no .click(); dispatch the bubbling event React listens to.
+      station.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
       return label;
     });
     await page.waitForTimeout(900);
