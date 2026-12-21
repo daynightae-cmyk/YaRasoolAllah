@@ -1,0 +1,361 @@
+/* Quran world («واحة الحروف») — oasis garden styles.
+   Palette via world/token variables: leaf greens, ivory, gold, rose flower.
+   Motion: opacity/transform only; short sprout + gentle bloom; reduced-motion guard. */
+
+/* ------------------------------ Gate ---------------------------------- */
+
+.kw-quran-gate {
+  position: relative;
+  min-height: 72dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.kw-quran-arch {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: 60dvh;
+  min-height: 280px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.kw-quran-gate-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: min(80vw, 640px);
+  padding: var(--kw-sp-8) var(--kw-sp-4);
+}
+
+.kw-quran-gate-phrase {
+  margin: 0;
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  line-height: 1.9;
+  color: var(--w-ink, var(--kw-ink));
+}
+
+.kw-quran-gate-enter {
+  margin-top: var(--kw-sp-8);
+  min-width: var(--kw-tap);
+  min-height: var(--kw-tap);
+  padding: var(--kw-sp-3) var(--kw-sp-8);
+  background: transparent;
+  color: var(--w-accent, var(--kw-emerald));
+  border: 1px solid var(--w-accent, var(--kw-emerald));
+  border-radius: 999px;
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-md);
+  cursor: pointer;
+}
+
+.kw-quran-gate-enter:focus-visible {
+  outline: 3px solid var(--w-accent, var(--kw-emerald));
+  outline-offset: 3px;
+}
+
+/* ------------------------------ Map ----------------------------------- */
+
+.kw-quran-map-wrap {
+  display: grid;
+  gap: var(--kw-sp-4);
+}
+
+.kw-quran-map {
+  width: 100%;
+  height: auto;
+  border-radius: var(--kw-radius-lg);
+  background:
+    radial-gradient(circle at 78% 22%, var(--kw-ivory, #F6EEDC) 0%, transparent 42%),
+    linear-gradient(160deg, var(--w-bg-from, #EAF6E4) 0%, var(--w-bg-to, #CFE9C6) 100%);
+  box-shadow: var(--kw-shadow-soft);
+  border: 1px solid color-mix(in srgb, var(--w-accent, #2F7D3A) 30%, transparent);
+}
+
+.kw-quran-map-gate {
+  cursor: pointer;
+}
+
+.kw-quran-map-gate:focus-visible {
+  outline: 3px solid var(--w-ink, #1D3A22);
+  outline-offset: 2px;
+}
+
+.kw-quran-map-label {
+  font-family: var(--kw-font-title);
+  fill: var(--w-ink, #1D3A22);
+}
+
+.kw-quran-map-count {
+  font-family: var(--kw-font-ui);
+  fill: var(--w-ink, #1D3A22);
+  opacity: 0.75;
+}
+
+.kw-quran-map-note {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+.kw-quran-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kw-sp-2);
+  padding: var(--kw-sp-2) var(--kw-sp-4);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--w-accent, #2F7D3A) 55%, transparent);
+  font-size: var(--kw-fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.kw-quran-flower {
+  display: block;
+  overflow: visible;
+}
+
+.kw-quran-gate-bloom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kwQuranBloom 1200ms var(--kw-ease-slow) both;
+}
+
+.kw-quran-map-bloom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kwQuranBloom 1400ms var(--kw-ease-slow) both;
+}
+
+@keyframes kwQuranBloom {
+  from { opacity: 0; transform: scale(0.45); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ------------------------------ Card ---------------------------------- */
+
+.kw-quran-card-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--kw-sp-4);
+  background: color-mix(in srgb, var(--w-ink, #1D3A22) 72%, transparent);
+}
+
+.kw-quran-card {
+  width: min(92vw, 600px);
+  max-height: 88dvh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: var(--kw-sp-6);
+  border-radius: var(--kw-radius-lg);
+  background: var(--kw-ivory, #F6EEDC);
+  color: var(--w-ink, #1D3A22);
+  box-shadow: var(--kw-shadow-soft);
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--w-accent, #2F7D3A) 45%, transparent);
+}
+
+.kw-quran-card-title {
+  margin: 0 0 var(--kw-sp-1);
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.5rem, 4.6vw, 2rem);
+  line-height: 1.5;
+  color: var(--w-accent, #2F7D3A);
+}
+
+.kw-quran-card-meta {
+  margin: 0 0 var(--kw-sp-4);
+  font-size: var(--kw-fs-sm);
+  opacity: 0.8;
+}
+
+.kw-quran-card-verses {
+  display: grid;
+  gap: var(--kw-sp-3);
+  padding: var(--kw-sp-4);
+  border-radius: var(--kw-radius-md);
+  background: color-mix(in srgb, var(--w-bg-from, #EAF6E4) 55%, var(--kw-ivory, #F6EEDC));
+  border: 1px solid color-mix(in srgb, var(--w-accent, #2F7D3A) 22%, transparent);
+}
+
+.kw-quran-card-verse {
+  margin: 0;
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.15rem, 3.1vw, 1.45rem);
+  line-height: 2.1;
+  color: var(--w-ink, #1D3A22);
+}
+
+.kw-quran-card-ayah-no {
+  display: inline-grid;
+  place-items: center;
+  margin-inline-start: var(--kw-sp-2);
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--kw-gold, #C9A24B) 70%, transparent);
+  background: color-mix(in srgb, var(--kw-gold-soft, #E8D3A0) 55%, transparent);
+  font-family: var(--kw-font-ui);
+  font-size: 0.85rem;
+  color: var(--w-ink, #1D3A22);
+  vertical-align: middle;
+}
+
+.kw-quran-card-attribution {
+  margin: var(--kw-sp-4) 0 0;
+  padding-top: var(--kw-sp-3);
+  border-top: 1px solid color-mix(in srgb, var(--w-accent, #2F7D3A) 25%, transparent);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  opacity: 0.8;
+  text-align: start;
+}
+
+/* --------------------------- Challenge -------------------------------- */
+
+.kw-quran-challenge {
+  margin-top: var(--kw-sp-5);
+  display: grid;
+  gap: var(--kw-sp-3);
+  text-align: start;
+}
+
+.kw-quran-challenge-prompt {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  font-weight: 700;
+  color: var(--w-accent, #2F7D3A);
+}
+
+.kw-quran-placed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--kw-sp-2);
+  min-height: var(--kw-tap);
+  padding: var(--kw-sp-3);
+  border-radius: var(--kw-radius-md);
+  border: 1.5px dashed color-mix(in srgb, var(--w-accent, #2F7D3A) 50%, transparent);
+  background: color-mix(in srgb, var(--w-bg-from, #EAF6E4) 40%, transparent);
+}
+
+.kw-quran-placed-empty {
+  display: inline-flex;
+  opacity: 0.6;
+}
+
+.kw-quran-placed-word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kw-sp-1);
+  padding: var(--kw-sp-2) var(--kw-sp-3);
+  border-radius: var(--kw-radius-md);
+  background: color-mix(in srgb, var(--kw-ivory, #F6EEDC) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--w-accent, #2F7D3A) 35%, transparent);
+}
+
+.kw-quran-placed-text {
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-md);
+  line-height: 1.6;
+  color: var(--w-ink, #1D3A22);
+}
+
+.kw-quran-leaf {
+  animation: kwQuranSprout 700ms var(--kw-ease-slow) both;
+}
+
+@keyframes kwQuranSprout {
+  from { opacity: 0; transform: translateY(4px) scale(0.6); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.kw-quran-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-sp-2);
+}
+
+.kw-quran-bank-word {
+  min-height: var(--kw-tap);
+  padding: var(--kw-sp-2) var(--kw-sp-4);
+  border-radius: var(--kw-radius-md);
+  border: 1.5px solid color-mix(in srgb, var(--w-accent, #2F7D3A) 45%, transparent);
+  background: color-mix(in srgb, var(--kw-ivory, #F6EEDC) 75%, transparent);
+  color: var(--w-ink, #1D3A22);
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-md);
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.kw-quran-bank-word[data-state="wrong"] {
+  border-color: var(--kw-gold, #C9A24B);
+  background: color-mix(in srgb, var(--kw-gold-soft, #E8D3A0) 45%, var(--kw-ivory, #F6EEDC));
+}
+
+.kw-quran-bank-word:focus-visible {
+  outline: 3px solid var(--w-accent, #2F7D3A);
+  outline-offset: 2px;
+}
+
+.kw-quran-feedback {
+  margin: 0;
+  min-height: 1.6em;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+  color: var(--w-accent, #2F7D3A);
+}
+
+.kw-quran-solved {
+  display: grid;
+  place-items: center;
+  margin-top: var(--kw-sp-4);
+}
+
+.kw-quran-solved-flower {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kwQuranBloom 1400ms var(--kw-ease-slow) both;
+}
+
+/* -------------------------- Card controls ----------------------------- */
+
+.kw-quran-card-close {
+  margin-top: var(--kw-sp-5);
+  min-width: var(--kw-tap);
+  min-height: var(--kw-tap);
+  padding: 0 var(--kw-sp-6);
+  border-radius: 999px;
+  border: none;
+  background: var(--w-accent, #2F7D3A);
+  color: var(--kw-ivory, #F6EEDC);
+  font: inherit;
+  font-size: var(--kw-fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kw-quran-card-close:focus-visible {
+  outline: 3px solid var(--kw-gold, #C9A24B);
+  outline-offset: 3px;
+}
+
+/* --------------------------- Reduced motion --------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-quran-gate-bloom,
+  .kw-quran-map-bloom,
+  .kw-quran-leaf,
+  .kw-quran-solved-flower {
+    animation: none;
+  }
+}

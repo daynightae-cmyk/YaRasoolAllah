@@ -393,6 +393,27 @@
       "quizReveal": "How wonderful that you think! The correct answer is: {answer}",
       "close": "Close the card",
       "visitedOf": "Visited {done} of {total} stations"
+    },
+    "quran": {
+      "gateAria": "The Oasis of Letters gate",
+      "enter": "Enter",
+      "mapAria": "The oasis map — surah gates",
+      "mapNote": "A schematic reading map; the gates sit on the garden path in mushaf order.",
+      "surahAria": "Gate of surah {name} — open to read",
+      "surahMeta": "{count} ayat",
+      "progress": "You completed {done} of {total} surahs",
+      "close": "Close the card",
+      "cardMeta": "{kind} · {count} ayat",
+      "meccan": "Meccan",
+      "medinan": "Medinan",
+      "challengePrompt": "Put the words of the first ayah back in order by tapping them one at a time",
+      "placedAria": "The ordered words",
+      "bankAria": "The ayah words",
+      "wrongTap": "So close! Try the word that comes next.",
+      "correctAll": "Well done! You completed surah {name} — {count} ayat.",
+      "alreadyDone": "You completed this surah before. Read it again calmly.",
+      "surpriseAria": "A rare flower bloomed",
+      "attributionLabel": "Source"
     }
   }
 }
