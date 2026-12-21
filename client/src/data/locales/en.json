@@ -501,6 +501,19 @@
       "confirmWithParent": "Confirm with my parent",
       "confirmedNote": "This tree bears fruit for a kind deed your family confirmed. May Allah bless you!",
       "close": "Close the tree"
+    },
+    "sounds": {
+      "gateAria": "The Dua Sky gate",
+      "enter": "Enter",
+      "domeAria": "Dua Sky — the stars of today",
+      "starAria": "Dhikr star — tap to read it",
+      "starLitAria": "Lit star — you recited it",
+      "progress": "{done} of {total} stars are lit",
+      "cardTitle": "A dhikr of today",
+      "referenceLabel": "Source",
+      "recited": "I recited it",
+      "alreadyLit": "This star is lit today. You can read it again calmly.",
+      "close": "Close the card"
     }
   }
 }

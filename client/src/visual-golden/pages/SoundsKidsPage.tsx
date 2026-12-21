@@ -1,75 +1,83 @@
 /**
- * World 07 — الصوت والدعاء للأطفال: «حديقة الأذكار».
- * صفحة عالم مستقلة بهويتها البصرية الخاصة (زمرّدي مائل للزرقة، فجر، حديقة مجردة).
- * لا تجسيد لأي شخصية بشرية؛ فقط نص وأذكار موثقة.
+ * World 07 - أذكار الأطفال: «سماء الأذكار» (K9).
+ *
+ * A night dome holding three azkar of the day, read verbatim from the
+ * governed azkar corpus. Reciting one lights its star and joins it to the
+ * child's constellation (identity signature); the third completes the sky and
+ * sends one calm shooting star (identity surprise). Calm by design
+ * (minimumCalm): every animation is gated by `useReducedMotion`, which also
+ * honours the parent's calm-night setting - no timers, no scores.
+ *
+ * Progress policy (R3): a recited dhikr is `dua.recited` ref `azkar:<id>`
+ * (1 date, once per day), the lit constellation comes from the ledger's uniq
+ * refs, and the shooting star logs `map.completed` ref `shooting-star` once.
+ *
+ * D-AUTO-16: replaces the former AzkarGardenGame page composition; the old
+ * component stays on disk untouched. Route path unchanged.
  */
-import { useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, Sparkles, Star } from "lucide-react";
-import { Link } from "wouter";
-import { AzkarGardenGame } from "@/visual-golden/components/sounds-kids/AzkarGardenGame";
-import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
-import { readProgressEvents } from "@/core";
+import { useCallback, useMemo, useState } from "react";
+import { WorldShell } from "@/visual-golden/kids-worlds/core";
+import {
+  progressStore,
+  useKidsProgress,
+} from "@/visual-golden/kids-worlds/core/useKidsProgress";
+import { award, logEvent } from "@/visual-golden/kids-worlds/core/rewards";
+import { useKidsText } from "@/visual-golden/kids-worlds/core/i18n";
+import { WORLDS } from "@/visual-golden/kids-worlds/core/worlds.config";
+import { DomeGate } from "@/visual-golden/kids-worlds/sounds/DomeGate";
+import { NightDome } from "@/visual-golden/kids-worlds/sounds/NightDome";
+import { AzkarCard } from "@/visual-golden/kids-worlds/sounds/AzkarCard";
+import {
+  DOME_COMPLETE_REF,
+  azkarForDay,
+  azkarRef,
+} from "@/visual-golden/kids-worlds/sounds/sounds-kids.data";
 
 export default function SoundsKidsPage() {
-  const [completed, setCompleted] = useState(0);
+  const { t, pick } = useKidsText();
+  const world = WORLDS.sounds;
+  const [entered, setEntered] = useState(false);
+  const [openAzkar, setOpenAzkar] = useState<string | null>(null);
+  const progress = useKidsProgress();
+  const recited = progress.uniq["dua.recited"] ?? [];
+  const azkar = useMemo(() => azkarForDay(Math.floor(Date.now() / 86400000)), []);
+  const litIds = azkar.filter((item) => recited.includes(azkarRef(item.id))).map((item) => item.id);
 
-  useEffect(() => {
-    // العدد يأتي من السجل الموثّق لا من عدّاد جلسة، كي لا يبدو أن التقدم ضاع.
-    setCompleted(readProgressEvents().filter((event) => event.world === "sounds").length);
-  }, []);
+  const handleRecited = useCallback(
+    (id: string) => {
+      award("sounds", "dua.recited", azkarRef(id));
+      const ledger = progressStore.get();
+      const refs = new Set(ledger.uniq["dua.recited"] ?? []);
+      refs.add(azkarRef(id));
+      const allLit = azkar.every((item) => refs.has(azkarRef(item.id)));
+      const alreadyLogged = (ledger.uniq["map.completed"] ?? []).includes(DOME_COMPLETE_REF);
+      if (allLit && !alreadyLogged) {
+        logEvent(progressStore, "sounds", "map.completed", DOME_COMPLETE_REF);
+      }
+    },
+    [azkar],
+  );
+
+  const openItem = azkar.find((item) => item.id === openAzkar) ?? null;
 
   return (
-    <section className="min-h-screen bg-gradient-to-b from-[#0b1220] via-[#142130] to-[#0f1a28] text-white dir-rtl">
-      <div className="max-w-5xl mx-auto p-6 md:p-10">
-        {/* Top bar */}
-        <div className="flex items-center gap-3 mb-8">
-          <Link
-            href="/kids"
-            className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition"
-            aria-label="العودة إلى صفحة الأطفال"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            العودة إلى الأطفال
-          </Link>
-        </div>
-
-        {/* Hero */}
-        <div className="flex flex-col items-center gap-6 mb-10">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center shadow-[0_0_30px_rgba(20,184,166,0.45)]">
-            <BookOpen className="w-9 h-9 text-[#0b1220]" />
-          </div>
-          <div className="text-center">
-            <h1 className="text-3xl md:text-5xl font-bold text-teal-100 tracking-tight leading-tight">
-              حديقة الأذكار
-            </h1>
-            <p className="text-slate-300 text-lg max-w-2xl">
-              افتح بطاقات الأذكار واحدة واحدة، واقرأ الذكر وفضله ومرجعه
-              من المصادر الموثقة. النص فقط، بلا تلاوة خارجية.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 text-sm text-slate-400">
-            <Star className="w-4 h-4 text-teal-400" />
-            <span>عالم الصوت والدعاء للأطفال • تفاعل باللمس واللوحة</span>
-          </div>
-        </div>
-
-        {/* Section head */}
-        <SectionHead title="حديقة الأذكار" en="Azkar Garden" />
-
-        {/* The game */}
-        <AzkarGardenGame onComplete={(openedCount) => setCompleted(openedCount)} />
-
-        {/* Completion note */}
-        {completed > 0 && (
-          <div className="mt-8 p-6 rounded-2xl border border-teal-500/30 bg-teal-500/10 text-center">
-            <div className="text-3xl mb-2">🕌</div>
-            <h3 className="text-lg font-bold text-teal-200 mb-1">
-              أكملت {completed} ذكر من حديقة الأذكار
-            </h3>
-            <p className="text-sm text-teal-300">تقدمك محفوظ على هذا الجهاز.</p>
-          </div>
-        )}
-      </div>
-    </section>
+    <WorldShell id="sounds" subtitle={pick(world.tagline, world.taglineEn)}>
+      {!entered ? (
+        <DomeGate onEnter={() => setEntered(true)} />
+      ) : (
+        <section aria-label={t("sounds.domeAria")} data-visual="sounds-kids-dome">
+          <NightDome azkar={azkar} lit={litIds} onOpen={(id) => setOpenAzkar(id)} />
+        </section>
+      )}
+      {openItem ? (
+        <AzkarCard
+          key={openItem.id}
+          item={openItem}
+          lit={litIds.includes(openItem.id)}
+          onRecited={handleRecited}
+          onClose={() => setOpenAzkar(null)}
+        />
+      ) : null}
+    </WorldShell>
   );
 }

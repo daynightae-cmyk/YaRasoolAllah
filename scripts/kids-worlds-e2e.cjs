@@ -303,29 +303,62 @@ async function pageState(page) {
       "one win is not four",
     );
 
-    /* ---------- Flow 4: sounds azkar (3 cards) ---------- */
+    /* ---------- Flow 4: sounds night dome (recite all three stars) ---------- */
     await open(page, "/sounds-kids");
+    await page
+      .waitForFunction(
+        () => {
+          const btn = [...document.querySelectorAll("button")].find(
+            (b) => (b.textContent || "").trim() === "ادخل",
+          );
+          return Boolean(btn && !btn.disabled);
+        },
+        undefined,
+        { timeout: 15000 },
+      )
+      .catch(() => {});
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("button")].find(
+        (b) => (b.textContent || "").trim() === "ادخل",
+      );
+      if (btn && !btn.disabled) btn.click();
+    });
+    await page.waitForSelector('[data-kids-sounds-dome="true"]', { timeout: 15000 }).catch(() => {});
     const azkarRun = await page.evaluate(async () => {
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-      const opened = [];
+      const recited = [];
       for (let round = 0; round < 3; round += 1) {
-        const card = [...document.querySelectorAll('[role="button"][aria-label]')].find(
-          (x) =>
-            x.offsetParent &&
-            (x.getAttribute("aria-label") || "").startsWith("ذكر ") &&
-            (x.getAttribute("aria-label") || "").includes("مغلق"),
+        const star = [...document.querySelectorAll("[data-kids-sounds-star]")].find(
+          (x) => x.getAttribute("data-lit") !== "true",
         );
-        if (!card) break;
-        card.click();
-        opened.push((card.getAttribute("aria-label") || "").slice(0, 40));
-        await wait(600);
+        if (!star) break;
+        const id = star.getAttribute("data-kids-sounds-star");
+        star.click();
+        await wait(400);
+        const recite = document.querySelector("[data-kids-sounds-recite]");
+        if (!recite) break;
+        recite.click();
+        await wait(250);
+        document.querySelector("[data-kids-sounds-card-close]")?.click();
+        await wait(350);
+        recited.push(id);
       }
-      return opened;
+      return recited;
     });
     st = await pageState(page);
-    const coreSounds = Array.isArray(st.core) ? st.core.filter((e) => e.world === "sounds") : [];
-    record("sounds:opened-3", azkarRun.length === 3, azkarRun);
-    record("sounds:core-events", coreSounds.length === 3, coreSounds.map((e) => e.activityKey));
+    const worldsSounds = Array.isArray(st.worlds?.events)
+      ? st.worlds.events.filter((e) => e.world === "sounds")
+      : [];
+    const recitedEvents = worldsSounds.filter((e) => e.kind === "dua.recited");
+    record("sounds:recited-3", azkarRun.length === 3 && recitedEvents.length === 3, {
+      azkarRun,
+      refs: recitedEvents.map((e) => e.ref),
+    });
+    record(
+      "sounds:shooting-star",
+      worldsSounds.some((e) => e.kind === "map.completed" && e.ref === "shooting-star"),
+      worldsSounds.map((e) => `${e.kind}:${e.ref}`),
+    );
 
     /* ---------- Flow 5: prophets story cabinet drawer ---------- */
     await open(page, "/prophets-kids");

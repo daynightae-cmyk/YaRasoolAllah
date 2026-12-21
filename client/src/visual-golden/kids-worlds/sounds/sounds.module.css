@@ -1,0 +1,284 @@
+/* Sounds world («سماء الأذكار») — night dome styles.
+   Palette via world/token variables: deep night sky, moonlit ink, periwinkle
+   accent, gold stars. Motion: opacity/transform only, always calm-gated. */
+
+/* ------------------------------ Gate ---------------------------------- */
+
+.kw-sounds-gate {
+  position: relative;
+  min-height: 72dvh;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding-top: 6dvh;
+  overflow: hidden;
+}
+
+.kw-sounds-gate-sky {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: 56dvh;
+  min-height: 250px;
+  pointer-events: none;
+}
+
+.kw-sounds-gate-sky svg {
+  width: 100%;
+  height: 100%;
+}
+
+.kw-sounds-gate-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: min(84vw, 680px);
+  padding: var(--kw-sp-8) var(--kw-sp-4);
+}
+
+.kw-sounds-gate-phrase {
+  margin: 0;
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.35rem, 4vw, 2.1rem);
+  line-height: 2;
+  color: var(--w-ink, #EAF0FF);
+}
+
+.kw-sounds-gate-enter {
+  margin-top: var(--kw-sp-8);
+  min-width: var(--kw-tap);
+  min-height: var(--kw-tap);
+  padding: var(--kw-sp-3) var(--kw-sp-8);
+  background: transparent;
+  color: var(--w-accent, #9FB7FF);
+  border: 1px solid var(--w-accent, #9FB7FF);
+  border-radius: 999px;
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-md);
+  cursor: pointer;
+}
+
+.kw-sounds-gate-enter:focus-visible {
+  outline: 3px solid var(--w-accent, #9FB7FF);
+  outline-offset: 3px;
+}
+
+/* ------------------------------ Dome ---------------------------------- */
+
+.kw-sounds-dome-wrap {
+  display: grid;
+  gap: var(--kw-sp-4);
+  justify-items: center;
+}
+
+.kw-sounds-dome {
+  position: relative;
+  width: min(92%, 720px);
+  aspect-ratio: 100 / 72;
+  border-radius: var(--kw-radius-lg);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--w-bg-to, #1B2A5C) 80%, transparent) 0%, transparent 60%),
+    var(--w-bg-from, #0B1330);
+  border: 1px solid color-mix(in srgb, var(--w-accent, #9FB7FF) 35%, transparent);
+}
+
+.kw-sounds-dome-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.kw-sounds-star {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  padding: var(--kw-sp-1);
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.kw-sounds-star svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.kw-sounds-star[data-twinkle="true"] svg {
+  animation: kwSoundsTwinkle 4200ms ease-in-out infinite;
+}
+
+.kw-sounds-star[data-lit="true"] svg {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--kw-gold, #C9A24B) 70%, transparent));
+}
+
+.kw-sounds-star:focus-visible {
+  outline: 3px solid var(--w-accent, #9FB7FF);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+@keyframes kwSoundsTwinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+
+.kw-sounds-shooting-star {
+  position: absolute;
+  top: 18%;
+  inset-inline-start: 6%;
+  width: 120px;
+  pointer-events: none;
+  animation: kwSoundsShoot 2600ms var(--kw-ease-slow) both;
+}
+
+.kw-sounds-shooting-star svg {
+  width: 100%;
+  height: auto;
+}
+
+@keyframes kwSoundsShoot {
+  from { transform: translate(-30%, -20%); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: translate(260%, 120%); opacity: 0.2; }
+}
+
+.kw-sounds-progress {
+  margin: 0;
+  padding: var(--kw-sp-2) var(--kw-sp-4);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--w-accent, #9FB7FF) 45%, transparent);
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+  color: var(--w-ink, #EAF0FF);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------ Card ---------------------------------- */
+
+.kw-sounds-card-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--kw-sp-4);
+  background: color-mix(in srgb, var(--w-bg-from, #0B1330) 78%, transparent);
+}
+
+.kw-sounds-card {
+  width: min(94vw, 620px);
+  max-height: 90dvh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: var(--kw-sp-6);
+  border-radius: var(--kw-radius-lg);
+  background: color-mix(in srgb, var(--w-bg-to, #1B2A5C) 72%, var(--kw-ivory, #F6EEDC));
+  color: var(--w-ink, #EAF0FF);
+  box-shadow: var(--kw-shadow-soft);
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--w-accent, #9FB7FF) 45%, transparent);
+}
+
+.kw-sounds-card:focus {
+  outline: none;
+}
+
+.kw-sounds-card:focus-visible {
+  outline: 3px solid var(--w-accent, #9FB7FF);
+  outline-offset: 2px;
+}
+
+.kw-sounds-card .kw-sounds-card-title {
+  margin: 0 0 var(--kw-sp-3);
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  line-height: 1.5;
+  color: var(--w-accent, #9FB7FF);
+}
+
+.kw-sounds-dhikr {
+  margin: 0 0 var(--kw-sp-3);
+  padding: var(--kw-sp-4);
+  border-radius: var(--kw-radius-md);
+  background: color-mix(in srgb, var(--w-bg-from, #0B1330) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--w-accent, #9FB7FF) 30%, transparent);
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  line-height: 2.1;
+}
+
+.kw-sounds-translation {
+  margin: 0 0 var(--kw-sp-2);
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+.kw-sounds-reference {
+  margin: 0 0 var(--kw-sp-4);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  opacity: 0.8;
+}
+
+.kw-sounds-recite {
+  min-height: var(--kw-tap);
+  padding: 0 var(--kw-sp-8);
+  border-radius: 999px;
+  border: none;
+  background: var(--kw-gold, #C9A24B);
+  color: var(--w-bg-from, #0B1330);
+  font: inherit;
+  font-size: var(--kw-fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kw-sounds-recite:focus-visible {
+  outline: 3px solid var(--w-accent, #9FB7FF);
+  outline-offset: 3px;
+}
+
+.kw-sounds-lit-note {
+  margin: 0;
+  padding: var(--kw-sp-2) var(--kw-sp-4);
+  border-radius: var(--kw-radius-md);
+  background: color-mix(in srgb, var(--kw-gold, #C9A24B) 18%, transparent);
+  font-size: var(--kw-fs-sm);
+  line-height: 1.9;
+}
+
+.kw-sounds-card-close {
+  margin-top: var(--kw-sp-5);
+  min-width: var(--kw-tap);
+  min-height: var(--kw-tap);
+  padding: 0 var(--kw-sp-6);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--w-accent, #9FB7FF) 55%, transparent);
+  background: transparent;
+  color: var(--w-ink, #EAF0FF);
+  font: inherit;
+  font-size: var(--kw-fs-sm);
+  cursor: pointer;
+}
+
+.kw-sounds-card-close:focus-visible {
+  outline: 3px solid var(--w-accent, #9FB7FF);
+  outline-offset: 3px;
+}
+
+/* --------------------------- Reduced motion --------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-sounds-star[data-twinkle="true"] svg,
+  .kw-sounds-shooting-star {
+    animation: none;
+  }
+}
