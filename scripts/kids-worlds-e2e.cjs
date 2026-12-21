@@ -451,42 +451,44 @@ async function pageState(page) {
       worldsSeerah: worldsSeerah.map((e) => e.kind),
     });
 
-    /* ---------- Flow 7: rewards board reflects the real ledgers ---------- */
+    /* ---------- Flow 7: rewards trail reflects the real worlds ledger ---------- */
     await open(page, "/rewards-kids");
-    await page.waitForTimeout(600);
+    await page.waitForSelector('[data-kids-rewards-trail="true"]', { timeout: 20000 }).catch(() => {});
+    await page.waitForTimeout(400);
     const rewards = await page.evaluate(() => {
-      const heading = [...document.querySelectorAll("h2")].find((h) =>
-        (h.textContent || "").includes("الشارات المكتسبة"),
+      const visited = [...document.querySelectorAll('[data-kids-rewards-station][data-visited="true"]')].map(
+        (el) => el.getAttribute("data-kids-rewards-station"),
       );
-      const earnedText = heading && heading.closest("div") ? heading.closest("div").innerText : "";
-      const earnedCount = heading ? (heading.textContent || "").match(/\((\d+)\)/)?.[1] ?? null : null;
-      const pointsEl = [...document.querySelectorAll("div")].find(
-        (d) => /text-5xl/.test(d.className || "") && /^\d+$/.test((d.textContent || "").trim()),
+      const camel = document.querySelector("[data-camel-at]")?.getAttribute("data-camel-at") ?? null;
+      const stats = [...document.querySelectorAll("[data-kids-rewards-dates], [data-kids-rewards-feats], [data-kids-rewards-days]")].map(
+        (el) => el.textContent,
       );
-      return {
-        titles: {
-          "أول خطوة": earnedText.includes("أول خطوة"),
-          "نجم الإبداع": earnedText.includes("نجم الإبداع"),
-          "بستان القيم": earnedText.includes("بستان القيم"),
-          "حروف النور": earnedText.includes("حروف النور"),
-          "حديقة الأذكار": earnedText.includes("حديقة الأذكار"),
-        },
-        earnedCount,
-        displayedPoints: pointsEl ? Number(pointsEl.textContent.trim()) : null,
-      };
+      const golden = document
+        .querySelector('[data-kids-rewards-station="golden"]')
+        ?.getAttribute("data-unlocked");
+      return { visited, camel, stats, golden };
     });
     st = await pageState(page);
-    const totalPoints = Array.isArray(st.points)
-      ? st.points.reduce((sum, p) => sum + (Number(p.delta) || 0), 0)
-      : 0;
-    record("rewards:titles", Object.values(rewards.titles).every(Boolean), rewards.titles);
-    record("rewards:earned-count", Number(rewards.earnedCount) === 5, {
-      displayed: rewards.earnedCount,
+    const worldsEvents = Array.isArray(st.worlds?.events) ? st.worlds.events : [];
+    const visitedWorlds = new Set(
+      worldsEvents.map((e) => (e.world === "rewards" ? null : e.world)).filter(Boolean),
+    );
+    record(
+      "rewards:stations-from-ledger",
+      rewards.visited.length === visitedWorlds.size &&
+        [...visitedWorlds].every((w) => rewards.visited.includes(w)),
+      { visited: rewards.visited, visitedWorlds: [...visitedWorlds] },
+    );
+    record("rewards:camel-at-last-station", Number(rewards.camel) === rewards.visited.length, {
+      camel: rewards.camel,
+      visited: rewards.visited.length,
     });
-    record("rewards:points", rewards.displayedPoints === totalPoints && totalPoints >= 15, {
-      displayed: rewards.displayedPoints,
-      ledgerTotal: totalPoints,
-    });
+    record(
+      "rewards:stats-and-golden",
+      rewards.stats.length === 3 &&
+        rewards.stats.every((text) => typeof text === "string" && text.includes(":")),
+      { stats: rewards.stats, golden: rewards.golden },
+    );
 
     /* ---------- Visual sweep: 8 worlds x 3 viewports ---------- */
     for (const w of WORLDS) {

@@ -1,0 +1,222 @@
+/* Rewards world («درب الإنجاز») — trail styles.
+   Palette via world/token variables: warm trail light, ink brown, copper
+   accent, gold milestones. Motion: transform/opacity only. */
+
+.kw-rewards-trail-wrap {
+  display: grid;
+  gap: var(--kw-sp-5);
+}
+
+/* ------------------------------ Stats --------------------------------- */
+
+.kw-rewards-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-sp-2);
+  justify-content: center;
+}
+
+.kw-rewards-stat {
+  padding: var(--kw-sp-2) var(--kw-sp-4);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--w-accent, #24739B) 45%, transparent);
+  background: color-mix(in srgb, var(--kw-ivory, #F6EEDC) 65%, transparent);
+  font-size: var(--kw-fs-sm);
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------ Trail --------------------------------- */
+
+.kw-rewards-trail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: grid;
+  gap: var(--kw-sp-4);
+}
+
+/* The copper trail thread running behind every milestone. */
+.kw-rewards-trail::before {
+  content: "";
+  position: absolute;
+  top: var(--kw-sp-4);
+  bottom: var(--kw-sp-4);
+  inset-inline-start: 27px;
+  width: 4px;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--w-accent, #24739B) 65%, var(--kw-gold, #C9A24B)) 0 10px,
+      transparent 10px 16px
+    );
+  opacity: 0.55;
+}
+
+.kw-rewards-station,
+.kw-rewards-golden {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--kw-sp-3);
+  align-items: start;
+}
+
+.kw-rewards-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--kw-ivory, #F6EEDC);
+  border: 1px solid color-mix(in srgb, var(--w-ink, #4A3910) 30%, transparent);
+}
+
+.kw-rewards-node svg {
+  width: 40px;
+  height: 40px;
+}
+
+.kw-rewards-station[data-visited="true"] .kw-rewards-node {
+  border-color: color-mix(in srgb, var(--w-accent, #24739B) 70%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--w-accent, #24739B) 18%, transparent);
+}
+
+.kw-rewards-station-card {
+  min-width: 0;
+  padding: var(--kw-sp-3) var(--kw-sp-4);
+  border-radius: var(--kw-radius-md);
+  background: color-mix(in srgb, var(--kw-ivory, #F6EEDC) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--w-ink, #4A3910) 20%, transparent);
+}
+
+.kw-rewards-station-title {
+  margin: 0;
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-md);
+  line-height: 1.5;
+  color: var(--w-ink, #4A3910);
+}
+
+.kw-rewards-station-meta,
+.kw-rewards-station-last {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+.kw-rewards-station-meta {
+  margin-top: var(--kw-sp-1);
+}
+
+/* The little camel marker: stands at the last visited station. */
+.kw-rewards-camel-mark {
+  position: absolute;
+  top: var(--kw-sp-3);
+  inset-inline-start: 44px;
+  z-index: 2;
+  width: 56px;
+  animation: kwRewardsCamel 800ms var(--kw-ease-slow) both;
+}
+
+.kw-rewards-camel-mark[data-reduced="true"] {
+  animation: none;
+}
+
+.kw-rewards-camel-mark svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes kwRewardsCamel {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.kw-rewards-camel-row {
+  display: flex;
+  align-items: center;
+  gap: var(--kw-sp-3);
+  justify-content: center;
+}
+
+.kw-rewards-camel {
+  width: 72px;
+  height: auto;
+}
+
+.kw-rewards-camel-text {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+}
+
+/* The hidden golden station. */
+.kw-rewards-golden[data-unlocked="true"] .kw-rewards-node {
+  border-color: var(--kw-gold, #C9A24B);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kw-gold, #C9A24B) 30%, transparent);
+}
+
+.kw-rewards-golden[data-unlocked="true"] .kw-rewards-station-card {
+  border-color: color-mix(in srgb, var(--kw-gold, #C9A24B) 65%, transparent);
+  background: color-mix(in srgb, var(--kw-gold, #C9A24B) 12%, var(--kw-ivory, #F6EEDC));
+}
+
+/* ------------------------------ Badges -------------------------------- */
+
+.kw-rewards-badges {
+  margin-top: var(--kw-sp-6);
+  padding: var(--kw-sp-5);
+  border-radius: var(--kw-radius-lg);
+  background: color-mix(in srgb, var(--w-bg-from, #FFF3D6) 55%, var(--kw-ivory, #F6EEDC));
+  border: 1px solid color-mix(in srgb, var(--w-ink, #4A3910) 18%, transparent);
+  display: grid;
+  gap: var(--kw-sp-3);
+}
+
+.kw-rewards-badges-title {
+  margin: 0;
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-lg);
+  line-height: 1.5;
+  color: var(--w-ink, #4A3910);
+}
+
+.kw-rewards-badges-empty {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.9;
+  opacity: 0.85;
+}
+
+.kw-rewards-badges-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-sp-2);
+}
+
+.kw-rewards-badge {
+  padding: var(--kw-sp-1) var(--kw-sp-3);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--kw-gold, #C9A24B) 60%, transparent);
+  background: color-mix(in srgb, var(--kw-gold, #C9A24B) 14%, transparent);
+  font-size: var(--kw-fs-sm);
+  line-height: 1.7;
+}
+
+/* --------------------------- Reduced motion --------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-rewards-camel-mark {
+    animation: none;
+  }
+}

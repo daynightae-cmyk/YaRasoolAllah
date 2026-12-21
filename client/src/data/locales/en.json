@@ -514,6 +514,23 @@
       "recited": "I recited it",
       "alreadyLit": "This star is lit today. You can read it again calmly.",
       "close": "Close the card"
+    },
+    "rewards": {
+      "trailAria": "The Trail of Achievement — world stations",
+      "seeds": "Date seeds",
+      "feats": "Feats",
+      "days": "Days recorded",
+      "stationMeta": "{activities} activities · {feats} feats",
+      "notVisited": "Not reached yet",
+      "lastVisit": "Last activity",
+      "camelAt": "The camel is at station {n} of {total}",
+      "camelStart": "The camel is at the start of the trail",
+      "goldenName": "The golden station",
+      "goldenLocked": "Opens when you visit every world",
+      "goldenReady": "The trail is complete! A golden station awaits",
+      "goldenDone": "You found the golden station",
+      "badgesTitle": "My badges",
+      "badgesEmpty": "No badge yet. Complete today's azkar or a surah to see one here."
     }
   }
 }
