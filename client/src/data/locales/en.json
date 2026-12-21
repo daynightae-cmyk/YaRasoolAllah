@@ -380,6 +380,19 @@
       "skip": "Skip",
       "brand": "Ya Rasool Allah ﷺ",
       "logoAria": "Ya Rasool Allah emblem"
+    },
+    "seerah": {
+      "enter": "Enter",
+      "gateAria": "The Illuminated Manuscript gate",
+      "mapAria": "The manuscript map — seerah stations",
+      "mapNote": "A schematic reading scroll; places are approximate modern identifications, not a historical survey.",
+      "stationAria": "Station {name} — open to read",
+      "sourcesLabel": "Sources",
+      "quizPrompt": "What is the name of this station?",
+      "quizRight": "Well done! Correct answer",
+      "quizReveal": "How wonderful that you think! The correct answer is: {answer}",
+      "close": "Close the card",
+      "visitedOf": "Visited {done} of {total} stations"
     }
   }
 }

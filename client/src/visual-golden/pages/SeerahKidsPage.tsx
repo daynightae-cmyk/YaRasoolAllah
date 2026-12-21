@@ -1,73 +1,80 @@
 /**
- * World 03 — سيرة النبي للأطفال: «رحلة السيرة».
- * صفحة عالم مستقلة بهويتها البصرية الخاصة (ذهبي، فجر، مسار فصول مجردة).
- * لا تجسيد لأي شخصية بشرية؛ فقط نص، أيقونات طبيعة، ومسار.
+ * World 03 — سيرة النبي للأطفال: «المخطوطة المضيئة» (K3).
+ *
+ * The reverent children's Seerah world: an illuminated gate (the phrase
+ * appears word by word, read from the governed azkar source — «ﷺ» only while
+ * no salawat matn is cleared, R2/D06), then the manuscript map whose lantern
+ * stations light in chronological order. Each station opens a quiet card with
+ * verbatim governed text and a timer-free comprehension check.
+ *
+ * Presentation policy (R1): places, tools, geometry and light only — never a
+ * being or an implied presence. The little camel stays still in this world.
+ *
+ * Progress policy (R3): every number is derived from the real local ledger
+ * (`yra-kids-worlds-progress-v1`); station completion is awarded once per day
+ * through the published economy table.
+ *
+ * D08 note: this page replaces the former card-fan game composition (which
+ * failed the K3 uniqueness, shell and token gates). The old component files
+ * remain on disk untouched; the route path is unchanged.
  */
-import { useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, Sparkles, Star } from "lucide-react";
-import { Link } from "wouter";
-import { SeerahJourneyGame } from "@/visual-golden/components/seerah-kids/SeerahJourneyGame";
-import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
+import { useCallback, useState } from "react";
+import { WorldShell } from "@/visual-golden/kids-worlds/core";
+import {
+  progressStore,
+  record,
+  useKidsProgress,
+} from "@/visual-golden/kids-worlds/core/useKidsProgress";
+import { logEvent } from "@/visual-golden/kids-worlds/core/rewards";
+import { useKidsText } from "@/visual-golden/kids-worlds/core/i18n";
+import { WORLDS } from "@/visual-golden/kids-worlds/core/worlds.config";
+import { IlluminatedGate } from "@/visual-golden/kids-worlds/seerah/IlluminatedGate";
+import { ManuscriptMap } from "@/visual-golden/kids-worlds/seerah/ManuscriptMap";
+import { StationCard } from "@/visual-golden/kids-worlds/seerah/StationCard";
+import { SEERAH_STATIONS } from "@/visual-golden/kids-worlds/seerah/seerah-kids.data";
+import seerahStyles from "@/visual-golden/kids-worlds/seerah/seerah.module.css";
 
 export default function SeerahKidsPage() {
-  const [completed, setCompleted] = useState(0);
+  const { t, pick } = useKidsText();
+  const world = WORLDS.seerah;
+  const [entered, setEntered] = useState(false);
+  const [openStationId, setOpenStationId] = useState<string | null>(null);
+  const progress = useKidsProgress();
+  const visitedUniq = progress.uniq["station.opened"] ?? [];
+  const visitedCount = SEERAH_STATIONS.filter((station) =>
+    visitedUniq.includes(station.id),
+  ).length;
 
-  useEffect(() => {
-    // تُحدث عند كل إكمال عبر callback داخل اللعبة؛ تُحتفظ بعداد بسيط للعرض.
+  const openStation = useCallback((stationId: string) => {
+    setOpenStationId(stationId);
+    record("seerah", "station.opened", stationId);
+    // The completion lantern is a real ledger fact: log it once, only when
+    // every station was actually visited.
+    const ledger = progressStore.get();
+    const covered = new Set(ledger.uniq["station.opened"] ?? []);
+    covered.add(stationId);
+    const allVisited = SEERAH_STATIONS.every((station) => covered.has(station.id));
+    const alreadyLogged = (ledger.uniq["map.completed"] ?? []).includes("all-stations");
+    if (allVisited && !alreadyLogged) {
+      logEvent(progressStore, "seerah", "map.completed", "all-stations");
+    }
   }, []);
 
   return (
-    <section className="min-h-screen bg-gradient-to-b from-[#0b1220] via-[#142130] to-[#0f1a28] text-white dir-rtl">
-      <div className="max-w-5xl mx-auto p-6 md:p-10">
-        {/* Top bar */}
-        <div className="flex items-center gap-3 mb-8">
-          <Link
-            href="/kids"
-            className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition"
-            aria-label="العودة إلى صفحة الأطفال"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            العودة إلى الأطفال
-          </Link>
-        </div>
-
-        {/* Hero */}
-        <div className="flex flex-col items-center gap-6 mb-10">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-[0_0_30px_rgba(245,158,11,0.45)]">
-            <BookOpen className="w-9 h-9 text-[#0b1220]" />
-          </div>
-          <div className="text-center">
-            <h1 className="text-3xl md:text-5xl font-bold text-amber-100 tracking-tight leading-tight">
-              رحلة السيرة
-            </h1>
-            <p className="text-slate-300 text-lg max-w-2xl">
-              افتح فصول السيرة واحداً واحداً، واقرأ محطاتها وأحداثها الزمنية
-              من المصادر المحكومة. النص فقط، بلا تجسيد.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 text-sm text-slate-400">
-            <Star className="w-4 h-4 text-amber-400" />
-            <span>عالم سيرة النبي للأطفال • تفاعل باللمس واللوحة</span>
-          </div>
-        </div>
-
-        {/* Section head */}
-        <SectionHead title="رحلة السيرة" en="Seerah Journey" />
-
-        {/* The game */}
-        <SeerahJourneyGame onComplete={() => setCompleted((c) => c + 1)} />
-
-        {/* Completion note */}
-        {completed > 0 && (
-          <div className="mt-8 p-6 rounded-2xl border border-amber-500/30 bg-amber-500/10 text-center">
-            <div className="text-3xl mb-2">🕌</div>
-            <h3 className="text-lg font-bold text-amber-200 mb-1">
-              أكملت {completed} فصل من رحلة السيرة
-            </h3>
-            <p className="text-sm text-amber-300">تقدمك محفوظ على هذا الجهاز.</p>
-          </div>
-        )}
-      </div>
-    </section>
+    <WorldShell id="seerah" subtitle={pick(world.tagline, world.taglineEn)}>
+      {!entered ? (
+        <IlluminatedGate onEnter={() => setEntered(true)} />
+      ) : (
+        <section aria-label={t("seerah.mapAria")} data-visual="seerah-kids-manuscript">
+          <ManuscriptMap visited={visitedUniq} onOpen={openStation} />
+          <p className={seerahStyles["kw-seerah-progress"]} dir="rtl" lang="ar">
+            {t("seerah.visitedOf", { done: visitedCount, total: SEERAH_STATIONS.length })}
+          </p>
+        </section>
+      )}
+      {openStationId ? (
+        <StationCard stationId={openStationId} onClose={() => setOpenStationId(null)} />
+      ) : null}
+    </WorldShell>
   );
 }

@@ -1,0 +1,308 @@
+/* Seerah world («المخطوطة المضيئة») — reverent styles.
+   Four-color palette only, reached through world/token variables:
+   night (bg), ivory (ink), gold (accent), emerald (deep green).
+   Motion: opacity/transform only; ambient ≤ 8px and ≥ 6s; calm ≤ 3 running. */
+
+/* ------------------------------ Gate ---------------------------------- */
+
+.kw-seerah-gate {
+  position: relative;
+  min-height: 72dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.kw-seerah-gate-inner {
+  position: relative;
+  text-align: center;
+  max-width: min(80vw, 640px);
+  padding: var(--kw-sp-8) var(--kw-sp-4);
+}
+
+.kw-seerah-gate-phrase {
+  margin: 0;
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  line-height: 1.9;
+  color: var(--w-ink, var(--kw-ivory));
+}
+
+.kw-seerah-gate-word {
+  opacity: 0;
+  transition: opacity 1100ms ease;
+  margin-inline: var(--kw-sp-2);
+}
+
+.kw-seerah-gate-word[data-shown="true"] {
+  opacity: 1;
+}
+
+.kw-seerah-gate-enter {
+  margin-top: var(--kw-sp-8);
+  min-width: var(--kw-tap);
+  min-height: var(--kw-tap);
+  padding: var(--kw-sp-3) var(--kw-sp-8);
+  background: transparent;
+  color: var(--w-accent, var(--kw-gold));
+  border: 1px solid var(--w-accent, var(--kw-gold));
+  border-radius: 999px;
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-md);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 1200ms ease 300ms;
+}
+
+.kw-seerah-gate-enter[data-shown="true"] {
+  opacity: 1;
+}
+
+.kw-seerah-gate-enter:disabled {
+  cursor: default;
+}
+
+.kw-seerah-gate-enter:focus-visible {
+  outline: 3px solid var(--w-accent, var(--kw-gold));
+  outline-offset: 3px;
+}
+
+.kw-seerah-muqarnas {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  width: 100%;
+  height: 18dvh;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.kw-seerah-muqarnas[data-flipped="true"] {
+  top: auto;
+  bottom: 0;
+  transform: scaleY(-1);
+}
+
+/* ------------------------------ Map ----------------------------------- */
+
+.kw-seerah-map-wrap {
+  display: grid;
+  gap: var(--kw-sp-4);
+}
+
+.kw-seerah-map {
+  width: 100%;
+  height: auto;
+  border-radius: var(--kw-radius-lg);
+  background: var(--kw-sand);
+  box-shadow: var(--kw-shadow-soft);
+}
+
+.kw-seerah-map-station {
+  cursor: pointer;
+}
+
+.kw-seerah-map-station:focus-visible {
+  outline: 3px solid var(--w-ink, var(--kw-ivory));
+  outline-offset: 2px;
+}
+
+.kw-seerah-lantern {
+  transition: transform 800ms var(--kw-ease-slow), opacity 800ms var(--kw-ease-slow);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.kw-seerah-lantern[data-lit="false"] {
+  opacity: 0.35;
+  transform: scale(0.6);
+}
+
+.kw-seerah-lantern[data-lit="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.kw-seerah-map-label {
+  font-family: var(--kw-font-title);
+  fill: var(--kw-night, #0E1A33);
+}
+
+.kw-seerah-map-note {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+.kw-seerah-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kw-sp-2);
+  padding: var(--kw-sp-2) var(--kw-sp-4);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--w-accent, #C9A24B) 55%, transparent);
+  font-size: var(--kw-fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.kw-seerah-surprise {
+  animation: kwSeerahSurprise 1400ms var(--kw-ease-slow) both;
+}
+
+@keyframes kwSeerahSurprise {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ------------------------------ Card ---------------------------------- */
+
+.kw-seerah-card-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--kw-sp-4);
+  background: color-mix(in srgb, var(--kw-night, #0E1A33) 72%, transparent);
+}
+
+.kw-seerah-card {
+  width: min(92vw, 560px);
+  max-height: 88dvh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: var(--kw-sp-6);
+  border-radius: var(--kw-radius-lg);
+  background: var(--kw-ivory);
+  color: var(--kw-night);
+  box-shadow: var(--kw-shadow-soft);
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--kw-gold, #C9A24B) 60%, transparent);
+}
+
+.kw-seerah-card-motif {
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--kw-sp-3);
+}
+
+.kw-seerah-card-title {
+  margin: 0 0 var(--kw-sp-1);
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+  line-height: 1.5;
+  color: var(--kw-emerald, #0F5B4A);
+}
+
+.kw-seerah-card-date {
+  margin: 0 0 var(--kw-sp-4);
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.kw-seerah-card-line {
+  margin: 0 0 var(--kw-sp-3);
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-sm);
+  line-height: 1.9;
+  text-align: start;
+}
+
+.kw-seerah-card-sources {
+  margin: var(--kw-sp-4) 0 0;
+  padding-top: var(--kw-sp-3);
+  border-top: 1px solid color-mix(in srgb, var(--kw-emerald, #0F5B4A) 25%, transparent);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  opacity: 0.8;
+  text-align: start;
+}
+
+.kw-seerah-quiz {
+  margin-top: var(--kw-sp-5);
+  display: grid;
+  gap: var(--kw-sp-3);
+  text-align: start;
+}
+
+.kw-seerah-quiz-prompt {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  font-weight: 700;
+  color: var(--kw-emerald, #0F5B4A);
+}
+
+.kw-seerah-quiz-options {
+  display: grid;
+  gap: var(--kw-sp-2);
+}
+
+.kw-seerah-quiz-option {
+  min-height: var(--kw-tap);
+  padding: var(--kw-sp-2) var(--kw-sp-4);
+  border-radius: var(--kw-radius-md);
+  border: 1.5px solid color-mix(in srgb, var(--kw-emerald, #0F5B4A) 45%, transparent);
+  background: color-mix(in srgb, var(--kw-ivory, #F6EEDC) 70%, transparent);
+  color: var(--kw-night, #0E1A33);
+  font: inherit;
+  font-size: var(--kw-fs-sm);
+  cursor: pointer;
+  text-align: start;
+}
+
+.kw-seerah-quiz-option[data-state="correct"] {
+  border-color: var(--kw-emerald, #0F5B4A);
+  background: color-mix(in srgb, var(--kw-emerald, #0F5B4A) 14%, var(--kw-ivory, #F6EEDC));
+}
+
+.kw-seerah-quiz-option[data-state="revealed"] {
+  border-color: var(--kw-gold, #C9A24B);
+  background: color-mix(in srgb, var(--kw-gold, #C9A24B) 16%, var(--kw-ivory, #F6EEDC));
+}
+
+.kw-seerah-quiz-option:focus-visible {
+  outline: 3px solid var(--kw-emerald, #0F5B4A);
+  outline-offset: 2px;
+}
+
+.kw-seerah-quiz-feedback {
+  margin: 0;
+  min-height: 1.6em;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+  color: var(--kw-emerald, #0F5B4A);
+}
+
+.kw-seerah-card-close {
+  margin-top: var(--kw-sp-5);
+  min-width: var(--kw-tap);
+  min-height: var(--kw-tap);
+  padding: 0 var(--kw-sp-6);
+  border-radius: 999px;
+  border: none;
+  background: var(--kw-emerald, #0F5B4A);
+  color: var(--kw-ivory, #F6EEDC);
+  font: inherit;
+  font-size: var(--kw-fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kw-seerah-card-close:focus-visible {
+  outline: 3px solid var(--kw-gold, #C9A24B);
+  outline-offset: 3px;
+}
+
+/* --------------------------- Reduced motion --------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-seerah-gate-word,
+  .kw-seerah-gate-enter,
+  .kw-seerah-lantern {
+    transition: none;
+  }
+  .kw-seerah-surprise {
+    animation: none;
+  }
+}

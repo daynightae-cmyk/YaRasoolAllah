@@ -67,6 +67,10 @@
   letter-spacing: 0.08em;
   color: rgba(243, 231, 200, 0.7);
   font-variant-numeric: tabular-nums;
+  /* Reserve the widest reading ("100%") so digit-count changes never reflow
+     the boot caption (CLS hygiene; the loader itself is untouched). */
+  min-width: 4.5ch;
+  text-align: center;
 }
 
 .star {

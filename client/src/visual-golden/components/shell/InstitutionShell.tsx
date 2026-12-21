@@ -57,7 +57,15 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   const [pathname] = useLocation();
   // Kids routes get the Dawn Thread ceremony instead of the adult portal
   // ceremony; both share the `yra-splash` session key so they never stack (D-AUTO-4).
-  const kidsCeremony = isKidsCeremonyPath(pathname);
+  // `?ceremony=0` remains the QA escape hatch for both ceremonies.
+  const kidsCeremony = (() => {
+    if (!isKidsCeremonyPath(pathname)) return false;
+    try {
+      return new URLSearchParams(window.location.search).get("ceremony") !== "0";
+    } catch {
+      return true;
+    }
+  })();
   const [kidsSplashSettled, setKidsSplashSettled] = useState(() => {
     try {
       return sessionStorage.getItem("yra-splash") === "1";

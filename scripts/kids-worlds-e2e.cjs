@@ -80,6 +80,7 @@ async function pageState(page) {
       core: read("yra-kids-core-progress-v1"),
       legacy: read("yra-kids-progress-v1"),
       points: read("yra-kids-points-v1"),
+      worlds: read("yra-kids-worlds-progress-v1"),
       profile: read("yra-child-profile-v1"),
     };
   });
@@ -273,23 +274,46 @@ async function pageState(page) {
       coreProphets: coreProphets.map((e) => e.activityKey),
     });
 
-    /* ---------- Flow 6: seerah first chapter ---------- */
+    /* ---------- Flow 6: seerah illuminated gate + first station ---------- */
     await open(page, "/seerah-kids");
-    const seerahOpen = await page.evaluate(() => {
-      const card = [...document.querySelectorAll('[role="button"][aria-label]')].find(
-        (x) => x.offsetParent && (x.getAttribute("aria-label") || "").includes("فصل"),
+    // The reverent gate reveals the phrase, then enables «ادخل»; wait for the
+    // real control instead of racing its reveal.
+    await page
+      .waitForFunction(
+        () => {
+          const enter = [...document.querySelectorAll("button")].find(
+            (b) => (b.textContent || "").trim() === "ادخل",
+          );
+          return Boolean(enter && !enter.disabled);
+        },
+        undefined,
+        { timeout: 10000 },
+      )
+      .catch(() => {});
+    await page.evaluate(() => {
+      const enter = [...document.querySelectorAll("button")].find(
+        (b) => (b.textContent || "").trim() === "ادخل",
       );
-      if (!card) return null;
-      const label = (card.getAttribute("aria-label") || "").slice(0, 60);
-      card.click();
+      if (enter && !enter.disabled) enter.click();
+    });
+    await page.waitForTimeout(600);
+    const seerahOpen = await page.evaluate(() => {
+      const station = [...document.querySelectorAll('svg [role="button"][aria-label]')].find(
+        (x) => x.getClientRects().length > 0 && (x.getAttribute("aria-label") || "").includes("محطة"),
+      );
+      if (!station) return null;
+      const label = (station.getAttribute("aria-label") || "").slice(0, 60);
+      station.click();
       return label;
     });
     await page.waitForTimeout(900);
     st = await pageState(page);
-    const coreSeerah = Array.isArray(st.core) ? st.core.filter((e) => e.world === "seerah") : [];
-    record("seerah:chapter-open", !!seerahOpen && coreSeerah.length >= 1, {
+    const worldsSeerah = Array.isArray(st.worlds?.events)
+      ? st.worlds.events.filter((e) => e.world === "seerah")
+      : [];
+    record("seerah:station-open", !!seerahOpen && worldsSeerah.length >= 1, {
       seerahOpen,
-      coreSeerah: coreSeerah.map((e) => e.activityKey),
+      worldsSeerah: worldsSeerah.map((e) => e.kind),
     });
 
     /* ---------- Flow 7: rewards board reflects the real ledgers ---------- */

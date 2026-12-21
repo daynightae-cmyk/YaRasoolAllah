@@ -323,8 +323,12 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
   ),
   arabicOnly(
     "/seerah-kids",
-    "World 03 Seerah kids renders Arabic seerah chapters from the governed seerahData registry; interface chrome is bilingual but content is Arabic-only.",
-    ["client/src/visual-golden/pages/SeerahKidsPage.tsx", "client/src/visual-golden/components/seerah-kids/SeerahJourneyGame.tsx"],
+    "World 03 Seerah kids renders station cards verbatim from the governed seerah database (events/places); interface chrome is bilingual but content is Arabic-only.",
+    [
+      "client/src/visual-golden/pages/SeerahKidsPage.tsx",
+      "client/src/visual-golden/kids-worlds/seerah/seerah-kids.data.ts",
+      "client/src/visual-golden/kids-worlds/seerah/StationCard.tsx",
+    ],
   ),
   arabicOnly(
     "/games-kids",
