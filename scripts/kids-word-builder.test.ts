@@ -8,8 +8,10 @@
  *   no religious quotation, no fabricated ayah/hadith);
  * - abstract decorative icons only — no depiction of any human figure;
  * - the accessibility floor: touch targets, keyboard play, aria-live status,
- *   and reduced-motion support;
- * - the page wires it as a third real tab with a resolved aria-controls target.
+ *   and reduced-motion support.
+ *
+ * The page wiring is now the K6 market composition (D-AUTO-13): the old tab
+ * UI is no longer mounted, and the game files stay on disk untouched.
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
@@ -97,14 +99,16 @@ describe("أكمل الكلمة — the third letters-of-light game", () => {
     assert.match(game, /aria-label=\{`البطاقة \$\{tileIndex \+ 1\}: حرف/);
   });
 
-  it("is wired into GamesKidsPage as a third real tab with a resolved panel", () => {
-    assert.match(page, /import \{ WordBuilderGame \}/);
-    assert.match(page, /<WordBuilderGame/);
-    assert.match(page, /id="game-tab-words"/);
-    assert.match(page, /role="tab"/);
-    // The tabs declare aria-controls="game-panel" and the panel now owns that id.
-    assert.equal((page.match(/aria-controls="game-panel"/g) ?? []).length, 3);
-    assert.match(page, /id="game-panel" role="tabpanel"/);
-    assert.match(page, /MODES: Mode\[\] = \["bridge", "market", "words"\]/);
+  it("leaves the old tab composition for the K6 market page (D-AUTO-13)", () => {
+    // The market page is the V2 composition; the old tab UI is no longer wired.
+    assert.doesNotMatch(page, /<WordBuilderGame/);
+    assert.match(page, /<WorldShell id="games"/);
+    // The old game components stay on disk untouched (preserve-first).
+    for (const file of ["WordBuilderGame.tsx", "LettersBridgeGame.tsx", "LetterMarketGame.tsx"]) {
+      assert.ok(
+        read(`client/src/visual-golden/components/games-kids/${file}`).length > 0,
+        `${file} must stay on disk`,
+      );
+    }
   });
 });
