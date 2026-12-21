@@ -98,10 +98,29 @@ async function pageState(page) {
     let st = await pageState(page);
     record("creative:page", !!st.h1 && st.rtl, st);
 
-    const launcher = await page.evaluate(() => {
-      const b = [...document.querySelectorAll("button")].find(
-        (x) => (x.getAttribute("aria-label") || "").includes("افتح مرسم النور"),
+    // Enter the workshop through the real gate before touching a table.
+    await page
+      .waitForFunction(
+        () => {
+          const btn = [...document.querySelectorAll("button")].find(
+            (b) => (b.textContent || "").trim() === "ادخل",
+          );
+          return Boolean(btn && !btn.disabled);
+        },
+        undefined,
+        { timeout: 15000 },
+      )
+      .catch(() => {});
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("button")].find(
+        (b) => (b.textContent || "").trim() === "ادخل",
       );
+      if (btn && !btn.disabled) btn.click();
+    });
+    await page.waitForSelector('[data-kids-creative-star-table="true"]', { timeout: 15000 }).catch(() => {});
+
+    const launcher = await page.evaluate(() => {
+      const b = document.querySelector("[data-kids-creative-open-coloring]");
       if (b) b.click();
       return !!b;
     });
@@ -138,10 +157,20 @@ async function pageState(page) {
       ? st.core.find((e) => e.world === "creative" && e.activityKey === "creative.coloring.session")
       : null;
     record("creative:paint", painted.pick && painted.region && closed, painted);
-    record("creative:core-event", !!creativeEvent && Array.isArray(st.points) && st.points.length > 0, {
+    // V2 migration: the world records its reward in the worlds ledger; the
+    // legacy core store is no longer written by this page.
+    record("creative:no-legacy-core-write", creativeEvent === null && st.points === null, {
       creativeEvent: creativeEvent || null,
       points: st.points,
     });
+    const worldsCreative = Array.isArray(st.worlds?.events)
+      ? st.worlds.events.filter((e) => e.world === "creative")
+      : [];
+    record(
+      "creative:worlds-reward",
+      worldsCreative.some((e) => e.kind === "creation.saved" && e.ref === "coloring:session"),
+      worldsCreative.map((e) => `${e.kind}:${e.ref}`),
+    );
     record("creative:legacy-untouched", st.legacy === null, { legacy: st.legacy });
 
     /* ---------- Flow 2: values garden -> legacy + core bridge ---------- */

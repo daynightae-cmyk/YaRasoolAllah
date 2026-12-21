@@ -1,0 +1,233 @@
+/* Creative world («ورشة الزخرفة») — workshop styles.
+   Palette via world/token variables: lavender ground, deep violet ink,
+   violet accent, ivory paper, gold frames. Motion: transform/opacity only. */
+
+/* ------------------------------ Gate ---------------------------------- */
+
+.kw-creative-gate {
+  position: relative;
+  min-height: 72dvh;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding-top: 6dvh;
+  overflow: hidden;
+}
+
+.kw-creative-gate-stars {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: 52dvh;
+  min-height: 240px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.kw-creative-gate-stars svg {
+  width: 100%;
+  height: 100%;
+}
+
+.kw-creative-gate-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: min(84vw, 680px);
+  padding: var(--kw-sp-8) var(--kw-sp-4);
+}
+
+.kw-creative-gate-phrase {
+  margin: 0;
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.35rem, 4vw, 2.1rem);
+  line-height: 2;
+  color: var(--w-ink, #2A1F4A);
+}
+
+.kw-creative-gate-enter {
+  margin-top: var(--kw-sp-8);
+  min-width: var(--kw-tap);
+  min-height: var(--kw-tap);
+  padding: var(--kw-sp-3) var(--kw-sp-8);
+  background: var(--kw-ivory, #F6EEDC);
+  color: var(--w-accent, #6B49C0);
+  border: 1px solid var(--w-accent, #6B49C0);
+  border-radius: 999px;
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-md);
+  cursor: pointer;
+}
+
+.kw-creative-gate-enter:focus-visible {
+  outline: 3px solid var(--w-accent, #6B49C0);
+  outline-offset: 3px;
+}
+
+/* ---------------------------- Workshop -------------------------------- */
+
+.kw-creative-workshop {
+  display: grid;
+  gap: var(--kw-sp-6);
+  padding-bottom: var(--kw-sp-16);
+}
+
+.kw-creative-table {
+  display: grid;
+  gap: var(--kw-sp-4);
+  padding: var(--kw-sp-5);
+  border-radius: var(--kw-radius-lg);
+  background: color-mix(in srgb, var(--w-bg-from, #EDE6FA) 55%, var(--kw-ivory, #F6EEDC));
+  border: 1px solid color-mix(in srgb, var(--w-ink, #2A1F4A) 18%, transparent);
+  box-shadow: var(--kw-shadow-soft);
+}
+
+.kw-creative-table .kw-creative-table-title {
+  margin: 0;
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-lg);
+  line-height: 1.5;
+  color: var(--w-ink, #2A1F4A);
+}
+
+.kw-creative-hint {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.9;
+  opacity: 0.85;
+}
+
+.kw-creative-board-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-sp-5);
+  align-items: center;
+  justify-content: center;
+}
+
+.kw-creative-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  width: min(64vw, 320px);
+  aspect-ratio: 1;
+  padding: var(--kw-sp-2);
+  border-radius: var(--kw-radius-md);
+  background: color-mix(in srgb, var(--w-ink, #2A1F4A) 8%, var(--kw-ivory, #F6EEDC));
+  border: 1px solid color-mix(in srgb, var(--w-ink, #2A1F4A) 25%, transparent);
+}
+
+.kw-creative-cell {
+  border: 1px solid color-mix(in srgb, var(--w-ink, #2A1F4A) 16%, transparent);
+  border-radius: 6px;
+  background: var(--kw-ivory, #F6EEDC);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--kw-dur-micro) var(--kw-ease-slow), transform var(--kw-dur-micro) var(--kw-ease-slow);
+}
+
+.kw-creative-cell[data-marked="true"] {
+  background: var(--w-accent, #6B49C0);
+  transform: scale(0.94);
+}
+
+.kw-creative-cell:focus-visible {
+  outline: 3px solid var(--w-ink, #2A1F4A);
+  outline-offset: 1px;
+}
+
+.kw-creative-preview {
+  display: block;
+  width: min(60vw, 220px);
+  height: auto;
+  border-radius: var(--kw-radius-md);
+  border: 1px solid color-mix(in srgb, var(--w-accent, #6B49C0) 35%, transparent);
+}
+
+.kw-creative-actions {
+  display: grid;
+  gap: var(--kw-sp-2);
+  justify-items: start;
+}
+
+.kw-creative-save,
+.kw-creative-open {
+  min-height: var(--kw-tap);
+  padding: 0 var(--kw-sp-6);
+  border-radius: 999px;
+  border: none;
+  background: var(--w-accent, #6B49C0);
+  color: var(--kw-ivory, #F6EEDC);
+  font: inherit;
+  font-size: var(--kw-fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kw-creative-save:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.kw-creative-save:focus-visible,
+.kw-creative-open:focus-visible {
+  outline: 3px solid var(--kw-gold, #C9A24B);
+  outline-offset: 3px;
+}
+
+.kw-creative-status {
+  margin: 0;
+  min-height: 1.6em;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+  color: var(--kw-emerald, #0F5B4A);
+}
+
+.kw-creative-count {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------- Gallery -------------------------------- */
+
+.kw-creative-gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--kw-sp-3);
+}
+
+.kw-creative-frame {
+  display: grid;
+  place-items: center;
+  padding: var(--kw-sp-2);
+  border-radius: var(--kw-radius-md);
+  background: var(--kw-ivory, #F6EEDC);
+  border: 2px solid color-mix(in srgb, var(--w-ink, #2A1F4A) 35%, transparent);
+}
+
+.kw-creative-frame[data-golden="true"] {
+  border-color: var(--kw-gold, #C9A24B);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--kw-gold, #C9A24B) 55%, transparent), var(--kw-shadow-soft);
+}
+
+.kw-creative-mini {
+  display: block;
+  width: 100%;
+  max-width: 88px;
+  height: auto;
+}
+
+/* --------------------------- Reduced motion --------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-creative-cell {
+    transition: none;
+  }
+}

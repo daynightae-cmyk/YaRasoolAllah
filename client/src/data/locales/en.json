@@ -468,6 +468,26 @@
       "datesWon": "Well done! Surah {name}: {n} ayahs.",
       "doneNote": "You played this game before — play again any time.",
       "close": "Close the stall"
+    },
+    "creative": {
+      "gateAria": "The Pattern Workshop gate",
+      "enter": "Enter",
+      "workshopAria": "The Pattern Workshop — work tables",
+      "starTable": "The star table",
+      "starHint": "Touch any square: your line repeats symmetrically four times and a star grows in front of you.",
+      "boardAria": "The symmetric star board",
+      "cellAria": "Square {n}",
+      "saveStar": "Hang my star in the gallery",
+      "keepDrawing": "Finish the star first",
+      "marks": "Your symmetric lines: {n}",
+      "saved": "Well done! Your star is in your gallery.",
+      "savedAlready": "Today's star is already saved — draw another any time.",
+      "galleryCount": "In your gallery: {n} works",
+      "galleryTable": "My gallery",
+      "galleryEmpty": "You have not hung a work yet. Finish a star to see it here.",
+      "coloringTable": "The coloring table",
+      "coloringHint": "Color a whole painting, then come back to the workshop.",
+      "openColoring": "Open coloring"
     }
   }
 }
