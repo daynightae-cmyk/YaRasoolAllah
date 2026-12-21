@@ -1,5 +1,6 @@
+/* global document, window, getComputedStyle */
 /**
- * Kids Worlds evidence harness — K1 (Dawn Thread splash) + K3 (Seerah
+ * Kids Worlds evidence harness - K1 (Dawn Thread splash) + K3 (Seerah
  * «المخطوطة المضيئة») against the live preview.
  *
  * Usage (dev server already running):

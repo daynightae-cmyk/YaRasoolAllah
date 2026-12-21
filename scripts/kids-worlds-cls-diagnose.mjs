@@ -1,3 +1,4 @@
+/* global window */
 /**
  * One-off CLS/long-task diagnostic for the kids seerah route (dev server).
  * Prints every layout-shift entry with its source node so the K1 evidence can
