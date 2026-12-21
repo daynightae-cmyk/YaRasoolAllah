@@ -488,6 +488,19 @@
       "coloringTable": "The coloring table",
       "coloringHint": "Color a whole painting, then come back to the workshop.",
       "openColoring": "Open coloring"
+    },
+    "values": {
+      "gateAria": "The Values Orchard gate",
+      "enter": "Enter",
+      "orchardAria": "The Values Orchard — trees of character",
+      "treeAria": "Tree {name} — open",
+      "treeDoneAria": "Tree {name} — bearing fruit",
+      "progress": "{done} of {total} trees bear fruit",
+      "tryAgain": "A kind thought, but there is a gentler deed. Try again.",
+      "readyText": "You finished this tree's stories! Ask your parent to confirm the kind deed you really did.",
+      "confirmWithParent": "Confirm with my parent",
+      "confirmedNote": "This tree bears fruit for a kind deed your family confirmed. May Allah bless you!",
+      "close": "Close the tree"
     }
   }
 }

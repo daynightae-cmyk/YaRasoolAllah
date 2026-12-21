@@ -173,56 +173,71 @@ async function pageState(page) {
     );
     record("creative:legacy-untouched", st.legacy === null, { legacy: st.legacy });
 
-    /* ---------- Flow 2: values garden -> legacy + core bridge ---------- */
+    /* ---------- Flow 2: values orchard scenario writes the worlds ledger ---------- */
     await open(page, "/values-kids");
-    const openedGarden = await page.evaluate(() => {
-      const b = [...document.querySelectorAll("button")].find(
-        (x) => (x.getAttribute("aria-label") || "") === "افتح بستان القيم للعب الذاكرة",
+    // Enter the orchard through the real gate.
+    await page
+      .waitForFunction(
+        () => {
+          const btn = [...document.querySelectorAll("button")].find(
+            (b) => (b.textContent || "").trim() === "ادخل",
+          );
+          return Boolean(btn && !btn.disabled);
+        },
+        undefined,
+        { timeout: 15000 },
+      )
+      .catch(() => {});
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("button")].find(
+        (b) => (b.textContent || "").trim() === "ادخل",
       );
+      if (btn && !btn.disabled) btn.click();
+    });
+    await page.waitForSelector('[data-kids-values-orchard="true"]', { timeout: 15000 }).catch(() => {});
+    const openedGarden = await page.evaluate(() => {
+      const b = document.querySelector('[data-kids-values-tree="mercy"]');
       if (b) b.click();
       return !!b;
     });
-    await page.waitForTimeout(700);
-    const gardenState = await page.evaluate(() => ({
-      shellText: document.body.innerText.includes("حديقة القيم"),
-      cards: document.querySelectorAll('[data-testid="values-card"]').length,
-    }));
-    record("values:garden-open", openedGarden && gardenState.cards > 0, gardenState);
-
+    await page.waitForSelector('[data-kids-values-card="mercy"]', { timeout: 10000 }).catch(() => {});
     const solved = await page.evaluate(async () => {
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-      const list = [...document.querySelectorAll('[data-testid="values-card"]')];
-      const byPair = {};
-      for (const c of list) {
-        const id = c.getAttribute("data-pair-id");
-        (byPair[id] = byPair[id] || []).push(c);
+      const card = document.querySelector('[data-kids-values-card="mercy"]');
+      if (!card) return { won: false, scenarios: 0 };
+      let scenarios = 0;
+      for (let round = 0; round < 3; round += 1) {
+        const before = card
+          .querySelector("[data-kids-values-scenario]")
+          ?.getAttribute("data-kids-values-scenario");
+        const options = [...card.querySelectorAll("[data-kids-values-option]")];
+        for (const option of options) {
+          option.click();
+          await wait(140);
+          const after = card
+            .querySelector("[data-kids-values-scenario]")
+            ?.getAttribute("data-kids-values-scenario");
+          if (after !== before) {
+            scenarios += 1;
+            break;
+          }
+        }
       }
-      for (const id of Object.keys(byPair)) {
-        const [a, b] = byPair[id];
-        if (a) a.click();
-        await wait(160);
-        if (b) b.click();
-        await wait(320);
-      }
-      await wait(900);
-      return {
-        pairs: Object.keys(byPair).length,
-        won: document.body.innerText.includes("أكملت الحديقة"),
-      };
+      await wait(300);
+      return { won: Boolean(card.querySelector('[data-kids-values-ready="true"]')), scenarios };
     });
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(400);
     st = await pageState(page);
-    const legacyEvents = Array.isArray(st.legacy) ? st.legacy : [];
-    const coreValues = Array.isArray(st.core)
-      ? st.core.find((e) => e.world === "values" && e.activityKey === "values.garden.session")
-      : null;
-    record("values:win", solved.won && solved.pairs === 3, solved);
+    const worldsValues = Array.isArray(st.worlds?.events)
+      ? st.worlds.events.filter((e) => e.world === "values")
+      : [];
+    record("values:garden-open", openedGarden, { openedGarden });
+    record("values:win", solved.won && solved.scenarios === 3, solved);
     record(
-      "values:legacy-event",
-      legacyEvents.some((e) => e.activityKey === "values-garden"),
-      legacyEvents,
+      "values:worlds-events",
+      worldsValues.filter((e) => e.kind === "scenario.done").length === 3,
+      worldsValues.map((e) => `${e.kind}:${e.ref}`),
     );
-    record("values:core-bridge", !!coreValues, { coreValues: coreValues || null });
 
     /* ---------- Flow 3: games market stall writes the worlds ledger ---------- */
     await open(page, "/games-kids");
