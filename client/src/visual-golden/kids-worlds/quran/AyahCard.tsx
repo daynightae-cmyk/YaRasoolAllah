@@ -44,7 +44,9 @@ export function AyahCard({ surah, done, onSolved, onClose }: AyahCardProps) {
 
   useEffect(() => {
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    closeRef.current?.focus();
+    // Focus the dialog itself, not the bottom close button: focusing a button
+    // inside the scrollable card would scroll the child straight to the footer.
+    cardRef.current?.focus?.({ preventScroll: true });
     return () => {
       previous?.focus?.();
     };
@@ -108,6 +110,7 @@ export function AyahCard({ surah, done, onSolved, onClose }: AyahCardProps) {
         data-kids-quran-card={String(surah)}
         dir="rtl"
         lang="ar"
+        tabIndex={-1}
       >
         <h2 id={titleId} className={styles["kw-quran-card-title"]}>
           {card.nameAr}

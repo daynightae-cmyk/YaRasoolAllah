@@ -1,0 +1,528 @@
+/* Prophets world («خزانة الحكايات») — story cabinet styles.
+   Palette via world/token variables: warm paper (bg), ink brown, brass accent,
+   sand wood, ivory, gold, leaf, rose, sky.
+   Motion: opacity/transform only — the drawer pull layers slide out in depth. */
+
+/* ------------------------------ Gate ---------------------------------- */
+
+.kw-prophets-gate {
+  position: relative;
+  min-height: 72dvh;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding-top: 6dvh;
+  overflow: hidden;
+}
+
+.kw-prophets-doors {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: 54dvh;
+  min-height: 260px;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.kw-prophets-gate-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: min(84vw, 680px);
+  padding: var(--kw-sp-8) var(--kw-sp-4);
+}
+
+.kw-prophets-gate-phrase {
+  margin: 0;
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.35rem, 4vw, 2.1rem);
+  line-height: 2;
+  color: var(--w-ink, #3B2410);
+}
+
+.kw-prophets-gate-enter {
+  margin-top: var(--kw-sp-8);
+  min-width: var(--kw-tap);
+  min-height: var(--kw-tap);
+  padding: var(--kw-sp-3) var(--kw-sp-8);
+  background: var(--w-ivory, var(--kw-ivory));
+  color: var(--w-accent, #9A5B1F);
+  border: 1px solid var(--w-accent, #9A5B1F);
+  border-radius: 999px;
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-md);
+  cursor: pointer;
+}
+
+.kw-prophets-gate-enter:focus-visible {
+  outline: 3px solid var(--w-accent, #9A5B1F);
+  outline-offset: 3px;
+}
+
+/* ---------------------------- Cabinet --------------------------------- */
+
+.kw-prophets-cabinet-wrap {
+  display: grid;
+  gap: var(--kw-sp-4);
+}
+
+.kw-prophets-cabinet {
+  display: grid;
+  gap: var(--kw-sp-3);
+  padding: var(--kw-sp-4);
+  border-radius: var(--kw-radius-lg);
+  background: var(--w-accent, #9A5B1F);
+  box-shadow: var(--kw-shadow-soft);
+  border: 2px solid color-mix(in srgb, var(--w-ink, #3B2410) 60%, transparent);
+}
+
+.kw-prophets-cabinet-top {
+  display: grid;
+  place-items: center;
+  height: 12px;
+}
+
+.kw-prophets-crown {
+  display: block;
+  width: 46%;
+  height: 100%;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--kw-gold, #C9A24B) 70%, var(--w-ink, #3B2410));
+}
+
+.kw-prophets-drawers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--kw-sp-3);
+}
+
+@media (max-width: 560px) {
+  .kw-prophets-drawers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kw-prophets-drawer {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  justify-items: center;
+  align-items: center;
+  gap: var(--kw-sp-1);
+  min-height: 148px;
+  padding: var(--kw-sp-3) var(--kw-sp-2);
+  border-radius: var(--kw-radius-md);
+  border: 1px solid color-mix(in srgb, var(--w-ink, #3B2410) 45%, transparent);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--kw-sand, #E9D8B4) 88%, var(--kw-ivory, #F6EEDC)) 0%, var(--kw-sand, #E9D8B4) 100%);
+  color: var(--w-ink, #3B2410);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--w-ink, #3B2410) 22%, transparent);
+  transition: transform 260ms var(--kw-ease-slow), box-shadow 260ms var(--kw-ease-slow);
+}
+
+.kw-prophets-drawer:hover {
+  transform: translateY(-2px);
+}
+
+.kw-prophets-drawer:focus-visible {
+  outline: 3px solid var(--w-ink, #3B2410);
+  outline-offset: 2px;
+}
+
+.kw-prophets-drawer-paper {
+  position: absolute;
+  inset-inline: 12px;
+  top: -6px;
+  height: 14px;
+  border-radius: 6px 6px 0 0;
+  background: var(--kw-ivory, #F6EEDC);
+  border: 1px solid color-mix(in srgb, var(--w-ink, #3B2410) 30%, transparent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: transform 400ms var(--kw-ease-slow), opacity 400ms var(--kw-ease-slow);
+  pointer-events: none;
+}
+
+.kw-prophets-drawer[data-done="true"] .kw-prophets-drawer-paper {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kw-prophets-drawer-motif {
+  display: block;
+  width: 100%;
+  max-width: 112px;
+}
+
+.kw-prophets-motif {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kw-prophets-drawer-name {
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-md);
+  line-height: 1.5;
+  color: var(--w-ink, #3B2410);
+}
+
+.kw-prophets-drawer-handle {
+  display: block;
+  width: 48px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--kw-gold, #C9A24B);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--w-ink, #3B2410) 35%, transparent);
+}
+
+.kw-prophets-drawer-star {
+  position: absolute;
+  top: var(--kw-sp-2);
+  inset-inline-end: var(--kw-sp-2);
+  color: var(--w-accent, #9A5B1F);
+  font-size: var(--kw-fs-sm);
+}
+
+.kw-prophets-hidden {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kw-sp-3);
+  min-height: var(--kw-tap);
+  padding: var(--kw-sp-2) var(--kw-sp-4);
+  border-radius: var(--kw-radius-md);
+  border: 1px dashed color-mix(in srgb, var(--kw-gold, #C9A24B) 80%, var(--w-ink, #3B2410));
+  background: color-mix(in srgb, var(--w-ink, #3B2410) 75%, var(--w-accent, #9A5B1F));
+  color: var(--kw-ivory, #F6EEDC);
+  font: inherit;
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-sm);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 400ms var(--kw-ease-slow), transform 400ms var(--kw-ease-slow);
+}
+
+.kw-prophets-hidden[data-unlocked="false"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.kw-prophets-hidden[data-unlocked="true"] {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--kw-gold, #C9A24B);
+  color: var(--kw-gold-soft, #E8D3A0);
+}
+
+.kw-prophets-hidden:focus-visible {
+  outline: 3px solid var(--kw-gold, #C9A24B);
+  outline-offset: 3px;
+}
+
+.kw-prophets-hidden-label {
+  font-weight: 700;
+}
+
+.kw-prophets-hidden-key {
+  display: inline-flex;
+}
+
+.kw-prophets-hidden-handle {
+  display: block;
+  width: 40px;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--kw-gold, #C9A24B) 70%, transparent);
+}
+
+.kw-prophets-cabinet-base {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--w-ink, #3B2410) 70%, transparent);
+}
+
+.kw-prophets-note {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+.kw-prophets-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kw-sp-2);
+  padding: var(--kw-sp-2) var(--kw-sp-4);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--w-accent, #9A5B1F) 55%, transparent);
+  font-size: var(--kw-fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------ Card ---------------------------------- */
+
+.kw-prophets-card-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--kw-sp-4);
+  background: color-mix(in srgb, var(--w-ink, #3B2410) 72%, transparent);
+}
+
+.kw-prophets-card {
+  width: min(94vw, 620px);
+  max-height: 90dvh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: var(--kw-sp-6);
+  border-radius: var(--kw-radius-lg);
+  background: var(--kw-ivory, #F6EEDC);
+  color: var(--w-ink, #3B2410);
+  box-shadow: var(--kw-shadow-soft);
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--w-accent, #9A5B1F) 45%, transparent);
+}
+
+.kw-prophets-card:focus {
+  outline: none;
+}
+
+.kw-prophets-card:focus-visible {
+  outline: 3px solid var(--w-accent, #9A5B1F);
+  outline-offset: 2px;
+}
+
+.kw-prophets-card .kw-prophets-card-title {
+  margin: 0 0 var(--kw-sp-3);  font-family: var(--kw-font-title);
+  font-size: clamp(1.5rem, 4.6vw, 2rem);
+  line-height: 1.5;
+  color: var(--w-accent, #9A5B1F);
+}
+
+/* The pulled drawer: three paper-cut layers in depth (signature moment). */
+.kw-prophets-scene {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 400 / 160;
+  border-radius: var(--kw-radius-md);
+  border: 1px solid color-mix(in srgb, var(--w-accent, #9A5B1F) 40%, transparent);
+  background: var(--kw-sand, #E9D8B4);
+  box-shadow: inset 0 6px 0 color-mix(in srgb, var(--w-ink, #3B2410) 22%, transparent);
+  margin-bottom: var(--kw-sp-4);
+}
+
+.kw-prophets-layer-far,
+.kw-prophets-layer-mid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 700ms var(--kw-ease-slow), opacity 700ms var(--kw-ease-slow);
+}
+
+.kw-prophets-layer-mid {
+  transition-delay: 110ms;
+}
+
+.kw-prophets-layer-near {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 6%;
+  margin-inline: auto;
+  width: 30%;
+  max-width: 150px;
+  transition: transform 700ms var(--kw-ease-slow) 220ms, opacity 700ms var(--kw-ease-slow) 220ms;
+}
+
+.kw-prophets-scene[data-pulled="false"] .kw-prophets-layer-far {
+  opacity: 0;
+  transform: translateY(24%) scale(0.92);
+  transition-delay: 0ms;
+}
+
+.kw-prophets-scene[data-pulled="false"] .kw-prophets-layer-mid {
+  opacity: 0;
+  transform: translateY(40%) scale(0.86);
+  transition-delay: 0ms;
+}
+
+.kw-prophets-scene[data-pulled="false"] .kw-prophets-layer-near {
+  opacity: 0;
+  transform: translateY(70%) scale(0.7);
+  transition-delay: 0ms;
+}
+
+/* ----------------------------- Verses --------------------------------- */
+
+.kw-prophets-verses {
+  display: grid;
+  gap: var(--kw-sp-3);
+  text-align: start;
+}
+
+.kw-prophets-verse {
+  margin: 0;
+  padding: var(--kw-sp-3) var(--kw-sp-4);
+  border-radius: var(--kw-radius-md);
+  background: color-mix(in srgb, var(--w-bg-from, #F3E4C6) 60%, var(--kw-ivory, #F6EEDC));
+  border: 1px solid color-mix(in srgb, var(--w-accent, #9A5B1F) 22%, transparent);
+}
+
+.kw-prophets-verse-caption {
+  margin-bottom: var(--kw-sp-1);
+  font-family: var(--kw-font-ui);
+  font-size: 0.9rem;
+  color: var(--w-accent, #9A5B1F);
+  font-weight: 700;
+}
+
+.kw-prophets-verse-text {
+  margin: 0;
+  font-family: var(--kw-font-title);
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  line-height: 2.1;
+  color: var(--w-ink, #3B2410);
+}
+
+/* --------------------------- Hidden note ------------------------------ */
+
+.kw-prophets-hidden-note {
+  margin-top: var(--kw-sp-4);
+  padding: var(--kw-sp-3) var(--kw-sp-4);
+  border-radius: var(--kw-radius-md);
+  border: 1px solid color-mix(in srgb, var(--kw-gold, #C9A24B) 70%, transparent);
+  background: color-mix(in srgb, var(--kw-gold-soft, #E8D3A0) 45%, transparent);
+}
+
+.kw-prophets-hidden-found {
+  margin: 0 0 var(--kw-sp-1);
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-md);
+  color: var(--w-accent, #9A5B1F);
+  font-weight: 700;
+}
+
+.kw-prophets-hidden-explain {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+}
+
+/* ------------------------------ Quiz ---------------------------------- */
+
+.kw-prophets-quiz {
+  margin-top: var(--kw-sp-4);
+  display: grid;
+  gap: var(--kw-sp-3);
+  text-align: start;
+}
+
+.kw-prophets-quiz-prompt {
+  margin: 0;
+  font-size: var(--kw-fs-sm);
+  font-weight: 700;
+  color: var(--w-accent, #9A5B1F);
+}
+
+.kw-prophets-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--kw-sp-2);
+}
+
+.kw-prophets-quiz-option {
+  min-height: var(--kw-tap);
+  padding: var(--kw-sp-2) var(--kw-sp-4);
+  border-radius: var(--kw-radius-md);
+  border: 1.5px solid color-mix(in srgb, var(--w-accent, #9A5B1F) 45%, transparent);
+  background: color-mix(in srgb, var(--kw-ivory, #F6EEDC) 72%, transparent);
+  color: var(--w-ink, #3B2410);
+  font: inherit;
+  font-family: var(--kw-font-title);
+  font-size: var(--kw-fs-sm);
+  cursor: pointer;
+  text-align: center;
+}
+
+.kw-prophets-quiz-option[data-state="correct"] {
+  border-color: var(--kw-emerald, #0F5B4A);
+  background: color-mix(in srgb, var(--kw-emerald, #0F5B4A) 14%, var(--kw-ivory, #F6EEDC));
+}
+
+.kw-prophets-quiz-option[data-state="revealed"] {
+  border-color: var(--kw-gold, #C9A24B);
+  background: color-mix(in srgb, var(--kw-gold, #C9A24B) 18%, var(--kw-ivory, #F6EEDC));
+}
+
+.kw-prophets-quiz-option:focus-visible {
+  outline: 3px solid var(--w-accent, #9A5B1F);
+  outline-offset: 2px;
+}
+
+.kw-prophets-quiz-feedback {
+  margin: 0;
+  min-height: 1.6em;
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+  color: var(--kw-emerald, #0F5B4A);
+}
+
+.kw-prophets-done-note {
+  margin: 0;
+  padding: var(--kw-sp-2) var(--kw-sp-4);
+  border-radius: var(--kw-radius-md);
+  background: color-mix(in srgb, var(--kw-emerald, #0F5B4A) 12%, transparent);
+  font-size: var(--kw-fs-sm);
+  line-height: 1.8;
+}
+
+.kw-prophets-card-attribution {
+  margin: var(--kw-sp-4) 0 0;
+  padding-top: var(--kw-sp-3);
+  border-top: 1px solid color-mix(in srgb, var(--w-accent, #9A5B1F) 25%, transparent);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  opacity: 0.8;
+  text-align: start;
+}
+
+.kw-prophets-card-close {
+  margin-top: var(--kw-sp-5);
+  min-width: var(--kw-tap);
+  min-height: var(--kw-tap);
+  padding: 0 var(--kw-sp-6);
+  border-radius: 999px;
+  border: none;
+  background: var(--w-accent, #9A5B1F);
+  color: var(--kw-ivory, #F6EEDC);
+  font: inherit;
+  font-size: var(--kw-fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kw-prophets-card-close:focus-visible {
+  outline: 3px solid var(--kw-gold, #C9A24B);
+  outline-offset: 3px;
+}
+
+/* --------------------------- Reduced motion --------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-prophets-drawer,
+  .kw-prophets-drawer-paper,
+  .kw-prophets-hidden,
+  .kw-prophets-layer-far,
+  .kw-prophets-layer-mid,
+  .kw-prophets-layer-near {
+    transition: none;
+  }
+}

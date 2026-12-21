@@ -1,73 +1,111 @@
 /**
- * World 02 — قصص الأنبياء للأطفال: «مسار الأنبياء».
- * صفحة عالم مستقلة بهويتها البصرية الخاصة (زمرّدي، فجر، مسار بطاقات مجردة).
- * لا تجسيد لأي شخصية بشرية؛ فقط نص، أيقونات طبيعة، ومسار.
+ * World 05 — قصص الأنبياء للأطفال: «خزانة الحكايات» (K5).
+ *
+ * A wooden cabinet gate over the verse about the stories themselves
+ * (verbatim 12:111), then the story cabinet: seven drawers of the week, each
+ * holding Quranic verses read verbatim from the bundled Tanzil Uthmani-min
+ * corpus with surah names from the governed chapter registry. Pulling a
+ * drawer reveals its paper-cut scene layers in depth (identity signature), and
+ * a quiet comprehension check («عن أي نبي تتحدث هذه الآيات؟») never punishes.
+ * Completing the week's drawers unlocks the hidden drawer (identity surprise),
+ * a ledger fact — never painted ahead.
+ *
+ * Presentation policy (R1): wood, paper layers, places, tools and animals
+ * only — never a figure or an implied presence; the story is in the text.
+ * Progress policy (R3): every number is derived from the real local ledger
+ * (`yra-kids-worlds-progress-v1`); completion is `story.finished` with ref
+ * `drawer:<id>`, awarded once per day through the published economy table.
+ *
+ * D-AUTO-12: this page replaces the former «مسار الأنبياء» path game
+ * composition. The old component files stay on disk untouched; the route path
+ * is unchanged.
  */
-import { useEffect, useState } from "react";
-import { ArrowLeft, BookOpen, Sparkles, Star } from "lucide-react";
-import { Link } from "wouter";
-import { ProphetsPathGame } from "@/visual-golden/components/prophets-kids/ProphetsPathGame";
-import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
+import { useCallback, useState } from "react";
+import { WorldShell } from "@/visual-golden/kids-worlds/core";
+import {
+  progressStore,
+  useKidsProgress,
+} from "@/visual-golden/kids-worlds/core/useKidsProgress";
+import { logEvent } from "@/visual-golden/kids-worlds/core/rewards";
+import { useKidsText } from "@/visual-golden/kids-worlds/core/i18n";
+import { WORLDS } from "@/visual-golden/kids-worlds/core/worlds.config";
+import { CabinetGate } from "@/visual-golden/kids-worlds/prophets/CabinetGate";
+import { DrawerCabinet } from "@/visual-golden/kids-worlds/prophets/DrawerCabinet";
+import { DrawerCard } from "@/visual-golden/kids-worlds/prophets/DrawerCard";
+import { PROPHETS_DRAWERS } from "@/visual-golden/kids-worlds/prophets/prophets-kids.data";
+import { arabicDigits } from "@/visual-golden/kids-worlds/quran/quran-kids.data";
+import prophetsStyles from "@/visual-golden/kids-worlds/prophets/prophets.module.css";
+
+const FINISHED_REF = (drawerId: string) => `drawer:${drawerId}`;
 
 export default function ProphetsKidsPage() {
-  const [completed, setCompleted] = useState(0);
+  const { t, pick } = useKidsText();
+  const world = WORLDS.prophets;
+  const [entered, setEntered] = useState(false);
+  const [openDrawerId, setOpenDrawerId] = useState<string | null>(null);
+  const progress = useKidsProgress();
+  const finished = progress.uniq["story.finished"] ?? [];
+  const completedIds = PROPHETS_DRAWERS.filter((drawer) =>
+    finished.includes(FINISHED_REF(drawer.id)),
+  ).map((drawer) => drawer.id);
+  const hiddenUnlocked = completedIds.length === PROPHETS_DRAWERS.length;
 
-  useEffect(() => {
-    // تُحدث عند كل إكمال عبر callback داخل اللعبة؛ تُحتفظ بعداد بسيط للعرض.
+  const openDrawer = useCallback((drawerId: string) => {
+    setOpenDrawerId(drawerId);
+    logEvent(
+      progressStore,
+      "prophets",
+      drawerId === "hidden" ? "hidden.opened" : "drawer.opened",
+      drawerId,
+    );
+  }, []);
+
+  const handleSolved = useCallback((drawerId: string) => {
+    // The hidden drawer's completion note is a real ledger fact: log it once,
+    // only when every week drawer is actually finished.
+    const ledger = progressStore.get();
+    const refs = new Set(ledger.uniq["story.finished"] ?? []);
+    refs.add(FINISHED_REF(drawerId));
+    const allDone = PROPHETS_DRAWERS.every((drawer) => refs.has(FINISHED_REF(drawer.id)));
+    const alreadyLogged = (ledger.uniq["map.completed"] ?? []).includes("hidden-drawer");
+    if (allDone && !alreadyLogged) {
+      logEvent(progressStore, "prophets", "map.completed", "hidden-drawer");
+    }
   }, []);
 
   return (
-    <section className="min-h-screen bg-gradient-to-b from-[#0b1220] via-[#142130] to-[#0f1a28] text-white dir-rtl">
-      <div className="max-w-5xl mx-auto p-6 md:p-10">
-        {/* Top bar */}
-        <div className="flex items-center gap-3 mb-8">
-          <Link
-            href="/kids"
-            className="inline-flex items-center gap-2 text-slate-300 hover:text-white transition"
-            aria-label="العودة إلى صفحة الأطفال"
+    <WorldShell id="prophets" subtitle={pick(world.tagline, world.taglineEn)}>
+      {!entered ? (
+        <CabinetGate onEnter={() => setEntered(true)} />
+      ) : (
+        <section aria-label={t("prophets.cabinetAria")} data-visual="prophets-kids-cabinet">
+          <DrawerCabinet
+            completed={completedIds}
+            hiddenUnlocked={hiddenUnlocked}
+            onOpen={openDrawer}
+          />
+          <p
+            className={prophetsStyles["kw-prophets-progress"]}
+            dir="rtl"
+            lang="ar"
+            data-kids-prophets-progress="true"
           >
-            <ArrowLeft className="w-5 h-5" />
-            العودة إلى الأطفال
-          </Link>
-        </div>
-
-        {/* Hero */}
-        <div className="flex flex-col items-center gap-6 mb-10">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.45)]">
-            <BookOpen className="w-9 h-9 text-[#0b1220]" />
-          </div>
-          <div className="text-center">
-            <h1 className="text-3xl md:text-5xl font-bold text-emerald-100 tracking-tight leading-tight">
-              مسار الأنبياء
-            </h1>
-            <p className="text-slate-300 text-lg max-w-2xl">
-              افتح بطاقات الأنبياء واحدة واحدة، واقرأ قصصهم من القرآن الكريم،
-              واستخرج العبرة لكل قصة. النص فقط، بلا تجسيد.
-            </p>
-          </div>
-          <div className="flex items-center gap-2 text-sm text-slate-400">
-            <Star className="w-4 h-4 text-emerald-400" />
-            <span>عالم قصص الأنبياء للأطفال • تفاعل باللمس واللوحة</span>
-          </div>
-        </div>
-
-        {/* Section head */}
-        <SectionHead title="مسار الأنبياء" en="Prophets Path" />
-
-        {/* The game */}
-        <ProphetsPathGame onComplete={() => setCompleted((c) => c + 1)} />
-
-        {/* Completion note */}
-        {completed > 0 && (
-          <div className="mt-8 p-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-center">
-            <div className="text-3xl mb-2">🕌</div>
-            <h3 className="text-lg font-bold text-emerald-200 mb-1">
-              أكملت {completed} قصة من مسار الأنبياء
-            </h3>
-            <p className="text-sm text-emerald-300">تقدمك محفوظ على هذا الجهاز.</p>
-          </div>
-        )}
-      </div>
-    </section>
+            {t("prophets.progress", {
+              done: arabicDigits(completedIds.length),
+              total: arabicDigits(PROPHETS_DRAWERS.length),
+            })}
+          </p>
+        </section>
+      )}
+      {openDrawerId !== null ? (
+        <DrawerCard
+          key={openDrawerId}
+          drawerId={openDrawerId}
+          done={openDrawerId !== "hidden" && completedIds.includes(openDrawerId)}
+          onSolved={handleSolved}
+          onClose={() => setOpenDrawerId(null)}
+        />
+      ) : null}
+    </WorldShell>
   );
 }

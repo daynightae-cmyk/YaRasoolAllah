@@ -414,6 +414,29 @@
       "alreadyDone": "You completed this surah before. Read it again calmly.",
       "surpriseAria": "A rare flower bloomed",
       "attributionLabel": "Source"
+    },
+    "prophets": {
+      "gateAria": "The Story Cabinet gate",
+      "enter": "Enter",
+      "cabinetAria": "The Story Cabinet — drawers of the prophets' stories",
+      "cabinetNote": "Each drawer holds ayat of the Quran exactly as they appear in the mushaf, ordered by surah.",
+      "drawerAria": "Drawer {name} — pull to read",
+      "drawerDoneAria": "Drawer {name} — read",
+      "progress": "You opened {done} of {total} drawers",
+      "close": "Close the drawer",
+      "surahLabel": "Surah {name}",
+      "ayahLabel": "Ayah {n}",
+      "attributionLabel": "Source",
+      "layersAria": "Paper-cut scene layers",
+      "quizPrompt": "Which prophet do these ayat speak of?",
+      "quizRight": "Well done! Correct answer",
+      "quizReveal": "How wonderful that you think! The correct answer is: {answer}",
+      "doneNote": "You read this drawer before. You can read it again calmly.",
+      "hiddenName": "The hidden drawer",
+      "hiddenLocked": "A locked hidden drawer — complete the week's drawers to open it",
+      "hiddenReady": "The hidden drawer — pull to read",
+      "hiddenFound": "You found the hidden drawer!",
+      "hiddenNote": "You opened the hidden drawer after reading every drawer of the week."
     }
   }
 }

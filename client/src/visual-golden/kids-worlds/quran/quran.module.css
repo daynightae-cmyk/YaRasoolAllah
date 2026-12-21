@@ -162,7 +162,16 @@
   border: 1px solid color-mix(in srgb, var(--w-accent, #2F7D3A) 45%, transparent);
 }
 
-.kw-quran-card-title {
+.kw-quran-card:focus {
+  outline: none;
+}
+
+.kw-quran-card:focus-visible {
+  outline: 3px solid var(--w-accent, #2F7D3A);
+  outline-offset: 2px;
+}
+
+.kw-quran-card .kw-quran-card-title {
   margin: 0 0 var(--kw-sp-1);
   font-family: var(--kw-font-title);
   font-size: clamp(1.5rem, 4.6vw, 2rem);
