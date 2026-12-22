@@ -1,0 +1,353 @@
+/* «فجر النور» — mihrab entrance ceremony (master doc Ch. 4, splash.svg).
+   Motion is transform / opacity / stroke-dashoffset only. */
+
+.splash {
+  --mh-canvas-w: min(100vw, calc(100dvh * 390 / 844));
+  --mh-canvas-x: calc(50% - var(--mh-canvas-w) / 2);
+  --mh-name-top: calc(50% + (488 / 844 - 0.5) * var(--mh-canvas-w));
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--mh-night-900, #0b1230);
+  color: var(--mh-pearl-50, #fff9ee);
+  font-family: var(--font-ui, "Cairo", system-ui, sans-serif);
+  isolation: isolate;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(27, 42, 99, 0.65), transparent 62%),
+    linear-gradient(180deg, #070b1f 0%, #0b1230 58%, #0e1638 100%);
+}
+
+.speck,
+.speckTeal {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--mh-pearl-50, #fff9ee);
+  opacity: 0.35;
+  transform: translate(-50%, -50%);
+  animation: mhTwinkle 2600ms ease-in-out infinite alternate;
+}
+
+.speckTeal {
+  background: var(--mh-teal-400, #3fd1c4);
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* --- Dawn horizon & glow --- */
+.horizon {
+  opacity: 0;
+  transform-origin: 50% 100%;
+  transform: scaleY(0.72);
+}
+
+.glow {
+  opacity: 0;
+}
+
+.artDawn .horizon {
+  opacity: 1;
+  transform: scaleY(1);
+  transition:
+    opacity 700ms var(--mh-ease-standard, ease),
+    transform 800ms var(--mh-ease-emphasized, ease);
+}
+
+.artDawn .glow {
+  opacity: 1;
+  transition: opacity 900ms var(--mh-ease-standard, ease);
+}
+
+/* --- Star + ornament ring --- */
+.ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: mhRingDraw 900ms var(--mh-ease-standard, ease) 700ms forwards;
+}
+
+.starHalo {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mhHalo 1200ms ease-out 500ms forwards;
+}
+
+.starStroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mhStarDraw 800ms var(--mh-ease-emphasized, ease) 600ms forwards;
+}
+
+.starFill {
+  opacity: 0;
+  animation: mhStarFill 700ms ease-out 1250ms forwards;
+}
+
+.spark {
+  animation: mhSpark 1000ms ease-out forwards;
+}
+
+/* --- Name reveal (mask sweep, right-to-left) --- */
+.name {
+  position: absolute;
+  left: 50%;
+  top: 52.6%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: min(300px, 70vw);
+  padding: 0.35rem 0.5rem;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--font-display, "Amiri", serif);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 8.2vw, 2.55rem);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--mh-pearl-50, #fff9ee);
+  text-shadow: 0 4px 18px rgba(255, 171, 61, 0.35);
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+}
+
+.nameOn {
+  animation: mhNameReveal 1000ms var(--mh-ease-standard, ease) forwards;
+}
+
+/* --- Two arched gates --- */
+.gates {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gateLeft,
+.gateRight {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 480ms var(--mh-ease-emphasized, ease);
+}
+
+.gateLeft {
+  transform-origin: 0% 50%;
+}
+
+.gateRight {
+  transform-origin: 100% 50%;
+}
+
+.gateOpenLeft {
+  transform: translateX(-62%) scaleX(1.04);
+}
+
+.gateOpenRight {
+  transform: translateX(62%) scaleX(1.04);
+}
+
+/* --- Waiting light pulse --- */
+.pulse {
+  position: absolute;
+  left: 195px;
+  top: 300px;
+  width: 216px;
+  height: 216px;
+  margin: -108px 0 0 -108px;
+  border-radius: 50%;
+  border: 1px solid rgba(63, 209, 196, 0.5);
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+
+.pulseOn {
+  animation: mhPulse 2400ms ease-in-out infinite;
+}
+
+/* --- Skip + slow hint --- */
+.controls {
+  position: absolute;
+  inset-inline: 0;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 1.25rem));
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding-inline: 1rem;
+}
+
+.skip {
+  min-width: var(--mh-tap, 48px);
+  min-height: var(--mh-tap, 48px);
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 196, 107, 0.55);
+  background: rgba(18, 28, 69, 0.7);
+  color: var(--mh-pearl-50, #fff9ee);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.skip:hover {
+  background: rgba(255, 196, 107, 0.18);
+}
+
+.skip:focus-visible {
+  outline: none;
+  box-shadow: var(--mh-focus-ring, 0 0 0 3px rgba(63, 209, 196, 0.65));
+}
+
+.slowHint {
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(18, 28, 69, 0.85);
+  border: 1px solid rgba(255, 207, 122, 0.4);
+  color: var(--mh-soft-try, #ffcf7a);
+  font-size: 0.85rem;
+}
+
+/* --- Keyframes --- */
+@keyframes mhTwinkle {
+  from { opacity: 0.25; transform: translate(-50%, -50%) scale(0.85); }
+  to { opacity: 0.9; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+@keyframes mhSpark {
+  0% { opacity: 1; }
+  55% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+@keyframes mhStarDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes mhStarFill {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mhRingDraw {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes mhHalo {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mhNameReveal {
+  from { clip-path: inset(0 100% 0 0); opacity: 1; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+@keyframes mhPulse {
+  0%, 100% { opacity: 0.15; transform: scale(0.92); }
+  50% { opacity: 0.7; transform: scale(1.06); }
+}
+
+/* --- Responsive --- */
+@media (max-height: 700px) {
+  .name {
+    font-size: clamp(1.5rem, 6.4vw, 2.1rem);
+  }
+}
+
+@media (min-width: 900px) {
+  /* On wide screens the composition keeps the exact 390×844 proportions as a
+     centred "phone-canvas" column, and solid night panels cover the rest of
+     the viewport so the two gates read as closing the sides. The name is
+     placed in the same canvas coordinates as the SVG plate (y 460..516). */
+  .art,
+  .gates {
+    left: var(--mh-canvas-x);
+    right: auto;
+    width: var(--mh-canvas-w);
+    transform: none;
+  }
+  .name {
+    left: 50%;
+    top: var(--mh-name-top);
+    width: calc(var(--mh-canvas-w) * 0.77);
+    font-size: clamp(1.9rem, 3.1vw, 2.9rem);
+  }
+  .pulse {
+    left: 50%;
+    top: calc(50% + var(--mh-canvas-w) * (300 / 844 - 0.5));
+    width: calc(var(--mh-canvas-w) * 216 / 390);
+    height: calc(var(--mh-canvas-w) * 216 / 390);
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* --- Reduced motion: a calm static frame, no drifting, no gates swinging --- */
+@media (prefers-reduced-motion: reduce) {
+  .speck,
+  .speckTeal,
+  .spark,
+  .starHalo,
+  .starStroke,
+  .starFill,
+  .ring,
+  .starStroke,
+  .pulseOn {
+    animation: none !important;
+  }
+  .horizon,
+  .glow {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .starHalo,
+  .starFill,
+  .ring {
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .starStroke {
+    stroke-dashoffset: 0 !important;
+  }
+  .spark {
+    opacity: 0 !important;
+  }
+  .name {
+    clip-path: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .gateLeft,
+  .gateRight {
+    transition: none !important;
+    transform: none !important;
+  }
+}

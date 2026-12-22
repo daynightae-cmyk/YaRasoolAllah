@@ -10,6 +10,7 @@ import { PlatformAssistant } from "@/visual-golden/components/assistant/Platform
 import { Spotlight } from "@/visual-golden/components/present/Spotlight";
 import { ContentLanguageNotice } from "./ContentLanguageNotice";
 import { SplashCeremony } from "@/visual-golden/components/ceremony/SplashCeremony";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   DawnThreadSplash,
   isKidsCeremonyPath,
@@ -54,6 +55,35 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [discover, setDiscover] = useState(false);
   const [splashSettled, setSplashSettled] = useState(() => !shouldShowSplash());
+  // Real readiness for the «فجر النور» splash: window load + first paint +
+  // settled fonts + the session check (AuthProvider query) resolved. The
+  // splash never fakes loading and never finishes before the app is usable.
+  const { loading: authLoading } = useAuth();
+  const [splashReady, setSplashReady] = useState(false);
+  useEffect(() => {
+    if (splashReady) return;
+    let cancelled = false;
+    const mark = () => {
+      if (!cancelled) setSplashReady(true);
+    };
+    const afterPaint = () => {
+      const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
+      if (fonts?.ready) fonts.ready.then(mark).catch(mark);
+      else mark();
+    };
+    const run = () => {
+      if (document.readyState === "complete") {
+        requestAnimationFrame(() => requestAnimationFrame(afterPaint));
+      } else {
+        window.addEventListener("load", () => requestAnimationFrame(() => requestAnimationFrame(afterPaint)), { once: true });
+      }
+    };
+    run();
+    return () => {
+      cancelled = true;
+    };
+  }, [splashReady]);
+  const portalSplashReady = splashReady && !authLoading;
   const [pathname] = useLocation();
   // Kids routes get the Dawn Thread ceremony instead of the adult portal
   // ceremony; both share the `yra-splash` session key so they never stack (D-AUTO-4).
@@ -247,7 +277,7 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
         </BodyPortal>
       ) : adultCeremonyActive ? (
         <BodyPortal lockScroll>
-          <SplashCeremony onDone={closeSplash} reducedMotion={reducedMotion} />
+          <SplashCeremony onDone={closeSplash} ready={portalSplashReady} reducedMotion={reducedMotion} />
         </BodyPortal>
       ) : null}
     </div>

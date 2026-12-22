@@ -1,0 +1,204 @@
+/* «لؤلؤة في محراب» — mihrab boot loader (master doc Ch. 5, loader.svg). */
+
+.loader {
+  --mh-canvas-w: min(100vw, calc(100dvh * 390 / 844));
+  position: fixed;
+  inset: 0;
+  z-index: 450;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0b1230;
+  color: var(--mh-pearl-50, #fff9ee);
+  font-family: var(--font-ui, "Cairo", system-ui, sans-serif);
+  transition: opacity 420ms var(--mh-ease-standard, ease);
+}
+
+.loader.opening {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.canvas {
+  position: relative;
+  width: var(--mh-canvas-w);
+  height: calc(var(--mh-canvas-w) * 844 / 390);
+  max-height: 100dvh;
+  aspect-ratio: 390 / 844;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.barFill {
+  transform-origin: 70px 600px;
+  transform-box: view-box;
+  transition: width 200ms linear;
+}
+
+.dotLit {
+  transition: fill 200ms ease, opacity 200ms ease;
+}
+
+.pearl {
+  animation: mhPearlBreath 2400ms ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pearlDone {
+  animation: none;
+}
+
+/* Text in the bottom card: the card occupies canvas y 660..750, i.e.
+   top 78.2%..88.9% of the 390×844 canvas. Using percentages keeps it tied
+   to the SVG card on every viewport. */
+.card {
+  position: absolute;
+  left: 12.8%;
+  right: 12.8%;
+  top: 78.2%;
+  height: 10.66%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  padding: 2.2% 4%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display, "Amiri", serif);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 3.4vw, 1.5rem);
+  line-height: 1.1;
+  color: var(--mh-dawn-400, #ffc46b);
+}
+
+.status {
+  margin: 0;
+  font-size: clamp(0.78rem, 2.6vw, 0.95rem);
+  line-height: 1.3;
+  color: var(--mh-pearl-50, #fff9ee);
+  opacity: 0.92;
+}
+
+.percent {
+  margin: 0;
+  font-size: clamp(0.72rem, 2.3vw, 0.85rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--mh-pearl-200, #f2e6cf);
+}
+
+.track {
+  /* Visually hidden duplicate of the SVG bar; the SVG bar is the graphic. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Notice: error / offline */
+.notice {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: calc(100% + 12px);
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--mh-radius-md, 18px);
+  border: 1px solid rgba(255, 207, 122, 0.45);
+  background: rgba(18, 28, 69, 0.92);
+  color: var(--mh-soft-try, #ffcf7a);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.retry {
+  min-height: var(--mh-tap, 48px);
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 196, 107, 0.6);
+  background: rgba(255, 196, 107, 0.12);
+  color: var(--mh-pearl-50, #fff9ee);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry:hover {
+  background: rgba(255, 196, 107, 0.24);
+}
+
+.retry:focus-visible,
+.loader :focus-visible {
+  outline: none;
+  box-shadow: var(--mh-focus-ring, 0 0 0 3px rgba(63, 209, 196, 0.65));
+}
+
+.tip {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 2.5%;
+  padding: 0.7rem 1rem;
+  border-radius: var(--mh-radius-md, 18px);
+  border: 1px solid rgba(63, 209, 196, 0.35);
+  background: rgba(18, 28, 69, 0.88);
+  text-align: center;
+}
+
+.tip p {
+  margin: 0 0 0.25rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--mh-pearl-50, #fff9ee);
+}
+
+.tip small {
+  color: var(--mh-teal-400, #3fd1c4);
+  font-size: 0.75rem;
+}
+
+@keyframes mhPearlBreath {
+  0%, 100% { transform: scale(0.96); }
+  50% { transform: scale(1.04); }
+}
+
+/* Desktop: the 390×844 canvas is centred by the grid; the night fill comes
+   from the fixed overlay background. */
+@media (min-width: 900px) {
+  .canvas {
+    width: min(92vw, calc(100dvh * 390 / 844));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pearl,
+  .pearlDone {
+    animation: none !important;
+    transform: none !important;
+  }
+  .barFill,
+  .dotLit {
+    transition: none !important;
+  }
+  .loader {
+    transition-duration: 0.01ms !important;
+  }
+}

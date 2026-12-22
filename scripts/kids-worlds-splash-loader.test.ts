@@ -104,8 +104,10 @@ describe("K1 shell integration (D-AUTO-4)", () => {
     assert.match(shell, /const adultCeremonyActive = !kidsCeremony && !splashSettled;/);
   });
 
-  it("keeps the adult portal ceremony untouched for adult routes", () => {
-    assert.match(shell, /<SplashCeremony onDone=\{closeSplash\} reducedMotion=\{reducedMotion\} \/>/);
+  it("keeps the adult portal ceremony mounted for adult routes", () => {
+    // The mihrab rebuild passes the shell's real readiness into the ceremony;
+    // the once-only marker contract is unchanged.
+    assert.match(shell, /<SplashCeremony onDone=\{closeSplash\} ready=\{portalSplashReady\} reducedMotion=\{reducedMotion\} \/>/);
     assert.match(shell, /localStorage\.setItem\(PORTAL_SEEN_KEY, "1"\)/);
   });
 });

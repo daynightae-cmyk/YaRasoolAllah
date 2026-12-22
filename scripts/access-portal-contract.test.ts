@@ -16,7 +16,9 @@ const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 
 const app = read("client/src/App.tsx");
 const shell = read("client/src/visual-golden/components/shell/InstitutionShell.tsx");
-const splash = read("client/src/visual-golden/components/ceremony/SplashCeremony.tsx");
+// The ceremony moved to the mihrab visual system (P4); the old wrapper stays
+// as the stable module boundary the shell imports.
+const splash = read("client/src/visual-golden/components/mihrab/MihrabSplash.tsx");
 const entry = read("client/src/visual-golden/components/entry/SectionEntry3D.tsx");
 const header = read("client/src/visual-golden/components/shell/InstitutionHeader.tsx");
 const accessPage = read("client/src/visual-golden/pages/AccessPage.tsx");

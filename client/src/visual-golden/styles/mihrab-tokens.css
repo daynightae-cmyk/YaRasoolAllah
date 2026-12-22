@@ -1,0 +1,122 @@
+/* ==========================================================================
+   «محراب النور» — Design tokens (master doc Ch. 3.2 + addendum §6)
+   Extends visual-base.css and migration-motion.css; never replaces them.
+   Tokens are prefixed `--mh-*` so they cannot collide with the legacy
+   obsidian / emerald palette used by the rest of the institution.
+   ========================================================================== */
+
+:root {
+  /* ليل المحراب — night of the prayer niche */
+  --mh-night-950: #070b1f;
+  --mh-night-900: #0b1230;
+  --mh-night-800: #121c45;
+  --mh-night-700: #1b2a63;
+
+  /* ضوء الفجر — dawn light */
+  --mh-dawn-300: #ffd9a0;
+  --mh-dawn-400: #ffc46b;
+  --mh-dawn-500: #ffab3d;
+  --mh-gold-600: #e0902a;
+
+  /* فيروزي الزخرفة — ornament teal */
+  --mh-teal-400: #3fd1c4;
+  --mh-teal-600: #14968c;
+
+  /* لؤلؤ النص — pearl text */
+  --mh-pearl-50: #fff9ee;
+  --mh-pearl-200: #f2e6cf;
+  --mh-ink-900: #1a1530;
+
+  /* حالات لطيفة — gentle states. Never a harsh red for a hifz error:
+     a mistake is amber ("try again"), not danger. */
+  --mh-soft-ok: #7fe0a8;
+  --mh-soft-try: #ffcf7a;
+  --mh-soft-note: #a8b8ff;
+
+  /* الأبعاد — spacing & shape (8px grid) */
+  --mh-radius-lg: 28px;
+  --mh-radius-md: 18px;
+  --mh-radius-sm: 12px;
+  --mh-tap: 48px;
+  --mh-gutter: 20px;
+  --mh-space-1: 8px;
+  --mh-space-2: 16px;
+  --mh-space-3: 24px;
+  --mh-space-4: 32px;
+
+  /* الضوء — glow & elevation */
+  --mh-shadow-glow: 0 0 40px rgba(255, 196, 107, 0.35);
+  --mh-shadow-card: 0 18px 48px rgba(2, 6, 18, 0.45);
+  --mh-focus-ring: 0 0 0 3px rgba(63, 209, 196, 0.65);
+
+  /* الحركة — motion (200–400ms, addendum §6) */
+  --mh-ease-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --mh-ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --mh-duration-fast: 200ms;
+  --mh-duration-medium: 320ms;
+  --mh-duration-slow: 600ms;
+
+  /* Contrast-checked pairs on the night surfaces (#0b1230 / #121c45):
+     dawn-400 11.68 / 10.46, dawn-500 9.75 / 8.72, teal-400 9.73 / 8.71,
+     pearl-50 17.52 / 15.68, soft-try 11.63 / 10.42. All ≥ 4.5:1. */
+  --mh-text: var(--mh-pearl-50);
+  --mh-text-muted: #c9d4f5; /* 12.44 on night-900, 11.13 on night-800 */
+  --mh-text-dawn: var(--mh-dawn-400);
+  --mh-text-error: var(--mh-soft-try);
+  --mh-border: rgba(255, 196, 107, 0.28);
+  --mh-border-soft: rgba(255, 249, 238, 0.12);
+}
+
+/* A soft amber "try again" surface used by hifz feedback. */
+.mh-soft-try {
+  color: var(--mh-soft-try);
+  border-color: rgba(255, 207, 122, 0.45);
+  background: rgba(255, 207, 122, 0.1);
+}
+
+.mh-soft-ok {
+  color: var(--mh-soft-ok);
+  border-color: rgba(127, 224, 168, 0.45);
+  background: rgba(127, 224, 168, 0.1);
+}
+
+.mh-soft-note {
+  color: var(--mh-soft-note);
+  border-color: rgba(168, 184, 255, 0.4);
+  background: rgba(168, 184, 255, 0.1);
+}
+
+/* Visible keyboard focus for every mihrab control. */
+.mh-focusable:focus-visible,
+[data-mihrab] :focus-visible {
+  outline: none;
+  box-shadow: var(--mh-focus-ring);
+  border-radius: var(--mh-radius-sm);
+}
+
+/* The mihrab page host: right-to-left by default, night surface, UI font. */
+[data-mihrab] {
+  direction: rtl;
+  color: var(--mh-text);
+  font-family: var(--font-ui);
+}
+
+[data-mihrab] .mh-reading {
+  font-family: var(--font-reading);
+}
+
+[data-mihrab] .mh-display {
+  font-family: var(--font-display);
+}
+
+/* Reduced motion: nothing decorative may keep moving. */
+@media (prefers-reduced-motion: reduce) {
+  [data-mihrab] *,
+  [data-mihrab] *::before,
+  [data-mihrab] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
