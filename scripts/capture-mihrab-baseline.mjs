@@ -40,12 +40,22 @@ try {
     });
     const page = await context.newPage();
     // Entrance ceremony is once per browser; suppress it for inner routes.
+    // `addInitScript` is serialized and executed inside the browser page, so
+    // the browser globals are annotated as `no-undef` for ESLint (Node config).
     await page.addInitScript(() => {
+      /* eslint-disable no-undef */
       try {
-        for (const key of ["yra-entrance-seen", "yra-splash-seen", "yra-ceremony-seen", "yra-onboarding-seen"]) {
+        for (const key of [
+          "yra-portal-seen-v1",
+          "yra-entrance-seen",
+          "yra-splash-seen",
+          "yra-ceremony-seen",
+          "yra-onboarding-seen",
+        ]) {
           window.localStorage.setItem(key, "1");
         }
       } catch { /* ignore */ }
+      /* eslint-enable no-undef */
     });
     for (const route of ROUTES) {
       const id = `${viewport.name}-${route.name}`;
