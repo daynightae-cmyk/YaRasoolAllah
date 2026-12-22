@@ -1,0 +1,127 @@
+[
+  {
+    "id": "mobile-splash",
+    "path": "/",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "يا رسول الله ﷺ",
+    "ms": 12005,
+    "failed": []
+  },
+  {
+    "id": "mobile-home",
+    "path": "/",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "يا رسول الله ﷺ",
+    "ms": 12084,
+    "failed": []
+  },
+  {
+    "id": "mobile-quran",
+    "path": "/quran",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "",
+    "ms": 58048,
+    "failed": []
+  },
+  {
+    "id": "mobile-quran-audio",
+    "path": "/quran-audio",
+    "status": null,
+    "error": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3039/quran-audio\", waiting until \"domcontentloaded\"\u001b[22m\n",
+    "ms": 45112,
+    "failed": []
+  },
+  {
+    "id": "mobile-audio",
+    "path": "/audio",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "عالم من التلاوة والصوت",
+    "ms": 65072,
+    "failed": []
+  },
+  {
+    "id": "mobile-daily",
+    "path": "/daily",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "",
+    "ms": 46359,
+    "failed": []
+  },
+  {
+    "id": "mobile-prayer-guide",
+    "path": "/prayer-guide",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "خريطة عملية لخطوات الصلاة",
+    "ms": 19554,
+    "failed": []
+  },
+  {
+    "id": "desktop-splash",
+    "path": "/",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "يا رسول الله ﷺ",
+    "ms": 10450,
+    "failed": []
+  },
+  {
+    "id": "desktop-home",
+    "path": "/",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "يا رسول الله ﷺ",
+    "ms": 14066,
+    "failed": []
+  },
+  {
+    "id": "desktop-quran",
+    "path": "/quran",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "القرآن الكريم",
+    "ms": 13045,
+    "failed": []
+  },
+  {
+    "id": "desktop-quran-audio",
+    "path": "/quran-audio",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "عالم من التلاوة والصوت",
+    "ms": 10003,
+    "failed": []
+  },
+  {
+    "id": "desktop-audio",
+    "path": "/audio",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "عالم من التلاوة والصوت",
+    "ms": 17140,
+    "failed": []
+  },
+  {
+    "id": "desktop-daily",
+    "path": "/daily",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "الهداية اليومية والعبادة",
+    "ms": 9794,
+    "failed": []
+  },
+  {
+    "id": "desktop-prayer-guide",
+    "path": "/prayer-guide",
+    "status": 200,
+    "title": "يا رسول الله ﷺ",
+    "h1": "خريطة عملية لخطوات الصلاة",
+    "ms": 7298,
+    "failed": []
+  }
+]
