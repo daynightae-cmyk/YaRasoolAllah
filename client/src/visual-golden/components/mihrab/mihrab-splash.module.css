@@ -1,5 +1,6 @@
-/* «اقرأ» — النور الأول — mihrab entrance ceremony (master doc Ch. 4,
-   splash.svg scale). Motion is transform / opacity / stroke-dashoffset only. */
+/* «فجر النور» — Dawn of Light — exclusive mihrab entrance ceremony
+   (master doc Ch. 4, replaces the rejected «اقرأ» variant).
+   Motion is transform / opacity / stroke-dashoffset only. */
 
 .splash {
   /* The composition keeps the exact 390×844 phone-canvas proportions as a
@@ -9,7 +10,7 @@
   --mh-canvas-w: min(100vw, calc(100dvh * 390 / 844));
   --mh-canvas-h: calc(var(--mh-canvas-w) * 844 / 390);
   --mh-canvas-x: calc(50% - var(--mh-canvas-w) / 2);
-  --mh-word-top: calc(var(--mh-canvas-h) * 430 / 844);
+  --mh-star-top: calc(var(--mh-canvas-h) * 430 / 844);
   --mh-light-top: calc(var(--mh-canvas-h) * 360 / 844);
   position: fixed;
   inset: 0;
@@ -34,7 +35,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 40%, rgba(27, 42, 99, 0.65), transparent 62%),
+    radial-gradient(ellipse at 50% 42%, rgba(27, 42, 99, 0.7), transparent 62%),
     linear-gradient(180deg, #070b1f 0%, #0b1230 58%, #0e1638 100%);
 }
 
@@ -86,7 +87,7 @@
   transition: opacity 900ms var(--mh-ease-standard, ease);
 }
 
-/* --- The light of Ḥirāʾ: halo + ornament arc --- */
+/* --- The first-born point of light: halo + spark --- */
 .lightHalo {
   opacity: 0;
   transform-box: fill-box;
@@ -94,48 +95,44 @@
   animation: mhHalo 1200ms ease-out 620ms forwards;
 }
 
-.arc {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0;
-  animation: mhArcDraw 900ms var(--mh-ease-standard, ease) 1450ms forwards;
-}
-
 .spark {
   animation: mhSpark 1000ms ease-out forwards;
 }
 
-/* --- «اقرأ» reveal (mask sweep, right-to-left, as it was revealed) --- */
-.name {
-  position: absolute;
-  left: 50%;
-  top: var(--mh-word-top, 51%);
-  transform: translate(-50%, -50%);
-  margin: 0;
-  width: min(300px, 70vw);
-  padding: 0.35rem 0.5rem;
-  text-align: center;
-  white-space: nowrap;
-  font-family: var(--font-display, "Amiri", serif);
-  font-weight: 700;
-  font-size: clamp(3rem, 16vw, 5rem);
-  line-height: 1.35;
-  letter-spacing: 0.02em;
-  color: var(--mh-pearl-50, #fff9ee);
-  text-shadow: 0 4px 18px rgba(255, 171, 61, 0.35);
-  /* RTL inscription: revealed from the RIGHT edge leftward, the way the
-     first letters of the revelation appeared (ا then ق then ر then ء). */
-  clip-path: inset(0 0 0 100%);
+/* --- Rub el Hizb: eight-pointed star, stroke-drawn and slowly rotating --- */
+.starGlow {
   opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mhStarGlow 1400ms ease-out 1400ms forwards;
 }
 
-.nameOn {
-  animation: mhNameReveal 1000ms var(--mh-ease-standard, ease) forwards;
+.starGroup {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mhStarRotate 48000ms linear infinite;
 }
 
-/* The word's quiet plate fades in together with the word. */
-.plate {
-  transition: opacity 700ms var(--mh-ease-standard, ease);
+.starPath {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  /* Slow, fluid stroke-draw of the two overlapping squares, completing before
+     the dawn horizon rises and the gates open. */
+  animation: mhStarDraw 800ms var(--mh-ease-standard, ease) 1400ms forwards;
+}
+
+.starPathB {
+  animation-delay: 1500ms;
+}
+
+.outerRing {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    mhRingFade 1200ms ease-out 1500ms forwards,
+    mhRingRotate 36000ms linear infinite;
 }
 
 /* --- Two arched gates --- */
@@ -252,15 +249,29 @@
   to { opacity: 1; transform: scale(1); }
 }
 
-@keyframes mhArcDraw {
+@keyframes mhStarGlow {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mhStarDraw {
   from { stroke-dashoffset: 1; opacity: 0; }
   to { stroke-dashoffset: 0; opacity: 1; }
 }
 
-/* RTL mask sweep: the word inscribes itself right-to-left (ا first). */
-@keyframes mhNameReveal {
-  from { clip-path: inset(0 0 0 100%); opacity: 1; }
-  to { clip-path: inset(0 0 0 0); opacity: 1; }
+@keyframes mhStarRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mhRingFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mhRingRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
 }
 
 @keyframes mhPulse {
@@ -269,29 +280,17 @@
 }
 
 /* --- Responsive --- */
-@media (max-height: 700px) {
-  .name {
-    font-size: clamp(2.4rem, 12vw, 3.6rem);
-  }
-}
-
 @media (min-width: 900px) {
   /* On wide screens the composition keeps the exact 390×844 proportions as a
      centred "phone-canvas" column, and solid night panels cover the rest of
      the viewport so the two gates read as closing the sides. Overlays sit on
-     the same canvas coordinates as the SVG (word centre y≈430, light y=360). */
+     the same canvas coordinates as the SVG (star centre y≈430, light y=360). */
   .art,
   .gates {
     left: var(--mh-canvas-x);
     right: auto;
     width: var(--mh-canvas-w);
     transform: none;
-  }
-  .name {
-    left: 50%;
-    top: var(--mh-word-top);
-    width: calc(var(--mh-canvas-w) * 0.77);
-    font-size: clamp(2.8rem, 4.6vw, 4.2rem);
   }
   .pulse {
     left: 50%;
@@ -309,7 +308,10 @@
   .speckTeal,
   .spark,
   .lightHalo,
-  .arc,
+  .starGlow,
+  .starGroup,
+  .starPath,
+  .outerRing,
   .pulseOn {
     animation: none !important;
   }
@@ -320,20 +322,14 @@
     transition: none !important;
   }
   .lightHalo,
-  .arc {
+  .starGlow,
+  .starPath,
+  .outerRing {
     opacity: 1 !important;
     stroke-dashoffset: 0 !important;
   }
   .spark {
     opacity: 0 !important;
-  }
-  .name {
-    clip-path: none !important;
-    opacity: 1 !important;
-    animation: none !important;
-  }
-  .plate {
-    transition: none !important;
   }
   .gateLeft,
   .gateRight {

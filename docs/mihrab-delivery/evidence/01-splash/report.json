@@ -1,0 +1,15 @@
+{
+  "base": "http://127.0.0.1:3039",
+  "batch": "01-splash",
+  "cases": [
+    {
+      "name": "splash-390-khatam",
+      "path": "/?ceremony=1",
+      "viewport": "390x844",
+      "reducedMotion": "no-preference",
+      "splashPresentAtCapture": true,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\01-splash\\splash-390-khatam.png"
+    }
+  ]
+}

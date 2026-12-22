@@ -270,7 +270,9 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
       <MobileNav />
       <DiscoveryPalette open={discover} onClose={() => setDiscover(false)} />
       <ShellDrawer />
-      <PlatformAssistant />
+      {/* The companion never overlaps an entrance ceremony: the splash must
+          remain an exclusive, uninterrupted light scene. */}
+      {!ceremonyActive ? <PlatformAssistant /> : null}
       {kidsCeremonyActive ? (
         <BodyPortal lockScroll>
           <DawnThreadSplash appReady={kidsAppReady} onDone={closeKidsSplash} />

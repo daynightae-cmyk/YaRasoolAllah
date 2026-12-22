@@ -32,7 +32,7 @@ const shell = read("client/src/visual-golden/components/shell/InstitutionShell.t
 const app = read("client/src/App.tsx");
 const bootProgress = read("client/src/visual-golden/lib/boot-progress.ts");
 
-describe("Mihrab splash «اقرأ» — النور الأول", () => {
+describe("Mihrab splash «فجر النور» — Dawn of Light", () => {
   it("is a named dialog with no second top-level heading", () => {
     assert.match(splash, /role="dialog"/);
     assert.match(splash, /aria-modal="true"/);
@@ -44,7 +44,7 @@ describe("Mihrab splash «اقرأ» — النور الأول", () => {
 
   it("keeps the choreography within 2.8s and is skippable", () => {
     assert.match(splash, /\{ phase: "light", at: 600 \}/);
-    assert.match(splash, /\{ phase: "word", at: 1400 \}/);
+    assert.match(splash, /\{ phase: "star", at: 1400 \}/);
     assert.match(splash, /\{ phase: "dawn", at: 2000 \}/);
     assert.match(splash, /\{ phase: "open", at: 2500 \}/);
     assert.match(splash, /const OPEN_HOLD_MS = 480/);
@@ -74,27 +74,26 @@ describe("Mihrab splash «اقرأ» — النور الأول", () => {
     assert.doesNotMatch(splash, /<video\b|<audio\b|new Audio|\.play\(/);
     const jsx = splash.slice(splash.indexOf("return ("));
     assert.doesNotMatch(jsx, /silhouette|person|face|figure|human/i);
-    // Geometry of «اقرأ» — النور الأول: the ornament arc over the word, the
-    // quiet plate behind it, the horizon and the two mihrab gates below.
-    assert.match(splash, /const ORNAMENT_ARC = "M75 330Q195 264 315 330"/);
-    assert.match(jsx, /d=\{ORNAMENT_ARC\}/);
-    assert.match(splash, /const IQRA = "اقرأ"/);
-    assert.match(jsx, /\{\s*IQRA\s*\}/);
-    // The plate is centred on the word: y=430 in the 390×844 canvas.
-    assert.match(jsx, /y="386"/);
-    assert.match(jsx, /height="88"/);
-    assert.match(jsx, /rx="16"/);
+    // The exclusive «فجر النور» concept replaces the rejected «اقرأ»
+    // word-inscription entirely: pure light, geometry, horizon, two gates.
+    assert.doesNotMatch(splashCss, /clip-path: inset\(0 0 0 100%\)/);
+    assert.doesNotMatch(splash, /const IQRA/);
+    assert.doesNotMatch(splash, /const ORNAMENT_ARC/);
+    // Rub el Hizb — two overlapping squares forming the eight-pointed star
+    // centred at 195,430, drawing itself slowly, plus the horizon and the two
+    // mihrab gates from splash.svg.
+    assert.match(splash, /const STAR_SQUARE_A = "M131 366H259V494H131Z"/);
+    assert.match(splash, /const STAR_SQUARE_B = "M195 339\.5L290\.5 430L195 520\.5L99\.5 430Z"/);
+    assert.match(jsx, /d=\{STAR_SQUARE_A\}/);
+    assert.match(jsx, /d=\{STAR_SQUARE_B\}/);
     assert.match(jsx, /M0 640Q195 560 390 640V844H0z/);
     assert.match(jsx, /a60\.0 60\.0 0 0 1 120 0V844z/);
     assert.match(splashCss, /@keyframes mhHalo/);
-    assert.match(splashCss, /@keyframes mhArcDraw/);
-    assert.match(splashCss, /@keyframes mhNameReveal/);
+    assert.match(splashCss, /@keyframes mhStarDraw/);
+    assert.match(splashCss, /@keyframes mhStarRotate/);
+    assert.match(splashCss, /@keyframes mhRingRotate/);
     assert.match(splashCss, /@keyframes mhPulse/);
-    assert.match(splashCss, /\.plate \{/);
-    // RTL inscription: the word is revealed from the right edge leftward, so
-    // the hamza-letter ا appears first exactly as revealed. The LTR sweep
-    // (inset(0 100% 0 0)) must never come back.
-    assert.match(splashCss, /clip-path: inset\(0 0 0 100%\)/);
+    assert.match(splashCss, /\.starPath \{/);
     assert.doesNotMatch(splashCss, /inset\(0 100% 0 0\)/);
   });
 

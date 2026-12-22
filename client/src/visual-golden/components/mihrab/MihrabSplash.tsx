@@ -2,18 +2,23 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./mihrab-splash.module.css";
 
 /**
- * «اقرأ» — النور الأول — the mihrab entrance ceremony (master doc Ch. 4,
- * redesigned after owner review; replaces the «فجر النور» star ceremony).
+ * «فجر النور» — Dawn of Light — the exclusive mihrab entrance ceremony
+ * (master doc Ch. 4, exclusive redesign after owner rejection of «اقرأ»).
  *
- * The concept is the first revelation itself: in the darkness of the night of
- * Ḥirāʾ a single point of light is born, the first revealed word «اقرأ» is
- * inscribed with light — right to left, exactly as it was revealed — the dawn
- * of prophethood rises over the horizon, and the two gates of the mihrab open
- * onto the application. No created being is depicted: only night, light and
- * the word.
+ * The concept: a slow, fluid, unconventional light-journey through geometric
+ * ornamentation. No word-inscription, no card/rectangle aesthetic. Instead:
+ *   0.0s: Deep night sky, twinkling stars
+ *   0.6s: A single point of light is born at center
+ *   1.4s: An eight-pointed geometric star unfolds and rotates slowly
+ *   2.0s: The dawn horizon rises from below, golden light blooms
+ *   2.5s: Two mihrab arches swing open revealing the application
+ *
+ * This replaces the rejected «اقرأ» variant entirely. The experience is meant
+ * to feel like watching dawn break over ancient geometry — slow, fluid,
+ * meditative. No text overlay except the small skip control.
  *
  * Choreography (≤ 2.8s, skippable at any moment):
- *   night → light is born → «اقرأ» inscribes → dawn rises → gates open → done
+ *   night → light born → geometric star unfolds → dawn rises → gates open → done
  *
  * It never invents loading: `ready` is the real readiness signal from the app
  * (fonts, auth session check, first paint). When the app is ready earlier the
@@ -24,12 +29,12 @@ import styles from "./mihrab-splash.module.css";
  * and the portal marker); `?ceremony=1` replays it on purpose.
  */
 
-type Phase = "night" | "light" | "word" | "dawn" | "open";
+type Phase = "night" | "light" | "star" | "dawn" | "open";
 
 /** Natural beat of each phase in ms (0..2600 + 480 exit ≈ 2.8s max). */
 const STEPS: { phase: Phase; at: number }[] = [
   { phase: "light", at: 600 },
-  { phase: "word", at: 1400 },
+  { phase: "star", at: 1400 },
   { phase: "dawn", at: 2000 },
   { phase: "open", at: 2500 },
 ];
@@ -46,11 +51,12 @@ interface Props {
   reducedMotion?: boolean;
 }
 
-/** The first revealed word — Surah Al-ʿAlaq 96:1, from Cave Ḥirāʾ. */
-const IQRA = "اقرأ";
-
-/** Ornamental arc above the word: M75 330 Q195 264 315 330 (splash.svg scale). */
-const ORNAMENT_ARC = "M75 330Q195 264 315 330";
+/** Rub el Hizb — the classical eight-pointed geometric star formed by two
+ *  overlapping squares of equal side (s=128), one rotated 45°. Centered at
+ *  195,430 in the 390×844 canvas. Pure procedural geometry: no text, no
+ *  created being, no depiction. */
+const STAR_SQUARE_A = "M131 366H259V494H131Z";
+const STAR_SQUARE_B = "M195 339.5L290.5 430L195 520.5L99.5 430Z";
 
 /** Deterministic star field (12 gold + 4 teal specks), no random values. */
 const SKY_STARS: { x: number; y: number; r: number; delay: number; teal?: boolean }[] = [
@@ -126,9 +132,8 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
   const dataPhase = reduced ? "static" : phase;
   const compact = phase === "open" || phase === "dawn";
   const lightShown = phase !== "night";
-  const wordShown = phase === "word" || compact;
-  const ornamentShown = phase === "word" || compact;
-  const wordPlate = wordShown || ornamentShown;
+  const starShown = phase === "star" || compact;
+  const dawnShown = compact;
 
   return (
     <div
@@ -158,9 +163,9 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
           ))}
         </div>
 
-        {/* The dawn horizon: strokes in during the dawn phase. */}
+        {/* Main SVG composition: night sky, light, geometric star, dawn horizon */}
         <svg
-          className={`${styles.art} ${compact ? styles.artDawn : ""}`}
+          className={`${styles.art} ${dawnShown ? styles.artDawn : ""}`}
           viewBox="0 0 390 844"
           preserveAspectRatio="xMidYMax meet"
           aria-hidden="true"
@@ -178,6 +183,10 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
             <radialGradient id="mhSplashLightGlow" cx="0.5" cy="0.5" r="0.5">
               <stop offset="0" stopColor="#ffc46b" stopOpacity="0.55" />
               <stop offset="1" stopColor="#ffc46b" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="mhSplashStarGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stopColor="#3fd1c4" stopOpacity="0.4" />
+              <stop offset="1" stopColor="#3fd1c4" stopOpacity="0" />
             </radialGradient>
           </defs>
 
@@ -201,17 +210,7 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
             strokeOpacity="0.35"
           />
 
-          {/* Ornamental arc drawn above the word (teal, splash.svg scale). */}
-          <path
-            className={styles.arc}
-            d={ORNAMENT_ARC}
-            fill="none"
-            stroke="#3fd1c4"
-            strokeWidth="2"
-            pathLength={1}
-          />
-
-          {/* The light of Ḥirāʾ: a halo blooms around the first-born point. */}
+          {/* The light of dawn: a halo blooms around the first-born point. */}
           <circle
             className={styles.lightHalo}
             cx="195"
@@ -219,7 +218,7 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
             r="96"
             fill="url(#mhSplashLightGlow)"
           />
-          {/* The single point of light, then it unfolds into the word. */}
+          {/* The single point of light, then it unfolds into the star. */}
           <circle
             className={styles.spark}
             cx="195"
@@ -229,33 +228,49 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
             opacity={lightShown ? 0 : 1}
           />
 
-          {/* The word's quiet plate: centred on the word (y=430 in the
-              390×844 canvas) → x75 y386 w240 h88 rx16. */}
-          <rect
-            className={styles.plate}
-            x="75"
-            y="386"
-            width="240"
-            height="88"
-            rx="16"
-            fill="rgba(18, 28, 69, 0.55)"
-            stroke="#ffc46b"
-            strokeOpacity="0.5"
-            opacity={wordPlate ? 1 : 0}
+          {/* Eight-pointed geometric star unfolds during "star" phase */}
+          <circle
+            className={styles.starGlow}
+            cx="195"
+            cy="430"
+            r="110"
+            fill="url(#mhSplashStarGlow)"
+          />
+          <g className={styles.starGroup}>
+            <path
+              className={styles.starPath}
+              d={STAR_SQUARE_A}
+              fill="none"
+              stroke="#3fd1c4"
+              strokeWidth="2.5"
+              strokeLinejoin="round"
+              pathLength={1}
+            />
+            <path
+              className={`${styles.starPath} ${styles.starPathB}`}
+              d={STAR_SQUARE_B}
+              fill="none"
+              stroke="#ffc46b"
+              strokeWidth="2.5"
+              strokeLinejoin="round"
+              pathLength={1}
+            />
+          </g>
+
+          {/* Slowly rotating outer ring (teal) */}
+          <circle
+            className={styles.outerRing}
+            cx="195"
+            cy="430"
+            r="140"
+            fill="none"
+            stroke="#3fd1c4"
+            strokeWidth="1.5"
+            strokeOpacity="0.4"
+            strokeDasharray="4 8"
+            pathLength={1}
           />
         </svg>
-
-        {/* The first revealed word: a mask sweeps right-to-left across the
-            real text (RTL), so «اقرأ» appears as if inscribed by light. It is
-            a paragraph element, never a document heading, so the page
-            underneath keeps its single heading. */}
-        <p
-          className={`${styles.name} ${wordShown ? styles.nameOn : ""}`}
-          dir="rtl"
-          lang="ar"
-        >
-          {IQRA}
-        </p>
 
         {/* The two arched gates from splash.svg. They swing outward once the
             scene reaches the open phase, revealing the page underneath. */}
