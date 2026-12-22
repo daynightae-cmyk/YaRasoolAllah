@@ -1,24 +1,17 @@
-/* «فجر النور» — Dawn of Light — exclusive mihrab entrance ceremony
-   (master doc Ch. 4, replaces the rejected «اقرأ» variant).
-   Motion is transform / opacity / stroke-dashoffset only. */
+/* «قبة النور» — Dome of Light — exclusive mihrab entrance ceremony.
+   The camera looks up into a muqarnas dome: a lantern ignites beneath the
+   oculus, light climbs the rings cell by cell, then the oculus floods the
+   dome and the light-sea dissolves into the application.
+   Motion is transform / opacity only. Replaces the retired «فجر النور». */
 
 .splash {
-  /* The composition keeps the exact 390×844 phone-canvas proportions as a
-     centred column; canvas-relative positions are derived from canvas height
-     (dimensionally valid: fraction × a length), so overlays land on the same
-     SVG coordinates on any viewport. */
-  --mh-canvas-w: min(100vw, calc(100dvh * 390 / 844));
-  --mh-canvas-h: calc(var(--mh-canvas-w) * 844 / 390);
-  --mh-canvas-x: calc(50% - var(--mh-canvas-w) / 2);
-  --mh-star-top: calc(var(--mh-canvas-h) * 430 / 844);
-  --mh-light-top: calc(var(--mh-canvas-h) * 360 / 844);
   position: fixed;
   inset: 0;
   z-index: 400;
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: var(--mh-night-900, #0b1230);
+  background: var(--mh-night-950, #070b1f);
   color: var(--mh-pearl-50, #fff9ee);
   font-family: var(--font-ui, "Cairo", system-ui, sans-serif);
   isolation: isolate;
@@ -31,30 +24,6 @@
   place-items: center;
 }
 
-.sky {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 42%, rgba(27, 42, 99, 0.7), transparent 62%),
-    linear-gradient(180deg, #070b1f 0%, #0b1230 58%, #0e1638 100%);
-}
-
-.speck,
-.speckTeal {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--mh-pearl-50, #fff9ee);
-  opacity: 0.35;
-  transform: translate(-50%, -50%);
-  animation: mhTwinkle 2600ms ease-in-out infinite alternate;
-}
-
-.speckTeal {
-  background: var(--mh-teal-400, #3fd1c4);
-}
-
 .art {
   position: absolute;
   inset: 0;
@@ -63,127 +32,81 @@
   max-width: none;
 }
 
-/* --- Dawn horizon & glow --- */
-.horizon {
-  opacity: 0;
-  transform-origin: 50% 100%;
-  transform: scaleY(0.72);
+/* --- Muqarnas cells: dim by night, lit ring by ring as the light climbs --- */
+.cell {
+  opacity: 0.2;
+  transition: opacity 600ms var(--mh-ease-standard, ease);
 }
 
-.glow {
-  opacity: 0;
+.splash[data-phase="climb"] .cell,
+.splash[data-phase="bloom"] .cell {
+  animation: mhCellLight 900ms var(--mh-ease-standard, ease) both;
+  animation-delay: var(--mh-cell-delay, 0ms);
 }
 
-.artDawn .horizon {
+/* --- The lantern: descends from the oculus, ember breathing --- */
+.lantern {
+  opacity: 0;
+  transform: translateY(-110px);
+  transition:
+    opacity 640ms var(--mh-ease-standard, ease),
+    transform 860ms var(--mh-ease-emphasized, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.lanternOn {
   opacity: 1;
-  transform: scaleY(1);
+  transform: translateY(0);
+}
+
+.emberHalo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mhEmber 2200ms ease-in-out infinite;
+}
+
+/* --- Oculus bloom: light pours down like liquid gold --- */
+.bloom {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.72);
   transition:
     opacity 700ms var(--mh-ease-standard, ease),
-    transform 800ms var(--mh-ease-emphasized, ease);
+    transform 900ms var(--mh-ease-emphasized, ease);
 }
 
-.artDawn .glow {
+.bloomOn {
   opacity: 1;
-  transition: opacity 900ms var(--mh-ease-standard, ease);
+  transform: scale(1);
 }
 
-/* --- The first-born point of light: halo + spark --- */
-.lightHalo {
+/* --- Light column from the oculus during the climb --- */
+.pour {
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mhHalo 1200ms ease-out 620ms forwards;
+  transition: opacity 800ms var(--mh-ease-standard, ease);
 }
 
-.spark {
-  animation: mhSpark 1000ms ease-out forwards;
+.pourOn {
+  opacity: 1;
 }
 
-/* --- Rub el Hizb: eight-pointed star, stroke-drawn and slowly rotating --- */
-.starGlow {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mhStarGlow 1400ms ease-out 1400ms forwards;
-}
-
-.starGroup {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mhStarRotate 48000ms linear infinite;
-}
-
-.starPath {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0;
-  /* Slow, fluid stroke-draw of the two overlapping squares, completing before
-     the dawn horizon rises and the gates open. */
-  animation: mhStarDraw 800ms var(--mh-ease-standard, ease) 1400ms forwards;
-}
-
-.starPathB {
-  animation-delay: 1500ms;
-}
-
-.outerRing {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation:
-    mhRingFade 1200ms ease-out 1500ms forwards,
-    mhRingRotate 36000ms linear infinite;
-}
-
-/* --- Two arched gates --- */
-.gates {
+/* --- Light-sea dissolve: the dome floods, then the page shows --- */
+.lightSea {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
-}
-
-.gateLeft,
-.gateRight {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 480ms var(--mh-ease-emphasized, ease);
-}
-
-.gateLeft {
-  transform-origin: 0% 50%;
-}
-
-.gateRight {
-  transform-origin: 100% 50%;
-}
-
-.gateOpenLeft {
-  transform: translateX(-62%) scaleX(1.04);
-}
-
-.gateOpenRight {
-  transform: translateX(62%) scaleX(1.04);
-}
-
-/* --- Waiting light pulse --- */
-.pulse {
-  position: absolute;
-  left: 50%;
-  top: var(--mh-light-top, 43%);
-  width: 216px;
-  height: 216px;
-  margin: -108px 0 0 -108px;
-  border-radius: 50%;
-  border: 1px solid rgba(63, 209, 196, 0.5);
   opacity: 0;
-  transform: scale(0.9);
-  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 41%,
+    #fff9ee 0%,
+    #ffd9a0 34%,
+    rgba(255, 171, 61, 0.7) 58%,
+    rgba(255, 171, 61, 0) 78%
+  );
 }
 
-.pulseOn {
-  animation: mhPulse 2400ms ease-in-out infinite;
+.seaRise {
+  animation: mhSeaRise 420ms ease-in forwards;
 }
 
 /* --- Skip + slow hint --- */
@@ -233,107 +156,64 @@
 }
 
 /* --- Keyframes --- */
-@keyframes mhTwinkle {
-  from { opacity: 0.25; transform: translate(-50%, -50%) scale(0.85); }
-  to { opacity: 0.9; transform: translate(-50%, -50%) scale(1.15); }
-}
-
-@keyframes mhSpark {
-  0% { opacity: 1; }
-  55% { opacity: 0.9; }
-  100% { opacity: 0; }
-}
-
-@keyframes mhHalo {
-  from { opacity: 0; transform: scale(0.6); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes mhStarGlow {
-  from { opacity: 0; transform: scale(0.85); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes mhStarDraw {
-  from { stroke-dashoffset: 1; opacity: 0; }
-  to { stroke-dashoffset: 0; opacity: 1; }
-}
-
-@keyframes mhStarRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes mhRingFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes mhRingRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
-}
-
-@keyframes mhPulse {
-  0%, 100% { opacity: 0.15; transform: scale(0.92); }
-  50% { opacity: 0.7; transform: scale(1.06); }
-}
-
-/* --- Responsive --- */
-@media (min-width: 900px) {
-  /* On wide screens the composition keeps the exact 390×844 proportions as a
-     centred "phone-canvas" column, and solid night panels cover the rest of
-     the viewport so the two gates read as closing the sides. Overlays sit on
-     the same canvas coordinates as the SVG (star centre y≈430, light y=360). */
-  .art,
-  .gates {
-    left: var(--mh-canvas-x);
-    right: auto;
-    width: var(--mh-canvas-w);
-    transform: none;
+@keyframes mhCellLight {
+  0% {
+    opacity: 0.2;
   }
-  .pulse {
-    left: 50%;
-    top: var(--mh-light-top);
-    width: calc(var(--mh-canvas-w) * 216 / 390);
-    height: calc(var(--mh-canvas-w) * 216 / 390);
-    margin: 0;
-    transform: translate(-50%, -50%);
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.92;
   }
 }
 
-/* --- Reduced motion: a calm static frame, no drifting, no gates swinging --- */
+@keyframes mhEmber {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes mhSeaRise {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --- Reduced motion: a calm static dome, no climbing, no dissolve --- */
 @media (prefers-reduced-motion: reduce) {
-  .speck,
-  .speckTeal,
-  .spark,
-  .lightHalo,
-  .starGlow,
-  .starGroup,
-  .starPath,
-  .outerRing,
-  .pulseOn {
+  .cell,
+  .emberHalo,
+  .lightSea {
     animation: none !important;
-  }
-  .horizon,
-  .glow {
-    opacity: 1 !important;
-    transform: none !important;
     transition: none !important;
   }
-  .lightHalo,
-  .starGlow,
-  .starPath,
-  .outerRing {
-    opacity: 1 !important;
-    stroke-dashoffset: 0 !important;
-  }
-  .spark {
-    opacity: 0 !important;
-  }
-  .gateLeft,
-  .gateRight {
+  .lantern,
+  .bloom,
+  .pour {
     transition: none !important;
+  }
+  .cell {
+    opacity: 0.75 !important;
+  }
+  .lantern {
+    opacity: 1 !important;
     transform: none !important;
+  }
+  .bloom {
+    opacity: 0.45 !important;
+    transform: none !important;
+  }
+  .pour {
+    opacity: 0.5 !important;
   }
 }

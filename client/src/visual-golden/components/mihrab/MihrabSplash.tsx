@@ -2,46 +2,38 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./mihrab-splash.module.css";
 
 /**
- * «فجر النور» — Dawn of Light — the exclusive mihrab entrance ceremony
- * (master doc Ch. 4, exclusive redesign after owner rejection of «اقرأ»).
+ * «قبة النور» — Dome of Light — the exclusive mihrab entrance ceremony
+ * (owner mandate: replace the previous «فجر النور» gate-opening variant with
+ * something nobody expects).
  *
- * The concept: a slow, fluid, unconventional light-journey through geometric
- * ornamentation. No word-inscription, no card/rectangle aesthetic. Instead:
- *   0.0s: Deep night sky, twinkling stars
- *   0.6s: A single point of light is born at center
- *   1.4s: An eight-pointed geometric star unfolds and rotates slowly
- *   2.0s: The dawn horizon rises from below, golden light blooms
- *   2.5s: Two mihrab arches swing open revealing the application
+ * The camera looks UP into a dome ceiling. The scene is read bottom-to-top:
+ *   0.0s: night dome; muqarnas cells fade in ring by ring around the oculus
+ *   0.9s: a hanging lantern descends from the oculus and its ember ignites
+ *   1.7s: light climbs the muqarnas rings; the oculus blooms open and light
+ *         pours down the walls like liquid gold
+ *   2.3s: the bloom floods the whole dome, and the light-sea dissolves into
+ *         the application
  *
- * This replaces the rejected «اقرأ» variant entirely. The experience is meant
- * to feel like watching dawn break over ancient geometry — slow, fluid,
- * meditative. No text overlay except the small skip control.
+ * Everything is procedural geometry and CSS/SVG light: no text, no human or
+ * created being, no video, no audio. `ready` stays the real readiness signal;
+ * the ceremony holds on the breathing lantern and shows a quiet hint after
+ * 4s — it never pretends the app arrived.
  *
- * Choreography (≤ 2.8s, skippable at any moment):
- *   night → light born → geometric star unfolds → dawn rises → gates open → done
- *
- * It never invents loading: `ready` is the real readiness signal from the app
- * (fonts, auth session check, first paint). When the app is ready earlier the
- * sequence keeps its natural rhythm; when it is slower the scene holds on the
- * light pulse (with a quiet hint after 4s) and never pretends to be finished.
- *
- * Once per session is enforced by the shell (`sessionStorage["yra-splash"]`
- * and the portal marker); `?ceremony=1` replays it on purpose.
+ * Choreography (≤ 2.7s + 400ms dissolve, skippable at any moment).
  */
 
-type Phase = "night" | "light" | "star" | "dawn" | "open";
+type Phase = "night" | "lantern" | "climb" | "bloom";
 
-/** Natural beat of each phase in ms (0..2600 + 480 exit ≈ 2.8s max). */
+/** Natural beat of each phase in ms (0..2300 + 400 dissolve ≈ 2.7s max). */
 const STEPS: { phase: Phase; at: number }[] = [
-  { phase: "light", at: 600 },
-  { phase: "star", at: 1400 },
-  { phase: "dawn", at: 2000 },
-  { phase: "open", at: 2500 },
+  { phase: "lantern", at: 900 },
+  { phase: "climb", at: 1700 },
+  { phase: "bloom", at: 2300 },
 ];
 
-/** How long the gates take to swing before the shell is told it may unmount. */
-const OPEN_HOLD_MS = 480;
-/** A slower app keeps the light pulse on; after this long show a small hint. */
+/** How long the light-sea dissolve takes before the shell may unmount. */
+const OPEN_HOLD_MS = 400;
+/** A slower app keeps the lantern breathing; after this long show a hint. */
 const SLOW_READY_MS = 4000;
 
 interface Props {
@@ -51,32 +43,22 @@ interface Props {
   reducedMotion?: boolean;
 }
 
-/** Rub el Hizb — the classical eight-pointed geometric star formed by two
- *  overlapping squares of equal side (s=128), one rotated 45°. Centered at
- *  195,430 in the 390×844 canvas. Pure procedural geometry: no text, no
- *  created being, no depiction. */
-const STAR_SQUARE_A = "M131 366H259V494H131Z";
-const STAR_SQUARE_B = "M195 339.5L290.5 430L195 520.5L99.5 430Z";
-
-/** Deterministic star field (12 gold + 4 teal specks), no random values. */
-const SKY_STARS: { x: number; y: number; r: number; delay: number; teal?: boolean }[] = [
-  { x: 42, y: 88, r: 1.2, delay: 0 },
-  { x: 96, y: 148, r: 0.9, delay: 320 },
-  { x: 318, y: 72, r: 1.3, delay: 140 },
-  { x: 352, y: 168, r: 0.9, delay: 520 },
-  { x: 62, y: 214, r: 1, delay: 240, teal: true },
-  { x: 330, y: 236, r: 1, delay: 700, teal: true },
-  { x: 120, y: 60, r: 0.8, delay: 460 },
-  { x: 270, y: 104, r: 1.1, delay: 80 },
-  { x: 30, y: 320, r: 0.9, delay: 600 },
-  { x: 362, y: 330, r: 0.9, delay: 400 },
-  { x: 76, y: 408, r: 1, delay: 180, teal: true },
-  { x: 318, y: 420, r: 1.1, delay: 660 },
-  { x: 145, y: 520, r: 0.8, delay: 560 },
-  { x: 250, y: 540, r: 0.9, delay: 300, teal: true },
-  { x: 48, y: 560, r: 0.8, delay: 740 },
-  { x: 342, y: 570, r: 0.8, delay: 120 },
+/**
+ * Muqarnas rings of the dome, drawn in code around the oculus at (195, 348)
+ * on the 390×844 canvas. Each ring is a layer of cells; the dome is rotated
+ * 4° so the geometry reads as a real ceiling seen from below, not a flat
+ * target-like diagram.
+ */
+const OCULUS = { cx: 195, cy: 348 };
+const RINGS: { r: number; count: number; cell: number; depth: number }[] = [
+  { r: 34, count: 8, cell: 15, depth: 10 },
+  { r: 74, count: 12, cell: 19, depth: 16 },
+  { r: 118, count: 16, cell: 22, depth: 22 },
+  { r: 164, count: 20, cell: 24, depth: 28 },
 ];
+
+/** Ring radii order in which the light climbs outward (inner rings first). */
+const RING_LIT_DELAYS = [0, 120, 260, 420];
 
 export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Props) {
   const [phase, setPhase] = useState<Phase>("night");
@@ -108,20 +90,20 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [finish, reduced]);
 
-  // Once the gates are opening, the ceremony may finish when the app is ready.
-  // If the app is slower, it stays in "light pulse" until `ready` turns true.
+  // Once the light-sea floods the dome, the ceremony may finish when the app
+  // is ready. If the app is slower, the lantern keeps breathing until ready.
   useEffect(() => {
-    if (reduced || phase !== "open" || !ready) return;
+    if (reduced || phase !== "bloom" || !ready) return;
     doneTimer.current = window.setTimeout(finish, OPEN_HOLD_MS);
     return () => {
       if (doneTimer.current !== null) window.clearTimeout(doneTimer.current);
     };
   }, [phase, ready, reduced, finish]);
 
-  // Honest slow-arrival hint: only when the scene has finished its own beat
-  // (the gates are open) and the application still is not ready after 4s.
+  // Honest slow-arrival hint: only when the scene finished its own beat and
+  // the application still is not ready after 4s.
   useEffect(() => {
-    if (reduced || ready || phase !== "open") {
+    if (reduced || ready || phase !== "bloom") {
       setSlow(false);
       return;
     }
@@ -130,10 +112,9 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
   }, [phase, ready, reduced]);
 
   const dataPhase = reduced ? "static" : phase;
-  const compact = phase === "open" || phase === "dawn";
-  const lightShown = phase !== "night";
-  const starShown = phase === "star" || compact;
-  const dawnShown = compact;
+  const lanternShown = phase !== "night";
+  const climbShown = phase === "climb" || phase === "bloom";
+  const bloomShown = phase === "bloom";
 
   return (
     <div
@@ -147,174 +128,157 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
       dir="rtl"
     >
       <div className={styles.stage}>
-        <div className={styles.sky} aria-hidden="true">
-          {SKY_STARS.map((star, index) => (
-            <i
-              key={index}
-              className={star.teal ? styles.speckTeal : styles.speck}
-              style={
-                {
-                  left: `${(star.x / 390) * 100}%`,
-                  top: `${(star.y / 844) * 100}%`,
-                  animationDelay: `${star.delay}ms`,
-                } as React.CSSProperties
-              }
-            />
-          ))}
-        </div>
-
-        {/* Main SVG composition: night sky, light, geometric star, dawn horizon */}
+        {/* The dome interior: one SVG composition, read bottom-to-top. */}
         <svg
-          className={`${styles.art} ${dawnShown ? styles.artDawn : ""}`}
+          className={styles.art}
           viewBox="0 0 390 844"
-          preserveAspectRatio="xMidYMax meet"
+          preserveAspectRatio="xMidYMid slice"
           aria-hidden="true"
         >
           <defs>
-            <radialGradient id="mhSplashDawn" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0" stopColor="#ffd9a0" stopOpacity="0.85" />
-              <stop offset="0.45" stopColor="#ffab3d" stopOpacity="0.4" />
-              <stop offset="1" stopColor="#ffab3d" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="mhSplashHorizon" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ffab3d" stopOpacity="0.35" />
-              <stop offset="1" stopColor="#ffab3d" stopOpacity="0.05" />
-            </linearGradient>
-            <radialGradient id="mhSplashLightGlow" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0" stopColor="#ffc46b" stopOpacity="0.55" />
+            <radialGradient id="mhDomeEmber" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stopColor="#fff9ee" stopOpacity="0.95" />
+              <stop offset="0.35" stopColor="#ffc46b" stopOpacity="0.55" />
               <stop offset="1" stopColor="#ffc46b" stopOpacity="0" />
             </radialGradient>
-            <radialGradient id="mhSplashStarGlow" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0" stopColor="#3fd1c4" stopOpacity="0.4" />
-              <stop offset="1" stopColor="#3fd1c4" stopOpacity="0" />
+            <radialGradient id="mhDomeBloom" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stopColor="#fff9ee" stopOpacity="0.9" />
+              <stop offset="0.4" stopColor="#ffd9a0" stopOpacity="0.55" />
+              <stop offset="1" stopColor="#ffab3d" stopOpacity="0" />
             </radialGradient>
+            <linearGradient id="mhDomeShell" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#121c45" />
+              <stop offset="1" stopColor="#070b1f" />
+            </linearGradient>
+            <linearGradient id="mhDomePour" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#ffc46b" stopOpacity="0" />
+              <stop offset="0.28" stopColor="#ffc46b" stopOpacity="0.5" />
+              <stop offset="0.5" stopColor="#ffd9a0" stopOpacity="0.68" />
+              <stop offset="0.72" stopColor="#ffc46b" stopOpacity="0.5" />
+              <stop offset="1" stopColor="#ffc46b" stopOpacity="0" />
+            </linearGradient>
+            <filter id="mhDomeSoft" x="-40%" y="-10%" width="180%" height="120%">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
           </defs>
 
-          {/* Soft dawn glow behind the horizon, visible once dawn arrives. */}
-          <ellipse
-            className={styles.glow}
-            cx="195"
-            cy="640"
-            rx="230"
-            ry="180"
-            fill="url(#mhSplashDawn)"
+          {/* Dome shell: a vaulted ceiling that darkens toward the walls. */}
+          <path d="M0 0H390V844H0Z" fill="url(#mhDomeShell)" />
+          <circle
+            cx={OCULUS.cx}
+            cy={OCULUS.cy}
+            r="228"
+            fill="#0b1230"
+            stroke="#1b2a63"
+            strokeWidth="2"
           />
 
-          {/* Horizon path from splash.svg: M0 640 Q195 560 390 640 V844 H0 Z */}
-          <path
-            className={styles.horizon}
-            d="M0 640Q195 560 390 640V844H0z"
-            fill="url(#mhSplashHorizon)"
-            stroke="#ffab3d"
-            strokeWidth="3"
-            strokeOpacity="0.35"
-          />
+          {/* Muqarnas rings: cells placed in code and rotated to point
+              radially outward from the oculus, so they read as corbel steps
+              of a real ceiling seen from below. */}
+          {RINGS.map((ring, ringIndex) => {
+            const litDelay = RING_LIT_DELAYS[ringIndex] ?? ringIndex * 120;
+            return (
+              <g key={ring.r}>
+                {/* The ring line itself, a circle around the oculus. */}
+                <circle
+                  cx={OCULUS.cx}
+                  cy={OCULUS.cy}
+                  r={ring.r}
+                  fill="none"
+                  stroke="#1b2a63"
+                  strokeWidth="1"
+                  strokeOpacity="0.6"
+                />
+                {Array.from({ length: ring.count }, (_, cellIndex) => {
+                  const angle =
+                    (cellIndex / ring.count) * Math.PI * 2 - Math.PI / 2 + 0.07 * ringIndex;
+                  const x = OCULUS.cx + Math.cos(angle) * ring.r;
+                  const y = OCULUS.cy + Math.sin(angle) * ring.r;
+                  const deg = (angle * 180) / Math.PI + 90;
+                  const w = ring.cell;
+                  const d = ring.depth;
+                  return (
+                    <g
+                      key={cellIndex}
+                      className={styles.cell}
+                      transform={`translate(${x} ${y}) rotate(${deg})`}
+                      style={{ ["--mh-cell-delay" as string]: `${litDelay + cellIndex * 60}ms` }}
+                    >
+                      <path
+                        d={`M${-w / 2} 0v${d}a${w / 2} ${w / 2} 0 0 0 ${w} 0v${-d}z`}
+                        fill="rgba(255,196,107,0.06)"
+                        stroke="#ffc46b"
+                        strokeOpacity="0.4"
+                        strokeWidth="1.4"
+                      />
+                    </g>
+                  );
+                })}
+              </g>
+            );
+          })}
 
-          {/* The light of dawn: a halo blooms around the first-born point. */}
-          <circle
-            className={styles.lightHalo}
-            cx="195"
-            cy="360"
-            r="96"
-            fill="url(#mhSplashLightGlow)"
-          />
-          {/* The single point of light, then it unfolds into the star. */}
-          <circle
-            className={styles.spark}
-            cx="195"
-            cy="360"
-            r="6"
-            fill="#fff9ee"
-            opacity={lightShown ? 0 : 1}
-          />
-
-          {/* Eight-pointed geometric star unfolds during "star" phase */}
-          <circle
-            className={styles.starGlow}
-            cx="195"
-            cy="430"
-            r="110"
-            fill="url(#mhSplashStarGlow)"
-          />
-          <g className={styles.starGroup}>
-            <path
-              className={styles.starPath}
-              d={STAR_SQUARE_A}
-              fill="none"
-              stroke="#3fd1c4"
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-              pathLength={1}
+          {/* The oculus blooms open: light pours down like liquid gold. */}
+          <g className={`${styles.bloom} ${bloomShown ? styles.bloomOn : ""}`}>
+            <circle
+              cx={OCULUS.cx}
+              cy={OCULUS.cy}
+              r="230"
+              fill="url(#mhDomeBloom)"
             />
+          </g>
+          {/* Light pouring from the oculus down the walls during the climb:
+              a soft tapered cone that widens and fades toward the floor. */}
+          <g className={`${styles.pour} ${climbShown ? styles.pourOn : ""}`}>
             <path
-              className={`${styles.starPath} ${styles.starPathB}`}
-              d={STAR_SQUARE_B}
-              fill="none"
-              stroke="#ffc46b"
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-              pathLength={1}
+              d={`M${OCULUS.cx - 16} ${OCULUS.cy}H${OCULUS.cx + 16}L${OCULUS.cx + 120} 844H${OCULUS.cx - 120}Z`}
+              fill="url(#mhDomePour)"
+              filter="url(#mhDomeSoft)"
             />
           </g>
 
-          {/* Slowly rotating outer ring (teal) */}
-          <circle
-            className={styles.outerRing}
-            cx="195"
-            cy="430"
-            r="140"
-            fill="none"
-            stroke="#3fd1c4"
-            strokeWidth="1.5"
-            strokeOpacity="0.4"
-            strokeDasharray="4 8"
-            pathLength={1}
-          />
-        </svg>
-
-        {/* The two arched gates from splash.svg. They swing outward once the
-            scene reaches the open phase, revealing the page underneath. */}
-        <svg
-          className={styles.gates}
-          viewBox="0 0 390 844"
-          preserveAspectRatio="xMidYMax slice"
-          aria-hidden="true"
-        >
-          <g className={`${styles.gateLeft} ${compact ? styles.gateOpenLeft : ""}`}>
+          {/* The lantern: a hanging geometry-light beneath the oculus. */}
+          <g className={`${styles.lantern} ${lanternShown ? styles.lanternOn : ""}`}>
+            {/* Hanging chain */}
+            <line
+              x1={OCULUS.cx}
+              y1="0"
+              x2={OCULUS.cx}
+              y2={OCULUS.cy - 26}
+              stroke="#ffc46b"
+              strokeOpacity="0.4"
+              strokeWidth="1.5"
+            />
+            {/* Lantern body: an octagonal geometry lamp, pure object geometry. */}
             <path
-              d="M-60 844V580.0a60.0 60.0 0 0 1 120 0V844z"
-              fill="#1b2a63"
+              d={`M${OCULUS.cx - 22} ${OCULUS.cy + 26}L${OCULUS.cx - 12} ${OCULUS.cy - 18}H${OCULUS.cx + 12}L${OCULUS.cx + 22} ${OCULUS.cy + 26}Z`}
+              fill="#0b1230"
               stroke="#ffab3d"
               strokeWidth="2"
             />
             <path
-              d="M-30 844V600a30 30 0 0 1 60 0V844z"
+              d={`M${OCULUS.cx - 12} ${OCULUS.cy - 18}L${OCULUS.cx} ${OCULUS.cy - 30}L${OCULUS.cx + 12} ${OCULUS.cy - 18}Z`}
               fill="none"
               stroke="#ffc46b"
-              strokeOpacity="0.35"
+              strokeOpacity="0.5"
               strokeWidth="1.5"
             />
-          </g>
-          <g className={`${styles.gateRight} ${compact ? styles.gateOpenRight : ""}`}>
-            <path
-              d="M330 844V580.0a60.0 60.0 0 0 1 120 0V844z"
-              fill="#1b2a63"
-              stroke="#ffab3d"
-              strokeWidth="2"
+            {/* The ember inside: ignites during the lantern phase. */}
+            <circle
+              cx={OCULUS.cx}
+              cy={OCULUS.cy + 8}
+              r="30"
+              fill="url(#mhDomeEmber)"
+              className={styles.emberHalo}
             />
-            <path
-              d="M360 844V600a30 30 0 0 1 60 0V844z"
-              fill="none"
-              stroke="#ffc46b"
-              strokeOpacity="0.35"
-              strokeWidth="1.5"
-            />
+            <circle cx={OCULUS.cx} cy={OCULUS.cy + 8} r="5" fill="#fff9ee" />
           </g>
         </svg>
 
-        {/* Light pulse while waiting for a slower app. */}
+        {/* Light-sea dissolve: the whole dome floods, then the page shows. */}
         <div
-          className={`${styles.pulse} ${phase === "open" && !ready ? styles.pulseOn : ""}`}
+          className={`${styles.lightSea} ${bloomShown && ready ? styles.seaRise : ""}`}
           aria-hidden="true"
         />
       </div>

@@ -1,11 +1,13 @@
 /**
  * Static gates for the «محراب النور» entrance & boot loader (P4, master doc
- * Ch. 4–5, addendum §6). These lock the honesty and accessibility rules that
- * are easy to break while polishing:
+ * Ch. 4–5, addendum §6; splash rebuilt as «قبة النور» on owner mandate).
+ * These lock the honesty and accessibility rules that are easy to break while
+ * polishing:
  *
- *  - splash: dialog named by aria-label, no second <h1>, skip control, ≤2.8s
- *    choreography, real `ready` gating (never a fake loading timer), reduced
- *    motion fallback, no human figures, no <video>, no audio;
+ *  - splash (قبة النور — the muqarnas dome seen from below): dialog named by
+ *    aria-label, no second <h1>, skip control, ≤2.7s choreography, real
+ *    `ready` gating (never a fake loading timer), reduced motion fallback,
+ *    no human figures, no <video>, no audio;
  *  - loader: role="status" + aria-live, real progressbar value, 350ms
  *    anti-flicker floor, 1.2s verified-tip gate, error/offline/retry states,
  *    reduced motion fallback, no decorative setTimeout that advances progress;
@@ -32,7 +34,7 @@ const shell = read("client/src/visual-golden/components/shell/InstitutionShell.t
 const app = read("client/src/App.tsx");
 const bootProgress = read("client/src/visual-golden/lib/boot-progress.ts");
 
-describe("Mihrab splash «فجر النور» — Dawn of Light", () => {
+describe("Mihrab splash «قبة النور» — Dome of Light", () => {
   it("is a named dialog with no second top-level heading", () => {
     assert.match(splash, /role="dialog"/);
     assert.match(splash, /aria-modal="true"/);
@@ -42,12 +44,11 @@ describe("Mihrab splash «فجر النور» — Dawn of Light", () => {
     assert.match(splash, /يا رسول الله/);
   });
 
-  it("keeps the choreography within 2.8s and is skippable", () => {
-    assert.match(splash, /\{ phase: "light", at: 600 \}/);
-    assert.match(splash, /\{ phase: "star", at: 1400 \}/);
-    assert.match(splash, /\{ phase: "dawn", at: 2000 \}/);
-    assert.match(splash, /\{ phase: "open", at: 2500 \}/);
-    assert.match(splash, /const OPEN_HOLD_MS = 480/);
+  it("keeps the choreography within 2.7s and is skippable", () => {
+    assert.match(splash, /\{ phase: "lantern", at: 900 \}/);
+    assert.match(splash, /\{ phase: "climb", at: 1700 \}/);
+    assert.match(splash, /\{ phase: "bloom", at: 2300 \}/);
+    assert.match(splash, /const OPEN_HOLD_MS = 400/);
     assert.match(splash, /onClick=\{finish\}/);
     assert.match(splash, /تخطَّ/);
     // Skip target and control are accessible.
@@ -57,11 +58,11 @@ describe("Mihrab splash «فجر النور» — Dawn of Light", () => {
 
   it("gates completion on real readiness instead of a fake load timer", () => {
     assert.match(splash, /ready\?: boolean/);
-    assert.match(splash, /if \(reduced \|\| phase !== "open" \|\| !ready\) return;/);
+    assert.match(splash, /if \(reduced \|\| phase !== "bloom" \|\| !ready\) return;/);
     assert.match(splash, /SLOW_READY_MS = 4000/);
-    // The delay after "open" only runs once `ready` is true.
-    const openEffect = splash.slice(splash.indexOf("phase !== \"open\" || !ready"));
-    assert.match(openEffect.slice(0, 400), /OPEN_HOLD_MS/);
+    // The delay after "bloom" only runs once `ready` is true.
+    const bloomEffect = splash.slice(splash.indexOf("phase !== \"bloom\" || !ready"));
+    assert.match(bloomEffect.slice(0, 400), /OPEN_HOLD_MS/);
   });
 
   it("respects prefers-reduced-motion with a static frame and a short fade", () => {
@@ -74,27 +75,27 @@ describe("Mihrab splash «فجر النور» — Dawn of Light", () => {
     assert.doesNotMatch(splash, /<video\b|<audio\b|new Audio|\.play\(/);
     const jsx = splash.slice(splash.indexOf("return ("));
     assert.doesNotMatch(jsx, /silhouette|person|face|figure|human/i);
-    // The exclusive «فجر النور» concept replaces the rejected «اقرأ»
-    // word-inscription entirely: pure light, geometry, horizon, two gates.
-    assert.doesNotMatch(splashCss, /clip-path: inset\(0 0 0 100%\)/);
+    // The exclusive «قبة النور» concept replaces the retired «فجر النور»
+    // gate-opening variant entirely: the camera looks up into a muqarnas
+    // dome and a lantern ignites beneath the oculus.
+    assert.doesNotMatch(splashCss, /inset\(0 0 0 100%\)/);
     assert.doesNotMatch(splash, /const IQRA/);
     assert.doesNotMatch(splash, /const ORNAMENT_ARC/);
-    // Rub el Hizb — two overlapping squares forming the eight-pointed star
-    // centred at 195,430, drawing itself slowly, plus the horizon and the two
-    // mihrab gates from splash.svg.
-    assert.match(splash, /const STAR_SQUARE_A = "M131 366H259V494H131Z"/);
-    assert.match(splash, /const STAR_SQUARE_B = "M195 339\.5L290\.5 430L195 520\.5L99\.5 430Z"/);
-    assert.match(jsx, /d=\{STAR_SQUARE_A\}/);
-    assert.match(jsx, /d=\{STAR_SQUARE_B\}/);
-    assert.match(jsx, /M0 640Q195 560 390 640V844H0z/);
-    assert.match(jsx, /a60\.0 60\.0 0 0 1 120 0V844z/);
-    assert.match(splashCss, /@keyframes mhHalo/);
-    assert.match(splashCss, /@keyframes mhStarDraw/);
-    assert.match(splashCss, /@keyframes mhStarRotate/);
-    assert.match(splashCss, /@keyframes mhRingRotate/);
-    assert.match(splashCss, /@keyframes mhPulse/);
-    assert.match(splashCss, /\.starPath \{/);
-    assert.doesNotMatch(splashCss, /inset\(0 100% 0 0\)/);
+    // The dome is procedural geometry: oculus centred at 195,348 on the
+    // 390×844 canvas with four code-placed muqarnas rings, a hanging lantern
+    // and the light-sea dissolve.
+    assert.match(splash, /const OCULUS = \{ cx: 195, cy: 348 \}/);
+    assert.match(splash, /const RINGS: \{ r: number; count: number; cell: number; depth: number \}\[\] = \[/);
+    assert.match(splash, /\{ r: 34, count: 8, cell: 15, depth: 10 \}/);
+    assert.match(splash, /\{ r: 164, count: 20, cell: 24, depth: 28 \}/);
+    assert.match(splash, /const RING_LIT_DELAYS = \[0, 120, 260, 420\]/);
+    assert.match(splashCss, /@keyframes mhCellLight/);
+    assert.match(splashCss, /@keyframes mhEmber/);
+    assert.match(splashCss, /@keyframes mhSeaRise/);
+    assert.match(splashCss, /\.cell \{/);
+    assert.doesNotMatch(splash, /const STAR_SQUARE_A/);
+    assert.doesNotMatch(splashCss, /@keyframes mhStarDraw/);
+    assert.doesNotMatch(splashCss, /@keyframes mhStarRotate/);
   });
 
   it("is wrapped by the stable SplashCeremony module used by the shell", () => {

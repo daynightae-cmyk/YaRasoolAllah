@@ -5,12 +5,12 @@ export type SweepSection = "seerah" | "library" | "sources" | "quran" | "hadith"
 
 export function sweepSectionOf(location: string): SweepSection {
   const path = location.split("?")[0];
-  if (path.startsWith("/seerah")) return "seerah";
+  if (path.startsWith("/seerah") || path.startsWith("/who-is-muhammad")) return "seerah";
   if (path.startsWith("/library") || path.startsWith("/books") || path.startsWith("/digital-library")) return "library";
-  if (path.startsWith("/sources") || path.startsWith("/media-review")) return "sources";
-  if (path.startsWith("/quran") || path.startsWith("/tafsir") || path.startsWith("/audio") || path.startsWith("/quran-audio")) return "quran";
+  if (path.startsWith("/sources") || path.startsWith("/media-review") || path.startsWith("/islamic-knowledge")) return "sources";
+  if (path.startsWith("/quran") || path.startsWith("/tafsir") || path.startsWith("/audio") || path.startsWith("/quran-audio") || path.startsWith("/mihrab")) return "quran";
   if (path.startsWith("/hadith") || path.startsWith("/sunnah")) return "hadith";
-  if (path.startsWith("/atlas")) return "atlas";
+  if (path.startsWith("/atlas") || path.startsWith("/relationships")) return "atlas";
   if (path.includes("kids") || path.startsWith("/children-tv")) return "kids";
   return "default";
 }
@@ -26,16 +26,21 @@ const SECTION_LABEL: Record<SweepSection, string> = {
   default: "بوابة النور",
 };
 
+/**
+ * The destination section's emblem, drawn in code (pure geometry: stars,
+ * chains, books, compasses — never a created being). Each emblem self-draws
+ * inside the opening door of light.
+ */
 function Motif({ section }: { section: SweepSection }) {
   switch (section) {
     case "quran":
-      // Geometric bloom — eight-point star, no text over the mushaf.
+      // Eight-point star over the mushaf niche — geometry, no text overlay.
       return (
         <svg viewBox="0 0 80 80" className={styles.motif} aria-hidden="true">
           <g fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M40 6 L60 40 L40 74 L20 40 Z" />
-            <path d="M16 16 H64 V64 H16 Z" />
-            <circle cx="40" cy="40" r="7" />
+            <path d="M40 6 L60 40 L40 74 L20 40 Z" className={styles.draw} />
+            <path d="M16 16 H64 V64 H16 Z" className={styles.drawSlow} />
+            <circle cx="40" cy="40" r="7" className={styles.draw} />
           </g>
         </svg>
       );
@@ -78,14 +83,9 @@ function Motif({ section }: { section: SweepSection }) {
       return (
         <svg viewBox="0 0 170 70" className={styles.motifWide} aria-hidden="true">
           <path d="M4 56 C40 44 70 50 104 44 C132 39 150 44 166 40" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.5" />
-          {[26, 62, 98, 134].map((x, index) => (
-            <g key={x} transform={`translate(${x} 44) scale(${0.5 + (index % 2) * 0.14})`} fill="currentColor">
-              <path d="M-18 0 C-22-6-18-12-12-12 C-10-18-4-20 0-15 C5-22 14-20 16-13 C22-13 24-8 22-3 L20 0 Z" />
-              <path d="M14-8 C20-10 20-18 24-22 L28-18 C24-14 24-6 18-3 Z" />
-              <rect x="-14" y="-1" width="3" height="12" rx="1.4" />
-              <rect x="8" y="-1" width="3" height="12" rx="1.4" />
-            </g>
-          ))}
+          <path d="M40 34 L48 22 L56 34 Z" fill="currentColor" opacity="0.9" />
+          <path d="M116 30 L124 16 L132 30 Z" fill="currentColor" opacity="0.6" />
+          <circle cx="150" cy="20" r="4" fill="currentColor" opacity="0.85" />
         </svg>
       );
     case "kids":
@@ -99,7 +99,14 @@ function Motif({ section }: { section: SweepSection }) {
         </svg>
       );
     default:
-      return null;
+      // The mihrab arch itself: the gateway of light.
+      return (
+        <svg viewBox="0 0 80 80" className={styles.motif} aria-hidden="true">
+          <path d="M18 70 V38 A22 22 0 0 1 62 38 V70 Z" fill="none" stroke="currentColor" strokeWidth="2.4" className={styles.draw} />
+          <path d="M26 70 V42 A14 14 0 0 1 54 42 V70" fill="none" stroke="currentColor" strokeWidth="1.6" opacity="0.55" />
+          <circle cx="40" cy="52" r="4" fill="currentColor" />
+        </svg>
+      );
   }
 }
 
@@ -107,13 +114,15 @@ function Motif({ section }: { section: SweepSection }) {
 let lastPointer: { x: number; y: number } | null = null;
 
 /**
- * «ستارة الضوء» — the light curtain (master doc Ch. 3.5): a deliberate,
- * fluid section transition that blooms from the point of navigation and
- * briefly dwells on the destination's own identity motif before dissolving.
+ * «باب القسم» — the door of the destination (owner mandate: the loading
+ * between sections shows the section's own icon). A seam of light opens at
+ * the point of navigation, the destination's emblem self-draws inside the
+ * gap with the section's name, then the two door-leaves part and the new
+ * section stands behind them.
  *
  * It is decorative and interruptible: `pointer-events: none` never blocks
  * input, it advances on no fake progress, and reduced motion removes it
- * completely (CSS + the shell's data-motion rule).
+ * completely (CSS rule below).
  */
 export function RouteSweep({ location }: { location: string }) {
   const [sweep, setSweep] = useState<{
@@ -165,11 +174,18 @@ export function RouteSweep({ location }: { location: string }) {
       data-visual="route-sweep"
       data-section={sweep.section}
     >
+      {/* The two door-leaves of the destination wing. */}
       <div className={styles.veil} />
-      <div className={styles.halo} />
-      <div className={styles.badge}>
+      <div className={`${styles.leaf} ${styles.leafStart}`}>
+        <span className={styles.edge} />
+      </div>
+      <div className={`${styles.leaf} ${styles.leafEnd}`}>
+        <span className={styles.edge} />
+      </div>
+      <div className={styles.seam} />
+      <div className={styles.emblem}>
         <Motif section={sweep.section} />
-        <span className={styles.badgeLabel}>{SECTION_LABEL[sweep.section]}</span>
+        <span className={styles.emblemLabel}>{SECTION_LABEL[sweep.section]}</span>
       </div>
     </div>
   );

@@ -1,7 +1,8 @@
-/* «ستارة الضوء» — the light curtain (master doc Ch. 3.5).
-   A radial dawn-light veil expands from the navigation gesture, dwells on the
-   destination's geometric identity, then dissolves. Only clip-path, opacity
-   and transform are animated; reduced motion removes the whole layer. */
+/* «باب القسم» — the door of the destination (master doc Ch. 3.5 rebuild).
+   A seam of light opens at the navigation point, the destination's emblem
+   self-draws inside the gap with its name, then the two door-leaves part.
+   Only clip-path, opacity and transform are animated; reduced motion removes
+   the whole layer. */
 
 .sweep {
   position: fixed;
@@ -12,63 +13,115 @@
   --mh-curtain-x: 50vw;
   --mh-curtain-y: 50vh;
   --mh-curtain-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --mh-door: rgba(7, 11, 31, 0.97);
 }
 
-.veil {
+/* The two door-leaves: they stand closed, then part to both sides. */
+.leaf {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle at var(--mh-curtain-x) var(--mh-curtain-y),
-    color-mix(in srgb, currentColor 44%, transparent) 0%,
-    color-mix(in srgb, currentColor 20%, transparent) 34%,
-    rgba(11, 18, 48, 0.88) 74%,
-    rgba(7, 11, 31, 0.94) 100%
-  );
-  clip-path: circle(0% at var(--mh-curtain-x) var(--mh-curtain-y));
-  animation: mhLightCurtain 1250ms var(--mh-curtain-ease) forwards;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    linear-gradient(90deg, rgba(27, 42, 99, 0.35), transparent 24%),
+    var(--mh-door);
+  animation: mhLeafPart 700ms var(--mh-curtain-ease) 560ms forwards;
 }
 
-.halo {
+.leafStart {
+  inset-inline-start: 0;
+}
+
+.leafEnd {
+  inset-inline-end: 0;
+}
+
+/* The gilded inner edge of each leaf. */
+.edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 196, 107, 0.1),
+    rgba(255, 196, 107, 0.85) 42%,
+    rgba(255, 196, 107, 0.85) 58%,
+    rgba(255, 196, 107, 0.1)
+  );
+  box-shadow: 0 0 22px rgba(255, 196, 107, 0.55);
+}
+
+.leafStart .edge {
+  inset-inline-end: 0;
+}
+
+.leafEnd .edge {
+  inset-inline-start: 0;
+}
+
+/* The seam of light between the leaves, born at the navigation point. */
+.seam {
   position: absolute;
   left: var(--mh-curtain-x);
   top: var(--mh-curtain-y);
-  width: 120px;
-  height: 120px;
-  margin: -60px 0 0 -60px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 196, 107, 0.75);
-  box-shadow: 0 0 28px rgba(255, 196, 107, 0.35);
-  animation: mhHaloWave 950ms var(--mh-curtain-ease) forwards;
+  width: 4px;
+  height: 100%;
+  translate: -50% 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 196, 107, 0) 4%,
+    rgba(255, 196, 107, 0.9) 30%,
+    #fff9ee 50%,
+    rgba(255, 196, 107, 0.9) 70%,
+    rgba(255, 196, 107, 0) 96%
+  );
+  box-shadow: 0 0 32px rgba(255, 196, 107, 0.7);
+  animation: mhSeamBirth 480ms var(--mh-curtain-ease) forwards;
 }
 
-.badge {
+/* The destination's emblem, glowing inside the seam gap. */
+.emblem {
   position: absolute;
   top: 50%;
   inset-inline-start: 50%;
   translate: 50% -50%;
   display: grid;
   justify-items: center;
-  gap: 12px;
+  gap: 14px;
   color: var(--mh-dawn-400, #ffc46b);
-  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.5));
-  animation: mhBadgeReveal 1250ms var(--mh-curtain-ease) forwards;
+  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.55));
+  animation: mhEmblemReveal 1250ms var(--mh-curtain-ease) forwards;
 }
 
 .motif {
-  width: 84px;
-  height: 84px;
+  width: 96px;
+  height: 96px;
 }
 
 .motifWide {
-  width: 168px;
-  height: 74px;
+  width: 190px;
+  height: 82px;
 }
 
-.badgeLabel {
+.emblemLabel {
   font-family: var(--font-display, "Amiri", "Scheherazade New", serif);
-  font-size: 22px;
+  font-size: 24px;
   color: var(--mh-pearl-50, #fff9ee);
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+}
+
+/* Emblem strokes self-draw while the doors are still closed. */
+.draw,
+.drawSlow {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mhStrokeDraw 620ms var(--mh-ease-standard, ease) 120ms forwards;
+}
+
+.drawSlow {
+  animation-duration: 760ms;
+  animation-delay: 220ms;
 }
 
 .compass {
@@ -79,34 +132,62 @@
   animation: linkGlow 700ms var(--mh-curtain-ease) both;
 }
 
-@keyframes mhLightCurtain {
+@keyframes mhSeamBirth {
   0% {
-    clip-path: circle(0% at var(--mh-curtain-x) var(--mh-curtain-y));
-    opacity: 0.95;
-  }
-  56% {
-    clip-path: circle(150% at var(--mh-curtain-x) var(--mh-curtain-y));
-    opacity: 0.92;
-  }
-  70% {
-    clip-path: circle(150% at var(--mh-curtain-x) var(--mh-curtain-y));
-    opacity: 0.92;
-  }
-  100% {
-    clip-path: circle(150% at var(--mh-curtain-x) var(--mh-curtain-y));
+    transform: scaleY(0);
     opacity: 0;
   }
+  45% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
 }
 
-@keyframes mhHaloWave {
-  0% { transform: scale(0.1); opacity: 0.85; }
-  100% { transform: scale(14); opacity: 0; }
+@keyframes mhLeafPart {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(var(--mh-part-dir, 1) * -104%));
+  }
 }
 
-@keyframes mhBadgeReveal {
-  0%, 16% { opacity: 0; transform: scale(0.92); }
-  38%, 62% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.03); }
+.leafStart {
+  --mh-part-dir: 1;
+}
+
+.leafEnd {
+  --mh-part-dir: -1;
+}
+
+@keyframes mhEmblemReveal {
+  0%, 18% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  44%, 64% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes mhStrokeDraw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 @keyframes compassSpin {
