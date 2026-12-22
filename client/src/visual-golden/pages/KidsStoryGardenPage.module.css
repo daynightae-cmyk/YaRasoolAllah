@@ -33,26 +33,31 @@
 /* Hero -------------------------------------------------------------------- */
 
 .hero {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.62fr);
   gap: clamp(1rem, 2.6vw, 2rem);
   align-items: stretch;
-  padding: clamp(1.1rem, 2.6vw, 1.9rem);
+  padding: clamp(1.4rem, 2.8vw, 2.2rem);
   border-radius: clamp(18px, 2.2vw, 26px);
-  border: 1px solid var(--garden-stroke);
-  background:
-    linear-gradient(150deg, rgba(12, 38, 30, 0.92), rgba(4, 15, 11, 0.9) 60%),
-    radial-gradient(120% 100% at 100% 0%, rgba(232, 197, 71, 0.1), transparent 60%);
+  border: 1px solid rgba(232, 197, 71, 0.42);
+  background: #040f0d;
   box-shadow:
     0 30px 70px -44px rgba(0, 0, 0, 0.9),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(10px);
+}
+
+.heroIntro,
+.ledger {
+  position: relative;
+  z-index: 1;
 }
 
 .heroIntro {
   display: grid;
   align-content: start;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .backLink {
@@ -92,20 +97,89 @@
 .heroIntro h1 {
   margin: 0.1rem 0 0;
   font-family: var(--font-display, "Amiri", serif);
-  font-size: clamp(1.6rem, 3.8vw, 2.9rem);
-  line-height: 1.28;
+  font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+  line-height: 1.3;
   color: #fdf7e3;
   text-wrap: balance;
-  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.65);
 }
 
 .lead {
   margin: 0;
-  max-width: 62ch;
-  color: rgba(208, 232, 221, 0.8);
+  max-width: 60ch;
+  color: #f0f8f2;
   font-family: var(--font-ui, "Cairo", sans-serif);
-  font-size: clamp(0.86rem, 1.2vw, 0.98rem);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
   line-height: 1.95;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+/* Four luminous arch portals immediately visible above the fold */
+.gateRail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.gatePortal {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.2rem;
+  min-height: 94px;
+  padding: 0.9rem 0.5rem 0.65rem;
+  border-radius: 46px 46px 14px 14px;
+  border: 1px solid color-mix(in srgb, var(--topic-accent, #e8c547) 65%, transparent);
+  background:
+    radial-gradient(80% 70% at 50% 18%, color-mix(in srgb, var(--topic-accent, #e8c547) 26%, transparent), transparent 75%),
+    linear-gradient(180deg, rgba(9, 34, 26, 0.92), rgba(4, 15, 11, 0.94));
+  color: #fff9ee;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.gatePortal:hover {
+  transform: translateY(-2px);
+  border-color: var(--topic-accent, #f6da74);
+}
+
+.gatePortal:focus-visible {
+  outline: 2px solid #f6da74;
+  outline-offset: 2px;
+}
+
+.gateArch {
+  position: absolute;
+  top: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--topic-accent, #e8c547) 80%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--topic-accent, #e8c547) 55%, transparent);
+  background: radial-gradient(circle, #fff9ee 0%, var(--topic-accent, #e8c547) 55%, transparent 100%);
+}
+
+.gateTitle {
+  margin-top: 1.1rem;
+  font-family: var(--font-display, "Amiri", serif);
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.gatePortal small {
+  color: rgba(232, 244, 238, 0.78);
+  font-family: var(--font-ui, "Cairo", sans-serif);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 640px) {
+  .gateRail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .heroActions {
@@ -161,8 +235,9 @@
   border-radius: 16px;
   border: 1px solid rgba(232, 197, 71, 0.22);
   background:
-    linear-gradient(180deg, rgba(10, 32, 25, 0.88), rgba(4, 15, 11, 0.86));
+    linear-gradient(180deg, rgba(10, 32, 25, 0.68), rgba(4, 15, 11, 0.72));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
 }
 
 .ledgerRow {

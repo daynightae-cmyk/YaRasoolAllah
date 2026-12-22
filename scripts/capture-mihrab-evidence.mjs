@@ -30,9 +30,10 @@ const cases = [
   { name: "splash-390-dawn", path: "/?ceremony=1", width: 390, height: 844, at: 2350, reduced: "no-preference" },
   { name: "splash-1440-star", path: "/?ceremony=1", width: 1440, height: 1000, at: 1900, reduced: "no-preference" },
   { name: "splash-390-reduced", path: "/?ceremony=1", width: 390, height: 844, at: 250, reduced: "reduce" },
-  { name: "home-390", path: "/?ceremony=0", width: 390, height: 844, wait: '[data-visual="mihrab-home"]' },
-  { name: "home-1440", path: "/?ceremony=0", width: 1440, height: 1000, wait: '[data-visual="mihrab-home"]' },
-  { name: "kids-library-390", path: "/kids/library?ceremony=0", width: 390, height: 844 },
+  { name: "home-390", path: "/?ceremony=0", width: 390, height: 844, wait: "main h1" },
+  { name: "home-1440", path: "/?ceremony=0", width: 1440, height: 1000, wait: "main h1" },
+  { name: "kids-library-390", path: "/kids/library?ceremony=0", width: 390, height: 844, wait: "main h1" },
+  { name: "kids-library-1440", path: "/kids/library?ceremony=0", width: 1440, height: 1000, wait: "main h1" },
 ];
 
 mkdirSync(outDir, { recursive: true });

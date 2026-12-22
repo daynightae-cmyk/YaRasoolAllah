@@ -16,6 +16,7 @@ import {
   Trees,
 } from "lucide-react";
 import { StoryTheatre } from "@/visual-golden/components/present/StoryTheatre";
+import { GardenLightCanopy } from "@/visual-golden/components/kids-library/GardenLightCanopy";
 import { ColoringStudio } from "@/visual-golden/components/unique/ColoringStudio";
 import { KidsQuizGarden } from "@/visual-golden/components/unique/KidsQuizGarden";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -138,6 +139,7 @@ export function KidsStoryGardenPage() {
       <div className={styles.aurora} aria-hidden="true" />
 
       <header className={styles.hero}>
+        <GardenLightCanopy />
         <div className={styles.heroIntro}>
           <Link href="/kids" className={styles.backLink}>
             <ArrowRight size={15} aria-hidden="true" />
@@ -162,6 +164,28 @@ export function KidsStoryGardenPage() {
               <ShieldCheck size={14} aria-hidden="true" />
               تقدّمك محلي على هذا الجهاز فقط
             </span>
+          </div>
+
+          {/* Four luminous story gates visible immediately above the fold —
+              real kiosk entries from the governed garden model, never cards
+              floating in empty space. */}
+          <div className={styles.gateRail} aria-label="بوابات الحكايات">
+            {layout.kiosks
+              .filter((kiosk) => kiosk.books.length > 0)
+              .slice(0, 4)
+              .map((kiosk) => (
+                <button
+                  key={kiosk.topic.id}
+                  type="button"
+                  className={styles.gatePortal}
+                  style={{ "--topic-accent": kiosk.palette.accentCss } as CSSProperties}
+                  onClick={() => openStory(kiosk.books[0].story)}
+                >
+                  <span className={styles.gateArch} aria-hidden="true" />
+                  <span className={styles.gateTitle}>{kiosk.topic.labelAr}</span>
+                  <small>{kiosk.books.length} حكاية</small>
+                </button>
+              ))}
           </div>
         </div>
 

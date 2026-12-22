@@ -1,0 +1,24 @@
+{
+  "base": "http://127.0.0.1:3039",
+  "batch": "04-kids-library",
+  "cases": [
+    {
+      "name": "kids-library-390",
+      "path": "/kids/library?ceremony=0",
+      "viewport": "390x844",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\04-kids-library\\kids-library-390.png"
+    },
+    {
+      "name": "kids-library-1440",
+      "path": "/kids/library?ceremony=0",
+      "viewport": "1440x1000",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\04-kids-library\\kids-library-1440.png"
+    }
+  ]
+}
