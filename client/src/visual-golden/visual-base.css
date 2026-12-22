@@ -103,12 +103,14 @@
   --duration-base: 450ms;
   --duration-slow: 700ms;
 
-  /* Fonts */
-  --font-display: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
-  --font-ui: "Cairo", "Tajawal", "Segoe UI", system-ui, sans-serif;
+  /* Fonts — three-tier licensed Arabic typography (master doc Ch. 3.2):
+     Reem Kufi for ceremonial display, IBM Plex Sans Arabic for UI/body,
+     Amiri Quran for the mus'haf and scripture reading. All OFL. */
+  --font-display: "Reem Kufi", "Amiri", "Traditional Arabic", serif;
+  --font-ui: "IBM Plex Sans Arabic", "Tajawal", "Cairo", "Segoe UI", system-ui, sans-serif;
   --font-latin: "Inter", system-ui, sans-serif;
-  --font-reading: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
-  --line-height-reading: 2.15;
+  --font-reading: "Amiri Quran", "Scheherazade New", "Amiri", "Traditional Arabic", serif;
+  --line-height-reading: 2.25;
 }
 
 /* --- Light Theme / Warm Parchment --- */

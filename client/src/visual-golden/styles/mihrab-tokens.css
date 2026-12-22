@@ -44,6 +44,23 @@
   --mh-space-3: 24px;
   --mh-space-4: 32px;
 
+  /* المقاسات المهنية — professional typographic scale & book geometry
+     (owner directive: real books with professional dimensions, margins,
+     font size, line-height and layout grid). */
+  --mh-type-hero: clamp(2.5rem, 5vw, 4.25rem);
+  --mh-type-h1: clamp(1.9rem, 3.2vw, 2.9rem);
+  --mh-type-h2: clamp(1.45rem, 2.2vw, 2.1rem);
+  --mh-type-h3: clamp(1.15rem, 1.6vw, 1.45rem);
+  --mh-type-body: clamp(1rem, 1.1vw, 1.125rem);
+  --mh-type-small: 0.875rem;
+  --mh-leading-display: 1.4;
+  --mh-leading-body: 1.9;
+  --mh-leading-quran: 2.35;
+  --mh-measure-reading: 62ch;
+  --mh-book-page-w: 640px;
+  --mh-book-page-h: 900px;
+  --mh-book-margin: clamp(2rem, 6%, 4.5rem);
+
   /* الضوء — glow & elevation */
   --mh-shadow-glow: 0 0 40px rgba(255, 196, 107, 0.35);
   --mh-shadow-card: 0 18px 48px rgba(2, 6, 18, 0.45);

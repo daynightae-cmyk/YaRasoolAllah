@@ -1,0 +1,24 @@
+{
+  "base": "http://127.0.0.1:3039",
+  "batch": "03-typography",
+  "cases": [
+    {
+      "name": "home-390",
+      "path": "/?ceremony=0",
+      "viewport": "390x844",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\03-typography\\home-390.png"
+    },
+    {
+      "name": "home-1440",
+      "path": "/?ceremony=0",
+      "viewport": "1440x1000",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\03-typography\\home-1440.png"
+    }
+  ]
+}
