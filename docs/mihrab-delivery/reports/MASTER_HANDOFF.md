@@ -4,7 +4,7 @@
 - **تاريخ الإصدار:** 2026-12-22
 - **المستودع:** `daynightae-cmyk/YaRasoolAllah` — `K:\Knoux Projects\YaRasoolAllah\Base`
 - **الفرع:** `main` (الـ checkout الأساسي فقط)
-- **HEAD = origin/main:** `962951fa29ea5e4c3307a6441d074d319de618fe`
+- **HEAD وقت كتابة الملف:** `962951fa29ea5e4c3307a6441d074d319de618fe` (إعادة تصميم «اقرأ») — ويليه commit هذا الملف `389a065d4d3b41e2dcdb5ff5b2021565c16dc0ad` وما تلاه؛ **راجع `git log -1` و`git rev-parse origin/main` للحالة اللحظية.**
 - **الحالة:** تم دمج ودفع ما أُنجز (P0 + P1 + حارس الميثاق + P4 + إعادة تصميم «اقرأ») — **والباقي: تدقيق تصميم شامل للتطبيق كله ثم P5 → P11 حتى النهاية.**
 
 > **إلى المنفّذ التالي (أي وكيل أو مهندس يستلم المهمة):**
@@ -37,15 +37,16 @@
 | مسار المستودع | `K:\Knoux Projects\YaRasoolAllah\Base` |
 | GitHub | `daynightae-cmyk/YaRasoolAllah` |
 | الفرع المعتمد | `main` — العمل في الـ checkout الأساسي نفسه فقط (ممنوع worktrees/branches جديدة) |
-| HEAD | `962951fa29ea5e4c3307a6441d074d319de618fe` — `feat(mihrab): redesign splash ceremony as «اقرأ» — النور الأول (first revelation)` |
-| origin/main | `962951fa29ea5e4c3307a6441d074d319de618fe` (تم `git fetch` والتحقق: متساويان) |
+| HEAD | `389a065d4d3b41e2dcdb5ff5b2021565c16dc0ad` (commit هذا الملف) — قبله `962951fa29ea5e4c3307a6441d074d319de618fe` — `feat(mihrab): redesign splash ceremony as «اقرأ» — النور الأول (first revelation)` |
+| origin/main | `389a065d4d3b41e2dcdb5ff5b2021565c16dc0ad` (تم `git fetch` والتحقق: متساويان) |
 | شجرة العمل | نظيفة (`git status` لا يظهر أي تغييرات) |
 | Stashes | لا يوجد |
 | Worktree محفوظ (لا تلمسه) | `K:/Knoux Projects/YaRasoolAllah/_worktrees/main-verification-20261213` — فرع `feat/seerah-universe-p03-scene-manifest-20261215` @ `642ea30f` |
 | خادم dev (هذه الجلسة) | المنفذ `3039` (pid 18264, node) — `/` يرجع 200 |
 | خادم preview (جلسة rkBuddy) | المنفذ `3000` — `/api/health` → `{"ok":true,"service":"ya-rasool-allah","persistence":"memory","auth":"jwt-hs256","demoEndpoints":"quarantined"}` |
 | منافذ ممنوعة نهائيًا | `3337` / `3342` / `3345` (KNOuX Store — لا توقفها ولا تعدّلها) |
-| CI لآخر commit | وقت كتابة الملف: Quality Gates run `50958991265` (queued) + Visual Golden Verify `50958991113` (in_progress) — **راجع `gh run list` وتأكد أنها خضراء قبل أي عمل جديد** |
+| CI لـ `962951fa` | ✅ أخضر مؤكد: Quality Gates `50958991265` success + Visual Golden Verify `50958991113` success (تحقق مباشر بـ `gh run view --json`) |
+| CI لـ `389a065d` | ✅ Quality Gates `50959431227` success + Visual Golden Verify `50959431189` success؛ Deploy Production `50960156044` in_progress وقت التحقق |
 
 **ملاحظة عن الـ push:** GitHub أعاد عند الدفع:
 `remote: Bypassed rule violations for refs/heads/main: 2 of 2 required status checks are expected.`
@@ -63,7 +64,8 @@
 | 2 | `1a5fb055` | `feat(mihrab): content charter guard + forward mh_* schema (0019) with deny-all RLS` | حارس الميثاق + migration 0019 | Quality Gates فشل (run 50947322858) → أُصلح بـ `46958b37` |
 | 3 | `46958b37` | `fix(ci): satisfy eslint no-undef in the mihrab capture script` | إصلاح ESLint | أخضر (Quality Gates / Visual Golden Verify / Deploy) |
 | 4 | `11cd5754` | `feat(mihrab): P4 golden ceremony - MihrabSplash/MihrabLoader with real boot gating` | 29 ملف، +1700/−758 | أخضر: Quality Gates `50954665590`، Visual Golden Verify `50954665418`، Deploy Production `50955427995` |
-| 5 | `962951fa` | `feat(mihrab): redesign splash ceremony as «اقرأ» — النور الأول (first revelation)` | 4 ملفات، +124/−124 | قيد التشغيل وقت كتابة الملف (انظر §1) |
+| 5 | `962951fa` | `feat(mihrab): redesign splash ceremony as «اقرأ» — النور الأول (first revelation)` | 4 ملفات، +124/−124 | أخضر: Quality Gates `50958991265`، Visual Golden Verify `50958991113` |
+| 6 | `389a065d` | `docs(mihrab): master handoff - full state, remaining scope P5-P11, design-audit directive` | هذا الملف (395 سطرًا) | أخضر: Quality Gates `50959431227`، Visual Golden Verify `50959431189` |
 
 ### 2.1 P0 — الفحص والأساس
 - `docs/mihrab-delivery/reports/inventory.md`: baseline HEAD `0f61a32e`؛ `tsc`/`lint`/`tests` كلها EXIT=0؛ seed: **114 سورة / 6236 آية / 7 مجموعات حديث**.
@@ -326,7 +328,8 @@
 - **Git:** `0c0c1e21` → `1a5fb055` → `46958b37` → `11cd5754` → `962951fa` (كلها على `main`؛ آخر أربعة مدفوعة؛ `origin/main` = `962951fa29ea...` بعد التحقق).
 - **CI أخضر مؤكد:** `46958b37` و`11cd5754` (Quality Gates `50954665590`، Visual Golden Verify `50954665418`، Deploy Production `50955427995`).
 - **CI فشل تاريخي (مادة التدقيق):** `0c0c1e21` Quality Gates `50943497111`، `1a5fb055` Quality Gates `50947322858` — أُصلحا بـ `46958b37`.
-- **CI لـ `962951fa`:** Quality Gates `50958991265` + Visual Golden Verify `50958991113` — كانت queued/in_progress وقت كتابة الملف؛ راجعها.
+- **CI لـ `962951fa`:** ✅ Quality Gates `50958991265` success + Visual Golden Verify `50958991113` success (تحقق مباشر بـ `gh run view --json conclusion,status,name,headSha`).
+- **CI لـ `389a065d`:** ✅ Quality Gates `50959431227` success + Visual Golden Verify `50959431189` success؛ Deploy Production `50960156044` in_progress وقت التحقق.
 - **Baseline:** `artifacts/mihrab/baseline/report.json` — 14 لقطة، كلها 200، `failed` فاضي، عناوين عربية صحيحة؛ أبطأ: mobile-home 14031ms / desktop-home 14070ms.
 - **`inventory.md`:** baseline HEAD `0f61a32e`؛ tsc/lint/tests EXIT=0؛ seed 114/6236/7.
 - **فحص الأسرار:** نقطة اسم واحدة `artifacts/forensic-audit/sprint-0/SUPABASE_KEY_CONFIGURATION_AUDIT.md` — مُتحقق أنها خالية من السر.
@@ -358,7 +361,7 @@
 | P0 الفحص + Baseline | ✅ DONE | `inventory.md` + 14 لقطة + `report.json` |
 | P1 المخطط `0019` + RLS deny-all | ✅ DONE (schema) / ⏳ RLS runtime | `0019_mihrab_core.sql`؛ اختبار RLS محجوب بـ DB URL |
 | حارس الميثاق | ✅ DONE | `content-charter.test.ts` |
-| P4 الختام + «اقرأ» | ✅ DONE + مدفوع | `11cd5754`، `962951fa`؛ CI قيد الفحص |
+| P4 الختام + «اقرأ» | ✅ DONE + مدفوع + CI أخضر | `11cd5754`، `962951fa` (QG `50958991265`، VG `50958991113`) |
 | تدقيق تصميم شامل (طلب المالك) | ⬜ OPEN — **أول واجب** | وثيقة تدقيق بأدلة + قائمة تحسينات منفَّذة |
 | P5 المكتبة الصوتية | ⬜ OPEN — التالي | §6.1 |
 | استبدال بيانات `SurahList`/`AudioPlayer` المفبركة | ⬜ OPEN | `Math.random()` في 150–154 و57 |
@@ -377,7 +380,7 @@
 
 ## 12) أول خطوات المنفّذ التالي (بالترتيب)
 
-1. `cd "K:\Knoux Projects\YaRasoolAllah\Base"` → `git fetch origin` → تأكد `HEAD == origin/main == 962951fa…` وشجرة نظيفة → `gh run list --limit 6` وتأكد أن runs `50958991265` و`50958991113` خضراء (إن لا، أصلح أولًا).
+1. `cd "K:\Knoux Projects\YaRasoolAllah\Base"` → `git fetch origin` → تأكد `HEAD == origin/main` (≥ `389a065d`) وشجرة نظيفة → `gh run list --limit 6` وتأكد أن آخر runs خضراء (إن لا، أصلح أولًا).
 2. اقرأ كاملًا: `START_HERE_AGENT_PROMPT.md` → `MIHRAB_EXECUTION_ADDENDUM.md` → الوثيقة الأم → هذا الملف (تم).
 3. **تدقيق تصميم شامل للتطبيق** → `docs/mihrab-delivery/reports/DESIGN_AUDIT_2026-12-22.md` بأدلة حقيقية + قائمة ما لم يُختبر + قائمة تحسينات → نفّذ التحسينات.
 4. **P5** بخطوات §6.1 (spec → seed → API → المشغل → الصفحة → اختبارات → لقطات → commit+push → تحقق SHA/CI).
