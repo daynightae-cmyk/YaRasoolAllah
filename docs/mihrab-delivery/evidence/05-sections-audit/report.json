@@ -1,0 +1,168 @@
+{
+  "base": "http://127.0.0.1:3039",
+  "batch": "05-sections-audit",
+  "cases": [
+    {
+      "name": "splash-390-night",
+      "path": "/?ceremony=1",
+      "viewport": "390x844",
+      "reducedMotion": "no-preference",
+      "splashPresentAtCapture": true,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\splash-390-night.png"
+    },
+    {
+      "name": "splash-390-light",
+      "path": "/?ceremony=1",
+      "viewport": "390x844",
+      "reducedMotion": "no-preference",
+      "splashPresentAtCapture": true,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\splash-390-light.png"
+    },
+    {
+      "name": "splash-390-star",
+      "path": "/?ceremony=1",
+      "viewport": "390x844",
+      "reducedMotion": "no-preference",
+      "splashPresentAtCapture": true,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\splash-390-star.png"
+    },
+    {
+      "name": "splash-390-khatam",
+      "path": "/?ceremony=1",
+      "viewport": "390x844",
+      "reducedMotion": "no-preference",
+      "splashPresentAtCapture": true,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\splash-390-khatam.png"
+    },
+    {
+      "name": "splash-390-dawn",
+      "path": "/?ceremony=1",
+      "viewport": "390x844",
+      "reducedMotion": "no-preference",
+      "splashPresentAtCapture": true,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\splash-390-dawn.png"
+    },
+    {
+      "name": "splash-1440-star",
+      "path": "/?ceremony=1",
+      "viewport": "1440x1000",
+      "reducedMotion": "no-preference",
+      "splashPresentAtCapture": true,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\splash-1440-star.png"
+    },
+    {
+      "name": "splash-390-reduced",
+      "path": "/?ceremony=1",
+      "viewport": "390x844",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\splash-390-reduced.png"
+    },
+    {
+      "name": "home-390",
+      "path": "/?ceremony=0",
+      "viewport": "390x844",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\home-390.png"
+    },
+    {
+      "name": "home-1440",
+      "path": "/?ceremony=0",
+      "viewport": "1440x1000",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\home-1440.png"
+    },
+    {
+      "name": "kids-library-390",
+      "path": "/kids/library?ceremony=0",
+      "viewport": "390x844",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\kids-library-390.png"
+    },
+    {
+      "name": "kids-library-1440",
+      "path": "/kids/library?ceremony=0",
+      "viewport": "1440x1000",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\kids-library-1440.png"
+    },
+    {
+      "name": "quran-1440",
+      "path": "/quran?ceremony=0",
+      "viewport": "1440x1000",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\quran-1440.png"
+    },
+    {
+      "name": "hadith-1440",
+      "path": "/hadith?ceremony=0",
+      "viewport": "1440x1000",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\hadith-1440.png"
+    },
+    {
+      "name": "daily-1440",
+      "path": "/daily?ceremony=0",
+      "viewport": "1440x1000",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\daily-1440.png"
+    },
+    {
+      "name": "audio-1440",
+      "path": "/audio?ceremony=0",
+      "viewport": "1440x1000",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\audio-1440.png"
+    },
+    {
+      "name": "atlas-1440",
+      "path": "/atlas?ceremony=0",
+      "viewport": "1440x1000",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\atlas-1440.png"
+    },
+    {
+      "name": "library-1440",
+      "path": "/library?ceremony=0",
+      "viewport": "1440x1000",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\library-1440.png"
+    },
+    {
+      "name": "sources-1440",
+      "path": "/sources?ceremony=0",
+      "viewport": "1440x1000",
+      "reducedMotion": "reduce",
+      "splashPresentAtCapture": false,
+      "runtimeErrors": [],
+      "file": "K:\\Knoux Projects\\YaRasoolAllah\\Base\\docs\\mihrab-delivery\\evidence\\05-sections-audit\\sources-1440.png"
+    }
+  ]
+}

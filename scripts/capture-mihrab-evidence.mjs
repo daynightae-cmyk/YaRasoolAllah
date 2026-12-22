@@ -34,6 +34,13 @@ const cases = [
   { name: "home-1440", path: "/?ceremony=0", width: 1440, height: 1000, wait: "main h1" },
   { name: "kids-library-390", path: "/kids/library?ceremony=0", width: 390, height: 844, wait: "main h1" },
   { name: "kids-library-1440", path: "/kids/library?ceremony=0", width: 1440, height: 1000, wait: "main h1" },
+  { name: "quran-1440", path: "/quran?ceremony=0", width: 1440, height: 1000, wait: "main h1" },
+  { name: "hadith-1440", path: "/hadith?ceremony=0", width: 1440, height: 1000, wait: "main h1" },
+  { name: "daily-1440", path: "/daily?ceremony=0", width: 1440, height: 1000, wait: "main h1" },
+  { name: "audio-1440", path: "/audio?ceremony=0", width: 1440, height: 1000, wait: "main h1" },
+  { name: "atlas-1440", path: "/atlas?ceremony=0", width: 1440, height: 1000, wait: "main h1" },
+  { name: "library-1440", path: "/library?ceremony=0", width: 1440, height: 1000, wait: "main h1" },
+  { name: "sources-1440", path: "/sources?ceremony=0", width: 1440, height: 1000, wait: "main h1" },
 ];
 
 mkdirSync(outDir, { recursive: true });
