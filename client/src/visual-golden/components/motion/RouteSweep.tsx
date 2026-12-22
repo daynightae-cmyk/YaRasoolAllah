@@ -103,23 +103,47 @@ function Motif({ section }: { section: SweepSection }) {
   }
 }
 
+/** The pointer origin of the most recent navigation gesture (CSS px). */
+let lastPointer: { x: number; y: number } | null = null;
+
 /**
- * Decorative, interruptible section transition (owner mandate §14.3): a sand
- * wipe with a per-section motif. It never blocks data or input and disappears
- * on reduced motion.
+ * «ستارة الضوء» — the light curtain (master doc Ch. 3.5): a deliberate,
+ * fluid section transition that blooms from the point of navigation and
+ * briefly dwells on the destination's own identity motif before dissolving.
+ *
+ * It is decorative and interruptible: `pointer-events: none` never blocks
+ * input, it advances on no fake progress, and reduced motion removes it
+ * completely (CSS + the shell's data-motion rule).
  */
 export function RouteSweep({ location }: { location: string }) {
-  const [sweep, setSweep] = useState<{ section: SweepSection; id: number } | null>(null);
+  const [sweep, setSweep] = useState<{
+    section: SweepSection;
+    id: number;
+    x: number;
+    y: number;
+  } | null>(null);
   const first = useRef(true);
+
+  useEffect(() => {
+    const onPointerDown = (event: PointerEvent) => {
+      lastPointer = { x: event.clientX, y: event.clientY };
+    };
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    return () => window.removeEventListener("pointerdown", onPointerDown);
+  }, []);
 
   useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
     }
+    const origin = lastPointer;
+    lastPointer = null;
+    const x = origin ? Math.round(origin.x) : Math.round(window.innerWidth / 2);
+    const y = origin ? Math.round(origin.y) : Math.round(window.innerHeight / 2);
     const id = Date.now();
-    setSweep({ section: sweepSectionOf(location), id });
-    const timer = window.setTimeout(() => setSweep(null), 700);
+    setSweep({ section: sweepSectionOf(location), id, x, y });
+    const timer = window.setTimeout(() => setSweep(null), 1250);
     return () => window.clearTimeout(timer);
   }, [location]);
 
@@ -130,12 +154,19 @@ export function RouteSweep({ location }: { location: string }) {
     <div
       key={sweep.id}
       className={styles.sweep}
-      style={{ color: accent }}
+      style={
+        {
+          color: accent,
+          "--mh-curtain-x": `${sweep.x}px`,
+          "--mh-curtain-y": `${sweep.y}px`,
+        } as React.CSSProperties
+      }
       aria-hidden="true"
       data-visual="route-sweep"
       data-section={sweep.section}
     >
-      <div className={styles.ink} />
+      <div className={styles.veil} />
+      <div className={styles.halo} />
       <div className={styles.badge}>
         <Motif section={sweep.section} />
         <span className={styles.badgeLabel}>{SECTION_LABEL[sweep.section]}</span>

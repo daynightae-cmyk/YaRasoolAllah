@@ -1,21 +1,44 @@
+/* «ستارة الضوء» — the light curtain (master doc Ch. 3.5).
+   A radial dawn-light veil expands from the navigation gesture, dwells on the
+   destination's geometric identity, then dissolves. Only clip-path, opacity
+   and transform are animated; reduced motion removes the whole layer. */
+
 .sweep {
   position: fixed;
   inset: 0;
   z-index: 1800;
   pointer-events: none;
   overflow: hidden;
+  --mh-curtain-x: 50vw;
+  --mh-curtain-y: 50vh;
+  --mh-curtain-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.ink {
+.veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg,
-    transparent 0%,
-    color-mix(in srgb, currentColor 12%, transparent) 34%,
-    color-mix(in srgb, currentColor 30%, transparent) 52%,
-    color-mix(in srgb, currentColor 10%, transparent) 70%,
-    transparent 100%);
-  animation: sandWipe 640ms var(--mr-ease-standard, ease) forwards;
+  background: radial-gradient(
+    circle at var(--mh-curtain-x) var(--mh-curtain-y),
+    color-mix(in srgb, currentColor 44%, transparent) 0%,
+    color-mix(in srgb, currentColor 20%, transparent) 34%,
+    rgba(11, 18, 48, 0.88) 74%,
+    rgba(7, 11, 31, 0.94) 100%
+  );
+  clip-path: circle(0% at var(--mh-curtain-x) var(--mh-curtain-y));
+  animation: mhLightCurtain 1250ms var(--mh-curtain-ease) forwards;
+}
+
+.halo {
+  position: absolute;
+  left: var(--mh-curtain-x);
+  top: var(--mh-curtain-y);
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 196, 107, 0.75);
+  box-shadow: 0 0 28px rgba(255, 196, 107, 0.35);
+  animation: mhHaloWave 950ms var(--mh-curtain-ease) forwards;
 }
 
 .badge {
@@ -25,10 +48,10 @@
   translate: 50% -50%;
   display: grid;
   justify-items: center;
-  gap: 10px;
-  color: currentColor;
-  animation: badgeReveal 640ms var(--mr-ease-standard, ease) forwards;
-  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.45));
+  gap: 12px;
+  color: var(--mh-dawn-400, #ffc46b);
+  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.5));
+  animation: mhBadgeReveal 1250ms var(--mh-curtain-ease) forwards;
 }
 
 .motif {
@@ -42,32 +65,48 @@
 }
 
 .badgeLabel {
-  font-family: "Amiri", "Scheherazade New", serif;
+  font-family: var(--font-display, "Amiri", "Scheherazade New", serif);
   font-size: 22px;
-  color: var(--mr-parchment, #f3e7c8);
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  color: var(--mh-pearl-50, #fff9ee);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
 }
 
 .compass {
-  animation: compassSpin 640ms var(--mr-ease-standard, ease);
+  animation: compassSpin 950ms var(--mh-curtain-ease);
 }
 
 .chainLink {
-  animation: linkGlow 520ms var(--mr-ease-standard, ease) both;
+  animation: linkGlow 700ms var(--mh-curtain-ease) both;
 }
 
-@keyframes sandWipe {
-  0% { transform: translateX(100%); opacity: 0; }
-  22% { opacity: 1; }
-  70% { opacity: 1; }
-  100% { transform: translateX(-100%); opacity: 0; }
+@keyframes mhLightCurtain {
+  0% {
+    clip-path: circle(0% at var(--mh-curtain-x) var(--mh-curtain-y));
+    opacity: 0.95;
+  }
+  56% {
+    clip-path: circle(150% at var(--mh-curtain-x) var(--mh-curtain-y));
+    opacity: 0.92;
+  }
+  70% {
+    clip-path: circle(150% at var(--mh-curtain-x) var(--mh-curtain-y));
+    opacity: 0.92;
+  }
+  100% {
+    clip-path: circle(150% at var(--mh-curtain-x) var(--mh-curtain-y));
+    opacity: 0;
+  }
 }
 
-@keyframes badgeReveal {
-  0% { opacity: 0; transform: scale(0.9); }
-  30% { opacity: 1; transform: scale(1); }
-  72% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.02); }
+@keyframes mhHaloWave {
+  0% { transform: scale(0.1); opacity: 0.85; }
+  100% { transform: scale(14); opacity: 0; }
+}
+
+@keyframes mhBadgeReveal {
+  0%, 16% { opacity: 0; transform: scale(0.92); }
+  38%, 62% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.03); }
 }
 
 @keyframes compassSpin {
