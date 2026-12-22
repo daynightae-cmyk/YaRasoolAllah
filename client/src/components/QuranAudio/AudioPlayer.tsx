@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { QuranRecitation } from "@/data/quranAudio";
+import { QURAN_CHAPTERS } from "@shared/quranChapters";
 import {
   Play,
   Pause,
@@ -49,12 +50,12 @@ export default function AudioPlayer({
   const [isShuffle, setIsShuffle] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
 
-  // Mock surah data - في التطبيق الحقيقي ستأتي من API
-  const surahs = Array.from({ length: 114 }, (_, i) => ({
-    number: i + 1,
-    name: `سورة ${i + 1}`,
-    nameEn: `Surah ${i + 1}`,
-    verses: Math.floor(Math.random() * 200) + 1,
+  // Verified surah metadata from the single shared source of truth.
+  const surahs = QURAN_CHAPTERS.map((chapter) => ({
+    number: chapter.number,
+    name: chapter.name,
+    nameEn: chapter.englishName,
+    verses: chapter.ayahCount,
   }));
 
   const currentSurahData =

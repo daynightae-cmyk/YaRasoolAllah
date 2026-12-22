@@ -15,7 +15,6 @@ import {
   Eye,
   Heart,
   Share2,
-  Download,
   Bookmark,
   Star,
   Globe,
@@ -249,10 +248,6 @@ export default function SurahList({
           aValue = a.verses;
           bValue = b.verses;
           break;
-        case "popularity":
-          aValue = a.popularity;
-          bValue = b.popularity;
-          break;
         case "revelation":
           aValue = a.revelationOrder;
           bValue = b.revelationOrder;
@@ -449,7 +444,6 @@ export default function SurahList({
                 <option value="order">ترتيب المصحف</option>
                 <option value="name">الاسم</option>
                 <option value="verses">عدد الآيات</option>
-                <option value="popularity">الشعبية</option>
                 <option value="revelation">ترتيب النزول</option>
               </select>
             </div>
@@ -787,19 +781,9 @@ export default function SurahList({
                       <span>{surah.verses} آية</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <Clock className="w-4 h-4" />
-                      <span>{surah.duration}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
                       <Hash className="w-4 h-4" />
                       <span>الجزء {surah.juz.join(", ")}</span>
                     </div>
-                    {viewMode === "grid" && (
-                      <div className="flex items-center gap-1">
-                        <TrendingUp className="w-4 h-4" />
-                        <span>{surah.popularity}%</span>
-                      </div>
-                    )}
                   </div>
 
                   {/* Description */}
@@ -898,7 +882,7 @@ export default function SurahList({
                             ? "border-white/30 text-white hover:bg-white/20"
                             : "border-gray-200 hover:bg-gray-50",
                           favoriteSurahs.includes(surah.id) &&
-                            "text-red-500 border-red-300",
+                            "text-amber-500 border-amber-300",
                         )}
                       >
                         <Heart
@@ -907,25 +891,7 @@ export default function SurahList({
                             favoriteSurahs.includes(surah.id) && "fill-current",
                           )}
                         />
-                        {surah.likes > 1000
-                          ? `${Math.floor(surah.likes / 1000)}K`
-                          : surah.likes}
-                      </Button>
-
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className={cn(
-                          "transition-all duration-300",
-                          mode === "heaven"
-                            ? "border-white/30 text-white hover:bg-white/20"
-                            : "border-gray-200 hover:bg-gray-50",
-                        )}
-                      >
-                        <Download className="w-4 h-4 mr-1 rtl:ml-1" />
-                        {surah.downloads > 1000
-                          ? `${Math.floor(surah.downloads / 1000)}K`
-                          : surah.downloads}
+                        {favoriteSurahs.includes(surah.id) ? "مفضلة" : "أضف للمفضلة"}
                       </Button>
                     </div>
 

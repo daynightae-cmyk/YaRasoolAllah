@@ -5,7 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { QuranRecitation } from "@/data/quranAudio";
-import { Search, Play, Download, Clock, BookOpen } from "lucide-react";
+import { QURAN_CHAPTERS } from "@shared/quranChapters";
+import { Search, Play, Download, BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface SurahData {
@@ -15,9 +16,6 @@ interface SurahData {
   nameArabic: string;
   verses: number;
   type: "meccan" | "medinan";
-  revelationOrder: number;
-  duration?: string;
-  meaning: string;
 }
 
 interface SurahListProps {
@@ -29,135 +27,17 @@ interface SurahListProps {
   className?: string;
 }
 
-// بيانات السور - في التطبيق الحقيقي ستأتي من API
-const surahs: SurahData[] = [
-  {
-    number: 1,
-    name: "الفاتحة",
-    nameEn: "Al-Fatiha",
-    nameArabic: "ٱلْفَاتِحَة",
-    verses: 7,
-    type: "meccan",
-    revelationOrder: 5,
-    duration: "2:15",
-    meaning: "The Opening",
-  },
-  {
-    number: 2,
-    name: "البقرة",
-    nameEn: "Al-Baqarah",
-    nameArabic: "ٱلْبَقَرَة",
-    verses: 286,
-    type: "medinan",
-    revelationOrder: 87,
-    duration: "2:30:45",
-    meaning: "The Cow",
-  },
-  {
-    number: 3,
-    name: "آل عمران",
-    nameEn: "Ali Imran",
-    nameArabic: "آل عِمْرَان",
-    verses: 200,
-    type: "medinan",
-    revelationOrder: 89,
-    duration: "1:45:20",
-    meaning: "Family of Imran",
-  },
-  {
-    number: 4,
-    name: "النساء",
-    nameEn: "An-Nisa",
-    nameArabic: "ٱلنِّسَاء",
-    verses: 176,
-    type: "medinan",
-    revelationOrder: 92,
-    duration: "1:35:30",
-    meaning: "The Women",
-  },
-  {
-    number: 5,
-    name: "المائدة",
-    nameEn: "Al-Maidah",
-    nameArabic: "ٱلْمَائِدَة",
-    verses: 120,
-    type: "medinan",
-    revelationOrder: 112,
-    duration: "1:15:45",
-    meaning: "The Table Spread",
-  },
-  {
-    number: 6,
-    name: "الأنعام",
-    nameEn: "Al-Anam",
-    nameArabic: "ٱلْأَنْعَام",
-    verses: 165,
-    type: "meccan",
-    revelationOrder: 55,
-    duration: "1:25:20",
-    meaning: "The Cattle",
-  },
-  {
-    number: 7,
-    name: "الأعراف",
-    nameEn: "Al-Araf",
-    nameArabic: "ٱلْأَعْرَاف",
-    verses: 206,
-    type: "meccan",
-    revelationOrder: 39,
-    duration: "1:40:15",
-    meaning: "The Heights",
-  },
-  {
-    number: 8,
-    name: "الأنفال",
-    nameEn: "Al-Anfal",
-    nameArabic: "ٱلْأَنْفَال",
-    verses: 75,
-    type: "medinan",
-    revelationOrder: 88,
-    duration: "45:30",
-    meaning: "The Spoils of War",
-  },
-  {
-    number: 9,
-    name: "التوبة",
-    nameEn: "At-Tawbah",
-    nameArabic: "ٱلتَّوْبَة",
-    verses: 129,
-    type: "medinan",
-    revelationOrder: 113,
-    duration: "1:05:45",
-    meaning: "The Repentance",
-  },
-  {
-    number: 10,
-    name: "يونس",
-    nameEn: "Yunus",
-    nameArabic: "يُونُس",
-    verses: 109,
-    type: "meccan",
-    revelationOrder: 51,
-    duration: "55:20",
-    meaning: "Jonah",
-  },
-  // إضافة باقي السور...
-  ...Array.from({ length: 104 }, (_, i) => ({
-    number: i + 11,
-    name: `سورة ${i + 11}`,
-    nameEn: `Surah ${i + 11}`,
-    nameArabic: `سورة ${i + 11}`,
-    verses: Math.floor(Math.random() * 200) + 1,
-    type: Math.random() > 0.5 ? "meccan" : ("medinan" as "meccan" | "medinan"),
-    revelationOrder: i + 11,
-    duration: `${Math.floor(Math.random() * 60)}:${Math.floor(
-      Math.random() * 60,
-    )
-      .toString()
-      .padStart(2, "0")}`,
-    meaning: `Meaning ${i + 11}`,
-  })),
-];
+/** Verified surah metadata: the single source of truth shared with the mushaf
+ *  and the ingestion pipeline. No invented durations, revelation orders or
+ *  random verse counts. */
+const surahs: SurahData[] = QURAN_CHAPTERS.map((chapter) => ({
+  number: chapter.number,
+  name: chapter.name,
+  nameEn: chapter.englishName,
+  nameArabic: chapter.arabicName,
+  verses: chapter.ayahCount,
+  type: chapter.revelationType,
+}));
 
 export default function SurahList({
   recitation,
@@ -336,15 +216,6 @@ export default function SurahList({
                         <span className="font-inter">{surah.nameEn}</span>
                         <span>•</span>
                         <span>{surah.verses} آية</span>
-                        {surah.duration && (
-                          <>
-                            <span>•</span>
-                            <div className="flex items-center space-x-1 rtl:space-x-reverse">
-                              <Clock className="w-3 h-3" />
-                              <span>{surah.duration}</span>
-                            </div>
-                          </>
-                        )}
                       </div>
                     </div>
                   </div>
