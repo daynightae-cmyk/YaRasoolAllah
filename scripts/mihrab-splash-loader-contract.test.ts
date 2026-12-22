@@ -32,7 +32,7 @@ const shell = read("client/src/visual-golden/components/shell/InstitutionShell.t
 const app = read("client/src/App.tsx");
 const bootProgress = read("client/src/visual-golden/lib/boot-progress.ts");
 
-describe("Mihrab splash «فجر النور»", () => {
+describe("Mihrab splash «اقرأ» — النور الأول", () => {
   it("is a named dialog with no second top-level heading", () => {
     assert.match(splash, /role="dialog"/);
     assert.match(splash, /aria-modal="true"/);
@@ -43,8 +43,8 @@ describe("Mihrab splash «فجر النور»", () => {
   });
 
   it("keeps the choreography within 2.8s and is skippable", () => {
-    assert.match(splash, /\{ phase: "star", at: 600 \}/);
-    assert.match(splash, /\{ phase: "name", at: 1400 \}/);
+    assert.match(splash, /\{ phase: "light", at: 600 \}/);
+    assert.match(splash, /\{ phase: "word", at: 1400 \}/);
     assert.match(splash, /\{ phase: "dawn", at: 2000 \}/);
     assert.match(splash, /\{ phase: "open", at: 2500 \}/);
     assert.match(splash, /const OPEN_HOLD_MS = 480/);
@@ -74,13 +74,28 @@ describe("Mihrab splash «فجر النور»", () => {
     assert.doesNotMatch(splash, /<video\b|<audio\b|new Audio|\.play\(/);
     const jsx = splash.slice(splash.indexOf("return ("));
     assert.doesNotMatch(jsx, /silhouette|person|face|figure|human/i);
-    // Geometry comes from the reference splash.svg: star polygon + horizon.
-    assert.match(jsx, /STAR_POINTS/);
+    // Geometry of «اقرأ» — النور الأول: the ornament arc over the word, the
+    // quiet plate behind it, the horizon and the two mihrab gates below.
+    assert.match(splash, /const ORNAMENT_ARC = "M75 330Q195 264 315 330"/);
+    assert.match(jsx, /d=\{ORNAMENT_ARC\}/);
+    assert.match(splash, /const IQRA = "اقرأ"/);
+    assert.match(jsx, /\{\s*IQRA\s*\}/);
+    // The plate is centred on the word: y=430 in the 390×844 canvas.
+    assert.match(jsx, /y="386"/);
+    assert.match(jsx, /height="88"/);
+    assert.match(jsx, /rx="16"/);
     assert.match(jsx, /M0 640Q195 560 390 640V844H0z/);
     assert.match(jsx, /a60\.0 60\.0 0 0 1 120 0V844z/);
-    assert.match(splashCss, /@keyframes mhStarDraw/);
+    assert.match(splashCss, /@keyframes mhHalo/);
+    assert.match(splashCss, /@keyframes mhArcDraw/);
     assert.match(splashCss, /@keyframes mhNameReveal/);
-    assert.match(splashCss, /@keyframes mhRingDraw/);
+    assert.match(splashCss, /@keyframes mhPulse/);
+    assert.match(splashCss, /\.plate \{/);
+    // RTL inscription: the word is revealed from the right edge leftward, so
+    // the hamza-letter ا appears first exactly as revealed. The LTR sweep
+    // (inset(0 100% 0 0)) must never come back.
+    assert.match(splashCss, /clip-path: inset\(0 0 0 100%\)/);
+    assert.doesNotMatch(splashCss, /inset\(0 100% 0 0\)/);
   });
 
   it("is wrapped by the stable SplashCeremony module used by the shell", () => {

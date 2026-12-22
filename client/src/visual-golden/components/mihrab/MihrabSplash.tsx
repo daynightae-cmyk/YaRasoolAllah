@@ -2,14 +2,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./mihrab-splash.module.css";
 
 /**
- * «فجر النور» — the mihrab entrance ceremony (master doc Ch. 4).
+ * «اقرأ» — النور الأول — the mihrab entrance ceremony (master doc Ch. 4,
+ * redesigned after owner review; replaces the «فجر النور» star ceremony).
  *
- * The geometry follows `design-refs/splash.svg`: an eight-pointed star
- * centred on an ornament circle, the name in a framed plate, a dawn horizon
- * and two arched gates. No humans, no video, no sound.
+ * The concept is the first revelation itself: in the darkness of the night of
+ * Ḥirāʾ a single point of light is born, the first revealed word «اقرأ» is
+ * inscribed with light — right to left, exactly as it was revealed — the dawn
+ * of prophethood rises over the horizon, and the two gates of the mihrab open
+ * onto the application. No created being is depicted: only night, light and
+ * the word.
  *
  * Choreography (≤ 2.8s, skippable at any moment):
- *   night → star draws → name reveals → dawn glow → gates open → done
+ *   night → light is born → «اقرأ» inscribes → dawn rises → gates open → done
  *
  * It never invents loading: `ready` is the real readiness signal from the app
  * (fonts, auth session check, first paint). When the app is ready earlier the
@@ -20,12 +24,12 @@ import styles from "./mihrab-splash.module.css";
  * and the portal marker); `?ceremony=1` replays it on purpose.
  */
 
-type Phase = "night" | "star" | "name" | "dawn" | "open";
+type Phase = "night" | "light" | "word" | "dawn" | "open";
 
 /** Natural beat of each phase in ms (0..2600 + 480 exit ≈ 2.8s max). */
 const STEPS: { phase: Phase; at: number }[] = [
-  { phase: "star", at: 600 },
-  { phase: "name", at: 1400 },
+  { phase: "light", at: 600 },
+  { phase: "word", at: 1400 },
   { phase: "dawn", at: 2000 },
   { phase: "open", at: 2500 },
 ];
@@ -42,8 +46,11 @@ interface Props {
   reducedMotion?: boolean;
 }
 
-const STAR_POINTS =
-  "275,300 239.3,318.4 251.6,356.6 213.4,344.3 195,380 176.6,344.3 138.4,356.6 150.7,318.4 115,300 150.7,281.6 138.4,243.4 176.6,255.7 195,220 213.4,255.7 251.6,243.4 239.3,281.6";
+/** The first revealed word — Surah Al-ʿAlaq 96:1, from Cave Ḥirāʾ. */
+const IQRA = "اقرأ";
+
+/** Ornamental arc above the word: M75 330 Q195 264 315 330 (splash.svg scale). */
+const ORNAMENT_ARC = "M75 330Q195 264 315 330";
 
 /** Deterministic star field (12 gold + 4 teal specks), no random values. */
 const SKY_STARS: { x: number; y: number; r: number; delay: number; teal?: boolean }[] = [
@@ -118,8 +125,10 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
 
   const dataPhase = reduced ? "static" : phase;
   const compact = phase === "open" || phase === "dawn";
-  const starDrawn = phase !== "night";
-  const nameShown = phase === "name" || compact;
+  const lightShown = phase !== "night";
+  const wordShown = phase === "word" || compact;
+  const ornamentShown = phase === "word" || compact;
+  const wordPlate = wordShown || ornamentShown;
 
   return (
     <div
@@ -149,7 +158,7 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
           ))}
         </div>
 
-        {/* The dawn horizon: strokes in during the glow phase. */}
+        {/* The dawn horizon: strokes in during the dawn phase. */}
         <svg
           className={`${styles.art} ${compact ? styles.artDawn : ""}`}
           viewBox="0 0 390 844"
@@ -166,7 +175,7 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
               <stop offset="0" stopColor="#ffab3d" stopOpacity="0.35" />
               <stop offset="1" stopColor="#ffab3d" stopOpacity="0.05" />
             </linearGradient>
-            <radialGradient id="mhSplashStarGlow" cx="0.5" cy="0.5" r="0.5">
+            <radialGradient id="mhSplashLightGlow" cx="0.5" cy="0.5" r="0.5">
               <stop offset="0" stopColor="#ffc46b" stopOpacity="0.55" />
               <stop offset="1" stopColor="#ffc46b" stopOpacity="0" />
             </radialGradient>
@@ -192,75 +201,60 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
             strokeOpacity="0.35"
           />
 
-          {/* Ornament circle (teal) around the star. */}
-          <circle
-            className={styles.ring}
-            cx="195"
-            cy="300"
-            r="108"
+          {/* Ornamental arc drawn above the word (teal, splash.svg scale). */}
+          <path
+            className={styles.arc}
+            d={ORNAMENT_ARC}
             fill="none"
             stroke="#3fd1c4"
             strokeWidth="2"
             pathLength={1}
           />
 
-          {/* Eight-pointed star, drawn by stroke first, then filled in gold.
-              The star polygon is the splash.svg point list. */}
+          {/* The light of Ḥirāʾ: a halo blooms around the first-born point. */}
           <circle
-            className={styles.starHalo}
+            className={styles.lightHalo}
             cx="195"
-            cy="300"
-            r="86"
-            fill="url(#mhSplashStarGlow)"
+            cy="360"
+            r="96"
+            fill="url(#mhSplashLightGlow)"
           />
-          <polygon
-            className={styles.starFill}
-            points={STAR_POINTS}
-            fill="#ffc46b"
-          />
-          <polygon
-            className={styles.starStroke}
-            points={STAR_POINTS}
-            fill="none"
-            stroke="#ffd9a0"
-            strokeWidth="2"
-            strokeLinejoin="round"
-            pathLength={1}
-          />
-          {/* Centre light point that "unfolds" into the star. */}
+          {/* The single point of light, then it unfolds into the word. */}
           <circle
             className={styles.spark}
             cx="195"
-            cy="300"
+            cy="360"
             r="6"
             fill="#fff9ee"
-            opacity={starDrawn ? 0 : 1}
+            opacity={lightShown ? 0 : 1}
           />
 
-          {/* Name plate from splash.svg: x75 y460 w240 h56 rx12, gold 0.5. */}
+          {/* The word's quiet plate: centred on the word (y=430 in the
+              390×844 canvas) → x75 y386 w240 h88 rx16. */}
           <rect
             className={styles.plate}
             x="75"
-            y="460"
+            y="386"
             width="240"
-            height="56"
-            rx="12"
+            height="88"
+            rx="16"
             fill="rgba(18, 28, 69, 0.55)"
             stroke="#ffc46b"
             strokeOpacity="0.5"
+            opacity={wordPlate ? 1 : 0}
           />
         </svg>
 
-        {/* The name: a mask sweeps right-to-left across the real text (RTL),
-            so the calligraphy appears as if written by light. It is a
-            paragraph element, never a document heading, so the page
+        {/* The first revealed word: a mask sweeps right-to-left across the
+            real text (RTL), so «اقرأ» appears as if inscribed by light. It is
+            a paragraph element, never a document heading, so the page
             underneath keeps its single heading. */}
         <p
-          className={`${styles.name} ${nameShown ? styles.nameOn : ""}`}
+          className={`${styles.name} ${wordShown ? styles.nameOn : ""}`}
           dir="rtl"
           lang="ar"
         >
-          يا رسول الله
+          {IQRA}
         </p>
 
         {/* The two arched gates from splash.svg. They swing outward once the

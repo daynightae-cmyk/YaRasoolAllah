@@ -1,11 +1,12 @@
 /**
- * Adult portal ceremony — «فجر النور» (master doc Ch. 4).
+ * Adult portal ceremony — «اقرأ» — النور الأول (master doc Ch. 4).
  *
- * The previous Gate-of-Light ceremony (mosque silhouette, gold ribbons) was
- * replaced in place: the filename and import path stay stable for the shell
- * and its contract tests, while the rendered scene is now the mihrab splash
- * built to `design-refs/splash.svg` (eight-pointed star, pearl frame, dawn
- * horizon, two arched gates).
+ * The previous «فجر النور» star ceremony was replaced in place after owner
+ * review: the filename and import path stay stable for the shell and its
+ * contract tests, while the rendered scene is now the first revelation
+ * itself — a point of light born in the night of Ḥirāʾ, the word «اقرأ»
+ * inscribed right-to-left, the dawn horizon rising, and the two mihrab gates
+ * opening onto the application. No created being is depicted.
  *
  * `ready` is the shell's real readiness (fonts, first paint, session check).
  */
