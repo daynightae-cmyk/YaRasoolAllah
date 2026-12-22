@@ -110,3 +110,17 @@ npm run lint
 npx tsx --test scripts/schema-bootstrap-contract.test.ts scripts/content-charter.test.ts ...
 node scripts/capture-mihrab-baseline.mjs http://localhost:3039 artifacts/mihrab/<phase>
 ```
+
+---
+
+## P1 — content charter + forward schema (DONE, verified by unit/contract tests)
+
+Evidence from this checkout (exit codes captured):
+
+- migrations/0019_mihrab_core.sql (16 mh_* tables, forward-only, no Supabase Auth / no UUID / no `auth.uid()`; identity stays `users.id integer`; every table gets `ENABLE ROW LEVEL SECURITY` + `REVOKE ALL` with zero permissive policies, same posture as `0006`).
+- `server/schema-bootstrap.ts` mirrors all 45 statements of 0019 verbatim (BOOTSTRAP_MIGRATIONS last entry `0019_mihrab_core.sql`).
+- `scripts/content-charter.ts` + `scripts/content-charter.test.ts`: six-grade enum, showable-only rule (first three), banned-phrase scan (diagnosis / exorcism / guarantee / fear / fake-counter families with Arabic normalisation) over all `client/src`, `server`, `shared` sources, ruqyah intent allow-list (4 non-diagnostic intents), 3 grounding keys, closing `نسأل الله العافية`, adult gate `هذا الركن للكبار فقط`.
+- `scripts/verify-rls.mjs` + `scripts/verify-rls-fresh.mjs` table lists extended with the 16 `mh_*` tables so live/fresh RLS verification asserts them once a PostgreSQL URL is available (still BLOCKED here: no psql / no DB URL).
+- Commands: `npx tsx --test scripts/schema-bootstrap-contract.test.ts scripts/content-charter.test.ts` → 22 tests, 0 fail, EXIT=0; `npx tsc --noEmit` → EXIT=0; `eslint` on the five changed files → EXIT=0.
+
+Note for later phases: the rejected first draft named tables without the `mh_` prefix and was removed before commit; the committed schema uses `mh_*` exclusively so it cannot collide with the 0018 kids tables (which remain untouched, legacy Supabase-oriented SQL that the runtime never executes).

@@ -32,6 +32,22 @@ const TABLES = [
   "knowledge_entries",
   "content_reviews",
   "schema_migrations",
+  "mh_content_registry",
+  "mh_recitation_sources",
+  "mh_recitations",
+  "mh_recitation_tracks",
+  "mh_adhkar_items",
+  "mh_service_content",
+  "mh_child_profiles",
+  "mh_hifz_items",
+  "mh_hifz_reviews",
+  "mh_game_sessions",
+  "mh_family_circles",
+  "mh_family_circle_members",
+  "mh_khatma_campaigns",
+  "mh_khatma_claims",
+  "mh_teacher_links",
+  "mh_ruqyah_evidence",
 ];
 
 const CONTENT_TABLES = [
