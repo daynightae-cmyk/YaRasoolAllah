@@ -1,0 +1,191 @@
+﻿[
+    {
+        "branch":  "B01",
+        "role":  "Main Mihrab dashboard",
+        "sourceName":  "محراب الحفظ_ جلسة النور اليومية.png",
+        "destination":  "references/originals/محراب الحفظ_ جلسة النور اليومية.png",
+        "bytes":  2246003,
+        "sha256":  "AF6B0C01909C2D251A974FA159E3A955F0136E6C17DC3CBA9AA86ECE8478E0E6",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B04",
+        "role":  "Mutashabihat atlas",
+        "sourceName":  "أطلس المتشابهات القرآنية الفاخر.png",
+        "destination":  "references/originals/أطلس المتشابهات القرآنية الفاخر.png",
+        "bytes":  2167866,
+        "sha256":  "3180FD8BB18C58B5E0B6C4714EDAC6F99DEAB83F736FB351DE8ABE6271550EC9",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B04",
+        "role":  "Ayah comparison",
+        "sourceName":  "واجهة مقارنة الآيات القرآنية.png",
+        "destination":  "references/originals/واجهة مقارنة الآيات القرآنية.png",
+        "bytes":  2183141,
+        "sha256":  "71377A2C32E0FB4FFF109D9F8D9C8AE7B0D198DBF8A70106B5B0AAF84F141AF6",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B05",
+        "role":  "Tajweed lab",
+        "sourceName":  "واجهة معمل التجويد الفاخرة.png",
+        "destination":  "references/originals/واجهة معمل التجويد الفاخرة.png",
+        "bytes":  2114995,
+        "sha256":  "2E07B520D1A0E0F08F17A7332513C9051E8DD34F153FECCCAC102B238BAFC8D8",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B06",
+        "role":  "Meaning map",
+        "sourceName":  "لوحة خريطة المعنى القرآنية.png",
+        "destination":  "references/originals/لوحة خريطة المعنى القرآنية.png",
+        "bytes":  2247172,
+        "sha256":  "8E819F20F16A0529EA2441A2AA6831D44B6AEEBEB05A99537C5D0527FF1C2D80",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B06",
+        "role":  "Tadabbur map variant",
+        "sourceName":  "خريطة المعنى والتدبّر القرآني.png",
+        "destination":  "references/originals/خريطة المعنى والتدبّر القرآني.png",
+        "bytes":  2405129,
+        "sha256":  "1B693D7C1B6C4955643FF202A3D923F1B69842B0462E07A268C9980786592D6B",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B07",
+        "role":  "Khatma orbit",
+        "sourceName":  "لوحة فلك الختمة القرآنية.png",
+        "destination":  "references/originals/لوحة فلك الختمة القرآنية.png",
+        "bytes":  2269895,
+        "sha256":  "E3B8B22F876C49D10CA03D2A60792064A6B1636C80A4BEF425F5DE9F3F55FAC8",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B08",
+        "role":  "Family and teacher circle",
+        "sourceName":  "لوحة حلقة العائلة والمعلّم.png",
+        "destination":  "references/originals/لوحة حلقة العائلة والمعلّم.png",
+        "bytes":  2200481,
+        "sha256":  "FB972572F580475C9ACDAF40CF05204CD021F1711A80D04B427E1E847E188DC6",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B09",
+        "role":  "Daily shield",
+        "sourceName":  "لوحة درع النور اليومية.png",
+        "destination":  "references/originals/لوحة درع النور اليومية.png",
+        "bytes":  2323965,
+        "sha256":  "C718CD80C7C6D6E90FB838E47FB5E5EF3B73FC13E84E2CBB7337AC1E0E3DDD73",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B10",
+        "role":  "Ruqyah awareness",
+        "sourceName":  "لوحة الوعي بالرقية الشرعية الإسلاميّة.png",
+        "destination":  "references/originals/لوحة الوعي بالرقية الشرعية الإسلاميّة.png",
+        "bytes":  2345919,
+        "sha256":  "E387066D9265F100F7AEC8495D82C5307C838E1182B5A4281EE29C5FBD60FE33",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B11",
+        "role":  "Prayer times and qibla",
+        "sourceName":  "لوحة مواقيت الصلاة والقبلة الإسلامية.png",
+        "destination":  "references/originals/لوحة مواقيت الصلاة والقبلة الإسلامية.png",
+        "bytes":  2369575,
+        "sha256":  "F685BC991D148859CC3B801E79217C3EE384D783087F1A48DF3F868BC8731B56",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B12",
+        "role":  "Prayer learning guide",
+        "sourceName":  "لوحة طريق الصلاة التعليمية الإسلامية.png",
+        "destination":  "references/originals/لوحة طريق الصلاة التعليمية الإسلامية.png",
+        "bytes":  2610995,
+        "sha256":  "5FA9498D33C68AB0CA88659C9E10DE9D78F7BD1C693F0035777C1340212EF21C",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B13",
+        "role":  "Fasting and Hijri calendar",
+        "sourceName":  "لوحة رفيق الصيام والتقويم الهجري.png",
+        "destination":  "references/originals/لوحة رفيق الصيام والتقويم الهجري.png",
+        "bytes":  2407067,
+        "sha256":  "35D5F050BB627D2878F5D5E7C6401B6753AC3305309CFBED6CCAC70E6B66F023",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B14",
+        "role":  "Zakat calculator",
+        "sourceName":  "لوحة ميزان الزكاة الإسلامية.png",
+        "destination":  "references/originals/لوحة ميزان الزكاة الإسلامية.png",
+        "bytes":  2387809,
+        "sha256":  "E42E177C91FF78BDBDB877A31B05FA779ADBE622A74DA9D27A8397F0211359B4",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B15",
+        "role":  "Trusted library",
+        "sourceName":  "مكتبة الموثوق الإسلامية الفاخرة.png",
+        "destination":  "references/originals/مكتبة الموثوق الإسلامية الفاخرة.png",
+        "bytes":  2502423,
+        "sha256":  "FCD2B94B80DDAE850756819D56C76C68EE2AB4A8B18DB58B869C457FD3597812",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B16",
+        "role":  "Night lamp",
+        "sourceName":  "مصباح الليل_ نوم وسكينة.png",
+        "destination":  "references/originals/مصباح الليل_ نوم وسكينة.png",
+        "bytes":  2125100,
+        "sha256":  "F3D30DFA3BA94A5A00D45C57F06E2CAB553E5F94AA22E49F4A658B70DA889DD7",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B17",
+        "role":  "Accessible mushaf",
+        "sourceName":  "لوحة مصحف للجميع بإتاحة وكرامة.png",
+        "destination":  "references/originals/لوحة مصحف للجميع بإتاحة وكرامة.png",
+        "bytes":  2447884,
+        "sha256":  "3B395E0C026A00C9FEDC375B0720F764E4FCE20817E381AD1216AE1E5B975BF4",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B18",
+        "role":  "Beginner path",
+        "sourceName":  "لوحة بداية الطريق الإسلامية التعليمية.png",
+        "destination":  "references/originals/لوحة بداية الطريق الإسلامية التعليمية.png",
+        "bytes":  2576122,
+        "sha256":  "C7047DB327122D42F1FE0C19A69836E83686F151A02384E1E6F0518B1AF1B882",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "B19",
+        "role":  "Light cards",
+        "sourceName":  "لوحة بطاقات النور الإسلامية.png",
+        "destination":  "references/originals/لوحة بطاقات النور الإسلامية.png",
+        "bytes":  2347887,
+        "sha256":  "BAFED71B5320956DB58C657CFE8D3BAF09C440E9D7693DF479441DD36121BB02",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "UNMAPPED",
+        "role":  "Additional ChatGPT image; inspect and map if relevant",
+        "sourceName":  "صورة ChatGPT 22 ديسمبر 2026، 03_21_34 ص.webp",
+        "destination":  "references/originals/صورة ChatGPT 22 ديسمبر 2026، 03_21_34 ص.webp",
+        "bytes":  196926,
+        "sha256":  "414E813A71ADA8DE43C38AAF19A34277C654FADC6E374F80A2288A844EE229AD",
+        "copyVerified":  true
+    },
+    {
+        "branch":  "UNMAPPED",
+        "role":  "Additional ChatGPT screenshot; preserve pending identification",
+        "sourceName":  "صورة ChatGPT 22 ديسمبر 2026، 03_31_12 ص.png",
+        "destination":  "references/originals/صورة ChatGPT 22 ديسمبر 2026، 03_31_12 ص.png",
+        "bytes":  3250130,
+        "sha256":  "BC1FDB8CCB5A92FC5B13FB3C4DCA6DBE16A60BAC2B3E8244702D794353610FE5",
+        "copyVerified":  true
+    }
+]
