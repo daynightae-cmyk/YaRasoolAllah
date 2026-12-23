@@ -10,7 +10,7 @@
 | 1. الأساس: خطوط محراب (محلية + تراخيص) | IMPLEMENTED + VERIFIED | 3ad67f98 (pushed) | `client/public/fonts/` + `mihrab-fonts.css` (Aref Ruqaa / Reem Kufi / IBM Plex Sans Arabic / Amiri) |
 | 2. افتتاحية «رحمةً للعالمين» | IMPLEMENTED + VERIFIED | 3ad67f98 (pushed) | 10 لقطات 390×844 كل Beats وصلت reached=true؛ 43 اختبار عقد ناجح؛ CI 3/3 أخضر على SHA |
 | 3. الانتقال بين الأقسام | NOT STARTED | — | قوس بلون القسم من مكان النقر 700–900ms (§4) |
-| 4. `/mihrab` القاعة + القائمة + مسارها | NOT STARTED | — | §5 — هَب محراب حي بثلاثة فوانيس |
+| 4. `/mihrab` القاعة + القائمة + مسارها | IMPLEMENTED + VERIFIED | 046a96ff (pushed) | القاعة جوه قشرة المنصة؛ فوانيس + آية اليوم + المشغل الدائم + 3 أجنحة؛ لقطات 1440×900 و390×844؛ CI 3/3 أخضر |
 | 5. B01–B08 | NOT STARTED | — | §6 + 6-أ (تنفيذ مراجع المالك إلزامي) |
 | 6. B09–B10 | NOT STARTED | — | §6 |
 | 7. B11–B19 | NOT STARTED | — | §6 |
