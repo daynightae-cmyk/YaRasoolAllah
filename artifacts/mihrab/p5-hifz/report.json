@@ -1,0 +1,23 @@
+{
+  "base": "http://127.0.0.1:3039",
+  "report": [
+    {
+      "shot": "mobile",
+      "probe": {
+        "title": "محراب الحفظ",
+        "stageButtons": 7,
+        "invitation": "جلسة النور اليومية",
+        "lanterns": 11
+      }
+    },
+    {
+      "shot": "desktop",
+      "probe": {
+        "title": "محراب الحفظ",
+        "stageButtons": 7,
+        "invitation": "جلسة النور اليومية",
+        "lanterns": 11
+      }
+    }
+  ]
+}

@@ -284,6 +284,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/hifz",
+    "The hifz mihrab records the user's own session ledger and Arabic stage labels; the verse of the day comes from the verified corpus; no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabHifzPage.tsx",
+      "client/src/visual-golden/lib/institution/hifz-ledger.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

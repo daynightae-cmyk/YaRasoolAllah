@@ -293,6 +293,7 @@ const ROUTE_WORKSPACES: Record<string, RouteWorkspaceDefinition> = {
   "/audio": { wing: "audio", titleAr: "الصوت والتلاوات", titleEn: "Audio and Recitations", roomAr: "غرفة التلاوة", roomEn: "Recitation Room" },
   "/mihrab/audio": { wing: "audio", titleAr: "المكتبة الصوتية", titleEn: "Audio Library", roomAr: "غرفة التلاوة", roomEn: "Recitation Room" },
   "/mihrab": { wing: "mihrab", titleAr: "محراب النور", titleEn: "Mihrab of Light", roomAr: "قاعة المحراب", roomEn: "Mihrab Hall" },
+  "/mihrab/hifz": { wing: "mihrab", titleAr: "محراب الحفظ", titleEn: "Hifz Mihrab", roomAr: "جلسة النور اليومية", roomEn: "Daily Light Session" },
   "/basirah": { wing: "basirah", titleAr: "بصيرة البحث", titleEn: "Basirah Research", roomAr: "مكتب البحث", roomEn: "Research Desk" },
   "/sources": { wing: "sources", titleAr: "خزانة المصادر", titleEn: "Sources Vault", roomAr: "سجل المصادر", roomEn: "Source Registry" },
   "/calendar": { wing: "practice", titleAr: "التقويم الإسلامي", titleEn: "Islamic Calendar", roomAr: "أدوات العبادة", roomEn: "Practice Tools" },

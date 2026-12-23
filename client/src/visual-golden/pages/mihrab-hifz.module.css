@@ -1,0 +1,460 @@
+/* B01 «محراب الحفظ — جلسة النور اليومية» (mission §6 + §6-أ).
+   Tokens from mihrab-tokens.css + mihrab-fonts.css; amber errors, never red;
+   tap targets ≥ 48px; RTL Arabic-only. */
+
+.page {
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 40px) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-3);
+  color: var(--mh-text);
+  background:
+    radial-gradient(120% 70% at 50% 0, #11472f, transparent 60%),
+    var(--mh-night-950);
+  font-family: var(--mi-font-ui);
+}
+
+/* ---- The scene: real environment plate + the reference composition ---- */
+.scene {
+  position: relative;
+  min-height: 560px;
+  border-radius: var(--mh-radius-lg);
+  border: 1px solid rgba(246, 227, 174, 0.28);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mh-space-3);
+  padding: var(--mh-space-4) var(--mh-space-3);
+  background: var(--mh-night-950);
+}
+
+.scenePlate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.sceneShade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 45% at 50% 62%, rgb(255 205 120 / 0.14), transparent),
+    linear-gradient(180deg, rgba(3, 13, 10, 0.42), rgba(3, 13, 10, 0.16) 40%, rgba(3, 13, 10, 0.66));
+}
+
+.sceneArch {
+  position: absolute;
+  inset-inline: 8%;
+  top: 6%;
+  bottom: 0;
+  border: 2px solid rgba(246, 227, 174, 0.5);
+  border-bottom: none;
+  border-radius: 50% 50% 0 0 / 62% 62% 0 0;
+  pointer-events: none;
+}
+
+.sceneHead {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.title {
+  margin: 0;
+  font: 700 var(--mi-hero) / 1.5 var(--mi-font-display);
+  color: var(--mh-dawn-400);
+  text-shadow: 0 2px 24px rgba(2, 10, 7, 0.9), 0 0 60px rgba(2, 10, 7, 0.7);
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font: 400 var(--mi-lead) / 1.8 var(--mi-font-read);
+  color: var(--mh-text-muted);
+}
+
+.lanterns {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: clamp(16px, 6vw, 72px);
+  align-items: flex-end;
+}
+
+.lanternOn,
+.lanternOff {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 96px;
+  font: 600 var(--mi-lead) / 1.4 var(--mi-font-ui);
+}
+
+.lanternOn svg,
+.lanternOff svg {
+  width: clamp(64px, 8vw, 104px);
+  display: block;
+  margin: auto;
+  filter: drop-shadow(0 0 18px rgba(2, 10, 7, 0.9));
+}
+
+.lanternOn svg {
+  filter: drop-shadow(0 0 26px var(--c));
+  animation: hifzLampBreath 2800ms ease-in-out infinite;
+}
+
+.lanternOff {
+  opacity: 0.45;
+}
+
+.lanternOn b {
+  color: var(--c);
+}
+
+.lanternOff b {
+  color: var(--mh-text-muted);
+}
+
+.lanternOn span,
+.lanternOff span {
+  font: 400 var(--mi-small) / 1.5 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+@keyframes hifzLampBreath {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.invitation {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 46ch;
+  text-align: center;
+  font: 400 var(--mi-lead) / 1.9 var(--mi-font-read);
+  color: var(--mh-pearl-200);
+  text-shadow: 0 2px 18px rgba(2, 10, 7, 0.9);
+}
+
+/* ---- Today-session card ---- */
+.sessionCard {
+  border-radius: var(--mh-radius-lg);
+  border: 1px solid rgba(246, 227, 174, 0.35);
+  background: linear-gradient(180deg, rgba(18, 65, 47, 0.55), rgba(7, 32, 23, 0.85));
+  padding: var(--mh-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-2);
+}
+
+.cardHead h2 {
+  margin: 0;
+  font: 600 var(--mi-h2) / 1.6 var(--mi-font-heading);
+  color: var(--mh-dawn-400);
+}
+
+.surahField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: 400 var(--mi-small) / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.surahSelect {
+  min-height: var(--mh-tap);
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid rgba(246, 227, 174, 0.4);
+  background: var(--mh-night-900);
+  color: var(--mh-text);
+  font: 400 var(--mi-body) / 1.6 var(--mi-font-ui);
+  padding: 0 var(--mh-space-2);
+}
+
+.surahSelect:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 3px;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: var(--mh-space-3);
+  flex-wrap: wrap;
+}
+
+.ringWrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  flex: 0 0 auto;
+}
+
+.ring {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  fill: none;
+  stroke: rgba(246, 227, 174, 0.18);
+  stroke-width: 9;
+}
+
+.ringBar {
+  fill: none;
+  stroke: var(--mh-dawn-400);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dasharray 600ms var(--mh-ease-standard);
+}
+
+.ringValue {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 1.4rem / 1 var(--mi-font-display);
+  color: var(--mh-dawn-400);
+}
+
+.progressNote {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 400 var(--mi-body) / 1.7 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.progressNote strong {
+  font: 600 var(--mi-lead) / 1.6 var(--mi-font-ui);
+  color: var(--mh-text);
+}
+
+.stageList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--mh-space-1);
+}
+
+.stageItem,
+.stageItemOn {
+  min-height: var(--mh-tap);
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid rgba(246, 227, 174, 0.25);
+  background: rgba(7, 32, 23, 0.6);
+  color: var(--mh-text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 12px;
+  font: 400 var(--mi-small) / 1.5 var(--mi-font-ui);
+  cursor: pointer;
+  text-align: start;
+}
+
+.stageItem b {
+  font: 600 var(--mi-body) / 1.6 var(--mi-font-ui);
+  color: var(--mh-text);
+}
+
+.stageItemOn {
+  border-color: var(--mh-dawn-400);
+  background: rgba(255, 196, 107, 0.12);
+}
+
+.stageItemOn b {
+  color: var(--mh-dawn-400);
+}
+
+.stageItem:focus-visible,
+.stageItemOn:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 3px;
+}
+
+.sessionActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mh-space-2);
+}
+
+.primaryButton {
+  min-height: var(--mh-tap);
+  flex: 1 1 240px;
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid var(--mh-dawn-500);
+  background: linear-gradient(180deg, var(--mh-dawn-400), var(--mh-dawn-500));
+  color: var(--mh-ink-900);
+  font: 700 var(--mi-lead) / 1.6 var(--mi-font-ui);
+  cursor: pointer;
+}
+
+.masterButton,
+.masteredButton {
+  min-height: var(--mh-tap);
+  flex: 1 1 200px;
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid rgba(246, 227, 174, 0.4);
+  background: transparent;
+  color: var(--mh-text);
+  font: 600 var(--mi-body) / 1.6 var(--mi-font-ui);
+  cursor: pointer;
+}
+
+.masteredButton {
+  border-color: var(--mh-soft-ok);
+  color: var(--mh-soft-ok);
+  background: rgba(127, 224, 168, 0.1);
+}
+
+.primaryButton:focus-visible,
+.masterButton:focus-visible,
+.masteredButton:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 3px;
+}
+
+.resumeNote,
+.verseNote {
+  margin: 0;
+  font: 400 var(--mi-small) / 1.8 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.verseLink {
+  color: var(--mh-teal-400);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---- Week strip ---- */
+.weekStrip {
+  border-radius: var(--mh-radius-lg);
+  border: 1px solid rgba(246, 227, 174, 0.25);
+  background: rgba(7, 32, 23, 0.55);
+  padding: var(--mh-space-3);
+}
+
+.weekTitle {
+  margin: 0 0 var(--mh-space-2);
+  font: 600 var(--mi-h2) / 1.6 var(--mi-font-heading);
+  color: var(--mh-dawn-400);
+}
+
+.weekDays {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--mh-space-1);
+}
+
+.weekDays li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font: 400 var(--mi-small) / 1.5 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.moonLit {
+  width: 34px;
+  height: 34px;
+  color: var(--mh-dawn-400);
+  filter: drop-shadow(0 0 12px rgba(255, 196, 107, 0.55));
+}
+
+.moonOff {
+  width: 34px;
+  height: 34px;
+  color: rgba(183, 203, 189, 0.4);
+}
+
+.weekNote {
+  margin: var(--mh-space-2) 0 0;
+  font: 400 var(--mi-small) / 1.7 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+/* ---- Bottom stats row (reference: السابق / الحالي / المفضلة) ---- */
+.statsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mh-space-3);
+  border-radius: var(--mh-radius-lg);
+  border: 1px solid rgba(246, 227, 174, 0.25);
+  background: rgba(7, 32, 23, 0.55);
+  padding: var(--mh-space-2) var(--mh-space-3);
+  flex-wrap: wrap;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 120px;
+}
+
+.statItem strong {
+  font: 600 var(--mi-body) / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.statItem span {
+  font: 700 var(--mi-lead) / 1.6 var(--mi-font-display);
+  color: var(--mh-dawn-400);
+}
+
+.statDivider {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(246, 227, 174, 0.25);
+}
+
+@media (max-width: 720px) {
+  .scene {
+    min-height: 440px;
+  }
+
+  .lanterns {
+    gap: 12px;
+  }
+
+  .weekDays {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: var(--mh-space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lanternOn svg,
+  .ringBar {
+    animation: none;
+    transition: none;
+  }
+}
