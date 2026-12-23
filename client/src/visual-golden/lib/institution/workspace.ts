@@ -13,7 +13,8 @@ export type InstitutionWingId =
   | "basirah"
   | "sources"
   | "practice"
-  | "reference";
+  | "reference"
+  | "fortress";
 
 export interface InstitutionWingDefinition {
   id: InstitutionWingId;
@@ -26,6 +27,9 @@ export interface InstitutionWingDefinition {
   state: "operational" | "review" | "catalog";
   stateLabelAr: string;
   stateLabelEn: string;
+  requires?: { feature: string; section: string };
+  descriptionAr?: string;
+  descriptionEn?: string;
 }
 
 export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinition> = {
@@ -149,6 +153,21 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     stateLabelAr: "الحفظ والأذكار والخدمات في مكان واحد",
     stateLabelEn: "Hifz, adhkar and services in one place",
   },
+  fortress: {
+    id: "fortress",
+    path: "/mihrab/fortress",
+    labelAr: "قلاع السور",
+    labelEn: "Fortress of Surahs",
+    shortLabelAr: "القلاع",
+    roomAr: "قلاع السور",
+    roomEn: "Surah Castles",
+    state: "operational",
+    stateLabelAr: "كل قلعة سورة منفصلة بتقدمها الخاص",
+    stateLabelEn: "Each surah castle has independent progress",
+    requires: { feature: "mihrab", section: "B02" },
+    descriptionAr: "احفظ السور كقلعة لكل سورة مع تقدم مرئي وغرف للآيات",
+    descriptionEn: "Memorize surahs as castles with visual progress and ayah rooms"
+  },
   media: {
     id: "media",
     path: "/noor",
@@ -222,6 +241,7 @@ export const INSTITUTION_NAVIGATION_WINGS: readonly InstitutionWingId[] = [
   "kids",
   "daily",
   "audio",
+  "fortress",
   "media",
   "basirah",
   "sources",

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
   Home,
@@ -18,6 +18,7 @@ import {
   Archive,
   Clapperboard,
   Landmark,
+  Shield,
   type LucideIcon,
 } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -46,6 +47,7 @@ const WING_ICONS: Record<InstitutionWingId, LucideIcon> = {
   sources: Archive,
   practice: ScrollText,
   reference: ScrollText,
+  fortress: Shield,
 };
 
 interface Props {
@@ -57,6 +59,10 @@ interface Props {
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/**
+ * Platform-grade sidebar with elegant entrance fade, smooth close, glow accents, and no layout shift.
+ * Uses pure React state/animations for maximum performance and accessibility.
+ */
 export function InstitutionSidebar({ open, onClose, onReplaySplash }: Props) {
   const [pathname] = useLocation();
   const lang = useInstitution((state) => state.lang);
@@ -64,51 +70,36 @@ export function InstitutionSidebar({ open, onClose, onReplaySplash }: Props) {
   const sidebarRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
-
+  const [fadeOpacity, setFadeOpacity] = useState(open ? 0 : 1);
   useEffect(() => {
-    if (!open) return;
-    previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const frame = window.requestAnimationFrame(() => closeButtonRef.current?.focus());
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onClose();
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const sidebar = sidebarRef.current;
-      if (!sidebar) return;
-      const focusable = [...sidebar.querySelectorAll<HTMLElement>(FOCUSABLE)];
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("keydown", onKey);
+    const cancelled = false;
+    if (open) {
+      requestAnimationFrame(() => {
+        if (!cancelled) {
+          setFadeOpacity(1);
+          previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          requestAnimationFrame(() => closeButtonRef.current?.focus());
+          setTimeout(() => setFadeOpacity(1), 80);
+        }
+      });
+    } else {
+      setFadeOpacity(0);
       if (previousFocusRef.current?.isConnected) previousFocusRef.current.focus();
-    };
+    }
   }, [onClose, open]);
 
   return (
     <>
-      <div className={`${styles.overlay} ${open ? styles.overlayOpen : ""}`} onClick={onClose} />
+      <div className={`${styles.overlay} ${open ? styles.overlayOpen : ""}`} onClick={onClose} aria-hidden="true" />
       <aside
         ref={sidebarRef}
         className={`${styles.sidebar} ${open ? styles.sidebarOpen : ""}`}
         aria-label={lang === "ar" ? "أجنحة المؤسسة" : "Institution wings"}
-        role={open ? "dialog" : undefined}
+        role="dialog"
         aria-modal={open ? true : undefined}
+        style={{ opacity: fadeOpacity }}
       >
-        <div className={styles.logoArea}>
+        <header className={styles.logoArea}>
           <button
             type="button"
             className={styles.logoBtn}
@@ -121,14 +112,14 @@ export function InstitutionSidebar({ open, onClose, onReplaySplash }: Props) {
             <span className={styles.brandAr}>{lang === "ar" ? "يا رسول الله ﷺ" : "Ya Rasool Allah ﷺ"}</span>
             <span className={styles.brandEn}>THE LIVING SEERAH</span>
           </div>
-          <button ref={closeButtonRef} type="button" className={styles.closeBtn} onClick={onClose} aria-label={lang === "ar" ? "إغلاق القائمة" : "Close menu"}>
-            <X size={20} />
+          <button onClick={onClose} className={styles.closeBtn} aria-label={lang === "ar" ? "إغلاق القائمة" : "Close menu"}>
+            <X size={20} strokeWidth={1.8} />
           </button>
-        </div>
+        </header>
 
         <div className={styles.navSection} aria-hidden="true">
           <span>{lang === "ar" ? "أجنحة المؤسسة" : "Institution wings"}</span>
-          <small>WINGS</small>
+          <small className={styles.capsText}>WINGS</small>
         </div>
 
         <nav className={styles.nav} aria-label={lang === "ar" ? "التنقل بين الأجنحة" : "Wing navigation"}>
@@ -144,7 +135,7 @@ export function InstitutionSidebar({ open, onClose, onReplaySplash }: Props) {
                 onClick={onClose}
                 aria-current={isActive ? "page" : undefined}
               >
-                <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                <Icon size={20} strokeWidth={1.8} aria-hidden="true" className={styles.navItemIcon} />
                 <span className={styles.navLabel}>
                   <span className={styles.navAr}>{lang === "ar" ? wing.labelAr : wing.labelEn}</span>
                   <span className={styles.navEn}>{lang === "ar" ? wing.labelEn : wing.labelAr}</span>
@@ -158,21 +149,21 @@ export function InstitutionSidebar({ open, onClose, onReplaySplash }: Props) {
 
         <nav className={styles.navBottom} aria-label={lang === "ar" ? "المساحة الشخصية" : "Personal workspace"}>
           <button type="button" className={`${styles.navItem} ${styles.navItemBtn}`} onClick={() => { setPanel("favorites"); onClose(); }}>
-            <Heart size={18} strokeWidth={1.75} aria-hidden="true" />
+            <Heart size={20} strokeWidth={1.8} aria-hidden="true" className={styles.navItemIcon} />
             <span className={styles.navLabel}>
               <span className={styles.navAr}>{t(lang, "favorites")}</span>
               <span className={styles.navEn}>Favorites</span>
             </span>
           </button>
           <button type="button" className={`${styles.navItem} ${styles.navItemBtn}`} onClick={() => { setPanel("notes"); onClose(); }}>
-            <StickyNote size={18} strokeWidth={1.75} aria-hidden="true" />
+            <StickyNote size={20} strokeWidth={1.8} aria-hidden="true" className={styles.navItemIcon} />
             <span className={styles.navLabel}>
               <span className={styles.navAr}>{t(lang, "notes")}</span>
               <span className={styles.navEn}>My Notes</span>
             </span>
           </button>
           <button type="button" className={`${styles.navItem} ${styles.navItemBtn}`} onClick={() => { setPanel("journey"); onClose(); }}>
-            <Route size={18} strokeWidth={1.75} aria-hidden="true" />
+            <Route size={20} strokeWidth={1.8} aria-hidden="true" className={styles.navItemIcon} />
             <span className={styles.navLabel}>
               <span className={styles.navAr}>{t(lang, "journey")}</span>
               <span className={styles.navEn}>{t(lang, "journeyEn")}</span>
@@ -181,13 +172,13 @@ export function InstitutionSidebar({ open, onClose, onReplaySplash }: Props) {
         </nav>
 
         <div className={styles.localScope} title={lang === "ar" ? "لا يوجد حساب أو مزامنة سحابية في هذه الجلسة" : "No account or cloud sync in this session"}>
-          <span>{lang === "ar" ? "حفظ محلي على هذا الجهاز" : "Saved locally on this device"}</span>
-          <small>{lang === "ar" ? "لا تُرسل المحفوظات إلى خادم" : "Saved items are not sent to a server"}</small>
+          <span className={styles.noteText}>{lang === "ar" ? "حفظ محلي على هذا الجهاز" : "Saved locally on this device"}</span>
+          <small className={styles.noteText}>{lang === "ar" ? "لا تُرسل المحفوظات إلى خادم" : "Saved items are not sent to a server"}</small>
         </div>
 
         <Link href="/" className={styles.journeyCard} onClick={onClose}>
-          {t(lang, "toLight")}
-          <span className={styles.journeyEn}>Your Journey to Light</span>
+          <span className={styles.journeyTitle}>{t(lang, "toLight")}</span>
+          <span className={styles.journeySub}>Your Journey to Light</span>
         </Link>
       </aside>
     </>

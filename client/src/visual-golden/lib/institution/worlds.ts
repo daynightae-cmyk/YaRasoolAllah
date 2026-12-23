@@ -81,6 +81,14 @@ const WORLD_PLATES: Record<InstitutionWingId, WorldPlateDefinition> = {
     plate: "/visual-golden/art/worlds/mihrab.webp",
     reference: "02_ENVIRONMENT_ART/03_audio.png",
   },
+  fortress: {
+    wing: "fortress",
+    // The fortress of surahs lives inside the mihrab environment — no
+    // separate dedicated plate yet; reuse mihrab as atmosphere until a
+    // fortress-specific plate is approved.
+    plate: "/visual-golden/art/worlds/mihrab.webp",
+    reference: "02_ENVIRONMENT_ART/03_audio.png",
+  },
   media: {
     wing: "media",
     // No dedicated approved theatre plate exists; the Seerah environment is

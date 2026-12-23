@@ -1,0 +1,200 @@
+/* Fortress components shared styles */
+
+.castleIcon {
+  width: 24px;
+  height: 24px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffd700"><path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Toolbar styles */
+
+.fortressToolbar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  justify-content: center;
+}
+
+.toolbarBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mh-text);
+  transition: all 0.2s var(--mh-ease);
+  cursor: pointer;
+  min-width: 80px;
+}
+
+.toolbarBtn:hover {
+  background: rgba(255, 215, 0, 0.1);
+  border-color: #ffd700;
+  transform: translateY(-2px);
+}
+
+.toolbarBtn.active {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+  color: #ffd700;
+}
+
+.restoreBtn {
+  border-color: #fca5a5;
+  color: #fca5a5;
+}
+
+.restoreBtn:hover {
+  background: rgba(252, 165, 165, 0.1);
+  border-color: #fca5a5;
+  color: #fca5a5;
+}
+
+/* Progress panel styles */
+
+.progressPanel {
+  background: linear-gradient(135deg, #0f3d2e, #08261a);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 16px 0;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.progressHeader h3 {
+  color: var(--mh-text);
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.strengthIndicator {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.metricLabel {
+  font-size: 0.75rem;
+  color: var(--mh-muted);
+  text-align: center;
+}
+
+.metricValue {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--mh-text);
+}
+
+.progressBarContainer {
+  position: relative;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #059669);
+  transition: width 0.3s ease;
+}
+
+.progressBarText {
+  position: absolute;
+  top: 50%;
+  left: 50%; transform: translate(-50%, -50%);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.nextRoomSection {
+  margin-top: 16px;
+}
+
+.nextRoomLabel {
+  font-size: 0.875rem;
+  color: var(--mh-muted);
+  margin-bottom: 8px;
+}
+
+.nextRoomButtons {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.roomButton {
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--mh-muted);
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s var(--mh-ease);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roomButton:hover {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+  color: #ffd700;
+}
+
+.roomButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nextRoomActive {
+  background: rgba(255, 215, 0, 0.3);
+  border-color: #ffd700;
+  color: #ffd700;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.continueBtn {
+  display: block;
+  margin: 16px auto 0;
+  padding: 8px 24px;
+  border: 2px solid var(--mh-teal-400);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mh-teal-400);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--mh-ease);
+}
+
+.continueBtn:hover {
+  background: rgba(59, 130, 246, 0.1);
+  transform: translateY(-2px);
+}
