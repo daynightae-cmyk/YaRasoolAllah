@@ -75,7 +75,7 @@ describe("wing world plates", () => {
   });
 
   it("records pipeline provenance with a verifiable output hash per plate", () => {
-    assert.equal(manifest.plates.length, 20, "10 wing plates + 10 seerah plates");
+    assert.equal(manifest.plates.length, 21, "11 wing plates + 10 seerah plates");
     for (const record of manifest.plates) {
       const file = publicPath(record.plate);
       assert.ok(existsSync(file), record.plate);
