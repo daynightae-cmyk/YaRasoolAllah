@@ -1,0 +1,283 @@
+/* «محراب النور» — /mihrab hall (mission §5, kit/hub.html raised).
+   Tokens come from mihrab-tokens.css + mihrab-fonts.css; errors are amber,
+   never red. Tap targets ≥ 48px. RTL, Arabic-only. */
+
+.page {
+  min-height: 100vh;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 48px) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-3);
+  color: var(--mh-text);
+  background:
+    radial-gradient(80% 500px at 50% 0, #11472f, transparent),
+    var(--mh-night-950);
+  font-family: var(--mi-font-ui);
+}
+
+/* ---- Hero: the niche + the verse leaf ---- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 40px;
+  align-items: end;
+}
+
+.niche {
+  min-height: 600px;
+  border: 2px solid var(--mh-dawn-500);
+  border-radius: 50% 50% 16px 16px / 62% 62% 16px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 110px 16px 28px;
+  background: radial-gradient(60% 45% at 50% 62%, rgb(255 205 120 / 0.2), transparent);
+}
+
+.title {
+  margin: 0;
+  font: 700 var(--mi-hero) / 1.5 var(--mi-font-display);
+  color: var(--mh-dawn-400);
+}
+
+.lamps {
+  display: flex;
+  gap: clamp(12px, 5vw, 64px);
+  align-items: flex-end;
+}
+
+.lampButton {
+  background: none;
+  border: 0;
+  min-width: 80px;
+  min-height: var(--mh-tap);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--mh-text);
+  font: 600 var(--mi-lead) / 1.4 var(--mi-font-ui);
+  cursor: pointer;
+}
+
+.lampButton svg {
+  width: clamp(56px, 7vw, 96px);
+  display: block;
+  margin: auto;
+  filter: drop-shadow(0 0 20px var(--c));
+}
+
+.lampButton:nth-child(2) {
+  margin-bottom: 32px;
+}
+
+.lampButton:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.verseLeaf {
+  background: var(--mh-pearl-50);
+  color: var(--mh-ink-900);
+  border-radius: 999px 999px 16px 16px;
+  padding: 64px 24px 28px;
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 7px var(--mh-pearl-50),
+    inset 0 0 0 8px var(--mh-dawn-500);
+}
+
+.verseKicker {
+  margin: 0 0 12px;
+  font: 600 var(--mi-small) / 1.6 var(--mi-font-ui);
+  color: var(--mh-gold-600);
+  letter-spacing: 0.04em;
+}
+
+.verseText {
+  margin: 0;
+  font: clamp(1.5rem, 2.4vw, 2.2rem) / 2.3 var(--mi-font-quran);
+}
+
+.verseRef {
+  margin: 12px 0 0;
+  font: 400 var(--mi-small) / 1.7 var(--mi-font-ui);
+  color: #5a4a2a;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.verseLink {
+  color: var(--mh-teal-600);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 4px 0;
+}
+
+/* ---- Permanent player ---- */
+.playerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-2);
+}
+
+.notice {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mh-space-2);
+  padding: var(--mh-space-2) var(--mh-space-3);
+  border-radius: var(--mh-radius-md);
+  border: 1px solid rgba(255, 207, 122, 0.45);
+  background: rgba(255, 207, 122, 0.08);
+  color: var(--mh-soft-try);
+}
+
+.retryButton {
+  min-height: var(--mh-tap);
+  padding: 0 var(--mh-space-2);
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid rgba(255, 207, 122, 0.55);
+  background: transparent;
+  color: var(--mh-soft-try);
+  font: 400 var(--mi-small) / 1.6 var(--mi-font-ui);
+  cursor: pointer;
+}
+
+.retryButton:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 3px;
+}
+
+/* ---- Wings ---- */
+.wings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-4);
+}
+
+.wingTitle {
+  margin: 0 0 16px;
+  font: 600 var(--mi-h2) / 1.6 var(--mi-font-heading);
+  color: var(--c);
+}
+
+.wingRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.door {
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 14px 14px;
+  border: 1px solid var(--mh-border-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--mh-text);
+  font: 600 var(--mi-lead) / 1.6 var(--mi-font-heading);
+  background:
+    radial-gradient(70% 45% at 50% 35%, var(--c), transparent),
+    var(--mh-night-900);
+  transition: transform var(--mh-duration-fast) var(--mh-ease-standard);
+}
+
+.door:hover {
+  transform: translateY(-3px);
+}
+
+.door:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 3px;
+}
+
+.doorLabel {
+  display: block;
+}
+
+.doorNote {
+  display: block;
+  margin-top: 8px;
+  font: 400 var(--mi-small) / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+/* ---- Governed library ---- */
+.library {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-2);
+}
+
+.libraryTitle {
+  margin: 0;
+  font: 600 var(--mi-h2) / 1.6 var(--mi-font-heading);
+  color: var(--mh-dawn-400);
+}
+
+.libraryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--mh-space-2);
+}
+
+.libraryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--mh-space-2) var(--mh-space-3);
+  border-radius: var(--mh-radius-md);
+  border: 1px solid var(--mh-border-soft);
+  background: var(--mh-night-900);
+}
+
+.libraryName {
+  font: 600 var(--mi-lead) / 1.6 var(--mi-font-ui);
+  color: var(--mh-dawn-400);
+}
+
+.libraryMeta {
+  font: 400 var(--mi-small) / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.libraryCount {
+  font: 400 var(--mi-small) / 1.6 var(--mi-font-ui);
+  color: var(--mh-teal-400);
+}
+
+/* ---- Mobile: independent layout, not a shrunk desktop ---- */
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .niche {
+    min-height: 500px;
+  }
+
+  .wingRow {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door {
+    transition: none;
+  }
+}

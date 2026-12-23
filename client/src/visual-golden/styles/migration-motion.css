@@ -37,6 +37,8 @@
   /* Mihrab audio wing: the teal of the recitation niche (matches --mh-teal-600
      deepened for the sweep curtain contrast). */
   --mr-accent-audio: #2b8f84;
+  /* Mihrab hall wing: the deep emerald of the mission hall (kit tokens). */
+  --mr-accent-mihrab: #1d6b4a;
   --mr-accent-default: #c47b3d;
 }
 

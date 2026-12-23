@@ -37,6 +37,7 @@ export const CANONICAL_VISUAL_PATHS = [
   "/daily",
   "/quran-audio",
   "/audio",
+  "/mihrab",
   "/mihrab/audio",
   "/basirah",
   "/sources",

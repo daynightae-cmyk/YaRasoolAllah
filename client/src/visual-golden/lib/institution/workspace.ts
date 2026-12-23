@@ -8,6 +8,7 @@ export type InstitutionWingId =
   | "kids"
   | "daily"
   | "audio"
+  | "mihrab"
   | "media"
   | "basirah"
   | "sources"
@@ -136,6 +137,18 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     stateLabelAr: "يتاح التشغيل حيث تسمح حقوق المزوّد",
     stateLabelEn: "Playback appears only where provider rights allow",
   },
+  mihrab: {
+    id: "mihrab",
+    path: "/mihrab",
+    labelAr: "محراب النور",
+    labelEn: "Mihrab of Light",
+    shortLabelAr: "المحراب",
+    roomAr: "قاعة المحراب",
+    roomEn: "Mihrab Hall",
+    state: "operational",
+    stateLabelAr: "الحفظ والأذكار والخدمات في مكان واحد",
+    stateLabelEn: "Hifz, adhkar and services in one place",
+  },
   media: {
     id: "media",
     path: "/noor",
@@ -200,6 +213,7 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
 
 export const INSTITUTION_NAVIGATION_WINGS: readonly InstitutionWingId[] = [
   "home",
+  "mihrab",
   "library",
   "seerah",
   "hadith",
@@ -278,6 +292,7 @@ const ROUTE_WORKSPACES: Record<string, RouteWorkspaceDefinition> = {
   "/quran-audio": { wing: "audio", titleAr: "التلاوات الصوتية", titleEn: "Qur'an Recitations", roomAr: "غرفة التلاوة", roomEn: "Recitation Room" },
   "/audio": { wing: "audio", titleAr: "الصوت والتلاوات", titleEn: "Audio and Recitations", roomAr: "غرفة التلاوة", roomEn: "Recitation Room" },
   "/mihrab/audio": { wing: "audio", titleAr: "المكتبة الصوتية", titleEn: "Audio Library", roomAr: "غرفة التلاوة", roomEn: "Recitation Room" },
+  "/mihrab": { wing: "mihrab", titleAr: "محراب النور", titleEn: "Mihrab of Light", roomAr: "قاعة المحراب", roomEn: "Mihrab Hall" },
   "/basirah": { wing: "basirah", titleAr: "بصيرة البحث", titleEn: "Basirah Research", roomAr: "مكتب البحث", roomEn: "Research Desk" },
   "/sources": { wing: "sources", titleAr: "خزانة المصادر", titleEn: "Sources Vault", roomAr: "سجل المصادر", roomEn: "Source Registry" },
   "/calendar": { wing: "practice", titleAr: "التقويم الإسلامي", titleEn: "Islamic Calendar", roomAr: "أدوات العبادة", roomEn: "Practice Tools" },

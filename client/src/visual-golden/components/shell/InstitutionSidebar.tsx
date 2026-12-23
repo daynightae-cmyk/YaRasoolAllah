@@ -17,6 +17,7 @@ import {
   Search,
   Archive,
   Clapperboard,
+  Landmark,
   type LucideIcon,
 } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -39,6 +40,7 @@ const WING_ICONS: Record<InstitutionWingId, LucideIcon> = {
   kids: Users,
   daily: Moon,
   audio: Headphones,
+  mihrab: Landmark,
   media: Clapperboard,
   basirah: Search,
   sources: Archive,

@@ -276,6 +276,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab",
+    "The mihrab hall lists Arabic wing names, the verified Arabic verse of the day, and Arabic reciter labels; no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabHubPage.tsx",
+      "client/src/visual-golden/components/mihrab/MihrabAudioPlayer.tsx",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],
