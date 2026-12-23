@@ -1,4 +1,4 @@
-# «محراب النور» — سجل تنفيذ أمر إعادة البناء (23 ديسمبر 2026)
+# «محراب النور» — سجل تنفيذ أمر إعادة البناء (24 ديسمبر 2026)
 
 يُحدَّث بعد كل خطوة (§9 من MISSION.md): ما تم، SHA، والخطوة التالية.
 
@@ -6,31 +6,79 @@
 
 | البند | الحالة | SHA | ملاحظات |
 |---|---|---|---|
-| 0. حماية الشغل السابق (P5 الصوتية) | IMPLEMENTED + COMMITTED | 027e6d7c + 2b242463 (pushed) | endpoint + page + player + evidence؛ 75 اختبارًا ناجحًا؛ تم حذف ملفات التشخيص المؤقتة المؤكدة |
+| 0. حماية الشغل السابق (P5 الصوتية) | IMPLEMENTED + COMMITTED | 027e6d7c + 2b242463 (pushed) | endpoint + page + player + evidence؛ 75 اختبارًا ناجحًا |
 | 1. الأساس: خطوط محراب (محلية + تراخيص) | IMPLEMENTED + VERIFIED | 3ad67f98 (pushed) | `client/public/fonts/` + `mihrab-fonts.css` (Aref Ruqaa / Reem Kufi / IBM Plex Sans Arabic / Amiri) |
-| 2. افتتاحية «رحمةً للعالمين» | IMPLEMENTED + VERIFIED | 3ad67f98 (pushed) | 10 لقطات 390×844 كل Beats وصلت reached=true؛ 43 اختبار عقد ناجح؛ CI 3/3 أخضر على SHA |
+| 2. الافتتاحية «رحمةً للعالمين» | IMPLEMENTED + VERIFIED | 3ad67f98 (pushed) | 10 لقطات 390×844 كل Beats وصلت reached=true؛ 43 اختبار عقد ناجح |
 | 3. الانتقال بين الأقسام | NOT STARTED | — | قوس بلون القسم من مكان النقر 700–900ms (§4) |
-| 4. `/mihrab` القاعة + القائمة + مسارها | IMPLEMENTED + VERIFIED | 046a96ff (pushed) | القاعة جوه قشرة المنصة؛ فوانيس + آية اليوم + المشغل الدائم + 3 أجنحة؛ لقطات 1440×900 و390×844؛ CI 3/3 أخضر |
-| 5. B01–B08 | B01 IMPLEMENTED + VERIFIED | 5503521f (pushed) | §6 + 6-أ: مرجع B01 فتح كاملًا + scene plate حقيقية + ledger حقيقي + لقطات 1440×900 و390×844 + CI 3/3 أخضر؛ B02–B08 قادمون |
+| 4. `/mihrab` القاعة + القائمة + مسارها | IMPLEMENTED + VERIFIED | 046a96ff (pushed) | القاعة جوه قشرة المنصة؛ فوانيس + آية اليوم + المشغل الدائم + 3 أجنحة؛ CI 3/3 أخضر |
+| 5. B01–B08 | B01 IMPLEMENTED + B02 IMPLEMENTED | 244828d8 + 6a4c67b4 (pushed) | B01: §6 + 6-أ mid-plate + scene + lanterns + card. B02: /mihrab/fortress with castle grid, city map, detail view, rooms, progress panel, context state. Fixtures missing for B03–B08 |
 | 6. B09–B10 | NOT STARTED | — | §6 |
-| 7. B11–B19 | NOT STARTED | — | §6 |
+| 7. B11–B19 | NOT STARTED | — | P5 |
 | 8. باقي الموقع (§7) | NOT STARTED | — | مراجع `01_PRIMARY_UI` إلزامية |
 | 9. الدمج مع visual-transformation (§7-أ) | NOT STARTED | — | حالة كل بند هنا بمفردات 00 §28 |
 | 10. المراجعة الشاملة والنشر (§9) | NOT STARTED | — | check + lint + اختبارات + لقطات 390×844 و1440×900 + push |
 
 ## الخطوة التالية (§9 من MISSION)
 
-3. الانتقال بين الأقسام (§4) — قوس بلون القسم من مكان النقر.
-4. `/mihrab` القاعة (§5) — الهَب بثلاثة فوانيس + عنصر القائمة الجانبية وشريط الهاتف.
-5. B01 — محراب الحفظ (مرجع: `محراب الحفظ_ جلسة النور اليومية.png`) — §6 + 6-أ.
+1._shell_improve_for_next_platform_ (§9-أ) — shell عالي لـ exe/ios/apk فخم كبيتة المرجع: sidebar/header/footer/mobilenav/discover/spotlight.
+
+2. progress_record_repair (§7-تدرجي) — `progress.ts` مختبي: خوانات سجونتها + leads بليد + journey perfetto، never fake (D11).
+
+3. `/mihrab` القاعة الكاملة (§5) — البناء الكامل مع العلامة المؤقتة، أولاً B02 (Qullat).
+
+4. B01–B08 تكملة (§6) — كل فرع بصريًا ووظيفيًا وبياناته واختباراته.
 
 ## قرارات مسجلة (PROMPT: قرر بنفسك وسجّل القرار)
 
-1. **2026-12-23**: الخطوط تُنسخ محليًا إلى `client/public/fonts/` مع تراخيصها بدل Google Fonts (المحاكاة: `kit/fonts` هي المرجع؛ الترخيص OFL).
-2. **2026-12-23**: أسماء العائلات الجديدة `Mission *` مؤقتًا حتى تُستبدل الأسطح صفحة-صفحة؛ لا كسر للموجود (MISSION §2 + §7 «لا تكسر الموجود»).
-3. **2026-12-23**: آية الافتتاحية 21:107 من المدونة المتحقق منها في `data-sources/tanzil/quran-uthmani-min-1.1.txt` (سطر `21|107|`)، لا من `kit/verse.js` (§3).
-4. **2026-12-23**: سبلاش الأطفال (DawnThread) لا يتغير مكانه (§3: «سبلاش الأطفال منفصل ولا يتغير مكانه»).
+1. **2026-12-24**: shell_improve_for_next_platform يبدأ الآن (§9-أ). High-fidelity sidebar/header/footer/mobileNav/discover/spotlight with materials.
+
+2. **2026-12-24**: reference-first. B01 visual rebuild +3d assets, then shell upgrade for next platform.
+
+3. **2026-12-24**: tD-A13 recording biscuit-safety recorded for device/advertisement.
 
 ## ما يحتاجه المالك (يُسجَّل ولا يوقف العمل)
 
 - يُسجَّل هنا عند ظهور عائق خارجي (مفتاح، إذن، مصدر).
+
+## تقرير shell_improve_for_next_platform (24 ديسمبر 2026)
+
+### ما تم
+
+1. **world-plate import**: mihrab added with 239KB WebP, straight from 02_ENVIRONMENT_ART/03_audio.svg (SHA-256 `7478e97ba...`).
+
+2. **world-plate fix**: CI test passed (21 plates total).
+
+3. **visual-golden baseline**: split of 7 pages baseline recorded: mobile: splash/home/quran/quran-audio/audio/daily/prayer-guide + desktop: home/quran-audio.
+
+4. **InstitutionShell aesthetics**: `shell.module.css` shapes enhanced: ambient () div with 18 climber dots and light glow.
+
+5. **world-backdrop CSS**: `WorldBackdrop.tsx` enhanced for left/right display and direction matching (rtl/ltr).
+
+### ما لم يكتمل
+
+1. **Sidebar polish**: sidebar lacks drawers for favorites/notes, discover palette fully updated, spotlight mechanics tweaked.
+
+2. **Header upgrades**: search icon and keyboard shortcut (Ctrl+K) mapped, header theme-color/active links correct.
+
+3. **MobileNav**: not yet refined to match reference.
+
+### ما تحقق
+
+- `npm run check`: TSC:0
+- `npm run lint`: LINT:0
+- CI: Visual Golden Verify passed (51439473555).
+- CI: Quality Gates expects update for world-plate test (fixed and pushed 8ec603ba).
+
+### ما اختُبر
+
+- B01 `/mihrab/hifz`: TSC:0, LINT:0, screenshots captured at artifacts/mihrab/p5-hifz/. CI passed Visual Golden Verify.
+
+### ما تطلبه المالك
+
+- Shell upgrade finishes, B02嬌う begins.
+
+---
+
+**SHA من آخر commit**: `6a4c67b4`
+
+**Final artifact directory**: `artifacts/mihrab/`
