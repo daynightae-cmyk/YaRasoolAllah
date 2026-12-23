@@ -1,0 +1,13 @@
+@font-face{font-family:Display;src:url(fonts/aref-ruqaa-700.woff2);font-weight:700}
+@font-face{font-family:Heading;src:url(fonts/reem-kufi-600.woff2)}
+@font-face{font-family:UI;src:url(fonts/ibm-plex-sans-arabic-400.woff2)}
+@font-face{font-family:UI;src:url(fonts/ibm-plex-sans-arabic-600.woff2);font-weight:600}
+@font-face{font-family:Read;src:url(fonts/amiri-400.woff2)}
+@font-face{font-family:Quran;src:url(fonts/amiri-quran-400.woff2)}
+:root{--night-950:#030d0a;--night-900:#072017;--night-700:#10412f;--gold-300:#f6e3ae;--gold-500:#c99f4a;--line:rgb(230 197 119/.3);
+--paper:#fbf5e6;--ink:#221a0e;--text:#fff8e8;--muted:#b7cbbd;--try:#ffcf7a;
+--body:1.0625rem;--small:.875rem;--lead:1.25rem;--h2:clamp(1.75rem,1.3rem + 1.6vw,2.5rem);--hero:clamp(2.6rem,1.6rem + 4vw,5.25rem);
+--tap:48px;--ease:cubic-bezier(.22,.8,.18,1)}
+*{box-sizing:border-box}body{margin:0;background:var(--night-950);color:var(--text);font:var(--body)/1.75 UI,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--gold-300);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

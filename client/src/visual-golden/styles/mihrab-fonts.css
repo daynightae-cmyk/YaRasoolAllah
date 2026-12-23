@@ -1,0 +1,62 @@
+/* «محراب النور» mission typography (docs/mihrab-mission/MISSION.md §2).
+   Files are the licensed kit fonts (SIL OFL families: Aref Ruqaa, Reem Kufi,
+   IBM Plex Sans Arabic, Amiri) served locally from /fonts with their licenses.
+   These names are separate from the legacy families (Cairo/Amiri via Google
+   Fonts) so no existing page changes until the mission migration replaces it
+   surface by surface. */
+
+@font-face {
+  font-family: "Mission Display";
+  src: url("/fonts/aref-ruqaa-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mission Heading";
+  src: url("/fonts/reem-kufi-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mission UI";
+  src: url("/fonts/ibm-plex-sans-arabic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mission UI";
+  src: url("/fonts/ibm-plex-sans-arabic-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mission Read";
+  src: url("/fonts/amiri-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mission Quran";
+  src: url("/fonts/amiri-quran-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Mission scale tokens. Body 17px; nothing below 14px anywhere (§2). */
+:root {
+  --mi-body: 1.0625rem;
+  --mi-small: 0.875rem;
+  --mi-lead: 1.25rem;
+  --mi-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --mi-hero: clamp(2.6rem, 1.6rem + 4vw, 5.25rem);
+  --mi-font-display: "Mission Display", "Aref Ruqaa", serif;
+  --mi-font-heading: "Mission Heading", "Reem Kufi", sans-serif;
+  --mi-font-ui: "Mission UI", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --mi-font-read: "Mission Read", "Amiri", serif;
+  --mi-font-quran: "Mission Quran", "Amiri Quran", "Amiri", serif;
+}

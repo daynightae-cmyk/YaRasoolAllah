@@ -2,39 +2,53 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./mihrab-splash.module.css";
 
 /**
- * «قبة النور» — Dome of Light — the exclusive mihrab entrance ceremony
- * (owner mandate: replace the previous «فجر النور» gate-opening variant with
- * something nobody expects).
+ * «رحمةً للعالمين» — the exclusive mihrab entrance ceremony
+ * (docs/mihrab-mission/MISSION.md §3, built from kit/splash.html and raised:
+ * two parallax depth layers, pointer-reactive light, stone texture).
  *
- * The camera looks UP into a dome ceiling. The scene is read bottom-to-top:
- *   0.0s: night dome; muqarnas cells fade in ring by ring around the oculus
- *   0.9s: a hanging lantern descends from the oculus and its ember ignites
- *   1.7s: light climbs the muqarnas rings; the oculus blooms open and light
- *         pours down the walls like liquid gold
- *   2.3s: the bloom floods the whole dome, and the light-sea dissolves into
- *         the application
+ * The scene is read bottom-to-top:
+ *   night, then one lamp descends («سراجًا منيرًا»), then a mihrab arch draws
+ *   itself from both feet to the apex, then rings of mercy wake the geometry
+ *   they pass, then «مُحَمَّدٌ رَسُولُ اللَّهِ ﷺ», then the verified verse
+ *   (21:107 from the project's checked Tanzil corpus — never kit/verse.js),
+ *   then «اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ», then an eight-point aperture opens
+ *   onto the application.
  *
- * Everything is procedural geometry and CSS/SVG light: no text, no human or
- * created being, no video, no audio. `ready` stays the real readiness signal;
- * the ceremony holds on the breathing lantern and shows a quiet hint after
- * 4s — it never pretends the app arrived.
- *
- * Choreography (≤ 2.7s + 400ms dissolve, skippable at any moment).
+ * Rules kept from the contract:
+ *  - first visit ≈13s with «تخطَّ» from the first moment; afterwards a 2.5s
+ *    version once per session (storage `yra-splash`), `?ceremony=0/1` replay;
+ *  - `ready` is the real readiness (window load + fonts + first paint +
+ *    session check) — the app loads behind the scene, no fake progress;
+ *  - silent, no video, no audio, no created being, Quran stays undivided;
+ *  - prefers-reduced-motion: a calm static frame, short fade, then the page.
  */
 
-type Phase = "night" | "lantern" | "climb" | "bloom";
+type Phase = "night" | "lamp" | "arch" | "mercy" | "name" | "verse" | "salat" | "aperture";
 
-/** Natural beat of each phase in ms (0..2300 + 400 dissolve ≈ 2.7s max). */
+/** Natural beats of the full ceremony in ms (ends ≈13s). */
 const STEPS: { phase: Phase; at: number }[] = [
-  { phase: "lantern", at: 900 },
-  { phase: "climb", at: 1700 },
-  { phase: "bloom", at: 2300 },
+  { phase: "lamp", at: 600 },
+  { phase: "arch", at: 1600 },
+  { phase: "mercy", at: 4200 },
+  { phase: "name", at: 5600 },
+  { phase: "verse", at: 7400 },
+  { phase: "salat", at: 9200 },
 ];
-
-/** How long the light-sea dissolve takes before the shell may unmount. */
-const OPEN_HOLD_MS = 400;
-/** A slower app keeps the lantern breathing; after this long show a hint. */
+/** The aperture opens on the last beat of the slow version. */
+const APERTURE_AT = 11800;
+/** Dissolve hold once the aperture starts and the app is ready. */
+const OPEN_HOLD_MS = 1300;
+/** Short version after the first visit (once per session). */
+const QUICK_APERTURE_AT = 1900;
+/** A slower app keeps the lamp breathing; after this long show a hint. */
 const SLOW_READY_MS = 4000;
+
+/**
+ * The verified verse 21:107 — data-sources/tanzil/quran-uthmani-min-1.1.txt
+ * line `21|107|` (project's checked corpus). Never the kit preview file.
+ */
+const MERCY_VERSE = "وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ";
+const VERSE_REFERENCE = "سورة الأنبياء، الآية ١٠٧";
 
 interface Props {
   onDone: () => void;
@@ -43,33 +57,55 @@ interface Props {
   reducedMotion?: boolean;
 }
 
-/**
- * Muqarnas rings of the dome, drawn in code around the oculus at (195, 348)
- * on the 390×844 canvas. Each ring is a layer of cells; the dome is rotated
- * 4° so the geometry reads as a real ceiling seen from below, not a flat
- * target-like diagram.
- */
-const OCULUS = { cx: 195, cy: 348 };
-const RINGS: { r: number; count: number; cell: number; depth: number }[] = [
-  { r: 34, count: 8, cell: 15, depth: 10 },
-  { r: 74, count: 12, cell: 19, depth: 16 },
-  { r: 118, count: 16, cell: 22, depth: 22 },
-  { r: 164, count: 20, cell: 24, depth: 28 },
-];
+const EASE = "cubic-bezier(.22,.8,.18,1)";
 
-/** Ring radii order in which the light climbs outward (inner rings first). */
-const RING_LIT_DELAYS = [0, 120, 260, 420];
+function clamp01(value: number): number {
+  return value < 0 ? 0 : value > 1 ? 1 : value;
+}
+
+/** 16-point eight-point star path (kit geometry, two radii alternating). */
+function starPoints(cx: number, cy: number, outer: number, inner: number): string {
+  const pts: string[] = [];
+  for (let i = 0; i <= 16; i += 1) {
+    const angle = (i * Math.PI) / 8;
+    const radius = i % 2 === 0 ? outer : inner;
+    pts.push(`${(cx + Math.cos(angle) * radius).toFixed(1)},${(cy + Math.sin(angle) * radius).toFixed(1)}`);
+  }
+  return pts.join(" ");
+}
 
 export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Props) {
   const [phase, setPhase] = useState<Phase>("night");
   const [slow, setSlow] = useState(false);
+  const [apertureOpen, setApertureOpen] = useState(false);
+  const [firstVisit, setFirstVisit] = useState(true);
+  const [outset, setOutset] = useState(0);
+  const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
   const finished = useRef(false);
   const doneTimer = useRef<number | null>(null);
-
-  // `useEffectiveMotion` (passed down by the shell) already combines the
-  // user's accessibility choice with the system prefers-reduced-motion; the
-  // CSS also has a prefers-reduced-motion fallback.
+  const svgRef = useRef<SVGSVGElement | null>(null);
   const reduced = reducedMotion;
+
+  // First visit is slow (~13s); afterwards the scene plays once per session
+  // in a 2.5s version. `?ceremony=1` replays the full one only on the first
+  // visit of the session (a replay never re-runs 13s on every navigation).
+  useEffect(() => {
+    try {
+      const query = new URLSearchParams(window.location.search);
+      const forceSlow = query.get("ceremony") === "1";
+      const seen = sessionStorage.getItem("yra-splash") === "1";
+      // `?ceremony=1` replays the full scene, but the *short* version must
+      // still honour the session key: a replay never re-runs 13 seconds on
+      // every navigation inside the same session.
+      if (forceSlow && !seen) {
+        setFirstVisit(true);
+      } else {
+        setFirstVisit(!seen);
+      }
+    } catch {
+      setFirstVisit(true);
+    }
+  }, []);
 
   const finish = useCallback(() => {
     if (finished.current) return;
@@ -78,209 +114,246 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
     onDone();
   }, [onDone]);
 
+  // The scene's own beats, skipped entirely under reduced motion.
   useEffect(() => {
-    // Reduced motion: a calm static frame, a short fade, then the page.
-    if (reduced) {
-      const t = window.setTimeout(finish, 600);
-      return () => window.clearTimeout(t);
-    }
-    const timers = STEPS.map((step) =>
+    if (reduced) return;
+    const apertureAt = firstVisit ? APERTURE_AT : QUICK_APERTURE_AT;
+    const steps = firstVisit
+      ? STEPS
+      : STEPS.filter((step) => step.at <= QUICK_APERTURE_AT).concat([
+          { phase: "name" as Phase, at: QUICK_APERTURE_AT },
+        ]);
+    const timers = steps.map((step) =>
       window.setTimeout(() => setPhase(step.phase), step.at),
     );
-    return () => timers.forEach((t) => window.clearTimeout(t));
-  }, [finish, reduced]);
+    timers.push(window.setTimeout(() => setApertureOpen(true), apertureAt));
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [firstVisit, reduced]);
 
-  // Once the light-sea floods the dome, the ceremony may finish when the app
-  // is ready. If the app is slower, the lantern keeps breathing until ready.
+  // The aperture only completes on real readiness; the lamp keeps breathing
+  // until then, and a slow arrival says so honestly after 4s.
   useEffect(() => {
-    if (reduced || phase !== "bloom" || !ready) return;
+    if (reduced || !apertureOpen || !ready) return;
     doneTimer.current = window.setTimeout(finish, OPEN_HOLD_MS);
     return () => {
       if (doneTimer.current !== null) window.clearTimeout(doneTimer.current);
     };
-  }, [phase, ready, reduced, finish]);
+  }, [apertureOpen, ready, reduced, finish]);
 
-  // Honest slow-arrival hint: only when the scene finished its own beat and
-  // the application still is not ready after 4s.
   useEffect(() => {
-    if (reduced || ready || phase !== "bloom") {
+    if (reduced || ready || !apertureOpen) {
       setSlow(false);
       return;
     }
-    const t = window.setTimeout(() => setSlow(true), SLOW_READY_MS);
-    return () => window.clearTimeout(t);
-  }, [phase, ready, reduced]);
+    const timer = window.setTimeout(() => setSlow(true), SLOW_READY_MS);
+    return () => window.clearTimeout(timer);
+  }, [ready, apertureOpen, reduced]);
 
-  const dataPhase = reduced ? "static" : phase;
-  const lanternShown = phase !== "night";
-  const climbShown = phase === "climb" || phase === "bloom";
-  const bloomShown = phase === "bloom";
+  // The eight-point aperture dissolve (kit clip-path technique, 1.6s).
+  useEffect(() => {
+    if (!apertureOpen || reduced) return;
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const progress = clamp01((now - start) / 1600);
+      setOutset(progress);
+      if (progress >= 1) {
+        finish();
+        return;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [apertureOpen, reduced, finish]);
+
+  // Reduced motion: a calm static frame, a short fade, then the page.
+  useEffect(() => {
+    if (!reduced) return;
+    const timer = window.setTimeout(finish, 600);
+    return () => window.clearTimeout(timer);
+  }, [reduced, finish]);
+
+  // Pointer-reactive light: the lamp glow leans toward the visitor.
+  useEffect(() => {
+    if (reduced) return;
+    const svg = svgRef.current;
+    if (!svg) return;
+    const onMove = (event: PointerEvent) => {
+      const rect = svg.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      setPointer({
+        x: ((event.clientX - rect.left) / rect.width) * 390,
+        y: ((event.clientY - rect.top) / rect.height) * 844,
+      });
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [reduced]);
+
+  // Escape closes the ceremony from any beat (kit behaviour).
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") finish();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [finish]);
+
+  const nightShown = phase === "night" || reduced;
+  const lampShown = phase !== "night" || reduced;
+  const archShown = ["arch", "mercy", "name", "verse", "salat", "aperture"].includes(phase) || reduced;
+  const mercyShown = ["mercy", "name", "verse", "salat", "aperture"].includes(phase) || reduced;
+  const nameShown = ["name", "verse", "salat", "aperture"].includes(phase) || reduced;
+  const verseShown = ["verse", "salat", "aperture"].includes(phase) || reduced;
+  const salatShown = ["salat", "aperture"].includes(phase) || reduced;
+
+  // The lamp's parallax offset: two depth layers move at different weights.
+  const lampX = pointer ? (pointer.x - 195) / 195 : 0;
+  const lampY = pointer ? (pointer.y - 300) / 844 : 0;
+  const glowX = 195 + lampX * 14;
+  const glowY = 210 + lampY * 10;
+
+  // The aperture polygon (kit's evenodd star clip, grown by outset).
+  const aperturePoly = (() => {
+    if (!apertureOpen || reduced || outset === 0) return undefined;
+    const radius = outset * 1100;
+    const points = starPoints(195, 380, radius, radius * 0.765);
+    return `polygon(evenodd, 0 0, 390px 0, 390px 844px, 0 844px, 0 0, ${points.replaceAll(",", "px ")}px, 0 0)`;
+  })();
 
   return (
     <div
       className={styles.splash}
       role="dialog"
       aria-modal="true"
-      aria-label="يا رسول الله"
+      aria-label="افتتاحية يا رسول الله صلى الله عليه وسلم"
       data-ceremony="splash"
-      data-phase={dataPhase}
+      data-phase={reduced ? "static" : phase}
       data-ready={ready ? "true" : "false"}
+      data-visit={firstVisit ? "first" : "return"}
       dir="rtl"
+      style={aperturePoly ? { clipPath: aperturePoly } : undefined}
     >
       <div className={styles.stage}>
-        {/* The dome interior: one SVG composition, read bottom-to-top. */}
         <svg
+          ref={svgRef}
           className={styles.art}
           viewBox="0 0 390 844"
           preserveAspectRatio="xMidYMid slice"
           aria-hidden="true"
         >
           <defs>
-            <radialGradient id="mhDomeEmber" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0" stopColor="#fff9ee" stopOpacity="0.95" />
-              <stop offset="0.35" stopColor="#ffc46b" stopOpacity="0.55" />
-              <stop offset="1" stopColor="#ffc46b" stopOpacity="0" />
+            <radialGradient id="mhRahmaNight" cx="0.5" cy="0.42" r="0.75">
+              <stop offset="0" stopColor="#0b3224" />
+              <stop offset="1" stopColor="#020a07" />
             </radialGradient>
-            <radialGradient id="mhDomeBloom" cx="0.5" cy="0.5" r="0.5">
-              <stop offset="0" stopColor="#fff9ee" stopOpacity="0.9" />
-              <stop offset="0.4" stopColor="#ffd9a0" stopOpacity="0.55" />
-              <stop offset="1" stopColor="#ffab3d" stopOpacity="0" />
+            <radialGradient id="mhRahmaLamp" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stopColor="rgba(255,222,150,0.5)" />
+              <stop offset="1" stopColor="rgba(255,200,110,0)" />
             </radialGradient>
-            <linearGradient id="mhDomeShell" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#121c45" />
-              <stop offset="1" stopColor="#070b1f" />
-            </linearGradient>
-            <linearGradient id="mhDomePour" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#ffc46b" stopOpacity="0" />
-              <stop offset="0.28" stopColor="#ffc46b" stopOpacity="0.5" />
-              <stop offset="0.5" stopColor="#ffd9a0" stopOpacity="0.68" />
-              <stop offset="0.72" stopColor="#ffc46b" stopOpacity="0.5" />
-              <stop offset="1" stopColor="#ffc46b" stopOpacity="0" />
-            </linearGradient>
-            <filter id="mhDomeSoft" x="-40%" y="-10%" width="180%" height="120%">
+            <radialGradient id="mhRahmaStone" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stopColor="rgba(230,197,119,0.14)" />
+              <stop offset="1" stopColor="rgba(230,197,119,0)" />
+            </radialGradient>
+            <filter id="mhRahmaSoft" x="-40%" y="-10%" width="180%" height="120%">
               <feGaussianBlur stdDeviation="7" />
             </filter>
           </defs>
 
-          {/* Dome shell: a vaulted ceiling that darkens toward the walls. */}
-          <path d="M0 0H390V844H0Z" fill="url(#mhDomeShell)" />
-          <circle
-            cx={OCULUS.cx}
-            cy={OCULUS.cy}
-            r="228"
-            fill="#0b1230"
-            stroke="#1b2a63"
-            strokeWidth="2"
-          />
+          {/* Night ground: a deep emerald night, deeper at the edges. */}
+          <rect width="390" height="844" fill="url(#mhRahmaNight)" />
 
-          {/* Muqarnas rings: cells placed in code and rotated to point
-              radially outward from the oculus, so they read as corbel steps
-              of a real ceiling seen from below. */}
-          {RINGS.map((ring, ringIndex) => {
-            const litDelay = RING_LIT_DELAYS[ringIndex] ?? ringIndex * 120;
-            return (
-              <g key={ring.r}>
-                {/* The ring line itself, a circle around the oculus. */}
-                <circle
-                  cx={OCULUS.cx}
-                  cy={OCULUS.cy}
-                  r={ring.r}
-                  fill="none"
-                  stroke="#1b2a63"
-                  strokeWidth="1"
-                  strokeOpacity="0.6"
-                />
-                {Array.from({ length: ring.count }, (_, cellIndex) => {
-                  const angle =
-                    (cellIndex / ring.count) * Math.PI * 2 - Math.PI / 2 + 0.07 * ringIndex;
-                  const x = OCULUS.cx + Math.cos(angle) * ring.r;
-                  const y = OCULUS.cy + Math.sin(angle) * ring.r;
-                  const deg = (angle * 180) / Math.PI + 90;
-                  const w = ring.cell;
-                  const d = ring.depth;
-                  return (
-                    <g
-                      key={cellIndex}
-                      className={styles.cell}
-                      transform={`translate(${x} ${y}) rotate(${deg})`}
-                      style={{ ["--mh-cell-delay" as string]: `${litDelay + cellIndex * 60}ms` }}
-                    >
-                      <path
-                        d={`M${-w / 2} 0v${d}a${w / 2} ${w / 2} 0 0 0 ${w} 0v${-d}z`}
-                        fill="rgba(255,196,107,0.06)"
-                        stroke="#ffc46b"
-                        strokeOpacity="0.4"
-                        strokeWidth="1.4"
-                      />
-                    </g>
-                  );
-                })}
-              </g>
-            );
-          })}
-
-          {/* The oculus blooms open: light pours down like liquid gold. */}
-          <g className={`${styles.bloom} ${bloomShown ? styles.bloomOn : ""}`}>
-            <circle
-              cx={OCULUS.cx}
-              cy={OCULUS.cy}
-              r="230"
-              fill="url(#mhDomeBloom)"
-            />
-          </g>
-          {/* Light pouring from the oculus down the walls during the climb:
-              a soft tapered cone that widens and fades toward the floor. */}
-          <g className={`${styles.pour} ${climbShown ? styles.pourOn : ""}`}>
-            <path
-              d={`M${OCULUS.cx - 16} ${OCULUS.cy}H${OCULUS.cx + 16}L${OCULUS.cx + 120} 844H${OCULUS.cx - 120}Z`}
-              fill="url(#mhDomePour)"
-              filter="url(#mhDomeSoft)"
-            />
+          {/* Depth layer 1 — stone texture behind the geometry (mission §3
+              «ملمس للحجر»): soft radial mounds, static, no noise images. */}
+          <g opacity={nightShown ? 0.5 : 0.72} filter="url(#mhRahmaSoft)">
+            <ellipse cx="80" cy="700" rx="220" ry="150" fill="url(#mhRahmaStone)" />
+            <ellipse cx="330" cy="140" rx="180" ry="120" fill="url(#mhRahmaStone)" />
+            <ellipse cx="200" cy="820" rx="260" ry="110" fill="url(#mhRahmaStone)" />
           </g>
 
-          {/* The lantern: a hanging geometry-light beneath the oculus. */}
-          <g className={`${styles.lantern} ${lanternShown ? styles.lanternOn : ""}`}>
-            {/* Hanging chain */}
-            <line
-              x1={OCULUS.cx}
-              y1="0"
-              x2={OCULUS.cx}
-              y2={OCULUS.cy - 26}
-              stroke="#ffc46b"
-              strokeOpacity="0.4"
-              strokeWidth="1.5"
-            />
-            {/* Lantern body: an octagonal geometry lamp, pure object geometry. */}
+          {/* Depth layer 2 — geometry grid the rings of mercy wake, shifted
+              by the pointer against the stone for parallax depth. */}
+          <g
+            className={styles.grid}
+            transform={pointer ? `translate(${(-lampX * 5).toFixed(2)} 0)` : undefined}
+            opacity={mercyShown ? 1 : 0.25}
+          >
+            {Array.from({ length: 7 }, (_, row) =>
+              Array.from({ length: 4 }, (_, col) => {
+                const cx = 55 + col * 95 + (row % 2 === 0 ? 24 : 0);
+                const cy = 90 + row * 110;
+                const distance = Math.hypot(cx - 195, cy - 380);
+                const delay = `${Math.round((distance / 620) * 2400)}ms`;
+                return (
+                  <polygon
+                    key={`${row}-${col}`}
+                    className={styles.mercyStar}
+                    style={{ ["--mh-star-delay" as string]: delay }}
+                    points={starPoints(cx, cy, 26, 26 * 0.765)}
+                    fill="none"
+                    stroke="#e6c577"
+                    strokeWidth="1"
+                  />
+                );
+              }),
+            )}
+          </g>
+
+          {/* The arch: drawn from both feet to the apex (two strokes, kit
+              geometry raised: a wide inner and a narrow outer contour). */}
+          <g className={styles.archGroup}>
             <path
-              d={`M${OCULUS.cx - 22} ${OCULUS.cy + 26}L${OCULUS.cx - 12} ${OCULUS.cy - 18}H${OCULUS.cx + 12}L${OCULUS.cx + 22} ${OCULUS.cy + 26}Z`}
-              fill="#0b1230"
-              stroke="#ffab3d"
-              strokeWidth="2"
-            />
-            <path
-              d={`M${OCULUS.cx - 12} ${OCULUS.cy - 18}L${OCULUS.cx} ${OCULUS.cy - 30}L${OCULUS.cx + 12} ${OCULUS.cy - 18}Z`}
+              className={`${styles.arch} ${archShown ? styles.archOn : ""}`}
+              d="M390 804 V378 C390 210 300 96 195 66 C90 96 0 210 0 378 V804"
               fill="none"
-              stroke="#ffc46b"
-              strokeOpacity="0.5"
-              strokeWidth="1.5"
+              stroke="#f6e3ae"
+              strokeWidth="2"
+              strokeLinecap="round"
+              opacity="0.85"
+              filter="url(#mhRahmaSoft)"
             />
-            {/* The ember inside: ignites during the lantern phase. */}
-            <circle
-              cx={OCULUS.cx}
-              cy={OCULUS.cy + 8}
-              r="30"
-              fill="url(#mhDomeEmber)"
-              className={styles.emberHalo}
+            <path
+              className={`${styles.archInner} ${archShown ? styles.archInnerOn : ""}`}
+              d="M352 804 V382 C352 232 278 122 195 96 C112 122 38 232 38 382 V804"
+              fill="none"
+              stroke="#e6c577"
+              strokeWidth="1"
+              opacity="0.35"
             />
-            <circle cx={OCULUS.cx} cy={OCULUS.cy + 8} r="5" fill="#fff9ee" />
+          </g>
+
+          {/* The lamp: «سراجًا منيرًا» — descends on a chain, its glow leans
+              toward the pointer (two depth layers move differently). */}
+          <g
+            className={`${styles.lamp} ${lampShown ? styles.lampOn : ""}`}
+            transform={pointer ? `translate(${(lampX * 10).toFixed(2)} ${(lampY * 6).toFixed(2)})` : undefined}
+          >
+            <line x1="195" y1="0" x2="195" y2="196" stroke="#e6c577" strokeOpacity="0.5" strokeWidth="1.2" />
+            <path
+              d="M195 176 C219 188 215 214 203 222 L187 222 C175 214 171 188 195 176 Z"
+              fill="#ffe2a0"
+              filter="url(#mhRahmaSoft)"
+            />
+            <circle className={styles.lampGlow} cx={glowX} cy={glowY} r="120" fill="url(#mhRahmaLamp)" />
           </g>
         </svg>
 
-        {/* Light-sea dissolve: the whole dome floods, then the page shows. */}
-        <div
-          className={`${styles.lightSea} ${bloomShown && ready ? styles.seaRise : ""}`}
-          aria-hidden="true"
-        />
+        {/* Text beats live in the DOM for real Arabic typography. The words
+            sit at the bottom of the niche, above the skip control, so the
+            geometry reads as a frame and the text stays legible over it. */}
+        <div className={styles.words}>
+          <h1 className={`${styles.name} ${nameShown ? styles.on : ""}`}>
+            مُحمَّدٌ رسولُ الله <span className={styles.sallalla}>ﷺ</span>
+          </h1>
+          <p className={`${styles.verse} ${verseShown ? styles.on : ""}`}>
+            ﴿ {MERCY_VERSE} ﴾
+            <small>{VERSE_REFERENCE}</small>
+          </p>
+          <p className={`${styles.salat} ${salatShown ? styles.on : ""}`}>
+            اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ
+          </p>
+        </div>
       </div>
 
       <div className={styles.controls}>

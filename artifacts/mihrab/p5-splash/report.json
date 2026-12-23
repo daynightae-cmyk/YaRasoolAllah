@@ -1,0 +1,59 @@
+{
+  "base": "http://127.0.0.1:3039",
+  "report": [
+    {
+      "shot": "00-visit-mode",
+      "note": "the ceremony's own visit flag",
+      "reached": true,
+      "visit": "first"
+    },
+    {
+      "shot": "01-first-night",
+      "note": "night, before the lamp",
+      "reached": true
+    },
+    {
+      "shot": "02-first-lamp",
+      "note": "the lamp descends",
+      "reached": true
+    },
+    {
+      "shot": "03-first-arch",
+      "note": "the arch draws from the feet",
+      "reached": true
+    },
+    {
+      "shot": "04-first-mercy",
+      "note": "rings of mercy wake the geometry",
+      "reached": true
+    },
+    {
+      "shot": "05-first-name",
+      "note": "محمد رسول الله ﷺ",
+      "reached": true
+    },
+    {
+      "shot": "06-first-verse",
+      "note": "the verified verse 21:107",
+      "reached": true
+    },
+    {
+      "shot": "07-first-salat",
+      "note": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ",
+      "reached": true
+    },
+    {
+      "shot": "08-first-app",
+      "note": "the ceremony finished; the app stands",
+      "reached": true
+    },
+    {
+      "shot": "09-return-short",
+      "note": "fresh session: the ceremony plays and finishes fast (short path)",
+      "reached": true,
+      "splashAppeared": true,
+      "visit": "first",
+      "goneFast": true
+    }
+  ]
+}

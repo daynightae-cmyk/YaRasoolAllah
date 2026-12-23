@@ -57,6 +57,7 @@ async function openPage(context) {
   // Attached (not visible): the shell may fade the main landmark in, and the
   // entrance ceremony overlays must never fail the evidence run.
   await page
+    // eslint-disable-next-line no-undef
     .waitForFunction(() => document.querySelector("[data-mihrab]") !== null, { timeout: 60_000 })
     .catch(() => undefined);
   await page.waitForTimeout(700);
@@ -73,6 +74,7 @@ async function ensureReciters(page, attempts = 3) {
     const ready = await page
       .waitForFunction(
         () => {
+          // eslint-disable-next-line no-undef
           const root = document.querySelector("[data-mihrab]");
           const selects = root?.querySelectorAll("select") ?? [];
           return selects.length >= 2 && selects[1]?.options.length > 0;
@@ -95,7 +97,7 @@ async function ensureReciters(page, attempts = 3) {
 
 async function probe(page) {
   return page.evaluate(() => {
-    /* eslint-disable no-undef */
+    /* eslint-disable no-undef -- page context: browser globals exist there */
     // Everything is scoped to the page root: the institution shell runs its
     // own ambience <audio> and live regions, which must never contaminate
     // the player evidence.
@@ -148,7 +150,11 @@ try {
       await playButton.click();
       // Honest wait: the element itself reports playback, no fixed sleep.
       await page.waitForFunction(
-        () => { const a = document.querySelector("audio[data-mihrab-audio]"); return a ? !a.paused : false; },
+        () => {
+          // eslint-disable-next-line no-undef
+          const a = document.querySelector("audio[data-mihrab-audio]");
+          return a ? !a.paused : false;
+        },
         { timeout: 25_000 },
       ).catch(() => undefined);
       await page.waitForTimeout(1200);
@@ -212,7 +218,11 @@ try {
     if (await playButton.isEnabled().catch(() => false)) {
       await playButton.click();
       await page.waitForFunction(
-        () => { const a = document.querySelector("audio[data-mihrab-audio]"); return a ? !a.paused : false; },
+        () => {
+          // eslint-disable-next-line no-undef
+          const a = document.querySelector("audio[data-mihrab-audio]");
+          return a ? !a.paused : false;
+        },
         { timeout: 25_000 },
       ).catch(() => undefined);
       await page.waitForTimeout(1200);

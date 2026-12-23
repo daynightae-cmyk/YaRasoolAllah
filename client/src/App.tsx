@@ -13,6 +13,7 @@ import { DepthProvider } from "./components/Institution/LearningDepthSelector";
 import { InstitutionShell as VisualInstitutionShell } from "@/visual-golden/components/shell/InstitutionShell";
 import { isCanonicalVisualPath } from "@/visual-golden/lib/public-shell";
 import "@/visual-golden/visual-base.css";
+import "@/visual-golden/styles/mihrab-fonts.css";
 import "@/visual-golden/styles/mihrab-tokens.css";
 import "@/visual-golden/styles/migration-motion.css";
 import { MigrationLoader } from "@/visual-golden/components/motion/MigrationLoader";

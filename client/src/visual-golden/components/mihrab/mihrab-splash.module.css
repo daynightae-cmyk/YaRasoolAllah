@@ -1,8 +1,7 @@
-/* «قبة النور» — Dome of Light — exclusive mihrab entrance ceremony.
-   The camera looks up into a muqarnas dome: a lantern ignites beneath the
-   oculus, light climbs the rings cell by cell, then the oculus floods the
-   dome and the light-sea dissolves into the application.
-   Motion is transform / opacity only. Replaces the retired «فجر النور». */
+/* «رحمةً للعالمين» — mission entrance ceremony styles.
+   Replaces the retired «قبة النور» dome. Motion is transform/opacity/clip
+   only; every decorative layer freezes under prefers-reduced-motion.
+   Colors come from the mission tokens (deep emerald night + gold). */
 
 .splash {
   position: fixed;
@@ -11,9 +10,9 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: var(--mh-night-950, #070b1f);
-  color: var(--mh-pearl-50, #fff9ee);
-  font-family: var(--font-ui, "Cairo", system-ui, sans-serif);
+  background: radial-gradient(110% 90% at 50% 45%, #0b3224, #020a07 75%);
+  color: #fff8e8;
+  font-family: var(--mi-font-ui, "IBM Plex Sans Arabic", system-ui, sans-serif);
   isolation: isolate;
 }
 
@@ -32,81 +31,148 @@
   max-width: none;
 }
 
-/* --- Muqarnas cells: dim by night, lit ring by ring as the light climbs --- */
-.cell {
-  opacity: 0.2;
-  transition: opacity 600ms var(--mh-ease-standard, ease);
-}
-
-.splash[data-phase="climb"] .cell,
-.splash[data-phase="bloom"] .cell {
-  animation: mhCellLight 900ms var(--mh-ease-standard, ease) both;
-  animation-delay: var(--mh-cell-delay, 0ms);
-}
-
-/* --- The lantern: descends from the oculus, ember breathing --- */
-.lantern {
+/* --- Geometry wakes under the rings of mercy, cell by cell --- */
+.mercyStar {
   opacity: 0;
-  transform: translateY(-110px);
-  transition:
-    opacity 640ms var(--mh-ease-standard, ease),
-    transform 860ms var(--mh-ease-emphasized, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.lanternOn {
+.splash[data-phase="mercy"] .mercyStar,
+.splash[data-phase="name"] .mercyStar,
+.splash[data-phase="verse"] .mercyStar,
+.splash[data-phase="salat"] .mercyStar,
+.splash[data-phase="aperture"] .mercyStar {
+  animation: mhStarWake 900ms var(--mi-ease, ease) both;
+  animation-delay: var(--mh-star-delay, 0ms);
+}
+
+@keyframes mhStarWake {
+  0% {
+    opacity: 0;
+    stroke-opacity: 0.1;
+  }
+  45% {
+    stroke-opacity: 1;
+  }
+  100% {
+    opacity: 0.55;
+    stroke-opacity: 0.9;
+  }
+}
+
+/* --- The arch draws itself from the feet to the apex --- */
+.arch {
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 2400;
+  transition:
+    stroke-dashoffset 3400ms var(--mi-ease, cubic-bezier(0.22, 0.8, 0.18, 1)),
+    opacity 600ms ease;
+}
+
+.archOn {
+  stroke-dashoffset: 0;
+}
+
+.archInner {
+  stroke-dasharray: 2200;
+  stroke-dashoffset: 2200;
+  transition:
+    stroke-dashoffset 3800ms var(--mi-ease, cubic-bezier(0.22, 0.8, 0.18, 1)),
+    opacity 800ms ease;
+}
+
+.archInnerOn {
+  stroke-dashoffset: 0;
+}
+
+/* --- The lamp descends and breathes; its glow is pointer-reactive --- */
+.lamp {
+  opacity: 0;
+  transform: translateY(-120px);
+  transition:
+    opacity 900ms var(--mi-ease, ease),
+    transform 1300ms var(--mi-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.lampOn {
   opacity: 1;
   transform: translateY(0);
 }
 
-.emberHalo {
+.lampGlow {
   transform-box: fill-box;
   transform-origin: center;
-  animation: mhEmber 2200ms ease-in-out infinite;
+  animation: mhLampBreath 2600ms ease-in-out infinite;
 }
 
-/* --- Oculus bloom: light pours down like liquid gold --- */
-.bloom {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0.72);
-  transition:
-    opacity 700ms var(--mh-ease-standard, ease),
-    transform 900ms var(--mh-ease-emphasized, ease);
+@keyframes mhLampBreath {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
 }
 
-.bloomOn {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* --- Light column from the oculus during the climb --- */
-.pour {
-  opacity: 0;
-  transition: opacity 800ms var(--mh-ease-standard, ease);
-}
-
-.pourOn {
-  opacity: 1;
-}
-
-/* --- Light-sea dissolve: the dome floods, then the page shows --- */
-.lightSea {
-  position: absolute;
-  inset: 0;
+/* --- Word beats: rise softly into place, at the bottom of the niche above
+   the skip control, clear of the lamp and the geometry above --- */
+.words {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  padding: 0 20px 12vh;
+  gap: 1.4vh;
   pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    circle at 50% 41%,
-    #fff9ee 0%,
-    #ffd9a0 34%,
-    rgba(255, 171, 61, 0.7) 58%,
-    rgba(255, 171, 61, 0) 78%
-  );
 }
 
-.seaRise {
-  animation: mhSeaRise 420ms ease-in forwards;
+.name,
+.verse,
+.salat {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 1.6s var(--mi-ease, ease),
+    transform 1.9s var(--mi-ease, ease);
+  text-shadow: 0 2px 18px #020a07, 0 0 40px #020a07;
+}
+
+.name {
+  font: 700 clamp(1.9rem, 5.6vw, 4.2rem) / 1.7 var(--mi-font-display, "Aref Ruqaa", serif);
+  color: #f6e3ae;
+}
+
+.sallalla {
+  font: 0.6em var(--mi-font-read, "Amiri", serif);
+}
+
+.verse {
+  font: clamp(1.3rem, 2.8vw, 2.1rem) / 2.2 var(--mi-font-quran, "Amiri Quran", "Amiri", serif);
+  max-width: min(88vw, 30ch);
+  color: #fff8e8;
+}
+
+.verse small {
+  display: block;
+  font: 0.875rem / 1.6 var(--mi-font-ui, "IBM Plex Sans Arabic", system-ui, sans-serif);
+  color: #b7cbbd;
+}
+
+.salat {
+  font: clamp(1.1rem, 2.2vw, 1.7rem) / 2 var(--mi-font-read, "Amiri", serif);
+  color: #f6e3ae;
+}
+
+.on {
+  opacity: 1;
+  transform: none;
 }
 
 /* --- Skip + slow hint --- */
@@ -126,9 +192,9 @@
   min-height: var(--mh-tap, 48px);
   padding: 0.5rem 1.4rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 196, 107, 0.55);
-  background: rgba(18, 28, 69, 0.7);
-  color: var(--mh-pearl-50, #fff9ee);
+  border: 1px solid rgba(246, 227, 174, 0.55);
+  background: rgba(3, 16, 11, 0.8);
+  color: #f6e3ae;
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 600;
@@ -137,7 +203,7 @@
 }
 
 .skip:hover {
-  background: rgba(255, 196, 107, 0.18);
+  background: rgba(246, 227, 174, 0.16);
 }
 
 .skip:focus-visible {
@@ -149,71 +215,36 @@
   margin: 0;
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  background: rgba(18, 28, 69, 0.85);
+  background: rgba(3, 16, 11, 0.85);
   border: 1px solid rgba(255, 207, 122, 0.4);
   color: var(--mh-soft-try, #ffcf7a);
   font-size: 0.85rem;
 }
 
-/* --- Keyframes --- */
-@keyframes mhCellLight {
-  0% {
-    opacity: 0.2;
-  }
-  45% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.92;
-  }
-}
-
-@keyframes mhEmber {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.18);
-    opacity: 1;
-  }
-}
-
-@keyframes mhSeaRise {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* --- Reduced motion: a calm static dome, no climbing, no dissolve --- */
+/* --- Reduced motion: a calm static frame, no wake, no draw, no breathe --- */
 @media (prefers-reduced-motion: reduce) {
-  .cell,
-  .emberHalo,
-  .lightSea {
+  .mercyStar,
+  .lampGlow {
     animation: none !important;
+  }
+  .mercyStar {
+    opacity: 0.6 !important;
+  }
+  .arch,
+  .archInner {
     transition: none !important;
+    stroke-dashoffset: 0 !important;
   }
-  .lantern,
-  .bloom,
-  .pour {
+  .lamp {
     transition: none !important;
-  }
-  .cell {
-    opacity: 0.75 !important;
-  }
-  .lantern {
     opacity: 1 !important;
     transform: none !important;
   }
-  .bloom {
-    opacity: 0.45 !important;
+  .name,
+  .verse,
+  .salat {
+    transition: none !important;
+    opacity: 1 !important;
     transform: none !important;
-  }
-  .pour {
-    opacity: 0.5 !important;
   }
 }

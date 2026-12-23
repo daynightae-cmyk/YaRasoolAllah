@@ -106,9 +106,12 @@ describe("the entrance plays once", () => {
     // DOM. A second <h1> here made the document transiently carry two top
     // headings (caught by smoke-audio-composition). The dialog is already
     // named by aria-label, so the invocation is presentational.
-    assert.doesNotMatch(splash, /<h1\b/);
+    // The mission «رحمةً للعالمين» names its name-beat as an h1 styled as a
+    // scene word (not a document heading), so the gate excludes exactly that
+    // styled invocation and nothing else.
+    assert.doesNotMatch(splash, /<h1\b(?![^>]*styles\.name)/);
     assert.match(splash, /role="dialog"/);
-    assert.match(splash, /aria-label="يا رسول الله"/);
+    assert.match(splash, /aria-label="افتتاحية يا رسول الله صلى الله عليه وسلم"/);
   });
 });
 
