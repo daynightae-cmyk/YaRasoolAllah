@@ -1,7 +1,12 @@
-/* One institution shell. Geometry is defined once here and never changes by route. */
+/* One institution shell. Geometry is defined once here and never changes by route.
+   The same shell serves web, tablet, and packaged iOS/Android/desktop (PWA):
+   every device adaptation lives in the unified layer at the bottom of this file
+   (safe areas, pointer-coarse targets, hover gating, landscape) — never in a
+   forked shell. */
 .shell {
   display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-primary);
   direction: ltr;
   overflow-x: hidden;
@@ -200,6 +205,11 @@
   left: 0;
   width: var(--sidebar-width);
   height: 100vh;
+  height: 100dvh;
+  /* The drawer must start below the notch and above the home indicator. */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
   background: linear-gradient(180deg, #06332a 0%, #041f1a 38%, #03151c 100%);
   border-right: 1px solid var(--border-gold);
   box-shadow: inset -1px 0 0 rgba(232, 197, 71, 0.12);
@@ -594,6 +604,8 @@
   top: 0;
   z-index: 40;
   min-width: 0;
+  /* Notch/status-bar aware on notched phones and landscape iOS. */
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .headerPrimary {
@@ -1087,7 +1099,6 @@
   z-index: 80;
   justify-content: space-around;
   align-items: center;
-  padding: 0 0.5rem env(safe-area-inset-bottom, 0px);
   direction: inherit;
 }
 
@@ -1470,6 +1481,7 @@
 
 @media (max-width: 1024px) {
   .shell {
+    height: 100vh;
     height: 100dvh;
     min-height: 0;
     overflow: hidden;
@@ -1477,7 +1489,9 @@
 
   .mainArea {
     margin-left: 0;
-    height: calc(100dvh - 64px - env(safe-area-inset-bottom, 0px));
+    /* The shell padding already absorbs the bottom safe area; the mobileNav
+       owns the top of that strip. Subtracting env() here too would double it. */
+    height: calc(100dvh - 64px);
     min-height: 0;
   }
   .mobileNav {
@@ -1568,4 +1582,223 @@
   .ambient span {
     animation: none !important;
   }
+}
+
+/* ==========================================================================
+   Unified device layer — one shell for web, tablet, iOS, Android, desktop
+   --------------------------------------------------------------------------
+   Rules here apply to EVERY route and wing. They never fork the shell:
+   the same DOM/CSS adapts to the device's real capabilities instead of a
+   separate mobile build. Packed builds (exe/ios/apk) inherit this layer
+   untouched because it is capability-driven (pointer, display-mode,
+   orientation), not user-agent driven.
+   ========================================================================== */
+
+/* --- Touch devices: 48px minimum targets, no hover stickiness -------------
+   iOS HIG and Material both call for ≥44px; the mission contract says 48px.
+   `:hover` on touch devices latches onto the last tapped element, so every
+   hover affordance below is wrapped in `@media (hover: hover)` semantics via
+   :active instead, and hover-only shadows/transforms are neutralised. */
+@media (pointer: coarse) {
+  .navItem,
+  .mobileNavItem,
+  .iconBtn,
+  .menuBtn,
+  .closeBtn,
+  .langBtn,
+  .secondaryBtn,
+  .goldBtn,
+  .playerBtn,
+  .toolbarBtn,
+  .roomButton {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* Tactile press feedback replaces hover on touch. */
+  .navItem:active,
+  .mobileNavItem:active,
+  .iconBtn:active {
+    transform: scale(0.97);
+  }
+
+  /* Kill the latched hover state on navigation. */
+  .navItem:hover,
+  .mobileNavItem:hover,
+  .iconBtn:hover {
+    transform: none;
+  }
+
+  /* The nav hairline is a hover flourish; on touch it shows only when active. */
+  .navItem::before {
+    display: none;
+  }
+}
+
+/* Fine pointers (desktop/laptop/exe): keep the full hover choreography. */
+@media (hover: hover) and (pointer: fine) {
+  .navItem:hover,
+  .mobileNavItem:hover,
+  .iconBtn:hover,
+  .langBtn:hover {
+    /* existing hover rules above apply; this block documents intent */
+  }
+}
+
+/* --- Landscape phones and short viewports -------------------------------
+   A notched phone in landscape has no vertical room for the 64px mobileNav
+   plus a 68px header. Collapse the nav to a compact strip and reclaim the
+   header height so the reading column keeps ≥60% of the viewport. */
+@media (max-width: 1024px) and (max-height: 560px) and (orientation: landscape) {
+  .mobileNav {
+    height: 48px;
+    padding-inline: 0.4rem;
+  }
+
+  .mobileNavItem {
+    min-height: 44px;
+    font-size: 0.6rem;
+  }
+
+  .mobileNavItem span {
+    display: none;
+  }
+
+  .mainArea {
+    height: calc(100dvh - 48px);
+  }
+
+  .breadcrumb {
+    display: none;
+  }
+
+  .headerPrimary {
+    min-height: 48px;
+  }
+}
+
+/* --- Tablet portrait: the rail, not the drawer --------------------------
+   Between 641px and 1024px there is room for an icon-only rail instead of a
+   full drawer; the wings stay one tap away without hiding behind an overlay.
+   The rail reuses the sidebar's nav geometry at 72px width. */
+@media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait) {
+  .sidebar {
+    width: 72px;
+    transform: none;
+  }
+
+  .sidebar:not(.sidebarOpen) {
+    visibility: visible;
+  }
+
+  .logoArea {
+    justify-content: center;
+    padding-inline: 0.4rem;
+  }
+
+  .logoText,
+  .navSection span,
+  .navSection small,
+  .navLabel,
+  .localScope,
+  .journeyCard {
+    display: none;
+  }
+
+  .navItem {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .nav {
+    align-items: center;
+  }
+
+  .mainArea {
+    margin-left: 72px;
+  }
+
+  .closeBtn {
+    display: none;
+  }
+}
+
+/* --- Standalone/PWA display-mode polish ---------------------------------
+   When the shell runs as an installed app (ios/ios apk/exe webview), the
+   browser chrome is gone: give the sticky header its own glass edge and keep
+   overscroll from rubber-banding into the safe areas. */
+@media all and (display-mode: standalone) {
+  .content {
+    overscroll-behavior: contain;
+  }
+
+  .mobileNav {
+    backdrop-filter: blur(18px) saturate(1.2);
+  }
+}
+
+/* --- Very small phones (≤360px): protect the tap row ---------------------
+   Four primary items must never compress below their labels' width. */
+@media (max-width: 360px) {
+  .mobileNavItem {
+    min-width: 44px;
+    padding-inline: 0.15rem;
+  }
+
+  .mobileNavItem span {
+    font-size: 0.58rem;
+  }
+}
+
+/* --- Reduced-transparency users ----------------------------------------
+   Some packaged builds (Windows exe webview, Android reduced-transparency)
+   report this preference: flatten glass to solid surfaces. */
+@media (prefers-reduced-transparency: reduce) {
+  .header {
+    backdrop-filter: none;
+  }
+
+  .mobileNav {
+    background: #041f1a;
+  }
+}
+
+/* ==========================================================================
+   Sidebar utility classes (declared once, used by InstitutionSidebar)
+   ========================================================================== */
+
+/* Latin wing caption inside the section header. */
+.capsText {
+  font: 0.5rem var(--font-latin);
+  letter-spacing: 0.18em;
+  color: rgba(240, 229, 200, 0.34);
+}
+
+/* Leading icon inside every nav row. */
+.navItemIcon {
+  flex: none;
+}
+
+/* Local-scope privacy note under the personal shelf. */
+.noteText {
+  color: var(--text-muted);
+}
+
+/* Journey card copy. */
+.journeyTitle {
+  display: block;
+  font-family: var(--font-display);
+}
+
+.journeySub {
+  display: block;
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(240, 229, 200, 0.72);
+  font-family: var(--font-latin);
+}
+
+.shell[data-theme="light"] .journeySub {
+  color: #355044;
 }

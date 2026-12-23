@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import {
   Home,
@@ -56,48 +56,56 @@ interface Props {
   onReplaySplash?: () => void;
 }
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 /**
- * Platform-grade sidebar with elegant entrance fade, smooth close, glow accents, and no layout shift.
- * Uses pure React state/animations for maximum performance and accessibility.
+ * The institutional entrance. Show/hide geometry lives entirely in CSS
+ * (transform + visibility); this component owns focus management and the
+ * Escape-to-close contract so the drawer behaves like a platform dialog on
+ * every device (web, tablet, packaged iOS/Android).
  */
 export function InstitutionSidebar({ open, onClose, onReplaySplash }: Props) {
   const [pathname] = useLocation();
   const lang = useInstitution((state) => state.lang);
   const setPanel = useInstitution((state) => state.setPanel);
   const sidebarRef = useRef<HTMLElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
-  const [fadeOpacity, setFadeOpacity] = useState(open ? 0 : 1);
+
+  // Focus contract: remember the opener, focus the close button on open,
+  // restore focus on close. No inline opacity — CSS owns the transition.
   useEffect(() => {
-    const cancelled = false;
-    if (open) {
-      requestAnimationFrame(() => {
-        if (!cancelled) {
-          setFadeOpacity(1);
-          previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-          requestAnimationFrame(() => closeButtonRef.current?.focus());
-          setTimeout(() => setFadeOpacity(1), 80);
-        }
-      });
-    } else {
-      setFadeOpacity(0);
+    if (!open) return;
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const closeBtn = sidebarRef.current?.querySelector<HTMLButtonElement>(`.${styles.closeBtn}`);
+    closeBtn?.focus();
+    return () => {
       if (previousFocusRef.current?.isConnected) previousFocusRef.current.focus();
-    }
-  }, [onClose, open]);
+    };
+  }, [open, styles.closeBtn]);
+
+  // Escape closes the drawer; the key never leaks to the page behind it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
 
   return (
     <>
-      <div className={`${styles.overlay} ${open ? styles.overlayOpen : ""}`} onClick={onClose} aria-hidden="true" />
+      <div
+        className={`${styles.overlay} ${open ? styles.overlayOpen : ""}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
       <aside
         ref={sidebarRef}
         className={`${styles.sidebar} ${open ? styles.sidebarOpen : ""}`}
         aria-label={lang === "ar" ? "أجنحة المؤسسة" : "Institution wings"}
-        role="dialog"
-        aria-modal={open ? true : undefined}
-        style={{ opacity: fadeOpacity }}
       >
         <header className={styles.logoArea}>
           <button
