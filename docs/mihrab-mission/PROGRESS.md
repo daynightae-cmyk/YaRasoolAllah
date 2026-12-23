@@ -7,8 +7,8 @@
 | البند | الحالة | SHA | ملاحظات |
 |---|---|---|---|
 | 0. حماية الشغل السابق (P5 الصوتية) | IMPLEMENTED + COMMITTED | 027e6d7c + 2b242463 (pushed) | endpoint + page + player + evidence؛ 75 اختبارًا ناجحًا؛ تم حذف ملفات التشخيص المؤقتة المؤكدة |
-| 1. الأساس: خطوط محراب (محلية + تراخيص) | IN PROGRESS | — | `client/public/fonts/` + `mihrab-fonts.css` (Aref Ruqaa / Reem Kufi / IBM Plex Sans Arabic / Amiri) |
-| 2. افتتاحية «رحمةً للعالمين» | NOT STARTED | — | تُبنى من `kit/splash.html` برفع الجودة (§3) |
+| 1. الأساس: خطوط محراب (محلية + تراخيص) | IMPLEMENTED + VERIFIED | 3ad67f98 (pushed) | `client/public/fonts/` + `mihrab-fonts.css` (Aref Ruqaa / Reem Kufi / IBM Plex Sans Arabic / Amiri) |
+| 2. افتتاحية «رحمةً للعالمين» | IMPLEMENTED + VERIFIED | 3ad67f98 (pushed) | 10 لقطات 390×844 كل Beats وصلت reached=true؛ 43 اختبار عقد ناجح؛ CI 3/3 أخضر على SHA |
 | 3. الانتقال بين الأقسام | NOT STARTED | — | قوس بلون القسم من مكان النقر 700–900ms (§4) |
 | 4. `/mihrab` القاعة + القائمة + مسارها | NOT STARTED | — | §5 — هَب محراب حي بثلاثة فوانيس |
 | 5. B01–B08 | NOT STARTED | — | §6 + 6-أ (تنفيذ مراجع المالك إلزامي) |
