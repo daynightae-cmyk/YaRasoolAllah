@@ -11,7 +11,7 @@
 | 2. الافتتاحية «رحمةً للعالمين» | IMPLEMENTED + VERIFIED | 3ad67f98 (pushed) | 10 لقطات 390×844 كل Beats وصلت reached=true؛ 43 اختبار عقد ناجح |
 | 3. الانتقال بين الأقسام | NOT STARTED | — | قوس بلون القسم من مكان النقر 700–900ms (§4) |
 | 4. `/mihrab` القاعة + القائمة + مسارها | IMPLEMENTED + VERIFIED | 046a96ff (pushed) | القاعة جوه قشرة المنصة؛ فوانيس + آية اليوم + المشغل الدائم + 3 أجنحة؛ CI 3/3 أخضر |
-| 5. B01–B08 | B01 IMPLEMENTED + B02 IMPLEMENTED | 244828d8 + 6a4c67b4 (pushed) | B01: §6 + 6-أ mid-plate + scene + lanterns + card. B02: /mihrab/fortress with castle grid, city map, detail view, rooms, progress panel, context state. Fixtures missing for B03–B08 |
+| 5. B01–B08 | B01 IMPLEMENTED + B02 IMPLEMENTED + B03 IMPLEMENTED | 244828d8 + 6a4c67b4 + ee74d808 (pushed) | B01: §6 scene+lanterns+card. B02: /mihrab/fortress castle grid+city map+progress. B03: /mihrab/hifz/river river-of-pearls + 5 stages + audio player + clam gate. Fixtures missing for B04–B08 |
 | 6. B09–B10 | NOT STARTED | — | §6 |
 | 7. B11–B19 | NOT STARTED | — | P5 |
 | 8. باقي الموقع (§7) | NOT STARTED | — | مراجع `01_PRIMARY_UI` إلزامية |
@@ -24,7 +24,7 @@
 
 2. progress_record_repair (§7-تدرجي) — `progress.ts` مختبي: خوانات سجونتها + leads بليد + journey perfetto، never fake (D11).
 
-3. `/mihrab` القاعة الكاملة (§5) — البناء الكامل مع العلامة المؤقتة، أولاً B02 (Qullat).
+3. `/mihrab` القاعة الكاملة (§5) — البناء الكامل مع العلامة المؤقتة، أولاً B02 (القلاع) + B03 (نهر التكرار) تمّ؛ التالي B04 (أطلس المتشابهات).
 
 4. B01–B08 تكملة (§6) — كل فرع بصريًا ووظيفيًا وبياناته واختباراته.
 
@@ -79,6 +79,6 @@
 
 ---
 
-**SHA من آخر commit**: `6a4c67b4`
+**SHA من آخر commit**: `ee74d808`
 
 **Final artifact directory**: `artifacts/mihrab/`
