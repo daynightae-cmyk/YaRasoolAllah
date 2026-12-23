@@ -1,0 +1,207 @@
+/* «مشغّل محراب» — styles for MihrabAudioPlayer.
+   Tokens come from styles/mihrab-tokens.css ([data-mihrab] host). Errors are
+   amber (--mh-soft-try), never red. Tap targets are ≥ var(--mh-tap) (48px). */
+
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-2);
+  padding: var(--mh-space-3);
+  border-radius: var(--mh-radius-lg);
+  border: 1px solid var(--mh-border);
+  background:
+    radial-gradient(120% 140% at 50% 0%, rgba(255, 196, 107, 0.10), transparent 55%),
+    var(--mh-night-900);
+  box-shadow: var(--mh-shadow-card);
+  color: var(--mh-text);
+}
+
+.selectRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mh-space-2);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-1);
+  flex: 1 1 240px;
+}
+
+.fieldLabel {
+  font-size: var(--mh-type-small);
+  color: var(--mh-text-muted);
+}
+
+.select {
+  min-height: var(--mh-tap);
+  padding: 0 var(--mh-space-2);
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid var(--mh-border-soft);
+  background: var(--mh-night-800);
+  color: var(--mh-text);
+  font: inherit;
+  font-size: var(--mh-type-body);
+}
+
+.select:focus-visible,
+.control:focus-visible,
+.seek:focus-visible,
+.volume:focus-visible,
+.rightsLink:focus-visible {
+  outline: none;
+  box-shadow: var(--mh-focus-ring);
+}
+
+.attribution {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mh-space-2);
+  font-size: var(--mh-type-small);
+  color: var(--mh-text-dawn);
+}
+
+.rightsLink {
+  color: var(--mh-teal-400);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 4px 2px;
+}
+
+.status {
+  margin: 0;
+  font-size: var(--mh-type-body);
+  color: var(--mh-text-muted);
+}
+
+.alert {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mh-space-2);
+  padding: var(--mh-space-2);
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid rgba(255, 207, 122, 0.45);
+  color: var(--mh-soft-try);
+  background: rgba(255, 207, 122, 0.08);
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: var(--mh-space-2);
+}
+
+.time {
+  min-width: 4ch;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--mh-type-small);
+  color: var(--mh-text-muted);
+}
+
+.seek,
+.volume {
+  flex: 1 1 auto;
+  accent-color: var(--mh-dawn-400);
+  min-height: var(--mh-tap);
+  background: transparent;
+}
+
+.volume {
+  flex: 0 1 140px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mh-space-2);
+  align-items: center;
+}
+
+.control {
+  min-height: var(--mh-tap);
+  padding: 0 var(--mh-space-2);
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid var(--mh-border-soft);
+  background: var(--mh-night-800);
+  color: var(--mh-text);
+  font: inherit;
+  font-size: var(--mh-type-small);
+  cursor: pointer;
+  transition:
+    background-color var(--mh-duration-fast) var(--mh-ease-standard),
+    border-color var(--mh-duration-fast) var(--mh-ease-standard);
+}
+
+.control:hover:not(:disabled) {
+  border-color: var(--mh-border);
+  background: var(--mh-night-700);
+}
+
+.control:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary {
+  flex: 1 1 auto;
+  background: linear-gradient(180deg, var(--mh-dawn-400), var(--mh-dawn-500));
+  border-color: var(--mh-dawn-500);
+  color: var(--mh-ink-900);
+  font-weight: 700;
+}
+
+.active {
+  border-color: var(--mh-teal-400);
+  color: var(--mh-teal-400);
+}
+
+.miniField {
+  display: flex;
+  align-items: center;
+  gap: var(--mh-space-1);
+  font-size: var(--mh-type-small);
+  color: var(--mh-text-muted);
+}
+
+.miniSelect {
+  min-height: var(--mh-tap);
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid var(--mh-border-soft);
+  background: var(--mh-night-800);
+  color: var(--mh-text);
+  font: inherit;
+  font-size: var(--mh-type-small);
+}
+
+.miniSelect:focus-visible {
+  outline: none;
+  box-shadow: var(--mh-focus-ring);
+}
+
+.hiddenAudio {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .player {
+    padding: var(--mh-space-2);
+  }
+
+  .control,
+  .select,
+  .miniSelect {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control,
+  .rightsLink {
+    transition: none;
+  }
+}

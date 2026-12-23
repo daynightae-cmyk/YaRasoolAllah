@@ -117,3 +117,43 @@ test("invalid bearer tokens cannot write content reviews", async () => {
     assert.equal(response.status, 403);
   });
 });
+
+test("GET /api/content/audio/library is public and answers an array", async () => {
+  const app = createPublicContentApp();
+  await withServer(app, async (baseUrl) => {
+    const response = await fetch(baseUrl + "/api/content/audio/library");
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.ok(Array.isArray(body));
+    // Memory mode carries no rights evidence, so the approved library is
+    // honestly empty — never padded with unverified or "coming soon" rows.
+    assert.equal(body.length, 0);
+  });
+});
+
+test("GET /api/content/audio/library never surfaces unapproved sources", async () => {
+  const app = createPublicContentApp();
+  await withServer(app, async (baseUrl) => {
+    const response = await fetch(baseUrl + "/api/content/audio/library");
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    const serialized = JSON.stringify(body);
+    // No placeholder states: unapproved sources are absent, not labeled.
+    assert.doesNotMatch(serialized, /تحت المراجعة|قريبًا|unverified|refused/);
+    for (const source of body as Array<{
+      permission?: string;
+      attribution?: string;
+      streamAllowed?: boolean;
+    }>) {
+      assert.ok(
+        ["terms_allow", "written_permission"].includes(source.permission ?? ""),
+        "every surfaced source must be explicitly approved",
+      );
+      assert.ok(
+        typeof source.attribution === "string" && source.attribution.length > 0,
+        "every surfaced source must carry its attribution",
+      );
+      assert.equal(source.streamAllowed, true);
+    }
+  });
+});

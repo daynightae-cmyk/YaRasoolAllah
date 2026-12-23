@@ -265,6 +265,17 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ["client/src/visual-golden/pages/AudioPage.tsx", "server/mp3quran-catalog.ts"],
   ),
   arabicOnly(
+    "/mihrab/audio",
+    "Mihrab audio wing: provider reciter labels and the governed mh_* library are Arabic-only, so the route serves Arabic content and nothing else.",
+    [
+      "client/src/visual-golden/pages/MihrabAudioPage.tsx",
+      "client/src/visual-golden/components/mihrab/MihrabAudioPlayer.tsx",
+      "server/mp3quran-catalog.ts",
+      "server/storage.ts",
+      "shared/audio-library.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

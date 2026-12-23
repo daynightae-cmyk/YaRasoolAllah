@@ -277,6 +277,7 @@ const ROUTE_WORKSPACES: Record<string, RouteWorkspaceDefinition> = {
   "/noor": { wing: "media", titleAr: "مسرح النور", titleEn: "Noor Media Theatre", roomAr: "قاعة المعرفة المرئية", roomEn: "Visual Knowledge Hall" },
   "/quran-audio": { wing: "audio", titleAr: "التلاوات الصوتية", titleEn: "Qur'an Recitations", roomAr: "غرفة التلاوة", roomEn: "Recitation Room" },
   "/audio": { wing: "audio", titleAr: "الصوت والتلاوات", titleEn: "Audio and Recitations", roomAr: "غرفة التلاوة", roomEn: "Recitation Room" },
+  "/mihrab/audio": { wing: "audio", titleAr: "المكتبة الصوتية", titleEn: "Audio Library", roomAr: "غرفة التلاوة", roomEn: "Recitation Room" },
   "/basirah": { wing: "basirah", titleAr: "بصيرة البحث", titleEn: "Basirah Research", roomAr: "مكتب البحث", roomEn: "Research Desk" },
   "/sources": { wing: "sources", titleAr: "خزانة المصادر", titleEn: "Sources Vault", roomAr: "سجل المصادر", roomEn: "Source Registry" },
   "/calendar": { wing: "practice", titleAr: "التقويم الإسلامي", titleEn: "Islamic Calendar", roomAr: "أدوات العبادة", roomEn: "Practice Tools" },

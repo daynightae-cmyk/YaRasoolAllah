@@ -42,6 +42,7 @@ const PUBLIC_ROUTE_PROBES = [
   { method: "GET", path: "/api/content/quran/tafsir" },
   { method: "GET", path: "/api/content/quran/translation" },
   { method: "GET", path: "/api/content/library/search" },
+  { method: "GET", path: "/api/content/audio/library" },
   { method: "POST", path: "/api/content/assistant", body: {} },
 ] as const;
 

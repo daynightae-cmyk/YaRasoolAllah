@@ -33,6 +33,10 @@ import {
 } from "../shared/schema.js";
 import { getDb } from "./db.js";
 import { resolvePersistenceMode } from "./env.js";
+import type {
+  ApprovedAudioLibrary,
+  ApprovedAudioSource,
+} from "../shared/audio-library.js";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -96,6 +100,9 @@ export interface IStorage {
   seedHadithCollections(rows: InsertHadithCollection[]): Promise<number>;
   seedHadithRecords(rows: InsertHadithRecord[]): Promise<number>;
   seedKnowledgeEntries(rows: InsertKnowledgeEntry[]): Promise<number>;
+
+  /* ---- Mihrab audio library (B11) — approved sources only ---- */
+  getApprovedAudioLibrary(): Promise<ApprovedAudioLibrary>;
 }
 
 export class MemStorage implements IStorage {
@@ -362,6 +369,13 @@ export class MemStorage implements IStorage {
     };
     this.contentReviews.set(id, entry);
     return entry;
+  }
+
+  /* ---- Mihrab audio library (B11) ---- */
+  // Memory mode carries no rights evidence, so the approved library is
+  // honestly empty: unapproved sources must never be surfaced here.
+  async getApprovedAudioLibrary(): Promise<ApprovedAudioLibrary> {
+    return [];
   }
 
   /* ---- Seeding (idempotent) ---- */
@@ -721,6 +735,108 @@ export class PgStorage implements IStorage {
       .values(review)
       .returning();
     return item;
+  }
+
+  /* ---- Mihrab audio library (B11) ---- */
+  // The mh_* tables are governed by migrations/0019_mihrab_core.sql and are
+  // intentionally absent from the drizzle schema, so this read uses raw SQL.
+  // Deny-by-default: only `terms_allow` / `written_permission` sources ever
+  // leave the database, and 0019 CHECKs guarantee each of them carries
+  // evidence + checked_on + attribution. Recitations without a single track
+  // row are still listed (surah availability is what the client renders);
+  // a recitation with zero available surahs cannot start playback.
+  async getApprovedAudioLibrary(): Promise<ApprovedAudioLibrary> {
+    const { rows } = await this.db.execute<{
+      key: string;
+      name_ar: string;
+      homepage_url: string;
+      terms_url: string | null;
+      permission: string;
+      checked_on: string | null;
+      attribution: string | null;
+      stream_allowed: boolean;
+      embed_allowed: boolean;
+      offline_allowed: boolean;
+      recitation_id: number;
+      external_id: string;
+      reciter_name_ar: string;
+      riwaya: string;
+      style: string | null;
+      server_url: string;
+      surah_list: number[] | null;
+      embed_url: string | null;
+      is_default: boolean;
+      track_count: number;
+      available_surahs: number[] | null;
+    }>(sql`
+      SELECT
+        s.key,
+        s.name_ar,
+        s.homepage_url,
+        s.terms_url,
+        s.permission,
+        s.checked_on::text AS checked_on,
+        s.attribution,
+        s.stream_allowed,
+        s.embed_allowed,
+        s.offline_allowed,
+        r.id AS recitation_id,
+        r.external_id,
+        r.reciter_name_ar,
+        r.riwaya,
+        r.style,
+        r.server_url,
+        r.surah_list,
+        r.embed_url,
+        r.is_default,
+        (SELECT count(*)::int FROM mh_recitation_tracks t WHERE t.recitation_id = r.id) AS track_count,
+        COALESCE(
+          (SELECT array_agg(DISTINCT t.surah ORDER BY t.surah)
+             FROM mh_recitation_tracks t WHERE t.recitation_id = r.id),
+          '{}'::int[]
+        ) AS available_surahs
+      FROM mh_recitation_sources s
+      JOIN mh_recitations r ON r.source_id = s.id
+      WHERE s.permission IN ('terms_allow', 'written_permission')
+      ORDER BY s.id, r.is_default DESC, r.id
+    `);
+
+    const bySource = new Map<string, ApprovedAudioSource>();
+    for (const row of rows) {
+      let source = bySource.get(row.key);
+      if (!source) {
+        source = {
+          key: row.key,
+          nameAr: row.name_ar,
+          homepageUrl: row.homepage_url,
+          termsUrl: row.terms_url,
+          permission: row.permission as "terms_allow" | "written_permission",
+          checkedOn: row.checked_on,
+          // 0019 CHECK makes attribution non-null for approved sources; the
+          // source's own Arabic name is the only honest fallback.
+          attribution: row.attribution ?? row.name_ar,
+          streamAllowed: row.stream_allowed,
+          embedAllowed: row.embed_allowed,
+          offlineAllowed: row.offline_allowed,
+          recitations: [],
+        };
+        bySource.set(row.key, source);
+      }
+      source.recitations.push({
+        id: row.recitation_id,
+        externalId: row.external_id,
+        reciterNameAr: row.reciter_name_ar,
+        riwaya: row.riwaya,
+        style: row.style,
+        serverUrl: row.server_url,
+        surahList: row.surah_list ?? [],
+        embedUrl: row.embed_url,
+        isDefault: row.is_default,
+        availableSurahs: row.available_surahs ?? [],
+        trackCount: row.track_count,
+      });
+    }
+    return [...bySource.values()];
   }
 
   /* ---- Seeding (idempotent) ---- */

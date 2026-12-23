@@ -129,6 +129,21 @@ export function registerContentRoutes(app: Express, options?: { requireAuth?: (r
     }
   });
 
+  /* ---- Mihrab audio library (B11) — approved sources only ---- */
+  // Public read per docs/specs/audio-library.md §4: only sources with
+  // `terms_allow` / `written_permission` ever appear. Revocation (permission
+  // flip or stream_allowed=false at the source) hides content on the next
+  // read — there is no "تحت المراجعة" placeholder state anywhere.
+  app.get("/api/content/audio/library", async (req, res) => {
+    try {
+      const library = await storage.getApprovedAudioLibrary();
+      res.json(library);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to load audio library";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
   /* ---- Reviews ---- */
   app.get("/api/content/reviews", async (req, res) => {
     try {

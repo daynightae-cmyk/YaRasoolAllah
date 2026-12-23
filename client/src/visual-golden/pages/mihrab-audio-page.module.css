@@ -1,0 +1,171 @@
+/* «المكتبة الصوتية» — /mihrab/audio page shell.
+   All colors/spacing come from the contract-pinned mihrab tokens; errors are
+   amber (--mh-soft-try), never red. The page is Arabic-only, RTL. */
+
+.page {
+  min-height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 64px) var(--mh-gutter) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-3);
+  color: var(--mh-text);
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(27, 42, 99, 0.55), transparent 60%),
+    var(--mh-night-950);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-1);
+  text-align: center;
+}
+
+.kicker {
+  margin: 0;
+  font-size: var(--mh-type-small);
+  letter-spacing: 0.06em;
+  color: var(--mh-teal-400);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--mh-type-h1);
+  line-height: var(--mh-leading-display);
+  color: var(--mh-text);
+}
+
+.lede {
+  margin: 0 auto;
+  max-width: var(--mh-measure-reading);
+  line-height: var(--mh-leading-body);
+  color: var(--mh-text-muted);
+}
+
+.notice {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mh-space-2);
+  padding: var(--mh-space-2) var(--mh-space-3);
+  border-radius: var(--mh-radius-md);
+  border: 1px solid rgba(255, 207, 122, 0.45);
+  background: rgba(255, 207, 122, 0.08);
+  color: var(--mh-soft-try);
+}
+
+.retryButton {
+  min-height: var(--mh-tap);
+  padding: 0 var(--mh-space-2);
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid rgba(255, 207, 122, 0.55);
+  background: transparent;
+  color: var(--mh-soft-try);
+  font: inherit;
+  font-size: var(--mh-type-small);
+  cursor: pointer;
+}
+
+.retryButton:focus-visible {
+  outline: none;
+  box-shadow: var(--mh-focus-ring);
+}
+
+.library {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-2);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--mh-type-h2);
+  color: var(--mh-text);
+}
+
+.sourceList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--mh-space-2);
+}
+
+.sourceCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-1);
+  padding: var(--mh-space-3);
+  border-radius: var(--mh-radius-md);
+  border: 1px solid var(--mh-border-soft);
+  background: var(--mh-night-900);
+}
+
+.sourceName {
+  margin: 0;
+  font-size: var(--mh-type-h3);
+  color: var(--mh-text-dawn);
+}
+
+.sourceMeta {
+  margin: 0;
+  font-size: var(--mh-type-small);
+  color: var(--mh-text-muted);
+}
+
+.reciterList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-1);
+}
+
+.reciterItem {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--mh-space-1);
+  border-top: 1px solid var(--mh-border-soft);
+}
+
+.reciterName {
+  color: var(--mh-text);
+}
+
+.reciterRiwaya {
+  font-size: var(--mh-type-small);
+  color: var(--mh-text-muted);
+}
+
+.sourceLinks {
+  margin: 0;
+  display: flex;
+  gap: var(--mh-space-3);
+  font-size: var(--mh-type-small);
+}
+
+.sourceLinks a {
+  color: var(--mh-teal-400);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 4px 0;
+}
+
+.sourceLinks a:focus-visible {
+  outline: none;
+  box-shadow: var(--mh-focus-ring);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .sourceCard {
+    transition: none;
+    animation: none;
+  }
+}

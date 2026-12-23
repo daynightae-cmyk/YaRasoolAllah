@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./RouteSweep.module.css";
 
-export type SweepSection = "seerah" | "library" | "sources" | "quran" | "hadith" | "atlas" | "kids" | "default";
+export type SweepSection = "seerah" | "library" | "sources" | "quran" | "hadith" | "atlas" | "kids" | "audio" | "default";
 
 export function sweepSectionOf(location: string): SweepSection {
   const path = location.split("?")[0];
   if (path.startsWith("/seerah") || path.startsWith("/who-is-muhammad")) return "seerah";
   if (path.startsWith("/library") || path.startsWith("/books") || path.startsWith("/digital-library")) return "library";
   if (path.startsWith("/sources") || path.startsWith("/media-review") || path.startsWith("/islamic-knowledge")) return "sources";
+  // The mihrab audio wing has its own section; this check must precede the
+  // broader /mihrab rule so the wing lights with its own accent.
+  if (path.startsWith("/mihrab/audio")) return "audio";
   if (path.startsWith("/quran") || path.startsWith("/tafsir") || path.startsWith("/audio") || path.startsWith("/quran-audio") || path.startsWith("/mihrab")) return "quran";
   if (path.startsWith("/hadith") || path.startsWith("/sunnah")) return "hadith";
   if (path.startsWith("/atlas") || path.startsWith("/relationships")) return "atlas";
@@ -23,6 +26,7 @@ const SECTION_LABEL: Record<SweepSection, string> = {
   hadith: "الحديث والسنة",
   atlas: "الأطلس",
   kids: "جزر المعرفة",
+  audio: "جناح التلاوات",
   default: "بوابة النور",
 };
 
@@ -41,6 +45,18 @@ function Motif({ section }: { section: SweepSection }) {
             <path d="M40 6 L60 40 L40 74 L20 40 Z" className={styles.draw} />
             <path d="M16 16 H64 V64 H16 Z" className={styles.drawSlow} />
             <circle cx="40" cy="40" r="7" className={styles.draw} />
+          </g>
+        </svg>
+      );
+    case "audio":
+      // The recitation niche: a mihrab arch over a rising sound wave — pure
+      // geometry, never a created being.
+      return (
+        <svg viewBox="0 0 80 80" className={styles.motif} aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M18 70 V40 A22 22 0 0 1 62 40 V70" className={styles.draw} />
+            <path d="M24 52 H30 M36 44 H44 M50 52 H56" strokeLinecap="round" className={styles.drawSlow} />
+            <path d="M24 60 C30 54 34 66 40 60 C46 54 50 66 56 60" className={styles.drawSlow} />
           </g>
         </svg>
       );

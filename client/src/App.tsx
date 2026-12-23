@@ -68,6 +68,7 @@ const VisualRewardsKidsPage = lazy(() => import("@/visual-golden/pages/RewardsKi
 const VisualKidsStoryGardenPage = lazy(() => import("@/visual-golden/pages/KidsStoryGardenPage").then((m) => ({ default: m.KidsStoryGardenPage })));
 const VisualDailyPage = lazy(() => import("@/visual-golden/pages/DailyPage").then((m) => ({ default: m.DailyPage })));
 const VisualAudioPage = lazy(() => import("@/visual-golden/pages/AudioPage").then((m) => ({ default: m.AudioPage })));
+const VisualMihrabAudioPage = lazy(() => import("@/visual-golden/pages/MihrabAudioPage"));
 const VisualBasirahPage = lazy(() => import("@/visual-golden/pages/BasirahPage").then((m) => ({ default: m.BasirahPage })));
 const VisualRelationshipsPage = lazy(() => import("@/visual-golden/pages/RelationshipsPage").then((m) => ({ default: m.RelationshipsPage })));
 const VisualMediaReviewPage = lazy(() => import("@/visual-golden/pages/MediaReviewPage").then((m) => ({ default: m.MediaReviewPage })));
@@ -192,6 +193,9 @@ function AppContent() {
         </Route>
         <Route path="/audio">
           {() => <VisualRoute><VisualAudioPage /></VisualRoute>}
+        </Route>
+        <Route path="/mihrab/audio">
+          {() => <VisualRoute><VisualMihrabAudioPage /></VisualRoute>}
         </Route>
         <Route path="/daily-verse">
           {() => <VisualRoute><DailyVersePage /></VisualRoute>}

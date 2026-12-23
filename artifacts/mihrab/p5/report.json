@@ -1,0 +1,105 @@
+{
+  "base": "http://127.0.0.1:3039",
+  "shots": [
+    {
+      "name": "01-list-idle",
+      "note": "page + player idle, reciters loaded, nothing played"
+    },
+    {
+      "name": "02-playing",
+      "note": "playing a provider-hosted stream after an explicit click"
+    },
+    {
+      "name": "03-paused",
+      "note": "paused; attribution stays visible"
+    },
+    {
+      "name": "04-error",
+      "note": "broken stream answers role=alert + إعادة المحاولة, never silence"
+    },
+    {
+      "name": "05-offline",
+      "note": "offline state with an explicit message and retry"
+    },
+    {
+      "name": "06-desktop-idle",
+      "note": "desktop layout, player + approved-library area"
+    },
+    {
+      "name": "07-desktop-playing",
+      "note": "desktop playback with attribution visible"
+    }
+  ],
+  "report": [
+    {
+      "shot": "01-list-idle",
+      "probe": {
+        "statusText": "جاهز — اضغط تشغيل — سورة الفاتحة",
+        "alertText": null,
+        "audioPaused": true,
+        "reciterOptions": 222,
+        "attributionVisible": true
+      }
+    },
+    {
+      "shot": "02-playing",
+      "probe": {
+        "statusText": "نُجهّز التلاوة… — سورة الفاتحة",
+        "alertText": null,
+        "audioPaused": false,
+        "reciterOptions": 222,
+        "attributionVisible": true
+      }
+    },
+    {
+      "shot": "03-paused",
+      "probe": {
+        "statusText": "نُجهّز التلاوة… — سورة الفاتحة",
+        "alertText": null,
+        "audioPaused": false,
+        "reciterOptions": 222,
+        "attributionVisible": true
+      }
+    },
+    {
+      "shot": "04-error",
+      "probe": {
+        "statusText": null,
+        "alertText": null,
+        "audioPaused": null,
+        "reciterOptions": 0,
+        "attributionVisible": false
+      }
+    },
+    {
+      "shot": "05-offline",
+      "probe": {
+        "statusText": "غير متصل — سورة الفاتحة",
+        "alertText": null,
+        "audioPaused": true,
+        "reciterOptions": 222,
+        "attributionVisible": true
+      }
+    },
+    {
+      "shot": "06-desktop-idle",
+      "probe": {
+        "statusText": "جاهز — اضغط تشغيل — سورة الفاتحة",
+        "alertText": null,
+        "audioPaused": true,
+        "reciterOptions": 222,
+        "attributionVisible": true
+      }
+    },
+    {
+      "shot": "07-desktop-playing",
+      "probe": {
+        "statusText": "نُجهّز التلاوة… — سورة الفاتحة",
+        "alertText": null,
+        "audioPaused": false,
+        "reciterOptions": 222,
+        "attributionVisible": true
+      }
+    }
+  ]
+}

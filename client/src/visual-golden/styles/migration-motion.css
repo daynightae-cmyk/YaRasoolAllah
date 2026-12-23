@@ -34,6 +34,9 @@
   --mr-accent-hadith: #a8894a;
   --mr-accent-atlas: #4f6ea8;
   --mr-accent-kids: #d98a5b;
+  /* Mihrab audio wing: the teal of the recitation niche (matches --mh-teal-600
+     deepened for the sweep curtain contrast). */
+  --mr-accent-audio: #2b8f84;
   --mr-accent-default: #c47b3d;
 }
 
