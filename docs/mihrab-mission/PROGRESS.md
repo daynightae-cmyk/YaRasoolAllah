@@ -12,6 +12,7 @@
 | 3. الانتقال بين الأقسام | NOT STARTED | — | قوس بلون القسم من مكان النقر 700–900ms (§4) |
 | 4. `/mihrab` القاعة + القائمة + مسارها | IMPLEMENTED + VERIFIED | 046a96ff (pushed) | القاعة جوه قشرة المنصة؛ فوانيس + آية اليوم + المشغل الدائم + 3 أجنحة؛ CI 3/3 أخضر |
 | 5. B01–B08 | B01 IMPLEMENTED + B02 IMPLEMENTED + B03 IMPLEMENTED | 244828d8 + 6a4c67b4 + ee74d808 (pushed) | B01: §6 scene+lanterns+card. B02: /mihrab/fortress castle grid+city map+progress. B03: /mihrab/hifz/river river-of-pearls + 5 stages + audio player + clam gate. Fixtures missing for B04–B08 |
+| 5-أ. Shell موحدة لكل الأجهزة | IMPLEMENTED + VERIFIED | 276c1f58 (pushed) | safe areas (notch/home indicator)، pointer-coarse 48px، hover-gating، tablet rail 641–1024px، landscape compact ≤560px، PWA display-mode، reduced-transparency، ≤360px guard؛ 16 لقطة 4 أجهزة × 4 مسارات؛ TSC:0 LINT:0 28/28 |
 | 6. B09–B10 | NOT STARTED | — | §6 |
 | 7. B11–B19 | NOT STARTED | — | P5 |
 | 8. باقي الموقع (§7) | NOT STARTED | — | مراجع `01_PRIMARY_UI` إلزامية |
@@ -79,6 +80,6 @@
 
 ---
 
-**SHA من آخر commit**: `ee74d808`
+**SHA من آخر commit**: `276c1f58`
 
 **Final artifact directory**: `artifacts/mihrab/`
