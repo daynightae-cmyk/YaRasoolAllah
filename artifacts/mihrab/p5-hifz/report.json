@@ -5,18 +5,18 @@
       "shot": "mobile",
       "probe": {
         "title": "محراب الحفظ",
-        "stageButtons": 7,
+        "stageButtons": 2,
         "invitation": "جلسة النور اليومية",
-        "lanterns": 11
+        "lanterns": 12
       }
     },
     {
       "shot": "desktop",
       "probe": {
         "title": "محراب الحفظ",
-        "stageButtons": 7,
+        "stageButtons": 2,
         "invitation": "جلسة النور اليومية",
-        "lanterns": 11
+        "lanterns": 12
       }
     }
   ]

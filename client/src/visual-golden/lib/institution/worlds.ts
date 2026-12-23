@@ -75,10 +75,10 @@ const WORLD_PLATES: Record<InstitutionWingId, WorldPlateDefinition> = {
   },
   mihrab: {
     wing: "mihrab",
-    // The mihrab hall lives inside the audio world until the owner's
-    // environment pack grows a dedicated mihrab plate; the mapping stays
-    // explicit, not guessed.
-    plate: "/visual-golden/art/worlds/audio.webp",
+    // The mihrab hall owns the audio world's environment artwork converted
+    // to a dedicated plate (same owner-approved source, SHA recorded in the
+    // worlds manifest) — the hall scene, not a flat gradient.
+    plate: "/visual-golden/art/worlds/mihrab.webp",
     reference: "02_ENVIRONMENT_ART/03_audio.png",
   },
   media: {

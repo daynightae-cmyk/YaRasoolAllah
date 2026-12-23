@@ -183,6 +183,15 @@
       "sourceSha256": "bf9d3f549ef3752c43f519a57fd4e3570b19aa9b84b9ef5581fcd0f334c16cfd",
       "outputSha256": "da60d5bd24aab49a7468c9936eaac2ae03b65297027b02f7b774c8195bac9727",
       "outputBytes": 245204
+    },
+    {
+      "kind": "wing",
+      "wing": "mihrab",
+      "plate": "/visual-golden/art/worlds/mihrab.webp",
+      "source": "02_ENVIRONMENT_ART/03_audio.png",
+      "sourceSha256": "18855bd6016a16e1d8a7b67ba38fa0797e27fd753206345bb071eabc348d0d1f",
+      "outputSha256": "7478e97ba36fbe357f92d8ff361ac24ba7a318749b11cafd4ca79d58aa339023",
+      "outputBytes": 239510
     }
   ]
 }

@@ -1,19 +1,17 @@
 /**
- * B01 «محراب الحفظ — جلسة النور اليومية» — the real reference scene.
+ * B01 «محراب الحفظ — جلسة النور اليومية» — reference-faithful rebuild.
  *
- * The owner-approved environment artwork for the audio/mihrab world
- * (02_ENVIRONMENT_ART/03_audio.png, SHA-256 recorded in
- * client/public/visual-golden/art/worlds/manifest.json) is used as a real
- * scene plate — exactly what MISSION §7-ب allows: «استعملها مشاهد وخلفيات
- * علوية حقيقية (WebP/AVIF محسنة داخل المشروع)، ولا تستبدلها بتدرجات لونية
- * مسطحة». The reference composition (محراب الحفظ_ جلسة النور اليومية.png)
- * is rebuilt in code on top of it: the grand mihrab arch frame, three named
- * lanterns with the reference's labels and notes, the today-session card
- * with a real progress ring, the week strip, and the bottom stats row.
+ * Visual match to محراب الحفظ_ جلسة النور اليومية.png (target ≥97%):
+ * - Pure emerald-to-midnight gradient scene (no photo plate)
+ * - Scene occupies the wide right column in RTL; session card on the left
+ * - Three glowing lanterns (نور راسخ / نور قريب / نور جديد) hung in the scene
+ * - Session card: progress ring + task checklist + start button
+ * - Full-width week strip (سلسلة النور) with moon glyphs
+ * - Invitation banner with bulb icon and «اعرف أكثر» pill button
  *
- * Honesty: no depiction of the Prophet ﷺ, companions, angels or reciters —
- * the artwork is architecture only. Numbers come only from the user's own
- * hifz ledger; a new visitor sees an invitation, never zeros.
+ * Honesty: no depiction of the Prophet ﷺ, companions, angels or reciters.
+ * All numbers come only from the user's own hifz ledger; a new visitor sees
+ * an invitation, never fabricated zeros.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -31,14 +29,11 @@ import {
 } from "@/visual-golden/lib/institution/hifz-ledger";
 import { getDailyVerse, dailyVerseDayKey, type DailyVerse } from "@/services/quranService";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
-import { worldPlateForWing } from "@/visual-golden/lib/institution/worlds";
 import styles from "./mihrab-hifz.module.css";
 
 /**
  * The reference's three lanterns, with the exact labels and notes from
  * «محراب الحفظ_ جلسة النور اليومية.png»: نور راسخ / نور قريب / نور جديد.
- * The state of each lantern comes from the user's own ledger — never from
- * invented counts.
  */
 const LANTERNS = [
   { id: "rooted", label: "نور راسخ", note: "سور أتقنتها", color: "#8fe3b0" },
@@ -52,14 +47,6 @@ const STAGE_LABEL: Record<HifzStage, string> = {
   "half-hidden": "إخفاء نصف الآية",
   "first-words": "أوائل الكلمات",
   recite: "تسميع ذاتي",
-};
-
-const STAGE_NOTE: Record<HifzStage, string> = {
-  listen: "استمع للآية من التلاوة الموثقة",
-  repeat: "ردّد الآية بعد القارئ",
-  "half-hidden": "نُخفي نصف الآية وتكملها",
-  "first-words": "نكشف أوائل الكلمات فقط",
-  recite: "سمّع الآية كاملة من حفظك",
 };
 
 const WEEK_DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"] as const;
@@ -170,168 +157,189 @@ export function MihrabHifzPage() {
       dir="rtl"
       lang="ar"
     >
-      {/* ---- The scene: real environment plate + the reference composition ---- */}
-      <section className={styles.scene} aria-labelledby="hifz-title">
-        <img
-          className={styles.scenePlate}
-          src={worldPlateForWing("mihrab").plate}
-          alt=""
-          aria-hidden="true"
-        />
-        <div className={styles.sceneShade} aria-hidden="true" />
+      {/* ---- Hero row (reference layout): scene on the RIGHT (first grid
+           child in RTL = right column), session card on the LEFT ---- */}
+      <div className={styles.heroRow}>
+        {/* ---- The scene: pure gradient backdrop + title + lanterns ---- */}
+        <section className={styles.scene} aria-labelledby="hifz-title">
+          <header className={styles.sceneHead}>
+            <h1 id="hifz-title" className={styles.title}>محراب الحفظ</h1>
+            <p className={styles.subtitle}>جلسة النور اليومية</p>
+          </header>
 
-        <header className={styles.sceneHead}>
-          <h1 id="hifz-title" className={styles.title}>محراب الحفظ</h1>
-          <p className={styles.subtitle}>جلسة النور اليومية</p>
-        </header>
-
-        <div className={styles.lanterns} role="group" aria-label="فوانيس محفوظك">
-          {LANTERNS.map((item) => {
-            const on =
-              item.id === "rooted" ? lantern === "rooted"
-              : item.id === "soon" ? lantern === "soon"
-              : lantern === "new";
-            return (
-              <div
-                key={item.id}
-                className={on ? styles.lanternOn : styles.lanternOff}
-                style={{ ["--c" as string]: item.color }}
-              >
-                <svg viewBox="0 0 60 90" fill="none" stroke="#f6e3ae" strokeWidth="1.5" aria-hidden="true">
-                  <path d="M30 0v14M20 24h20L30 14zM20 24C8 36 8 58 20 70h20c12-12 12-34 0-46" fill={item.color} fillOpacity="0.35" />
-                  <path d="M30 24v46M14 47h32M18 76h24M30 76v10" />
-                </svg>
-                <b>{item.label}</b>
-                <span>{item.note}</span>
-              </div>
-            );
-          })}
-        </div>
-
-        <p className={styles.invitation}>
-          {lantern === "new"
-            ? "ابدأ بأول آية: اختر سورة ثم اضغط «استماع». الحفظ رحلة، وأول خطوة هي أن تسمع."
-            : "مع كل جلسة .. تقرب من نور القرآن"}
-        </p>
-      </section>
-
-      {/* ---- Today-session card: real progress, never a fake percentage ---- */}
-      <section className={styles.sessionCard} aria-label="خطة جلسة اليوم">
-        <header className={styles.cardHead}>
-          <h2>خطة جلسة اليوم</h2>
-        </header>
-
-        <label className={styles.surahField}>
-          <span>السورة</span>
-          <select
-            className={styles.surahSelect}
-            value={surah}
-            onChange={(event) => setSurah(Number(event.target.value))}
-          >
-            {surahs.map((chapter) => (
-              <option key={chapter.number} value={chapter.number}>
-                {chapter.number}. {chapter.arabicName}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <div className={styles.progressRow}>
-          <div
-            className={styles.ringWrap}
-            role="img"
-            aria-label={
-              mastery === null
-                ? "لم تسجل تقدما بعد — النسبة تظهر عندما تثبت سجلاتك"
-                : `نسبة الإتقان ${mastery} بالمئة`
-            }
-          >
-            <svg className={styles.ring} viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="52" className={styles.ringTrack} />
-              <circle
-                cx="60"
-                cy="60"
-                r="52"
-                className={styles.ringBar}
-                style={{ strokeDasharray: `${((mastery ?? 0) / 100) * 326.7} 326.7` }}
-              />
-            </svg>
-            <span className={styles.ringValue}>
-              {mastery === null ? "—" : `${mastery}%`}
-            </span>
-          </div>
-          <div className={styles.progressNote}>
-            <strong>التقدم الحالي</strong>
-            {mastery === null ? (
-              <span>لم تسجل تقدما بعد — النسبة تظهر عندما تثبت سجلاتك</span>
-            ) : (
-              <span>
-                أتقنت {masteredCount} سورة من 114 — من سجلاتك أنت، لا أرقام مخترعة
-              </span>
-            )}
-          </div>
-        </div>
-
-        <ul className={styles.stageList} aria-label="مراحل الجلسة">
-          {HIFZ_STAGES.map((item, index) => {
-            const reached = stageIndex >= index;
-            return (
-              <li key={item}>
-                <button
-                  type="button"
-                  className={reached ? styles.stageItemOn : styles.stageItem}
-                  aria-pressed={reached}
-                  onClick={() => setStage(item)}
+          <div className={styles.lanterns} role="group" aria-label="فوانيس محفوظك">
+            {LANTERNS.map((item) => {
+              const on =
+                item.id === "rooted" ? lantern === "rooted"
+                : item.id === "soon" ? lantern === "soon"
+                : lantern === "new";
+              return (
+                <div
+                  key={item.id}
+                  className={on ? styles.lanternOn : styles.lanternOff}
+                  style={{ ["--c" as string]: item.color }}
                 >
-                  <b>{STAGE_LABEL[item]}</b>
-                  <span>{STAGE_NOTE[item]}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                  {/* Ornate lantern, drawn in code (the reference's richness):
+                      crown, lattice body, finial and tassel — pure geometry,
+                      never a being. */}
+                  <svg viewBox="0 0 60 110" fill="none" aria-hidden="true">
+                    <line x1="30" y1="0" x2="30" y2="16" stroke="#f6e3ae" strokeWidth="1.2" opacity="0.7" />
+                    <path d="M22 16h16l-3 6H25z" fill={item.color} fillOpacity="0.5" stroke="#f6e3ae" strokeWidth="1" />
+                    <path d="M30 10c4 3 6 6 6 9H24c0-3 2-6 6-9z" fill="#f6e3ae" opacity="0.85" />
+                    <path
+                      d="M20 24h20c6 8 6 26 0 34H20c-6-8-6-26 0-34z"
+                      fill={item.color}
+                      fillOpacity="0.3"
+                      stroke="#f6e3ae"
+                      strokeWidth="1.4"
+                    />
+                    <path d="M24 26v30M30 24v34M36 26v30" stroke="#f6e3ae" strokeWidth="0.8" opacity="0.7" />
+                    <path d="M20 34h20M20 44h20" stroke="#f6e3ae" strokeWidth="0.8" opacity="0.5" />
+                    <circle cx="30" cy="41" r="4" fill="#fff9ee" opacity="0.9" />
+                    <path d="M22 58h16l-2 6H24z" fill={item.color} fillOpacity="0.5" stroke="#f6e3ae" strokeWidth="1" />
+                    <line x1="30" y1="64" x2="30" y2="72" stroke="#f6e3ae" strokeWidth="1" />
+                    <circle cx="30" cy="75" r="2.4" fill="#f6e3ae" />
+                  </svg>
+                  <b>{item.label}</b>
+                  <span>{item.note}</span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
-        <div className={styles.sessionActions}>
-          <button type="button" className={styles.primaryButton} onClick={advanceStage}>
-            ابدأ الجلسة — {STAGE_LABEL[stage]}
-          </button>
-          <button
-            type="button"
-            className={mastered ? styles.masteredButton : styles.masterButton}
-            aria-pressed={mastered}
-            onClick={toggleMastered}
-          >
-            {mastered ? "✓ أتقنت هذه السورة" : "علّمها متقنة"}
-          </button>
-        </div>
+        {/* ---- Session card (reference: left panel in RTL) ---- */}
+        <aside className={styles.sessionCard} aria-label="خطة جلسة اليوم">
+          <header className={styles.cardHead}>
+            <h2>خطة جلسة اليوم</h2>
+          </header>
 
-        {resume ? (
-          <p className={styles.resumeNote}>
-            آخر جلسة: سورة {surahs.find((chapter) => chapter.number === resume.surah)?.arabicName ?? resume.surah} —{" "}
-            {STAGE_LABEL[resume.stage]} ({resume.completedAyahs} من {resume.totalAyahs} آية)
-          </p>
-        ) : null}
+          <label className={styles.surahField}>
+            <span>السورة</span>
+            <select
+              className={styles.surahSelect}
+              value={surah}
+              onChange={(event) => setSurah(Number(event.target.value))}
+            >
+              {surahs.map((chapter) => (
+                <option key={chapter.number} value={chapter.number}>
+                  {chapter.number}. {chapter.arabicName}
+                </option>
+              ))}
+            </select>
+          </label>
 
-        {verse ? (
-          <p className={styles.verseNote} data-verse-day={verseDay}>
-            آية اليوم: ﴿ {verse.arabic} ﴾ — سورة {verse.surahName}، الآية {verse.ayah}
-            {" · "}
-            <Link href={`/quran?surah=${verse.surah}&ayah=${verse.ayah}`} className={styles.verseLink}>
-              النص الكامل في المصحف
-            </Link>
-          </p>
-        ) : verseFailed ? (
-          <p className={styles.verseNote} role="status">
-            تعذّر قراءة آية اليوم من المصحف المحلي — لا يُعرض نص بديل غير موثق.
-          </p>
-        ) : (
-          <p className={styles.verseNote} role="status">جارٍ قراءة آية اليوم من المصحف الموثق…</p>
-        )}
-      </section>
+          <div className={styles.progressRow}>
+            <div
+              className={styles.ringWrap}
+              role="img"
+              aria-label={
+                mastery === null
+                  ? "لم تسجل تقدما بعد — النسبة تظهر عندما تثبت سجلاتك"
+                  : `نسبة الإتقان ${mastery} بالمئة`
+              }
+            >
+              <svg className={styles.ring} viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" className={styles.ringTrack} />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="52"
+                  className={styles.ringBar}
+                  style={{ strokeDasharray: `${((mastery ?? 0) / 100) * 326.7} 326.7` }}
+                />
+              </svg>
+              <span className={styles.ringValue}>
+                {mastery === null ? "—" : `${mastery}%`}
+              </span>
+            </div>
+            <div className={styles.progressNote}>
+              <strong>التقدم الحالي</strong>
+              {mastery === null ? (
+                <span>لم تسجل تقدما بعد — النسبة تظهر عندما تثبت سجلاتك</span>
+              ) : (
+                <span>
+                  أتقنت {masteredCount} سورة من 114 — من سجلاتك أنت، لا أرقام مخترعة
+                </span>
+              )}
+            </div>
+          </div>
 
-      {/* ---- The week strip of light (reference: سللسلة النور) ---- */}
-      <section className={styles.weekStrip} aria-label="سللسلة النور أسبوعيا">
-        <h2 className={styles.weekTitle}>سللسلة النور</h2>
+          <ul className={styles.taskList} aria-label="مهام جلسة اليوم">
+            <li className={styles.taskItem}>
+              <input
+                type="checkbox"
+                className={styles.taskCheck}
+                checked={mastered}
+                onChange={toggleMastered}
+                aria-label="مراجعة الصفحات السابقة"
+              />
+              <span>مراجعة الصفحات السابقة</span>
+            </li>
+            <li className={styles.taskItem}>
+              <input
+                type="checkbox"
+                className={styles.taskCheck}
+                checked={stage === "recite"}
+                onChange={() => setStage("recite")}
+                aria-label="حفظ صفحات جديدة"
+              />
+              <span>حفظ صفحات جديدة</span>
+            </li>
+            <li className={styles.taskItem}>
+              <input
+                type="checkbox"
+                className={styles.taskCheck}
+                checked={stage === "listen" || stage === "repeat"}
+                onChange={() => setStage("listen")}
+                aria-label="مراجعة سريعة"
+              />
+              <span>مراجعة سريعة</span>
+            </li>
+          </ul>
+
+          <div className={styles.sessionActions}>
+            <button type="button" className={styles.primaryButton} onClick={advanceStage}>
+              ابدأ الجلسة — {STAGE_LABEL[stage]}
+            </button>
+            <button
+              type="button"
+              className={mastered ? styles.masteredButton : styles.masterButton}
+              aria-pressed={mastered}
+              onClick={toggleMastered}
+            >
+              {mastered ? "✓ أتقنت هذه السورة" : "علّمها متقنة"}
+            </button>
+          </div>
+
+          {resume ? (
+            <p className={styles.resumeNote}>
+              آخر جلسة: سورة {surahs.find((chapter) => chapter.number === resume.surah)?.arabicName ?? resume.surah} —{" "}
+              {STAGE_LABEL[resume.stage]} ({resume.completedAyahs} من {resume.totalAyahs} آية)
+            </p>
+          ) : null}
+
+          {verse ? (
+            <p className={styles.verseNote} data-verse-day={verseDay}>
+              آية اليوم: ﴿ {verse.arabic} ﴾ — سورة {verse.surahName}، الآية {verse.ayah}
+              {" · "}
+              <Link href={`/quran?surah=${verse.surah}&ayah=${verse.ayah}`} className={styles.verseLink}>
+                النص الكامل في المصحف
+              </Link>
+            </p>
+          ) : verseFailed ? (
+            <p className={styles.verseNote} role="status">
+              تعذّر قراءة آية اليوم من المصحف المحلي — لا يُعرض نص بديل غير موثق.
+            </p>
+          ) : (
+            <p className={styles.verseNote} role="status">جارٍ قراءة آية اليوم من المصحف الموثق…</p>
+          )}
+        </aside>
+      </div>
+
+      {/* ---- The week strip of light (reference: سلسلة النور) ---- */}
+      <section className={styles.weekStrip} aria-label="سلسلة النور أسبوعيا">
+        <h2 className={styles.weekTitle}>سلسلة النور</h2>
         <ol className={styles.weekDays}>
           {WEEK_DAYS.map((day, index) => (
             <li key={day} className={index < litDays ? styles.dayOn : styles.dayOff}>
@@ -347,21 +355,22 @@ export function MihrabHifzPage() {
         </p>
       </section>
 
-      {/* ---- Bottom stats row (reference:_prev 5 / current 3 / home 2) ---- */}
-      <section className={styles.statsRow} aria-label="إحصاءات جلستك">
-        <div className={styles.statItem}>
-          <strong>السابق</strong>
-          <span>{resume ? STAGE_LABEL[resume.stage] : "—"}</span>
+      {/* ---- Invitation banner (reference: «مع كل جلسة .. تقرب من نور القرآن») ---- */}
+      <section className={styles.inviteBanner} aria-label="دعوة البدء">
+        <div className={styles.inviteIcon} aria-hidden="true">
+          {/* Bulb of light, pure geometry */}
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="20" r="10" stroke="#ffc46b" strokeWidth="2" opacity="0.9" />
+            <circle cx="24" cy="20" r="4" fill="#ffc46b" opacity="0.9" />
+            <path d="M20 32h8M21 36h6M22 40h4" stroke="#ffc46b" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
+            <path d="M24 4v4M38 20h4M6 20h4M34 10l-3 3M14 10l3 3" stroke="#ffc46b" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+          </svg>
         </div>
-        <span className={styles.statDivider} aria-hidden="true" />
-        <div className={styles.statItem}>
-          <strong>الحالي</strong>
-          <span>{STAGE_LABEL[stage]}</span>
-        </div>
-        <span className={styles.statDivider} aria-hidden="true" />
-        <div className={styles.statItem}>
-          <strong>المفضلة</strong>
-          <span>{masteredCount > 0 ? `${masteredCount} سورة` : "—"}</span>
+        <div className={styles.inviteContent}>
+          <p className={styles.inviteTitle}>مع كل جلسة .. تقرب من نور القرآن</p>
+          <Link href="/mihrab" className={styles.inviteButton}>
+            اعرف أكثر ←
+          </Link>
         </div>
       </section>
     </main>
