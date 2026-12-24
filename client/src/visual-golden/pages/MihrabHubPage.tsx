@@ -87,6 +87,7 @@ const WINGS = [
       { label: "رفيق الصيام والتقويم الهجري", href: "/mihrab/service/calendar", note: "التقويم الهجري وصيام السنن والعد التنازلي لرمضان" },
       { label: "ميزان الزكاة", href: "/mihrab/service/zakat", note: "حاسبة زكاة شفافة بأسعار مؤرخة ليست فتوى" },
       { label: "مكتبة الموثوق", href: "/mihrab/service/library", note: "فهرس المكتبة الموثقة ودليل الجهات المعتمدة" },
+      { label: "مصحف للجميع", href: "/mihrab/service/accessibility", note: "قراءة مريحة بتكبير وتباين وتنقل صوتي ولوحة مفاتيح" },
       { label: "دليل الصلاة", href: "/prayer-guide", note: "خطوات الصلاة بلا أشخاص" },
       { label: "طريق الصلاة", href: "/mihrab/service/prayer", note: "تعلم الصلاة خطوة بخطوة وتتبع تقدمك" },
       { label: "القبلة", href: "/qibla-compass", note: "اتجاه القبلة من موقعك" },

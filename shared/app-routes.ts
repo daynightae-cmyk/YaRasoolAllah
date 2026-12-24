@@ -38,6 +38,7 @@ export const APP_ROUTE_PAGES = [
   "/mihrab/service/zakat",
   "/mihrab/service/library",
   "/mihrab/fortress/night",
+  "/mihrab/service/accessibility",
   "/mihrab/hifz/river",
   "/daily-verse",
   "/bab-alsamaa-settings",

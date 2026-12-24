@@ -23,7 +23,7 @@
 | B14 | ميزان الزكاة | `/mihrab/service/zakat` | `لوحة ميزان الزكاة الإسلامية.png` | BLOCKED (image gen) | `zakat.test.ts` (8) + `mihrab-zakat.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_zakat-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B15 | مكتبة الموثوق | `/mihrab/service/library` | `مكتبة الموثوق الإسلامية الفاخرة.png` | BLOCKED (image gen) | `mihrab-library.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_library-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B16 | مصباح الليل | `/mihrab/fortress/night` | `مصباح الليل_ نوم وسكينة.png` | BLOCKED (image gen) | `mihrab-night.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_fortress_night-*.png` PASS 5 viewports | (this commit) | VERIFIED |
-| B17 | مصحف للجميع | `/mihrab/service/accessibility` | `لوحة مصحف للجميع بإتاحة وكرامة.png` | — | — | — | — | OPEN |
+| B17 | مصحف للجميع | `/mihrab/service/accessibility` | `لوحة مصحف للجميع بإتاحة وكرامة.png` | BLOCKED (image gen) | `mihrab-access.test.ts` (6) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_accessibility-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B18 | بداية الطريق | `/mihrab/service/begin` | `لوحة بداية الطريق الإسلامية التعليمية.png` | — | — | — | — | OPEN |
 | B19 | بطاقات النور | `/mihrab/service/cards` | `لوحة بطاقات النور الإسلامية.png` | — | — | — | — | OPEN |
 | Audio | المكتبة الصوتية | `/mihrab/audio` | — | — | pending audit | — | — | OPEN (audit) |
@@ -116,6 +116,13 @@
 - Files: `client/src/visual-golden/pages/MihrabNightPage.tsx`, `mihrab-night.module.css`, `scripts/mihrab-night.test.ts`.
 - Functions: real 1-second timer ring (15/30/45/60 min), at zero: `audio.pause()` + `speechSynthesis.cancel()` + history entry; volume fades to zero in the last 15 s; gradual screen-dim overlay tied to remaining time; «تلاوة قرآنية هادئة — سورة الملك» via the governed MP3Quran stream (user-started, `preload="none"`, no autoplay) + reciter select; «أذكار النوم» corpus verses (2:255, 112, 113, 114) read via speechSynthesis + readable `<details>`; pause/reset/stop; local history (`yra-mihrab-night-v1`).
 - Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-night.test.ts` 7/7; `node scripts/mihrab-audit.mjs /mihrab/fortress/night B16` AUDIT PASS (5 viewports).
+
+## B17 — مصحف للجميع (this commit)
+
+- Route: `/mihrab/service/accessibility` (App.tsx, app-routes, public-shell, content-language `arabic_only`, hub «اليوم والعبادات» wing link).
+- Files: `client/src/visual-golden/pages/MihrabAccessPage.tsx`, `mihrab-access.module.css`, `scripts/mihrab-access.test.ts`.
+- Functions: surah picker + ayah navigation «آية X من N» from `getQuranChapterVerses`; cream mushaf page with the verbatim verse; real toggles (font size 24–56 px applied live, comfortable line spacing, high-contrast ink/surface pair via `.contrast`, screen-reader announcement `aria-live`, keyboard arrows + space, switch-style toggles, haptic `navigator.vibrate`); helper language select; reading modes (القراءة فقط / القراءة مع الاستماع); transport (إعادة التلاوة، السابق، تشغيل/إيقاف speechSynthesis، التالي، القراءة الصوتية); localStorage `yra-mihrab-access-v1`.
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-access.test.ts` 6/6; `node scripts/mihrab-audit.mjs /mihrab/service/accessibility B17` AUDIT PASS (5 viewports).
 
 ## Blockers (external, recorded)
 

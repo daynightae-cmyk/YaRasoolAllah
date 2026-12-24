@@ -396,6 +396,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/service/accessibility",
+    "The accessible mushaf renders the verbatim Arabic verses from the Tanzil corpus with Arabic-only controls; the helper language selector only switches chrome hints and no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabAccessPage.tsx",
+      "client/src/services/quranService.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],
