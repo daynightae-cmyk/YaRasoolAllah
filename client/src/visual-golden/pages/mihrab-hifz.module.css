@@ -1,94 +1,95 @@
-/* B01 «محراب الحفظ — جلسة النور اليومية» (reference-faithful rebuild).
-   Tokens from mihrab-tokens.css + mihrab-fonts.css; amber errors, never red;
-   tap targets ≥ 48px; RTL Arabic-only.
-   
-   Visual match target ≥97% to محراب الحفظ_ جلسة النور اليومية.png:
-   - Pure emerald-to-midnight gradient backdrop (NO environment plate)
-   - Right-side floating session card with progress ring + stage checklist
-   - Central lantern trio with glowing colored labels
-   - Bottom week-strip with moon glyphs (سللسلة النور)
-   - Invitation banner: «مع كل جلسة .. تقرب من نور القرآن»
-*/
+/* B01 «محراب الحفظ — جلسة النور اليومية»
+   Owner reference: محراب الحفظ_ جلسة النور اليومية.png.
+   Layout: full-bleed arch scene (SVG) with the title + three hanging lanterns;
+   the session card overlays the inline-start (right) side; below it the
+   «سلسلة النور» strip, the book-on-stand + honest stat tiles + invitation row.
+   Tokens: mihrab-tokens.css + mihrab-fonts.css. Amber errors, never red.
+   Tap targets ≥ 48px, fonts ≥ 14px, RTL Arabic-only. */
 
 .page {
-  min-height: 100vh;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 24px clamp(16px, 3vw, 40px) 96px;
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--mh-space-3);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 18px clamp(12px, 2.5vw, 32px) 96px;
   color: var(--mh-text);
-  /* Pure gradient backdrop like the reference */
-  background:
-    radial-gradient(120% 80% at 50% 0%, #0a5c3d, transparent 60%),
-    linear-gradient(180deg, #063321, #02160e);
   font-family: var(--mi-font-ui);
 }
 
-/* ---- Hero row: scene on the RIGHT (wide), session card on the LEFT ---- */
-.heroRow {
-  display: grid;
-  grid-template-columns: 1.8fr minmax(320px, 400px);
-  gap: var(--mh-space-3);
-  align-items: start;
-}
-
-.heroRow > .scene {
-  order: 2;
-}
-
-.heroRow > .sessionCard {
-  order: 1;
-}
-
-/* ---- The scene: pure gradient + title + lanterns ---- */
-.scene {
+/* ---- Stage: the arch scene with the title + lanterns ---- */
+.stage {
   position: relative;
-  min-height: 600px;
+  min-height: 640px;
   border-radius: var(--mh-radius-lg);
   overflow: hidden;
+  border: 1px solid rgba(232, 197, 71, 0.35);
+  box-shadow: var(--mh-shadow-card);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--mh-space-4);
-  padding: var(--mh-space-5) var(--mh-space-3);
-  /* Deep emerald gradient matching the reference */
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(10, 92, 61, 0.4), transparent),
-    linear-gradient(180deg, rgba(6, 51, 33, 0.9), rgba(2, 22, 14, 0.95));
+  padding: 30px 20px 22px;
 }
 
-.sceneHead {
-  text-align: center;
+.sceneArt {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.sceneSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stageHead {
+  position: relative;
   z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
 .title {
   margin: 0;
-  font: 700 var(--mi-hero) / 1.3 var(--mi-font-display);
-  color: var(--mh-dawn-400);
-  text-shadow: 
-    0 4px 32px rgba(2, 10, 7, 0.95),
-    0 0 80px rgba(255, 196, 107, 0.3);
+  font: 700 var(--mi-hero) / 1.35 var(--mi-font-display);
+  color: #ffd685;
+  text-shadow:
+    0 4px 30px rgba(2, 10, 7, 0.95),
+    0 0 70px rgba(255, 196, 107, 0.35);
 }
 
 .subtitle {
-  margin: 12px 0 0;
-  font: 400 var(--mi-lead) / 1.8 var(--mi-font-read);
-  color: var(--mh-text-muted);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 1.15rem / 1.8 var(--mi-font-heading);
+  color: #f3e6c4;
+  text-shadow: 0 2px 18px rgba(2, 10, 7, 0.9);
 }
 
+.rule {
+  color: var(--mh-dawn-400);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+}
+
+/* ---- The three hanging lanterns ---- */
 .lanterns {
+  position: relative;
   z-index: 1;
+  flex: 1;
   display: flex;
-  flex-direction: row;
-  gap: clamp(16px, 4vw, 48px);
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
-  margin-top: auto;
-  margin-bottom: 0;
+  gap: clamp(20px, 4.5vw, 70px);
   width: 100%;
+  margin-top: 10px;
 }
 
 .lanternOn,
@@ -96,157 +97,237 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  min-width: 120px;
-  font: 600 var(--mi-body) / 1.4 var(--mi-font-ui);
-}
-
-.lanternOn svg,
-.lanternOff svg {
-  width: clamp(80px, 10vw, 120px);
-  display: block;
-  margin: auto;
-  filter: drop-shadow(0 0 24px rgba(2, 10, 7, 0.95));
-}
-
-.lanternOn svg {
-  filter: drop-shadow(0 0 40px var(--c)) drop-shadow(0 0 60px var(--c));
-  animation: hifzLampBreath 2800ms ease-in-out infinite;
+  gap: 6px;
+  min-width: 128px;
+  max-width: 190px;
+  text-align: center;
+  transition: opacity var(--mh-duration-fast) var(--mh-ease-standard), transform var(--mh-duration-fast) var(--mh-ease-standard);
 }
 
 .lanternOff {
-  opacity: 0.5;
+  opacity: 0.72;
 }
 
-.lanternOn b {
-  color: var(--c);
-  font-weight: 700;
-  font-size: 1.1rem;
-  text-shadow: 0 0 16px var(--c);
+.lanternOn {
+  transform: translateY(-4px);
 }
 
-.lanternOff b {
-  color: var(--mh-text-muted);
+.chain {
+  width: 2px;
+  height: 46px;
+  background: linear-gradient(180deg, rgba(246, 227, 174, 0.1), rgba(246, 227, 174, 0.85));
+  position: relative;
 }
 
-.lanternOn span,
-.lanternOff span {
-  font: 400 var(--mi-small) / 1.6 var(--mi-font-ui);
-  color: var(--mh-text-muted);
+.chain::before,
+.chain::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid rgba(246, 227, 174, 0.8);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.chain::before { top: 10px; }
+.chain::after { top: 26px; }
+
+.lanternSvg {
+  width: clamp(62px, 7vw, 96px);
+  height: auto;
+  display: block;
+}
+
+.lanternOn .lanternSvg {
+  filter: drop-shadow(0 0 26px var(--c)) drop-shadow(0 0 48px var(--c));
+  animation: hifzLampBreath 2800ms ease-in-out infinite;
+}
+
+.lanternOff .lanternSvg {
+  filter: drop-shadow(0 0 18px rgba(2, 10, 7, 0.9));
 }
 
 @keyframes hifzLampBreath {
-  0%,
-  100% {
-    opacity: 0.9;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 1; }
 }
 
-/* ---- Session card (reference: right-side panel inside the scene row) ---- */
+.plaque {
+  display: inline-block;
+  padding: 5px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(246, 227, 174, 0.55);
+  background: rgba(4, 24, 18, 0.82);
+  color: #fff9ee;
+  font: 600 1rem / 1.5 var(--mi-font-heading);
+  box-shadow: inset 0 1px 0 rgba(246, 227, 174, 0.16);
+}
+
+.lanternOn .plaque {
+  border-color: var(--c);
+  box-shadow: 0 0 18px -6px var(--c), inset 0 1px 0 rgba(246, 227, 174, 0.16);
+}
+
+.lanternGlyph {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--c);
+  background: rgba(4, 24, 18, 0.7);
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+.lanternNote {
+  font: 400 0.875rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+/* ---- Session card (overlays the inline-start side of the stage) ---- */
 .sessionCard {
-  border-radius: var(--mh-radius-lg);
-  border: 1px solid rgba(246, 227, 174, 0.45);
-  background: 
-    linear-gradient(180deg, rgba(18, 65, 47, 0.75), rgba(7, 32, 23, 0.9)),
-    radial-gradient(100% 80% at 100% 0%, rgba(255, 196, 107, 0.08), transparent);
-  padding: var(--mh-space-4);
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: clamp(16px, 2.4vw, 34px);
+  top: 22px;
+  width: min(350px, 32%);
   display: flex;
   flex-direction: column;
-  gap: var(--mh-space-3);
-  box-shadow: 
-    0 24px 64px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(246, 227, 174, 0.2);
+  gap: 9px;
+  padding: 14px;
+  border-radius: var(--mh-radius-lg);
+  border: 1px solid rgba(232, 197, 71, 0.42);
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgba(255, 196, 107, 0.1), transparent 62%),
+    linear-gradient(180deg, rgba(9, 44, 33, 0.94), rgba(4, 24, 18, 0.96));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(246, 227, 174, 0.18);
 }
 
 .cardHead h2 {
   margin: 0;
-  font: 700 var(--mi-h2) / 1.5 var(--mi-font-heading);
+  font: 700 1.25rem / 1.5 var(--mi-font-heading);
+  color: #ffe1a6;
+}
+
+.cardIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 197, 71, 0.4);
   color: var(--mh-dawn-400);
-  text-shadow: 0 0 24px rgba(255, 196, 107, 0.4);
-}
-
-.surahField {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font: 400 var(--mi-small) / 1.6 var(--mi-font-ui);
-  color: var(--mh-text-muted);
-}
-
-.surahSelect {
-  min-height: var(--mh-tap);
-  border-radius: var(--mh-radius-sm);
-  border: 1px solid rgba(246, 227, 174, 0.5);
-  background: var(--mh-night-900);
-  color: var(--mh-text);
-  font: 400 var(--mi-body) / 1.6 var(--mi-font-ui);
-  padding: 0 var(--mh-space-2);
-}
-
-.surahSelect:focus-visible {
-  outline: 3px solid var(--mh-dawn-400);
-  outline-offset: 3px;
+  background: rgba(232, 197, 71, 0.08);
 }
 
 .progressRow {
   display: flex;
   align-items: center;
-  gap: var(--mh-space-3);
-  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .ringWrap {
   position: relative;
-  width: 110px;
-  height: 110px;
-  flex: 0 0 auto;
+  width: 84px;
+  height: 84px;
+  flex: none;
 }
 
 .ring {
-  width: 110px;
-  height: 110px;
+  width: 84px;
+  height: 84px;
   transform: rotate(-90deg);
 }
 
 .ringTrack {
   fill: none;
-  stroke: rgba(246, 227, 174, 0.25);
-  stroke-width: 10;
+  stroke: rgba(246, 227, 174, 0.2);
+  stroke-width: 9;
 }
 
 .ringBar {
   fill: none;
   stroke: var(--mh-dawn-400);
-  stroke-width: 10;
+  stroke-width: 9;
   stroke-linecap: round;
   transition: stroke-dasharray 600ms var(--mh-ease-standard);
+  filter: drop-shadow(0 0 6px rgba(255, 196, 107, 0.6));
 }
 
-.ringValue {
+.ringBook {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  font: 700 1.6rem / 1 var(--mi-font-display);
-  color: var(--mh-dawn-400);
+  color: #ffe1a6;
 }
 
 .progressNote {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font: 400 var(--mi-body) / 1.7 var(--mi-font-ui);
+  flex: 1;
+  min-width: 0;
+}
+
+.progressLabel {
+  font: 400 0.875rem / 1.5 var(--mi-font-ui);
   color: var(--mh-text-muted);
 }
 
-.progressNote strong {
-  font: 600 var(--mi-lead) / 1.6 var(--mi-font-ui);
+.progressValue {
+  font: 700 1.9rem / 1.1 var(--mi-font-display);
+  color: #ffe1a6;
+}
+
+.progressBar {
+  display: block;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(246, 227, 174, 0.16);
+  overflow: hidden;
+}
+
+.progressBar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffab3d, #ffd685);
+  transition: inline-size 600ms var(--mh-ease-standard);
+}
+
+.surahField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 400 0.875rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.surahSelect {
+  min-height: var(--mh-tap);
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid rgba(246, 227, 174, 0.4);
+  background: rgba(6, 30, 22, 0.9);
   color: var(--mh-text);
+  font: 500 0.95rem / 1.6 var(--mi-font-ui);
+  padding: 0 10px;
+}
+
+.surahSelect:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 2px;
 }
 
 .taskList {
@@ -255,69 +336,99 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--mh-space-2);
+  gap: 6px;
 }
 
 .taskItem {
+  min-width: 0;
+}
+
+.taskDone,
+.taskTodo {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: var(--mh-space-2);
+  justify-content: space-between;
+  gap: 10px;
   min-height: var(--mh-tap);
-  padding: 0 var(--mh-space-2);
-  border-radius: var(--mh-radius-sm);
-  border: 1px solid rgba(246, 227, 174, 0.25);
-  background: rgba(7, 32, 23, 0.6);
-  font: 400 var(--mi-body) / 1.6 var(--mi-font-ui);
+  padding: 4px 6px 4px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
   color: var(--mh-text);
+  font: 500 0.95rem / 1.5 var(--mi-font-ui);
+  text-align: start;
   cursor: pointer;
+  transition: background var(--mh-duration-fast) var(--mh-ease-standard);
 }
 
-.taskCheck {
-  width: 24px;
-  height: 24px;
-  accent-color: var(--mh-dawn-400);
-  flex: 0 0 auto;
+.taskDone:hover,
+.taskTodo:hover {
+  background: rgba(232, 197, 71, 0.08);
 }
 
-.taskCheck:focus-visible {
+.taskDone:focus-visible,
+.taskTodo:focus-visible {
   outline: 3px solid var(--mh-dawn-400);
-  outline-offset: 3px;
+  outline-offset: 2px;
+}
+
+.taskLabel {
+  flex: 1;
+}
+
+.taskTick {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(246, 227, 174, 0.55);
+  color: #0b1f1a;
+  flex: none;
+}
+
+.taskDone .taskTick {
+  background: linear-gradient(180deg, #ffd685, #ffab3d);
+  border-color: #ffab3d;
 }
 
 .sessionActions {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--mh-space-2);
+  flex-direction: column;
+  gap: 8px;
 }
 
 .primaryButton {
   min-height: var(--mh-tap);
-  flex: 1 1 200px;
-  border-radius: var(--mh-radius-sm);
-  border: 1px solid var(--mh-dawn-500);
-  background: linear-gradient(180deg, var(--mh-dawn-400), var(--mh-dawn-500));
-  color: var(--mh-ink-900);
-  font: 700 var(--mi-lead) / 1.6 var(--mi-font-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid #ffab3d;
+  background: linear-gradient(180deg, #ffd685, #ffab3d);
+  color: #1a1206;
+  font: 700 1rem / 1.4 var(--mi-font-ui);
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(255, 196, 107, 0.3);
+  box-shadow: 0 10px 26px rgba(255, 171, 61, 0.28);
 }
 
 .masterButton,
 .masteredButton {
   min-height: var(--mh-tap);
-  flex: 1 1 160px;
-  border-radius: var(--mh-radius-sm);
-  border: 1px solid rgba(246, 227, 174, 0.5);
+  border-radius: 999px;
+  border: 1px solid rgba(246, 227, 174, 0.45);
   background: transparent;
   color: var(--mh-text);
-  font: 600 var(--mi-body) / 1.6 var(--mi-font-ui);
+  font: 600 0.9rem / 1.4 var(--mi-font-ui);
   cursor: pointer;
 }
 
 .masteredButton {
   border-color: var(--mh-soft-ok);
   color: var(--mh-soft-ok);
-  background: rgba(127, 224, 168, 0.12);
+  background: rgba(127, 224, 168, 0.1);
 }
 
 .primaryButton:focus-visible,
@@ -330,29 +441,67 @@
 .resumeNote,
 .verseNote {
   margin: 0;
-  font: 400 var(--mi-small) / 1.8 var(--mi-font-ui);
+  font: 400 0.875rem / 1.65 var(--mi-font-ui);
   color: var(--mh-text-muted);
 }
 
+/* The verse box keeps the card compact: the text clamps to two lines and the
+   mushaf link keeps its own 48px target on its own row. */
+.verseBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(246, 227, 174, 0.14);
+}
+
+.verseNote {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .verseLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--mh-tap);
   color: var(--mh-teal-400);
+  font: 500 0.875rem / 1.5 var(--mi-font-ui);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-/* ---- Week strip ---- */
+/* ---- Week strip: سلسلة النور ---- */
 .weekStrip {
+  position: relative;
   border-radius: var(--mh-radius-lg);
-  border: 1px solid rgba(246, 227, 174, 0.3);
-  background: rgba(7, 32, 23, 0.6);
-  padding: var(--mh-space-4);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 197, 71, 0.32);
+  background:
+    radial-gradient(90% 130% at 50% 0%, rgba(255, 196, 107, 0.08), transparent 62%),
+    linear-gradient(180deg, rgba(7, 38, 28, 0.9), rgba(3, 20, 15, 0.95));
+  padding: 16px 22px 14px;
+  box-shadow: var(--mh-shadow-card);
+}
+
+.weekHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
 .weekTitle {
-  margin: 0 0 var(--mh-space-3);
-  font: 700 var(--mi-h2) / 1.5 var(--mi-font-heading);
+  margin: 0;
+  font: 700 1.4rem / 1.5 var(--mi-font-heading);
+  color: #ffd685;
+}
+
+.weekChart {
   color: var(--mh-dawn-400);
+  opacity: 0.85;
 }
 
 .weekDays {
@@ -361,91 +510,151 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: var(--mh-space-2);
+  gap: 8px;
 }
 
 .weekDays li {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  font: 400 var(--mi-small) / 1.5 var(--mi-font-ui);
-  color: var(--mh-text-muted);
+  gap: 4px;
+  padding: 6px 0;
+  font: 500 0.875rem / 1.5 var(--mi-font-ui);
+  color: #e7ddc2;
 }
 
 .moonLit {
-  width: 40px;
-  height: 40px;
-  color: var(--mh-dawn-400);
-  filter: drop-shadow(0 0 16px rgba(255, 196, 107, 0.7));
+  width: 38px;
+  height: 38px;
+  color: #ffcf6b;
+  filter: drop-shadow(0 0 14px rgba(255, 196, 107, 0.65));
 }
 
 .moonOff {
-  width: 40px;
-  height: 40px;
-  color: rgba(183, 203, 189, 0.45);
+  width: 38px;
+  height: 38px;
+  color: rgba(214, 224, 214, 0.38);
 }
 
 .weekNote {
-  margin: var(--mh-space-3) 0 0;
-  font: 400 var(--mi-small) / 1.7 var(--mi-font-ui);
+  margin: 6px 0 0;
+  font: 400 0.875rem / 1.6 var(--mi-font-ui);
   color: var(--mh-text-muted);
 }
 
-/* ---- Invitation banner ---- */
+/* ---- Bottom row ---- */
+.bottomRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.15fr) 176px;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.bookArt {
+  display: grid;
+  place-items: center;
+  border-radius: var(--mh-radius-lg);
+  border: 1px solid rgba(232, 197, 71, 0.28);
+  background:
+    radial-gradient(80% 80% at 50% 30%, rgba(255, 196, 107, 0.14), transparent 70%),
+    linear-gradient(180deg, #0a2c20, #03150f);
+  overflow: hidden;
+}
+
+.bookSvg {
+  width: 92%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
+}
+
+.statRow {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.statTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 8px;
+  border-radius: var(--mh-radius-md);
+  border: 1px solid rgba(232, 197, 71, 0.24);
+  background: linear-gradient(180deg, rgba(9, 40, 30, 0.9), rgba(3, 20, 15, 0.95));
+  text-align: center;
+}
+
+.statTile dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 0.875rem / 1.5 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.statTile dt svg {
+  color: var(--mh-dawn-400);
+}
+
+.statTile dd {
+  margin: 0;
+  font: 700 2rem / 1.2 var(--mi-font-display);
+  color: #ffe1a6;
+}
+
 .inviteBanner {
   display: flex;
   align-items: center;
-  gap: var(--mh-space-3);
+  gap: 14px;
+  padding: 14px 18px;
   border-radius: var(--mh-radius-lg);
-  border: 1px solid rgba(246, 227, 174, 0.35);
+  border: 1px solid rgba(232, 197, 71, 0.32);
   background:
-    linear-gradient(135deg, rgba(255, 196, 107, 0.12), transparent 40%),
-    rgba(7, 32, 23, 0.65);
-  backdrop-filter: blur(16px);
-  padding: var(--mh-space-4);
-  box-shadow: 
-    0 12px 40px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(246, 227, 174, 0.15);
+    radial-gradient(120% 120% at 100% 0%, rgba(255, 196, 107, 0.12), transparent 62%),
+    linear-gradient(180deg, rgba(9, 40, 30, 0.9), rgba(3, 20, 15, 0.95));
 }
 
 .inviteIcon {
-  font-size: 3rem;
-  flex: 0 0 auto;
-  filter: drop-shadow(0 0 24px rgba(255, 196, 107, 0.5));
+  flex: none;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 18px rgba(255, 196, 107, 0.45));
 }
 
 .inviteContent {
   display: flex;
   flex-direction: column;
-  gap: var(--mh-space-2);
-  flex: 1;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
 }
 
 .inviteTitle {
   margin: 0;
-  font: 700 var(--mi-h3) / 1.6 var(--mi-font-display);
-  color: var(--mh-dawn-400);
-  text-shadow: 0 0 20px rgba(255, 196, 107, 0.3);
+  font: 600 1.05rem / 1.6 var(--mi-font-heading);
+  color: #ffe1a6;
 }
 
 .inviteButton {
   display: inline-flex;
   align-items: center;
-  padding: 12px 32px;
+  min-height: var(--mh-tap);
+  padding: 0 22px;
   border-radius: 999px;
-  border: 1px solid var(--mh-dawn-500);
-  background: linear-gradient(180deg, var(--mh-dawn-400), var(--mh-dawn-500));
-  color: var(--mh-ink-900);
-  font: 700 var(--mi-body) / 1.6 var(--mi-font-ui);
+  border: 1px solid rgba(232, 197, 71, 0.5);
+  background: rgba(4, 24, 18, 0.6);
+  color: var(--mh-dawn-300);
+  font: 600 0.9rem / 1.5 var(--mi-font-ui);
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(255, 196, 107, 0.35);
-  transition: transform 200ms ease, box-shadow 200ms ease;
+  transition: background var(--mh-duration-fast) var(--mh-ease-standard);
 }
 
 .inviteButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(255, 196, 107, 0.45);
+  background: rgba(232, 197, 71, 0.12);
 }
 
 .inviteButton:focus-visible {
@@ -453,69 +662,76 @@
   outline-offset: 3px;
 }
 
-/* ---- Responsive ---- */
-@media (max-width: 1200px) {
-  .heroRow {
-    grid-template-columns: 1fr;
-  }
+/* ---- Shell 44px floor override: the mihrab promises 48px ---- */
+.page.page :is(.taskDone, .taskTodo, .surahSelect, .primaryButton, .masterButton, .masteredButton, .inviteButton) {
+  min-block-size: var(--mh-tap, 48px);
+}
 
+/* ---- Responsive ---- */
+@media (max-width: 1180px) {
   .sessionCard {
+    position: static;
+    width: 100%;
     order: 2;
   }
+
+  .stage {
+    min-height: 520px;
+  }
+
+  .bottomRow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bookArt {
+    display: none;
+  }
 }
 
-@media (max-width: 1024px) {
-  .scene {
-    min-height: 500px;
+@media (max-width: 800px) {
+  .stage {
+    min-height: 460px;
+    padding: 24px 12px 16px;
   }
 
   .lanterns {
-    gap: clamp(16px, 6vw, 64px);
-  }
-}
-
-@media (max-width: 720px) {
-  .scene {
-    min-height: 440px;
-    padding: var(--mh-space-4) var(--mh-space-2);
+    gap: 12px;
   }
 
-  .lanterns {
-    gap: 16px;
+  .lanternOn,
+  .lanternOff {
+    min-width: 86px;
   }
 
-  .lanternOn svg,
-  .lanternOff svg {
-    width: clamp(64px, 18vw, 96px);
+  .chain {
+    height: 28px;
+  }
+
+  .plaque {
+    padding: 4px 10px;
+    font-size: 0.875rem;
   }
 
   .weekDays {
     grid-template-columns: repeat(4, 1fr);
-    row-gap: var(--mh-space-2);
   }
 
-  .moonLit,
-  .moonOff {
-    width: 32px;
-    height: 32px;
+  .bottomRow {
+    grid-template-columns: 1fr;
   }
 
-  .inviteBanner {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .inviteContent {
-    align-items: center;
+  .statRow {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lanternOn svg,
+  .lanternOn .lanternSvg,
   .ringBar,
-  .inviteButton {
+  .progressBar i,
+  .taskDone,
+  .taskTodo {
     animation: none;
     transition: none;
-    transform: none;
   }
 }

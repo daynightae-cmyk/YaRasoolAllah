@@ -60,12 +60,22 @@
   font-weight: 700;
 }
 
-/* ---- top layout: sky + panel ---- */
+/* ---- top layout: sky (wide, left in RTL) + panel (right, inline-start) ---- */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 0.85fr);
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.75fr);
   gap: var(--mh-space-3, 24px);
   align-items: stretch;
+}
+
+.panel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.sky {
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .sky {
@@ -78,9 +88,9 @@
   flex-direction: column;
   gap: 18px;
   background:
-    radial-gradient(80% 60% at 50% 40%, rgba(28, 74, 132, 0.35), transparent 70%),
-    radial-gradient(40% 30% at 20% 85%, rgba(255, 196, 107, 0.14), transparent 70%),
-    linear-gradient(160deg, #0a1a3a 0%, #07142e 55%, #061225 100%);
+    radial-gradient(80% 60% at 50% 40%, rgba(16, 92, 64, 0.42), transparent 70%),
+    radial-gradient(40% 30% at 18% 85%, rgba(255, 196, 107, 0.18), transparent 70%),
+    linear-gradient(160deg, #07261d 0%, #051a14 55%, #03120e 100%);
   min-height: 520px;
 }
 
@@ -114,6 +124,18 @@
   font: 700 clamp(2rem, 3.6vw, 3rem) / 1.5 var(--mi-font-display, "Aref Ruqaa", serif);
   color: var(--mh-dawn-400, #ffc46b);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.titleBlock h1::before,
+.titleBlock h1::after {
+  content: "◆";
+  font-size: 0.9rem;
+  color: var(--mh-dawn-400, #ffc46b);
+  opacity: 0.85;
+  flex: none;
 }
 
 .subtitle {
@@ -156,7 +178,7 @@
   display: grid;
   place-items: center;
   border: 2px solid var(--mh-dawn-400, #ffc46b);
-  background: radial-gradient(circle at 50% 35%, #1c4a8f, #0b1b3a 72%);
+  background: radial-gradient(circle at 50% 35%, #1a6a4c, #06180f 72%);
   color: #ffe9b5;
   cursor: pointer;
   box-shadow: 0 0 0 12px rgba(255, 196, 107, 0.14), 0 0 44px rgba(255, 196, 107, 0.4);
@@ -185,7 +207,7 @@
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid rgba(255, 196, 107, 0.5);
-  background: rgba(10, 26, 58, 0.86);
+  background: rgba(6, 30, 22, 0.88);
   color: var(--mh-text, #fff9ee);
   font: 600 0.9rem / 1.2 var(--mi-font-ui, "IBM Plex Sans Arabic", sans-serif);
   cursor: pointer;
@@ -200,7 +222,7 @@
 }
 
 .node:hover {
-  background: rgba(24, 54, 110, 0.95);
+  background: rgba(14, 60, 44, 0.95);
   border-color: var(--mh-dawn-400, #ffc46b);
   transform: translate(-50%, -50%) scale(1.06);
 }
@@ -231,7 +253,7 @@
   padding: 14px 16px;
   border-radius: var(--mh-radius-md, 18px);
   border: 1px solid var(--mh-border-soft, rgba(255, 249, 238, 0.12));
-  background: rgba(7, 14, 34, 0.82);
+  background: rgba(5, 26, 18, 0.84);
 }
 
 .pickerLabel {
@@ -249,7 +271,7 @@
   padding: 0 12px;
   border-radius: 12px;
   border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
-  background: #0b1230;
+  background: #06180f;
   color: var(--mh-text, #fff9ee);
   font: inherit;
   font-size: 1rem;
@@ -299,7 +321,7 @@
   border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
   background:
     radial-gradient(80% 60% at 50% 0%, rgba(16, 86, 66, 0.45), transparent 70%),
-    linear-gradient(180deg, #0a1a2a 0%, #07131f 100%);
+    linear-gradient(180deg, #093024 0%, #05190f 100%);
   text-align: center;
 }
 
@@ -320,7 +342,7 @@
   place-items: center;
   border: 2px solid var(--mh-dawn-400, #ffc46b);
   box-shadow: 0 0 0 8px rgba(255, 196, 107, 0.12), 0 0 32px rgba(255, 196, 107, 0.35);
-  background: radial-gradient(circle at 50% 35%, #143a6e, #0a1830 74%);
+  background: radial-gradient(circle at 50% 35%, #14543c, #06180f 74%);
 }
 
 .groupRingInner {
@@ -433,7 +455,7 @@
   border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
   background:
     radial-gradient(90% 70% at 50% 0%, rgba(22, 74, 58, 0.5), transparent 70%),
-    #081724;
+    #071e17;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -493,7 +515,7 @@
   border-radius: 50%;
   border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
   color: var(--mh-dawn-400, #ffc46b);
-  background: rgba(8, 23, 36, 0.9);
+  background: rgba(6, 28, 20, 0.92);
 }
 
 .continueBtn {
@@ -535,7 +557,7 @@
   padding: 10px 18px;
   border-radius: var(--mh-radius-md, 18px);
   border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
-  background: rgba(8, 23, 36, 0.92);
+  background: rgba(6, 28, 20, 0.94);
   color: var(--mh-text, #fff9ee);
   font: 700 1.1rem / 1.4 var(--mi-font-heading, "Reem Kufi", sans-serif);
   cursor: pointer;
@@ -600,7 +622,7 @@
   border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
   background:
     radial-gradient(60% 120% at 0% 50%, rgba(255, 196, 107, 0.12), transparent 70%),
-    #081724;
+    #071e17;
 }
 
 .todayIcon {
