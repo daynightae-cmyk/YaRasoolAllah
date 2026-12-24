@@ -45,12 +45,11 @@ describe("T-005 /mihrab hall doors", () => {
     }
   });
 
-  it("removes the 7 soft-404 door paths that still have no page", () => {
+  it("removes the 6 soft-404 door paths that still have no page", () => {
     // Pages that shipped real routes moved to the reachable-wing list below.
     for (const dead of [
       "/mihrab/hifz/castles",
       "/mihrab/fortress/night",
-      "/mihrab/service/zakat",
       "/mihrab/service/library",
       "/mihrab/service/accessibility",
       "/mihrab/service/begin",
@@ -76,6 +75,7 @@ describe("T-005 /mihrab hall doors", () => {
       "/mihrab/service/times",
       "/mihrab/service/prayer",
       "/mihrab/service/calendar",
+      "/mihrab/service/zakat",
       "/mihrab/audio",
     ]) {
       assert.ok(hub.includes(`href: "${real}"`), `real wing ${real} must be reachable from the hall`);
@@ -103,7 +103,7 @@ describe("T-005 real 404 contract", () => {
   });
 
   it("unknown paths are rejected while dynamic prefixes and trailing slashes pass", () => {
-    for (const unknown of ["/mihrab/service/zakat", "/does-not-exist", "/mihrab/hifz/castles", "/api", "/library/work"]) {
+    for (const unknown of ["/mihrab/service/library", "/does-not-exist", "/mihrab/hifz/castles", "/api", "/library/work"]) {
       assert.equal(isKnownAppRoute(unknown), false, `${unknown} must be unknown`);
     }
     for (const known of ["/", "/quran", "/library/work/work-1", "/who-is-muhammad/character", "/quran/", "/access", "/login"]) {

@@ -84,6 +84,7 @@ const WINGS = [
       { label: "مواقيت وقبلة", href: "/mihrab/service/times", note: "المواقيت والمدينة وطريقة الحساب واتجاه القبلة" },
       { label: "التقويم الإسلامي", href: "/calendar", note: "التاريخ الهجري والمناسبات" },
       { label: "رفيق الصيام والتقويم الهجري", href: "/mihrab/service/calendar", note: "التقويم الهجري وصيام السنن والعد التنازلي لرمضان" },
+      { label: "ميزان الزكاة", href: "/mihrab/service/zakat", note: "حاسبة زكاة شفافة بأسعار مؤرخة ليست فتوى" },
       { label: "دليل الصلاة", href: "/prayer-guide", note: "خطوات الصلاة بلا أشخاص" },
       { label: "طريق الصلاة", href: "/mihrab/service/prayer", note: "تعلم الصلاة خطوة بخطوة وتتبع تقدمك" },
       { label: "القبلة", href: "/qibla-compass", note: "اتجاه القبلة من موقعك" },

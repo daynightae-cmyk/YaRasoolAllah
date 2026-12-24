@@ -372,6 +372,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/service/zakat",
+    "The zakat calculator renders Arabic labels, Arabic school names and Arabic-only chrome; the numbers stay on the device and no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabZakatPage.tsx",
+      "shared/zakat.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

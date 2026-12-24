@@ -50,6 +50,7 @@ export const CANONICAL_VISUAL_PATHS = [
   "/mihrab/service/times",
   "/mihrab/service/prayer",
   "/mihrab/service/calendar",
+  "/mihrab/service/zakat",
   "/basirah",
   "/sources",
   "/ai-assistant",
