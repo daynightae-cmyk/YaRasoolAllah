@@ -179,3 +179,26 @@
 - `npx tsx --test scripts/mihrab-hub-links.test.ts scripts/public-shell-routes.test.ts scripts/daily-verse-honesty.test.ts scripts/immutable-cache-policy.test.ts` → exit 0 (33/33)
 
 ### الحالة: VERIFIED (SHL-03 مغلق)
+
+---
+
+## تقرير مهمة «محراب النور» — B04 أطلس المتشابهات (24 ديسمبر 2026)
+
+### ما تم
+- `shared/quran-mutashabihat.ts` (عمل المالك، مدموج مع إصلاحات): `findSimilarVerses` يطابق أي آية أخرى في المصحف (بما فيها نفس السورة، مع استثناء الآية نفسها) ويعيد ن-غرامات المشتركة؛ `diffVerses` يرجع الكلمات الأصلية بالتشكيل مع مقارنة مطبَّعة (بدون تشكيل + بادئة و/ف).
+- `server/content-routes.ts` + `server/storage.ts` (عمل المالك): `GET /api/content/quran/similar?surah&ayah` يحسب من نص المصحف الموثق (trigram Jaccard ≥ 0.18).
+- `client/src/visual-golden/services/mutashabihat.ts`: عميل الـendpoint.
+- `client/src/visual-golden/pages/MihrabAtlasPage.tsx` + `mihrab-atlas.module.css`: صفحة B04 كاملة وفق المرجع: سماء نجوم، شبكة عقد حقيقية من نتائج البحث، لوحة «المجموعة المحددة» (العدد/النسبة/المستوى + كشف المنهجية)، منتقي سورة/آية، صفحتا مقارنة بالنص الحرفي وتظليل الفروق (كهرماني لا أحمر)، زرّا «ما الفرق؟» و«أين أكمل؟» (يخفي الذيل ثم يكشفه)، شريط آية اليوم، وحالات تحميل/فراغ/خطأ مع إعادة المحاولة.
+- `App.tsx`: مسار `/mihrab/hifz/atlas` + `public-shell.ts` + `shared/app-routes.ts` + تصريح اللغة `arabic_only` + `MihrabHubPage` يعرض الباب.
+
+### الأدلة
+- `artifacts/mihrab/b04-atlas-1440.png` و`b04-atlas-390.png` (+ compare/recall لكل عرض) و`b04-atlas-report.json`: PASS على 1440×900 و390×844؛ 0 نص < 14px، 0 هدف < 48px، 0 overflow، 0 console errors؛ 12 نتيجة متشابهة للفاتحة 1 (67٪)، البقرة 1 تطابق 3:1/29:1/30:1/31:1/32:1/1:1 (100٪)؛ «ما الفرق؟» يظلّل الفروق؛ «أين أكمل؟» يكشف بقية الآية.
+- 2:1 → `score=1.0` مع 3:1 و29:1 و30:1… (نص حرفي من المصحف).
+
+### الأوامر
+- `npm run check` → exit 0
+- `npx tsx --test scripts/mihrab-atlas.test.ts scripts/quran-mutashabihat.test.ts` → exit 0 (8/8 + 9/9)
+- `npx tsx --test scripts/multilingual-closure.test.ts scripts/mihrab-hub-links.test.ts scripts/public-shell-routes.test.ts` → exit 0 (58/58)
+- `node D:\Temp\opencode\yra-p0\b04-atlas.mjs` → exit 0 (PASS 1440 + PASS 390)
+
+### الحالة: B04 VERIFIED بصريًا ووظيفيًا (باقي الفروع B02–B19 قيد التنفيذ)

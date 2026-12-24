@@ -1,0 +1,733 @@
+/* B04 «أطلس المتشابهات» — /mihrab/hifz/atlas
+   Owner reference: deep emerald night, golden constellation of verse nodes,
+   side panel of the selected group, two facing verse panels, gold actions.
+   Typography never below 14px (MISSION §2); touch targets ≥ 48px (--mh-tap). */
+
+.page {
+  min-height: 100vh;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px clamp(16px, 3.5vw, 44px) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mh-space-3, 24px);
+  color: var(--mh-text, #fff9ee);
+  font-family: var(--mi-font-ui, "IBM Plex Sans Arabic", system-ui, sans-serif);
+  background:
+    radial-gradient(75% 480px at 50% 0%, rgba(20, 86, 60, 0.55), transparent 70%),
+    radial-gradient(50% 300px at 85% 15%, rgba(63, 209, 196, 0.12), transparent 70%),
+    var(--mh-night-950, #070b1f);
+  border-radius: 0 0 28px 28px;
+}
+
+/* ---- breadcrumb ---- */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: var(--mi-small, 0.875rem);
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--mh-tap, 48px);
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--mh-border-soft, rgba(255, 249, 238, 0.12));
+  color: var(--mh-dawn-400, #ffc46b);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.crumb:hover {
+  background: rgba(255, 196, 107, 0.1);
+}
+
+.crumb:focus-visible {
+  outline: 3px solid var(--mh-teal-400, #3fd1c4);
+  outline-offset: 2px;
+}
+
+.crumbSep {
+  color: var(--mh-text-muted, #c9d4f5);
+}
+
+.crumbCurrent {
+  color: var(--mh-text, #fff9ee);
+  font-weight: 700;
+}
+
+/* ---- top layout: sky + panel ---- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 0.85fr);
+  gap: var(--mh-space-3, 24px);
+  align-items: stretch;
+}
+
+.sky {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--mh-radius-lg, 28px);
+  border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
+  padding: clamp(18px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background:
+    radial-gradient(80% 60% at 50% 40%, rgba(28, 74, 132, 0.35), transparent 70%),
+    radial-gradient(40% 30% at 20% 85%, rgba(255, 196, 107, 0.14), transparent 70%),
+    linear-gradient(160deg, #0a1a3a 0%, #07142e 55%, #061225 100%);
+  min-height: 520px;
+}
+
+/* Star field drawn in CSS only: crisp dots, no raster. */
+.skyStars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 14%, rgba(255, 249, 238, 0.9), transparent 60%),
+    radial-gradient(1.2px 1.2px at 32% 8%, rgba(255, 233, 181, 0.8), transparent 60%),
+    radial-gradient(1.6px 1.6px at 68% 12%, rgba(255, 249, 238, 0.85), transparent 60%),
+    radial-gradient(1.2px 1.2px at 86% 28%, rgba(201, 232, 255, 0.8), transparent 60%),
+    radial-gradient(1.4px 1.4px at 22% 38%, rgba(255, 249, 238, 0.7), transparent 60%),
+    radial-gradient(1.2px 1.2px at 78% 56%, rgba(255, 233, 181, 0.75), transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 74%, rgba(255, 249, 238, 0.65), transparent 60%),
+    radial-gradient(1.2px 1.2px at 8% 66%, rgba(201, 232, 255, 0.6), transparent 60%),
+    radial-gradient(1.4px 1.4px at 60% 90%, rgba(255, 249, 238, 0.55), transparent 60%);
+  background-size: 420px 360px;
+}
+
+.titleBlock {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.titleBlock h1 {
+  margin: 0;
+  font: 700 clamp(2rem, 3.6vw, 3rem) / 1.5 var(--mi-font-display, "Aref Ruqaa", serif);
+  color: var(--mh-dawn-400, #ffc46b);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--mh-text-muted, #c9d4f5);
+  font-size: var(--mi-small, 0.875rem);
+}
+
+/* ---- constellation ---- */
+.constellation {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 300px;
+  margin: 6px 0;
+}
+
+.links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.links line {
+  stroke: rgba(255, 196, 107, 0.45);
+  stroke-width: 0.35;
+  vector-effect: non-scaling-stroke;
+}
+
+.centreNode {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--mh-dawn-400, #ffc46b);
+  background: radial-gradient(circle at 50% 35%, #1c4a8f, #0b1b3a 72%);
+  color: #ffe9b5;
+  cursor: pointer;
+  box-shadow: 0 0 0 12px rgba(255, 196, 107, 0.14), 0 0 44px rgba(255, 196, 107, 0.4);
+  z-index: 2;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.centreNode:hover,
+.centreNode[aria-pressed="true"] {
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 0 0 16px rgba(255, 196, 107, 0.2), 0 0 60px rgba(255, 196, 107, 0.55);
+}
+
+.centreNode:focus-visible {
+  outline: 3px solid var(--mh-teal-400, #3fd1c4);
+  outline-offset: 4px;
+}
+
+.node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--mh-tap, 48px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 196, 107, 0.5);
+  background: rgba(10, 26, 58, 0.86);
+  color: var(--mh-text, #fff9ee);
+  font: 600 0.9rem / 1.2 var(--mi-font-ui, "IBM Plex Sans Arabic", sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+  z-index: 1;
+  box-shadow: 0 0 22px rgba(255, 196, 107, 0.22);
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.node svg {
+  color: var(--mh-dawn-400, #ffc46b);
+}
+
+.node:hover {
+  background: rgba(24, 54, 110, 0.95);
+  border-color: var(--mh-dawn-400, #ffc46b);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.node:focus-visible {
+  outline: 3px solid var(--mh-teal-400, #3fd1c4);
+  outline-offset: 3px;
+}
+
+.nodeActive {
+  background: linear-gradient(180deg, #ffe9b5, var(--mh-dawn-400, #ffc46b));
+  color: #0b1230;
+  border-color: #fff9ee;
+}
+
+.nodeActive svg {
+  color: #0b1230;
+}
+
+/* ---- verse picker ---- */
+.picker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--mh-radius-md, 18px);
+  border: 1px solid var(--mh-border-soft, rgba(255, 249, 238, 0.12));
+  background: rgba(7, 14, 34, 0.82);
+}
+
+.pickerLabel {
+  display: grid;
+  gap: 6px;
+  font-size: var(--mi-small, 0.875rem);
+  color: var(--mh-text-muted, #c9d4f5);
+  font-weight: 600;
+}
+
+.pickerLabel select,
+.pickerLabel input {
+  min-height: var(--mh-tap, 48px);
+  min-width: 140px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
+  background: #0b1230;
+  color: var(--mh-text, #fff9ee);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.pickerLabel select:focus-visible,
+.pickerLabel input:focus-visible {
+  outline: 3px solid var(--mh-teal-400, #3fd1c4);
+  outline-offset: 2px;
+}
+
+.goldBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--mh-tap, 48px);
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid #ffe9b5;
+  background: linear-gradient(180deg, #ffe9b5, var(--mh-dawn-400, #ffc46b));
+  color: #0b1230;
+  font: 700 1rem / 1 var(--mi-font-ui, "IBM Plex Sans Arabic", sans-serif);
+  cursor: pointer;
+  box-shadow: 0 10px 24px -14px rgba(255, 196, 107, 0.8);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.goldBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -14px rgba(255, 196, 107, 0.95);
+}
+
+.goldBtn:focus-visible {
+  outline: 3px solid var(--mh-teal-400, #3fd1c4);
+  outline-offset: 3px;
+}
+
+/* ---- side panel ---- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(18px, 2.2vw, 28px);
+  border-radius: var(--mh-radius-lg, 28px);
+  border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(16, 86, 66, 0.45), transparent 70%),
+    linear-gradient(180deg, #0a1a2a 0%, #07131f 100%);
+  text-align: center;
+}
+
+.panelTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 clamp(1.1rem, 1.6vw, 1.35rem) / 1.4 var(--mi-font-heading, "Reem Kufi", sans-serif);
+  color: var(--mh-dawn-400, #ffc46b);
+}
+
+.groupRing {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--mh-dawn-400, #ffc46b);
+  box-shadow: 0 0 0 8px rgba(255, 196, 107, 0.12), 0 0 32px rgba(255, 196, 107, 0.35);
+  background: radial-gradient(circle at 50% 35%, #143a6e, #0a1830 74%);
+}
+
+.groupRingInner {
+  display: grid;
+  place-items: center;
+  color: #ffe9b5;
+}
+
+.groupName {
+  margin: 0;
+  font: 700 1.1rem / 1.7 var(--mi-font-display, "Aref Ruqaa", serif);
+  color: var(--mh-text, #fff9ee);
+}
+
+.figures {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.figures > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 249, 238, 0.04);
+  border: 1px solid var(--mh-border-soft, rgba(255, 249, 238, 0.12));
+}
+
+.figures dt {
+  font-size: var(--mi-small, 0.875rem);
+  color: var(--mh-text-muted, #c9d4f5);
+  text-align: start;
+}
+
+.figures dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--mh-dawn-400, #ffc46b);
+}
+
+.method {
+  margin: 0;
+  font-size: var(--mi-small, 0.875rem);
+  line-height: 1.8;
+  color: var(--mh-text-muted, #c9d4f5);
+  text-align: start;
+}
+
+/* ---- comparison ---- */
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.compareTitle {
+  margin: 0;
+  text-align: center;
+  font: 700 clamp(1.35rem, 2.2vw, 1.9rem) / 1.5 var(--mi-font-heading, "Reem Kufi", sans-serif);
+  color: var(--mh-dawn-400, #ffc46b);
+}
+
+.notice {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: var(--mh-radius-md, 18px);
+  border: 1px solid rgba(255, 207, 122, 0.4);
+  background: rgba(255, 207, 122, 0.08);
+  color: var(--mh-soft-try, #ffcf7a);
+  font-size: 1rem;
+  line-height: 1.8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.retryBtn {
+  min-height: var(--mh-tap, 48px);
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--mh-soft-try, #ffcf7a);
+  background: transparent;
+  color: var(--mh-soft-try, #ffcf7a);
+  font: 600 0.95rem / 1 var(--mi-font-ui, sans-serif);
+  cursor: pointer;
+}
+
+.retryBtn:focus-visible {
+  outline: 3px solid var(--mh-teal-400, #3fd1c4);
+  outline-offset: 2px;
+}
+
+.compareGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.verseCard {
+  min-height: 180px;
+  padding: 18px 20px;
+  border-radius: var(--mh-radius-lg, 28px);
+  border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(22, 74, 58, 0.5), transparent 70%),
+    #081724;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.verseHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 196, 107, 0.18);
+  padding-bottom: 10px;
+}
+
+.verseSurah {
+  font: 700 1.05rem / 1.4 var(--mi-font-heading, "Reem Kufi", sans-serif);
+  color: var(--mh-dawn-400, #ffc46b);
+}
+
+.verseScore {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 196, 107, 0.16);
+  color: var(--mh-dawn-300, #ffd9a0);
+  font-weight: 700;
+  font-size: var(--mi-small, 0.875rem);
+}
+
+.verseText {
+  margin: 0;
+  font: 400 clamp(1.25rem, 2vw, 1.7rem) / 2.3 var(--mi-font-quran, "Amiri Quran", "Amiri", serif);
+  color: var(--mh-pearl-50, #fff9ee);
+  text-align: start;
+}
+
+.word {
+  border-radius: 8px;
+  padding: 0 2px;
+}
+
+/* Difference highlight: gold wash, never red (mission: amber not red). */
+.wordDiff {
+  border-radius: 10px;
+  padding: 0 5px;
+  background: linear-gradient(180deg, rgba(255, 196, 107, 0.36), rgba(255, 196, 107, 0.18));
+  box-shadow: inset 0 -2px 0 var(--mh-dawn-400, #ffc46b);
+  color: #fff4d6;
+}
+
+.swapMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
+  color: var(--mh-dawn-400, #ffc46b);
+  background: rgba(8, 23, 36, 0.9);
+}
+
+.continueBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--mh-tap, 48px);
+  margin-inline-start: 8px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--mh-dawn-400, #ffc46b);
+  background: rgba(255, 196, 107, 0.14);
+  color: var(--mh-dawn-300, #ffd9a0);
+  font: 600 0.95rem / 1.2 var(--mi-font-ui, "IBM Plex Sans Arabic", sans-serif);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.continueBtn:focus-visible {
+  outline: 3px solid var(--mh-teal-400, #3fd1c4);
+  outline-offset: 2px;
+}
+
+/* ---- action buttons ---- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.actionBtn {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 76px;
+  padding: 10px 18px;
+  border-radius: var(--mh-radius-md, 18px);
+  border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
+  background: rgba(8, 23, 36, 0.92);
+  color: var(--mh-text, #fff9ee);
+  font: 700 1.1rem / 1.4 var(--mi-font-heading, "Reem Kufi", sans-serif);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.actionBtn span {
+  font: 400 var(--mi-small, 0.875rem) / 1.5 var(--mi-font-ui, "IBM Plex Sans Arabic", sans-serif);
+  color: var(--mh-text-muted, #c9d4f5);
+}
+
+.actionBtn:hover:not(:disabled) {
+  border-color: var(--mh-dawn-400, #ffc46b);
+  transform: translateY(-2px);
+}
+
+.actionBtn:focus-visible,
+.ghostBtn:focus-visible {
+  outline: 3px solid var(--mh-teal-400, #3fd1c4);
+  outline-offset: 2px;
+}
+
+.actionBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.actionActive {
+  border-color: var(--mh-dawn-400, #ffc46b);
+  background: linear-gradient(180deg, rgba(255, 196, 107, 0.2), rgba(255, 196, 107, 0.08));
+  box-shadow: 0 0 26px -12px rgba(255, 196, 107, 0.7);
+}
+
+.ghostBtn {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--mh-tap, 48px);
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--mh-border-soft, rgba(255, 249, 238, 0.12));
+  background: transparent;
+  color: var(--mh-text, #fff9ee);
+  font: 600 0.95rem / 1 var(--mi-font-ui, "IBM Plex Sans Arabic", sans-serif);
+  cursor: pointer;
+}
+
+.ghostBtn:hover {
+  border-color: var(--mh-dawn-400, #ffc46b);
+}
+
+/* ---- today's verse strip ---- */
+.today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--mh-radius-md, 18px);
+  border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
+  background:
+    radial-gradient(60% 120% at 0% 50%, rgba(255, 196, 107, 0.12), transparent 70%),
+    #081724;
+}
+
+.todayIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--mh-border, rgba(255, 196, 107, 0.28));
+  color: var(--mh-dawn-400, #ffc46b);
+  flex: none;
+}
+
+.todayBody {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.todayKicker {
+  font: 700 0.9rem / 1.4 var(--mi-font-heading, "Reem Kufi", sans-serif);
+  color: var(--mh-dawn-400, #ffc46b);
+}
+
+.todayText {
+  margin: 0;
+  font: 400 clamp(1.05rem, 1.6vw, 1.25rem) / 2 var(--mi-font-quran, "Amiri Quran", "Amiri", serif);
+  color: var(--mh-pearl-50, #fff9ee);
+}
+
+.todayRef {
+  font-size: var(--mi-small, 0.875rem);
+  color: var(--mh-text-muted, #c9d4f5);
+}
+
+.footnote {
+  margin: 0;
+  text-align: center;
+  font-size: var(--mi-small, 0.875rem);
+  color: var(--mh-text-muted, #c9d4f5);
+}
+
+.footnote a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--mh-tap, 48px);
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--mh-dawn-400, #ffc46b);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+}
+
+/* ---- responsive: tablet and phone get a real stacked layout ---- */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sky {
+    min-height: 460px;
+  }
+
+  .compareGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .swapMark {
+    justify-self: center;
+    width: 48px;
+    height: 48px;
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 14px 12px 88px;
+  }
+
+  .sky {
+    min-height: 420px;
+    padding: 16px 12px;
+  }
+
+  .constellation {
+    min-height: 260px;
+  }
+
+  .centreNode {
+    width: 72px;
+    height: 72px;
+  }
+
+  .node {
+    padding: 4px 10px;
+    font-size: 0.875rem; /* 14px floor (MISSION §2) */
+  }
+
+  .verseCard {
+    padding: 14px 14px;
+  }
+}
+
+/* The institution shell sets a 44px floor on controls
+   (.vg-shell.vg-shell :where(button, select, input…)). The atlas promises the
+   mihrab 48px touch height (--mh-tap); this doubled selector outranks it. */
+.page.page :is(.crumb, .centreNode, .node, .pickerLabel select, .pickerLabel input, .goldBtn, .retryBtn, .continueBtn, .actionBtn, .ghostBtn) {
+  min-block-size: var(--mh-tap, 48px);
+  min-inline-size: var(--mh-tap, 48px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .centreNode,
+  .node,
+  .goldBtn,
+  .actionBtn {
+    transition: none;
+  }
+}

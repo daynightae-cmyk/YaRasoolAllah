@@ -38,6 +38,7 @@ const WINGS = [
       { label: "محراب الحفظ", href: "/mihrab/hifz", note: "جلسة النور اليومية ومتابعة آخر جلسة" },
       { label: "قلاع السور", href: "/mihrab/fortress", note: "كل سورة قلعة، والآية لبنة" },
       { label: "نهر التكرار", href: "/mihrab/hifz/river", note: "خمس مراحل، تكرار، واستئناف" },
+      { label: "أطلس المتشابهات", href: "/mihrab/hifz/atlas", note: "اكتشف التشابه وميّز الفروق دون تغيير النص" },
     ],
   },
   {

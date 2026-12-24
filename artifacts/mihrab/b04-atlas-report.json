@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-24T10:08:50.454Z",
+  "viewports": [
+    {
+      "viewport": "1440",
+      "base": {
+        "h1": [
+          "أطلس المتشابهات"
+        ],
+        "ownText": "بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ",
+        "partnerText": "بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ الم",
+        "nodes": 6,
+        "pair": "الفاتحة 1 ↔ البقرة 1",
+        "count": "12",
+        "score": "67٪",
+        "overflow": false,
+        "tinyCount": 0,
+        "tinySample": [],
+        "smallTargets": [],
+        "smallTargetCount": 0
+      },
+      "afterNode": {
+        "url": "/mihrab/hifz/atlas?surah=1&ayah=1&with=2:1",
+        "own": "بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ",
+        "partner": "بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ الم",
+        "diffWords": 1,
+        "backVisible": true
+      },
+      "recallBefore": {
+        "hasContinue": true,
+        "length": 13,
+        "withButton": 39
+      },
+      "recallAfter": {
+        "length": 38,
+        "hasContinue": false
+      },
+      "afterPick": {
+        "url": "/mihrab/hifz/atlas?surah=2&ayah=1",
+        "own": "بِسمِ اللَّهِ الرَّحمٰنِ الرَّ",
+        "nodes": [
+          "3:1",
+          "29:1",
+          "30:1",
+          "31:1",
+          "32:1",
+          "1:1"
+        ],
+        "count": "12",
+        "score": "100٪"
+      },
+      "errors": []
+    },
+    {
+      "viewport": "390",
+      "base": {
+        "h1": [
+          "أطلس المتشابهات"
+        ],
+        "ownText": "بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ",
+        "partnerText": "بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ الم",
+        "nodes": 6,
+        "pair": "الفاتحة 1 ↔ البقرة 1",
+        "count": "12",
+        "score": "67٪",
+        "overflow": false,
+        "tinyCount": 0,
+        "tinySample": [],
+        "smallTargets": [],
+        "smallTargetCount": 0
+      },
+      "afterNode": {
+        "url": "/mihrab/hifz/atlas?surah=1&ayah=1&with=2:1",
+        "own": "بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ",
+        "partner": "بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ الم",
+        "diffWords": 1,
+        "backVisible": true
+      },
+      "recallBefore": {
+        "hasContinue": true,
+        "length": 13,
+        "withButton": 39
+      },
+      "recallAfter": {
+        "length": 38,
+        "hasContinue": false
+      },
+      "afterPick": {
+        "url": "/mihrab/hifz/atlas?surah=2&ayah=1",
+        "own": "بِسمِ اللَّهِ الرَّحمٰنِ الرَّ",
+        "nodes": [
+          "3:1",
+          "29:1",
+          "30:1",
+          "31:1",
+          "32:1",
+          "1:1"
+        ],
+        "count": "12",
+        "score": "100٪"
+      },
+      "errors": []
+    }
+  ]
+}

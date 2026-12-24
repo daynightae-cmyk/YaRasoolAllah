@@ -291,6 +291,7 @@ describe("the notice tells the truth in all three cases, not one", () => {
       "/mihrab/audio": "arabic_only",
       "/mihrab": "arabic_only",
       "/mihrab/hifz": "arabic_only",
+      "/mihrab/hifz/atlas": "arabic_only",
       "/daily": "arabic_only",
       "/kids": "arabic_only",
       "/kids/library": "arabic_only",

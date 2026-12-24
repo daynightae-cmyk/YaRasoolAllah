@@ -292,6 +292,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/hifz/atlas",
+    "The mutashabihat atlas shows verbatim Arabic verses from the Tanzil corpus, Arabic surah names and an Arabic-only method disclosure; no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabAtlasPage.tsx",
+      "shared/quran-mutashabihat.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],
