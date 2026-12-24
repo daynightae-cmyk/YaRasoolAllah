@@ -45,11 +45,10 @@ describe("T-005 /mihrab hall doors", () => {
     }
   });
 
-  it("removes the 3 soft-404 door paths that still have no page", () => {
+  it("removes the 2 soft-404 door paths that still have no page", () => {
     // Pages that shipped real routes moved to the reachable-wing list below.
     for (const dead of [
       "/mihrab/hifz/castles",
-      "/mihrab/service/begin",
       "/mihrab/service/cards",
     ]) {
       assert.ok(!hub.includes(`href: "${dead}"`), `dead door ${dead} must never return to the hall`);
@@ -76,6 +75,7 @@ describe("T-005 /mihrab hall doors", () => {
       "/mihrab/service/zakat",
       "/mihrab/service/library",
       "/mihrab/service/accessibility",
+      "/mihrab/service/begin",
       "/mihrab/audio",
     ]) {
       assert.ok(hub.includes(`href: "${real}"`), `real wing ${real} must be reachable from the hall`);

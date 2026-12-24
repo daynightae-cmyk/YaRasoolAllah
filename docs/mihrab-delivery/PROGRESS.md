@@ -24,7 +24,7 @@
 | B15 | مكتبة الموثوق | `/mihrab/service/library` | `مكتبة الموثوق الإسلامية الفاخرة.png` | BLOCKED (image gen) | `mihrab-library.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_library-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B16 | مصباح الليل | `/mihrab/fortress/night` | `مصباح الليل_ نوم وسكينة.png` | BLOCKED (image gen) | `mihrab-night.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_fortress_night-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B17 | مصحف للجميع | `/mihrab/service/accessibility` | `لوحة مصحف للجميع بإتاحة وكرامة.png` | BLOCKED (image gen) | `mihrab-access.test.ts` (6) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_accessibility-*.png` PASS 5 viewports | (this commit) | VERIFIED |
-| B18 | بداية الطريق | `/mihrab/service/begin` | `لوحة بداية الطريق الإسلامية التعليمية.png` | — | — | — | — | OPEN |
+| B18 | بداية الطريق | `/mihrab/service/begin` | `لوحة بداية الطريق الإسلامية التعليمية.png` | BLOCKED (image gen) | `mihrab-begin.test.ts` (8) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_begin-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B19 | بطاقات النور | `/mihrab/service/cards` | `لوحة بطاقات النور الإسلامية.png` | — | — | — | — | OPEN |
 | Audio | المكتبة الصوتية | `/mihrab/audio` | — | — | pending audit | — | — | OPEN (audit) |
 
@@ -123,6 +123,14 @@
 - Files: `client/src/visual-golden/pages/MihrabAccessPage.tsx`, `mihrab-access.module.css`, `scripts/mihrab-access.test.ts`.
 - Functions: surah picker + ayah navigation «آية X من N» from `getQuranChapterVerses`; cream mushaf page with the verbatim verse; real toggles (font size 24–56 px applied live, comfortable line spacing, high-contrast ink/surface pair via `.contrast`, screen-reader announcement `aria-live`, keyboard arrows + space, switch-style toggles, haptic `navigator.vibrate`); helper language select; reading modes (القراءة فقط / القراءة مع الاستماع); transport (إعادة التلاوة، السابق، تشغيل/إيقاف speechSynthesis، التالي، القراءة الصوتية); localStorage `yra-mihrab-access-v1`.
 - Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-access.test.ts` 6/6; `node scripts/mihrab-audit.mjs /mihrab/service/accessibility B17` AUDIT PASS (5 viewports).
+
+## B18 — بداية الطريق (this commit)
+
+- Route: `/mihrab/service/begin` (App.tsx, app-routes, public-shell, content-language `arabic_only`, hub «اليوم والعبادات» wing link).
+- Files: `client/src/visual-golden/pages/MihrabBeginPage.tsx`, `mihrab-begin.module.css`, `shared/beginner-path.ts`, `scripts/mihrab-begin.test.ts`.
+- Data: seven stations (معنى الشهادتين، الطهارة، الصلاة، الحروف العربية، أقصر السور، الأذكار، أخلاق المسلم), glossary (12 terms), FAQ (5), 28 Arabic letters, short surah list — all in `shared/beginner-path.ts`; the short-surah text and Fatiha come from the corpus; translations come from QuranEnc via `getQuranTranslation(112, lang)` with Türkçe disclosed as unavailable at the source.
+- Functions: journey card (progress bar + current stage + counter X/7), station path buttons, station panel (bullets, letters grid, short-surah reader, «أتممت المرحلة», «المرحلة التالية» which completes + advances, reset), glossary search + expand, language chips + «عرض الترجمة», FAQ expand — persisted in `yra-mihrab-begin-v1`.
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-begin.test.ts` 8/8; `node scripts/mihrab-audit.mjs /mihrab/service/begin B18` AUDIT PASS (5 viewports).
 
 ## Blockers (external, recorded)
 

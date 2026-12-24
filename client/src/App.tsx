@@ -91,6 +91,7 @@ const VisualMihrabZakatPage = lazy(() => import("@/visual-golden/pages/MihrabZak
 const VisualMihrabLibraryPage = lazy(() => import("@/visual-golden/pages/MihrabLibraryPage"));
 const VisualMihrabNightPage = lazy(() => import("@/visual-golden/pages/MihrabNightPage"));
 const VisualMihrabAccessPage = lazy(() => import("@/visual-golden/pages/MihrabAccessPage"));
+const VisualMihrabBeginPage = lazy(() => import("@/visual-golden/pages/MihrabBeginPage"));
 const VisualBasirahPage = lazy(() => import("@/visual-golden/pages/BasirahPage").then((m) => ({ default: m.BasirahPage })));
 const VisualRelationshipsPage = lazy(() => import("@/visual-golden/pages/RelationshipsPage").then((m) => ({ default: m.RelationshipsPage })));
 const VisualMediaReviewPage = lazy(() => import("@/visual-golden/pages/MediaReviewPage").then((m) => ({ default: m.MediaReviewPage })));
@@ -292,6 +293,9 @@ function AppContent() {
         </Route>
         <Route path="/mihrab/service/accessibility">
           {() => <VisualRoute><VisualMihrabAccessPage /></VisualRoute>}
+        </Route>
+        <Route path="/mihrab/service/begin">
+          {() => <VisualRoute><VisualMihrabBeginPage /></VisualRoute>}
         </Route>
         <Route path="/daily-verse">
           {() => <VisualRoute><DailyVersePage /></VisualRoute>}

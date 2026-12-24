@@ -404,6 +404,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/service/begin",
+    "The beginner path renders the Arabic station data, Arabic glossary and FAQ, the Arabic Fatiha/short surahs from the corpus and the Arabic QuranEnc translation for the اردو option; the English/French translations are only fetched on the visitor's explicit click and no translated passage is recorded by default.",
+    [
+      "client/src/visual-golden/pages/MihrabBeginPage.tsx",
+      "shared/beginner-path.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],
