@@ -10,6 +10,7 @@
 | 1. الأساس: خطوط محراب (محلية + تراخيص) | IMPLEMENTED + VERIFIED | 3ad67f98 (pushed) | `client/public/fonts/` + `mihrab-fonts.css` (Aref Ruqaa / Reem Kufi / IBM Plex Sans Arabic / Amiri) |
 | 2. الافتتاحية «رحمةً للعالمين» | IMPLEMENTED + VERIFIED | 3ad67f98 (pushed) | 10 لقطات 390×844 كل Beats وصلت reached=true؛ 43 اختبار عقد ناجح |
 | 3. الانتقال بين الأقسام | NOT STARTED | — | قوس بلون القسم من مكان النقر 700–900ms (§4) |
+| P0/T-001 توحيد حالة السبلاش والبوابة (store واحد) | VERIFIED | (هذا الـcommit) | `lib/institution/arrival.ts` مصدر وحيد للقرار (adult+kids)؛ يُقرأ مرة واحدة لكل تحميل ولا يعيد التسلح مع تنقل SPA؛ close أي احتفال يثبّت `yra-splash` + `yra-portal-seen-v1`؛ `scripts/verify-arrival-spa.mjs`: adult→kids→quran→mihrab→home→kids والعكس + زيارة عائدة = 0 إعادة سبلاش (EXIT=0). أدلة: `artifacts/p0-execution/t001-arrival.json` |
 | 4. `/mihrab` القاعة + القائمة + مسارها | IMPLEMENTED + VERIFIED | 046a96ff (pushed) | القاعة جوه قشرة المنصة؛ فوانيس + آية اليوم + المشغل الدائم + 3 أجنحة؛ CI 3/3 أخضر |
 | 5. B01–B08 | B01 IMPLEMENTED + B02 IMPLEMENTED + B03 IMPLEMENTED | 244828d8 + 6a4c67b4 + ee74d808 (pushed) | B01: §6 scene+lanterns+card. B02: /mihrab/fortress castle grid+city map+progress. B03: /mihrab/hifz/river river-of-pearls + 5 stages + audio player + clam gate. Fixtures missing for B04–B08 |
 | 5-أ. Shell موحدة لكل الأجهزة | IMPLEMENTED + VERIFIED | 276c1f58 (pushed) | safe areas (notch/home indicator)، pointer-coarse 48px، hover-gating، tablet rail 641–1024px، landscape compact ≤560px، PWA display-mode، reduced-transparency، ≤360px guard؛ 16 لقطة 4 أجهزة × 4 مسارات؛ TSC:0 LINT:0 28/28 |
@@ -83,3 +84,25 @@
 **SHA من آخر commit**: `276c1f58`
 
 **Final artifact directory**: `artifacts/mihrab/`
+
+---
+
+## تقرير P0/T-001 (24 ديسمبر 2026)
+
+### ما تم
+- unit: `client/src/visual-golden/lib/institution/arrival.ts` — store واحد (`active`/`settled`/`initialized`) بقرار واحد لكل تحميل صفحة من `window.location.pathname` + `?ceremony=0/1` + `sessionStorage[yra-splash]` + `localStorage[yra-portal-seen-v1]`.
+- shell: `InstitutionShell.tsx` لم يعد يحتفظ بحالتين (`splashSettled`/`kidsSplashSettled`)؛ يستهلك `useArrival()` ويعرض احتفالًا واحدًا فقط (`DawnThreadSplash` لمسار الأطفال أو `SplashCeremony` لغيره)؛ `closeSplash` = `settleArrival()`، وإعادة التشغيل من شعار القائمة الجانبية = `replayArrival(pathname)`.
+- tests: `scripts/arrival-store.test.ts` (3 اختبارات)، `scripts/verify-arrival-spa.mjs` (بوابة Playwright: انتقالات SPA + زيارة عائدة).
+
+### الأدلة
+- `artifacts/p0-execution/t001-arrival.json` (adult-to-kids=true، kids-to-adult=true، returning=true؛ 0 أخطاء console).
+- `artifacts/p0-execution/t001-adult-to-kids.png` و`t001-kids-to-adult.png` (1440×900 و390×844).
+
+### الأوامر
+- `npm run check` → exit 0
+- `npx tsx --test scripts/arrival-store.test.ts` → exit 0 (3/3)
+- `npx tsx --test scripts/kids-worlds-splash-loader.test.ts scripts/mihrab-splash-loader-contract.test.ts scripts/access-portal-contract.test.ts scripts/a11y-shell-contract.test.ts scripts/home-gateway.test.ts` → exit 0 (57/57)
+- `node scripts/verify-arrival-spa.mjs` → exit 0 (PASS ×3)
+- `npm run build` → exit 0
+
+### الحالة: VERIFIED (SPL-01 مغلق؛ SPL-02/03/04/05/06 في T-002/T-003)

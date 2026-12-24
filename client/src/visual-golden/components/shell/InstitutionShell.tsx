@@ -11,35 +11,19 @@ import { Spotlight } from "@/visual-golden/components/present/Spotlight";
 import { ContentLanguageNotice } from "./ContentLanguageNotice";
 import { SplashCeremony } from "@/visual-golden/components/ceremony/SplashCeremony";
 import { useAuth } from "@/contexts/AuthContext";
-import {
-  DawnThreadSplash,
-  isKidsCeremonyPath,
-} from "@/visual-golden/kids-worlds/splash/DawnThreadSplash";
+import { DawnThreadSplash } from "@/visual-golden/kids-worlds/splash/DawnThreadSplash";
 import { AmbientSound } from "@/visual-golden/audio/AmbientSound";
 import { WorldBackdrop } from "./WorldBackdrop";
 import { BodyPortal } from "@/visual-golden/components/shared/BodyPortal";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
 import { workspaceContext } from "@/visual-golden/lib/institution/workspace";
+import {
+  replayArrival,
+  settleArrival,
+  useArrival,
+} from "@/visual-golden/lib/institution/arrival";
 import styles from "./shell.module.css";
-
-const PORTAL_SEEN_KEY = "yra-portal-seen-v1";
-
-function shouldShowSplash(): boolean {
-  // The portal is a once-per-browser arrival, not a reload gate. Explicit
-  // query parameters remain an intentional replay/escape hatch for QA and for
-  // visitors who want to experience the ceremony again.
-  if (typeof window === "undefined") return false;
-  const query = new URLSearchParams(window.location.search);
-  if (query.get("ceremony") === "0") return false;
-  if (query.get("ceremony") === "1") return true;
-  try {
-    if (localStorage.getItem(PORTAL_SEEN_KEY) === "1") return false;
-    return sessionStorage.getItem("yra-splash") !== "1";
-  } catch {
-    return true;
-  }
-}
 
 function isEditingTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -54,8 +38,13 @@ function isEditingTarget(target: EventTarget | null): boolean {
 export function InstitutionShell({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [discover, setDiscover] = useState(false);
-  const [splashSettled, setSplashSettled] = useState(() => !shouldShowSplash());
-  // Real readiness for the «فجر النور» splash: window load + first paint +
+  // One arrival store owns both ceremonies (adult + kids). Its decision is
+  // taken once per full page load from the initial URL and storage, and never
+  // re-runs on SPA navigation — so crossing between `/` and `/kids` cannot
+  // replay a second splash (T-001, SPL-01, D-AUTO-4).
+  const arrival = useArrival();
+  const arrivalCeremony = arrival.active;
+  // Real readiness for the «رحمة للعالمين» splash: window load + first paint +
   // settled fonts + the session check (AuthProvider query) resolved. The
   // splash never fakes loading and never finishes before the app is usable.
   const { loading: authLoading } = useAuth();
@@ -85,24 +74,10 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   }, [splashReady]);
   const portalSplashReady = splashReady && !authLoading;
   const [pathname] = useLocation();
-  // Kids routes get the Dawn Thread ceremony instead of the adult portal
-  // ceremony; both share the `yra-splash` session key so they never stack (D-AUTO-4).
-  // `?ceremony=0` remains the QA escape hatch for both ceremonies.
-  const kidsCeremony = (() => {
-    if (!isKidsCeremonyPath(pathname)) return false;
-    try {
-      return new URLSearchParams(window.location.search).get("ceremony") !== "0";
-    } catch {
-      return true;
-    }
-  })();
-  const [kidsSplashSettled, setKidsSplashSettled] = useState(() => {
-    try {
-      return sessionStorage.getItem("yra-splash") === "1";
-    } catch {
-      return false;
-    }
-  });
+  // Which ceremony plays is decided by the arrival store for the route the
+  // visitor actually landed on — the adult portal on adult routes, the Dawn
+  // Thread on kids routes. SPA hops never re-arm either of them.
+  const kidsCeremony = arrivalCeremony === "kids";
   const [kidsAppReady, setKidsAppReady] = useState(false);
   const contentRef = useRef<HTMLElement>(null);
   const theme = useInstitution((state) => state.theme);
@@ -115,31 +90,17 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   const effectiveMotion = useEffectiveMotion();
   const reducedMotion = effectiveMotion === "reduced";
 
-  // Kids routes get the Dawn Thread ceremony; adult routes keep the portal
-  // ceremony. They share the `yra-splash` session key, so exactly one arrival
-  // ceremony plays per session and they never stack (D-AUTO-4). Each is mounted
-  // in a body portal so the fixed layer is never clipped by the shell wrapper.
-  const kidsCeremonyActive = kidsCeremony && !kidsSplashSettled;
-  const adultCeremonyActive = !kidsCeremony && !splashSettled;
+  // Exactly one arrival ceremony plays per page load: the Dawn Thread for the
+  // route the visitor landed on when it is a kids route, the adult portal
+  // otherwise. Finishing or skipping either one settles the single store, so
+  // the other can never appear later in the same session (D-AUTO-4). Each is
+  // mounted in a body portal so the fixed layer is never clipped by the shell.
+  const kidsCeremonyActive = kidsCeremony;
+  const adultCeremonyActive = arrivalCeremony === "adult";
   const ceremonyActive = kidsCeremonyActive || adultCeremonyActive;
 
   const closeSplash = useCallback(() => {
-    try {
-      sessionStorage.setItem("yra-splash", "1");
-      localStorage.setItem(PORTAL_SEEN_KEY, "1");
-    } catch {
-      // Storage can be unavailable; the ceremony may still close.
-    }
-    setSplashSettled(true);
-  }, []);
-
-  const closeKidsSplash = useCallback(() => {
-    try {
-      sessionStorage.setItem("yra-splash", "1");
-    } catch {
-      // Storage can be unavailable; the ceremony may still close.
-    }
-    setKidsSplashSettled(true);
+    settleArrival();
   }, []);
 
   const closeSidebar = useCallback(() => setSidebarOpen(false), []);
@@ -164,12 +125,8 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
     setSidebarOpen(false);
     setDiscover(false);
     setPanel(null);
-    if (kidsCeremony) {
-      setKidsSplashSettled(false);
-    } else {
-      setSplashSettled(false);
-    }
-  }, [setPanel, kidsCeremony]);
+    replayArrival(pathname);
+  }, [setPanel, pathname]);
 
   useEffect(() => {
     hydrate();
@@ -275,7 +232,7 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
       {!ceremonyActive ? <PlatformAssistant /> : null}
       {kidsCeremonyActive ? (
         <BodyPortal lockScroll>
-          <DawnThreadSplash appReady={kidsAppReady} onDone={closeKidsSplash} />
+          <DawnThreadSplash appReady={kidsAppReady} onDone={closeSplash} />
         </BodyPortal>
       ) : adultCeremonyActive ? (
         <BodyPortal lockScroll>

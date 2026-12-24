@@ -40,9 +40,14 @@ describe("K1 Dawn Thread splash gates", () => {
   });
 
   it("uses the shared session key and writes it on finish", () => {
+    // T-001: the arrival store reads the shared session key once per page load
+    // and the shell consumes that store instead of its own session read.
+    const arrival = read("client/src/visual-golden/lib/institution/arrival.ts");
     assert.match(splash, /SPLASH_SESSION_KEY\s*=\s*"yra-splash"/);
     assert.match(splash, /sessionStorage\.setItem\(SPLASH_SESSION_KEY, "1"\)/);
-    assert.match(shell, /sessionStorage\.getItem\("yra-splash"\)/);
+    assert.match(arrival, /SPLASH_SESSION_KEY = "yra-splash"/);
+    assert.match(arrival, /sessionStorage\.getItem\(SPLASH_SESSION_KEY\)/);
+    assert.match(shell, /useArrival\(\)/);
   });
 
   it("never finishes before appReady unless the 6s valve fires (D10)", () => {
@@ -99,16 +104,24 @@ describe("K1 Dawn Thread splash gates", () => {
 
 describe("K1 shell integration (D-AUTO-4)", () => {
   it("mounts the dawn ceremony only on kids routes, mutually exclusive with the portal", () => {
+    // T-001: one arrival store decides which single ceremony (if any) plays
+    // for this page load. The shell renders exactly one of the two.
     assert.match(shell, /kidsCeremonyActive \? \([\s\S]*?DawnThreadSplash[\s\S]*?\) : adultCeremonyActive \? \([\s\S]*?SplashCeremony/);
-    assert.match(shell, /const kidsCeremonyActive = kidsCeremony && !kidsSplashSettled;/);
-    assert.match(shell, /const adultCeremonyActive = !kidsCeremony && !splashSettled;/);
+    assert.match(shell, /const arrivalCeremony = arrival\.active;/);
+    assert.match(shell, /const kidsCeremonyActive = kidsCeremony;/);
+    assert.match(shell, /const adultCeremonyActive = arrivalCeremony === "adult";/);
+    assert.doesNotMatch(shell, /kidsSplashSettled/, "no second ceremony state may exist in the shell");
+    assert.doesNotMatch(shell, /\[splashSettled, setSplashSettled\]/, "no second ceremony state may exist in the shell");
   });
 
   it("keeps the adult portal ceremony mounted for adult routes", () => {
     // The mihrab rebuild passes the shell's real readiness into the ceremony;
     // the once-only marker contract is unchanged.
     assert.match(shell, /<SplashCeremony onDone=\{closeSplash\} ready=\{portalSplashReady\} reducedMotion=\{reducedMotion\} \/>/);
-    assert.match(shell, /localStorage\.setItem\(PORTAL_SEEN_KEY, "1"\)/);
+    // Both ceremonies settle through the same store, which writes the marker.
+    assert.match(shell, /const closeSplash = useCallback\(\(\) => \{\s*settleArrival\(\);\s*\}, \[\]\);/);
+    const arrival = read("client/src/visual-golden/lib/institution/arrival.ts");
+    assert.match(arrival, /localStorage\.setItem\(PORTAL_SEEN_KEY, "1"\)/);
   });
 });
 

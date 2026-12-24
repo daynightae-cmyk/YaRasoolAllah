@@ -72,9 +72,14 @@ describe("access portal routes and providers", () => {
 
 describe("the entrance plays once", () => {
   it("splash reads and writes a browser-level marker", () => {
-    assert.match(shell, /yra-portal-seen-v1/);
-    assert.match(shell, /localStorage\.getItem\(PORTAL_SEEN_KEY\)/);
-    assert.match(shell, /localStorage\.setItem\(PORTAL_SEEN_KEY, "1"\)/);
+    // T-001: one arrival store (adult + kids) owns the once-per-session
+    // decision and writes the browser marker when either ceremony settles.
+    const arrival = read("client/src/visual-golden/lib/institution/arrival.ts");
+    assert.match(arrival, /yra-portal-seen-v1/);
+    assert.match(arrival, /localStorage\.getItem\(PORTAL_SEEN_KEY\)/);
+    assert.match(arrival, /localStorage\.setItem\(PORTAL_SEEN_KEY, "1"\)/);
+    assert.match(shell, /useArrival\(\)/);
+    assert.match(shell, /settleArrival\(\)/);
   });
 
   it("the door remembers entry across reloads, not just the tab session", () => {
@@ -83,7 +88,8 @@ describe("the entrance plays once", () => {
   });
 
   it("still honours the ceremony/door query contracts used by QA scripts", () => {
-    for (const source of [shell, entry]) {
+    const arrival = read("client/src/visual-golden/lib/institution/arrival.ts");
+    for (const source of [arrival, entry]) {
       assert.match(source, /ceremony"\) === "0"/);
       assert.match(source, /ceremony"\) === "1"/);
     }

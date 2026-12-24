@@ -1,0 +1,143 @@
+{
+  "at": "2026-12-24T05:34:50.110Z",
+  "base": "http://127.0.0.1:3039",
+  "cases": [
+    {
+      "name": "adult-to-kids",
+      "ok": true,
+      "splashSeen": true,
+      "closed": {
+        "settled": true,
+        "ms": 12715
+      },
+      "afterFirst": {
+        "path": "/",
+        "adultSplash": false,
+        "kidsSplash": false,
+        "session": "1",
+        "portal": "1"
+      },
+      "steps": [
+        {
+          "target": "/kids",
+          "path": "/kids",
+          "adultSplash": false,
+          "kidsSplash": false,
+          "session": "1",
+          "portal": "1",
+          "repeated": false
+        },
+        {
+          "target": "/quran",
+          "path": "/quran",
+          "adultSplash": false,
+          "kidsSplash": false,
+          "session": "1",
+          "portal": "1",
+          "repeated": false
+        },
+        {
+          "target": "/mihrab",
+          "path": "/mihrab",
+          "adultSplash": false,
+          "kidsSplash": false,
+          "session": "1",
+          "portal": "1",
+          "repeated": false
+        },
+        {
+          "target": "/",
+          "path": "/",
+          "adultSplash": false,
+          "kidsSplash": false,
+          "session": "1",
+          "portal": "1",
+          "repeated": false
+        },
+        {
+          "target": "/kids",
+          "path": "/kids",
+          "adultSplash": false,
+          "kidsSplash": false,
+          "session": "1",
+          "portal": "1",
+          "repeated": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "kids-to-adult",
+      "ok": true,
+      "splashSeen": true,
+      "closed": {
+        "settled": true,
+        "ms": 3816
+      },
+      "afterFirst": {
+        "path": "/kids",
+        "adultSplash": false,
+        "kidsSplash": false,
+        "session": "1",
+        "portal": "1"
+      },
+      "steps": [
+        {
+          "target": "/",
+          "path": "/",
+          "adultSplash": false,
+          "kidsSplash": false,
+          "session": "1",
+          "portal": "1",
+          "repeated": false
+        },
+        {
+          "target": "/quran",
+          "path": "/quran",
+          "adultSplash": false,
+          "kidsSplash": false,
+          "session": "1",
+          "portal": "1",
+          "repeated": false
+        },
+        {
+          "target": "/kids",
+          "path": "/kids",
+          "adultSplash": false,
+          "kidsSplash": false,
+          "session": "1",
+          "portal": "1",
+          "repeated": false
+        },
+        {
+          "target": "/mihrab",
+          "path": "/mihrab",
+          "adultSplash": false,
+          "kidsSplash": false,
+          "session": "1",
+          "portal": "1",
+          "repeated": false
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "returning",
+      "ok": true,
+      "home": {
+        "path": "/",
+        "adultSplash": false,
+        "kidsSplash": false,
+        "session": "1",
+        "portal": "1"
+      },
+      "kids": {
+        "path": "/kids",
+        "adultSplash": false,
+        "kidsSplash": false,
+        "session": "1",
+        "portal": "1"
+      }
+    }
+  ]
+}
