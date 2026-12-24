@@ -348,6 +348,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/service/times",
+    "The prayer times and qibla page renders AlAdhan timings and Arabic devotional labels; no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabTimesPage.tsx",
+      "client/src/visual-golden/services/prayer/types.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

@@ -17,7 +17,7 @@
 | B08 | حلقة العائلة والمعلّم | `/mihrab/hifz/circle` | `لوحة حلقة العائلة والمعلّم.png` | BLOCKED (image gen) | `family-circle.test.ts` (3 server) + `mihrab-circle.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_hifz_circle-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B09 | درع النور | `/mihrab/fortress/shield` | `لوحة درع النور اليومية.png` | — | `mihrab-shield.test.ts` (8) | `artifacts/mihrab/audit/mihrab_fortress_shield-*.png` PASS 5 viewports | `e8053652` | VERIFIED (audit re-run) |
 | B10 | الوعي والرقية | `/mihrab/fortress/ruqyah` | `لوحة الوعي بالرقية الشرعية الإسلاميّة.png` | BLOCKED (image gen) | `mihrab-ruqyah.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_fortress_ruqyah-*.png` PASS 5 viewports | (this commit) | VERIFIED |
-| B11 | المواقيت والقبلة | `/mihrab/service/times` | `لوحة مواقيت الصلاة والقبلة الإسلامية.png` | — | — | — | — | OPEN |
+| B11 | المواقيت والقبلة | `/mihrab/service/times` | `لوحة مواقيت الصلاة والقبلة الإسلامية.png` | BLOCKED (image gen) | `mihrab-times.test.ts` (8) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_times-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B12 | طريق الصلاة | `/mihrab/service/prayer` | `لوحة طريق الصلاة التعليمية الإسلامية.png` | — | — | — | — | OPEN |
 | B13 | الصيام والتقويم | `/mihrab/service/calendar` | `لوحة رفيق الصيام والتقويم الهجري.png` | — | — | — | — | OPEN |
 | B14 | ميزان الزكاة | `/mihrab/service/zakat` | `لوحة ميزان الزكاة الإسلامية.png` | — | — | — | — | OPEN |
@@ -69,6 +69,14 @@
 - Data: Quranic verses (الفاتحة، آية الكرسي، خواتيم البقرة، الإخلاص، الفلق، الناس) fetched verbatim via `getQuranVerse`, never hard-coded; narrated hadith adhkar disclosed as pending verification; no diagnosis, no healing promise, no red (amber warnings).
 - Functions: «مزيد من التفاصيل» definition expand, «عرض الأذكار» reader with verse list + read-aloud (speechSynthesis) + link to mushaf + local reading history (`yra-mihrab-ruqyah-v1`), «نصائح صحية», «ميزان الاحتيال», authorities by country chips (مصر/السعودية/الإمارات/المغرب), parents' tips expand.
 - Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-ruqyah.test.ts` 7/7; `node scripts/mihrab-audit.mjs /mihrab/fortress/ruqyah B10` AUDIT PASS (5 viewports).
+
+## B11 — مواقيت وقبلة (this commit)
+
+- Route: `/mihrab/service/times` (App.tsx, app-routes, public-shell, content-language `arabic_only`, hub «اليوم والعبادات» wing link).
+- Files: `client/src/visual-golden/pages/MihrabTimesPage.tsx`, `mihrab-times.module.css`, `scripts/mihrab-times.test.ts`.
+- Reuse: the governed `loadPrayerTimes` (AlAdhan) + cache + `computeNextPrayer` + `qiblaBearing` + `compassCardinal` + `gpsLocation` services and the institution store (`locationId`, `customLocation`, `calc`, `notifyPrayers`) — one prayer authority, not a parallel one.
+- Functions: compass (SVG dial, Kaaba centre, needle from qiblaBearing; device heading via `deviceorientationabsolute` when exposed), qibla card (degrees, cardinal, distance to the Kaaba, link to /qibla-compass), city catalog + «استخدام موقعي الحالي» (geolocation on explicit click with denied/error states), method chips (أم القرى/الهيئة المصرية/رابطة العالم الإسلامي), school (الشافعي/الحنفي), five prayer cards + next-prayer countdown + Hijri date + honest offline-cache note, calibration, adhan permission switch (Notification.requestPermission), approximate location card. Provider errors show retry, never synthesized times.
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-times.test.ts` 8/8; `node scripts/mihrab-audit.mjs /mihrab/service/times B11` AUDIT PASS (5 viewports).
 
 ## Blockers (external, recorded)
 

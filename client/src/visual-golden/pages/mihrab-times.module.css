@@ -1,0 +1,517 @@
+/* B11 «مواقيت وقبلة» — /mihrab/service/times
+   Owner reference: لوحة مواقيت الصلاة والقبلة الإسلامية.png — night hero with
+   the golden compass (the Kaaba at the centre), qibla card, prayer time
+   cards, city/method/school settings, calibration/adhan/location cards.
+   Amber errors (never red), 14px floor, 48px targets, RTL Arabic-only. */
+
+.page {
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px clamp(12px, 2.4vw, 30px) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--mh-text);
+  background:
+    radial-gradient(80% 400px at 50% 0%, #0d4634, transparent 70%),
+    linear-gradient(180deg, #05261c 0%, #04170f 100%);
+  font-family: var(--mi-font-ui);
+}
+
+/* ---- Hero ---- */
+.hero {
+  position: relative;
+  min-height: 170px;
+  border-radius: var(--mh-radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(232, 197, 71, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--mh-shadow-card);
+}
+
+.heroArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heroText {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 12px;
+}
+
+.heroText h1 {
+  margin: 0;
+  font: 700 clamp(2rem, 3.6vw, 3.2rem) / 1.35 var(--mi-font-display);
+  color: #ffd685;
+  text-shadow: 0 4px 30px rgba(2, 10, 7, 0.95), 0 0 60px rgba(255, 196, 107, 0.3);
+}
+
+.heroText p {
+  margin: 0;
+  font: 500 1.05rem / 1.7 var(--mi-font-heading);
+  color: #f3e6c4;
+  text-shadow: 0 2px 14px rgba(2, 10, 7, 0.9);
+}
+
+/* ---- Shared cards ---- */
+.compassCard,
+.timesCol,
+.settingCard,
+.bottomCard {
+  border-radius: var(--mh-radius-lg);
+  border: 1px solid rgba(232, 197, 71, 0.28);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(255, 196, 107, 0.08), transparent 60%),
+    linear-gradient(180deg, rgba(8, 40, 30, 0.92), rgba(3, 20, 15, 0.96));
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* ---- Row 1 ---- */
+.topRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.45fr) minmax(0, 0.95fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.compassCol {
+  min-width: 0;
+}
+
+.compassCard {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+}
+
+.compass {
+  flex: none;
+  width: clamp(150px, 16vw, 210px);
+}
+
+.compassSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 24px rgba(255, 196, 107, 0.35));
+}
+
+.qiblaBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.qiblaBody h2,
+.colTitle {
+  margin: 0;
+  font: 700 1.15rem / 1.5 var(--mi-font-heading);
+  color: #ffe1a6;
+}
+
+.qiblaLabel {
+  margin: 0;
+  font: 400 0.875rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.bearing {
+  margin: 0;
+  font: 700 clamp(2rem, 3vw, 2.8rem) / 1.1 var(--mi-font-display);
+  color: #ffd685;
+}
+
+.qiblaMeta {
+  margin: 0;
+  font: 400 0.875rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+/* ---- Times ---- */
+.timesCol {
+  justify-content: space-between;
+}
+
+.prayerGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.prayerCard,
+.prayerCardNext {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 6px;
+  border-radius: var(--mh-radius-md);
+  border: 1px solid rgba(232, 197, 71, 0.25);
+  background: rgba(4, 24, 18, 0.6);
+  text-align: center;
+}
+
+.prayerCardNext {
+  border-color: #ffab3d;
+  background: linear-gradient(180deg, rgba(255, 171, 61, 0.22), rgba(4, 24, 18, 0.85));
+  box-shadow: 0 0 24px -10px rgba(255, 171, 61, 0.7);
+}
+
+.prayerName {
+  font: 600 0.95rem / 1.4 var(--mi-font-heading);
+  color: #ffe9b5;
+}
+
+.prayerTime {
+  font: 700 1.25rem / 1.3 var(--mi-font-display);
+  color: #fff9ee;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.prayerBadge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 171, 61, 0.6);
+  color: #ffd685;
+  font: 600 0.875rem / 1.5 var(--mi-font-ui);
+}
+
+.timesMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nextLine {
+  font: 600 0.9rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-dawn-300);
+}
+
+.sourceLine {
+  font: 400 0.875rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.status {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  font: 400 0.95rem / 1.7 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+  text-align: center;
+}
+
+/* ---- Settings column ---- */
+.settingsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.settingCard h2,
+.bottomCard h2 {
+  margin: 0;
+  font: 700 1.05rem / 1.5 var(--mi-font-heading);
+  color: #ffe1a6;
+  text-align: center;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font: 500 0.875rem / 1.5 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.field select {
+  min-height: var(--mh-tap);
+  padding: 0 12px;
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid rgba(232, 197, 71, 0.4);
+  background: #06221a;
+  color: var(--mh-text);
+  font: 500 0.95rem / 1.5 var(--mi-font-ui);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.goldBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--mh-tap);
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid #ffab3d;
+  background: linear-gradient(180deg, #ffd685, #ffab3d);
+  color: #1a1206;
+  font: 700 0.95rem / 1.4 var(--mi-font-ui);
+  cursor: pointer;
+}
+
+.goldBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ghostBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--mh-tap);
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.4);
+  background: transparent;
+  color: var(--mh-dawn-300);
+  font: 600 0.9rem / 1.4 var(--mi-font-ui);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ghostBtn:hover {
+  background: rgba(232, 197, 71, 0.1);
+}
+
+.goldBtn:focus-visible,
+.ghostBtn:focus-visible,
+.choiceBtn:focus-visible,
+.switch:focus-visible,
+.field select:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 2px;
+}
+
+.choiceRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choiceBtn {
+  flex: 1 1 auto;
+  min-height: var(--mh-tap);
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.35);
+  background: rgba(4, 24, 18, 0.6);
+  color: var(--mh-text);
+  font: 500 0.875rem / 1.4 var(--mi-font-ui);
+  cursor: pointer;
+}
+
+.choiceActive {
+  border-color: #ffab3d;
+  background: linear-gradient(180deg, #ffd685, #ffab3d);
+  color: #1a1206;
+  font-weight: 700;
+}
+
+.note {
+  margin: 0;
+  font: 400 0.875rem / 1.7 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.warnNote {
+  margin: 0;
+  font: 500 0.875rem / 1.7 var(--mi-font-ui);
+  color: var(--mh-soft-try);
+}
+
+.noticeBar {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid rgba(127, 224, 168, 0.45);
+  background: rgba(127, 224, 168, 0.08);
+  color: var(--mh-soft-ok);
+  font: 500 0.9rem / 1.6 var(--mi-font-ui);
+}
+
+/* ---- Bottom row ---- */
+.bottomRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.adhanRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--mh-tap);
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--mh-text-muted);
+  font: 500 0.9rem / 1.4 var(--mi-font-ui);
+  cursor: pointer;
+}
+
+.switchTrack {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.45);
+  background: rgba(4, 24, 18, 0.7);
+  flex: none;
+}
+
+.switchTrack i {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f3e6c4;
+  translate: 0 -50%;
+  transition: inset-inline-start var(--mh-duration-fast) var(--mh-ease-standard);
+}
+
+.switchOn .switchTrack {
+  background: rgba(255, 171, 61, 0.45);
+  border-color: #ffab3d;
+}
+
+.switchOn .switchTrack i {
+  inset-inline-start: 21px;
+}
+
+.placeLine {
+  margin: 0;
+  font: 600 1.05rem / 1.6 var(--mi-font-heading);
+  color: #ffe9b5;
+  text-align: center;
+}
+
+.coords {
+  margin: 0;
+  font: 500 0.875rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-dawn-300);
+  text-align: center;
+  direction: ltr;
+}
+
+/* ---- Footer ---- */
+.footnote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.footnote p {
+  margin: 0;
+  font: 500 0.9rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.footnote a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--mh-tap);
+  padding: 0 14px;
+  color: var(--mh-dawn-300);
+  font: 600 0.9rem / 1.5 var(--mi-font-ui);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Shell 44px floor override -> mihrab 48px */
+.page.page :is(.goldBtn, .ghostBtn, .choiceBtn, .switch, .field select) {
+  min-block-size: var(--mh-tap, 48px);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1150px) {
+  .topRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .timesCol {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .settingsCol {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .topRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settingsCol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compassCard {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .qiblaBody {
+    align-items: center;
+  }
+
+  .prayerGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bottomRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choiceBtn,
+  .switchTrack i {
+    transition: none;
+  }
+}

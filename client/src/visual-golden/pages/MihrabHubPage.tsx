@@ -81,6 +81,7 @@ const WINGS = [
     items: [
       { label: "الهداية اليومية والعبادة", href: "/daily", note: "المواقيت والأذكار ومحطات اليوم" },
       { label: "الآية اليومية", href: "/daily-verse", note: "آية اليوم مع مراجعتها" },
+      { label: "مواقيت وقبلة", href: "/mihrab/service/times", note: "المواقيت والمدينة وطريقة الحساب واتجاه القبلة" },
       { label: "التقويم الإسلامي", href: "/calendar", note: "التاريخ الهجري والمناسبات" },
       { label: "دليل الصلاة", href: "/prayer-guide", note: "خطوات الصلاة بلا أشخاص" },
       { label: "القبلة", href: "/qibla-compass", note: "اتجاه القبلة من موقعك" },
