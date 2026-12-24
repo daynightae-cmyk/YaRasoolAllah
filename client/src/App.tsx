@@ -77,6 +77,7 @@ const VisualMihrabHubPage = lazy(() => import("@/visual-golden/pages/MihrabHubPa
 const VisualMihrabHifzPage = lazy(() => import("@/visual-golden/pages/MihrabHifzPage").then((m) => ({ default: m.MihrabHifzPage })));
 const VisualMihrabFortressPage = lazy(() => import("@/visual-golden/pages/MihrabFortressPage"));
 const VisualMihrabAtlasPage = lazy(() => import("@/visual-golden/pages/MihrabAtlasPage"));
+const VisualMihrabShieldPage = lazy(() => import("@/visual-golden/pages/MihrabShieldPage"));
 const VisualMihrabRiverPage = lazy(() => import("@/visual-golden/pages/MihrabRiverPage"));
 const VisualBasirahPage = lazy(() => import("@/visual-golden/pages/BasirahPage").then((m) => ({ default: m.BasirahPage })));
 const VisualRelationshipsPage = lazy(() => import("@/visual-golden/pages/RelationshipsPage").then((m) => ({ default: m.RelationshipsPage })));
@@ -240,6 +241,9 @@ function AppContent() {
         </Route>
         <Route path="/mihrab/hifz/atlas">
           {() => <VisualRoute><VisualMihrabAtlasPage /></VisualRoute>}
+        </Route>
+        <Route path="/mihrab/fortress/shield">
+          {() => <VisualRoute><VisualMihrabShieldPage /></VisualRoute>}
         </Route>
         <Route path="/daily-verse">
           {() => <VisualRoute><DailyVersePage /></VisualRoute>}

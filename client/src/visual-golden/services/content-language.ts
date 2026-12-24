@@ -300,6 +300,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/fortress/shield",
+    "The daily shield shows verbatim Arabic remembrance verses from the Tanzil corpus with Arabic surah references and Arabic-only chrome; no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabShieldPage.tsx",
+      "client/src/services/quranService.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

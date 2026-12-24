@@ -202,3 +202,25 @@
 - `node D:\Temp\opencode\yra-p0\b04-atlas.mjs` → exit 0 (PASS 1440 + PASS 390)
 
 ### الحالة: B04 VERIFIED بصريًا ووظيفيًا (باقي الفروع B02–B19 قيد التنفيذ)
+
+---
+
+## درع النور — B09 حصن اليوم (24 ديسمبر 2026)
+
+### ما عملته
+- `client/src/visual-golden/pages/MihrabShieldPage.tsx` + `mihrab-shield.module.css`: صفحة B09 كاملة مطابقة للمرجع: هيررو (العنوان وسط + الدرع تحته + لوحة «حمايتك اليومية» يمينًا بحلقة 4 فئات)، بطاقات الفئات الأربع (صباح/مساء/نوم/دخول وخروج) بأيقونات SVG هندسية (بلا إيموجي)، قائمة أذكار من كوربوس تانزيل حرفيًا عبر `getQuranVerse` (آية الكرسي 2:255، خواتيم 2:285، الإخلاص 112، الفلق 113، الناس 114، رب اشرح 20:25، الفاتحة 1:2 + 3:173)، تذكير محلي (switch + وقت) محفوظ في `localStorage` (`yra-mihrab-shield-v1`)، قراءة صوتية عبر `speechSynthesis`، بطاقة «تقدّم العائلة» صادقة (نسب الزائر الحقيقية فقط + تنبيه صريح أن الحسابات غير مفعّلة — لا نسب مختلَقة)، كشف أفقي «أذكار الحديث المأثورة تنتظر التوثيق» (لا متن نبوي غير محقق)، مقعد فني للماسكوت لا يغطي أي عنصر (SHL-06).
+- `App.tsx` + `public-shell.ts` + `shared/app-routes.ts` + `content-language.ts`: مسار `/mihrab/fortress/shield` مُسجَّل ومعلَن `arabic_only` مع المصدرين كدليل.
+- `MihrabHubPage.tsx`: جناح «حصن اليوم» (درع النور + قلاع السور).
+- `scripts/mihrab-hub-links.test.ts`: تحديث قائمة الأبواب الميتة — `hifz/atlas` و`fortress/shield` أصبحا جناحين حقيقيين (B04/B09) ونقلتهما لقائمة «الأجنحة الحقيقية» مع تحقق `isKnownAppRoute` في الاتجاهين.
+- `scripts/mihrab-shield.test.ts`: 8 عقود (مسار/لغة/كوربوس/شفافية/صدقية العائلة/تخزين/فئات/حدود طباعة ولمس).
+
+### الأدلة
+- `artifacts/mihrab/b09-shield-1440.png` + `b09-shield-1440-full.png` + `b09-shield-390.png` (+ sleep variants) + `b09-shield-report.json`: PASS على 1440×900 و390×844 — 0 نص < 14px، 0 هدف < 48px، 0 overflow، 0 console errors، علامة الصح تستمر بعد إعادة التحميل (1/4)، تبديل الفئة يجلب آية جديدة من الكوربوس مع المصدر، التذكير يُحفظ `reminderEnabled=true`، زر الاستماع مفعّل.
+- التكوين بصريًا مطابق للمرجع: العنوان + الدرع في الوسط، لوحة الحلقة يمين، الفئات كصف، البطاقات الثلاث (تذكارك اليومي/التذكير/تقدّم العائلة)، الماسكوت في المساحة الفنية يسار الهيرو.
+
+### فحوصات
+- `npm run check` → exit 0
+- `npx tsx --test scripts/mihrab-shield.test.ts scripts/mihrab-hub-links.test.ts scripts/multilingual-closure.test.ts scripts/public-shell-routes.test.ts scripts/arrival-store.test.ts scripts/mihrab-atlas.test.ts` → exit 0 (60/60)
+- `node D:\Temp\opencode\yra-p0\b09-shield.mjs` → exit 0 (PASS 1440 + PASS 390)
+
+### الحالة: B09 VERIFIED بصريًا ووظيفيًا (COMMITTED + PUSHED)

@@ -45,15 +45,15 @@ describe("T-005 /mihrab hall doors", () => {
     }
   });
 
-  it("removes the 17 soft-404 door paths", () => {
+  it("removes the 15 soft-404 door paths that still have no page", () => {
+    // hifz/atlas and fortress/shield were soft 404s until B04/B09 shipped real
+    // pages; they moved to the reachable-wing list below.
     for (const dead of [
       "/mihrab/hifz/castles",
-      "/mihrab/hifz/atlas",
       "/mihrab/hifz/tajweed",
       "/mihrab/hifz/meaning",
       "/mihrab/hifz/khatma",
       "/mihrab/hifz/circle",
-      "/mihrab/fortress/shield",
       "/mihrab/fortress/ruqyah",
       "/mihrab/fortress/night",
       "/mihrab/service/times",
@@ -66,12 +66,21 @@ describe("T-005 /mihrab hall doors", () => {
       "/mihrab/service/cards",
     ]) {
       assert.ok(!hub.includes(`href: "${dead}"`), `dead door ${dead} must never return to the hall`);
+      assert.equal(isKnownAppRoute(dead), false, `dead door ${dead} must not be routed`);
     }
   });
 
   it("keeps the real wings reachable from the hall", () => {
-    for (const real of ["/mihrab/hifz", "/mihrab/hifz/river", "/mihrab/fortress", "/mihrab/audio"]) {
+    for (const real of [
+      "/mihrab/hifz",
+      "/mihrab/hifz/river",
+      "/mihrab/hifz/atlas",
+      "/mihrab/fortress",
+      "/mihrab/fortress/shield",
+      "/mihrab/audio",
+    ]) {
       assert.ok(hub.includes(`href: "${real}"`), `real wing ${real} must be reachable from the hall`);
+      assert.equal(isKnownAppRoute(real), true, `real wing ${real} must be routed`);
     }
   });
 });

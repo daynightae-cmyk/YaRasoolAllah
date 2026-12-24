@@ -42,6 +42,15 @@ const WINGS = [
     ],
   },
   {
+    id: "shield",
+    title: "حصن اليوم",
+    color: "#8a6a24",
+    items: [
+      { label: "درع النور", href: "/mihrab/fortress/shield", note: "ورد يومي من آيات الذكر مع تذكير محلي" },
+      { label: "قلاع السور", href: "/mihrab/fortress", note: "مدينة السور الـ114 وتقدم الحفظ" },
+    ],
+  },
+  {
     id: "audio",
     title: "التلاوة والإسناد",
     color: "#2b8f84",
