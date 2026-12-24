@@ -388,6 +388,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/fortress/night",
+    "The night lamp shows verbatim Arabic Quranic verses from the Tanzil corpus through speech synthesis and the governed recitation stream; Arabic-only chrome and no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabNightPage.tsx",
+      "client/src/services/quranService.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

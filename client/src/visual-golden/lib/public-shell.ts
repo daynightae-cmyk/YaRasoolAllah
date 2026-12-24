@@ -47,6 +47,7 @@ export const CANONICAL_VISUAL_PATHS = [
   "/mihrab/hifz/circle",
   "/mihrab/fortress/shield",
   "/mihrab/fortress/ruqyah",
+  "/mihrab/fortress/night",
   "/mihrab/service/times",
   "/mihrab/service/prayer",
   "/mihrab/service/calendar",

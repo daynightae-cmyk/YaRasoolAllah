@@ -45,11 +45,10 @@ describe("T-005 /mihrab hall doors", () => {
     }
   });
 
-  it("removes the 5 soft-404 door paths that still have no page", () => {
+  it("removes the 4 soft-404 door paths that still have no page", () => {
     // Pages that shipped real routes moved to the reachable-wing list below.
     for (const dead of [
       "/mihrab/hifz/castles",
-      "/mihrab/fortress/night",
       "/mihrab/service/accessibility",
       "/mihrab/service/begin",
       "/mihrab/service/cards",
@@ -71,6 +70,7 @@ describe("T-005 /mihrab hall doors", () => {
       "/mihrab/fortress",
       "/mihrab/fortress/shield",
       "/mihrab/fortress/ruqyah",
+      "/mihrab/fortress/night",
       "/mihrab/service/times",
       "/mihrab/service/prayer",
       "/mihrab/service/calendar",

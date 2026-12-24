@@ -22,7 +22,7 @@
 | B13 | الصيام والتقويم | `/mihrab/service/calendar` | `لوحة رفيق الصيام والتقويم الهجري.png` | BLOCKED (image gen) | `hijri.test.ts` (6) + `mihrab-calendar.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_calendar-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B14 | ميزان الزكاة | `/mihrab/service/zakat` | `لوحة ميزان الزكاة الإسلامية.png` | BLOCKED (image gen) | `zakat.test.ts` (8) + `mihrab-zakat.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_zakat-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B15 | مكتبة الموثوق | `/mihrab/service/library` | `مكتبة الموثوق الإسلامية الفاخرة.png` | BLOCKED (image gen) | `mihrab-library.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_library-*.png` PASS 5 viewports | (this commit) | VERIFIED |
-| B16 | مصباح الليل | `/mihrab/fortress/night` | `مصباح الليل_ نوم وسكينة.png` | — | — | — | — | OPEN |
+| B16 | مصباح الليل | `/mihrab/fortress/night` | `مصباح الليل_ نوم وسكينة.png` | BLOCKED (image gen) | `mihrab-night.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_fortress_night-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B17 | مصحف للجميع | `/mihrab/service/accessibility` | `لوحة مصحف للجميع بإتاحة وكرامة.png` | — | — | — | — | OPEN |
 | B18 | بداية الطريق | `/mihrab/service/begin` | `لوحة بداية الطريق الإسلامية التعليمية.png` | — | — | — | — | OPEN |
 | B19 | بطاقات النور | `/mihrab/service/cards` | `لوحة بطاقات النور الإسلامية.png` | — | — | — | — | OPEN |
@@ -109,6 +109,13 @@
 - Data: the real governed catalog `client/public/data/library-catalog.v1.json` (9,129 works / 10,695 editions / 13,679 digital versions) through `loadFullLibraryCatalog` + `normalizeCatalogSearch` + `workMatchesCatalogQuery`.
 - Functions: search form + category chips (العقيدة/الفقه/الأخلاق/السيرة/الأسرة/الكل — real catalog categories), result cards with title/author/category/death/source, «عرض التفاصيل» → `/library/work/<id>` (real reader route), «المصدر الأصلي» → `work.sourceUrl` when present, load-more, error state + retry, authorities directory by country + link to /sources, source-review counters from the payload (`catalog.counts`) and rights notice.
 - Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-library.test.ts` 7/7; `node scripts/mihrab-audit.mjs /mihrab/service/library B15` AUDIT PASS (5 viewports).
+
+## B16 — مصباح الليل (this commit)
+
+- Route: `/mihrab/fortress/night` (App.tsx, app-routes, public-shell, content-language `arabic_only`, hub «حصن اليوم» wing link).
+- Files: `client/src/visual-golden/pages/MihrabNightPage.tsx`, `mihrab-night.module.css`, `scripts/mihrab-night.test.ts`.
+- Functions: real 1-second timer ring (15/30/45/60 min), at zero: `audio.pause()` + `speechSynthesis.cancel()` + history entry; volume fades to zero in the last 15 s; gradual screen-dim overlay tied to remaining time; «تلاوة قرآنية هادئة — سورة الملك» via the governed MP3Quran stream (user-started, `preload="none"`, no autoplay) + reciter select; «أذكار النوم» corpus verses (2:255, 112, 113, 114) read via speechSynthesis + readable `<details>`; pause/reset/stop; local history (`yra-mihrab-night-v1`).
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-night.test.ts` 7/7; `node scripts/mihrab-audit.mjs /mihrab/fortress/night B16` AUDIT PASS (5 viewports).
 
 ## Blockers (external, recorded)
 
