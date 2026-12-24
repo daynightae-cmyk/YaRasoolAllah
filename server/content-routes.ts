@@ -13,6 +13,7 @@
 import type { Express, Request, Response } from "express";
 import { storage } from "./storage.js";
 import { insertContentReviewSchema } from "../shared/schema.js";
+import { findSimilarVerses, diffVerses, type QuranCorpus } from "../shared/quran-mutashabihat.js";
 
 export function registerContentRoutes(app: Express, options?: { requireAuth?: (req: Request, res: Response, next: () => void) => void }): void {
   const authenticateToken =
@@ -125,6 +126,32 @@ export function registerContentRoutes(app: Express, options?: { requireAuth?: (r
       res.json(entries);
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : "Failed to load knowledge by category";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
+  /* ---- Quran mutashabihāt (B04) — computed from the seeded corpus ----
+     Similarity is trigram Jaccard over the verbatim Tanzil text already in
+     the quran_ayahs table; nothing is generated and no religious ruling is
+     attached to a pair. The method (n-gram size + threshold) is disclosed in
+     every response so the UI can state how a pair was matched. */
+  app.get("/api/content/quran/similar", async (req, res) => {
+    try {
+      const surah = Number.parseInt(req.query.surah as string, 10);
+      const ayah = Number.parseInt(req.query.ayah as string, 10);
+      if (!Number.isInteger(surah) || !Number.isInteger(ayah) || surah < 1 || ayah < 1) {
+        res.status(400).json({ message: "surah and ayah are required positive integers", requestId: req.requestId });
+        return;
+      }
+      const ayahs = await storage.getAllQuranAyahs();
+      const corpus: QuranCorpus = {};
+      for (const row of ayahs) {
+        corpus[`${row.surahNumber}:${row.ayahNumber}`] = row.textAr;
+      }
+      const result = findSimilarVerses(surah, ayah, corpus);
+      res.json(result);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Failed to compute similar verses";
       res.status(500).json({ message, requestId: req.requestId });
     }
   });

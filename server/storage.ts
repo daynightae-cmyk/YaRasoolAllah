@@ -72,6 +72,7 @@ export interface IStorage {
   getAllSurahs(): Promise<QuranSurah[]>;
   getSurahByNumber(number: number): Promise<QuranSurah | undefined>;
   getAyahsBySurah(surahNumber: number): Promise<QuranAyah[]>;
+  getAllQuranAyahs(): Promise<QuranAyah[]>;
 
   /* ---- Hadith ---- */
   getAllHadithCollections(): Promise<HadithCollection[]>;
@@ -293,6 +294,12 @@ export class MemStorage implements IStorage {
     return Array.from(this.quranAyahs.values())
       .filter((a) => a.surahNumber === surahNumber)
       .sort((a, b) => a.ayahNumber - b.ayahNumber);
+  }
+
+  async getAllQuranAyahs(): Promise<QuranAyah[]> {
+    return Array.from(this.quranAyahs.values()).sort(
+      (a, b) => a.surahNumber - b.surahNumber || a.ayahNumber - b.ayahNumber,
+    );
   }
 
   /* ---- Hadith ---- */
@@ -642,6 +649,13 @@ export class PgStorage implements IStorage {
       .from(quranAyahs)
       .where(eq(quranAyahs.surahNumber, surahNumber))
       .orderBy(quranAyahs.ayahNumber);
+  }
+
+  async getAllQuranAyahs(): Promise<QuranAyah[]> {
+    return await this.db
+      .select()
+      .from(quranAyahs)
+      .orderBy(quranAyahs.surahNumber, quranAyahs.ayahNumber);
   }
 
   /* ---- Hadith ---- */
