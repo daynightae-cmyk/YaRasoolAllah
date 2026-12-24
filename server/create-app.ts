@@ -7,6 +7,7 @@ import { errorHandler, requestLogging } from "./logging.js";
 import { nativeShellCors } from "./native-shell-cors.js";
 import { registerPublicContentRoutes } from "./public-route-contract.js";
 import { registerRoutes } from "./routes.js";
+import { registerFamilyCircleRoutes } from "./family-circle.js";
 
 function securityHeaders(req: express.Request, res: express.Response, next: express.NextFunction): void {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -46,6 +47,7 @@ export function createApiApp(): Express {
   // for this app, so the contract only adds the provider routes here.
   registerPublicContentRoutes(app, { requireAuth: authenticateToken, contentRoutes: false });
   registerAuthRoutes(app);
+  registerFamilyCircleRoutes(app, authenticateToken);
   registerRoutes(app);
   registerApiNotFound(app);
   app.use(errorHandler);

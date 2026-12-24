@@ -332,6 +332,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/hifz/circle",
+    "The family circle page renders Arabic role panels, Arabic surah names and Arabic-only chrome; no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabCirclePage.tsx",
+      "server/family-circle.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

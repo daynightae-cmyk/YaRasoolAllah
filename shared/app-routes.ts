@@ -28,6 +28,7 @@ export const APP_ROUTE_PAGES = [
   "/mihrab/hifz/tajweed",
   "/mihrab/hifz/meaning",
   "/mihrab/hifz/khatma",
+  "/mihrab/hifz/circle",
   "/mihrab/fortress",
   "/mihrab/fortress/shield",
   "/mihrab/hifz/river",

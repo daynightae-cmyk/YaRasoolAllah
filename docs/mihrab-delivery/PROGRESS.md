@@ -14,7 +14,7 @@
 | B05 | معمل التجويد | `/mihrab/hifz/tajweed` | `واجهة معمل التجويد الفاخرة.png` | BLOCKED (image gen: openrouter credits exhausted; NVIDIA flux3 returned a blank 6KB frame — deleted) | `tajweed.test.ts` (10) + `mihrab-tajweed.test.ts` (9) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_hifz_tajweed-*.png` PASS 1672/1280/1200/768/390 | (this commit) | VERIFIED |
 | B06 | خريطة المعنى والتدبّر | `/mihrab/hifz/meaning` | `لوحة خريطة المعنى القرآنية.png` + `خريطة المعنى والتدبّر القرآني.png` | BLOCKED (image gen) | `mihrab-meaning.test.ts` (9) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_hifz_meaning-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B07 | فلك الختمة | `/mihrab/hifz/khatma` | `لوحة فلك الختمة القرآنية.png` | BLOCKED (image gen) | `quran-juz.test.ts` (5) + `mihrab-khatma.test.ts` (8) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_hifz_khatma-*.png` PASS 5 viewports | (this commit) | VERIFIED |
-| B08 | حلقة العائلة والمعلّم | `/mihrab/hifz/circle` | `لوحة حلقة العائلة والمعلّم.png` | — | — | — | — | OPEN |
+| B08 | حلقة العائلة والمعلّم | `/mihrab/hifz/circle` | `لوحة حلقة العائلة والمعلّم.png` | BLOCKED (image gen) | `family-circle.test.ts` (3 server) + `mihrab-circle.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_hifz_circle-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B09 | درع النور | `/mihrab/fortress/shield` | `لوحة درع النور اليومية.png` | — | `mihrab-shield.test.ts` (8) | `artifacts/mihrab/b09-shield-*.png` PASS | `e8053652` | VERIFIED (audit pending re-run with `mihrab-audit.mjs`) |
 | B10 | الوعي والرقية | `/mihrab/fortress/ruqyah` | `لوحة الوعي بالرقية الشرعية الإسلاميّة.png` | — | — | — | — | OPEN |
 | B11 | المواقيت والقبلة | `/mihrab/service/times` | `لوحة مواقيت الصلاة والقبلة الإسلامية.png` | — | — | — | — | OPEN |
@@ -53,6 +53,14 @@
 - Data: 30-juz standard Madanī boundaries pinned against the corpus by tests; progress only from the visitor's localStorage (`yra-mihrab-khatma-v1`).
 - Functions: 30 orbit lantern buttons (lit = completed, current highlighted) + 30-juz grid; ring «X من 30» + bar + remaining; five templates (سور قصار، جزء تبارك، الأربعون يومًا، سورة الكهف أسبوعيًا، وضع رمضان) with pages/day = ceil(604/days); three modes (حفظ/قراءة/استماع); pause/resume; «تسجيل إنجاز الجزء N»; reset; calm family goal (no ranking); local reminder toggle + time + check.
 - Checks: `npm run check` exit 0; `npx tsx --test scripts/quran-juz.test.ts scripts/mihrab-khatma.test.ts` 13/13; `node scripts/mihrab-audit.mjs /mihrab/hifz/khatma B07` AUDIT PASS (5 viewports).
+
+## B08 — حلقة العائلة والمعلّم (this commit)
+
+- Route: `/mihrab/hifz/circle` (App.tsx, app-routes, public-shell, content-language `arabic_only`, hub wing link).
+- Files: `client/src/visual-golden/pages/MihrabCirclePage.tsx`, `mihrab-circle.module.css`, `server/family-circle.ts`, `server/create-app.ts` (mount), `scripts/family-circle.test.ts`, `scripts/mihrab-circle.test.ts`.
+- Backend: `/api/mihrab/circle` GET/POST, `/join`, `/consent`, `/settings`, `/submissions`, `/review`, `/report?format=csv|json` — all behind `authenticateToken` (cookie session or bearer). JSON store under `data/` (outside git, `FAMILY_CIRCLE_FILE` override). Server enforces: teacher/child links stay `pending` until parent consent; teacher sees nothing before consent; consent only by parent; child submission only after consent; review only by approved teacher; report only by parent/approved teacher. Covered by 3 server tests (401 anonymous, pending gating, submit→review→report CSV).
+- UI: sign-in gate → onboarding (create circle / join with code) → role panels (invitation + copy code + consent buttons, teacher panel, parent panel, family focus/note/pause, report CSV + print, child submission form, submissions list + review note + encouragement chips). Disclosure: «التطبيق معين للأسرة والمعلم، وليس بديلًا عن التلقي والمشافهة».
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/family-circle.test.ts scripts/mihrab-circle.test.ts` 10/10; `node scripts/mihrab-audit.mjs /mihrab/hifz/circle B08` AUDIT PASS (5 viewports).
 
 ## Blockers (external, recorded)
 
