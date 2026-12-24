@@ -84,6 +84,7 @@ const WINGS = [
       { label: "مواقيت وقبلة", href: "/mihrab/service/times", note: "المواقيت والمدينة وطريقة الحساب واتجاه القبلة" },
       { label: "التقويم الإسلامي", href: "/calendar", note: "التاريخ الهجري والمناسبات" },
       { label: "دليل الصلاة", href: "/prayer-guide", note: "خطوات الصلاة بلا أشخاص" },
+      { label: "طريق الصلاة", href: "/mihrab/service/prayer", note: "تعلم الصلاة خطوة بخطوة وتتبع تقدمك" },
       { label: "القبلة", href: "/qibla-compass", note: "اتجاه القبلة من موقعك" },
     ],
   },

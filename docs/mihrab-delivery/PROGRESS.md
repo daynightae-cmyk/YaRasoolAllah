@@ -18,7 +18,7 @@
 | B09 | درع النور | `/mihrab/fortress/shield` | `لوحة درع النور اليومية.png` | — | `mihrab-shield.test.ts` (8) | `artifacts/mihrab/audit/mihrab_fortress_shield-*.png` PASS 5 viewports | `e8053652` | VERIFIED (audit re-run) |
 | B10 | الوعي والرقية | `/mihrab/fortress/ruqyah` | `لوحة الوعي بالرقية الشرعية الإسلاميّة.png` | BLOCKED (image gen) | `mihrab-ruqyah.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_fortress_ruqyah-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B11 | المواقيت والقبلة | `/mihrab/service/times` | `لوحة مواقيت الصلاة والقبلة الإسلامية.png` | BLOCKED (image gen) | `mihrab-times.test.ts` (8) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_times-*.png` PASS 5 viewports | (this commit) | VERIFIED |
-| B12 | طريق الصلاة | `/mihrab/service/prayer` | `لوحة طريق الصلاة التعليمية الإسلامية.png` | — | — | — | — | OPEN |
+| B12 | طريق الصلاة | `/mihrab/service/prayer` | `لوحة طريق الصلاة التعليمية الإسلامية.png` | BLOCKED (image gen) | `mihrab-prayer.test.ts` (8) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_prayer-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B13 | الصيام والتقويم | `/mihrab/service/calendar` | `لوحة رفيق الصيام والتقويم الهجري.png` | — | — | — | — | OPEN |
 | B14 | ميزان الزكاة | `/mihrab/service/zakat` | `لوحة ميزان الزكاة الإسلامية.png` | — | — | — | — | OPEN |
 | B15 | مكتبة الموثوق | `/mihrab/service/library` | `مكتبة الموثوق الإسلامية الفاخرة.png` | — | — | — | — | OPEN |
@@ -77,6 +77,14 @@
 - Reuse: the governed `loadPrayerTimes` (AlAdhan) + cache + `computeNextPrayer` + `qiblaBearing` + `compassCardinal` + `gpsLocation` services and the institution store (`locationId`, `customLocation`, `calc`, `notifyPrayers`) — one prayer authority, not a parallel one.
 - Functions: compass (SVG dial, Kaaba centre, needle from qiblaBearing; device heading via `deviceorientationabsolute` when exposed), qibla card (degrees, cardinal, distance to the Kaaba, link to /qibla-compass), city catalog + «استخدام موقعي الحالي» (geolocation on explicit click with denied/error states), method chips (أم القرى/الهيئة المصرية/رابطة العالم الإسلامي), school (الشافعي/الحنفي), five prayer cards + next-prayer countdown + Hijri date + honest offline-cache note, calibration, adhan permission switch (Notification.requestPermission), approximate location card. Provider errors show retry, never synthesized times.
 - Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-times.test.ts` 8/8; `node scripts/mihrab-audit.mjs /mihrab/service/times B11` AUDIT PASS (5 viewports).
+
+## B12 — طريق الصلاة (this commit)
+
+- Route: `/mihrab/service/prayer` (App.tsx, app-routes, public-shell, content-language `arabic_only`, hub «اليوم والعبادات» wing link).
+- Files: `client/src/visual-golden/pages/MihrabPrayerPathPage.tsx`, `mihrab-prayer.module.css`, `scripts/mihrab-prayer.test.ts`.
+- Data: `client/src/data/prayerGuideData.ts` (10 governed steps, legacy baseline, review pending — disclosed) + `worship-tools` helpers (`sanitizePrayerProgress`, `prayerProgressPercent`, `neighbourPrayerStepId`, `groupPrayerSteps`) + shared ledger `yra-prayer-guide-progress-v1`; الفاتحة text from the local corpus (`getQuranChapterVerses(1)`), never hard-coded.
+- Functions: current step panel (first incomplete step, prev/next, counter, listen via speechSynthesis, mark complete, provenance note), step list with filters (الكل/الفرائض/السنن), six cards (تعلّمت الوضوء ring, أركان الصلاة, الواجبات والسنن, أذكار الصلاة with Fatiha listen, المصادر expand, إعادة المسار), quiz built from the dataset order, sections list, progress bar.
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-prayer.test.ts` 8/8; `node scripts/mihrab-audit.mjs /mihrab/service/prayer B12` AUDIT PASS (5 viewports).
 
 ## Blockers (external, recorded)
 

@@ -356,6 +356,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/service/prayer",
+    "The prayer learning path renders the governed Arabic step dataset (legacy baseline) and the Arabic Fatiha from the Tanzil corpus; no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabPrayerPathPage.tsx",
+      "client/src/data/prayerGuideData.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],
