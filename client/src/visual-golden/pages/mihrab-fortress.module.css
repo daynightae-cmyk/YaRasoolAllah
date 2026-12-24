@@ -1,971 +1,298 @@
-/* «قلاع السور» — /mihrab/fortress (B02)
-   City map view + individual castle detail view
-   Extends mihrab-tokens.css with fortress-specific geometry */
+/* B02 «قلاع السور» — /mihrab/fortress
+   Design ref: design-refs/b02-fortress.png — three arches over a brick wall,
+   4-column surah cards, gold primary action. Deep night-blue palette from the
+   sketch; amber errors (never red); 14px floor; 48px targets; RTL Arabic-only. */
 
 .page {
   min-height: 100vh;
-  max-width: 1400px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 32px clamp(24px, 4vw, 48px) 96px;
+  padding: 20px clamp(14px, 3vw, 36px) 96px;
   display: flex;
   flex-direction: column;
   gap: var(--mh-space-3);
-  background: var(--mh-night-950);
+  color: var(--mh-text);
+  background:
+    radial-gradient(80% 420px at 50% 0%, #10265a, transparent 70%),
+    linear-gradient(180deg, #0a1230 0%, #070d24 100%);
+  font-family: var(--mi-font-ui);
 }
 
+/* ---- Header ---- */
 .header {
   text-align: center;
-  margin-bottom: 32px;
-}
-
-.header h1 {
-  font-size: var(--mh-type-h1);
-  color: var(--mh-text);
-  margin: 0 0 8px;
-  font-family: var(--mh-font-heading);
-}
-
-.header p {
-  color: var(--mh-muted);
-  font-size: var(--mh-type-body);
-  margin: 0;
-}
-
-.mainContent {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  align-items: center;
+  gap: 6px;
 }
 
-.castlesGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  justify-items: center;
+.title {
+  margin: 0;
+  font: 700 var(--mi-hero) / 1.35 var(--mi-font-display);
+  color: #ffd685;
+  text-shadow: 0 0 40px rgba(255, 196, 107, 0.3);
 }
 
-.castleWrapper {
+.subtitle {
+  margin: 0;
+  font: 400 1.1rem / 1.8 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+/* ---- The citadel stage ---- */
+.stage {
   position: relative;
-  width: 100%;
-  max-width: 320px;
-  cursor: pointer;
-  transition: transform 0.2s var(--mh-ease), box-shadow 0.2s var(--mh-ease);
-  transform-origin: center bottom;
-}
-
-.castleWrapper:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(20, 86, 114, 0.3);
-}
-
-.castleWrapper:selected {
-  transform: scale(1.02);
-}
-
-.castleBody {
-  position: relative;
-  height: 260px;
-  width: 100%;
-  background: linear-gradient(135deg, var(--mh-teal-600), var(--mh-teal-400));
-  border-radius: 24px 24px 12px 12px;
+  border-radius: var(--mh-radius-lg);
+  border: 1px solid rgba(255, 171, 61, 0.28);
+  background:
+    radial-gradient(70% 100% at 50% 100%, rgba(27, 58, 106, 0.5), transparent 74%),
+    linear-gradient(180deg, #0b1633 0%, #070e22 100%);
+  padding: 10px 16px 18px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(20, 86, 114, 0.3);
 }
 
-.castleBase {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #0f3d2e, #08261a);
-  border-radius: 24px 24px 12px 12px;
+.arches {
+  display: block;
+  width: min(860px, 100%);
+  height: auto;
+  margin: 0 auto -46px;
+  /* The arches sit behind the brick wall */
 }
 
-.castleWalls {
-  position: absolute;
-  top: 40px;
-  left: 12px;
-  right: 12px;
-  height: 140px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
-}
-
-.castleTowers {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  right: 20px;
-  height: 100px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.tower {
-  width: 40px;
-  height: 100%;
+.wallBlock {
   position: relative;
+  z-index: 1;
+  width: min(420px, 86%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border-radius: var(--mh-radius-md);
+  border: 1px solid rgba(255, 171, 61, 0.35);
+  background: rgba(7, 13, 34, 0.88);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
 }
 
-.towerBase {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 60%;
-  background: linear-gradient(180deg, #1a5f4a, #134d3a);
-  border-radius: 8px 8px 0 0;
+.wallTitle {
+  margin: 0;
+  font: 700 1.15rem / 1.5 var(--mi-font-heading);
+  color: #ffe1a6;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
 }
 
-.towerMiddle {
-  position: absolute;
-  top: 20%;
-  left: 4px;
-  right: 4px;
-  height: 20%;
-  background: linear-gradient(180deg, #2d7a5b, #22644e);
-  border-radius: 4px;
+.wallTitle span {
+  font: 400 0.875rem / 1.5 var(--mi-font-ui);
+  color: var(--mh-text-muted);
 }
 
-.towerTop {
-  position: absolute;
-  top: 0;
-  left: 6px;
-  right: 6px;
-  height: 20%;
-  background: linear-gradient(180deg, #3fd1c4, #2ab7a5);
-  border-radius: 4px 4px 0 0;
+.brickWall {
+  display: grid;
+  grid-template-columns: repeat(var(--brick-cols, 6), minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
 }
 
-.castleRoof {
-  position: absolute;
-  top: 0;
-  left: 12px;
-  right: 12px;
-  height: 40px;
-  background: linear-gradient(90deg, var(--mh-gold-600), var(--mh-dawn-500));
-  border-radius: 20px 20px 0 0;
-  transform: translateY(-20px);
+.brickLit,
+.brickDark {
+  display: block;
+  height: 18px;
+  border-radius: 5px;
 }
 
-.castleGate {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 80px;
+.brickLit {
+  background: linear-gradient(180deg, #ffd685, #ffab3d);
+  box-shadow: 0 0 10px rgba(255, 196, 107, 0.35);
 }
 
-.gateArch {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  background: linear-gradient(180deg, #d4af37, #b8860b);
-  border-radius: 30px 30px 0 0;
+.brickDark {
+  background: #24304e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
-.gateKnob {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 12px;
-  height: 12px;
-  background: #ffd700;
-  border-radius: 50%;
-  box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
-}
-
-.castleInfo {
-  padding: 16px;
+.wallNote {
+  margin: 0;
   text-align: center;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 0 0 12px 12px;
+  font: 400 0.875rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
 }
 
-.castleNumber {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: var(--mh-gold-600);
-  margin: 0 0 4px;
+/* ---- Surah cards ---- */
+.surahGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
 }
 
-.castleName {
-  font-size: 1rem;
+.surahCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 92px;
+  padding: 10px 8px;
+  border-radius: var(--mh-radius-md);
+  border: 1px solid rgba(63, 209, 196, 0.35);
+  background: linear-gradient(180deg, rgba(20, 40, 86, 0.65), rgba(10, 20, 46, 0.85));
   color: var(--mh-text);
-  margin: 0 0 4px;
-  font-family: var(--mh-font-ui);
-}
-
-.castleAyahs {
-  font-size: 0.875rem;
-  color: var(--mh-muted);
-  margin: 0;
-}
-
-.badge {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 32px;
-  height: 32px;
-  background: radial-gradient(circle at center, #ffd700 0%, #b8860b 100%);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #fff;
-  box-shadow: 0 4px 8px rgba(255, 215, 0, 0.4);
-  animation: badgePulse 2s infinite;
-}
-
-.badgeGlow {
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: rgba(255, 215, 0, 0.3);
-  animation: badgeGlow 2s infinite;
-}
-
-.completionRing {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 28px;
-  height: 28px;
-  border: 3px solid rgba(255, 215, 0, 0.5);
-  border-radius: 50%;
-  clip-path: inset(0% round 50%);
-}
-
-.completionRingInner {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border: 3px solid transparent;
-  border-top-color: #ffd700;
-  border-radius: 50%;
-}
-
-.reviewIndicator {
-  position: absolute;
-  bottom: -8px;
-  left: -8px;
-  width: 20px;
-  height: 20px;
-}
-
-.reviewDot {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(59, 130, 246, 0.3);
-  border-radius: 50%;
-  border: 2px solid #3b82f6;
-}
-
-.roomsContainer {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.room {
-  aspect-ratio: 1;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  font-size: 0.75rem;
-  color: var(--mh-muted);
-  transition: all 0.2s var(--mh-ease);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.room:hover {
-  background: rgba(255, 215, 0, 0.2);
-  border-color: #ffd700;
-  color: #ffd700;
-}
-
-.roomUnlocked {
-  border-color: #ffd700;
-  background: rgba(255, 215, 0, 0.1);
-}
-
-.roomActive {
-  background: rgba(59, 130, 246, 0.2);
-  border-color: #3b82f6;
-  color: #3b82f6;
-}
-
-.roomReviewed {
-  background: rgba(16, 185, 129, 0.2);
-  border-color: #10b981;
-  color: #10b981;
-}
-
-.roomStrong {
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
-}
-
-.roomWeak {
-  border-color: #fca5a5;
-  background: rgba(252, 165, 165, 0.1);
-  color: #fca5a5;
-}
-
-.roomCrack {
-  position: relative;
-}
-
-.roomCrack::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 4px;
-  height: 4px;
-  background: #fca5a5;
-  border-radius: 50%;
-  box-shadow: 0 0 4px #fca5a5;
-}
-
-.castleDetail {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 24px;
-  margin-top: 16px;
-}
-
-@keyframes badgePulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
-
-@keyframes badgeGlow {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.5; }
-}
-
-@media (max-width: 768px) {
-  .castlesGrid {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  }
-  
-  .castleDetail {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-}
-
-/* ===== City Map View ===== */
-
-.cityMap {
-  min-height: 400px;
-  background: linear-gradient(180deg, #0b1f1a, #050a09);
-  border-radius: 24px;
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-.citySkyline {
-  position: relative;
-  height: 320px;
-  background: linear-gradient(180deg, #1a3a2f, #0f2620);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 24px 0 0;
-}
-
-.partSection {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.partLabel {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 24px;
-  font-size: 0.875rem;
-  color: var(--mh-muted);
-}
-
-.partCastles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0 16px 16px;
-  justify-content: center;
-}
-
-.cityCastle {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  background: linear-gradient(135deg, #2d7a5b, #22644e);
-  border-radius: 12px;
-  border: 2px solid transparent;
-  transition: all 0.2s var(--mh-ease);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-family: var(--mi-font-ui);
   cursor: pointer;
+  text-align: center;
+  transition: transform var(--mh-duration-fast) var(--mh-ease-standard), border-color var(--mh-duration-fast) var(--mh-ease-standard), box-shadow var(--mh-duration-fast) var(--mh-ease-standard);
 }
 
-.cityCastle:hover {
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 4px 12px rgba(45, 122, 91, 0.3);
+.surahCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--mh-teal-400);
 }
 
-.cityCastle:selected {
-  border-color: #ffd700;
-  box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+.surahCard:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 2px;
 }
 
-.cityCastle.status-locked {
-  opacity: 0.4;
-  cursor: not-allowed;
-  background: linear-gradient(135deg, #4b5563, #374151);
+.surahActive {
+  border-color: #ffab3d;
+  background: linear-gradient(180deg, rgba(255, 171, 61, 0.22), rgba(10, 20, 46, 0.9));
+  box-shadow: 0 0 24px -8px rgba(255, 196, 107, 0.6);
 }
 
-.cityCastle.status-unlocked {
-  background: linear-gradient(135deg, #3fd1c4, #2ab7a5);
+.surahCard[data-state="mastered"] {
+  border-color: var(--mh-soft-ok);
 }
 
-.cityCastle.status-active {
-  background: linear-gradient(135deg, #60a5fa, #3b82f6);
-  box-shadow: 0 0 8px rgba(96, 165, 250, 0.4);
-}
-
-.cityCastle.status-completed {
-  background: linear-gradient(135deg, #10b981, #059669);
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
-}
-
-.castleIcon {
+.surahCard[data-state="mastered"]::after {
+  content: "✓";
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 8px;
   width: 20px;
   height: 20px;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffd700"><path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/></svg>');
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+  border-radius: 50%;
+  background: var(--mh-soft-ok);
+  color: #0b1230;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.surahCard[data-state="touched"] {
+  border-color: rgba(255, 196, 107, 0.55);
 }
 
 .surahNumber {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 16px;
-  height: 16px;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 50%;
+  font: 700 0.875rem / 1 var(--mi-font-ui);
+  color: var(--mh-teal-400);
+}
+
+.surahName {
+  font: 600 1rem / 1.5 var(--mi-font-heading);
+  color: #ffe9b5;
+}
+
+.surahAyahs {
+  font: 400 0.875rem / 1.5 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+/* ---- CTA row ---- */
+.ctaRow {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.625rem;
-  font-weight: bold;
-  color: #0b1f1a;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.completionSeal {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 12px;
-  height: 12px;
-  background: radial-gradient(circle at center, #ffd700 0%, #b8860b 100%);
-  border-radius: 50%;
-  border: 1px solid #fff;
-}
-
-.cityGround {
-  height: 140px;
-  background: linear-gradient(180deg, #0b1f1a, #050a09);
-  display: flex;
-  flex-direction: column;
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-}
-
-.groundPath {
-  height: 4px;
-  background: linear-gradient(90deg, #3fd1c4, #2ab7a5);
-  margin: 0 24px 12px;
-  border-radius: 2px;
-}
-
-.groundDetails {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 24px;
-}
-
-.journeyInfo {
-  display: flex;
-  align-items: center;
   gap: 8px;
-  font-size: 0.875rem;
-  color: var(--mh-muted);
+  min-height: var(--mh-tap);
+  padding: 0 34px;
+  border-radius: 999px;
+  border: 1px solid #ffd685;
+  background: linear-gradient(180deg, #ffd685, #ffab3d);
+  color: #1a1206;
+  font: 700 1.05rem / 1.4 var(--mi-font-ui);
+  text-decoration: none;
+  box-shadow: 0 12px 30px -12px rgba(255, 171, 61, 0.7);
+  transition: transform var(--mh-duration-fast) var(--mh-ease-standard);
 }
 
-.progressSummary {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 200px;
+.ctaBtn:hover {
+  transform: translateY(-2px);
 }
 
-.progressBar {
-  display: flex;
-  gap: 4px;
-  height: 8px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-}
-
-.progressSegment {
-  flex: 1;
-  height: 100%;
-  border-radius: 4px;
-  transition: background 0.3s ease;
-}
-
-.progressSegment:hover {
-  opacity: 0.8;
-}
-
-.segmentCompleted {
-  background: linear-gradient(90deg, #10b981, #059669);
-}
-
-.segmentLocked {
-  background: linear-gradient(90deg, #4b5563, #374151);
-}
-
-.progressText {
-  display: flex;
+.ghostBtn {
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--mh-text);
+  min-height: var(--mh-tap);
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(63, 209, 196, 0.45);
+  color: var(--mh-teal-400);
+  font: 600 0.95rem / 1.4 var(--mi-font-ui);
+  text-decoration: none;
 }
 
-.progressText span:first-child {
-  color: #10b981;
+.ghostBtn:hover {
+  background: rgba(63, 209, 196, 0.1);
 }
 
-.progressText span:last-child {
-  color: var(--mh-muted);
+.ctaBtn:focus-visible,
+.ghostBtn:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 3px;
 }
 
-/* Mobile responsive */
+.masteryNote {
+  font: 500 0.9rem / 1.5 var(--mi-font-ui);
+  color: var(--mh-dawn-300);
+}
 
-@media (max-width: 768px) {
-  .cityMap {
-    height: 280px;
+/* Shell 44px floor override -> mihrab 48px */
+.page.page :is(.surahCard, .ctaBtn, .ghostBtn) {
+  min-block-size: var(--mh-tap, 48px);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+  .surahGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  
-  .citySkyline {
-    height: 240px;
+}
+
+@media (max-width: 800px) {
+  .surahGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  
-  .partCastles {
-    gap: 4px;
-    padding: 0 8px 8px;
+
+  .arches {
+    margin-bottom: -24px;
   }
-  
-  .cityCastle {
-    width: 36px;
-    height: 36px;
+
+  .wallBlock {
+    width: 100%;
+  }
+
+  .brickLit,
+  .brickDark {
+    height: 14px;
   }
 }
 
-/* Design tokens from mihrab-tokens.css + fortress-specific extensions */
-
-.page {
-  min-height: 100vh;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 32px clamp(24px, 4vw, 48px) 96px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--mh-space-3);
-  background: var(--mh-night-950);
-}
-
-.header {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.header h1 {
-  font-size: var(--mh-type-h1);
-  color: var(--mh-text);
-  margin: 0 0 8px;
-  font-family: var(--mh-font-heading);
-}
-
-.header p {
-  color: var(--mh-muted);
-  font-size: var(--mh-type-body);
-  margin: 0;
-}
-
-.mainContent {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.castlesGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  justify-items: center;
-}
-
-.castleWrapper {
-  position: relative;
-  width: 100%;
-  max-width: 320px;
-  cursor: pointer;
-  transition: transform 0.2s var(--mh-ease), box-shadow 0.2s var(--mh-ease);
-  transform-origin: center bottom;
-}
-
-.castleWrapper:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(20, 86, 114, 0.3);
-}
-
-.castleWrapper:selected {
-  transform: scale(1.02);
-}
-
-.castleBody {
-  position: relative;
-  height: 260px;
-  width: 100%;
-  background: linear-gradient(135deg, var(--mh-teal-600), var(--mh-teal-400));
-  border-radius: 24px 24px 12px 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 16px rgba(20, 86, 114, 0.3);
-}
-
-.castleBase {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #0f3d2e, #08261a);
-  border-radius: 24px 24px 12px 12px;
-}
-
-.castleWalls {
-  position: absolute;
-  top: 40px;
-  left: 12px;
-  right: 12px;
-  height: 140px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
-}
-
-.castleTowers {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  right: 20px;
-  height: 100px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.tower {
-  width: 40px;
-  height: 100%;
-  position: relative;
-}
-
-.towerBase {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 60%;
-  background: linear-gradient(180deg, #1a5f4a, #134d3a);
-  border-radius: 8px 8px 0 0;
-}
-
-.towerMiddle {
-  position: absolute;
-  top: 20%;
-  left: 4px;
-  right: 4px;
-  height: 20%;
-  background: linear-gradient(180deg, #2d7a5b, #22644e);
-  border-radius: 4px;
-}
-
-.towerTop {
-  position: absolute;
-  top: 0;
-  left: 6px;
-  right: 6px;
-  height: 20%;
-  background: linear-gradient(180deg, #3fd1c4, #2ab7a5);
-  border-radius: 4px 4px 0 0;
-}
-
-.castleRoof {
-  position: absolute;
-  top: 0;
-  left: 12px;
-  right: 12px;
-  height: 40px;
-  background: linear-gradient(90deg, var(--mh-gold-600), var(--mh-dawn-500));
-  border-radius: 20px 20px 0 0;
-  transform: translateY(-20px);
-}
-
-.castleGate {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 80px;
-}
-
-.gateArch {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  background: linear-gradient(180deg, #d4af37, #b8860b);
-  border-radius: 30px 30px 0 0;
-}
-
-.gateKnob {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 12px;
-  height: 12px;
-  background: #ffd700;
-  border-radius: 50%;
-  box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
-}
-
-.castleInfo {
-  padding: 16px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 0 0 12px 12px;
-}
-
-.castleNumber {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: var(--mh-gold-600);
-  margin: 0 0 4px;
-}
-
-.castleName {
-  font-size: 1rem;
-  color: var(--mh-text);
-  margin: 0 0 4px;
-  font-family: var(--mh-font-ui);
-}
-
-.castleAyahs {
-  font-size: 0.875rem;
-  color: var(--mh-muted);
-  margin: 0;
-}
-
-.badge {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 32px;
-  height: 32px;
-  background: radial-gradient(circle at center, #ffd700 0%, #b8860b 100%);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #fff;
-  box-shadow: 0 4px 8px rgba(255, 215, 0, 0.4);
-  animation: badgePulse 2s infinite;
-}
-
-.badgeGlow {
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: rgba(255, 215, 0, 0.3);
-  animation: badgeGlow 2s infinite;
-}
-
-.completionRing {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 28px;
-  height: 28px;
-  border: 3px solid rgba(255, 215, 0, 0.5);
-  border-radius: 50%;
-  clip-path: inset(0% round 50%);
-}
-
-.completionRingInner {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border: 3px solid transparent;
-  border-top-color: #ffd700;
-  border-radius: 50%;
-}
-
-.reviewIndicator {
-  position: absolute;
-  bottom: -8px;
-  left: -8px;
-  width: 20px;
-  height: 20px;
-}
-
-.reviewDot {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(59, 130, 246, 0.3);
-  border-radius: 50%;
-  border: 2px solid #3b82f6;
-}
-
-.roomsContainer {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.room {
-  aspect-ratio: 1;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  font-size: 0.75rem;
-  color: var(--mh-muted);
-  transition: all 0.2s var(--mh-ease);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.room:hover {
-  background: rgba(255, 215, 0, 0.2);
-  border-color: #ffd700;
-  color: #ffd700;
-}
-
-.roomUnlocked {
-  border-color: #ffd700;
-  background: rgba(255, 215, 0, 0.1);
-}
-
-.roomActive {
-  background: rgba(59, 130, 246, 0.2);
-  border-color: #3b82f6;
-  color: #3b82f6;
-}
-
-.roomReviewed {
-  background: rgba(16, 185, 129, 0.2);
-  border-color: #10b981;
-  color: #10b981;
-}
-
-.roomStrong {
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
-}
-
-.roomWeak {
-  border-color: #fca5a5;
-  background: rgba(252, 165, 165, 0.1);
-  color: #fca5a5;
-}
-
-.roomCrack {
-  position: relative;
-}
-
-.roomCrack::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 4px;
-  height: 4px;
-  background: #fca5a5;
-  border-radius: 50%;
-  box-shadow: 0 0 4px #fca5a5;
-}
-
-.castleDetail {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 24px;
-  margin-top: 16px;
-}
-
-@keyframes badgePulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
-
-@keyframes badgeGlow {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.5; }
-}
-
-@media (max-width: 768px) {
-  .castlesGrid {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  }
-  
-  .castleDetail {
-    grid-template-columns: 1fr;
-    gap: 16px;
+@media (prefers-reduced-motion: reduce) {
+  .surahCard,
+  .ctaBtn {
+    transition: none;
   }
 }

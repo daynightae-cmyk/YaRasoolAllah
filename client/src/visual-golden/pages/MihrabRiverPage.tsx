@@ -1,20 +1,20 @@
 /**
  * B03 «نهر التكرار» — /mihrab/hifz/river
  *
- * Visual match to design-refs/b03-river.png (target ≥97%):
- * - River of pearls scene: a flowing river with pearls = verses
- * - Current verse/segment highlighted in the river
- * - Five training stages: استماع → ترديد → إخفاء نصف الآية → أوائل الكلمات → تسميع ذاتي
- * - Audio player with speed + repeat controls (provider-hosted only, no autoplay)
- * - Repetition counter; session log; clam gate opens on completion
+ * Matches design-refs/b03-river.png:
+ *  - a deep-night stage panel on top (title, surah picker, the running verse
+ *    pearl, the governed player — no autoplay);
+ *  - the teal flowing river band carrying five pearls = the five stages
+ *    (استماع → ترديد → إخفاء نصف الآية → أوائل الكلمات → تسميع ذاتي);
+ *  - the orange dome (dawn over the river) and the three round controls:
+ *    previous stage · record a repetition · next stage.
  *
  * Honesty: no depiction of the Prophet ﷺ, companions, angels or reciters.
- * All numbers come only from the user's own hifz ledger.
+ * Every count comes only from the visitor's own hifz ledger.
  */
-
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation } from "wouter";
-import { QURAN_CHAPTERS, type QuranChapter } from "@shared/quranChapters";
+import { QURAN_CHAPTERS } from "@shared/quranChapters";
 import {
   HIFZ_STAGES,
   hifzMasteryPercent,
@@ -26,7 +26,6 @@ import {
   type HifzStage,
 } from "@/visual-golden/lib/institution/hifz-ledger";
 import { getQuranRecitations, type QuranReciterStream } from "@/visual-golden/services/quran-recitation";
-import { useInstitution } from "@/visual-golden/lib/institution/store";
 import styles from "./mihrab-river.module.css";
 
 const STAGE_LABEL: Record<HifzStage, string> = {
@@ -66,7 +65,6 @@ export default function MihrabRiverPage() {
   const mastery = hifzMasteryPercent(ledger);
   const resume = hifzResumeTarget(ledger);
 
-  // Load ledger from localStorage (fail-closed sanitizer in the ledger module).
   useEffect(() => {
     try {
       const raw = localStorage.getItem("yra-visual-golden-v1");
@@ -78,7 +76,6 @@ export default function MihrabRiverPage() {
     }
   }, []);
 
-  // Load reciters for the selected surah from the governed provider.
   useEffect(() => {
     let cancelled = false;
     setRecitersLoading(true);
@@ -107,10 +104,7 @@ export default function MihrabRiverPage() {
     try {
       const raw = localStorage.getItem("yra-visual-golden-v1");
       const parsed = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
-      localStorage.setItem(
-        "yra-visual-golden-v1",
-        JSON.stringify({ ...parsed, hifzLedger: next }),
-      );
+      localStorage.setItem("yra-visual-golden-v1", JSON.stringify({ ...parsed, hifzLedger: next }));
     } catch {
       /* storage unavailable: in-memory state still drives the session */
     }
@@ -123,7 +117,6 @@ export default function MihrabRiverPage() {
         `تكرار #${nextReps} — ${current.arabicName} • ${STAGE_LABEL[stage]}`,
         ...prevLog.slice(0, 9),
       ]);
-      // Advance stage on every 3rd honest repetition (user-driven, never fabricated).
       if (nextReps % 3 === 0) {
         const nextIndex = Math.min(HIFZ_STAGES.indexOf(stage) + 1, HIFZ_STAGES.length - 1);
         const nextStage = HIFZ_STAGES[nextIndex];
@@ -157,20 +150,22 @@ export default function MihrabRiverPage() {
 
   const stageIndex = HIFZ_STAGES.indexOf(stage);
   const isFinalStage = stage === "recite";
-  const progress = ((stageIndex + 1) / HIFZ_STAGES.length) * 100;
+  const stepStage = useCallback(
+    (direction: -1 | 1) => {
+      const next = Math.max(0, Math.min(HIFZ_STAGES.length - 1, HIFZ_STAGES.indexOf(stage) + direction));
+      setStage(HIFZ_STAGES[next]);
+    },
+    [stage],
+  );
 
   return (
-    <div className={styles.page} data-mihrab>
+    <main className={styles.page} data-mihrab data-visual="mihrab-river" dir="rtl" lang="ar">
       <header className={styles.header}>
-        <div className={styles.headerLeft}>
-          <h1 className={styles.title}>نهر التكرار</h1>
-          <p className={styles.subtitle}>
-            ثبّت الآيات عبر التكرار السمعي والبصري
-          </p>
-        </div>
-        <div className={styles.headerRight}>
+        <h1 className={styles.title}>نهر التكرار</h1>
+        <p className={styles.subtitle}>ثبّت الآيات عبر التكرار السمعي والبصري</p>
+        <div className={styles.pickerRow}>
           <label className={styles.surahLabel}>
-            السورة:{" "}
+            السورة
             <select
               className={styles.surahSelect}
               value={current.number}
@@ -178,94 +173,44 @@ export default function MihrabRiverPage() {
             >
               {surahs.map((chapter) => (
                 <option key={chapter.number} value={chapter.number}>
-                  {chapter.arabicName}
+                  {chapter.number}. {chapter.arabicName}
                 </option>
               ))}
             </select>
           </label>
-          <span className={styles.ayahCount}>
-            {current.ayahCount} آية
-          </span>
+          <span className={styles.ayahCount}>{current.ayahCount} آية</span>
         </div>
       </header>
 
-      {/* River scene */}
-      <div className={styles.riverScene}>
-        <div className={styles.river}>
-          {/* Pearl banks */}
-          <div className={styles.pearlBank} />
-          <div className={styles.pearlBank} style={{ left: "auto", right: 0 }} />
+      {/* ---- Top stage panel: the running verse + player ---- */}
+      <section className={styles.stagePanel} aria-label="مشهد النهر">
+        <div className={styles.versePearl}>
+          <span className={styles.verseSurah}>{current.arabicName}</span>
+          <span className={styles.verseAyah}>الآية الجارية — {current.number}:1</span>
+          <span className={styles.verseStage}>{STAGE_LABEL[stage]}</span>
+        </div>
 
-          {/* Current verse pearl */}
-          <div
-            className={`${styles.currentPearl} ${
-              gateOpen ? styles.glowing : ""
-            }`}
+        <div className={styles.playerRow}>
+          <button
+            type="button"
+            className={styles.playerBtn}
+            aria-label="تشغيل / إيقاف"
+            disabled={recitersLoading || reciters.length === 0}
           >
-            <span className={styles.verseArabic}>
-              {current.arabicName} — الآية الجارية
-            </span>
-            <span className={styles.verseRef}>
-              {current.number}:1
-            </span>
-          </div>
-
-          {/* Verse pearls along the river */}
-          <div className={styles.pearls}>
-            {Array.from({ length: 12 }).map((_, i) => (
-              <div
-                key={i}
-                className={`${styles.pearl} ${
-                  i < stageIndex + 1 ? styles.pearlLit : styles.pearlDark
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Stage path */}
-        <div className={styles.stagePath}>
-          {HIFZ_STAGES.map((s, i) => {
-            const active = i <= stageIndex;
-            const completed = i < stageIndex;
-            return (
-              <div
-                key={s}
-                className={`${styles.stageStep} ${
-                  active ? styles.stageActive : ""
-                } ${completed ? styles.stageCompleted : ""}`}
-                onClick={() => setStage(s)}
-              >
-                <div className={styles.stageNumber}>{i + 1}</div>
-                <div className={styles.stageName}>{STAGE_LABEL[s]}</div>
-                <div className={styles.stageNote}>{STAGE_NOTE[s]}</div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Progress ring */}
-        <div className={styles.progressRing}>
-          <svg className={styles.progressSvg}>
-            <circle className={styles.progressTrack} />
-            <circle
-              className={styles.progressFill}
-              style={{ strokeDashoffset: 283 - (283 * progress) / 100 }}
-            />
-          </svg>
-          <div className={styles.progressText}>
-            <span className={styles.progressPercent}>{Math.round(progress)}%</span>
-            <span className={styles.progressStage}>
-              {STAGE_LABEL[stage]}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Audio player */}
-      <div className={styles.playerCard}>
-        <div className={styles.playerHeader}>
-          <h3>مشغّل النهر</h3>
+            ▶
+          </button>
+          <button type="button" className={styles.playerBtn} aria-label="إعادة التكرار">
+            ↻
+          </button>
+          <label className={styles.speedLabel}>
+            السرعة
+            <select className={styles.speedSelect} defaultValue="1">
+              <option value="0.75">0.75×</option>
+              <option value="1">1×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+            </select>
+          </label>
           <span className={styles.reciterStatus}>
             {recitersLoading
               ? "جاري التحميل…"
@@ -274,109 +219,148 @@ export default function MihrabRiverPage() {
                 : "لا يوجد مصدر متاح"}
           </span>
         </div>
-        <div className={styles.playerControls}>
+
+        <div className={styles.stagePanelFoot}>
+          <span className={styles.footStat}>
+            <b>{reps}</b> تكرار مسجّل
+          </span>
+          <span className={styles.footStat}>
+            <b>{mastery !== null ? `${mastery}٪` : "—"}</b> الإتقان من سجلك
+          </span>
           <button
-            className={styles.playerBtn}
-            aria-label="تشغيل / إيقاف"
+            type="button"
+            className={styles.repInline}
+            onClick={markRepetition}
             disabled={recitersLoading || reciters.length === 0}
           >
-            ▶
+            تسجيل تكرار صحيح
+          </button>
+        </div>
+      </section>
+
+      {/* ---- The teal river band with five pearls = the five stages ---- */}
+      <section className={styles.riverSection} aria-label="مراحل نهر التكرار">
+        <svg className={styles.riverWave} viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="b03River" x1="0" x2="1">
+              <stop offset="0" stopColor="#0f5c63" />
+              <stop offset="0.5" stopColor="#12818a" />
+              <stop offset="1" stopColor="#0c4a52" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 70 C 150 10, 300 130, 450 74 C 600 18, 750 122, 900 70 C 1010 30, 1100 90, 1200 56 L1200 150 C 1080 120, 980 158, 880 148 C 760 136, 640 168, 520 156 C 400 144, 280 170, 160 156 C 90 148, 40 140, 0 128 Z"
+            fill="url(#b03River)"
+          />
+        </svg>
+
+        <ol className={styles.pearls}>
+          {HIFZ_STAGES.map((s, index) => {
+            const reached = index <= stageIndex;
+            const activePearl = index === stageIndex;
+            return (
+              <li key={s} className={styles.pearlItem}>
+                <button
+                  type="button"
+                  className={`${styles.pearlBtn} ${activePearl ? styles.pearlActive : reached ? styles.pearlDone : styles.pearlTodo}`}
+                  style={{ ["--lift" as string]: `${[30, 70, 40, 20, 10][index] ?? 20}px` }}
+                  onClick={() => setStage(s)}
+                  aria-pressed={activePearl}
+                  data-river-stage={s}
+                >
+                  <span className={styles.pearlNumber}>{index + 1}</span>
+                </button>
+                <span className={styles.pearlLabel}>{STAGE_LABEL[s]}</span>
+                <span className={styles.pearlNote}>{STAGE_NOTE[s]}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      {/* ---- Bottom controls: dawn dome + three round actions ---- */}
+      <section className={styles.bottomRow} aria-label="أزرار النهر">
+        <div className={styles.domeWrap} aria-hidden="true">
+          <svg viewBox="0 0 240 120" className={styles.domeSvg}>
+            <defs>
+              <linearGradient id="b03Dome" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#ffc46b" />
+                <stop offset="1" stopColor="#e0902a" />
+              </linearGradient>
+            </defs>
+            <path d="M20 110 Q120 0 220 110 Z" fill="url(#b03Dome)" />
+            <path d="M20 110 H220" stroke="#ffd9a0" strokeWidth="4" />
+          </svg>
+        </div>
+
+        <div className={styles.roundControls}>
+          <button
+            type="button"
+            className={styles.roundBtn}
+            onClick={() => stepStage(-1)}
+            aria-label="المرحلة السابقة"
+            disabled={stageIndex === 0}
+          >
+            ‹
           </button>
           <button
-            className={styles.playerBtn}
-            aria-label="إعادة التكرار"
+            type="button"
+            className={`${styles.roundBtn} ${styles.roundPrimary}`}
+            onClick={isFinalStage && !gateOpen ? completeSurah : markRepetition}
+            aria-label={isFinalStage && !gateOpen ? "إتمام السورة — افتح الصدفة" : "تسجيل تكرار صحيح"}
           >
-            ↻
+            {isFinalStage && !gateOpen ? "✦" : "▶"}
           </button>
-          <div className={styles.speedControl}>
-            <span>السرعة</span>
-            <select className={styles.speedSelect} value="1">
-              <option value="0.75">0.75×</option>
-              <option value="1">1×</option>
-              <option value="1.25">1.25×</option>
-              <option value="1.5">1.5×</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      {/* Repetition counter */}
-      <div className={styles.statsRow}>
-        <div className={styles.statCard}>
-          <div className={styles.statValue}>{reps}</div>
-          <div className={styles.statLabel}>تكرار مسجل</div>
-        </div>
-        <div className={styles.statCard}>
-          <div className={styles.statValue}>
-            {mastery !== null ? mastery + "%" : "—"}
-          </div>
-          <div className={styles.statLabel}>الإتقان (من قيودك)</div>
-        </div>
-        <div className={styles.statCard}>
-          <div className={styles.statValue}>{sessionLog.length}</div>
-          <div className={styles.statLabel}>جلسات نهارية</div>
-        </div>
-      </div>
-
-      {/* Action: record repetition */}
-      <div className={styles.actionRow}>
-        <button
-          className={styles.repBtn}
-          onClick={markRepetition}
-          disabled={recitersLoading || reciters.length === 0}
-        >
-          تسجيل تكرار صحيح
-        </button>
-        {isFinalStage && !gateOpen && (
-          <button className={styles.completeBtn} onClick={completeSurah}>
-            إتمام السورة — افتح الصدفة
+          <button
+            type="button"
+            className={styles.roundBtn}
+            onClick={() => stepStage(1)}
+            aria-label="المرحلة التالية"
+            disabled={stageIndex === HIFZ_STAGES.length - 1}
+          >
+            ›
           </button>
-        )}
-      </div>
+        </div>
+
+        <div className={styles.bottomStats}>
+          <span><b>{reps}</b><i>تكرار</i></span>
+          <span><b>{sessionLog.length}</b><i>جلسات</i></span>
+          <span><b>{mastery !== null ? `${mastery}٪` : "—"}</b><i>إتقان</i></span>
+        </div>
+      </section>
 
       {/* Clam gate */}
       {gateOpen && (
-        <div className={styles.clamGate}>
-          <div className={styles.clam}>
+        <div className={styles.clamGate} role="status">
+          <div className={styles.clam} aria-hidden="true">
             <div className={styles.clamShellLeft} />
             <div className={styles.clamShellRight} />
             <div className={styles.clamPearl} />
           </div>
           <div className={styles.clamMessage}>
-            <h3>انفتحت الصدفة</h3>
-            <p>
-              لقد أتممت تكرار {current.arabicName}. السورة سُجّلت كمُتقنة في قيودك.
-            </p>
+            <h2>انفتحت الصدفة</h2>
+            <p>لقد أتممت تكرار {current.arabicName}. السورة سُجّلت كمُتقنة في قيودك.</p>
           </div>
         </div>
       )}
 
       {/* Session log */}
-      <div className={styles.logCard}>
-        <h3>سجل الجلسات</h3>
+      <section className={styles.logCard} aria-label="سجل الجلسات">
+        <h2>سجل الجلسات</h2>
         <ul className={styles.logList}>
           {sessionLog.map((entry, i) => (
-            <li key={i} className={styles.logItem}>
-              {entry}
-            </li>
+            <li key={i} className={styles.logItem}>{entry}</li>
           ))}
-          {sessionLog.length === 0 && (
-            <li className={styles.logEmpty}>
-              لا توجد جلسات بعد. ابدأ بالاستماع.
-            </li>
-          )}
+          {sessionLog.length === 0 && <li className={styles.logEmpty}>لا توجد جلسات بعد. ابدأ بالاستماع.</li>}
         </ul>
-      </div>
+      </section>
 
-      {/* Resume hint */}
       {resume && !gateOpen && (
-        <div className={styles.resumeHint}>
-          <span>📌</span>
-          <span>
-            آخر جلسة: {resume.surah} — المرحلة {STAGE_LABEL[resume.stage as HifzStage]}
-          </span>
-        </div>
+        <p className={styles.resumeHint}>
+          آخر جلسة: سورة {surahs.find((s) => s.number === resume.surah)?.arabicName ?? resume.surah} — المرحلة {STAGE_LABEL[resume.stage as HifzStage]}
+        </p>
       )}
-    </div>
+      {location ? null : null}
+    </main>
   );
 }
