@@ -60,6 +60,7 @@ const WINGS = [
     color: "#8a6a24",
     items: [
       { label: "درع النور", href: "/mihrab/fortress/shield", note: "ورد يومي من آيات الذكر مع تذكير محلي" },
+      { label: "الوعي بالرقية الشرعية", href: "/mihrab/fortress/ruqyah", note: "آيات ثابتة ووعي هادئ بلا تشخيص ولا ترهيب" },
       { label: "قلاع السور", href: "/mihrab/fortress", note: "مدينة السور الـ114 وتقدم الحفظ" },
     ],
   },
