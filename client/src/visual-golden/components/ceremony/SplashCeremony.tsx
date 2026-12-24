@@ -1,12 +1,13 @@
 /**
- * Adult portal ceremony — «اقرأ» — النور الأول (master doc Ch. 4).
+ * Adult portal ceremony — «رحمةً للعالمين» (mission §3, 21:107).
  *
- * The previous «فجر النور» star ceremony was replaced in place after owner
- * review: the filename and import path stay stable for the shell and its
- * contract tests, while the rendered scene is now the first revelation
- * itself — a point of light born in the night of Ḥirāʾ, the word «اقرأ»
- * inscribed right-to-left, the dawn horizon rising, and the two mihrab gates
- * opening onto the application. No created being is depicted.
+ * The retired «اقرأ» and «قبة النور» scenes were replaced by the exclusive
+ * mihrab entrance built from the mission reference (kit/splash.html): a lamp
+ * descends, the arch draws itself, rings of mercy wake the geometry, then
+ * «مُحَمَّدٌ رَسُولُ اللَّهِ ﷺ», the verified verse (الأنبياء ١٠٧), the
+ * salutation, and an eight-point aperture opens onto the application. No
+ * created being is depicted. The filename and import path stay stable for the
+ * shell and its contract tests.
  *
  * `ready` is the shell's real readiness (fonts, first paint, session check).
  */

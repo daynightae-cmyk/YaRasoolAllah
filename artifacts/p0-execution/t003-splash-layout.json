@@ -1,0 +1,1133 @@
+{
+  "at": "2026-12-24T06:14:44.854Z",
+  "runs": [
+    {
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "phase": "night",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 543.484375,
+            "y": 514.109375,
+            "width": 353.046875,
+            "height": 116,
+            "top": 514.109375,
+            "right": 896.53125,
+            "bottom": 630.109375,
+            "left": 543.484375
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 535.203125,
+            "y": 642.703125,
+            "width": 369.609375,
+            "height": 96.296875,
+            "top": 642.703125,
+            "right": 904.8125,
+            "bottom": 739,
+            "left": 535.203125
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 629.859375,
+            "y": 751.59375,
+            "width": 180.296875,
+            "height": 54.40625,
+            "top": 751.59375,
+            "right": 810.15625,
+            "bottom": 806,
+            "left": 629.859375
+          }
+        }
+      ],
+      "visibleBeats": [],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 880
+      }
+    },
+    {
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "phase": "arch",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 543.484375,
+            "y": 514.109375,
+            "width": 353.046875,
+            "height": 116,
+            "top": 514.109375,
+            "right": 896.53125,
+            "bottom": 630.109375,
+            "left": 543.484375
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 535.203125,
+            "y": 642.703125,
+            "width": 369.609375,
+            "height": 96.296875,
+            "top": 642.703125,
+            "right": 904.8125,
+            "bottom": 739,
+            "left": 535.203125
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 629.859375,
+            "y": 751.59375,
+            "width": 180.296875,
+            "height": 54.40625,
+            "top": 751.59375,
+            "right": 810.15625,
+            "bottom": 806,
+            "left": 629.859375
+          }
+        }
+      ],
+      "visibleBeats": [],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 880
+      }
+    },
+    {
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "phase": "arch",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 543.484375,
+            "y": 514.109375,
+            "width": 353.046875,
+            "height": 116,
+            "top": 514.109375,
+            "right": 896.53125,
+            "bottom": 630.109375,
+            "left": 543.484375
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 535.203125,
+            "y": 642.703125,
+            "width": 369.609375,
+            "height": 96.296875,
+            "top": 642.703125,
+            "right": 904.8125,
+            "bottom": 739,
+            "left": 535.203125
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 629.859375,
+            "y": 751.59375,
+            "width": 180.296875,
+            "height": 54.40625,
+            "top": 751.59375,
+            "right": 810.15625,
+            "bottom": 806,
+            "left": 629.859375
+          }
+        }
+      ],
+      "visibleBeats": [],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 880
+      }
+    },
+    {
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "phase": "mercy",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 543.484375,
+            "y": 514.109375,
+            "width": 353.046875,
+            "height": 116,
+            "top": 514.109375,
+            "right": 896.53125,
+            "bottom": 630.109375,
+            "left": 543.484375
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 535.203125,
+            "y": 642.703125,
+            "width": 369.609375,
+            "height": 96.296875,
+            "top": 642.703125,
+            "right": 904.8125,
+            "bottom": 739,
+            "left": 535.203125
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 629.859375,
+            "y": 751.59375,
+            "width": 180.296875,
+            "height": 54.40625,
+            "top": 751.59375,
+            "right": 810.15625,
+            "bottom": 806,
+            "left": 629.859375
+          }
+        }
+      ],
+      "visibleBeats": [],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 880
+      }
+    },
+    {
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "phase": "name",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": null,
+          "opacity": 0.0455705,
+          "rect": {
+            "x": 543.484375,
+            "y": 513.613037109375,
+            "width": 353.046875,
+            "height": 116,
+            "top": 513.613037109375,
+            "right": 896.53125,
+            "bottom": 629.613037109375,
+            "left": 543.484375
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 535.203125,
+            "y": 642.703125,
+            "width": 369.609375,
+            "height": 96.296875,
+            "top": 642.703125,
+            "right": 904.8125,
+            "bottom": 739,
+            "left": 535.203125
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 629.859375,
+            "y": 751.59375,
+            "width": 180.296875,
+            "height": 54.40625,
+            "top": 751.59375,
+            "right": 810.15625,
+            "bottom": 806,
+            "left": 629.859375
+          }
+        }
+      ],
+      "visibleBeats": [],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 880
+      }
+    },
+    {
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "phase": "verse",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": null,
+          "opacity": 0.999046,
+          "rect": {
+            "x": 543.484375,
+            "y": 500.4256896972656,
+            "width": 353.046875,
+            "height": 115.99996948242188,
+            "top": 500.4256896972656,
+            "right": 896.53125,
+            "bottom": 616.4256591796875,
+            "left": 543.484375
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": null,
+          "opacity": 0.0574789,
+          "rect": {
+            "x": 535.203125,
+            "y": 642.0821533203125,
+            "width": 369.609375,
+            "height": 96.296875,
+            "top": 642.0821533203125,
+            "right": 904.8125,
+            "bottom": 738.3790283203125,
+            "left": 535.203125
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 629.859375,
+            "y": 751.59375,
+            "width": 180.296875,
+            "height": 54.40625,
+            "top": 751.59375,
+            "right": 810.15625,
+            "bottom": 806,
+            "left": 629.859375
+          }
+        }
+      ],
+      "visibleBeats": [
+        "H1",
+        "P"
+      ],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 880
+      }
+    },
+    {
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "phase": "salat",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "top": 0,
+        "right": 1440,
+        "bottom": 900,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": null,
+          "opacity": 1,
+          "rect": {
+            "x": 543.484375,
+            "y": 500.109375,
+            "width": 353.046875,
+            "height": 116,
+            "top": 500.109375,
+            "right": 896.53125,
+            "bottom": 616.109375,
+            "left": 543.484375
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": null,
+          "opacity": 1,
+          "rect": {
+            "x": 535.203125,
+            "y": 628.8643188476562,
+            "width": 369.609375,
+            "height": 96.296875,
+            "top": 628.8643188476562,
+            "right": 904.8125,
+            "bottom": 725.1611938476562,
+            "left": 535.203125
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": null,
+          "opacity": 0.0349231,
+          "rect": {
+            "x": 629.859375,
+            "y": 751.2098388671875,
+            "width": 180.296875,
+            "height": 54.40625,
+            "top": 751.2098388671875,
+            "right": 810.15625,
+            "bottom": 805.6160888671875,
+            "left": 629.859375
+          }
+        }
+      ],
+      "visibleBeats": [
+        "H1",
+        "P"
+      ],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 880
+      }
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "phase": "lamp",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 115.140625,
+            "y": 577.78125,
+            "width": 159.734375,
+            "height": 52,
+            "top": 577.78125,
+            "right": 274.875,
+            "bottom": 629.78125,
+            "left": 115.140625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 80.5625,
+            "y": 641.59375,
+            "width": 228.890625,
+            "height": 68.140625,
+            "top": 641.59375,
+            "right": 309.453125,
+            "bottom": 709.734375,
+            "left": 80.5625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 136.6875,
+            "y": 721.546875,
+            "width": 116.65625,
+            "height": 35.1875,
+            "top": 721.546875,
+            "right": 253.34375,
+            "bottom": 756.734375,
+            "left": 136.6875
+          }
+        }
+      ],
+      "visibleBeats": [],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 824
+      }
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "phase": "lamp",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 115.140625,
+            "y": 577.78125,
+            "width": 159.734375,
+            "height": 52,
+            "top": 577.78125,
+            "right": 274.875,
+            "bottom": 629.78125,
+            "left": 115.140625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 80.5625,
+            "y": 641.59375,
+            "width": 228.890625,
+            "height": 68.140625,
+            "top": 641.59375,
+            "right": 309.453125,
+            "bottom": 709.734375,
+            "left": 80.5625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 136.6875,
+            "y": 721.546875,
+            "width": 116.65625,
+            "height": 35.1875,
+            "top": 721.546875,
+            "right": 253.34375,
+            "bottom": 756.734375,
+            "left": 136.6875
+          }
+        }
+      ],
+      "visibleBeats": [],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 824
+      }
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "phase": "arch",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 115.140625,
+            "y": 577.78125,
+            "width": 159.734375,
+            "height": 52,
+            "top": 577.78125,
+            "right": 274.875,
+            "bottom": 629.78125,
+            "left": 115.140625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 80.5625,
+            "y": 641.59375,
+            "width": 228.890625,
+            "height": 68.140625,
+            "top": 641.59375,
+            "right": 309.453125,
+            "bottom": 709.734375,
+            "left": 80.5625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 136.6875,
+            "y": 721.546875,
+            "width": 116.65625,
+            "height": 35.1875,
+            "top": 721.546875,
+            "right": 253.34375,
+            "bottom": 756.734375,
+            "left": 136.6875
+          }
+        }
+      ],
+      "visibleBeats": [],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 824
+      }
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "phase": "mercy",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 115.140625,
+            "y": 577.78125,
+            "width": 159.734375,
+            "height": 52,
+            "top": 577.78125,
+            "right": 274.875,
+            "bottom": 629.78125,
+            "left": 115.140625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 80.5625,
+            "y": 641.59375,
+            "width": 228.890625,
+            "height": 68.140625,
+            "top": 641.59375,
+            "right": 309.453125,
+            "bottom": 709.734375,
+            "left": 80.5625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 136.6875,
+            "y": 721.546875,
+            "width": 116.65625,
+            "height": 35.1875,
+            "top": 721.546875,
+            "right": 253.34375,
+            "bottom": 756.734375,
+            "left": 136.6875
+          }
+        }
+      ],
+      "visibleBeats": [],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 824
+      }
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "phase": "name",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": null,
+          "opacity": 0.156437,
+          "rect": {
+            "x": 115.140625,
+            "y": 576.1351928710938,
+            "width": 159.734375,
+            "height": 52,
+            "top": 576.1351928710938,
+            "right": 274.875,
+            "bottom": 628.1351928710938,
+            "left": 115.140625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 80.5625,
+            "y": 641.59375,
+            "width": 228.890625,
+            "height": 68.140625,
+            "top": 641.59375,
+            "right": 309.453125,
+            "bottom": 709.734375,
+            "left": 80.5625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 136.6875,
+            "y": 721.546875,
+            "width": 116.65625,
+            "height": 35.1875,
+            "top": 721.546875,
+            "right": 253.34375,
+            "bottom": 756.734375,
+            "left": 136.6875
+          }
+        }
+      ],
+      "visibleBeats": [
+        "H1"
+      ],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 824
+      }
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "phase": "verse",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": null,
+          "opacity": 0.997831,
+          "rect": {
+            "x": 115.140625,
+            "y": 564.1624145507812,
+            "width": 159.734375,
+            "height": 52,
+            "top": 564.1624145507812,
+            "right": 274.875,
+            "bottom": 616.1624145507812,
+            "left": 115.140625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": null,
+          "opacity": 0.0455752,
+          "rect": {
+            "x": 80.5625,
+            "y": 641.0973510742188,
+            "width": 228.890625,
+            "height": 68.140625,
+            "top": 641.0973510742188,
+            "right": 309.453125,
+            "bottom": 709.2379760742188,
+            "left": 80.5625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0,
+          "rect": {
+            "x": 136.6875,
+            "y": 721.546875,
+            "width": 116.65625,
+            "height": 35.1875,
+            "top": 721.546875,
+            "right": 253.34375,
+            "bottom": 756.734375,
+            "left": 136.6875
+          }
+        }
+      ],
+      "visibleBeats": [
+        "H1"
+      ],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 824
+      }
+    },
+    {
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "phase": "salat",
+      "svgPreserve": "xMidYMid meet",
+      "svgBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "fits": true,
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": null,
+          "opacity": 1,
+          "rect": {
+            "x": 115.140625,
+            "y": 563.78125,
+            "width": 159.734375,
+            "height": 52,
+            "top": 563.78125,
+            "right": 274.875,
+            "bottom": 615.78125,
+            "left": 115.140625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": null,
+          "opacity": 1,
+          "rect": {
+            "x": 80.5625,
+            "y": 627.6822509765625,
+            "width": 228.890625,
+            "height": 68.140625,
+            "top": 627.6822509765625,
+            "right": 309.453125,
+            "bottom": 695.8228759765625,
+            "left": 80.5625
+          }
+        },
+        {
+          "tag": "P",
+          "ariaHidden": null,
+          "opacity": 0.0456152,
+          "rect": {
+            "x": 136.6875,
+            "y": 721.0501098632812,
+            "width": 116.65625,
+            "height": 35.1875,
+            "top": 721.0501098632812,
+            "right": 253.34375,
+            "bottom": 756.2376098632812,
+            "left": 136.6875
+          }
+        }
+      ],
+      "visibleBeats": [
+        "H1",
+        "P"
+      ],
+      "overlaps": {
+        "nameVerse": false,
+        "verseSalat": false,
+        "nameSalat": false,
+        "textSkip": false
+      },
+      "skipRect": {
+        "w": 73.296875,
+        "h": 48,
+        "bottom": 824
+      }
+    },
+    {
+      "viewport": "desktop",
+      "check": "first-frame-a11y",
+      "phase": "night",
+      "beats": [
+        {
+          "tag": "H1",
+          "ariaHidden": "true",
+          "opacity": 0
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0
+        },
+        {
+          "tag": "P",
+          "ariaHidden": "true",
+          "opacity": 0
+        }
+      ],
+      "skipFocusable": true
+    }
+  ]
+}

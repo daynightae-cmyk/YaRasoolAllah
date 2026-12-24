@@ -25,21 +25,25 @@ import styles from "./mihrab-splash.module.css";
 
 type Phase = "night" | "lamp" | "arch" | "mercy" | "name" | "verse" | "salat" | "aperture";
 
-/** Natural beats of the full ceremony in ms (ends ≈13s). */
+/** Natural beats of the full ceremony in ms (ends inside the ≤13s budget). */
 const STEPS: { phase: Phase; at: number }[] = [
-  { phase: "lamp", at: 600 },
-  { phase: "arch", at: 1600 },
-  { phase: "mercy", at: 4200 },
-  { phase: "name", at: 5600 },
-  { phase: "verse", at: 7400 },
-  { phase: "salat", at: 9200 },
+  { phase: "lamp", at: 500 },
+  { phase: "arch", at: 1400 },
+  { phase: "mercy", at: 3400 },
+  { phase: "name", at: 4600 },
+  { phase: "verse", at: 6000 },
+  { phase: "salat", at: 7600 },
 ];
-/** The aperture opens on the last beat of the slow version. */
-const APERTURE_AT = 11800;
-/** Dissolve hold once the aperture starts and the app is ready. */
-const OPEN_HOLD_MS = 1300;
-/** Short version after the first visit (once per session). */
-const QUICK_APERTURE_AT = 1900;
+/** The aperture opens on the last beat of the slow version (9300 + 1200 = 10.5s after mount). */
+const APERTURE_AT = 9300;
+/** Eight-point aperture dissolve — starts only once the app is genuinely ready. */
+const DISSOLVE_MS = 1200;
+/** Dissolve hold / readiness fallback once the aperture starts and the app is ready. */
+const OPEN_HOLD_MS = 1200;
+/** Short version after the first visit (replays): 500 + 600 = 1.1s after mount. */
+const QUICK_APERTURE_AT = 500;
+/** Dissolve of the short version. */
+const QUICK_HOLD_MS = 600;
 /** A slower app keeps the lamp breathing; after this long show a hint. */
 const SLOW_READY_MS = 4000;
 
@@ -134,11 +138,12 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
   // until then, and a slow arrival says so honestly after 4s.
   useEffect(() => {
     if (reduced || !apertureOpen || !ready) return;
-    doneTimer.current = window.setTimeout(finish, OPEN_HOLD_MS);
+    const holdMs = firstVisit ? OPEN_HOLD_MS : QUICK_HOLD_MS;
+    doneTimer.current = window.setTimeout(finish, holdMs);
     return () => {
       if (doneTimer.current !== null) window.clearTimeout(doneTimer.current);
     };
-  }, [apertureOpen, ready, reduced, finish]);
+  }, [apertureOpen, ready, reduced, finish, firstVisit]);
 
   useEffect(() => {
     if (reduced || ready || !apertureOpen) {
@@ -149,13 +154,16 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
     return () => window.clearTimeout(timer);
   }, [ready, apertureOpen, reduced]);
 
-  // The eight-point aperture dissolve (kit clip-path technique, 1.6s).
+  // The eight-point aperture dissolve (kit clip-path technique). It starts
+  // only when the app is genuinely ready — readiness is never faked — and
+  // uses the short dissolve for the replay version.
   useEffect(() => {
-    if (!apertureOpen || reduced) return;
+    if (!apertureOpen || reduced || !ready) return;
+    const duration = firstVisit ? DISSOLVE_MS : QUICK_HOLD_MS;
     let frame = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const progress = clamp01((now - start) / 1600);
+      const progress = clamp01((now - start) / duration);
       setOutset(progress);
       if (progress >= 1) {
         finish();
@@ -165,7 +173,7 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [apertureOpen, reduced, finish]);
+  }, [apertureOpen, reduced, ready, firstVisit, finish]);
 
   // Reduced motion: a calm static frame, a short fade, then the page.
   useEffect(() => {
@@ -240,7 +248,7 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
           ref={svgRef}
           className={styles.art}
           viewBox="0 0 390 844"
-          preserveAspectRatio="xMidYMid slice"
+          preserveAspectRatio="xMidYMid meet"
           aria-hidden="true"
         >
           <defs>
@@ -341,16 +349,27 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
 
         {/* Text beats live in the DOM for real Arabic typography. The words
             sit at the bottom of the niche, above the skip control, so the
-            geometry reads as a frame and the text stays legible over it. */}
+            geometry reads as a frame and the text stays legible over it.
+            Only the active beat is exposed to assistive tech (T-003, SPL-05):
+            the whole script is not read aloud on the first frame. */}
         <div className={styles.words}>
-          <h1 className={`${styles.name} ${nameShown ? styles.on : ""}`}>
+          <h1
+            className={`${styles.name} ${nameShown ? styles.on : ""}`}
+            aria-hidden={nameShown ? undefined : true}
+          >
             مُحمَّدٌ رسولُ الله <span className={styles.sallalla}>ﷺ</span>
           </h1>
-          <p className={`${styles.verse} ${verseShown ? styles.on : ""}`}>
+          <p
+            className={`${styles.verse} ${verseShown ? styles.on : ""}`}
+            aria-hidden={verseShown ? undefined : true}
+          >
             ﴿ {MERCY_VERSE} ﴾
             <small>{VERSE_REFERENCE}</small>
           </p>
-          <p className={`${styles.salat} ${salatShown ? styles.on : ""}`}>
+          <p
+            className={`${styles.salat} ${salatShown ? styles.on : ""}`}
+            aria-hidden={salatShown ? undefined : true}
+          >
             اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ
           </p>
         </div>

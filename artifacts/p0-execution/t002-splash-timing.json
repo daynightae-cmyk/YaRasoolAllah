@@ -1,0 +1,102 @@
+{
+  "at": "2026-12-24T06:06:20.162Z",
+  "base": "http://127.0.0.1:3039",
+  "runs": [
+    {
+      "name": "first-desktop",
+      "appeared": true,
+      "errors": [],
+      "ok": true,
+      "limitMs": "11000-13000",
+      "relGone": 10495,
+      "mountAt": 1049,
+      "first": {
+        "phase": "night",
+        "visit": "first",
+        "skip": true,
+        "skipVisible": true,
+        "focusable": true,
+        "loaderVisible": false,
+        "otherDialogs": 0,
+        "ceremonyAriaHidden": null,
+        "beats": []
+      },
+      "loaderDuring": false,
+      "othersDuring": false,
+      "goneAt": 11544,
+      "errorsCount": 0
+    },
+    {
+      "name": "first-mobile",
+      "appeared": true,
+      "errors": [],
+      "ok": true,
+      "limitMs": "11000-13000",
+      "relGone": 10817,
+      "mountAt": 825,
+      "first": {
+        "phase": "night",
+        "visit": "first",
+        "skip": true,
+        "skipVisible": true,
+        "focusable": true,
+        "loaderVisible": false,
+        "otherDialogs": 0,
+        "ceremonyAriaHidden": null,
+        "beats": []
+      },
+      "loaderDuring": false,
+      "othersDuring": false,
+      "goneAt": 11642,
+      "errorsCount": 0
+    },
+    {
+      "name": "short-mobile",
+      "appeared": true,
+      "errors": [],
+      "ok": true,
+      "limitMs": 2500,
+      "relGone": 1608,
+      "mountAt": 883,
+      "first": {
+        "phase": "night",
+        "visit": "return",
+        "skip": true,
+        "skipVisible": true,
+        "focusable": true,
+        "loaderVisible": false,
+        "otherDialogs": 0,
+        "ceremonyAriaHidden": null,
+        "beats": []
+      },
+      "loaderDuring": false,
+      "othersDuring": false,
+      "goneAt": 2491,
+      "errorsCount": 0
+    },
+    {
+      "name": "reduced-motion",
+      "appeared": true,
+      "errors": [],
+      "ok": true,
+      "limitMs": 1500,
+      "relGone": 458,
+      "mountAt": 1680,
+      "first": {
+        "phase": "static",
+        "visit": "first",
+        "skip": true,
+        "skipVisible": true,
+        "focusable": true,
+        "loaderVisible": false,
+        "otherDialogs": 0,
+        "ceremonyAriaHidden": null,
+        "beats": []
+      },
+      "loaderDuring": false,
+      "othersDuring": false,
+      "goneAt": 2138,
+      "errorsCount": 0
+    }
+  ]
+}

@@ -106,3 +106,25 @@
 - `npm run build` → exit 0
 
 ### الحالة: VERIFIED (SPL-01 مغلق؛ SPL-02/03/04/05/06 في T-002/T-003)
+
+---
+
+## تقرير P0/T-002 + T-003 (24 ديسمبر 2026)
+
+### ما تم
+- `MihrabSplash.tsx`: ضبط الإيقاع داخل ميزانية ≤13s — `STEPS` (lamp@500، arch@1400، mercy@3400، name@4600، verse@6000، salat@7600)، `APERTURE_AT=9300`، `DISSOLVE_MS=1200`، `OPEN_HOLD_MS=1200`؛ النسخة القصيرة `QUICK_APERTURE_AT=500` + `QUICK_HOLD_MS=600`. الإغلاق لا يبدأ إلا عند الجاهزية الحقيقية (`ready`).
+- `App.tsx`: منع تكديس `MigrationLoader` فوق السبلاش (`!booted && !arrival.active`، وعند وجود احتفال يُعلَّم البوت منتهيًا) — SPL-04.
+- `MihrabSplash.tsx`: `preserveAspectRatio="xMidYMid meet"` بلا قصّ على 1440×900 (كان `slice`) + عناصر المرحلة غير النشطة `aria-hidden` (SPL-05) + تحديث docstring «رحمة للعالمين» 21:107 في `SplashCeremony.tsx` (SPL-06).
+- tests: تحديث `mihrab-splash-loader-contract.test.ts` للثوابت الجديدة؛ `scripts/verify-splash-timing.mjs` (بوابة Playwright دائمة للزمن/التكديس/الإتاحة).
+
+### الأدلة
+- `artifacts/p0-execution/t002-splash-timing.json`: first-desktop goneAt=11.5s، first-mobile=11.6s (داخل 11–13s)، short=2.49s من بدء التنقل (1.6s من التركيب)، reduced-motion=0.46s من التركيب، loaderDuring=false، othersDuring=false، تخطَّ مرئي وقابل للتركيز، 0 أخطاء.
+- `artifacts/p0-execution/t003-splash-layout.json` + 14 لقطة `t003-{desktop,mobile}-{night..salat}.png`: SVG يتسع للعرضين (fits=true)، preserveAspectRatio=`xMidYMid meet`، 0 تداخل بين الآية/المرجع/الدعاء/ﷺ/زر التخطي، المرحلة الأولى تُخفي كل النصوص عن قارئ الشاشة (aria-hidden=true).
+
+### الأوامر
+- `npm run check` → exit 0
+- `npx tsx --test scripts/mihrab-splash-loader-contract.test.ts scripts/kids-worlds-splash-loader.test.ts scripts/access-portal-contract.test.ts scripts/arrival-store.test.ts scripts/a11y-shell-contract.test.ts scripts/home-gateway.test.ts` → exit 0 (60/60)
+- `node scripts/verify-splash-timing.mjs` → exit 0 (PASS ×4)
+- `node D:\Temp\opencode\yra-p0\t003-splash-layout.mjs` → exit 0 (layout-gate PASS, 15 runs)
+
+### الحالة: VERIFIED (SPL-02، SPL-03، SPL-04، SPL-05، SPL-06 مغلقة)

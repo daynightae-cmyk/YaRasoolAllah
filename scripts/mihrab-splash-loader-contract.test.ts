@@ -50,11 +50,14 @@ describe("Mihrab splash «رحمةً للعالمين» — Mercy to the Worlds"
   });
 
   it("plays the full ceremony first and the 2.5s version afterwards", () => {
-    // First visit: the slow beats run to ≈13s (aperture at 11.8s + hold).
-    assert.match(splash, /const APERTURE_AT = 11800;/);
-    assert.match(splash, /const OPEN_HOLD_MS = 1300;/);
+    // T-002: first visit stays inside the ≤13s budget (aperture at 9.3s +
+    // 1.2s dissolve + real readiness). Replays finish in ~1.1s.
+    assert.match(splash, /const APERTURE_AT = 9300;/);
+    assert.match(splash, /const OPEN_HOLD_MS = 1200;/);
+    assert.match(splash, /const DISSOLVE_MS = 1200;/);
     // Afterwards: one short version per session, gated by `yra-splash`.
-    assert.match(splash, /const QUICK_APERTURE_AT = 1900;/);
+    assert.match(splash, /const QUICK_APERTURE_AT = 500;/);
+    assert.match(splash, /const QUICK_HOLD_MS = 600;/);
     assert.match(splash, /sessionStorage\.getItem\("yra-splash"\) === "1"/);
     // A replay never re-runs the slow scene after the session key is set.
     assert.match(splash, /if \(forceSlow && !seen\)/);
@@ -163,7 +166,10 @@ describe("Mihrab loader «لؤلؤة في محراب»", () => {
 
   it("keeps the boot loader wired to useBootProgress() in App.tsx", () => {
     assert.match(app, /useBootProgress\(\)/);
-    assert.match(app, /\{!booted \? \([\s\S]*?<MigrationLoader progress=\{bootProgress\} done=\{bootDone\} onFinished=\{finishBoot\} \/>[\s\S]*?\) : null\}/);
+    // T-002: the loader is never stacked over an arrival ceremony; once a
+    // ceremony is active the boot is already covered and marked done.
+    assert.match(app, /\{!booted && !arrival\.active \? \([\s\S]*?<MigrationLoader progress=\{bootProgress\} done=\{bootDone\} onFinished=\{finishBoot\} \/>[\s\S]*?\) : null\}/);
+    assert.match(app, /if \(arrival\.active\) setBooted\(true\);/);
     assert.match(app, /import "@\/visual-golden\/styles\/mihrab-tokens\.css";/);
     assert.match(loaderWrapper, /<MihrabLoader[\s\S]*?progress=\{progress\}[\s\S]*?done=\{done\}[\s\S]*?onFinished=\{onFinished\}/);
     assert.match(bootProgress, /fonts\.ready\.then/);

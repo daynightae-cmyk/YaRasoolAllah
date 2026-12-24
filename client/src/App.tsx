@@ -23,6 +23,7 @@ import { RouteReady } from "@/visual-golden/components/motion/RouteReady";
 import { OfflineTent } from "@/visual-golden/components/motion/OfflineTent";
 import { useBootProgress } from "@/visual-golden/lib/boot-progress";
 import { routeLoadStarted, routeLoadFinished } from "@/visual-golden/lib/route-progress";
+import { useArrival } from "@/visual-golden/lib/institution/arrival";
 
 const AppLayout = lazy(() => import("./components/Layout/AppLayout"));
 const BabAlsamaa = lazy(() => import("./components/BabAlsamaa/BabAlsamaa"));
@@ -105,8 +106,15 @@ function AppContent() {
   const isAccessRoute = location === "/access" || location === "/login";
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);
   const { progress: bootProgress, done: bootDone } = useBootProgress();
+  const arrival = useArrival();
   const [booted, setBooted] = useState(false);
   const finishBoot = useCallback(() => setBooted(true), []);
+
+  // T-002: when an arrival ceremony is playing, the boot is covered by it, so
+  // the boot loader is marked done instead of flashing after the splash.
+  useEffect(() => {
+    if (arrival.active) setBooted(true);
+  }, [arrival.active]);
 
   useEffect(() => {
     // The rope thread reflects real route loading only; the destination's
@@ -377,7 +385,10 @@ function AppContent() {
       <RouteSweep location={location} />
       <NavigationThread />
       <OfflineTent />
-      {!booted ? (
+      {/* SPL-04 / T-002: the boot loader is never stacked over an arrival
+          ceremony. The splash is the exclusive first scene; the loader only
+          appears if boot genuinely finishes after the ceremony has settled. */}
+      {!booted && !arrival.active ? (
         <MigrationLoader progress={bootProgress} done={bootDone} onFinished={finishBoot} />
       ) : null}
     </>
