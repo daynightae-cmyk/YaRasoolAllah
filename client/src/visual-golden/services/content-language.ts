@@ -316,6 +316,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/hifz/meaning",
+    "The meaning map shows the verbatim Arabic verse, the Arabic التفسير الميسر from QuranEnc and Arabic-only chrome; no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabMeaningPage.tsx",
+      "client/src/visual-golden/services/quran-tafsir.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

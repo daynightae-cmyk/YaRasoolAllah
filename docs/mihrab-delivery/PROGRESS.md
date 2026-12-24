@@ -12,7 +12,7 @@
 | B03 | نهر التكرار | `/mihrab/hifz/river` | `design-refs/b03-river.png` | BLOCKED (image gen) | audit | `artifacts/mihrab/audit/mihrab_hifz_river-*.png` PASS | `b2b69226` | VERIFIED (layout) |
 | B04 | أطلس المتشابهات + مقارنة الآيات | `/mihrab/hifz/atlas` | `أطلس المتشابهات القرآنية الفاخر.png` + `واجهة مقارنة الآيات القرآنية.png` | — | `mihrab-atlas.test.ts` (8) + `quran-mutashabihat.test.ts` (9) | `artifacts/mihrab/audit/mihrab_hifz_atlas-*.png` PASS | `392d1d7c` | VERIFIED (comparison = compare grid + diff/recall actions; pending dedicated deep-link audit) |
 | B05 | معمل التجويد | `/mihrab/hifz/tajweed` | `واجهة معمل التجويد الفاخرة.png` | BLOCKED (image gen: openrouter credits exhausted; NVIDIA flux3 returned a blank 6KB frame — deleted) | `tajweed.test.ts` (10) + `mihrab-tajweed.test.ts` (9) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_hifz_tajweed-*.png` PASS 1672/1280/1200/768/390 | (this commit) | VERIFIED |
-| B06 | خريطة المعنى والتدبّر | `/mihrab/hifz/meaning` | `لوحة خريطة المعنى القرآنية.png` + `خريطة المعنى والتدبّر القرآني.png` | BLOCKED (image gen) | — | — | — | OPEN |
+| B06 | خريطة المعنى والتدبّر | `/mihrab/hifz/meaning` | `لوحة خريطة المعنى القرآنية.png` + `خريطة المعنى والتدبّر القرآني.png` | BLOCKED (image gen) | `mihrab-meaning.test.ts` (9) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_hifz_meaning-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B07 | فلك الختمة | `/mihrab/hifz/khatma` | `لوحة فلك الختمة القرآنية.png` | — | — | — | — | OPEN |
 | B08 | حلقة العائلة والمعلّم | `/mihrab/hifz/circle` | `لوحة حلقة العائلة والمعلّم.png` | — | — | — | — | OPEN |
 | B09 | درع النور | `/mihrab/fortress/shield` | `لوحة درع النور اليومية.png` | — | `mihrab-shield.test.ts` (8) | `artifacts/mihrab/b09-shield-*.png` PASS | `e8053652` | VERIFIED (audit pending re-run with `mihrab-audit.mjs`) |
@@ -36,6 +36,15 @@
 - Functions: surah/ayah picker + prev/next, legend with live counts (filter/dim), hide-colors toggle (role=switch), governed recitation stream (MP3Quran, `preload=none`, no autoplay), speed 0.75–1.5 (`playbackRate` + `preservesPitch`), A–B markers + loop, reciter picker, local-only recording (MediaRecorder, consent, revoked on leave, never uploaded), articulation zones schematic (abstract geometry), letter-of-day speech, quiz derived from the verse's marks with local practice counts.
 - Checks: `npm run check` exit 0; `npx tsx --test scripts/tajweed.test.ts scripts/mihrab-tajweed.test.ts` 19/19; `node scripts/mihrab-audit.mjs /mihrab/hifz/tajweed B05` AUDIT PASS (5 viewports, 0 overflow / 0 small targets / 0 tiny text / 0 errors).
 - Remaining issues: generated reference images blocked (see below). Dedicated mobile comparison screenshot pending.
+
+## B06 — خريطة المعنى والتدبّر (this commit)
+
+- Route: `/mihrab/hifz/meaning` (App.tsx, app-routes, public-shell, content-language `arabic_only`, hub wing link).
+- Files: `client/src/visual-golden/pages/MihrabMeaningPage.tsx`, `mihrab-meaning.module.css`, `scripts/mihrab-meaning.test.ts`.
+- Data: verbatim verse via `getQuranVerse`; governed التفسير الميسر via `/api/content/quran/tafsir?surah=` (QuranEnc, with attribution + rights link); topic search is a normalised literal search over the local `UTHMANI_VERSES` corpus (display untouched).
+- Honesty: no lexical lexicon is ingested — the page says so and never invents a root/gloss; the meaning panel points to the governed tafsir.
+- Functions: every verse word is a button (gold highlight), pronunciation via speechSynthesis, levels 4–6/7–9/10–12 switch presentation (kids → word only; young → +tafsir; teens → + open reflection prompt), topics (الرحمة/الصبر/الشكر/النور) + literal search + smart chips, results jump to the verse or open the mushaf, daily verse «ابدأ الرحلة».
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-meaning.test.ts` 9/9; `node scripts/mihrab-audit.mjs /mihrab/hifz/meaning B06` AUDIT PASS (5 viewports).
 
 ## Blockers (external, recorded)
 
