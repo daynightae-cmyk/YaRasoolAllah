@@ -11,6 +11,8 @@ import { ProgressProvider } from "./contexts/ProgressContext";
 import { BabAlsamaaProvider, useBabAlsamaa } from "./hooks/useBabAlsamaa";
 import { DepthProvider } from "./components/Institution/LearningDepthSelector";
 import { InstitutionShell as VisualInstitutionShell } from "@/visual-golden/components/shell/InstitutionShell";
+import { KidsShell } from "@/visual-golden/components/shell/KidsShell";
+import { isKidsShellPath } from "@/visual-golden/components/shell/kids-paths";
 import { isCanonicalVisualPath } from "@/visual-golden/lib/public-shell";
 import "@/visual-golden/visual-base.css";
 import "@/visual-golden/styles/mihrab-fonts.css";
@@ -89,6 +91,19 @@ function LibraryWorkRoute({ params }: { params: { workId: string } }) {
 }
 
 function VisualRoute({ children }: { children: ReactNode }) {
+  const [location] = useLocation();
+  // T-004: children routes own a separate shell (no adult chrome, no floating
+  // assistant). The route content stays identical; only the envelope changes.
+  if (isKidsShellPath(location)) {
+    return (
+      <KidsShell pathname={location}>
+        <Suspense fallback={<div className="vg-page-loading" role="status">جاري فتح الباب…</div>}>
+          {children}
+          <RouteReady />
+        </Suspense>
+      </KidsShell>
+    );
+  }
   return (
     <VisualInstitutionShell>
       <Suspense fallback={<div className="vg-page-loading" role="status">جاري فتح الباب…</div>}>

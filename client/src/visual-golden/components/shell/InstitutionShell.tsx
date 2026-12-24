@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useLocation } from "wouter";
+import { isKidsShellPath } from "./kids-paths";
 import { InstitutionSidebar } from "./InstitutionSidebar";
 import { InstitutionHeader } from "./InstitutionHeader";
 import { InstitutionFooter } from "./InstitutionFooter";
@@ -125,7 +126,9 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
     setSidebarOpen(false);
     setDiscover(false);
     setPanel(null);
-    replayArrival(pathname);
+    // A replay from the adult shell always plays the adult ceremony; a kids
+    // route belongs to KidsShell and has its own entry (T-004).
+    replayArrival(isKidsShellPath(pathname) ? "/" : pathname);
   }, [setPanel, pathname]);
 
   useEffect(() => {

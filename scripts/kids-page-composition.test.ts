@@ -225,23 +225,28 @@ test("the governed shelf, age filter and topic rail still work under the dashboa
   }
 });
 
-test("the explore rail routes into canonical governed surfaces only", () => {
+test("the explore rail routes into children's worlds only (T-004)", () => {
   assert.match(page, /data-visual="kids-explore-rail"/);
+  assert.match(page, /const KIDS_EXPLORE_LINKS/);
+  // The eight world gateways are derived from the children's registry.
+  assert.match(page, /WORLD_LIST\.map\(/);
   const railStart = page.indexOf('data-visual="kids-explore-rail"');
   assert.ok(railStart > 0, "the explore rail must exist");
-  const rail = page.slice(railStart, railStart + 3200);
-  const hrefs = [...rail.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
-  assert.ok(hrefs.length >= 5, "the rail must hold real gateways");
-  for (const href of hrefs) {
-    const path = href.split("?")[0];
-    assert.ok(
-      (CANONICAL_VISUAL_PATHS as readonly string[]).includes(path),
-      `${href} must stay a canonical surface`,
-    );
+  const rail = page.slice(railStart, page.indexOf("</section>", railStart) + 10);
+  assert.match(rail, /href="\/kids\/library"/);
+  for (const adult of ["/hadith", "/daily", "/audio", "/sources", "/seerah/world"]) {
+    assert.ok(!rail.includes(`href="${adult}"`), `adult route ${adult} leaked into the kids explore rail`);
   }
-  assert.match(page, /كل رابط يفتح سطحًا محكومًا داخل المنصة/);
+  assert.match(page, /كل رابط يفتح عالمًا من عوالم الأطفال/);
   assert.match(css, /\.exploreGrid/);
   assert.match(css, /\.exploreCard/);
+});
+
+test("the children's scene uses children's destinations only (T-004)", () => {
+  assert.match(scene, /data-kids-anees="true"/);
+  assert.match(scene, /href="\/kids\/library"[\s\S]{0,160}className=\{styles\.aneesOrb\}/);
+  assert.match(scene, /href="\/seerah-kids"/);
+  assert.ok(!scene.includes('href="/seerah/world?scene=badr-valley&view=landmark"'));
 });
 
 test("registry totals used by the composition match the governed data exactly", () => {

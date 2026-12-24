@@ -1,0 +1,726 @@
+{
+  "at": "2026-12-24T08:27:13.550Z",
+  "base": "http://127.0.0.1:3039",
+  "routes": [
+    {
+      "viewport": "desktop",
+      "route": "/kids",
+      "ok": true,
+      "probe": {
+        "path": "/kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 725,
+        "h1": [
+          "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [
+          "/kids/library",
+          "/seerah-kids",
+          "/quran-kids",
+          "/sounds-kids",
+          "/values-kids",
+          "/kids/library",
+          "/quran-kids",
+          "/kids/library",
+          "/seerah-kids",
+          "/creative-kids",
+          "/values-kids",
+          "/sounds-kids",
+          "/rewards-kids",
+          "/seerah-kids",
+          "/kids/library",
+          "http://www.saudsara.com.sa/",
+          "https://www.istikana.com/ar/episodes/kisas-nabawi-0",
+          "https://www.one4kids.tv/stories-of-prophets",
+          "https://www.dawoodkids.com/about-us-ar/",
+          "https://www.muslimkids.tv/all/shows/?age_group=3",
+          "/kids/library",
+          "/quran-kids",
+          "/prophets-kids",
+          "/seerah-kids",
+          "/games-kids",
+          "/creative-kids",
+          "/values-kids",
+          "/sounds-kids",
+          "/rewards-kids"
+        ],
+        "external": [
+          "http://www.saudsara.com.sa/",
+          "https://www.istikana.com/ar/episodes/kisas-nabawi-0",
+          "https://www.one4kids.tv/stories-of-prophets",
+          "https://www.dawoodkids.com/about-us-ar/",
+          "https://www.muslimkids.tv/all/shows/?age_group=3"
+        ],
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "route": "/kids/library",
+      "ok": true,
+      "probe": {
+        "path": "/kids/library",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 5136,
+        "h1": [
+          "اثنتا عشرة بوابة حول شجرة واحدة"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [
+          "/kids"
+        ],
+        "external": [],
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "route": "/quran-kids",
+      "ok": true,
+      "probe": {
+        "path": "/quran-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 94,
+        "h1": [
+          "واحة الحروف"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "route": "/prophets-kids",
+      "ok": true,
+      "probe": {
+        "path": "/prophets-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 233,
+        "h1": [
+          "خزانة الحكايات"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "route": "/seerah-kids",
+      "ok": true,
+      "probe": {
+        "path": "/seerah-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 70,
+        "h1": [
+          "المخطوطة المضيئة"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "route": "/games-kids",
+      "ok": true,
+      "probe": {
+        "path": "/games-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 96,
+        "h1": [
+          "سوق القافلة"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "route": "/creative-kids",
+      "ok": true,
+      "probe": {
+        "path": "/creative-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 91,
+        "h1": [
+          "ورشة الزخرفة"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "route": "/values-kids",
+      "ok": true,
+      "probe": {
+        "path": "/values-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 101,
+        "h1": [
+          "بستان الأخلاق"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "route": "/sounds-kids",
+      "ok": true,
+      "probe": {
+        "path": "/sounds-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 117,
+        "h1": [
+          "سماء الأذكار"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "route": "/rewards-kids",
+      "ok": true,
+      "probe": {
+        "path": "/rewards-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 405,
+        "h1": [
+          "درب الإنجاز"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "route": "/children-tv",
+      "ok": true,
+      "probe": {
+        "path": "/children-tv",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 725,
+        "h1": [
+          "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [
+          "/kids/library",
+          "/seerah-kids",
+          "/quran-kids",
+          "/sounds-kids",
+          "/values-kids",
+          "/kids/library",
+          "/quran-kids",
+          "/kids/library",
+          "/seerah-kids",
+          "/creative-kids",
+          "/values-kids",
+          "/sounds-kids",
+          "/rewards-kids",
+          "/seerah-kids",
+          "/kids/library",
+          "http://www.saudsara.com.sa/",
+          "https://www.istikana.com/ar/episodes/kisas-nabawi-0",
+          "https://www.one4kids.tv/stories-of-prophets",
+          "https://www.dawoodkids.com/about-us-ar/",
+          "https://www.muslimkids.tv/all/shows/?age_group=3",
+          "/kids/library",
+          "/quran-kids",
+          "/prophets-kids",
+          "/seerah-kids",
+          "/games-kids",
+          "/creative-kids",
+          "/values-kids",
+          "/sounds-kids",
+          "/rewards-kids"
+        ],
+        "external": [
+          "http://www.saudsara.com.sa/",
+          "https://www.istikana.com/ar/episodes/kisas-nabawi-0",
+          "https://www.one4kids.tv/stories-of-prophets",
+          "https://www.dawoodkids.com/about-us-ar/",
+          "https://www.muslimkids.tv/all/shows/?age_group=3"
+        ],
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "route": "/kids",
+      "ok": true,
+      "probe": {
+        "path": "/kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 617,
+        "h1": [
+          "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [
+          "/kids/library",
+          "/seerah-kids",
+          "/quran-kids",
+          "/sounds-kids",
+          "/values-kids",
+          "/kids/library",
+          "/quran-kids",
+          "/kids/library",
+          "/seerah-kids",
+          "/creative-kids",
+          "/values-kids",
+          "/sounds-kids",
+          "/rewards-kids",
+          "/seerah-kids",
+          "/kids/library",
+          "http://www.saudsara.com.sa/",
+          "https://www.istikana.com/ar/episodes/kisas-nabawi-0",
+          "https://www.one4kids.tv/stories-of-prophets",
+          "https://www.dawoodkids.com/about-us-ar/",
+          "https://www.muslimkids.tv/all/shows/?age_group=3",
+          "/kids/library",
+          "/quran-kids",
+          "/prophets-kids",
+          "/seerah-kids",
+          "/games-kids",
+          "/creative-kids",
+          "/values-kids",
+          "/sounds-kids",
+          "/rewards-kids"
+        ],
+        "external": [
+          "http://www.saudsara.com.sa/",
+          "https://www.istikana.com/ar/episodes/kisas-nabawi-0",
+          "https://www.one4kids.tv/stories-of-prophets",
+          "https://www.dawoodkids.com/about-us-ar/",
+          "https://www.muslimkids.tv/all/shows/?age_group=3"
+        ],
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "route": "/kids/library",
+      "ok": true,
+      "probe": {
+        "path": "/kids/library",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 4992,
+        "h1": [
+          "اثنتا عشرة بوابة حول شجرة واحدة"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [
+          "/kids"
+        ],
+        "external": [],
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "route": "/quran-kids",
+      "ok": true,
+      "probe": {
+        "path": "/quran-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 81,
+        "h1": [
+          "واحة الحروف"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "route": "/prophets-kids",
+      "ok": true,
+      "probe": {
+        "path": "/prophets-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 220,
+        "h1": [
+          "خزانة الحكايات"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "route": "/seerah-kids",
+      "ok": true,
+      "probe": {
+        "path": "/seerah-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 57,
+        "h1": [
+          "المخطوطة المضيئة"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "route": "/games-kids",
+      "ok": true,
+      "probe": {
+        "path": "/games-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 83,
+        "h1": [
+          "سوق القافلة"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "route": "/creative-kids",
+      "ok": true,
+      "probe": {
+        "path": "/creative-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 78,
+        "h1": [
+          "ورشة الزخرفة"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "route": "/values-kids",
+      "ok": true,
+      "probe": {
+        "path": "/values-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 88,
+        "h1": [
+          "بستان الأخلاق"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "route": "/sounds-kids",
+      "ok": true,
+      "probe": {
+        "path": "/sounds-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 104,
+        "h1": [
+          "سماء الأذكار"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "route": "/rewards-kids",
+      "ok": true,
+      "probe": {
+        "path": "/rewards-kids",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 392,
+        "h1": [
+          "درب الإنجاز"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [],
+        "external": [],
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "adultInMain": [],
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "route": "/children-tv",
+      "ok": true,
+      "probe": {
+        "path": "/children-tv",
+        "hasKidsShell": true,
+        "hasMain": true,
+        "mainTextLen": 617,
+        "h1": [
+          "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم"
+        ],
+        "adultSidebar": false,
+        "adultHeader": false,
+        "adultMobileNav": false,
+        "footerLinks": [],
+        "assistant": false,
+        "languageNotice": false,
+        "mainHrefs": [
+          "/kids/library",
+          "/seerah-kids",
+          "/quran-kids",
+          "/sounds-kids",
+          "/values-kids",
+          "/kids/library",
+          "/quran-kids",
+          "/kids/library",
+          "/seerah-kids",
+          "/creative-kids",
+          "/values-kids",
+          "/sounds-kids",
+          "/rewards-kids",
+          "/seerah-kids",
+          "/kids/library",
+          "http://www.saudsara.com.sa/",
+          "https://www.istikana.com/ar/episodes/kisas-nabawi-0",
+          "https://www.one4kids.tv/stories-of-prophets",
+          "https://www.dawoodkids.com/about-us-ar/",
+          "https://www.muslimkids.tv/all/shows/?age_group=3",
+          "/kids/library",
+          "/quran-kids",
+          "/prophets-kids",
+          "/seerah-kids",
+          "/games-kids",
+          "/creative-kids",
+          "/values-kids",
+          "/sounds-kids",
+          "/rewards-kids"
+        ],
+        "external": [
+          "http://www.saudsara.com.sa/",
+          "https://www.istikana.com/ar/episodes/kisas-nabawi-0",
+          "https://www.one4kids.tv/stories-of-prophets",
+          "https://www.dawoodkids.com/about-us-ar/",
+          "https://www.muslimkids.tv/all/shows/?age_group=3"
+        ],
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "adultInMain": [],
+      "errors": []
+    }
+  ]
+}

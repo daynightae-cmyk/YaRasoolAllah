@@ -267,7 +267,7 @@ try {
     // wait less.
     await waitFor(
       session,
-      `document.readyState === "complete" && location.pathname === "${item.path === "/" ? "/" : item.path}" && (document.querySelector(".vg-shell main")?.innerText || "").trim().length > 0`,
+      `document.readyState === "complete" && location.pathname === "${item.path === "/" ? "/" : item.path}" && (document.querySelector(".vg-shell main, [data-kids-shell] main")?.innerText || "").trim().length > 0`,
       item.path,
       300,
     );

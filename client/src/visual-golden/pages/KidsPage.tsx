@@ -70,11 +70,36 @@ import {
   type KidsTopicId,
 } from "@/visual-golden/services/kids";
 import { KIDS_VIDEO_COUNT } from "@/visual-golden/services/kids-media/catalog-count.generated";
+import { WORLD_LIST } from "@/visual-golden/kids-worlds/core/worlds.config";
 import styles from "./KidsPage.module.css";
 import { PARENT_DISCOVERY_SOURCES } from "@shared/kids-media-governance";
 
 const SEEN_KEY = "kids-seen-adaptations-v1";
 const QUIZ_KEY = "kids-quiz-sessions-v1";
+
+/**
+ * T-004 / SHL-02: the children's explore rail is derived from the children's
+ * world registry only (the eight worlds + Story Garden). No adult exit may
+ * appear here and no destination may repeat.
+ */
+const KIDS_EXPLORE_ICONS: Record<string, typeof BookOpen> = {
+  quran: BookOpen,
+  prophets: Star,
+  seerah: ScrollText,
+  games: Puzzle,
+  creative: Palette,
+  values: Heart,
+  sounds: Music,
+  rewards: Trophy,
+};
+
+const KIDS_EXPLORE_LINKS: Array<{ href: string; title: string; note: string; Icon: typeof BookOpen }> =
+  WORLD_LIST.map((world) => ({
+    href: world.route,
+    title: world.titleAr,
+    note: world.tagline,
+    Icon: KIDS_EXPLORE_ICONS[world.id] ?? BookOpen,
+  }));
 
 /**
  * The reviewed-media catalog is a 13MB generated module. It must never ride
@@ -1248,85 +1273,25 @@ export function KidsPage() {
               <h2>استكشف مع الأطفال</h2>
             </div>
           </header>
+          {/* T-004 / SHL-02: the explore rail is built from the children's
+              registry only — the eight worlds + Story Garden, no duplicates
+              and no adult exits. */}
           <div className={styles.exploreGrid}>
             <Link href="/kids/library" className={styles.exploreCard}>
               <Sparkles size={17} aria-hidden="true" />
               <strong>حديقة الحكايات</strong>
               <small>قصص الأطفال المسجّلة في حديقة تفاعلية</small>
             </Link>
-            <Link href="/seerah-kids" className={styles.exploreCard}>
-              <Heart size={17} aria-hidden="true" />
-              <strong>سيرة النبي صلى الله عليه وسلم</strong>
-              <small>فصول ومحطات مسجّلة، بلا مواضع مساحية</small>
-            </Link>
-            <Link href="/quran-kids" className={styles.exploreCard}>
-              <BookOpen size={17} aria-hidden="true" />
-              <strong>القرآن الكريم</strong>
-              <small>قراءة وسور من الفهارس المحكومة</small>
-            </Link>
-            <Link href="/quran-kids" className={styles.exploreCard}>
-              <Sparkles size={17} aria-hidden="true" />
-              <strong>عالم القرآن للأطفال — رحلة النور والحروف</strong>
-              <small>جسر الآيات: رتب الكلمات وعبر النهر</small>
-            </Link>
-            <Link href="/prophets-kids" className={styles.exploreCard}>
-              <Star size={17} aria-hidden="true" />
-              <strong>عالم قصص الأنبياء — مسار الأنبياء</strong>
-              <small>بطاقات أنبياء القرآن وعبرها للأطفال</small>
-            </Link>
-            <Link href="/seerah-kids" className={styles.exploreCard}>
-              <BookOpen size={17} aria-hidden="true" />
-              <strong>عالم سيرة النبي — رحلة السيرة</strong>
-              <small>فصول السيرة وأحداثها الزمنية للأطفال</small>
-            </Link>
-            <Link href="/games-kids" className={styles.exploreCard}>
-              <Puzzle size={17} aria-hidden="true" />
-              <strong>عالم الألعاب التعليمية — حروف النور</strong>
-              <small>جسر الحروف العربية بالترتيب الصحيح</small>
-            </Link>
-            <Link href="/creative-kids" className={styles.exploreCard}>
-              <Palette size={17} aria-hidden="true" />
-              <strong>عالم الإبداع — مرسم النور</strong>
-              <small>تلوين الأشكال الهندسية والمناظر الطبيعية</small>
-            </Link>
-            <Link href="/values-kids" className={styles.exploreCard}>
-              <Heart size={17} aria-hidden="true" />
-              <strong>عالم القيم — بستان القيم</strong>
-              <small>لعبة ذاكرة بالقيم الإسلامية للأطفال</small>
-            </Link>
-            <Link href="/sounds-kids" className={styles.exploreCard}>
-              <Sparkles size={17} aria-hidden="true" />
-              <strong>عالم الصوت والدعاء — حديقة الأذكار</strong>
-              <small>أذكار موثقة بالمراجع للأطفال</small>
-            </Link>
-            <Link href="/rewards-kids" className={styles.exploreCard}>
-              <Trophy size={17} aria-hidden="true" />
-              <strong>عالم المكافآت — لوحة الإنجازات</strong>
-              <small>نقاطك وشاراتك وتقدمك في كل عالم</small>
-            </Link>
-            <Link href="/hadith" className={styles.exploreCard}>
-              <ScrollText size={17} aria-hidden="true" />
-              <strong>الحديث الشريف</strong>
-              <small>نطاق المحتوى الحالي معلن صراحة</small>
-            </Link>
-            <Link href="/daily" className={styles.exploreCard}>
-              <Users size={17} aria-hidden="true" />
-              <strong>اليوم والعبادة</strong>
-              <small>تذكيرات محلية بلا أجر مزعوم</small>
-            </Link>
-            <Link href="/audio" className={styles.exploreCard}>
-              <Film size={17} aria-hidden="true" />
-              <strong>الصوت والتلاوات</strong>
-              <small>استماع وتلاوة من الروافد المسجّلة</small>
-            </Link>
-            <Link href="/sources" className={styles.exploreCard}>
-              <ShieldCheck size={17} aria-hidden="true" />
-              <strong>خزانة المصادر</strong>
-              <small>فهارس محكومة بقرارات حقوق وحالة تحريرية</small>
-            </Link>
+            {KIDS_EXPLORE_LINKS.map((item) => (
+              <Link key={item.href} href={item.href} className={styles.exploreCard}>
+                <item.Icon size={17} aria-hidden="true" />
+                <strong>{item.title}</strong>
+                <small>{item.note}</small>
+              </Link>
+            ))}
           </div>
           <p className={styles.exploreNote}>
-            كل رابط يفتح سطحًا محكومًا داخل المنصة. موارد الناشرين تبقى في «دليل الوالدين»، والحلقات المتاحة تُشغَّل باسم قناتها.
+            كل رابط يفتح عالمًا من عوالم الأطفال. للخروج إلى بوابة الكبار استخدم «بوابة ولي الأمر» في أعلى الصفحة.
           </p>
         </section>
       </section>

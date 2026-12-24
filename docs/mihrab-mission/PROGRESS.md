@@ -128,3 +128,33 @@
 - `node D:\Temp\opencode\yra-p0\t003-splash-layout.mjs` → exit 0 (layout-gate PASS, 15 runs)
 
 ### الحالة: VERIFIED (SPL-02، SPL-03، SPL-04، SPL-05، SPL-06 مغلقة)
+
+---
+
+## تقرير P0/T-004 (24 ديسمبر 2026)
+
+### ما تم
+- `components/shell/kids-paths.ts`: `isKidsShellPath()` لكل `/kids*` و`/*-kids` و`/children-tv` + `isKidsWorldPath()`.
+- `components/shell/KidsShell.tsx` + `KidsShell.module.css`: قشرة أطفال مستقلة تمامًا (header عربي خفيف + شعار + chip العالم + `SoundToggle` + «بوابة ولي الأمر» مع `ParentGate`) و`<main id="main-content">` واحد + `DawnThreadSplash` من store الوصول. **لا** `InstitutionSidebar/Header/Footer/MobileNav/PlatformAssistant/ContentLanguageNotice`.
+- `App.tsx`: `VisualRoute` يفرّع إلى `KidsShell` لمسارات الأطفال؛ قشرة الكبار تبقى لبقية المسارات.
+- `WorldShell.tsx`: أزال `<main>` المتداخل (صار `<section className={styles.main}>`) حتى لا يوجد main مزدوج داخل KidsShell.
+- `KidsPage.tsx`: شريط الاستكشاف صار من سجل عوالم الأطفال فقط (`WORLD_LIST` = 8 عوالم + `/kids/library`) بلا تكرار وبلا أي رابط كبار.
+- `KidsWorldScene.tsx`: بطاقة «مغامرة اليوم» → `/seerah-kids` بدل `/seerah/world`، وزر «أنيس» العائم → `/kids/library` (حديقة الحكايات) بدل فتح المساعد العائم.
+- `StoryTheatre.tsx`: أُزيل رابط `/sources` من داخل قصة الأطفال (يُذكر مسار «بوابة ولي الأمر»).
+- `KidsWorldScene.module.css`: لا حجز لشريط تنقل الكبار (`--kids-mobile-nav` = safe-area فقط) + `InstitutionSidebar.tsx`: role="dialog"/aria-modal + حبس Tab (أصلح عقدًا كان أحمر أصلًا).
+- `smoke-visual-golden.mjs`: محدد الانتظار يقبل `[data-kids-shell] main`.
+- tests: `scripts/kids-shell-separation.test.ts` (7 اختبارات) + تحديث `kids-page-composition.test.ts` لشريط الاستكشاف الجديد.
+
+### الأدلة
+- `artifacts/p0-execution/t004-kids-shell.json`: 22/22 (11 مسار أطفال × 1440×900 و390×844): hasKidsShell=true، hasMain=true، adultSidebar=false، adultHeader=false، adultMobileNav=false، assistant=false، languageNotice=false، footerLinks=[]، 0 overflow، 0 console errors، 0 روابط كبار في main.
+- `artifacts/p0-execution/t004-desktop-_kids.png` و`t004-mobile-_kids.png` و`t004-desktop-_kids_library.png` و`t004-mobile-_kids_library.png` و`t004-desktop-_quran-kids.png`.
+
+### الأوامر
+- `npm run check` → exit 0
+- `npx tsx --test scripts/kids-shell-separation.test.ts scripts/kids-page-composition.test.ts scripts/kids-story-garden.test.ts scripts/kids-worlds-splash-loader.test.ts scripts/kids-worlds-design.test.ts` → exit 0 (74/74)
+- `npm run test:p0` → exit 0 (1483/1483)
+- `npx tsx --test scripts/multilingual-closure.test.ts scripts/hadith-archive-composition.test.ts scripts/world-plates.test.ts scripts/public-shell-routes.test.ts scripts/arrival-store.test.ts` → exit 0 (52/52)
+- `node D:\Temp\opencode\yra-p0\t004-kids-shell.mjs` → exit 0 (22/22)
+- `npm run build` → exit 0
+
+### الحالة: VERIFIED (SHL-01، SHL-02، SHL-06، KID-03 مغلقة؛ شريط تنقل الأطفال الغني = T-105)

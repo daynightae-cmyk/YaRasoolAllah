@@ -83,7 +83,10 @@ export function WorldShell({ id, children, subtitle, headerExtra, title }: World
         <Mascot size={54} mood="idle" still={world.minimumCalm} />
       </header>
       {subtitle ? <div className={styles.subtitleBar}>{subtitle}</div> : null}
-      <main className={styles.main}>{children}</main>
+      {/* KidsShell owns the single `main#main-content` landmark (T-004); the
+          world wraps its content in a section so no nested main landmark is
+          ever emitted. */}
+      <section className={styles.main} aria-label={heading}>{children}</section>
       {leaving ? (
         <ExitRitual key={startedAt.current} world={id} since={startedAt.current} onStay={() => setLeaving(false)} />
       ) : null}

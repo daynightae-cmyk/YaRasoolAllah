@@ -116,10 +116,6 @@ interface ArcadePortal {
   run?: () => void;
 }
 
-function openAssistant() {
-  window.dispatchEvent(new Event("yra:assistant-open"));
-}
-
 function JourneyRing({ percent }: { percent: number }) {
   return (
     <span
@@ -317,18 +313,21 @@ export function KidsWorldScene({
             <img src={layout.artTiles.rightRail.file} alt="" loading="lazy" decoding="async" />
           </div>
 
-          <button
-            type="button"
+          {/* T-004: the floating adult companion is not mounted inside the
+              children's shell. The orb becomes a real in-world shortcut: it
+              opens the Story Garden (the library world of stories), never a
+              floating adult assistant over the child's play surface. */}
+          <Link
+            href="/kids/library"
             className={styles.aneesOrb}
-            onClick={openAssistant}
-            aria-label={t("تحدث مع أنيس", "Talk to Anees")}
+            aria-label={t("افتح حديقة الحكايات", "Open the Story Garden")}
             data-kids-anees="true"
           >
             <DeferredAnees3D size={128} calm ariaLabel={t("أنيس، رفيق التعلم", "Anees, your learning companion")} />
             <span className={styles.aneesTag}>
-              <Sparkles size={12} aria-hidden="true" /> {t("أنيس", "Anees")}
+              <Sparkles size={12} aria-hidden="true" /> {t("الحكايات", "Stories")}
             </span>
-          </button>
+          </Link>
 
           <div className={styles.journeyCard} data-kids-slot="journey">
             <div className={styles.journeyTop}>
@@ -387,15 +386,17 @@ export function KidsWorldScene({
           </div>
 
           <div className={styles.bottomRow}>
+            {/* T-004 / SHL-02: the feature card keeps its reference tile but
+                opens a children's world — never the adult Seerah world. */}
             <Link
-              href="/seerah/world?scene=badr-valley&view=landmark"
+              href="/seerah-kids"
               className={`${styles.bottomCard} ${styles.bottomAdventure}`}
               data-kids-card="adventure"
             >
               <span className={styles.bottomCopy}>
                 <span className={styles.bottomKicker}><Compass size={14} aria-hidden="true" /> {t("مغامرة اليوم", "Today's adventure")}</span>
-                <strong>{t("اكتشف غزوة بدر", "Explore the Battle of Badr")}</strong>
-                <small>{t("رحلة تفاعلية في أحداث الغزوة", "An interactive journey through the campaign")}</small>
+                <strong>{t("اكتشف المخطوطة المضيئة", "Explore the Illuminated Manuscript")}</strong>
+                <small>{t("رحلة تفاعلية في محطات السيرة النبوية", "An interactive journey through the Seerah stations")}</small>
                 <span className={styles.bottomCta}>{t("ابدأ المغامرة", "Start the adventure")}</span>
               </span>
               <span className={styles.bottomArt}>

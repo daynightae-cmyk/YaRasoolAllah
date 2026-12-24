@@ -82,13 +82,35 @@ export function InstitutionSidebar({ open, onClose, onReplaySplash }: Props) {
     };
   }, [open, styles.closeBtn]);
 
-  // Escape closes the drawer; the key never leaks to the page behind it.
+  // Escape closes the drawer and Tab is trapped inside it while open (the
+  // drawer is a modal dialog on small screens); the key never leaks to the
+  // page behind it.
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.stopPropagation();
         onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const sidebar = sidebarRef.current;
+      if (!sidebar) return;
+      const focusable = Array.from(
+        sidebar.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((node) => node.getClientRects().length > 0);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -106,6 +128,8 @@ export function InstitutionSidebar({ open, onClose, onReplaySplash }: Props) {
         ref={sidebarRef}
         className={`${styles.sidebar} ${open ? styles.sidebarOpen : ""}`}
         aria-label={lang === "ar" ? "أجنحة المؤسسة" : "Institution wings"}
+        role={open ? "dialog" : undefined}
+        aria-modal={open ? true : undefined}
       >
         <header className={styles.logoArea}>
           <button

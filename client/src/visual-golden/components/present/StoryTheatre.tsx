@@ -682,8 +682,8 @@ export function StoryTheatre({
                     <strong>المصادر: خزانة المعرفة</strong>
                   </div>
                   <p>
-                    التكييف الأصلي لا يستبدل المصدر. يمكنك التحقق من كل مدخل في خزانة المصادر، ورؤية حدود
-                    المعرفة وحالة المراجعة.
+                    التكييف الأصلي لا يستبدل المصدر. هذه مدخلات المصادر المسجّلة لهذه الحكاية وحدود
+                    المعرفة وحالة المراجعة المعلنة.
                   </p>
                   <ul>
                     {sources.map((source) => (
@@ -693,9 +693,9 @@ export function StoryTheatre({
                       </li>
                     ))}
                   </ul>
-                  <a className={styles.sourceLink} href="/sources">
-                    فتح خزانة المصادر
-                  </a>
+                  <p className={styles.sourcePanelNote}>
+                    خزانة المصادر العامة متاحة عبر «بوابة ولي الأمر» في شريط الأطفال.
+                  </p>
                 </div>
               ) : null}
             </section>

@@ -716,6 +716,13 @@
   color: rgba(255, 249, 232, 0.9);
 }
 
+.sourcePanelNote {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted, #a8a29e);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
 .sourcePanel li small {
   font-size: 0.66rem;
   color: rgba(232, 197, 71, 0.78);
