@@ -22,44 +22,44 @@ import styles from "./mihrab-hub.module.css";
  * text; the player never autoplays.
  */
 
+/**
+ * T-005 / SHL-03: only real, routed destinations are listed. Every href here
+ * resolves to a page in App.tsx (no soft-404 "ضلّت القافلة الطريق" doors).
+ * Hidden doors are not rendered as dead links; wings that have a real page
+ * list it, and related routes (audio, daily, Quran) are linked from the wing
+ * that actually owns them.
+ */
 const WINGS = [
   {
     id: "hifz",
     title: "رحلة الحفظ",
     color: "#1d6b4a",
     items: [
-      { label: "قلاع السور", href: "/mihrab/hifz/castles", note: "كل سورة قلعة، والآية لبنة" },
+      { label: "محراب الحفظ", href: "/mihrab/hifz", note: "جلسة النور اليومية ومتابعة آخر جلسة" },
+      { label: "قلاع السور", href: "/mihrab/fortress", note: "كل سورة قلعة، والآية لبنة" },
       { label: "نهر التكرار", href: "/mihrab/hifz/river", note: "خمس مراحل، تكرار، واستئناف" },
-      { label: "أطلس المتشابهات", href: "/mihrab/hifz/atlas", note: "إبراز الفرق دون تغيير النص" },
-      { label: "معمل التجويد", href: "/mihrab/hifz/tajweed", note: "أحكام من مصدر، وتكرار A–B" },
-      { label: "خريطة المعنى", href: "/mihrab/hifz/meaning", note: "كلمة ومعنى وتفسير بمصدرها" },
-      { label: "فلك الختمة", href: "/mihrab/hifz/khatma", note: "خطة ختمة تُحفظ" },
-      { label: "حلقة العائلة", href: "/mihrab/hifz/circle", note: "دعوة وموافقة وصلاحيات معزولة" },
     ],
   },
   {
-    id: "fortress",
-    title: "حصن اليوم",
-    color: "#7a5a1e",
+    id: "audio",
+    title: "التلاوة والإسناد",
+    color: "#2b8f84",
     items: [
-      { label: "درع النور", href: "/mihrab/fortress/shield", note: "أذكار موثقة وسجل اختياري" },
-      { label: "الرقية الشرعية", href: "/mihrab/fortress/ruqyah", note: "نص ومصدر، بلا تشخيص ولا وعد" },
-      { label: "مصباح الليل", href: "/mihrab/fortress/night", note: "مؤقت يُوقف الصوت فعلًا" },
+      { label: "المكتبة الصوتية", href: "/mihrab/audio", note: "المشغل الدائم والمصادر المعتمدة حقوقيًا" },
+      { label: "الصوت والتلاوات", href: "/audio", note: "الاستماع والتلاوة من الروافد المسجلة" },
+      { label: "المصحف الكريم", href: "/quran", note: "النص الكامل في المصحف المعتمد" },
     ],
   },
   {
-    id: "service",
-    title: "خدمة الناس",
+    id: "daily",
+    title: "اليوم والعبادات",
     color: "#1f5a72",
     items: [
-      { label: "المواقيت والقبلة", href: "/mihrab/service/times", note: "موقع أو مدينة، وطريقة حساب" },
-      { label: "طريق الصلاة", href: "/mihrab/service/prayer", note: "خطوة خطوة بلا أشخاص" },
-      { label: "الصيام والهجري", href: "/mihrab/service/calendar", note: "مناسبات واختلاف الرؤية" },
-      { label: "ميزان الزكاة", href: "/mihrab/service/zakat", note: "محلي، أسعار مؤرخة، ليس فتوى" },
-      { label: "مكتبة الموثوق", href: "/mihrab/service/library", note: "بحث وفتح كتاب حقيقي" },
-      { label: "مصحف للجميع", href: "/mihrab/service/accessibility", note: "تكبير وتباين وقارئ شاشة" },
-      { label: "بداية الطريق", href: "/mihrab/service/begin", note: "مستويات وتقدم محفوظ" },
-      { label: "بطاقات النور", href: "/mihrab/service/cards", note: "تحقق من النص ثم PNG ومشاركة" },
+      { label: "الهداية اليومية والعبادة", href: "/daily", note: "المواقيت والأذكار ومحطات اليوم" },
+      { label: "الآية اليومية", href: "/daily-verse", note: "آية اليوم مع مراجعتها" },
+      { label: "التقويم الإسلامي", href: "/calendar", note: "التاريخ الهجري والمناسبات" },
+      { label: "دليل الصلاة", href: "/prayer-guide", note: "خطوات الصلاة بلا أشخاص" },
+      { label: "القبلة", href: "/qibla-compass", note: "اتجاه القبلة من موقعك" },
     ],
   },
 ] as const;

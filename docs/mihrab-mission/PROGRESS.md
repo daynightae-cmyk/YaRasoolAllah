@@ -158,3 +158,24 @@
 - `npm run build` → exit 0
 
 ### الحالة: VERIFIED (SHL-01، SHL-02، SHL-06، KID-03 مغلقة؛ شريط تنقل الأطفال الغني = T-105)
+
+---
+
+## تقرير P0/T-005 (24 ديسمبر 2026)
+
+### ما تم
+- `MihrabHubPage.tsx`: قائمة `WINGS` أُعيدت من سجل حقيقي فقط — 3 أجنحة (رحلة الحفظ: `/mihrab/hifz`، `/mihrab/fortress`، `/mihrab/hifz/river`؛ التلاوة والإسناد: `/mihrab/audio`، `/audio`، `/quran`؛ اليوم والعبادات: `/daily`، `/daily-verse`، `/calendar`، `/prayer-guide`، `/qibla-compass`). أُزيلت الـ17 بوابة الميتة (`hifz/castles…circle`، `fortress/shield…night`، `service/*`).
+- `shared/app-routes.ts`: سطح مسارات التطبيق (صفحات + تحويلات + بادئات ديناميكية) + `isKnownAppRoute()` + `looksLikeAssetPath()`.
+- `server/vite.ts`: معالج الإنتاج صار يُرجع **HTTP 404 حقيقي** للمسارات المجهولة (مع نفس `index.html` حيث يعرض التطبيق NotFound) و`404 text/plain` للأصول المفقودة — لا soft 404.
+- tests: `scripts/mihrab-hub-links.test.ts` (6 اختبارات: كل href في القاعة موجود في App.tsx، الـ17 الميتة ممنوعة، العقد يتطابق مع App.tsx، 404 حقيقي).
+
+### الأدلة
+- `artifacts/p0-execution/t005-desktop-mihrab-hub.png` + `t005-mobile-mihrab-hub.png` (1440×900 و390×844).
+- `node D:\Temp\opencode\yra-p0\t005-quick.mjs`: 12 بابًا فريدًا في `/mihrab`، 0 «ضلّت القافلة الطريق» (EXIT=0).
+- اختبار 404 الإنتاج: `res.status(known ? 200 : 404)` + `assetLike && !known → 404 text/plain` (ثابت في `mihrab-hub-links.test.ts`).
+
+### الأوامر
+- `npm run check` → exit 0
+- `npx tsx --test scripts/mihrab-hub-links.test.ts scripts/public-shell-routes.test.ts scripts/daily-verse-honesty.test.ts scripts/immutable-cache-policy.test.ts` → exit 0 (33/33)
+
+### الحالة: VERIFIED (SHL-03 مغلق)

@@ -5,6 +5,7 @@ import { createServer as createViteServer, createLogger, type ServerOptions } fr
 import { type Server } from "http";
 import viteConfig from "../vite.config.js";
 import { log } from "./logging.js";
+import { isKnownAppRoute, looksLikeAssetPath } from "../shared/app-routes.js";
 
 export { log };
 
@@ -103,8 +104,18 @@ export function serveStatic(app: Express) {
     },
   }));
 
-  // fall through to index.html if the file doesn't exist
-  app.use("*", (_req, res) => {
-    res.sendFile(path.resolve(distPath, "index.html"));
+  // fall through to index.html if the file doesn't exist. T-005: an unknown
+  // pathname answers a real HTTP 404 (the SPA still renders its not-found page)
+  // instead of a soft 404 with status 200; missing asset-like paths are 404 too.
+  app.use("*", (req, res) => {
+    const pathname = req.originalUrl.split("?")[0] || "/";
+    const known = isKnownAppRoute(pathname);
+    const assetLike = looksLikeAssetPath(pathname);
+    const status = known ? 200 : 404;
+    if (assetLike && !known) {
+      res.status(404).type("text/plain").send("Not Found");
+      return;
+    }
+    res.status(status).sendFile(path.resolve(distPath, "index.html"));
   });
 }
