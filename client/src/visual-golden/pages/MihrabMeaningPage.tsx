@@ -25,6 +25,7 @@ import { Link } from "wouter";
 import { QURAN_CHAPTERS } from "@shared/quranChapters";
 import { getDailyVerse, getQuranVerse, type DailyVerse } from "@/services/quranService";
 import { getQuranTafsir, type QuranTafsirResponse } from "@/visual-golden/services/quran-tafsir";
+import { loadQuranLexicon, lookupLexicon, type LexiconPayload } from "@/visual-golden/services/quran-lexicon";
 import styles from "./mihrab-meaning.module.css";
 
 interface WordHit {
@@ -101,6 +102,8 @@ export default function MihrabMeaningPage() {
   const [hits, setHits] = useState<WordHit[] | null>(null);
   const [searching, setSearching] = useState(false);
   const [daily, setDaily] = useState<DailyVerse | null>(null);
+  const [lexicon, setLexicon] = useState<LexiconPayload | null>(null);
+  const [lexiconFailed, setLexiconFailed] = useState(false);
   const verseRef = useRef<HTMLElement | null>(null);
 
   const chapter = surahs.find((item) => item.number === surah) ?? surahs[0];
@@ -155,6 +158,20 @@ export default function MihrabMeaningPage() {
       .catch(() => undefined);
     return () => { cancelled = true; };
   }, []);
+
+  /* ---- the governed lexicon (المفردات في غريب القرآن — OpenITI) ---- */
+  useEffect(() => {
+    let cancelled = false;
+    loadQuranLexicon()
+      .then((payload) => { if (!cancelled) setLexicon(payload); })
+      .catch(() => { if (!cancelled) setLexiconFailed(true); });
+    return () => { cancelled = true; };
+  }, []);
+
+  const lexical = useMemo(
+    () => (lexicon && selectedWord ? lookupLexicon(lexicon, selectedWord) : { entry: null, matchedKey: null }),
+    [lexicon, selectedWord],
+  );
 
   const words = useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
   const ayahTafsir = tafsir?.ayahs.find((item) => item.ayah === ayah) ?? null;
@@ -298,16 +315,43 @@ export default function MihrabMeaningPage() {
                   </div>
                   <div className={styles.wordCard}>
                     <span className={styles.wordCardLabel}>الجذر</span>
-                    <strong className={styles.wordCardValue}>—</strong>
-                    <p className={styles.wordNote}>لم يُستورد معجم موثّق للجذور بعد؛ لا يُختلق.</p>
+                    <strong className={styles.wordCardValue} data-meaning-root>
+                      {lexical.entry ? lexical.entry.headword : "—"}
+                    </strong>
+                    <p className={styles.wordNote}>
+                      {lexiconFailed
+                        ? "تعذّر تحميل المعجم المحلي الآن."
+                        : !lexicon
+                          ? "جارٍ تحميل المعجم…"
+                          : lexical.entry
+                            ? "مدخل «المفردات في غريب القرآن» للراغب الأصفهاني."
+                            : "لم يُعثر على مدخل مطابق في المعجم؛ لا يُختلق جذر."}
+                    </p>
                   </div>
                   <div className={styles.wordCard}>
                     <span className={styles.wordCardLabel}>المعنى</span>
-                    <p className={styles.wordNote}>
-                      {ayahTafsir
-                        ? `المعنى يُقرأ من التفسير الميسر للآية: «${ayahTafsir.text.slice(0, 160)}${ayahTafsir.text.length > 160 ? "…" : ""}»`
-                        : "المعنى المعجمي للكلمة ينتظر معجمًا موثّقًا؛ التفسير الميسر للآية أدناه هو المرجع."}
-                    </p>
+                    {lexical.entry ? (
+                      <>
+                        <p className={styles.wordNote} data-meaning-gloss>
+                          {lexical.entry.text.length > 260 ? lexical.entry.text.slice(0, 260).trimEnd() + "…" : lexical.entry.text}
+                        </p>
+                        <p className={styles.wordNote}>
+                          المصدر: {lexicon?.source.titleAr} — {lexicon?.source.authorAr}
+                          {lexicon?.source.editionUri ? (
+                            <>
+                              {" · "}
+                              <Link href="/mihrab/service/library" className={styles.sourceNoteLink}>مكتبة الموثوق</Link>
+                            </>
+                          ) : null}
+                        </p>
+                      </>
+                    ) : (
+                      <p className={styles.wordNote}>
+                        {ayahTafsir
+                          ? `المعنى يُقرأ من التفسير الميسر للآية: «${ayahTafsir.text.slice(0, 160)}${ayahTafsir.text.length > 160 ? "…" : ""}»`
+                          : "لا مدخل معجمي مطابق؛ التفسير الميسر للآية أدناه هو المرجع."}
+                      </p>
+                    )}
                   </div>
                 </div>
               ) : (

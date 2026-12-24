@@ -48,9 +48,11 @@ describe("B06 meaning map route and contract", () => {
     assert.ok(!page.includes("إِنَّ اللَّهَ مَعَ الصَّابِرِينَ"));
   });
 
-  it("never fabricates a lexical gloss or root", () => {
-    assert.match(page, /لم يُستورد معجم موثّق للجذور بعد؛ لا يُختلق/);
-    assert.match(page, /المعنى المعجمي للكلمة ينتظر معجمًا موثّقًا/);
+  it("uses the governed lexicon for word glosses and never invents one", () => {
+    assert.match(page, /loadQuranLexicon\(\)/);
+    assert.match(page, /lookupLexicon\(lexicon, selectedWord\)/);
+    assert.match(page, /المفردات في غريب القرآن/);
+    assert.match(page, /لم يُعثر على مدخل مطابق في المعجم؛ لا يُختلق جذر/);
   });
 
   it("shows the governed التفسير الميسر with attribution and rights link", () => {
