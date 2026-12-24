@@ -308,6 +308,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/hifz/tajweed",
+    "The tajweed lab renders the verbatim Arabic Uthmani verse with a computed rule layer, Arabic rule definitions and Arabic-only chrome; no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabTajweedPage.tsx",
+      "shared/tajweed.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

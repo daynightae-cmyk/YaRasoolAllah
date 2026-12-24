@@ -1,0 +1,43 @@
+# PROGRESS — Mihrab Al-Noor B01–B19 execution ledger
+
+> Updated after each branch. Status vocabulary: `VERIFIED` (built, tested, audited, committed), `IN_PROGRESS`, `OPEN`, `BLOCKED`.
+
+## Execution ledger
+
+| Branch | Name | Route | Reference original | Generated desktop/mobile | Functional tests | Visual audit | Commit | Status |
+|---|---|---|---|---|---|---|---|---|
+| Hub | واجهة القسم | `/mihrab` | `واجهة القسم.webp` | — | `mihrab-hub-facade.test.ts` (10) | `artifacts/mihrab/hub-facade-*.png` PASS | `a8981401` | VERIFIED |
+| B01 | محراب الحفظ | `/mihrab/hifz` | `محراب الحفظ_ جلسة النور اليومية.png` | — | ledger + audit | `artifacts/mihrab/audit/mihrab_hifz-*.png` PASS | `392d1d7c` | VERIFIED |
+| B02 | قلاع السور | `/mihrab/fortress` | `design-refs/b02-fortress.png` | BLOCKED (image gen) | audit | `artifacts/mihrab/audit/mihrab_fortress-*.png` PASS | `b2b69226` | VERIFIED (layout) |
+| B03 | نهر التكرار | `/mihrab/hifz/river` | `design-refs/b03-river.png` | BLOCKED (image gen) | audit | `artifacts/mihrab/audit/mihrab_hifz_river-*.png` PASS | `b2b69226` | VERIFIED (layout) |
+| B04 | أطلس المتشابهات + مقارنة الآيات | `/mihrab/hifz/atlas` | `أطلس المتشابهات القرآنية الفاخر.png` + `واجهة مقارنة الآيات القرآنية.png` | — | `mihrab-atlas.test.ts` (8) + `quran-mutashabihat.test.ts` (9) | `artifacts/mihrab/audit/mihrab_hifz_atlas-*.png` PASS | `392d1d7c` | VERIFIED (comparison = compare grid + diff/recall actions; pending dedicated deep-link audit) |
+| B05 | معمل التجويد | `/mihrab/hifz/tajweed` | `واجهة معمل التجويد الفاخرة.png` | BLOCKED (image gen: openrouter credits exhausted; NVIDIA flux3 returned a blank 6KB frame — deleted) | `tajweed.test.ts` (10) + `mihrab-tajweed.test.ts` (9) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_hifz_tajweed-*.png` PASS 1672/1280/1200/768/390 | (this commit) | VERIFIED |
+| B06 | خريطة المعنى والتدبّر | `/mihrab/hifz/meaning` | `لوحة خريطة المعنى القرآنية.png` + `خريطة المعنى والتدبّر القرآني.png` | BLOCKED (image gen) | — | — | — | OPEN |
+| B07 | فلك الختمة | `/mihrab/hifz/khatma` | `لوحة فلك الختمة القرآنية.png` | — | — | — | — | OPEN |
+| B08 | حلقة العائلة والمعلّم | `/mihrab/hifz/circle` | `لوحة حلقة العائلة والمعلّم.png` | — | — | — | — | OPEN |
+| B09 | درع النور | `/mihrab/fortress/shield` | `لوحة درع النور اليومية.png` | — | `mihrab-shield.test.ts` (8) | `artifacts/mihrab/b09-shield-*.png` PASS | `e8053652` | VERIFIED (audit pending re-run with `mihrab-audit.mjs`) |
+| B10 | الوعي والرقية | `/mihrab/fortress/ruqyah` | `لوحة الوعي بالرقية الشرعية الإسلاميّة.png` | — | — | — | — | OPEN |
+| B11 | المواقيت والقبلة | `/mihrab/service/times` | `لوحة مواقيت الصلاة والقبلة الإسلامية.png` | — | — | — | — | OPEN |
+| B12 | طريق الصلاة | `/mihrab/service/prayer` | `لوحة طريق الصلاة التعليمية الإسلامية.png` | — | — | — | — | OPEN |
+| B13 | الصيام والتقويم | `/mihrab/service/calendar` | `لوحة رفيق الصيام والتقويم الهجري.png` | — | — | — | — | OPEN |
+| B14 | ميزان الزكاة | `/mihrab/service/zakat` | `لوحة ميزان الزكاة الإسلامية.png` | — | — | — | — | OPEN |
+| B15 | مكتبة الموثوق | `/mihrab/service/library` | `مكتبة الموثوق الإسلامية الفاخرة.png` | — | — | — | — | OPEN |
+| B16 | مصباح الليل | `/mihrab/fortress/night` | `مصباح الليل_ نوم وسكينة.png` | — | — | — | — | OPEN |
+| B17 | مصحف للجميع | `/mihrab/service/accessibility` | `لوحة مصحف للجميع بإتاحة وكرامة.png` | — | — | — | — | OPEN |
+| B18 | بداية الطريق | `/mihrab/service/begin` | `لوحة بداية الطريق الإسلامية التعليمية.png` | — | — | — | — | OPEN |
+| B19 | بطاقات النور | `/mihrab/service/cards` | `لوحة بطاقات النور الإسلامية.png` | — | — | — | — | OPEN |
+| Audio | المكتبة الصوتية | `/mihrab/audio` | — | — | pending audit | — | — | OPEN (audit) |
+
+## B05 — معمل التجويد (this commit)
+
+- Route: `/mihrab/hifz/tajweed` (registered in `App.tsx`, `shared/app-routes.ts`, `public-shell.ts`, `content-language.ts` `arabic_only`, hub wing link).
+- Files: `client/src/visual-golden/pages/MihrabTajweedPage.tsx`, `mihrab-tajweed.module.css`, `shared/tajweed.ts`, `scripts/tajweed.test.ts`, `scripts/mihrab-tajweed.test.ts`, `scripts/mihrab-audit.mjs`.
+- Data: verbatim verse from `getQuranVerse` (Tanzil Uthmani-min). Rule layer computed by `analyzeTajweed` (deterministic; ghunnah, idgham, ikhfa, iqlab, qalqalah, madd) — segments are indices over the untouched text. Reference work named: «التحديد في الإتقان والتجويد» (أبو عمرو الداني — OpenITI).
+- Functions: surah/ayah picker + prev/next, legend with live counts (filter/dim), hide-colors toggle (role=switch), governed recitation stream (MP3Quran, `preload=none`, no autoplay), speed 0.75–1.5 (`playbackRate` + `preservesPitch`), A–B markers + loop, reciter picker, local-only recording (MediaRecorder, consent, revoked on leave, never uploaded), articulation zones schematic (abstract geometry), letter-of-day speech, quiz derived from the verse's marks with local practice counts.
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/tajweed.test.ts scripts/mihrab-tajweed.test.ts` 19/19; `node scripts/mihrab-audit.mjs /mihrab/hifz/tajweed B05` AUDIT PASS (5 viewports, 0 overflow / 0 small targets / 0 tiny text / 0 errors).
+- Remaining issues: generated reference images blocked (see below). Dedicated mobile comparison screenshot pending.
+
+## Blockers (external, recorded)
+
+- **Image generation**: `generate_image` → OpenRouter "Insufficient credits"; `nvidia-visual.cjs flux3` → HTTP 200 but a blank 6 KB JPEG (deleted). Generated desktop/mobile reference images for branches are therefore **BLOCKED** until a working image provider is available. Original owner references are used for the visual audit instead.
+- **Backend for B08 family circle**: server-side role checks/RLS require the project's auth + DB context; will implement API validation with the existing auth middleware when B08 is built.

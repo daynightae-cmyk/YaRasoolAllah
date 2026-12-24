@@ -41,6 +41,7 @@ export const CANONICAL_VISUAL_PATHS = [
   "/mihrab/audio",
   "/mihrab/hifz",
   "/mihrab/hifz/atlas",
+  "/mihrab/hifz/tajweed",
   "/mihrab/fortress/shield",
   "/basirah",
   "/sources",

@@ -25,6 +25,7 @@ export const APP_ROUTE_PAGES = [
   "/mihrab/audio",
   "/mihrab/hifz",
   "/mihrab/hifz/atlas",
+  "/mihrab/hifz/tajweed",
   "/mihrab/fortress",
   "/mihrab/fortress/shield",
   "/mihrab/hifz/river",
