@@ -67,9 +67,9 @@ describe("B09 shield route and contract", () => {
   });
 
   it("persists checkmarks and the reminder locally with real controls", () => {
-    assert.match(page, /PROGRESS_KEY = "yra-mihrab-shield-v1"/);
-    assert.match(page, /localStorage\.getItem\(PROGRESS_KEY\)/);
-    assert.match(page, /localStorage\.setItem\(PROGRESS_KEY/);
+    assert.match(page, /PROGRESS_KEY = SHIELD_PROGRESS_KEY/);
+    assert.match(page, /loadShieldStore\(\)/);
+    assert.match(page, /saveShieldStore\(store\)/);
     assert.match(page, /role="switch"/);
     assert.match(page, /aria-checked=\{store\.reminderEnabled\}/);
     assert.match(page, /type="time"/);

@@ -5,6 +5,7 @@ import { InstitutionSidebar } from "./InstitutionSidebar";
 import { InstitutionHeader } from "./InstitutionHeader";
 import { InstitutionFooter } from "./InstitutionFooter";
 import { MobileNav } from "./MobileNav";
+import { ShellCommandRail } from "./ShellCommandRail";
 import { ShellDrawer } from "./ShellDrawer";
 import { DiscoveryPalette } from "@/visual-golden/components/present/DiscoveryPalette";
 import { PlatformAssistant } from "@/visual-golden/components/assistant/PlatformAssistant";
@@ -18,6 +19,7 @@ import { WorldBackdrop } from "./WorldBackdrop";
 import { BodyPortal } from "@/visual-golden/components/shared/BodyPortal";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
+import { useShellPlatform } from "@/visual-golden/lib/institution/use-shell-platform";
 import { workspaceContext } from "@/visual-golden/lib/institution/workspace";
 import {
   replayArrival,
@@ -90,6 +92,10 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
   const workspace = workspaceContext(pathname);
   const effectiveMotion = useEffectiveMotion();
   const reducedMotion = effectiveMotion === "reduced";
+  // T-006: the shell adapts to the device's real capabilities — the desktop
+  // command rail mounts on wide fine-pointer screens (exe/desktop), the bottom
+  // dock stays on touch. One shell, one DOM, capability-driven.
+  const platform = useShellPlatform();
 
   // Exactly one arrival ceremony plays per page load: the Dawn Thread for the
   // route the visitor landed on when it is a kids route, the adult portal
@@ -210,6 +216,8 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
       data-wing={workspace.wing.id}
       data-lang={lang}
       data-motion={reducedMotion ? "reduced" : "full"}
+      data-platform={platform.desktop ? "desktop" : "touch"}
+      data-standalone={platform.standalone ? "true" : "false"}
       dir={lang === "ar" || lang === "ur" ? "rtl" : "ltr"}
     >
       <WorldBackdrop wing={workspace.wing.id} />
@@ -218,6 +226,7 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
         {Array.from({ length: 18 }, (_, index) => <span key={index} style={{ "--i": index } as CSSProperties} />)}
       </div>
       <AmbientSound />
+      {platform.desktop ? <ShellCommandRail /> : null}
       <InstitutionSidebar open={sidebarOpen} onClose={closeSidebar} onReplaySplash={openSplash} />
       <div className={styles.mainArea}>
         <InstitutionHeader onMenuClick={openMenu} onSearch={openDiscover} />

@@ -76,7 +76,9 @@ interface InstitutionState {
   setCalc: (patch: Partial<PrayerCalculationSettings>) => void;
 }
 
-const KEY = "yra-visual-golden-v1";
+/** The single localStorage key for the institution store (shell + mihrab). */
+export const INSTITUTION_STORE_KEY = "yra-visual-golden-v1";
+const KEY = INSTITUTION_STORE_KEY;
 let state: InstitutionState;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((fn) => fn());

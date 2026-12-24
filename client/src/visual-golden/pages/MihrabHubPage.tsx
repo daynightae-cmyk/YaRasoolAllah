@@ -1,21 +1,33 @@
 import { useMemo } from "react";
 import { Link } from "wouter";
-import { getDailyVerse, dailyVerseDayKey, type DailyVerse } from "@/services/quranService";
+import {
+  getDailyVerse,
+  dailyVerseDayKey,
+  type DailyVerse,
+} from "@/services/quranService";
 import { useEffect, useState } from "react";
 import { apiUrl } from "@/lib/api-origin";
 import { MihrabAudioPlayer } from "@/visual-golden/components/mihrab/MihrabAudioPlayer";
 import { QURAN_CHAPTERS } from "@shared/quranChapters";
 import { DEFAULT_RECITER_KEY, getQuranRecitations, pickReciter, reciterKey, type QuranReciterStream } from "@/visual-golden/services/quran-recitation";
 import type { ApprovedAudioLibrary } from "@shared/audio-library";
+import { useInstitution } from "@/visual-golden/lib/institution/store";
+import { INSTITUTION_STORE_KEY } from "@/visual-golden/lib/institution/store";
+import { sanitizeHifzLedger, hifzMasteryPercent, hifzResumeTarget, lanternStateFor, type HifzLedger } from "@/visual-golden/lib/institution/hifz-ledger";
+import { loadShieldStore, shieldCheckedToday } from "@/visual-golden/lib/institution/shield-store";
+import { readingResumeTarget, readingProgressPercent } from "@/visual-golden/lib/institution/reading-progress";
 import styles from "./mihrab-hub.module.css";
 
 /**
- * «محراب النور» — /mihrab (mission §5, built from kit/hub.html and raised).
+ * «محراب النور» — /mihrab (mission §5, owner reference «واجهة القسم.webp»).
  *
- * The hall: a live mihrab niche with three lanterns (new / soon / rooted,
- * from the user's own record — never invented numbers), today's verse from
- * the verified Tanzil corpus, then three wings of real destinations. A new
- * visitor sees an invitation to begin, not zeros.
+ * The facade mirrors the owner's main-section composition: a hero with the
+ * live hifz progress ring and the mihrab niche, today's verse leaf, the five
+ * destination cards, the journey strip, the section description, the activity
+ * feed, and the library row — all with REAL data from the visitor's own
+ * records (hifz ledger, shield store, institution store). No invented
+ * percentages, no fabricated activity, no red; a new visitor sees an honest
+ * invitation, not zeros.
  *
  * Content on this route is Arabic-only (content-language declaration).
  * No depiction of prophets, companions, angels or reciters; attribution is
@@ -25,9 +37,6 @@ import styles from "./mihrab-hub.module.css";
 /**
  * T-005 / SHL-03: only real, routed destinations are listed. Every href here
  * resolves to a page in App.tsx (no soft-404 "ضلّت القافلة الطريق" doors).
- * Hidden doors are not rendered as dead links; wings that have a real page
- * list it, and related routes (audio, daily, Quran) are linked from the wing
- * that actually owns them.
  */
 const WINGS = [
   {
@@ -74,6 +83,18 @@ const WINGS = [
   },
 ] as const;
 
+/** The five destination cards of the owner facade (real routes only).
+ *  RTL renders the first child rightmost, so the array is ordered
+ *  left-to-right visually: آية اليوم rightmost, then rewards, service,
+ *  shield, hifz leftmost — matching «واجهة القسم». */
+const DESTINATIONS = [
+  { id: "verse", title: "آية اليوم", note: "", href: "/daily-verse", icon: "verse" },
+  { id: "rewards", title: "المكافآت والإنجازات", note: "جوائزك في رحلتك", href: "/mihrab/fortress", icon: "trophy" },
+  { id: "service", title: "خدمة الناس في دينهم", note: "لنشر الخير والعلم", href: "/daily", icon: "people" },
+  { id: "shield", title: "التحصين بالأذكار", note: "حماية ونور دائم", href: "/mihrab/fortress/shield", icon: "shield" },
+  { id: "hifz", title: "حفظ القرآن الكريم", note: "خطوة نحو الإتقان", href: "/mihrab/hifz", icon: "book" },
+] as const;
+
 /** Lantern states from the user's own record — never invented numbers. */
 const LANTERNS = [
   { id: "new", label: "جديد", color: "#8fe3b0" },
@@ -91,6 +112,19 @@ type LibraryState =
   | { state: "error"; message: string }
   | { state: "ready"; sources: ApprovedAudioLibrary };
 
+function readHifzLedger(): HifzLedger {
+  try {
+    const raw = localStorage.getItem(INSTITUTION_STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { hifzLedger?: unknown };
+      return sanitizeHifzLedger(parsed.hifzLedger);
+    }
+  } catch {
+    // storage unavailable: the facade still renders its invitation
+  }
+  return { sessions: [], marks: [] };
+}
+
 export default function MihrabHubPage() {
   const surahs = useMemo(() => QURAN_CHAPTERS, []);
   const [surah, setSurah] = useState(1);
@@ -100,6 +134,11 @@ export default function MihrabHubPage() {
   const [verse, setVerse] = useState<DailyVerse | null>(null);
   const [verseFailed, setVerseFailed] = useState(false);
   const [reloadToken, setReloadToken] = useState(0);
+  const [ledger, setLedger] = useState<HifzLedger>(() => readHifzLedger());
+  const [shieldDone, setShieldDone] = useState(0);
+  const favorites = useInstitution((state) => state.favorites);
+  const journey = useInstitution((state) => state.journey);
+  const reading = useInstitution((state) => state.readingProgress);
 
   /* ---- today's verse from the verified corpus ---- */
   useEffect(() => {
@@ -159,37 +198,88 @@ export default function MihrabHubPage() {
     return () => controller.abort();
   }, [reloadToken]);
 
+  /* ---- honest local records for the facade stats ---- */
+  useEffect(() => {
+    setLedger(readHifzLedger());
+    setShieldDone(shieldCheckedToday(loadShieldStore()).length);
+  }, [reloadToken]);
+
   const recitersForPlayer = reciters.state === "ready" ? reciters.items : [];
   const recitersLoading = reciters.state === "loading" || reciters.state === "idle";
   const verseDay = useMemo(() => dailyVerseDayKey(), []);
+  const mastery = hifzMasteryPercent(ledger);
+  const resume = hifzResumeTarget(ledger);
+  const lantern = lanternStateFor(ledger);
+  const readResume = readingResumeTarget(reading);
+  const readPercent = readResume ? readingProgressPercent(readResume) : null;
 
   return (
     <main
       data-mihrab=""
+      data-visual="mihrab-hub"
       className={styles.page}
       dir="rtl"
       lang="ar"
     >
-      <header className={styles.hero}>
+      {/* ---- Hero: progress card + mihrab niche + verse leaf ---- */}
+      <header className={styles.hero} aria-labelledby="mihrab-title">
+        <section className={styles.progressCard} aria-label="تقدمي في الحفظ">
+          <div className={styles.progressRing} style={{ ["--p" as string]: `${mastery ?? 0}%` }} role="img" aria-label={mastery === null ? "لم تسجّل حفظًا بعد" : `نسبة الإتقان ${mastery}٪`}>
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" className={styles.ringTrack} />
+              <circle cx="60" cy="60" r="52" className={styles.ringValue} />
+            </svg>
+            <span className={styles.ringCenter}>
+              {mastery === null ? "—" : `${mastery}٪`}
+            </span>
+          </div>
+          <div className={styles.progressText}>
+            <strong>تقدمي في الحفظ</strong>
+            {mastery === null ? (
+              <p>لم تسجّل إتقان سورة بعد — ابدأ بجلسة النور</p>
+            ) : (
+              <p>أتقنت {ledger.marks.filter((mark) => mark.mastered).length} سورة من 114</p>
+            )}
+            <Link href="/mihrab/hifz" className={styles.progressCta}>
+              متابعة الحفظ
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          </div>
+        </section>
+
         <section className={styles.niche} aria-labelledby="mihrab-title">
           <h1 id="mihrab-title" className={styles.title}>محراب النور</h1>
+          <p className={styles.subtitle}>Mihrab Al-Noor</p>
+          <p className={styles.tagline}>حفظ القرآن + التحصين بالأذكار + خدمة الناس في دينهم</p>
+          <div className={styles.seal} aria-hidden="true">
+            <span className={styles.sealAr}>يا رسول الله ﷺ</span>
+            <span className={styles.sealEn}>Ya Rasool Allah — The Living Seerah</span>
+          </div>
           <div className={styles.lamps} role="group" aria-label="فوانيس محفوظك">
-            {LANTERNS.map((lantern) => (
+            {LANTERNS.map((lanternItem) => (
               <button
-                key={lantern.id}
+                key={lanternItem.id}
                 type="button"
-                className={styles.lampButton}
-                style={{ ["--c" as string]: lantern.color }}
-                aria-label={`فانوس ${lantern.label}`}
+                className={`${styles.lampButton} ${lantern === lanternItem.id ? styles.lampActive : ""}`}
+                style={{ ["--c" as string]: lanternItem.color }}
+                aria-label={`فانوس ${lanternItem.label}`}
+                aria-pressed={lantern === lanternItem.id}
               >
                 <svg viewBox="0 0 60 90" fill="none" stroke="#f6e3ae" strokeWidth="1.5" aria-hidden="true">
-                  <path d="M30 0v14M20 24h20L30 14zM20 24C8 36 8 58 20 70h20c12-12 12-34 0-46" fill={lantern.color} fillOpacity="0.35" />
+                  <path d="M30 0v14M20 24h20L30 14zM20 24C8 36 8 58 20 70h20c12-12 12-34 0-46" fill={lanternItem.color} fillOpacity="0.35" />
                   <path d="M30 24v46M14 47h32M18 76h24M30 76v10" />
                 </svg>
-                <b>{lantern.label}</b>
+                <b>{lanternItem.label}</b>
               </button>
             ))}
           </div>
+          {resume && (
+            <p className={styles.resumeNote}>
+              آخر جلسة: سورة {surahs.find((item) => item.number === resume.surah)?.arabicName ?? resume.surah} — {resume.completedAyahs}/{resume.totalAyahs} آية
+            </p>
+          )}
         </section>
 
         <aside className={styles.verseLeaf} aria-label="آية اليوم">
@@ -216,7 +306,95 @@ export default function MihrabHubPage() {
         </aside>
       </header>
 
-      {/* The permanent player — the mission asks for «المشغل الدائم». */}
+      {/* ---- The five destination cards ---- */}
+      <nav className={styles.destinations} aria-label="وجهات المحراب">
+        {DESTINATIONS.map((destination) => (
+          <Link key={destination.id} href={destination.href} className={styles.destinationCard} data-destination={destination.id}>
+            <span className={styles.destinationIcon} aria-hidden="true">
+              <DestinationGlyph kind={destination.icon} />
+            </span>
+            <span className={styles.destinationText}>
+              <strong>{destination.title}</strong>
+              {destination.note && <small>{destination.note}</small>}
+            </span>
+            <svg className={styles.destinationArrow} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+        ))}
+      </nav>
+
+      {/* ---- Journey strip + section description + activity ---- */}
+      <div className={styles.midRow}>
+        <section className={styles.journeyCard} aria-labelledby="journey-title">
+          <h2 id="journey-title" className={styles.midTitle}>
+            <JourneyGlyph />
+            رحلة القسم
+          </h2>
+          <ol className={styles.journeyTrack}>
+            <li className={styles.journeyStep} data-done={ledger.sessions.length > 0 ? "true" : "false"}>
+              <span className={styles.journeyNode} aria-hidden="true"><StepGlyph kind="book" /></span>
+              <strong>الحفظ</strong>
+              <small>{ledger.sessions.length > 0 ? `${ledger.sessions.length} جلسة` : "ابدأ"}</small>
+            </li>
+            <li className={styles.journeyStep} data-done={shieldDone > 0 ? "true" : "false"}>
+              <span className={styles.journeyNode} aria-hidden="true"><StepGlyph kind="shield" /></span>
+              <strong>التحصين</strong>
+              <small>{shieldDone > 0 ? `${shieldDone}/4 اليوم` : "ابدأ"}</small>
+            </li>
+            <li className={styles.journeyStep} data-done={favorites.length > 0 ? "true" : "false"}>
+              <span className={styles.journeyNode} aria-hidden="true"><StepGlyph kind="people" /></span>
+              <strong>الخدمة</strong>
+              <small>{favorites.length > 0 ? `${favorites.length} مفضلة` : "اكتب مفضلتك"}</small>
+            </li>
+            <li className={styles.journeyStep} data-done={ledger.marks.some((mark) => mark.mastered) ? "true" : "false"}>
+              <span className={styles.journeyNode} aria-hidden="true"><StepGlyph kind="gift" /></span>
+              <strong>المكافآت</strong>
+              <small>{ledger.marks.filter((mark) => mark.mastered).length > 0 ? "أتقنت سورة" : "في الطريق"}</small>
+            </li>
+          </ol>
+        </section>
+
+        <section className={styles.activityCard} aria-labelledby="activity-title">
+          <h2 id="activity-title" className={styles.midTitle}>
+            <ActivityGlyph />
+            أحدث النشاطات
+          </h2>
+          {journey.length === 0 ? (
+            <p className={styles.activityEmpty}>لا نشاط بعد — ابدأ من أي وجهة أعلاه.</p>
+          ) : (
+            <ul className={styles.activityList}>
+              {journey.slice(0, 3).map((event) => (
+                <li key={event.id} className={styles.activityItem}>
+                  <span className={styles.activityDot} aria-hidden="true" />
+                  <span className={styles.activityLabel}>{event.label}</span>
+                  <time className={styles.activityTime} dateTime={new Date(event.at).toISOString()}>
+                    {formatRelative(event.at)}
+                  </time>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className={styles.aboutCard} aria-labelledby="about-title">
+          <h2 id="about-title" className={styles.midTitle}>
+            <AboutGlyph />
+            وصف القسم
+          </h2>
+          <p className={styles.aboutText}>
+            عالم روحي متكامل يجمع بين حفظ القرآن الكريم والتحصين بالأذكار وخدمة الناس في دينهم، ليكون دائمًا أقرب إلى الله وأكثر نفعًا للمجتمع.
+          </p>
+          <Link href="/mihrab/hifz" className={styles.aboutCta}>
+            تعرف على المزيد
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+        </section>
+      </div>
+
+      {/* ---- The permanent player — the mission asks for «المشغل الدائم». ---- */}
       <section className={styles.playerBlock} aria-label="مشغل التلاوة الدائم">
         <MihrabAudioPlayer
           surah={surah}
@@ -237,7 +415,69 @@ export default function MihrabHubPage() {
         )}
       </section>
 
-      {/* The three wings of real destinations. */}
+      {/* ---- Library row + reading resume ---- */}
+      <div className={styles.bottomRow}>
+        <section className={styles.libraryCard} aria-labelledby="mihrab-library-title">
+          <h2 id="mihrab-library-title" className={styles.midTitle}>
+            <LibraryGlyph />
+            مكتبة المحتوى
+          </h2>
+          <p className={styles.libraryNote}>مصادر موثوقة ومحتوى معتمد</p>
+          {library.state === "ready" && library.sources.length > 0 ? (
+            <ul className={styles.libraryList}>
+              {library.sources.map((source) => (
+                <li key={source.key} className={styles.libraryItem}>
+                  <strong className={styles.libraryName}>{source.nameAr}</strong>
+                  <span className={styles.libraryMeta}>
+                    {source.attribution}
+                    {source.checkedOn ? ` — آخر مراجعة للحقوق: ${source.checkedOn}` : ""}
+                  </span>
+                  <span className={styles.libraryCount}>{source.recitations.length} تلاوة</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={styles.libraryEmpty}>
+              {library.state === "error" ? "تعذّر تحميل المكتبة المعتمدة حاليًا." : "لا مصادر صوتية معتمدة بعد — تُعرض هنا حين تُعتمد حقوقيًا."}
+            </p>
+          )}
+          <Link href="/library" className={styles.libraryCta}>
+            استعرض المكتبة
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+        </section>
+
+        <section className={styles.readingCard} aria-labelledby="reading-title">
+          <h2 id="reading-title" className={styles.midTitle}>
+            <ReadingGlyph />
+            تابع قراءتك
+          </h2>
+          {readResume ? (
+            <>
+              <p className={styles.readingLabel}>{readResume.titleAr}</p>
+              <p className={styles.readingLocation}>{readResume.locationAr}</p>
+              {readPercent !== null && (
+                <div className={styles.readingBar} role="img" aria-label={`تقدم القراءة ${readPercent}٪`}>
+                  <span style={{ ["--p" as string]: `${readPercent}%` }} />
+                  <b>{readPercent}٪</b>
+                </div>
+              )}
+              <Link href={readResume.path} className={styles.readingCta}>
+                أكمل القراءة
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </Link>
+            </>
+          ) : (
+            <p className={styles.readingEmpty}>لم تبدأ قراءة بعد — افتح أي كتاب أو سورة من المحراب.</p>
+          )}
+        </section>
+      </div>
+
+      {/* ---- The wings of real destinations ---- */}
       <div className={styles.wings}>
         {WINGS.map((wing) => (
           <section key={wing.id} className={styles.wing} aria-labelledby={`wing-${wing.id}`}>
@@ -261,30 +501,6 @@ export default function MihrabHubPage() {
         ))}
       </div>
 
-      {/* The governed library appears only when at least one source is
-          explicitly approved; empty is silence, not a placeholder. */}
-      {library.state === "ready" && library.sources.length > 0 && (
-        <section className={styles.library} aria-labelledby="mihrab-library-title">
-          <h2 id="mihrab-library-title" className={styles.libraryTitle}>
-            مصادر صوتية معتمدة حقوقيًا
-          </h2>
-          <ul className={styles.libraryList}>
-            {library.sources.map((source) => (
-              <li key={source.key} className={styles.libraryItem}>
-                <strong className={styles.libraryName}>{source.nameAr}</strong>
-                <span className={styles.libraryMeta}>
-                  {source.attribution}
-                  {source.checkedOn ? ` — آخر مراجعة للحقوق: ${source.checkedOn}` : ""}
-                </span>
-                <span className={styles.libraryCount}>
-                  {source.recitations.length} تلاوة
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       {library.state === "error" && (
         <p role="alert" className={styles.notice}>
           {library.message}
@@ -294,5 +510,134 @@ export default function MihrabHubPage() {
         </p>
       )}
     </main>
+  );
+}
+
+/** Relative time in Arabic for the activity feed (real timestamps only). */
+function formatRelative(at: number): string {
+  const diff = Date.now() - at;
+  const minutes = Math.floor(diff / 60000);
+  if (minutes < 1) return "الآن";
+  if (minutes < 60) return `منذ ${minutes} دقيقة`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `منذ ${hours} ساعة`;
+  const days = Math.floor(hours / 24);
+  return `منذ ${days} يوم`;
+}
+
+/** Geometric destination glyphs (no emoji in the interface). */
+function DestinationGlyph({ kind }: { kind: string }) {
+  if (kind === "book") {
+    return (
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z" strokeLinejoin="round" />
+        <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (kind === "shield") {
+    return (
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" strokeLinejoin="round" />
+        <path d="m9 12 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (kind === "people") {
+    return (
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" strokeLinecap="round" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (kind === "trophy") {
+    return (
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z" strokeLinejoin="round" />
+      <path d="M9 8h6M9 12h4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function JourneyGlyph() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <circle cx="6" cy="19" r="3" />
+      <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" strokeLinecap="round" />
+      <circle cx="18" cy="5" r="3" />
+    </svg>
+  );
+}
+
+function ActivityGlyph() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function AboutGlyph() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4M12 8h.01" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function LibraryGlyph() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z" strokeLinejoin="round" />
+      <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ReadingGlyph() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function StepGlyph({ kind }: { kind: string }) {
+  if (kind === "shield") {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (kind === "people") {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <circle cx="9" cy="7" r="4" />
+        <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (kind === "gift") {
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <rect x="3" y="8" width="18" height="4" rx="1" />
+        <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z" strokeLinejoin="round" />
+    </svg>
   );
 }

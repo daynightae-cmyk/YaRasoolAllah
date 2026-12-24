@@ -27,6 +27,12 @@
   flex-direction: column;
   gap: var(--mh-space-1);
   flex: 1 1 240px;
+  min-width: 0;
+}
+
+.field > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .fieldLabel {
@@ -36,6 +42,7 @@
 
 .select {
   min-height: var(--mh-tap);
+  min-block-size: var(--mh-tap);
   padding: 0 var(--mh-space-2);
   border-radius: var(--mh-radius-sm);
   border: 1px solid var(--mh-border-soft);
@@ -124,6 +131,8 @@
 
 .control {
   min-height: var(--mh-tap);
+  min-block-size: var(--mh-tap);
+  min-inline-size: var(--mh-tap);
   padding: 0 var(--mh-space-2);
   border-radius: var(--mh-radius-sm);
   border: 1px solid var(--mh-border-soft);
@@ -170,6 +179,7 @@
 
 .miniSelect {
   min-height: var(--mh-tap);
+  min-block-size: var(--mh-tap);
   border-radius: var(--mh-radius-sm);
   border: 1px solid var(--mh-border-soft);
   background: var(--mh-night-800);
@@ -192,11 +202,24 @@
     padding: var(--mh-space-2);
   }
 
+  .field {
+    flex: 1 1 100%;
+  }
+
   .control,
   .select,
   .miniSelect {
     flex: 1 1 auto;
   }
+}
+
+/* The institution shell sets a 44px floor on every control via
+   `.vg-shell.vg-shell :where(button…)` (specificity 0,2,0). The mihrab
+   promises 48px (--mh-tap); this doubled-selector block outranks the shell
+   floor for every control inside the player. */
+.player.player :is(.control, .select, .miniSelect, .seek, .volume, .rightsLink) {
+  min-block-size: var(--mh-tap, 48px);
+  min-inline-size: var(--mh-tap, 48px);
 }
 
 @media (prefers-reduced-motion: reduce) {

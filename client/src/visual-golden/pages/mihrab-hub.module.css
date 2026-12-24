@@ -1,52 +1,228 @@
-/* «محراب النور» — /mihrab hall (mission §5, kit/hub.html raised).
+/* «محراب النور» — /mihrab facade (owner reference «واجهة القسم.webp»,
+   mission §5/§6-أ). Emerald night surfaces, gold accents, real data only.
    Tokens come from mihrab-tokens.css + mihrab-fonts.css; errors are amber,
    never red. Tap targets ≥ 48px. RTL, Arabic-only. */
 
 .page {
   min-height: 100vh;
-  max-width: 1320px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 24px clamp(16px, 4vw, 48px) 96px;
+  padding: 20px clamp(14px, 3vw, 40px) 96px;
   display: flex;
   flex-direction: column;
   gap: var(--mh-space-3);
   color: var(--mh-text);
   background:
-    radial-gradient(80% 500px at 50% 0, #11472f, transparent),
-    var(--mh-night-950);
+    radial-gradient(90% 520px at 50% -60px, #0e4a33, transparent),
+    linear-gradient(180deg, #06231a 0%, #041a13 55%, #03130e 100%);
   font-family: var(--mi-font-ui);
 }
 
-/* ---- Hero: the niche + the verse leaf ---- */
+/* ---- Hero: progress card + niche + verse leaf ---- */
 .hero {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 40px;
-  align-items: end;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* RTL: the first grid column is the inline-start (right) side — the progress
+   card sits there like the owner reference, the niche centre, the verse leaf
+   on the left. */
+.progressCard {
+  grid-column: 1;
+  grid-row: 1;
 }
 
 .niche {
-  min-height: 600px;
-  border: 2px solid var(--mh-dawn-500);
-  border-radius: 50% 50% 16px 16px / 62% 62% 16px 16px;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.verseLeaf {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.progressCard {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border-radius: var(--mh-radius-lg);
+  border: 1px solid rgba(232, 197, 71, 0.28);
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(232, 197, 71, 0.1), transparent 60%),
+    linear-gradient(160deg, #0a3327 0%, #06231a 100%);
+  box-shadow: var(--mh-shadow-card);
+}
+
+.progressRing {
+  position: relative;
+  flex: none;
+  width: 128px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+}
+
+.progressRing svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  fill: none;
+  stroke: rgba(232, 197, 71, 0.16);
+  stroke-width: 9;
+}
+
+.ringValue {
+  fill: none;
+  stroke: url(#mhRingGradient);
+  stroke: var(--mh-dawn-400);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 327;
+  stroke-dashoffset: calc(327 - (327 * var(--p, 0)) / 100);
+  transition: stroke-dashoffset var(--mh-duration-slow) var(--mh-ease-standard);
+  filter: drop-shadow(0 0 8px rgba(255, 196, 107, 0.55));
+}
+
+.ringCenter {
+  position: relative;
+  font: 700 1.5rem / 1 var(--mi-font-display);
+  color: var(--mh-dawn-300);
+}
+
+.progressText {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.progressText strong {
+  font: 600 1.05rem / 1.5 var(--mi-font-heading);
+  color: var(--mh-pearl-50);
+}
+
+.progressText p {
+  margin: 0;
+  font: 400 0.9rem / 1.7 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.progressCta {
+  align-self: flex-start;
+  display: inline-flex;
   align-items: center;
-  padding: 110px 16px 28px;
-  background: radial-gradient(60% 45% at 50% 62%, rgb(255 205 120 / 0.2), transparent);
+  gap: 6px;
+  min-height: var(--mh-tap);
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.5);
+  background: linear-gradient(180deg, rgba(232, 197, 71, 0.18), rgba(232, 197, 71, 0.06));
+  color: var(--mh-dawn-300);
+  font: 600 0.95rem / 1.5 var(--mi-font-ui);
+  text-decoration: none;
+  transition: transform var(--mh-duration-fast) var(--mh-ease-standard), box-shadow var(--mh-duration-fast) var(--mh-ease-standard);
+}
+
+.progressCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -12px rgba(232, 197, 71, 0.6);
+}
+
+.progressCta:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 3px;
+}
+
+.niche {
+  position: relative;
+  min-height: 460px;
+  border: 2px solid var(--mh-dawn-500);
+  border-radius: 50% 50% 16px 16px / 46% 46% 16px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  padding: 56px 18px 26px;
+  text-align: center;
+  background:
+    radial-gradient(60% 45% at 50% 40%, rgb(255 205 120 / 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(10, 51, 42, 0.55), rgba(3, 21, 28, 0.2));
+  overflow: hidden;
+}
+
+/* A quiet geometric lattice inside the niche (drawn, not a photo). */
+.niche::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(60deg, rgba(232, 197, 71, 0.05) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(-60deg, rgba(232, 197, 71, 0.05) 0 1px, transparent 1px 18px);
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 30%, rgba(0, 0, 0, 0.9), transparent 85%);
+  mask-image: radial-gradient(80% 70% at 50% 30%, rgba(0, 0, 0, 0.9), transparent 85%);
+  pointer-events: none;
 }
 
 .title {
   margin: 0;
-  font: 700 var(--mi-hero) / 1.5 var(--mi-font-display);
+  font: 700 var(--mi-hero) / 1.35 var(--mi-font-display);
   color: var(--mh-dawn-400);
+  text-shadow: 0 0 34px rgba(255, 196, 107, 0.35);
+}
+
+.subtitle {
+  margin: 0;
+  font: 600 0.95rem / 1.6 var(--mi-font-ui);
+  letter-spacing: 0.22em;
+  color: var(--mh-teal-400);
+  text-transform: uppercase;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 46ch;
+  font: 400 0.95rem / 1.9 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.4);
+  background: rgba(6, 35, 26, 0.6);
+  box-shadow: inset 0 0 0 4px rgba(232, 197, 71, 0.08);
+}
+
+.sealAr {
+  font: 700 1.35rem / 1.6 var(--mi-font-display);
+  color: var(--mh-dawn-300);
+}
+
+.sealEn {
+  font: 400 0.875rem / 1.6 var(--mi-font-ui); /* 14px floor */
+  letter-spacing: 0.1em;
+  color: var(--mh-text-muted);
 }
 
 .lamps {
   display: flex;
-  gap: clamp(12px, 5vw, 64px);
+  gap: clamp(12px, 4vw, 48px);
   align-items: flex-end;
+  margin-top: auto;
 }
 
 .lampButton {
@@ -59,19 +235,25 @@
   align-items: center;
   gap: 6px;
   color: var(--mh-text);
-  font: 600 var(--mi-lead) / 1.4 var(--mi-font-ui);
+  font: 600 0.9rem / 1.4 var(--mi-font-ui);
   cursor: pointer;
+  opacity: 0.55;
+  transition: opacity var(--mh-duration-fast) var(--mh-ease-standard), transform var(--mh-duration-fast) var(--mh-ease-standard);
 }
 
 .lampButton svg {
-  width: clamp(56px, 7vw, 96px);
+  width: clamp(48px, 6vw, 80px);
   display: block;
   margin: auto;
-  filter: drop-shadow(0 0 20px var(--c));
+  filter: drop-shadow(0 0 16px var(--c));
 }
 
 .lampButton:nth-child(2) {
-  margin-bottom: 32px;
+  margin-bottom: 26px;
+}
+
+.lampActive {
+  opacity: 1;
 }
 
 .lampButton:focus-visible {
@@ -80,32 +262,42 @@
   border-radius: 12px;
 }
 
+.resumeNote {
+  margin: 0;
+  font: 400 0.85rem / 1.7 var(--mi-font-ui);
+  color: var(--mh-teal-400);
+}
+
 .verseLeaf {
   background: var(--mh-pearl-50);
   color: var(--mh-ink-900);
   border-radius: 999px 999px 16px 16px;
-  padding: 64px 24px 28px;
+  padding: 56px 24px 26px;
   text-align: center;
   box-shadow:
     inset 0 0 0 7px var(--mh-pearl-50),
     inset 0 0 0 8px var(--mh-dawn-500);
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .verseKicker {
   margin: 0 0 12px;
-  font: 600 var(--mi-small) / 1.6 var(--mi-font-ui);
+  font: 600 0.9rem / 1.6 var(--mi-font-ui);
   color: var(--mh-gold-600);
   letter-spacing: 0.04em;
 }
 
 .verseText {
   margin: 0;
-  font: clamp(1.5rem, 2.4vw, 2.2rem) / 2.3 var(--mi-font-quran);
+  font: clamp(1.4rem, 2.2vw, 2rem) / 2.3 var(--mi-font-quran);
 }
 
 .verseRef {
   margin: 12px 0 0;
-  font: 400 var(--mi-small) / 1.7 var(--mi-font-ui);
+  font: 400 0.875rem / 1.7 var(--mi-font-ui);
   color: #5a4a2a;
   display: flex;
   flex-direction: column;
@@ -117,6 +309,262 @@
   text-decoration: underline;
   text-underline-offset: 4px;
   padding: 4px 0;
+}
+
+/* ---- Destination cards ---- */
+.destinations {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.destinationCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 150px;
+  padding: 18px 12px;
+  border-radius: var(--mh-radius-md);
+  border: 1px solid rgba(232, 197, 71, 0.24);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(232, 197, 71, 0.1), transparent 62%),
+    linear-gradient(170deg, #0a3327 0%, #06231a 100%);
+  text-decoration: none;
+  color: var(--mh-text);
+  text-align: center;
+  transition: transform var(--mh-duration-fast) var(--mh-ease-standard), border-color var(--mh-duration-fast) var(--mh-ease-standard), box-shadow var(--mh-duration-fast) var(--mh-ease-standard);
+}
+
+.destinationCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(232, 197, 71, 0.5);
+  box-shadow: 0 14px 30px -18px rgba(232, 197, 71, 0.5);
+}
+
+.destinationCard:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 3px;
+}
+
+.destinationIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 197, 71, 0.35);
+  background: rgba(232, 197, 71, 0.08);
+  color: var(--mh-dawn-300);
+}
+
+.destinationText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.destinationText strong {
+  font: 600 1rem / 1.5 var(--mi-font-heading);
+  color: var(--mh-pearl-50);
+}
+
+.destinationText small {
+  font: 400 0.875rem / 1.6 var(--mi-font-ui); /* 14px floor */
+  color: var(--mh-text-muted);
+}
+
+.destinationArrow {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--mh-dawn-400);
+  opacity: 0.7;
+}
+
+/* ---- Mid row: journey + activity + about ---- */
+.midRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.journeyCard,
+.activityCard,
+.aboutCard,
+.libraryCard,
+.readingCard {
+  padding: 18px;
+  border-radius: var(--mh-radius-md);
+  border: 1px solid rgba(232, 197, 71, 0.2);
+  background: linear-gradient(170deg, rgba(10, 51, 42, 0.6), rgba(4, 26, 19, 0.75));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.midTitle {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 1.05rem / 1.6 var(--mi-font-heading);
+  color: var(--mh-dawn-300);
+}
+
+.midTitle svg {
+  color: var(--mh-dawn-400);
+  flex: none;
+}
+
+.journeyTrack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  position: relative;
+}
+
+/* The path line behind the nodes. */
+.journeyTrack::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  inset-inline: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(232, 197, 71, 0.45), rgba(168, 184, 255, 0.35));
+}
+
+.journeyStep {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.journeyNode {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(232, 197, 71, 0.4);
+  background: radial-gradient(70% 70% at 50% 30%, rgba(232, 197, 71, 0.2), rgba(4, 26, 19, 0.9));
+  color: var(--mh-dawn-300);
+  box-shadow: 0 0 0 4px rgba(4, 26, 19, 0.8);
+}
+
+.journeyStep[data-done="true"] .journeyNode {
+  border-color: var(--mh-soft-ok);
+  color: var(--mh-soft-ok);
+  box-shadow: 0 0 0 4px rgba(4, 26, 19, 0.8), 0 0 18px rgba(127, 224, 168, 0.4);
+}
+
+.journeyStep strong {
+  font: 600 0.9rem / 1.5 var(--mi-font-heading);
+  color: var(--mh-pearl-50);
+}
+
+.journeyStep small {
+  font: 400 0.875rem / 1.5 var(--mi-font-ui); /* 14px floor */
+  color: var(--mh-text-muted);
+}
+
+.activityList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activityItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(232, 197, 71, 0.05);
+  font-size: 0.875rem; /* 14px floor */
+}
+
+.activityDot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mh-soft-ok);
+  box-shadow: 0 0 8px rgba(127, 224, 168, 0.6);
+}
+
+.activityLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mh-text);
+}
+
+.activityTime {
+  flex: none;
+  font-size: 0.875rem; /* 14px floor */
+  color: var(--mh-text-muted);
+}
+
+.activityEmpty,
+.libraryEmpty,
+.readingEmpty {
+  margin: 0;
+  font: 400 0.88rem / 1.8 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.aboutText {
+  margin: 0;
+  font: 400 0.92rem / 1.9 var(--mi-font-ui);
+  color: var(--mh-text);
+}
+
+.aboutCta,
+.libraryCta,
+.readingCta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--mh-tap);
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.45);
+  background: transparent;
+  color: var(--mh-dawn-300);
+  font: 600 0.9rem / 1.5 var(--mi-font-ui);
+  text-decoration: none;
+  transition: background var(--mh-duration-fast) var(--mh-ease-standard), transform var(--mh-duration-fast) var(--mh-ease-standard);
+}
+
+.aboutCta:hover,
+.libraryCta:hover,
+.readingCta:hover {
+  background: rgba(232, 197, 71, 0.1);
+  transform: translateY(-2px);
+}
+
+.aboutCta:focus-visible,
+.libraryCta:focus-visible,
+.readingCta:focus-visible {
+  outline: 3px solid var(--mh-dawn-400);
+  outline-offset: 3px;
 }
 
 /* ---- Permanent player ---- */
@@ -146,13 +594,100 @@
   border: 1px solid rgba(255, 207, 122, 0.55);
   background: transparent;
   color: var(--mh-soft-try);
-  font: 400 var(--mi-small) / 1.6 var(--mi-font-ui);
+  font: 400 0.875rem / 1.6 var(--mi-font-ui);
   cursor: pointer;
 }
 
 .retryButton:focus-visible {
   outline: 3px solid var(--mh-dawn-400);
   outline-offset: 3px;
+}
+
+/* ---- Bottom row: library + reading ---- */
+.bottomRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.libraryNote {
+  margin: 0;
+  font: 400 0.88rem / 1.7 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.libraryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.libraryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--mh-radius-sm);
+  border: 1px solid rgba(232, 197, 71, 0.18);
+  background: rgba(4, 26, 19, 0.6);
+}
+
+.libraryName {
+  font: 600 0.95rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-dawn-300);
+}
+
+.libraryMeta {
+  font: 400 0.8rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.libraryCount {
+  font: 400 0.8rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-teal-400);
+}
+
+.readingLabel {
+  margin: 0;
+  font: 600 1rem / 1.6 var(--mi-font-heading);
+  color: var(--mh-pearl-50);
+}
+
+.readingLocation {
+  margin: 0;
+  font: 400 0.85rem / 1.6 var(--mi-font-ui);
+  color: var(--mh-text-muted);
+}
+
+.readingBar {
+  position: relative;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.3);
+  background: rgba(4, 26, 19, 0.7);
+  overflow: hidden;
+}
+
+.readingBar span {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--p, 0%);
+  background: linear-gradient(90deg, rgba(232, 197, 71, 0.5), rgba(255, 196, 107, 0.75));
+  transition: width var(--mh-duration-slow) var(--mh-ease-standard);
+}
+
+.readingBar b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: 700 0.85rem / 1 var(--mi-font-ui);
+  color: var(--mh-pearl-50);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 /* ---- Wings ---- */
@@ -186,7 +721,7 @@
   padding: 16px;
   text-decoration: none;
   color: var(--mh-text);
-  font: 600 var(--mi-lead) / 1.6 var(--mi-font-heading);
+  font: 600 1.1rem / 1.6 var(--mi-font-heading);
   background:
     radial-gradient(70% 45% at 50% 35%, var(--c), transparent),
     var(--mh-night-900);
@@ -209,66 +744,81 @@
 .doorNote {
   display: block;
   margin-top: 8px;
-  font: 400 var(--mi-small) / 1.6 var(--mi-font-ui);
+  font: 400 0.875rem / 1.6 var(--mi-font-ui);
   color: var(--mh-text-muted);
-}
-
-/* ---- Governed library ---- */
-.library {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mh-space-2);
-}
-
-.libraryTitle {
-  margin: 0;
-  font: 600 var(--mi-h2) / 1.6 var(--mi-font-heading);
-  color: var(--mh-dawn-400);
-}
-
-.libraryList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--mh-space-2);
-}
-
-.libraryItem {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: var(--mh-space-2) var(--mh-space-3);
-  border-radius: var(--mh-radius-md);
-  border: 1px solid var(--mh-border-soft);
-  background: var(--mh-night-900);
-}
-
-.libraryName {
-  font: 600 var(--mi-lead) / 1.6 var(--mi-font-ui);
-  color: var(--mh-dawn-400);
-}
-
-.libraryMeta {
-  font: 400 var(--mi-small) / 1.6 var(--mi-font-ui);
-  color: var(--mh-text-muted);
-}
-
-.libraryCount {
-  font: 400 var(--mi-small) / 1.6 var(--mi-font-ui);
-  color: var(--mh-teal-400);
 }
 
 /* ---- Mobile: independent layout, not a shrunk desktop ---- */
-@media (max-width: 800px) {
+@media (max-width: 1100px) {
   .hero {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .progressCard {
+    grid-column: 1 / -1;
+    grid-row: auto;
   }
 
   .niche {
-    min-height: 500px;
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .verseLeaf {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  .destinations {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .midRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .aboutCard {
+    grid-column: 1 / -1;
+  }
+
+  .bottomRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .progressCard,
+  .niche,
+  .verseLeaf {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .niche {
+    min-height: 420px;
+    padding-top: 44px;
+  }
+
+  .destinations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .midRow {
+    grid-template-columns: 1fr;
+  }
+
+  .journeyTrack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+
+  .journeyTrack::before {
+    display: none;
   }
 
   .wingRow {
@@ -276,8 +826,45 @@
   }
 }
 
+@media (max-width: 480px) {
+  .destinations {
+    grid-template-columns: 1fr;
+  }
+
+  .destinationCard {
+    flex-direction: row;
+    text-align: start;
+    min-height: 84px;
+    padding: 12px 14px;
+  }
+
+  .destinationArrow {
+    position: static;
+    translate: none;
+    margin-inline-start: auto;
+  }
+}
+
+/* The institution shell sets a 44px floor on controls; the mihrab promises
+   48px (--mh-tap). This doubled selector outranks the shell rule, and it also
+   reaches the permanent player's buttons (they live inside this page). */
+.page.page :is(.verseLink, .control, .select, .seek, .rightsLink) {
+  min-block-size: var(--mh-tap, 48px);
+}
+
+.page.page .control {
+  min-inline-size: var(--mh-tap, 48px);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .door {
+  .door,
+  .destinationCard,
+  .progressCta,
+  .aboutCta,
+  .libraryCta,
+  .readingCta,
+  .ringValue,
+  .readingBar span {
     transition: none;
   }
 }

@@ -20,6 +20,13 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { BellRing, BookOpen, Check, Clock, Play, ShieldCheck, Volume2 } from "lucide-react";
 import { getQuranVerse } from "@/services/quranService";
+import {
+  SHIELD_PROGRESS_KEY,
+  loadShieldStore,
+  saveShieldStore,
+  shieldTodayKey,
+  type ShieldStore,
+} from "@/visual-golden/lib/institution/shield-store";
 import styles from "./mihrab-shield.module.css";
 
 interface ShieldDhikr {
@@ -62,45 +69,18 @@ const CATEGORY_DHIKR: Record<CategoryId, string[]> = {
   "entering-leaving": ["hasbunallah", "rabbishrah"],
 };
 
-const PROGRESS_KEY = "yra-mihrab-shield-v1";
-
-interface ShieldStore {
-  /** dayKey -> category ids checked today */
-  days: Record<string, CategoryId[]>;
-  reminderEnabled: boolean;
-  reminderTime: string;
-  sound: boolean;
-}
+const PROGRESS_KEY = SHIELD_PROGRESS_KEY;
 
 function todayKey(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  return shieldTodayKey();
 }
 
 function loadStore(): ShieldStore {
-  try {
-    const raw = localStorage.getItem(PROGRESS_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<ShieldStore>;
-      return {
-        days: parsed.days && typeof parsed.days === "object" ? parsed.days : {},
-        reminderEnabled: Boolean(parsed.reminderEnabled),
-        reminderTime: typeof parsed.reminderTime === "string" ? parsed.reminderTime : "06:30",
-        sound: parsed.sound !== false,
-      };
-    }
-  } catch {
-    // storage unavailable: the page still works in memory
-  }
-  return { days: {}, reminderEnabled: false, reminderTime: "06:30", sound: true };
+  return loadShieldStore() as ShieldStore;
 }
 
 function saveStore(store: ShieldStore): void {
-  try {
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(store));
-  } catch {
-    // storage unavailable: state remains in memory
-  }
+  saveShieldStore(store);
 }
 
 /** Geometric category glyphs drawn in code (no emoji in the interface). */

@@ -49,6 +49,14 @@ export function InstitutionHeader({ onMenuClick, onSearch }: Props) {
         </button>
 
         <div className={styles.wingIdentity} aria-current="location">
+          <Link
+            href="/"
+            className={styles.wingHomeLink}
+            aria-label={lang === "ar" ? "العودة إلى بوابة النور" : "Back to the Gateway of Light"}
+            title={lang === "ar" ? "العودة إلى بوابة النور" : "Back to the Gateway of Light"}
+          >
+            <img src="/visual-golden/art/logo.webp" alt="" className={styles.wingLogo} />
+          </Link>
           <span className={`${styles.stateDot} ${WING_STATE_CLASS[workspace.wing.state]}`} aria-hidden="true" />
           <span>
             <small>{lang === "ar" ? "الجناح الحالي" : "Current wing"}</small>

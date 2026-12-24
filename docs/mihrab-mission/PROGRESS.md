@@ -224,3 +224,33 @@
 - `node D:\Temp\opencode\yra-p0\b09-shield.mjs` → exit 0 (PASS 1440 + PASS 390)
 
 ### الحالة: B09 VERIFIED بصريًا ووظيفيًا (COMMITTED + PUSHED)
+
+---
+
+## T-006 شيل واضح للـEXE والموبايل + واجهة القسم الرئيسية (24 ديسمبر 2026)
+
+### ما عملته
+- `shell-platform.ts` + `use-shell-platform.ts`: كاشف منصة مدفوع بالقدرات (matchMedia: pointer/hover/display-mode) — لا user-agent إطلاقًا. `isDesktopCommandPlatform` يفعّل السكة فقط في نطاق 1025–1279px (حيث الشريط الجانبي يتحول الدرج)، ويخفت عند ≥1280px وعلى اللمس.
+- `ShellCommandRail.tsx` + CSS: سكة أوامر desktop دائمة (64px، أيقونات 48px، tooltip بالاسم عند التمرير، شريط ذهبي للجناح النشط، رف شخصي: مفضلة/ملاحظات/رحلتي). `data-shell-rail` للاختبارات.
+- `MobileNav.tsx`: الدوك السفلي 6 أجنحة أساسية (الردهة/المحراب/القرآن/السيرة/الأطفال/المرصد) + المفضلة = 7 أهداف، كل التسميات 14px، بلا فيض عند 390px. `data-shell-dock`.
+- `InstitutionHeader.tsx`: ختم المؤسسة داخل بطاقة الجناح الحالي — عائد لبوابة النور بنقرة واحدة.
+- `InstitutionShell.tsx`: `data-platform` + `data-standalone` على الجذر، والسكة تُركّب فقط عندما `platform.desktop`.
+- `shell.module.css`: قواعد السكة + إخفاء عند ≤1024px و≥1280px + `.mobileNavActive` بلوحة ذهبية + تسميات 14px + landscape 56px + reduced-motion + pointer-coarse.
+- **واجهة القسم الرئيسية** (`MihrabHubPage.tsx` + `mihrab-hub.module.css`): إعادة بناء `/mihrab` مطابقة لمرجع المالك «واجهة القسم.webp» — هيرو (بطاقة تقدم الحفظ بحلقة + المحراب في الوسط + ورقة آية اليوم)، 5 بطاقات وجهات، شريط «رحلة القسم»، «أحدث النشاطات»، «وصف القسم»، المشغل الدائم، «مكتبة المحتوى» و«تابع قراءتك»، ثم الأجنحة الأربعة. **كل رقم حقيقي**: نسبة الحفظ من `hifzLedger` (تظهر «—» حتى تسجّل إتقانًا)، عدّاد الدرع من `shield-store` المشترك، النشاطات من سجل journeys الحقيقي، وتقدم القراءة من institution store. لا نسب مختلَقة (75%/98%/28 ساعة استُبدلت ببيانات الزائر).
+- `shield-store.ts`: استخراج مخزن الدرع إلى مكتبة مشتركة (الصفحة + الواجهة يقرآن من نفس العقد).
+- `mihrab-audio.module.css`: إصلاح فيض select على الموبايل (`min-width: 0` + `flex: 1 1 100%` ≤480px) + رفع أهداف المشغل إلى 48px عبر `.player.player :is(...)` (تتفوق على أرضية القشرة 44px).
+- `scripts/shell-platform.test.ts` (10 عقود) + `scripts/mihrab-hub-facade.test.ts` (10 عقود: تكوين + صدقية).
+
+### الأدلة
+- `artifacts/mihrab/shell-t006-1200.png` + `shell-t006-1440.png` + `shell-t006-390.png`: PASS — السكة ظاهرة وتتنقل عند 1200، تخفت عند 1440 (الشريط الجانبي)، الدوك 7 أهداف عند 390.
+- `artifacts/mihrab/hub-facade-1440.png` + `hub-facade-1440-full.png` + `hub-facade-390.png` + `hub-facade-390-full.png` + `hub-facade-report.json`: PASS على 1440 و390 — h1 واحد، هيرو ثلاثي، 5 وجهات، 0 نص < 14px، 0 هدف < 48px، 0 فيض، 0 console errors. التكوين مطابق للمرجع: بطاقة التقدم يمين، المحراب وسط، آية اليوم يسار، البطاقات بالترتيب الصحيح (آية اليوم يمينًا).
+
+### فحوصات
+- `npm run check` → exit 0
+- `npm run build` → exit 0
+- `npx tsx --test scripts/shell-platform.test.ts scripts/mihrab-hub-facade.test.ts scripts/mihrab-hub-links.test.ts scripts/multilingual-closure.test.ts scripts/mihrab-shield.test.ts scripts/institution-shell-contract.test.ts scripts/public-shell-routes.test.ts` → exit 0 (95/95)
+- `npm run test:p0` → exit 0 (1483/1483)
+- `node D:\Temp\opencode\yra-p0\shell-t006.mjs` → exit 0 (PASS 1200+1440+390)
+- `node D:\Temp\opencode\yra-p0\hub-facade.mjs` → exit 0 (PASS 1440+390)
+
+### الحالة: T-006 + واجهة القسم VERIFIED (COMMITTED + PUSHED)
