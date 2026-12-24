@@ -380,6 +380,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/service/library",
+    "The trusted library renders Arabic catalogue titles/authors, Arabic authority names and Arabic-only chrome; the catalogue metadata is the governed library catalog and no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabLibraryPage.tsx",
+      "client/src/visual-golden/services/catalog-library.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

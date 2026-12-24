@@ -21,7 +21,7 @@
 | B12 | طريق الصلاة | `/mihrab/service/prayer` | `لوحة طريق الصلاة التعليمية الإسلامية.png` | BLOCKED (image gen) | `mihrab-prayer.test.ts` (8) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_prayer-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B13 | الصيام والتقويم | `/mihrab/service/calendar` | `لوحة رفيق الصيام والتقويم الهجري.png` | BLOCKED (image gen) | `hijri.test.ts` (6) + `mihrab-calendar.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_calendar-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B14 | ميزان الزكاة | `/mihrab/service/zakat` | `لوحة ميزان الزكاة الإسلامية.png` | BLOCKED (image gen) | `zakat.test.ts` (8) + `mihrab-zakat.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_zakat-*.png` PASS 5 viewports | (this commit) | VERIFIED |
-| B15 | مكتبة الموثوق | `/mihrab/service/library` | `مكتبة الموثوق الإسلامية الفاخرة.png` | — | — | — | — | OPEN |
+| B15 | مكتبة الموثوق | `/mihrab/service/library` | `مكتبة الموثوق الإسلامية الفاخرة.png` | BLOCKED (image gen) | `mihrab-library.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_library-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B16 | مصباح الليل | `/mihrab/fortress/night` | `مصباح الليل_ نوم وسكينة.png` | — | — | — | — | OPEN |
 | B17 | مصحف للجميع | `/mihrab/service/accessibility` | `لوحة مصحف للجميع بإتاحة وكرامة.png` | — | — | — | — | OPEN |
 | B18 | بداية الطريق | `/mihrab/service/begin` | `لوحة بداية الطريق الإسلامية التعليمية.png` | — | — | — | — | OPEN |
@@ -101,6 +101,14 @@
 - Engine (`shared/zakat.ts`): nisab basis = silver (595 g) for Hanafi, gold (85 g) for Maliki/Shafi'i/Hanbali; zakat = 2.5% of (cash + gold·price + silver·price + trade goods − debts) when net ≥ nisab; negative/NaN inputs cleaned; unit-tested (8 cases incl. below-nisab, debts clamp, gold/silver valuation).
 - UI: hero with the golden scales + «معين حسابي لا فتوى»; five asset inputs (cash, gold g, silver g, trade goods, debts); school radios (الحنفية/المالكية/الشافعية/الحنابلة); user-entered dated gold/silver prices + date input; detailed result (إجمالي الأموال، مقدار النصاب، صافي المال، «زكاة مستحقة تقريبًا» bar or below-nisab note); references/tips/important cards; localStorage `yra-mihrab-zakat-v1`.
 - Checks: `npm run check` exit 0; `npx tsx --test scripts/zakat.test.ts scripts/mihrab-zakat.test.ts` 15/15; `node scripts/mihrab-audit.mjs /mihrab/service/zakat B14` AUDIT PASS (5 viewports).
+
+## B15 — مكتبة الموثوق (this commit)
+
+- Route: `/mihrab/service/library` (App.tsx, app-routes, public-shell, content-language `arabic_only`, hub «اليوم والعبادات» wing link).
+- Files: `client/src/visual-golden/pages/MihrabLibraryPage.tsx`, `mihrab-library.module.css`, `scripts/mihrab-library.test.ts`.
+- Data: the real governed catalog `client/public/data/library-catalog.v1.json` (9,129 works / 10,695 editions / 13,679 digital versions) through `loadFullLibraryCatalog` + `normalizeCatalogSearch` + `workMatchesCatalogQuery`.
+- Functions: search form + category chips (العقيدة/الفقه/الأخلاق/السيرة/الأسرة/الكل — real catalog categories), result cards with title/author/category/death/source, «عرض التفاصيل» → `/library/work/<id>` (real reader route), «المصدر الأصلي» → `work.sourceUrl` when present, load-more, error state + retry, authorities directory by country + link to /sources, source-review counters from the payload (`catalog.counts`) and rights notice.
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-library.test.ts` 7/7; `node scripts/mihrab-audit.mjs /mihrab/service/library B15` AUDIT PASS (5 viewports).
 
 ## Blockers (external, recorded)
 
