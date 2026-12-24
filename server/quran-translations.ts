@@ -7,13 +7,14 @@ export const QURAN_TRANSLATION_EDITIONS = {
   en: { edition: "en.sahih", translator: "Saheeh International", direction: "ltr" },
   fr: { edition: "fr.hamidullah", translator: "Muhammad Hamidullah", direction: "ltr" },
   ur: { edition: "ur.jalandhry", translator: "Fateh Muhammad Jalandhry", direction: "rtl" },
+  tr: { edition: "tr.diyanet", translator: "Diyanet İşleri", direction: "ltr" },
 } as const;
 
 export type QuranTranslationLanguage = keyof typeof QURAN_TRANSLATION_EDITIONS;
 
 const querySchema = z.object({
   surah: z.coerce.number().int().min(1).max(114),
-  language: z.enum(["en", "fr", "ur"]),
+  language: z.enum(["en", "fr", "ur", "tr"]),
 });
 
 const providerResponseSchema = z.object({

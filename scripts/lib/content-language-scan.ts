@@ -90,7 +90,7 @@ export function routeComponentMap(appSource: string): Map<string, string | "REDI
 const IDENTIFIER_NOISE =
   /^(then|when|for|if|is|has|do|can|men|run|own|var|new|use|not|let|get|set|add|src|url|dir|key|id|by|on|to|in|at|as|of|or|lang|font|rtl|ltr)$/i;
 
-export type ScannedLanguage = "en" | "fr" | "ur";
+export type ScannedLanguage = "en" | "fr" | "ur" | "tr";
 
 /**
  * Maps a field name to the language it carries, or null when the name is not
@@ -102,7 +102,7 @@ export type ScannedLanguage = "en" | "fr" | "ur";
  */
 export function languageOfField(field: string): ScannedLanguage | null {
   if (IDENTIFIER_NOISE.test(field)) return null;
-  if (/(?:^|[a-z0-9])(En|Fr|Ur)$/.test(field) && field.length > 2) {
+  if (/(?:^|[a-z0-9])(En|Fr|Ur|Tr)$/.test(field) && field.length > 2) {
     return field.slice(-2).toLowerCase() as ScannedLanguage;
   }
   if (field === "translation" || field === "translations") return "en";

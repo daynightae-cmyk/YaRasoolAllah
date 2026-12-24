@@ -69,7 +69,7 @@ describe("B18 beginner path route and contract", () => {
   it("reads the short surahs from the corpus and the translation from the governed service", () => {
     assert.match(page, /getQuranChapterVerses\(shortSurah\)/);
     assert.match(page, /getQuranTranslation\(112, lang\)/);
-    assert.match(page, /ترجمة التركية غير متاحة في المصدر المعتمد حاليًا/);
+    assert.match(page, /id: "tr", label: "Türkçe"/);
     assert.ok(!page.includes("بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ"));
   });
 

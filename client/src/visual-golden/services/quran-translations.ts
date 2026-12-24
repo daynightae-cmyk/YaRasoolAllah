@@ -1,7 +1,7 @@
 import { apiUrl } from "@/lib/api-origin";
 import { fetchProviderJson } from "@/visual-golden/services/provider-fetch";
 
-export type QuranTranslationLanguage = "en" | "fr" | "ur";
+export type QuranTranslationLanguage = "en" | "fr" | "ur" | "tr";
 
 export interface QuranTranslationAyah {
   ayah: number;

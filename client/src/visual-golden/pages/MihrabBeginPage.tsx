@@ -36,7 +36,7 @@ import styles from "./mihrab-begin.module.css";
 const KEY = "yra-mihrab-begin-v1";
 const TOTAL = BEGINNER_STATIONS.length;
 
-const TRANSLATION_LANGS: { id: QuranTranslationLanguage | "tr"; label: string }[] = [
+const TRANSLATION_LANGS: { id: QuranTranslationLanguage; label: string }[] = [
   { id: "en", label: "English" },
   { id: "fr", label: "Français" },
   { id: "ur", label: "اردو" },
@@ -193,12 +193,6 @@ export default function MihrabBeginPage() {
 
   /* ---- translations (real QuranEnc editions) ---- */
   const loadTranslation = useCallback(() => {
-    if (lang === "tr") {
-      setTranslation(null);
-      setTranslationNote("ترجمة التركية غير متاحة في المصدر المعتمد حاليًا — المتاح: English / Français / اردو.");
-      setTranslationState("error");
-      return;
-    }
     setTranslationState("loading");
     setTranslationNote("");
     getQuranTranslation(112, lang)

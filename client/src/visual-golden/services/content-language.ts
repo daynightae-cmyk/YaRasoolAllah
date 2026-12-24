@@ -26,7 +26,7 @@ import type { UiLang } from "@/visual-golden/lib/institution/store";
  * about a page that was showing them an English chapter summary. The
  * bidirectional gate in that script is what now prevents a repeat.
  */
-export type ContentLanguage = "ar" | "en" | "fr" | "ur";
+export type ContentLanguage = "ar" | "en" | "fr" | "ur" | "tr";
 
 /**
  * `knowledge` serves recorded material. `navigation` moves the reader
@@ -225,9 +225,9 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
   {
     path: "/quran",
     kind: "knowledge",
-    contentLanguages: ["ar", "en", "fr", "ur"],
+    contentLanguages: ["ar", "en", "fr", "ur", "tr"],
     reason:
-      "The Arabic text is the bundled Tanzil artifact; the three translations are governed AlQuran Cloud editions behind /api/content/quran/translations, allowlisted as en.sahih, fr.hamidullah and ur.jalandhry.",
+      "The Arabic text is the bundled Tanzil artifact; the four translations are governed AlQuran Cloud editions behind /api/content/quran/translations, allowlisted as en.sahih, fr.hamidullah, ur.jalandhry and tr.diyanet.",
     verifiedIn: [
       "server/quran-translations.ts",
       "client/src/visual-golden/services/quran-translations.ts",
@@ -239,6 +239,7 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
       alquranCloud("en", "en.sahih", "Saheeh International"),
       alquranCloud("fr", "fr.hamidullah", "Muhammad Hamidullah"),
       alquranCloud("ur", "ur.jalandhry", "Fateh Muhammad Jalandhry"),
+      alquranCloud("tr", "tr.diyanet", "Diyanet İşleri"),
     ],
   },
   arabicOnly(
@@ -886,6 +887,7 @@ const LANGUAGE_NAMES: Record<ContentLanguage, { ar: string; en: string }> = {
   en: { ar: "الإنجليزية", en: "English" },
   fr: { ar: "الفرنسية", en: "French" },
   ur: { ar: "الأردية", en: "Urdu" },
+  tr: { ar: "التركية", en: "Turkish" },
 };
 
 export function languageName(language: ContentLanguage, uiLang: UiLang): string {
