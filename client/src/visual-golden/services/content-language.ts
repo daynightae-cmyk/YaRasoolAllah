@@ -364,6 +364,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/service/calendar",
+    "The fasting companion and Hijri calendar renders Arabic month names, Arabic authority labels and Arabic-only chrome; no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabCalendarPage.tsx",
+      "shared/hijri.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

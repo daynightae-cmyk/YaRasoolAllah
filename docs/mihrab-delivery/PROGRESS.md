@@ -19,7 +19,7 @@
 | B10 | الوعي والرقية | `/mihrab/fortress/ruqyah` | `لوحة الوعي بالرقية الشرعية الإسلاميّة.png` | BLOCKED (image gen) | `mihrab-ruqyah.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_fortress_ruqyah-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B11 | المواقيت والقبلة | `/mihrab/service/times` | `لوحة مواقيت الصلاة والقبلة الإسلامية.png` | BLOCKED (image gen) | `mihrab-times.test.ts` (8) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_times-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B12 | طريق الصلاة | `/mihrab/service/prayer` | `لوحة طريق الصلاة التعليمية الإسلامية.png` | BLOCKED (image gen) | `mihrab-prayer.test.ts` (8) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_prayer-*.png` PASS 5 viewports | (this commit) | VERIFIED |
-| B13 | الصيام والتقويم | `/mihrab/service/calendar` | `لوحة رفيق الصيام والتقويم الهجري.png` | — | — | — | — | OPEN |
+| B13 | الصيام والتقويم | `/mihrab/service/calendar` | `لوحة رفيق الصيام والتقويم الهجري.png` | BLOCKED (image gen) | `hijri.test.ts` (6) + `mihrab-calendar.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_calendar-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B14 | ميزان الزكاة | `/mihrab/service/zakat` | `لوحة ميزان الزكاة الإسلامية.png` | — | — | — | — | OPEN |
 | B15 | مكتبة الموثوق | `/mihrab/service/library` | `مكتبة الموثوق الإسلامية الفاخرة.png` | — | — | — | — | OPEN |
 | B16 | مصباح الليل | `/mihrab/fortress/night` | `مصباح الليل_ نوم وسكينة.png` | — | — | — | — | OPEN |
@@ -85,6 +85,14 @@
 - Data: `client/src/data/prayerGuideData.ts` (10 governed steps, legacy baseline, review pending — disclosed) + `worship-tools` helpers (`sanitizePrayerProgress`, `prayerProgressPercent`, `neighbourPrayerStepId`, `groupPrayerSteps`) + shared ledger `yra-prayer-guide-progress-v1`; الفاتحة text from the local corpus (`getQuranChapterVerses(1)`), never hard-coded.
 - Functions: current step panel (first incomplete step, prev/next, counter, listen via speechSynthesis, mark complete, provenance note), step list with filters (الكل/الفرائض/السنن), six cards (تعلّمت الوضوء ring, أركان الصلاة, الواجبات والسنن, أذكار الصلاة with Fatiha listen, المصادر expand, إعادة المسار), quiz built from the dataset order, sections list, progress bar.
 - Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-prayer.test.ts` 8/8; `node scripts/mihrab-audit.mjs /mihrab/service/prayer B12` AUDIT PASS (5 viewports).
+
+## B13 — رفيق الصيام والتقويم الهجري (this commit)
+
+- Route: `/mihrab/service/calendar` (App.tsx, app-routes, public-shell, content-language `arabic_only`, hub «اليوم والعبادات» wing link).
+- Files: `client/src/visual-golden/pages/MihrabCalendarPage.tsx`, `mihrab-calendar.module.css`, `shared/hijri.ts`, `scripts/hijri.test.ts`, `scripts/mihrab-calendar.test.ts`.
+- Data: Umm al-Qura calendar via runtime `Intl` (`islamic-umalqura`) — `hijriParts`, `hijriMonthView` (Saturday-first grid, 29/30 days), `daysUntilRamadan`, `sunanForHijri`, `HIJRI_MONTHS`; unit tests pin real conversions (2025-03-01 = 1 Ramadan 1446, 2025-06-26 = 1 Muharram 1447, 2026-02-18 = 1 Ramadan 1447). Disclosure: month starts can differ by local sighting/authority.
+- Functions: today Hijri card + fast-today log (localStorage `yra-mihrab-fasting-v1`), month grid with prev/next + today highlight + Ramadan tint, authority select, 5 sunan tiles (today's applicable highlighted), Ramadan countdown, family Ramadan checklist + progress, quick-info links (كتمة/درع/أعمال/صيام).
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/hijri.test.ts scripts/mihrab-calendar.test.ts` 13/13; `node scripts/mihrab-audit.mjs /mihrab/service/calendar B13` AUDIT PASS (5 viewports).
 
 ## Blockers (external, recorded)
 
