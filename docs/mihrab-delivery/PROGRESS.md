@@ -25,7 +25,7 @@
 | B16 | مصباح الليل | `/mihrab/fortress/night` | `مصباح الليل_ نوم وسكينة.png` | BLOCKED (image gen) | `mihrab-night.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_fortress_night-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B17 | مصحف للجميع | `/mihrab/service/accessibility` | `لوحة مصحف للجميع بإتاحة وكرامة.png` | BLOCKED (image gen) | `mihrab-access.test.ts` (6) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_accessibility-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B18 | بداية الطريق | `/mihrab/service/begin` | `لوحة بداية الطريق الإسلامية التعليمية.png` | BLOCKED (image gen) | `mihrab-begin.test.ts` (8) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_begin-*.png` PASS 5 viewports | (this commit) | VERIFIED |
-| B19 | بطاقات النور | `/mihrab/service/cards` | `لوحة بطاقات النور الإسلامية.png` | — | — | — | — | OPEN |
+| B19 | بطاقات النور | `/mihrab/service/cards` | `لوحة بطاقات النور الإسلامية.png` | BLOCKED (image gen) | `mihrab-cards.test.ts` (7) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_service_cards-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | Audio | المكتبة الصوتية | `/mihrab/audio` | — | — | pending audit | — | — | OPEN (audit) |
 
 ## B05 — معمل التجويد (this commit)
@@ -131,6 +131,13 @@
 - Data: seven stations (معنى الشهادتين، الطهارة، الصلاة، الحروف العربية، أقصر السور، الأذكار، أخلاق المسلم), glossary (12 terms), FAQ (5), 28 Arabic letters, short surah list — all in `shared/beginner-path.ts`; the short-surah text and Fatiha come from the corpus; translations come from QuranEnc via `getQuranTranslation(112, lang)` with Türkçe disclosed as unavailable at the source.
 - Functions: journey card (progress bar + current stage + counter X/7), station path buttons, station panel (bullets, letters grid, short-surah reader, «أتممت المرحلة», «المرحلة التالية» which completes + advances, reset), glossary search + expand, language chips + «عرض الترجمة», FAQ expand — persisted in `yra-mihrab-begin-v1`.
 - Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-begin.test.ts` 8/8; `node scripts/mihrab-audit.mjs /mihrab/service/begin B18` AUDIT PASS (5 viewports).
+
+## B19 — بطاقات النور (this commit)
+
+- Route: `/mihrab/service/cards` (App.tsx, app-routes, public-shell, content-language `arabic_only`, hub «اليوم والعبادات» wing link).
+- Files: `client/src/visual-golden/pages/MihrabCardsPage.tsx`, `mihrab-cards.module.css`, `scripts/mihrab-cards.test.ts`.
+- Functions: verse fetched from the corpus and verified before any export/share (export/share disabled until verified), live arch card preview (verse + reference plate «سورة X — الآية N» always drawn), kind (آية/ذكر/دعاء), 5 backgrounds, 6 ink colours + contrast slider, font size 24–56, «معاينة البطاقة», real PNG export via canvas `toDataURL` download, share via Web Share files API with honest fallback, saved cards gallery in `yra-mihrab-cards-v1` (restore/delete), «ملاحظة مهمة» disclosure.
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-cards.test.ts` 7/7; `node scripts/mihrab-audit.mjs /mihrab/service/cards B19` AUDIT PASS (5 viewports).
 
 ## Blockers (external, recorded)
 

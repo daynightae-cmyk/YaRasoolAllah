@@ -89,6 +89,7 @@ const WINGS = [
       { label: "مكتبة الموثوق", href: "/mihrab/service/library", note: "فهرس المكتبة الموثقة ودليل الجهات المعتمدة" },
       { label: "مصحف للجميع", href: "/mihrab/service/accessibility", note: "قراءة مريحة بتكبير وتباين وتنقل صوتي ولوحة مفاتيح" },
       { label: "بداية الطريق", href: "/mihrab/service/begin", note: "سبع محطات للمسلم الجديد والأسرة المبتدئة" },
+      { label: "بطاقات النور", href: "/mihrab/service/cards", note: "مصمّم بطاقات آية وذكر مع تصدير PNG" },
       { label: "دليل الصلاة", href: "/prayer-guide", note: "خطوات الصلاة بلا أشخاص" },
       { label: "طريق الصلاة", href: "/mihrab/service/prayer", note: "تعلم الصلاة خطوة بخطوة وتتبع تقدمك" },
       { label: "القبلة", href: "/qibla-compass", note: "اتجاه القبلة من موقعك" },

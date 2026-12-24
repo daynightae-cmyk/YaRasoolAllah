@@ -412,6 +412,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/service/cards",
+    "The light-card designer renders verbatim Arabic verses from the Tanzil corpus onto a PNG card with the reference plate, plus Arabic-only controls; no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabCardsPage.tsx",
+      "client/src/services/quranService.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],
