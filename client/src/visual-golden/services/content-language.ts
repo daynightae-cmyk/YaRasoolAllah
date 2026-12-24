@@ -324,6 +324,14 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     ],
   ),
   arabicOnly(
+    "/mihrab/hifz/khatma",
+    "The khatma orbit shows the thirty ajzaʾ (standard Madani boundaries), Arabic surah names and Arabic-only chrome; the verse text is never displayed here and no translated passage is recorded.",
+    [
+      "client/src/visual-golden/pages/MihrabKhatmaPage.tsx",
+      "shared/quran-juz.ts",
+    ],
+  ),
+  arabicOnly(
     "/daily",
     "The prayer observatory renders AlAdhan calculation times and Arabic devotional labels; no translated passage is recorded.",
     ["client/src/visual-golden/pages/DailyPage.tsx", "client/src/visual-golden/services/prayer/types.ts"],

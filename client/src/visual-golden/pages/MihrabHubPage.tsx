@@ -50,6 +50,7 @@ const WINGS = [
       { label: "أطلس المتشابهات", href: "/mihrab/hifz/atlas", note: "اكتشف التشابه وميّز الفروق دون تغيير النص" },
       { label: "معمل التجويد", href: "/mihrab/hifz/tajweed", note: "أحكام ملوّنة على النص الموثق مع تكرار A–B" },
       { label: "خريطة المعنى والتدبّر", href: "/mihrab/hifz/meaning", note: "معاني الكلمات والتفسير الميسر وبحث في الآيات" },
+      { label: "فلك الختمة", href: "/mihrab/hifz/khatma", note: "ثلاثون جزءًا في فلك وخطط ختمة تُحفظ" },
     ],
   },
   {

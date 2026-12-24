@@ -13,7 +13,7 @@
 | B04 | أطلس المتشابهات + مقارنة الآيات | `/mihrab/hifz/atlas` | `أطلس المتشابهات القرآنية الفاخر.png` + `واجهة مقارنة الآيات القرآنية.png` | — | `mihrab-atlas.test.ts` (8) + `quran-mutashabihat.test.ts` (9) | `artifacts/mihrab/audit/mihrab_hifz_atlas-*.png` PASS | `392d1d7c` | VERIFIED (comparison = compare grid + diff/recall actions; pending dedicated deep-link audit) |
 | B05 | معمل التجويد | `/mihrab/hifz/tajweed` | `واجهة معمل التجويد الفاخرة.png` | BLOCKED (image gen: openrouter credits exhausted; NVIDIA flux3 returned a blank 6KB frame — deleted) | `tajweed.test.ts` (10) + `mihrab-tajweed.test.ts` (9) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_hifz_tajweed-*.png` PASS 1672/1280/1200/768/390 | (this commit) | VERIFIED |
 | B06 | خريطة المعنى والتدبّر | `/mihrab/hifz/meaning` | `لوحة خريطة المعنى القرآنية.png` + `خريطة المعنى والتدبّر القرآني.png` | BLOCKED (image gen) | `mihrab-meaning.test.ts` (9) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_hifz_meaning-*.png` PASS 5 viewports | (this commit) | VERIFIED |
-| B07 | فلك الختمة | `/mihrab/hifz/khatma` | `لوحة فلك الختمة القرآنية.png` | — | — | — | — | OPEN |
+| B07 | فلك الختمة | `/mihrab/hifz/khatma` | `لوحة فلك الختمة القرآنية.png` | BLOCKED (image gen) | `quran-juz.test.ts` (5) + `mihrab-khatma.test.ts` (8) + `mihrab-audit.mjs` | `artifacts/mihrab/audit/mihrab_hifz_khatma-*.png` PASS 5 viewports | (this commit) | VERIFIED |
 | B08 | حلقة العائلة والمعلّم | `/mihrab/hifz/circle` | `لوحة حلقة العائلة والمعلّم.png` | — | — | — | — | OPEN |
 | B09 | درع النور | `/mihrab/fortress/shield` | `لوحة درع النور اليومية.png` | — | `mihrab-shield.test.ts` (8) | `artifacts/mihrab/b09-shield-*.png` PASS | `e8053652` | VERIFIED (audit pending re-run with `mihrab-audit.mjs`) |
 | B10 | الوعي والرقية | `/mihrab/fortress/ruqyah` | `لوحة الوعي بالرقية الشرعية الإسلاميّة.png` | — | — | — | — | OPEN |
@@ -45,6 +45,14 @@
 - Honesty: no lexical lexicon is ingested — the page says so and never invents a root/gloss; the meaning panel points to the governed tafsir.
 - Functions: every verse word is a button (gold highlight), pronunciation via speechSynthesis, levels 4–6/7–9/10–12 switch presentation (kids → word only; young → +tafsir; teens → + open reflection prompt), topics (الرحمة/الصبر/الشكر/النور) + literal search + smart chips, results jump to the verse or open the mushaf, daily verse «ابدأ الرحلة».
 - Checks: `npm run check` exit 0; `npx tsx --test scripts/mihrab-meaning.test.ts` 9/9; `node scripts/mihrab-audit.mjs /mihrab/hifz/meaning B06` AUDIT PASS (5 viewports).
+
+## B07 — فلك الختمة (this commit)
+
+- Route: `/mihrab/hifz/khatma` (App.tsx, app-routes, public-shell, content-language `arabic_only`, hub wing link).
+- Files: `client/src/visual-golden/pages/MihrabKhatmaPage.tsx`, `mihrab-khatma.module.css`, `shared/quran-juz.ts`, `scripts/quran-juz.test.ts`, `scripts/mihrab-khatma.test.ts`.
+- Data: 30-juz standard Madanī boundaries pinned against the corpus by tests; progress only from the visitor's localStorage (`yra-mihrab-khatma-v1`).
+- Functions: 30 orbit lantern buttons (lit = completed, current highlighted) + 30-juz grid; ring «X من 30» + bar + remaining; five templates (سور قصار، جزء تبارك، الأربعون يومًا، سورة الكهف أسبوعيًا، وضع رمضان) with pages/day = ceil(604/days); three modes (حفظ/قراءة/استماع); pause/resume; «تسجيل إنجاز الجزء N»; reset; calm family goal (no ranking); local reminder toggle + time + check.
+- Checks: `npm run check` exit 0; `npx tsx --test scripts/quran-juz.test.ts scripts/mihrab-khatma.test.ts` 13/13; `node scripts/mihrab-audit.mjs /mihrab/hifz/khatma B07` AUDIT PASS (5 viewports).
 
 ## Blockers (external, recorded)
 
