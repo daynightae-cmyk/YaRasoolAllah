@@ -69,3 +69,101 @@ Date: 2026-12-25 · Branch: `main` · Remote: `origin/main` (verified equal afte
 | Visual similarity not measured | `scripts/mihrab-visual-compare.mjs` (pixel sim + windowed SSIM + palette + side-by-side/overlay) across 18 routes; B17 layout re-aligned (settings right, wide reader left, larger mushaf) 71.6 % → 79.5 % | `artifacts/mihrab/compare/visual-compare-report.json`, `E:/yra-compare/*.png` | `c1935623` `1f1b5085` |
 
 Verification after remediation: `npm run check` exit 0; `npm run test:p0` **1483/1483**; mihrab suite 208+; `npm run build` exit 0; `mihrab-audit.mjs` on B17 PASS 5 viewports.
+
+## 6. Milestones B–F executed in the final acceptance pass (2026-12-25, main = c869deb1)
+
+### Milestone C — B08 on a real PostgreSQL 16.16 instance (TLS verified)
+- Started an **isolated** PostgreSQL 16.16 cluster on `127.0.0.1:55433` (data
+  under `E:/yra-pgtest`, self-signed test CA, `sslmode=verify-full`,
+  `password_encryption=scram-sha-256`). Never the production database, no
+  production secret used or printed. Credentials live outside git.
+- Applied the repo's own migration path (`scripts/migrate.mjs`, 19 migrations
+  `0001`→`0020`, 12 statements for `0020`) on a fresh database, then a second run
+  reported "Nothing to apply — the database is already up to date."
+- Applied (`server/schema-bootstrap.ts`) from an empty database: 19 migrations
+  in order, replay is a no-op, 52/52 tables with RLS enabled.
+- `server/pg-family-circle.integration.test.ts` — **9/9 pass** on the real
+  database: bootstrap+replay, 0020 columns/indexes present, 401 on all 8
+  endpoints anonymously, two-family isolation end-to-end (cross-family review
+  404, foreign report counts 0, stranger view null, teacher cannot consent, child
+  cannot review), cold start via a fresh `PgFamilyCircleStore`, DB constraints
+  (CHECK invalid role/range, UNIQUE circle+role, FK cascade), concurrent join
+  race (exactly one teacher wins, other 409), fail-closed 5xx on store error
+  (never a 200 empty state), RLS enabled + zero policies on the 0020 tables and
+  anon/authenticated table privilege denial.
+- **Real bug found & fixed**: `PgIdentityStore` read snake_case keys from
+  Drizzle rows (which use the schema's camelCase property names) so 7/8
+  integration tests failed before the fix; after it `pg-identity-store.integration.test.ts`
+  **8/8 pass** on the same database. `PgFamilyCircleStore` also gained JSON
+  parity for `childName` at creation (stored in `mh_family_circles.name`).
+- `scripts/verify-rls.mjs` / `verify-rls-fresh.mjs` table lists extended with
+  `mh_circle_members`, `mh_circle_submissions`. Local verifier result:
+  27/27 tables RLS enabled, anon/authenticated read/write denied (42501),
+  **but** the global "zero permissive policies" check reports 8 policies that
+  come from the pre-existing `0018_kids_core_schema.sql` (Supabase `auth.uid()`
+  kids-world policies, already tracked as OD-16/CR-14, outside mihrab scope).
+  The 0020 tables themselves carry zero policies.
+
+### Milestone B — measurement integrity
+- Metrics extracted to `scripts/lib/mihrab-metrics.mjs`; `node --test scripts/mihrab-metrics.test.mjs`
+  **12/12 pass** (identity, lossless round-trip, noise tolerance, 1px shift +
+  bestShift recovery, colour-only change, moved content, mirrored/phase-shifted
+  stripes, window-size guard, alpha contract, heatmap, palette).
+- Two tooling bugs found & fixed: `data:` URL length limit on the 2.4 MB owner
+  PNGs; `createImageBitmap` resampling differing from `<img>` (12.7/255).
+  Object-URL `<img>` is byte-identical to the legacy path (Δ = 0). Tool now also
+  emits edge agreement, chroma shift, best-shift, diagnosis and diff heatmap.
+- 18-branch comparison re-measured (table in `VISUAL_PARITY_REPORT.md`).
+
+### Milestone D — content & language
+- **B06 lexicon**: parser now also reads no-colon entries (`# كفر الكفر في…`,
+  +6 entries → 1,628), tiered derivation (article → patterns → clitics → suffixes),
+  Uthmani folds (`الصلوٰة→صلا`, `الزكوٰة→زكا`, `الربوٰا→ربو`, `الحياة→حيي`),
+  plural `الملائكة→ملك`, `الشيطان→شطن` (prefers real exposition over
+  cross-reference), explicit refusals for function words and proper names.
+  `quran-lexicon.test.ts` **10/10** incl. false-positive regressions and
+  corpus-derived cases. Corpus audit (14,522 distinct Uthmani forms): 33.7–38.4 %
+  word coverage — declared as a limitation (classical lexicon, not a Quran concordance).
+- **B18 Turkish**: `alignTranslationAyahs()` now rejects shifted / short / extra
+  / empty ayah lists against the canonical `QURAN_CHAPTERS` counts before the
+  proxy answers; tests assert 6236 total ayahs and rejection of off-by-one
+  numbering. Live: `surah=112&language=tr` → 200, `edition=tr.diyanet`, 4 ayahs
+  (`1:De ki: O Allah bir tektir.`).
+
+### Milestone F — QA / lint / audit
+- `npx eslint` on all **tracked** source files: **0 errors**. Repo-wide lint has
+  227 errors only in 9 **untracked** scratch scripts left by another session
+  (not authored here, preserved untouched); fixed pre-existing tracked issues:
+  two Playwright verify scripts missing browser globals enrollment, a stale
+  `react-hooks/exhaustive-deps` disable in B14 (rule not installed).
+- `scripts/mihrab-audit.mjs` on all **22 mihrab routes** (incl. `/mihrab/audio`):
+  every route PASS on all 5 viewports (1672×941, 1280×720, 1200×800, 768×1024,
+  390×844): 0 overflow, 0 targets < 48px, 0 text < 14px, 0 console errors, 1 h1.
+- `mihrab-night.test.ts` passes (timer stop contract asserted statically). A
+  Playwright clock fast-forward probe was written but the execution environment
+  restarted repeatedly while it ran; it remains unproven at runtime here (OPEN,
+  not PASS).
+- `pg-family-circle.integration.test.ts` + `pg-identity-store.integration.test.ts`
+  re-run after a host restart: **17/17 pass**.
+
+### Final gate summary (this pass)
+
+| Gate | Result |
+|---|---|
+| `npm run check` | exit 0 |
+| tracked-file `eslint` | 0 errors (8 warnings, pre-existing) |
+| `mihrab-metrics.test.mjs` | 12/12 |
+| `quran-lexicon.test.ts` | 10/10 |
+| `quran-translations.test.ts` + `multilingual-closure.test.ts` + `mihrab-begin.test.ts` | 41/41 |
+| `pg-family-circle.integration.test.ts` (real PG 16.16, TLS) | 9/9 |
+| `pg-identity-store.integration.test.ts` (real PG 16.16, TLS) | 8/8 |
+| `mihrab-audit.mjs` × 22 routes × 5 viewports | all PASS |
+| `mihrab-visual-compare.mjs` (18 branches) | report re-generated with validated metrics |
+
+### Remaining external blockers (unchanged / honest)
+1. **Painted reference artwork** — no working image generator (OpenRouter credits,
+   NVIDIA FLUX blank frame). Visual parity stays measured at SSIM 6.6–14.8 %.
+2. **Wider repo RLS divergence OD-16** — 0018 kids-world permissive policies.
+3. **Live production Supabase** — not touched; this pass used a local isolated
+   PostgreSQL. Production deployment/CI still unverified here.
+4. **Untracked scratch scripts** (9 files, 227 lint errors) — not mine, left as-is.
