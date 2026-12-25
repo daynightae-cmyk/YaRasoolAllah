@@ -644,12 +644,18 @@
 .speed select,
 .readingFilter select {
   min-height: 30px;
+  /* A select sizes itself to its longest option: bound it to the panel so
+     long riwaya names never push the filter past a phone viewport. */
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 0.1rem 0.4rem;
   border-radius: 8px;
   border: 1px solid var(--border-gold);
   background: var(--bg-glass);
   color: var(--text-primary);
   font: inherit;
+  text-overflow: ellipsis;
 }
 .readingFilter {
   display: grid;

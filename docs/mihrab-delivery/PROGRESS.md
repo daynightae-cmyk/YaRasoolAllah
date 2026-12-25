@@ -273,6 +273,52 @@ entering /sources lands inside a 3D hall instead of on a painted hero.
 - **Still blocked:** the 4 remaining hero plates (`hub-verse-scroll`,
   `fortress-city`/`fortress-gate`, `meaning-hero`, `access-hero-parchment`).
   Re-probed the NVIDIA FLUX 3 helper on 2026-12-25: HTTP 200 but an identical
-  6 428-byte blank black JPEG (same SHA-256) for two different scene prompts —
+  6 428-byte blank black JPEG (same SHA-256) for two different scene prompts -
   the provider is unusable for artwork until it returns real frames or the
   owner supplies masters.
+
+## Update 2026-12-26 — phone/tablet sweep: real overflow breaks + Seerah image budget
+
+A fresh sweep of 27 routes at 390×844 (phone), 1024×768 and 768×1024
+(tablet/laptop) found real layout breaks that no earlier pass had covered.
+
+- **`/prophetic-day` was broken on every phone.** The page grid had an
+  implicit `auto` column and `.main` used `margin: 0 auto` — a grid item with
+  auto margins is sized to fit-content, which resolved to the day's
+  min-content (683 px) and clipped the hero, the alcove and every card from
+  the left. Fix: `grid-template-columns: minmax(0, 1fr)` on the page, hero
+  and `.main` (`width: 100%` + `justify-self: center`), `min-width: 0` on the
+  copy/main, wrapping alcove header + nav, and a ≤560 px phone block for the
+  alcove gutters (cartouche, principle, application, prompt, nav, read
+  toggle). Verified: hero 390/390, no element wider than the viewport.
+- **`/basirah` overflowed on phones.** `.desk`'s single column was `1fr`
+  (= minmax(auto, 1fr)); the surface's min-content (404 px) widened the whole
+  desk to 441 px and cut the search box, chips and result cards. Fix:
+  `minmax(0, 1fr)` on `.desk` / `.resultCard` (≤900 px), `.lanes` and
+  `.resultList`, `min-width: 0` on `.surface`, `.rail`, `.lane` and the
+  search input. Verified: no element wider than 390.
+- **`/audio` select overflow.** The riwaya `<select>` in `.readingFilter`
+  sized itself to its longest option (449 px). Bounded to its panel
+  (`width/max-width: 100%`, `min-width: 0`, ellipsis).
+- **Cut texts restored:** the adhkar landing's honesty `.scope` note is no
+  longer clamped to two lines (it was cut mid-sentence), and the
+  `/mihrab/service/prayer` card now shows the complete Fatiha from the
+  certified mushaf (the 4.2em `overflow: hidden` clamp is gone).
+- **Seerah first paint −1.6 MB on phones.** The explore rail rendered ten
+  cards that all shared the viewport's vertical band, so `loading="lazy"`
+  fetched all ten chapter plates (~2.2 MB) at once. New `RailImage`
+  (IntersectionObserver, honours the rail's own clipping) loads art only for
+  cards inside the visible window: measured on 390 — before scroll 0 rail
+  images, rail in view 4 loaded, after scrolling the rail the next ones load;
+  page image transfer dropped from ~2.3 MB to ~650 KB.
+- **Tablet/laptop sweep:** 1024×768 and 768×1024 across the same routes show
+  no document overflow — only decorative SVG glows / cover-fit plates inside
+  their clipped containers.
+- **Remaining by design (not defects):** `.portalName` two-line clamp in the
+  library gate tiles, the ayah preview `textClamp` with its "open in mushaf"
+  link, the horizontally scrollable quran mode tabs, and the horizontal
+  chapter/sundial strips (scroll affordance, not clipping).
+- **New contract test:** `scripts/responsive-layout-contract.test.ts` (5/5).
+- **Gates:** `npx tsc --noEmit` 0; eslint 0 on `SeerahPage.tsx`; mihrab suite
+  166/166; targeted suites 112/112; `npm run test:p0` 1485/1485; `npm run
+  build` exit 0.

@@ -139,12 +139,9 @@
   line-height: 1.6;
 }
 
-/* The scope note is a small honesty footer; keep it short on the landing. */
+/* The scope note is a small honesty footer: it stays complete on every
+   screen — an honesty statement must never be cut mid-sentence. */
 .adhkarShell .scope {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
   font-size: 0.62rem;
-  line-height: 1.55;
+  line-height: 1.6;
 }

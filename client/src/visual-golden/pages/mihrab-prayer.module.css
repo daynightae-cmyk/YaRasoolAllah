@@ -390,12 +390,12 @@
   color: #ffd685;
 }
 
+/* The whole surah is shown: the card carries the complete Fatiha from the
+   certified mushaf — no mid-verse clamp. */
 .fatiha {
   margin: 0;
   font: 400 1.05rem / 1.9 var(--mi-font-quran);
   color: #fff9ee;
-  max-height: 4.2em;
-  overflow: hidden;
 }
 
 .cardBtn {

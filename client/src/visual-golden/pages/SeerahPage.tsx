@@ -121,6 +121,49 @@ function safeReadRead(): string[] {
   }
 }
 
+/**
+ * RailImage — an image in a horizontal rail that is only fetched once its
+ * card sits inside the rail's visible window. `loading="lazy"` still
+ * downloads every card that shares the viewport's vertical band, so a phone
+ * pulled ~2 MB of off-screen chapter art on first paint. An
+ * IntersectionObserver (which honours the rail's own clipping) gates the
+ * request instead; the card keeps its box and loads as it scrolls in.
+ */
+function RailImage({ src, className }: { src: string; className?: string }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [wanted, setWanted] = useState(false);
+  useEffect(() => {
+    if (wanted) return;
+    const node = ref.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setWanted(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setWanted(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "180px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [wanted]);
+  return (
+    <img
+      ref={ref}
+      src={wanted ? src : undefined}
+      alt=""
+      className={className}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
 /** The icon language of the journey path (never figurative people). */
 const STAGE_ICONS = [Home, Mountain, MoonStar, Shield, Route, Compass, Landmark, Hourglass, Flag, Sparkles];
 
@@ -887,7 +930,7 @@ export function SeerahPage() {
                 data-visual={card.visual}
               >
                 <span className={styles.exploreImageWrap}>
-                  <img src={card.image} alt="" className={styles.exploreImage} loading="lazy" />
+                  <RailImage src={card.image} className={styles.exploreImage} />
                   <span className={styles.exploreImageShade} aria-hidden />
                 </span>
                 <span className={styles.exploreCopy}>
@@ -902,12 +945,7 @@ export function SeerahPage() {
           })}
           <Link href="/relationships" className={styles.exploreCard}>
             <span className={styles.exploreImageWrap}>
-              <img
-                src={seerahWorldPlate("makkah-before-islam")}
-                alt=""
-                className={styles.exploreImage}
-                loading="lazy"
-              />
+              <RailImage src={seerahWorldPlate("makkah-before-islam")} className={styles.exploreImage} />
               <span className={styles.exploreImageShade} aria-hidden />
             </span>
             <span className={styles.exploreCopy}>
@@ -922,12 +960,7 @@ export function SeerahPage() {
           </Link>
           <Link href="/noor" className={styles.exploreCard}>
             <span className={styles.exploreImageWrap}>
-              <img
-                src={seerahWorldPlate("hira")}
-                alt=""
-                className={styles.exploreImage}
-                loading="lazy"
-              />
+              <RailImage src={seerahWorldPlate("hira")} className={styles.exploreImage} />
               <span className={styles.exploreImageShade} aria-hidden />
             </span>
             <span className={styles.exploreCopy}>
@@ -940,12 +973,7 @@ export function SeerahPage() {
           </Link>
           <Link href="/seerah/aws" className={styles.exploreCard} data-visual="seerah-explore-aws">
             <span className={styles.exploreImageWrap}>
-              <img
-                src={seerahWorldPlate("madinah-walk")}
-                alt=""
-                className={styles.exploreImage}
-                loading="lazy"
-              />
+              <RailImage src={seerahWorldPlate("madinah-walk")} className={styles.exploreImage} />
               <span className={styles.exploreImageShade} aria-hidden />
             </span>
             <span className={styles.exploreCopy}>

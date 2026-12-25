@@ -65,6 +65,7 @@
 .surface,
 .rail {
   position: relative;
+  min-width: 0;
   background: var(--bg-glass-strong);
   border: 1px solid var(--border-panel);
   border-radius: var(--radius-xl);
@@ -106,6 +107,7 @@
 }
 .search input {
   flex: 1;
+  min-width: 0;
   background: none;
   border: none;
   outline: none;
@@ -168,9 +170,11 @@
 }
 .lanes {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.7rem;
 }
 .lane {
+  min-width: 0;
   border: 1px solid rgba(212, 160, 23, 0.2);
   border-radius: 12px;
   padding: 0.7rem 0.8rem;
@@ -267,6 +271,7 @@
 }
 .resultList {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.55rem;
 }
 .moreBtn {
@@ -444,10 +449,10 @@
 
 @media (max-width: 900px) {
   .desk {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .resultCard {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.4rem;
   }
   .resultHint {
