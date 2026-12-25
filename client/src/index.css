@@ -126,7 +126,10 @@ html {
 body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: "Tajawal", "Inter", sans-serif;
+  /* UI face: IBM Plex Sans Arabic (served locally from /fonts — no CDN round
+     trip) with Tajawal kept as the offline fallback. Display/Quran faces
+     (Amiri, Cairo, Scheherazade) are untouched. */
+  font-family: "IBM Plex Sans Arabic", "Tajawal", "Inter", sans-serif;
   line-height: 1.65;
   font-size: 15px;
   overflow-x: hidden;
@@ -151,7 +154,7 @@ body {
 }
 
 .font-tajawal {
-  font-family: "Tajawal", sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Tajawal", sans-serif;
   line-height: 1.7;
 }
 

@@ -186,6 +186,40 @@
   color: var(--mh-text-muted);
 }
 
+/* Mobile: the three lanterns become one ordered, legible control block with a
+   calm backdrop so the plates' bright floor never competes with the labels. */
+@media (max-width: 700px) {
+  .lanterns {
+    gap: 10px;
+    padding: 12px 10px 10px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgb(3 16 11 / 0) 0%, rgb(3 16 11 / 0.62) 34%, rgb(3 16 11 / 0.8) 100%);
+  }
+
+  .lanternOn,
+  .lanternOff {
+    min-width: 0;
+    flex: 1 1 0;
+    max-width: none;
+  }
+
+  .chain { height: 26px; }
+  .chain::before { display: none; }
+
+  .lanternSvg { width: 52px; }
+
+  .plaque {
+    padding: 4px 12px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .lanternNote {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+}
+
 /* ---- Session card (overlays the inline-start side of the stage) ---- */
 .sessionCard {
   position: absolute;

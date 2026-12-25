@@ -513,7 +513,7 @@ function SceneArt() {
         <rect x="0" y="470" width="1200" height="4" fill="#ffc46b" opacity="0.25" />
         <ellipse cx="600" cy="520" rx="420" ry="34" fill="#ffc46b" opacity="0.12" />
       </svg>
-      <MihrabPlate name="hifz-arches-lanterns" position="50% 55%" />
+      <MihrabPlate name="hifz-arches-lanterns" position="50% 55%" scrim="strong" />
     </div>
   );
 }

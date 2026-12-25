@@ -881,15 +881,39 @@
   .statsRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1100px) {
+  /* Phone/tablet: the one-viewport composition cannot exist — a 390×844
+     screen cannot hold hero + four widgets + rail + table in one screen.
+     Unlock the composition itself (not only .page) so every band sizes to
+     its content and the shell's content area scrolls the page normally.
+     The desktop one-viewport behavior above 1100px is untouched. */
   .page {
     height: auto;
-    overflow-y: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .composition {
+    height: auto;
+    min-height: 0;
     grid-template-rows: none;
     grid-auto-rows: auto;
+    overflow: visible;
   }
   .hero { grid-template-columns: 1fr; min-height: 18rem; }
   .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .statsRow { grid-template-columns: 1fr; }
+  /* The desktop panels clipped their content to a fixed 142px band; on
+     phones the band is as tall as its content. */
+  .statsPanel { overflow: visible; }
+  .statsLead,
+  .statsNote { white-space: normal; }
+  .actionRail button { min-height: 3rem; }
+  /* The floating treasury enter duplicates the in-flow hero CTA on a narrow
+     screen and covers the ledger corner — keep the one that scrolls with it. */
+  .treasuryEnter { display: none; }
+  .section { overflow: visible; }
+  /* The records table keeps its own bounded scroll so the page never grows
+     to hundreds of rows before the reader sees the detail column. */
+  .tableScroll { max-height: 26rem; }
   .browseDeck { grid-template-columns: 1fr; }
   .browseDeck {
     grid-template-areas: "table" "detail" "govern";

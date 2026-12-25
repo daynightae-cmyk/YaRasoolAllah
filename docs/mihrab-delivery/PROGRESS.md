@@ -169,3 +169,53 @@ figure, no logo). Accepted masters were converted to WebP by
 - Audit re-run on all 21 mihrab routes × 5 viewports: **all PASS**
   (0 overflow, 0 targets < 48px, 0 text < 14px, 0 console errors, one h1).
 - Details and the full mapping: `ARTWORK_PROMPTS.md` §4 + `ARTWORK_MANIFEST.json`.
+
+## Update 2026-12-25 (2) — mobile overlap sweep + UI face + companion dock
+
+Owner directive: no section may overlap or clip on a phone; every section is one
+clean block with its icon/art; the UI face must be better; the sources vault
+must feel like a steady 3D library with the sources on its shelves.
+
+- **Sources page overlap (root cause):** `.composition` was locked to one desktop
+  viewport (`height: 100%; overflow: hidden; 4 fixed rows`), and the ≤1100px
+  media query only relaxed `.page`, not `.composition` — on 390×844 the hero,
+  the four stats widgets, the six action cards and the records table all
+  crammed into ~700px and overflowed into each other. Fix: the mobile query now
+  unlocks `.composition` itself (`height: auto; grid-auto-rows: auto;
+  overflow: visible`), lets stat panels keep their content (`white-space:
+  normal` on lead/note), gives action cards a 48px touch floor, keeps the
+  records table in its own bounded 416px scroll, and hides the floating
+  `treasuryEnter` (it duplicated the in-flow hero CTA and covered the ledger
+  corner). Verified: 0 clipped containers, 0 horizontal overflow at 390.
+- **The 3D sources vault was already built and is wired** (`/sources` →
+  `SourcesTreasury3D` over `InteriorScene3D`: card-catalog cabinets with brass
+  plates + ring pulls, open drawers, manuscript desk, verification shield;
+  governed records stay real DOM). Verified rendering on a 390 viewport with
+  0 console errors — no new 3D scene was needed.
+- **Mihrab hero controls over painted plates:** the hifz stage now uses the
+  `strong` scrim, and on phones its three lanterns sit in one ordered block
+  with a calm dark veil; the hub niche lanterns row gets the same calm
+  gradient band (desktop: a barely-visible floor band, mobile: the main
+  readability win). No text or art is painted into any image — the plates stay
+  decorative and every label stays DOM.
+- **Anees companion vs the mobile nav:** the companion parked on top of the
+  shell's fixed bottom dock on every non-kids route (it only knew
+  `data-world-dock`). It now measures `data-shell-dock` too, parks above the
+  highest dock, and the idle figure-eight is clamped to the same safe
+  corridor, so it never crosses the nav while wandering. Kids routes keep the
+  separate KidsShell (no adult dock) — unchanged.
+- **UI face:** body + `.font-tajawal` now resolve to **IBM Plex Sans Arabic**
+  (already served locally from `/fonts`, so no CDN dependency) with Tajawal as
+  offline fallback. Display/Quran faces (Aref Ruqaa, Reem Kufi, Amiri, Cairo,
+  Scheherazade) are untouched.
+- **Gates:** `npm run check` exit 0; mihrab suite 166/166; `npm run test:p0`
+  1485/1485 exit 0; `npm run build` exit 0; eslint on the two changed TSX files
+  0 errors; 390-viewport captures (home, library, sources, kids, mihrab hub,
+  mihrab hifz, values-kids, quran) show no overlapping sections and the
+  companion clear of the nav; 1440-viewport captures of the touched pages show
+  no desktop regression.
+- **Disk:** build leftovers cleaned for the owner's space request — removed 392
+  old session dirs (>48h) + 2 586 loose temp files under the approved
+  `D:\Temp\opencode` working area (~7.7 GB) and the repo's regenerable `dist/`
+  (255 MB, untracked). `ocdb` (session database) and the protected reference
+  packs were preserved.

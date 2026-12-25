@@ -61,6 +61,9 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
   const posRef = useRef({ x: 0, y: 0 });
   const targetRef = useRef({ x: 0, y: 0 });
   const followUntilRef = useRef(0);
+  // The bottom of the safe corridor: a dock (world dock or the institution
+  // mobile nav) is never crossed, even by the idle figure-eight wander.
+  const safeBottomRef = useRef(0);
   const dragRef = useRef<{ id: number; dx: number; dy: number; moved: boolean } | null>(null);
   const suppressClickRef = useRef(false);
   const homeRef = useRef({ x: 0, y: 0, scale: 1 });
@@ -95,15 +98,22 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
       }
     }
     const mobile = window.innerWidth < 720;
-    // The Seerah world owns a tall bottom dock. Park above it rather than
-    // letting the companion sit on top of the visitor's controls.
+    // The Seerah world owns a tall bottom dock, and the institution shell owns
+    // the mobile bottom nav. Park above whichever is highest so the companion
+    // never sits on top of the visitor's controls.
     const dock = document.querySelector("[data-world-dock]");
-    const dockTop = dock instanceof HTMLElement
-      ? dock.getBoundingClientRect().top
-      : Number.POSITIVE_INFINITY;
+    const shellDock = document.querySelector("[data-shell-dock]");
+    let dockTop = Number.POSITIVE_INFINITY;
+    for (const candidate of [dock, shellDock]) {
+      if (candidate instanceof HTMLElement) {
+        const top = candidate.getBoundingClientRect().top;
+        dockTop = Math.min(dockTop, top);
+      }
+    }
     const bottomGap = mobile ? 14 : 26;
     const baseBottom = window.innerHeight - bottomGap;
     const safeBottom = Math.min(baseBottom, dockTop - 14);
+    safeBottomRef.current = safeBottom;
     homeRef.current = {
       x: window.innerWidth - (mobile ? 104 : size) - (mobile ? 14 : 26),
       y: Math.max(12, safeBottom - (mobile ? 106 : size)),
@@ -122,10 +132,16 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
     let running = true;
     let last = performance.now();
 
-    const clampTarget = (x: number, y: number) => ({
-      x: Math.min(Math.max(8, x), window.innerWidth - size - 8),
-      y: Math.min(Math.max(8, y), window.innerHeight - size - 8),
-    });
+    const clampTarget = (x: number, y: number) => {
+      // Idle wander must never drift into a dock (mobile nav / world dock).
+      const safeY = safeBottomRef.current > 0
+        ? safeBottomRef.current - size * homeRef.current.scale - 6
+        : window.innerHeight - size - 8;
+      return {
+        x: Math.min(Math.max(8, x), window.innerWidth - size - 8),
+        y: Math.min(Math.max(8, y), safeY),
+      };
+    };
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse" || dragRef.current) return;
