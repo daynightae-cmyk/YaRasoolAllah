@@ -19,8 +19,23 @@ import {
   type InteriorFurnisher,
 } from "@/visual-golden/components/three/interior-engine";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
+import { readDeviceCapacitySignals } from "@/visual-golden/lib/institution/device-capacity";
 import type { InteriorSceneConfig } from "@/visual-golden/services/interior-scenes";
 import styles from "./InteriorScene3D.module.css";
+
+/**
+ * Handset budget for an interior scene.
+ *
+ * A phone-sized, touch-first viewport renders one pixel per CSS pixel with
+ * no shadow pass at a 30fps cadence, so the hall stays smooth and the battery
+ * stays calm. Tablets and desktops keep the runtime's own tier policy; the
+ * runtime still owns adaptive resolution on top of this ceiling.
+ */
+function handsetBudget(host: HTMLElement) {
+  const signals = readDeviceCapacitySignals();
+  if (!signals.coarsePointer || host.clientWidth >= 720) return null;
+  return { pixelRatioCap: 1, frameIntervalMs: 1000 / 30, shadows: "off" as const };
+}
 
 export interface InteriorScene3DProps {
   scene: InteriorSceneConfig;
@@ -67,6 +82,8 @@ export function InteriorScene3D({
   const [failed, setFailed] = useState(false);
   const unavailableRef = useRef(onUnavailable);
   unavailableRef.current = onUnavailable;
+  const exitRef = useRef(onExit);
+  exitRef.current = onExit;
   const initialLampRef = useRef(lampOn);
   const furnishRef = useRef(furnish);
   furnishRef.current = furnish;
@@ -85,6 +102,7 @@ export function InteriorScene3D({
     const runtime = new ThreeRuntime({
       host,
       motion: effectiveMotion,
+      ...handsetBudget(host),
       adapter: {
         build: (context) => {
           const handle = buildInteriorRoom(context, config, initialLampRef.current, {
@@ -131,6 +149,25 @@ export function InteriorScene3D({
     initialLampRef.current = lampOn;
     engineRef.current?.setLamp(lampOn);
   }, [lampOn]);
+
+  // Escape leaves the scene from anywhere on the page: the hint promises it,
+  // and focus is usually lost when the entry button unmounts. Keys that
+  // belong to the overlay card or to another open dialog keep their owner.
+  useEffect(() => {
+    const onWindowKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const target = event.target;
+      if (
+        target instanceof Element &&
+        target.closest("[data-interior-overlay], [role='dialog'], input, textarea, select")
+      ) {
+        return;
+      }
+      exitRef.current();
+    };
+    window.addEventListener("keydown", onWindowKey);
+    return () => window.removeEventListener("keydown", onWindowKey);
+  }, []);
 
   useEffect(() => {
     engineRef.current?.setPlaying(playing);

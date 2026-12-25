@@ -907,9 +907,6 @@
   .statsLead,
   .statsNote { white-space: normal; }
   .actionRail button { min-height: 3rem; }
-  /* The floating treasury enter duplicates the in-flow hero CTA on a narrow
-     screen and covers the ledger corner — keep the one that scrolls with it. */
-  .treasuryEnter { display: none; }
   .section { overflow: visible; }
   /* The records table keeps its own bounded scroll so the page never grows
      to hundreds of rows before the reader sees the detail column. */
@@ -943,8 +940,7 @@
     min-block-size: 22px !important;
     min-inline-size: 22px !important;
   }
-  .page .heroCta,
-  .page .treasuryEnter {
+  .page .heroCta {
     min-block-size: 30px !important;
   }
   .page .statsAction {
@@ -956,6 +952,16 @@
   .page { padding: .75rem .75rem 6rem; }
   .searchDeck { position: static; }
   .hero { min-height: 0; padding: 1.25rem; }
+  /* The hero copy fills a phone's width, so the old top-left seat would sit
+     on the title. The ledger's left half is empty (numbers and labels are
+     right-aligned), so the companion parks there instead. */
+  .aneesSeat {
+    left: 1.5rem;
+    top: auto;
+    bottom: 3.6rem;
+    width: 92px;
+    height: 92px;
+  }
   .ledger,
   .summary,
   .grid2,
@@ -1142,34 +1148,86 @@
   line-height: 1.8;
 }
 
-/* ===== Sources treasury 3D entry + record overlay (directive 4.J) ===== */
-/* The 3D treasury entry floats inside the hero so it never costs the
-   composition a band of its own. */
-.treasuryEnter {
+/* ===== Sources treasury hall-first stage + record overlay (directive 4.J) =====
+   /sources opens in the 3D treasury: the fixed-height interior card becomes
+   the stage itself, filling the shell's content viewport edge to edge. The
+   chain below gives the stage a real height without hand-measured numbers —
+   the shell column is pinned to the viewport while the hall is open, so the
+   page, the stage and the scene all resolve against the same frame. */
+:global(#main-content):has(.pageTreasury) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+:global(#main-content):has(.pageTreasury) > :global(.vg-page-enter) {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pageTreasury {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* The registry keeps its state in the DOM (search, filters, drawer) but
+   leaves the layout entirely while the hall is open. */
+.pageTreasury .composition {
+  display: none;
+}
+.treasuryStage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+.treasuryStage > [data-visual="sources-treasury"] {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+.treasuryStage > .treasuryLoading {
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #050d0c;
+}
+/* The companion's parking seat inside the hall: the empty right-hand art
+   under the badge row, clear of the docked card, the station note, the
+   travel rail and the disclosure. */
+.aneesSeatHall {
   position: absolute;
-  left: 1.2rem;
-  bottom: 1.1rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 30px;
-  padding: 0.25rem 0.9rem;
-  border: 1px solid var(--border-gold);
-  border-radius: 999px;
-  background: linear-gradient(145deg, rgba(212, 160, 23, 0.16), rgba(90, 61, 34, 0.2));
-  color: var(--text-gold);
-  font: inherit;
-  font-size: 0.7rem;
-  cursor: pointer;
-  transition: background 200ms ease, border-color 200ms ease;
+  inset-inline-start: 1rem;
+  top: 4.75rem;
+  z-index: 1;
+  width: 104px;
+  height: 104px;
+  pointer-events: none;
 }
-.treasuryEnter:hover {
-  background: linear-gradient(145deg, rgba(212, 160, 23, 0.28), rgba(90, 61, 34, 0.3));
-}
-.treasuryEnter:focus-visible {
-  outline: 3px solid var(--border-gold);
-  outline-offset: 2px;
+/* Rendered (non-zero box) only on phones: tells the companion to stand aside
+   while the hall owns the screen. */
+.aneesYield { display: none; }
+/* The governed record card docks to the side of the hall on wide screens so
+   the scene stays visible instead of sitting under a centred sheet. It stays
+   in the HUD's own flex flow (aligned to the inline-end edge, under the exit
+   buttons), so it can never cover the badge, the station note, the travel
+   rail or the disclosure. */
+.treasuryStage [data-interior-overlay] {
+  align-self: flex-end;
+  width: min(23rem, 40%);
+  max-height: 46%;
+  margin-top: 0.35rem;
+  background: rgba(4, 11, 10, 0.9);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
 }
 .treasuryLoading {
   margin: 1rem clamp(0.8rem, 2vw, 1.6rem);
@@ -1191,19 +1249,39 @@
 }
 .treasuryCard {
   display: grid;
-  gap: 0.45rem;
-  padding: 0.8rem 1rem 0.9rem;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem 0.85rem;
 }
+/* Phone-style sheet body: always open on wide screens, folded by choice. */
+.treasuryCardBody {
+  display: grid;
+  gap: 0.45rem;
+}
+.treasurySheetToggle {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 32px;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  background: rgba(212, 160, 23, 0.12);
+  color: var(--text-gold);
+  font: inherit;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+.treasurySheetToggle:focus-visible {
+  outline: 2px solid var(--border-gold);
+  outline-offset: 2px;
+}
+/* One scroll container per card: the overlay slot scrolls, so the drawer and
+   record strips never clip a half row of chips. */
 .treasuryDrawers {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  justify-content: center;
-  max-height: 118px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-gold) transparent;
+  justify-content: flex-start;
 }
 .treasuryDrawers button {
   min-height: 32px;
@@ -1221,11 +1299,16 @@
   color: var(--text-gold) !important;
 }
 .treasuryCardHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 0.6rem;
   flex-wrap: wrap;
+  padding-block: 0.1rem;
+  background: rgba(4, 11, 10, 0.96);
 }
 .treasuryCardHead strong {
   color: var(--text-gold);
@@ -1243,25 +1326,20 @@
   color: var(--text-muted);
   font-size: 0.68rem;
   line-height: 1.7;
-  text-align: center;
+  text-align: start;
 }
 .treasuryRights {
   margin: 0;
   color: var(--text-secondary);
   font-size: 0.74rem;
   line-height: 1.8;
-  text-align: center;
+  text-align: start;
 }
 .treasuryRecords {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  justify-content: center;
-  max-height: 76px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-gold) transparent;
+  justify-content: flex-start;
 }
 .treasuryRecords button {
   min-height: 30px;
@@ -1286,7 +1364,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  justify-content: center;
+  justify-content: flex-start;
 }
 .treasuryCardTools button,
 .treasuryCardTools a {
@@ -1316,13 +1394,14 @@
 }
 .treasuryBoundary {
   margin: 0;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(212, 160, 23, 0.18);
   color: var(--text-muted);
   font-size: 0.62rem;
   line-height: 1.7;
-  text-align: center;
+  text-align: start;
 }
 @media (prefers-reduced-motion: reduce) {
-  .treasuryEnter,
   .treasuryCardTools button,
   .treasuryCardTools a,
   .card,
@@ -1362,4 +1441,65 @@
 .tableTools button:focus-visible {
   outline: 2px solid var(--border-gold);
   outline-offset: 2px;
+}
+
+/* ==========================================================================
+   HALL-FIRST ON PHONES — the record folds to one titled line under the badge
+   row, so the 3D treasury stays the scene; opening the sheet overlays the
+   upper hall and scrolls inside itself. Placed last so it wins the cascade.
+   ========================================================================== */
+@media (max-width: 700px) {
+  .aneesSeatHall { display: none; }
+  .aneesYield {
+    display: block;
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  .treasuryStage [data-interior-overlay] {
+    position: absolute;
+    inset-inline: 0.5rem;
+    top: 3.35rem;
+    width: auto;
+    max-height: 46%;
+    margin: 0;
+    border-radius: 12px;
+  }
+  .treasuryCard {
+    padding: 0.45rem 0.6rem 0.55rem;
+    gap: 0.4rem;
+  }
+  .treasuryCardHead {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    padding: 0.1rem 0;
+  }
+  .treasuryCardHead strong {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.78rem;
+  }
+  .treasuryStatus {
+    flex: none;
+    white-space: nowrap;
+  }
+  .treasurySheetToggle {
+    display: inline-flex;
+    flex: none;
+  }
+  .treasuryCardBody[data-open="false"] { display: none; }
+  .treasuryCardTools button,
+  .treasuryCardTools a { min-height: 40px; }
+}
+/* Touch targets inside the hall never drop below the 40px floor. */
+@media (max-width: 1100px) {
+  .treasuryDrawers button,
+  .treasuryRecords button { min-height: 40px; }
 }

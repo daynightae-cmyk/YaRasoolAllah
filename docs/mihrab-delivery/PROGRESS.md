@@ -214,8 +214,65 @@ must feel like a steady 3D library with the sources on its shelves.
   mihrab hifz, values-kids, quran) show no overlapping sections and the
   companion clear of the nav; 1440-viewport captures of the touched pages show
   no desktop regression.
-- **Disk:** build leftovers cleaned for the owner's space request — removed 392
+- **Disk:** build leftovers cleaned for the owner's space request - removed 392
   old session dirs (>48h) + 2 586 loose temp files under the approved
   `D:\Temp\opencode` working area (~7.7 GB) and the repo's regenerable `dist/`
   (255 MB, untracked). `ocdb` (session database) and the protected reference
   packs were preserved.
+
+## Update 2026-12-25 (3) — /sources opens in the 3D hall
+
+Owner directive: the treasury itself becomes the default scene of the wing —
+entering /sources lands inside a 3D hall instead of on a painted hero.
+
+- **Hall-first view model:** `SourcesView = "treasury" | "registry"`, resolved
+  by `initialSourcesView()`: `?view=registry` / `?treasury=0` / `?source=` /
+  `?q=` land on the registry; `?treasury=1` (station log + world rail) opens
+  the hall; default `auto` = hall on a capable device, registry on
+  reduced-motion or a low-capacity device (same rule as the Library arcade —
+  the hall stays one explicit tap away via the hero CTA). Every switch is
+  reflected in the URL (`treasury=1` / `view=registry`) so refresh, back and
+  shared links reopen the same surface. WebGL failure falls closed to the
+  registry (`onUnavailable` → `applyView("registry")`).
+- **Full-bleed stage:** `#main-content:has(.pageTreasury)` pins the shell's
+  content column to the viewport (flex chain through `.vg-page-enter`), so the
+  treasury stage resolves a real height without hand-measured offsets: the
+  shared interior's fixed card height gives way to the stage (desktop 1184×794
+  at 1440×900; phone 390×649 at 390×844 — measured in the browser). The
+  registry composition keeps its state in the DOM but leaves the layout while
+  the hall is open.
+- **Record card:** stays the governed DOM record (same honesty lines, same
+  drawer filter over the real registry, same inspection links). On wide
+  screens it docks beside the hall as an in-flow HUD item (inline-end, under
+  the exit buttons) so it never covers the badge, station note, travel rail
+  or disclosure (measured: 0 rect intersections at 1440×900, 1280×720 and
+  390×844). On phones it folds into one titled line and opens as a sticky-head
+  sheet; the record details come first, the drawer filters last, and the
+  drawer chips stay reachable even when a drawer is empty.
+- **Companion:** new generic `[data-anees-yield]` marker lets a surface that
+  owns the viewport (only when the marker actually has a box) fade the
+  companion out; the phone hall uses it, the desktop hall parks Anees in the
+  empty top-right art under the badge. On the phone registry the hero seat
+  moved into the ledger's empty left half so it no longer sits on the title.
+- **Phone graphics budget:** `InteriorScene3D` now computes a handset budget
+  (coarse pointer + viewport < 720px → `pixelRatioCap: 1`, 30fps cadence,
+  shadows off) passed through the existing `ThreeRuntime` opt-in options — no
+  new renderer, the runtime still owns adaptive resolution. Verified on 390px:
+  `data-three-pixel-ratio=1.00`, `frame-interval=33.3`, quran/audio/treasury
+  scenes all `running` with 0 console errors.
+- **Escape:** the interior shell now also listens on `window` for Escape (the
+  hint already promised it) and skips events owned by the overlay card or any
+  open dialog/input, so leaving the hall works even after the entry button
+  unmounts.
+- **Removed duplication:** the floating `.treasuryEnter` button was deleted
+  (its media-query hide never won the cascade and it covered the ledger
+  corner); the single hero CTA carries `data-visual="sources-treasury-enter"`.
+- **New contract test:** `scripts/sources-hall-first.test.ts` (6/6).
+- **Gates:** `npx tsc --noEmit` 0; eslint 0 on the three changed TSX files;
+  mihrab suite 166/166; `npm run test:p0` 1485/1485; `npm run build` exit 0.
+- **Still blocked:** the 4 remaining hero plates (`hub-verse-scroll`,
+  `fortress-city`/`fortress-gate`, `meaning-hero`, `access-hero-parchment`).
+  Re-probed the NVIDIA FLUX 3 helper on 2026-12-25: HTTP 200 but an identical
+  6 428-byte blank black JPEG (same SHA-256) for two different scene prompts —
+  the provider is unusable for artwork until it returns real frames or the
+  owner supplies masters.

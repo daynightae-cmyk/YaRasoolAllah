@@ -7,6 +7,8 @@ import {
   BarChart3,
   BookOpen,
   Boxes,
+  ChevronDown,
+  ChevronUp,
   ExternalLink,
   FileCheck2,
   KeyRound,
@@ -39,9 +41,14 @@ import {
 } from "@shared/evidence-contract";
 import styles from "./SourcesPage.module.css";
 import { getInteriorScene } from "@/visual-golden/services/interior-scenes";
+import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
+import {
+  isLowCapacityDevice,
+  readDeviceCapacitySignals,
+} from "@/visual-golden/lib/institution/device-capacity";
 
-// Three.js stays out of the initial chunk: the treasury loads only when the
-// visitor explicitly opts in (same lazy pattern as the verified wings).
+// Three.js stays out of the initial chunk: the treasury chunk is fetched in
+// parallel with first paint, never baked into the shell bundle.
 const SourcesTreasury3D = lazy(() =>
   import("@/visual-golden/components/sources/SourcesTreasury3D").then((module) => ({
     default: module.SourcesTreasury3D,
@@ -78,6 +85,36 @@ function initialSourceQuery() {
     return new URLSearchParams(window.location.search).get("q") ?? "";
   } catch {
     return "";
+  }
+}
+
+type SourcesView = "treasury" | "registry";
+
+/**
+ * Where /sources lands: the 3D treasury hall is the default scene (the
+ * approved hall-first experience). A deep link that targets a governed
+ * record or a search result, or an explicit `view=registry`, lands on the
+ * full registry instead; `treasury=1` (the station log's link) opens the hall.
+ * "auto" defers to the device/motion policy below.
+ */
+function initialSourcesView(): SourcesView | "auto" {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("view") === "registry" || params.get("treasury") === "0") return "registry";
+    if (params.get("treasury") === "1") return "treasury";
+    if (params.get("source") || params.get("q")) return "registry";
+    return "auto";
+  } catch {
+    return "auto";
+  }
+}
+
+/** Phone-width sheet: the record body starts folded so the hall stays visible. */
+function initialRecordSheet(): boolean {
+  try {
+    return !window.matchMedia("(max-width: 700px)").matches;
+  } catch {
+    return true;
   }
 }
 
@@ -118,14 +155,19 @@ const PERMISSION_LABELS: Record<string, string> = {
 };
 
 export default function SourcesPage() {
+  const motion = useEffectiveMotion();
+  const [lowCapacity] = useState(() => isLowCapacityDevice(readDeviceCapacitySignals()));
   const [query, setQuery] = useState(initialSourceQuery);
   const [kindFilter, setKindFilter] = useState<string>("all");
   const [openSourceId, setOpenSourceId] = useState<string>(initialSourceId);
-  // Deep link /sources?treasury=1 opens the treasury vault directly (the
-  // unified station log links straight into the immersive surface).
-  const [treasuryOpen, setTreasuryOpen] = useState(
-    () => new URLSearchParams(window.location.search).get("treasury") === "1",
-  );
+  // Hall-first: /sources opens in the 3D treasury unless a deep link targets
+  // the registry, or the device/motion policy below picks the lighter view.
+  const [viewChoice, setViewChoice] = useState<SourcesView | "auto">(initialSourcesView);
+  // A weak device or a reduced-motion preference lands on the complete DOM
+  // registry; the 3D hall stays one explicit tap away (Library arcade rule).
+  const autoView: SourcesView = motion === "reduced" || lowCapacity ? "registry" : "treasury";
+  const view: SourcesView = viewChoice === "auto" ? autoView : viewChoice;
+  const [recordSheetOpen, setRecordSheetOpen] = useState(initialRecordSheet);
   const [treasuryFailed, setTreasuryFailed] = useState(false);
   const [treasuryLamp, setTreasuryLamp] = useState(true);
   // Browse-deck state: review chips, table/card view, real pagination and
@@ -174,6 +216,26 @@ export default function SourcesPage() {
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
   }, []);
 
+  // View switches are reflected in the URL so refresh, back and shared links
+  // reopen the same surface: `treasury=1` = the 3D hall, `view=registry` = the
+  // full governed registry.
+  const applyView = (next: SourcesView) => {
+    setViewChoice(next);
+    try {
+      const url = new URL(window.location.href);
+      if (next === "treasury") {
+        url.searchParams.set("treasury", "1");
+        url.searchParams.delete("view");
+      } else {
+        url.searchParams.delete("treasury");
+        url.searchParams.set("view", "registry");
+      }
+      window.history.replaceState(null, "", url.toString());
+    } catch {
+      // the view still changes when history is unavailable
+    }
+  };
+
   const openDrawer = (sourceId: string) => {
     setOpenSourceId(sourceId);
     try {
@@ -198,8 +260,11 @@ export default function SourcesPage() {
 
   // Escape closes the inspection drawer (unless the treasury is open — there
   // the shared observer shell owns Escape as scene exit); focus enters on open.
+  const treasuryScene = useMemo(() => getInteriorScene("sources-treasury"), []);
+  const treasuryAvailable = !!treasuryScene && !treasuryFailed;
+  const showTreasury = view === "treasury" && treasuryAvailable;
   useEffect(() => {
-    if (!openSource || treasuryOpen) return;
+    if (!openSource || showTreasury) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeDrawer();
     };
@@ -209,7 +274,7 @@ export default function SourcesPage() {
       window.removeEventListener("keydown", onKey);
       window.cancelAnimationFrame(frame);
     };
-  }, [openSource, treasuryOpen]);
+  }, [openSource, showTreasury]);
 
   const sources = useMemo(
     () =>
@@ -355,9 +420,6 @@ export default function SourcesPage() {
   const resourcesRef = useRef<HTMLElement | null>(null);
   const summaryRef = useRef<HTMLElement | null>(null);
 
-  const treasuryScene = useMemo(() => getInteriorScene("sources-treasury"), []);
-  const treasuryAvailable = !!treasuryScene && !treasuryFailed;
-  const showTreasury = treasuryOpen && treasuryAvailable;
   // Drawer clicks inside the treasury set the SAME kindFilter the full
   // registry uses — measured counts from the real registry, never invented.
   const treasuryRecord = openSource ?? sources[0] ?? null;
@@ -366,119 +428,152 @@ export default function SourcesPage() {
     : [];
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${showTreasury ? styles.pageTreasury : ""}`}>
       {showTreasury && treasuryScene ? (
-        <Suspense fallback={<div className={styles.treasuryLoading} role="status">جارٍ تهيئة خزانة المصادر ثلاثية الأبعاد…</div>}>
-          <SourcesTreasury3D
-            scene={treasuryScene}
-            lampOn={treasuryLamp}
-            onExit={() => setTreasuryOpen(false)}
-            onUnavailable={() => {
-              setTreasuryFailed(true);
-              setTreasuryOpen(false);
-            }}
-            overlay={
-              <div className={styles.treasuryCard} data-visual="sources-treasury-record">
-                <div className={styles.treasuryDrawers} role="tablist" aria-label="أدراج الفهرسة">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={kindFilter === "all"}
-                    className={kindFilter === "all" ? styles.treasuryDrawerOn : ""}
-                    onClick={() => {
-                      setKindFilter("all");
-                      closeDrawer();
-                    }}
-                  >
-                    كل الأدراج ({sourceRegistry.length})
-                  </button>
-                  {kindCabinets.map(([kind, count]) => (
+        /* Hall-first stage: the 3D treasury fills the shell's content
+           viewport edge to edge; the governed record rides in the card. */
+        <div className={styles.treasuryStage} data-sheet={recordSheetOpen ? "open" : "closed"}>
+          {/* Wide screens: the companion parks in the empty right-hand art
+              above the station note. Phones: it yields the hall instead of
+              sitting on the HUD. */}
+          <span className={styles.aneesSeatHall} data-anees-park aria-hidden="true" />
+          <span className={styles.aneesYield} data-anees-yield aria-hidden="true" />
+          <Suspense fallback={<div className={styles.treasuryLoading} role="status">جارٍ تهيئة خزانة المصادر ثلاثية الأبعاد…</div>}>
+            <SourcesTreasury3D
+              scene={treasuryScene}
+              lampOn={treasuryLamp}
+              onExit={() => applyView("registry")}
+              onUnavailable={() => {
+                setTreasuryFailed(true);
+                applyView("registry");
+              }}
+              overlay={
+                <div className={styles.treasuryCard} data-visual="sources-treasury-record">
+                  <div className={styles.treasuryCardHead}>
+                    {treasuryRecord ? (
+                      <>
+                        <strong>{treasuryRecord.title}</strong>
+                        <span className={styles.treasuryStatus}>{reviewLabel(treasuryRecord.editorialStatus)}</span>
+                      </>
+                    ) : (
+                      <strong>لا سجل مطابق في الدرج المحدد</strong>
+                    )}
                     <button
-                      key={kind}
                       type="button"
-                      role="tab"
-                      aria-selected={kindFilter === kind}
-                      className={kindFilter === kind ? styles.treasuryDrawerOn : ""}
-                      onClick={() => {
-                        setKindFilter(kind);
-                        closeDrawer();
-                      }}
+                      className={styles.treasurySheetToggle}
+                      aria-expanded={recordSheetOpen}
+                      aria-controls="treasury-record-body"
+                      onClick={() => setRecordSheetOpen((open) => !open)}
                     >
-                      {sourceKindLabel(kind)} ({count})
+                      {recordSheetOpen ? <ChevronUp size={14} aria-hidden /> : <ChevronDown size={14} aria-hidden />}
+                      {recordSheetOpen ? "إغلاق السجل" : "فتح السجل"}
                     </button>
-                  ))}
-                </div>
-                {treasuryRecord ? (
-                  <>
-                    <div className={styles.treasuryCardHead}>
-                      <strong>{treasuryRecord.title}</strong>
-                      <span className={styles.treasuryStatus}>{reviewLabel(treasuryRecord.editorialStatus)}</span>
-                    </div>
-                    <p className={styles.treasuryMeta}>
-                      {sourceKindLabel(treasuryRecord.kind)} · المزوّد: {treasuryRecord.provider} · الإصدار:{" "}
-                      {treasuryRecord.version ?? "غير محدد"}
-                    </p>
-                    <p className={styles.treasuryMeta} dir="ltr">
-                      {treasuryRecord.sourceId}
-                    </p>
-                    <p className={styles.treasuryRights}>
-                      {treasuryRights.length > 0
-                        ? `قرار الحقوق: ${rightsDecisionLabel(treasuryRights[0].decision)} — ${treasuryRights[0].reviewNote}`
-                        : "لا يوجد قرار حقوق مسجل لهذا المصدر — يبقى مغلقًا حتى قرار صريح."}
-                    </p>
-                    <div className={styles.treasuryRecords} role="tablist" aria-label="سجلات الدرج">
-                      {sources.slice(0, 8).map((source) => (
+                  </div>
+                  <div
+                    id="treasury-record-body"
+                    className={styles.treasuryCardBody}
+                    data-open={recordSheetOpen ? "true" : "false"}
+                  >
+                    {treasuryRecord ? (
+                      <>
+                        <p className={styles.treasuryMeta}>
+                          {sourceKindLabel(treasuryRecord.kind)} · المزوّد: {treasuryRecord.provider} · الإصدار:{" "}
+                          {treasuryRecord.version ?? "غير محدد"}
+                        </p>
+                        <p className={styles.treasuryMeta} dir="ltr">
+                          {treasuryRecord.sourceId}
+                        </p>
+                        <p className={styles.treasuryRights}>
+                          {treasuryRights.length > 0
+                            ? `قرار الحقوق: ${rightsDecisionLabel(treasuryRights[0].decision)} — ${treasuryRights[0].reviewNote}`
+                            : "لا يوجد قرار حقوق مسجل لهذا المصدر — يبقى مغلقًا حتى قرار صريح."}
+                        </p>
+                        <div className={styles.treasuryRecords} role="tablist" aria-label="سجلات الدرج">
+                          {sources.slice(0, 8).map((source) => (
+                            <button
+                              key={source.sourceId}
+                              type="button"
+                              role="tab"
+                              aria-selected={source.sourceId === treasuryRecord.sourceId}
+                              className={source.sourceId === treasuryRecord.sourceId ? styles.treasuryRecordOn : ""}
+                              onClick={() => openDrawer(source.sourceId)}
+                            >
+                              {source.title}
+                            </button>
+                          ))}
+                        </div>
+                        <div className={styles.treasuryCardTools}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              openDrawer(treasuryRecord.sourceId);
+                              applyView("registry");
+                            }}
+                          >
+                            <FileCheck2 size={13} aria-hidden /> فحص السجل الكامل والعلاقات
+                          </button>
+                          {treasuryRecord.canonicalUrl ? (
+                            <a href={treasuryRecord.canonicalUrl} target="_blank" rel="noopener noreferrer">
+                              المصدر الأصلي <ExternalLink size={12} aria-hidden />
+                            </a>
+                          ) : null}
+                          <button
+                            type="button"
+                            className={treasuryLamp ? styles.treasuryToolOn : ""}
+                            onClick={() => setTreasuryLamp((value) => !value)}
+                          >
+                            <Lamp size={13} aria-hidden /> {treasuryLamp ? "إطفاء المصباح" : "إضاءة المصباح"}
+                          </button>
+                          <button type="button" onClick={() => applyView("registry")}>
+                            السجل الكامل
+                          </button>
+                        </div>
+                        <p className={styles.treasuryBoundary}>
+                          العلاقات مراجع مسجلة فقط — لا استنتاج ولا اختراع، والتحقق البرمجي ليس اعتمادًا علميًا شرعيًا.
+                        </p>
+                      </>
+                    ) : (
+                      <p className={styles.treasuryMeta}>
+                        لا توجد مصادر مطابقة لهذا البحث في السجل المحلي الحالي — لا تُخترع بدائل.
+                      </p>
+                    )}
+                    {/* The drawers stay reachable even when a drawer is empty, so
+                        the reader can always move to another governed cabinet. */}
+                    <div className={styles.treasuryDrawers} role="tablist" aria-label="أدراج الفهرسة">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={kindFilter === "all"}
+                        className={kindFilter === "all" ? styles.treasuryDrawerOn : ""}
+                        onClick={() => {
+                          setKindFilter("all");
+                          closeDrawer();
+                        }}
+                      >
+                        كل الأدراج ({sourceRegistry.length})
+                      </button>
+                      {kindCabinets.map(([kind, count]) => (
                         <button
-                          key={source.sourceId}
+                          key={kind}
                           type="button"
                           role="tab"
-                          aria-selected={source.sourceId === treasuryRecord.sourceId}
-                          className={source.sourceId === treasuryRecord.sourceId ? styles.treasuryRecordOn : ""}
-                          onClick={() => openDrawer(source.sourceId)}
+                          aria-selected={kindFilter === kind}
+                          className={kindFilter === kind ? styles.treasuryDrawerOn : ""}
+                          onClick={() => {
+                            setKindFilter(kind);
+                            closeDrawer();
+                          }}
                         >
-                          {source.title}
+                          {sourceKindLabel(kind)} ({count})
                         </button>
                       ))}
                     </div>
-                    <div className={styles.treasuryCardTools}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          openDrawer(treasuryRecord.sourceId);
-                          setTreasuryOpen(false);
-                        }}
-                      >
-                        <FileCheck2 size={13} aria-hidden /> فحص السجل الكامل والعلاقات
-                      </button>
-                      {treasuryRecord.canonicalUrl ? (
-                        <a href={treasuryRecord.canonicalUrl} target="_blank" rel="noopener noreferrer">
-                          المصدر الأصلي <ExternalLink size={12} aria-hidden />
-                        </a>
-                      ) : null}
-                      <button
-                        type="button"
-                        className={treasuryLamp ? styles.treasuryToolOn : ""}
-                        onClick={() => setTreasuryLamp((value) => !value)}
-                      >
-                        <Lamp size={13} aria-hidden /> {treasuryLamp ? "إطفاء المصباح" : "إضاءة المصباح"}
-                      </button>
-                      <button type="button" onClick={() => setTreasuryOpen(false)}>
-                        الخزانة الكاملة
-                      </button>
-                    </div>
-                    <p className={styles.treasuryBoundary}>
-                      العلاقات مراجع مسجلة فقط — لا استنتاج ولا اختراع، والتحقق البرمجي ليس اعتمادًا علميًا شرعيًا.
-                    </p>
-                  </>
-                ) : (
-                  <p className={styles.treasuryMeta}>
-                    لا توجد مصادر مطابقة لهذا البحث في السجل المحلي الحالي — لا تُخترع بدائل.
-                  </p>
-                )}
-              </div>
-            }
-          />
-        </Suspense>
+                  </div>
+                </div>
+              }
+            />
+          </Suspense>
+        </div>
       ) : null}
 
       {/* The full registry stays mounted while the 3D treasury is open;
@@ -491,17 +586,6 @@ export default function SourcesPage() {
         {/* The companion parks in the empty artwork above the statistics box,
             so it never covers a control, a row or a line of text. */}
         <span className={styles.aneesSeat} data-anees-park aria-hidden="true" />
-        {treasuryAvailable && !showTreasury ? (
-          <button
-            type="button"
-            className={styles.treasuryEnter}
-            data-visual="sources-treasury-enter"
-            onClick={() => setTreasuryOpen(true)}
-          >
-            <Boxes size={14} aria-hidden />
-            ادخل خزانة المصادر ثلاثية الأبعاد
-          </button>
-        ) : null}
         <div className={styles.heroCopy}>
           <div className={styles.eyebrow}>
             <Archive size={16} />
@@ -519,7 +603,12 @@ export default function SourcesPage() {
             <span><Archive size={15} aria-hidden="true" /> أرشفة المدى مع سلامة البيانات</span>
           </div>
           {treasuryAvailable ? (
-            <button type="button" className={styles.heroCta} onClick={() => setTreasuryOpen(true)}>
+            <button
+              type="button"
+              className={styles.heroCta}
+              data-visual="sources-treasury-enter"
+              onClick={() => applyView("treasury")}
+            >
               <Boxes size={16} aria-hidden="true" /> ادخل خزانة المصادر ثلاثية الأبعاد
             </button>
           ) : null}

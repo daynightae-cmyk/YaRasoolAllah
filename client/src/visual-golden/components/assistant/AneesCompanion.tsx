@@ -69,6 +69,9 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
   const homeRef = useRef({ x: 0, y: 0, scale: 1 });
 
   const [celebrating, setCelebrating] = useState(false);
+  // Set while a surface that owns the whole viewport (an open 3D interior)
+  // asks the companion to stand aside — it fades out and stops taking taps.
+  const [yielded, setYielded] = useState(false);
   const [bubble, setBubble] = useState(false);
   // -1 so the first tap shows the first greeting rather than the second.
   const [greeting, setGreeting] = useState(-1);
@@ -80,6 +83,18 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
 
   const measureHome = useCallback(() => {
     if (typeof window === "undefined") return;
+    // A surface that owns the viewport (e.g. the open 3D sources treasury)
+    // can ask the companion to yield. Only a marker that is actually rendered
+    // counts, so a media-query-hidden marker yields on the screens it targets.
+    const yieldMarker = document.querySelector("[data-anees-yield]");
+    if (yieldMarker instanceof HTMLElement) {
+      const box = yieldMarker.getBoundingClientRect();
+      if (box.width > 0 && box.height > 0) {
+        setYielded(true);
+        return;
+      }
+    }
+    setYielded(false);
     // A surface may declare where the companion belongs: a zone of pure
     // artwork that carries no control and no text. Parking there keeps the
     // full-viewport compositions free of a floating overlay on their content.
@@ -353,6 +368,7 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
       data-section={section}
       data-open={open ? "true" : "false"}
       data-reduced={reduced ? "true" : "false"}
+      data-yielded={yielded ? "true" : "false"}
     >
       <div className={styles.stage}>
         {bursts.map((burst) => (

@@ -17,6 +17,18 @@
   opacity: 0;
 }
 
+/* A surface can ask the companion to yield while it owns the viewport (an
+   open 3D interior, for instance): it fades out, stops taking taps and
+   returns as soon as the surface releases it. */
+.flight[data-yielded="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.flight {
+  transition: opacity 200ms ease;
+}
+
 .stage {
   position: relative;
   width: 132px;
