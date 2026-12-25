@@ -146,11 +146,14 @@ Verification after remediation: `npm run check` exit 0; `npm run test:p0` **1483
 - `pg-family-circle.integration.test.ts` + `pg-identity-store.integration.test.ts`
   re-run after a host restart: **17/17 pass**.
 
-### Final gate summary (this pass)
+### Final gate summary (this pass, HEAD = e3db25a1 → final SHA below)
 
 | Gate | Result |
 |---|---|
 | `npm run check` | exit 0 |
+| `npm run build` | exit 0 (dist/index.js 3.7 mb) |
+| `npm run test:p0` | **1485 / 1485 pass** |
+| Mihrab + engines suite (31 files) | **252 / 252 pass** |
 | tracked-file `eslint` | 0 errors (8 warnings, pre-existing) |
 | `mihrab-metrics.test.mjs` | 12/12 |
 | `quran-lexicon.test.ts` | 10/10 |
