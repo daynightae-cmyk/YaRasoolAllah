@@ -53,3 +53,44 @@
 
 All 22 audited routes pass all gates on all 5 viewports (see per-branch
 `*-audit.json` in `artifacts/mihrab/audit/`).
+
+## Measured reference similarity (objective, 1672×941)
+
+`node scripts/mihrab-visual-compare.mjs` renders every route at the owner
+reference size, then computes inside a canvas:
+- **pixel similarity** = 1 − mean |ΔRGB| / 255 over a 160×90 downscale;
+- **SSIM** = windowed structural similarity over the luminance channel (8×8 windows);
+- dominant-colour palettes; plus side-by-side and 50 % overlay images.
+
+Report: `artifacts/mihrab/compare/visual-compare-report.json`.
+Images: `E:/yra-compare/<BRANCH>-{app,compare,overlay}.png` (large files kept
+off the D: artifacts junction, which is near capacity).
+
+| Branch | Route | Pixel sim | SSIM |
+|---|---|---|---|
+| HUB | /mihrab | 82.0% | 11.6% |
+| B01 | /mihrab/hifz | 88.9% | 13.4% |
+| B04 | /mihrab/hifz/atlas | 89.5% | 14.5% |
+| B05 | /mihrab/hifz/tajweed | 90.0% | 12.7% |
+| B06 | /mihrab/hifz/meaning | 88.5% | 11.2% |
+| B07 | /mihrab/hifz/khatma | 89.0% | 11.5% |
+| B08 | /mihrab/hifz/circle | 87.7% | 11.5% |
+| B09 | /mihrab/fortress/shield | 84.1% | 8.4% |
+| B10 | /mihrab/fortress/ruqyah | 87.8% | 11.8% |
+| B11 | /mihrab/service/times | 87.6% | 12.8% |
+| B12 | /mihrab/service/prayer | 85.5% | 6.6% |
+| B13 | /mihrab/service/calendar | 85.9% | 7.7% |
+| B14 | /mihrab/service/zakat | 85.7% | 8.9% |
+| B15 | /mihrab/service/library | 84.8% | 9.4% |
+| B16 | /mihrab/fortress/night | 88.4% | 10.9% |
+| B17 | /mihrab/service/accessibility | 79.5% | 10.9% |
+| B18 | /mihrab/service/begin | 83.5% | 6.6% |
+| B19 | /mihrab/service/cards | 85.5% | 8.6% |
+
+**Honest reading of these numbers:** the reference screenshots include the
+owner's own painted artwork (stone arches, lamp-lit leaves, crescent skies)
+and a different chrome; the app renders in the real platform shell with
+SVG/CSS artwork and real data. Pixel similarity ~80–90 % reflects shared
+dominant colours (deep emerald + gold), **not** a 98 % layout match — the
+SSIM values (7–15 %) quantify how far the fine structure still is. Closing
+that gap requires original painted scene plates (see Blocker A).

@@ -53,9 +53,19 @@ Date: 2026-12-25 · Branch: `main` · Remote: `origin/main` (verified equal afte
 ## 4. Known gaps / blockers (honest)
 
 1. **Generated desktop/mobile reference images — BLOCKED**: OpenRouter image API → "Insufficient credits"; NVIDIA FLUX helper → HTTP 200 but a blank ~6 KB frame (deleted). Original owner references were used for the visual audit instead.
-2. **Visual parity is composition-level** (regions, hierarchy, palette, controls present) — no automated pixel-diff percentage is claimed; artwork is SVG/CSS drawn, not raster.
-3. **Lexical word meanings** (B06) await a verified lexicon — the page discloses this and shows the governed tafsir instead.
-4. **B12 prayer steps** are the legacy baseline dataset with review pending — disclosed on the page.
-5. **B14 metal prices** are entered and dated by the visitor (no price feed integrated) — disclosed.
-6. **B18 Türkçe translation** is offered by the reference but not provided by the QuranEnc source — disclosed on the page.
-7. No CI/deployment verification was performed beyond local checks/tests/build.
+2. **Visual parity is measured, not claimed**: `scripts/mihrab-visual-compare.mjs` reports pixel similarity 79.5–90 % and SSIM 6.6–14.5 % against the 1672×941 owner references. The gap is the owner's painted scene artwork vs SVG/CSS artwork inside the real shell — not a 98 % match.
+3. **B12 prayer steps** are the legacy baseline dataset with review pending — disclosed on the page.
+4. **B14 metal prices** are entered and dated by the visitor (no price feed integrated) — disclosed.
+5. No CI/deployment verification was performed beyond local checks/tests/build.
+6. **PostgreSQL runtime not exercised here**: `DATABASE_URL`/`SUPABASE_DATABASE_URL` are not set in this environment, so `PgFamilyCircleStore` + migration `0020` compile and pass `tsc`/contract tests but were not run against a live database.
+
+## 5. Post-acceptance remediation (2026-12-25, main = 1f1b5085)
+
+| Limitation | Resolution | Evidence | Commit |
+|---|---|---|---|
+| B18 Turkish translation missing | Wired the governed AlQuran Cloud edition `tr.diyanet` through `server/quran-translations.ts` (schema + edition map + declaration + B18 chips) | live API 200 (`edition=tr.diyanet`, 4 ayahs), browser probe shows Turkish text + attribution, `quran-translations.test.ts` 2/2 + `multilingual-closure` 39/39 | `c1935623` |
+| B06 lexical meanings missing | Added `scripts/build-lexicon.mjs` → `client/public/data/quran-lexicon.v1.json` from the pinned OpenITI edition of «المفردات في غريب القرآن» للراغب (1,622 entries, full provenance+checksum); `client/src/visual-golden/services/quran-lexicon.ts` (normalisation, prefix/suffix candidates, الله→إله) | `quran-lexicon.test.ts` 5/5; browser: selecting «الصّٰبِرينَ» in 2:153 shows root «صبر» + gloss + source | `302a5001` |
+| B08 JSON-file persistence | `FamilyCircleStore` contract + `PgFamilyCircleStore` (0020 migration: mh_family_circles cols, mh_circle_members, mh_circle_submissions, RLS deny-all) selected in postgres mode, JSON kept for dev/CI; routes async | `family-circle.test.ts` 5/5 incl. **two-family isolation** (foreign teacher 404, foreign parent sees own circle only, stranger view null) | `79f6e0b6` |
+| Visual similarity not measured | `scripts/mihrab-visual-compare.mjs` (pixel sim + windowed SSIM + palette + side-by-side/overlay) across 18 routes; B17 layout re-aligned (settings right, wide reader left, larger mushaf) 71.6 % → 79.5 % | `artifacts/mihrab/compare/visual-compare-report.json`, `E:/yra-compare/*.png` | `c1935623` `1f1b5085` |
+
+Verification after remediation: `npm run check` exit 0; `npm run test:p0` **1483/1483**; mihrab suite 208+; `npm run build` exit 0; `mihrab-audit.mjs` on B17 PASS 5 viewports.
