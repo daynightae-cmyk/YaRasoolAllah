@@ -41,7 +41,7 @@ const KEY = "yra-mihrab-access-v1";
 
 function defaultStore(): AccessStore {
   return {
-    fontSize: 34,
+    fontSize: 46,
     contrast: false,
     lineSpacing: true,
     screenReader: true,
@@ -60,7 +60,7 @@ function loadStore(): AccessStore {
       const parsed = JSON.parse(raw) as Partial<AccessStore>;
       const size = Number(parsed.fontSize);
       return {
-        fontSize: Number.isFinite(size) && size >= 24 && size <= 56 ? size : 34,
+        fontSize: Number.isFinite(size) && size >= 24 && size <= 56 ? size : 46,
         contrast: Boolean(parsed.contrast),
         lineSpacing: parsed.lineSpacing !== false,
         screenReader: parsed.screenReader !== false,
