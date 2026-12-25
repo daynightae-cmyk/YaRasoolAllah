@@ -19,7 +19,13 @@ process.env.JWT_SECRET = "ci-test-jwt-secret-key-value-32chars";
 process.env.NODE_ENV = "test";
 
 import { authenticateToken, signAccessToken } from "../server/auth.js";
-import { registerFamilyCircleRoutes, resetStoreForTests } from "../server/family-circle.js";
+import {
+  JsonFamilyCircleStore,
+  registerFamilyCircleRoutes,
+  resetStoreForTests,
+  setFamilyCircleStore,
+  type FamilyCircleStore,
+} from "../server/family-circle.js";
 
 const tempFile = path.join(os.tmpdir(), `yra-family-circle-${process.pid}.json`);
 
@@ -155,4 +161,75 @@ test("the child submits, the approved teacher reviews, the report exports", asyn
     const stranger = await api(base, "GET", "/api/mihrab/circle/report", 99);
     assert.equal(stranger.status, 403);
   });
+});
+
+test("two families are isolated: nobody reads or writes another family's records", async () => {
+  await withServer(async (base) => {
+    // Family A: parent 1, child 3, teacher 2.
+    const famA = await api(base, "POST", "/api/mihrab/circle", 1, { childName: "سارة" });
+    const codeA = (famA.json as { view: { circle: { inviteCode: string } } }).view.circle.inviteCode;
+    await api(base, "POST", "/api/mihrab/circle/join", 3, { code: codeA, role: "child", displayName: "سارة" });
+    await api(base, "POST", "/api/mihrab/circle/join", 2, { code: codeA, role: "teacher", displayName: "الأستاذ" });
+    await api(base, "POST", "/api/mihrab/circle/consent", 1, { target: "child", approve: true });
+    await api(base, "POST", "/api/mihrab/circle/consent", 1, { target: "teacher", approve: true });
+
+    // Family B: parent 50, child 51, teacher 52.
+    const famB = await api(base, "POST", "/api/mihrab/circle", 50, { childName: "عمر" });
+    const codeB = (famB.json as { view: { circle: { inviteCode: string } } }).view.circle.inviteCode;
+    await api(base, "POST", "/api/mihrab/circle/join", 51, { code: codeB, role: "child", displayName: "عمر" });
+    await api(base, "POST", "/api/mihrab/circle/join", 52, { code: codeB, role: "teacher", displayName: "الأستاذ ب" });
+    await api(base, "POST", "/api/mihrab/circle/consent", 50, { target: "child", approve: true });
+    await api(base, "POST", "/api/mihrab/circle/consent", 50, { target: "teacher", approve: true });
+
+    // Family A's child submits one recitation.
+    const subA = await api(base, "POST", "/api/mihrab/circle/submissions", 3, { surah: 2, ayahFrom: 1, ayahTo: 3 });
+    assert.equal(subA.status, 201);
+    const subIdA = (subA.json as { submission: { id: string } }).submission.id;
+
+    // Family B's teacher cannot review family A's submission.
+    const crossReview = await api(base, "POST", "/api/mihrab/circle/review", 52, { submissionId: subIdA, teacherNote: "x" });
+    assert.equal(crossReview.status, 404, "foreign submission is invisible to another family's teacher");
+
+    // Family B's parent cannot read family A's report (their own circle has no submissions).
+    const reportB = await api(base, "GET", "/api/mihrab/circle/report", 50);
+    assert.equal(reportB.status, 200);
+    assert.equal((reportB.json as { summary: { total: number } }).summary.total, 0);
+
+    // Family B's teacher sees only family B's circle view; family A's name never appears.
+    const viewB = await api(base, "GET", "/api/mihrab/circle", 52);
+    assert.equal((viewB.json as { view: { circle: { childName: string } } }).view.circle.childName, "عمر");
+    assert.ok(!JSON.stringify(viewB.json).includes("سارة"));
+
+    // A family B member cannot consent on family A's circle (they only own their own).
+    const consentB = await api(base, "POST", "/api/mihrab/circle/consent", 52, { target: "child", approve: false });
+    assert.equal(consentB.status, 403);
+
+    // Family A's report still shows exactly its own one submission.
+    const reportA = await api(base, "GET", "/api/mihrab/circle/report", 1);
+    assert.equal((reportA.json as { summary: { total: number } }).summary.total, 1);
+    assert.equal((reportA.json as { submissions: Array<{ id: string }> }).submissions[0].id, subIdA);
+
+    // A brand-new stranger sees no circle at all.
+    const strangerView = await api(base, "GET", "/api/mihrab/circle", 777);
+    assert.equal(strangerView.status, 200);
+    assert.equal((strangerView.json as { view: unknown }).view, null);
+  });
+});
+
+test("the store contract is backend-agnostic (JSON store in tests, PostgreSQL in production)", async () => {
+  const store = new JsonFamilyCircleStore();
+  setFamilyCircleStore(store);
+  try {
+    const created = await store.createCircle({ parentId: 1, parentName: "ولي", childName: "سارة", focus: ["البقرة"], familyNote: "ملاحظة" });
+    assert.match(created.circle.inviteCode, /^KNX-[A-Z0-9]{4}$/);
+    assert.equal(await store.join(created.circle.id, 2, "teacher", "معلم"), true);
+    assert.equal(await store.join(created.circle.id, 9, "teacher", "معلم آخر"), false, "a taken slot refuses another user");
+    await store.setConsent(created.circle.id, "teacher", true);
+    const found = await store.findForUser(2);
+    assert.equal(found?.circle.teacherStatus, "approved");
+    const other = await store.findForUser(9);
+    assert.equal(other, null, "a refused joiner finds no circle");
+  } finally {
+    setFamilyCircleStore(null);
+  }
 });
