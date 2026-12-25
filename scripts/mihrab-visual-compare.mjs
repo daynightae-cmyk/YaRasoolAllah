@@ -150,7 +150,21 @@ for (const pair of pairs) {
   await page.evaluate(
     async ({ refB64, appB64, refMime, b64src }) => {
       const mkBlob = eval(b64src);
-      const decode = async (data, mime) => createImageBitmap(mkBlob(data, mime));
+      // Decode through an <img> + object URL (not createImageBitmap): the
+      // bitmap path resamples differently (~12.7/255 mean) and would silently
+      // change the metric. The <img> path is byte-identical to the data-URL
+      // path (verified: dataVsUrl = 0).
+      const decode = async (data, mime) => {
+        const url = URL.createObjectURL(mkBlob(data, mime));
+        try {
+          const img = new Image();
+          img.src = url;
+          await img.decode();
+          return img;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      };
       window.__imgs = { ref: await decode(refB64, refMime), app: await decode(appB64, "image/png") };
       return true;
     },

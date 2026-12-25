@@ -2,6 +2,36 @@ import type { Express } from "express";
 import { z } from "zod";
 import { evaluateResourceUsage } from "../shared/source-governance.js";
 import { getGovernanceRecord } from "../shared/source-registry.js";
+import { QURAN_CHAPTERS } from "../shared/quranChapters.js";
+
+export interface TranslationAyah {
+  ayah: number;
+  text: string;
+}
+
+/**
+ * Verify that a provider's ayah list matches the surah's canonical verse count
+ * in order (1..ayahCount, no gaps, no shifts, no empty text). Returns the
+ * aligned list or null when the response cannot be trusted — a shifted verse
+ * mapping must never reach the reader.
+ */
+export function alignTranslationAyahs(
+  surah: number,
+  ayahs: Array<{ ayah: number; text: string }>,
+): TranslationAyah[] | null {
+  const chapter = QURAN_CHAPTERS.find((item) => item.number === surah);
+  if (!chapter) return null;
+  if (ayahs.length !== chapter.ayahCount) return null;
+  const aligned: TranslationAyah[] = [];
+  for (let index = 0; index < ayahs.length; index += 1) {
+    const ayah = ayahs[index];
+    if (ayah.ayah !== index + 1) return null;
+    const text = ayah.text.trim();
+    if (!text) return null;
+    aligned.push({ ayah: ayah.ayah, text });
+  }
+  return aligned;
+}
 
 export const QURAN_TRANSLATION_EDITIONS = {
   en: { edition: "en.sahih", translator: "Saheeh International", direction: "ltr" },
@@ -44,7 +74,7 @@ export function registerQuranTranslationRoutes(app: Express) {
     const query = querySchema.safeParse(req.query);
     if (!query.success) {
       return res.status(400).json({
-        message: "يجب اختيار سورة من 1 إلى 114 ولغة ترجمة مدعومة: en أو fr أو ur.",
+        message: "يجب اختيار سورة من 1 إلى 114 ولغة ترجمة مدعومة: en أو fr أو ur أو tr.",
       });
     }
 
@@ -82,6 +112,12 @@ export function registerQuranTranslationRoutes(app: Express) {
         throw new Error("Unexpected translation provider response");
       }
 
+      const ayahs = alignTranslationAyahs(
+        query.data.surah,
+        parsed.data.data.ayahs.map((ayah) => ({ ayah: ayah.numberInSurah, text: ayah.text })),
+      );
+      if (!ayahs) throw new Error("Translation verse alignment failed");
+
       return res.json({
         source: "AlQuran Cloud / Islamic Network",
         edition: config.edition,
@@ -90,10 +126,7 @@ export function registerQuranTranslationRoutes(app: Express) {
         direction: config.direction,
         attribution: `Translation: ${config.translator} via AlQuran Cloud`,
         rightsUrl: governance.rights.licenseUrl,
-        ayahs: parsed.data.data.ayahs.map((ayah) => ({
-          ayah: ayah.numberInSurah,
-          text: ayah.text,
-        })),
+        ayahs,
       });
     } catch {
       return res.status(503).json({
