@@ -1,0 +1,233 @@
+{
+  "generatedBy": "scripts/mihrab-artwork-build.mjs",
+  "source": "ya rasoollallah.zip",
+  "note": "Owner-supplied scene paintings converted to WebP. Decorative only: all Arabic text in the app is DOM from the local mushaf. Masters with any generated script are rejected (see rejected).",
+  "plates": [
+    {
+      "out": "client/public/visual-golden/art/mihrab/hub-hero-arch.webp",
+      "kind": "hero",
+      "scene": "قوس ومصحف مفتوح وفانوسان وأفق مساجد",
+      "bytes": 260210,
+      "width": 1600,
+      "height": 900,
+      "sourceMaster": "file_000000009a3092119d8f3270a3b0b62d.png",
+      "sourceSha256": "9425f1854aa8906dc5424f65e020f9093185dec55c6ad528101cbe78e383b07a",
+      "outputSha256": "b1b346547695904f9edff8c3e93dc603c1a151ddda231940eccc94c47b0632aa"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/hifz-arches-lanterns.webp",
+      "kind": "hero",
+      "scene": "قوس وثلاثة فوانيس وأفق مساجد",
+      "bytes": 263136,
+      "width": 1600,
+      "height": 900,
+      "sourceMaster": "file_00000000316092118f1193d14b31d3d0.png",
+      "sourceSha256": "d9d3bc76cf2b8bf056949de8f3138bfdeed9d5ad8198a2d73c56ae940d01013f",
+      "outputSha256": "d176c93bddc2ea8131cb131a21f3ea9e0a0fa7c59c1bf2d5c6415daba6840273"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/river-pearls.webp",
+      "kind": "hero",
+      "scene": "نهر ولآلئ مضيئة وجسر وهلال",
+      "bytes": 193000,
+      "width": 1600,
+      "height": 900,
+      "sourceMaster": "file_00000000c2ec92119d4879896d91bb67.png",
+      "sourceSha256": "957611b8a3278ca4f48e4149f2dd7c7c5b2047373286ab6e73ab4f74d06daeb0",
+      "outputSha256": "387ebc80b2458bf7f5d47dcda01247b2768a81fb51407143ed928ddaaf2c58a9"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/atlas-constellation.webp",
+      "kind": "hero",
+      "scene": "سماء زمردية وكوكبة نجوم وهلال",
+      "bytes": 220844,
+      "width": 1600,
+      "height": 900,
+      "sourceMaster": "file_00000000847492119a3bb62b53fbf1cc.png",
+      "sourceSha256": "e5ac3efabed7849c9002cfaa97690d6d45a51aece29cdfc76b27ac6b959e80d1",
+      "outputSha256": "8554cfc97786680d9608999b43e22948d48ea8b16166c71f18720f488cb1f271"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/tajweed-lab-hero.webp",
+      "kind": "hero",
+      "scene": "مصحف مفتوح تحت قوس وفانوسان",
+      "bytes": 248404,
+      "width": 1600,
+      "height": 900,
+      "sourceMaster": "file_00000000aa349211bb1b92d7f7c59404.png",
+      "sourceSha256": "f520b9fb509052aa5bfcf6def49576ebcb4f1e65a43bd9bfbadf7c3c1fd8617a",
+      "outputSha256": "0a0456e06f48e70c3b66fcc9ba93441cf7fe0acdc87d20823172a52a83127ae3"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/khatma-orbit-sky.webp",
+      "kind": "hero",
+      "scene": "هلال ومدار فوانيس وأفق مساجد",
+      "bytes": 224152,
+      "width": 1600,
+      "height": 900,
+      "sourceMaster": "file_0000000011d89211b78f448d9bafa80f.png",
+      "sourceSha256": "7ff0a26a5ed643288a4590006a4b5a16850b494d2612c0e61c9bdaca78a9c2ce",
+      "outputSha256": "ef9bd9d7e772f371260fafa16108503f944b3fa131e0bffe685482abf4dae485"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/circle-hero.webp",
+      "kind": "hero",
+      "scene": "ثلاث حلقات ضوء متداخلة في قوس",
+      "bytes": 258686,
+      "width": 1536,
+      "height": 1024,
+      "sourceMaster": "file_0000000003689211af0a6c1b4b2c6cc9.png",
+      "sourceSha256": "50b2c4ecfe14f140c1715a79d0ff3e344136279ae92ff05aebf69ae49eeb649c",
+      "outputSha256": "95fa36f721a4b2e02855812858310c1dd9f26693d111fc27ed0a3d366d44ddd6"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/shield-hero.webp",
+      "kind": "hero",
+      "scene": "درع هندسي مضيء في قوس",
+      "bytes": 318002,
+      "width": 1536,
+      "height": 1024,
+      "sourceMaster": "file_00000000bd309211984d636406c67ccc.png",
+      "sourceSha256": "37acb604d5a42715aae320b1799362eb5c00471f448b1764e71cfed4f3e9c253",
+      "outputSha256": "eed1c13688c5cf7bc5cca581b3715a42f84ca0e46caf5a4a5975f1c6cc987f1b"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/ruqyah-hero.webp",
+      "kind": "hero",
+      "scene": "فجر هادئ عبر قوس وأشعة دافئة",
+      "bytes": 323584,
+      "width": 1536,
+      "height": 1024,
+      "sourceMaster": "file_00000000321c92119cbf5a84bd1224a9.png",
+      "sourceSha256": "32f2c25376b5a93bab3f3f9c5876ecfac34cf0d6b3cf21d527343ca6dd008423",
+      "outputSha256": "bf1cf32b691b99e00cb66cc7902f994dcec07bd78b8f189920b8b8645ad9d046"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/times-hero.webp",
+      "kind": "hero",
+      "scene": "سماء وغروب وأفق مساجد وبوصلة نجمية",
+      "bytes": 311706,
+      "width": 1536,
+      "height": 1024,
+      "sourceMaster": "file_0000000034949211b6afc5b1c5e2d6f5.png",
+      "sourceSha256": "8e2828eb4e41d8bbcea4faf7d5a101fb310b23bd43d719a5021b2dd7584d4762",
+      "outputSha256": "1a652abee4d372cf23a59a2137ed5bac0e443265ff26f2ff90d15bb8cdb1b6b3"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/prayer-path-hero.webp",
+      "kind": "hero",
+      "scene": "سجادة صلاة وأعمدة وفوانيس إلى النور",
+      "bytes": 312196,
+      "width": 1600,
+      "height": 900,
+      "sourceMaster": "file_00000000531c9211a9983922a43a875b.png",
+      "sourceSha256": "a2d3ddd7d03d99a349e92da07b3d7e128cc8db3e73d47e55cd21462cc409f29f",
+      "outputSha256": "b4b84bd58b8493b9d3a3f4ef29931b59cbd7f2e74d20902f894a83dbcc7b9bcf"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/zakat-hero.webp",
+      "kind": "hero",
+      "scene": "ميزان نحاسي مزخرف وفوانيس",
+      "bytes": 289844,
+      "width": 1536,
+      "height": 1024,
+      "sourceMaster": "file_000000002b709211869d39434715f731.png",
+      "sourceSha256": "968af0055eaba96e6394f66e4bdd1ef88c276f6745a453c5509f80a461b69927",
+      "outputSha256": "62ed8d1c6bb5368b3a4daa1135081c3bb14effe71a5584e38fd1341386382d4b"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/library-hero.webp",
+      "kind": "hero",
+      "scene": "مكتبة بأقواس وأرفف وفوانيس (بدون كتابة)",
+      "bytes": 136968,
+      "width": 1600,
+      "height": 430,
+      "sourceMaster": "file_0000000043209211a086dc7697659545.png",
+      "sourceSha256": "4e9d9fbf0235b1b839f84aa8ae779bf5b44ef5ebcacad62794fa074b960bbd3d",
+      "outputSha256": "68f8e5f43b65056ad79baa1e622204cb22893dee3958df8503eab868ab6a5aec"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/night-hero.webp",
+      "kind": "hero",
+      "scene": "ليل وهلال وفانوس معلق وأفق مساجد",
+      "bytes": 231862,
+      "width": 1600,
+      "height": 900,
+      "sourceMaster": "file_0000000048249211aa87473c73097c86.png",
+      "sourceSha256": "e20cacd876f829d9cd889170cfc28450aa861f876b41a53bd647db748b1ef87f",
+      "outputSha256": "3f6e9a42a8a2f78c32f5302b8bcbf8ca99c7dfc795d5026d08375a7cd10c3803"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/begin-hero-sunrise.webp",
+      "kind": "hero",
+      "scene": "طريق حجري وفوانيس وشروق نحو مسجد",
+      "bytes": 297156,
+      "width": 1600,
+      "height": 900,
+      "sourceMaster": "file_00000000601892118f3e16dba1a04589.png",
+      "sourceSha256": "2087537e2beadfa51478982301a9fa4c0ea6db5cc0f8c8684bfd09c3a38b2152",
+      "outputSha256": "f20c1923018f3ca4aff971db7eef0823e203cba4f22ed248cbbfeb24292522ac"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/cards/card-arches.webp",
+      "kind": "card",
+      "scene": "قوس وفوانيس وزهور ومسجد",
+      "bytes": 262462,
+      "width": 1080,
+      "height": 1152,
+      "sourceMaster": "file_00000000d50c9211aa8e257ff46d3b6d.png",
+      "sourceSha256": "65e4ec27a5cba79cbf28dda71c3f518bf0f3b3c3221fb19b6c03ef7a937907b9",
+      "outputSha256": "2eab7d9bd62f40e362a77041fbff59dee966f040dc4f77299fe6d0b12b3bcd76"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/cards/card-dome.webp",
+      "kind": "card",
+      "scene": "قبة ومآذن وقوس وفانوسان",
+      "bytes": 300122,
+      "width": 1080,
+      "height": 1182,
+      "sourceMaster": "file_00000000fca8921196f91334e6125202.png",
+      "sourceSha256": "c33c1b7f8245ce9d27d4a7c8cc6e9d376b914319bd47cf8bbc0ac6242ba49d9c",
+      "outputSha256": "b8e80d609e4ba0402406762adbda3f18064f63590c34c004b859f9e41e6b0e52"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/cards/card-lantern.webp",
+      "kind": "card",
+      "scene": "فانوس نحاسي وزهور ومسجد ليلًا",
+      "bytes": 229192,
+      "width": 1080,
+      "height": 1182,
+      "sourceMaster": "file_000000003cd49211be0bf2adb4cf23bb.png",
+      "sourceSha256": "c89f1f1210e33bdababab24c47cc5d97647ad3efaad603448221dbcbfacee943",
+      "outputSha256": "61b44de96fd56c87c50e736d43c097106a71e90248f09e8193d90770559cff39"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/cards/card-lotus.webp",
+      "kind": "card",
+      "scene": "فانوس وهلال وزهرة لوتس ومسجد",
+      "bytes": 223500,
+      "width": 1080,
+      "height": 1182,
+      "sourceMaster": "file_00000000a1389211b3909ababd30abe7.png",
+      "sourceSha256": "9d30a8287fcaa7728fc36edc63d11815f2971ca829cc019227602471ee210993",
+      "outputSha256": "f65b492df34c83005bc1b31bd95b00240865dd84b7fd08f2e0dabca132a7f7c3"
+    },
+    {
+      "out": "client/public/visual-golden/art/mihrab/cards/card-crescent.webp",
+      "kind": "card",
+      "scene": "هلال ومسجد وفانوسان ومصحف",
+      "bytes": 280272,
+      "width": 941,
+      "height": 1672,
+      "sourceMaster": "file_0000000039e8921192b06913bc0c6328.png",
+      "sourceSha256": "8f2dfa52af86f172828e742591498b8154bad7f7f1e436dfb84299a8f789dac7",
+      "outputSha256": "4761628e6ac1cc8e16d70457cc411edd23de0937fce1f55f9ecc77f514d92f8b"
+    }
+  ],
+  "rejected": [
+    {
+      "sourceMaster": "file_00000000f4889211a6fb74e5a9903dc7.png",
+      "reason": "Cover medallion of the closed mushaf carries AI-generated Arabic calligraphy — guardrail forbids generated script. Not shipped."
+    }
+  ]
+}

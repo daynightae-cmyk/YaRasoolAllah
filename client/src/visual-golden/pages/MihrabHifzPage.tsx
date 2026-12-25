@@ -37,6 +37,7 @@ import {
 } from "@/visual-golden/lib/institution/hifz-ledger";
 import { getDailyVerse, dailyVerseDayKey, type DailyVerse } from "@/services/quranService";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-hifz.module.css";
 
 /** Lanterns in the reference's order (right → left in RTL): جديد، قريب، راسخ. */
@@ -512,6 +513,7 @@ function SceneArt() {
         <rect x="0" y="470" width="1200" height="4" fill="#ffc46b" opacity="0.25" />
         <ellipse cx="600" cy="520" rx="420" ry="34" fill="#ffc46b" opacity="0.12" />
       </svg>
+      <MihrabPlate name="hifz-arches-lanterns" position="50% 55%" />
     </div>
   );
 }

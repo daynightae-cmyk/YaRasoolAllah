@@ -25,6 +25,7 @@ import {
   zakatNisabBasis,
   type ZakatSchool,
 } from "@shared/zakat";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-zakat.module.css";
 
 interface ZakatStore {
@@ -173,6 +174,7 @@ export default function MihrabZakatPage() {
             </g>
           ))}
         </svg>
+        <MihrabPlate name="zakat-hero" position="50% 50%" />
         <div className={styles.heroText}>
           <h1>ميزان الزكاة</h1>
           <p>معين حسابي لا فتوى</p>

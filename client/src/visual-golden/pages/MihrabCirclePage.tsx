@@ -23,6 +23,7 @@ import { Link } from "wouter";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiUrl } from "@/lib/api-origin";
 import { QURAN_CHAPTERS } from "@shared/quranChapters";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-circle.module.css";
 
 interface CircleView {
@@ -274,6 +275,7 @@ export default function MihrabCirclePage() {
             ))}
           </g>
         </svg>
+        <MihrabPlate name="circle-hero" position="50% 50%" />
         <div className={styles.heroText}>
           <h1>حلقة العائلة والمعلّم</h1>
           <p>التلقّي الحيّ</p>

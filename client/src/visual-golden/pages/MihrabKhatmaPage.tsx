@@ -21,6 +21,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { QURAN_CHAPTERS } from "@shared/quranChapters";
 import { QURAN_JUZ, JUZ_COUNT, remainingJuz, dailyPagesFor } from "@shared/quran-juz";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-khatma.module.css";
 
 interface KhatmaStore {
@@ -230,6 +231,7 @@ export default function MihrabKhatmaPage() {
             opacity="0.95"
           />
         </svg>
+        <MihrabPlate name="khatma-orbit-sky" position="50% 40%" />
 
         <div className={styles.heroText}>
           <h1>فلك الختمة</h1>

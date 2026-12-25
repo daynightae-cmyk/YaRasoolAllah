@@ -24,6 +24,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { getQuranVerse } from "@/services/quranService";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-ruqyah.module.css";
 
 interface RuqyahVerse {
@@ -185,6 +186,7 @@ export default function MihrabRuqyahPage() {
             </g>
           ))}
         </svg>
+        <MihrabPlate name="ruqyah-hero" position="50% 55%" />
         <div className={styles.heroText}>
           <h1>رُكن الوعي بالرقية الشرعية</h1>
           <p>معرفة صحيحة .. حماية آمنة</p>

@@ -160,6 +160,17 @@
   overflow: hidden;
 }
 
+/* Painted hero plate inside the niche (MihrabPlate): the real title, seal,
+   lantern buttons and note are static children, so lift them above the plate. */
+.nichePlate {
+  z-index: 0;
+}
+
+.niche > :not(.nichePlate) {
+  position: relative;
+  z-index: 1;
+}
+
 /* A quiet geometric lattice inside the niche (drawn, not a photo). */
 .niche::before {
   content: "";

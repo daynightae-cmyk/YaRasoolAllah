@@ -51,13 +51,54 @@ interface SavedCard {
 
 const KEY = "yra-mihrab-cards-v1";
 
-const BACKGROUNDS = [
+interface CardBackground {
+  id: number;
+  name: string;
+  from: string;
+  to: string;
+  accent: string;
+  /** Painted plate under client/public/visual-golden/art/mihrab/ (owner art). */
+  art?: string;
+}
+
+const BACKGROUNDS: readonly CardBackground[] = [
   { id: 0, name: "فجر المدينة", from: "#0b2f3a", to: "#071a24", accent: "#ffd685" },
   { id: 1, name: "محراب نور", from: "#0b3a2c", to: "#05201a", accent: "#ffe1a6" },
   { id: 2, name: "زمردي", from: "#0d4a3a", to: "#06261e", accent: "#e7f6ec" },
   { id: 3, name: "فانوس", from: "#2a1a0a", to: "#120b04", accent: "#ffcf7a" },
   { id: 4, name: "ليل هادئ", from: "#0a1230", to: "#050818", accent: "#dbe4ff" },
-] as const;
+  // Painted backgrounds from the owner artwork set (docs/mihrab-delivery/ARTWORK_MANIFEST.json).
+  // Appended after the gradients so cards saved earlier keep their background id.
+  { id: 5, name: "أقواس النور", from: "#0b3a2c", to: "#05201a", accent: "#ffe1a6", art: "cards/card-arches.webp" },
+  { id: 6, name: "قبة وهلال", from: "#0a1230", to: "#050818", accent: "#dbe4ff", art: "cards/card-dome.webp" },
+  { id: 7, name: "فانوس الليل", from: "#2a1a0a", to: "#120b04", accent: "#ffcf7a", art: "cards/card-lantern.webp" },
+  { id: 8, name: "لوتس وهلال", from: "#0b2f3a", to: "#071a24", accent: "#ffe1a6", art: "cards/card-lotus.webp" },
+  { id: 9, name: "هلال الجامع", from: "#0a1230", to: "#081a2a", accent: "#dbe4ff", art: "cards/card-crescent.webp" },
+];
+
+const artUrl = (art: string) => `/visual-golden/art/mihrab/${art}`;
+
+/** Preloaded header images for the canvas export (same-origin, no CORS taint). */
+const ART_CACHE = new Map<string, HTMLImageElement>();
+
+function ensureArt(art: string): HTMLImageElement {
+  let image = ART_CACHE.get(art);
+  if (!image) {
+    image = new Image();
+    image.decoding = "async";
+    image.src = artUrl(art);
+    ART_CACHE.set(art, image);
+  }
+  return image;
+}
+
+/** Paint an image with CSS `object-fit: cover` geometry. */
+function drawCover(ctx: CanvasRenderingContext2D, image: HTMLImageElement, W: number, H: number) {
+  const scale = Math.max(W / image.naturalWidth, H / image.naturalHeight);
+  const dw = image.naturalWidth * scale;
+  const dh = image.naturalHeight * scale;
+  ctx.drawImage(image, (W - dw) / 2, (H - dh) / 2, dw, dh);
+}
 
 const INKS = ["#fff9ee", "#ffe1a6", "#ffffff", "#bfe8d0", "#c9d4ff", "#ffd9a0"] as const;
 
@@ -173,6 +214,13 @@ export default function MihrabCardsPage() {
     });
   }, []);
 
+  /* ---- preload the painted backgrounds so canvas export is synchronous ---- */
+  useEffect(() => {
+    for (const item of BACKGROUNDS) {
+      if (item.art) ensureArt(item.art);
+    }
+  }, []);
+
   /* ---- fetch + verify the verse from the corpus ---- */
   useEffect(() => {
     let cancelled = false;
@@ -206,11 +254,27 @@ export default function MihrabCardsPage() {
     canvas.height = H;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const gradient = ctx.createLinearGradient(0, 0, 0, H);
-    gradient.addColorStop(0, bg.from);
-    gradient.addColorStop(1, bg.to);
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, W, H);
+    const art = bg.art ? (ART_CACHE.get(bg.art) ?? ensureArt(bg.art)) : null;
+    const artReady = Boolean(art && art.complete && art.naturalWidth > 0);
+    if (art && artReady) {
+      // Painted plate first, then a dark scrim so the verse stays legible.
+      ctx.fillStyle = "#03100b";
+      ctx.fillRect(0, 0, W, H);
+      drawCover(ctx, art, W, H);
+      const scrim = ctx.createLinearGradient(0, 0, 0, H);
+      scrim.addColorStop(0, "rgba(3, 16, 11, 0.6)");
+      scrim.addColorStop(0.4, "rgba(3, 16, 11, 0.48)");
+      scrim.addColorStop(0.62, "rgba(3, 16, 11, 0.52)");
+      scrim.addColorStop(1, "rgba(3, 16, 11, 0.8)");
+      ctx.fillStyle = scrim;
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      const gradient = ctx.createLinearGradient(0, 0, 0, H);
+      gradient.addColorStop(0, bg.from);
+      gradient.addColorStop(1, bg.to);
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, W, H);
+    }
 
     // arch frame
     ctx.strokeStyle = bg.accent;
@@ -451,7 +515,9 @@ export default function MihrabCardsPage() {
             ref={cardRef}
             className={styles.card}
             style={{
-              background: `linear-gradient(180deg, ${bg.from}, ${bg.to})`,
+              background: bg.art
+                ? `linear-gradient(180deg, rgba(3, 16, 11, 0.6) 0%, rgba(3, 16, 11, 0.48) 40%, rgba(3, 16, 11, 0.52) 62%, rgba(3, 16, 11, 0.8) 100%), url(${artUrl(bg.art)}) center / cover no-repeat`
+                : `linear-gradient(180deg, ${bg.from}, ${bg.to})`,
               borderColor: bg.accent,
             }}
             data-cards-card
@@ -500,7 +566,11 @@ export default function MihrabCardsPage() {
                 key={item.id}
                 type="button"
                 className={store.background === item.id ? styles.bgActive : styles.bgSwatch}
-                style={{ background: `linear-gradient(180deg, ${item.from}, ${item.to})` }}
+                style={{
+                  background: item.art
+                    ? `url(${artUrl(item.art)}) center / cover no-repeat`
+                    : `linear-gradient(180deg, ${item.from}, ${item.to})`,
+                }}
                 onClick={() => patch({ background: item.id })}
                 aria-label={`خلفية ${item.name}`}
                 aria-pressed={store.background === item.id}

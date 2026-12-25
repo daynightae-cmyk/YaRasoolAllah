@@ -26,6 +26,7 @@ import {
   reciterKey,
   type QuranReciterStream,
 } from "@/visual-golden/services/quran-recitation";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-night.module.css";
 
 const KEY = "yra-mihrab-night-v1";
@@ -317,6 +318,7 @@ export default function MihrabNightPage() {
             <circle cx="0" cy="56" r="14" fill="#fff3d6" opacity="0.9" />
           </g>
         </svg>
+        <MihrabPlate name="night-hero" position="50% 45%" />
 
         <div className={styles.stageHead}>
           <h1 id="night-title" className={styles.title}>مصباح الليل</h1>

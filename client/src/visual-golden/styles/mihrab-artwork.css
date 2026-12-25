@@ -1,0 +1,65 @@
+/* mihrab-artwork.css — painted scene plates behind Mihrab heroes.
+ *
+ * The owner supplied the scene paintings (see docs/mihrab-delivery/
+ * ARTWORK_MANIFEST.json). They are decorative only: every Arabic title,
+ * verse, number and control stays real DOM text rendered above the plate.
+ *
+ * Layer order inside a hero box (all heroes are `position: relative`):
+ *   0  flat SVG scene (legacy fallback, stays in the DOM)
+ *   0  .mh-plate (this file, painted plate + scrim)
+ *   1  hero content (.heroText, rings, buttons …)
+ *
+ * If the WebP fails to load, MihrabPlate removes itself and the SVG scene
+ * underneath is visible again — no blank hero.
+ */
+
+.mh-plate {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mh-plate > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--mh-plate-position, 50% 50%);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.mh-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Default scrim: a soft dark pool behind the centred title, calm dark edges.
+   Percentages scale with the hero box, so 1672×941 and 390×844 both read. */
+.mh-plate[data-scrim="default"]::after {
+  background:
+    radial-gradient(78% 145% at 50% 52%, rgb(3 16 11 / 0.72) 0%, rgb(3 16 11 / 0.5) 46%, rgb(3 16 11 / 0.16) 100%),
+    linear-gradient(180deg, rgb(3 16 11 / 0.44) 0%, rgb(3 16 11 / 0.1) 46%, rgb(3 16 11 / 0.52) 100%);
+}
+
+/* Soft: lighter pool, for tall heroes where the painting is the subject. */
+.mh-plate[data-scrim="soft"]::after {
+  background:
+    radial-gradient(70% 130% at 50% 50%, rgb(3 16 11 / 0.56) 0%, rgb(3 16 11 / 0.34) 48%, rgb(3 16 11 / 0.1) 100%),
+    linear-gradient(180deg, rgb(3 16 11 / 0.34) 0%, rgb(3 16 11 / 0.06) 46%, rgb(3 16 11 / 0.4) 100%);
+}
+
+/* Strong: dense pool, for heroes with dense text/controls over the plate. */
+.mh-plate[data-scrim="strong"]::after {
+  background:
+    radial-gradient(90% 150% at 50% 50%, rgb(3 16 11 / 0.82) 0%, rgb(3 16 11 / 0.6) 52%, rgb(3 16 11 / 0.3) 100%),
+    linear-gradient(180deg, rgb(3 16 11 / 0.55) 0%, rgb(3 16 11 / 0.2) 45%, rgb(3 16 11 / 0.62) 100%);
+}
+
+/* No entry animation: a static plate keeps first paint deterministic for the
+   screenshot audit and for users who scroll straight to a hero. */

@@ -55,7 +55,8 @@ describe("B19 light cards route and contract", () => {
   });
 
   it("offers the real design controls", () => {
-    assert.match(page, /BACKGROUNDS = \[/);
+    assert.match(page, /BACKGROUNDS: readonly CardBackground\[\] = \[/);
+    assert.equal([...page.matchAll(/\{ id: \d+, name: "/g)].length, 10, "5 gradient + 5 painted backgrounds");
     assert.match(page, /INKS = \[/);
     assert.match(page, /data-cards-bg=\{item\.id\}/);
     assert.match(page, /data-cards-ink=\{index\}/);

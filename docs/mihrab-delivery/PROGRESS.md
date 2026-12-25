@@ -143,3 +143,29 @@
 
 - **Image generation**: `generate_image` → OpenRouter "Insufficient credits"; `nvidia-visual.cjs flux3` → HTTP 200 but a blank 6 KB JPEG (deleted). Generated desktop/mobile reference images for branches are therefore **BLOCKED** until a working image provider is available. Original owner references are used for the visual audit instead.
 - **Backend for B08 family circle**: server-side role checks/RLS require the project's auth + DB context; will implement API validation with the existing auth middleware when B08 is built.
+
+## Update 2026-12-25 — painted hero plates from the owner artwork set
+
+The owner supplied `ya rasoollallah.zip` (21 PNG masters). Every master was
+inspected for the religious guardrails (no generated Arabic text, no human
+figure, no logo). Accepted masters were converted to WebP by
+`scripts/mihrab-artwork-build.mjs` and recorded with SHA-256 in
+`ARTWORK_MANIFEST.json`.
+
+- **Wired (15 hero plates)**: HUB, B01, B03, B04, B05, B07, B08, B09, B10, B11,
+  B12, B14, B15, B16, B18 via `MihrabPlate` (absolute, `z-index: 0`, scrim,
+  `aria-hidden`, `onError` removes itself so the flat SVG fallback returns).
+- **Borrowed bands**: B06 uses a band of `cards/card-lotus.webp` and B13 uses a
+  band of `cards/card-crescent.webp` (`position="50% 22%"` shows the crescent) —
+  interim reuse until dedicated plates arrive, recorded in `ARTWORK_PROMPTS.md` §4.
+- **Wired (5 card backgrounds, B19)**: `cards/card-arches|dome|lantern|lotus|crescent.webp`
+  appended after the 5 gradient backgrounds (ids 5..9) so saved cards keep their
+  ids; canvas export draws the plate with `cover` + scrim before the verse.
+- **Rejected / cropped for the no-generated-script rule**: `a9903dc7` (closed
+  mushaf cover medallion calligraphy) not shipped; the open book in `97659545`
+  (library) cropped out — the plate is the top 48 % of the master.
+- **Still missing (flat SVG for now)**: B02 `fortress-city`/`fortress-gate`,
+  B17 `access-hero-parchment`, HUB `hub-verse-scroll`.
+- Audit re-run on all 21 mihrab routes × 5 viewports: **all PASS**
+  (0 overflow, 0 targets < 48px, 0 text < 14px, 0 console errors, one h1).
+- Details and the full mapping: `ARTWORK_PROMPTS.md` §4 + `ARTWORK_MANIFEST.json`.

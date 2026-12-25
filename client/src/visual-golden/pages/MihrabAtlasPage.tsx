@@ -21,6 +21,7 @@ import { QURAN_CHAPTERS } from "@shared/quranChapters";
 import { diffVerses } from "@shared/quran-mutashabihat";
 import { getSimilarVerses, type SimilarResponse, type SimilarVerseHit } from "@/visual-golden/services/mutashabihat";
 import { getDailyVerse, type DailyVerse } from "@/services/quranService";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-atlas.module.css";
 
 type Status = "loading" | "ready" | "empty" | "error";
@@ -211,6 +212,7 @@ export function MihrabAtlasPage() {
       <main className={styles.layout}>
         <section className={styles.sky} aria-labelledby="atlas-title">
           <div className={styles.skyStars} aria-hidden="true" />
+          <MihrabPlate name="atlas-constellation" position="50% 50%" scrim="soft" />
           <header className={styles.titleBlock}>
             <h1 id="atlas-title">أطلس المتشابهات</h1>
             <p className={styles.subtitle}>اكتشف التشابه .. وميّز الفروق</p>

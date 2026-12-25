@@ -31,6 +31,7 @@ import {
   type QuranTranslationLanguage,
   type QuranTranslationResponse,
 } from "@/visual-golden/services/quran-translations";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-begin.module.css";
 
 const KEY = "yra-mihrab-begin-v1";
@@ -266,6 +267,7 @@ export default function MihrabBeginPage() {
             </g>
           ))}
         </svg>
+        <MihrabPlate name="begin-hero-sunrise" position="50% 55%" />
 
         <div className={styles.heroText}>
           <h1>بداية الطريق</h1>

@@ -27,6 +27,7 @@ import {
   shieldTodayKey,
   type ShieldStore,
 } from "@/visual-golden/lib/institution/shield-store";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-shield.module.css";
 
 interface ShieldDhikr {
@@ -219,6 +220,7 @@ export function MihrabShieldPage() {
 
       <main className={styles.main}>
         <section className={styles.hero} aria-labelledby="shield-title">
+          <MihrabPlate name="shield-hero" position="50% 50%" />
           <div className={styles.heroStars} aria-hidden="true" />
           {/* Pure-artwork seat: the floating companion parks here so it never
               covers a card or control (SHL-06). */}

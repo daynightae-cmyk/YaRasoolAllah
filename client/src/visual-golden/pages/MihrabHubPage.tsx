@@ -16,6 +16,7 @@ import { INSTITUTION_STORE_KEY } from "@/visual-golden/lib/institution/store";
 import { sanitizeHifzLedger, hifzMasteryPercent, hifzResumeTarget, lanternStateFor, type HifzLedger } from "@/visual-golden/lib/institution/hifz-ledger";
 import { loadShieldStore, shieldCheckedToday } from "@/visual-golden/lib/institution/shield-store";
 import { readingResumeTarget, readingProgressPercent } from "@/visual-golden/lib/institution/reading-progress";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-hub.module.css";
 
 /**
@@ -264,6 +265,7 @@ export default function MihrabHubPage() {
         </section>
 
         <section className={styles.niche} aria-labelledby="mihrab-title">
+          <MihrabPlate name="hub-hero-arch" position="50% 48%" scrim="strong" className={styles.nichePlate} />
           <h1 id="mihrab-title" className={styles.title}>محراب النور</h1>
           <p className={styles.subtitle}>Mihrab Al-Noor</p>
           <p className={styles.tagline}>حفظ القرآن + التحصين بالأذكار + خدمة الناس في دينهم</p>

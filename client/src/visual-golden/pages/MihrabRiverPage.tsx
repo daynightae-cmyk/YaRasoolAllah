@@ -26,6 +26,7 @@ import {
   type HifzStage,
 } from "@/visual-golden/lib/institution/hifz-ledger";
 import { getQuranRecitations, type QuranReciterStream } from "@/visual-golden/services/quran-recitation";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-river.module.css";
 
 const STAGE_LABEL: Record<HifzStage, string> = {
@@ -253,6 +254,7 @@ export default function MihrabRiverPage() {
             fill="url(#b03River)"
           />
         </svg>
+        <MihrabPlate name="river-pearls" position="50% 55%" scrim="soft" />
 
         <ol className={styles.pearls}>
           {HIFZ_STAGES.map((s, index) => {

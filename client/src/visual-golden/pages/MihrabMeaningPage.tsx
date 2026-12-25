@@ -26,6 +26,7 @@ import { QURAN_CHAPTERS } from "@shared/quranChapters";
 import { getDailyVerse, getQuranVerse, type DailyVerse } from "@/services/quranService";
 import { getQuranTafsir, type QuranTafsirResponse } from "@/visual-golden/services/quran-tafsir";
 import { loadQuranLexicon, lookupLexicon, type LexiconPayload } from "@/visual-golden/services/quran-lexicon";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-meaning.module.css";
 
 interface WordHit {
@@ -247,6 +248,7 @@ export default function MihrabMeaningPage() {
             <path d="M88 118V178" stroke="#7a5a22" strokeWidth="2" />
           </g>
         </svg>
+        <MihrabPlate name="cards/card-lotus" position="50% 40%" />
         <div className={styles.heroText}>
           <h1>خريطة المعنى والتدبّر</h1>
           <p>رحلة اكتشاف معاني القرآن</p>

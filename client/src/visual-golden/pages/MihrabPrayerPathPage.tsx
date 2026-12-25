@@ -34,6 +34,7 @@ import {
   sanitizePrayerProgress,
 } from "@/visual-golden/services/worship-tools";
 import { getQuranChapterVerses } from "@/services/quranService";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-prayer.module.css";
 
 const TOTAL = PRAYER_GUIDE_STEPS.length;
@@ -197,6 +198,7 @@ export default function MihrabPrayerPathPage() {
             </g>
           ))}
         </svg>
+        <MihrabPlate name="prayer-path-hero" position="50% 55%" />
         <div className={styles.heroText}>
           <h1>طريق الصلاة</h1>
           <p>تعلّم خطوة بخطوة</p>

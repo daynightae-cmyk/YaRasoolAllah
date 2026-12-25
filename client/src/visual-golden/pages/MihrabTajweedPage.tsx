@@ -39,6 +39,7 @@ import {
   type TajweedRuleId,
   type TajweedSegment,
 } from "@shared/tajweed";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-tajweed.module.css";
 
 interface PracticeStore {
@@ -374,6 +375,7 @@ export default function MihrabTajweedPage() {
             <path d="M90 120V180" stroke="#7a5a22" strokeWidth="2" />
           </g>
         </svg>
+        <MihrabPlate name="tajweed-lab-hero" position="50% 52%" />
         <div className={styles.heroText}>
           <h1>معمل التجويد</h1>
           <p>تعلّم الأحكام بالأذن والعين</p>

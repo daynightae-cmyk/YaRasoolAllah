@@ -17,6 +17,7 @@ import { isCanonicalVisualPath } from "@/visual-golden/lib/public-shell";
 import "@/visual-golden/visual-base.css";
 import "@/visual-golden/styles/mihrab-fonts.css";
 import "@/visual-golden/styles/mihrab-tokens.css";
+import "@/visual-golden/styles/mihrab-artwork.css";
 import "@/visual-golden/styles/migration-motion.css";
 import { MigrationLoader } from "@/visual-golden/components/motion/MigrationLoader";
 import { NavigationThread } from "@/visual-golden/components/motion/NavigationThread";

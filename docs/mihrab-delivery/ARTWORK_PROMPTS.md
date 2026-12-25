@@ -256,3 +256,70 @@ A warm golden sunrise glowing through a series of nested Islamic stone arches, a
 - **صور UI mockups** (شاشات كاملة) — الواجهة حقيقية وتُبنى بالكود؛ الصور المرسومة للـUI كانت خطوة سابقة فشلت مع مزوّدي الصور، والبديل الأفضل هو اللوحات أعلاه.
 - **أيقونات/لوجو** — موجودة.
 - **نصوص أو آيات داخل الصور** — ممنوعة نهائيًا (تُعرض من النص الحقيقي في التطبيق).
+
+---
+
+## 4) حالة التسليم — الدفعة الأولى من لوحات المالك (2026-12-25)
+
+الـ ZIP الذي أرسله المالك (`ya rasoollallah.zip`) فيه **21 لوحة PNG**. تم فحص كل لوحة
+على حِدة (تكبير + تدقيق نص/أشخاص/لوجو)، وتحويل المقبول منها إلى WebP عبر
+`scripts/mihrab-artwork-build.mjs`، وسجل كامل بالـ SHA-256 في
+[`ARTWORK_MANIFEST.json`](./ARTWORK_MANIFEST.json).
+
+### اللوحات المُركَّبة (15 لوحة hero + 5 خلفيات بطاقات)
+
+| الملف | الصفحة | الصفحة (route) | ملاحظة |
+|---|---|---|---|
+| `hub-hero-arch.webp` | HUB | `/mihrab` | داخل تجويف المحراب (niche) |
+| `hifz-arches-lanterns.webp` | B01 | `/mihrab/hifz` | خلف مشهد القوس |
+| `river-pearls.webp` | B03 | `/mihrab/hifz/river` | خلف شريط اللآلئ |
+| `atlas-constellation.webp` | B04 | `/mihrab/hifz/atlas` | خلف كوكبة الآيات |
+| `tajweed-lab-hero.webp` | B05 | `/mihrab/hifz/tajweed` | |
+| `cards/card-lotus.webp` (مُعاد استخدامها) | B06 | `/mihrab/hifz/meaning` | شريط من أعلى اللوحة العمودية — فانوس + قبة ومآذن |
+| `khatma-orbit-sky.webp` | B07 | `/mihrab/hifz/khatma` | |
+| `circle-hero.webp` | B08 | `/mihrab/hifz/circle` | |
+| `shield-hero.webp` | B09 | `/mihrab/fortress/shield` | |
+| `ruqyah-hero.webp` | B10 | `/mihrab/fortress/ruqyah` | |
+| `times-hero.webp` | B11 | `/mihrab/service/times` | |
+| `prayer-path-hero.webp` | B12 | `/mihrab/service/prayer` | |
+| `cards/card-crescent.webp` (مُعاد استخدامها) | B13 | `/mihrab/service/calendar` | `position="50% 22%"` — الهلال ظاهر أعلى الشريط |
+| `zakat-hero.webp` | B14 | `/mihrab/service/zakat` | |
+| `library-hero.webp` | B15 | `/mihrab/service/library` | **مقصوصة من أعلى 48%** — الكتاب المفتوح في اللوحة الأصلية يحمل سطور خط مولّد (مرفوض) |
+| `night-hero.webp` | B16 | `/mihrab/fortress/night` | |
+| `begin-hero-sunrise.webp` | B18 | `/mihrab/service/begin` | |
+| `cards/card-arches.webp` | B19 | `/mihrab/service/cards` | خلفية بطاقة (id 5) |
+| `cards/card-dome.webp` | B19 | `/mihrab/service/cards` | خلفية بطاقة (id 6) |
+| `cards/card-lantern.webp` | B19 | `/mihrab/service/cards` | خلفية بطاقة (id 7) |
+| `cards/card-lotus.webp` | B19 | `/mihrab/service/cards` | خلفية بطاقة (id 8) |
+| `cards/card-crescent.webp` | B19 | `/mihrab/service/cards` | خلفية بطاقة (id 9) |
+
+### مرفوض (مخالفة قاعدة «لا نص مولّد داخل الصورة»)
+
+| المصدر | السبب | القرار |
+|---|---|---|
+| `a9903dc7` (فانوس + مصحف مغلق + مسبحة) | ميدالية غلاف المصحف فيها **خط عربي مولّد** | **لم يُشحن** — مسجّل في `rejected` بالمانيفست |
+| كتاب المكتبة في `97659545` | صفحات الكتاب فيها سطور خط مولّد | **قُصّت من اللوحة** (أعلى 48% فقط) |
+
+### ناقص (لم تصل لوحاته بعد)
+
+| اللوحة | الصفحة | البديل الحالي |
+|---|---|---|
+| `fortress-city.webp` + `fortress-gate.webp` | B02 `/mihrab/fortress` | SVG مسطّح (fallback) |
+| `access-hero-parchment.webp` | B17 `/mihrab/service/accessibility` | SVG مسطّح |
+| `hub-verse-scroll.webp` | HUB «آية اليوم» | CSS |
+
+> B06 وB13 كانا بدون لوحة مخصّصة، فاستُخدمت لهما **شريط من لوحتَي البطاقات العموديتين**
+> (`card-lotus` لـB06، `card-crescent` لـB13) بعرض الهيرو — مُسجَّل هنا بصراحة كإعادة استخدام
+> مؤقتة لحد ما توصل لوحات مخصّصة لهما. B17 تُرك بدون لوحة عمدًا: أي لوحة متاحة
+> (فانوس/زهور) تُفقِد العنوان تباينه على خلفية «مصحف للجميع» الكريمية.
+
+### كيف تعمل الطبقة
+
+- `client/src/visual-golden/components/mihrab/MihrabPlate.tsx` — عنصر `<span class="mh-plate">`
+  فيه `<img>` زخرفي `aria-hidden` + `onError` يحذف نفسه (فيرجع الـSVG المسطّح تلقائيًا).
+- `client/src/visual-golden/styles/mihrab-artwork.css` — التموضع (`inset:0; z-index:0`) وطبقة
+  التعتيم (`scrim="soft|default|strong"`). المحتوى الحقيقي فوقه دايمًا (`z-index:1`)، وبالتالي كل
+  النصوص العربية (العناوين، الآيات، الأرقام، الأزرار) تبقى DOM حقيقي.
+- B19: الخلفيات الخمس الجديدة أُضيفت **بعد** الخلفيات التدرّجية (ids 5..9) حتى لا تتغير
+  خلفيات البطاقات المحفوظة سابقًا في `localStorage`؛ الـCanvas export يرسمها بـ`draw cover`
+  ثم طبقة تعتيم قبل الآية.

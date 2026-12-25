@@ -30,6 +30,7 @@ import {
   sunanForHijri,
   type HijriMonthView,
 } from "@shared/hijri";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-calendar.module.css";
 
 interface FastingStore {
@@ -169,6 +170,7 @@ export default function MihrabCalendarPage() {
             </g>
           ))}
         </svg>
+        <MihrabPlate name="cards/card-crescent" position="50% 22%" />
         <div className={styles.heroText}>
           <h1>رفيق الصيام والتقويم الهجري</h1>
           <p>صيامٌ يروي .. وحياة أطيب</p>

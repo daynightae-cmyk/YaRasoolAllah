@@ -40,6 +40,7 @@ import {
 } from "@/visual-golden/services/prayer";
 import { PRAYER_LOCATIONS } from "@/visual-golden/services/prayer/locations";
 import { computeNextPrayer, formatRemain } from "@/visual-golden/services/prayer/time";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-times.module.css";
 
 const PRAYER_ORDER: PrayerName[] = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
@@ -224,6 +225,7 @@ export default function MihrabTimesPage() {
             ))}
           </g>
         </svg>
+        <MihrabPlate name="times-hero" position="50% 45%" />
         <div className={styles.heroText}>
           <h1>مواقيت وقبلة</h1>
           <p>دقة ومحلية</p>

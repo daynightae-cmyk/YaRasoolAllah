@@ -164,9 +164,63 @@ Verification after remediation: `npm run check` exit 0; `npm run test:p0` **1483
 | `mihrab-visual-compare.mjs` (18 branches) | report re-generated with validated metrics |
 
 ### Remaining external blockers (unchanged / honest)
-1. **Painted reference artwork** — no working image generator (OpenRouter credits,
-   NVIDIA FLUX blank frame). Visual parity stays measured at SSIM 6.6–14.8 %.
-2. **Wider repo RLS divergence OD-16** — 0018 kids-world permissive policies.
-3. **Live production Supabase** — not touched; this pass used a local isolated
+1. **Painted reference artwork** - the owner has now supplied 21 PNG masters
+   (see Milestone G). Two hero plates are still missing (B02, B17) and the HUB
+   verse leaf has no plate; no working image generator to fill them.
+2. **Wider repo RLS divergence OD-16** - 0018 kids-world permissive policies.
+3. **Live production Supabase** - not touched; this pass used a local isolated
    PostgreSQL. Production deployment/CI still unverified here.
-4. **Untracked scratch scripts** (9 files, 227 lint errors) — not mine, left as-is.
+4. **Untracked scratch scripts** (9 files, 227 lint errors) - not mine, left as-is.
+
+## 7. Milestone G - owner artwork set integrated (2026-12-25, main = baf32b81 + this commit)
+
+The owner supplied `ya rasoollallah.zip` (21 PNG masters ~2.4 MB each). Each
+master was inspected at full resolution before use.
+
+- **Guardrails applied:** every accepted master was checked for generated
+  Arabic script, human figures, logos and UI chrome. Two findings were acted on:
+  - the closed-mushaf portrait `a9903dc7` carries AI-generated calligraphy in
+    its cover medallion -> **not shipped** (recorded in `ARTWORK_MANIFEST.json`
+    under `rejected`);
+  - the library master `97659545` has an open book with generated script
+    lines -> the plate is **cropped to the top 48 %** (1600x430), so no script
+    is rendered anywhere.
+- **Build pipeline:** `scripts/mihrab-artwork-build.mjs` (ffmpeg -> WebP q82,
+  hero max 1600 px, cards max 1080 px) writes 15 hero plates + 5 card
+  backgrounds and records source/output SHA-256, dimensions and byte size in
+  `docs/mihrab-delivery/ARTWORK_MANIFEST.json`. No master PNG is committed.
+- **Runtime layer:** `client/src/visual-golden/components/mihrab/MihrabPlate.tsx`
+  + `styles/mihrab-artwork.css` (imported from `App.tsx`). The plate is
+  decorative (`aria-hidden`, `alt=""`, `pointer-events: none`, `z-index: 0`),
+  with three scrim strengths; all titles/verses/numbers stay DOM at z-index 1.
+  On image error the plate removes itself, so the flat SVG scene underneath
+  returns (verified in-browser: plate removed, SVG still present, 0 errors).
+- **Wired (17 hero routes):** HUB, B01, B03, B04, B05, B06*, B07, B08, B09,
+  B10, B11, B12, B13*, B14, B15, B16, B18 (*B06/B13 borrow a band of the
+  portrait card plates: `card-lotus` at 50% 40%, `card-crescent` at 50% 22% to
+  show the crescent). Still flat SVG: B02 (no art supplied), B17 (no suitable
+  art; a lantern plate destroyed the title contrast over the cream mushaf).
+- **B19:** five painted backgrounds appended after the five gradients (ids
+  5..9) so cards saved earlier keep their background id; preview DOM and the
+  canvas export (`drawCover` + vertical scrim) both render the plate, the verse
+  stays verifiable text from the local corpus.
+- **Tests:** new `scripts/mihrab-artwork.test.ts` **14/14** (manifest/files/
+  checksums, no orphan WebP, rejected master recorded, library crop 1600x430,
+  component contract, 17 page wirings, the two remaining branches untouched,
+  B19 art entries + cover/scrim). `mihrab-cards.test.ts` updated for the typed
+  BACKGROUNDS (10 entries). Mihrab suite (20 files) **166/166**.
+- **Audit:** all 21 mihrab routes x 5 viewports PASS after the change
+  (B06 was re-run once after a single transient third-party 503 in the console
+  log; the retry passed cleanly with 0 errors).
+- **Re-measured visual similarity** (`mihrab-visual-compare.mjs`, 18 branches):
+  edge agreement rose where a plate landed - up to **+19.7 pts** (B09 42.0 ->
+  61.7), +11.0 (B04), +10.6 (B08), +9.5 (B07), +5.0 (B10), +4.4 (B13), +4.3
+  (B16), +3.2 (B05); B17 (no plate) 54.4 -> 54.3. Pixel similarity and SSIM
+  stayed nearly flat (e.g. HUB 82.0/11.9 -> 82.0/11.2, B01 88.9/13.6 ->
+  88.9/14.9). **Not 98 %**, and the report says why: the hero band is 8-18 % of
+  a 1672x941 page and the owner references are full-bleed painted mockups,
+  while the app keeps the real platform shell with real data. Remaining gap =
+  page composition + two missing plates, not missing hero art.
+- **Gates after Milestone G:** `npm run check` exit 0; `npm run build` exit 0;
+  `npm run test:p0` **1485/1485**; mihrab suite **166/166**; artwork tests
+  **14/14**; `eslint` on all 23 changed/new source files 0 errors.

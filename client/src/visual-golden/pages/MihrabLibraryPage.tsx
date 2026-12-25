@@ -25,6 +25,7 @@ import {
   type CatalogPayload,
   type CatalogWork,
 } from "@/visual-golden/services/catalog-library";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-library.module.css";
 
 const CATEGORY_CHIPS = [
@@ -120,6 +121,7 @@ export default function MihrabLibraryPage() {
             <path d="M120 50v16l-60 24V74z" fill="#c9a35a" />
           </g>
         </svg>
+        <MihrabPlate name="library-hero" position="50% 55%" scrim="strong" />
         <div className={styles.heroText}>
           <h1>مكتبة الموثوق</h1>
           <p>مكتبة الموثوق ودليل أهل العلم</p>

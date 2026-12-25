@@ -92,24 +92,41 @@ files kept off the D: artifacts junction, which is near capacity).
 
 | Branch | Route | Pixel sim | SSIM | Edge agr. | Chroma shift | Best shift | Diagnosis |
 |---|---|---|---|---|---|---|---|
-| HUB | /mihrab | 82.0% | 11.9% | 55.5% | 3.9% | (-2,0) +1.1 | artwork-gap |
-| B01 | /mihrab/hifz | 88.9% | 13.6% | 59.6% | 4.5% | (2,1) +1.8 | colour-dominant-gap |
-| B04 | /mihrab/hifz/atlas | 89.5% | 14.8% | 48.4% | 4.0% | (-3,0) +0.3 | artwork-gap |
-| B05 | /mihrab/hifz/tajweed | 89.9% | 12.2% | 55.8% | 4.2% | (0,-3) +3.5 | colour-dominant-gap |
-| B06 | /mihrab/hifz/meaning | 88.6% | 11.2% | 62.6% | 4.6% | (3,-3) +2.8 | colour-dominant-gap |
-| B07 | /mihrab/hifz/khatma | 88.9% | 11.5% | 49.8% | 4.8% | (-1,3) +2.8 | colour-dominant-gap |
-| B08 | /mihrab/hifz/circle | 87.7% | 11.5% | 51.0% | 5.8% | (-1,-3) +2.4 | colour-dominant-gap |
-| B09 | /mihrab/fortress/shield | 84.1% | 8.5% | 42.0% | 6.8% | (-3,-1) +1.1 | colour-dominant-gap |
-| B10 | /mihrab/fortress/ruqyah | 87.8% | 11.9% | 57.0% | 5.7% | (-3,-3) +1.3 | colour-dominant-gap |
-| B11 | /mihrab/service/times | 87.6% | 12.5% | 51.0% | 5.7% | (0,-3) +1.2 | colour-dominant-gap |
-| B12 | /mihrab/service/prayer | 85.5% | 6.6% | 54.6% | 6.7% | (-3,-3) +3.6 | colour-dominant-gap |
-| B13 | /mihrab/service/calendar | 85.8% | 7.6% | 58.1% | 6.8% | (-3,-2) +1.1 | colour-dominant-gap |
-| B14 | /mihrab/service/zakat | 85.8% | 8.8% | 53.8% | 7.4% | (3,1) +1.4 | colour-dominant-gap |
-| B15 | /mihrab/service/library | 84.8% | 9.2% | 59.3% | 7.3% | (0,-3) +0.6 | colour-dominant-gap |
-| B16 | /mihrab/fortress/night | 88.4% | 10.9% | 53.0% | 5.1% | (2,-3) +1.0 | colour-dominant-gap |
-| B17 | /mihrab/service/accessibility | 79.5% | 11.2% | 54.4% | 6.5% | (3,1) +1.2 | colour-dominant-gap |
-| B18 | /mihrab/service/begin | 83.5% | 6.8% | 64.4% | 7.9% | (-2,1) +1.7 | colour-dominant-gap |
-| B19 | /mihrab/service/cards | 85.5% | 8.6% | 52.7% | 7.1% | (-3,0) +0.9 | colour-dominant-gap |
+| HUB | /mihrab | 82.0% | 11.2% | 56.7% | 3.9% | (-2,0) +1.2 | artwork-gap |
+| B01 | /mihrab/hifz | 88.9% | 14.9% | 59.7% | 4.3% | (-2,-1) +1.5 | colour-dominant-gap |
+| B04 | /mihrab/hifz/atlas | 89.3% | 13.2% | 59.4% | 4.0% | (-3,0) +0.7 | colour-dominant-gap |
+| B05 | /mihrab/hifz/tajweed | 90.0% | 11.8% | 59.0% | 3.9% | (0,-3) +4.9 | misaligned-capture |
+| B06 | /mihrab/hifz/meaning | 88.5% | 12.1% | 65.1% | 4.7% | (3,-3) +2.2 | colour-dominant-gap |
+| B07 | /mihrab/hifz/khatma | 88.7% | 11.8% | 59.3% | 5.0% | (-3,3) +1.4 | colour-dominant-gap |
+| B08 | /mihrab/hifz/circle | 87.5% | 10.4% | 61.6% | 5.7% | (-3,-3) +3.3 | colour-dominant-gap |
+| B09 | /mihrab/fortress/shield | 84.6% | 9.5% | 61.7% | 6.2% | (-3,-2) +0.3 | colour-dominant-gap |
+| B10 | /mihrab/fortress/ruqyah | 87.8% | 10.6% | 62.0% | 5.6% | (-3,-3) +2.3 | colour-dominant-gap |
+| B11 | /mihrab/service/times | 87.6% | 12.7% | 49.8% | 5.6% | (-2,-3) +1.0 | colour-dominant-gap |
+| B12 | /mihrab/service/prayer | 85.5% | 6.7% | 57.4% | 6.5% | (-3,-3) +3.7 | colour-dominant-gap |
+| B13 | /mihrab/service/calendar | 85.9% | 7.1% | 62.5% | 6.8% | (-3,-2) +2.3 | colour-dominant-gap |
+| B14 | /mihrab/service/zakat | 85.8% | 8.7% | 56.3% | 7.3% | (3,1) +1.9 | colour-dominant-gap |
+| B15 | /mihrab/service/library | 85.0% | 9.3% | 59.7% | 7.0% | (1,-3) +1.4 | colour-dominant-gap |
+| B16 | /mihrab/fortress/night | 88.7% | 10.6% | 57.3% | 4.9% | (2,-3) +1.6 | colour-dominant-gap |
+| B17 | /mihrab/service/accessibility | 79.5% | 11.2% | 54.3% | 6.5% | (3,1) +1.2 | colour-dominant-gap |
+| B18 | /mihrab/service/begin | 83.8% | 6.6% | 63.2% | 7.2% | (-1,-2) +1.8 | colour-dominant-gap |
+| B19 | /mihrab/service/cards | 85.5% | 8.5% | 55.1% | 7.1% | (2,-3) +0.9 | colour-dominant-gap |
+
+> **Re-measured 2026-12-25 after the painted hero plates were integrated**
+> (owner artwork set, `ARTWORK_MANIFEST.json`). What moved and what did not:
+> - **Edge agreement rose on the routes that got a plate** — B09 42.0 → 61.7,
+>   B04 48.4 → 59.4, B08 51.0 → 61.6, B07 49.8 → 59.3, B10 57.0 → 62.0,
+>   B13 58.1 → 62.5, B16 53.0 → 57.3, B06 62.6 → 65.1, B05 55.8 → 59.0,
+>   B12 54.6 → 57.4, B15 59.3 → 59.7; B17 (no plate) is unchanged (54.4 → 54.3).
+> - **Pixel similarity and SSIM barely moved** (e.g. HUB 82.0 → 82.0,
+>   B01 88.9 → 88.9; SSIM within ±1.5 points either way).
+> - Reason (honest): the hero band is roughly 8–18 % of a 1672×941 page, and
+>   the owner references are **full-bleed painted pages** whose cards, badges
+>   and sidebar are also painterly; the app keeps the real platform shell with
+>   real data. The remaining gap is page composition, not missing art in the
+>   hero — a hero plate cannot lift full-page SSIM on its own.
+> - B05 now reports `misaligned-capture` because its best ±3 px shift gains
+>   +4.9 SSIM points (up from +3.5) — a vertical offset of a few pixels; the
+>   metrics tool flags it rather than hiding it.
 
 Diagnosis meaning: `colour-dominant-gap` = SSIM is low, alignment does not
 explain it (best-shift gain < 4 points), and colour distance is the main gap;
@@ -119,8 +136,19 @@ explain it (best-shift gain < 4 points), and colour distance is the main gap;
 owner's own painted artwork (stone arches, lamp-lit leaves, crescent skies)
 and a different chrome; the app renders in the real platform shell with
 SVG/CSS artwork and real data. Pixel similarity ~80–90 % reflects shared
-dominant colours (deep emerald + gold), **not** a 98 % match — SSIM (6.6–14.8 %)
-and edge agreement (42–64 %) quantify how far the fine structure still is.
-No aligned shift explains more than 3.6 points of SSIM, so the gap is art,
-not capture misalignment. Closing it requires original painted scene plates
-(their absence is recorded as Blocker A — image providers failed).
+dominant colours (deep emerald + gold), **not** a 98 % match — SSIM (6.6–14.9 %)
+and edge agreement (49.8–65.1 %) quantify how far the fine structure still is.
+No aligned shift explains more than 4.9 points of SSIM, so the gap is art and
+composition, not capture misalignment.
+
+**Update 2026-12-25:** the owner supplied the painted scene plates
+(`ya rasoollallah.zip`, 21 masters → 15 hero plates + 5 card backgrounds,
+see `ARTWORK_MANIFEST.json` / `ARTWORK_PROMPTS.md` §4). 17 hero routes now show
+a painted plate behind real DOM text (B02 and B17 still use their flat SVG;
+B06/B13 borrow a band of a portrait card plate). Edge agreement improved
+materially where a plate landed (up to +19.7 points, B09), while pixel
+similarity and SSIM stayed nearly flat because the hero is a small share of a
+full page and the references are full-bleed painted mockups (see the note
+under the table). Closing the rest of the gap needs the remaining two plates
+**and** a page-composition decision (shell vs. painted mockup), not more hero
+art.
