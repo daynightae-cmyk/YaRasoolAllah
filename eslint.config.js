@@ -72,6 +72,10 @@ export default tseslint.config(
       "scripts/seerah-universe-tour.mjs",
       "scripts/seerah-universe-bench.mjs",
       "scripts/witness-eye/**/*.mjs",
+      "scripts/mihrab-visual-compare.mjs",
+      "scripts/mihrab-audit.mjs",
+      "scripts/verify-arrival-spa.mjs",
+      "scripts/verify-splash-timing.mjs",
     ],
     languageOptions: {
       globals: {

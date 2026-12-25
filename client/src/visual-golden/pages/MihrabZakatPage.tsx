@@ -114,9 +114,9 @@ export default function MihrabZakatPage() {
   }, []);
 
   useEffect(() => {
-    // Persist the initial date once so the ledger carries a real date.
+    // Persist the initial date once so the ledger carries a real date
+    // (mount-only: the store is re-saved by the mutation helpers afterwards).
     saveStore(store);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const result = useMemo(() => computeZakat({

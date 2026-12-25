@@ -135,7 +135,7 @@ test("identical flat background scores SSIM 1 while edgeAgreement stays 1 (empty
 
 test("mirrored stripes are not structurally identical", () => {
   const stripes = (flip) =>
-    makeImage(W, H, (x, y) => {
+    makeImage(W, H, (x) => {
       const band = Math.floor((flip ? W - 1 - x : x) / 6) % 2;
       return band ? [230, 200, 60] : [10, 30, 24];
     });

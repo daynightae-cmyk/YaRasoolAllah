@@ -13,7 +13,6 @@ import { test, beforeEach } from "node:test";
 import express, { type Express } from "express";
 import os from "node:os";
 import path from "node:path";
-import fs from "node:fs";
 
 process.env.JWT_SECRET = "ci-test-jwt-secret-key-value-32chars";
 process.env.NODE_ENV = "test";
@@ -24,7 +23,6 @@ import {
   registerFamilyCircleRoutes,
   resetStoreForTests,
   setFamilyCircleStore,
-  type FamilyCircleStore,
 } from "../server/family-circle.js";
 
 const tempFile = path.join(os.tmpdir(), `yra-family-circle-${process.pid}.json`);
