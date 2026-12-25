@@ -15,28 +15,46 @@ import { getDb } from "./db.js";
 import { authIdentities } from "../shared/schema.js";
 import type { AuthIdentity, IdentityStore, PasskeyCredential } from "./auth-identities.js";
 
+/**
+ * Drizzle returns rows keyed by the *schema property* names (camelCase:
+ * `providerAccountId`, `displayName`, `createdAt`), not the SQL column names.
+ * Accept both shapes defensively so a raw pg row and a Drizzle row map the same.
+ */
 interface Row {
   id: number;
   provider: string;
-  provider_account_id: string;
-  user_id: number;
+  providerAccountId?: string | null;
+  provider_account_id?: string | null;
+  userId?: number | null;
+  user_id?: number | null;
   email: string | null;
   phone: string | null;
-  display_name: string | null;
+  displayName?: string | null;
+  display_name?: string | null;
   credential: PasskeyCredential | null;
-  created_at: Date;
+  createdAt?: Date | string | null;
+  created_at?: Date | string | null;
+}
+
+function toIso(value: Date | string | null | undefined): string {
+  if (value instanceof Date) return value.toISOString();
+  if (typeof value === "string" && value.length > 0) return new Date(value).toISOString();
+  return new Date(0).toISOString();
 }
 
 function toIdentity(row: Row): AuthIdentity {
+  const email = row.email ?? null;
+  const phone = row.phone ?? null;
+  const displayName = row.displayName ?? row.display_name ?? null;
   return {
     provider: row.provider as AuthIdentity["provider"],
-    providerAccountId: row.provider_account_id,
-    userId: row.user_id,
-    ...(row.email !== null ? { email: row.email } : {}),
-    ...(row.phone !== null ? { phone: row.phone } : {}),
-    ...(row.display_name !== null ? { displayName: row.display_name } : {}),
+    providerAccountId: String(row.providerAccountId ?? row.provider_account_id ?? ""),
+    userId: Number(row.userId ?? row.user_id ?? 0),
+    ...(email !== null ? { email } : {}),
+    ...(phone !== null ? { phone } : {}),
+    ...(displayName !== null ? { displayName } : {}),
     ...(row.credential ? { credential: row.credential } : {}),
-    createdAt: row.created_at.toISOString(),
+    createdAt: toIso(row.createdAt ?? row.created_at),
   };
 }
 

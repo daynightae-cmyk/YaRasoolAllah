@@ -46,6 +46,8 @@ const TABLES = [
   "mh_khatma_claims",
   "mh_teacher_links",
   "mh_ruqyah_evidence",
+  "mh_circle_members",
+  "mh_circle_submissions",
 ];
 
 const CONTENT_TABLES = [

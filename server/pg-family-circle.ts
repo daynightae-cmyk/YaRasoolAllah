@@ -34,6 +34,7 @@ interface CircleRow {
   id: number;
   owner_user_id: number;
   owner_name: string | null;
+  name: string | null;
   invite_code: string | null;
   focus: string[] | null;
   family_note: string | null;
@@ -64,22 +65,27 @@ interface SubmissionRow {
 }
 
 const CIRCLE_SELECT = `
-  SELECT c.id, c.owner_user_id, u.username AS owner_name, c.invite_code, c.focus,
+  SELECT c.id, c.owner_user_id, u.username AS owner_name, c.name, c.invite_code, c.focus,
          c.family_note, c.paused, c.created_at
   FROM mh_family_circles c
   LEFT JOIN users u ON u.id = c.owner_user_id
 `;
 
+const DEFAULT_CIRCLE_NAME = "حلقة عائلية";
+
 function toCircle(row: CircleRow, members: MemberRow[]): FamilyCircle {
   const child = members.find((m) => m.role === "child") ?? null;
   const teacher = members.find((m) => m.role === "teacher") ?? null;
+  // Parity with the JSON backend: the parent may name the child when creating
+  // the circle (stored in mh_family_circles.name) before a child account joins.
+  const namedChild = row.name && row.name !== DEFAULT_CIRCLE_NAME ? row.name : null;
   return {
     id: `circle-${row.id}`,
     inviteCode: row.invite_code ?? "",
     parentId: row.owner_user_id,
     parentName: row.owner_name ?? `user${row.owner_user_id}`,
     childId: child ? child.user_id : null,
-    childName: child ? child.display_name : null,
+    childName: child ? child.display_name : namedChild,
     childStatus: child ? child.status : "none",
     teacherId: teacher ? teacher.user_id : null,
     teacherName: teacher ? teacher.display_name : null,
@@ -198,7 +204,7 @@ export class PgFamilyCircleStore implements FamilyCircleStore {
         const rows = await this.query<{ id: number } & Record<string, unknown>>(
           `INSERT INTO mh_family_circles (owner_user_id, name, invite_code, focus, family_note, paused)
            VALUES ($1, $2, $3, $4, $5, false) RETURNING id`,
-          [input.parentId, input.childName ?? "حلقة عائلية", inviteCode, input.focus, input.familyNote],
+          [input.parentId, input.childName ?? DEFAULT_CIRCLE_NAME, inviteCode, input.focus, input.familyNote],
         );
         const snapshot = await this.circleById(rows[0].id);
         if (snapshot) return snapshot;
