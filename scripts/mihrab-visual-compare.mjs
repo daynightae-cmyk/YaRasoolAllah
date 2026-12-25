@@ -1,24 +1,46 @@
 /**
  * scripts/mihrab-visual-compare.mjs — objective reference-vs-app comparison.
  *
- *   node scripts/mihrab-visual-compare.mjs [--branch B05] [--no-capture]
+ *   node scripts/mihrab-visual-compare.mjs [--branch B17] [--no-capture]
  *
  * For each branch it renders the live route at the owner-reference size
- * (1672×941), captures the screenshot, then inside the browser canvas:
- *  - downscales both images to 160×90 and computes pixel similarity
- *    (1 − mean |Δ| / 255 across RGB),
- *  - computes a windowed SSIM over the luminance channel (8×8 windows),
- *  - compares the top-5 dominant colours.
- * It writes a side-by-side and a 50% overlay image to artifacts/mihrab/compare/
- * and a JSON report. The numbers are honest measurements — never a claim.
+ * (1672×941), captures the screenshot, then computes the metrics with the
+ * shared, unit-tested module `scripts/lib/mihrab-metrics.mjs`:
+ *  - pixel similarity (mean |ΔRGB| over a 160×90 downscale);
+ *  - windowed SSIM on luminance (8×8 windows, standard C1/C2);
+ *  - edge agreement (symmetric F1 of gradient edges, 1px tolerance);
+ *  - chroma shift (colour-only distance, structure removed);
+ *  - best shift (diagnoses misalignment vs genuinely different structure);
+ *  - top-6 dominant colours of both images.
+ * It writes <BRANCH>-app.png (capture), <BRANCH>-ref.png (normalized copy of
+ * the reference for inspection), <BRANCH>-compare.png (side by side),
+ * <BRANCH>-overlay.png (50 %), <BRANCH>-diff.png (amplified heatmap) and a JSON
+ * report. The numbers are honest measurements — never a claim.
+ *
+ * Images cross into the browser as base64 → Blob → createImageBitmap (never as
+ * data: URLs, whose ~2 MB URL limit rejected the 2.4 MB owner PNGs). Formats
+ * are detected by magic bytes (WebP/JPEG/PNG), not by the .png extension.
+ *
+ * Evidence directories: report JSON stays in artifacts/mihrab/compare/;
+ * large PNGs go to YRA_COMPARE_OUT (default E:/yra-compare because the D:
+ * drive hosting the artifacts junction has very little free space).
  */
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { chromium } from "playwright";
+import {
+  pixelSimilarity,
+  ssim,
+  chromaShift,
+  edgeAgreement,
+  bestShift,
+  palette,
+  luminance,
+  diffHeatmap,
+  bytesToBase64,
+} from "./lib/mihrab-metrics.mjs";
 
 const BASE = (process.env.YRA_BASE || "http://127.0.0.1:3039").replace(/\/$/, "");
-// Large comparison images go to the E: drive when set (the D: drive that hosts
-// the artifacts junction can be full); the small JSON report stays in artifacts.
 const OUT = process.env.YRA_COMPARE_OUT || "E:/yra-compare";
 const REPORT_DIR = "artifacts/mihrab/compare";
 mkdirSync(OUT, { recursive: true });
@@ -53,9 +75,28 @@ const pairs = argBranch ? PAIRS.filter((pair) => pair.branch === argBranch) : PA
 
 const W = 1672;
 const H = 941;
+const GW = 160;
+const GH = 90;
 
 const browser = await chromium.launch();
-const report = { at: new Date().toISOString(), base: BASE, viewport: { width: W, height: H }, branches: [] };
+const report = {
+  at: new Date().toISOString(),
+  base: BASE,
+  viewport: { width: W, height: H },
+  method: {
+    grid: `${GW}x${GH}`,
+    pixelSimilarity: "1 - mean|ΔR|+|ΔG|+|ΔB|/3 / 255 (white-backed RGBA)",
+    ssim: "windowed SSIM on BT.601 luminance, 8x8 non-overlapping windows, C1=(0.01*255)^2, C2=(0.03*255)^2",
+    edgeAgreement: "symmetric F1 of gradient magnitude > 24 edges with 1px neighbourhood",
+    chromaShift: "mean |ΔCb|+|ΔCr| / 2 / 255 after luminance removal",
+    bestShift: "±3px search maximising SSIM (clamped edges) — alignment diagnosis",
+    note: "metrics validated by scripts/mihrab-metrics.test.mjs on synthetic images",
+  },
+  branches: [],
+};
+
+/** Decode base64 → Blob → ImageBitmap. Shared by the evaluates below as source text. */
+const b64 = `(b64, mime) => { const s = atob(b64); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i += 1) u[i] = s.charCodeAt(i); return new Blob([u], { type: mime }); }`;
 
 for (const pair of pairs) {
   const refPath = join(REF_DIR, pair.ref);
@@ -65,7 +106,7 @@ for (const pair of pairs) {
   }
   const appShot = join(OUT, `${pair.branch}-app.png`);
   if (!skipCapture) {
-    const context = await browser.newContext({ viewport: { width: W, height: H }, locale: "ar-SA" });
+    const context = await browser.newContext({ viewport: { width: W, height: H }, locale: "ar-SA", deviceScaleFactor: 1 });
     await context.addInitScript(() => {
       try {
         localStorage.setItem("yra-portal-seen-v1", "1");
@@ -77,6 +118,7 @@ for (const pair of pairs) {
     await page.goto(`${BASE}${pair.route}`, { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.waitForLoadState("networkidle").catch(() => {});
     await page.evaluate(() => document.fonts?.ready).catch(() => {});
+    await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
     await page.waitForTimeout(2600);
     await page.screenshot({ path: appShot, fullPage: false });
     await context.close();
@@ -86,105 +128,180 @@ for (const pair of pairs) {
     continue;
   }
 
-  const refData = "data:image/png;base64," + readFileSync(refPath).toString("base64");
-  const appData = "data:image/png;base64," + readFileSync(appShot).toString("base64");
+  const refBytesRaw = readFileSync(refPath);
+  // Detect the real format by magic bytes — some owner references are WebP
+  // even when the extension says .png.
+  const magic = refBytesRaw.subarray(0, 12).toString("hex");
+  const refIsPng = magic.startsWith("89504e470d0a1a0a");
+  const refIsWebp = magic.startsWith("52494646") && refBytesRaw.subarray(8, 12).toString("ascii") === "WEBP";
+  const refIsJpeg = magic.startsWith("ffd8ff");
+  const refMime = refIsPng ? "image/png" : refIsWebp ? "image/webp" : refIsJpeg ? "image/jpeg" : "application/octet-stream";
+  if (refMime === "application/octet-stream") {
+    console.log("SKIP undecodable ref", pair.branch, refPath, magic);
+    continue;
+  }
+  const refB64 = refBytesRaw.toString("base64");
+  const appB64 = readFileSync(appShot).toString("base64");
 
+  // One persistent page holds both decoded bitmaps so each evaluate only
+  // returns lightweight arrays.
   const page = await browser.newPage({ viewport: { width: W, height: H } });
-  const metric = await page.evaluate(async ({ refData, appData, W, H }) => {
-    const load = async (src) => {
-      const img = new Image();
-      img.src = src;
-      await img.decode();
-      return img;
-    };
-    const [refImg, appImg] = await Promise.all([load(refData), load(appData)]);
-    const GW = 160, GH = 90;
-    const sample = (img) => {
-      const c = document.createElement("canvas");
-      c.width = GW; c.height = GH;
-      const ctx = c.getContext("2d");
-      ctx.drawImage(img, 0, 0, GW, GH);
-      return ctx.getImageData(0, 0, GW, GH).data;
-    };
-    const a = sample(refImg);
-    const b = sample(appImg);
-    // pixel similarity
-    let diff = 0;
-    for (let i = 0; i < a.length; i += 4) {
-      diff += (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2])) / 3;
-    }
-    const pixelSim = 1 - diff / (255 * (a.length / 4));
-    // luminance arrays
-    const lum = (d) => {
-      const out = new Float32Array(GW * GH);
-      for (let i = 0, j = 0; i < d.length; i += 4, j += 1) out[j] = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-      return out;
-    };
-    const la = lum(a), lb = lum(b);
-    // windowed SSIM (8x8 windows, C1/C2 standard)
-    const win = 8, C1 = (0.01 * 255) ** 2, C2 = (0.03 * 255) ** 2;
-    let ssimSum = 0, windows = 0;
-    for (let wy = 0; wy + win <= GH; wy += win) {
-      for (let wx = 0; wx + win <= GW; wx += win) {
-        let ma = 0, mb = 0, n = 0;
-        for (let y = wy; y < wy + win; y++) for (let x = wx; x < wx + win; x++) { ma += la[y * GW + x]; mb += lb[y * GW + x]; n++; }
-        ma /= n; mb /= n;
-        let va = 0, vb = 0, cov = 0;
-        for (let y = wy; y < wy + win; y++) for (let x = wx; x < wx + win; x++) {
-          const da = la[y * GW + x] - ma, db = lb[y * GW + x] - mb;
-          va += da * da; vb += db * db; cov += da * db;
-        }
-        va /= n; vb /= n; cov /= n;
-        const s = ((2 * ma * mb + C1) * (2 * cov + C2)) / ((ma * ma + mb * mb + C1) * (va + vb + C2));
-        ssimSum += s; windows++;
-      }
-    }
-    const ssim = ssimSum / windows;
-    // dominant colour palettes (4-bit per channel quantization)
-    const palette = (d) => {
-      const map = new Map();
-      for (let i = 0; i < d.length; i += 4) {
-        const key = ((d[i] >> 4) << 8) | ((d[i + 1] >> 4) << 4) | (d[i + 2] >> 4);
-        map.set(key, (map.get(key) || 0) + 1);
-      }
-      const total = d.length / 4;
-      return [...map.entries()].sort((x, y) => y[1] - x[1]).slice(0, 6).map(([k, n]) => ({ rgb: [((k >> 8) & 15) * 17, ((k >> 4) & 15) * 17, (k & 15) * 17], share: +(n / total).toFixed(3) }));
-    };
-    return { pixelSim: +(pixelSim * 100).toFixed(1), ssim: +(ssim * 100).toFixed(1), refPalette: palette(a), appPalette: palette(b) };
-  }, { refData, appData, W, H });
+  await page.setContent(`<body style="margin:0;background:#000"><canvas id="c" width="${W * 2}" height="${H}"></canvas></body>`);
+  await page.evaluate(
+    async ({ refB64, appB64, refMime, b64src }) => {
+      const mkBlob = eval(b64src);
+      const decode = async (data, mime) => createImageBitmap(mkBlob(data, mime));
+      window.__imgs = { ref: await decode(refB64, refMime), app: await decode(appB64, "image/png") };
+      return true;
+    },
+    { refB64, appB64, refMime, b64src: b64 },
+  );
 
-  // side-by-side + overlay written with canvas → PNG saved via Playwright page
+  const sampled = await page.evaluate(
+    async ({ GW, GH }) => {
+      const draw = (bmp) => {
+        const c = document.createElement("canvas");
+        c.width = GW;
+        c.height = GH;
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, GW, GH);
+        ctx.drawImage(bmp, 0, 0, GW, GH);
+        return Array.from(ctx.getImageData(0, 0, GW, GH).data);
+      };
+      return { ref: draw(window.__imgs.ref), app: draw(window.__imgs.app) };
+    },
+    { GW, GH },
+  );
+  const refPx = Uint8ClampedArray.from(sampled.ref);
+  const appPx = Uint8ClampedArray.from(sampled.app);
+
+  // ---- metrics via the shared, tested module -------------------------------
+  const pixel = pixelSimilarity(refPx, appPx);
+  const structural = ssim(refPx, appPx, GW, GH, 8);
+  const edge = edgeAgreement(luminance(refPx), luminance(appPx), GW, GH, 24);
+  const chroma = chromaShift(refPx, appPx);
+  const shifted = bestShift(refPx, appPx, GW, GH, 8, 3);
+  const refPal = palette(refPx, 6);
+  const appPal = palette(appPx, 6);
+
+  // ---- visual evidence: normalized ref, diff heatmap, side-by-side, overlay
+  const refCopy = join(OUT, `${pair.branch}-ref.png`);
+  const diffShot = join(OUT, `${pair.branch}-diff.png`);
   const compareShot = join(OUT, `${pair.branch}-compare.png`);
   const overlayShot = join(OUT, `${pair.branch}-overlay.png`);
-  const page2 = await browser.newPage({ viewport: { width: W * 2, height: H } });
-  await page2.setContent(`<body style="margin:0;background:#000"><canvas id="c" width="${W * 2}" height="${H}"></canvas></body>`);
-  const sideB64 = await page2.evaluate(async ({ refData, appData, W, H }) => {
-    const load = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
-    const [r, a] = await Promise.all([load(refData), load(appData)]);
-    const c = document.getElementById("c");
-    const ctx = c.getContext("2d");
-    ctx.drawImage(r, 0, 0, W, H);
-    ctx.drawImage(a, W, 0, W, H);
-    return c.toDataURL("image/png").split(",")[1];
-  }, { refData, appData, W, H });
-  writeFileSync(compareShot, Buffer.from(sideB64, "base64"));
-  const overlayB64 = await page2.evaluate(async ({ refData, appData, W, H }) => {
-    const load = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
-    const [r, a] = await Promise.all([load(refData), load(appData)]);
-    const c = document.createElement("canvas");
-    c.width = W; c.height = H;
-    const ctx = c.getContext("2d");
-    ctx.drawImage(r, 0, 0, W, H);
-    ctx.globalAlpha = 0.5;
-    ctx.drawImage(a, 0, 0, W, H);
-    return c.toDataURL("image/png").split(",")[1];
-  }, { refData, appData, W, H });
-  writeFileSync(overlayShot, Buffer.from(overlayB64, "base64"));
-  await page2.close();
 
-  report.branches.push({ ...pair, ...metric, compareShot, overlayShot });
-  console.log(`${pair.branch}  pixel=${metric.pixelSim}%  ssim=${metric.ssim}%  ref=${metric.refPalette[0]?.rgb}  app=${metric.appPalette[0]?.rgb}`);
+  // Amplified |Δ| heatmap at quarter resolution, upscaled (pixelated) to W×H.
+  const DW = Math.round(W / 4);
+  const DH = Math.round(H / 4);
+  const heat = await page.evaluate(
+    async ({ DW, DH }) => {
+      const draw = (bmp) => {
+        const c = document.createElement("canvas");
+        c.width = DW;
+        c.height = DH;
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, DW, DH);
+        ctx.drawImage(bmp, 0, 0, DW, DH);
+        return Array.from(ctx.getImageData(0, 0, DW, DH).data);
+      };
+      return { a: draw(window.__imgs.ref), b: draw(window.__imgs.app) };
+    },
+    { DW, DH },
+  );
+  const heatPx = diffHeatmap(Uint8ClampedArray.from(heat.a), Uint8ClampedArray.from(heat.b), 4);
+  const heatB64 = bytesToBase64(heatPx);
+
+  const outputs = await page.evaluate(
+    async ({ W, H, DW, DH, heatB64 }) => {
+      const c = document.getElementById("c");
+      const ctx = c.getContext("2d");
+      ctx.drawImage(window.__imgs.ref, 0, 0, W, H);
+      ctx.drawImage(window.__imgs.app, W, 0, W, H);
+      const side = c.toDataURL("image/png").split(",")[1];
+
+      const c2 = document.createElement("canvas");
+      c2.width = W;
+      c2.height = H;
+      const x2 = c2.getContext("2d");
+      x2.drawImage(window.__imgs.ref, 0, 0, W, H);
+      x2.globalAlpha = 0.5;
+      x2.drawImage(window.__imgs.app, 0, 0, W, H);
+      const overlay = c2.toDataURL("image/png").split(",")[1];
+
+      const c3 = document.createElement("canvas");
+      c3.width = W;
+      c3.height = H;
+      const x3 = c3.getContext("2d");
+      x3.fillStyle = "#ffffff";
+      x3.fillRect(0, 0, W, H);
+      x3.drawImage(window.__imgs.ref, 0, 0, W, H);
+      const refPng = c3.toDataURL("image/png").split(",")[1];
+
+      // The heatmap bytes are raw RGBA (not an encoded PNG): paint them as
+      // ImageData on a DW×DH canvas, then upscale pixelated to W×H.
+      const bin = atob(heatB64);
+      const rgba = new Uint8ClampedArray(bin.length);
+      for (let i = 0; i < bin.length; i += 1) rgba[i] = bin.charCodeAt(i);
+      const small = document.createElement("canvas");
+      small.width = DW;
+      small.height = DH;
+      small.getContext("2d").putImageData(new ImageData(rgba, DW, DH), 0, 0);
+      const c4 = document.createElement("canvas");
+      c4.width = W;
+      c4.height = H;
+      const x4 = c4.getContext("2d");
+      x4.imageSmoothingEnabled = false;
+      x4.fillStyle = "#000000";
+      x4.fillRect(0, 0, W, H);
+      x4.drawImage(small, 0, 0, W, H);
+      const hh = c4.toDataURL("image/png").split(",")[1];
+      return { side, overlay, refPng, hh };
+    },
+    { W, H, DW, DH, heatB64 },
+  );
+
+  writeFileSync(compareShot, Buffer.from(outputs.side, "base64"));
+  writeFileSync(overlayShot, Buffer.from(outputs.overlay, "base64"));
+  writeFileSync(refCopy, Buffer.from(outputs.refPng, "base64"));
+  writeFileSync(diffShot, Buffer.from(outputs.hh, "base64"));
   await page.close();
+
+  // Structural diagnosis derived from the numbers (never a claim of parity).
+  let diagnosis;
+  if (structural >= 0.9 && pixel >= 0.97) diagnosis = "close";
+  else if (shifted.ssim - structural > 0.04) diagnosis = "misaligned-capture";
+  else if (edge < 0.35) diagnosis = "different-layout";
+  else if (chroma > 0.04) diagnosis = "colour-dominant-gap";
+  else diagnosis = "artwork-gap";
+
+  const entry = {
+    ...pair,
+    refFile: pair.ref,
+    refFormat: refIsPng ? "png" : refIsWebp ? "webp" : "jpeg",
+    pixelSim: +(pixel * 100).toFixed(1),
+    ssim: +(structural * 100).toFixed(1),
+    edgeAgreement: +(edge * 100).toFixed(1),
+    chromaShift: +(chroma * 100).toFixed(1),
+    bestShift: {
+      dx: shifted.dx,
+      dy: shifted.dy,
+      ssim: +(shifted.ssim * 100).toFixed(1),
+      gain: +((shifted.ssim - structural) * 100).toFixed(1),
+    },
+    diagnosis,
+    refPalette: refPal,
+    appPalette: appPal,
+    refShot: refCopy,
+    diffShot,
+    compareShot,
+    overlayShot,
+  };
+  report.branches.push(entry);
+  console.log(
+    `${pair.branch}  pixel=${entry.pixelSim}%  ssim=${entry.ssim}%  edge=${entry.edgeAgreement}%  chroma=${entry.chromaShift}%  shift=(${shifted.dx},${shifted.dy})+${entry.bestShift.gain}  → ${diagnosis}`,
+  );
 }
 
 writeFileSync(join(REPORT_DIR, "visual-compare-report.json"), JSON.stringify(report, null, 2));
