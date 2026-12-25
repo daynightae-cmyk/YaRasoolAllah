@@ -169,7 +169,10 @@ export default function MihrabMeaningPage() {
   }, []);
 
   const lexical = useMemo(
-    () => (lexicon && selectedWord ? lookupLexicon(lexicon, selectedWord) : { entry: null, matchedKey: null }),
+    () =>
+      lexicon && selectedWord
+        ? lookupLexicon(lexicon, selectedWord)
+        : { entry: null, matchedKey: null, reason: "no-entry" as const },
     [lexicon, selectedWord],
   );
 
@@ -325,7 +328,11 @@ export default function MihrabMeaningPage() {
                           ? "جارٍ تحميل المعجم…"
                           : lexical.entry
                             ? "مدخل «المفردات في غريب القرآن» للراغب الأصفهاني."
-                            : "لم يُعثر على مدخل مطابق في المعجم؛ لا يُختلق جذر."}
+                            : lexical.reason === "function-word"
+                              ? "كلمة وظيفية (حرف/ضمير) لا يُفرد لها المعجم جذرًا."
+                              : lexical.reason === "proper-name"
+                                ? "عَلَمٌ أعجمي/اسم خاص لا يُشتق له جذر في المعجم."
+                                : "لم يُعثر على مدخل مطابق في المعجم؛ لا يُختلق جذر."}
                     </p>
                   </div>
                   <div className={styles.wordCard}>

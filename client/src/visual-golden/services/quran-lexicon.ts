@@ -36,9 +36,17 @@ export interface LexiconPayload {
   entries: LexiconEntry[];
 }
 
-/** Diacritics + letter normalisation (same shape as the content scan). */
+/**
+ * Diacritics + letter normalisation (same shape as the content scan), plus the
+ * Uthmani orthography folds needed to look words up in a standard-spelling
+ * lexicon: «الصلوٰة» → «الصلاة», «الزكوٰة» → «الزكاة», «الربوٰ» → «الربا»
+ * (a waw carrying a superscript alef is a long ā, not a waw consonant).
+ */
 export function normalizeArabicWord(value: string): string {
   return value
+    // Uthmani «الرِّبوٰا۟»: waw + superscript alef + alef + small circle → ā
+    .replace(/و[\u0670\u06E6]?\u0627[\u06DF\u06E6]?/g, "ا")
+    .replace(/و\u0670/g, "ا")
     .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ى/g, "ي")
@@ -46,57 +54,222 @@ export function normalizeArabicWord(value: string): string {
     .replace(/ؤ/g, "و")
     .replace(/ئ/g, "ي")
     .replace(/ـ/g, "")
+    .replace(/اا+/g, "ا")
     .trim();
 }
 
-const PREFIXES = ["وال", "بال", "فال", "كال", "لل", "ال", "و", "ف", "ب", "ل", "ك"];
+/** Unambiguous article + preposition prefixes (they never change the noun's root). */
+const ARTICLE_PREFIXES = ["وال", "بال", "فال", "كال", "لل", "ال"];
+const ARTICLE_SET = new Set(ARTICLE_PREFIXES);
+/** Single-letter clitics (و ف ب ل ك) are ambiguous: only a last resort. */
+const CLITICS = ["و", "ف", "ب", "ل", "ك"];
 const SUFFIXES = ["هما", "هم", "هن", "كم", "نا", "ها", "ين", "ون", "ان", "ات", "ه", "ي", "ا"];
 
-/** Candidate root/headword keys for a surface word form, in priority order. */
+/**
+ * Minimum length of a derived stem. The exact surface form may be 2 letters;
+ * anything produced by stripping a clitic or a suffix must be a real triliteral
+ * stem, otherwise short function words collapse onto unrelated headwords
+ * (ولكن → كن, كلمة → لم, بها → ها). The definite article is unambiguous, so
+ * it may expose a 2-letter noun (الحق → حق).
+ */
+const MIN_DERIVED = 3;
+
+/**
+ * Morphological pattern reductions (فاعل، فعال، فعيل، فعول، مفعال/مفعيل…).
+ * Only long vowels are removed, and only in their canonical positions:
+ *  - index 1: «ا» only (فاعل/فعال: صابر → صبر, كتاب → كتب). Dropping a «و» or
+ *    «ي» at index 1 turns the imperfect verb «يؤمن» into «يمن» (a real but
+ *    unrelated headword «اليمين»), so it is forbidden.
+ *  - index 2: «ا» / «ي» / «و» (فعيل/فعول: كبير → كبر, رسول → رسل, كتاب → كتب).
+ *  - م-prefix nouns (مسكين → سكن, مفتاح → فتح).
+ */
+function patternForms(stem: string): string[] {
+  const forms: string[] = [];
+  if (stem.length >= 4 && stem[1] === "ا") {
+    forms.push(stem[0] + stem.slice(2));
+  }
+  if (stem.length >= 4 && (stem[2] === "ا" || stem[2] === "ي" || stem[2] === "و")) {
+    forms.push(stem.slice(0, 2) + stem.slice(3));
+  }
+  // فيعال pattern: شيطان → شطن (the Mufradat's own root for الشيطان; in the
+  // Uthmani script the medial alef is a superscript, so «شيطن» after folding).
+  if (stem.length === 5 && stem[1] === "ي" && stem[3] === "ا") {
+    forms.push(stem[0] + stem[2] + stem[4]);
+  }
+  if (stem.length === 4 && stem[1] === "ي") {
+    forms.push(stem[0] + stem.slice(2));
+  }
+  // Final hamza: سماء → سما, ماء → ما? (only the 3-letter stem is tried)
+  if (stem.length >= 3 && stem.endsWith("ء")) {
+    forms.push(stem.slice(0, -1));
+  }
+  // م-prefix instrument/noun patterns (مسكين → سكن, مفتاح → فتح)
+  if (stem.length >= 4 && stem.startsWith("م")) {
+    const rest = stem.slice(1);
+    if (rest.length >= 3) {
+      forms.push(rest);
+      if (rest.length >= 4 && rest[1] === "ا") forms.push(rest[0] + rest.slice(2));
+      if (rest.length >= 4 && (rest[2] === "ا" || rest[2] === "ي" || rest[2] === "و")) forms.push(rest.slice(0, 2) + rest.slice(3));
+    }
+  }
+  return forms;
+}
+
+/**
+ * Candidate root/headword keys for a surface word form, in priority order:
+ *  1. the exact surface form;
+ *  2. article-stripped forms (والكتاب → الكتاب → كتاب);
+ *  3. pattern reductions of those stems (كتاب → كتب, صابر → صبر);
+ *  4. suffix-stripped forms (كتابها → كتاب) and their patterns;
+ *  5. single-letter clitics (و ف ب ل ك) as a last resort.
+ * Order matters: stripping «ك» from «الكبير» would otherwise yield «بير»
+ * before the فعيل pattern is tried and never reach the real root «كبر».
+ */
 export function lexiconCandidates(word: string): string[] {
   const out: string[] = [];
-  const push = (value: string) => {
-    if (value.length >= 2 && !out.includes(value)) out.push(value);
+  const push = (value: string, minLength = MIN_DERIVED) => {
+    if (value.length >= minLength && !out.includes(value)) out.push(value);
   };
   const base = normalizeArabicWord(word);
-  push(base);
+  push(base, 2);
+
+  // Tier 1: articles (repeatable: وبالكتاب → بالكتاب → الكتاب → كتاب)
+  const stems: string[] = [];
   let current = base;
-  // strip prefixes repeatedly (وال + ال + ...)
   for (let i = 0; i < 2; i += 1) {
-    const prefix = PREFIXES.find((p) => current.startsWith(p) && current.length - p.length >= 2);
+    const prefix = ARTICLE_PREFIXES.find((p) => current.startsWith(p) && current.length - p.length >= 2);
     if (!prefix) break;
     current = current.slice(prefix.length);
-    push(current);
+    stems.push(current);
+    push(current, 2);
   }
-  // strip suffixes from each known stem
-  for (const stem of [...out]) {
+
+  // Tier 2: pattern reductions of the exact form and its article-stripped stems
+  for (const stem of [base, ...stems]) {
+    for (const form of patternForms(stem)) push(form);
+  }
+
+  // Tier 3: single-letter clitics (و ف ب ل ك) on the full surface form, with
+  // suffix trimming applied to the clitic-stripped stem. This runs BEFORE the
+  // generic suffix tier so «وكانا» reaches «كان» (و + كانا → كان) instead of
+  // trimming «نا» off the whole word into «وكا» → «وكأ».
+  const cliticForms: string[] = [];
+  for (const clitic of CLITICS) {
+    if (base.startsWith(clitic) && base.length - 1 >= MIN_DERIVED) {
+      const rest = base.slice(1);
+      if (!cliticForms.includes(rest)) cliticForms.push(rest);
+    }
+  }
+  for (const rest of cliticForms) {
+    push(rest);
+    for (const form of patternForms(rest)) push(form);
+    const article = ARTICLE_PREFIXES.find((p) => rest.startsWith(p) && rest.length - p.length >= 2);
+    if (article) {
+      const bare = rest.slice(article.length);
+      push(bare, 2);
+      for (const form of patternForms(bare)) push(form);
+    }
     for (const suffix of SUFFIXES) {
-      if (stem.endsWith(suffix) && stem.length - suffix.length >= 2) {
-        const trimmed = stem.slice(0, -suffix.length);
+      if (rest.endsWith(suffix) && rest.length - suffix.length >= MIN_DERIVED) {
+        const trimmed = rest.slice(0, -suffix.length);
         push(trimmed);
-        // فاعل pattern: drop the infix alef (صابر → صبر)
-        if (trimmed.length >= 3 && trimmed[1] === "ا") push(trimmed[0] + trimmed.slice(2));
-        // فعّال / فعال pattern: drop the second-position alef (كتاب → كتب)
-        if (trimmed.length >= 4 && trimmed[2] === "ا") push(trimmed.slice(0, 2) + trimmed.slice(3));
+        for (const form of patternForms(trimmed)) push(form);
       }
     }
-    // active participle / broken plural inside the stem itself
-    if (stem.length >= 3 && stem[1] === "ا") push(stem[0] + stem.slice(2));
-    if (stem.length >= 4 && stem[2] === "ا") push(stem.slice(0, 2) + stem.slice(3));
   }
-  // special: الله → إله (the Mufradat headword is «إله»)
-  if (base === "الله" || base === "اللهم") push("اله");
-  // doubled weak letters: حي → حيي
+
+  // Tier 4: possessive / plural suffixes (incl. the feminine ة→ه) on every stem
+  // seen so far; a trimmed form may expose the article again (الصلاة → الصلا → صلا)
+  const seeded = [...out];
+  for (const stem of seeded) {
+    // Defective verbs/nouns ending in a long ā written with alif: ربا → ربو,
+    // دعا → دعو, عفا → عفو. Tried before generic suffix trimming so «ربا»
+    // reaches the usury root «ربو» instead of the Lord «رب».
+    if (stem.length >= 3 && stem.endsWith("ا")) {
+      push(stem.slice(0, -1) + "و");
+    }
+    // Uthmani «سَمٰوٰت» folds to «سمات» (the superscript alefs are silent);
+    // the standard spelling of the plural of سماء is «سماوات» → سما.
+    if (stem === "سمات" || stem.endsWith("السمات")) push("سما");
+    for (const suffix of SUFFIXES) {
+      if (stem.endsWith(suffix) && stem.length - suffix.length >= MIN_DERIVED) {
+        const trimmed = stem.slice(0, -suffix.length);
+        push(trimmed);
+        for (const form of patternForms(trimmed)) push(form);
+        // Re-expose the article (الصلاة → الصلا → صلا) — but never for a
+        // trailing alif: الربا → الرب → رب would read usury as "the Lord".
+        if (suffix !== "ا") {
+          const article = ARTICLE_PREFIXES.find((p) => trimmed.startsWith(p) && trimmed.length - p.length >= 2);
+          if (article) {
+            const bare = trimmed.slice(article.length);
+            push(bare, 2);
+            for (const form of patternForms(bare)) push(form);
+          }
+        }
+      }
+    }
+  }
+
+  // Special: الله / لله / اللهم → إله — the Mufradat entry for «إله» states:
+  // «الله قيل أصله إله فحذفت همزته وأدخل عليه الألف واللام».
+  if (base === "الله" || base === "اللهم" || base === "لله") push("اله", 2);
+  // Doubled weak letters: حي → حيي
   for (const stem of [...out].slice(0, 4)) {
     if (stem.length === 2 && !stem.endsWith(stem[0])) push(stem + stem[stem.length - 1]);
   }
+  // Broken plural of فعيل/فعيلة (الملائكة → ملاك → ملك) and حياة → حيي
+  // (the living root, whose Mufradat entry opens with الحياة).
+  const article = ARTICLE_PREFIXES.find((p) => base.startsWith(p) && base.length - p.length >= 2);
+  const bareBase = article ? base.slice(article.length) : base;
+  for (const plural of ["ملايكه", "ملايك", "ملاك"]) {
+    if (bareBase === plural || bareBase === `ال${plural}`) {
+      push("ملك");
+      push("ملاك");
+    }
+  }
+  if (bareBase === "حياه") push("حيي");
   return out;
 }
+
+/**
+ * Function words (particles, pronouns, demonstratives) that carry no lexical
+ * root in «المفردات». Derivation across them produces misleading headwords
+ * (على → علن, بها → ها), so the lookup returns "no entry" instead.
+ */
+const FUNCTION_WORDS = new Set([
+  "في", "من", "علي", "الي", "عن", "مع", "بين", "حتي", "حيث", "لدي", "منذ", "متي", "اين", "كيف", "اني",
+  "ما", "لا", "لم", "لن", "لو", "لما", "كي", "هل", "بل", "قد", "لقد", "ثم", "او", "ام", "اذا", "اذ", "ان",
+  "انا", "انت", "انت", "انتم", "هو", "هي", "هم", "هن", "هما", "نحن", "كم", "ك", "ب", "ل", "و", "ف", "ي",
+  "هذا", "هذه", "ذلك", "تلك", "هولاء", "الذي", "التي", "الذين", "اللذين", "اللاتي", "اللائي", "ما", "ماذا",
+  "الا", "لكن", "لكن", "الان", "كذلك", "هكذا", "هنا", "هناك", "اي", "اينما", "كيفما", "متي", "لما", "عما",
+  "فيما", "مما", "علي", "اليك", "الينا", "اليهم", "اليه", "اليها", "بها", "به", "بهم", "بكم", "لهم", "لكم",
+  "لنا", "لي", "له", "لها", "فيها", "فيه", "منه", "منها", "منهم", "عنها", "عنهم", "عنه", "لست", "ليس", "لستم",
+  "كنت", "كان", "كانوا", "يكون", "تكون", "نكون", "اكون", "ولا", "وما", "فما", "فلا", "فان", "وان", "والله",
+]);
+
+/**
+ * Known proper names (أعلام). They are nouns with no Arabic derivational root
+ * in «المفردات» (فرعون has no entry; deriving it to «فرع» or «نوح» to «نوح»
+ * would be misleading), so lookup declines them explicitly.
+ */
+const PROPER_NAMES = new Set([
+  "فرعون", "هامان", "قارون", "جالوت", "طالوت", "لوط", "نوح", "هود", "صالح", "شعيب", "يوسف", "يونس",
+  "ايوب", "داوود", "سليمان", "موسي", "هارون", "زكريا", "يحيي", "عيسي", "محمد", "احمد", "مريم", "الياس",
+  "اليسع", "ادريس", "اسماعيل", "اسحاق", "يعقوب", "ابراهيم", "يوسف", "لقمان", "طغي", "سامري", "عزير",
+  "عمران", "مصر", "بابل", "بدر", "حنين", "سبا", "مدين", "الاحزاب", "التبوك", "قدس", "سينا", "طور",
+]);
 
 export interface LexiconLookup {
   entry: LexiconEntry | null;
   /** The candidate key that matched (useful for the UI trace). */
   matchedKey: string | null;
+  /** Why no entry was returned (for the honest UI note). */
+  reason: "matched" | "function-word" | "proper-name" | "no-entry";
+}
+
+/** Entries that only point elsewhere («الشيطان قد تقدم ذكره»). */
+function isCrossReference(entry: LexiconEntry): boolean {
+  return entry.text.length < 80 && /تقدم ذكره|قد تقدم/.test(entry.text);
 }
 
 /** Pure in-memory lookup over a loaded payload. */
@@ -105,11 +278,20 @@ export function lookupLexicon(payload: LexiconPayload, word: string): LexiconLoo
   for (const entry of payload.entries) {
     if (!byKey.has(entry.normalized)) byKey.set(entry.normalized, entry);
   }
+  const base = normalizeArabicWord(word);
+  if (FUNCTION_WORDS.has(base)) return { entry: null, matchedKey: null, reason: "function-word" };
+  if (PROPER_NAMES.has(base)) return { entry: null, matchedKey: null, reason: "proper-name" };
+  let fallback: { entry: LexiconEntry; key: string } | null = null;
   for (const candidate of lexiconCandidates(word)) {
     const entry = byKey.get(candidate);
-    if (entry) return { entry, matchedKey: candidate };
+    if (!entry) continue;
+    // Prefer a real exposition over a bare cross-reference (الشيطان → شطن,
+    // not «شيط: الشيطان قد تقدم ذكره»).
+    if (!isCrossReference(entry)) return { entry, matchedKey: candidate, reason: "matched" };
+    if (!fallback) fallback = { entry, key: candidate };
   }
-  return { entry: null, matchedKey: null };
+  if (fallback) return { entry: fallback.entry, matchedKey: fallback.key, reason: "matched" };
+  return { entry: null, matchedKey: null, reason: "no-entry" };
 }
 
 let cache: Promise<LexiconPayload> | null = null;

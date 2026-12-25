@@ -80,4 +80,64 @@ test("unknown words miss honestly (no invented gloss)", () => {
   const miss = lookupLexicon(payload, "زقزقزق");
   assert.equal(miss.entry, null);
   assert.equal(miss.matchedKey, null);
+  assert.equal(miss.reason, "no-entry");
+});
+
+test("no-colon entries are parsed (كفر was previously dropped)", () => {
+  const kufr = payload.entries.find((entry) => entry.normalized === "كفر");
+  assert.ok(kufr, "the entry «# كفر الكفر في اللغة…» must be imported");
+  assert.equal(kufr?.headword, "كفر");
+  assert.match(kufr?.text ?? "", /ستر الشيء/);
+  assert.equal(lookupLexicon(payload, "الْكٰفِرِينَ").entry?.headword, "كفر");
+});
+
+test("Uthmani orthography folds to standard spelling", () => {
+  assert.equal(normalizeArabicWord("الصَّلوٰةَ"), "الصلاه");
+  assert.equal(normalizeArabicWord("الزَّكوٰةَ"), "الزكاه");
+  assert.equal(normalizeArabicWord("الرِّبَوٰا۟"), "الربا");
+  assert.equal(normalizeArabicWord("الكٰفِرينَ"), "الكفرين");
+});
+
+test("false-positive regressions: misleading roots are refused", () => {
+  // Short function words must never collapse onto content headwords.
+  for (const word of ["ولكن", "كلمة", "ذلكم", "فأما", "على", "بها", "في", "من"]) {
+    const hit = lookupLexicon(payload, word);
+    assert.equal(hit.entry, null, `${word} must not resolve to a gloss (got ${hit.entry?.headword})`);
+  }
+  // Proper names and تفضيل/pattern words with no Mufradat entry stay unmatched.
+  for (const word of ["فرعون", "موسى", "نوح", "الرحمن", "المتقين", "المؤمنون", "يؤمنون"]) {
+    const hit = lookupLexicon(payload, word);
+    assert.equal(hit.entry, null, `${word} must not resolve to a gloss (got ${hit.entry?.headword})`);
+  }
+  assert.equal(lookupLexicon(payload, "فرعون").reason, "proper-name");
+  assert.equal(lookupLexicon(payload, "في").reason, "function-word");
+});
+
+test("morphology: patterns, weak verbs, Uthmani words and أعجمي judgments", () => {
+  const cases: Array<[string, string]> = [
+    ["الكَبِيرُ", "كبر"],
+    ["الرَّحِيمِ", "رحم"],
+    ["الصَّلوٰةَ", "صلا"],
+    ["الزَّكوٰةَ", "زكا"],
+    ["الرِّبَوٰا۟", "ربو"],
+    ["الحَيَوٰةِ", "حيي"],
+    ["الْكِتَابِ", "كتب"],
+    ["الصَّابِرِينَ", "صبر"],
+    ["الظَّالِمِينَ", "ظلم"],
+    ["الْعَالَمِينَ", "علم"],
+    ["الشَّيْطَانُ", "شطن"],
+    ["الْمَلَائِكَةِ", "ملك"],
+    ["الرَّحْمَةِ", "رحم"],
+    ["الْحَمْدُ", "حمد"],
+  ];
+  for (const [word, headword] of cases) {
+    const hit = lookupLexicon(payload, word);
+    assert.equal(hit.entry?.headword, headword, `${word} should resolve to ${headword}, got ${hit.entry?.headword ?? "none"}`);
+  }
+});
+
+test("lexicon scale: entries are unique, ordered and substantial", () => {
+  const keys = payload.entries.map((entry) => entry.normalized);
+  assert.equal(new Set(keys).size, keys.length, "normalized headwords must be unique");
+  assert.ok(payload.entries.length >= 1625, `expected ≥1625 entries, got ${payload.entries.length}`);
 });

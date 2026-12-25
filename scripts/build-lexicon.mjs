@@ -73,20 +73,39 @@ const entries = [];
 let current = null;
 for (let i = start; i < lines.length; i += 1) {
   const line = lines[i];
+  let headword = null;
+  let rest = "";
   const entryMatch = /^#\s+([^:#]{2,24}?)\s*:\s*(.*)$/.exec(line);
   if (entryMatch) {
-    const headword = cleanLine(entryMatch[1]);
+    headword = cleanLine(entryMatch[1]);
+    rest = entryMatch[2];
     // A headword must not look like a sentence: at most 3 words.
-    if (headword && headword.split(" ").length <= 3 && !/[()]/.test(headword)) {
-      if (current) entries.push(current);
-      current = {
-        headword,
-        normalized: normalize(headword),
-        text: cleanLine(entryMatch[2]),
-        line: i + 1,
-      };
-      continue;
+    if (headword && (headword.split(" ").length > 3 || /[()]/.test(headword))) headword = null;
+  } else if (/^#\s+[\u0621-\u064A]{2,8}\s/.test(line) && !line.startsWith("# (")) {
+    // Entries printed without a colon: «# كفر الكفر في اللغة ستر الشيء...»
+    // The headword repeats as its own definite form right after it.
+    const body = line.slice(2);
+    const parts = body.split(/\s+/);
+    const first = parts[0];
+    const second = parts[1] ?? "";
+    if (
+      /^[\u0621-\u064A]{2,8}$/.test(first) &&
+      (second === `ال${first}` || second === first || `ال${second}` === first || second.startsWith(`وال${first}`))
+    ) {
+      const idx = body.indexOf(second) + second.length;
+      headword = first;
+      rest = body.slice(idx).trim();
     }
+  }
+  if (headword) {
+    if (current) entries.push(current);
+    current = {
+      headword,
+      normalized: normalize(headword),
+      text: cleanLine(rest),
+      line: i + 1,
+    };
+    continue;
   }
   if (current) {
     const cleaned = cleanLine(line);
