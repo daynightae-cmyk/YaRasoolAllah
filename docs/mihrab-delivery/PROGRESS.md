@@ -322,3 +322,43 @@ A fresh sweep of 27 routes at 390×844 (phone), 1024×768 and 768×1024
 - **Gates:** `npx tsc --noEmit` 0; eslint 0 on `SeerahPage.tsx`; mihrab suite
   166/166; targeted suites 112/112; `npm run test:p0` 1485/1485; `npm run
   build` exit 0.
+
+## Update 2026-12-26 (2) — procedurally rendered 3D plates for the five plate-less heroes + fully local UI font
+
+Every section the owner flagged now opens on a real scene: the five pages that
+still had no hero plate (the hub verse leaf, B02 fortress, B06 meaning, B13
+calendar, B17 accessibility) received plates rendered as actual 3D scenes in
+the project's own pipeline — not generated raster art and not flat SVG.
+
+- **New 3D plate pipeline:** `scripts/mihrab-3d-plates.lab.js` (Three.js scene
+  builders: parchment scroll + inkwell + lantern; night fortress city with a
+  luminous river and glowing paths; the fortress gate with warm portal glow;
+  the meaning desk parchment; the accessibility mushaf parchment; the calendar
+  crescent-and-lanterns sky) bundled by `scripts/mihrab-3d-plates.mjs`
+  (esbuild -> headless Chromium WebGL with UnrealBloom + RoomEnvironment ->
+  1600x900 PNG -> ffmpeg libwebp). Renders are reproducible and recorded with
+  SHA-256 in `docs/mihrab-delivery/ARTWORK_3D_MANIFEST.json` (webgl=true).
+  Religious guardrails hold: no Arabic text, no human figures, no logos in any
+  plate - all labels stay DOM.
+- **Wiring:** `MihrabMeaningPage` (meaning-hero replaces cards/card-lotus),
+  `MihrabCalendarPage` (calendar-hero replaces cards/card-crescent),
+  `MihrabFortressPage` (fortress-gate behind the page title + fortress-city
+  behind the citadel stage), `MihrabAccessPage` (access-hero-parchment behind
+  the hero), `MihrabHubPage` (hub-verse-scroll as a quiet multiply-blend
+  watermark inside the verse leaf's gold ring). All previous SVG fallbacks
+  stay in the DOM; `MihrabPlate` still removes itself on load failure.
+- **UI face fully local:** IBM Plex Sans Arabic 400/500/600/700 (arabic+latin
+  subsets, OFL licence already shipped) now served from `/fonts` via
+  `unicode-range` @font-face in `index.css`; IBM Plex removed from the Google
+  Fonts CDN links in `index.html`. Site typography no longer depends on the
+  network and verified in-browser: `document.fonts.check` true for 400/600/700.
+- **Contract updated:** `mihrab-artwork.test.ts` now covers the 3D manifest
+  (size + RIFF/WEBP + sha fields), the no-orphan rule across both manifests,
+  and the new wiring (meaning/calendar/fortress/access/verse-leaf plates);
+  card plates stay reserved for B19 cards. Suite 167/167.
+- **Visual audit (real runtime):** dev server 3039, Playwright at 1440x900
+  and 390x844 across `/mihrab`, `/mihrab/fortress`, `/mihrab/hifz/meaning`,
+  `/mihrab/service/accessibility`, `/mihrab/service/calendar`: plates load,
+  scrims read, no phone overflow, no cut text.
+- **Gates:** `npx tsc --noEmit` 0; eslint 0 on the five touched pages;
+  mihrab suite 167/167; `npm run test:p0` 1485/1485; `npm run build` exit 0.

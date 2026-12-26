@@ -285,6 +285,9 @@
 }
 
 .verseLeaf {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   background: var(--mh-pearl-50);
   color: var(--mh-ink-900);
   border-radius: 999px 999px 16px 16px;
@@ -297,6 +300,23 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+/* The verse leaf carries the 3D parchment-scroll plate as a quiet watermark:
+   multiplied into the pearl paper, inside the gold ring, so the ink verse
+   stays fully readable. */
+.verseLeaf > :not(.versePlate) {
+  position: relative;
+  z-index: 1;
+}
+.versePlate {
+  z-index: 0;
+  inset: 9px;
+  border-radius: 999px 999px 10px 10px;
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+}
+.versePlate::after {
+  display: none;
 }
 
 .verseKicker {

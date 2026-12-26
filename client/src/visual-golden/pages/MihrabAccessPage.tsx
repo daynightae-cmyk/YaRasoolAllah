@@ -23,6 +23,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { QURAN_CHAPTERS } from "@shared/quranChapters";
 import { getQuranChapterVerses } from "@/services/quranService";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-access.module.css";
 
 interface AccessStore {
@@ -245,6 +246,7 @@ export default function MihrabAccessPage() {
             </g>
           ))}
         </svg>
+        <MihrabPlate name="access-hero-parchment" position="50% 46%" />
         <div className={styles.heroText}>
           <h1>مصحف للجميع</h1>
           <p>إتاحة وكرامة</p>

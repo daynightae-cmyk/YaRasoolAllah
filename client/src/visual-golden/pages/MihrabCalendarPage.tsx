@@ -170,7 +170,7 @@ export default function MihrabCalendarPage() {
             </g>
           ))}
         </svg>
-        <MihrabPlate name="cards/card-crescent" position="50% 22%" />
+        <MihrabPlate name="calendar-hero" position="50% 46%" />
         <div className={styles.heroText}>
           <h1>رفيق الصيام والتقويم الهجري</h1>
           <p>صيامٌ يروي .. وحياة أطيب</p>

@@ -21,6 +21,7 @@ import {
   sanitizeHifzLedger,
   type HifzLedger,
 } from "@/visual-golden/lib/institution/hifz-ledger";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-fortress.module.css";
 
 const BRICK_COLUMNS = 6;
@@ -68,12 +69,14 @@ export default function MihrabFortressPage() {
   return (
     <main className={styles.page} data-mihrab data-visual="mihrab-fortress" dir="rtl" lang="ar">
       <header className={styles.header}>
+        <MihrabPlate name="fortress-gate" position="50% 40%" scrim="strong" className={styles.headerPlate} />
         <h1 className={styles.title}>قلاع السور</h1>
         <p className={styles.subtitle}>اختر سورة لتبدأ رحلتك في حفظها</p>
       </header>
 
       {/* ---- The citadel stage: three arches + the brick wall ---- */}
       <section className={styles.stage} aria-label="سور السورة المختارة">
+        <MihrabPlate name="fortress-city" position="50% 58%" scrim="strong" className={styles.stagePlate} />
         <svg className={styles.arches} viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <defs>
             <linearGradient id="b02Arch" x1="0" y1="0" x2="0" y2="1">

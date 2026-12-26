@@ -299,6 +299,7 @@ export default function MihrabHubPage() {
         </section>
 
         <aside className={styles.verseLeaf} aria-label="آية اليوم">
+          <MihrabPlate name="hub-verse-scroll" position="50% 50%" scrim="soft" className={styles.versePlate} />
           <p className={styles.verseKicker}>آية اليوم</p>
           {verse ? (
             <>

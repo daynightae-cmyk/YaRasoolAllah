@@ -19,12 +19,36 @@
 }
 
 /* ---- Header ---- */
+/* The header is the page's painted hero: the 3D fortress gate renders behind
+   the title (the flat SVG scene on the stage stays as the fallback layer). */
 .header {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-height: clamp(190px, 26vh, 300px);
+  padding: clamp(26px, 4vw, 48px) 16px;
+  border-radius: var(--mh-radius-lg);
+  border: 1px solid rgba(255, 171, 61, 0.28);
+}
+.header > :not(.headerPlate) {
+  position: relative;
+  z-index: 1;
+}
+.headerPlate {
+  z-index: 0;
+}
+.stage > :not(.stagePlate) {
+  position: relative;
+  z-index: 1;
+}
+.stagePlate {
+  z-index: 0;
 }
 
 .title {

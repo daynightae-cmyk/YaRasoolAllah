@@ -1,0 +1,61 @@
+{
+  "generatedBy": "scripts/mihrab-3d-plates.mjs",
+  "renderer": "Three.js (headless Chromium) + UnrealBloom + ffmpeg libwebp",
+  "note": "Procedurally rendered 3D scenes (decorative only: no Arabic text, no human figure, no logo). Arabic labels stay DOM text on the pages.",
+  "plates": {
+    "hub-verse-scroll": {
+      "out": "client/public/visual-golden/art/mihrab/hub-verse-scroll.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 30468,
+      "sha256": "41ba83226529a99d350739addf113487834bedc658a78d159ea9e5d5f2eb7d5c",
+      "renderer": "WebKit WebGL",
+      "webgl": true
+    },
+    "fortress-city": {
+      "out": "client/public/visual-golden/art/mihrab/fortress-city.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 26324,
+      "sha256": "18a6351102d26852694bdeb71a581dfd366a760c9fe85604440914c0ebec9b59",
+      "renderer": "WebKit WebGL",
+      "webgl": true
+    },
+    "fortress-gate": {
+      "out": "client/public/visual-golden/art/mihrab/fortress-gate.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 20372,
+      "sha256": "02be7d436542ab59e9babcf09e18433a57f81873d9eb913c01d4f1acacd1640d",
+      "renderer": "WebKit WebGL",
+      "webgl": true
+    },
+    "meaning-hero": {
+      "out": "client/public/visual-golden/art/mihrab/meaning-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 26628,
+      "sha256": "0ba106eccb5e2982973bdbbab8434d8ff02cbdbdee5871dd3dc43c2f80f13a47",
+      "renderer": "WebKit WebGL",
+      "webgl": true
+    },
+    "access-hero-parchment": {
+      "out": "client/public/visual-golden/art/mihrab/access-hero-parchment.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 51998,
+      "sha256": "4bf9afb9867aba9abe6ad229ff4c0dce9642d8f968c0c2f6099477de4b9db32e",
+      "renderer": "WebKit WebGL",
+      "webgl": true
+    },
+    "calendar-hero": {
+      "out": "client/public/visual-golden/art/mihrab/calendar-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 13764,
+      "sha256": "4e33d7f91bf22beda7f3e552b9364c614eaf693fb169556fef1846cbefae850d",
+      "renderer": "WebKit WebGL",
+      "webgl": true
+    }
+  }
+}

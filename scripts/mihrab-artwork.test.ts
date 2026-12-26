@@ -23,8 +23,10 @@ const HERO_PLATES: Array<[string, string]> = [
   ["MihrabRiverPage.tsx", "river-pearls"],
   ["MihrabAtlasPage.tsx", "atlas-constellation"],
   ["MihrabTajweedPage.tsx", "tajweed-lab-hero"],
-  ["MihrabMeaningPage.tsx", "cards/card-lotus"],
-  ["MihrabCalendarPage.tsx", "cards/card-crescent"],
+  ["MihrabMeaningPage.tsx", "meaning-hero"],
+  ["MihrabCalendarPage.tsx", "calendar-hero"],
+  ["MihrabFortressPage.tsx", "fortress-gate"],
+  ["MihrabAccessPage.tsx", "access-hero-parchment"],
   ["MihrabKhatmaPage.tsx", "khatma-orbit-sky"],
   ["MihrabCirclePage.tsx", "circle-hero"],
   ["MihrabShieldPage.tsx", "shield-hero"],
@@ -43,6 +45,11 @@ const manifest = JSON.parse(read("docs/mihrab-delivery/ARTWORK_MANIFEST.json")) 
   rejected: Array<{ sourceMaster: string; reason: string }>;
 };
 
+/** Procedurally rendered 3D plates (scripts/mihrab-3d-plates.mjs) — decorative scenes. */
+const manifest3d = JSON.parse(read("docs/mihrab-delivery/ARTWORK_3D_MANIFEST.json")) as {
+  plates: Record<string, { out: string; width: number; height: number; bytes: number; sha256: string }>;
+};
+
 describe("Mihrab painted plates — manifest and files", () => {
   it("ships one WebP for every manifest plate at the recorded size and checksum", () => {
     assert.equal(manifest.plates.length, 20);
@@ -59,16 +66,17 @@ describe("Mihrab painted plates — manifest and files", () => {
     }
   });
 
-  it("has no orphan WebP in the art directory that the manifest does not list", () => {
+  it("has no orphan WebP in the art directory that no manifest lists", () => {
     const onDisk = readdirSync(join(repoRoot, ART_DIR))
       .filter((name) => name.endsWith(".webp"))
       .map((name) => `${ART_DIR}/${name}`)
       .sort();
-    const listed = manifest.plates
+    const painted = manifest.plates
       .filter((plate) => plate.kind === "hero")
       .map((plate) => plate.out)
       .sort();
-    assert.deepEqual(onDisk, listed);
+    const rendered3d = Object.values(manifest3d.plates).map((plate) => plate.out).sort();
+    assert.deepEqual(onDisk, [...painted, ...rendered3d].sort());
     const cardsOnDisk = readdirSync(join(repoRoot, ART_DIR, "cards"))
       .filter((name) => name.endsWith(".webp"))
       .map((name) => `cards/${name}`)
@@ -119,6 +127,20 @@ describe("Mihrab painted plates — component contract", () => {
     assert.match(app, /import "@\/visual-golden\/styles\/mihrab-artwork\.css";/);
   });
 
+  it("wires the fortress and hub to their second scene plates too", () => {
+    const fortress = read("client/src/visual-golden/pages/MihrabFortressPage.tsx");
+    const hub = read("client/src/visual-golden/pages/MihrabHubPage.tsx");
+    assert.ok(fortress.includes('<MihrabPlate name="fortress-city"'), "fortress stage scene");
+    assert.ok(hub.includes('<MihrabPlate name="hub-verse-scroll"'), "hub verse leaf scroll");
+  });
+
+  it("keeps the B19 card plates off the hero pages (dedicated 3D plates replaced them)", () => {
+    const meaning = read("client/src/visual-golden/pages/MihrabMeaningPage.tsx");
+    const calendar = read("client/src/visual-golden/pages/MihrabCalendarPage.tsx");
+    assert.equal(meaning.includes("cards/card-lotus"), false, "meaning should use its 3D plate");
+    assert.equal(calendar.includes("cards/card-crescent"), false, "calendar should use its 3D plate");
+  });
+
   it("wires every hero page to its plate", () => {
     for (const [file, plate] of HERO_PLATES) {
       const source = read(`client/src/visual-golden/pages/${file}`);
@@ -127,18 +149,19 @@ describe("Mihrab painted plates — component contract", () => {
     }
   });
 
-  it("reuses two portrait plates as wide hero bands where no dedicated plate exists yet", () => {
-    // B06 and B13 borrow the card plates (documented in ARTWORK_PROMPTS.md §4).
-    const meaning = read("client/src/visual-golden/pages/MihrabMeaningPage.tsx");
-    const calendar = read("client/src/visual-golden/pages/MihrabCalendarPage.tsx");
-    assert.ok(meaning.includes('<MihrabPlate name="cards/card-lotus"'));
-    assert.ok(calendar.includes('<MihrabPlate name="cards/card-crescent"'));
-  });
-
-  it("does not put a plate on the two branches still waiting for artwork", () => {
-    for (const file of ["MihrabFortressPage.tsx", "MihrabAccessPage.tsx"]) {
-      const source = read(`client/src/visual-golden/pages/${file}`);
-      assert.equal(source.includes("<MihrabPlate"), false, `${file} should stay on its SVG scene until a plate is supplied`);
+  it("ships the 3D-rendered plates at the recorded size and checksum", () => {
+    const names = Object.keys(manifest3d.plates);
+    assert.ok(names.length >= 6, `expected the six 3D plates, got ${names.length}`);
+    for (const plate of Object.values(manifest3d.plates)) {
+      const file = join(repoRoot, plate.out);
+      assert.ok(existsSync(file), `missing ${plate.out}`);
+      const bytes = readFileSync(file);
+      assert.equal(bytes.length, plate.bytes, `size mismatch ${plate.out}`);
+      assert.equal(bytes.toString("ascii", 0, 4), "RIFF", `${plate.out} is not RIFF`);
+      assert.equal(bytes.toString("ascii", 8, 12), "WEBP", `${plate.out} is not WebP`);
+      assert.equal(plate.width, 1600);
+      assert.equal(plate.height, 900);
+      assert.match(plate.sha256, /^[0-9a-f]{64}$/);
     }
   });
 });

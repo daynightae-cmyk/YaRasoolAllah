@@ -248,7 +248,7 @@ export default function MihrabMeaningPage() {
             <path d="M88 118V178" stroke="#7a5a22" strokeWidth="2" />
           </g>
         </svg>
-        <MihrabPlate name="cards/card-lotus" position="50% 40%" />
+        <MihrabPlate name="meaning-hero" position="50% 50%" />
         <div className={styles.heroText}>
           <h1>خريطة المعنى والتدبّر</h1>
           <p>رحلة اكتشاف معاني القرآن</p>
