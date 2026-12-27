@@ -56,6 +56,15 @@
       "sha256": "4e33d7f91bf22beda7f3e552b9364c614eaf693fb169556fef1846cbefae850d",
       "renderer": "WebKit WebGL",
       "webgl": true
+    },
+    "family-camp": {
+      "out": "client/public/visual-golden/art/mihrab/family-camp.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 19648,
+      "sha256": "9f697efccbf94cca1251d21ad26c2c3e3f98330e4c4204326d3206f192936aba",
+      "renderer": "WebKit WebGL",
+      "webgl": true
     }
   }
 }

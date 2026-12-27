@@ -362,3 +362,28 @@ the project's own pipeline — not generated raster art and not flat SVG.
   scrims read, no phone overflow, no cut text.
 - **Gates:** `npx tsc --noEmit` 0; eslint 0 on the five touched pages;
   mihrab suite 167/167; `npm run test:p0` 1485/1485; `npm run build` exit 0.
+
+## Update 2026-12-27 — /relationships opens on its own 3D desert-camp scene
+
+A sweep of /atlas, /relationships, /library, /basirah, /prophetic-day and
+/quran at 1440x900 and 390x844 (0 px overflow in every case) found one hero
+still reading as a flat dark block: «الشخصيات والعلاقات» had only a CSS
+gradient header.
+
+- **New 3D plate `family-camp`** (`buildFamilyCamp` in
+  `scripts/mihrab-3d-plates.lab.js`): a four-sided canvas tent lit by a
+  campfire, ember glow, stone fire ring, lantern on a pole, rolling dunes and
+  a star field — no human figures, no text, no logos. 1600x900, WebP,
+  recorded in `ARTWORK_3D_MANIFEST.json` (7 plates now).
+- **Wired:** `RelationshipsPage` places `<MihrabPlate name="family-camp"
+  scrim="strong">` inside its header; the header content lifts to z-index 1.
+- **CSS Modules gotcha fixed:** a bare `.mh-plate` inside `:not()` is
+  localized and stops matching, which pulled the plate into normal flow
+  (giant hero). The header now resets the plate explicitly through
+  `:global(.mh-plate)` (absolute, inset 0, z-index 0) and lifts children with
+  `.head > *`. Verified in the running app at 1440 and 390: plate loads,
+  title and lede read over the strong scrim, no overflow.
+- **Contract:** `mihrab-artwork.test.ts` gains a guard for the relationships
+  hero plate and the `:global(.mh-plate)` reset; suite 168/168.
+- **Gates:** `npx tsc --noEmit` 0; eslint 0 on `RelationshipsPage.tsx`;
+  mihrab suite 168/168; `npm run test:p0` 1485/1485; `npm run build` exit 0.

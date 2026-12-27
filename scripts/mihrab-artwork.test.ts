@@ -134,6 +134,15 @@ describe("Mihrab painted plates — component contract", () => {
     assert.ok(hub.includes('<MihrabPlate name="hub-verse-scroll"'), "hub verse leaf scroll");
   });
 
+  it("opens /relationships on its desert-camp scene plate", () => {
+    const page = read("client/src/visual-golden/pages/RelationshipsPage.tsx");
+    const css = read("client/src/visual-golden/pages/RelationshipsPage.module.css");
+    assert.match(page, /import \{ MihrabPlate \} from "@\/visual-golden\/components\/mihrab\/MihrabPlate";/);
+    assert.ok(page.includes('<MihrabPlate name="family-camp"'), "relationships hero plate");
+    // CSS Modules localizes bare class names: the plate must be reset via :global
+    assert.match(css, /:global\(\.mh-plate\)\s*\{[^}]*position:\s*absolute/s);
+  });
+
   it("keeps the B19 card plates off the hero pages (dedicated 3D plates replaced them)", () => {
     const meaning = read("client/src/visual-golden/pages/MihrabMeaningPage.tsx");
     const calendar = read("client/src/visual-golden/pages/MihrabCalendarPage.tsx");

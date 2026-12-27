@@ -30,6 +30,22 @@
   border: 1px solid rgba(232, 197, 71, 0.16);
   border-radius: 16px;
   pointer-events: none;
+  z-index: 2;
+}
+
+/* The header carries the 3D desert-camp plate (family-camp) as its scene:
+   the plate stays absolute at z-index 0 (CSS Modules would localize a bare
+   `.mh-plate`, so it must go through :global), every content child lifts
+   above it. */
+.head > * {
+  position: relative;
+  z-index: 1;
+}
+
+.head > :global(.mh-plate) {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
 .eyebrow {

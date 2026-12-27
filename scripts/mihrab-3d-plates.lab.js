@@ -936,6 +936,103 @@ function buildCalendarHero(scene) {
 
 /* ----------------------------------------------------------- dispatcher */
 
+function buildFamilyCamp(scene) {
+  // A quiet desert-camp night: canvas tent warmed by a campfire, a lantern on
+  // a pole, dunes rolling under a star field. The gathering place of the
+  // companions — suggested by light, never by figures.
+  gradientSky(scene, 0x04121f, 0x0e3a30, 0.16, 30);
+  scene.fog = new THREE.FogExp2(0x0a2a22, 0.02);
+  starField(scene, 903, 620, 76);
+
+  const sand = std(0x2a4034, { roughness: 0.96 });
+  const sandDark = std(0x1a2e26, { roughness: 0.97 });
+  const canvas = std(0xcfc09a, { roughness: 0.9 });
+  const canvasShade = std(0xb3a281, { roughness: 0.92 });
+  const wood = std(0x4a3826, { roughness: 0.85 });
+  const stone = std(0x3c4a42, { roughness: 0.9 });
+
+  // rolling dunes: two terrain layers
+  const dunes = (mat, amp, seedOffset, zBase) => {
+    const rand = rng(1400 + seedOffset);
+    const g = new THREE.PlaneGeometry(90, 60, 60, 34);
+    g.rotateX(-Math.PI / 2);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i += 1) {
+      const x = pos.getX(i);
+      const z = pos.getZ(i);
+      pos.setY(i, amp * (Math.sin(x * 0.16 + seedOffset) * 0.5 + Math.cos(z * 0.22 + x * 0.05) * 0.5 + rand() * 0.22 - 0.11));
+    }
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mat);
+    m.position.set(0, -0.4, zBase);
+    scene.add(m);
+    return m;
+  };
+  dunes(sandDark, 2.6, 0, -30);
+  dunes(sand, 1.7, 3, -12);
+
+  // the canvas tent: a four-sided pyramid of cream cloth, front edge to the fire
+  const tent = new THREE.Group();
+  const cloth = new THREE.Mesh(new THREE.ConeGeometry(3.1, 4.4, 4), canvas);
+  cloth.position.y = 2.2;
+  cloth.rotation.y = Math.PI / 4;
+  tent.add(cloth);
+  const doorway = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.95, 1.55),
+    new THREE.MeshBasicMaterial({ color: 0x140d07 }),
+  );
+  // front face centre: the face leans in by atan(r/h); sit on the face plane
+  const faceTilt = Math.atan(3.1 / 4.4);
+  const faceDist = 3.1 * Math.cos(Math.PI / 4) - 0.02;
+  doorway.position.set(0, 1.5, faceDist);
+  doorway.rotation.x = -faceTilt;
+  tent.add(doorway);
+  tent.position.set(-1.7, 0.35, -4.2);
+  tent.rotation.y = 0.62;
+  scene.add(tent);
+
+  // fire circle: ring of stones + ember glow + warm light
+  for (let i = 0; i < 9; i += 1) {
+    const a = (i / 9) * Math.PI * 2;
+    const s = addCyl(scene, stone, 0.16, 0.2, 0.22, Math.cos(a) * 0.85, 0.1, Math.sin(a) * 0.85, 8);
+    s.rotation.y = a;
+  }
+  const ember = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.2, 2.6),
+    new THREE.MeshBasicMaterial({
+      map: radialTexture("rgba(255,190,110,0.95)", "rgba(255,110,40,0.4)"),
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+  );
+  ember.position.set(0, 0.8, 0);
+  scene.add(ember);
+  const fireLight = new THREE.PointLight(0xffa050, 26, 20, 2);
+  fireLight.position.set(0, 1.0, 0);
+  scene.add(fireLight);
+
+  // lantern hanging from a slender pole on the right
+  const pole = addCyl(scene, wood, 0.05, 0.06, 4.6, 2.9, 2.3, -0.4, 10);
+  pole.rotation.z = 0.06;
+  lantern(scene, 2.62, 3.6, -0.4, 1.05, 0xffc06a, 0.9);
+
+  // the firelight should reach the tent cloth
+  const reach = new THREE.PointLight(0xffb877, 12, 16, 2);
+  reach.position.set(-0.8, 1.4, 1.6);
+  scene.add(reach);
+
+  scene.add(new THREE.AmbientLight(0x1c3a30, 0.5));
+  const moonLight = new THREE.DirectionalLight(0xa9dcc9, 0.6);
+  moonLight.position.set(7, 12, -6);
+  scene.add(moonLight);
+
+  const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 220);
+  camera.position.set(0.4, 2.9, 9.4);
+  camera.lookAt(-0.3, 2.0, -1.6);
+  return { camera, bloom: 0.5 };
+}
+
 const BUILDERS = {
   "hub-verse-scroll": buildVerseScroll,
   "fortress-city": buildFortressCity,
@@ -943,6 +1040,7 @@ const BUILDERS = {
   "meaning-hero": buildMeaningHero,
   "access-hero-parchment": buildAccessParchment,
   "calendar-hero": buildCalendarHero,
+  "family-camp": buildFamilyCamp,
 };
 
 window.__plateNames = Object.keys(BUILDERS);

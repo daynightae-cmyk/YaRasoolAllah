@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Network, ShieldCheck } from "lucide-react";
 import { Link } from "wouter";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import {
   RELATIONSHIP_GROUPS,
@@ -80,6 +81,7 @@ export function RelationshipsPage() {
   return (
     <article className={styles.page} dir={isAr ? "rtl" : "ltr"}>
       <header className={styles.head}>
+        <MihrabPlate name="family-camp" position="50% 58%" scrim="strong" />
         <p className={styles.eyebrow}>
           <Network size={15} aria-hidden="true" />
           {isAr ? "السيرة النبوية · خريطة العلاقات" : "The Seerah · Relationship map"}
