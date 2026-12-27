@@ -1,8 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Link } from "wouter";
 import { Switch } from "@/components/ui/switch";
 import {
   Select,
@@ -14,12 +12,13 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Separator } from "@/components/ui/separator";
 import { useProgress } from "../contexts/ProgressContext";
 import { useLanguage } from "../contexts/LanguageContext";
 import { getDailyVerse, dailyVerseDayKey } from "@/services/quranService";
 import { cn } from "@/lib/utils";
 import { LegacyIcon } from "@/components/common/LegacyIcon";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
+import styles from "@/visual-golden/pages/DailyVersePage.module.css";
 
 interface DailyVerseSettings {
   autoShare: boolean;
@@ -229,1016 +228,663 @@ https://yarasoolallah.org
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-emerald-900/20">
-      {/* Animated Background */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-emerald-400/20 to-blue-400/20 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-full blur-3xl animate-float-delayed"></div>
+    <main className={styles.page} dir="rtl" lang="ar" data-visual="daily-verse">
+      <div className={styles.inner}>
+        {/* ---- Hero: dawn mihrab plate + title + verified corpus facts ---- */}
+        <header className={styles.hero}>
+          <MihrabPlate name="dawn-verse" position="50% 44%" scrim="strong" />
+          <span className={styles.heroFrame} aria-hidden="true" />
+          <p className={styles.eyebrow}>
+            <LegacyIcon name="auto_awesome" />
+            الآية اليومية · من المتن الموثق
+          </p>
+          <h1>الآية اليومية العالمية</h1>
+          <p className={styles.tagline}>«هاتفك يذكّرك بالله... كل يوم»</p>
 
-        {/* Islamic geometric pattern */}
-        <div
-          className="absolute inset-0 opacity-5 dark:opacity-10"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23059669' fill-opacity='0.4'%3E%3Cpath d='M40 40c0-11.046 8.954-20 20-20s20 8.954 20 20-8.954 20-20 20-20-8.954-20-20z'/%3E%3Cpath d='M40 40c0 11.046-8.954 20-20 20s-20-8.954-20-20 8.954-20 20-20 20 8.954 20 20z'/%3E%3C/g%3E%3C/svg%3E")`,
-            backgroundSize: "80px 80px",
-          }}
-        ></div>
-      </div>
+          {/* Corpus facts (verified): no invented audience metrics. */}
+          <ul className={styles.heroStats}>
+            <li>
+              <strong>114</strong>
+              <span>سورة في المتن الموثق</span>
+            </li>
+            <li>
+              <strong>6236</strong>
+              <span>آية يتناوب عليها الاختيار اليومي</span>
+            </li>
+            <li>
+              <strong>{shareStats.total}</strong>
+              <span>مشاركاتك المحفوظة محليًا</span>
+            </li>
+          </ul>
 
-      <div className="relative z-10 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 via-blue-500 to-purple-600 rounded-full flex items-center justify-center animate-pulse">
-                <LegacyIcon name="auto_awesome" className="text-white text-3xl" />
-              </div>
-              <div>
-                <h1 className="text-4xl md:text-6xl font-amiri font-bold bg-gradient-to-r from-emerald-600 via-blue-600 to-purple-600 bg-clip-text text-transparent">
-                  الآية اليومية العالمية
-                </h1>
-                <p className="text-xl text-gray-600 dark:text-gray-300 font-inter mt-2">
-                  "هاتفك يذكّرك بالله... كل يوم"
-                </p>
-              </div>
-            </div>
-
-            {/* Corpus facts (verified): no invented audience metrics. */}
-            <div className="flex justify-center gap-8 mb-8">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-emerald-600 dark:text-emerald-400 font-mono">
-                  114
-                </div>
-                <div className="text-sm text-gray-500 dark:text-gray-400">
-                  سورة في المتن الموثق
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 font-mono">
-                  6236
-                </div>
-                <div className="text-sm text-gray-500 dark:text-gray-400">
-                  آية يتناوب عليها الاختيار اليومي
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-purple-600 dark:text-purple-400 font-mono">
-                  {shareStats.total}
-                </div>
-                <div className="text-sm text-gray-500 dark:text-gray-400">
-                  مشاركاتك المحفوظة محليًا
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-gradient-to-r from-emerald-100 to-blue-100 dark:from-emerald-900/30 dark:to-blue-900/30 rounded-2xl p-6 border border-emerald-200 dark:border-emerald-700">
-              <h2 className="text-2xl font-amiri font-bold text-emerald-700 dark:text-emerald-400 mb-2">
-                🎯 فكرة الصفحة
-              </h2>
-              <p className="text-gray-700 dark:text-gray-300 font-inter leading-relaxed">
-                آية يومية من المتن الموثق مع بيان حال الترجمة والتفسير، ودعاء
-                عام — دون ادعاء ثواب مضمون أو إحصاءات جمهور.
-              </p>
-            </div>
+          <div className={styles.heroIdea}>
+            <h2>
+              <LegacyIcon name="lightbulb" /> فكرة الصفحة
+            </h2>
+            <p>
+              آية يومية من المتن الموثق مع بيان حال الترجمة والتفسير، ودعاء عام —
+              دون ادعاء ثواب مضمون أو إحصاءات جمهور.
+            </p>
           </div>
+        </header>
 
-          {/* Main Tabs */}
-          <Tabs
-            value={activeTab}
-            onValueChange={setActiveTab}
-            className="w-full"
-          >
-            <TabsList className="grid w-full grid-cols-4 mb-8">
-              <TabsTrigger value="today" className="font-amiri">
-                <LegacyIcon name="today" className="mr-2" />
-                جرعة اليوم
-              </TabsTrigger>
-              <TabsTrigger value="share" className="font-amiri">
-                <LegacyIcon name="share" className="mr-2" />
-                المشاركة التلقائية
-              </TabsTrigger>
-              <TabsTrigger value="widget" className="font-amiri">
-                <LegacyIcon name="widgets" className="mr-2" />
-                Widget العالمي
-              </TabsTrigger>
-              <TabsTrigger value="settings" className="font-amiri">
-                <LegacyIcon name="settings" className="mr-2" />
-                الإعدادات
-              </TabsTrigger>
-            </TabsList>
+        {/* ---- Main tabs ---- */}
+        <Tabs value={activeTab} onValueChange={setActiveTab} className={styles.tabs}>
+          <TabsList className={styles.tabList}>
+            <TabsTrigger value="today" className={styles.tabTrigger}>
+              <LegacyIcon name="today" />
+              جرعة اليوم
+            </TabsTrigger>
+            <TabsTrigger value="share" className={styles.tabTrigger}>
+              <LegacyIcon name="share" />
+              المشاركة التلقائية
+            </TabsTrigger>
+            <TabsTrigger value="widget" className={styles.tabTrigger}>
+              <LegacyIcon name="widgets" />
+              Widget العالمي
+            </TabsTrigger>
+            <TabsTrigger value="settings" className={styles.tabTrigger}>
+              <LegacyIcon name="settings" />
+              الإعدادات
+            </TabsTrigger>
+          </TabsList>
 
-            {/* Today's Dose Tab */}
-            <TabsContent value="today" className="space-y-8">
-              <div className="grid lg:grid-cols-3 gap-8">
-                {/* Daily Verse Card */}
-                <div className="lg:col-span-2">
-                  <Card className="overflow-hidden border-0 shadow-xl bg-gradient-to-br from-white to-emerald-50 dark:from-gray-800 dark:to-emerald-900/20">
-                    <CardHeader className="text-center bg-gradient-to-r from-emerald-500 to-blue-600 text-white">
-                      <div className="flex items-center justify-center gap-4 mb-4">
-                        <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
-                          <LegacyIcon name="auto_awesome" className="text-2xl" />
-                        </div>
-                        <div>
-                          <CardTitle className="text-2xl font-amiri">
-                            جرعة اليوم المباركة
-                          </CardTitle>
-                          <p className="text-white/90 font-inter">
-                            {new Date().toLocaleDateString("ar-SA", {
-                              weekday: "long",
-                              year: "numeric",
-                              month: "long",
-                              day: "numeric",
-                            })}
-                          </p>
-                        </div>
-                      </div>
-                    </CardHeader>
+          {/* ---- Today's dose ---- */}
+          <TabsContent value="today" className={styles.tabBody}>
+            <div className={styles.todayGrid}>
+              {/* Daily verse card */}
+              <section className={styles.verseCard}>
+                <header className={styles.verseHead}>
+                  <span className={styles.verseHeadIcon} aria-hidden="true">
+                    <LegacyIcon name="auto_awesome" style={{ fontSize: 20 }} />
+                  </span>
+                  <h3>جرعة اليوم المباركة</h3>
+                  <p className={styles.verseDate}>
+                    {new Date().toLocaleDateString("ar-SA", {
+                      weekday: "long",
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </p>
+                </header>
 
-                    <CardContent className="p-8">
-                      {isLoading ? (
-                        <div className="flex items-center justify-center py-16">
-                          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600"></div>
-                        </div>
-                      ) : dailyVerse ? (
-                        <div className="space-y-8">
-                          {/* Arabic Verse */}
-                          <div className="text-center">
-                            <div className="bg-gradient-to-r from-emerald-50 to-blue-50 dark:from-emerald-900/20 dark:to-blue-900/20 rounded-xl p-8 border border-emerald-200 dark:border-emerald-700 mb-6">
-                              <p className="text-3xl md:text-4xl font-amiri leading-loose text-gray-900 dark:text-white verse-text">
-                                {dailyVerse.arabic}
-                              </p>
-                              <div className="flex items-center justify-center mt-4">
-                                <Badge className="bg-gradient-to-r from-emerald-500 to-blue-600 text-white">
-                                  {dailyVerse.surahName} - آية {dailyVerse.ayah}
-                                </Badge>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Translation */}
-                          <div className="bg-white dark:bg-gray-800 rounded-xl p-6 border shadow-sm">
-                            <div className="flex items-center gap-2 mb-4">
-                              <LegacyIcon name="translate" className="text-blue-600" />
-                              <h4 className="font-amiri font-semibold text-blue-700 dark:text-blue-400">
-                                الترجمة
-                              </h4>
-                            </div>
-                            <p className="text-lg font-inter leading-relaxed text-gray-700 dark:text-gray-300">
-                              {dailyVerse.translation
-                                ? `"${dailyVerse.translation}"`
-                                : "لا توجد ترجمة إنجليزية لهذه الآية بعد — النص العربي أعلاه هو المتن الكامل الموثق."}
-                            </p>
-                          </div>
-
-                          {/* Simple Tafsir */}
-                          <div className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-xl p-6 border border-amber-200 dark:border-amber-700">
-                            <div className="flex items-center gap-2 mb-4">
-                              <LegacyIcon name="lightbulb" className="text-amber-600" />
-                              <h4 className="font-amiri font-semibold text-amber-700 dark:text-amber-400">
-                                عن التفسير
-                              </h4>
-                            </div>
-                            <p className="text-gray-700 dark:text-gray-300 font-inter leading-relaxed">
-                              {getDailyTafsir(dailyVerse)}
-                            </p>
-                          </div>
-
-                          {/* Daily Dua */}
-                          <div className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-xl p-6 border border-purple-200 dark:border-purple-700">
-                            <div className="flex items-center gap-2 mb-4">
-                              <LegacyIcon name="hands" className="text-purple-600" />
-                              <h4 className="font-amiri font-semibold text-purple-700 dark:text-purple-400">
-                                🤲 دعاء اليوم
-                              </h4>
-                            </div>
-                            <p className="text-xl font-amiri text-purple-800 dark:text-purple-300 leading-relaxed text-center">
-                              {getDailyDua()}
-                            </p>
-                          </div>
-
-                          {/* Share Buttons */}
-                          <div className="flex flex-wrap justify-center gap-3 pt-6 border-t">
-                            <Button
-                              onClick={() => shareVerse("whatsapp")}
-                              className="bg-green-500 hover:bg-green-600 text-white"
-                            >
-                              <LegacyIcon name="chat" className="mr-2" />
-                              واتساب
-                            </Button>
-                            <Button
-                              onClick={() => shareVerse("telegram")}
-                              className="bg-blue-500 hover:bg-blue-600 text-white"
-                            >
-                              <LegacyIcon name="send" className="mr-2" />
-                              تيليجرام
-                            </Button>
-                            <Button
-                              onClick={() => shareVerse("copy")}
-                              variant="outline"
-                              className="border-purple-300 text-purple-600 hover:bg-purple-50"
-                            >
-                              <LegacyIcon name="content_copy" className="mr-2" />
-                              نسخ النص
-                            </Button>
-                            <Button
-                              onClick={() => shareVerse("social")}
-                              variant="outline"
-                              className="border-indigo-300 text-indigo-600 hover:bg-indigo-50"
-                            >
-                              <LegacyIcon name="share" className="mr-2" />
-                              مشاركة عامة
-                            </Button>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="text-center py-16">
-                          <LegacyIcon name="error" className="text-6xl text-gray-400 mb-4" />
-                          <p className="text-gray-500 dark:text-gray-400">
-                            حدث خطأ في تحميل الآية اليومية
-                          </p>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                </div>
-
-                {/* Share Stats & Quick Actions */}
-                <div className="space-y-6">
-                  {/* Today's Stats */}
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="font-amiri flex items-center gap-2">
-                        <LegacyIcon name="trending_up" className="text-emerald-600" />
-                        إحصائيات اليوم
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-600 dark:text-gray-400">
-                          مشاركاتك اليوم
+                <div className={styles.verseBody}>
+                  {isLoading ? (
+                    <div className={styles.stateBox} role="status">
+                      <span className={styles.spinner} aria-hidden="true" />
+                      جارٍ قراءة آية اليوم من المصحف المحلي…
+                    </div>
+                  ) : dailyVerse ? (
+                    <>
+                      <div className={styles.ayah}>
+                        <p>{dailyVerse.arabic}</p>
+                        <span className={styles.ayahRef}>
+                          <LegacyIcon name="menu_book" />
+                          {dailyVerse.surahName} — آية {dailyVerse.ayah}
                         </span>
-                        <Badge className="bg-emerald-100 text-emerald-800">
-                          {shareStats.today}
-                        </Badge>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-600 dark:text-gray-400">
-                          هذا الأسبوع
-                        </span>
-                        <Badge className="bg-blue-100 text-blue-800">
-                          {shareStats.week}
-                        </Badge>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-600 dark:text-gray-400">
-                          المجموع
-                        </span>
-                        <Badge className="bg-purple-100 text-purple-800">
-                          {shareStats.total}
-                        </Badge>
-                      </div>
-                      <Separator />
-                      <div className="text-center" data-honesty="no-reward-claim">
-                        <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
-                          عدد مرات المشاركة
-                        </p>
-                        <div className="text-2xl font-bold text-amber-600 dark:text-amber-400">
-                          {shareStats.total}
-                        </div>
-                        <p className="text-xs text-amber-600 dark:text-amber-400">
-                          لا تذكر هذه الصفحة أجرًا أو ثوابًا محددًا، لأن ذلك يحتاج إلى مرجع موثق غير متاح هنا.
-                        </p>
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  {/* Quick Settings */}
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="font-amiri flex items-center gap-2">
-                        <LegacyIcon name="schedule" className="text-blue-600" />
-                        إعدادات سريعة
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-inter">
-                          المشاركة التلقائية
-                        </span>
-                        <Switch
-                          aria-label="المشاركة التلقائية"
-                          checked={settings.autoShare}
-                          onCheckedChange={(checked) =>
-                            saveSettings({ autoShare: checked })
-                          }
-                        />
                       </div>
 
-                      <div className="space-y-2">
-                        <label className="text-sm font-inter text-gray-600 dark:text-gray-400">
-                          وقت المشاركة
-                        </label>
-                        <Select
-                          value={settings.shareTime}
-                          onValueChange={(value) =>
-                            saveSettings({ shareTime: value })
-                          }
-                        >
-                          <SelectTrigger>
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {shareTimeOptions.map((option) => (
-                              <SelectItem
-                                key={option.value}
-                                value={option.value}
-                              >
-                                {option.label} ({option.time})
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-
-                      <div className="space-y-2">
-                        <label className="text-sm font-inter text-gray-600 dark:text-gray-400">
-                          اللغة المفضلة
-                        </label>
-                        <Select
-                          value={settings.language}
-                          onValueChange={(value) =>
-                            saveSettings({ language: value })
-                          }
-                        >
-                          <SelectTrigger>
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {languages.slice(0, 5).map((lang) => (
-                              <SelectItem key={lang.code} value={lang.code}>
-                                {lang.flag} {lang.name}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  {/* QR Code */}
-                  <Card>
-                    <CardHeader>
-                      <CardTitle className="font-amiri flex items-center gap-2">
-                        <LegacyIcon name="qr_code" className="text-purple-600" />
-                        رمز الاستجابة السريع
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="text-center">
-                      <img
-                        src={generateQRCode()}
-                        alt="QR Code"
-                        className="w-32 h-32 mx-auto mb-4 rounded-lg"
-                      />
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
-                        لنشر التطبيق في المساجد والمدارس
-                      </p>
-                      <Button variant="outline" size="sm" className="w-full">
-                        <LegacyIcon name="download" className="mr-2" />
-                        تحميل الصورة
-                      </Button>
-                    </CardContent>
-                  </Card>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* Auto Share Tab */}
-            <TabsContent value="share" className="space-y-6">
-              <div className="grid lg:grid-cols-2 gap-8">
-                {/* Share Settings */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center gap-2">
-                      <LegacyIcon name="schedule_send" className="text-emerald-600" />
-                      إعدادات المشاركة التلقائية
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <div className="flex items-center justify-between p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg">
-                      <div>
-                        <h4 className="font-amiri font-semibold text-emerald-700 dark:text-emerald-400">
-                          تفعيل المشاركة التلقائية
+                      <div className={styles.panel}>
+                        <h4 className={styles.panelHead}>
+                          <LegacyIcon name="public" />
+                          الترجمة
                         </h4>
-                        <p className="text-sm text-emerald-600 dark:text-emerald-500">
-                          شارك الخير تلقائياً مع أحبابك
+                        <p className={cn(styles.panelText, styles.panelTextEn)}>
+                          {dailyVerse.translation
+                            ? `"${dailyVerse.translation}"`
+                            : "لا توجد ترجمة إنجليزية لهذه الآية بعد — النص العربي أعلاه هو المتن الكامل الموثق."}
                         </p>
                       </div>
-                      <Switch
-                        aria-label="تفعيل المشاركة التلقائية"
-                        checked={settings.autoShare}
-                        onCheckedChange={(checked) =>
-                          saveSettings({ autoShare: checked })
-                        }
-                        className="data-[state=checked]:bg-emerald-600"
-                      />
-                    </div>
 
-                    <div className="space-y-4">
-                      <h4 className="font-amiri font-semibold">
-                        اختر المنصات للمشاركة
-                      </h4>
-                      <div className="grid grid-cols-2 gap-3">
-                        {platforms.map((platform) => (
-                          <div
-                            key={platform.id}
-                            className={cn(
-                              "p-3 rounded-lg border-2 cursor-pointer transition-all",
-                              settings.sharePlatforms.includes(platform.id)
-                                ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20"
-                                : "border-gray-200 dark:border-gray-700 hover:border-gray-300",
-                            )}
-                            onClick={() => {
-                              const platforms =
-                                settings.sharePlatforms.includes(platform.id)
-                                  ? settings.sharePlatforms.filter(
-                                      (p) => p !== platform.id,
-                                    )
-                                  : [...settings.sharePlatforms, platform.id];
-                              saveSettings({ sharePlatforms: platforms });
-                            }}
-                          >
-                            <div className="flex items-center gap-2">
-                              <span className="text-xl">{platform.icon}</span>
-                              <span className="text-sm font-inter">
-                                {platform.name}
-                              </span>
-                            </div>
-                          </div>
+                      <div className={styles.panel}>
+                        <h4 className={styles.panelHead}>
+                          <LegacyIcon name="lightbulb" />
+                          عن التفسير
+                        </h4>
+                        <p className={styles.panelText}>{getDailyTafsir(dailyVerse)}</p>
+                      </div>
+
+                      <div className={styles.panel}>
+                        <h4 className={styles.panelHead}>
+                          <LegacyIcon name="volunteer_activism" />
+                          دعاء اليوم
+                        </h4>
+                        <p className={styles.duaText}>{getDailyDua()}</p>
+                      </div>
+
+                      <div className={styles.actions}>
+                        <button type="button" className={styles.btn} onClick={() => shareVerse("whatsapp")}>
+                          <LegacyIcon name="chat" />
+                          واتساب
+                        </button>
+                        <button type="button" className={styles.btn} onClick={() => shareVerse("telegram")}>
+                          <LegacyIcon name="send" />
+                          تيليجرام
+                        </button>
+                        <button type="button" className={styles.btn} onClick={() => shareVerse("copy")}>
+                          <LegacyIcon name="content_copy" />
+                          نسخ النص
+                        </button>
+                        <button type="button" className={styles.btn} onClick={() => shareVerse("social")}>
+                          <LegacyIcon name="share" />
+                          مشاركة عامة
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <div className={styles.stateBox} role="status">
+                      <LegacyIcon name="error" style={{ fontSize: 34 }} />
+                      تعذّر قراءة آية اليوم من المصحف المحلي — لا يُعرض نص بديل غير موثق.
+                    </div>
+                  )}
+                </div>
+              </section>
+
+              {/* Side column */}
+              <aside className={styles.side}>
+                <section className={styles.sideCard} aria-label="إحصائيات اليوم">
+                  <h3 className={styles.sideTitle}>
+                    <LegacyIcon name="trending_up" />
+                    إحصائيات اليوم
+                  </h3>
+                  <div className={styles.statRow}>
+                    <span>مشاركاتك اليوم</span>
+                    <span className={styles.statBadge}>{shareStats.today}</span>
+                  </div>
+                  <div className={styles.statRow}>
+                    <span>هذا الأسبوع</span>
+                    <span className={styles.statBadge}>{shareStats.week}</span>
+                  </div>
+                  <div className={styles.statRow}>
+                    <span>المجموع</span>
+                    <span className={styles.statBadge}>{shareStats.total}</span>
+                  </div>
+                  <hr className={styles.rule} />
+                  <div className={styles.honesty} data-honesty="no-reward-claim">
+                    <p className={styles.honestyNote}>عدد مرات المشاركة</p>
+                    <div className={styles.honestyCount}>{shareStats.total}</div>
+                    <p className={styles.honestyNote}>
+                      لا تذكر هذه الصفحة أجرًا أو ثوابًا محددًا، لأن ذلك يحتاج إلى مرجع موثق غير متاح هنا.
+                    </p>
+                  </div>
+                </section>
+
+                <section className={styles.sideCard} aria-label="إعدادات سريعة">
+                  <h3 className={styles.sideTitle}>
+                    <LegacyIcon name="schedule" />
+                    إعدادات سريعة
+                  </h3>
+                  <div className={styles.switchRow}>
+                    <span>المشاركة التلقائية</span>
+                    <Switch
+                      aria-label="المشاركة التلقائية"
+                      checked={settings.autoShare}
+                      onCheckedChange={(checked) => saveSettings({ autoShare: checked })}
+                    />
+                  </div>
+                  <div className={styles.fieldRow}>
+                    <label htmlFor="quick-share-time">وقت المشاركة</label>
+                    <Select value={settings.shareTime} onValueChange={(value) => saveSettings({ shareTime: value })}>
+                      <SelectTrigger id="quick-share-time" className={styles.select}>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {shareTimeOptions.map((option) => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label} ({option.time})
+                          </SelectItem>
                         ))}
-                      </div>
-                    </div>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className={styles.fieldRow}>
+                    <label htmlFor="quick-language">اللغة المفضلة</label>
+                    <Select value={settings.language} onValueChange={(value) => saveSettings({ language: value })}>
+                      <SelectTrigger id="quick-language" className={styles.select}>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {languages.slice(0, 5).map((lang) => (
+                          <SelectItem key={lang.code} value={lang.code}>
+                            {lang.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </section>
 
-                    <div className="space-y-4">
-                      <h4 className="font-amiri font-semibold">
-                        التوقيت المفضل
-                      </h4>
-                      <Select
-                        value={settings.shareTime}
-                        onValueChange={(value) =>
-                          saveSettings({ shareTime: value })
-                        }
-                      >
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {shareTimeOptions.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                              <div className="flex items-center gap-2">
-                                <span>{option.label}</span>
-                                <Badge variant="secondary" className="text-xs">
-                                  {option.time}
-                                </Badge>
-                              </div>
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
+                <section className={styles.sideCard} aria-label="رمز الاستجابة السريع">
+                  <h3 className={styles.sideTitle}>
+                    <LegacyIcon name="qr_code" />
+                    رمز الاستجابة السريع
+                  </h3>
+                  <img src={generateQRCode()} alt="رمز QR لرابط الآية اليومية" className={styles.qr} />
+                  <p className={styles.hint} style={{ textAlign: "center", marginBottom: 10 }}>
+                    لنشر التطبيق في المساجد والمدارس
+                  </p>
+                  <a
+                    href={generateQRCode()}
+                    download="daily-verse-qr.png"
+                    target="_blank"
+                    rel="noreferrer"
+                    className={cn(styles.btn, styles.btnFull)}
+                  >
+                    <LegacyIcon name="download" />
+                    تحميل الصورة
+                  </a>
+                </section>
+              </aside>
+            </div>
+          </TabsContent>
 
-                    <div className="space-y-4">
-                      <h4 className="font-amiri font-semibold">
-                        رسالة شخصية (اختيارية)
-                      </h4>
-                      <Textarea
-                        placeholder="أضف رسالة شخصية تظهر مع كل مشاركة..."
-                        value={settings.customMessage}
-                        onChange={(e) =>
-                          saveSettings({ customMessage: e.target.value })
-                        }
-                        className="resize-none"
-                        rows={3}
-                      />
-                      <p className="text-xs text-gray-500 dark:text-gray-400">
-                        مثال: "بارك الله فيكم ونفع بكم 🤍"
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
+          {/* ---- Auto share ---- */}
+          <TabsContent value="share" className={styles.tabBody}>
+            <div className={styles.twoCol}>
+              <section className={styles.sideCard}>
+                <h3 className={styles.sideTitle}>
+                  <LegacyIcon name="schedule_send" />
+                  إعدادات المشاركة التلقائية
+                </h3>
+                <div className={styles.toggleBox}>
+                  <div>
+                    <strong>تفعيل المشاركة التلقائية</strong>
+                    <span>شارك الخير تلقائيًا مع أحبابك</span>
+                  </div>
+                  <Switch
+                    aria-label="تفعيل المشاركة التلقائية"
+                    checked={settings.autoShare}
+                    onCheckedChange={(checked) => saveSettings({ autoShare: checked })}
+                  />
+                </div>
 
-                {/* Contacts Management */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <LegacyIcon name="contacts" className="text-blue-600" />
-                        قائمة جهات الاتصال
-                      </div>
-                      <Badge variant="secondary">{shareContacts.length}</Badge>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    {/* Add Contact */}
-                    <div className="space-y-3 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                      <h4 className="font-amiri font-semibold text-blue-700 dark:text-blue-400">
-                        إضافة جهة اتصال جديدة
-                      </h4>
-                      <div className="grid grid-cols-2 gap-2">
-                        <Input
-                          placeholder="الاسم"
-                          value={newContact.name}
-                          onChange={(e) =>
-                            setNewContact({
-                              ...newContact,
-                              name: e.target.value,
-                            })
-                          }
-                        />
-                        <Select
-                          value={newContact.platform}
-                          onValueChange={(value) =>
-                            setNewContact({ ...newContact, platform: value })
-                          }
+                <div className={styles.stack} style={{ marginTop: 16, gap: 10 }}>
+                  <h4 className={styles.sectionTitle} style={{ margin: 0 }}>
+                    اختر المنصات للمشاركة
+                  </h4>
+                  <div className={styles.platformGrid}>
+                    {platforms.map((platform) => {
+                      const on = settings.sharePlatforms.includes(platform.id);
+                      return (
+                        <button
+                          key={platform.id}
+                          type="button"
+                          aria-pressed={on}
+                          className={cn(styles.platform, on && styles.platformOn)}
+                          onClick={() => {
+                            const next = on
+                              ? settings.sharePlatforms.filter((p) => p !== platform.id)
+                              : [...settings.sharePlatforms, platform.id];
+                            saveSettings({ sharePlatforms: next });
+                          }}
                         >
-                          <SelectTrigger>
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="whatsapp">واتساب</SelectItem>
-                            <SelectItem value="telegram">تيليجرام</SelectItem>
-                            <SelectItem value="sms">رسائل نصية</SelectItem>
-                            <SelectItem value="email">إيميل</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <Input
-                        placeholder={
-                          newContact.platform === "email"
-                            ? "البريد الإلكتروني"
-                            : newContact.platform === "whatsapp"
-                              ? "رقم الواتساب (+966...)"
-                              : newContact.platform === "telegram"
-                                ? "معرف التيليجرام (@...)"
-                                : "رقم الهاتف"
-                        }
-                        value={newContact.contact}
-                        onChange={(e) =>
-                          setNewContact({
-                            ...newContact,
-                            contact: e.target.value,
-                          })
-                        }
-                      />
-                      <Button onClick={addContact} className="w-full" size="sm">
-                        <LegacyIcon name="add" className="mr-2" />
-                        إضافة
-                      </Button>
-                    </div>
+                          <LegacyIcon name={platform.icon} />
+                          {platform.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
-                    {/* Contacts List */}
-                    <div className="space-y-3">
-                      {shareContacts.length > 0 ? (
-                        shareContacts.map((contact) => (
-                          <div
-                            key={contact.id}
-                            className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-lg border"
-                          >
-                            <div className="flex items-center gap-3">
-                              <span className="text-lg">
-                                {contact.platform === "whatsapp"
-                                  ? "💬"
-                                  : contact.platform === "telegram"
-                                    ? "📱"
-                                    : contact.platform === "sms"
-                                      ? "💌"
-                                      : "📧"}
-                              </span>
-                              <div>
-                                <h5 className="font-semibold text-sm">
-                                  {contact.name}
-                                </h5>
-                                <p className="text-xs text-gray-500">
-                                  {contact.contact}
-                                </p>
-                              </div>
-                            </div>
-                            <Switch
-                              aria-label={`تفعيل المشاركة مع ${contact.name}`}
-                              checked={contact.active}
-                              onCheckedChange={() => toggleContact(contact.id)}
-                            />
-                          </div>
-                        ))
-                      ) : (
-                        <div className="text-center py-8">
-                          <LegacyIcon name="person_add" className="text-4xl text-gray-400 mb-2" />
-                          <p className="text-gray-500 dark:text-gray-400 text-sm">
-                            لم تتم إضافة أي جهة اتصال بعد
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
+                <div className={styles.fieldRow}>
+                  <label htmlFor="share-time">التوقيت المفضل</label>
+                  <Select value={settings.shareTime} onValueChange={(value) => saveSettings({ shareTime: value })}>
+                    <SelectTrigger id="share-time" className={styles.select}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {shareTimeOptions.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label} — {option.time}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
 
-            {/* Widget Tab */}
-            <TabsContent value="widget" className="space-y-6">
-              <div className="grid lg:grid-cols-2 gap-8">
-                {/* Widget Preview */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center gap-2">
-                      <LegacyIcon name="widgets" className="text-purple-600" />
-                      معاينة Widget العالمي
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    {/* Android Widget Mockup */}
-                    <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-6 mb-6">
-                      <h4 className="text-white font-amiri font-semibold mb-4 text-center">
-                        🤖 Android Widget
-                      </h4>
-                      <div className="bg-gradient-to-br from-emerald-100 to-blue-100 rounded-xl p-4 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 bg-emerald-600 rounded-full flex items-center justify-center">
-                              <LegacyIcon name="auto_awesome" className="text-white text-sm" />
-                            </div>
-                            <span className="text-xs font-bold text-emerald-700">
-                              الكتاب المبين
-                            </span>
-                          </div>
-                          <span className="text-xs text-gray-600">
-                            آية اليوم
+                <div className={styles.fieldRow}>
+                  <label htmlFor="custom-message">رسالة شخصية (اختيارية)</label>
+                  <Textarea
+                    id="custom-message"
+                    placeholder="أضف رسالة شخصية تظهر مع كل مشاركة..."
+                    value={settings.customMessage}
+                    onChange={(e) => saveSettings({ customMessage: e.target.value })}
+                    className={styles.textarea}
+                    rows={3}
+                  />
+                  <p className={styles.hint}>مثال: «بارك الله فيكم ونفع بكم».</p>
+                </div>
+              </section>
+
+              <section className={styles.sideCard}>
+                <h3 className={styles.sideTitle}>
+                  <LegacyIcon name="contacts" />
+                  قائمة جهات الاتصال
+                  <span className={styles.statBadge} style={{ marginInlineStart: "auto" }}>
+                    {shareContacts.length}
+                  </span>
+                </h3>
+
+                <div className={styles.contactForm}>
+                  <h4 className={styles.sectionTitle} style={{ margin: 0 }}>
+                    إضافة جهة اتصال جديدة
+                  </h4>
+                  <div className={styles.contactFormGrid}>
+                    <Input
+                      placeholder="الاسم"
+                      aria-label="اسم جهة الاتصال"
+                      value={newContact.name}
+                      onChange={(e) => setNewContact({ ...newContact, name: e.target.value })}
+                      className={styles.input}
+                    />
+                    <Select
+                      value={newContact.platform}
+                      onValueChange={(value) => setNewContact({ ...newContact, platform: value })}
+                    >
+                      <SelectTrigger aria-label="منصة جهة الاتصال" className={styles.select}>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="whatsapp">واتساب</SelectItem>
+                        <SelectItem value="telegram">تيليجرام</SelectItem>
+                        <SelectItem value="sms">رسائل نصية</SelectItem>
+                        <SelectItem value="email">إيميل</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <Input
+                    aria-label="وسيلة الاتصال"
+                    placeholder={
+                      newContact.platform === "email"
+                        ? "البريد الإلكتروني"
+                        : newContact.platform === "whatsapp"
+                          ? "رقم الواتساب (+966...)"
+                          : newContact.platform === "telegram"
+                            ? "معرف التيليجرام (@...)"
+                            : "رقم الهاتف"
+                    }
+                    value={newContact.contact}
+                    onChange={(e) => setNewContact({ ...newContact, contact: e.target.value })}
+                    className={styles.input}
+                  />
+                  <button type="button" onClick={addContact} className={cn(styles.btn, styles.btnGold, styles.btnFull)}>
+                    <LegacyIcon name="add" />
+                    إضافة
+                  </button>
+                </div>
+
+                <div className={styles.featureList} style={{ marginTop: 12 }}>
+                  {shareContacts.length > 0 ? (
+                    shareContacts.map((contact) => (
+                      <div key={contact.id} className={styles.contactRow}>
+                        <div>
+                          <strong>{contact.name}</strong>
+                          <span>
+                            {contact.platform === "whatsapp"
+                              ? "واتساب"
+                              : contact.platform === "telegram"
+                                ? "تيليجرام"
+                                : contact.platform === "sms"
+                                  ? "رسائل نصية"
+                                  : "إيميل"}{" "}
+                            · {contact.contact}
                           </span>
                         </div>
-
-                        <div className="text-center">
-                          <p className="text-sm font-amiri text-gray-800 leading-relaxed">
-                            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-                          </p>
-                          <p className="text-xs text-gray-600 mt-1">
-                            الفاتحة - آية 1
-                          </p>
-                        </div>
-
-                        <div className="flex justify-center">
-                          <Button
-                            size="sm"
-                            className="text-xs h-6 px-3 bg-emerald-600"
-                          >
-                            اقرأ في التطبيق
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* iOS Widget Mockup */}
-                    <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl p-6">
-                      <h4 className="text-white font-amiri font-semibold mb-4 text-center">
-                        🍎 iOS Widget
-                      </h4>
-                      <div className="bg-white/95 backdrop-blur rounded-xl p-4 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 bg-gradient-to-br from-emerald-500 to-blue-600 rounded-full flex items-center justify-center">
-                              <LegacyIcon name="menu_book" className="text-white text-sm" />
-                            </div>
-                            <span className="text-xs font-bold text-gray-800">
-                              الكتاب المبين
-                            </span>
-                          </div>
-                          <span className="text-xs text-gray-600">اليوم</span>
-                        </div>
-
-                        <div className="text-center">
-                          <p className="text-sm font-amiri text-gray-800 leading-relaxed">
-                            الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
-                          </p>
-                          <p className="text-xs text-gray-600 mt-1">
-                            All praise to Allah, Lord of the worlds
-                          </p>
-                        </div>
-
-                        <div className="text-center">
-                          <div className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full text-xs">
-                            <LegacyIcon name="touch_app" className="text-xs" />
-                            انقر للمزيد
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Widget Features */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center gap-2">
-                      <LegacyIcon name="star" className="text-green-600" />
-                      مميزات Widget العالمي
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <div className="space-y-4">
-                      {[
-                        {
-                          icon: "update",
-                          title: "تحديث تلقائي يومي",
-                          desc: "آية جديدة كل يوم دون تدخل المستخدم",
-                          color: "text-blue-600",
-                        },
-                        {
-                          icon: "language",
-                          title: "دعم 30 لغة",
-                          desc: "يعرض الآية بلغة المستخدم المحلية",
-                          color: "text-green-600",
-                        },
-                        {
-                          icon: "dark_mode",
-                          title: "تصميم تكيفي",
-                          desc: "يتكيف مع الوضع المظلم والفاتح",
-                          color: "text-purple-600",
-                        },
-                        {
-                          icon: "touch_app",
-                          title: "نقرة واحدة للتطبيق",
-                          desc: "ينقل المستخدم مباشرة لقراءة المزيد",
-                          color: "text-orange-600",
-                        },
-                        {
-                          icon: "offline_bolt",
-                          title: "يعمل دون اتصال",
-                          desc: "آيات محفوظة للعمل بدون إنترنت",
-                          color: "text-red-600",
-                        },
-                        {
-                          icon: "resize",
-                          title: "أحجام متعددة",
-                          desc: "صغير، متوسط، كبير حسب تفضيل المستخدم",
-                          color: "text-indigo-600",
-                        },
-                      ].map((feature, index) => (
-                        <div
-                          key={index}
-                          className="flex items-start gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
-                        >
-                          <LegacyIcon
-                            name={feature.icon}
-                            className={feature.color}
-                          />
-                          <div>
-                            <h5 className="font-amiri font-semibold text-sm">
-                              {feature.title}
-                            </h5>
-                            <p className="text-xs text-gray-600 dark:text-gray-400">
-                              {feature.desc}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <Separator />
-
-                    <div className="text-center">
-                      <h4 className="font-amiri font-semibold mb-3">
-                        كيفية إضافة Widget
-                      </h4>
-                      <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                        <p>
-                          📱 <strong>Android:</strong> اضغط مطولاً على الشاشة
-                          الرئيسية → Widgets → الكتاب المبين
-                        </p>
-                        <p>
-                          🍎 <strong>iOS:</strong> اضغط مطولاً على الشاشة
-                          الرئيسية → + → الكتاب المبين
-                        </p>
-                      </div>
-                    </div>
-
-                    <Button className="w-full bg-gradient-to-r from-emerald-500 to-blue-600">
-                      <LegacyIcon name="download" className="mr-2" />
-                      تحديث التطبيق للحصول على Widget
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-
-            {/* Settings Tab */}
-            <TabsContent value="settings" className="space-y-6">
-              <div className="grid lg:grid-cols-2 gap-8">
-                {/* Global Settings */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center gap-2">
-                      <LegacyIcon name="settings" className="text-blue-600" />
-                      الإعدادات العامة
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <div className="space-y-4">
-                      <h4 className="font-amiri font-semibold">
-                        اللغات المدعومة
-                      </h4>
-                      <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto">
-                        {languages.map((lang) => (
-                          <div
-                            key={lang.code}
-                            className={cn(
-                              "p-2 rounded border cursor-pointer transition-all text-sm",
-                              settings.language === lang.code
-                                ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20"
-                                : "border-gray-200 dark:border-gray-700 hover:border-gray-300",
-                            )}
-                            onClick={() =>
-                              saveSettings({ language: lang.code })
-                            }
-                          >
-                            <div className="flex items-center gap-2">
-                              <span>{lang.flag}</span>
-                              <span className="text-xs">{lang.name}</span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <Separator />
-
-                    <div className="space-y-4">
-                      <h4 className="font-amiri font-semibold">
-                        تفضيلات المحتوى
-                      </h4>
-
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-sm font-medium">تضمين الصوت</p>
-                          <p className="text-xs text-gray-500">
-                            إضافة تلاوة صوتية مع المشاركة
-                          </p>
-                        </div>
                         <Switch
-                          aria-label="تضمين الصوت"
-                          checked={settings.includeAudio}
-                          onCheckedChange={(checked) =>
-                            saveSettings({ includeAudio: checked })
-                          }
+                          aria-label={`تفعيل المشاركة مع ${contact.name}`}
+                          checked={contact.active}
+                          onCheckedChange={() => toggleContact(contact.id)}
                         />
                       </div>
+                    ))
+                  ) : (
+                    <div className={styles.empty}>
+                      <LegacyIcon name="person_add" style={{ fontSize: 30 }} />
+                      لم تتم إضافة أي جهة اتصال بعد
+                    </div>
+                  )}
+                </div>
+              </section>
+            </div>
+          </TabsContent>
 
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">
-                          نوع التفسير المفضل
-                        </label>
-                        <Select defaultValue="simplified">
-                          <SelectTrigger>
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="simplified">
-                              تفسير مبسط
-                            </SelectItem>
-                            <SelectItem value="detailed">تفسير مفصل</SelectItem>
-                            <SelectItem value="linguistic">
-                              تفسير لغوي
-                            </SelectItem>
-                            <SelectItem value="jurisprudential">
-                              تفسير فقهي
-                            </SelectItem>
-                          </SelectContent>
-                        </Select>
+          {/* ---- Widget ---- */}
+          <TabsContent value="widget" className={styles.tabBody}>
+            <div className={styles.twoCol}>
+              <section className={styles.sideCard}>
+                <h3 className={styles.sideTitle}>
+                  <LegacyIcon name="widgets" />
+                  معاينة Widget العالمي
+                </h3>
+                <div className={styles.widgetWrap}>
+                  <div className={styles.widgetShell}>
+                    <h4>Android Widget</h4>
+                    <div className={styles.widgetCard}>
+                      <div className={styles.widgetCardTop}>
+                        <span>
+                          <span className={styles.widgetAppIcon}>
+                            <LegacyIcon name="auto_awesome" />
+                          </span>
+                          الكتاب المبين
+                        </span>
+                        <span>آية اليوم</span>
                       </div>
+                      <p className={styles.widgetVerse}>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+                      <p className={styles.widgetSub}>الفاتحة — آية 1</p>
+                      <span className={styles.widgetCta}>
+                        <LegacyIcon name="menu_book" />
+                        اقرأ في التطبيق
+                      </span>
+                    </div>
+                  </div>
 
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">
-                          نوع الدعاء المرفق
-                        </label>
-                        <Select defaultValue="daily">
-                          <SelectTrigger>
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="daily">دعاء يومي عام</SelectItem>
-                            <SelectItem value="related">
-                              دعاء مرتبط بالآية
-                            </SelectItem>
-                            <SelectItem value="prophetic">دعاء نبوي</SelectItem>
-                            <SelectItem value="none">بدون دعاء</SelectItem>
-                          </SelectContent>
-                        </Select>
+                  <div className={styles.widgetShellAlt}>
+                    <h4>iOS Widget</h4>
+                    <div className={styles.widgetCard}>
+                      <div className={styles.widgetCardTop}>
+                        <span>
+                          <span className={styles.widgetAppIcon}>
+                            <LegacyIcon name="menu_book" />
+                          </span>
+                          الكتاب المبين
+                        </span>
+                        <span>اليوم</span>
+                      </div>
+                      <p className={styles.widgetVerse}>الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</p>
+                      <p className={styles.widgetSub}>All praise to Allah, Lord of the worlds</p>
+                      <span className={styles.widgetCta}>
+                        <LegacyIcon name="touch_app" />
+                        انقر للمزيد
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section className={styles.sideCard}>
+                <h3 className={styles.sideTitle}>
+                  <LegacyIcon name="star" />
+                  مميزات Widget العالمي
+                </h3>
+                <div className={styles.featureList}>
+                  {[
+                    { icon: "update", title: "تحديث تلقائي يومي", desc: "آية جديدة كل يوم دون تدخل المستخدم" },
+                    { icon: "language", title: "دعم 30 لغة", desc: "يعرض الآية بلغة المستخدم المحلية" },
+                    { icon: "dark_mode", title: "تصميم تكيفي", desc: "يتكيف مع الوضع المظلم والفاتح" },
+                    { icon: "touch_app", title: "نقرة واحدة للتطبيق", desc: "ينقل المستخدم مباشرة لقراءة المزيد" },
+                    { icon: "offline_bolt", title: "يعمل دون اتصال", desc: "آيات محفوظة للعمل بدون إنترنت" },
+                    { icon: "resize", title: "أحجام متعددة", desc: "صغير، متوسط، كبير حسب تفضيل المستخدم" },
+                  ].map((feature) => (
+                    <div key={feature.title} className={styles.featureRow}>
+                      <LegacyIcon name={feature.icon} />
+                      <div>
+                        <h5>{feature.title}</h5>
+                        <p>{feature.desc}</p>
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
+                  ))}
+                </div>
 
-                {/* AI Integration */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center gap-2">
-                      <LegacyIcon name="smart_toy" className="text-purple-600" />
-                      ربط الذكاء الاصطناعي
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <div className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 rounded-lg p-4">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
-                          <LegacyIcon name="psychology" className="text-white text-sm" />
-                        </div>
-                        <h4 className="font-amiri font-semibold text-purple-700 dark:text-purple-400">
-                          المساعد الذكي
-                        </h4>
-                      </div>
-                      <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                        مساعد تعليمي يعرض المادة المسجّلة في هذا التطبيق فقط، وليس مفتياً
-                        ولا مصدرًا معتمدًا. استفسره عن الآية اليومية ليعرض ما هو مسجَّل
-                        لا حكمًا شرعيًا.
-                      </p>
+                <hr className={styles.rule} style={{ margin: "16px 0" }} />
 
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm">تفعيل المساعد الذكي</span>
-                          <Switch aria-label="تفعيل المساعد الذكي" defaultChecked />
-                        </div>
+                <h4 className={styles.sectionTitle}>كيفية إضافة Widget</h4>
+                <ul className={styles.steps}>
+                  <li>
+                    <strong>Android:</strong> اضغط مطولًا على الشاشة الرئيسية ← Widgets ← الكتاب المبين
+                  </li>
+                  <li>
+                    <strong>iOS:</strong> اضغط مطولًا على الشاشة الرئيسية ← + ← الكتاب المبين
+                  </li>
+                </ul>
 
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm">إجابات صوتية</span>
-                          <Switch aria-label="إجابات صوتية" />
-                        </div>
+                <p className={styles.hint} style={{ margin: "10px 0 14px" }}>
+                  المعاينة أعلاه توضيحية لشكل الودجت، والتفعيل الفعلي يتم من تطبيق الجوال.
+                </p>
+                <Link href="/" className={cn(styles.btn, styles.btnGold, styles.btnFull)}>
+                  <LegacyIcon name="download" />
+                  تحديث التطبيق للحصول على Widget
+                </Link>
+              </section>
+            </div>
+          </TabsContent>
 
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm">حفظ المحادثات</span>
-                          <Switch aria-label="حفظ المحادثات" defaultChecked />
-                        </div>
-                      </div>
+          {/* ---- Settings ---- */}
+          <TabsContent value="settings" className={styles.tabBody}>
+            <div className={styles.twoCol}>
+              <section className={styles.sideCard}>
+                <h3 className={styles.sideTitle}>
+                  <LegacyIcon name="settings" />
+                  الإعدادات العامة
+                </h3>
+
+                <h4 className={styles.sectionTitle}>اللغات المدعومة</h4>
+                <div className={styles.langGrid} role="group" aria-label="اللغات المدعومة">
+                  {languages.map((lang) => {
+                    const on = settings.language === lang.code;
+                    return (
+                      <button
+                        key={lang.code}
+                        type="button"
+                        aria-pressed={on}
+                        className={cn(styles.lang, on && styles.langOn)}
+                        onClick={() => saveSettings({ language: lang.code })}
+                      >
+                        <span aria-hidden="true">{lang.flag}</span>
+                        {lang.name}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <hr className={styles.rule} style={{ margin: "18px 0" }} />
+
+                <h4 className={styles.sectionTitle}>تفضيلات المحتوى</h4>
+                <div className={styles.switchRow} style={{ padding: "6px 0" }}>
+                  <div>
+                    <span style={{ color: "var(--ink)", fontWeight: 600 }}>تضمين الصوت</span>
+                    <p className={styles.hint} style={{ margin: 0 }}>
+                      إضافة تلاوة صوتية مع المشاركة
+                    </p>
+                  </div>
+                  <Switch
+                    aria-label="تضمين الصوت"
+                    checked={settings.includeAudio}
+                    onCheckedChange={(checked) => saveSettings({ includeAudio: checked })}
+                  />
+                </div>
+                <div className={styles.fieldRow}>
+                  <label htmlFor="tafsir-kind">نوع التفسير المفضل</label>
+                  <Select defaultValue="simplified">
+                    <SelectTrigger id="tafsir-kind" className={styles.select}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="simplified">تفسير مبسط</SelectItem>
+                      <SelectItem value="detailed">تفسير مفصل</SelectItem>
+                      <SelectItem value="linguistic">تفسير لغوي</SelectItem>
+                      <SelectItem value="jurisprudential">تفسير فقهي</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className={styles.fieldRow}>
+                  <label htmlFor="dua-kind">نوع الدعاء المرفق</label>
+                  <Select defaultValue="daily">
+                    <SelectTrigger id="dua-kind" className={styles.select}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="daily">دعاء يومي عام</SelectItem>
+                      <SelectItem value="related">دعاء مرتبط بالآية</SelectItem>
+                      <SelectItem value="prophetic">دعاء نبوي</SelectItem>
+                      <SelectItem value="none">بدون دعاء</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </section>
+
+              <section className={styles.sideCard}>
+                <h3 className={styles.sideTitle}>
+                  <LegacyIcon name="smart_toy" />
+                  ربط الذكاء الاصطناعي
+                </h3>
+
+                <div className={styles.assistantBox}>
+                  <div className={styles.assistantHead}>
+                    <span className={styles.assistantBadge} aria-hidden="true">
+                      <LegacyIcon name="psychology" />
+                    </span>
+                    <h4>المساعد الذكي</h4>
+                  </div>
+                  <p className={styles.panelText}>
+                    مساعد تعليمي يعرض المادة المسجّلة في هذا التطبيق فقط، وليس مفتياً ولا مصدرًا معتمدًا.
+                    استفسره عن الآية اليومية ليعرض ما هو مسجَّل لا حكمًا شرعيًا.
+                  </p>
+                  <div className={styles.switchRow}>
+                    <span>تفعيل المساعد الذكي</span>
+                    <Switch aria-label="تفعيل المساعد الذكي" defaultChecked />
+                  </div>
+                  <div className={styles.switchRow}>
+                    <span>إجابات صوتية</span>
+                    <Switch aria-label="إجابات صوتية" />
+                  </div>
+                  <div className={styles.switchRow}>
+                    <span>حفظ المحادثات</span>
+                    <Switch aria-label="حفظ المحادثات" defaultChecked />
+                  </div>
+                </div>
+
+                <h4 className={styles.sectionTitle} style={{ marginTop: 16 }}>
+                  أنواع الاستفسارات المدعومة
+                </h4>
+                <div className={styles.featureList}>
+                  {[
+                    { icon: "help", text: "تفسير الآية بالتفصيل", active: true },
+                    { icon: "history_edu", text: "أسباب النزول", active: true },
+                    { icon: "gavel", text: "الأحكام الفقهية", active: true },
+                    { icon: "psychology", text: "التطبيق في الحياة العملية", active: true },
+                    { icon: "school", text: "الدروس والعبر", active: false },
+                    { icon: "language", text: "المعاني اللغوية", active: false },
+                  ].map((item) => (
+                    <div key={item.text} className={styles.queryRow}>
+                      <span>
+                        <LegacyIcon name={item.icon} />
+                        {item.text}
+                      </span>
+                      <Switch aria-label={item.text} checked={item.active} />
                     </div>
+                  ))}
+                </div>
 
-                    <div className="space-y-4">
-                      <h4 className="font-amiri font-semibold">
-                        أنواع الاستفسارات المدعومة
-                      </h4>
-                      <div className="grid grid-cols-1 gap-2">
-                        {[
-                          {
-                            icon: "help",
-                            text: "تفسير الآية بالتفصيل",
-                            active: true,
-                          },
-                          {
-                            icon: "history_edu",
-                            text: "أسباب النزول",
-                            active: true,
-                          },
-                          {
-                            icon: "gavel",
-                            text: "الأحكام الفقهية",
-                            active: true,
-                          },
-                          {
-                            icon: "psychology",
-                            text: "التطبيق في الحياة العملية",
-                            active: true,
-                          },
-                          {
-                            icon: "school",
-                            text: "الدروس والعبر",
-                            active: false,
-                          },
-                          {
-                            icon: "language",
-                            text: "المعاني اللغوية",
-                            active: false,
-                          },
-                        ].map((item, index) => (
-                          <div
-                            key={index}
-                            className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-800 rounded"
-                          >
-                            <div className="flex items-center gap-2">
-                              <LegacyIcon name={item.icon} className="text-sm text-gray-600" />
-                              <span className="text-sm">{item.text}</span>
-                            </div>
-                            <Switch aria-label={item.text} checked={item.active} />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <Button className="w-full bg-gradient-to-r from-purple-500 to-blue-600">
-                      <LegacyIcon name="chat" className="mr-2" />
-                      تجربة المساعد الذكي الآن
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-          </Tabs>
-        </div>
+                <Link href="/basirah" className={cn(styles.btn, styles.btnGold, styles.btnFull)} style={{ marginTop: 14 }}>
+                  <LegacyIcon name="chat" />
+                  تجربة المساعد الذكي الآن
+                </Link>
+              </section>
+            </div>
+          </TabsContent>
+        </Tabs>
       </div>
-    </div>
+    </main>
   );
 }

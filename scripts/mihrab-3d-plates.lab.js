@@ -935,6 +935,162 @@ function buildCalendarHero(scene) {
 }
 
 /* ----------------------------------------------------------- dispatcher */
+function buildDawnVerse(scene) {
+  // Dawn over a mihrab niche: a stone arch frames a horizon of domes and
+  // minarets under first light, and in the foreground an open mushaf rests on
+  // a carved wooden stand (kursi), lit from the sun side. No text, no figures.
+  gradientSky(scene, 0x07141f, 0xe8a04a, 0.2, 24);
+  scene.fog = new THREE.FogExp2(0x1a3a30, 0.016);
+  starField(scene, 411, 240, 72, 0xfff1cf);
+
+  const stone = std(0x2f423a, { roughness: 0.86 });
+  const stoneDark = std(0x21302a, { roughness: 0.9 });
+  const gold = std(0xd9a441, { metalness: 0.95, roughness: 0.26 });
+  const far = std(0x0a1d18, { roughness: 1 });
+  const wood = std(0x563a22, { roughness: 0.72 });
+  const woodDark = std(0x33220f, { roughness: 0.82 });
+  const paper = std(0xe6d8b8, { roughness: 0.92 });
+  const paperEdge = std(0xc9b78a, { roughness: 0.9 });
+
+  // rising sun low on the right, just over the horizon
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(2.2, 32, 20), glow(0xffd27a, 2.2));
+  sun.position.set(8.6, 3.4, -24);
+  scene.add(sun);
+  const sunLight = new THREE.PointLight(0xffcf8a, 110, 70, 2);
+  sunLight.position.set(8.6, 4.2, -22);
+  scene.add(sunLight);
+
+  // dark ground band anchoring the horizon
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), std(0x0c2822, { roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.set(0, 0.5, -8);
+  scene.add(ground);
+
+  // skyline: domes and minarets
+  dome(scene, far, -9.2, 2.0, -20, 1.9);
+  dome(scene, far, -3.2, 2.4, -23, 2.5);
+  dome(scene, far, 3.0, 2.0, -21, 1.8);
+  dome(scene, far, 8.2, 1.6, -24, 2.0);
+  minaret(scene, far, -13.2, -21, 8.2, 0.2);
+  minaret(scene, far, -6.4, -22, 9.4, 0.22);
+  minaret(scene, far, 0.4, -24, 7.4, 0.2);
+  minaret(scene, far, 6.2, -22, 8.8, 0.22);
+  minaret(scene, far, 12.2, -23, 7.0, 0.18);
+
+  // foreground: ornate stone arch framing the skyline (the mihrab of light)
+  const arch = archFrame(stone, 7.6, 8.4, 0.62, 1.3);
+  arch.position.set(0, 0, 1.2);
+  scene.add(arch);
+  const archTrim = archFrame(gold, 7.7, 8.5, 0.09, 0.1);
+  archTrim.position.set(0, 0, 2.52);
+  scene.add(archTrim);
+  addBox(scene, stoneDark, 9.6, 0.55, 1.5, 0, 8.95, 1.95);
+  addBox(scene, gold, 9.7, 0.07, 0.06, 0, 8.95, 2.72);
+  for (let i = -7; i <= 7; i += 1) {
+    const d = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.04), i % 2 === 0 ? gold : stoneDark);
+    d.position.set(i * 0.62, 8.95, 2.74);
+    d.rotation.z = Math.PI / 4;
+    scene.add(d);
+  }
+
+  // two hanging lanterns in the arch corners, still warm from before dawn
+  lantern(scene, -2.5, 5.4, 1.7, 0.9, 0xffb45e, 0.8);
+  lantern(scene, 2.5, 5.2, 1.7, 0.9, 0xffb45e, 0.8);
+
+  // rising light rays from the right
+  for (let i = 0; i < 4; i += 1) {
+    const ray = new THREE.Mesh(
+      new THREE.PlaneGeometry(16, 0.7 + i * 0.2),
+      new THREE.MeshBasicMaterial({
+        color: 0xffd9a0,
+        transparent: true,
+        opacity: 0.024 + i * 0.006,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      }),
+    );
+    ray.position.set(3.4, 4.6 - i * 0.72, 0.4);
+    ray.rotation.z = -0.38 - i * 0.05;
+    scene.add(ray);
+  }
+
+  // low ground haze band behind the kursi
+  const haze = new THREE.Mesh(
+    new THREE.PlaneGeometry(60, 9),
+    new THREE.MeshBasicMaterial({ color: 0x1c4a3c, transparent: true, opacity: 0.3, depthWrite: false }),
+  );
+  haze.position.set(0, 1.1, -11);
+  scene.add(haze);
+
+  // the kursi: a low crossed-leg wooden stand on the prayer floor
+  const stand = new THREE.Group();
+  const board = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.14, 1.5), wood);
+  board.position.set(0, 0.42, 0);
+  stand.add(board);
+  const boardLip = new THREE.Mesh(new THREE.BoxGeometry(4.7, 0.07, 0.12), std(0x9a7430, { metalness: 0.9, roughness: 0.4 }));
+  boardLip.position.set(0, 0.43, 0.76);
+  stand.add(boardLip);
+  for (const sx of [-1, 1]) {
+    const legA = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 2.1), woodDark);
+    legA.position.set(sx * 1.5, 0.06, 0);
+    legA.rotation.x = sx * 0.62;
+    stand.add(legA);
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.1, 2.3), wood);
+    foot.position.set(sx * 1.5, 0.05, 0);
+    stand.add(foot);
+  }
+  stand.position.set(0, 1.15, 2.3);
+  stand.rotation.x = 0.26;
+  scene.add(stand);
+
+  // open mushaf: two gently angled page blocks with gold illumination strips
+  const mushaf = new THREE.Group();
+  const cover = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.06, 2.15), std(0x6e1f2b, { roughness: 0.7 }));
+  cover.position.set(0, 0.03, 0);
+  mushaf.add(cover);
+  const pageL = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.07, 1.95), paper);
+  pageL.position.set(-0.82, 0.1, 0);
+  pageL.rotation.z = 0.11;
+  mushaf.add(pageL);
+  const pageR = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.07, 1.95), paperEdge);
+  pageR.position.set(0.82, 0.1, 0);
+  pageR.rotation.z = -0.11;
+  mushaf.add(pageR);
+  const spine = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.1, 1.98), gold);
+  spine.position.set(0, 0.07, 0);
+  mushaf.add(spine);
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.02, 0.07), gold);
+      strip.position.set(sx * 0.82, 0.16, sz * 0.82);
+      strip.rotation.z = sx * -0.11;
+      mushaf.add(strip);
+    }
+  }
+  mushaf.position.set(0, 1.7, 2.26);
+  mushaf.rotation.x = 0.56;
+  mushaf.scale.setScalar(1.22);
+  scene.add(mushaf);
+
+  // light
+  scene.add(new THREE.AmbientLight(0x2a4438, 0.65));
+  const warm = new THREE.PointLight(0xffc27a, 24, 22, 2);
+  warm.position.set(-1.2, 4.6, 5.6);
+  scene.add(warm);
+  const key = new THREE.SpotLight(0xffe2ae, 22, 40, 0.7, 0.6, 1.5);
+  key.position.set(3.4, 8.6, 5.2);
+  key.target.position.set(0, 1.2, 2.4);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  scene.add(key);
+  scene.add(key.target);
+
+  const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 240);
+  camera.position.set(0, 5.2, 14.2);
+  camera.lookAt(0, 3.9, -3);
+  return { camera, bloom: 0.42 };
+}
 
 function buildFamilyCamp(scene) {
   // A quiet desert-camp night: canvas tent warmed by a campfire, a lantern on
@@ -1041,6 +1197,7 @@ const BUILDERS = {
   "access-hero-parchment": buildAccessParchment,
   "calendar-hero": buildCalendarHero,
   "family-camp": buildFamilyCamp,
+  "dawn-verse": buildDawnVerse,
 };
 
 window.__plateNames = Object.keys(BUILDERS);

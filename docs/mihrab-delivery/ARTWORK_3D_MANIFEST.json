@@ -65,6 +65,15 @@
       "sha256": "9f697efccbf94cca1251d21ad26c2c3e3f98330e4c4204326d3206f192936aba",
       "renderer": "WebKit WebGL",
       "webgl": true
+    },
+    "dawn-verse": {
+      "out": "client/public/visual-golden/art/mihrab/dawn-verse.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 30210,
+      "sha256": "a04175370160f8cbf2380e9c2c8c973d3063e862133fc8a93d5e84220e28746c",
+      "renderer": "WebKit WebGL",
+      "webgl": true
     }
   }
 }

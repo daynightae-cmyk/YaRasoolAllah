@@ -134,6 +134,18 @@ describe("Mihrab painted plates — component contract", () => {
     assert.ok(hub.includes('<MihrabPlate name="hub-verse-scroll"'), "hub verse leaf scroll");
   });
 
+  it("opens /daily-verse on its dawn-verse scene plate with the house skin", () => {
+    const page = read("client/src/pages/DailyVersePage.tsx");
+    const cssPath = "client/src/visual-golden/pages/DailyVersePage.module.css";
+    assert.ok(existsSync(join(repoRoot, cssPath)), "daily-verse skin css missing");
+    const css = read(cssPath);
+    assert.ok(page.includes('<MihrabPlate name="dawn-verse"'), "daily-verse hero plate");
+    assert.match(page, /import styles from "@\/visual-golden\/pages\/DailyVersePage\.module\.css";/);
+    assert.match(css, /:global\(\.mh-plate\)\s*\{[^}]*position:\s*absolute/s);
+    // the legacy light Tailwind shell is gone
+    assert.equal(page.includes("from-emerald-50 via-white to-blue-50"), false, "legacy gradient shell removed");
+  });
+
   it("opens /relationships on its desert-camp scene plate", () => {
     const page = read("client/src/visual-golden/pages/RelationshipsPage.tsx");
     const css = read("client/src/visual-golden/pages/RelationshipsPage.module.css");

@@ -387,3 +387,44 @@ gradient header.
   hero plate and the `:global(.mh-plate)` reset; suite 168/168.
 - **Gates:** `npx tsc --noEmit` 0; eslint 0 on `RelationshipsPage.tsx`;
   mihrab suite 168/168; `npm run test:p0` 1485/1485; `npm run build` exit 0.
+
+## Update 2026-12-27 (2) — /daily-verse rebuilt on the house identity
+
+A sweep of the remaining top-level and secondary routes (/seerah, /hadith,
+/daily, /who-is-muhammad, /sunnah, /character, /sources, /home, /tafsir,
+/quran-audio, /books, /digital-library, /five-pillars, /women-in-islam,
+/prayer-guide, /24-hours, /islamic-knowledge) showed every one of them on the
+emerald/gold house identity — except `/daily-verse`, which was still the
+legacy light template (white cards, blue/purple gradients, emoji, Tailwind
+slate text). Rebuilt its whole surface, logic untouched:
+
+- **New 3D plate `dawn-verse`** (`buildDawnVerse`): a stone mihrab arch with
+  gold trim framing a horizon of domes and minarets at sunrise, two lanterns
+  in the arch corners, and an open mushaf (red cover, cream pages, gold
+  illumination strips) on a low wooden kursi in the foreground. 1600x900,
+  WebP, recorded in `ARTWORK_3D_MANIFEST.json` (8 plates now).
+- **New skin** `client/src/visual-golden/pages/DailyVersePage.module.css`:
+  emerald night panels, gold-edged cards, Amiri/Aref Ruqaa display type,
+  re-skinned Radix tabs, selects, inputs and switches (gold pill when on,
+  dark pill when off, RTL slide), widget previews restyled, responsive
+  2-column -> 1-column at 1080 px, phone tab grid 2x2.
+- **Page rewrite (markup only):** every state, handler and contract string
+  kept — `getDailyVerse` + `dailyVerseDayKey` query, share actions
+  (WhatsApp/Telegram/copy/share), `data-honesty="no-reward-claim"` block,
+  contacts CRUD in localStorage, share stats, tabs, QR download, assistant
+  boundary wording («مساعد تعليمي… ليس مفتياً ولا مصدرًا معتمدًا»), all
+  Switch `aria-label`s. Buttons became real `<button type="button">` and the
+  QR «تحميل الصورة» became a real download link; widget CTA links home, and
+  the assistant CTA links to `/basirah`. Added an explicit note that the
+  widget preview is illustrative (activation happens in the mobile app).
+- **Verified in the running app** (Playwright, dev 3039): plate loads,
+  overflow 0 px at 1440/768/390, all four tabs switch and render (share,
+  widget, settings screenshots), verse reads from the local corpus, Arabic
+  text (no mojibake — one PowerShell encoding slip was caught and fixed with
+  a UTF-8 Node merge).
+- **Contract:** `mihrab-artwork.test.ts` gains a `/daily-verse` guard (plate
+  + skin + `:global(.mh-plate)` reset + legacy shell absent); suite 169/169.
+- **Targeted tests:** daily-verse-honesty + assistant-authority-boundary +
+  multilingual-closure + public-shell-routes 52/52.
+- **Gates:** `npx tsc --noEmit` 0; eslint 0 on `DailyVersePage.tsx`;
+  mihrab suite 169/169; `npm run test:p0` 1485/1485; `npm run build` exit 0.
