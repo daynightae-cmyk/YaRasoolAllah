@@ -307,9 +307,9 @@ function AppContent() {
         </Route>
         <Route path="/bab-alsamaa-settings">
           {() => (
-            <AppLayout>
+            <VisualRoute>
               <BabAlsamaaSettingsPage />
-            </AppLayout>
+            </VisualRoute>
           )}
         </Route>
         <Route path="/islamic-ai-management">

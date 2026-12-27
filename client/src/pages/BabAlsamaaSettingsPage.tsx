@@ -1,6 +1,4 @@
-import { useState, useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 import { Switch } from "@/components/ui/switch";
 import {
   Select,
@@ -10,11 +8,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Separator } from "@/components/ui/separator";
-import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useProgress } from "@/contexts/ProgressContext";
 import {
@@ -22,12 +15,67 @@ import {
   useBabAlsamaaAnalytics,
   useEmotionalDetection,
 } from "@/hooks/useBabAlsamaa";
-import { useSpiritualNotifications } from "@/services/spiritualNotifications";
+import {
+  useSpiritualNotifications,
+  type NotificationSettings,
+} from "@/services/spiritualNotifications";
 import { cn } from "@/lib/utils";
 import { LegacyIcon } from "@/components/common/LegacyIcon";
+import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
+import styles from "@/visual-golden/pages/BabAlsamaaSettingsPage.module.css";
+
+const NOTIFICATION_TYPES = [
+  { key: "motivation", label: "تحفيزية", icon: "auto_awesome" },
+  { key: "reminder", label: "تذكيرية", icon: "schedule" },
+  { key: "comfort", label: "مواساة", icon: "favorite" },
+  { key: "gratitude", label: "شكر وامتنان", icon: "star" },
+  { key: "night", label: "ليلية", icon: "dark_mode" },
+] as const;
+
+const TYPE_LABELS: Record<string, string> = {
+  motivation: "تحفيزية",
+  reminder: "تذكيرية",
+  comfort: "مواساة",
+  gratitude: "شكر وامتنان",
+  night: "ليلية",
+  dawn: "فجرية",
+};
+
+const MOOD_ICONS: Record<string, string> = {
+  happy: "auto_awesome",
+  sad: "favorite",
+  fear: "shield",
+  anger: "priority_high",
+  confused: "help",
+  hopeful: "star",
+  neutral: "circle",
+};
+
+const DEFAULT_SETTINGS: NotificationSettings = {
+  enabled: true,
+  frequency: "moderate",
+  quietHours: { start: "23:00", end: "06:00" },
+  enabledTypes: ["motivation", "reminder", "comfort"],
+  randomMode: true,
+  emotionalDetection: true,
+  nightMode: true,
+};
+
+interface BabHistoryEntry {
+  id?: number | string;
+  message?: string;
+  timestamp: string;
+}
+
+interface NotificationHistoryEntry {
+  title?: string;
+  message?: string;
+  type?: string;
+  timestamp: string;
+}
 
 export default function BabAlsamaaSettingsPage() {
-  const { t, isRTL } = useLanguage();
+  const { isRTL } = useLanguage();
   const { updateLastVisited } = useProgress();
   const {
     isNotificationsEnabled,
@@ -57,10 +105,12 @@ export default function BabAlsamaaSettingsPage() {
   const { getMoodAnalytics } = useEmotionalDetection();
 
   const [activeTab, setActiveTab] = useState("notifications");
-  const [customQuietStart, setCustomQuietStart] = useState(
-    settings.quietHours.start,
-  );
+  const [customQuietStart, setCustomQuietStart] = useState(settings.quietHours.start);
   const [customQuietEnd, setCustomQuietEnd] = useState(settings.quietHours.end);
+  const [quietSaved, setQuietSaved] = useState(false);
+  const [permissionDenied, setPermissionDenied] = useState(false);
+  const [backupNote, setBackupNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const [resetNote, setResetNote] = useState<string | null>(null);
 
   useEffect(() => {
     updateLastVisited("/bab-alsamaa-settings");
@@ -69,11 +119,9 @@ export default function BabAlsamaaSettingsPage() {
   const handleNotificationToggle = async (enabled: boolean) => {
     if (enabled) {
       const success = await enableNotifications();
-      if (!success) {
-        // عرض رسالة خطأ
-        alert("لا يمكن تفعيل الإشعارات. تأكد من السماح للإشعارات في المتصفح.");
-      }
+      setPermissionDenied(!success);
     } else {
+      setPermissionDenied(false);
       disableNotifications();
     }
   };
@@ -85,34 +133,24 @@ export default function BabAlsamaaSettingsPage() {
         end: customQuietEnd,
       },
     });
+    setQuietSaved(true);
+    window.setTimeout(() => setQuietSaved(false), 2400);
   };
 
-  const getMoodDistribution = () => {
-    const analytics = getMoodAnalytics();
-    const total = Object.values(analytics.last7Days).reduce(
-      (sum: number, count) => sum + (count as number),
-      0,
-    );
-
-    return Object.entries(analytics.last7Days).map(([mood, count]) => ({
-      mood,
-      count: count as number,
-      percentage: total > 0 ? Math.round(((count as number) / total) * 100) : 0,
-    }));
-  };
-
-  const getMoodEmoji = (mood: string) => {
-    const emojis: Record<string, string> = {
-      happy: "😊",
-      sad: "😢",
-      fear: "😰",
-      anger: "😠",
-      confused: "🤔",
-      hopeful: "🙏",
-      neutral: "😐",
-    };
-    return emojis[mood] || "😐";
-  };
+  const moodAnalytics = getMoodAnalytics();
+  const moodDistribution = Object.entries(moodAnalytics.last7Days as Record<string, number>).map(
+    ([mood, count]) => {
+      const total = Object.values(moodAnalytics.last7Days as Record<string, number>).reduce(
+        (sum, value) => sum + value,
+        0,
+      );
+      return {
+        mood,
+        count,
+        percentage: total > 0 ? Math.round((count / total) * 100) : 0,
+      };
+    },
+  );
 
   const getMoodLabel = (mood: string) => {
     const labels: Record<string, string> = {
@@ -126,753 +164,573 @@ export default function BabAlsamaaSettingsPage() {
     };
     return labels[mood] || mood;
   };
+  const moodIcon = (mood: string) => MOOD_ICONS[mood] ?? "circle";
+  const typeLabel = (type?: string) => (type ? TYPE_LABELS[type] ?? type : "عامة");
+
+  const babHistory = getBabHistory() as BabHistoryEntry[];
+  const notificationHistory = getHistory() as NotificationHistoryEntry[];
+
+  const handleExport = () => {
+    const data = {
+      settings,
+      history: babHistory,
+      moodHistory: moodAnalytics,
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "bab-alsamaa-backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    setBackupNote({ ok: true, text: "تم تنزيل نسخة احتياطية بصيغة JSON." });
+  };
+
+  const handleImport = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".json";
+    input.onchange = (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const data = JSON.parse(String(event.target?.result ?? ""));
+          if (data && data.settings) {
+            updateSettings(data.settings);
+            setBackupNote({ ok: true, text: "تم استيراد الإعدادات من النسخة الاحتياطية." });
+          } else {
+            setBackupNote({ ok: false, text: "ملف البيانات لا يحتوي إعدادات صالحة." });
+          }
+        } catch {
+          setBackupNote({ ok: false, text: "خطأ في قراءة ملف البيانات — تأكد أنه JSON صالح." });
+        }
+      };
+      reader.readAsText(file);
+    };
+    input.click();
+  };
+
+  const handleResetAll = () => {
+    clearBabHistory();
+    clearHistory();
+    try {
+      localStorage.removeItem("user-mood-history");
+      updateSettings(DEFAULT_SETTINGS);
+    } catch {
+      // Storage unavailable: nothing else to clear.
+    }
+    setResetNote("تم مسح سجل الزيارات والإشعارات والمزاج.");
+  };
+
+  const handleResetSettings = () => {
+    updateSettings(DEFAULT_SETTINGS);
+    setCustomQuietStart(DEFAULT_SETTINGS.quietHours.start);
+    setCustomQuietEnd(DEFAULT_SETTINGS.quietHours.end);
+    setResetNote("تمت إعادة الإعدادات إلى الوضع الافتراضي.");
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-purple-900/20">
-      {/* خلفية متحركة */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-purple-400/20 to-blue-400/20 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-blue-400/20 to-indigo-400/20 rounded-full blur-3xl animate-float-delayed"></div>
-      </div>
+    <main className={styles.page} dir={isRTL ? "rtl" : "ltr"} lang="ar" data-visual="bab-alsamaa-settings">
+      <div className={styles.inner}>
+        {/* ---- Hero: heavens-gate plate + title + live status ---- */}
+        <header className={styles.hero}>
+          <MihrabPlate name="heavens-gate" position="50% 42%" scrim="strong" />
+          <span className={styles.heroFrame} aria-hidden="true" />
+          <p className={styles.eyebrow}>
+            <LegacyIcon name="door_open" />
+            باب السماء · إعدادات التجربة الروحانية
+          </p>
+          <h1>إعدادات باب السماء</h1>
+          <p className={styles.tagline}>تخصيص تجربتك الروحانية الشخصية</p>
 
-      <div className="relative z-10 py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* الهيدر */}
-          <div className="text-center mb-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-4 mb-6"
-            >
-              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 via-blue-500 to-indigo-600 rounded-full flex items-center justify-center">
-                <LegacyIcon name="settings" className="text-white text-3xl" />
-              </div>
-              <div>
-                <h1 className="text-4xl md:text-5xl font-amiri font-bold bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                  إعدادات باب السماء
-                </h1>
-                <p className="text-lg text-gray-600 dark:text-gray-300 font-inter mt-2">
-                  تخصيص تجربتك الروحانية الشخصية
-                </p>
-              </div>
-            </motion.div>
-
-            {/* إحصائيات سريعة */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.1 }}
+          <ul className={styles.heroStats}>
+            <li>
+              <strong>{totalOpens}</strong>
+              <span>إجمالي الزيارات</span>
+            </li>
+            <li>
+              <strong>{autoOpens}</strong>
+              <span>إشعارات تلقائية</span>
+            </li>
+            <li>
+              <strong>{manualOpens}</strong>
+              <span>زيارات يدوية</span>
+            </li>
+            <li>
+              <span
+                className={cn(styles.heroStatus, lastOpened && styles.heroStatusOn)}
+                aria-label={lastOpened ? "الباب نشط" : "الباب غير نشط"}
               >
-                <Card className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                      {totalOpens}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                      إجمالي الزيارات
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
+                <i aria-hidden="true" />
+                {lastOpened ? "نشط" : "غير نشط"}
+              </span>
+              <span>{lastOpened ? "آخر زيارة مسجّلة" : "لم تُسجّل زيارة بعد"}</span>
+            </li>
+          </ul>
+        </header>
 
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2 }}
-              >
-                <Card className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
-                      {autoOpens}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                      إشعارات تلقائية
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
+        <Tabs value={activeTab} onValueChange={setActiveTab} className={styles.tabs}>
+          <TabsList className={styles.tabList}>
+            <TabsTrigger value="notifications" className={styles.tabTrigger}>
+              <LegacyIcon name="notifications" />
+              الإشعارات
+            </TabsTrigger>
+            <TabsTrigger value="analytics" className={styles.tabTrigger}>
+              <LegacyIcon name="analytics" />
+              الإحصائيات
+            </TabsTrigger>
+            <TabsTrigger value="mood" className={styles.tabTrigger}>
+              <LegacyIcon name="psychology" />
+              المزاج
+            </TabsTrigger>
+            <TabsTrigger value="advanced" className={styles.tabTrigger}>
+              <LegacyIcon name="tune" />
+              متقدم
+            </TabsTrigger>
+          </TabsList>
 
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.3 }}
-              >
-                <Card className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
-                      {manualOpens}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                      زيارات يدوية
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
+          {/* ---- Notifications ---- */}
+          <TabsContent value="notifications" className={styles.tabBody}>
+            <div className={styles.twoCol}>
+              <section className={styles.card}>
+                <h3 className={styles.cardTitle}>
+                  <LegacyIcon name="notifications" />
+                  إعدادات الإشعارات
+                </h3>
 
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.4 }}
-              >
-                <Card className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-gold-600 dark:text-gold-400">
-                      {lastOpened ? "✅" : "❌"}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
-                      {lastOpened ? "نشط" : "غير نشط"}
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </div>
-          </div>
+                <div className={styles.toggleBox}>
+                  <div>
+                    <strong>تفعيل الإشعارات الروحانية</strong>
+                    <span>اسمح لباب السماء بمناداتك في أوقات مناسبة</span>
+                  </div>
+                  <Switch
+                    aria-label="تفعيل الإشعارات الروحانية"
+                    checked={isNotificationsEnabled}
+                    onCheckedChange={handleNotificationToggle}
+                  />
+                </div>
 
-          {/* التبويبات الرئيسية */}
-          <Tabs
-            value={activeTab}
-            onValueChange={setActiveTab}
-            className="w-full"
-          >
-            <TabsList className="grid w-full grid-cols-4 mb-8">
-              <TabsTrigger value="notifications" className="font-amiri">
-                <LegacyIcon name="notifications" className="mr-2" />
-                الإشعارات
-              </TabsTrigger>
-              <TabsTrigger value="analytics" className="font-amiri">
-                <LegacyIcon name="analytics" className="mr-2" />
-                الإحصائيات
-              </TabsTrigger>
-              <TabsTrigger value="mood" className="font-amiri">
-                <LegacyIcon name="psychology" className="mr-2" />
-                المزاج
-              </TabsTrigger>
-              <TabsTrigger value="advanced" className="font-amiri">
-                <LegacyIcon name="tune" className="mr-2" />
-                متقدم
-              </TabsTrigger>
-            </TabsList>
+                {permissionDenied && (
+                  <p className={styles.notice} role="alert">
+                    الإشعارات غير مسموح بها في هذا المتصفح. فعّل السماح للإشعارات من إعدادات الموقع ثم
+                    أعد المحاولة.
+                  </p>
+                )}
 
-            {/* تبويب الإشعارات */}
-            <TabsContent value="notifications" className="space-y-6">
-              <div className="grid lg:grid-cols-2 gap-6">
-                {/* الإعدادات الأساسية */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center gap-2">
-                      <LegacyIcon name="notifications_active" className="text-purple-600" />
-                      إعدادات الإشعارات
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    {/* تفعيل الإشعارات */}
-                    <div className="flex items-center justify-between p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
-                      <div>
-                        <h4 className="font-amiri font-semibold text-purple-700 dark:text-purple-400">
-                          تفعيل الإشعارات الروحانية
-                        </h4>
-                        <p className="text-sm text-purple-600 dark:text-purple-500">
-                          اسمح لباب السماء بمناداتك في أوقات مناسبة
-                        </p>
-                      </div>
-                      <Switch
-                        checked={isNotificationsEnabled}
-                        onCheckedChange={handleNotificationToggle}
-                        className="data-[state=checked]:bg-purple-600"
+                <div className={styles.fieldRow}>
+                  <label htmlFor="notif-frequency">تكرار الإشعارات</label>
+                  <Select
+                    value={settings.frequency}
+                    onValueChange={(value: NotificationSettings["frequency"]) =>
+                      updateSettings({ frequency: value })
+                    }
+                  >
+                    <SelectTrigger id="notif-frequency" className={styles.select}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="minimal">أقل ما يمكن (كل 3 ساعات)</SelectItem>
+                      <SelectItem value="moderate">متوسط (كل ساعتين)</SelectItem>
+                      <SelectItem value="frequent">كثير (كل ساعة)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className={styles.fieldRow}>
+                  <span className={styles.fieldLabel}>ساعات الهدوء</span>
+                  <div className={styles.quietGrid}>
+                    <div>
+                      <label htmlFor="quiet-start">من</label>
+                      <input
+                        id="quiet-start"
+                        type="time"
+                        className={styles.timeBox}
+                        value={customQuietStart}
+                        onChange={(e) => setCustomQuietStart(e.target.value)}
                       />
                     </div>
-
-                    {/* تكرار الإشعارات */}
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                        تكرار الإشعارات
-                      </label>
-                      <Select
-                        value={settings.frequency}
-                        onValueChange={(value: any) =>
-                          updateSettings({ frequency: value })
-                        }
-                      >
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="minimal">
-                            أقل ما يمكن (كل 3 ساعات)
-                          </SelectItem>
-                          <SelectItem value="moderate">
-                            متوسط (كل ساعتين)
-                          </SelectItem>
-                          <SelectItem value="frequent">
-                            كثير (كل ساعة)
-                          </SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    {/* ساعات الهدوء */}
-                    <div className="space-y-3">
-                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                        ساعات الهدوء
-                      </label>
-                      <div className="grid grid-cols-2 gap-3">
-                        <div>
-                          <label className="text-xs text-gray-500">من</label>
-                          <Input
-                            type="time"
-                            value={customQuietStart}
-                            onChange={(e) =>
-                              setCustomQuietStart(e.target.value)
-                            }
-                          />
-                        </div>
-                        <div>
-                          <label className="text-xs text-gray-500">إلى</label>
-                          <Input
-                            type="time"
-                            value={customQuietEnd}
-                            onChange={(e) => setCustomQuietEnd(e.target.value)}
-                          />
-                        </div>
-                      </div>
-                      <Button
-                        size="sm"
-                        onClick={handleQuietHoursUpdate}
-                        className="w-full"
-                      >
-                        حفظ ساعات الهدوء
-                      </Button>
-                    </div>
-
-                    {/* أنواع الإشعارات */}
-                    <div className="space-y-3">
-                      <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                        أنواع الإشعارات المفعلة
-                      </label>
-                      <div className="space-y-2">
-                        {[
-                          {
-                            key: "motivation",
-                            label: "💪 تحفيزية",
-                            color: "emerald",
-                          },
-                          {
-                            key: "reminder",
-                            label: "⏰ تذكيرية",
-                            color: "blue",
-                          },
-                          { key: "comfort", label: "🤗 مواساة", color: "rose" },
-                          {
-                            key: "gratitude",
-                            label: "🙏 شكر وامتنان",
-                            color: "amber",
-                          },
-                          { key: "night", label: "🌙 ليلية", color: "indigo" },
-                        ].map((type) => (
-                          <div
-                            key={type.key}
-                            className="flex items-center justify-between"
-                          >
-                            <span className="text-sm">{type.label}</span>
-                            <Switch
-                              checked={settings.enabledTypes.includes(type.key)}
-                              onCheckedChange={(checked) => {
-                                const types = checked
-                                  ? [...settings.enabledTypes, type.key]
-                                  : settings.enabledTypes.filter(
-                                      (t) => t !== type.key,
-                                    );
-                                updateSettings({ enabledTypes: types });
-                              }}
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* الإعدادات المتقدمة */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center gap-2">
-                      <LegacyIcon name="psychology" className="text-blue-600" />
-                      الذكاء العاطفي
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-sm font-medium">الوضع العشوائي</p>
-                          <p className="text-xs text-gray-500">
-                            إشعارات مفاجئة في أوقات عشوائية
-                          </p>
-                        </div>
-                        <Switch
-                          checked={settings.randomMode}
-                          onCheckedChange={(checked) =>
-                            updateSettings({ randomMode: checked })
-                          }
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-sm font-medium">
-                            كشف الحالة العاطفية
-                          </p>
-                          <p className="text-xs text-gray-500">
-                            تحليل نشاطك لإرسال إشعارات مناسبة
-                          </p>
-                        </div>
-                        <Switch
-                          checked={settings.emotionalDetection}
-                          onCheckedChange={(checked) =>
-                            updateSettings({ emotionalDetection: checked })
-                          }
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-sm font-medium">الوضع الليلي</p>
-                          <p className="text-xs text-gray-500">
-                            إشعارات خاصة بالليل بعد 12
-                          </p>
-                        </div>
-                        <Switch
-                          checked={settings.nightMode}
-                          onCheckedChange={(checked) =>
-                            updateSettings({ nightMode: checked })
-                          }
-                        />
-                      </div>
-                    </div>
-
-                    <Separator />
-
-                    {/* اختبار الإشعارات */}
-                    <div className="space-y-3">
-                      <h4 className="font-semibold text-sm">اختبار النظام</h4>
-                      <div className="grid grid-cols-2 gap-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={testNotification}
-                          className="text-purple-600 border-purple-300"
-                        >
-                          <LegacyIcon name="science" className="mr-1 text-sm" />
-                          اختبار إشعار
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => openBab("manual")}
-                          className="text-emerald-600 border-emerald-300"
-                        >
-                          <LegacyIcon name="door_open" className="mr-1 text-sm" />
-                          فتح الباب
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-
-            {/* تبويب الإحصائيات */}
-            <TabsContent value="analytics" className="space-y-6">
-              <div className="grid lg:grid-cols-2 gap-6">
-                {/* إحصائيات الاستخدام */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center gap-2">
-                      <LegacyIcon name="trending_up" className="text-emerald-600" />
-                      إحصائيات الاستخدام
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="text-center p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg">
-                        <div className="text-2xl font-bold text-emerald-600">
-                          {totalOpens}
-                        </div>
-                        <div className="text-sm text-emerald-700 dark:text-emerald-400">
-                          إجمالي الزيارات
-                        </div>
-                      </div>
-                      <div className="text-center p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                        <div className="text-2xl font-bold text-blue-600">
-                          {autoOpens}
-                        </div>
-                        <div className="text-sm text-blue-700 dark:text-blue-400">
-                          إشعارات تلقائية
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="space-y-3">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm">الزيارات اليدوية</span>
-                        <Badge variant="outline">{manualOpens}</Badge>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm">عبر الإشعارات</span>
-                        <Badge variant="outline">{notificationOpens}</Badge>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm">آخر زيارة</span>
-                        <Badge variant="outline">
-                          {lastOpened
-                            ? lastOpened.toLocaleDateString("ar-SA")
-                            : "لم تزر بعد"}
-                        </Badge>
-                      </div>
-                    </div>
-
-                    <Separator />
-
-                    <div className="space-y-2">
-                      <h4 className="font-semibold text-sm">تاريخ الاستخدام</h4>
-                      <div className="max-h-40 overflow-y-auto space-y-2">
-                        {getBabHistory()
-                          .slice(0, 10)
-                          .map((entry: any, index: number) => (
-                            <div
-                              key={index}
-                              className="flex justify-between items-center text-xs p-2 bg-gray-50 dark:bg-gray-800 rounded"
-                            >
-                              <span className="truncate flex-1 ml-2">
-                                {entry.message}
-                              </span>
-                              <span className="text-gray-500">
-                                {new Date(entry.timestamp).toLocaleDateString(
-                                  "ar-SA",
-                                )}
-                              </span>
-                            </div>
-                          ))}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* إحصائيات الإشعارات */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center gap-2">
-                      <LegacyIcon name="notifications" className="text-blue-600" />
-                      تاريخ الإشعارات
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="max-h-60 overflow-y-auto space-y-3">
-                      {getHistory()
-                        .slice(0, 15)
-                        .map((notification: any, index: number) => (
-                          <div
-                            key={index}
-                            className="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
-                          >
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="text-lg">
-                                {notification.icon === "auto_awesome"
-                                  ? "✨"
-                                  : "🔔"}
-                              </span>
-                              <span className="font-semibold text-sm">
-                                {notification.title}
-                              </span>
-                            </div>
-                            <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">
-                              {notification.message}
-                            </p>
-                            <div className="flex justify-between items-center">
-                              <Badge variant="secondary" className="text-xs">
-                                {notification.type}
-                              </Badge>
-                              <span className="text-xs text-gray-500">
-                                {new Date(
-                                  notification.timestamp,
-                                ).toLocaleDateString("ar-SA")}
-                              </span>
-                            </div>
-                          </div>
-                        ))}
-                    </div>
-
-                    <Button
-                      variant="destructive"
-                      size="sm"
-                      onClick={clearHistory}
-                      className="w-full"
-                    >
-                      <LegacyIcon name="delete" className="mr-2" />
-                      مسح تاريخ الإشعارات
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-
-            {/* تبويب المزاج */}
-            <TabsContent value="mood" className="space-y-6">
-              <div className="grid lg:grid-cols-2 gap-6">
-                {/* تحليل المزاج */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center gap-2">
-                      <LegacyIcon name="favorite" className="text-rose-600" />
-                      تحليل حالتك العاطفية
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="space-y-3">
-                      <h4 className="font-semibold text-sm">
-                        توزيع المشاعر - آخر 7 أيام
-                      </h4>
-                      <div className="space-y-2">
-                        {getMoodDistribution().map((item) => (
-                          <div
-                            key={item.mood}
-                            className="flex items-center justify-between"
-                          >
-                            <div className="flex items-center gap-2">
-                              <span className="text-lg">
-                                {getMoodEmoji(item.mood)}
-                              </span>
-                              <span className="text-sm">
-                                {getMoodLabel(item.mood)}
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <div className="w-20 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                                <div
-                                  className="h-full bg-gradient-to-r from-rose-400 to-purple-500 transition-all duration-500"
-                                  style={{ width: `${item.percentage}%` }}
-                                />
-                              </div>
-                              <span className="text-xs text-gray-500 w-8">
-                                {item.percentage}%
-                              </span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <Separator />
-
-                    <div className="text-center p-4 bg-gradient-to-r from-purple-50 to-rose-50 dark:from-purple-900/20 dark:to-rose-900/20 rounded-lg">
-                      <h4 className="font-semibold text-purple-700 dark:text-purple-400 mb-2">
-                        مزاجك السائد
-                      </h4>
-                      <div className="text-3xl mb-2">
-                        {getMoodEmoji(getMoodAnalytics().dominantMood)}
-                      </div>
-                      <p className="text-sm text-purple-600 dark:text-purple-500">
-                        {getMoodLabel(getMoodAnalytics().dominantMood)}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* نصائح وتوصيات */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-amiri flex items-center gap-2">
-                      <LegacyIcon name="lightbulb" className="text-emerald-600" />
-                      نصائح شخصية
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="space-y-3">
-                      {getMoodAnalytics().dominantMood === "sad" && (
-                        <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
-                          <h5 className="font-semibold text-blue-700 dark:text-blue-400 mb-2">
-                            💙 نصائح للحزن
-                          </h5>
-                          <ul className="text-sm text-blue-600 dark:text-blue-500 space-y-1">
-                            <li>• أكثر من الاستغفار والذكر</li>
-                            <li>• اقرأ سورة الضحى</li>
-                            <li>• تذكر أن الله معك</li>
-                          </ul>
-                        </div>
-                      )}
-
-                      {getMoodAnalytics().dominantMood === "happy" && (
-                        <div className="p-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border border-emerald-200 dark:border-emerald-800">
-                          <h5 className="font-semibold text-emerald-700 dark:text-emerald-400 mb-2">
-                            💚 نصائح للسعادة
-                          </h5>
-                          <ul className="text-sm text-emerald-600 dark:text-emerald-500 space-y-1">
-                            <li>• احمد الله على نعمه</li>
-                            <li>• شارك السعادة مع الآخرين</li>
-                            <li>• ادع لمن تحب</li>
-                          </ul>
-                        </div>
-                      )}
-
-                      <div className="p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-800">
-                        <h5 className="font-semibold text-purple-700 dark:text-purple-400 mb-2">
-                          🔮 توصية ذكية
-                        </h5>
-                        <p className="text-sm text-purple-600 dark:text-purple-500">
-                          بناءً على حالتك العاطفية، ننصحك بزيارة باب السماء
-                          {getMoodAnalytics().dominantMood === "sad"
-                            ? " للحصول على دعاء مواساة"
-                            : getMoodAnalytics().dominantMood === "happy"
-                              ? " لشكر الله على نعمه"
-                              : " للحصول على دعاء مناسب لحالتك"}
-                        </p>
-                      </div>
-                    </div>
-
-                    <Button
-                      onClick={() => openBab("manual")}
-                      className="w-full bg-gradient-to-r from-purple-500 to-rose-500 hover:from-purple-600 hover:to-rose-600"
-                    >
-                      <LegacyIcon name="door_open" className="mr-2" />
-                      ادخل باب السماء الآن
-                    </Button>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-
-            {/* تبويب الإعدادات المتقدمة */}
-            <TabsContent value="advanced" className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="font-amiri flex items-center gap-2">
-                    <LegacyIcon name="settings" className="text-red-600" />
-                    إعدادات متقدمة
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {/* استيراد وتصدير */}
-                    <div className="space-y-4">
-                      <h4 className="font-semibold">النسخ الاحتياطي</h4>
-                      <div className="space-y-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="w-full"
-                          onClick={() => {
-                            const data = {
-                              settings,
-                              history: getBabHistory(),
-                              moodHistory: getMoodAnalytics(),
-                            };
-                            const blob = new Blob(
-                              [JSON.stringify(data, null, 2)],
-                              { type: "application/json" },
-                            );
-                            const url = URL.createObjectURL(blob);
-                            const a = document.createElement("a");
-                            a.href = url;
-                            a.download = "bab-alsamaa-backup.json";
-                            a.click();
-                          }}
-                        >
-                          <LegacyIcon name="download" className="mr-2" />
-                          تصدير البيانات
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="w-full"
-                          onClick={() => {
-                            const input = document.createElement("input");
-                            input.type = "file";
-                            input.accept = ".json";
-                            input.onchange = (e) => {
-                              const file = (e.target as HTMLInputElement)
-                                .files?.[0];
-                              if (file) {
-                                const reader = new FileReader();
-                                reader.onload = (e) => {
-                                  try {
-                                    const data = JSON.parse(
-                                      e.target?.result as string,
-                                    );
-                                    if (data.settings)
-                                      updateSettings(data.settings);
-                                    alert("تم استيراد البيانات بنجاح");
-                                  } catch {
-                                    alert("خطأ في ملف البيانات");
-                                  }
-                                };
-                                reader.readAsText(file);
-                              }
-                            };
-                            input.click();
-                          }}
-                        >
-                          <LegacyIcon name="upload" className="mr-2" />
-                          استيراد البيانات
-                        </Button>
-                      </div>
-                    </div>
-
-                    {/* إعادة التعيين */}
-                    <div className="space-y-4">
-                      <h4 className="font-semibold text-red-600">
-                        إعادة التعيين
-                      </h4>
-                      <div className="space-y-2">
-                        <Button
-                          variant="destructive"
-                          size="sm"
-                          className="w-full"
-                          onClick={() => {
-                            if (confirm("هل أنت متأكد من مسح جميع البيانات؟")) {
-                              clearBabHistory();
-                              clearHistory();
-                              localStorage.removeItem("user-mood-history");
-                              alert("تم مسح جميع البيانات");
-                            }
-                          }}
-                        >
-                          <LegacyIcon name="delete_forever" className="mr-2" />
-                          مسح جميع البيانات
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="w-full border-red-300 text-red-600"
-                          onClick={() => {
-                            updateSettings({
-                              enabled: true,
-                              frequency: "moderate",
-                              quietHours: { start: "23:00", end: "06:00" },
-                              enabledTypes: [
-                                "motivation",
-                                "reminder",
-                                "comfort",
-                              ],
-                              randomMode: true,
-                              emotionalDetection: true,
-                              nightMode: true,
-                            });
-                            alert("تم إعادة تعيين الإعدادات للوضع الافتراضي");
-                          }}
-                        >
-                          <LegacyIcon name="restart_alt" className="mr-2" />
-                          إعادة تعيين الإعدادات
-                        </Button>
-                      </div>
+                    <div>
+                      <label htmlFor="quiet-end">إلى</label>
+                      <input
+                        id="quiet-end"
+                        type="time"
+                        className={styles.timeBox}
+                        value={customQuietEnd}
+                        onChange={(e) => setCustomQuietEnd(e.target.value)}
+                      />
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
-        </div>
+                  <button
+                    type="button"
+                    className={cn(styles.btn, styles.btnGold, styles.btnFull)}
+                    onClick={handleQuietHoursUpdate}
+                    data-quiet-saved={quietSaved ? "true" : undefined}
+                  >
+                    <LegacyIcon name={quietSaved ? "check_circle" : "schedule"} />
+                    {quietSaved ? "تم حفظ ساعات الهدوء" : "حفظ ساعات الهدوء"}
+                  </button>
+                </div>
+
+                <hr className={styles.rule} />
+
+                <h4 className={styles.sectionTitle}>أنواع الإشعارات المفعلة</h4>
+                <div className={styles.logList} style={{ maxHeight: "none" }}>
+                  {NOTIFICATION_TYPES.map((type) => (
+                    <div key={type.key} className={styles.typeRow}>
+                      <span>
+                        <LegacyIcon name={type.icon} />
+                        {type.label}
+                      </span>
+                      <Switch
+                        aria-label={type.label}
+                        checked={settings.enabledTypes.includes(type.key)}
+                        onCheckedChange={(checked) => {
+                          const types = checked
+                            ? [...settings.enabledTypes, type.key]
+                            : settings.enabledTypes.filter((t) => t !== type.key);
+                          updateSettings({ enabledTypes: types });
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section className={styles.card}>
+                <h3 className={styles.cardTitle}>
+                  <LegacyIcon name="psychology" />
+                  الذكاء العاطفي
+                </h3>
+
+                <div className={styles.typeRow} style={{ alignItems: "flex-start" }}>
+                  <div>
+                    <strong style={{ color: "var(--gold-200)", fontFamily: "var(--font-display)", fontSize: 15 }}>
+                      الوضع العشوائي
+                    </strong>
+                    <p style={{ margin: "2px 0 0", fontSize: 12.5, color: "var(--ink-mute)" }}>
+                      إشعارات مفاجئة في أوقات عشوائية
+                    </p>
+                  </div>
+                  <Switch
+                    aria-label="الوضع العشوائي"
+                    checked={settings.randomMode}
+                    onCheckedChange={(checked) => updateSettings({ randomMode: checked })}
+                  />
+                </div>
+
+                <div className={styles.typeRow} style={{ alignItems: "flex-start" }}>
+                  <div>
+                    <strong style={{ color: "var(--gold-200)", fontFamily: "var(--font-display)", fontSize: 15 }}>
+                      كشف الحالة العاطفية
+                    </strong>
+                    <p style={{ margin: "2px 0 0", fontSize: 12.5, color: "var(--ink-mute)" }}>
+                      تحليل نشاطك لإرسال إشعارات مناسبة
+                    </p>
+                  </div>
+                  <Switch
+                    aria-label="كشف الحالة العاطفية"
+                    checked={settings.emotionalDetection}
+                    onCheckedChange={(checked) => updateSettings({ emotionalDetection: checked })}
+                  />
+                </div>
+
+                <div className={styles.typeRow} style={{ alignItems: "flex-start" }}>
+                  <div>
+                    <strong style={{ color: "var(--gold-200)", fontFamily: "var(--font-display)", fontSize: 15 }}>
+                      الوضع الليلي
+                    </strong>
+                    <p style={{ margin: "2px 0 0", fontSize: 12.5, color: "var(--ink-mute)" }}>
+                      إشعارات خاصة بالليل بعد منتصف الليل
+                    </p>
+                  </div>
+                  <Switch
+                    aria-label="الوضع الليلي"
+                    checked={settings.nightMode}
+                    onCheckedChange={(checked) => updateSettings({ nightMode: checked })}
+                  />
+                </div>
+
+                <hr className={styles.rule} />
+
+                <h4 className={styles.sectionTitle}>اختبار النظام</h4>
+                <div className={styles.btnRow}>
+                  <button type="button" className={styles.btn} onClick={testNotification}>
+                    <LegacyIcon name="science" />
+                    اختبار إشعار
+                  </button>
+                  <button type="button" className={styles.btn} onClick={() => openBab("manual")}>
+                    <LegacyIcon name="door_open" />
+                    فتح الباب
+                  </button>
+                </div>
+              </section>
+            </div>
+          </TabsContent>
+
+          {/* ---- Analytics ---- */}
+          <TabsContent value="analytics" className={styles.tabBody}>
+            <div className={styles.twoCol}>
+              <section className={styles.card}>
+                <h3 className={styles.cardTitle}>
+                  <LegacyIcon name="trending_up" />
+                  إحصائيات الاستخدام
+                </h3>
+
+                <div className={styles.statGrid}>
+                  <div className={styles.statBox}>
+                    <strong>{totalOpens}</strong>
+                    <span>إجمالي الزيارات</span>
+                  </div>
+                  <div className={styles.statBox}>
+                    <strong>{autoOpens}</strong>
+                    <span>إشعارات تلقائية</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div className={styles.statRow}>
+                    <span>الزيارات اليدوية</span>
+                    <span className={styles.badge}>{manualOpens}</span>
+                  </div>
+                  <div className={styles.statRow}>
+                    <span>عبر الإشعارات</span>
+                    <span className={styles.badge}>{notificationOpens}</span>
+                  </div>
+                  <div className={styles.statRow}>
+                    <span>آخر زيارة</span>
+                    <span className={styles.badge}>
+                      {lastOpened ? lastOpened.toLocaleDateString("ar-SA") : "لم تزر بعد"}
+                    </span>
+                  </div>
+                </div>
+
+                <hr className={styles.rule} />
+
+                <h4 className={styles.sectionTitle}>تاريخ الاستخدام</h4>
+                {babHistory.length > 0 ? (
+                  <div className={styles.logList}>
+                    {babHistory.slice(0, 10).map((entry, index) => (
+                      <div key={`${entry.timestamp}-${index}`} className={styles.logItem}>
+                        <div className={styles.logItemMain}>
+                          <strong>
+                            <LegacyIcon name="format_quote" />
+                            <span className="truncate">{entry.message || "زيارة للباب"}</span>
+                          </strong>
+                        </div>
+                        <time dateTime={entry.timestamp}>
+                          {new Date(entry.timestamp).toLocaleDateString("ar-SA")}
+                        </time>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className={styles.emptyLog}>لا توجد زيارات مسجّلة بعد — افتح الباب لتبدأ.</div>
+                )}
+              </section>
+
+              <section className={styles.card}>
+                <h3 className={styles.cardTitle}>
+                  <LegacyIcon name="notifications" />
+                  تاريخ الإشعارات
+                </h3>
+
+                {notificationHistory.length > 0 ? (
+                  <div className={styles.logList}>
+                    {notificationHistory.slice(0, 15).map((notification, index) => (
+                      <div key={`${notification.timestamp}-${index}`} className={styles.logItem}>
+                        <div className={styles.logItemMain}>
+                          <strong>
+                            <LegacyIcon name="notifications_active" />
+                            {notification.title}
+                          </strong>
+                          <p>{notification.message}</p>
+                          <time dateTime={notification.timestamp}>
+                            {new Date(notification.timestamp).toLocaleDateString("ar-SA")}
+                          </time>
+                        </div>
+                        <div className={styles.logMeta}>
+                          <span className={styles.badge}>{typeLabel(notification.type)}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className={styles.emptyLog}>لم تُرسل إشعارات بعد — جرّب «اختبار إشعار».</div>
+                )}
+
+                <button
+                  type="button"
+                  className={cn(styles.btn, styles.btnDanger, styles.btnFull)}
+                  onClick={clearHistory}
+                  disabled={notificationHistory.length === 0}
+                >
+                  <LegacyIcon name="delete" />
+                  مسح تاريخ الإشعارات
+                </button>
+              </section>
+            </div>
+          </TabsContent>
+
+          {/* ---- Mood ---- */}
+          <TabsContent value="mood" className={styles.tabBody}>
+            <div className={styles.twoCol}>
+              <section className={styles.card}>
+                <h3 className={styles.cardTitle}>
+                  <LegacyIcon name="favorite" />
+                  تحليل حالتك العاطفية
+                </h3>
+
+                <h4 className={styles.sectionTitle}>توزيع المشاعر — آخر 7 أيام</h4>
+                {moodDistribution.length > 0 ? (
+                  <div>
+                    {moodDistribution.map((item) => (
+                      <div key={item.mood} className={styles.moodRow}>
+                        <span className={styles.moodName}>
+                          <LegacyIcon name={moodIcon(item.mood)} />
+                          {getMoodLabel(item.mood)}
+                        </span>
+                        <div className={styles.moodTrack} role="presentation">
+                          <div className={styles.moodFill} style={{ width: `${item.percentage}%` }} />
+                        </div>
+                        <span className={styles.moodPct}>{item.percentage}%</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className={styles.emptyLog}>
+                    لا توجد قراءات مزاج في آخر 7 أيام — تُسجَّل تلقائيًا من تفاعلك مع باب السماء.
+                  </div>
+                )}
+
+                <hr className={styles.rule} />
+
+                <div className={styles.dominant}>
+                  <h4>مزاجك السائد</h4>
+                  <strong>{getMoodLabel(moodAnalytics.dominantMood)}</strong>
+                  <p>محسوب من قراءات الأيام السبعة الماضية</p>
+                </div>
+              </section>
+
+              <section className={styles.card}>
+                <h3 className={styles.cardTitle}>
+                  <LegacyIcon name="lightbulb" />
+                  نصائح شخصية
+                </h3>
+
+                {moodAnalytics.dominantMood === "sad" && (
+                  <div className={styles.tip}>
+                    <h5>
+                      <LegacyIcon name="favorite" />
+                      نصائح للحزن
+                    </h5>
+                    <ul>
+                      <li>• أكثر من الاستغفار والذكر</li>
+                      <li>• اقرأ سورة الضحى</li>
+                      <li>• تذكّر أن الله معك</li>
+                    </ul>
+                  </div>
+                )}
+
+                {moodAnalytics.dominantMood === "happy" && (
+                  <div className={styles.tip}>
+                    <h5>
+                      <LegacyIcon name="star" />
+                      نصائح للسعادة
+                    </h5>
+                    <ul>
+                      <li>• احمد الله على نعمه</li>
+                      <li>• شارك السعادة مع الآخرين</li>
+                      <li>• ادعُ لمن تحب</li>
+                    </ul>
+                  </div>
+                )}
+
+                <div className={styles.tip}>
+                  <h5>
+                    <LegacyIcon name="auto_awesome" />
+                    توصية
+                  </h5>
+                  <p>
+                    بناءً على حالتك العاطفية، ننصحك بزيارة باب السماء
+                    {moodAnalytics.dominantMood === "sad"
+                      ? " للحصول على دعاء مواساة"
+                      : moodAnalytics.dominantMood === "happy"
+                        ? " لشكر الله على نعمه"
+                        : " للحصول على دعاء مناسب لحالتك"}
+                    .
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  className={cn(styles.btn, styles.btnGold, styles.btnFull)}
+                  onClick={() => openBab("manual")}
+                >
+                  <LegacyIcon name="door_open" />
+                  ادخل باب السماء الآن
+                </button>
+              </section>
+            </div>
+          </TabsContent>
+
+          {/* ---- Advanced ---- */}
+          <TabsContent value="advanced" className={styles.tabBody}>
+            <div className={styles.twoCol}>
+              <section className={styles.card}>
+                <h3 className={styles.cardTitle}>
+                  <LegacyIcon name="download" />
+                  النسخ الاحتياطي
+                </h3>
+                <p className={styles.tagline} style={{ margin: 0, fontSize: 14, fontFamily: "var(--font-ui)", color: "var(--ink-soft)" }}>
+                  صدِّر إعداداتك وسجلّك في ملف JSON، أو استعده من نسخة سابقة.
+                </p>
+                <div className={styles.btnRow}>
+                  <button type="button" className={styles.btn} onClick={handleExport}>
+                    <LegacyIcon name="download" />
+                    تصدير البيانات
+                  </button>
+                  <button type="button" className={styles.btn} onClick={handleImport}>
+                    <LegacyIcon name="upload" />
+                    استيراد البيانات
+                  </button>
+                </div>
+                {backupNote && (
+                  <p className={styles.notice} role="status" style={backupNote.ok ? { borderColor: "rgba(127,224,168,0.4)", color: "#c9f2da", background: "rgba(10,50,34,0.5)" } : undefined}>
+                    {backupNote.text}
+                  </p>
+                )}
+              </section>
+
+              <section className={styles.card}>
+                <h3 className={styles.cardTitle}>
+                  <LegacyIcon name="restart_alt" />
+                  إعادة التعيين
+                </h3>
+                <p className={styles.tagline} style={{ margin: 0, fontSize: 14, fontFamily: "var(--font-ui)", color: "var(--ink-soft)" }}>
+                  مسح سجل الزيارات والإشعارات والمزاج، أو إعادة الإعدادات إلى الوضع الافتراضي.
+                </p>
+                <div className={styles.btnRow}>
+                  <button type="button" className={cn(styles.btn, styles.btnGold)} onClick={handleResetSettings}>
+                    <LegacyIcon name="restart_alt" />
+                    إعادة تعيين الإعدادات
+                  </button>
+                  <button type="button" className={cn(styles.btn, styles.btnDanger)} onClick={handleResetAll}>
+                    <LegacyIcon name="delete_forever" />
+                    مسح جميع البيانات
+                  </button>
+                </div>
+                {resetNote && (
+                  <p className={styles.notice} role="status" style={{ borderColor: "rgba(127,224,168,0.4)", color: "#c9f2da", background: "rgba(10,50,34,0.5)" }}>
+                    {resetNote}
+                  </p>
+                )}
+              </section>
+            </div>
+          </TabsContent>
+        </Tabs>
       </div>
-    </div>
+    </main>
   );
 }

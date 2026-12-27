@@ -680,6 +680,11 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
       "The English is a local development sample translation, not a governed edition; the governed editions are only available on the Quran route.",
     ),
   arabicOnly(
+    "/bab-alsamaa-settings",
+    "The Bab Al-Samaa settings page is entirely Arabic: notification settings, history labels, mood names and tips are authored in Arabic; the only Latin text is device locale dates and the exported JSON keys.",
+    ["client/src/pages/BabAlsamaaSettingsPage.tsx", "client/src/services/spiritualNotifications.ts"],
+  ),
+  arabicOnly(
     "/prayer-guide",
     "PrayerGuide renders the governed legacy step dataset, its Arabic descriptions and its pending-review notes in Arabic; the only Latin text is the repository provenance identifier, which is not translated knowledge.",
     [

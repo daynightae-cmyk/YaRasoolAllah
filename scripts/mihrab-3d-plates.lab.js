@@ -1189,6 +1189,111 @@ function buildFamilyCamp(scene) {
   return { camera, bloom: 0.5 };
 }
 
+function buildHeavensGate(scene) {
+  // «باب السماء» — a tall pointed stone arch holding two golden doors swung
+  // open on a flood of warm light; stars above, rays fanning out, a lit path
+  // on the floor. No text, no figures.
+  gradientSky(scene, 0x050f1c, 0x123a34, 0.18, 28);
+  scene.fog = new THREE.FogExp2(0x081d1a, 0.014);
+  starField(scene, 512, 520, 76, 0xfff1cf);
+
+  const stone = std(0x4e6357, { roughness: 0.84 });
+  const stoneDark = std(0x33443c, { roughness: 0.88 });
+  const gold = std(0xdcae4a, { metalness: 0.95, roughness: 0.26 });
+  const goldDark = std(0xa67d33, { metalness: 0.9, roughness: 0.34 });
+  const floorMat = std(0x263c34, { roughness: 0.9 });
+
+  // floor + perspective path
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.set(0, 0, 4);
+  scene.add(floor);
+  const path = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.2, 15),
+    new THREE.MeshBasicMaterial({
+      map: radialTexture("rgba(255,220,150,0.5)", "rgba(255,180,90,0.14)"),
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+  );
+  path.rotation.x = -Math.PI / 2;
+  path.position.set(0, 0.02, 4.5);
+  scene.add(path);
+
+  // two low stone steps leading to the threshold
+  addBox(scene, stoneDark, 11.4, 0.32, 1.6, 0, 0.16, 1.4);
+  addBox(scene, stone, 9.8, 0.3, 1.2, 0, 0.42, 0.7);
+  addBox(scene, goldDark, 6.2, 0.05, 0.08, 0, 0.6, 0.2);
+
+  // the glowing threshold behind the doors (light of the gate)
+  const innerGlow = new THREE.Mesh(
+    new THREE.PlaneGeometry(6.6, 9.8),
+    new THREE.MeshBasicMaterial({
+      map: radialTexture("rgba(255,244,214,0.95)", "rgba(255,186,96,0.42)", 0.36),
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+  );
+  innerGlow.position.set(0, 4.9, -1.7);
+  scene.add(innerGlow);
+
+  // the stone arch (outer frame) with a raised gold trim band
+  const arch = archFrame(stone, 10.4, 12.4, 0.9, 1.6);
+  arch.position.set(0, 0, 0);
+  scene.add(arch);
+  const trim = archFrame(gold, 10.6, 12.6, 0.12, 0.12);
+  trim.position.set(0, 0, 1.62);
+  scene.add(trim);
+
+  // two door leaves swung open toward the viewer (hinged on the jambs)
+  for (const side of [-1, 1]) {
+    const leaf = new THREE.Group();
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(3.5, 9.6, 0.24), goldDark);
+    slab.position.set(side * 1.75, 4.8, 0);
+    leaf.add(slab);
+    const inner = new THREE.Mesh(new THREE.BoxGeometry(2.9, 9.0, 0.1), gold);
+    inner.position.set(side * 1.75, 4.8, 0.17);
+    leaf.add(inner);
+    // panel studs (two columns of brass bosses)
+    for (let r = 0; r < 4; r += 1) {
+      for (let c = 0; c < 2; c += 1) {
+        const boss = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), goldDark);
+        boss.position.set(side * (1.05 + c * 1.4), 1.6 + r * 2.1, 0.23);
+        leaf.add(boss);
+      }
+    }
+    leaf.position.set(side * 4.2, 0, 1.0);
+    leaf.rotation.y = side * -0.92;
+    scene.add(leaf);
+  }
+
+  // a lamp on either side of the gate, standing clear of the swung leaves
+  lantern(scene, -6.9, 4.6, 7.4, 1.3, 0xffc06a, 0.8);
+  lantern(scene, 6.9, 4.6, 7.4, 1.3, 0xffc06a, 0.8);
+
+  // carved band along the arch top (stone + gold keystone accent)
+  addBox(scene, stoneDark, 12.6, 0.5, 1.9, 0, 13.0, 0.8);
+  addBox(scene, gold, 12.8, 0.08, 0.1, 0, 12.98, 1.79);
+
+  scene.add(new THREE.AmbientLight(0x2c4a42, 0.8));
+  const gateLight = new THREE.PointLight(0xffd08a, 70, 40, 2);
+  gateLight.position.set(0, 5.2, -0.6);
+  scene.add(gateLight);
+  const key = new THREE.DirectionalLight(0xc8e6d8, 1.35);
+  key.position.set(-9, 14, 22);
+  scene.add(key);
+  const front = new THREE.PointLight(0xffc27a, 26, 30, 2);
+  front.position.set(0, 3.4, 12);
+  scene.add(front);
+
+  const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 240);
+  camera.position.set(0, 4.2, 27.5);
+  camera.lookAt(0, 5.4, 0);
+  return { camera, bloom: 0.42 };
+}
+
 const BUILDERS = {
   "hub-verse-scroll": buildVerseScroll,
   "fortress-city": buildFortressCity,
@@ -1198,6 +1303,7 @@ const BUILDERS = {
   "calendar-hero": buildCalendarHero,
   "family-camp": buildFamilyCamp,
   "dawn-verse": buildDawnVerse,
+  "heavens-gate": buildHeavensGate,
 };
 
 window.__plateNames = Object.keys(BUILDERS);

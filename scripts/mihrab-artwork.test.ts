@@ -146,6 +146,21 @@ describe("Mihrab painted plates — component contract", () => {
     assert.equal(page.includes("from-emerald-50 via-white to-blue-50"), false, "legacy gradient shell removed");
   });
 
+  it("opens /bab-alsamaa-settings on its heavens-gate plate inside the visual shell", () => {
+    const page = read("client/src/pages/BabAlsamaaSettingsPage.tsx");
+    const cssPath = "client/src/visual-golden/pages/BabAlsamaaSettingsPage.module.css";
+    assert.ok(existsSync(join(repoRoot, cssPath)), "bab-alsamaa skin css missing");
+    const css = read(cssPath);
+    assert.ok(page.includes('<MihrabPlate name="heavens-gate"'), "bab-alsamaa hero plate");
+    assert.match(page, /import styles from "@\/visual-golden\/pages\/BabAlsamaaSettingsPage\.module\.css";/);
+    assert.match(css, /:global\(\.mh-plate\)\s*\{[^}]*position:\s*absolute/s);
+    // the legacy purple/indigo Tailwind shell and the old AppLayout wrapper are gone
+    assert.equal(page.includes("from-purple-50 via-white to-blue-50"), false, "legacy gradient shell removed");
+    const app = read("client/src/App.tsx");
+    const at = app.indexOf('path="/bab-alsamaa-settings"');
+    assert.match(app.slice(at, at + 260), /<VisualRoute>/, "route renders in VisualRoute");
+  });
+
   it("opens /relationships on its desert-camp scene plate", () => {
     const page = read("client/src/visual-golden/pages/RelationshipsPage.tsx");
     const css = read("client/src/visual-golden/pages/RelationshipsPage.module.css");

@@ -53,11 +53,18 @@ test("work and chapter deep links inherit the canonical visual shell", () => {
   assert.equal(isCanonicalVisualPath("/who-is-muhammad/family-and-personal-character"), true);
 });
 
-test("dashboard and notification settings remain intentional AppLayout exceptions", () => {
+test("dashboard remains an intentional AppLayout exception; bab-alsamaa-settings moved to the shell", () => {
   for (const path of INTENTIONAL_APP_LAYOUT_PATHS) {
     assert.equal(isIntentionalAppLayoutPath(path), true);
     assert.equal(isCanonicalVisualPath(path), false, `${path} must not be double-shelled`);
   }
+  assert.equal(isIntentionalAppLayoutPath("/bab-alsamaa-settings"), false, "moved to VisualRoute");
+  assert.equal(isCanonicalVisualPath("/bab-alsamaa-settings"), true, "bab-alsamaa-settings uses the visual shell");
+  const app = read("client/src/App.tsx");
+  const at = app.indexOf('path="/bab-alsamaa-settings"');
+  const route = app.slice(at, at + 260);
+  assert.match(route, /<VisualRoute>/, "the route renders inside VisualRoute");
+  assert.equal(route.includes("<AppLayout>"), false, "the legacy AppLayout wrapper is gone");
 });
 
 test("canonical visual paths and AppLayout exceptions do not overlap", () => {

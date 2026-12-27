@@ -65,6 +65,7 @@ export const CANONICAL_VISUAL_PATHS = [
   "/prophetic-day",
   "/24-hours",
   "/daily-verse",
+  "/bab-alsamaa-settings",
   "/prayer-guide",
   "/islamic-knowledge",
   "/five-pillars",
@@ -85,11 +86,9 @@ export const CANONICAL_VISUAL_PREFIXES = [
   "/who-is-muhammad/",
 ] as const;
 
-/** Routes that keep the legacy AppLayout by design, not by neglect. */
-export const INTENTIONAL_APP_LAYOUT_PATHS = [
-  "/dashboard",
-  "/bab-alsamaa-settings",
-] as const;
+/** Routes that keep the legacy AppLayout by design, not by neglect.
+    /bab-alsamaa-settings moved to the canonical visual shell (2026-12-27). */
+export const INTENTIONAL_APP_LAYOUT_PATHS = ["/dashboard"] as const;
 
 /**
  * Public destinations that render outside the visual shell but are still

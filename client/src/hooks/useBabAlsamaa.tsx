@@ -66,6 +66,10 @@ export function BabAlsamaaProvider({ children }: BabAlsamaaProviderProps) {
     analytics[triggeredBy] = (analytics[triggeredBy] || 0) + 1;
     analytics.lastOpened = new Date().toISOString();
     localStorage.setItem("bab-alsamaa-analytics", JSON.stringify(analytics));
+    // Let mounted listeners (the settings page) refresh immediately.
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("bab-alsamaa-analytics-updated"));
+    }
   };
 
   const closeBab = () => {
@@ -127,9 +131,13 @@ export function useBabAlsamaaAnalytics() {
 
     loadAnalytics();
 
-    // تحديث الإحصائيات كل دقيقة
+    // تحديث الإحصائيات كل دقيقة + فورًا عند فتح الباب
     const interval = setInterval(loadAnalytics, 60000);
-    return () => clearInterval(interval);
+    window.addEventListener("bab-alsamaa-analytics-updated", loadAnalytics);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("bab-alsamaa-analytics-updated", loadAnalytics);
+    };
   }, []);
 
   return {
@@ -148,6 +156,9 @@ export function useBabAlsamaaAnalytics() {
       localStorage.removeItem("bab-alsamaa-history");
       localStorage.removeItem("bab-alsamaa-analytics");
       setAnalytics({});
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("bab-alsamaa-analytics-updated"));
+      }
     },
   };
 }

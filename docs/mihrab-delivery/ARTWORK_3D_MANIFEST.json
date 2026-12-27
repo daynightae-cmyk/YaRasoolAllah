@@ -74,6 +74,15 @@
       "sha256": "a04175370160f8cbf2380e9c2c8c973d3063e862133fc8a93d5e84220e28746c",
       "renderer": "WebKit WebGL",
       "webgl": true
+    },
+    "heavens-gate": {
+      "out": "client/public/visual-golden/art/mihrab/heavens-gate.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 21286,
+      "sha256": "6a73de5b1296cdb5c37e9a0202a7a1d9d9f2b82e22e4a377dd788338434b23fd",
+      "renderer": "WebKit WebGL",
+      "webgl": true
     }
   }
 }

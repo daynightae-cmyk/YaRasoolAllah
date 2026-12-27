@@ -428,3 +428,53 @@ slate text). Rebuilt its whole surface, logic untouched:
   multilingual-closure + public-shell-routes 52/52.
 - **Gates:** `npx tsc --noEmit` 0; eslint 0 on `DailyVersePage.tsx`;
   mihrab suite 169/169; `npm run test:p0` 1485/1485; `npm run build` exit 0.
+
+## Update 2026-12-28 — /bab-alsamaa-settings rebuilt on the house identity and moved into the visual shell
+
+A sweep of the last unvisited routes (/daily-reminders, /digital-tasbih,
+/audio, /24-hours, /sunnah, /character, /islamic-ai-management,
+/al-mufti-al-mubeen, /bab-alsamaa-settings, /access, /login, /home) left
+exactly one page on the legacy template: «إعدادات باب السماء» was still the
+purple/indigo Tailwind card layout and still rendered inside the old
+`AppLayout` instead of the institutional shell.
+
+- **New 3D plate `heavens-gate`** (`buildHeavensGate`): a pointed stone arch
+  with a gold trim band and carved lintel, two brass-studded golden leaves
+  swung open on a warm flood of light, a lit threshold with low steps, a lamp
+  on either side and a star field above — no text, no figures. 1600x900, WebP,
+  recorded in `ARTWORK_3D_MANIFEST.json` (9 plates now).
+- **New skin** `client/src/visual-golden/pages/BabAlsamaaSettingsPage.module.css`:
+  emerald night panels, gold-edged cards, Aref Ruqaa display type, re-skinned
+  tabs, selects, time inputs, switches (gold pill when on / dark when off, RTL
+  slide), mood bars and dominant-mood panel; 2-col -> 1-col at 1080 px, phone
+  tab grid 2x2.
+- **Page rewrite (markup + UX only):** every hook and contract kept —
+  `useBabAlsamaa` toggle (real Notification permission flow, with an inline
+  notice when the browser denies instead of `alert`), frequency + quiet-hours
+  save, notification-type switches, random / emotional / night mode switches,
+  notification test + open-gate, analytics (visits by source, last visit,
+  usage history, notification history, clear), mood distribution + tips +
+  open-gate recommendation, JSON export/import backup, reset settings, clear
+  all data (inline status notes instead of `alert`/`confirm`; all data
+  clearing now also keeps the notification settings in sync).
+- **Shell move:** `/bab-alsamaa-settings` is now a canonical visual path
+  (`public-shell.ts`), the route renders inside `VisualRoute` in `App.tsx`,
+  and `INTENTIONAL_APP_LAYOUT_PATHS` keeps only `/dashboard`. Contract test
+  `public-shell-routes.test.ts` updated (11/11 with sitemap contract).
+- **Live refresh:** `useBabAlsamaa` now dispatches
+  `bab-alsamaa-analytics-updated` on `openBab` / `clearHistory` and the
+  analytics hook listens for it plus a 60 s poll, so the hero counters and
+  history update immediately after opening the gate or clearing data
+  (verified: manualOpens 0 -> 1 without reload).
+- **Verified in the running app** (Playwright, dev 3039): plate loads, 0 px
+  overflow at 1440 / 768 / 390, all four tabs render (notifications,
+  analytics, mood, advanced), open-gate persists analytics + lastOpened,
+  quiet hours save to `spiritual-notifications-settings`, reset restores
+  23:00–06:00, no console errors.
+- **Contract:** `mihrab-artwork.test.ts` gains a `/bab-alsamaa-settings` guard
+  (plate + skin + `:global(.mh-plate)` reset + legacy shell absent +
+  VisualRoute); suite 170/170.
+- **Gates:** `npx tsc --noEmit` 0; eslint 0 on `BabAlsamaaSettingsPage.tsx`
+  and `useBabAlsamaa.tsx`; mihrab suite 170/170;
+  `public-shell-routes` + `sitemap-contract` 11/11; `npm run test:p0`
+  1485/1485; `npm run build` exit 0.
