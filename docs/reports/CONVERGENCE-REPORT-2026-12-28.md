@@ -4,7 +4,9 @@
 - Repository: `https://github.com/daynightae-cmyk/YaRasoolAllah.git`
 - Canonical checkout: `K:/Knoux Projects/YaRasoolAllah/Base` (branch `main`)
 - Baseline at start of convergence pass: `b1e3ff91a708354efb3015854caf5a18eb56745c`
-- Final `main` = `origin/main` = `1c860ae3f01574b9d2e0aef23d2284abc28f9b00` (re-fetched and compared after push)
+- Verified code commit: `1c860ae3f01574b9d2e0aef23d2284abc28f9b00` — Quality Gates `52334648835` success, Visual Golden Verify `52334648703` success.
+- This report was first committed as `98916446f466e16f9ff781cffef5c8b94c3c47a1` (docs only) — Quality Gates `52336248688` success, Visual Golden Verify `52336248699` success.
+- `LOCAL_MAIN_SHA == ORIGIN_MAIN_SHA` was re-fetched and compared after every push; any later docs-only commit on this file does not change the verified code state.
 - Status labels below: **VERIFIED** / **PARTIALLY VERIFIED** / **BLOCKED** / **NOT VERIFIED**.
 
 ## 1. What changed in this pass (gate restoration only, no product features)
@@ -21,11 +23,13 @@ No new feature, UI/UX redesign, refactor, experiment, branch, worktree, dependen
 
 ## 2. Authoritative branch verification — VERIFIED
 
-- `git rev-parse HEAD origin/main` → both `1c860ae3f01574b9d2e0aef23d2284abc28f9b00`.
-- `git log --oneline origin/main..HEAD` → empty (after push).
+- `git rev-parse HEAD origin/main` → equal after every push (verified for `1c860ae3` and `98916446`); `git log --oneline origin/main..HEAD` → empty.
 - Required status checks (`quality`, `verify`) on `1c860ae3`:
   - Quality Gates run `52334648835` — **success**
   - Visual Golden Verify run `52334648703` — **success**
+- Required status checks on the docs-only report commit `98916446`:
+  - Quality Gates run `52336248688` — **success**
+  - Visual Golden Verify run `52336248699` — **success**
 - Deploy Production run `52335468681` — **success** but deploy steps **skipped** (no Vercel credentials in CI); production deployment is therefore **NOT VERIFIED** by this pass.
 
 ## 3. Local verification evidence (on `1c860ae3` working tree)
@@ -56,7 +60,7 @@ Local-only lint note: `npm run lint` in this checkout reports 241 errors, all in
 
 ### 4.2 Worktrees
 
-- `K:/Knoux Projects/YaRasoolAllah/Base` — `main` @ `1c860ae3`.
+- `K:/Knoux Projects/YaRasoolAllah/Base` — `main` @ verified code commit `1c860ae3` (plus docs-only report commits).
 - `K:/Knoux Projects/YaRasoolAllah/_worktrees/main-verification-20261213` — clean, branch `feat/seerah-universe-p03-scene-manifest-20261215` @ `642ea30f` (2 commits, content verified in `main` via #167). **Safe-to-remove candidate, NOT removed** (requires owner approval).
 
 ### 4.3 Stashes, extra refs, tags
@@ -98,6 +102,6 @@ Local-only lint note: `npm run lint` in this checkout reports 241 errors, all in
 
 ## 7. Conclusion
 
-Repository convergence is **VERIFIED**: one canonical checkout on `main`, `LOCAL_MAIN_SHA == ORIGIN_MAIN_SHA == 1c860ae3`, both required CI checks green on `main`, every branch/worktree/PR accounted for, no unique work lost, nothing destructively cleaned.
+Repository convergence is **VERIFIED**: one canonical checkout on `main`, `LOCAL_MAIN_SHA == ORIGIN_MAIN_SHA` (verified code commit `1c860ae3`, plus docs-only report commits), both required CI checks green on `main`, every branch/worktree/PR accounted for, no unique work lost, nothing destructively cleaned.
 
 Development remains **STOPPED** until the owner reviews this report and explicitly authorizes resumption.
