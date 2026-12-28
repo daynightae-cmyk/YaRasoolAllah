@@ -411,10 +411,22 @@ function useLeafFit(enabled: boolean, textSignature: string) {
       if (paper) observer.observe(paper);
     }
 
+    // The surah unfold animates the mushaf with a transform, and
+    // getBoundingClientRect reports transformed rects. A fit measured while
+    // that entrance is running settles on the scaled leaf and leaves the real
+    // page a few pixels overfull once the transform clears, so re-measure when
+    // the entrance animation ends.
+    const mushaf = box.closest('[data-visual="quran-mushaf"]') as HTMLElement | null;
+    const onAnimationEnd = (event: AnimationEvent) => {
+      if (event.target === mushaf) run();
+    };
+    mushaf?.addEventListener("animationend", onAnimationEnd);
+
     return () => {
       cancelled = true;
       if (raf) cancelAnimationFrame(raf);
       observer?.disconnect();
+      mushaf?.removeEventListener("animationend", onAnimationEnd);
     };
   }, [enabled, textSignature]);
 

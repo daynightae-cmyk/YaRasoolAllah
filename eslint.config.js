@@ -74,6 +74,7 @@ export default tseslint.config(
       "scripts/witness-eye/**/*.mjs",
       "scripts/mihrab-visual-compare.mjs",
       "scripts/mihrab-audit.mjs",
+      "scripts/mihrab-3d-plates.mjs",
       "scripts/verify-arrival-spa.mjs",
       "scripts/verify-splash-timing.mjs",
     ],

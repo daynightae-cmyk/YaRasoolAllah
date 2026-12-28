@@ -307,7 +307,9 @@ try {
       await waitFor(session, 'document.querySelector("[data-home-workspace]")?.getAttribute("data-deck") === "home"', `${item.name} Home deck restore`);
       const geometry = await evaluate(session, `(() => {
         const shell = document.querySelector(".vg-shell");
-        const header = shell?.querySelector("header");
+        // The sidebar carries its own <header> logo area inside <aside>, so
+        // the shell header must be selected outside the drawer.
+        const header = [...(shell?.querySelectorAll("header") ?? [])].find((candidate) => !candidate.closest("aside"));
         const search = header?.querySelectorAll("button")[1];
         const hero = shell?.querySelector("main section");
         const copy = hero?.querySelector("h1")?.parentElement;
