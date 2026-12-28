@@ -2274,3 +2274,39 @@ footer.progress b { color: var(--text-gold); font-weight: 700; }
   .page.page.page .player .audioPlay:hover:not(:disabled),
   .reader .sheetNavButton:hover:not(:disabled) { transform: none; }
 }
+
+/* Native selects inside the night chamber: Windows/Chromium paint the OS
+   dropdown white regardless of the translucent background, so the study-tab
+   translation pickers read as raw browser widgets. Take the control over:
+   dark fill, gold border, a small gold chevron on the inline end, and
+   dark option list colours. Applies to every select on the page. */
+.page select {
+  appearance: none;
+  -webkit-appearance: none;
+  color-scheme: dark;
+  background-color: rgba(2, 17, 15, 0.92);
+  color: var(--text-primary);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md, 12px);
+  padding-inline-end: 2rem;
+  padding-inline-start: 0.7rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e8c547' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 0.65rem center;
+  background-size: 10px 6px;
+  cursor: pointer;
+}
+.page select option {
+  background-color: #04120f;
+  color: #f6efdc;
+}
+.page select:focus-visible {
+  outline: 2px solid var(--accent-gold-soft, #f0d78c);
+  outline-offset: 2px;
+}
+/* The gold pill variants already draw their own frame. */
+.page .translationSelect select {
+  border-color: transparent;
+  background-position: left 0.5rem center;
+  padding-inline-end: 1.7rem;
+}

@@ -515,3 +515,39 @@ found one real layout defect and two motion opportunities.
   56/56.
 - **Gates:** `npx tsc --noEmit` 0; eslint 0 on `SeerahPage.tsx` and
   `QuranMushafBook.tsx`; `npm run test:p0` 1485/1485; `npm run build` exit 0.
+
+## Update 2026-12-28 (3) — deeper detail pass: /mihrab/hifz stage, /quran study tools, companion parking
+
+Three measured defects found and fixed in the long-form sections, plus the
+reader chrome polish.
+
+- **`/mihrab/hifz` — the first lantern hid behind the session card.** The
+  session card overlays the inline-start side of the stage (`position:
+  absolute`, `width: min(350px, 32%)`), but the lantern row was centred across
+  the full stage width. Measured overlap at 1440 / 1280 / 1181 px. Fix: at
+  `min-width: 1181px` the stage reserves the card column
+  (`padding-inline-start: calc(min(350px, 32%) + clamp(16px, 2.4vw, 34px) + 8px)`).
+  Verified: 0 overlaps at 1440 / 1280 / 1181, 0 px horizontal overflow.
+- **`/mihrab/hifz` — on phones the «خطة جلسة اليوم» card fell after the week
+  strip.** A leftover `order: 2` pushed it below the strip and stat tiles
+  (measured card top 1086 > strip 571 at 390). Removed; the card now follows
+  the stage immediately (card top 571, strip 1181) by DOM order.
+- **Anees parked on the header on desktop (all pages).** `measureHome` read
+  any `[data-shell-dock]` rect even when the mobile nav is `display: none`;
+  a hidden dock reports `top: 0`, so the companion computed the bottom as
+  blocked and parked at `y: 12` — on `/quran` that sat over the section tabs
+  (a tap on «التدبر» opened Anees instead of switching tabs). Fix: skip docks
+  with a zero rect (`rect.width <= 0 || rect.height <= 0`). Verified at 1440
+  (Anees bottom-right at y 700), 1280 (602), 390 (649); all section tabs now
+  switch (pressed state changes for every tab).
+- **`/quran` study tools — native white selects inside the night chamber.**
+  The two translation pickers (and every other select on the page) rendered
+  with OS chrome (`appearance: auto`) on Windows/Chromium. Skinned: dark fill,
+  gold border, gold chevron on the inline end, dark option list colours, focus
+  ring. Verified in the study tab screenshot.
+- **Contracts:** `responsive-layout-contract.test.ts` gains four guards (hifz
+  stage reservation + no explicit order, companion zero-rect dock skip, quran
+  select chrome); 8/8.
+- **Gates:** `npx tsc --noEmit` 0; eslint 0 on `AneesCompanion.tsx`,
+  `QuranPage.tsx`, `MihrabHifzPage.tsx`; mihrab + responsive + shell +
+  sources-hall suites 194/194; `npm run build` exit 0.

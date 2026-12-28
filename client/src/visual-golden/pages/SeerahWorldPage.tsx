@@ -209,6 +209,7 @@ export function SeerahWorldPage({
   if (stage) {
     const stageLayer = (
       <main className={styles.worldLayer} data-visual="seerah-world-layer" role="main" aria-label={`العالم الحي: ${stage.sceneId}`}>
+        <h1 className={styles.srOnly}>المحطة الحية — {stage.stop.titleAr}</h1>
         <SeerahStopStage stage={stage} />
       </main>
     );
@@ -235,6 +236,7 @@ export function SeerahWorldPage({
   // already has one, so we mirror it here for the regular world view.
   const stageLayer = (
     <main className={styles.worldLayer} data-visual="seerah-world-layer" role="main" aria-label={`العالم الحي: ${scene.nameAr}`}>
+      <h1 className={styles.srOnly}>العالم الحي — {scene.nameAr}</h1>
       <Suspense
         fallback={
           <div className={styles.loading} data-visual="seerah-world-loading" role="status">

@@ -57,3 +57,26 @@ test("seerah explore rail fetches art only for cards inside the visible window",
   assert.match(rail, /<RailImage src=\{card\.image\}/);
   assert.doesNotMatch(rail, /<img\s+src=\{card\.image\}/);
 });
+
+test("hifz stage reserves the session-card column so no lantern hides behind it", () => {
+  const css = read("client/src/visual-golden/pages/mihrab-hifz.module.css");
+  // The session card overlays the inline-start side of the stage from 1181 px up.
+  assert.match(css, /@media \(min-width: 1181px\) \{\s*\.stage \{\s*padding-inline-start: calc\(min\(350px, 32%\)/);
+  // On phones the card must follow the stage (it used to be pushed after the week strip).
+  const tablet = css.slice(css.indexOf("@media (max-width: 1180px)"), css.indexOf("@media (max-width: 1180px)") + 420);
+  assert.doesNotMatch(tablet, /order:\s*2/);
+  assert.match(tablet, /\.sessionCard \{\s*position: static;\s*width: 100%;/);
+});
+
+test("the companion ignores hidden docks instead of parking on the header", () => {
+  const companion = read("client/src/visual-golden/components/assistant/AneesCompanion.tsx");
+  // A media-query-hidden dock reports a zero rect at the top of the page.
+  assert.match(companion, /if \(rect\.width <= 0 \|\| rect\.height <= 0\) continue;/);
+});
+
+test("quran selects use the themed chrome instead of the white OS widget", () => {
+  const css = read("client/src/visual-golden/pages/QuranPage.module.css");
+  assert.match(css, /\.page select \{[^}]*appearance: none;/s);
+  assert.match(css, /\.page select \{[^}]*color-scheme: dark;/s);
+  assert.match(css, /\.page select option \{\s*background-color: #04120f;/);
+});

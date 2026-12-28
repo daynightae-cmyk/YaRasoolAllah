@@ -121,8 +121,12 @@ export function AneesCompanion({ open, busy, ar, section, label, onToggle }: Ane
     let dockTop = Number.POSITIVE_INFINITY;
     for (const candidate of [dock, shellDock]) {
       if (candidate instanceof HTMLElement) {
-        const top = candidate.getBoundingClientRect().top;
-        dockTop = Math.min(dockTop, top);
+        const rect = candidate.getBoundingClientRect();
+        // A media-query-hidden dock still exists in the DOM and reports a
+        // zero rect at the top of the page; counting it parked Anees on the
+        // header on desktop instead of the bottom corner.
+        if (rect.width <= 0 || rect.height <= 0) continue;
+        dockTop = Math.min(dockTop, rect.top);
       }
     }
     const bottomGap = mobile ? 14 : 26;

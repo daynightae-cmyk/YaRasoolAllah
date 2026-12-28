@@ -702,11 +702,21 @@
 }
 
 /* ---- Responsive ---- */
+/* Desktop: the session card overlays the inline-start side of the stage, so
+   the stage's content column must reserve exactly that width — otherwise the
+   first lantern slides under the card (measured overlap at 1181–1440 px). */
+@media (min-width: 1181px) {
+  .stage {
+    padding-inline-start: calc(min(350px, 32%) + clamp(16px, 2.4vw, 34px) + 8px);
+  }
+}
+
 @media (max-width: 1180px) {
   .sessionCard {
     position: static;
     width: 100%;
-    order: 2;
+    /* DOM order already puts the card right after the stage; the old explicit
+       flex order pushed it below the week strip (measured at 390 px). */
   }
 
   .stage {
