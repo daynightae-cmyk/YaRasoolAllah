@@ -1,16 +1,44 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
+import {
+  BookOpen,
+  Gamepad2,
+  Heart,
+  Home,
+  Library,
+  Map as MapIcon,
+  Menu,
+  Music,
+  Palette,
+  Sparkles,
+  Trophy,
+  Tv,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { useArrival, settleArrival } from "@/visual-golden/lib/institution/arrival";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
 import { BodyPortal } from "@/visual-golden/components/shared/BodyPortal";
 import { DawnThreadSplash } from "@/visual-golden/kids-worlds/splash/DawnThreadSplash";
-import { WORLDS } from "@/visual-golden/kids-worlds/core/worlds.config";
+import { WORLDS, WORLD_LIST, type WorldId } from "@/visual-golden/kids-worlds/core/worlds.config";
 import { useKidsText } from "@/visual-golden/kids-worlds/core/i18n";
 import { SoundToggle } from "@/visual-golden/kids-worlds/core/SoundToggle";
 import { ParentGate } from "@/visual-golden/kids-worlds/core/ParentGate";
 import { isKidsWorldPath } from "./kids-paths";
 import styles from "./KidsShell.module.css";
+
+/** Each children's world keeps its own icon in the kids sidebar. */
+const WORLD_ICONS: Record<WorldId, LucideIcon> = {
+  quran: BookOpen,
+  prophets: Sparkles,
+  seerah: MapIcon,
+  games: Gamepad2,
+  creative: Palette,
+  values: Heart,
+  sounds: Music,
+  rewards: Trophy,
+};
 
 /**
  * KidsShell — the children's world owns its own chrome (T-004, SHL-01/02/06,
@@ -36,8 +64,24 @@ export function KidsShell({ children, pathname }: { children: ReactNode; pathnam
   const contentRef = useRef<HTMLElement>(null);
   const [kidsAppReady, setKidsAppReady] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const currentWorld = isKidsWorldPath(pathname);
   const world = currentWorld ? WORLDS[currentWorld] : null;
+
+  // The drawer closes on navigation (including browser back/forward) and on
+  // Escape, so it never traps a child on top of the page they navigated to.
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSidebarOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sidebarOpen]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -99,7 +143,109 @@ export function KidsShell({ children, pathname }: { children: ReactNode; pathnam
       <a href="#main-content" className={styles.skip}>
         {pick("تخطَّ إلى المحتوى", "Skip to content")}
       </a>
+
+      <aside
+        id="kids-sidebar"
+        className={`${styles.kidsSidebar} ${sidebarOpen ? styles.kidsSidebarOpen : ""}`}
+        aria-label={pick("تنقّل الأطفال", "Children's navigation")}
+        data-kids-sidebar="true"
+      >
+        <div className={styles.sidebarHead}>
+          <Link href="/kids" className={styles.sidebarBrand} onClick={() => setSidebarOpen(false)}>
+            <span className={styles.brandMark} aria-hidden="true">✦</span>
+            <span>{pick("واحة الأطفال", "Children's Oasis")}</span>
+          </Link>
+          <button
+            type="button"
+            className={styles.sidebarClose}
+            onClick={() => setSidebarOpen(false)}
+            aria-label={pick("إغلاق القائمة", "Close menu")}
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
+
+        <nav className={styles.sidebarNav} aria-label={pick("عوالم الأطفال", "Children's worlds")}>
+          <Link
+            href="/kids"
+            className={pathname === "/kids" ? `${styles.sidebarLink} ${styles.sidebarLinkOn}` : styles.sidebarLink}
+            aria-current={pathname === "/kids" ? "page" : undefined}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <Home size={18} aria-hidden="true" />
+            <span>{pick("حديقة الحكايات", "Story Garden")}</span>
+          </Link>
+          {WORLD_LIST.map((item) => {
+            const Icon = WORLD_ICONS[item.id];
+            const active = currentWorld === item.id;
+            return (
+              <Link
+                key={item.id}
+                href={item.route}
+                className={active ? `${styles.sidebarLink} ${styles.sidebarLinkOn}` : styles.sidebarLink}
+                style={{ "--kc": item.theme.accent } as CSSProperties}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setSidebarOpen(false)}
+              >
+                <Icon size={18} aria-hidden="true" />
+                <span>{pick(item.titleAr, item.titleEn)}</span>
+              </Link>
+            );
+          })}
+          <Link
+            href="/kids/library"
+            className={pathname === "/kids/library" ? `${styles.sidebarLink} ${styles.sidebarLinkOn}` : styles.sidebarLink}
+            aria-current={pathname === "/kids/library" ? "page" : undefined}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <Library size={18} aria-hidden="true" />
+            <span>{pick("مكتبة الحكايات", "Story Library")}</span>
+          </Link>
+          <Link
+            href="/children-tv"
+            className={pathname === "/children-tv" ? `${styles.sidebarLink} ${styles.sidebarLinkOn}` : styles.sidebarLink}
+            aria-current={pathname === "/children-tv" ? "page" : undefined}
+            onClick={() => setSidebarOpen(false)}
+          >
+            <Tv size={18} aria-hidden="true" />
+            <span>{pick("قناة الأطفال", "Children's TV")}</span>
+          </Link>
+        </nav>
+
+        <div className={styles.sidebarFoot}>
+          <button
+            type="button"
+            className={styles.sidebarExit}
+            onClick={() => {
+              setSidebarOpen(false);
+              openExit();
+            }}
+          >
+            {pick("بوابة ولي الأمر", "Parent gate")}
+          </button>
+        </div>
+      </aside>
+
+      {sidebarOpen ? (
+        <button
+          type="button"
+          className={styles.sidebarScrim}
+          aria-label={pick("إغلاق القائمة", "Close menu")}
+          onClick={() => setSidebarOpen(false)}
+        />
+      ) : null}
+
       <header className={styles.top} data-kids-shell-header="true">
+        <button
+          type="button"
+          className={styles.menuBtn}
+          onClick={() => setSidebarOpen(true)}
+          aria-label={pick("فتح قائمة العوالم", "Open worlds menu")}
+          aria-controls="kids-sidebar"
+          aria-expanded={sidebarOpen}
+        >
+          <Menu size={22} aria-hidden="true" />
+        </button>
         <Link
           href="/kids"
           className={styles.brand}

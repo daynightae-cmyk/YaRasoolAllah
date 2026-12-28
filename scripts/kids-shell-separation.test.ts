@@ -70,6 +70,14 @@ describe("T-004 kids routes use a separate shell", () => {
     assert.doesNotMatch(shellCss, /\.siteFooter\b/, "KidsShell owns no adult footer");
   });
 
+  it("KidsShell owns a children's worlds sidebar drawn from the kids registry", () => {
+    assert.match(shell, /data-kids-sidebar="true"/);
+    assert.match(shell, /WORLD_LIST\.map\(/);
+    assert.match(shell, /styles\.kidsSidebar/);
+    assert.match(shell, /data-kids-sidebar[\s\S]*href="\/kids\/library"[\s\S]*href="\/children-tv"/);
+    assert.match(shellCss, /@media \(min-width: 1180px\)[\s\S]*\.kidsSidebar\s*\{[\s\S]*visibility:\s*visible/);
+  });
+
   it("KidsShell owns the single main landmark and the parent-gated exit", () => {
     assert.match(shell, /<main ref=\{contentRef\} id="main-content" className=\{styles\.main\}>/);
     assert.match(shell, /href="#main-content"/);
