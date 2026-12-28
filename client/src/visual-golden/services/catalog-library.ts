@@ -3,6 +3,10 @@ import {
   isDirectReaderWithinBudget,
   resolveEligibleDirectOpenItiVersions,
 } from "@/visual-golden/services/direct-book-reader";
+import {
+  getPinnedCatalogOpenItiTarget,
+  type CatalogOpenItiTarget,
+} from "@shared/openiti-reader-policy";
 import type { DigitalVersionRecord } from "@shared/knowledge-registry";
 
 export interface CatalogDigitalVersion {
@@ -110,9 +114,23 @@ export function getGovernedReaderVersion(
 }
 
 /**
- * In-app text is available only when both sides agree: the catalog row has an
- * open text record, and that row resolves to a governed eligible registry
- * version. Either side alone is insufficient.
+ * The pinned OpenITI target for a cleared catalog edition.
+ *
+ * Curated registry versions win; every other catalog row that carries cleared
+ * structured text on the OpenITI RELEASE is still readable, because its URL is
+ * rebuilt against the pinned RELEASE commit (never the floating tag) and the
+ * server reader enforces the same budget on the streamed artifact.
+ */
+export function getCatalogPinnedReaderTarget(
+  work: Pick<CatalogWork, "id" | "openitiUri" | "digital">,
+): CatalogOpenItiTarget | null {
+  return getPinnedCatalogOpenItiTarget(work);
+}
+
+/**
+ * In-app text is available when the catalog row has an open text record and
+ * resolves either to a governed registry version or to a cleared OpenITI
+ * RELEASE edition pinned to the immutable commit.
  */
 export function canReadTextInside(work: CatalogWork): boolean {
   const digital = work.digital;
@@ -120,7 +138,8 @@ export function canReadTextInside(work: CatalogWork): boolean {
   if (digital.format !== "TXT_MARKDOWN") return false;
   if (digital.reading !== "CAN_IMPORT_TEXT" && !digital.searchableText) return false;
   const version = getGovernedReaderVersion(work);
-  return Boolean(version && getPinnedOpenItiRawUrl(version));
+  if (version && getPinnedOpenItiRawUrl(version)) return true;
+  return Boolean(getCatalogPinnedReaderTarget(work));
 }
 
 export function canReadPdfInside(work: CatalogWork): boolean {

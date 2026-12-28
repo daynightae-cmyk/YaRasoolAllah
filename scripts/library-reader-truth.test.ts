@@ -84,9 +84,21 @@ describe("what the Library can actually open, measured from the catalog", () => 
       Object.values(report.formats).reduce((total, count) => total + count, 0),
       report.withDigitalRecord,
     );
-    assert.ok(
-      report.readableText < report.catalogTextOnly,
-      "the research catalog must not be mistaken for governed in-app reading clearance",
+    assert.equal(
+      report.readableText,
+      catalog.works.filter(
+        (work) =>
+          work.digital?.format === "TXT_MARKDOWN"
+          && work.digital.rights === "CLEARED_WITH_ATTRIBUTION"
+          && work.digital.reading === "CAN_IMPORT_TEXT"
+          && (work.digital.fileUrl ?? "").includes("/OpenITI/RELEASE/"),
+      ).length,
+      "only cleared OpenITI RELEASE text editions count as readable",
+    );
+    assert.equal(
+      report.catalogTextOnly,
+      0,
+      "every cleared text edition in the shipped catalog is now served by the pinned reader",
     );
   });
 

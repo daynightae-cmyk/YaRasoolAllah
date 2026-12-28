@@ -35,6 +35,7 @@ import {
 } from "../shared/knowledge-registry";
 import {
   OpenItiReaderBudgetError,
+  getPinnedCatalogOpenItiTarget,
   readBoundedUtf8,
 } from "../shared/openiti-reader-policy";
 import {
@@ -361,12 +362,20 @@ describe("the pinned OpenITI artifacts are measured and bounded", () => {
 });
 
 describe("the shipped catalog reaches only governed reader versions", () => {
-  it("bridges catalog rows to the registry and rejects research-only text flags", () => {
+  it("opens cleared catalog editions on the pinned release and rejects unpinned or uncleared text", () => {
     const readable = catalog.works.filter((work) => canReadTextInside(work));
+    const clearedReleaseText = catalog.works.filter(
+      (work) =>
+        work.digital?.format === "TXT_MARKDOWN"
+        && work.digital.rights === "CLEARED_WITH_ATTRIBUTION"
+        && work.digital.reading === "CAN_IMPORT_TEXT"
+        && (work.digital.fileUrl ?? "").includes("/OpenITI/RELEASE/"),
+    );
     assert.ok(readable.length > 0);
-    assert.ok(
-      readable.length < catalog.works.filter((work) => work.digital).length,
-      "an attached catalog text record is not automatically readable",
+    assert.equal(
+      readable.length,
+      clearedReleaseText.length,
+      "cleared OpenITI RELEASE text editions are readable; nothing else is",
     );
 
     const tabari = catalog.works.find(
@@ -382,13 +391,37 @@ describe("the shipped catalog reaches only governed reader versions", () => {
       "cleared_public_domain_openiti_historical_text",
     );
 
-    const researchOnly = catalog.works.find(
+    // A cleared edition without a curated registry record is still readable:
+    // the server reading desk rebuilds its URL on the pinned RELEASE commit.
+    const catalogOnly = catalog.works.find(
       (work) =>
         work.digital?.reading === "CAN_IMPORT_TEXT"
         && getGovernedReaderVersion(work) === null,
     );
-    assert.ok(researchOnly);
-    assert.equal(canReadTextInside(researchOnly), false);
+    assert.ok(catalogOnly);
+    assert.equal(canReadTextInside(catalogOnly), true);
+    const pinned = getPinnedCatalogOpenItiTarget(catalogOnly);
+    assert.ok(pinned);
+    assert.equal(
+      pinned.rawUrl,
+      `https://raw.githubusercontent.com/OpenITI/RELEASE/${OPENITI_RELEASE_COMMIT}/${pinned.artifactPath}`,
+    );
+
+    // A floating/non-release URL or a rights state under review fails closed.
+    assert.equal(
+      canReadTextInside({
+        ...catalogOnly,
+        digital: { ...catalogOnly.digital!, fileUrl: "https://example.test/book.txt" },
+      }),
+      false,
+    );
+    assert.equal(
+      canReadTextInside({
+        ...catalogOnly,
+        digital: { ...catalogOnly.digital!, rights: "NEEDS_ITEM_LEVEL_REVIEW" },
+      }),
+      false,
+    );
   });
 
   it("keeps the mounted deep-reader on the governed document service", () => {

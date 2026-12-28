@@ -1,3 +1,4 @@
+import { apiUrl } from "@/lib/api-origin";
 import {
   digitalVersionRegistry,
   workRegistry,
@@ -424,18 +425,104 @@ export interface DirectBookDocument {
   rightsUrl: string;
 }
 
+const READER_API_TIMEOUT_MS = 45_000;
+
+interface ServerReaderPayload {
+  work: DirectBookDocument["work"];
+  version: DirectBookDocument["version"] & { rawUrl?: string };
+  reader: {
+    segments: ReaderSegment[];
+    toc: Array<{ title: string; segmentIndex: number }>;
+  };
+  attribution: string;
+  rightsUrl: string;
+}
+
+/**
+ * Load a complete book through the institution's server-side reading desk.
+ *
+ * The server resolves the work against the curated registry and the shipped
+ * OpenITI catalog, enforces the pinned-release policy and the streaming budget,
+ * and returns the parsed document. The browser never reaches an external
+ * artifact host directly for catalog editions.
+ */
+async function fetchServerBookDocument(
+  identity: DirectOpenItiIdentity,
+): Promise<DirectBookDocument> {
+  const key = (identity.workId || identity.openitiUri || identity.versionId || "").trim();
+  if (!key) throw new DirectReaderError("not_governed");
+
+  const params = new URLSearchParams({ full: "1" });
+  if (identity.versionId) params.set("versionId", identity.versionId);
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), READER_API_TIMEOUT_MS);
+
+  try {
+    let response: Response;
+    try {
+      response = await fetch(
+        apiUrl(`/api/content/library/read/${encodeURIComponent(key)}?${params.toString()}`),
+        {
+          signal: controller.signal,
+          headers: { Accept: "application/json" },
+        },
+      );
+    } catch {
+      if (controller.signal.aborted) throw new DirectReaderError("timeout");
+      throw new DirectReaderError("failed");
+    }
+
+    if (!response.ok) {
+      if (response.status === 413) throw new DirectReaderError("too_large");
+      if (response.status === 404 || response.status === 409 || response.status === 403) {
+        throw new DirectReaderError("not_governed");
+      }
+      throw new DirectReaderError("http", response.status);
+    }
+
+    const payload = (await response.json()) as ServerReaderPayload;
+    const segments = Array.isArray(payload.reader?.segments) ? payload.reader.segments : [];
+    if (!segments.length) throw new DirectReaderError("no_text");
+
+    return {
+      work: payload.work,
+      version: {
+        versionId: payload.version.versionId,
+        openitiUri: payload.version.openitiUri,
+        releaseCommit: payload.version.releaseCommit,
+        sourceUrl: payload.version.sourceUrl,
+        metadataUrl: payload.version.metadataUrl,
+        rightsState: payload.version.rightsState,
+        rawUrl: payload.version.rawUrl ?? "",
+      },
+      segments,
+      toc: Array.isArray(payload.reader?.toc) ? payload.reader.toc : [],
+      attribution: payload.attribution,
+      rightsUrl: payload.rightsUrl,
+    };
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
 /**
  * Load the complete governed document for a reader surface.
  *
- * The caller may identify the work by registry ID or OpenITI URI. No catalog
- * URL is accepted here: only a version that passes the registry gate and has a
- * pinned raw URL can reach the fetch.
+ * The server reading desk is the primary path: it serves both curated registry
+ * works and cleared OpenITI catalog editions on the pinned RELEASE commit. If
+ * the desk is unreachable, a curated registry work may still fall back to its
+ * own pinned immutable artifact; a catalog-only edition never does.
  */
 export async function loadDirectBookDocument(
   identity: DirectOpenItiIdentity,
 ): Promise<DirectBookDocument> {
   const target = resolveGovernedDirectOpenItiTarget(identity);
-  if (!target) throw new DirectReaderError("not_governed");
+
+  try {
+    return await fetchServerBookDocument(identity);
+  } catch (error) {
+    if (!target) throw error;
+  }
 
   const parsed = await fetchPinnedText(target.version);
   const rawUrl = getPinnedOpenItiRawUrl(target.version);

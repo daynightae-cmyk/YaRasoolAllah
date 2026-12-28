@@ -1,7 +1,14 @@
+import { readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import type { Express } from "express";
 import { z } from "zod";
-import { digitalVersionRegistry, workRegistry } from "../shared/knowledge-registry.js";
 import {
+  OPENITI_RELEASE_COMMIT,
+  digitalVersionRegistry,
+  workRegistry,
+} from "../shared/knowledge-registry.js";
+import {
+  getPinnedCatalogOpenItiTarget,
   getPinnedOpenItiArtifactUrl,
   isOpenItiReaderEligible,
   isOpenItiReaderWithinBudget,
@@ -14,7 +21,8 @@ import { evaluateResourceUsage } from "../shared/source-governance.js";
 const querySchema = z.object({
   versionId: z.string().trim().min(1).max(220).optional(),
   cursor: z.coerce.number().int().min(0).default(0),
-  limit: z.coerce.number().int().min(1).max(6).default(2),
+  limit: z.coerce.number().int().min(1).max(50000).default(2),
+  full: z.enum(["0", "1", "true", "false"]).optional(),
 });
 
 const CACHE_TTL_MS = 30 * 60_000;
@@ -129,16 +137,12 @@ function parseOpenIti(raw: string): ParsedBook {
   return { segments, toc };
 }
 
-async function loadParsedBook(version: (typeof digitalVersionRegistry)[number]): Promise<ParsedBook> {
-  const cached = cache.get(version.versionId);
+async function loadParsedSource(cacheKey: string, rawUrl: string): Promise<ParsedBook> {
+  const cached = cache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) return cached.parsed;
 
-  if (!isOpenItiReaderWithinBudget(version)) throw new OpenItiReaderBudgetError();
-  const rawUrl = getPinnedOpenItiArtifactUrl(version);
-  if (!rawUrl) throw new Error("OpenITI version is not pinned to the governed release");
-
   const response = await fetch(rawUrl, {
-    signal: AbortSignal.timeout(15_000),
+    signal: AbortSignal.timeout(30_000),
     headers: {
       Accept: "text/plain",
       "User-Agent": "YaRasoolAllah/0.1 (historical OpenITI reading desk)",
@@ -157,8 +161,187 @@ async function loadParsedBook(version: (typeof digitalVersionRegistry)[number]):
     const firstKey = cache.keys().next().value as string | undefined;
     if (firstKey) cache.delete(firstKey);
   }
-  cache.set(version.versionId, { parsed, expiresAt: Date.now() + CACHE_TTL_MS });
+  cache.set(cacheKey, { parsed, expiresAt: Date.now() + CACHE_TTL_MS });
   return parsed;
+}
+
+async function loadParsedBook(version: (typeof digitalVersionRegistry)[number]): Promise<ParsedBook> {
+  if (!isOpenItiReaderWithinBudget(version)) throw new OpenItiReaderBudgetError();
+  const rawUrl = getPinnedOpenItiArtifactUrl(version);
+  if (!rawUrl) throw new Error("OpenITI version is not pinned to the governed release");
+  return loadParsedSource(version.versionId, rawUrl);
+}
+
+/**
+ * Catalog-backed reader targets.
+ *
+ * The shipped 9k-work OpenITI catalog is the library's real corpus. Its rows
+ * are readable only through the shared pinned-release policy: cleared rights,
+ * structured text format, importable reading flag, and an OpenITI RELEASE
+ * artifact path that is rebuilt against the immutable commit (never the
+ * floating tag in the catalog URL). The parsed book is cached exactly like a
+ * registry version and goes through the same 32 MiB streaming budget.
+ */
+interface CatalogDigitalRecord {
+  id?: string;
+  fileUrl?: string | null;
+  format?: string;
+  rights?: string;
+  reading?: string;
+  searchableText?: boolean;
+}
+
+interface CatalogWorkRecord {
+  id: string;
+  titleAr?: string | null;
+  titleEn?: string | null;
+  authorAr?: string | null;
+  authorEn?: string | null;
+  openitiUri?: string | null;
+  status?: string;
+  digital?: CatalogDigitalRecord | null;
+}
+
+let catalogIndexPromise: Promise<Map<string, CatalogWorkRecord>> | null = null;
+
+function loadCatalogIndex(): Promise<Map<string, CatalogWorkRecord>> {
+  if (!catalogIndexPromise) {
+    catalogIndexPromise = (async () => {
+      const file = join(process.cwd(), "client", "public", "data", "library-catalog.v1.json");
+      const raw = await readFile(file, "utf8");
+      const parsed = JSON.parse(raw) as { works?: CatalogWorkRecord[] };
+      const index = new Map<string, CatalogWorkRecord>();
+      for (const work of parsed.works ?? []) {
+        if (!work || typeof work.id !== "string") continue;
+        index.set(work.id, work);
+        if (work.digital?.id) index.set(work.digital.id, work);
+        if (work.openitiUri) index.set(work.openitiUri, work);
+      }
+      return index;
+    })().catch((error) => {
+      catalogIndexPromise = null;
+      throw error;
+    });
+  }
+  return catalogIndexPromise;
+}
+
+interface ResolvedReaderTarget {
+  work: {
+    workId: string;
+    title: string;
+    author: string;
+    scholarlyReviewStatus: string;
+  };
+  version: {
+    versionId: string;
+    openitiUri: string;
+    releaseCommit: string;
+    sourceUrl: string;
+    metadataUrl: string;
+    rightsState: string;
+  };
+  cacheKey: string;
+  rawUrl: string;
+  load: () => Promise<ParsedBook>;
+}
+
+function resolveRegistryTarget(workId: string, versionId?: string): ResolvedReaderTarget | "not_found" | "not_readable" {
+  const work = workRegistry.find((item) => item.workId === workId);
+  if (!work) return "not_found";
+  const readableVersions = digitalVersionRegistry.filter(
+    (version) =>
+      version.workId === work.workId &&
+      isOpenItiReaderEligible(version) &&
+      isOpenItiReaderWithinBudget(version),
+  );
+  const requestedUri = versionId ? catalogVersionUri(versionId) ?? versionId : null;
+  const version = versionId
+    ? readableVersions.find((item) => item.versionId === versionId || item.openitiUri === requestedUri)
+    : readableVersions[0];
+  if (!version) return "not_readable";
+  const rawUrl = getPinnedOpenItiArtifactUrl(version);
+  if (!rawUrl) return "not_readable";
+  return {
+    work: {
+      workId: work.workId,
+      title: work.titleAr,
+      author: work.authorAr,
+      scholarlyReviewStatus: work.scholarlyReviewStatus,
+    },
+    version: {
+      versionId: version.versionId,
+      openitiUri: version.openitiUri,
+      releaseCommit: version.releaseCommit,
+      sourceUrl: version.sourceUrl,
+      metadataUrl: version.versionMetadataUrl,
+      rightsState: version.rightsState,
+    },
+    cacheKey: version.versionId,
+    rawUrl,
+    load: () => loadParsedBook(version),
+  };
+}
+
+async function resolveCatalogTarget(
+  key: string,
+  requestedVersionId?: string,
+): Promise<ResolvedReaderTarget | "not_found" | "not_readable"> {
+  const index = await loadCatalogIndex();
+  const work = index.get(key);
+  if (!work) return "not_found";
+
+  // A requested version id must name this work's own edition; unknown ids fail
+  // closed rather than silently opening a different edition.
+  if (requestedVersionId && work.digital?.id && requestedVersionId !== work.digital.id) {
+    const digitalUri = catalogVersionUri(work.digital.id);
+    if (requestedVersionId !== digitalUri) return "not_readable";
+  }
+
+  const target = getPinnedCatalogOpenItiTarget({
+    digital: work.digital
+      ? {
+          fileUrl: work.digital.fileUrl ?? null,
+          format: work.digital.format ?? "",
+          rights: work.digital.rights ?? "",
+          reading: work.digital.reading,
+          searchableText: work.digital.searchableText,
+        }
+      : null,
+  });
+  if (!target) return "not_readable";
+
+  const versionId = work.digital?.id || `openiti_dv_${work.openitiUri ?? work.id}`;
+  const openitiUri = catalogVersionUri(versionId) ?? work.openitiUri ?? work.id;
+  const directory = dirname(target.artifactPath).replace(/\\/g, "/");
+  const releaseBase = `https://github.com/OpenITI/RELEASE/blob/${OPENITI_RELEASE_COMMIT}`;
+  const sourceUrl = `${releaseBase}/${target.artifactPath}`;
+  const metadataUrl = `${releaseBase}/${directory}/${openitiUri}.yml`;
+
+  return {
+    work: {
+      workId: work.id,
+      title: work.titleAr || work.titleEn || "",
+      author: work.authorAr || work.authorEn || "",
+      scholarlyReviewStatus: "scholarly_review_pending",
+    },
+    version: {
+      versionId,
+      openitiUri,
+      releaseCommit: target.releaseCommit,
+      sourceUrl,
+      metadataUrl,
+      rightsState: work.digital?.rights ?? "CLEARED_WITH_ATTRIBUTION",
+    },
+    cacheKey: versionId,
+    rawUrl: target.rawUrl,
+    load: () => loadParsedSource(versionId, target.rawUrl),
+  };
+}
+
+function catalogVersionUri(versionId: string): string | null {
+  const prefix = "openiti_dv_";
+  return versionId.startsWith(prefix) ? versionId.slice(prefix.length) : null;
 }
 
 export function registerOpenItiReaderRoutes(app: Express) {
@@ -166,66 +349,59 @@ export function registerOpenItiReaderRoutes(app: Express) {
     const query = querySchema.safeParse(req.query);
     if (!query.success) return res.status(400).json({ message: "طلب القراءة غير صالح." });
 
-    const work = workRegistry.find((item) => item.workId === req.params.workId);
-    if (!work) return res.status(404).json({ message: "سجل الكتاب غير موجود." });
+    let resolved: ResolvedReaderTarget | "not_found" | "not_readable";
+    try {
+      resolved = resolveRegistryTarget(req.params.workId, query.data.versionId);
+      if (resolved === "not_found") {
+        resolved = await resolveCatalogTarget(req.params.workId, query.data.versionId);
+      }
+    } catch {
+      return res.status(503).json({ message: "تعذر تحميل فهرس المكتبة الآن. حاول مرة أخرى." });
+    }
 
-    const readableVersions = digitalVersionRegistry.filter(
-      (version) =>
-        version.workId === work.workId &&
-        isOpenItiReaderEligible(version) &&
-        isOpenItiReaderWithinBudget(version),
-    );
-    const version = query.data.versionId
-      ? readableVersions.find((item) => item.versionId === query.data.versionId)
-      : readableVersions[0];
-
-    if (!version) {
+    if (resolved === "not_found") {
+      return res.status(404).json({ message: "سجل الكتاب غير موجود." });
+    }
+    if (resolved === "not_readable") {
       return res.status(409).json({
         message: "لا توجد نسخة نصية مسموح بعرضها داخل المنصة لهذا العمل.",
         availability: "catalog_only",
       });
     }
 
-    const resource = providerResourceRegistry.find(
-      (item) => item.resourceId === "resource-openiti-historical-texts-pinned",
-    );
-    const rights = resource
-      ? rightsLedger.find((item) => item.rightsId === resource.rightsId)
-      : undefined;
-    if (!resource || !rights) {
-      return res.status(503).json({ message: "سجل حقوق القراءة غير مكتمل." });
-    }
+    // Registry works additionally pass the curated resource-rights gate; the
+    // catalog path already passed the shared pinned-release policy resolver.
+    if (workRegistry.some((item) => item.workId === resolved.work.workId)) {
+      const resource = providerResourceRegistry.find(
+        (item) => item.resourceId === "resource-openiti-historical-texts-pinned",
+      );
+      const rights = resource
+        ? rightsLedger.find((item) => item.rightsId === resource.rightsId)
+        : undefined;
+      if (!resource || !rights) {
+        return res.status(503).json({ message: "سجل حقوق القراءة غير مكتمل." });
+      }
 
-    const gate = evaluateResourceUsage(resource, rights, "full_text", "production");
-    if (!gate.allowed) {
-      return res.status(403).json({ message: gate.reason });
+      const gate = evaluateResourceUsage(resource, rights, "full_text", "production");
+      if (!gate.allowed) {
+        return res.status(403).json({ message: gate.reason });
+      }
     }
 
     try {
-      const parsed = await loadParsedBook(version);
+      const parsed = await resolved.load();
+      const full = query.data.full === "1" || query.data.full === "true";
       const cursor = Math.min(query.data.cursor, Math.max(0, parsed.segments.length - 1));
       const end = Math.min(parsed.segments.length, cursor + query.data.limit);
-      const segments = parsed.segments.slice(cursor, end);
+      const segments = full ? parsed.segments : parsed.segments.slice(cursor, end);
 
       return res.json({
-        work: {
-          workId: work.workId,
-          title: work.titleAr,
-          author: work.authorAr,
-          scholarlyReviewStatus: work.scholarlyReviewStatus,
-        },
-        version: {
-          versionId: version.versionId,
-          openitiUri: version.openitiUri,
-          releaseCommit: version.releaseCommit,
-          sourceUrl: version.sourceUrl,
-          metadataUrl: version.versionMetadataUrl,
-          rightsState: version.rightsState,
-        },
+        work: resolved.work,
+        version: { ...resolved.version, rawUrl: resolved.rawUrl },
         reader: {
-          cursor,
-          nextCursor: end < parsed.segments.length ? end : null,
-          previousCursor: cursor > 0 ? Math.max(0, cursor - query.data.limit) : null,
+          cursor: full ? 0 : cursor,
+          nextCursor: full ? null : end < parsed.segments.length ? end : null,
+          previousCursor: full ? null : cursor > 0 ? Math.max(0, cursor - query.data.limit) : null,
           totalSegments: parsed.segments.length,
           segments,
           toc: parsed.toc,

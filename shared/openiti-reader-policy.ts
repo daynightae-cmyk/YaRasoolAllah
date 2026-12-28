@@ -79,6 +79,78 @@ export function getPinnedOpenItiArtifactUrl(
   return `https://raw.githubusercontent.com/OpenITI/RELEASE/${version.releaseCommit}/${version.artifactPath}`;
 }
 
+/**
+ * Cleared catalog editions on the pinned OpenITI RELEASE.
+ *
+ * The 9k-work library catalog carries its own edition rows (provider, format,
+ * rights state and an artifact URL on the OpenITI RELEASE tag). A row is
+ * readable inside the platform only when every one of those facts passes the
+ * same gates as the curated registry:
+ *  - format is the structured text format the reader can parse;
+ *  - rights state is in the cleared set;
+ *  - the reading flag allows internal text import;
+ *  - the artifact URL is an OpenITI RELEASE path under `data/`.
+ *
+ * The returned URL is rebuilt against the pinned RELEASE commit, never the
+ * floating tag or catalog URL, so the reader always opens the immutable copy.
+ */
+export const OPENITI_CATALOG_OPEN_RIGHTS = [
+  "CLEARED_WITH_ATTRIBUTION",
+  "PUBLIC_DOMAIN",
+  "OPEN_LICENSE",
+  "PROVIDER_ALLOWS_ACCESS",
+] as const;
+
+export interface CatalogOpenItiTarget {
+  artifactPath: string;
+  rawUrl: string;
+  releaseCommit: string;
+}
+
+export interface CatalogOpenItiWorkFacts {
+  digital: {
+    fileUrl: string | null;
+    format: string;
+    rights: string;
+    reading?: string;
+    searchableText?: boolean;
+  } | null;
+}
+
+export function getPinnedCatalogOpenItiTarget(
+  work: CatalogOpenItiWorkFacts,
+): CatalogOpenItiTarget | null {
+  const digital = work.digital;
+  if (!digital) return null;
+  if (digital.format !== "TXT_MARKDOWN") return null;
+  if (!(OPENITI_CATALOG_OPEN_RIGHTS as readonly string[]).includes(digital.rights)) return null;
+  if (digital.reading !== "CAN_IMPORT_TEXT" && !digital.searchableText) return null;
+
+  const fileUrl = digital.fileUrl?.trim();
+  if (!fileUrl) return null;
+  let parsed: URL;
+  try {
+    parsed = new URL(fileUrl);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== "https:" || parsed.hostname !== "raw.githubusercontent.com") return null;
+  const prefix = "/OpenITI/RELEASE/";
+  if (!parsed.pathname.startsWith(prefix)) return null;
+  const rest = parsed.pathname.slice(prefix.length);
+  const slash = rest.indexOf("/");
+  if (slash <= 0) return null;
+  const artifactPath = rest.slice(slash + 1);
+  if (!artifactPath.startsWith("data/")) return null;
+  if (artifactPath.includes("..") || artifactPath.includes("\\") || artifactPath.includes("//")) return null;
+
+  return {
+    artifactPath,
+    rawUrl: `https://raw.githubusercontent.com/OpenITI/RELEASE/${OPENITI_RELEASE_COMMIT}/${artifactPath}`,
+    releaseCommit: OPENITI_RELEASE_COMMIT,
+  };
+}
+
 /** Raised before a response can exceed the decoded-text budget. */
 export class OpenItiReaderBudgetError extends Error {
   constructor() {

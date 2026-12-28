@@ -28,6 +28,7 @@ import {
   canViewPresentationInside,
   displayAuthor,
   displayTitle,
+  getCatalogPinnedReaderTarget,
   getGovernedReaderVersion,
   type CatalogWork,
 } from "@/visual-golden/services/catalog-library";
@@ -213,7 +214,8 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
   const author = displayAuthor(work, lang);
   const governedVersion = getGovernedReaderVersion(work);
   const pinnedRawUrl = governedVersion ? getPinnedOpenItiRawUrl(governedVersion) : null;
-  const textAvailable = canReadTextInside(work) && Boolean(pinnedRawUrl);
+  const catalogTarget = getCatalogPinnedReaderTarget(work);
+  const textAvailable = canReadTextInside(work);
   const pdfAvailable = canReadPdfInside(work);
   const iiifAvailable = canUseIiifInside(work);
   const downloadAvailable = canDownloadInside(work);
@@ -225,7 +227,9 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
   // Arabic and assistive technology was given no language to work from.
   const textLanguage = work.language === "per" ? "fa" : "ar";
   const textDirection: "rtl" | "ltr" = "rtl";
-  const [mode, setMode] = useState<"details" | "text" | "pdf" | "iiif" | "presentation">("details");
+  const [mode, setMode] = useState<"details" | "text" | "pdf" | "iiif" | "presentation">(() =>
+    canReadTextInside(work) ? "text" : "details",
+  );
   const [reader, setReader] = useState<ReaderState>({ state: "idle" });
   const [page, setPage] = useState(1);
   // A stored position is user data from a previous session. The reader must
@@ -280,7 +284,9 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
     // new work's stored position has been read and clamped.
     setHydratedWorkId(null);
     setPage(1);
-    setMode("details");
+    // A readable book opens straight onto its text; metadata-only records
+    // keep the record sheet as their honest landing surface.
+    setMode(textAvailable ? "text" : "details");
     setReader({ state: "idle" });
     if (stillMotion) {
       setOpening(false);
@@ -296,7 +302,7 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
       window.clearTimeout(turn);
       window.clearTimeout(done);
     };
-  }, [work.id, stillMotion]);
+  }, [textAvailable, work.id, stillMotion]);
 
   useEffect(() => {
     if (reader.state !== "ready") return;
@@ -311,13 +317,13 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
   }, [hydratedWorkId, page, work.id]);
 
   useEffect(() => {
-    if (mode !== "text" || !textAvailable || !governedVersion) return;
+    if (mode !== "text" || !textAvailable) return;
     let active = true;
     setReader({ state: "loading" });
     loadDirectBookDocument({
       workId: work.id,
-      openitiUri: governedVersion.openitiUri,
-      versionId: governedVersion.versionId,
+      openitiUri: work.openitiUri,
+      versionId: work.digital?.id,
     })
       .then((document) => {
         if (active) setReader({ state: "ready", document });
@@ -333,7 +339,7 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
     return () => {
       active = false;
     };
-  }, [governedVersion, mode, textAvailable, work.id]);
+  }, [governedVersion, mode, textAvailable, work.digital?.id, work.id, work.openitiUri]);
 
   const matchedSegments = useMemo(() => {
     if (reader.state !== "ready") return [];
@@ -533,6 +539,16 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
           <div className={styles.headerActions}>
             <button
               type="button"
+              className={styles.backBtn}
+              data-visual="library-reader-back"
+              onClick={onClose}
+              aria-label={lang === "ar" ? "العودة إلى المكتبة" : "Back to the library"}
+            >
+              <ChevronRight size={16} aria-hidden="true" />
+              <span>{lang === "ar" ? "رجوع" : "Back"}</span>
+            </button>
+            <button
+              type="button"
               data-visual="library-reader-favorite"
               aria-pressed={isFavorite}
               aria-label={isFavorite ? copy.saved : copy.save}
@@ -611,12 +627,12 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
             <section
               className={styles.reader}
               data-reader-governed={reader.state === "ready" ? "true" : undefined}
-              data-reader-version-id={reader.state === "ready" ? reader.document.version.versionId : governedVersion?.versionId}
-              data-reader-provider={governedVersion?.provider}
-              data-reader-content-availability={governedVersion?.contentAvailability}
-              data-reader-rights-state={governedVersion?.rightsState}
-              data-reader-release-commit={governedVersion?.releaseCommit}
-              data-reader-raw-url={reader.state === "ready" ? reader.document.version.rawUrl : pinnedRawUrl ?? undefined}
+              data-reader-version-id={reader.state === "ready" ? reader.document.version.versionId : governedVersion?.versionId ?? work.digital?.id}
+              data-reader-provider={governedVersion?.provider ?? (reader.state === "ready" ? "OpenITI" : undefined)}
+              data-reader-content-availability={governedVersion?.contentAvailability ?? (reader.state === "ready" ? "full_text_cleared" : undefined)}
+              data-reader-rights-state={reader.state === "ready" ? reader.document.version.rightsState : governedVersion?.rightsState ?? work.digital?.rights}
+              data-reader-release-commit={reader.state === "ready" ? reader.document.version.releaseCommit : governedVersion?.releaseCommit}
+              data-reader-raw-url={reader.state === "ready" ? reader.document.version.rawUrl : pinnedRawUrl ?? catalogTarget?.rawUrl ?? undefined}
             >
               {reader.state === "loading" || reader.state === "idle" ? <div className={styles.state} role="status">{copy.loading}</div> : null}
               {reader.state === "error" ? <div className={styles.state} role="alert">{readerErrorMessage(reader.code, reader.status, lang)}</div> : null}

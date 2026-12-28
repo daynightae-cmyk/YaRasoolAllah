@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Boxes, LibraryBig, LoaderCircle, X } from "lucide-react";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
@@ -504,6 +504,18 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
       })
       .slice(0, 6);
   }, [lang, payload, routeWork]);
+
+  // A direct link to a readable work opens the book itself, not only its
+  // record sheet. Closing the book lands on the record sheet, which keeps its
+  // own read action; a given id auto-opens once per visit so closing is final.
+  const autoOpenedWorkRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!initialWorkId || !routeWork) return;
+    if (!canReadTextInside(routeWork)) return;
+    if (autoOpenedWorkRef.current === routeWork.id) return;
+    autoOpenedWorkRef.current = routeWork.id;
+    openReader(routeWork);
+  }, [initialWorkId, routeWork]);
 
   const workDetailContent = initialWorkId ? (
     payload ? (
