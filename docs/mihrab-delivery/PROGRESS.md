@@ -551,3 +551,30 @@ reader chrome polish.
 - **Gates:** `npx tsc --noEmit` 0; eslint 0 on `AneesCompanion.tsx`,
   `QuranPage.tsx`, `MihrabHifzPage.tsx`; mihrab + responsive + shell +
   sources-hall suites 194/194; `npm run build` exit 0.
+
+## Update 2026-12-28 (4) - gate restoration + /digital-tasbih horizontal overflow root cause
+
+- **Gates restored on `main` (`1c860ae3`):** enrolled
+  `scripts/mihrab-3d-plates.mjs` in the Playwright browser-globals eslint block;
+  `smoke-visual-golden.mjs` selects the shell `<header>` outside the sidebar
+  `<aside>` (the sidebar logo area is now a `<header>`); `useLeafFit` re-measures
+  on the mushaf `animationend` (the 520 ms unfold transform scaled the rects and
+  left the 768px leaf ~3.6 px overfull). Quality Gates + Visual Golden Verify
+  green on `1c860ae3`; full golden smoke 48/48 locally.
+- **`/digital-tasbih` overflow (frozen finding, now fixed in `7dad7c1b`):**
+  `.aurora` bleeds `-2rem` each side, and `overflow-x: hidden` made `.page` a
+  scroll container 32px wider than its client width (1184 vs 1216 at 1440), so a
+  focus jump could shift the deck and clip «أذكار المسبحة» at the right edge; on
+  phones the rotated bead slots added ~13px. Fix: the aurora lives inside its
+  own `.backdrop { overflow: hidden; z-index: -1 }` (same box, same paint),
+  `.page` uses `overflow-x: clip` (never a scroll container), and at ≤640px
+  `.orb { overflow: clip; overflow-clip-margin: 22px }` keeps the halo and bead
+  slots inside the page padding. Contract locked in `scripts/worship-tools.test.ts`
+  (16/16).
+- **Verified** on the production build at 1440 / 1024 / 768 / 390:
+  `scrollWidth == clientWidth`, `scrollLeft` stays 0 even when assigned,
+  `#tasbih-presets` stays fully inside the page, preset selection + counter work,
+  0 console errors; `tasbih-390-ltr` golden case passes.
+- **Gates:** `tsc` 0; eslint 0 on the changed files; `worship-tools.test.ts`
+  16/16; `npm run build` exit 0; CI on `7dad7c1b` — Quality Gates success,
+  Visual Golden Verify success.
