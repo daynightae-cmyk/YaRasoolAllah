@@ -13,15 +13,27 @@
   margin: 0 auto;
   padding: clamp(0.9rem, 2.2vw, 1.5rem) clamp(0.6rem, 2.2vw, 1.3rem) 3.4rem;
   color: #eaf4ee;
-  overflow-x: hidden;
+  /* Clip, never hide: `hidden` turns the page into a horizontal scroll
+     container, so a focus jump could shift the deck sideways by the aurora
+     bleed. `clip` cuts it off without giving the page anything to scroll. */
+  overflow-x: clip;
+}
+
+/* The aurora bleeds past the page box on purpose. This backdrop owns that
+   bleed and clips it at the page edges, so the decoration never widens the
+   page's scrollable area at any viewport. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .aurora {
   position: absolute;
   inset: -3rem -2rem auto;
   height: 42rem;
-  z-index: -1;
-  pointer-events: none;
   background:
     radial-gradient(46% 44% at 22% 4%, rgba(232, 197, 71, 0.14), transparent 70%),
     radial-gradient(48% 48% at 80% 10%, rgba(110, 231, 183, 0.13), transparent 72%),
@@ -791,6 +803,14 @@
 @media (max-width: 640px) {
   .page {
     padding-inline: 0.55rem;
+  }
+  /* On phones the orb fills the column, and the rotated bead slots and halo
+     reach past the page edges. Clip them at the orb's own 22px halo ring -
+     still inside the page padding - so the decoration never adds horizontal
+     scroll width to the page. */
+  .orb {
+    overflow: clip;
+    overflow-clip-margin: 22px;
   }
   .hero {
     padding: 0.9rem;

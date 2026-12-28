@@ -9,7 +9,10 @@
  * a sacred text.
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   PRAYER_GUIDE_COUNTS,
   PRAYER_GUIDE_STEPS,
@@ -186,5 +189,27 @@ describe("tasbih chamber keeps an honest local ledger", () => {
       totals: {},
       rounds: {},
     });
+  });
+});
+
+describe("tasbih page never becomes a horizontal scroll container", () => {
+  const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const pageDir = join(repoRoot, "client/src/visual-golden/pages");
+  const css = readFileSync(join(pageDir, "DigitalTasbihPage.module.css"), "utf8");
+  const tsx = readFileSync(join(pageDir, "DigitalTasbihPage.tsx"), "utf8");
+
+  it("clips the page instead of hiding overflow on a scroll container", () => {
+    assert.match(css, /\.page\s*\{[^}]*overflow-x:\s*clip;/);
+    assert.doesNotMatch(css, /\.page\s*\{[^}]*overflow-x:\s*hidden;/);
+  });
+
+  it("keeps the bleeding aurora inside its own clipping backdrop", () => {
+    assert.match(css, /\.backdrop\s*\{[^}]*overflow:\s*hidden;/);
+    assert.match(tsx, /className=\{styles\.backdrop\}[\s\S]*?className=\{styles\.aurora\}/);
+  });
+
+  it("clips the orb's rotated bead slots on phones", () => {
+    const mobile = css.slice(css.indexOf("@media (max-width: 640px)"));
+    assert.match(mobile, /\.orb\s*\{[^}]*overflow:\s*clip;[^}]*overflow-clip-margin:\s*22px;/);
   });
 });

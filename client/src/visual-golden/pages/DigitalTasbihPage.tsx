@@ -59,7 +59,9 @@ export function DigitalTasbihPage() {
 
   return (
     <div className={styles.page} data-visual="digital-tasbih">
-      <div className={styles.aurora} aria-hidden />
+      <div className={styles.backdrop} aria-hidden>
+        <div className={styles.aurora} />
+      </div>
       <div className={styles.motes} aria-hidden>
         {Array.from({ length: 9 }, (_, index) => (
           <span key={index} style={{ "--i": index } as CSSProperties} />
