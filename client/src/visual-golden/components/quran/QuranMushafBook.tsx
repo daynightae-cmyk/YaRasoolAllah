@@ -787,7 +787,10 @@ export function QuranMushafBook({
   };
 
   return (
+    // key: a surah change remounts the sheet so the unfold animation replays
+    // once for the new surah (state above survives inside QuranMushafBook).
     <section
+      key={chapterNumber}
       className={`${styles.mushaf} ${chapterNumber === 1 ? styles.fatihaMushaf : ""}`}
       data-visual="quran-mushaf"
       data-spread-count={spreadCount}

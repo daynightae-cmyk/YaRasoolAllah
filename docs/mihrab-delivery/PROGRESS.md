@@ -478,3 +478,40 @@ purple/indigo Tailwind card layout and still rendered inside the old
   and `useBabAlsamaa.tsx`; mihrab suite 170/170;
   `public-shell-routes` + `sitemap-contract` 11/11; `npm run test:p0`
   1485/1485; `npm run build` exit 0.
+
+## Update 2026-12-28 (2) — inner details for the long sections: /seerah selected-station overlap fix + reader motion
+
+A visual pass over the two longest sections (/quran, /seerah) at 1440 and 390
+found one real layout defect and two motion opportunities.
+
+- **Fixed: `/seerah` overlapped its own sections when a station was selected.**
+  The hub is contracted as a one-viewport composition (`height: 100dvh`,
+  `overflow: hidden`, five fixed rows with `minmax(0, fr)`), but choosing a
+  station (`?event=`) injects the full `eventStage` detail (1072 px tall) as a
+  sixth grid child. On 1440x900 the detail overlapped the explore rail and
+  the page could not scroll (document height 937 vs content 1657). Fix: when
+  `selectedEvent` is set the page root gets `pageScroll`
+  (`grid-template-rows: none; grid-auto-rows: auto; height: auto;
+  overflow: visible; overflow-x: clip`, also inside the 760 px phone block).
+  The default hub keeps its one-viewport composition byte-for-byte.
+  Verified: 1440 doc height 900 -> 2268 with zero overlap (journey band 441–615,
+  chapter detail 624–2017, explore rail 2027–2217); 390 scrolls the full
+  2748 px inside the shell's `main` scroller (previously clipped at 844).
+- **Motion, /quran:** the mushaf sheet unfolds once per surah
+  (`key={chapterNumber}` on the root section + `mushafUnfold` 520 ms
+  perspective rise) and the active ayah gets a single 900 ms gold breath
+  (`ayahMark`). Both are explicitly disabled under reduced motion
+  (`anim: none` verified in-browser via `reducedMotion: "reduce"`).
+- **Motion, /seerah:** a chapter switch replays a soft 420 ms
+  `chapterReveal` on the four detail columns (`key={chapter.id}`), also
+  disabled under reduced motion.
+- **Verified in the running app** (Playwright, dev 3039): surah 1 -> 2
+  re-runs `mushafUnfold`; chapter chip switches to `?chapter=secret-public-dawah`
+  and re-runs `chapterReveal`; no console errors; 0 px horizontal overflow on
+  both pages at 1440 and 390.
+- **Contracts:** `seerah-page-composition.test.ts` gains the `pageScroll` and
+  `chapterReveal` guards; `mushaf-pagination.test.ts` gains the unfold +
+  ayah-mark guards (including the reduced-motion switches). Targeted suites
+  56/56.
+- **Gates:** `npx tsc --noEmit` 0; eslint 0 on `SeerahPage.tsx` and
+  `QuranMushafBook.tsx`; `npm run test:p0` 1485/1485; `npm run build` exit 0.

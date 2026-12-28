@@ -245,6 +245,23 @@ test("registry totals used by the composition match the governed data exactly", 
   }
 });
 
+test("a chapter switch reveals the detail columns once and honours reduced motion", () => {
+  assert.match(page, /<section key=\{chapter\.id\} className=\{styles\.chapterDetail\}/);
+  assert.match(css, /@keyframes chapterReveal/);
+  assert.match(css, /animation: chapterReveal 420ms cubic-bezier/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.chapterDetail \{\s*animation: none;/);
+});
+
+test("selected-station detail switches the hub to a scrolling column instead of overlapping", () => {
+  // The inline event detail spans the chapter grid and is taller than one
+  // viewport; the one-viewport hub must relax in that mode only.
+  assert.match(page, /selectedEvent \? styles\.pageScroll : ""/);
+  assert.match(css, /\.page\.pageScroll \{[^}]*height: auto;/s);
+  assert.match(css, /\.page\.pageScroll \{[^}]*overflow: visible;/s);
+  assert.match(css, /\.page\.pageScroll \{[^}]*grid-template-rows: none;/s);
+  assert.match(css, /@media \(max-width: 760px\)[\s\S]*?\.page\.pageScroll \{\s*grid-template-rows: none;/);
+});
+
 test("the composition stays responsive and motion-safe", () => {
   assert.match(css, /@media \(max-width: 760px\)[\s\S]*?height: calc\(100dvh - var\(--hub-header-h, 56px\)\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);

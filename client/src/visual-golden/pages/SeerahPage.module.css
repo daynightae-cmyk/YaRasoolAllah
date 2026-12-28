@@ -40,6 +40,20 @@
   font-family: var(--font-ui);
 }
 
+/* Selected-station mode (URL-driven ?event=): the inline event detail spans
+   the whole chapter grid and is taller than one viewport. In this mode the
+   hub becomes a normally scrolling column so the detail never overlaps the
+   rails below it or gets clipped by overflow: hidden. The default hub keeps
+   its one-viewport composition untouched. */
+.page.pageScroll {
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+  height: auto;
+  min-height: calc(100dvh - var(--hub-header-h, 68px));
+  overflow: visible;
+  overflow-x: clip;
+}
+
 /* Fine parchment grain, purely decorative and cheap (no canvas, no blur). */
 .page::before {
   content: "";
@@ -730,6 +744,20 @@
     minmax(0, 0.88fr);
   gap: clamp(7px, 0.9vw, 12px);
   min-height: 0;
+  /* A chapter switch remounts this section (key={chapter.id}) and the four
+     columns arrive together with one soft rise — no stagger, no flicker. */
+  animation: chapterReveal 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes chapterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .stationPanel,
@@ -1922,6 +1950,16 @@
     gap: 7px;
   }
 
+  /* Selected-station mode on phones: the inline detail needs real scroll. */
+  .page.pageScroll {
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    height: auto;
+    min-height: calc(100dvh - var(--hub-header-h, 56px));
+    overflow: visible;
+    overflow-x: clip;
+  }
+
   .hero {
     border-radius: 16px;
     padding: 11px 12px;
@@ -2205,6 +2243,10 @@
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+  .chapterDetail {
+    animation: none;
+  }
+
   .pathDash {
     animation: none;
     stroke-dasharray: none;

@@ -443,7 +443,7 @@ export function SeerahPage() {
   return (
     <div
       ref={pageRef}
-      className={styles.page}
+      className={`${styles.page} ${selectedEvent ? styles.pageScroll : ""}`}
       data-visual="seerah-hub"
       dir="rtl"
       lang="ar"
@@ -663,7 +663,7 @@ export function SeerahPage() {
       {/* ================= CHAPTER DETAIL ================= */}
       {/* Column order follows the approved reference, read right to left:
           context card → chapter narrative → environment media → station list. */}
-      <section className={styles.chapterDetail} data-visual="seerah-chapter-detail">
+      <section key={chapter.id} className={styles.chapterDetail} data-visual="seerah-chapter-detail">
         <aside className={styles.chapterSide}>
           <section className={styles.sideCard}>
             <h3>

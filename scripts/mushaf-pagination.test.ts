@@ -116,3 +116,17 @@ test("bigger print means fewer verses per page, not smaller text", () => {
   assert.match(bookSource, /\(fontScale \/ 1\) \* \(lineHeight \/ 2\.35\)/);
   assert.match(bookSource, /budget: Math\.round\(base\.budget \/ density\)/);
 });
+
+test("the sheet unfolds once per surah and the active ayah breathes, motion-safe", () => {
+  // key={chapterNumber} on the root section remounts the sheet on a surah
+  // change so the unfold replays; the ayah mark is a single 900ms breath.
+  assert.match(bookSource, /key=\{chapterNumber\}/);
+  assert.match(bookSource, /data-surah=\{chapterNumber\}/);
+  assert.match(bookCss, /@keyframes mushafUnfold/);
+  assert.match(bookCss, /\.mushaf\[data-surah\]\s*\{[^}]*animation:\s*mushafUnfold 520ms/s);
+  assert.match(bookCss, /@keyframes ayahMark/);
+  assert.match(bookCss, /\.ayah\.ayahOn\s*\{[^}]*animation:\s*ayahMark 900ms/s);
+  // Reduced motion: both are switched off explicitly.
+  assert.match(bookCss, /\.mushaf\[data-reduced-motion="true"\]\s*\{\s*animation:\s*none;\s*\}/);
+  assert.match(bookCss, /\.mushaf\[data-reduced-motion="true"\] \.ayah\.ayahOn\s*\{\s*animation:\s*none;\s*\}/);
+});
