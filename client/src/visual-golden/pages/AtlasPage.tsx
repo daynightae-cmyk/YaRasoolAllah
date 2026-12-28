@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useSearch } from "wouter";
 import {
@@ -178,6 +178,58 @@ export function AtlasPage() {
   const [eraPlaying, setEraPlaying] = useState(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const theatreRef = useRef<LivingTerrainTheatreRef | null>(null);
+  // One contained block: the map stage owns the whole frame and the reference
+  // content (hero ledger, era rail, detail board, events deck) opens in
+  // overlay sheets above the dock instead of pushing the page into a scroll.
+  const [sheet, setSheet] = useState<"none" | "overview" | "timeline" | "details" | "events">("none");
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const el = pageRef.current;
+    if (!el) return;
+    const main = el.closest("main");
+    const area = main?.parentElement;
+    if (!main || !area) return;
+    const header = area.querySelector(":scope > header");
+    const footer = area.querySelector(":scope > footer");
+    const sibling = main.previousElementSibling;
+    const notice = sibling instanceof HTMLElement && sibling !== header ? sibling : null;
+    let raf = 0;
+    const apply = () => {
+      const fixedShell = window.matchMedia("(max-width: 1024px)").matches;
+      const base = fixedShell ? area.getBoundingClientRect().height : window.innerHeight;
+      const available = base
+        - (header?.getBoundingClientRect().height ?? 0)
+        - (footer?.getBoundingClientRect().height ?? 0)
+        - (notice?.getBoundingClientRect().height ?? 0);
+      if (available > 260) {
+        el.style.setProperty("--atlas-available", `${Math.floor(available) - 1}px`);
+      }
+    };
+    const schedule = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(apply);
+    };
+    apply();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    [header, footer, notice].forEach((node) => node && observer?.observe(node));
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(raf);
+      observer?.disconnect();
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  // Esc closes an open sheet; the map stage stays right where it is.
+  useEffect(() => {
+    if (sheet === "none") return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSheet("none");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sheet]);
 
   const campaign = campaignById(campaignId);
   const phase = campaign.phases[Math.min(phaseIndex, campaign.phases.length - 1)];
@@ -514,7 +566,13 @@ export function AtlasPage() {
   );
 
   return (
-    <div className={styles.page} data-climate={mode === "theatre" ? weather : "places"}>
+    <div
+      className={styles.page}
+      ref={pageRef}
+      data-climate={mode === "theatre" ? weather : "places"}
+      data-atlas-workspace="1"
+      data-sheet={sheet}
+    >
       {/* Full-page hero, rebuilt on the approved interactive atlas plate:
           the artwork is the composition, and every pin, card and layer on it
           is a real interactive control. The honest ledger stays attached. */}
@@ -541,7 +599,7 @@ export function AtlasPage() {
               <span><Layers size={14} aria-hidden="true" /> مراقبة ثلاثية الأبعاد اختيارية</span>
             </div>
             <div className={styles.atlasHeroCtas}>
-              <button type="button" className={styles.atlasCtaPrimary} onClick={() => stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+              <button type="button" className={styles.atlasCtaPrimary} onClick={() => { setSheet("none"); stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
                 <MapIcon size={15} aria-hidden="true" /> استكشف المسرح الحي
               </button>
               <Link href="/seerah/database" className={styles.atlasCtaGhost}>
@@ -1213,6 +1271,7 @@ export function AtlasPage() {
                   setMode("theatre");
                   setCampaignId(item.id);
                   stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  setSheet("none");
                 }}
                 aria-label={`فتح مسرح ${item.nameAr}`}
               >
@@ -1289,6 +1348,49 @@ export function AtlasPage() {
       {/* Immersive place view — opens automatically on marker tap or «مشاهدة».
           Full-screen glass dialog: living plate with parallax, atmosphere
           particles, synthesized desert wind and the governed record links. */}
+      {/* Sheet dock: the map stage owns the block and never scrolls; the
+          reference panels open above this bar inside the same block. */}
+      <div className={styles.sheetDock} data-visual="atlas-sheet-dock" role="toolbar" aria-label="طبقات الأطلس">
+        <button
+          type="button"
+          className={sheet === "overview" ? styles.dockBtnOn : styles.dockBtn}
+          aria-pressed={sheet === "overview"}
+          onClick={() => setSheet((current) => (current === "overview" ? "none" : "overview"))}
+        >
+          <Compass size={15} aria-hidden="true" /> نبذة الأطلس
+        </button>
+        <button
+          type="button"
+          className={sheet === "timeline" ? styles.dockBtnOn : styles.dockBtn}
+          aria-pressed={sheet === "timeline"}
+          onClick={() => setSheet((current) => (current === "timeline" ? "none" : "timeline"))}
+        >
+          <Clock size={15} aria-hidden="true" /> الخط الزمني
+        </button>
+        <button
+          type="button"
+          className={sheet === "details" ? styles.dockBtnOn : styles.dockBtn}
+          aria-pressed={sheet === "details"}
+          onClick={() => setSheet((current) => (current === "details" ? "none" : "details"))}
+        >
+          <BookOpen size={15} aria-hidden="true" /> {mode === "theatre" ? "لوحة المسرح" : "سجل المحطة"}
+        </button>
+        <button
+          type="button"
+          className={sheet === "events" ? styles.dockBtnOn : styles.dockBtn}
+          aria-pressed={sheet === "events"}
+          onClick={() => setSheet((current) => (current === "events" ? "none" : "events"))}
+        >
+          <Layers size={15} aria-hidden="true" /> الأحداث والخرائط
+        </button>
+        {sheet !== "none" ? (
+          <button type="button" className={styles.dockClose} onClick={() => setSheet("none")} aria-label="إغلاق اللوحة">
+            <X size={16} aria-hidden="true" />
+          </button>
+        ) : null}
+        <span className={styles.dockHint} aria-hidden="true">الخريطة ثابتة واللوحات تنفتح فوقها</span>
+      </div>
+
       {immersivePlace ? createPortal(
         <div
           className={`${styles.immersive} ${reducedMotion ? styles.immersiveStill : ""}`}

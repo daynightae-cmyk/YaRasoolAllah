@@ -2117,3 +2117,295 @@
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   One-block Atlas workspace (owner restructure).
+   The map stage owns the frame and never scrolls; the hero ledger, era rail,
+   detail board and events deck open in overlay sheets above the dock, inside
+   the same block. Document scroll is zero at every width.
+   ========================================================================== */
+
+.page[data-atlas-workspace="1"] {
+  height: var(--atlas-available, calc(100dvh - 116px));
+  min-height: 0;
+  padding: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.page[data-atlas-workspace="1"] .stageWrap {
+  position: absolute;
+  inset: 8px;
+  height: auto;
+  min-height: 0;
+  border: 1px solid rgba(232, 197, 71, 0.3);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.05),
+    0 26px 64px -40px rgba(0, 0, 0, 0.95);
+}
+
+/* Reference sections live inside overlay sheets, never in page flow. */
+.page[data-atlas-workspace="1"] .atlasHero,
+.page[data-atlas-workspace="1"] .theatreDivider,
+.page[data-atlas-workspace="1"] .eraRailWrap,
+.page[data-atlas-workspace="1"] .board,
+.page[data-atlas-workspace="1"] .placeBoard,
+.page[data-atlas-workspace="1"] .lowerDeck,
+.page[data-atlas-workspace="1"] .atlasBoundary {
+  display: none;
+}
+
+.page[data-atlas-workspace="1"][data-sheet="overview"] .atlasHero,
+.page[data-atlas-workspace="1"][data-sheet="details"] .board,
+.page[data-atlas-workspace="1"][data-sheet="details"] .placeBoard,
+.page[data-atlas-workspace="1"][data-sheet="events"] .lowerDeck {
+  position: absolute;
+  z-index: 40;
+  top: 18px;
+  inset-inline: 18px;
+  bottom: 126px;
+  display: grid;
+  margin: 0;
+  padding: 12px;
+  gap: 10px;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid rgba(232, 197, 71, 0.34);
+  border-radius: 18px;
+  background: rgba(3, 17, 13, 0.97);
+  box-shadow: 0 -30px 70px -34px rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 197, 71, 0.4) transparent;
+}
+
+.page[data-atlas-workspace="1"][data-sheet="overview"] .atlasHero {
+  display: block;
+}
+
+.page[data-atlas-workspace="1"] .atlasHeroBody {
+  min-height: 0;
+}
+
+.page[data-atlas-workspace="1"] .board {
+  grid-template-columns: 1.2fr 1fr 0.9fr;
+  background: rgba(3, 17, 13, 0.97);
+}
+
+.page[data-atlas-workspace="1"] .board > * {
+  min-height: 0;
+  padding: clamp(12px, 2vw, 22px);
+  border-radius: 12px;
+}
+
+.page[data-atlas-workspace="1"][data-sheet="details"] .placeBoard {
+  display: block;
+}
+
+.page[data-atlas-workspace="1"] .lowerDeck {
+  align-items: start;
+}
+
+.page[data-atlas-workspace="1"][data-sheet="timeline"] .eraRailWrap {
+  display: grid;
+  position: absolute;
+  z-index: 40;
+  inset-inline: 18px;
+  bottom: 126px;
+  margin: 0;
+  max-height: min(58%, 520px);
+  overflow-y: auto;
+  border: 1px solid rgba(232, 197, 71, 0.34);
+  border-radius: 18px;
+  background: rgba(3, 17, 13, 0.97);
+  box-shadow: 0 -30px 70px -34px rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 12px;
+}
+
+.page[data-atlas-workspace="1"][data-sheet]:not([data-sheet="none"]) .atlasBoundary {
+  display: block;
+  position: absolute;
+  z-index: 41;
+  inset-inline: 22px;
+  bottom: 72px;
+  margin: 0;
+  max-height: 48px;
+  overflow: hidden;
+  padding: 5px 10px;
+  border: 1px dashed rgba(232, 197, 71, 0.22);
+  border-radius: 12px;
+  background: rgba(3, 17, 13, 0.92);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: rgba(226, 240, 231, 0.72);
+}
+
+/* ---- The dock ----------------------------------------------------------- */
+.sheetDock {
+  position: absolute;
+  z-index: 45;
+  inset-inline: 18px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 197, 71, 0.32);
+  background: rgba(3, 17, 13, 0.94);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sheetDock::-webkit-scrollbar {
+  display: none;
+}
+
+.dockBtn,
+.dockBtnOn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(232, 197, 71, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: #eef6ee;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.dockBtn:hover {
+  border-color: rgba(232, 197, 71, 0.55);
+  background: rgba(232, 197, 71, 0.1);
+}
+
+.dockBtnOn,
+.dockBtnOn:hover {
+  color: #2a1b02;
+  border-color: rgba(232, 197, 71, 0.75);
+  background: linear-gradient(180deg, #fff0b8, #e8c547 60%, #c9971c);
+}
+
+.dockClose {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(248, 113, 113, 0.36);
+  background: rgba(127, 29, 29, 0.28);
+  color: #fecaca;
+  cursor: pointer;
+}
+
+.dockClose:hover {
+  background: rgba(127, 29, 29, 0.5);
+}
+
+.dockBtn:focus-visible,
+.dockBtnOn:focus-visible,
+.dockClose:focus-visible {
+  outline: 2px solid rgba(232, 197, 71, 0.8);
+  outline-offset: 2px;
+}
+
+.dockHint {
+  margin-inline-start: auto;
+  padding-inline: 8px;
+  color: rgba(226, 240, 231, 0.52);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .dockHint {
+    display: none;
+  }
+
+  /* Below the desktop stage the reference deck stacks in flow; inside the
+     one-block workspace it scrolls inside the stage, never the page. */
+  .page[data-atlas-workspace="1"] .stageWrap {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 76px;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 900px) {
+  .page[data-atlas-workspace="1"] {
+    padding: 4px;
+  }
+
+  .page[data-atlas-workspace="1"] .stageWrap {
+    inset: 4px;
+    border-radius: 14px;
+  }
+
+  .sheetDock {
+    inset-inline: 8px;
+    bottom: 8px;
+    padding: 5px 6px;
+    gap: 4px;
+  }
+
+  .dockBtn,
+  .dockBtnOn {
+    min-height: 38px;
+    padding: 4px 9px;
+    font-size: 0.76rem;
+  }
+
+  .page[data-atlas-workspace="1"][data-sheet="overview"] .atlasHero,
+  .page[data-atlas-workspace="1"][data-sheet="details"] .board,
+  .page[data-atlas-workspace="1"][data-sheet="details"] .placeBoard,
+  .page[data-atlas-workspace="1"][data-sheet="events"] .lowerDeck {
+    top: 8px;
+    inset-inline: 8px;
+    bottom: 112px;
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .page[data-atlas-workspace="1"] .board {
+    grid-template-columns: 1fr;
+  }
+
+  .page[data-atlas-workspace="1"][data-sheet="timeline"] .eraRailWrap {
+    inset-inline: 8px;
+    bottom: 112px;
+    border-radius: 14px;
+    padding: 8px;
+  }
+
+  .page[data-atlas-workspace="1"][data-sheet]:not([data-sheet="none"]) .atlasBoundary {
+    inset-inline: 12px;
+    bottom: 62px;
+    max-height: 44px;
+    font-size: 0.66rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dockBtn,
+  .dockBtnOn {
+    transition: none;
+  }
+}
