@@ -1,67 +1,65 @@
-/* «محراب النور» — /mihrab facade (owner reference «واجهة القسم.webp»,
-   mission §5/§6-أ). Emerald night surfaces, gold accents, real data only.
-   Tokens come from mihrab-tokens.css + mihrab-fonts.css; errors are amber,
-   never red. Tap targets ≥ 48px. RTL, Arabic-only. */
+/* ==========================================================================
+   «محراب النور» - the hub facade inside the one-block Mihrab workspace.
+   Desktop: four contained rows that fit the block without scroll.
+   Narrow screens: the rows stack and scroll inside the workspace pane only.
+   ========================================================================== */
 
 .page {
-  min-height: 100vh;
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 20px clamp(14px, 3vw, 40px) 96px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--mh-space-3);
-  color: var(--mh-text);
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1.05fr) auto;
+  gap: 10px;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--mh-text, #eaf4ee);
   background:
-    radial-gradient(90% 520px at 50% -60px, #0e4a33, transparent),
+    radial-gradient(90% 520px at 50% -60px, rgba(14, 74, 51, 0.75), transparent),
     linear-gradient(180deg, #06231a 0%, #041a13 55%, #03130e 100%);
-  font-family: var(--mi-font-ui);
+  font-family: var(--mi-font-ui, var(--font-ui, "IBM Plex Sans Arabic", sans-serif));
 }
 
-/* ---- Hero: progress card + niche + verse leaf ---- */
+/* ---- Row 1: hero trio --------------------------------------------------- */
 .hero {
   display: grid;
-  grid-template-columns: minmax(280px, 1fr) minmax(0, 1.7fr) minmax(280px, 1fr);
-  gap: 20px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.5fr) minmax(0, 0.96fr);
+  gap: 10px;
+  min-height: 0;
 }
 
-/* RTL: the first grid column is the inline-start (right) side — the progress
-   card sits there like the owner reference, the niche centre, the verse leaf
-   on the left. */
-.progressCard {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.niche {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.verseLeaf {
-  grid-column: 3;
-  grid-row: 1;
+.progressCard,
+.verseLeaf,
+.journeyCard,
+.activityCard,
+.miniCard,
+.wingsCard {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  border-radius: 16px;
+  border: 1px solid var(--mh-border, rgba(232, 197, 71, 0.22));
+  background:
+    linear-gradient(160deg, rgba(11, 40, 31, 0.92), rgba(4, 18, 14, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.05),
+    0 18px 40px -30px rgba(0, 0, 0, 0.9);
 }
 
 .progressCard {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 22px;
-  border-radius: var(--mh-radius-lg);
-  border: 1px solid rgba(232, 197, 71, 0.28);
-  background:
-    radial-gradient(120% 90% at 20% 0%, rgba(232, 197, 71, 0.1), transparent 60%),
-    linear-gradient(160deg, #0a3327 0%, #06231a 100%);
-  box-shadow: var(--mh-shadow-card);
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
 }
 
 .progressRing {
+  --p: 0;
   position: relative;
-  flex: none;
-  width: 128px;
-  height: 128px;
+  flex: 0 0 auto;
+  width: clamp(88px, 8.4vw, 128px);
+  aspect-ratio: 1;
   display: grid;
   place-items: center;
 }
@@ -76,93 +74,92 @@
 
 .ringTrack {
   fill: none;
-  stroke: rgba(232, 197, 71, 0.16);
-  stroke-width: 9;
+  stroke: rgba(232, 197, 71, 0.14);
+  stroke-width: 8;
 }
 
 .ringValue {
   fill: none;
-  stroke: url(#mhRingGradient);
-  stroke: var(--mh-dawn-400);
-  stroke-width: 9;
+  stroke: var(--mh-gold, #e8c547);
+  stroke-width: 8;
   stroke-linecap: round;
-  stroke-dasharray: 327;
-  stroke-dashoffset: calc(327 - (327 * var(--p, 0)) / 100);
-  transition: stroke-dashoffset var(--mh-duration-slow) var(--mh-ease-standard);
-  filter: drop-shadow(0 0 8px rgba(255, 196, 107, 0.55));
+  stroke-dasharray: 326.7;
+  stroke-dashoffset: calc(326.7 - (326.7 * var(--p)) / 100);
+  transition: stroke-dashoffset 600ms var(--ease-smooth, ease);
 }
 
 .ringCenter {
   position: relative;
-  font: 700 1.5rem / 1 var(--mi-font-display);
-  color: var(--mh-dawn-300);
+  font-family: var(--mi-font-display, var(--font-display, "Amiri", serif));
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 700;
+  color: #fdf4d9;
 }
 
 .progressText {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   min-width: 0;
+  display: grid;
+  gap: 4px;
 }
 
 .progressText strong {
-  font: 600 1.05rem / 1.5 var(--mi-font-heading);
-  color: var(--mh-pearl-50);
+  font-size: 0.98rem;
+  color: #f3e9cb;
 }
 
 .progressText p {
   margin: 0;
-  font: 400 0.9rem / 1.7 var(--mi-font-ui);
-  color: var(--mh-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--mh-text-muted, rgba(208, 232, 221, 0.72));
 }
 
 .progressCta {
-  align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: var(--mh-tap);
-  padding: 0 18px;
+  gap: 4px;
+  width: fit-content;
+  min-block-size: 36px;
+  padding: 4px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(232, 197, 71, 0.5);
-  background: linear-gradient(180deg, rgba(232, 197, 71, 0.18), rgba(232, 197, 71, 0.06));
-  color: var(--mh-dawn-300);
-  font: 600 0.95rem / 1.5 var(--mi-font-ui);
+  border: 1px solid rgba(232, 197, 71, 0.45);
+  background: rgba(232, 197, 71, 0.1);
+  color: var(--mh-gold-soft, #f6da74);
+  font-size: 0.875rem;
+  font-weight: 700;
   text-decoration: none;
-  transition: transform var(--mh-duration-fast) var(--mh-ease-standard), box-shadow var(--mh-duration-fast) var(--mh-ease-standard);
 }
 
 .progressCta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px -12px rgba(232, 197, 71, 0.6);
+  background: rgba(232, 197, 71, 0.2);
 }
 
-.progressCta:focus-visible {
-  outline: 3px solid var(--mh-dawn-400);
-  outline-offset: 3px;
-}
-
+/* ---- The niche ---------------------------------------------------------- */
 .niche {
   position: relative;
-  min-height: 460px;
-  border: 2px solid var(--mh-dawn-500);
-  border-radius: 50% 50% 16px 16px / 46% 46% 16px 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 10px;
-  padding: 56px 18px 26px;
-  text-align: center;
-  background:
-    radial-gradient(60% 45% at 50% 40%, rgb(255 205 120 / 0.16), transparent 70%),
-    linear-gradient(180deg, rgba(10, 51, 42, 0.55), rgba(3, 21, 28, 0.2));
+  min-height: 0;
+  min-width: 0;
   overflow: hidden;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 197, 71, 0.3);
+  background:
+    radial-gradient(90% 110% at 50% 0%, rgba(232, 197, 71, 0.14), transparent 62%),
+    linear-gradient(180deg, rgba(8, 38, 29, 0.94), rgba(3, 15, 12, 0.97));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.07),
+    0 22px 46px -32px rgba(0, 0, 0, 0.94);
+  isolation: isolate;
 }
 
-/* Painted hero plate inside the niche (MihrabPlate): the real title, seal,
-   lantern buttons and note are static children, so lift them above the plate. */
 .nichePlate {
+  position: absolute !important;
+  inset: 0;
   z-index: 0;
 }
 
@@ -171,288 +168,343 @@
   z-index: 1;
 }
 
-/* A quiet geometric lattice inside the niche (drawn, not a photo). */
-.niche::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(60deg, rgba(232, 197, 71, 0.05) 0 1px, transparent 1px 18px),
-    repeating-linear-gradient(-60deg, rgba(232, 197, 71, 0.05) 0 1px, transparent 1px 18px);
-  -webkit-mask-image: radial-gradient(80% 70% at 50% 30%, rgba(0, 0, 0, 0.9), transparent 85%);
-  mask-image: radial-gradient(80% 70% at 50% 30%, rgba(0, 0, 0, 0.9), transparent 85%);
-  pointer-events: none;
-}
-
 .title {
   margin: 0;
-  font: 700 var(--mi-hero) / 1.35 var(--mi-font-display);
-  color: var(--mh-dawn-400);
-  text-shadow: 0 0 34px rgba(255, 196, 107, 0.35);
+  font-family: var(--mi-font-display, var(--font-display, "Amiri", serif));
+  font-size: clamp(1.7rem, 2.9vw, 2.7rem);
+  line-height: 1.15;
+  color: #fdf4d9;
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.58);
 }
 
 .subtitle {
   margin: 0;
-  font: 600 0.95rem / 1.6 var(--mi-font-ui);
-  letter-spacing: 0.22em;
-  color: var(--mh-teal-400);
+  font-family: var(--font-latin, sans-serif);
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  color: rgba(232, 197, 71, 0.82);
 }
 
 .tagline {
-  margin: 0;
-  max-width: 46ch;
-  font: 400 0.95rem / 1.9 var(--mi-font-ui);
-  color: var(--mh-text-muted);
-}
-
-.seal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 12px 34px;
-  border-radius: 999px;
-  border: 1px solid rgba(232, 197, 71, 0.4);
-  background: rgba(6, 35, 26, 0.6);
-  box-shadow: inset 0 0 0 4px rgba(232, 197, 71, 0.08);
-}
-
-.sealAr {
-  font: 700 1.35rem / 1.6 var(--mi-font-display);
-  color: var(--mh-dawn-300);
-}
-
-.sealEn {
-  font: 400 0.875rem / 1.6 var(--mi-font-ui); /* 14px floor */
-  letter-spacing: 0.1em;
-  color: var(--mh-text-muted);
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(226, 240, 231, 0.8);
 }
 
 .lamps {
   display: flex;
-  gap: clamp(12px, 4vw, 48px);
-  align-items: flex-end;
-  margin-top: auto;
-  /* Calm glass band: the painted plate is bright at the niche floor, so the
-     lantern controls sit on their own quiet block — never bare over art. */
-  padding: 16px 18px 8px;
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgb(3 16 11 / 0) 0%, rgb(3 16 11 / 0.58) 38%, rgb(3 16 11 / 0.76) 100%);
+  gap: 6px;
+  margin-top: 4px;
 }
 
 .lampButton {
-  background: none;
-  border: 0;
-  min-width: 80px;
-  min-height: var(--mh-tap);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  color: var(--mh-text);
-  font: 600 0.9rem / 1.4 var(--mi-font-ui);
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-block-size: var(--mh-tap, 48px);
+  min-inline-size: 52px;
+  padding: 3px 6px 4px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(232, 240, 232, 0.66);
   cursor: pointer;
-  opacity: 0.55;
-  transition: opacity var(--mh-duration-fast) var(--mh-ease-standard), transform var(--mh-duration-fast) var(--mh-ease-standard);
 }
 
 .lampButton svg {
-  width: clamp(48px, 6vw, 80px);
-  display: block;
-  margin: auto;
-  filter: drop-shadow(0 0 16px var(--c));
+  width: 22px;
+  height: 32px;
 }
 
-.lampButton:nth-child(2) {
-  margin-bottom: 26px;
+.lampButton b {
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
+.lampButton:hover,
 .lampActive {
-  opacity: 1;
-}
-
-.lampButton:focus-visible {
-  outline: 3px solid var(--mh-dawn-400);
-  outline-offset: 3px;
-  border-radius: 12px;
+  border-color: color-mix(in srgb, var(--c, #f2c66a) 55%, transparent);
+  background: color-mix(in srgb, var(--c, #f2c66a) 16%, rgba(4, 22, 18, 0.7));
+  color: #fff4d6;
 }
 
 .resumeNote {
-  margin: 0;
-  font: 400 0.85rem / 1.7 var(--mi-font-ui);
-  color: var(--mh-teal-400);
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  color: rgba(246, 218, 116, 0.82);
 }
 
+/* ---- Verse leaf --------------------------------------------------------- */
 .verseLeaf {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--mh-pearl-50);
-  color: var(--mh-ink-900);
-  border-radius: 999px 999px 16px 16px;
-  padding: 56px 24px 26px;
-  text-align: center;
-  box-shadow:
-    inset 0 0 0 7px var(--mh-pearl-50),
-    inset 0 0 0 8px var(--mh-dawn-500);
-  align-self: stretch;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  overflow: hidden;
+  isolation: isolate;
 }
-/* The verse leaf carries the 3D parchment-scroll plate as a quiet watermark:
-   multiplied into the pearl paper, inside the gold ring, so the ink verse
-   stays fully readable. */
+
+.versePlate {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
+}
+
 .verseLeaf > :not(.versePlate) {
   position: relative;
   z-index: 1;
 }
-.versePlate {
-  z-index: 0;
-  inset: 9px;
-  border-radius: 999px 999px 10px 10px;
-  opacity: 0.2;
-  mix-blend-mode: multiply;
-}
-.versePlate::after {
-  display: none;
-}
 
 .verseKicker {
-  margin: 0 0 12px;
-  font: 600 0.9rem / 1.6 var(--mi-font-ui);
-  color: var(--mh-gold-600);
-  letter-spacing: 0.04em;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--mh-gold, #e8c547);
 }
 
 .verseText {
   margin: 0;
-  font: clamp(1.4rem, 2.2vw, 2rem) / 2.3 var(--mi-font-quran);
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  font-family: var(--font-reading, "Scheherazade New", "Amiri", serif);
+  font-size: clamp(1.05rem, 1.55vw, 1.4rem);
+  line-height: 1.9;
+  color: #fdf7e3;
 }
 
 .verseRef {
-  margin: 12px 0 0;
-  font: 400 0.875rem / 1.7 var(--mi-font-ui);
-  color: #5a4a2a;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(208, 232, 221, 0.7);
 }
 
 .verseLink {
-  color: var(--mh-teal-600);
+  display: inline-block;
+  margin-inline-start: 6px;
+  color: var(--mh-gold-soft, #f6da74);
   text-decoration: underline;
-  text-underline-offset: 4px;
-  padding: 4px 0;
+  text-underline-offset: 3px;
 }
 
-/* ---- Destination cards ---- */
+/* ---- Row 2: destination cards ------------------------------------------ */
 .destinations {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  gap: 8px;
 }
 
 .destinationCard {
-  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  min-height: 150px;
-  padding: 18px 12px;
-  border-radius: var(--mh-radius-md);
-  border: 1px solid rgba(232, 197, 71, 0.24);
+  gap: 8px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--mh-border, rgba(232, 197, 71, 0.22));
   background:
-    radial-gradient(120% 90% at 50% 0%, rgba(232, 197, 71, 0.1), transparent 62%),
-    linear-gradient(170deg, #0a3327 0%, #06231a 100%);
+    linear-gradient(150deg, rgba(12, 44, 34, 0.94), rgba(4, 18, 14, 0.96));
+  color: #eef6ee;
   text-decoration: none;
-  color: var(--mh-text);
-  text-align: center;
-  transition: transform var(--mh-duration-fast) var(--mh-ease-standard), border-color var(--mh-duration-fast) var(--mh-ease-standard), box-shadow var(--mh-duration-fast) var(--mh-ease-standard);
+  transition: transform 180ms var(--ease-smooth, ease), border-color 180ms ease, background 180ms ease;
 }
 
 .destinationCard:hover {
-  transform: translateY(-3px);
-  border-color: rgba(232, 197, 71, 0.5);
-  box-shadow: 0 14px 30px -18px rgba(232, 197, 71, 0.5);
-}
-
-.destinationCard:focus-visible {
-  outline: 3px solid var(--mh-dawn-400);
-  outline-offset: 3px;
+  transform: translateY(-1px);
+  border-color: rgba(232, 197, 71, 0.55);
+  background:
+    linear-gradient(150deg, rgba(16, 58, 43, 0.96), rgba(5, 22, 17, 0.97));
 }
 
 .destinationIcon {
   display: inline-grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  border: 1px solid rgba(232, 197, 71, 0.35);
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid rgba(232, 197, 71, 0.3);
   background: rgba(232, 197, 71, 0.08);
-  color: var(--mh-dawn-300);
+  color: var(--mh-gold-soft, #f6da74);
 }
 
 .destinationText {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+  display: grid;
+  gap: 1px;
+  min-width: 0;
 }
 
 .destinationText strong {
-  font: 600 1rem / 1.5 var(--mi-font-heading);
-  color: var(--mh-pearl-50);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .destinationText small {
-  font: 400 0.875rem / 1.6 var(--mi-font-ui); /* 14px floor */
-  color: var(--mh-text-muted);
+  font-size: 0.875rem;
+  color: rgba(208, 232, 221, 0.62);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .destinationArrow {
-  position: absolute;
-  inset-inline-start: 12px;
-  top: 50%;
-  translate: 0 -50%;
-  color: var(--mh-dawn-400);
-  opacity: 0.7;
+  margin-inline-start: auto;
+  flex: none;
+  color: rgba(232, 197, 71, 0.7);
 }
 
-/* ---- Mid row: journey + activity + about ---- */
-.midRow {
+/* ---- Row 3: wings + records -------------------------------------------- */
+.body {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+}
+
+.wingsCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.wingsGrid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wing {
+  --c: var(--mh-gold, #e8c547);
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 9px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--c) 34%, transparent);
+  background: color-mix(in srgb, var(--c) 9%, rgba(4, 20, 16, 0.7));
+  overflow: hidden;
+}
+
+.wingTitle {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--c) 62%, #fff4d6);
+}
+
+.wingRow {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 5px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 197, 71, 0.3) transparent;
+}
+
+.door {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(236, 245, 238, 0.88);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.door:hover {
+  border-color: color-mix(in srgb, var(--c) 58%, transparent);
+  background: color-mix(in srgb, var(--c) 22%, rgba(6, 24, 19, 0.8));
+  color: #fff7e2;
+}
+
+.doorLabel {
+  white-space: nowrap;
+}
+
+.aboutLine {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding-top: 7px;
+  border-top: 1px solid rgba(232, 197, 71, 0.16);
+  color: rgba(208, 232, 221, 0.72);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.aboutLine svg {
+  flex: none;
+  color: var(--mh-gold, #e8c547);
+}
+
+.aboutLine strong {
+  flex: none;
+  color: #f3e9cb;
+}
+
+.aboutLine span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Side column -------------------------------------------------------- */
+.sideCol {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  min-height: 0;
+  min-width: 0;
 }
 
 .journeyCard,
 .activityCard,
-.aboutCard,
-.libraryCard,
-.readingCard {
-  padding: 18px;
-  border-radius: var(--mh-radius-md);
-  border: 1px solid rgba(232, 197, 71, 0.2);
-  background: linear-gradient(170deg, rgba(10, 51, 42, 0.6), rgba(4, 26, 19, 0.75));
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
+.miniCard {
+  padding: 9px 11px;
+  overflow: hidden;
 }
 
-.midTitle {
-  margin: 0;
+.midTitle,
+.miniTitle {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font: 600 1.05rem / 1.6 var(--mi-font-heading);
-  color: var(--mh-dawn-300);
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f3e9cb;
 }
 
-.midTitle svg {
-  color: var(--mh-dawn-400);
+.midTitle svg,
+.miniTitle svg {
+  color: var(--mh-gold, #e8c547);
   flex: none;
 }
 
@@ -462,194 +514,187 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  position: relative;
-}
-
-/* The path line behind the nodes. */
-.journeyTrack::before {
-  content: "";
-  position: absolute;
-  top: 26px;
-  inset-inline: 12%;
-  height: 2px;
-  background: linear-gradient(90deg, rgba(232, 197, 71, 0.45), rgba(168, 184, 255, 0.35));
+  gap: 5px;
 }
 
 .journeyStep {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 4px 3px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.025);
   text-align: center;
+}
+
+.journeyStep[data-done="true"] {
+  border-color: rgba(232, 197, 71, 0.36);
+  background: rgba(232, 197, 71, 0.08);
 }
 
 .journeyNode {
   display: inline-grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2px solid rgba(232, 197, 71, 0.4);
-  background: radial-gradient(70% 70% at 50% 30%, rgba(232, 197, 71, 0.2), rgba(4, 26, 19, 0.9));
-  color: var(--mh-dawn-300);
-  box-shadow: 0 0 0 4px rgba(4, 26, 19, 0.8);
-}
-
-.journeyStep[data-done="true"] .journeyNode {
-  border-color: var(--mh-soft-ok);
-  color: var(--mh-soft-ok);
-  box-shadow: 0 0 0 4px rgba(4, 26, 19, 0.8), 0 0 18px rgba(127, 224, 168, 0.4);
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.28);
+  color: var(--mh-gold-soft, #f6da74);
 }
 
 .journeyStep strong {
-  font: 600 0.9rem / 1.5 var(--mi-font-heading);
-  color: var(--mh-pearl-50);
+  font-size: 0.875rem;
+  color: #eef6ee;
 }
 
 .journeyStep small {
-  font: 400 0.875rem / 1.5 var(--mi-font-ui); /* 14px floor */
-  color: var(--mh-text-muted);
+  font-size: 0.875rem;
+  color: rgba(208, 232, 221, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.activityCard {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.activityEmpty {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(208, 232, 221, 0.66);
 }
 
 .activityList {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  gap: 4px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .activityItem {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 40px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: rgba(232, 197, 71, 0.05);
-  font-size: 0.875rem; /* 14px floor */
+  gap: 7px;
+  min-width: 0;
+  font-size: 0.875rem;
 }
 
 .activityDot {
+  width: 6px;
+  height: 6px;
   flex: none;
-  width: 9px;
-  height: 9px;
   border-radius: 50%;
-  background: var(--mh-soft-ok);
-  box-shadow: 0 0 8px rgba(127, 224, 168, 0.6);
+  background: var(--mh-gold, #e8c547);
 }
 
 .activityLabel {
-  flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--mh-text);
+  color: rgba(236, 245, 238, 0.86);
 }
 
 .activityTime {
+  margin-inline-start: auto;
   flex: none;
-  font-size: 0.875rem; /* 14px floor */
-  color: var(--mh-text-muted);
+  color: rgba(208, 232, 221, 0.58);
 }
 
-.activityEmpty,
-.libraryEmpty,
-.readingEmpty {
-  margin: 0;
-  font: 400 0.88rem / 1.8 var(--mi-font-ui);
-  color: var(--mh-text-muted);
+.miniRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 0;
 }
 
-.aboutText {
-  margin: 0;
-  font: 400 0.92rem / 1.9 var(--mi-font-ui);
-  color: var(--mh-text);
-}
-
-.aboutCta,
-.libraryCta,
-.readingCta {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: var(--mh-tap);
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(232, 197, 71, 0.45);
-  background: transparent;
-  color: var(--mh-dawn-300);
-  font: 600 0.9rem / 1.5 var(--mi-font-ui);
-  text-decoration: none;
-  transition: background var(--mh-duration-fast) var(--mh-ease-standard), transform var(--mh-duration-fast) var(--mh-ease-standard);
-}
-
-.aboutCta:hover,
-.libraryCta:hover,
-.readingCta:hover {
-  background: rgba(232, 197, 71, 0.1);
-  transform: translateY(-2px);
-}
-
-.aboutCta:focus-visible,
-.libraryCta:focus-visible,
-.readingCta:focus-visible {
-  outline: 3px solid var(--mh-dawn-400);
-  outline-offset: 3px;
-}
-
-/* ---- Permanent player ---- */
-.playerBlock {
+.miniCard {
   display: flex;
   flex-direction: column;
-  gap: var(--mh-space-2);
+  gap: 4px;
+  min-height: 0;
 }
 
-.notice {
+.miniTitle {
+  margin-bottom: 2px;
+}
+
+.readingLabel {
   margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f3e9cb;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.readingLocation {
+  margin: 0;
+  font-size: 0.875rem;
+  color: rgba(208, 232, 221, 0.68);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.readingBar {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--mh-space-2);
-  padding: var(--mh-space-2) var(--mh-space-3);
-  border-radius: var(--mh-radius-md);
-  border: 1px solid rgba(255, 207, 122, 0.45);
-  background: rgba(255, 207, 122, 0.08);
-  color: var(--mh-soft-try);
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--mh-gold-soft, #f6da74);
 }
 
-.retryButton {
-  min-height: var(--mh-tap);
-  padding: 0 var(--mh-space-2);
-  border-radius: var(--mh-radius-sm);
-  border: 1px solid rgba(255, 207, 122, 0.55);
-  background: transparent;
-  color: var(--mh-soft-try);
-  font: 400 0.875rem / 1.6 var(--mi-font-ui);
-  cursor: pointer;
+.readingBar span {
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, var(--mh-gold, #e8c547) calc(var(--p, 0%) ), rgba(255, 255, 255, 0.1) 0);
 }
 
-.retryButton:focus-visible {
-  outline: 3px solid var(--mh-dawn-400);
-  outline-offset: 3px;
+.readingBar b {
+  flex: none;
+  font-size: 0.875rem;
 }
 
-/* ---- Bottom row: library + reading ---- */
-.bottomRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 14px;
-}
-
-.libraryNote {
+.readingEmpty,
+.libraryEmpty {
   margin: 0;
-  font: 400 0.88rem / 1.7 var(--mi-font-ui);
-  color: var(--mh-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgba(208, 232, 221, 0.64);
+}
+
+.miniCta {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: auto;
+  min-block-size: 32px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.4);
+  color: var(--mh-gold-soft, #f6da74);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.miniCta:hover {
+  background: rgba(232, 197, 71, 0.14);
 }
 
 .libraryList {
@@ -657,250 +702,225 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 10px;
-}
-
-.libraryItem {
-  display: flex;
-  flex-direction: column;
   gap: 4px;
-  padding: 12px 14px;
-  border-radius: var(--mh-radius-sm);
-  border: 1px solid rgba(232, 197, 71, 0.18);
-  background: rgba(4, 26, 19, 0.6);
-}
-
-.libraryName {
-  font: 600 0.95rem / 1.6 var(--mi-font-ui);
-  color: var(--mh-dawn-300);
-}
-
-.libraryMeta {
-  font: 400 0.8rem / 1.6 var(--mi-font-ui);
-  color: var(--mh-text-muted);
-}
-
-.libraryCount {
-  font: 400 0.8rem / 1.6 var(--mi-font-ui);
-  color: var(--mh-teal-400);
-}
-
-.readingLabel {
-  margin: 0;
-  font: 600 1rem / 1.6 var(--mi-font-heading);
-  color: var(--mh-pearl-50);
-}
-
-.readingLocation {
-  margin: 0;
-  font: 400 0.85rem / 1.6 var(--mi-font-ui);
-  color: var(--mh-text-muted);
-}
-
-.readingBar {
-  position: relative;
-  height: 34px;
-  border-radius: 999px;
-  border: 1px solid rgba(232, 197, 71, 0.3);
-  background: rgba(4, 26, 19, 0.7);
+  min-height: 0;
   overflow: hidden;
 }
 
-.readingBar span {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: var(--p, 0%);
-  background: linear-gradient(90deg, rgba(232, 197, 71, 0.5), rgba(255, 196, 107, 0.75));
-  transition: width var(--mh-duration-slow) var(--mh-ease-standard);
+.libraryItem {
+  display: grid;
+  min-width: 0;
 }
 
-.readingBar b {
+.libraryName {
+  font-size: 0.9rem;
+  color: #f3e9cb;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.libraryMeta {
+  font-size: 0.875rem;
+  color: rgba(208, 232, 221, 0.62);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Row 4: permanent player ------------------------------------------- */
+.playerBlock {
   position: relative;
-  display: grid;
-  place-items: center;
-  height: 100%;
-  font: 700 0.85rem / 1 var(--mi-font-ui);
-  color: var(--mh-pearl-50);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  min-height: 0;
 }
 
-/* ---- Wings ---- */
-.wings {
+.playerToggle {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  gap: var(--mh-space-4);
-}
-
-.wingTitle {
-  margin: 0 0 16px;
-  font: 600 var(--mi-h2) / 1.6 var(--mi-font-heading);
-  color: var(--c);
-}
-
-.wingRow {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 16px;
-}
-
-.door {
-  aspect-ratio: 3 / 4;
-  border-radius: 999px 999px 14px 14px;
-  border: 1px solid var(--mh-border-soft);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
   align-items: center;
-  text-align: center;
-  padding: 16px;
-  text-decoration: none;
-  color: var(--mh-text);
-  font: 600 1.1rem / 1.6 var(--mi-font-heading);
+  gap: 10px;
+  min-block-size: var(--mh-tap, 48px);
+  padding: 7px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 197, 71, 0.28);
   background:
-    radial-gradient(70% 45% at 50% 35%, var(--c), transparent),
-    var(--mh-night-900);
-  transition: transform var(--mh-duration-fast) var(--mh-ease-standard);
+    radial-gradient(120% 140% at 8% 0%, rgba(255, 196, 107, 0.12), transparent 55%),
+    linear-gradient(160deg, rgba(10, 38, 29, 0.95), rgba(4, 17, 14, 0.97));
+  color: #f3e9cb;
+  text-align: start;
+  cursor: pointer;
 }
 
-.door:hover {
-  transform: translateY(-3px);
+.playerToggle:hover {
+  border-color: rgba(232, 197, 71, 0.56);
 }
 
-.door:focus-visible {
-  outline: 3px solid var(--mh-dawn-400);
-  outline-offset: 3px;
+.playerMark {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 197, 71, 0.45);
+  background: rgba(232, 197, 71, 0.12);
+  color: var(--mh-gold-soft, #f6da74);
+  font-size: 1rem;
 }
 
-.doorLabel {
-  display: block;
+.playerLabel {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
 }
 
-.doorNote {
-  display: block;
-  margin-top: 8px;
-  font: 400 0.875rem / 1.6 var(--mi-font-ui);
-  color: var(--mh-text-muted);
+.playerLabel strong {
+  font-size: 0.92rem;
 }
 
-/* ---- Mobile: independent layout, not a shrunk desktop ---- */
-@media (max-width: 1100px) {
+.playerLabel small {
+  font-size: 0.875rem;
+  color: rgba(208, 232, 221, 0.64);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playerChevron {
+  margin-inline-start: auto;
+  flex: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--mh-gold-soft, #f6da74);
+}
+
+.playerDrawer {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  max-height: min(68vh, 560px);
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 197, 71, 0.34);
+  background: rgba(2, 14, 11, 0.97);
+  box-shadow: 0 -22px 54px -24px rgba(0, 0, 0, 0.95);
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 196, 107, 0.34);
+  background: rgba(255, 196, 107, 0.08);
+  color: #ffd79a;
+  font-size: 0.875rem;
+}
+
+.retryButton {
+  margin-inline-start: auto;
+  min-block-size: 32px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 196, 107, 0.5);
+  background: transparent;
+  color: #ffe3b8;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.destinationCard:focus-visible,
+.progressCta:focus-visible,
+.door:focus-visible,
+.miniCta:focus-visible,
+.lampButton:focus-visible,
+.playerToggle:focus-visible,
+.verseLink:focus-visible,
+.retryButton:focus-visible {
+  outline: 2px solid rgba(232, 197, 71, 0.8);
+  outline-offset: 2px;
+}
+
+/* ---- Narrow screens: stack inside the pane ------------------------------ */
+@media (max-width: 1180px) {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   }
 
-  .progressCard {
-    grid-column: 1 / -1;
-    grid-row: auto;
-  }
-
-  .niche {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
   .verseLeaf {
-    grid-column: 2;
-    grid-row: auto;
-  }
-
-  .destinations {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .midRow {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .aboutCard {
     grid-column: 1 / -1;
-  }
-
-  .bottomRow {
-    grid-template-columns: minmax(0, 1fr);
+    min-height: 128px;
   }
 }
 
-@media (max-width: 800px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 18px;
+@media (max-width: 960px) {
+  .page {
+    height: auto;
+    grid-template-rows: none;
+    overflow: visible;
   }
 
-  .progressCard,
-  .niche,
+  .hero,
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .verseLeaf {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .niche {
-    min-height: 420px;
-    padding-top: 44px;
+    grid-column: auto;
   }
 
   .destinations {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .midRow {
-    grid-template-columns: 1fr;
+  .wingsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .aboutLine span {
+    white-space: normal;
+  }
+
+  .playerDrawer {
+    position: fixed;
+    inset: 12px;
+    bottom: 12px;
+    max-height: none;
+    z-index: 1100;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 8px;
+  }
+
+  .progressCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .destinations,
+  .miniRow {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .journeyTrack {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 18px;
   }
-
-  .journeyTrack::before {
-    display: none;
-  }
-
-  .wingRow {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 480px) {
-  .destinations {
-    grid-template-columns: 1fr;
-  }
-
-  .destinationCard {
-    flex-direction: row;
-    text-align: start;
-    min-height: 84px;
-    padding: 12px 14px;
-  }
-
-  .destinationArrow {
-    position: static;
-    translate: none;
-    margin-inline-start: auto;
-  }
-}
-
-/* The institution shell sets a 44px floor on controls; the mihrab promises
-   48px (--mh-tap). This doubled selector outranks the shell rule, and it also
-   reaches the permanent player's buttons (they live inside this page). */
-.page.page :is(.verseLink, .control, .select, .seek, .rightsLink) {
-  min-block-size: var(--mh-tap, 48px);
-}
-
-.page.page .control {
-  min-inline-size: var(--mh-tap, 48px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .door,
-  .destinationCard,
-  .progressCta,
-  .aboutCta,
-  .libraryCta,
-  .readingCta,
   .ringValue,
-  .readingBar span {
+  .destinationCard,
+  .playerToggle {
     transition: none;
   }
 }

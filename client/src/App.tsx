@@ -13,6 +13,7 @@ import { DepthProvider } from "./components/Institution/LearningDepthSelector";
 import { InstitutionShell as VisualInstitutionShell } from "@/visual-golden/components/shell/InstitutionShell";
 import { KidsShell } from "@/visual-golden/components/shell/KidsShell";
 import { isKidsShellPath } from "@/visual-golden/components/shell/kids-paths";
+import { MihrabWorkspace } from "@/visual-golden/components/mihrab/MihrabWorkspace";
 import { isCanonicalVisualPath } from "@/visual-golden/lib/public-shell";
 import "@/visual-golden/visual-base.css";
 import "@/visual-golden/styles/mihrab-fonts.css";
@@ -121,10 +122,14 @@ function VisualRoute({ children }: { children: ReactNode }) {
       </KidsShell>
     );
   }
+  // The whole Mihrab wing is one contained block: every `/mihrab*` section
+  // renders inside the same frame, and moving between sections swaps the
+  // content inside the block instead of loading a new scrolling page.
+  const isMihrab = location === "/mihrab" || location.startsWith("/mihrab/");
   return (
     <VisualInstitutionShell>
       <Suspense fallback={<div className="vg-page-loading" role="status">جاري فتح الباب…</div>}>
-        {children}
+        {isMihrab ? <MihrabWorkspace>{children}</MihrabWorkspace> : children}
         <RouteReady />
       </Suspense>
     </VisualInstitutionShell>
