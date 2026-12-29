@@ -919,5 +919,13 @@ save silently erased.
   reviews stay exactly 1 across devices, and B's un-mark syncs via the
   blob while the mh item keeps its additive mastered stage (documented).
   11/11 probe checks, 0 page errors.
-- **State:** committed on `main` with explicit paths only; the 2 tracked
-  deletions and all untracked owner artifacts remain untouched.
+- **Production (VERIFIED):** Deploy Production ran on `5d8c08dc` (success,
+  after Quality Gates + Visual Golden Verify). Live alias: anonymous
+  `GET /api/mihrab/children` answers `401 {"message":"Access token
+  required"}` - the routes are mounted and gated on the new deploy (the
+  0019 tables already existed in production via bootstrap; no migration
+  was needed this slice). `npm run probe:prod` all 4 content routes 200.
+- **CI:** Quality Gates + Visual Golden Verify green on `5d8c08dc`.
+- **State:** `main == origin/main == 5d8c08dc`. Committed on `main` with
+  explicit paths only; the 2 tracked deletions and all untracked owner
+  artifacts remain untouched.
