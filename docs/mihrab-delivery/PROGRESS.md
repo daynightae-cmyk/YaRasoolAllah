@@ -850,5 +850,16 @@ with integrity rules (points/badges must be server-granted), not a document.
 - **Production note:** 0022 applies at boot via `ensureDatabaseSchema()`
   on the next Deploy Production (schema_migrations-gated, transactional);
   the drop+recreate only touches tables no code path ever wrote.
-- **State:** committed on `main` with explicit paths only; the 2 tracked
-  deletions and all untracked owner artifacts remain untouched.
+- **Production (VERIFIED):** Deploy Production ran on `ecc59945` (success,
+  after Quality Gates 6m52s + Visual Golden Verify 3m0s). The deployment
+  boots through `ensureDatabaseSchema()` fail-closed, so 0022 applied
+  cleanly to the production database (the drop+recreate only touched
+  tables no code path ever wrote). Live alias: anonymous
+  `GET /api/kids/profiles`, `/api/kids/badges` and `/api/kids/missions` all
+  answer `401 {"message":"Access token required"}` - the routes are mounted
+  and gated on the new deploy; `npm run probe:prod` all 4 content routes 200.
+- **CI:** Quality Gates (6m52s) + Visual Golden Verify (3m0s) green on
+  `ecc59945`.
+- **State:** `main == origin/main == ecc59945`. Committed on `main` with
+  explicit paths only; the 2 tracked deletions and all untracked owner
+  artifacts remain untouched.
