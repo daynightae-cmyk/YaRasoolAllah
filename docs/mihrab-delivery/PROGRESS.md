@@ -781,5 +781,13 @@ the whole blob):
   travel - then B's own khatma toggle (real click) and kids event push back
   to the account with the legacy section intact. 15/15 probe checks, 0 page
   errors.
-- **State:** committed on `main` with explicit paths only; the 2 tracked
-  deletions and all untracked owner artifacts remain untouched.
+- **Production (VERIFIED):** Deploy Production ran on `38145754` (success,
+  after Quality Gates + Visual Golden Verify). `GET /api/user/state` on the
+  live alias answers `401 {"message":"Access token required"}` for anonymous
+  calls - the section-carrying blob is deployed behind the same gate;
+  `npm run probe:prod` all 4 content routes 200.
+- **CI:** Quality Gates (6m50s) + Visual Golden Verify (3m38s) green on
+  `38145754`.
+- **State:** `main == origin/main == 38145754`. Committed on `main` with
+  explicit paths only; the 2 tracked deletions and all untracked owner
+  artifacts remain untouched.
