@@ -29,6 +29,7 @@ import { useBootProgress } from "@/visual-golden/lib/boot-progress";
 import { routeLoadStarted, routeLoadFinished } from "@/visual-golden/lib/route-progress";
 import { useArrival } from "@/visual-golden/lib/institution/arrival";
 import { useAccountSync } from "@/visual-golden/lib/account-sync";
+import { useKidsCoreSync } from "@/core/kids-core-sync";
 
 const AppLayout = lazy(() => import("./components/Layout/AppLayout"));
 const BabAlsamaa = lazy(() => import("./components/BabAlsamaa/BabAlsamaa"));
@@ -143,6 +144,9 @@ function AppContent() {
   // Mirror the signed-in user's personal state to their account (and recover
   // it on sign-in) without touching the device-only storage path.
   useAccountSync();
+  // Signed-in bridge for the kids core store (child profile/progress/points/
+  // badges server-backed; visitors keep the pure local store).
+  useKidsCoreSync();
   const isVisualRoute = isCanonicalVisualPath(location);
   const isAccessRoute = location === "/access" || location === "/login";
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);

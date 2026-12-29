@@ -120,10 +120,17 @@ export function writeChildProfile(
   try {
     storage.setItem("yra-child-profile-v1", JSON.stringify(profile));
     profileCache.set(storage, profile);
-    return true;
   } catch {
     return false;
   }
+  if (typeof window !== "undefined") {
+    try {
+      window.dispatchEvent(new Event("yra:core-profile-updated"));
+    } catch {
+      // Notification is best-effort.
+    }
+  }
+  return true;
 }
 
 /** Stable id for the local (not signed-in) visitor child. */
@@ -267,4 +274,98 @@ export function recordProgress(
   }
 
   return { points, newBadges, stored: true };
+}
+
+/* ------------------------------------------------------------------ */
+/* Sync-facing writers (kids-core-sync bridge)                         */
+/* ------------------------------------------------------------------ */
+
+function dispatchCoreProgressUpdated(): void {
+  if (typeof window !== "undefined") {
+    try {
+      window.dispatchEvent(new Event("yra:core-progress-updated"));
+    } catch {
+      // Notification failure does not roll back the stored ledger.
+    }
+  }
+}
+
+/** Replace the local progress ledger (used by the signed-in sync bridge). */
+export function replaceProgressEvents(
+  events: ProgressEvent[],
+  storage: StoragePort | undefined = defaultStorage(),
+): boolean {
+  if (!storage) return false;
+  try {
+    storage.setItem(LOCAL_PROGRESS_STORAGE_KEY, JSON.stringify(events.filter(isValidProgressEvent)));
+  } catch {
+    return false;
+  }
+  dispatchCoreProgressUpdated();
+  return true;
+}
+
+/** Replace the local points ledger (sync bridge). */
+export function replacePointsLedger(
+  entries: PointsLedgerEntry[],
+  storage: StoragePort | undefined = defaultStorage(),
+): boolean {
+  if (!storage) return false;
+  const clean = entries.filter(
+    (e) => e && typeof e.id === "string" && typeof e.childId === "string" && Number.isFinite(e.delta),
+  );
+  try {
+    storage.setItem(LOCAL_POINTS_STORAGE_KEY, JSON.stringify(clean));
+  } catch {
+    return false;
+  }
+  dispatchCoreProgressUpdated();
+  return true;
+}
+
+/** Replace the persisted earned-badge keys (sync bridge). */
+export function replaceEarnedBadges(
+  keys: string[],
+  storage: StoragePort | undefined = defaultStorage(),
+): boolean {
+  if (!storage) return false;
+  try {
+    storage.setItem(LOCAL_BADGES_STORAGE_KEY, JSON.stringify(keys.filter((k) => typeof k === "string")));
+  } catch {
+    return false;
+  }
+  dispatchCoreProgressUpdated();
+  return true;
+}
+
+/**
+ * Rewrite the childId of every locally stored progress/points row from one
+ * id to another. Used when a visitor profile is adopted by a signed-in
+ * server profile: what the child already earned locally follows into the
+ * server-owned identity instead of being orphaned under the visitor id.
+ */
+export function remapLocalChildIds(
+  fromId: string,
+  toId: string,
+  storage: StoragePort | undefined = defaultStorage(),
+): boolean {
+  if (!storage || fromId === toId) return false;
+  let changed = false;
+  try {
+    const events = readProgressEvents(storage).map((e) => {
+      if (e.childId !== fromId) return e;
+      changed = true;
+      return { ...e, childId: toId };
+    });
+    if (changed) storage.setItem(LOCAL_PROGRESS_STORAGE_KEY, JSON.stringify(events));
+    const ledger = readPointsLedger(storage).map((e) => {
+      if (e.childId !== fromId) return e;
+      changed = true;
+      return { ...e, childId: toId };
+    });
+    if (changed) storage.setItem(LOCAL_POINTS_STORAGE_KEY, JSON.stringify(ledger));
+  } catch {
+    return changed;
+  }
+  return changed;
 }

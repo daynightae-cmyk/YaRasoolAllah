@@ -791,3 +791,64 @@ the whole blob):
 - **State:** `main == origin/main == 38145754`. Committed on `main` with
   explicit paths only; the 2 tracked deletions and all untracked owner
   artifacts remain untouched.
+
+## Update 2026-12-29 (5) - kids core backend: child profiles/progress/points/badges server-backed (0022)
+
+The third kids ledger - the CORE store (`client/src/core/local-store.ts`),
+designed from the start to be server-backed when a parent signs in - now
+has its backend. The worlds/legacy ledgers keep riding the account blob;
+the core store gets real tables because its rows are append-only ledgers
+with integrity rules (points/badges must be server-granted), not a document.
+
+- **Migration 0022 (`0022_kids_core_native.sql`)** - 0018 was written
+  against Supabase Auth (`auth.users`/`auth.uid()`); this platform's
+  accounts are `public.users` integers, so the 0018 tables could never be
+  written by the app (verified: no code path ever read/wrote them). 0022
+  replaces them with platform-native equivalents in one DO block (drop +
+  recreate): `parent_id integer -> public.users(id)`, `favorites.content_id`
+  text, `progress_events` UNIQUE(child, world, activity, kind) - the client
+  store's idempotency key - and a partial unique index on
+  `points_ledger.source_event_id` so a retried award can never
+  double-credit. RLS deny-all per the 0006/0019/0020/0021 posture; mirrored
+  in `schema-bootstrap.ts` (contract test green, incl. the idempotency
+  allowlist - drops ride a DO block, `gen_random_uuid()` is PG13+ core).
+- **Server (`server/kids-core.ts` + `server/pg-kids-core.ts`)** - the
+  family-circle pattern: Pg store fail-closed in postgres mode, JSON-file
+  store for dev/CI. Parent-scoped routes: profile CRUD, progress append/
+  list (idempotent), points append/list+total, badge definitions + earned
+  list, favorites CRUD, recently-played touch/list, missions by day.
+  POST progress is the grant point: the server appends the points ledger
+  row and evaluates badge criteria itself, returning `pointsAwarded` +
+  `newBadges`. There is deliberately NO client-facing badge-award route.
+  Contract: `server/kids-core.test.ts` (real HTTP: 401s, parent isolation
+  404s, exactly-once grants across retries, validation bounds) in `test:p0`.
+- **Shared badge core (`shared/kids-badges.ts`)** - catalog + criteria
+  evaluation single-sourced: `rewards-data.ts` re-exports it as
+  `REWARDS_BADGES` and `badges-engine.ts` delegates to it, so the client
+  display evaluation and the server grant can never drift.
+- **Client bridge (`client/src/core/kids-core-sync.ts`, mounted next to
+  `useAccountSync`)** - local-first, server-authoritative: on sign-in it
+  adopts/creates the server child profile, remaps the visitor-local
+  history into that identity (`remapLocalChildIds`), pull+merges server
+  ledgers (union by stable id, server rows win; pure helpers in
+  `kids-core-merge.ts`, tested), then pushes local-only rows; every
+  `yra:core-progress-updated` write pushes missing rows debounced and
+  converges with a pull. Profile edits PATCH. Fail-soft: offline keeps
+  the local ledgers fully usable. New additive local-store writers
+  (`replaceProgressEvents`/`replacePointsLedger`/`replaceEarnedBadges`)
+  keep the pinned core-store contract intact.
+- **Verified (local, production build):** `npm run check` 0; eslint 0;
+  `npm run test:p0` 1504/1504; visual-golden smoke 48/48. Three-device
+  runtime proof (Playwright): device A with a visitor-seeded core store
+  signs in -> the server profile is created from it, local history remaps
+  into the server identity, both events push exactly once (total 10),
+  first-step granted server-side; clean device B adopts the same child
+  and pulls everything down, earns a third quran completion locally ->
+  pushed, total 15, quran-bridge granted server-side and merged down;
+  clean device C converges to the same truth from the server alone.
+  16/16 probe checks, 0 page errors.
+- **Production note:** 0022 applies at boot via `ensureDatabaseSchema()`
+  on the next Deploy Production (schema_migrations-gated, transactional);
+  the drop+recreate only touches tables no code path ever wrote.
+- **State:** committed on `main` with explicit paths only; the 2 tracked
+  deletions and all untracked owner artifacts remain untouched.

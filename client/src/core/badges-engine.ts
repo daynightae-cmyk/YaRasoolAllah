@@ -14,6 +14,7 @@
  */
 
 import type { Badge, ProgressEvent, World } from "./types";
+import { evaluateBadgeCriteria, matchesBadgeRule } from "@shared/kids-badges";
 
 interface BadgeRuleCriteria {
   kind?: "completed" | "reviewed" | "perfect";
@@ -22,30 +23,16 @@ interface BadgeRuleCriteria {
   activityPrefix?: string;
 }
 
+/**
+ * Evaluation delegates to the shared core (`shared/kids-badges.ts`) — the
+ * exact code the server kids-core routes run, so the client's display
+ * evaluation and the server's authoritative grant can never drift apart.
+ */
 export function matchesRule(
   event: ProgressEvent,
   criteria: BadgeRuleCriteria,
 ): boolean {
-  if (criteria.kind === "completed") {
-    // A perfect run is a strictly stronger completion: it must satisfy a
-    // completion criterion too, otherwise a flawless child would be denied
-    // the completion badge (e.g. World 04 letters bridge).
-    if (event.kind !== "completed" && event.kind !== "perfect") return false;
-  } else if (criteria.kind && event.kind !== criteria.kind) {
-    return false;
-  }
-  if (
-    criteria.world &&
-    criteria.world !== "any" &&
-    event.world !== criteria.world
-  )
-    return false;
-  if (
-    criteria.activityPrefix &&
-    !event.activityKey.startsWith(criteria.activityPrefix)
-  )
-    return false;
-  return true;
+  return matchesBadgeRule(event, criteria);
 }
 
 export function evaluateBadge(
@@ -53,8 +40,7 @@ export function evaluateBadge(
   events: ProgressEvent[],
 ): { earned: boolean; count: number } {
   const criteria = badge.criteria as unknown as BadgeRuleCriteria;
-  const count = events.filter((e) => matchesRule(e, criteria)).length;
-  return { earned: count >= criteria.count, count };
+  return evaluateBadgeCriteria(criteria, events);
 }
 
 export function evaluateAllBadges(
