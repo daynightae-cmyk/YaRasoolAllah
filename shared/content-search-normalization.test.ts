@@ -12,7 +12,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
-import { normalizeArabicSearchText } from "./content-search-normalization";
+import { normalizeArabicSearchText } from "./content-search-normalization.js";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 

@@ -19,7 +19,7 @@ process.env.NODE_ENV = "test";
 delete process.env.SUPABASE_DATABASE_URL;
 delete process.env.DATABASE_URL;
 
-const { JsonIdentityStore, setIdentityStore, getIdentityStore } = await import("../server/auth-identities");
+const { JsonIdentityStore, setIdentityStore, getIdentityStore } = await import("../server/auth-identities.js");
 
 describe("IdentityStore async contract (JSON implementation)", () => {
   let dir: string;
@@ -122,7 +122,7 @@ describe("runtime store selection", () => {
     process.env.SUPABASE_DATABASE_URL = "postgresql://identity-test:user@127.0.0.1:5433/identity_test";
     delete process.env.SUPABASE_CA_CERT;
     setIdentityStore(undefined);
-    const { PgIdentityStore } = await import("../server/pg-identity-store");
+    const { PgIdentityStore } = await import("../server/pg-identity-store.js");
     const store = getIdentityStore();
     assert.ok(store instanceof PgIdentityStore);
   });

@@ -9,9 +9,9 @@ process.env.NODE_ENV = "test";
 delete process.env.SUPABASE_DATABASE_URL;
 delete process.env.NVIDIA_API_KEY;
 
-const { createApiApp } = await import("./create-app");
-const { DEMO_ENDPOINT_GONE } = await import("./legacy-endpoints");
-const { getPersistenceMode } = await import("./env");
+const { createApiApp } = await import("./create-app.js");
+const { DEMO_ENDPOINT_GONE } = await import("./legacy-endpoints.js");
+const { getPersistenceMode } = await import("./env.js");
 
 async function withServer(app: Express, run: (base: string) => Promise<void>): Promise<void> {
   const server = createServer(app);
@@ -176,7 +176,7 @@ test("the assistant endpoint is rate limited per client", async () => {
 });
 
 test("SSRF guard rejects loopback, private, metadata and non-https targets", async () => {
-  const { assertSafeSourceUrl, isSafeSourceUrl } = await import("../shared/ssrf-guard");
+  const { assertSafeSourceUrl, isSafeSourceUrl } = await import("../shared/ssrf-guard.js");
 
   const blocked = [
     "http://127.0.0.1/",

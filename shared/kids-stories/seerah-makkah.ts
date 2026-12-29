@@ -1,4 +1,4 @@
-import type { KidsStoryContent } from "./types";
+import type { KidsStoryContent } from "./types.js";
 
 /**
  * Seerah retellings: Makkah before the revelation.

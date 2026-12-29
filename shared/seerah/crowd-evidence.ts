@@ -16,8 +16,8 @@
  * (`classifyRendererIdentity`) rather than inventing a second one.
  */
 import { z } from "zod";
-import { CROWD_TECHNIQUE_IDS, BENCHMARK_FIXTURE_LABEL } from "./crowd-candidates";
-import { classifyRendererIdentity } from "./render-quality";
+import { CROWD_TECHNIQUE_IDS, BENCHMARK_FIXTURE_LABEL } from "./crowd-candidates.js";
+import { classifyRendererIdentity } from "./render-quality.js";
 
 export const CROWD_EVIDENCE_SCHEMA_VERSION = "1.0.0" as const;
 

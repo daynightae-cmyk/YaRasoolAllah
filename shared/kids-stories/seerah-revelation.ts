@@ -1,4 +1,4 @@
-import type { KidsStoryContent } from "./types";
+import type { KidsStoryContent } from "./types.js";
 
 /**
  * Seerah retellings: revelation, persecution, refuge and the night journey.

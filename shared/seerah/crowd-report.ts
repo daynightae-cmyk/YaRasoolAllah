@@ -11,15 +11,15 @@
  */
 import {
   classifyRendererIdentity,
-} from "./render-quality";
+} from "./render-quality.js";
 import {
   validateCrowdCampaign,
   validateTechniqueDecision,
   type CrowdCampaign,
   type CrowdEvidenceResult,
   type TechniqueDecision,
-} from "./crowd-evidence";
-import { getCrowdCandidate } from "./crowd-candidates";
+} from "./crowd-evidence.js";
+import { getCrowdCandidate } from "./crowd-candidates.js";
 
 export interface CrowdReportInput {
   campaign: CrowdCampaign;

@@ -1,4 +1,4 @@
-import { type QuranChapter } from "./quranChapters";
+import { type QuranChapter } from "./quranChapters.js";
 
 export function getSurahAyahCount(surahNumber: number, chapters: QuranChapter[]): number {
   const chapter = chapters.find((c) => c.number === surahNumber);

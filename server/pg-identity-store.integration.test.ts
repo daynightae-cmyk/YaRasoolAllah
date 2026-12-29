@@ -36,11 +36,11 @@ if (process.env.TEST_DATABASE_CA_CERT?.trim()) {
 }
 process.env.JWT_SECRET = "pg-identity-integration-jwt-secret-32chars!";
 
-const { ensureDatabaseSchema } = await import("../server/schema-bootstrap");
-const { PgIdentityStore } = await import("../server/pg-identity-store");
-const { getDbPool } = await import("../server/db");
-const { authIdentities, users } = await import("../shared/schema");
-const { getDb } = await import("../server/db");
+const { ensureDatabaseSchema } = await import("../server/schema-bootstrap.js");
+const { PgIdentityStore } = await import("../server/pg-identity-store.js");
+const { getDbPool } = await import("../server/db.js");
+const { authIdentities, users } = await import("../shared/schema.js");
+const { getDb } = await import("../server/db.js");
 import { eq } from "drizzle-orm";
 
 let userId: number;
@@ -157,7 +157,7 @@ describe("PgIdentityStore on a real database", () => {
   it("fails closed with a clear error when the database is unreachable", async () => {
     // PgIdentityStore has no JSON fallback by design; a bad database must
     // surface as a rejected promise, never as silent empty-state success.
-    const { getDatabasePoolOptions } = await import("../server/db");
+    const { getDatabasePoolOptions } = await import("../server/db.js");
     const previous = process.env.SUPABASE_DATABASE_URL;
     process.env.SUPABASE_DATABASE_URL = "postgresql://user:pass@127.0.0.1:1/none";
     try {

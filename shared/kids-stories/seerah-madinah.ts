@@ -1,4 +1,4 @@
-import type { KidsStoryContent } from "./types";
+import type { KidsStoryContent } from "./types.js";
 
 /**
  * Seerah retellings: Madinah, its documents, its battles and its mercy.

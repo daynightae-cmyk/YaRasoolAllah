@@ -11,8 +11,8 @@
  * This module is engine-neutral and imports no scene or renderer code.
  */
 import { z } from "zod";
-import { claimRecordSchema, type ClaimRecord, historySubjectStableId } from "./claim-record";
-import { isSceneSubjectOf, type SceneSubject } from "./subject-index";
+import { claimRecordSchema, type ClaimRecord, historySubjectStableId } from "./claim-record.js";
+import { isSceneSubjectOf, type SceneSubject } from "./subject-index.js";
 
 const localIdSchema = z
   .string()

@@ -8,8 +8,8 @@ process.env.JWT_SECRET = "ci-test-jwt-secret-key-value-32chars";
 process.env.NODE_ENV = "test";
 delete process.env.SUPABASE_DATABASE_URL;
 
-const { createApiApp } = await import("./create-app");
-const { createPublicContentApp } = await import("./create-public-content-app");
+const { createApiApp } = await import("./create-app.js");
+const { createPublicContentApp } = await import("./create-public-content-app.js");
 
 const manifest = {
   id: "https://gallica.bnf.fr/iiif/ark:/12148/serverless/manifest.json",

@@ -11,8 +11,8 @@ delete process.env.NVIDIA_API_KEY;
 delete process.env.NVIDIA_BASE_URL;
 delete process.env.NVIDIA_CHAT_MODEL;
 
-const { createApiApp } = await import("./create-app");
-const { createPublicContentApp } = await import("./create-public-content-app");
+const { createApiApp } = await import("./create-app.js");
+const { createPublicContentApp } = await import("./create-public-content-app.js");
 
 async function withServer(app: Express, run: (base: string) => Promise<void>): Promise<void> {
   const server = createServer(app);

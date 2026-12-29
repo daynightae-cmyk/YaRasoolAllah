@@ -329,7 +329,10 @@ const CANDIDATE_EXTENSIONS = ["", ".ts", ".tsx", ".js", ".mjs", ".json", "/index
 
 function resolveFile(base: string): string | null {
   for (const extension of CANDIDATE_EXTENSIONS) {
-    const candidate = `${base}${extension}`;
+    // NodeNext/TS convention: an explicit .js specifier resolves to the
+    // .ts source (esbuild bundles it the same way).
+    let candidate = `${base}${extension}`;
+    if (!existsSync(candidate) && candidate.endsWith(".js")) candidate = candidate.slice(0, -3) + ".ts";
     if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
   }
   return null;

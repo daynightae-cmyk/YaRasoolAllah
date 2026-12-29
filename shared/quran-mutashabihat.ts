@@ -12,7 +12,7 @@
  *    no reordering, no substitution. Difference highlighting is visual only.
  */
 
-import { QURAN_CHAPTERS } from "./quranChapters";
+import { QURAN_CHAPTERS } from "./quranChapters.js";
 
 export type QuranCorpus = Record<string, string>;
 

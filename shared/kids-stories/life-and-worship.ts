@@ -1,4 +1,4 @@
-import type { KidsStoryContent } from "./types";
+import type { KidsStoryContent } from "./types.js";
 
 /**
  * Everyday-life stories and source-literacy stories.

@@ -16,7 +16,7 @@ process.env.JWT_SECRET = "ci-test-jwt-secret-key-value-32chars";
 process.env.NODE_ENV = "test";
 delete process.env.SUPABASE_DATABASE_URL;
 
-const { createPublicContentApp } = await import("./create-public-content-app");
+const { createPublicContentApp } = await import("./create-public-content-app.js");
 
 async function withServer(app: Express, run: (base: string) => Promise<void>): Promise<void> {
   const server = createServer(app);

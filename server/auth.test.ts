@@ -5,8 +5,8 @@ process.env.JWT_SECRET = "ci-test-jwt-secret-key-value-32chars";
 process.env.NODE_ENV = "test";
 
 const { hashPassword, signAccessToken, verifyAccessToken, verifyPassword, verifyPasswordAgainstUser } =
-  await import("./auth");
-const { getJwtSecret } = await import("./env");
+  await import("./auth.js");
+const { getJwtSecret } = await import("./env.js");
 
 test("passwords are hashed with scrypt and never compared as plaintext", async () => {
   const password = "correct-horse-battery";
@@ -42,8 +42,8 @@ test("historical fallback JWT secret is forbidden", () => {
 });
 
 test("tokens carry a jti and a revoked token is rejected before it expires", async () => {
-  const { revokeToken, tokenClaims } = await import("./auth");
-  const { resetRevocationList } = await import("./token-blacklist");
+  const { revokeToken, tokenClaims } = await import("./auth.js");
+  const { resetRevocationList } = await import("./token-blacklist.js");
   resetRevocationList();
 
   const token = signAccessToken({ userId: 9, username: "revoke-me" });

@@ -33,12 +33,12 @@ delete process.env.TWILIO_AUTH_TOKEN;
 delete process.env.TWILIO_FROM;
 process.env.AUTH_IDENTITY_FILE = join(tmpdir(), `yra-auth-identities-${process.pid}.json`);
 
-const { createApiApp } = await import("./create-app");
-const { getIdentityStore } = await import("./auth-identities");
-const { ChallengeStore } = await import("./auth-passkey");
-const { safeRedirectPath, loadGoogleClientConfig } = await import("./auth-google");
-const { normalizePhone, OtpStore } = await import("./auth-phone");
-const { SESSION_COOKIE } = await import("./cookies");
+const { createApiApp } = await import("./create-app.js");
+const { getIdentityStore } = await import("./auth-identities.js");
+const { ChallengeStore } = await import("./auth-passkey.js");
+const { safeRedirectPath, loadGoogleClientConfig } = await import("./auth-google.js");
+const { normalizePhone, OtpStore } = await import("./auth-phone.js");
+const { SESSION_COOKIE } = await import("./cookies.js");
 
 async function withServer(app: Express, run: (base: string) => Promise<void>): Promise<void> {
   const server = createServer(app);

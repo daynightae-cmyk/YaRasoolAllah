@@ -1,9 +1,9 @@
-import type { KidsStoryContent } from "./types";
-import { QURAN_AND_LETTERS_STORIES } from "./quran-and-letters";
-import { SEERAH_MAKKAH_STORIES } from "./seerah-makkah";
-import { SEERAH_REVELATION_STORIES } from "./seerah-revelation";
-import { SEERAH_MADINAH_STORIES } from "./seerah-madinah";
-import { LIFE_AND_WORSHIP_STORIES } from "./life-and-worship";
+import type { KidsStoryContent } from "./types.js";
+import { QURAN_AND_LETTERS_STORIES } from "./quran-and-letters.js";
+import { SEERAH_MAKKAH_STORIES } from "./seerah-makkah.js";
+import { SEERAH_REVELATION_STORIES } from "./seerah-revelation.js";
+import { SEERAH_MADINAH_STORIES } from "./seerah-madinah.js";
+import { LIFE_AND_WORSHIP_STORIES } from "./life-and-worship.js";
 
 /**
  * The complete children's story library.
@@ -49,7 +49,7 @@ export type {
   KidsStoryContent,
   KidsStoryIllustration,
   KidsStoryScene,
-} from "./types";
+} from "./types.js";
 export {
   KIDS_ART_DIRECTIONS,
   KIDS_NARRATIVE_KIND_LABELS,
@@ -59,4 +59,4 @@ export {
   storyMinutesLabel,
   storyReadingStats,
   type KidsStoryReadingStats,
-} from "./types";
+} from "./types.js";

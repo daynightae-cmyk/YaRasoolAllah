@@ -10,7 +10,7 @@
  * This module is history-side and engine-neutral.
  */
 import { z } from "zod";
-import { makeStableId } from "./stable-id";
+import { makeStableId } from "./stable-id.js";
 
 const localIdSchema = z
   .string()

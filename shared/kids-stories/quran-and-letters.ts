@@ -1,4 +1,4 @@
-import type { KidsStoryContent } from "./types";
+import type { KidsStoryContent } from "./types.js";
 
 /**
  * Qur'anic retellings and Qur'an/language learning stories.

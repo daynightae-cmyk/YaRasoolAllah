@@ -18,7 +18,7 @@ import {
   StableIdError,
   StableIdRegistry,
   type RegisteredStableId,
-} from "./stable-id";
+} from "./stable-id.js";
 
 export const SCENE_SUBJECT_CATEGORIES = ["anchor", "group", "prop", "camera"] as const;
 export type SceneSubjectCategory = (typeof SCENE_SUBJECT_CATEGORIES)[number];
