@@ -578,3 +578,61 @@ reader chrome polish.
 - **Gates:** `tsc` 0; eslint 0 on the changed files; `worship-tools.test.ts`
   16/16; `npm run build` exit 0; CI on `7dad7c1b` — Quality Gates success,
   Visual Golden Verify success.
+
+## Update 2026-12-29 (1) - owner structural phase: kids sidebar, mihrab one-block, atlas no-scroll, reader bridge + production ESM fix
+
+Four owner-directed structural changes landed, plus two production defects the
+CI exposed. All verified against the production build and pushed to `main`.
+
+- **Kids worlds sidebar (`8f48c693`)** - the children's pages now carry a
+  child-owned sidebar: a fixed rail at >=1180px and a drawer with scrim below,
+  listing the worlds from `WORLD_LIST` only. It is not the adult
+  `InstitutionSidebar`; the T-004 separation contract (with the new sidebar
+  assertions) passes 39/39. Verified at 1440 (rail at x=0, w=244, active
+  state, navigation) and 390 (drawer open, Escape close).
+- **Mihrab one no-scroll block (`de1b09a7`)** - `MihrabWorkspace` wraps every
+  `/mihrab*` route in `VisualRoute`: it measures the real shell-available
+  height (same technique as Home), hosts a persistent section rail and an
+  internal scroll pane, and section moves swap content inside the block. The
+  hub is rewritten as a 4-row contained facade. Verified at 1440:
+  `docH == innerH == 900`, hub exactly 767/767 in the pane, zero document
+  scroll, section swap and deep links render inside the same workspace;
+  facade + T-005 link contracts hold.
+- **Server-side reading desk (`6ec8a78f`)** - `/api/content/library/read/
+  :workId?full=1` now serves cleared `TXT_MARKDOWN` editions indexed from the
+  pinned 9,129-work catalog (`OPENITI_RELEASE_COMMIT
+  cfc4157a3cf2054c0888f133970a4eaa3e22e58c`); the client tries the server
+  first and falls back to a direct pinned fetch for curated registry works.
+  In-app readable works: 58 -> 9,106. The chamber opens straight to the text
+  for readable books, carries a labeled back button, and
+  `/library/work/:workId` deep links auto-open once per visit. Verified:
+  Diwan `JK007501-ara1` -> 18 paragraphs ready, back label رجوع, unknown id
+  -> 404; 95/95 library test files pass.
+- **Atlas one-block restructure (`3da7b4f1`)** - the map stage now owns the
+  frame and never scrolls: absolute stage in a fixed-height block, and the
+  reference content (hero ledger, era rail, detail board, events deck) opens
+  in overlay sheets above a sheet dock inside the same block. Verified at
+  1440 and 390: `docH == innerH`, stage top 77/73 with every sheet open,
+  every scroll attempt moves nothing, Esc closes sheets, no horizontal
+  overflow, zero console errors; 73/73 atlas contract tests pass.
+- **Production ESM defect (scheduled probe, fixed in `ebcea88d`)** - the
+  scheduled Production Content Probe caught `/api/content/*` 503ing on
+  `www.yarasoolallah.it.com`: `Cannot find module '/var/task/
+  shared/quranChapters'`. Vercel serves the content function as plain ESM,
+  whose loader does not resolve extensionless relative specifiers the way the
+  local esbuild bundle does. 25 shared-module imports + 34 server test imports
+  now carry explicit `.js` extensions; `scripts/vercel-esm-imports.test.ts`
+  locks the contract into `test:p0`; the seerah-p03a graph walker maps `.js`
+  specifiers to `.ts` sources like the bundler. Full P0 suite 1491/1491.
+- **Reading-chamber governance labels (fix in `6e22f0be`)** - text-first
+  opening hid the governed rights/format labels in the details tab and broke
+  the `library-reader-1440-ltr` golden case. The reading identity now carries
+  "Rights state: Cleared with attribution" and "Format: Structured digital
+  text" from the actually-loaded version (catalog record while loading); the
+  stale `/library` evidence anchors in `content-language.ts` follow the fields
+  to their new lines. Full 48-case visual-golden smoke suite passes locally.
+- **State:** `main == origin/main == 6e22f0be`. Quality Gates + Visual Golden
+  Verify running on `6e22f0be` (both failed on `3da7b4f1` for exactly the two
+  defects fixed above; local equivalents green). Deploy Production still
+  skipped (no Vercel credentials) - production deploy NOT VERIFIED; the ESM
+  fix is the commit that should heal the next Production Content Probe run.
