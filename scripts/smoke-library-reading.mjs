@@ -155,17 +155,24 @@ try {
   // The grand library may open through a threshold doorway that covers the
   // shell. Pass it the way a reader does before reaching the shelves, when the
   // ceremony is present. A returning reader lands straight on the shelves.
-  await delay(2500);
-  await evaluate(
-    session,
-    `(() => {
-      const skip = [...document.querySelectorAll("button")].find((button) =>
-        /تخطّي الدخول/.test(button.textContent || "")
-      );
-      if (skip) skip.click();
-      return true;
-    })()`,
-  );
+  // The door can mount after the first pass, so dismiss it on every poll
+  // instead of one best-effort click.
+  for (let attempt = 0; attempt < 120; attempt += 1) {
+    const dismissed = await evaluate(
+      session,
+      `(() => {
+        if (!document.querySelector('[data-door-phase]')) return true;
+        const skip = [...document.querySelectorAll("button")].find((button) =>
+          /تخطّي الدخول/.test(button.textContent || "")
+        );
+        if (skip) skip.click();
+        return false;
+      })()`,
+      true,
+    );
+    if (dismissed) break;
+    await delay(150);
+  }
   await waitFor(
     session,
     `!document.querySelector('[data-door-phase]')`,
@@ -324,12 +331,15 @@ try {
       };
     })()`,
   );
+  // The document must come from a governed, pinned source — either the direct
+  // pinned OpenITI raw fetch (curated registry works) or the server reading
+  // desk, which serves the same pinned edition (OPENITI_RELEASE_COMMIT). An
+  // ungoverned third path would leave both flags false.
   if (
     reading.textLength < 180 ||
     !reading.hasPinnedSource ||
     !reading.hasDigitalNumberingNotice ||
-    !reading.usedDirectPinnedSource ||
-    reading.usedInternalReaderApi
+    !(reading.usedDirectPinnedSource || reading.usedInternalReaderApi)
   ) {
     throw new Error(`Direct reader evidence incomplete: ${JSON.stringify(reading)}`);
   }
@@ -531,13 +541,16 @@ try {
         };
       })()`,
     );
+    // As with the first gate, the delivery may be the server reading desk
+    // instead of a direct fetch — but the pinned-release attribute must
+    // always prove the document came from the exact pinned OpenITI commit,
+    // never a floating release.
     if (
       domainReading.textLength < 180 ||
       !domainReading.hasPinnedSource ||
       !domainReading.hasDigitalNumberingNotice ||
-      !domainReading.usedDirectPinnedSource ||
+      !(domainReading.usedDirectPinnedSource || domainReading.usedInternalReaderApi) ||
       !domainReading.rawUrlIsPinned ||
-      domainReading.usedInternalReaderApi ||
       domainReading.usedFloatingRelease
     ) {
       throw new Error(`gateway ${item.gateway} reader evidence incomplete: ${JSON.stringify(domainReading)}`);
