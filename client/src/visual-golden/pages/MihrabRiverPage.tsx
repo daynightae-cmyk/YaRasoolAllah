@@ -21,10 +21,10 @@ import {
   hifzResumeTarget,
   mergeHifzSession,
   mergeHifzSurahMark,
-  sanitizeHifzLedger,
   type HifzLedger,
   type HifzStage,
 } from "@/visual-golden/lib/institution/hifz-ledger";
+import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { getQuranRecitations, type QuranReciterStream } from "@/visual-golden/services/quran-recitation";
 import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-river.module.css";
@@ -45,37 +45,25 @@ const STAGE_NOTE: Record<HifzStage, string> = {
   recite: "تسميع ذاتي كامل دون مساعدة",
 };
 
-function buildEmptyLedger(): HifzLedger {
-  return { sessions: [], marks: [] };
-}
-
 export default function MihrabRiverPage() {
   const [location] = useLocation();
   const surahs = useMemo(() => QURAN_CHAPTERS, []);
   const [surah, setSurah] = useState(1);
   const [stage, setStage] = useState<HifzStage>("listen");
-  const [ledger, setLedger] = useState<HifzLedger>(() => buildEmptyLedger());
   const [reciters, setReciters] = useState<QuranReciterStream[]>([]);
   const [recitersLoading, setRecitersLoading] = useState(false);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [reps, setReps] = useState(0);
   const [sessionLog, setSessionLog] = useState<string[]>([]);
   const [gateOpen, setGateOpen] = useState(false);
+  // The ledger lives in the institution store (sanitised on write, synced to
+  // the signed-in account) — no more side-field graft on the store blob.
+  const ledger = useInstitution((state) => state.hifzLedger);
+  const setStoredHifzLedger = useInstitution((state) => state.setHifzLedger);
 
   const current = surahs.find((chapter) => chapter.number === surah) ?? surahs[0];
   const mastery = hifzMasteryPercent(ledger);
   const resume = hifzResumeTarget(ledger);
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem("yra-visual-golden-v1");
-      if (!raw) return;
-      const parsed = JSON.parse(raw) as { hifzLedger?: unknown };
-      setLedger(sanitizeHifzLedger(parsed.hifzLedger));
-    } catch {
-      /* storage unavailable: in-memory state still drives the session */
-    }
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -101,15 +89,8 @@ export default function MihrabRiverPage() {
   }, [surah, selectedKey]);
 
   const persistLedger = useCallback((next: HifzLedger) => {
-    setLedger(next);
-    try {
-      const raw = localStorage.getItem("yra-visual-golden-v1");
-      const parsed = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
-      localStorage.setItem("yra-visual-golden-v1", JSON.stringify({ ...parsed, hifzLedger: next }));
-    } catch {
-      /* storage unavailable: in-memory state still drives the session */
-    }
-  }, []);
+    setStoredHifzLedger(next);
+  }, [setStoredHifzLedger]);
 
   const markRepetition = useCallback(() => {
     setReps((prevReps) => {

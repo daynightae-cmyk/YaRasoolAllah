@@ -66,8 +66,7 @@ describe("hub facade honesty (mission §6-أ: real data only)", () => {
   it("derives the hifz percentage from the ledger, never invents it", () => {
     assert.match(hub, /hifzMasteryPercent\(ledger\)/);
     assert.match(hub, /mastery === null \? "—"/);
-    assert.match(hub, /readHifzLedger/);
-    assert.match(hub, /sanitizeHifzLedger/);
+    assert.match(hub, /useInstitution\(\(state\) => state\.hifzLedger\)/);
   });
 
   it("reads the shield ward count from the shared store", () => {

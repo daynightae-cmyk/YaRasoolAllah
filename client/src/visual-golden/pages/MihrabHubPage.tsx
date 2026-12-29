@@ -12,8 +12,7 @@ import { QURAN_CHAPTERS } from "@shared/quranChapters";
 import { DEFAULT_RECITER_KEY, getQuranRecitations, pickReciter, reciterKey, type QuranReciterStream } from "@/visual-golden/services/quran-recitation";
 import type { ApprovedAudioLibrary } from "@shared/audio-library";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
-import { INSTITUTION_STORE_KEY } from "@/visual-golden/lib/institution/store";
-import { sanitizeHifzLedger, hifzMasteryPercent, hifzResumeTarget, lanternStateFor, type HifzLedger } from "@/visual-golden/lib/institution/hifz-ledger";
+import { hifzMasteryPercent, hifzResumeTarget, lanternStateFor } from "@/visual-golden/lib/institution/hifz-ledger";
 import { loadShieldStore, shieldCheckedToday } from "@/visual-golden/lib/institution/shield-store";
 import { readingResumeTarget, readingProgressPercent } from "@/visual-golden/lib/institution/reading-progress";
 import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
@@ -128,19 +127,6 @@ type LibraryState =
   | { state: "error"; message: string }
   | { state: "ready"; sources: ApprovedAudioLibrary };
 
-function readHifzLedger(): HifzLedger {
-  try {
-    const raw = localStorage.getItem(INSTITUTION_STORE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as { hifzLedger?: unknown };
-      return sanitizeHifzLedger(parsed.hifzLedger);
-    }
-  } catch {
-    // storage unavailable: the facade still renders its invitation
-  }
-  return { sessions: [], marks: [] };
-}
-
 export default function MihrabHubPage() {
   const surahs = useMemo(() => QURAN_CHAPTERS, []);
   const [surah, setSurah] = useState(1);
@@ -150,9 +136,9 @@ export default function MihrabHubPage() {
   const [verse, setVerse] = useState<DailyVerse | null>(null);
   const [verseFailed, setVerseFailed] = useState(false);
   const [reloadToken, setReloadToken] = useState(0);
-  const [ledger, setLedger] = useState<HifzLedger>(() => readHifzLedger());
   const [shieldDone, setShieldDone] = useState(0);
   const [playerOpen, setPlayerOpen] = useState(false);
+  const ledger = useInstitution((state) => state.hifzLedger);
   const favorites = useInstitution((state) => state.favorites);
   const journey = useInstitution((state) => state.journey);
   const reading = useInstitution((state) => state.readingProgress);
@@ -215,9 +201,8 @@ export default function MihrabHubPage() {
     return () => controller.abort();
   }, [reloadToken]);
 
-  /* ---- honest local records for the facade stats ---- */
+  /* ---- honest local shield record for the facade stats ---- */
   useEffect(() => {
-    setLedger(readHifzLedger());
     setShieldDone(shieldCheckedToday(loadShieldStore()).length);
   }, [reloadToken]);
 

@@ -15,6 +15,7 @@ import {
   KHATMA_UPDATED_EVENT,
   KIDS_PROGRESS_UPDATED_EVENT,
   readKhatmaSection,
+  readMihrabToolDocs,
   subscribeKidsWorlds,
 } from "@/visual-golden/lib/account-sections";
 
@@ -219,6 +220,8 @@ export function useAccountSync(): void {
       if (khatma) snapshot.mihrabKhatma = khatma;
       const kids = buildKidsSections(worldsTouched.current, legacyTouched.current);
       if (kids) snapshot.kidsProgress = kids;
+      const tools = readMihrabToolDocs();
+      if (tools) snapshot.mihrabTools = tools;
       await fetch(apiUrl("/api/user/state"), {
         method: "PUT",
         credentials: "same-origin",

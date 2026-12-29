@@ -237,6 +237,70 @@ export function applyKidsSections(raw: unknown): void {
 }
 
 /* ------------------------------------------------------------------ */
+/* Mihrab tool document stores                                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The small per-tool document stores (accessibility prefs, fasting plan,
+ * saved cards, night settings, ruqyah history, tajweed practice counts,
+ * zakat inputs, prayer-path progress). Each page owns its key and its
+ * loader defaults; the mirror simply carries the parsed document across
+ * devices and writes it back under the same key on recovery (pages read
+ * fresh on mount). Tajweed PRACTICE counts sync; the practice RECORDINGS
+ * themselves never leave the device (by the page's own honesty rule).
+ */
+export const MIHRAB_TOOL_DOC_KEYS = [
+  "yra-mihrab-access-v1",
+  "yra-mihrab-begin-v1",
+  "yra-mihrab-fasting-v1",
+  "yra-mihrab-cards-v1",
+  "yra-mihrab-night-v1",
+  "yra-mihrab-ruqyah-v1",
+  "yra-mihrab-tajweed-v1",
+  "yra-mihrab-zakat-v1",
+  "yra-prayer-guide-progress-v1",
+] as const;
+
+export const MIHRAB_TOOLS_SYNCED_EVENT = "yra:mihrab-tools-synced";
+
+/** Every tool document this device holds, or null when it holds none. */
+export function readMihrabToolDocs(): Record<string, unknown> | null {
+  const out: Record<string, unknown> = {};
+  for (const key of MIHRAB_TOOL_DOC_KEYS) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) out[key] = JSON.parse(raw) as unknown;
+    } catch {
+      // A corrupt document stays local-only; the page re-defaults it.
+    }
+  }
+  return Object.keys(out).length > 0 ? out : null;
+}
+
+/** Write account tool documents back under their keys (known keys only). */
+export function applyMihrabToolDocs(section: unknown): void {
+  if (!section || typeof section !== "object" || Array.isArray(section)) return;
+  const docs = section as Record<string, unknown>;
+  let wrote = false;
+  for (const key of MIHRAB_TOOL_DOC_KEYS) {
+    if (!(key in docs) || docs[key] === undefined) continue;
+    try {
+      localStorage.setItem(key, JSON.stringify(docs[key]));
+      wrote = true;
+    } catch {
+      // Storage unavailable/full: that tool simply keeps its local state.
+    }
+  }
+  if (wrote) {
+    try {
+      window.dispatchEvent(new Event(MIHRAB_TOOLS_SYNCED_EVENT));
+    } catch {
+      // Notification is best-effort (pages also re-read on mount).
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Whole-blob application                                              */
 /* ------------------------------------------------------------------ */
 
@@ -257,5 +321,8 @@ export function applyAccountSections(state: Record<string, unknown>): void {
   }
   if ("kidsProgress" in state && state.kidsProgress !== undefined && state.kidsProgress !== null) {
     applyKidsSections(state.kidsProgress);
+  }
+  if ("mihrabTools" in state && state.mihrabTools !== undefined && state.mihrabTools !== null) {
+    applyMihrabToolDocs(state.mihrabTools);
   }
 }

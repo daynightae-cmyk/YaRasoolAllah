@@ -30,6 +30,7 @@ import { routeLoadStarted, routeLoadFinished } from "@/visual-golden/lib/route-p
 import { useArrival } from "@/visual-golden/lib/institution/arrival";
 import { useAccountSync } from "@/visual-golden/lib/account-sync";
 import { useKidsCoreSync } from "@/core/kids-core-sync";
+import { useMihrabHifzSync } from "@/visual-golden/lib/mihrab-hifz-sync";
 
 const AppLayout = lazy(() => import("./components/Layout/AppLayout"));
 const BabAlsamaa = lazy(() => import("./components/BabAlsamaa/BabAlsamaa"));
@@ -147,6 +148,9 @@ function AppContent() {
   // Signed-in bridge for the kids core store (child profile/progress/points/
   // badges server-backed; visitors keep the pure local store).
   useKidsCoreSync();
+  // Mirrors the hifz ledger into the mh_hifz_* backend (child-scoped SRS
+  // record) while signed in; the ledger itself rides the account blob.
+  useMihrabHifzSync();
   const isVisualRoute = isCanonicalVisualPath(location);
   const isAccessRoute = location === "/access" || location === "/login";
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);

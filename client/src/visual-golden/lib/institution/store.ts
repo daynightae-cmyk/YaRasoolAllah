@@ -7,6 +7,7 @@ import {
   type ReadingProgressEntry,
   type ReadingProgressInput,
 } from "./reading-progress";
+import { sanitizeHifzLedger, type HifzLedger } from "./hifz-ledger";
 
 export type ThemeMode = "dark" | "light" | "contrast";
 export type UiLang = "ar" | "en" | "fr" | "ur";
@@ -66,6 +67,13 @@ interface InstitutionState {
    * Transient-only updates (panel switches) never advance it.
    */
   lastLocalWriteAt: number | null;
+  /**
+   * Mihrab hifz ledger (sessions + mastery marks). Owned by the store so the
+   * account mirror carries it — formerly a side-field the hifz/river pages
+   * grafted onto this store's localStorage blob, which any store save used
+   * to silently erase.
+   */
+  hifzLedger: HifzLedger;
   hydrate: () => void;
   setTheme: (theme: ThemeMode) => void;
   setLang: (lang: UiLang) => void;
@@ -81,6 +89,7 @@ interface InstitutionState {
   setTasbih: (patch: Partial<{ count: number; dhikr: string }> | ((current: { count: number; dhikr: string }) => Partial<{ count: number; dhikr: string }>)) => void;
   setLocation: (loc: PrayerLocation) => void;
   setCalc: (patch: Partial<PrayerCalculationSettings>) => void;
+  setHifzLedger: (ledger: HifzLedger) => void;
 }
 
 /** The single localStorage key for the institution store (shell + mihrab). */
@@ -110,6 +119,7 @@ function save() {
     setTasbih: _setTasbih,
     setLocation: _setLocation,
     setCalc: _setCalc,
+    setHifzLedger: _setHifzLedger,
     ...persisted
   } = state;
   try {
@@ -297,6 +307,7 @@ function hydrateState(raw: string | null): void {
       lastVisitedPath: typeof parsed.lastVisitedPath === "string" ? parsed.lastVisitedPath : null,
       recentPaths: sanitizeRecentPaths(parsed.recentPaths),
       readingProgress: sanitizeReadingProgress(parsed.readingProgress),
+      hifzLedger: sanitizeHifzLedger(parsed.hifzLedger),
       notifyLeadMin: sanitizeNotifyLead(parsed.notifyLeadMin),
       notifyPrayers,
       notifySound: typeof parsed.notifySound === "boolean" ? parsed.notifySound : state.notifySound,
@@ -407,6 +418,9 @@ const actions = {
   setCalc(calcPatch: Partial<PrayerCalculationSettings>) {
     patch({ calc: { ...state.calc, ...calcPatch } });
   },
+  setHifzLedger(ledger: HifzLedger) {
+    patch({ hifzLedger: sanitizeHifzLedger(ledger) });
+  },
 };
 
 const initialTheme: ThemeMode =
@@ -436,6 +450,7 @@ state = {
   calc: { method: 8, school: 0, highLatitude: "auto" },
   recentLocationIds: ["ae-auh"],
   lastLocalWriteAt: null,
+  hifzLedger: { sessions: [], marks: [] },
   ...actions,
 };
 
@@ -471,6 +486,11 @@ export function markPersonalStateWritten(): void {
   patch({});
 }
 
+/** The current hifz ledger (the hub facade and sync bridges read it here). */
+export function readHifzLedger(): HifzLedger {
+  return state.hifzLedger;
+}
+
 /**
  * The persistable slice of the institution store, as stored in localStorage.
  * Used both to hydrate the store and to mirror it to the signed-in account, so
@@ -495,6 +515,7 @@ export function storeSnapshot(): Record<string, unknown> {
     setTasbih: _setTasbih,
     setLocation: _setLocation,
     setCalc: _setCalc,
+    setHifzLedger: _setHifzLedger,
     ...persisted
   } = state;
   return persisted;
@@ -521,6 +542,13 @@ export function applySyncedState(raw: unknown, remoteClock?: number | null): boo
   if (Object.keys(parsed).length === 0) return false;
   const { visits: _visits, lastLocalWriteAt: _clock, ...meaningful } = parsed;
   if (Object.keys(meaningful).length === 0) return false;
+  // hifzLedger predates account blobs written before it became a store
+  // field: only replace it when the snapshot actually carries one, so an
+  // older blob can never wipe this device's hifz progress on recovery.
+  const hifzLedger =
+    parsed.hifzLedger !== undefined && parsed.hifzLedger !== null
+      ? sanitizeHifzLedger(parsed.hifzLedger)
+      : state.hifzLedger;
   const notifyPrayers = Array.isArray(parsed.notifyPrayers)
     ? parsed.notifyPrayers.filter((name): name is string => typeof name === "string").slice(0, 8)
     : state.notifyPrayers;
@@ -551,6 +579,7 @@ export function applySyncedState(raw: unknown, remoteClock?: number | null): boo
       lastVisitedPath: typeof parsed.lastVisitedPath === "string" ? parsed.lastVisitedPath : state.lastVisitedPath,
       recentPaths: sanitizeRecentPaths(parsed.recentPaths),
       readingProgress: sanitizeReadingProgress(parsed.readingProgress),
+      hifzLedger,
       notifyLeadMin,
       notifyPrayers,
       notifySound: typeof parsed.notifySound === "boolean" ? parsed.notifySound : state.notifySound,

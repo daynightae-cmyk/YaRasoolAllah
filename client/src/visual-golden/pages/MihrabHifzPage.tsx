@@ -31,7 +31,6 @@ import {
   lanternStateFor,
   mergeHifzSession,
   mergeHifzSurahMark,
-  sanitizeHifzLedger,
   type HifzLedger,
   type HifzStage,
 } from "@/visual-golden/lib/institution/hifz-ledger";
@@ -57,31 +56,17 @@ const STAGE_LABEL: Record<HifzStage, string> = {
 
 const WEEK_DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"] as const;
 
-function buildEmptyLedger(): HifzLedger {
-  return { sessions: [], marks: [] };
-}
-
 export function MihrabHifzPage() {
   const surahs = useMemo(() => QURAN_CHAPTERS, []);
   const [surah, setSurah] = useState(1);
   const [stage, setStage] = useState<HifzStage>("listen");
-  const [ledger, setLedger] = useState<HifzLedger>(() => buildEmptyLedger());
   const [verse, setVerse] = useState<DailyVerse | null>(null);
   const [verseFailed, setVerseFailed] = useState(false);
   const recordReadingProgress = useInstitution((state) => state.recordReadingProgress);
-
-  // Load the ledger from the institution store once (fail-closed sanitizer
-  // inside the ledger module itself).
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem("yra-visual-golden-v1");
-      if (!raw) return;
-      const parsed = JSON.parse(raw) as { hifzLedger?: unknown };
-      setLedger(sanitizeHifzLedger(parsed.hifzLedger));
-    } catch {
-      /* storage unavailable: the session still works in memory */
-    }
-  }, []);
+  // The ledger lives in the institution store (sanitised on write, synced to
+  // the signed-in account) — no more side-field graft on the store blob.
+  const ledger = useInstitution((state) => state.hifzLedger);
+  const setStoredHifzLedger = useInstitution((state) => state.setHifzLedger);
 
   useEffect(() => {
     let cancelled = false;
@@ -108,15 +93,8 @@ export function MihrabHifzPage() {
   const stageIndex = HIFZ_STAGES.indexOf(stage);
 
   const persistLedger = useCallback((next: HifzLedger) => {
-    setLedger(next);
-    try {
-      const raw = localStorage.getItem("yra-visual-golden-v1");
-      const parsed = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
-      localStorage.setItem("yra-visual-golden-v1", JSON.stringify({ ...parsed, hifzLedger: next }));
-    } catch {
-      /* storage unavailable: in-memory state still drives the session */
-    }
-  }, []);
+    setStoredHifzLedger(next);
+  }, [setStoredHifzLedger]);
 
   const advanceStage = useCallback(() => {
     const next = HIFZ_STAGES[Math.min(stageIndex + 1, HIFZ_STAGES.length - 1)];

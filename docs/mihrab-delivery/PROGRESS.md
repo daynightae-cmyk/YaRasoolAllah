@@ -863,3 +863,61 @@ with integrity rules (points/badges must be server-granted), not a document.
 - **State:** `main == origin/main == ecc59945`. Committed on `main` with
   explicit paths only; the 2 tracked deletions and all untracked owner
   artifacts remain untouched.
+
+## Update 2026-12-29 (6) - mihrab hifz backend (0019 mh_* user cluster) + tool-doc mirror
+
+The mihrab user-state cluster from 0019 is now server-backed, and a real
+client bug died with it: the hifz/river pages grafted `hifzLedger` onto the
+institution store's localStorage blob as a side-field, which every store
+save silently erased.
+
+- **Ledger home fixed** - `hifzLedger` is now a real institution-store
+  field (`sanitizeHifzLedger` on hydrate/apply/write), so the account
+  mirror carries it and saves can no longer erase it. Hydration migrates
+  the old graft seamlessly (it reads the same blob). Pages (hifz, river,
+  hub facade) read/write through the store hooks; the facade contract test
+  now pins the store selector. Older account blobs without the field can
+  never wipe a device's ledger on recovery (presence-guarded apply);
+  `scripts/institution-hifz-ledger.test.ts` pins the field contract.
+- **`mh_hifz_*` backend** (`server/mihrab-hifz.ts` +
+  `pg-mihrab-hifz.ts`, family-circle pattern, fail-closed Pg): parent-
+  scoped child profiles (unique nickname per parent -> 409), hifz items
+  (idempotent upsert), reviews (idempotent by client_id; the SERVER
+  applies the SRS transition in `server/mihrab-srs.ts` - ease/interval/
+  stage/due are computed server-side, never client-supplied; a client_id
+  spent on another child is a 409), game sessions. No migration needed:
+  0019 was already platform-native. Contract `server/mihrab-hifz.test.ts`
+  in `test:p0`.
+- **Hifz bridge** (`mihrab-hifz-sync.ts`) - push-out archive: marks become
+  whole-surah items (mastered propagated after the SRS transitions, so
+  the claim survives them), sessions become reviews (client_id = the
+  session's stable id, quality 4 = a completed stage step). The
+  ledger/blob stays the display truth; the mh rows are the durable
+  child-scoped record. Fail-soft offline.
+- **Tool documents** - the small per-tool stores (accessibility prefs,
+  begin, fasting, cards, night, ruqyah history, tajweed practice counts,
+  zakat, prayer-path progress) now ride the account blob as the
+  `mihrabTools` section, written back under their own keys on recovery
+  (each page's own loader sanitizes on read). Tajweed recordings stay
+  device-local by the page's own rule - only counts sync.
+- **Deliberately not built here:** 0019's governed-content tables
+  (registry, recitation sources/tracks, adhkar, service content, ruqyah
+  evidence) need a seeding/governance decision - their static TS catalogs
+  are today's governed sources; next slice. 0019's circle-member /
+  campaign / teacher-link tables were superseded by the shipped 0020
+  family-circle system and are not duplicated; mh_child_profiles (mihrab)
+  and child_profiles (kids core, 0022) likewise remain separate systems
+  serving separate surfaces.
+- **Verified (local, production build):** `npm run check` 0; eslint 0;
+  `npm run test:p0` 1511/1511; visual-golden smoke 48/48. Two-device
+  runtime proof (Playwright): device A carrying the OLD graft shape plus
+  tool docs signs in -> the graft migrates into the store and blob-syncs,
+  tool docs ride along, the bridge creates the mh child, the session
+  became exactly one review (SRS applied once, repetitions=1), and the
+  mastered mark lands stage=mastered; clean device B recovers the ledger
+  (hifz page shows surah 1 mastered in the real DOM) and the tool docs,
+  reviews stay exactly 1 across devices, and B's un-mark syncs via the
+  blob while the mh item keeps its additive mastered stage (documented).
+  11/11 probe checks, 0 page errors.
+- **State:** committed on `main` with explicit paths only; the 2 tracked
+  deletions and all untracked owner artifacts remain untouched.
