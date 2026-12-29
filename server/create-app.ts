@@ -37,6 +37,11 @@ export function createApiApp(): Express {
 
   const app = express();
   app.disable("x-powered-by");
+  // The account personal-state mirror carries the khatma plan and the kids
+  // ledgers (up to 2,000 progress events) beside the institution store, so
+  // that single route gets a larger body; every other route stays 64kb.
+  // Mounted first: body-parser skips an already-parsed body downstream.
+  app.use("/api/user/state", express.json({ limit: "512kb" }));
   // 64kb (not the default 32) because the account personal-state mirror
   // (favorites/notes/journey/reading progress) is one bounded JSON document.
   app.use(express.json({ limit: "64kb" }));

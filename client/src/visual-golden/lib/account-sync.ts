@@ -4,10 +4,19 @@ import { apiUrl } from "@/lib/api-origin";
 import {
   applySyncedState,
   closeSyncGate,
+  markPersonalStateWritten,
   openSyncGate,
   storeSnapshot,
   subscribeInstitution,
 } from "@/visual-golden/lib/institution/store";
+import {
+  applyAccountSections,
+  buildKidsSections,
+  KHATMA_UPDATED_EVENT,
+  KIDS_PROGRESS_UPDATED_EVENT,
+  readKhatmaSection,
+  subscribeKidsWorlds,
+} from "@/visual-golden/lib/account-sections";
 
 const SYNC_DEBOUNCE_MS = 1200;
 /** Allow the account's clock a small tolerance over the device's (clock skew). */
@@ -42,6 +51,12 @@ function asClock(value: unknown): number | null {
  * source of truth for its shape. Nothing here is a piety score or a
  * cross-user feed — it is the same user's own state following their account
  * across devices.
+ *
+ * Two further personal stores ride the same blob as sections (see
+ * `account-sections.ts`): the mihrab khatma plan (`mihrabKhatma`) and both
+ * kids ledgers (`kidsProgress`). Their writes advance the same clock, so the
+ * whole personal state — institution store included — reconciles as one
+ * last-meaningful-write-wins document.
  */
 export function useAccountSync(): void {
   const { user, loading } = useAuth();
@@ -51,6 +66,10 @@ export function useAccountSync(): void {
   // nothing to reconcile), so local changes made before that are not pushed
   // over an unrecovered account.
   const recovered = useRef(false);
+  // A kids ledger written during this session belongs in the next push even
+  // when it was deliberately cleared (empty but written). Reset on sign-out.
+  const worldsTouched = useRef(false);
+  const legacyTouched = useRef(false);
 
   // The write-clock gate opens from app start — BEFORE the session is known —
   // because a fresh device's one-time legacy seeds (the theme provider's
@@ -65,6 +84,8 @@ export function useAccountSync(): void {
   useEffect(() => {
     if (!loading && !user) {
       recovered.current = false;
+      worldsTouched.current = false;
+      legacyTouched.current = false;
       closeSyncGate();
     }
   }, [loading, user]);
@@ -105,8 +126,10 @@ export function useAccountSync(): void {
           if (remoteClock === null || (localClock ?? 0) <= remoteClock + RECOVERY_GAP_MS) {
             // Account is newer (or this device has no meaningful local
             // state): recover it. Applying the account preserves this
-            // device's visits and adopts the account's write clock.
+            // device's visits and adopts the account's write clock; the
+            // khatma/kids sections land through their own sanitizers.
             applySyncedState(remoteState, remoteClock);
+            applyAccountSections(remoteState);
           } else {
             // This device is newer than the account: push the current local
             // state over the stale account.
@@ -129,20 +152,43 @@ export function useAccountSync(): void {
     };
   }, [signedIn, userId]);
 
-  // Push local changes while signed in.
+  // Push local changes while signed in — from the institution store itself
+  // and from the section stores (khatma plan, kids ledgers), whose writes
+  // first advance the shared write clock.
   useEffect(() => {
     if (!signedIn) return;
     let timer: number | undefined;
-    const unsubscribe = subscribeInstitution(() => {
-      if (!recovered.current) return;
+    const schedule = () => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         void pushNow();
       }, SYNC_DEBOUNCE_MS);
+    };
+    const bumpSectionWrite = () => {
+      if (!recovered.current) return;
+      markPersonalStateWritten();
+      schedule();
+    };
+    const unsubscribeInstitution = subscribeInstitution(() => {
+      if (recovered.current) schedule();
     });
+    const unsubscribeWorlds = subscribeKidsWorlds(() => {
+      worldsTouched.current = true;
+      bumpSectionWrite();
+    });
+    const onKhatmaWrite = () => bumpSectionWrite();
+    const onLegacyKidsWrite = () => {
+      legacyTouched.current = true;
+      bumpSectionWrite();
+    };
+    window.addEventListener(KHATMA_UPDATED_EVENT, onKhatmaWrite);
+    window.addEventListener(KIDS_PROGRESS_UPDATED_EVENT, onLegacyKidsWrite);
     return () => {
       window.clearTimeout(timer);
-      unsubscribe();
+      unsubscribeInstitution();
+      unsubscribeWorlds();
+      window.removeEventListener(KHATMA_UPDATED_EVENT, onKhatmaWrite);
+      window.removeEventListener(KIDS_PROGRESS_UPDATED_EVENT, onLegacyKidsWrite);
     };
   }, [signedIn]);
 
@@ -151,6 +197,8 @@ export function useAccountSync(): void {
   useEffect(() => {
     if (!signedIn && !loading) {
       recovered.current = false;
+      worldsTouched.current = false;
+      legacyTouched.current = false;
       closeSyncGate();
     }
   }, [signedIn, loading]);
@@ -164,6 +212,13 @@ export function useAccountSync(): void {
       if (asClock(snapshot.lastLocalWriteAt) === null) {
         snapshot.lastLocalWriteAt = Date.now();
       }
+      // Section stores ride the same blob. Each is included only when this
+      // device actually holds it, so an untouched surface never overwrites
+      // the account's section with empty defaults.
+      const khatma = readKhatmaSection();
+      if (khatma) snapshot.mihrabKhatma = khatma;
+      const kids = buildKidsSections(worldsTouched.current, legacyTouched.current);
+      if (kids) snapshot.kidsProgress = kids;
       await fetch(apiUrl("/api/user/state"), {
         method: "PUT",
         credentials: "same-origin",

@@ -460,6 +460,18 @@ export function subscribeInstitution(listener: () => void): () => void {
 }
 
 /**
+ * Advance the local-write clock without changing any field. This is the
+ * entry point for the personal stores that live OUTSIDE the institution
+ * store (the khatma plan, the kids ledgers): their writes must count as
+ * personal-state writes for last-write-wins reconciliation and for pushing.
+ * While the account-sync gate is active the clock does not move, exactly as
+ * for any other patch during reconciliation.
+ */
+export function markPersonalStateWritten(): void {
+  patch({});
+}
+
+/**
  * The persistable slice of the institution store, as stored in localStorage.
  * Used both to hydrate the store and to mirror it to the signed-in account, so
  * the server always receives exactly what a fresh device would re-hydrate.

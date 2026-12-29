@@ -13,7 +13,9 @@
  *  - «مذكّرِك اليومي»: local reminder toggle + time (saved on device);
  *  - pause / resume, mark the current juzʾ complete, and the 30-juz grid.
  *
- * Honesty: progress is only what the visitor recorded (localStorage); the
+ * Honesty: progress is only what the visitor recorded (localStorage, and —
+ * while signed in — mirrored to their account so it follows them across
+ * devices); the
  * juzʾ boundaries are the standard Madanī division pinned against the corpus
  * by tests; nothing is fabricated. No red, no emoji, no autoplay.
  */
@@ -22,6 +24,7 @@ import { Link } from "wouter";
 import { QURAN_CHAPTERS } from "@shared/quranChapters";
 import { QURAN_JUZ, JUZ_COUNT, remainingJuz, dailyPagesFor } from "@shared/quran-juz";
 import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
+import { KHATMA_UPDATED_EVENT } from "@/visual-golden/lib/account-sections";
 import styles from "./mihrab-khatma.module.css";
 
 interface KhatmaStore {
@@ -92,6 +95,13 @@ function saveStore(store: KhatmaStore): void {
   } catch {
     /* storage unavailable */
   }
+  // The account sync listens for this: a signed-in visitor's plan follows
+  // their account to other devices (and is recovered here on sign-in).
+  try {
+    window.dispatchEvent(new Event(KHATMA_UPDATED_EVENT));
+  } catch {
+    /* notification is best-effort */
+  }
 }
 
 function surahName(number: number): string {
@@ -123,6 +133,14 @@ export default function MihrabKhatmaPage() {
       patch({ startedAt: Date.now() });
     }
   }, [store.startedAt, store.completed.length, patch]);
+
+  // An account recovery writes this store from the sync layer; re-read it so
+  // the orbit reflects the recovered plan without a reload.
+  useEffect(() => {
+    const onExternalWrite = () => setStore(loadStore());
+    window.addEventListener(KHATMA_UPDATED_EVENT, onExternalWrite);
+    return () => window.removeEventListener(KHATMA_UPDATED_EVENT, onExternalWrite);
+  }, []);
 
   const applyTemplate = useCallback((id: string) => {
     patch({ templateId: id, paused: false, startedAt: store.startedAt ?? Date.now() });

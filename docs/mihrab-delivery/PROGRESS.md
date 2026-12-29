@@ -733,3 +733,53 @@ exact personal state on sign-in, and every local change follows the account.
 - **State:** `main == origin/main == e26ed39a`. Committed on `main` with
   explicit paths only; the 2 tracked deletions and all untracked owner
   artifacts remain untouched.
+
+## Update 2026-12-29 (4) - account mirror extended: khatma plan + both kids ledgers ride the same blob
+
+The two personal stores outside the institution store now follow the
+signed-in account too, as sections of the same `/api/user/state` document
+(no new endpoint; the same last-meaningful-write reconciliation governs
+the whole blob):
+
+- **`mihrabKhatma`** (`yra-mihrab-khatma-v1`) - the khatma plan/progress.
+  `account-sections.ts` sanitises with exactly the khatma page's load
+  rules; the page dispatches `yra:mihrab-khatma-updated` on every save and
+  re-reads on the event, so an account recovery lands live in the orbit
+  without a reload. The section joins a push only when this device actually
+  recorded a plan.
+- **`kidsProgress`** - both live children ledgers ride together:
+  - `worlds`: Kids Worlds V2 (`yra-kids-worlds-progress-v1`), sanitised by
+    its own `sanitizeProgress`. Gallery artwork `data` is deliberately NOT
+    synced (one item can carry 240KB; thirty can never fit the document) -
+    ids/kinds/timestamps travel, artwork bytes stay on the creating device,
+    and recovery reattaches local artwork by id while preserving locally
+    created items the account does not know yet.
+  - `legacy`: core completion markers (`yra-kids-progress-v1`), still
+    consumed by the legacy kids pages, sanitised by the canonical
+    `readKidsProgress` guard and restored through the same key + update
+    event.
+  A ledger joins the push when it holds meaningful data or was written this
+  session (a deliberate clear propagates like any other write).
+- **Wiring** - khatma/kids writes advance the shared write clock via the new
+  `markPersonalStateWritten()` and push debounced exactly like institution
+  changes; recovery applies the sections right after the institution
+  snapshot, each through its own sanitizer, and a section the account does
+  not carry leaves the local store untouched.
+- **Body limit** - `PUT /api/user/state` gets a route-level 512kb JSON
+  parser (mounted before the global 64kb parser, which still governs
+  every other route): a full kids ledger (2,000 events) is legitimate
+  personal state, not an attack. The <=64-field document gate is unchanged.
+- **Verified (local, production build):** `npm run check` 0; eslint 0 on
+  all touched files; `npm run test:p0` 1496/1496 (incl. the extended
+  round-trip carrying both sections and a ~77KB section-sized body accepted
+  on this route while the global limit stays 64kb); visual-golden smoke
+  48/48. Two-device runtime proof (Playwright, real session cookies):
+  device A seeded with the khatma plan + both kids ledgers -> the account
+  mirrors all three (gallery data stripped to metadata); clean device B
+  recovers everything - khatma lantern 3 lit in the real DOM, kids
+  dates/badges/memorised intact, gallery empty because artwork bytes never
+  travel - then B's own khatma toggle (real click) and kids event push back
+  to the account with the legacy section intact. 15/15 probe checks, 0 page
+  errors.
+- **State:** committed on `main` with explicit paths only; the 2 tracked
+  deletions and all untracked owner artifacts remain untouched.
