@@ -24,26 +24,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { getQuranVerse } from "@/services/quranService";
+import { apiUrl } from "@/lib/api-origin";
+import { RUQYAH_VERSES_CATALOG, type RuqyahVerse } from "@shared/mihrab-content";
 import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-ruqyah.module.css";
 
-interface RuqyahVerse {
-  id: string;
-  label: string;
-  surah: number;
-  ayah: number;
-  surahNameAr: string;
-  note: string;
-}
-
-const RUQYAH_VERSES: RuqyahVerse[] = [
-  { id: "fatiha", label: "سورة الفاتحة", surah: 1, ayah: 1, surahNameAr: "الفاتحة", note: "أمّ الكتاب ورقيةٌ لمن قرأها" },
-  { id: "kursi", label: "آية الكرسي", surah: 2, ayah: 255, surahNameAr: "البقرة", note: "تُقرأ في الصباح والمساء وعند النوم" },
-  { id: "baqarah-end", label: "خواتيم سورة البقرة — آمن الرسول", surah: 2, ayah: 286, surahNameAr: "البقرة", note: "تُقرأ في الليل" },
-  { id: "ikhlas", label: "سورة الإخلاص", surah: 112, ayah: 1, surahNameAr: "الإخلاص", note: "من المعوذات" },
-  { id: "falaq", label: "سورة الفلق", surah: 113, ayah: 1, surahNameAr: "الفلق", note: "من المعوذات" },
-  { id: "nas", label: "سورة الناس", surah: 114, ayah: 1, surahNameAr: "الناس", note: "من المعوذات" },
-];
+/* The verse catalog is single-sourced in shared/mihrab-content.ts (the
+ * server seeds mh_ruqyah_evidence from it); this page prefers the governed
+ * API rows and falls back to the identical catalog offline. */
 
 const PROHIBITED = [
   "التمائم والأحجبة",
@@ -85,6 +73,7 @@ export default function MihrabRuqyahPage() {
   const [showParents, setShowParents] = useState(false);
   const [country, setCountry] = useState<string>("eg");
   const [readIds, setReadIds] = useState<string[]>([]);
+  const [verses, setVerses] = useState<RuqyahVerse[]>(RUQYAH_VERSES_CATALOG);
 
   useEffect(() => {
     try {
@@ -116,7 +105,7 @@ export default function MihrabRuqyahPage() {
   useEffect(() => {
     let cancelled = false;
     Promise.all(
-      RUQYAH_VERSES.map(async (verse) => {
+      verses.map(async (verse) => {
         try {
           const result = await getQuranVerse(verse.surah, verse.ayah);
           return [verse.id, result?.arabic?.trim() || null] as const;
@@ -136,7 +125,44 @@ export default function MihrabRuqyahPage() {
     };
   }, []);
 
-  const selected = useMemo(() => RUQYAH_VERSES.find((verse) => verse.id === activeId) ?? RUQYAH_VERSES[0], [activeId]);
+  // Governed ruqyah evidence from the server (mh_ruqyah_evidence seeded
+  // from the shared catalog); swapped in only on full coverage, with the
+  // catalog notes kept client-side (evidence rows carry no note column).
+  useEffect(() => {
+    let cancelled = false;
+    fetch(apiUrl("/api/mihrab/ruqyah"), { credentials: "same-origin" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload: { items?: unknown[] } | null) => {
+        if (cancelled || !payload || !Array.isArray(payload.items)) return;
+        const byKey = new Map<string, Record<string, unknown>>();
+        for (const row of payload.items as Record<string, unknown>[]) {
+          if (row && typeof row.itemKey === "string" && !byKey.has(row.itemKey)) byKey.set(row.itemKey, row);
+        }
+        const mapped: RuqyahVerse[] = [];
+        for (const known of RUQYAH_VERSES_CATALOG) {
+          const row = byKey.get(known.id);
+          if (!row) return;
+          const ref = typeof row.quranRef === "string" ? row.quranRef.split(":") : [];
+          const surah = Number(ref[0]);
+          const ayah = Number(ref[1]);
+          mapped.push({
+            ...known,
+            label: typeof row.titleAr === "string" ? row.titleAr : known.label,
+            surah: Number.isFinite(surah) && surah > 0 ? surah : known.surah,
+            ayah: Number.isFinite(ayah) && ayah > 0 ? ayah : known.ayah,
+          });
+        }
+        if (mapped.length > 0) setVerses(mapped);
+      })
+      .catch(() => {
+        // Offline: the shared catalog already renders the same rows.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const selected = useMemo(() => verses.find((verse) => verse.id === activeId) ?? verses[0], [activeId, verses]);
   const selectedText = texts[selected.id] ?? null;
 
   const readAloud = useCallback(() => {
@@ -228,7 +254,7 @@ export default function MihrabRuqyahPage() {
           <h2 id="ruqyah-reader-title">المعوّذات والآيات الثابتة</h2>
           <div className={styles.readerBody}>
             <ul className={styles.verseList}>
-              {RUQYAH_VERSES.map((verse) => {
+              {verses.map((verse) => {
                 const isActive = verse.id === activeId;
                 const isRead = readIds.includes(verse.id);
                 return (

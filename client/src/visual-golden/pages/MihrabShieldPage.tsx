@@ -27,31 +27,15 @@ import {
   shieldTodayKey,
   type ShieldStore,
 } from "@/visual-golden/lib/institution/shield-store";
+import { apiUrl } from "@/lib/api-origin";
+import { SHIELD_DHIKR_CATALOG, type ShieldDhikr } from "@shared/mihrab-content";
 import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-shield.module.css";
 
-interface ShieldDhikr {
-  id: string;
-  titleAr: string;
-  surah: number;
-  ayah: number;
-  surahNameAr: string;
-  /** The three Quranic categories this verse belongs to. */
-  category: string;
-  note: string;
-}
-
-/** Canonical Quranic remembrance references — the text is always fetched. */
-const SHIELD_DHIKR: ShieldDhikr[] = [
-  { id: "ayat-al-kursi", titleAr: "آية الكرسي", surah: 2, ayah: 255, surahNameAr: "البقرة", category: "morning-evening", note: "تُقرأ في الصباح والمساء وعند النوم" },
-  { id: "ikhlas", titleAr: "سورة الإخلاص", surah: 112, ayah: 1, surahNameAr: "الإخلاص", category: "sleep", note: "من المعوذات التي تُقرأ قبل النوم" },
-  { id: "falaq", titleAr: "سورة الفلق", surah: 113, ayah: 1, surahNameAr: "الفلق", category: "sleep", note: "من المعوذات التي تُقرأ قبل النوم" },
-  { id: "nas", titleAr: "سورة الناس", surah: 114, ayah: 1, surahNameAr: "الناس", category: "sleep", note: "من المعوذات التي تُقرأ قبل النوم" },
-  { id: "baqarah-end", titleAr: "خواتيم سورة البقرة — آمن الرسول", surah: 2, ayah: 285, surahNameAr: "البقرة", category: "sleep", note: "تُقرأ في الليل" },
-  { id: "hasbunallah", titleAr: "حسبنا الله ونعم الوكيل", surah: 3, ayah: 173, surahNameAr: "آل عمران", category: "entering-leaving", note: "يقولها المؤمن عند الخروج والاستعانة" },
-  { id: "rabbishrah", titleAr: "رب اشرح لي صدري", surah: 20, ayah: 25, surahNameAr: "طه", category: "entering-leaving", note: "دعاء موسى عند ابتداء الأمر" },
-  { id: "hamd", titleAr: "الحمد لله رب العالمين", surah: 1, ayah: 2, surahNameAr: "الفاتحة", category: "morning-evening", note: "جامع الحمد والثناء" },
-];
+/** Canonical Quranic remembrance references — the text is always fetched.
+ *  The catalog is single-sourced in shared/mihrab-content.ts (the server
+ *  seeds mh_adhkar_items from it); this page prefers the governed API rows
+ *  and falls back to the identical catalog offline. */
 
 const CATEGORIES = [
   { id: "morning", title: "أذكار الصباح", hint: "نشاط وبركة", icon: "sun" },
@@ -121,6 +105,7 @@ export function MihrabShieldPage() {
   const [texts, setTexts] = useState<Record<string, string | null>>({});
   const [selectedId, setSelectedId] = useState<string>("ayat-al-kursi");
   const [failed, setFailed] = useState(false);
+  const [dhikrItems, setDhikrItems] = useState<ShieldDhikr[]>(SHIELD_DHIKR_CATALOG);
   const [reminderNote, setReminderNote] = useState("");
 
   const dayKey = todayKey();
@@ -132,7 +117,7 @@ export function MihrabShieldPage() {
     const ids = CATEGORY_DHIKR[active];
     Promise.all(
       ids.map(async (id) => {
-        const ref = SHIELD_DHIKR.find((item) => item.id === id);
+        const ref = dhikrItems.find((item) => item.id === id);
         if (!ref) return [id, null] as const;
         try {
           const verse = await getQuranVerse(ref.surah, ref.ayah);
@@ -150,7 +135,40 @@ export function MihrabShieldPage() {
     };
   }, [active]);
 
-  const selectedRef = SHIELD_DHIKR.find((item) => item.id === selectedId) ?? SHIELD_DHIKR[0];
+  // Governed adhkar catalog from the server (mh_adhkar_items seeded from
+  // the shared catalog); the catalog stays the offline fallback — same rows.
+  useEffect(() => {
+    let cancelled = false;
+    fetch(apiUrl("/api/mihrab/adhkar"), { credentials: "same-origin" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload: { items?: unknown[] } | null) => {
+        if (cancelled || !payload || !Array.isArray(payload.items) || payload.items.length === 0) return;
+        const byId = new Map(SHIELD_DHIKR_CATALOG.map((item) => [item.id, item]));
+        const mapped: ShieldDhikr[] = [];
+        for (const row of payload.items as Record<string, unknown>[]) {
+          if (!row || typeof row.key !== "string") continue;
+          const known = byId.get(row.key);
+          mapped.push({
+            id: row.key,
+            titleAr: typeof row.titleAr === "string" ? row.titleAr : known?.titleAr ?? row.key,
+            surah: typeof row.surahNumber === "number" ? row.surahNumber : known?.surah ?? 1,
+            ayah: typeof row.ayahFrom === "number" ? row.ayahFrom : known?.ayah ?? 1,
+            surahNameAr: known?.surahNameAr ?? "",
+            category: typeof row.category === "string" ? row.category : known?.category ?? "",
+            note: known?.note ?? "",
+          });
+        }
+        if (mapped.length > 0) setDhikrItems(mapped);
+      })
+      .catch(() => {
+        // Offline: the shared catalog already renders the same rows.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const selectedRef = dhikrItems.find((item) => item.id === selectedId) ?? dhikrItems[0];
   const selectedText = texts[selectedRef.id] ?? null;
 
   const categoryProgress = useMemo(() => {
@@ -336,7 +354,7 @@ export function MihrabShieldPage() {
             <h2 id="shield-selected-title" className={styles.cardTitle}><BookOpen size={18} aria-hidden="true" /> الذكر المختار</h2>
             <div className={styles.dhikrPicker} role="tablist" aria-label="اختر ذكرًا">
               {CATEGORY_DHIKR[active].map((id) => {
-                const ref = SHIELD_DHIKR.find((item) => item.id === id);
+                const ref = dhikrItems.find((item) => item.id === id);
                 if (!ref) return null;
                 return (
                   <button

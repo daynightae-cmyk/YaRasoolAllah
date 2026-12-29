@@ -10,6 +10,7 @@ import { registerRoutes } from "./routes.js";
 import { registerFamilyCircleRoutes } from "./family-circle.js";
 import { registerKidsCoreRoutes } from "./kids-core.js";
 import { registerMihrabHifzRoutes } from "./mihrab-hifz.js";
+import { registerMihrabContentRoutes } from "./mihrab-content.js";
 
 function securityHeaders(req: express.Request, res: express.Response, next: express.NextFunction): void {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -59,6 +60,7 @@ export function createApiApp(): Express {
   registerFamilyCircleRoutes(app, authenticateToken);
   registerKidsCoreRoutes(app, authenticateToken);
   registerMihrabHifzRoutes(app, authenticateToken);
+  registerMihrabContentRoutes(app, authenticateToken);
   registerRoutes(app);
   registerApiNotFound(app);
   app.use(errorHandler);

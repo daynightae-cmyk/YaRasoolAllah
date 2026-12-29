@@ -256,6 +256,7 @@ export const MIHRAB_TOOL_DOC_KEYS = [
   "yra-mihrab-cards-v1",
   "yra-mihrab-night-v1",
   "yra-mihrab-ruqyah-v1",
+  "yra-mihrab-shield-v1",
   "yra-mihrab-tajweed-v1",
   "yra-mihrab-zakat-v1",
   "yra-prayer-guide-progress-v1",

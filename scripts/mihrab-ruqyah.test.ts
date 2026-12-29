@@ -21,6 +21,9 @@ const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 const page = read("client/src/visual-golden/pages/MihrabRuqyahPage.tsx");
 const css = read("client/src/visual-golden/pages/mihrab-ruqyah.module.css");
 const app = read("client/src/App.tsx");
+// The verse catalog is single-sourced in shared/mihrab-content.ts (the
+// server seeds mh_ruqyah_evidence from it); the page imports it from there.
+const catalog = read("shared/mihrab-content.ts");
 
 describe("B10 ruqyah route and contract", () => {
   it("is registered as a canonical page route", () => {
@@ -44,8 +47,9 @@ describe("B10 ruqyah route and contract", () => {
     for (const verse of ["اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ", "قُلْ هُوَ اللَّهُ أَحَدٌ", "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ"]) {
       assert.ok(!page.includes(verse), `verse text must not be hard-coded: ${verse}`);
     }
+    assert.match(page, /from "@shared\/mihrab-content"/, "the verse catalog is single-sourced in shared/");
     for (const ref of ["surah: 1, ayah: 1", "surah: 2, ayah: 255", "surah: 112, ayah: 1", "surah: 113, ayah: 1", "surah: 114, ayah: 1"]) {
-      assert.ok(page.includes(ref), `missing canonical reference ${ref}`);
+      assert.ok(catalog.includes(ref), `missing canonical reference ${ref}`);
     }
   });
 

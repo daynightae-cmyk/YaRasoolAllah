@@ -21,6 +21,9 @@ const read = (path: string) => readFileSync(join(repoRoot, path), "utf8");
 const page = read("client/src/visual-golden/pages/MihrabShieldPage.tsx");
 const css = read("client/src/visual-golden/pages/mihrab-shield.module.css");
 const app = read("client/src/App.tsx");
+// The dhikr catalog is single-sourced in shared/mihrab-content.ts (the
+// server seeds mh_adhkar_items from it); the page imports it from there.
+const catalog = read("shared/mihrab-content.ts");
 
 describe("B09 shield route and contract", () => {
   it("is registered as a canonical page route", () => {
@@ -45,9 +48,10 @@ describe("B09 shield route and contract", () => {
     for (const verse of ["اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ", "قُلْ هُوَ اللَّهُ أَحَدٌ", "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ"]) {
       assert.ok(!page.includes(verse), `verse text must not be hard-coded: ${verse}`);
     }
+    assert.match(page, /from "@shared\/mihrab-content"/, "the dhikr catalog is single-sourced in shared/");
     // References point at real verses: Al-Baqarah 255/285, 112, 113, 114, 3:173, 20:25, 1:2.
     for (const ref of ["surah: 2, ayah: 255", "surah: 2, ayah: 285", "surah: 112, ayah: 1", "surah: 113, ayah: 1", "surah: 114, ayah: 1", "surah: 3, ayah: 173", "surah: 20, ayah: 25", "surah: 1, ayah: 2"]) {
-      assert.ok(page.includes(ref), `missing canonical reference ${ref}`);
+      assert.ok(catalog.includes(ref), `missing canonical reference ${ref}`);
     }
   });
 

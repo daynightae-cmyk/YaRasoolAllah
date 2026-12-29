@@ -16,11 +16,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { QURAN_CHAPTERS } from "@shared/quranChapters";
-import {
-  hifzMasteryPercent,
-  sanitizeHifzLedger,
-  type HifzLedger,
-} from "@/visual-golden/lib/institution/hifz-ledger";
+import { hifzMasteryPercent } from "@/visual-golden/lib/institution/hifz-ledger";
+import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { MihrabPlate } from "@/visual-golden/components/mihrab/MihrabPlate";
 import styles from "./mihrab-fortress.module.css";
 
@@ -29,18 +26,9 @@ const BRICK_COLUMNS = 6;
 export default function MihrabFortressPage() {
   const surahs = useMemo(() => QURAN_CHAPTERS, []);
   const [selected, setSelected] = useState<number>(2);
-  const [ledger, setLedger] = useState<HifzLedger>({ sessions: [], marks: [] });
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem("yra-visual-golden-v1");
-      if (!raw) return;
-      const parsed = JSON.parse(raw) as { hifzLedger?: unknown };
-      setLedger(sanitizeHifzLedger(parsed.hifzLedger));
-    } catch {
-      /* storage unavailable: the wall stays dark, honestly */
-    }
-  }, []);
+  // The ledger lives in the institution store (migrated from the old
+  // side-field graft); the wall lights only from real recorded progress.
+  const ledger = useInstitution((state) => state.hifzLedger);
 
   const chapter = surahs.find((item) => item.number === selected) ?? surahs[0];
   const mastery = hifzMasteryPercent(ledger);
