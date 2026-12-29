@@ -929,3 +929,16 @@ save silently erased.
 - **State:** `main == origin/main == 5d8c08dc`. Committed on `main` with
   explicit paths only; the 2 tracked deletions and all untracked owner
   artifacts remain untouched.
+
+## Update 2026-12-29 (7) - governed content backend (0019 adhkar/ruqyah/registry)
+
+The last 0019 governed-content tables (adhkar, ruqyah evidence, registry) are now server-backed and consumed by the shield and ruqyah pages.
+
+- Catalogs (`shared/mihrab-content.ts`) - single source: `SHIELD_DHIKR_CATALOG` (8 verified references), `RUQYAH_VERSES_CATALOG` (6 keys, 7 intent rows), `RUQYAH_INTENTS`, `MIHRAB_REGISTRY_SEED`, `RegistrySeedEntry`. Rows carry surah:ayah references only -- verse text is never stored; clients fetch verbatim via `getQuranVerse` from the local corpus.
+- Server (`server/mihrab-content.ts` + `pg-mihrab-content.ts`, family-circle pattern): `MihrabContentStore` contract, `JsonMihrabContentStore` deriving answers from the shared catalogs (dev/CI), `PgMihrabContentStore` fail-closed in postgres mode with idempotent catalog upserts (0019 already exists in production -- no migration). Routes: `GET /api/mihrab/adhkar?category=` (public, verified rows only), `GET /api/mihrab/ruqyah?intent=` (public, verified rows only), `GET /api/mihrab/registry?kind=&status=` (signed-in, governance view). Mounted in `server/create-app.ts` via `registerMihrabContentRoutes`.
+- Client consumption: `MihrabShieldPage` and `MihrabRuqyahPage` now fetch from `/api/mihrab/adhkar` and `/api/mihrab/ruqyah` (credentials same-origin) and fall back to the shared catalog offline/anonymous; identical rows render either way. `account-sections.ts` lists `yra-mihrab-shield-v1` / `yra-mihrab-ruqyah-v1` so device-local checkmarks persist.
+- Shield-store (`shield-store.ts`) stays device-local per its contract -- no backend change needed.
+- Tests: `server/mihrab-content.test.ts` (real HTTP: anonymous registry 401, seed parity 8 adhkar + 7 ruqyah verified rows, category & intent filters, registry = 8 adhkar + 6 ruqyah keys + 1 recitation API asset + 9 service pages = 24 entries), enrolled in `test:p0` (`package.json`); `scripts/mihrab-shield.test.ts` / `scripts/mihrab-ruqyah.test.ts` re-anchored to read canonical reference pins from `shared/mihrab-content.ts` instead of the page files.
+- Verified (local, production build): `npm run check` 0; eslint 0 on all touched files; `npx tsx --test server/mihrab-content.test.ts scripts/mihrab-shield.test.ts scripts/mihrab-ruqyah.test.ts` 18/18; `npm run build` 0; production probe 6/6 PASS (public adhkar 200 x8, shield renders + catalog fallback when API blocked, public ruqyah 200 x7, fortress bricks light from migrated store ledger).
+- CI: pushed to `origin/main` as `f0c5c186`; `main == origin/main`. Quality Gates + Visual Golden Verify required status checks pending on the remote commit.
+- State: `main == origin/main == f0c5c186`. Committed on `main` with explicit paths only; the 2 tracked deletions and all untracked owner artifacts remain untouched.
