@@ -636,3 +636,90 @@ CI exposed. All verified against the production build and pushed to `main`.
   defects fixed above; local equivalents green). Deploy Production still
   skipped (no Vercel credentials) - production deploy NOT VERIFIED; the ESM
   fix is the commit that should heal the next Production Content Probe run.
+
+## Update 2026-12-29 (2) - library smoke contract accepts the server desk + production probe healed
+
+- **Library smoke contract (`cc14c846`)** - the browser gate's two delivery
+  assertions were written against the pre-server-desk world and now rejected
+  the governed server reading desk (and vice-versa). Both gates A-D accept the
+  server desk **or** a direct pinned fetch as delivery, but still require the
+  pinned `OPENITI_RELEASE_COMMIT` proof (`rawUrlIsPinned`) and reject floating
+  releases; the threshold dismissal now polls instead of one best-effort
+  click. Verified: full library smoke 17 domain reads (gates A, B, C, D, I, J,
+  K, P, N incl. the 7 MB `openiti_work_0310Tabari.Tarikh` served in ~3 s),
+  every read `usedInternalReaderApi: true` and `rawUrlIsPinned: true`, 0
+  runtime errors.
+- **Production healed and VERIFIED** - Deploy Production ran on `cc14c846`
+  (success) and carried the ESM fix (`ebcea88d`) to
+  `www.yarasoolallah.it.com`. `npm run probe:prod` against the live alias:
+  all 4 governed content routes (`/api/content/status`, `/api/content/
+  quran/surahs` 114 items, `/api/content/hadith/status`, `/api/content/
+  audio/reciters`) answered 200 - the 503s from the scheduled probe are gone.
+- **CI:** Quality Gates + Visual Golden Verify + Deploy Production all green
+  on `cc14c846`.
+
+## Update 2026-12-29 (3) - account-backed personal-state sync (first backend/data slice)
+
+A signed-in visitor's institution store (theme, language, favorites, notes,
+journey, reading progress, tasbih, prayer location/calculation) used to die
+with the device. It is now mirrored to the account: a new device recovers the
+exact personal state on sign-in, and every local change follows the account.
+
+- **Table (`migrations/0021_user_state.sql`)** - one `user_state` row per
+  user (`user_id` PK, opaque `state` jsonb, `updated_at`); RLS deny-all for
+  anon/authenticated, matching the 0006/0019/0020 posture. Mirrored in
+  `server/schema-bootstrap.ts`; `schema-bootstrap-contract.test.ts` covers
+  both. (It is the table the original author declared in `shared/schema.ts`
+  as `user_progress`-era intent but never migrated or wired; this slice ships
+  it as an opaque document mirror instead.)
+- **Storage + API (`server/storage.ts`, `server/routes.ts`)** -
+  `getUserState`/`saveUserState` on MemStorage and PgStorage (upsert on the
+  PK); `GET /api/user/state` (empty account -> `{state:null}`) and
+  `PUT /api/user/state` behind `authenticateToken`, body validated as a
+  bounded plain object (<= 64 fields; the client's sanitizers stay the source
+  of truth for the blob's shape). Contract: `server/user-state-sync.test.ts`
+  (real HTTP: anonymous -> 401, exact round-trip incl. the write clock, per-
+  user isolation, over-large document rejected not stored) - enrolled in
+  `test:p0`.
+- **Body limit (`server/create-app.ts`)** - the API app's JSON body limit
+  32kb -> 64kb, because the full personal-state document (40 favorites,
+  50 notes, 40 journey, reading entries) can exceed 32kb when genuinely full;
+  the public-content app keeps 32kb.
+- **Store (`client/src/visual-golden/lib/institution/store.ts`)** - new
+  `lastLocalWriteAt` clock that only meaningful writes advance (visit
+  telemetry `recordVisit`, panel switches and recovery do not);
+  `storeSnapshot()` (exactly the persistable slice), `applySyncedState()`
+  (sanitized recovery that preserves this device's own `visits` and adopts
+  the account's clock) and `subscribeInstitution()` (non-React subscription),
+  plus `currentCalcMethod()`.
+- **Sync hook (`client/src/visual-golden/lib/account-sync.ts`, mounted in
+  `AppContent` inside all providers)** - on sign-in: pull the account and let
+  the newer side win (blob's `lastLocalWriteAt`, row `updatedAt` fallback,
+  500 ms skew tolerance); an empty account is seeded from the device; on
+  every local change: debounced push while the session is live; on sign-out:
+  mirror stops, local state preserved. A write-clock gate (opened at app
+  start, closed when reconciliation resolves or the session is confirmed
+  anonymous) keeps a fresh device's one-time legacy theme seeds from looking
+  like user writes newer than the account.
+- **Prayer-method unification (`client/src/hooks/usePrayerTimes.ts`)** - the
+  card's `prayer-method-id` preference and the institution's `calc.method`
+  now agree: the card seeds from the shared convention when it has no own
+  choice (e.g. after account recovery) and every card change writes both
+  (the synced blob carries `calc.method`); an institution method outside the
+  card's five-option list (e.g. Gulf) is never clobbered.
+- **Verified (local, production build):** `npm run check` 0; eslint 0 on all
+  touched files; `npm run test:p0` 1495/1495; `npm run build` 0; full
+  visual-golden smoke 48/48 (evidence in `artifacts/visual-golden-smoke/`).
+  Two-device runtime proof (Playwright, real session cookies): device A with
+  seeded personal state signs in -> the account mirrors theme, favorites,
+  notes, tasbih, prayer location and the write clock; device B with an EMPTY
+  local store, same account -> recovers all of it, keeps its own device-local
+  visit history, and its own visit merges into the account. 16/16 probe
+  checks, 0 page errors.
+- **Production:** the table is created automatically by
+  `ensureDatabaseSchema()` at server boot (the serverless path runs no shell
+  migrations) on the next Deploy Production of this commit; the mirror itself
+  is fail-soft on the client (a network hiccup never loses local state).
+- **State:** `main == origin/main == cc14c846` (pre-slice). Committed on
+  `main` with explicit paths only; the 2 tracked deletions and all untracked
+  owner artifacts remain untouched.

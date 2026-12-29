@@ -37,8 +37,10 @@ export function createApiApp(): Express {
 
   const app = express();
   app.disable("x-powered-by");
-  app.use(express.json({ limit: "32kb" }));
-  app.use(express.urlencoded({ extended: false, limit: "32kb" }));
+  // 64kb (not the default 32) because the account personal-state mirror
+  // (favorites/notes/journey/reading progress) is one bounded JSON document.
+  app.use(express.json({ limit: "64kb" }));
+  app.use(express.urlencoded({ extended: false, limit: "64kb" }));
   app.use(securityHeaders);
   app.use(nativeShellCors);
   app.use(requestLogging);

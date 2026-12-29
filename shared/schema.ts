@@ -74,6 +74,25 @@ export const userProgress = pgTable("user_progress", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+/**
+ * Account-backed mirror of the client's institution store.
+ *
+ * The whole personal state blob (theme, language, favorites, notes, journey,
+ * reading progress, tasbih, prayer location/settings) is one document so the
+ * device-to-device sync is a single read-modify-write and never has to
+ * reconstruct a user's library from separate tables. Keyed by user so a sign-in
+ * on any device recovers the exact same personal state. RLS stays deny-all
+ * (0006 posture): only the authenticated app connection, filtered by user id,
+ * ever reads or writes it.
+ */
+export const userState = pgTable("user_state", {
+  userId: integer("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  state: jsonb("state").notNull().default({}),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 export const prayerTimes = pgTable("prayer_times", {
   id: serial("id").primaryKey(),
   userId: integer("user_id")
@@ -410,6 +429,8 @@ export type InsertProgress = z.infer<typeof insertProgressSchema>;
 
 export type UserProgress = typeof userProgress.$inferSelect;
 export type InsertUserProgress = z.infer<typeof insertUserProgressSchema>;
+
+export type UserState = typeof userState.$inferSelect;
 
 export type PrayerTimes = typeof prayerTimes.$inferSelect;
 export type InsertPrayerTimes = z.infer<typeof insertPrayerTimesSchema>;

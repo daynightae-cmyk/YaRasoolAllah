@@ -1,4 +1,8 @@
 import { useState, useEffect } from "react";
+import {
+  currentCalcMethod,
+  useInstitution,
+} from "@/visual-golden/lib/institution/store";
 
 interface PrayerTime {
   name: string;
@@ -51,8 +55,10 @@ function loadMethodId(): number {
     const saved = Number(localStorage.getItem("prayer-method-id"));
     if (PRAYER_METHODS.some((m) => m.id === saved)) return saved;
   } catch {
-    // fall through to default
+    // fall through to the institution's shared convention below
   }
+  const inherited = currentCalcMethod();
+  if (inherited !== null && PRAYER_METHODS.some((m) => m.id === inherited)) return inherited;
   return 4;
 }
 
@@ -65,6 +71,30 @@ export function usePrayerTimes(): UsePrayerTimesReturn {
   const [error, setError] = useState<string | null>(null);
   const [methodId, setMethodIdState] = useState<number>(loadMethodId);
   const [currentPrayer, setCurrentPrayer] = useState<PrayerTime | null>(null);
+  const hydrated = useInstitution((s) => s.hydrated);
+  const setCalc = useInstitution((s) => s.setCalc);
+
+  // The card's saved preference and the institution's shared convention
+  // (which the account sync carries across devices) agree after this runs:
+  //  - a card choice always writes BOTH (below, in setMethodId);
+  //  - a device without its own card choice inherits the institution's
+  //    convention when it can express it (e.g. after account recovery).
+  // An institution method the card's five-option list cannot express (e.g.
+  // Gulf) is never clobbered.
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      const saved = Number(localStorage.getItem("prayer-method-id"));
+      if (PRAYER_METHODS.some((m) => m.id === saved)) return;
+      const inherited = currentCalcMethod();
+      if (inherited !== null && PRAYER_METHODS.some((m) => m.id === inherited)) {
+        localStorage.setItem("prayer-method-id", String(inherited));
+        setMethodIdState(inherited);
+      }
+    } catch {
+      // Preference stays in memory for this session.
+    }
+  }, [hydrated]);
 
   const setMethodId = (id: number) => {
     if (!PRAYER_METHODS.some((m) => m.id === id)) return;
@@ -74,6 +104,9 @@ export function usePrayerTimes(): UsePrayerTimesReturn {
     } catch {
       // Preference stays in memory for this session.
     }
+    // The convention now belongs to the institution store, so it follows the
+    // signed-in account to other devices (and back on recovery).
+    setCalc({ method: id });
   };
 
   useEffect(() => {

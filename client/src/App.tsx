@@ -28,6 +28,7 @@ import { OfflineTent } from "@/visual-golden/components/motion/OfflineTent";
 import { useBootProgress } from "@/visual-golden/lib/boot-progress";
 import { routeLoadStarted, routeLoadFinished } from "@/visual-golden/lib/route-progress";
 import { useArrival } from "@/visual-golden/lib/institution/arrival";
+import { useAccountSync } from "@/visual-golden/lib/account-sync";
 
 const AppLayout = lazy(() => import("./components/Layout/AppLayout"));
 const BabAlsamaa = lazy(() => import("./components/BabAlsamaa/BabAlsamaa"));
@@ -139,6 +140,9 @@ function VisualRoute({ children }: { children: ReactNode }) {
 function AppContent() {
   const { isOpen, closeBab, triggerContext } = useBabAlsamaa();
   const [location] = useLocation();
+  // Mirror the signed-in user's personal state to their account (and recover
+  // it on sign-in) without touching the device-only storage path.
+  useAccountSync();
   const isVisualRoute = isCanonicalVisualPath(location);
   const isAccessRoute = location === "/access" || location === "/login";
   const [showWelcomeModal, setShowWelcomeModal] = useState(false);

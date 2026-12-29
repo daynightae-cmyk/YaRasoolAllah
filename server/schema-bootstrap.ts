@@ -1123,6 +1123,19 @@ FROM anon, authenticated`,
       `REVOKE ALL PRIVILEGES ON TABLE public.mh_circle_members, public.mh_circle_submissions FROM anon, authenticated`,
     ],
   },
+  {
+    name: "0021_user_state.sql",
+    statements: [
+      `CREATE TABLE IF NOT EXISTS user_state (
+  user_id integer PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  state jsonb NOT NULL DEFAULT '{}'::jsonb,
+  updated_at timestamp DEFAULT now()
+)`,
+      `CREATE INDEX IF NOT EXISTS user_state_updated_at_idx ON user_state (updated_at DESC)`,
+      `ALTER TABLE public.user_state ENABLE ROW LEVEL SECURITY`,
+      `REVOKE ALL PRIVILEGES ON TABLE public.user_state FROM anon, authenticated`,
+    ],
+  },
 ];
 let bootstrapPromise: Promise<void> | null = null;
 

@@ -59,6 +59,13 @@ interface InstitutionState {
   customLocation: PrayerLocation | null;
   calc: PrayerCalculationSettings;
   recentLocationIds: string[];
+  /**
+   * Wall-clock of the last meaningful local write (a persisted patch).
+   * Part of the synced blob: the account mirror and the device compare these
+   * timestamps to decide which personal state is newer (last write wins).
+   * Transient-only updates (panel switches) never advance it.
+   */
+  lastLocalWriteAt: number | null;
   hydrate: () => void;
   setTheme: (theme: ThemeMode) => void;
   setLang: (lang: UiLang) => void;
@@ -112,10 +119,50 @@ function save() {
   }
 }
 
-function patch(next: Partial<InstitutionState>) {
-  state = { ...state, ...next };
+function patch(next: Partial<InstitutionState>, options?: { preserveWriteClock?: boolean }) {
+  state = {
+    ...state,
+    ...next,
+    // Every persisted write advances the local-write clock — except when the
+    // write itself is the account's own state being recovered, or while the
+    // account-sync gate is active (a fresh device's one-time legacy seeds
+    // must not look like user writes newer than the account).
+    lastLocalWriteAt:
+      options?.preserveWriteClock || syncGateActive
+        ? state.lastLocalWriteAt
+        : Date.now(),
+  };
   save();
   emit();
+}
+
+/**
+ * Account-sync write-clock gate.
+ *
+ * A fresh, signed-in device runs one-time legacy seeds (the theme provider's
+ * default) before the account has been reconciled. Those seeds must be
+ * allowed to render but must NOT advance the local write clock, or the
+ * device would look newer than the account and push its defaults over the
+ * user's real state. The sync hook opens the gate when it starts pulling
+ * and closes it as soon as reconciliation resolves.
+ */
+let syncGateActive = false;
+let syncGateFallback: number | undefined;
+const SYNC_GATE_FALLBACK_MS = 6000;
+
+export function openSyncGate(): void {
+  syncGateActive = true;
+  window.clearTimeout(syncGateFallback);
+  syncGateFallback = window.setTimeout(closeSyncGate, SYNC_GATE_FALLBACK_MS);
+}
+
+export function closeSyncGate(): void {
+  window.clearTimeout(syncGateFallback);
+  syncGateActive = false;
+}
+
+export function isSyncGateActive(): boolean {
+  return syncGateActive;
 }
 
 function isThemeMode(value: unknown): value is ThemeMode {
@@ -259,6 +306,7 @@ function hydrateState(raw: string | null): void {
       customLocation,
       calc,
       recentLocationIds,
+      lastLocalWriteAt: isFiniteTimestamp(parsed.lastLocalWriteAt) ? parsed.lastLocalWriteAt : null,
       hydrated: true,
     };
   } catch {
@@ -315,15 +363,22 @@ const actions = {
     const recentPaths = [path, ...state.recentPaths.filter((recentPath) => recentPath !== path)].slice(0, 8);
     const last = state.journey[0];
     if (last?.kind === "visit" && last.path === path) {
-      patch({ visits, lastVisitedPath: path, recentPaths });
+      // Visit telemetry is device noise, not a meaningful personal-state
+      // write: it must not advance the reconciliation clock, or a fresh
+      // device that merely opened the app would look "newer" than the
+      // account and push its defaults over the recovered state.
+      patch({ visits, lastVisitedPath: path, recentPaths }, { preserveWriteClock: true });
       return;
     }
-    patch({
-      visits,
-      lastVisitedPath: path,
-      recentPaths,
-      journey: [{ id: `v-${Date.now()}`, kind: "visit" as const, label, path, at: Date.now() }, ...state.journey].slice(0, 40),
-    });
+    patch(
+      {
+        visits,
+        lastVisitedPath: path,
+        recentPaths,
+        journey: [{ id: `v-${Date.now()}`, kind: "visit" as const, label, path, at: Date.now() }, ...state.journey].slice(0, 40),
+      },
+      { preserveWriteClock: true },
+    );
   },
   recordReadingProgress(entry: ReadingProgressInput) {
     patch({ readingProgress: mergeReadingProgress(state.readingProgress, entry) });
@@ -380,6 +435,7 @@ state = {
   customLocation: null,
   calc: { method: 8, school: 0, highLatitude: "auto" },
   recentLocationIds: ["ae-auh"],
+  lastLocalWriteAt: null,
   ...actions,
 };
 
@@ -394,6 +450,122 @@ export function useInstitution<T>(selector: (state: InstitutionState) => T): T {
   return useSyncExternalStore(subscribe, () => selector(state), () => selector(state));
 }
 
+/**
+ * Subscribe to institution-store changes outside of React (used by the account
+ * sync so a change to favorites/notes/reading progress can be pushed to the
+ * signed-in account without re-rendering the whole shell).
+ */
+export function subscribeInstitution(listener: () => void): () => void {
+  return subscribe(listener);
+}
+
+/**
+ * The persistable slice of the institution store, as stored in localStorage.
+ * Used both to hydrate the store and to mirror it to the signed-in account, so
+ * the server always receives exactly what a fresh device would re-hydrate.
+ */
+export function storeSnapshot(): Record<string, unknown> {
+  const {
+    panel: _panel,
+    hydrated: _hydrated,
+    hydrate: _hydrate,
+    setTheme: _setTheme,
+    setLang: _setLang,
+    setMotion: _setMotion,
+    setPanel: _setPanel,
+    toggleFavorite: _toggleFavorite,
+    addNote: _addNote,
+    removeNote: _removeNote,
+    recordVisit: _recordVisit,
+    recordReadingProgress: _recordReadingProgress,
+    setNotify: _setNotify,
+    setAmbientEnabled: _setAmbientEnabled,
+    setTasbih: _setTasbih,
+    setLocation: _setLocation,
+    setCalc: _setCalc,
+    ...persisted
+  } = state;
+  return persisted;
+}
+
+/**
+ * Replace the local personal state with an account snapshot (a newer device
+ * recovering, or the first sign-in on a clean device). Every field passes the
+ * same sanitizers the localStorage path uses, so a tampered or stale account
+ * blob can never inject an unknown theme, a malformed favorite, or a broken
+ * reading entry. Returns false when the account carried no personal state to
+ * recover, in which case the local state is left exactly as it was.
+ *
+ * Device-local ephemera is preserved: `visits` is this device's own visit
+ * history, never an account property, so a recovery must not erase it.
+ * `lastLocalWriteAt` becomes the account's meaningful-write clock (the
+ * synced blob's own clock, falling back to the row's updatedAt) — applying
+ * the account must not make this device claim to be newer than the state it
+ * just read, or the very next change would push it back over the account.
+ */
+export function applySyncedState(raw: unknown, remoteClock?: number | null): boolean {
+  if (typeof window === "undefined" || typeof raw !== "object" || raw === null) return false;
+  const parsed = raw as Record<string, unknown>;
+  if (Object.keys(parsed).length === 0) return false;
+  const { visits: _visits, lastLocalWriteAt: _clock, ...meaningful } = parsed;
+  if (Object.keys(meaningful).length === 0) return false;
+  const notifyPrayers = Array.isArray(parsed.notifyPrayers)
+    ? parsed.notifyPrayers.filter((name): name is string => typeof name === "string").slice(0, 8)
+    : state.notifyPrayers;
+  const notifyLeadMin = parsed.notifyLeadMin === 5 || parsed.notifyLeadMin === 10 || parsed.notifyLeadMin === 15 || parsed.notifyLeadMin === 30
+    ? parsed.notifyLeadMin
+    : state.notifyLeadMin;
+  const locationId = typeof parsed.locationId === "string" ? parsed.locationId : state.locationId;
+  const recentLocationIds = Array.isArray(parsed.recentLocationIds)
+    ? parsed.recentLocationIds.filter((id): id is string => typeof id === "string").slice(0, 6)
+    : state.recentLocationIds;
+  const calc = parsed.calc && typeof parsed.calc === "object" && !Array.isArray(parsed.calc)
+    ? { ...state.calc, ...(parsed.calc as Partial<PrayerCalculationSettings>) }
+    : state.calc;
+  const customLocation = parsed.customLocation && typeof parsed.customLocation === "object" && !Array.isArray(parsed.customLocation)
+    ? (parsed.customLocation as PrayerLocation)
+    : null;
+  const incomingClock = isFiniteTimestamp(parsed.lastLocalWriteAt)
+    ? parsed.lastLocalWriteAt
+    : (isFiniteTimestamp(remoteClock) ? remoteClock : null);
+  patch(
+    {
+      theme: isThemeMode(parsed.theme) ? parsed.theme : state.theme,
+      lang: isUiLang(parsed.lang) ? parsed.lang : state.lang,
+      motion: isMotionPreference(parsed.motion) ? parsed.motion : state.motion,
+      favorites: sanitizeFavorites(parsed.favorites),
+      notes: sanitizeNotes(parsed.notes),
+      journey: sanitizeJourney(parsed.journey),
+      lastVisitedPath: typeof parsed.lastVisitedPath === "string" ? parsed.lastVisitedPath : state.lastVisitedPath,
+      recentPaths: sanitizeRecentPaths(parsed.recentPaths),
+      readingProgress: sanitizeReadingProgress(parsed.readingProgress),
+      notifyLeadMin,
+      notifyPrayers,
+      notifySound: typeof parsed.notifySound === "boolean" ? parsed.notifySound : state.notifySound,
+      ambientEnabled: typeof parsed.ambientEnabled === "boolean" ? parsed.ambientEnabled : state.ambientEnabled,
+      tasbih: sanitizeTasbih(parsed.tasbih),
+      locationId,
+      customLocation,
+      calc,
+      recentLocationIds,
+      lastLocalWriteAt: incomingClock ?? state.lastLocalWriteAt,
+    },
+    { preserveWriteClock: true },
+  );
+  return true;
+}
+
 export function currentLocation(): PrayerLocation {
   return state.customLocation ?? findLocation(state.locationId) ?? findLocation("ae-auh")!;
+}
+
+/**
+ * The institution's current calculation method (AlAdhan registry id), or
+ * null when it cannot be proven a finite number. Lets legacy surfaces
+ * (the prayer card's own `prayer-method-id` preference) inherit the same
+ * convention the user picked in the mihrab instead of drifting from it.
+ */
+export function currentCalcMethod(): number | null {
+  const method = state.calc?.method;
+  return typeof method === "number" && Number.isFinite(method) ? method : null;
 }

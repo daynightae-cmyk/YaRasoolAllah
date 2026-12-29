@@ -240,6 +240,42 @@ export function registerRoutes(app: Express): void {
     }
   });
 
+  // ---- Account-backed personal state -------------------------------------
+  // The institution store (theme, language, favorites, notes, journey, reading
+  // progress, tasbih, prayer location/settings) persists in device storage.
+  // When the visitor is signed in, the same blob is mirrored to the account so
+  // a new device recovers the exact personal state. The blob is opaque to the
+  // server: one keyed document, validated only as a bounded plain object, so
+  // the client's own sanitizers stay the source of truth for its shape.
+  const userStateSchema = z.object({}).catchall(z.unknown());
+
+  app.get("/api/user/state", authenticateToken, async (req: Request, res: Response) => {
+    try {
+      const { user } = req as AuthedRequest;
+      const row = await storage.getUserState(user.userId);
+      res.json(row ? { state: row.state, updatedAt: row.updatedAt } : { state: null, updatedAt: null });
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "User state read failed";
+      res.status(500).json({ message, requestId: req.requestId });
+    }
+  });
+
+  app.put("/api/user/state", authenticateToken, async (req: Request, res: Response) => {
+    try {
+      const { user } = req as AuthedRequest;
+      const body = userStateSchema.parse(req.body);
+      if (Object.keys(body).length > 64) {
+        res.status(400).json({ message: "Too many state fields", requestId: req.requestId });
+        return;
+      }
+      const row = await storage.saveUserState(user.userId, body);
+      res.json({ state: row.state, updatedAt: row.updatedAt });
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "User state write failed";
+      res.status(400).json({ message, requestId: req.requestId });
+    }
+  });
+
   /* ---- Islamic content (shared with the public content app) ---- */
   registerContentRoutes(app, { requireAuth: authenticateToken });
 

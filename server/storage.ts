@@ -4,6 +4,7 @@ import {
   progress,
   bookmarks,
   prayerTimes,
+  userState,
   quranSurahs,
   quranAyahs,
   hadithCollections,
@@ -30,6 +31,7 @@ import {
   type InsertKnowledgeEntry,
   type ContentReview,
   type InsertContentReview,
+  type UserState,
 } from "../shared/schema.js";
 import { getDb } from "./db.js";
 import { resolvePersistenceMode } from "./env.js";
@@ -60,6 +62,9 @@ export interface IStorage {
   getUserBookmarks(userId: number): Promise<Bookmark[]>;
   createBookmark(bookmark: InsertBookmark): Promise<Bookmark>;
   deleteBookmark(id: number, userId: number): Promise<boolean>;
+
+  getUserState(userId: number): Promise<UserState | undefined>;
+  saveUserState(userId: number, state: Record<string, unknown>): Promise<UserState>;
 
   getPrayerSettings(userId: number): Promise<PrayerTimes | undefined>;
   createPrayerSettings(settings: InsertPrayerTimes): Promise<PrayerTimes>;
@@ -111,6 +116,7 @@ export class MemStorage implements IStorage {
   private progress: Map<number, Progress>;
   private bookmarks: Map<number, Bookmark>;
   private prayerSettings: Map<number, PrayerTimes>;
+  private userState: Map<number, UserState>;
   private quranSurahs: Map<number, QuranSurah>;
   private quranAyahs: Map<number, QuranAyah>;
   private hadithCollections: Map<string, HadithCollection>;
@@ -135,6 +141,7 @@ export class MemStorage implements IStorage {
     this.progress = new Map();
     this.bookmarks = new Map();
     this.prayerSettings = new Map();
+    this.userState = new Map();
     this.quranSurahs = new Map();
     this.quranAyahs = new Map();
     this.hadithCollections = new Map();
@@ -249,6 +256,16 @@ export class MemStorage implements IStorage {
     const bookmark = this.bookmarks.get(id);
     if (!bookmark || bookmark.userId !== userId) return false;
     return this.bookmarks.delete(id);
+  }
+
+  async getUserState(userId: number): Promise<UserState | undefined> {
+    return this.userState.get(userId);
+  }
+
+  async saveUserState(userId: number, state: Record<string, unknown>): Promise<UserState> {
+    const row: UserState = { userId, state, updatedAt: new Date() };
+    this.userState.set(userId, row);
+    return row;
   }
 
   async getPrayerSettings(userId: number): Promise<PrayerTimes | undefined> {
@@ -602,6 +619,27 @@ export class PgStorage implements IStorage {
       .where(and(eq(bookmarks.id, id), eq(bookmarks.userId, userId)))
       .returning({ id: bookmarks.id });
     return deleted.length > 0;
+  }
+
+  async getUserState(userId: number): Promise<UserState | undefined> {
+    const [item] = await this.db
+      .select()
+      .from(userState)
+      .where(eq(userState.userId, userId))
+      .limit(1);
+    return item;
+  }
+
+  async saveUserState(userId: number, state: Record<string, unknown>): Promise<UserState> {
+    const [item] = await this.db
+      .insert(userState)
+      .values({ userId, state, updatedAt: new Date() })
+      .onConflictDoUpdate({
+        target: userState.userId,
+        set: { state, updatedAt: new Date() },
+      })
+      .returning();
+    return item;
   }
 
   async getPrayerSettings(userId: number): Promise<PrayerTimes | undefined> {
