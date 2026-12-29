@@ -535,8 +535,8 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
       "client/src/visual-golden/services/library-catalog-presentation.ts",
     ],
     servesContent: [
-      { language: "en", field: "titleEn", at: "client/src/visual-golden/services/catalog-library.ts:25" },
-      { language: "en", field: "authorEn", at: "client/src/visual-golden/services/catalog-library.ts:27" },
+      { language: "en", field: "titleEn", at: "client/src/visual-golden/services/catalog-library.ts:29" },
+      { language: "en", field: "authorEn", at: "client/src/visual-golden/services/catalog-library.ts:31" },
     ],
     translations: [ARABIC_ORIGINAL],
   },
@@ -554,8 +554,8 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
       "client/src/visual-golden/components/library/LibraryCatalog.tsx",
     ],
     servesContent: [
-      { language: "en", field: "titleEn", at: "client/src/visual-golden/services/catalog-library.ts:25" },
-      { language: "en", field: "authorEn", at: "client/src/visual-golden/services/catalog-library.ts:27" },
+      { language: "en", field: "titleEn", at: "client/src/visual-golden/services/catalog-library.ts:29" },
+      { language: "en", field: "authorEn", at: "client/src/visual-golden/services/catalog-library.ts:31" },
     ],
     translations: [ARABIC_ORIGINAL],
   },  {
@@ -567,7 +567,7 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
         "The English is a bibliographic title and author for cataloguing, shown where no recorded Arabic title exists rather than as a translation.",
     verifiedIn: ["client/src/App.tsx", "client/src/visual-golden/pages/LibraryPage.tsx"],
     servesContent: [
-      { language: "en", field: "titleEn", at: "client/src/visual-golden/services/catalog-library.ts:25" },
+      { language: "en", field: "titleEn", at: "client/src/visual-golden/services/catalog-library.ts:29" },
     ],
     translations: [ARABIC_ORIGINAL],
   },
@@ -580,7 +580,7 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
         "The English is a bibliographic title and author for cataloguing, shown where no recorded Arabic title exists rather than as a translation.",
     verifiedIn: ["client/src/App.tsx", "client/src/visual-golden/pages/LibraryPage.tsx"],
     servesContent: [
-      { language: "en", field: "titleEn", at: "client/src/visual-golden/services/catalog-library.ts:25" },
+      { language: "en", field: "titleEn", at: "client/src/visual-golden/services/catalog-library.ts:29" },
     ],
     translations: [ARABIC_ORIGINAL],
   },

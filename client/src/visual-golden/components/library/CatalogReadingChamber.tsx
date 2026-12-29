@@ -241,6 +241,16 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
   const [noteDraft, setNoteDraft] = useState("");
   const [noteOpen, setNoteOpen] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  // The reading surface itself states its governance: the rights state and
+  // format of the version actually being read, never a raw enum. While the
+  // document is still loading the curated catalog record stands in, because it
+  // governs the same edition the reader resolves to.
+  const readerRightsState =
+    reader.state === "ready"
+      ? reader.document.version.rightsState
+      : governedVersion?.rightsState ?? work.digital?.rights ?? null;
+  const readerFormat =
+    reader.state === "ready" ? "TXT_MARKDOWN" : work.digital?.format ?? (textAvailable ? "TXT_MARKDOWN" : null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const favoriteId = `library:${work.id}`;
@@ -460,6 +470,7 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
     download: "تحميل",
     source: "المصادر والتوثيق",
     rights: "حالة الحقوق",
+    format: "الصيغة",
     versions: "النسخ الرقمية",
     editions: "الطبعات",
     noInternal: "هذا العمل موجود على الرف، لكن المورد الحالي لم يجتز شروط العرض الداخلي بعد. يبقى الكتاب داخل المكتبة ولا نطرد القارئ إلى موقع آخر.",
@@ -486,6 +497,7 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
     download: "Download",
     source: "Sources & provenance",
     rights: "Rights state",
+    format: "Format",
     versions: "Digital versions",
     editions: "Editions",
     noInternal: "This work remains on the shelf, but its current resource has not passed the internal-display rules yet. The reader is not sent away as the primary experience.",
@@ -684,6 +696,22 @@ export function CatalogReadingChamber({ work, onClose }: Props) {
                       {lang === "ar"
                         ? "الترقيم هنا مقاطع رقمية وليس أرقام صفحات طبعة إلا إذا نص المورد على ذلك."
                         : "The numbering here is digital segments, not print page numbers, unless the source states otherwise."}
+                      {readerRightsState ? (
+                        <>
+                          {" · "}
+                          <span data-visual="library-reader-rights">
+                            {copy.rights}: {rightsLabel(readerRightsState, lang)}
+                          </span>
+                        </>
+                      ) : null}
+                      {readerFormat ? (
+                        <>
+                          {" · "}
+                          <span data-visual="library-reader-format">
+                            {copy.format}: {formatLabel(readerFormat, lang)}
+                          </span>
+                        </>
+                      ) : null}
                     </span>
                     <a href={reader.document.version.sourceUrl} target="_blank" rel="noreferrer">
                       {lang === "ar" ? "سجل النسخة المثبتة" : "Pinned version record"}
