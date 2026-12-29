@@ -720,6 +720,16 @@ exact personal state on sign-in, and every local change follows the account.
   `ensureDatabaseSchema()` at server boot (the serverless path runs no shell
   migrations) on the next Deploy Production of this commit; the mirror itself
   is fail-soft on the client (a network hiccup never loses local state).
-- **State:** `main == origin/main == cc14c846` (pre-slice). Committed on
-  `main` with explicit paths only; the 2 tracked deletions and all untracked
-  owner artifacts remain untouched.
+- **Production (VERIFIED):** Deploy Production ran on `e26ed39a`
+  (success, including the deployment-serves-the-verified-commit and health
+  checks — the server boots through `ensureDatabaseSchema()` and fails
+  closed if any migration statement errors, so `user_state` is live on the
+  production database). `GET /api/user/state` on the live alias answers
+  `401 {"message":"Access token required"}` for anonymous calls — the new
+  route is mounted and correctly gated; `npm run probe:prod` all 4 content
+  routes 200.
+- **CI:** Quality Gates (4m3s) + Visual Golden Verify (3m42s) green on
+  `e26ed39a`.
+- **State:** `main == origin/main == e26ed39a`. Committed on `main` with
+  explicit paths only; the 2 tracked deletions and all untracked owner
+  artifacts remain untouched.
