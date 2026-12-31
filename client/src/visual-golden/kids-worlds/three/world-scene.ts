@@ -93,6 +93,10 @@ function starShape(outer: number, inner: number): THREE.ShapeGeometry {
 
 export interface KidsWorldHandle extends ThreeSceneHandle {
   setPointer(x: number, y: number): void;
+  /** Raycast a station at NDC coordinates; returns its id or null. */
+  pick(x: number, y: number): string | null;
+  /** Highlight (hover) one station by id. */
+  setHover(id: string | null): void;
 }
 
 export interface KidsWorldControls {
@@ -129,6 +133,18 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
   const track = <T extends { dispose(): void }>(item: T): T => {
     tracked.push(item);
     return item;
+  };
+
+  // Raycast pickables: every interactive station of this world. A pick returns
+  // the station id so the page can open its real card/game (same handlers the
+  // DOM map used).
+  const pickables: Array<{ id: string; object: THREE.Object3D; baseScale: number; hover: number }> = [];
+  const addPickable = (id: string, object: THREE.Object3D) => {
+    object.traverse((child) => {
+      child.userData.kidsPick = id;
+    });
+    pickables.push({ id, object, baseScale: object.scale.x || 1, hover: 0 });
+    return object;
   };
 
   /** A soft radial glow sprite (canvas texture, no external asset). */
@@ -242,16 +258,28 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
       palm.rotation.y = rng() * Math.PI;
       world3d.add(palm);
     }
-    for (let i = 0; i < 8; i += 1) {
-      const angle = (i / 8) * Math.PI * 2;
+    // Six clickable garden gates: one glowing flower per short surah. Clicking a
+    // flower opens that surah's reading card (the same openSurah handler).
+    const quranIds = ["1", "103", "108", "112", "113", "114"];
+    quranIds.forEach((surahId, i) => {
+      const angle = Math.PI * (0.1 + (i / (quranIds.length - 1)) * 0.8);
+      const gate = new THREE.Group();
       const flower = new THREE.Mesh(
-        track(starShape(0.22, 0.22 * 0.765)),
+        track(starShape(0.3, 0.3 * 0.765)),
         track(new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xffd76a : 0xff9fb8, side: THREE.DoubleSide })),
       );
-      flower.rotation.x = -Math.PI / 2;
-      flower.position.set(Math.cos(angle) * 1.4, 0.66, Math.sin(angle) * 1.4 + 0.3);
-      world3d.add(flower);
-    }
+      gate.add(flower);
+      const halo = glowSprite(i % 2 === 0 ? 0xffd76a : 0xff9fb8, 1.1, 0.55);
+      halo.position.z = -0.05;
+      gate.add(halo);
+      gate.position.set(Math.cos(angle) * 1.9, 0.82, Math.sin(angle) * 1.7 + 0.2);
+      gate.lookAt(0, 1.6, 6);
+      world3d.add(gate);
+      addPickable(surahId, gate);
+      animate.push((t) => {
+        gate.position.y = 0.82 + Math.sin(t * 1.4 + i) * 0.06;
+      });
+    });
     const flies = particles(70, 11, 0xfff2a8, 0.05, [9, 3.2, 7]);
     flies.position.y = 0.4;
     world3d.add(flies);
@@ -269,27 +297,34 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
     cabinet.position.set(0, 1.75, -0.6);
     world3d.add(cabinet);
     const rng = mulberry(23);
+    // Eight clickable drawers: seven prophet stories + the hidden drawer.
+    const drawerIds = ["adam", "nuh", "ibrahim", "musa", "isa", "yunus", "yusuf", "hidden"];
+    let drawerIndex = 0;
     for (let row = 0; row < 5; row += 1) {
       for (let col = 0; col < 3; col += 1) {
+        const drawerId = drawerIds[drawerIndex] ?? null;
+        drawerIndex += 1;
+        const group = new THREE.Group();
+        const pulled = drawerId === "hidden";
         const drawer = new THREE.Mesh(
           track(new THREE.BoxGeometry(0.86, 0.46, 0.12)),
           woodLight,
         );
-        const pulled = row === 2 && col === 1;
-        drawer.position.set(-1.02 + col * 1.02 + (pulled ? 0 : 0), 0.48 + row * 0.6, pulled ? 0.15 : 0.5);
-        if (pulled) drawer.position.x = -1.02 + col * 1.02;
-        world3d.add(drawer);
+        drawer.position.set(-1.02 + col * 1.02, 0.48 + row * 0.6, pulled ? 0.15 : 0.5);
+        group.add(drawer);
         const knob = new THREE.Mesh(
           track(new THREE.SphereGeometry(0.06, 12, 10)),
           track(new THREE.MeshStandardMaterial({ color: 0xf2c14e, metalness: 0.7, roughness: 0.3 })),
         );
         knob.position.copy(drawer.position).add(new THREE.Vector3(0, 0, 0.09));
-        world3d.add(knob);
+        group.add(knob);
         if (pulled) {
           const light = glowSprite(0xffd27a, 1.4, 0.8);
           light.position.copy(drawer.position).add(new THREE.Vector3(0, 0.05, 0.2));
-          world3d.add(light);
+          group.add(light);
         }
+        world3d.add(group);
+        if (drawerId) addPickable(drawerId, group);
       }
     }
     // A rolled scroll resting by the cabinet.
@@ -346,18 +381,38 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
       dowel.position.set(x, 2.05, -0.4);
       world3d.add(dowel);
     }
-    // Glowing manuscript stations across the scroll.
+    // Seven clickable manuscript stations (each opens its Seerah station card).
+    const stationIds = [
+      "year-of-elephant",
+      "first-revelation",
+      "taif-journey",
+      "entry-madinah",
+      "badr",
+      "uhud",
+      "mecca-conquest",
+    ];
     const rng = mulberry(41);
-    for (let i = 0; i < 9; i += 1) {
-      const x = -2.1 + i * 0.53;
+    stationIds.forEach((stationId, i) => {
+      const x = -2.05 + i * 0.68;
+      const group = new THREE.Group();
       const star = new THREE.Mesh(
-        track(starShape(0.13, 0.13 * 0.765)),
+        track(starShape(0.19, 0.19 * 0.765)),
         track(new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0xffe8a8 : 0xc9a24b, side: THREE.DoubleSide })),
       );
-      star.position.set(x, 2.2 + Math.sin(i) * 0.16 + rng() * 0.05, -0.25);
-      star.rotation.x = -0.35;
-      world3d.add(star);
-    }
+      group.add(star);
+      const halo = glowSprite(0xffe2a0, 0.95, 0.5);
+      halo.position.z = -0.05;
+      group.add(halo);
+      group.position.set(x, 2.2 + Math.sin(i) * 0.16 + rng() * 0.05, -0.22);
+      group.rotation.x = -0.35;
+      group.rotation.y = -x * 0.12;
+      world3d.add(group);
+      addPickable(stationId, group);
+      animate.push((t) => {
+        const s = 1 + Math.sin(t * 1.6 + i) * 0.06;
+        star.scale.setScalar(s);
+      });
+    });
     // Hanging lanterns above the manuscript.
     for (let i = 0; i < 5; i += 1) {
       const lx = -2.4 + i * 1.2;
@@ -381,7 +436,9 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
 
   if (world === "games") {
     // Caravan market: striped canopy stalls and date baskets.
+    // Four clickable stalls — each opens its real little game (STALL_IDS).
     const paletteStall = [0xf08a3c, 0x2f8f83, 0xc9523a, 0x8a5fc0];
+    const stallIds = ["memory", "riddles", "letters", "dates"];
     const rng = mulberry(53);
     for (let i = 0; i < 4; i += 1) {
       const angle = -0.9 + i * 0.6;
@@ -430,6 +487,7 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
       stall.rotation.y = -angle;
       stall.scale.setScalar(0.85 + rng() * 0.2);
       world3d.add(stall);
+      addPickable(stallIds[i], stall);
     }
     const dust = particles(50, 59, 0xffe2a8, 0.045, [11, 4, 9]);
     dust.position.y = 0.5;
@@ -470,6 +528,8 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
     tile.add(jewel);
     tile.position.y = 0.35;
     world3d.add(tile);
+    // Clicking the girih tile opens the colouring studio.
+    addPickable("tile", tile);
     // A floating ring of small ornaments (children's colour tiles).
     const colors = [0xf2c14e, 0x2f8f83, 0xd8ccf2, 0x6b49c0, 0xe86a8a];
     for (let i = 0; i < 12; i += 1) {
@@ -497,8 +557,17 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
     const fruitColors = [0xffb347, 0xff7a7a, 0xf2c14e, 0x7ad3a2, 0x9fb7ff, 0xf5a6c8];
     // Trees stand at the sides and the back of the orchard, leaving the gate
     // text and button clear in the middle of the frame.
-    const treeAngles = [0.0, Math.PI, Math.PI + 0.5, Math.PI + 1.05, 2 * Math.PI - 1.05, 2 * Math.PI - 0.5];
-    for (let i = 0; i < 6; i += 1) {
+    const valueIds = ["truth", "mercy", "thanks", "patience", "ihsan", "trust", "parents"];
+    const treeAngles = [
+      0.0,
+      Math.PI,
+      Math.PI + 0.45,
+      Math.PI + 0.95,
+      Math.PI + 1.45,
+      2 * Math.PI - 1.1,
+      2 * Math.PI - 0.55,
+    ];
+    for (let i = 0; i < valueIds.length; i += 1) {
       const angle = treeAngles[i];
       const r = 2.8 + (i % 2) * 1.2;
       const tree = new THREE.Group();
@@ -533,6 +602,7 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
       tree.position.set(Math.cos(angle) * r, 0, Math.sin(angle) * r - 0.4);
       tree.scale.setScalar(0.82 + (i % 3) * 0.12);
       world3d.add(tree);
+      addPickable(valueIds[i], tree);
     }
     const flies = particles(55, 71, 0xfff2b8, 0.045, [9, 3.2, 8]);
     flies.position.y = 0.5;
@@ -565,25 +635,28 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
     const moonHalo = glowSprite(0xffe9a8, 3.2, 0.35);
     moonHalo.position.copy(moon.position);
     world3d.add(moonHalo);
-    // Hanging lanterns of remembrance.
+    // Hanging lanterns of remembrance. The first five are clickable stations
+    // ("1".."5" = the governed azkar ids); the other two are pure sky.
     for (let i = 0; i < 7; i += 1) {
       const lx = -3.2 + i * 1.07;
       const ly = 3.1 + Math.sin(i * 1.7) * 0.45;
+      const group = new THREE.Group();
       const lantern = new THREE.Mesh(
-        track(new THREE.SphereGeometry(0.13, 16, 12)),
+        track(new THREE.SphereGeometry(0.14, 16, 12)),
         track(new THREE.MeshStandardMaterial({ color: 0xffe7b0, emissive: 0xffb347, emissiveIntensity: 1.6 })),
       );
-      lantern.position.set(lx, ly, 0.2 + Math.cos(i) * 0.4);
-      world3d.add(lantern);
+      group.add(lantern);
       const halo = glowSprite(0xffc46b, 1.2, 0.7);
-      halo.position.copy(lantern.position);
-      world3d.add(halo);
+      group.add(halo);
       const chain = new THREE.Mesh(
         track(new THREE.CylinderGeometry(0.006, 0.006, 1.2, 5)),
         track(new THREE.MeshBasicMaterial({ color: 0x8a7a55 })),
       );
-      chain.position.set(lx, ly + 0.6, lantern.position.z);
-      world3d.add(chain);
+      chain.position.set(0, 0.6, 0);
+      group.add(chain);
+      group.position.set(lx, ly, 0.2 + Math.cos(i) * 0.4);
+      world3d.add(group);
+      if (i < 5) addPickable(String(i + 1), group);
     }
     // The dome of the sky: a faint wireframe hemisphere above the garden.
     const dome = new THREE.Mesh(
@@ -661,9 +734,35 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
   /* -------------------------------------------------- pointer + camera */
   const pointer = { x: 0, y: 0 };
   let elapsed = 0;
+  const raycaster = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  let hoveredId: string | null = null;
+
+  const pick = (x: number, y: number): string | null => {
+    if (pickables.length === 0) return null;
+    ndc.set(x, y);
+    raycaster.setFromCamera(ndc, camera);
+    const hits = raycaster.intersectObjects(
+      pickables.map((p) => p.object),
+      true,
+    );
+    if (hits.length === 0) return null;
+    let node: THREE.Object3D | null = hits[0].object;
+    while (node) {
+      if (typeof node.userData.kidsPick === "string") return node.userData.kidsPick as string;
+      node = node.parent;
+    }
+    return null;
+  };
 
   const frame = (delta: number, t: number) => {
     elapsed = t;
+    // Hover feedback: the station under the finger / pointer leans forward.
+    for (const p of pickables) {
+      const target = p.id === hoveredId ? 1 : 0;
+      p.hover += (target - p.hover) * Math.min(1, delta * 8);
+      p.object.scale.setScalar(p.baseScale * (1 + p.hover * 0.16));
+    }
     if (!reduced) {
       for (const fn of animate) fn(t);
       // Gentle camera breath + pointer lean.
@@ -692,6 +791,10 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
     frame,
     resize,
     dispose,
+    pick,
+    setHover(id: string | null) {
+      hoveredId = id;
+    },
     setPointer(x: number, y: number) {
       pointer.x = Math.max(-1, Math.min(1, x));
       pointer.y = Math.max(-1, Math.min(1, y));

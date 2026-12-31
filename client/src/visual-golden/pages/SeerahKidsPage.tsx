@@ -20,6 +20,7 @@
  */
 import { useCallback, useState } from "react";
 import { WorldShell } from "@/visual-golden/kids-worlds/core";
+import { KidsWorld3D } from "@/visual-golden/kids-worlds/three/KidsWorld3D";
 import {
   progressStore,
   record,
@@ -66,7 +67,10 @@ export default function SeerahKidsPage() {
         <IlluminatedGate onEnter={() => setEntered(true)} />
       ) : (
         <section aria-label={t("seerah.mapAria")} data-visual="seerah-kids-manuscript">
-          <ManuscriptMap visited={visitedUniq} onOpen={openStation} />
+          <div className="kw-kids-worldstage">
+            <ManuscriptMap visited={visitedUniq} onOpen={openStation} />
+            <KidsWorld3D world="seerah" interactive onPick={(id) => openStation(id)} />
+          </div>
           <p className={seerahStyles["kw-seerah-progress"]} dir="rtl" lang="ar">
             {t("seerah.visitedOf", { done: visitedCount, total: SEERAH_STATIONS.length })}
           </p>

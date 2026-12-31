@@ -18,6 +18,7 @@
  */
 import { useCallback, useState } from "react";
 import { WorldShell } from "@/visual-golden/kids-worlds/core";
+import { KidsWorld3D } from "@/visual-golden/kids-worlds/three/KidsWorld3D";
 import {
   progressStore,
   useKidsProgress,
@@ -74,11 +75,14 @@ export default function GamesKidsPage() {
         <CaravanGate onEnter={() => setEntered(true)} />
       ) : (
         <section aria-label={t("games.marketAria")} data-visual="games-kids-market">
-          <MarketStalls
-            completed={completed}
-            secretUnlocked={secretUnlocked}
-            onOpen={openStallCard}
-          />
+          <div className="kw-kids-worldstage">
+            <MarketStalls
+              completed={completed}
+              secretUnlocked={secretUnlocked}
+              onOpen={openStallCard}
+            />
+            <KidsWorld3D world="games" interactive onPick={(id) => openStallCard(id as OpenStall)} />
+          </div>
         </section>
       )}
       {openStall !== null ? (

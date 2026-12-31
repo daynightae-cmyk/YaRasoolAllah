@@ -20,6 +20,7 @@
  */
 import { useCallback, useState } from "react";
 import { WorldShell } from "@/visual-golden/kids-worlds/core";
+import { KidsWorld3D } from "@/visual-golden/kids-worlds/three/KidsWorld3D";
 import {
   progressStore,
   useKidsProgress,
@@ -73,7 +74,10 @@ export default function QuranKidsPage() {
         <GardenGate onEnter={() => setEntered(true)} />
       ) : (
         <section aria-label={t("quran.mapAria")} data-visual="quran-kids-oasis">
-          <GardenMap completed={completedSurahs} onOpen={openSurah} />
+          <div className="kw-kids-worldstage">
+            <GardenMap completed={completedSurahs} onOpen={openSurah} />
+            <KidsWorld3D world="quran" interactive onPick={(id) => openSurah(Number(id))} />
+          </div>
           <p className={quranStyles["kw-quran-progress"]} dir="rtl" lang="ar" data-kids-quran-progress="true">
             {t("quran.progress", {
               done: arabicDigits(completedSurahs.length),

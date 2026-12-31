@@ -96,3 +96,26 @@
   z-index: 1;
 }
 
+/* Interactive 3D world map: the raycast canvas sits over the DOM fallback.
+   If WebGL fails the 3D hides itself and the DOM map underneath is live. */
+.kw-kids-3d.kw-kids-3d-interactive {
+  pointer-events: auto;
+}
+
+.kw-kids-worldstage {
+  position: relative;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.kw-kids-worldstage > .kw-kids-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+.kw-kids-worldstage > .kw-kids-3d[data-webgl="fallback"] {
+  display: none;
+}
+

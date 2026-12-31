@@ -18,6 +18,7 @@
  */
 import { useCallback, useState } from "react";
 import { WorldShell } from "@/visual-golden/kids-worlds/core";
+import { KidsWorld3D } from "@/visual-golden/kids-worlds/three/KidsWorld3D";
 import { useKidsProgress } from "@/visual-golden/kids-worlds/core/useKidsProgress";
 import { useKidsText } from "@/visual-golden/kids-worlds/core/i18n";
 import { WORLDS } from "@/visual-golden/kids-worlds/core/worlds.config";
@@ -50,7 +51,10 @@ export default function ValuesKidsPage() {
         <OrchardGate onEnter={() => setEntered(true)} />
       ) : (
         <section aria-label={t("values.orchardAria")} data-visual="values-kids-orchard">
-          <OrchardMap completed={completed} onOpen={(id) => setOpenTree(id)} />
+          <div className="kw-kids-worldstage">
+            <OrchardMap completed={completed} onOpen={(id) => setOpenTree(id)} />
+            <KidsWorld3D world="values" interactive onPick={(id) => setOpenTree(id as TreeId)} />
+          </div>
         </section>
       )}
       {openTree !== null ? (

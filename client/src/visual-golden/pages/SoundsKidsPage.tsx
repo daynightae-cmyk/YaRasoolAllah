@@ -17,6 +17,7 @@
  */
 import { useCallback, useMemo, useState } from "react";
 import { WorldShell } from "@/visual-golden/kids-worlds/core";
+import { KidsWorld3D } from "@/visual-golden/kids-worlds/three/KidsWorld3D";
 import {
   progressStore,
   useKidsProgress,
@@ -66,7 +67,16 @@ export default function SoundsKidsPage() {
         <DomeGate onEnter={() => setEntered(true)} />
       ) : (
         <section aria-label={t("sounds.domeAria")} data-visual="sounds-kids-dome">
-          <NightDome azkar={azkar} lit={litIds} onOpen={(id) => setOpenAzkar(id)} />
+          <div className="kw-kids-worldstage">
+            <NightDome azkar={azkar} lit={litIds} onOpen={(id) => setOpenAzkar(id)} />
+            <KidsWorld3D
+              world="sounds"
+              interactive
+              onPick={(id) => {
+                if (azkar.some((item) => item.id === id)) setOpenAzkar(id);
+              }}
+            />
+          </div>
         </section>
       )}
       {openItem ? (

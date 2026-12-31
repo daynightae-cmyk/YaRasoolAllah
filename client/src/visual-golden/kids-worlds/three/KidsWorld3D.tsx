@@ -1,14 +1,15 @@
 /**
- * KidsWorld3D — mounts the genuine 3D world of one children's world behind
- * its gate/stage (owner directive 2026-12-30).
+ * KidsWorld3D — mounts the genuine 3D world of one children's world.
  *
- * One bounded ThreeRuntime per mounted stage. Fails closed: if WebGL cannot
- * run, `data-webgl="fallback"` is published and the existing SVG/CSS gate
- * stays exactly as it was (never a broken canvas).
+ * Two modes:
+ *  - scenery (`interactive` off): the 3D stands behind the gate's DOM content
+ *    (pointer-events: none);
+ *  - interactive (`interactive` on): the 3D itself is the world map — stations
+ *    inside the scene are raycast-picked on hover and on tap/click, and the
+ *    page opens the same card/game its DOM map used to open (`onPick(id)`).
  *
- * Rules: pointer-events none (the 3D is the scenery; the real gate button and
- * map stay on top in the DOM), reduced motion is respected through the kids
- * `useReducedMotion` hook (OS preference OR «الليلة الهادئة»).
+ * Fails closed: if WebGL cannot run, `data-webgl="fallback"` is published and
+ * the DOM map/gate stays exactly as it was (never a broken canvas).
  */
 import { useEffect, useRef, useState } from "react";
 import { ThreeRuntime } from "@/visual-golden/components/three/three-runtime";
@@ -18,11 +19,17 @@ import { kidsWorldAdapter, type KidsWorldId, type KidsWorldHandle } from "./worl
 interface KidsWorld3DProps {
   world: KidsWorldId;
   className?: string;
+  /** Turn the scene into the interactive map (raycast stations). */
+  interactive?: boolean;
+  /** Called with the station id when a child taps/clicks a station. */
+  onPick?: (id: string) => void;
 }
 
-export function KidsWorld3D({ world, className }: KidsWorld3DProps) {
+export function KidsWorld3D({ world, className, interactive = false, onPick }: KidsWorld3DProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<KidsWorldHandle | null>(null);
+  const onPickRef = useRef(onPick);
+  onPickRef.current = onPick;
   const reduced = useReducedMotion();
   const [failed, setFailed] = useState(false);
 
@@ -51,31 +58,57 @@ export function KidsWorld3D({ world, className }: KidsWorld3DProps) {
     });
     void runtime.start();
 
-    // Pointer parallax: the world leans gently toward the child's finger.
+    const toNdc = (event: PointerEvent): { x: number; y: number } | null => {
+      const rect = host.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return null;
+      return {
+        x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        y: -(((event.clientY - rect.top) / rect.height) * 2 - 1),
+      };
+    };
+
     const onMove = (event: PointerEvent) => {
+      const handle = handleRef.current;
+      if (!handle) return;
+      const point = toNdc(event);
+      if (!point) return;
+      handle.setPointer(point.x, -point.y);
+      if (!interactive) return;
+      const hit = handle.pick(point.x, point.y);
+      handle.setHover(hit);
+      host.style.cursor = hit ? "pointer" : "";
+    };
+
+    const onClick = (event: MouseEvent) => {
+      if (!interactive) return;
       const handle = handleRef.current;
       if (!handle) return;
       const rect = host.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
-      const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-      handle.setPointer(x, y);
+      const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+      const hit = handle.pick(nx, ny);
+      if (hit) onPickRef.current?.(hit);
     };
+
     window.addEventListener("pointermove", onMove, { passive: true });
+    host.addEventListener("click", onClick);
     return () => {
       disposed = true;
       window.removeEventListener("pointermove", onMove);
+      host.removeEventListener("click", onClick);
       handleRef.current = null;
       runtime.stop();
     };
-  }, [world, reduced]);
+  }, [world, reduced, interactive]);
 
   return (
     <div
       ref={hostRef}
-      className={`kw-kids-3d${className ? ` ${className}` : ""}`}
+      className={`kw-kids-3d${interactive ? " kw-kids-3d-interactive" : ""}${className ? ` ${className}` : ""}`}
       data-kids-world-3d={world}
       data-webgl={failed ? "fallback" : "ok"}
+      data-kids-interactive={interactive ? "true" : "false"}
       aria-hidden="true"
     />
   );

@@ -17,6 +17,7 @@
  */
 import { useState } from "react";
 import { WorldShell } from "@/visual-golden/kids-worlds/core";
+import { KidsWorld3D } from "@/visual-golden/kids-worlds/three/KidsWorld3D";
 import { useKidsProgress } from "@/visual-golden/kids-worlds/core/useKidsProgress";
 import { award } from "@/visual-golden/kids-worlds/core/rewards";
 import { useKidsText } from "@/visual-golden/kids-worlds/core/i18n";
@@ -44,7 +45,16 @@ export default function CreativeKidsPage() {
           aria-label={t("creative.workshopAria")}
           data-visual="creative-kids-workshop"
         >
-          <StarTable />
+          <div className="kw-kids-worldstage">
+            <StarTable />
+            <KidsWorld3D
+              world="creative"
+              interactive
+              onPick={(id) => {
+                if (id === "tile") setColoringOpen(true);
+              }}
+            />
+          </div>
           <section className={styles["kw-creative-table"]} data-kids-creative-coloring-table="true">
             <h2 className={styles["kw-creative-table-title"]}>{t("creative.coloringTable")}</h2>
             <p className={styles["kw-creative-hint"]}>{t("creative.coloringHint")}</p>

@@ -22,6 +22,7 @@
  */
 import { useCallback, useState } from "react";
 import { WorldShell } from "@/visual-golden/kids-worlds/core";
+import { KidsWorld3D } from "@/visual-golden/kids-worlds/three/KidsWorld3D";
 import {
   progressStore,
   useKidsProgress,
@@ -79,11 +80,14 @@ export default function ProphetsKidsPage() {
         <CabinetGate onEnter={() => setEntered(true)} />
       ) : (
         <section aria-label={t("prophets.cabinetAria")} data-visual="prophets-kids-cabinet">
-          <DrawerCabinet
-            completed={completedIds}
-            hiddenUnlocked={hiddenUnlocked}
-            onOpen={openDrawer}
-          />
+          <div className="kw-kids-worldstage">
+            <DrawerCabinet
+              completed={completedIds}
+              hiddenUnlocked={hiddenUnlocked}
+              onOpen={openDrawer}
+            />
+            <KidsWorld3D world="prophets" interactive onPick={(id) => openDrawer(id)} />
+          </div>
           <p
             className={prophetsStyles["kw-prophets-progress"]}
             dir="rtl"
