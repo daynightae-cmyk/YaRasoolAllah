@@ -23,12 +23,26 @@
   place-items: center;
 }
 
+/* The genuine 3D ceremony canvas sits behind the DOM words. */
+.stage > :global(.ceremony-stage) {
+  z-index: 0;
+}
+
+/* Always-mounted pointer-parallax source (invisible, full-bleed). */
+.pointerSource {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
 .art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
+  z-index: 0;
 }
 
 /* --- Geometry wakes under the rings of mercy, cell by cell --- */

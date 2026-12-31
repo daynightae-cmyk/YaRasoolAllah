@@ -17,6 +17,29 @@
   pointer-events: none;
 }
 
+/* The genuine 3D dawn canvas fills the splash behind the DOM layers. */
+.kw-splash > :global(.ceremony-stage) {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.kw-splash-stars,
+.kw-splash-glow,
+.kw-splash-dawn,
+.kw-splash-star,
+.kw-splash-name,
+.kw-splash-skip {
+  position: relative;
+  z-index: 1;
+}
+
+.kw-splash-stars,
+.kw-splash-glow,
+.kw-splash-dawn {
+  position: absolute;
+}
+
 .kw-splash-stars {
   position: absolute;
   inset: 0;

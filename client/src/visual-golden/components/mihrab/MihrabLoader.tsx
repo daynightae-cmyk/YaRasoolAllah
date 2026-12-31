@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { CeremonyStage, type CeremonyStageHandle } from "@/visual-golden/components/ceremony/CeremonyStage";
+import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
 import styles from "./mihrab-loader.module.css";
 
 /**
@@ -88,9 +90,22 @@ export function MihrabLoader({
   const [online, setOnline] = useState(() =>
     typeof navigator === "undefined" ? true : navigator.onLine,
   );
+  const [webglFailed, setWebglFailed] = useState(false);
+  const stageRef = useRef<CeremonyStageHandle | null>(null);
+  const effectiveMotion = useEffectiveMotion();
   const p = Math.min(1, Math.max(0.04, progress));
   const percent = Math.round(p * 100);
   const litDots = Math.min(DOTS.length, Math.floor(p * DOTS.length));
+
+  // The genuine 3D boot scene: pearls light ONLY as real milestones arrive,
+  // the centre pearl grows with progress, and the gates open on `done`.
+  useEffect(() => {
+    stageRef.current?.setProgress(p);
+  }, [p]);
+
+  useEffect(() => {
+    stageRef.current?.setOpen(opening || done);
+  }, [opening, done]);
 
   // Track real connectivity so the offline state is not a guess.
   useEffect(() => {
@@ -140,6 +155,19 @@ export function MihrabLoader({
       data-progress={percent}
     >
       <div className={styles.canvas}>
+        {/* The genuine 3D boot scene behind the DOM status card. The SVG below
+            stays mounted as the calm WebGL-failure fallback. */}
+        <CeremonyStage
+          mode="loader"
+          motion={effectiveMotion === "reduced" ? "reduced" : "full"}
+          onReady={(handle) => {
+            stageRef.current = handle;
+            handle?.setProgress(p);
+            handle?.setOpen(opening || done);
+          }}
+          onUnavailable={() => setWebglFailed(true)}
+        />
+        {!webglFailed ? null : (
         <svg
           className={styles.scene}
           viewBox="0 0 390 844"
@@ -250,6 +278,7 @@ export function MihrabLoader({
             strokeOpacity="0.18"
           />
         </svg>
+        )}
 
         {/* Text sits inside the bottom card (same 390×844 canvas units). */}
         <div className={styles.card}>

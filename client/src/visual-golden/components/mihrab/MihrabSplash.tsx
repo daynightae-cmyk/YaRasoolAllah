@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CeremonyStage, type CeremonyStageHandle } from "@/visual-golden/components/ceremony/CeremonyStage";
 import styles from "./mihrab-splash.module.css";
 
 /**
@@ -85,9 +86,12 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
   const [firstVisit, setFirstVisit] = useState(true);
   const [outset, setOutset] = useState(0);
   const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
+  const [webglFailed, setWebglFailed] = useState(false);
+  const stageRef = useRef<CeremonyStageHandle | null>(null);
   const finished = useRef(false);
   const doneTimer = useRef<number | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const pointerSourceRef = useRef<HTMLDivElement | null>(null);
   const reduced = reducedMotion;
 
   // First visit is slow (~13s); afterwards the scene plays once per session
@@ -185,10 +189,10 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
   // Pointer-reactive light: the lamp glow leans toward the visitor.
   useEffect(() => {
     if (reduced) return;
-    const svg = svgRef.current;
-    if (!svg) return;
+    const source = pointerSourceRef.current ?? svgRef.current;
+    if (!source) return;
     const onMove = (event: PointerEvent) => {
-      const rect = svg.getBoundingClientRect();
+      const rect = source.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
       setPointer({
         x: ((event.clientX - rect.left) / rect.width) * 390,
@@ -207,6 +211,28 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [finish]);
+
+  // ---- the genuine 3D ceremony behind the DOM words -------------------
+  // Phase + aperture drive the scene; the pointer leans the lamp; reduced
+  // motion renders one settled frame. WebGL failure keeps the calm SVG.
+  useEffect(() => {
+    stageRef.current?.setPhase(phase);
+  }, [phase]);
+
+  useEffect(() => {
+    stageRef.current?.setOpen(apertureOpen);
+  }, [apertureOpen]);
+
+  useEffect(() => {
+    stageRef.current?.setReduced(reduced);
+  }, [reduced]);
+
+  useEffect(() => {
+    if (reduced || !pointer || !stageRef.current) return;
+    const nx = (pointer.x - 195) / 195;
+    const ny = (pointer.y - 300) / 844;
+    stageRef.current.setPointer(nx, ny);
+  }, [pointer, reduced]);
 
   const nightShown = phase === "night" || reduced;
   const lampShown = phase !== "night" || reduced;
@@ -244,12 +270,31 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
       style={aperturePoly ? { clipPath: aperturePoly } : undefined}
     >
       <div className={styles.stage}>
+        {/* Pointer-parallax source: always mounted so the 3D lamp leans toward
+            the visitor in both modes (and the SVG fallback keeps working). */}
+        <div ref={pointerSourceRef} className={styles.pointerSource} aria-hidden="true" />
+        {/* The genuine 3D ceremony (mihrab niche, lamp, mercy stars, aperture).
+            The SVG below stays mounted as the calm WebGL-failure fallback and
+            the pointer-parallax source; both sit behind the DOM words. */}
+        <CeremonyStage
+          mode="portal"
+          motion={reduced ? "reduced" : "full"}
+          onReady={(handle) => {
+            stageRef.current = handle;
+            handle?.setPhase(phase);
+            handle?.setOpen(apertureOpen);
+            handle?.setReduced(reduced);
+          }}
+          onUnavailable={() => setWebglFailed(true)}
+        />
+        {!webglFailed ? null : (
         <svg
           ref={svgRef}
           className={styles.art}
           viewBox="0 0 390 844"
           preserveAspectRatio="xMidYMid meet"
           aria-hidden="true"
+          data-fallback-svg="true"
         >
           <defs>
             <radialGradient id="mhRahmaNight" cx="0.5" cy="0.42" r="0.75">
@@ -346,6 +391,7 @@ export function MihrabSplash({ onDone, ready = true, reducedMotion = false }: Pr
             <circle className={styles.lampGlow} cx={glowX} cy={glowY} r="120" fill="url(#mhRahmaLamp)" />
           </g>
         </svg>
+        )}
 
         {/* Text beats live in the DOM for real Arabic typography. The words
             sit at the bottom of the niche, above the skip control, so the

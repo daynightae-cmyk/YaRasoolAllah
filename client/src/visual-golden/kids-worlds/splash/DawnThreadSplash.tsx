@@ -18,6 +18,7 @@
  * - All interface text flows through the kids i18n system (R9).
  */
 import { useEffect, useRef, useState } from "react";
+import { CeremonyStage, type CeremonyStageHandle } from "@/visual-golden/components/ceremony/CeremonyStage";
 import { useReducedMotion } from "../core/useReducedMotion";
 import { useKidsText } from "../core/i18n";
 import "./dawn-thread.css";
@@ -75,6 +76,8 @@ export function DawnThreadSplash({
   const [skipVisible, setSkipVisible] = useState(false);
   const [forced, setForced] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [webglFailed, setWebglFailed] = useState(false);
+  const stageRef = useRef<CeremonyStageHandle | null>(null);
   const doneRef = useRef(false);
 
   const finish = useRef(() => {
@@ -110,16 +113,46 @@ export function DawnThreadSplash({
     finish();
   }, [minElapsed, appReady, forced, finish]);
 
+  // The genuine 3D dawn follows the ceremony beats: night → thread/star after
+  // the minimum beat, then the horizon opens when leaving starts.
+  useEffect(() => {
+    stageRef.current?.setPhase(minElapsed ? "mercy" : "night");
+  }, [minElapsed]);
+
+  useEffect(() => {
+    stageRef.current?.setOpen(leaving);
+  }, [leaving]);
+
+  useEffect(() => {
+    stageRef.current?.setReduced(reduced);
+  }, [reduced]);
+
   return (
     <div
       className={`kw-splash${leaving ? " kw-splash-leaving" : ""}`}
       role="presentation"
       aria-hidden={leaving ? "true" : undefined}
       data-kids-splash="true"
+      data-visual="dawn-splash-3d"
     >
+      {/* The genuine 3D dawn: a night horizon, a widening dawn thread and an
+          eight-point star drawn as two progressive line loops. The SVG below
+          stays as the calm WebGL-failure fallback. */}
+      <CeremonyStage
+        mode="dawn"
+        motion={reduced ? "reduced" : "full"}
+        onReady={(handle) => {
+          stageRef.current = handle;
+          handle?.setReduced(reduced);
+          handle?.setOpen(leaving);
+          handle?.setPhase(minElapsed ? "mercy" : "night");
+        }}
+        onUnavailable={() => setWebglFailed(true)}
+      />
       <div className="kw-splash-stars" />
       <div className="kw-splash-glow" />
       <div className="kw-splash-dawn" />
+      {webglFailed ? (
       <svg
         className="kw-splash-star"
         viewBox="0 0 120 120"
@@ -139,6 +172,7 @@ export function DawnThreadSplash({
           d="M60 22 L74 46 L98 60 L74 74 L60 98 L46 74 L22 60 L46 46 Z"
         />
       </svg>
+      ) : null}
       <p className="kw-splash-name">{brand}</p>
       {skipVisible && !leaving ? (
         <button type="button" className="kw-splash-skip" onClick={finish}>
