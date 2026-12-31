@@ -90,7 +90,9 @@ test("the lower deck shows latest recorded events from the registry", () => {
 test("featured maps are the real campaign theatres with distinct scene plates", () => {
   assert.match(page, /const FEATURED_CAMPAIGNS = LIVING_CAMPAIGNS\.map/);
   assert.match(page, /ghazawatScenes\.find\(\(item\) => item\.atlasCampaignId === campaign\.id\)/);
-  assert.match(page, /setMode\("theatre"\);\s*setCampaignId\(item\.id\);\s*stageRef\.current\?\.scrollIntoView/);
+  // The chart room never scrolls: a featured card switches the stage in
+  // place and opens the theatre panel (rebuilt 2026-12-30).
+  assert.match(page, /setMode\("theatre"\);\s*setCampaignId\(item\.id\);\s*setSheet\("details"\)/);
   assert.match(page, /كل خريطة مسرح حي بطبقات ومراحل وشاهد نصي — وليست صورة ثابتة/);
   assert.match(css, /\.featuredGrid/);
   assert.match(css, /\.featuredOn/);
