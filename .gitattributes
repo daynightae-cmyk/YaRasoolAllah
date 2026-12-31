@@ -10,9 +10,8 @@ client/src/data/quranCorpus.ts text eol=lf
 # core.autocrlf=true would rewrite them as CRLF and break that comparison,
 # so pin them to LF in every working copy.
 artifacts/seerah/** text eol=lf
-
 # Keep them LF in every working copy so the recorded hash is stable; the
 # validator also normalises CRLF before hashing as a belt-and-braces measure.
-
 # Archival audit docs retain Markdown hard-breaks (trailing spaces) verbatim.
 docs/forensic-audit/** -whitespace
+YaRasoolAllah_Historical_Audit_Execution_2026-12-24.zip filter=lfs diff=lfs merge=lfs -text

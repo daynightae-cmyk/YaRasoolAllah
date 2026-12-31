@@ -1,0 +1,2215 @@
+{
+  "at": "2026-12-25T11:14:54.949Z",
+  "base": "http://127.0.0.1:3039",
+  "viewport": {
+    "width": 1672,
+    "height": 941
+  },
+  "method": {
+    "grid": "160x90",
+    "pixelSimilarity": "1 - mean|ΔR|+|ΔG|+|ΔB|/3 / 255 (white-backed RGBA)",
+    "ssim": "windowed SSIM on BT.601 luminance, 8x8 non-overlapping windows, C1=(0.01*255)^2, C2=(0.03*255)^2",
+    "edgeAgreement": "symmetric F1 of gradient magnitude > 24 edges with 1px neighbourhood",
+    "chromaShift": "mean |ΔCb|+|ΔCr| / 2 / 255 after luminance removal",
+    "bestShift": "±3px search maximising SSIM (clamped edges) — alignment diagnosis",
+    "note": "metrics validated by scripts/mihrab-metrics.test.mjs on synthetic images"
+  },
+  "branches": [
+    {
+      "branch": "HUB",
+      "route": "/mihrab",
+      "ref": "واجهة القسم.webp",
+      "refFile": "واجهة القسم.webp",
+      "refFormat": "webp",
+      "pixelSim": 82,
+      "ssim": 11.2,
+      "edgeAgreement": 56.7,
+      "chromaShift": 3.9,
+      "bestShift": {
+        "dx": -2,
+        "dy": 0,
+        "ssim": 12.4,
+        "gain": 1.2
+      },
+      "diagnosis": "artwork-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.313
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.078
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.06
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.051
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.049
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            17
+          ],
+          "share": 0.035
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.209
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.136
+        },
+        {
+          "rgb": [
+            255,
+            255,
+            238
+          ],
+          "share": 0.084
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            34
+          ],
+          "share": 0.083
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.081
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.065
+        }
+      ],
+      "refShot": "E:\\yra-compare\\HUB-ref.png",
+      "diffShot": "E:\\yra-compare\\HUB-diff.png",
+      "compareShot": "E:\\yra-compare\\HUB-compare.png",
+      "overlayShot": "E:\\yra-compare\\HUB-overlay.png"
+    },
+    {
+      "branch": "B01",
+      "route": "/mihrab/hifz",
+      "ref": "محراب الحفظ_ جلسة النور اليومية.png",
+      "refFile": "محراب الحفظ_ جلسة النور اليومية.png",
+      "refFormat": "png",
+      "pixelSim": 88.9,
+      "ssim": 14.9,
+      "edgeAgreement": 59.7,
+      "chromaShift": 4.3,
+      "bestShift": {
+        "dx": -2,
+        "dy": -1,
+        "ssim": 16.4,
+        "gain": 1.5
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            34
+          ],
+          "share": 0.229
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.132
+        },
+        {
+          "rgb": [
+            0,
+            0,
+            17
+          ],
+          "share": 0.061
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            34
+          ],
+          "share": 0.04
+        },
+        {
+          "rgb": [
+            17,
+            17,
+            17
+          ],
+          "share": 0.033
+        },
+        {
+          "rgb": [
+            34,
+            34,
+            34
+          ],
+          "share": 0.026
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.189
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.098
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.077
+        },
+        {
+          "rgb": [
+            34,
+            34,
+            17
+          ],
+          "share": 0.055
+        },
+        {
+          "rgb": [
+            17,
+            17,
+            0
+          ],
+          "share": 0.051
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            34
+          ],
+          "share": 0.04
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B01-ref.png",
+      "diffShot": "E:\\yra-compare\\B01-diff.png",
+      "compareShot": "E:\\yra-compare\\B01-compare.png",
+      "overlayShot": "E:\\yra-compare\\B01-overlay.png"
+    },
+    {
+      "branch": "B04",
+      "route": "/mihrab/hifz/atlas",
+      "ref": "أطلس المتشابهات القرآنية الفاخر.png",
+      "refFile": "أطلس المتشابهات القرآنية الفاخر.png",
+      "refFormat": "png",
+      "pixelSim": 89.3,
+      "ssim": 13.2,
+      "edgeAgreement": 59.4,
+      "chromaShift": 4,
+      "bestShift": {
+        "dx": -3,
+        "dy": 0,
+        "ssim": 13.9,
+        "gain": 0.7
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.22
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.099
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.082
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.043
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.035
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            17
+          ],
+          "share": 0.027
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.212
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.157
+        },
+        {
+          "rgb": [
+            0,
+            0,
+            17
+          ],
+          "share": 0.111
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.077
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.058
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            34
+          ],
+          "share": 0.053
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B04-ref.png",
+      "diffShot": "E:\\yra-compare\\B04-diff.png",
+      "compareShot": "E:\\yra-compare\\B04-compare.png",
+      "overlayShot": "E:\\yra-compare\\B04-overlay.png"
+    },
+    {
+      "branch": "B05",
+      "route": "/mihrab/hifz/tajweed",
+      "ref": "واجهة معمل التجويد الفاخرة.png",
+      "refFile": "واجهة معمل التجويد الفاخرة.png",
+      "refFormat": "png",
+      "pixelSim": 90,
+      "ssim": 11.8,
+      "edgeAgreement": 59,
+      "chromaShift": 3.9,
+      "bestShift": {
+        "dx": 0,
+        "dy": -3,
+        "ssim": 16.7,
+        "gain": 4.9
+      },
+      "diagnosis": "misaligned-capture",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.337
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.086
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.05
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            17
+          ],
+          "share": 0.045
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.04
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.035
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.34
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.208
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.089
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            34
+          ],
+          "share": 0.025
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.023
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.022
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B05-ref.png",
+      "diffShot": "E:\\yra-compare\\B05-diff.png",
+      "compareShot": "E:\\yra-compare\\B05-compare.png",
+      "overlayShot": "E:\\yra-compare\\B05-overlay.png"
+    },
+    {
+      "branch": "B06",
+      "route": "/mihrab/hifz/meaning",
+      "ref": "لوحة خريطة المعنى القرآنية.png",
+      "refFile": "لوحة خريطة المعنى القرآنية.png",
+      "refFormat": "png",
+      "pixelSim": 88.5,
+      "ssim": 12.1,
+      "edgeAgreement": 65.1,
+      "chromaShift": 4.7,
+      "bestShift": {
+        "dx": 3,
+        "dy": -3,
+        "ssim": 14.3,
+        "gain": 2.2
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.212
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.116
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.057
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            17
+          ],
+          "share": 0.047
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.042
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            0
+          ],
+          "share": 0.018
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.305
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.23
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.101
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            34
+          ],
+          "share": 0.043
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.031
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.03
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B06-ref.png",
+      "diffShot": "E:\\yra-compare\\B06-diff.png",
+      "compareShot": "E:\\yra-compare\\B06-compare.png",
+      "overlayShot": "E:\\yra-compare\\B06-overlay.png"
+    },
+    {
+      "branch": "B07",
+      "route": "/mihrab/hifz/khatma",
+      "ref": "لوحة فلك الختمة القرآنية.png",
+      "refFile": "لوحة فلك الختمة القرآنية.png",
+      "refFormat": "png",
+      "pixelSim": 88.7,
+      "ssim": 11.8,
+      "edgeAgreement": 59.3,
+      "chromaShift": 5,
+      "bestShift": {
+        "dx": -3,
+        "dy": 3,
+        "ssim": 13.2,
+        "gain": 1.4
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.167
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.165
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.067
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.045
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            17
+          ],
+          "share": 0.04
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.025
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.361
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.171
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.122
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.046
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            34
+          ],
+          "share": 0.034
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.028
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B07-ref.png",
+      "diffShot": "E:\\yra-compare\\B07-diff.png",
+      "compareShot": "E:\\yra-compare\\B07-compare.png",
+      "overlayShot": "E:\\yra-compare\\B07-overlay.png"
+    },
+    {
+      "branch": "B08",
+      "route": "/mihrab/hifz/circle",
+      "ref": "لوحة حلقة العائلة والمعلّم.png",
+      "refFile": "لوحة حلقة العائلة والمعلّم.png",
+      "refFormat": "png",
+      "pixelSim": 87.5,
+      "ssim": 10.4,
+      "edgeAgreement": 61.6,
+      "chromaShift": 5.7,
+      "bestShift": {
+        "dx": -3,
+        "dy": -3,
+        "ssim": 13.7,
+        "gain": 3.3
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.144
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.143
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.102
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            17
+          ],
+          "share": 0.052
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.04
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            0
+          ],
+          "share": 0.027
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.416
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.092
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.063
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.047
+        },
+        {
+          "rgb": [
+            34,
+            34,
+            17
+          ],
+          "share": 0.03
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.025
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B08-ref.png",
+      "diffShot": "E:\\yra-compare\\B08-diff.png",
+      "compareShot": "E:\\yra-compare\\B08-compare.png",
+      "overlayShot": "E:\\yra-compare\\B08-overlay.png"
+    },
+    {
+      "branch": "B09",
+      "route": "/mihrab/fortress/shield",
+      "ref": "لوحة درع النور اليومية.png",
+      "refFile": "لوحة درع النور اليومية.png",
+      "refFormat": "png",
+      "pixelSim": 84.6,
+      "ssim": 9.5,
+      "edgeAgreement": 61.7,
+      "chromaShift": 6.2,
+      "bestShift": {
+        "dx": -3,
+        "dy": -2,
+        "ssim": 9.9,
+        "gain": 0.3
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.149
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.123
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.075
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.062
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            17
+          ],
+          "share": 0.045
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            0
+          ],
+          "share": 0.028
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.178
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            34
+          ],
+          "share": 0.156
+        },
+        {
+          "rgb": [
+            0,
+            0,
+            17
+          ],
+          "share": 0.084
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            34
+          ],
+          "share": 0.079
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.056
+        },
+        {
+          "rgb": [
+            17,
+            17,
+            17
+          ],
+          "share": 0.045
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B09-ref.png",
+      "diffShot": "E:\\yra-compare\\B09-diff.png",
+      "compareShot": "E:\\yra-compare\\B09-compare.png",
+      "overlayShot": "E:\\yra-compare\\B09-overlay.png"
+    },
+    {
+      "branch": "B10",
+      "route": "/mihrab/fortress/ruqyah",
+      "ref": "لوحة الوعي بالرقية الشرعية الإسلاميّة.png",
+      "refFile": "لوحة الوعي بالرقية الشرعية الإسلاميّة.png",
+      "refFormat": "png",
+      "pixelSim": 87.8,
+      "ssim": 10.6,
+      "edgeAgreement": 62,
+      "chromaShift": 5.6,
+      "bestShift": {
+        "dx": -3,
+        "dy": -3,
+        "ssim": 12.8,
+        "gain": 2.3
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.132
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.082
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.08
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.071
+        },
+        {
+          "rgb": [
+            17,
+            17,
+            0
+          ],
+          "share": 0.04
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            17
+          ],
+          "share": 0.031
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.343
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.224
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.081
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.032
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            34
+          ],
+          "share": 0.024
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.022
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B10-ref.png",
+      "diffShot": "E:\\yra-compare\\B10-diff.png",
+      "compareShot": "E:\\yra-compare\\B10-compare.png",
+      "overlayShot": "E:\\yra-compare\\B10-overlay.png"
+    },
+    {
+      "branch": "B11",
+      "route": "/mihrab/service/times",
+      "ref": "لوحة مواقيت الصلاة والقبلة الإسلامية.png",
+      "refFile": "لوحة مواقيت الصلاة والقبلة الإسلامية.png",
+      "refFormat": "png",
+      "pixelSim": 87.6,
+      "ssim": 12.7,
+      "edgeAgreement": 49.8,
+      "chromaShift": 5.6,
+      "bestShift": {
+        "dx": -2,
+        "dy": -3,
+        "ssim": 13.7,
+        "gain": 1
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.145
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.103
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.074
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.049
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            0
+          ],
+          "share": 0.035
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            0
+          ],
+          "share": 0.034
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.291
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.247
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.102
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            34
+          ],
+          "share": 0.05
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.048
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.042
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B11-ref.png",
+      "diffShot": "E:\\yra-compare\\B11-diff.png",
+      "compareShot": "E:\\yra-compare\\B11-compare.png",
+      "overlayShot": "E:\\yra-compare\\B11-overlay.png"
+    },
+    {
+      "branch": "B12",
+      "route": "/mihrab/service/prayer",
+      "ref": "لوحة طريق الصلاة التعليمية الإسلامية.png",
+      "refFile": "لوحة طريق الصلاة التعليمية الإسلامية.png",
+      "refFormat": "png",
+      "pixelSim": 85.5,
+      "ssim": 6.7,
+      "edgeAgreement": 57.4,
+      "chromaShift": 6.5,
+      "bestShift": {
+        "dx": -3,
+        "dy": -3,
+        "ssim": 10.3,
+        "gain": 3.7
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            51,
+            0
+          ],
+          "share": 0.151
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.095
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.055
+        },
+        {
+          "rgb": [
+            17,
+            68,
+            0
+          ],
+          "share": 0.032
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            0
+          ],
+          "share": 0.026
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.025
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.345
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.208
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.094
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.047
+        },
+        {
+          "rgb": [
+            34,
+            34,
+            17
+          ],
+          "share": 0.032
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.023
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B12-ref.png",
+      "diffShot": "E:\\yra-compare\\B12-diff.png",
+      "compareShot": "E:\\yra-compare\\B12-compare.png",
+      "overlayShot": "E:\\yra-compare\\B12-overlay.png"
+    },
+    {
+      "branch": "B13",
+      "route": "/mihrab/service/calendar",
+      "ref": "لوحة رفيق الصيام والتقويم الهجري.png",
+      "refFile": "لوحة رفيق الصيام والتقويم الهجري.png",
+      "refFormat": "png",
+      "pixelSim": 85.9,
+      "ssim": 7.1,
+      "edgeAgreement": 62.5,
+      "chromaShift": 6.8,
+      "bestShift": {
+        "dx": -3,
+        "dy": -2,
+        "ssim": 9.5,
+        "gain": 2.3
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            51,
+            0
+          ],
+          "share": 0.142
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.085
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.082
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.043
+        },
+        {
+          "rgb": [
+            0,
+            68,
+            0
+          ],
+          "share": 0.03
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            0
+          ],
+          "share": 0.03
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.366
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.226
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.102
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            34
+          ],
+          "share": 0.029
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.029
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.022
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B13-ref.png",
+      "diffShot": "E:\\yra-compare\\B13-diff.png",
+      "compareShot": "E:\\yra-compare\\B13-compare.png",
+      "overlayShot": "E:\\yra-compare\\B13-overlay.png"
+    },
+    {
+      "branch": "B14",
+      "route": "/mihrab/service/zakat",
+      "ref": "لوحة ميزان الزكاة الإسلامية.png",
+      "refFile": "لوحة ميزان الزكاة الإسلامية.png",
+      "refFormat": "png",
+      "pixelSim": 85.8,
+      "ssim": 8.7,
+      "edgeAgreement": 56.3,
+      "chromaShift": 7.3,
+      "bestShift": {
+        "dx": 3,
+        "dy": 1,
+        "ssim": 10.6,
+        "gain": 1.9
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            51,
+            0
+          ],
+          "share": 0.166
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.074
+        },
+        {
+          "rgb": [
+            0,
+            68,
+            0
+          ],
+          "share": 0.072
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.042
+        },
+        {
+          "rgb": [
+            17,
+            68,
+            0
+          ],
+          "share": 0.041
+        },
+        {
+          "rgb": [
+            0,
+            68,
+            17
+          ],
+          "share": 0.037
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.314
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.257
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.122
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.031
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            34
+          ],
+          "share": 0.024
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.022
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B14-ref.png",
+      "diffShot": "E:\\yra-compare\\B14-diff.png",
+      "compareShot": "E:\\yra-compare\\B14-compare.png",
+      "overlayShot": "E:\\yra-compare\\B14-overlay.png"
+    },
+    {
+      "branch": "B15",
+      "route": "/mihrab/service/library",
+      "ref": "مكتبة الموثوق الإسلامية الفاخرة.png",
+      "refFile": "مكتبة الموثوق الإسلامية الفاخرة.png",
+      "refFormat": "png",
+      "pixelSim": 85,
+      "ssim": 9.3,
+      "edgeAgreement": 59.7,
+      "chromaShift": 7,
+      "bestShift": {
+        "dx": 1,
+        "dy": -3,
+        "ssim": 10.6,
+        "gain": 1.4
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            51,
+            0
+          ],
+          "share": 0.165
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.101
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            17
+          ],
+          "share": 0.047
+        },
+        {
+          "rgb": [
+            0,
+            68,
+            0
+          ],
+          "share": 0.037
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            0
+          ],
+          "share": 0.031
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.03
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.34
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.223
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.081
+        },
+        {
+          "rgb": [
+            17,
+            17,
+            0
+          ],
+          "share": 0.034
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            34
+          ],
+          "share": 0.028
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.027
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B15-ref.png",
+      "diffShot": "E:\\yra-compare\\B15-diff.png",
+      "compareShot": "E:\\yra-compare\\B15-compare.png",
+      "overlayShot": "E:\\yra-compare\\B15-overlay.png"
+    },
+    {
+      "branch": "B16",
+      "route": "/mihrab/fortress/night",
+      "ref": "مصباح الليل_ نوم وسكينة.png",
+      "refFile": "مصباح الليل_ نوم وسكينة.png",
+      "refFormat": "png",
+      "pixelSim": 88.7,
+      "ssim": 10.6,
+      "edgeAgreement": 57.3,
+      "chromaShift": 4.9,
+      "bestShift": {
+        "dx": 2,
+        "dy": -3,
+        "ssim": 12.2,
+        "gain": 1.6
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.151
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.132
+        },
+        {
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "share": 0.084
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            0
+          ],
+          "share": 0.064
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.053
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            0
+          ],
+          "share": 0.031
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.391
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.093
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.081
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.042
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            34
+          ],
+          "share": 0.036
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.035
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B16-ref.png",
+      "diffShot": "E:\\yra-compare\\B16-diff.png",
+      "compareShot": "E:\\yra-compare\\B16-compare.png",
+      "overlayShot": "E:\\yra-compare\\B16-overlay.png"
+    },
+    {
+      "branch": "B17",
+      "route": "/mihrab/service/accessibility",
+      "ref": "لوحة مصحف للجميع بإتاحة وكرامة.png",
+      "refFile": "لوحة مصحف للجميع بإتاحة وكرامة.png",
+      "refFormat": "png",
+      "pixelSim": 79.5,
+      "ssim": 11.2,
+      "edgeAgreement": 54.3,
+      "chromaShift": 6.5,
+      "bestShift": {
+        "dx": 3,
+        "dy": 1,
+        "ssim": 12.3,
+        "gain": 1.2
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.154
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            0
+          ],
+          "share": 0.144
+        },
+        {
+          "rgb": [
+            255,
+            238,
+            170
+          ],
+          "share": 0.05
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.041
+        },
+        {
+          "rgb": [
+            255,
+            238,
+            153
+          ],
+          "share": 0.039
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            0
+          ],
+          "share": 0.037
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.235
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.174
+        },
+        {
+          "rgb": [
+            255,
+            255,
+            238
+          ],
+          "share": 0.115
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.07
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.061
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            34
+          ],
+          "share": 0.05
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B17-ref.png",
+      "diffShot": "E:\\yra-compare\\B17-diff.png",
+      "compareShot": "E:\\yra-compare\\B17-compare.png",
+      "overlayShot": "E:\\yra-compare\\B17-overlay.png"
+    },
+    {
+      "branch": "B18",
+      "route": "/mihrab/service/begin",
+      "ref": "لوحة بداية الطريق الإسلامية التعليمية.png",
+      "refFile": "لوحة بداية الطريق الإسلامية التعليمية.png",
+      "refFormat": "png",
+      "pixelSim": 83.8,
+      "ssim": 6.6,
+      "edgeAgreement": 63.2,
+      "chromaShift": 7.2,
+      "bestShift": {
+        "dx": -1,
+        "dy": -2,
+        "ssim": 8.4,
+        "gain": 1.8
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            51,
+            0
+          ],
+          "share": 0.163
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.089
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            0
+          ],
+          "share": 0.039
+        },
+        {
+          "rgb": [
+            0,
+            68,
+            0
+          ],
+          "share": 0.034
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.034
+        },
+        {
+          "rgb": [
+            17,
+            68,
+            0
+          ],
+          "share": 0.033
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.282
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.224
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.093
+        },
+        {
+          "rgb": [
+            17,
+            17,
+            0
+          ],
+          "share": 0.033
+        },
+        {
+          "rgb": [
+            0,
+            17,
+            0
+          ],
+          "share": 0.03
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            34
+          ],
+          "share": 0.03
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B18-ref.png",
+      "diffShot": "E:\\yra-compare\\B18-diff.png",
+      "compareShot": "E:\\yra-compare\\B18-compare.png",
+      "overlayShot": "E:\\yra-compare\\B18-overlay.png"
+    },
+    {
+      "branch": "B19",
+      "route": "/mihrab/service/cards",
+      "ref": "لوحة بطاقات النور الإسلامية.png",
+      "refFile": "لوحة بطاقات النور الإسلامية.png",
+      "refFormat": "png",
+      "pixelSim": 85.5,
+      "ssim": 8.5,
+      "edgeAgreement": 55.1,
+      "chromaShift": 7.1,
+      "bestShift": {
+        "dx": 2,
+        "dy": -3,
+        "ssim": 9.5,
+        "gain": 0.9
+      },
+      "diagnosis": "colour-dominant-gap",
+      "refPalette": [
+        {
+          "rgb": [
+            0,
+            51,
+            0
+          ],
+          "share": 0.182
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            0
+          ],
+          "share": 0.11
+        },
+        {
+          "rgb": [
+            0,
+            68,
+            0
+          ],
+          "share": 0.049
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.038
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            0
+          ],
+          "share": 0.033
+        },
+        {
+          "rgb": [
+            17,
+            68,
+            0
+          ],
+          "share": 0.031
+        }
+      ],
+      "appPalette": [
+        {
+          "rgb": [
+            0,
+            17,
+            17
+          ],
+          "share": 0.328
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            17
+          ],
+          "share": 0.177
+        },
+        {
+          "rgb": [
+            0,
+            51,
+            34
+          ],
+          "share": 0.082
+        },
+        {
+          "rgb": [
+            0,
+            34,
+            34
+          ],
+          "share": 0.069
+        },
+        {
+          "rgb": [
+            17,
+            51,
+            34
+          ],
+          "share": 0.067
+        },
+        {
+          "rgb": [
+            17,
+            34,
+            17
+          ],
+          "share": 0.054
+        }
+      ],
+      "refShot": "E:\\yra-compare\\B19-ref.png",
+      "diffShot": "E:\\yra-compare\\B19-diff.png",
+      "compareShot": "E:\\yra-compare\\B19-compare.png",
+      "overlayShot": "E:\\yra-compare\\B19-overlay.png"
+    }
+  ]
+}

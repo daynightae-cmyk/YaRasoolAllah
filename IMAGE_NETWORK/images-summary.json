@@ -1,0 +1,998 @@
+{
+  "generatedAt": "2026-12-24T01:27:46.327Z",
+  "counts": {
+    "runtime": 209,
+    "reference_pack": 50,
+    "historical": 79,
+    "total": 338
+  },
+  "bytes": {
+    "runtime": 164404610,
+    "reference_pack": 75740096,
+    "historical": 49645912
+  },
+  "byFolder": {
+    "runtime/brand": {
+      "count": 1,
+      "bytes": 1133
+    },
+    "runtime/hadith/ref": {
+      "count": 9,
+      "bytes": 699900
+    },
+    "runtime/kids/ref": {
+      "count": 19,
+      "bytes": 754549
+    },
+    "runtime/visual-golden/art": {
+      "count": 57,
+      "bytes": 1527230
+    },
+    "runtime/visual-golden/art/atlas-reference": {
+      "count": 13,
+      "bytes": 1605492
+    },
+    "runtime/visual-golden/art/rar-living-gallery": {
+      "count": 43,
+      "bytes": 142766811
+    },
+    "runtime/visual-golden/art/stories": {
+      "count": 45,
+      "bytes": 11402779
+    },
+    "runtime/visual-golden/art/worlds": {
+      "count": 11,
+      "bytes": 3038866
+    },
+    "runtime/visual-golden/art/worlds/seerah": {
+      "count": 11,
+      "bytes": 2607850
+    },
+    "reference_pack/01_PRIMARY_UI": {
+      "count": 10,
+      "bytes": 32769323
+    },
+    "reference_pack/02_ENVIRONMENT_ART": {
+      "count": 10,
+      "bytes": 32763896
+    },
+    "reference_pack/03_IMMERSIVE_SEERAH": {
+      "count": 10,
+      "bytes": 3396838
+    },
+    "reference_pack/04_ALTERNATIVE_REFERENCES": {
+      "count": 20,
+      "bytes": 6810039
+    },
+    "historical/visual-golden-old": {
+      "count": 11,
+      "bytes": 1180910
+    },
+    "historical/owner-review-2026-12-22": {
+      "count": 12,
+      "bytes": 21905149
+    },
+    "historical/kids-joyful-v2": {
+      "count": 10,
+      "bytes": 3418829
+    },
+    "historical/seerah-universe-p02": {
+      "count": 3,
+      "bytes": 1737523
+    },
+    "historical/mihrab-baseline": {
+      "count": 14,
+      "bytes": 7220945
+    },
+    "historical/mihrab-p4b-dome-splash": {
+      "count": 22,
+      "bytes": 12054684
+    },
+    "historical/mihrab-p5": {
+      "count": 7,
+      "bytes": 2127872
+    }
+  },
+  "runtimeUnreferenced": [
+    {
+      "rel": "brand/brand-mark.svg",
+      "bytes": 1133,
+      "width": 64,
+      "height": 64
+    },
+    {
+      "rel": "visual-golden/art/atlas-reference/table-plate.webp",
+      "bytes": 335142,
+      "width": 1564,
+      "height": 590
+    },
+    {
+      "rel": "visual-golden/art/atlas-referencedesk-left.webp",
+      "bytes": 32954,
+      "width": 532,
+      "height": 141
+    },
+    {
+      "rel": "visual-golden/art/atlas-referencedesk-right.webp",
+      "bytes": 38230,
+      "width": 632,
+      "height": 141
+    },
+    {
+      "rel": "visual-golden/art/stories/story-alley-door.jpg",
+      "bytes": 274896,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-aqaba-fire.jpg",
+      "bytes": 355723,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-arafat-minbar.jpg",
+      "bytes": 252749,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-badr-banners.jpg",
+      "bytes": 354417,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-beads-dawn.jpg",
+      "bytes": 177071,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-book-basket.jpg",
+      "bytes": 131818,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-caravan-dusk.jpg",
+      "bytes": 321340,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-cat-window.jpg",
+      "bytes": 140246,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-cracked-window.jpg",
+      "bytes": 189308,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-dhow-night.jpg",
+      "bytes": 319542,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-fijar-banner.jpg",
+      "bytes": 254865,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-guest-room.jpg",
+      "bytes": 126828,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-hira-cave.jpg",
+      "bytes": 242761,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-hira-light.jpg",
+      "bytes": 244439,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-hudaybiyyah-tree.jpg",
+      "bytes": 336207,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-kaaba-scaffold.jpg",
+      "bytes": 258874,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-lantern-gallery.jpg",
+      "bytes": 315488,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-letter-blocks.jpg",
+      "bytes": 162843,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-magnifier-page.jpg",
+      "bytes": 66748,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-makkah-banner.jpg",
+      "bytes": 164111,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-makkah-dawn.jpg",
+      "bytes": 278407,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-manuscript-lamp.jpg",
+      "bytes": 360697,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-meadow-camel.jpg",
+      "bytes": 251259,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-mountain-path.jpg",
+      "bytes": 370493,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-mushaf-stand.jpg",
+      "bytes": 205529,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-nuh-ark.jpg",
+      "bytes": 237089,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-palm-mosque.jpg",
+      "bytes": 352866,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-parchment-seals.jpg",
+      "bytes": 255407,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-parchment-sword.jpg",
+      "bytes": 253550,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-prayer-mat.jpg",
+      "bytes": 217530,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-quran-lantern.jpg",
+      "bytes": 275541,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-route-map.jpg",
+      "bytes": 177531,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-scales-court.jpg",
+      "bytes": 226838,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-shared-courtyard.jpg",
+      "bytes": 252147,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-sun-stone.jpg",
+      "bytes": 261041,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-thawr-cave.jpg",
+      "bytes": 348786,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-torn-pact.jpg",
+      "bytes": 158173,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-trade-caravan.jpg",
+      "bytes": 275356,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-trench.jpg",
+      "bytes": 261550,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-two-books.jpg",
+      "bytes": 314518,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-two-horizons.jpg",
+      "bytes": 398029,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-uhud-shield.jpg",
+      "bytes": 352085,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-wudu-jug.jpg",
+      "bytes": 144511,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-yunus-whale.jpg",
+      "bytes": 192872,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/stories/story-zamzam-well.jpg",
+      "bytes": 290700,
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "rel": "visual-golden/art/worlds/seerah/badr-timeline.webp",
+      "bytes": 262134,
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "rel": "visual-golden/art/worlds/seerah/badr.webp",
+      "bytes": 211812,
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "rel": "visual-golden/art/worlds/seerah/fath-makkah.webp",
+      "bytes": 230926,
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "rel": "visual-golden/art/worlds/seerah/hijrah-desert.webp",
+      "bytes": 231746,
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "rel": "visual-golden/art/worlds/seerah/hijrah-night.webp",
+      "bytes": 206154,
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "rel": "visual-golden/art/worlds/seerah/hijrah-overview.webp",
+      "bytes": 241482,
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "rel": "visual-golden/art/worlds/seerah/hijrah-thawr.webp",
+      "bytes": 308318,
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "rel": "visual-golden/art/worlds/seerah/hira.webp",
+      "bytes": 245204,
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "rel": "visual-golden/art/worlds/seerah/madinah-walk.webp",
+      "bytes": 284686,
+      "width": 1536,
+      "height": 864
+    },
+    {
+      "rel": "visual-golden/art/worlds/seerah/makkah-before-islam.webp",
+      "bytes": 247348,
+      "width": 1536,
+      "height": 864
+    }
+  ],
+  "runtimeTop": [
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 22, 2026, 07_45_46 AM-10.png",
+      "bytes": 3673911,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 22, 2026, 07_44_19 AM-4.png",
+      "bytes": 3577170,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 25, 2026, 01_29_25 AM-2.png",
+      "bytes": 3552511,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 25, 2026, 01_29_45 AM-2.png",
+      "bytes": 3552511,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 25, 2026, 01_29_23 AM-1.png",
+      "bytes": 3546538,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 25, 2026, 01_29_44 AM-1.png",
+      "bytes": 3546538,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 22, 2026, 07_44_42 AM-8.png",
+      "bytes": 3536829,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 25, 2026, 01_29_28 AM-4.png",
+      "bytes": 3517232,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 25, 2026, 01_29_48 AM-4.png",
+      "bytes": 3517232,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 22, 2026, 07_45_36 AM-9.png",
+      "bytes": 3500993,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 25, 2026, 01_35_52 AM-6.png",
+      "bytes": 3500082,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 22, 2026, 07_44_10 AM-1.png",
+      "bytes": 3478162,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 25, 2026, 01_29_27 AM-3.png",
+      "bytes": 3463469,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 25, 2026, 01_29_46 AM-3.png",
+      "bytes": 3463469,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    },
+    {
+      "rel": "visual-golden/art/rar-living-gallery/ChatGPT Image Nov 25, 2026, 01_29_33 AM-8.png",
+      "bytes": 3460419,
+      "width": 1672,
+      "height": 941,
+      "refs": 1
+    }
+  ],
+  "runtimeBrokenDims": [],
+  "refpackSizes": [
+    {
+      "folder": "01_PRIMARY_UI",
+      "file": "01_home.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 2985
+    },
+    {
+      "folder": "01_PRIMARY_UI",
+      "file": "02_library.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3299
+    },
+    {
+      "folder": "01_PRIMARY_UI",
+      "file": "03_quran.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 2740
+    },
+    {
+      "folder": "01_PRIMARY_UI",
+      "file": "04_hadith.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3179
+    },
+    {
+      "folder": "01_PRIMARY_UI",
+      "file": "05_sources.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 2845
+    },
+    {
+      "folder": "01_PRIMARY_UI",
+      "file": "06_atlas.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3420
+    },
+    {
+      "folder": "01_PRIMARY_UI",
+      "file": "07_seerah.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3238
+    },
+    {
+      "folder": "01_PRIMARY_UI",
+      "file": "08_children.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3960
+    },
+    {
+      "folder": "01_PRIMARY_UI",
+      "file": "09_daily.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3277
+    },
+    {
+      "folder": "01_PRIMARY_UI",
+      "file": "10_audio.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3058
+    },
+    {
+      "folder": "02_ENVIRONMENT_ART",
+      "file": "01_library.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3627
+    },
+    {
+      "folder": "02_ENVIRONMENT_ART",
+      "file": "02_sources.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3161
+    },
+    {
+      "folder": "02_ENVIRONMENT_ART",
+      "file": "03_audio.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3148
+    },
+    {
+      "folder": "02_ENVIRONMENT_ART",
+      "file": "04_daily.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 2823
+    },
+    {
+      "folder": "02_ENVIRONMENT_ART",
+      "file": "05_atlas.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3457
+    },
+    {
+      "folder": "02_ENVIRONMENT_ART",
+      "file": "06_children.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3527
+    },
+    {
+      "folder": "02_ENVIRONMENT_ART",
+      "file": "07_quran.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 2885
+    },
+    {
+      "folder": "02_ENVIRONMENT_ART",
+      "file": "08_hadith.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3168
+    },
+    {
+      "folder": "02_ENVIRONMENT_ART",
+      "file": "09_seerah.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 3303
+    },
+    {
+      "folder": "02_ENVIRONMENT_ART",
+      "file": "10_home.png",
+      "w": 1672,
+      "h": 941,
+      "kb": 2898
+    },
+    {
+      "folder": "03_IMMERSIVE_SEERAH",
+      "file": "84222_seerah_hijrah_overview.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 326
+    },
+    {
+      "folder": "03_IMMERSIVE_SEERAH",
+      "file": "84223_hijrah_night.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 294
+    },
+    {
+      "folder": "03_IMMERSIVE_SEERAH",
+      "file": "84224_badr_immersive.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 305
+    },
+    {
+      "folder": "03_IMMERSIVE_SEERAH",
+      "file": "84225_fath_makkah.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 312
+    },
+    {
+      "folder": "03_IMMERSIVE_SEERAH",
+      "file": "84226_hijrah_thawr.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 385
+    },
+    {
+      "folder": "03_IMMERSIVE_SEERAH",
+      "file": "84227_badr_timeline.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 347
+    },
+    {
+      "folder": "03_IMMERSIVE_SEERAH",
+      "file": "84228_madinah_walk.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 370
+    },
+    {
+      "folder": "03_IMMERSIVE_SEERAH",
+      "file": "84229_makkah_before_islam.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 336
+    },
+    {
+      "folder": "03_IMMERSIVE_SEERAH",
+      "file": "84230_hijrah_desert.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 314
+    },
+    {
+      "folder": "03_IMMERSIVE_SEERAH",
+      "file": "84231_hira.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 327
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84233_sources.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 314
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84234_hadith.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 361
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84235_atlas.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 438
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84236_quran.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 305
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84237_daily.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 390
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84238_audio.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 362
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84240_library.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 397
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84241_seerah.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 355
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84242_home.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 329
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84243_children.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 384
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84244_quran_art.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 241
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84245_library_art.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 410
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84246_audio_art.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 287
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84247_seerah_art.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 319
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84248_hadith_art.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 293
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84249_home_art.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 240
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84250_sources_art.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 290
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84251_atlas_art.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 345
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84252_daily_art.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 218
+    },
+    {
+      "folder": "04_ALTERNATIVE_REFERENCES",
+      "file": "84253_children_art.png",
+      "w": 1536,
+      "h": 864,
+      "kb": 371
+    }
+  ],
+  "sheets": [
+    {
+      "name": "sheet-runtime-01.png",
+      "group": "runtime",
+      "count": 36,
+      "from": 1,
+      "to": 36
+    },
+    {
+      "name": "sheet-runtime-02.png",
+      "group": "runtime",
+      "count": 36,
+      "from": 37,
+      "to": 72
+    },
+    {
+      "name": "sheet-runtime-03.png",
+      "group": "runtime",
+      "count": 36,
+      "from": 73,
+      "to": 108
+    },
+    {
+      "name": "sheet-runtime-04.png",
+      "group": "runtime",
+      "count": 36,
+      "from": 109,
+      "to": 144
+    },
+    {
+      "name": "sheet-runtime-05.png",
+      "group": "runtime",
+      "count": 36,
+      "from": 145,
+      "to": 180
+    },
+    {
+      "name": "sheet-runtime-06.png",
+      "group": "runtime",
+      "count": 29,
+      "from": 181,
+      "to": 209
+    },
+    {
+      "name": "sheet-reference-01.png",
+      "group": "reference_pack",
+      "count": 20,
+      "from": 1,
+      "to": 20
+    },
+    {
+      "name": "sheet-reference-02.png",
+      "group": "reference_pack",
+      "count": 20,
+      "from": 21,
+      "to": 40
+    },
+    {
+      "name": "sheet-reference-03.png",
+      "group": "reference_pack",
+      "count": 10,
+      "from": 41,
+      "to": 50
+    },
+    {
+      "name": "sheet-historical-01.png",
+      "group": "historical",
+      "count": 36,
+      "from": 1,
+      "to": 36
+    },
+    {
+      "name": "sheet-historical-02.png",
+      "group": "historical",
+      "count": 36,
+      "from": 37,
+      "to": 72
+    },
+    {
+      "name": "sheet-historical-03.png",
+      "group": "historical",
+      "count": 7,
+      "from": 73,
+      "to": 79
+    }
+  ]
+}

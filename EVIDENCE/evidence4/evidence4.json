@@ -1,0 +1,739 @@
+{
+  "at": "2026-12-24T01:21:29.203Z",
+  "home": {
+    "exists": true,
+    "text": "آية اليوم VERSE OF THE DAY تدوير يومي هٰأَنتُم هٰؤُلاءِ حٰجَجتُم فيما لَكُم بِهِ عِلمٌ فَلِمَ تُحاجّونَ فيما لَيسَ لَكُم بِهِ عِلمٌ وَاللَّهُ يَعلَمُ وَأَنتُم لا تَعلَمونَ سورة آل عمران · الآية 66 التفسير تلاوة السورة المصحف",
+    "errs": []
+  },
+  "a11y": [
+    {
+      "route": "/",
+      "url": "/",
+      "mainTextLen": 2063,
+      "h1": [
+        "يا رسول الله ﷺ"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 6
+      },
+      "imgs": 16,
+      "imgsInMain": 14,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 16,
+      "imgsBroken": 0,
+      "buttons": 25,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 1,
+      "inputsUnlabelled": 0,
+      "leafTexts": 91,
+      "tiny": 84,
+      "ultra": 62,
+      "smallest": 7.52,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/mihrab",
+      "url": "/mihrab",
+      "mainTextLen": 10603,
+      "h1": [
+        "محراب النور"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 3
+      },
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 26,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 4,
+      "selectsUnlabelled": 0,
+      "inputs": 2,
+      "inputsUnlabelled": 0,
+      "leafTexts": 62,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 14,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/mihrab/hifz",
+      "url": "/mihrab/hifz",
+      "mainTextLen": 1857,
+      "h1": [
+        "محراب الحفظ"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 2
+      },
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 18,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 1,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 30,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 14,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/mihrab/hifz/river",
+      "url": "/mihrab/hifz/river",
+      "mainTextLen": 1267,
+      "h1": [
+        "نهر التكرار"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H3": 2
+      },
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 20,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 2,
+      "selectsUnlabelled": 1,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 36,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 14,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/daily",
+      "url": "/daily",
+      "mainTextLen": 3271,
+      "h1": [
+        "الهداية اليومية والعبادة"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H3": 6,
+        "H4": 1,
+        "H2": 2
+      },
+      "imgs": 3,
+      "imgsInMain": 1,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 3,
+      "imgsBroken": 0,
+      "buttons": 43,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 1,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 122,
+      "tiny": 92,
+      "ultra": 57,
+      "smallest": 8.64,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/daily-verse",
+      "url": "/daily-verse",
+      "mainTextLen": 1125,
+      "h1": [
+        "الآية اليومية العالمية"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 1,
+        "H4": 3
+      },
+      "imgs": 3,
+      "imgsInMain": 1,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 28,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 35,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 12,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/seerah",
+      "url": "/seerah?chapter=hijra-to-madinah&event=hijra-start",
+      "mainTextLen": 3716,
+      "h1": [
+        "السيرة النبوية"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 3,
+        "H3": 5,
+        "H4": 1
+      },
+      "imgs": 14,
+      "imgsInMain": 12,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 14,
+      "imgsBroken": 0,
+      "buttons": 49,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 137,
+      "tiny": 114,
+      "ultra": 65,
+      "smallest": 7.92,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/seerah/database",
+      "url": "/seerah/database",
+      "mainTextLen": 15,
+      "h1": [],
+      "headingCounts": {},
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 16,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 1,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 15,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/seerah/world",
+      "url": "/seerah/world",
+      "mainTextLen": 15,
+      "h1": [],
+      "headingCounts": {},
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 16,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 1,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 15,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/kids",
+      "url": "/kids",
+      "mainTextLen": 705,
+      "h1": [
+        "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم"
+      ],
+      "headingCounts": {
+        "H1": 1
+      },
+      "imgs": 69,
+      "imgsInMain": 67,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 69,
+      "imgsBroken": 0,
+      "buttons": 119,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 1,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 40,
+      "tiny": 27,
+      "ultra": 15,
+      "smallest": 8.928,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/kids/library",
+      "url": "/kids/library",
+      "mainTextLen": 5136,
+      "h1": [
+        "اثنتا عشرة بوابة حول شجرة واحدة"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 4,
+        "H3": 12
+      },
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 83,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 170,
+      "tiny": 96,
+      "ultra": 58,
+      "smallest": 9.6,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/games-kids",
+      "url": "/games-kids",
+      "mainTextLen": 15,
+      "h1": [],
+      "headingCounts": {},
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 16,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 1,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 15,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/quran",
+      "url": "/quran?surah=1&ayah=1",
+      "mainTextLen": 21675,
+      "h1": [
+        "القرآن الكريم"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H3": 4,
+        "H2": 1
+      },
+      "imgs": 5,
+      "imgsInMain": 3,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 5,
+      "imgsBroken": 0,
+      "buttons": 628,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 7,
+      "selectsUnlabelled": 0,
+      "inputs": 5,
+      "inputsUnlabelled": 0,
+      "leafTexts": 1095,
+      "tiny": 734,
+      "ultra": 576,
+      "smallest": 8.32,
+      "scrollW": 1440,
+      "clientW": 1440
+    }
+  ],
+  "sidebar": {
+    "aside": {
+      "w": 256,
+      "h": 900,
+      "scrollH": 900,
+      "clientH": 900
+    },
+    "linkCount": 15,
+    "linkLabels": [
+      "بوابة النور Gateway of Light",
+      "محراب النور Mihrab of Light",
+      "المكتبة Library",
+      "السيرة النبوية Prophetic Biogr",
+      "دار الحديث Hadith Hall",
+      "القرآن الكريم Al-Qur'an",
+      "الأطلس التاريخي Historical Atl",
+      "الأطفال والعائلة Children and ",
+      "اليوم النبوي والعبادات Daily G",
+      "الصوت والتلاوات Audio and Reci",
+      "قلاع السور Fortress of Surahs",
+      "مسرح النور Noor Media Theatre",
+      "بصيرة البحث Basirah Research",
+      "خزانة المصادر Sources Vault",
+      "رحلتك نحو النور Your Journey t"
+    ],
+    "lastLink": {
+      "text": "رحلتك نحو النور Your Journey to Light",
+      "bottom": 886
+    },
+    "journey": null,
+    "linksOverlappingJourney": [],
+    "tinyUnder10": 23,
+    "tinySamples": [
+      "8.32px:THE LIVING SEERAH",
+      "9.6px:أجنحة المؤسسة",
+      "8px:WINGS",
+      "8.96px:Gateway of Light",
+      "8.96px:Mihrab of Light",
+      "8.96px:Library",
+      "8.96px:Prophetic Biography",
+      "8.96px:Hadith Hall"
+    ]
+  },
+  "mobileNav": {
+    "fixed": [
+      {
+        "tag": "DIV",
+        "cls": "_backdrop_1jh6v_7",
+        "text": "",
+        "rect": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "z": "0"
+      },
+      {
+        "tag": "DIV",
+        "cls": "_spotlight_6a5p2_5",
+        "text": "",
+        "rect": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "z": "4"
+      },
+      {
+        "tag": "DIV",
+        "cls": "_ambient_8r6xh_1963",
+        "text": "",
+        "rect": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "z": "6"
+      },
+      {
+        "tag": "DIV",
+        "cls": "_overlay_8r6xh_1931 ",
+        "text": "",
+        "rect": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "z": "90"
+      },
+      {
+        "tag": "HEADER",
+        "cls": "_header_8r6xh_1183",
+        "text": "ابحث في الأبواب، الكتب، الموضوعات... عربي | EN",
+        "rect": [
+          0,
+          0,
+          390,
+          69
+        ],
+        "z": "40"
+      },
+      {
+        "tag": "DIV",
+        "cls": "_preferenceMenu_8r6xh_1537",
+        "text": "",
+        "rect": [
+          201,
+          120,
+          23,
+          434
+        ],
+        "z": "160"
+      },
+      {
+        "tag": "NAV",
+        "cls": "_mobileNav_8r6xh_2179",
+        "text": "الردهة المحراب المكتبة القرآن السيرة الأطفال ا",
+        "rect": [
+          0,
+          780,
+          390,
+          64
+        ],
+        "z": "80"
+      },
+      {
+        "tag": "OL",
+        "cls": "fixed top-0 z-[100] flex max-h-screen w-full flex-",
+        "text": "",
+        "rect": [
+          0,
+          0,
+          390,
+          32
+        ],
+        "z": "100"
+      }
+    ],
+    "visibleNavs": [
+      "الدار الأجنحة اليوم سجلّي",
+      "عن الصرح سياسة الخصوصية شروط الاستخدام تواصل معنا خزانة المصادر",
+      "الردهة المحراب المكتبة القرآن السيرة الأطفال المرصد"
+    ],
+    "launcher": {
+      "label": "اسأل أنيس",
+      "rect": {
+        "x": 264.5199890136719,
+        "y": 471.29998779296875,
+        "width": 58.08001708984375,
+        "height": 58.08001708984375,
+        "top": 471.29998779296875,
+        "right": 322.6000061035156,
+        "bottom": 529.3800048828125,
+        "left": 264.5199890136719
+      }
+    },
+    "launcherOverlapsNav": []
+  },
+  "splash": [
+    {
+      "test": "adult-then-kids",
+      "sawAdult": true,
+      "skipClicked": false,
+      "gone": true,
+      "adultElapsed": 16727,
+      "storageAfterAdult": {
+        "session": "1",
+        "portal": "1"
+      },
+      "clickedKids": "aside-link",
+      "kidsSplashAfter": {
+        "hasKidsSplash": true,
+        "path": "/kids",
+        "text": "يا رسول الله ﷺ تخطَّ"
+      },
+      "errs": []
+    },
+    {
+      "test": "kids-then-adult",
+      "kidsSplashFirst": {
+        "hasKidsSplash": true,
+        "session": null
+      },
+      "kidsSplashGone": true,
+      "clickedHome": "aside-link",
+      "adultAfter": {
+        "hasAdultSplash": true,
+        "path": "/",
+        "session": "1"
+      }
+    }
+  ],
+  "kids": [
+    {
+      "route": "/games-kids",
+      "gate": {
+        "label": "gate",
+        "textLen": 96,
+        "head": "↩ سوق القافلة 🌴 0 تلاوة وأذكار العب واجمع حبّات التمر بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ ادخل",
+        "buttons": [
+          "↩",
+          "تلاوة وأذكار",
+          "ادخل"
+        ],
+        "gameCards": []
+      },
+      "market": {
+        "label": "market",
+        "textLen": 145,
+        "head": "↩ سوق القافلة 🌴 0 تلاوة وأذكار العب واجمع حبّات التمر ذاكرة السوق ألغاز القافلة حروف السوق سلة التمر الكشك السري ✦ مشت القافلة عبر ٠ من ٤ أكشاك",
+        "buttons": [
+          "↩",
+          "تلاوة وأذكار",
+          "ذاكرة السوق",
+          "ألغاز القافلة",
+          "حروف السوق",
+          "سلة التمر",
+          "الكشك السري ✦"
+        ],
+        "gameCards": []
+      },
+      "stallClicked": "ذاكرة السوق",
+      "game": {
+        "label": "game-open",
+        "textLen": 247,
+        "head": "↩ سوق القافلة 🌴 0 تلاوة وأذكار العب واجمع حبّات التمر ذاكرة السوق ألغاز القافلة حروف السوق سلة التمر الكشك السري ✦ مشت القافلة عبر ٠ من ٤ أكشاك ذاكرة السوق اقلب بطاقتين وابحث عن ا",
+        "buttons": [
+          "↩",
+          "تلاوة وأذكار",
+          "ذاكرة السوق",
+          "ألغاز القافلة",
+          "حروف السوق",
+          "سلة التمر",
+          "الكشك السري ✦",
+          "✦",
+          "✦",
+          "✦",
+          "✦",
+          "✦",
+          "✦",
+          "✦",
+          "✦",
+          "✦",
+          "✦",
+          "✦",
+          "✦",
+          "أغلق الكشك"
+        ],
+        "gameCards": [
+          {
+            "id": "memory",
+            "text": "ذاكرة السوق اقلب بطاقتين وابحث عن المتشابهتين. ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ طابقتَ 0 أزواج أغلق الكشك",
+            "buttons": 13
+          }
+        ]
+      }
+    },
+    {
+      "route": "/quran-kids",
+      "clicked": true,
+      "after": {
+        "textLen": 229,
+        "head": "↩ واحة الحروف 🌴 0 تلاوة وأذكار اقرأ وانمُ مع كل آية الفاتحة ٧ آيات العصر ٣ آيات الكوثر ٣ آيات الإخلاص ٤ آيات الفلق ٥ آيات الناس ٦ آيات خريطة تخطيطية للقراءة فق",
+        "buttons": [
+          "↩",
+          "تلاوة وأذكار"
+        ],
+        "canvas": 1
+      }
+    },
+    {
+      "route": "/values-kids",
+      "clicked": true,
+      "after": {
+        "textLen": 277,
+        "head": "↩ بستان الأخلاق 🌴 0 تلاوة وأذكار ازرع خلقًا جميلًا الصدق أقول الحق ولو كان صعبًا. الرحمة أرفق بالصغير والكبير. الشكر أشكر من أعطاني. الصبر أنتظر وأحاول من جديد",
+        "buttons": [
+          "↩",
+          "تلاوة وأذكار",
+          "الصدق أقول الحق ولو كان صع",
+          "الرحمة أرفق بالصغير والكبي",
+          "الشكر أشكر من أعطاني.",
+          "الصبر أنتظر وأحاول من جديد",
+          "الإحسان أتقن العمل وأجمّله",
+          "الأمانة أحفظ ما استؤمنت عل",
+          "بر الوالدين أرفق بأمي وأبي"
+        ],
+        "canvas": 1
+      }
+    },
+    {
+      "route": "/sounds-kids",
+      "clicked": true,
+      "after": {
+        "textLen": 68,
+        "head": "↩ سماء الأذكار 🌴 0 تلاوة وأذكار رتّل وأضئ النجوم أضاءت ٠ من ٣ نجوم",
+        "buttons": [
+          "↩",
+          "تلاوة وأذكار",
+          "نجمة ذكر — اضغط لتقرأه",
+          "نجمة ذكر — اضغط لتقرأه",
+          "نجمة ذكر — اضغط لتقرأه"
+        ],
+        "canvas": 1
+      }
+    },
+    {
+      "route": "/creative-kids",
+      "clicked": false,
+      "after": {
+        "textLen": 91,
+        "head": "↩ ورشة الزخرفة 🌴 0 تلاوة وأذكار ارسم وابنِ وزخرف بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ ادخل",
+        "buttons": [
+          "↩",
+          "تلاوة وأذكار",
+          "ادخل"
+        ],
+        "canvas": 1
+      }
+    },
+    {
+      "route": "/seerah-kids",
+      "clicked": false,
+      "after": {
+        "textLen": 70,
+        "head": "↩ المخطوطة المضيئة 🌴 0 تلاوة وأذكار رحلة في الأماكن والأحداث ﷺ ادخل",
+        "buttons": [
+          "↩",
+          "تلاوة وأذكار",
+          "ادخل"
+        ],
+        "canvas": 1
+      }
+    }
+  ],
+  "world": {
+    "mainTextLen": 15,
+    "bodyTextLen": 982,
+    "canvases": [],
+    "buttons": 0,
+    "links": [],
+    "scrollH": 900,
+    "errs": []
+  }
+}

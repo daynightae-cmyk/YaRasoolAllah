@@ -1,0 +1,123 @@
+{
+  "at": "2026-12-24T10:58:08.962Z",
+  "viewports": [
+    {
+      "viewport": "1440",
+      "base": {
+        "h1": [
+          "درع النور"
+        ],
+        "ring": "0/4أذكار مكتملة",
+        "dhikrText": "اللَّهُ لا إِلٰهَ إِلّا هُوَ الحَىُّ القَيّومُ لا تَأخُذُهُ سِنَةٌ وَلا نَومٌ لَ",
+        "ref": "المصدر: سورة البقرة، الآية 255",
+        "categories": [
+          "morning",
+          "evening",
+          "sleep",
+          "entering-leaving"
+        ],
+        "overflow": false,
+        "tinyCount": 0,
+        "tinySample": [],
+        "smallCount": 0,
+        "smallSample": [],
+        "scope": true
+      },
+      "afterCheck": {
+        "ring": "1/4أذكار مكتملة",
+        "stored": [
+          "morning"
+        ]
+      },
+      "afterReload": {
+        "ring": "1/4أذكار مكتملة",
+        "checked": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ]
+      },
+      "afterSleep": {
+        "chips": [
+          "آية الكرسي",
+          "سورة الإخلاص",
+          "سورة الفلق",
+          "سورة الناس",
+          "خواتيم سورة البقرة — آمن الرسول"
+        ],
+        "text": "اللَّهُ لا إِلٰهَ إِلّا هُوَ الحَىُّ القَيّومُ لا تَأخُذُهُ ",
+        "ref": "المصدر: سورة البقرة، الآية 255"
+      },
+      "afterReminder": {
+        "checked": "true",
+        "status": [
+          "أكمل الأربع فئات اليوم",
+          "التذكير التالي 06:30"
+        ],
+        "stored": true
+      },
+      "readEnabled": true,
+      "errors": []
+    },
+    {
+      "viewport": "390",
+      "base": {
+        "h1": [
+          "درع النور"
+        ],
+        "ring": "0/4أذكار مكتملة",
+        "dhikrText": "اللَّهُ لا إِلٰهَ إِلّا هُوَ الحَىُّ القَيّومُ لا تَأخُذُهُ سِنَةٌ وَلا نَومٌ لَ",
+        "ref": "المصدر: سورة البقرة، الآية 255",
+        "categories": [
+          "morning",
+          "evening",
+          "sleep",
+          "entering-leaving"
+        ],
+        "overflow": false,
+        "tinyCount": 0,
+        "tinySample": [],
+        "smallCount": 0,
+        "smallSample": [],
+        "scope": true
+      },
+      "afterCheck": {
+        "ring": "1/4أذكار مكتملة",
+        "stored": [
+          "morning"
+        ]
+      },
+      "afterReload": {
+        "ring": "1/4أذكار مكتملة",
+        "checked": [
+          "true",
+          "false",
+          "false",
+          "false"
+        ]
+      },
+      "afterSleep": {
+        "chips": [
+          "آية الكرسي",
+          "سورة الإخلاص",
+          "سورة الفلق",
+          "سورة الناس",
+          "خواتيم سورة البقرة — آمن الرسول"
+        ],
+        "text": "اللَّهُ لا إِلٰهَ إِلّا هُوَ الحَىُّ القَيّومُ لا تَأخُذُهُ ",
+        "ref": "المصدر: سورة البقرة، الآية 255"
+      },
+      "afterReminder": {
+        "checked": "true",
+        "status": [
+          "أكمل الأربع فئات اليوم",
+          "التذكير التالي 06:30"
+        ],
+        "stored": true
+      },
+      "readEnabled": true,
+      "errors": []
+    }
+  ]
+}

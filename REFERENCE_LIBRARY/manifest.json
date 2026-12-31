@@ -1,0 +1,252 @@
+[
+  {
+    "file": "01_PRIMARY_UI/01_home.png",
+    "original": "a90ae93f-9922-4e30-8c9b-f80b5b430830.png",
+    "sha256": "552620d0e21e4fc5492ede79a5fa667030cfff47fac7dbe26df45f852822871a"
+  },
+  {
+    "file": "01_PRIMARY_UI/02_library.png",
+    "original": "b845ae45-cbd6-480b-9493-8811e45b5631.png",
+    "sha256": "37c2de97740a3c8ccd1ad17be61c2ba813e824581826479e58f6e65f50eff47e"
+  },
+  {
+    "file": "01_PRIMARY_UI/03_quran.png",
+    "original": "3c50309a-6cae-4ed1-a1a7-0f1314c79308.png",
+    "sha256": "0ae3e89dd5c15f5d4c82d76f5c08dcc129bf294b611f3a0005f40786fedaf963"
+  },
+  {
+    "file": "01_PRIMARY_UI/04_hadith.png",
+    "original": "2516e49f-9062-41f1-aa2d-809c4e3f66d8.png",
+    "sha256": "e14cb1cea827ed7d9e675e44e97a0905ec982298e44f6acd4ecc2e6189632761"
+  },
+  {
+    "file": "01_PRIMARY_UI/05_sources.png",
+    "original": "3bdc23d5-781d-4cd8-b5dd-396b1b4e88c2.png",
+    "sha256": "6b25b50e6be8f648bca74fb1b43b0a4adbce6a3cf2ea2f91e63a94c92a0c9e67"
+  },
+  {
+    "file": "01_PRIMARY_UI/06_atlas.png",
+    "original": "681b8cb2-c760-4a1b-b2b5-4502eba5eafa.png",
+    "sha256": "9252440949ef8ab3bca13090807400fe68c05fbce4df2dc0dc6138b8879bf995"
+  },
+  {
+    "file": "01_PRIMARY_UI/07_seerah.png",
+    "original": "53463a31-59bf-4688-bffa-80ce55f1c865.png",
+    "sha256": "0ceadca330e7a7bd9c77dd96bdaaea894cae0d2a706cf5ed6bf1968b1c81aa01"
+  },
+  {
+    "file": "01_PRIMARY_UI/08_children.png",
+    "original": "1e60ec09-8208-4eb0-9144-0051c6dcae8c.png",
+    "sha256": "354ffdc291f61f389d2cb7473f101eb570c225f4ef5c868624e54d5a7e195a2f"
+  },
+  {
+    "file": "01_PRIMARY_UI/09_daily.png",
+    "original": "08164fdd-fe43-4e05-bb02-a77d80f38b3f.png",
+    "sha256": "c39f01816e78b293316ccacd8d4d3f21df760e924f4eda473c3321171ac36cce"
+  },
+  {
+    "file": "01_PRIMARY_UI/10_audio.png",
+    "original": "7e9e7e72-eff6-472c-94ae-b3aeefa88849.png",
+    "sha256": "203f1a7239679d4cf061e2a060eba9db2a9214991d482aa664026139ae4db4a6"
+  },
+  {
+    "file": "02_ENVIRONMENT_ART/01_library.png",
+    "original": "ChatGPT Image Nov 20, 2026, 01_18_28 PM-2.png",
+    "sha256": "35f29fdc6f2eb2282fb7447c1849633b8bcf6feddd915bd551b010f863611404"
+  },
+  {
+    "file": "02_ENVIRONMENT_ART/02_sources.png",
+    "original": "ChatGPT Image Nov 20, 2026, 01_20_36 PM-10.png",
+    "sha256": "a3dce1e0636e5498426b238790f26986444a81a80e1a00e951ada9582d7343c3"
+  },
+  {
+    "file": "02_ENVIRONMENT_ART/03_audio.png",
+    "original": "ChatGPT Image Nov 20, 2026, 01_20_33 PM-9.png",
+    "sha256": "18855bd6016a16e1d8a7b67ba38fa0797e27fd753206345bb071eabc348d0d1f"
+  },
+  {
+    "file": "02_ENVIRONMENT_ART/04_daily.png",
+    "original": "ChatGPT Image Nov 20, 2026, 01_20_32 PM-8.png",
+    "sha256": "4ad322b51bc7abfe9de84ffb459d5ffe52b94ea5a71e27f0be6c28602503af0d"
+  },
+  {
+    "file": "02_ENVIRONMENT_ART/05_atlas.png",
+    "original": "ChatGPT Image Nov 20, 2026, 01_20_27 PM-6.png",
+    "sha256": "05d4431ea93649390e939bdbec8e2c4075cfd3cdcca51a348db2dc43ee52727b"
+  },
+  {
+    "file": "02_ENVIRONMENT_ART/06_children.png",
+    "original": "ChatGPT Image Nov 20, 2026, 01_20_30 PM-7.png",
+    "sha256": "a63d321fd385d4ebf96e6c3acbd48ae112d2c7e17bf5334e80487a8105355a55"
+  },
+  {
+    "file": "02_ENVIRONMENT_ART/07_quran.png",
+    "original": "ChatGPT Image Nov 20, 2026, 01_20_21 PM-5.png",
+    "sha256": "6cf9ce7741efab3fc1cd755542cae9f225172cc841081575003d90967de42dce"
+  },
+  {
+    "file": "02_ENVIRONMENT_ART/08_hadith.png",
+    "original": "ChatGPT Image Nov 20, 2026, 01_19_57 PM-4.png",
+    "sha256": "2121b52d0885bfa783a99683a314d2a43f08c3e1e98a4f9a17f1a3b61c86f6be"
+  },
+  {
+    "file": "02_ENVIRONMENT_ART/09_seerah.png",
+    "original": "ChatGPT Image Nov 20, 2026, 01_19_10 PM-3.png",
+    "sha256": "510b4303f99142c4ef5587bc2bccff8b70345f51413e7bcf5a8424cdb28111b2"
+  },
+  {
+    "file": "02_ENVIRONMENT_ART/10_home.png",
+    "original": "ChatGPT Image Nov 20, 2026, 01_18_11 PM-1.png",
+    "sha256": "d28da98962d579365f1f88768cc8b980912f8623265804e11e7bfd39af63335e"
+  },
+  {
+    "file": "03_IMMERSIVE_SEERAH/84222_seerah_hijrah_overview.png",
+    "original": "84222.png",
+    "sha256": "3d6e5272cb62c09a05c62e1009250dfaa8121a16f274cc54fb226d5d33c08e55"
+  },
+  {
+    "file": "03_IMMERSIVE_SEERAH/84223_hijrah_night.png",
+    "original": "84223.png",
+    "sha256": "0d8de9fc6e8039ce5c9527474c66014877385d4144d3e14780bf4657cf476219"
+  },
+  {
+    "file": "03_IMMERSIVE_SEERAH/84224_badr_immersive.png",
+    "original": "84224.png",
+    "sha256": "99ccb6017addf30f6dc77bed32006ef6ea4851b6fc45ede685b624887c177b16"
+  },
+  {
+    "file": "03_IMMERSIVE_SEERAH/84225_fath_makkah.png",
+    "original": "84225.png",
+    "sha256": "d1b31370e0ddc9c609c4b55d03a4023fe9add781f2ed523eb502c45aba39dc74"
+  },
+  {
+    "file": "03_IMMERSIVE_SEERAH/84226_hijrah_thawr.png",
+    "original": "84226.png",
+    "sha256": "38838d564bf96f0fa159fec9c9fdf0d264ef768ad91ed7985497d133d946fce0"
+  },
+  {
+    "file": "03_IMMERSIVE_SEERAH/84227_badr_timeline.png",
+    "original": "84227.png",
+    "sha256": "f01376f53e5068269d933fbe5677282d5c980ee5d96f3d17c9aa5a1a22c4cbc0"
+  },
+  {
+    "file": "03_IMMERSIVE_SEERAH/84228_madinah_walk.png",
+    "original": "84228.png",
+    "sha256": "ea66f5c1a96d527e969d0ec603b012cd58976e24c2d3c38a552302379a38609a"
+  },
+  {
+    "file": "03_IMMERSIVE_SEERAH/84229_makkah_before_islam.png",
+    "original": "84229.png",
+    "sha256": "79080f04d032fd018459286982b8244c3cbe818a14e49117dbff26ff5d781253"
+  },
+  {
+    "file": "03_IMMERSIVE_SEERAH/84230_hijrah_desert.png",
+    "original": "84230.png",
+    "sha256": "e5808d63fabf687022f7849ed8a5503534d45913f08404703cd8ffe0ca20bc24"
+  },
+  {
+    "file": "03_IMMERSIVE_SEERAH/84231_hira.png",
+    "original": "84231.png",
+    "sha256": "bf9d3f549ef3752c43f519a57fd4e3570b19aa9b84b9ef5581fcd0f334c16cfd"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84233_sources.png",
+    "original": "84233.png",
+    "sha256": "9b6b32d3fece9f5305145afd17d3379dd96a6973cb3d8daa596132952556d97d"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84234_hadith.png",
+    "original": "84234.png",
+    "sha256": "8d6ce351df97b60392b2fca6bd3ee45f04baa2b8e9794829c88e4a70dcb93640"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84235_atlas.png",
+    "original": "84235.png",
+    "sha256": "8f7839c65fd8717a6343f97573c94992ad3f4762ecd20536bc7bc3a52d1eb877"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84236_quran.png",
+    "original": "84236.png",
+    "sha256": "6e620ed8fd3d7cdd0430f58cb47476ba2331ffd1d65e297abf138104874ccfe7"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84237_daily.png",
+    "original": "84237.png",
+    "sha256": "9e024ec92f7aba93b47fc6e8f44d080bef6805118169dead1524ab2451eed69c"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84238_audio.png",
+    "original": "84238.png",
+    "sha256": "9cf1fbeb9323f1423a53bb50aa583da7ea43396112a453c4a8917b6184e58760"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84240_library.png",
+    "original": "84240.png",
+    "sha256": "706623e14b63ff6e337d50dba1ac0a78aba05b065d3bfa3ca3ca67f043f03315"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84241_seerah.png",
+    "original": "84241.png",
+    "sha256": "8642ab1e221695384acd7ed8c3256d0f075127ac5e52c25558f807ffb9402ba7"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84242_home.png",
+    "original": "84242.png",
+    "sha256": "23fc157b63f5dc899cc74efa3675458afa4f6fe4245ccddf39b75fc61ca44fb3"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84243_children.png",
+    "original": "84243.png",
+    "sha256": "86e2c7bc84a77653764dd46dfbf5ae76684e45f78b1cde69bbe3a7b4e1c944bb"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84244_quran_art.png",
+    "original": "84244.png",
+    "sha256": "ee43b657e742712d987105fb98a7ab712449785e3cd51e89d0a486a3f23d2df8"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84245_library_art.png",
+    "original": "84245.png",
+    "sha256": "d5649c105282cce06dc726c2d756cb63ca129ba562c11bb6b7a1ba82964d763f"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84246_audio_art.png",
+    "original": "84246.png",
+    "sha256": "ecfd9ff00e1032ca6561eac38b61a588b1d8e110886407c13ed80ac27bb3be2c"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84247_seerah_art.png",
+    "original": "84247.png",
+    "sha256": "82b66e4d75ce53c301992093a337cbbfbbc5e66875fb2af7d0c4f10400cd68ba"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84248_hadith_art.png",
+    "original": "84248.png",
+    "sha256": "d4ae36550021f1586f3e4de5aa5e58ca10da187814b860e191942bd8f2d8a101"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84249_home_art.png",
+    "original": "84249.png",
+    "sha256": "9b086fb0adcd5242ae03fd5025af27cf7985dc9d2f5977d0b31736270cf0344c"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84250_sources_art.png",
+    "original": "84250.png",
+    "sha256": "662bb285fcc4f265a07440b8391bb9408ec5e1c176e4fddf60af4054a5d2e636"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84251_atlas_art.png",
+    "original": "84251.png",
+    "sha256": "553dd2261ebc7b8b36e5a082aa8266aa88da67fd5cbb3d86318ccb6e0f9bca2d"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84252_daily_art.png",
+    "original": "84252.png",
+    "sha256": "153ed083f501188784aea60d53453fa744e4dd10a97cb2b468d06acf4c977ac3"
+  },
+  {
+    "file": "04_ALTERNATIVE_REFERENCES/84253_children_art.png",
+    "original": "84253.png",
+    "sha256": "f6e51f21093b37abfab2f3fa4c08ab2b37916558a4e5ef6d0de211cb02e615ee"
+  }
+]

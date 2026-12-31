@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-24T13:12:32.606Z",
+  "viewports": [
+    {
+      "viewport": "1440",
+      "info": {
+        "h1": [
+          "محراب النور"
+        ],
+        "hero": true,
+        "progressCard": true,
+        "ringLabel": "لم تسجّل حفظًا بعد",
+        "destinations": [
+          "verse",
+          "rewards",
+          "service",
+          "shield",
+          "hifz"
+        ],
+        "journeySteps": 4,
+        "activityItems": 1,
+        "verseText": "هٰأَنتُم هٰؤُلاءِ حٰجَجتُم فيما لَكُم بِ",
+        "tinyCount": 0,
+        "tinySample": [],
+        "smallCount": 0,
+        "smallSample": [],
+        "docOverflow": false,
+        "rootOverflow": false
+      },
+      "errors": []
+    },
+    {
+      "viewport": "390",
+      "info": {
+        "h1": [
+          "محراب النور"
+        ],
+        "hero": true,
+        "progressCard": true,
+        "ringLabel": "لم تسجّل حفظًا بعد",
+        "destinations": [
+          "verse",
+          "rewards",
+          "service",
+          "shield",
+          "hifz"
+        ],
+        "journeySteps": 4,
+        "activityItems": 1,
+        "verseText": "هٰأَنتُم هٰؤُلاءِ حٰجَجتُم فيما لَكُم بِ",
+        "tinyCount": 0,
+        "tinySample": [],
+        "smallCount": 0,
+        "smallSample": [],
+        "docOverflow": false,
+        "rootOverflow": false
+      },
+      "errors": []
+    }
+  ]
+}

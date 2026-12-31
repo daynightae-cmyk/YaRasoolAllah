@@ -1,0 +1,60 @@
+d81219ab 2026-12-24 docs: record unified shell completion (276c1f58) in PROGRESS.md
+276c1f58 2026-12-24 feat(shell): unified cross-device layer ΓÇö safe areas, touch targets, tablet rail, landscape compact
+a65aa531 2026-12-24 docs: record B03 River of Repetition completion in PROGRESS.md
+ee74d808 2026-12-24 feat(B03): add River of Repetition (\u0646\u0647\u0631 \u0627\u0644\u062a\u0643\u0627\u0631\u0631) page with 5-stage hifz training
+01f62069 2026-12-24 docs: record B02 Fortress of Surahs completion in PROGRESS.md
+6a4c67b4 2026-12-24 feat(B02): add Fortress of Surahs (\u0642\u0644\u0627\u0639 \u0627\u0644\u0633\u0648\u0631) page with castle grid, city map, and progress panel
+8ec603ba 2026-12-24 fix(test): world-plates count updated to 21 (added mihrab wing plate)
+244828d8 2026-12-24 feat(mihrab): B01 visual refinement ΓÇö emerald gradient scene, lantern trio, session card, week strip
+150feea3 2026-12-23 docs(mihrab): PROGRESS ΓÇö B01 VERIFIED at 5503521f (CI 3/3 green); refs repaired after corruption
+5503521f 2026-12-23 feat(mihrab): B01 ┬½┘à╪¡╪▒╪º╪¿ ╪º┘ä╪¡┘ü╪╕ ΓÇö ╪¼┘ä╪│╪⌐ ╪º┘ä┘å┘ê╪▒ ╪º┘ä┘è┘ê┘à┘è╪⌐┬╗ (/mihrab/hifz)
+ca7aab63 2026-12-23 docs(mihrab): PROGRESS ΓÇö /mihrab hall VERIFIED at 046a96ff (CI 3/3 green)
+046a96ff 2026-12-23 feat(mihrab): ┬½┘à╪¡╪▒╪º╪¿ ╪º┘ä┘å┘ê╪▒┬╗ hall /mihrab + wing wiring (mission ┬º5)
+1783838f 2026-12-23 docs(mihrab): PROGRESS ΓÇö next step ledger (transition ΓåÆ hub ΓåÆ B01)
+24b1c00b 2026-12-23 docs(mihrab): PROGRESS ledger ΓÇö fonts + ┬½╪▒╪¡┘à╪⌐┘ï ┘ä┘ä╪╣╪º┘ä┘à┘è┘å┬╗ marked IMPLEMENTED + VERIFIED at 3ad67f98 (CI 3/3 green)
+3ad67f98 2026-12-23 feat(mihrab): ┬½╪▒╪¡┘à╪⌐┘ï ┘ä┘ä╪╣╪º┘ä┘à┘è┘å┬╗ opening + mission fonts + PROGRESS ledger
+2b242463 2026-12-23 chore(mihrab): remove diagnostic captures from P5 evidence
+027e6d7c 2026-12-23 feat(mihrab): P5 audio library ΓÇö approved-only endpoint + /mihrab/audio page + unified player
+b4e48bb6 2026-12-23 chore(evidence): ┬½┘é╪¿╪⌐ ╪º┘ä┘å┘ê╪▒┬╗ splash phases + ┬½╪¿╪º╪¿ ╪º┘ä┘é╪│┘à┬╗ door + baseline rerun captures
+f632f567 2026-12-23 feat(mihrab): ┬½┘é╪¿╪⌐ ╪º┘ä┘å┘ê╪▒┬╗ dome-of-light splash and ┬½╪¿╪º╪¿ ╪º┘ä┘é╪│┘à┬╗ route door
+82870c28 2026-12-22 chore(delivery): capture evidence tool and section-audit screenshots
+c99dbb09 2026-12-22 feat(mihrab): ┬½╪┤╪¼╪▒╪⌐ ╪º┘ä┘å┘ê╪▒┬╗ visual world for kids library with visible story gates
+1c5044cc 2026-12-22 feat(mihrab): audio-library spec and removal of fabricated audio stats
+7f1e0eda 2026-12-22 feat(mihrab): three-tier OFL Arabic typography and professional scale tokens
+6e1e9fe3 2026-12-22 feat(mihrab): ┬½╪│╪¬╪º╪▒╪⌐ ╪º┘ä╪╢┘ê╪í┬╗ light-curtain section transition
+014c0d73 2026-12-22 feat(mihrab): exclusive ┬½┘ü╪¼╪▒ ╪º┘ä┘å┘ê╪▒┬╗ splash redesign with equal contract guarantees
+c1100ffa 2026-12-22 docs(mihrab): add ready-to-paste next-agent prompt (owner review + original mihrab task merged)
+d0271d4e 2026-12-22 docs(mihrab): owner addendum 3 - strong shell platform (web+desktop+iphone), kids/library rejection, no questions no stopping rule
+e0c8d183 2026-12-22 docs(mihrab): owner addendum 2 - every section is another world, full-stack everything, kids games visually strong not cards, top level everywhere
+757f7f29 2026-12-22 docs(mihrab): owner addendum - Quran book approved, surrounding chrome to change; libraries/books as real books with professional dimensions
+0664ab24 2026-12-22 docs(mihrab): owner visual review 2026-12-22 - full redesign mandate + 12 evidence screenshots
+7aa4adff 2026-12-22 docs(mihrab): record verified CI results in master handoff
+389a065d 2026-12-22 docs(mihrab): master handoff - full state, remaining scope P5-P11, design-audit directive
+962951fa 2026-12-22 feat(mihrab): redesign splash ceremony as ┬½╪º┘é╪▒╪ú┬╗ ΓÇö ╪º┘ä┘å┘ê╪▒ ╪º┘ä╪ú┘ê┘ä (first revelation)
+11cd5754 2026-12-22 feat(mihrab): P4 golden ceremony - MihrabSplash/MihrabLoader with real boot gating
+46958b37 2026-12-22 fix(ci): satisfy eslint no-undef in the mihrab capture script
+1a5fb055 2026-12-22 feat(mihrab): content charter guard + forward mh_* schema (0019) with deny-all RLS
+0c0c1e21 2026-12-22 docs(mihrab): baseline inventory, real audio-source probes and before-capture script
+0f61a32e 2026-12-22 docs(mihrab): record remote handoff status
+537941ff 2026-12-22 docs(mihrab): stage complete B01-B19 execution package
+62432789 2026-12-21 docs(kids-worlds): K11 final audit - eight worlds, one ledger, full evidence (D-AUTO-18)
+b27dd98a 2026-12-21 feat(kids-worlds): K10 rewards world - achievement trail from the real ledger, camel position and golden station (D-AUTO-17)
+c5ccc767 2026-12-21 feat(kids-worlds): K9 sounds world - night dome of governed azkar, constellation stars and calm shooting star (D-AUTO-16)
+2ee22cfd 2026-12-21 feat(kids-worlds): K8 values world - ethics orchard with parent-confirmed deeds and ledger fruit (D-AUTO-15)
+83ece1ac 2026-12-21 test(kids-worlds): word-builder page wiring moves to the K6 market composition (D-AUTO-13)
+53b9b22c 2026-12-21 feat(kids-worlds): K7 creative world - pattern workshop with symmetric star table, real coloring reuse and golden-frame gallery (D-AUTO-14)
+6647a5bc 2026-12-21 feat(kids-worlds): K6 games world - caravan market with four real stalls, ledger caravan and secret stall (D-AUTO-13); fix world h1/card heading color override in core shell
+7a379980 2026-12-21 feat(kids-worlds): K5 prophets world - story cabinet drawers over verbatim Quran, paper-cut pull layers, quiet quiz, hidden drawer (D-AUTO-12); fix dialog focus scroll and shell heading color override
+5bcda7be 2026-12-21 feat(kids-worlds): K4 quran world - oasis of letters garden gates, tap-to-order ayah challenge, rare-flower bloom (D-AUTO-11)
+656bc192 2026-12-21 fix(kids-worlds): declare browser globals for eslint no-undef in K1/K3 evidence scripts
+152b3ab4 2026-12-21 feat(kids-worlds): K3 seerah world - illuminated manuscript map, station cards, ledger rewards (D-AUTO-7..10)
+d904d5ef 2026-12-21 feat(kids-worlds): K1 dawn thread splash + K2 ink thread loader, rewire kid hub links to kid routes (D01/D-AUTO-4/5/6)
+d034f34e 2026-12-21 feat(kids-worlds): upgrade K0 foundation to V2 measurable design, identity, counts/uniq and daily reward dedupe
+244010df 2026-12-21 Merge pull request #197 from daynightae-cmyk/feat/kids-worlds-core-20261221
+0e05ac50 2026-12-21 feat(kids): kids-worlds core shell, Arabic-first copy and depiction guards
+17717e13 2026-12-20 Merge pull request #196 from daynightae-cmyk/world/w5-hira-hijrah-20261220
+240b0712 2026-12-20 world(w5): wells and station tents on the hijrah road, more Jabal al-Nur rock
+6e9c7261 2026-12-20 Merge pull request #195 from daynightae-cmyk/world/w4-fath-verified-20261220
+8d025138 2026-12-20 world(w4): verify the conquest crowd target and refresh the frontage policy note
+43a3a7a2 2026-12-20 Merge pull request #194 from daynightae-cmyk/world/w3-makkah-markets-20261220
+ef714610 2026-12-20 world(w3): populate the Makkah neighborhoods with market animals and goods

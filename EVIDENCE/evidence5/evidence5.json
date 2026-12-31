@@ -1,0 +1,377 @@
+{
+  "at": "2026-12-24T01:30:34.386Z",
+  "routes": [
+    {
+      "route": "/noor",
+      "elapsed": 6652,
+      "errs": [],
+      "url": "/noor",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 15,
+      "mainHead": "جاري فتح الباب…",
+      "bodyTextLen": 983,
+      "h1": [],
+      "buttons": 16,
+      "canvases": 1,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/media-review",
+      "elapsed": 6613,
+      "errs": [],
+      "url": "/media-review",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 15,
+      "mainHead": "جاري فتح الباب…",
+      "bodyTextLen": 981,
+      "h1": [],
+      "buttons": 16,
+      "canvases": 0,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/mihrab/fortress",
+      "elapsed": 5952,
+      "errs": [],
+      "url": "/mihrab/fortress",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 2091,
+      "mainHead": "قلاع السور اختر سورة لتبدأ رحلتك في حفظها 1 الفاتحة 7 آيات 2 البقرة 286 آيات 3 آل عمران 200 آيات 4 النساء 176 آيات 5 المائدة 120 آيات 6 الأن",
+      "bodyTextLen": 3031,
+      "h1": [
+        "قلاع السور"
+      ],
+      "buttons": 20,
+      "canvases": 1,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/seerah/world",
+      "elapsed": 16870,
+      "errs": [],
+      "url": "/seerah/world",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 0,
+      "mainHead": "",
+      "bodyTextLen": 1564,
+      "h1": [],
+      "buttons": 35,
+      "canvases": 2,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/seerah/universe",
+      "elapsed": 6899,
+      "errs": [],
+      "url": "/seerah/world",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 0,
+      "mainHead": "",
+      "bodyTextLen": 1699,
+      "h1": [],
+      "buttons": 39,
+      "canvases": 2,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/seerah/aws",
+      "elapsed": 4930,
+      "errs": [],
+      "url": "/seerah/aws",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 4699,
+      "mainHead": "مسارات السيرة · عصر صحراوي واسع · ضباب غبار خفيف قبيلة الأوس من الأنصار في المدينة تُجمع هذه الصفحة من السجلات المحكومة في قاعدة السيرة نفسه",
+      "bodyTextLen": 5639,
+      "h1": [
+        "قبيلة الأوس"
+      ],
+      "buttons": 16,
+      "canvases": 1,
+      "imgs": 3,
+      "loading": false
+    },
+    {
+      "route": "/seerah/database",
+      "elapsed": 5158,
+      "errs": [],
+      "url": "/seerah/database",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 8928,
+      "mainHead": "قاعدة السيرة · مكتبة صباحية هادئة · غبار ورق خفيف قاعدة السيرة الزمنية 101 حدثًا · 58 شخصية · 32 موضعًا · 72 إحالة قرآنية من الولادة إلى الو",
+      "bodyTextLen": 9893,
+      "h1": [
+        "قاعدة السيرة الزمنية"
+      ],
+      "buttons": 135,
+      "canvases": 1,
+      "imgs": 105,
+      "loading": false
+    },
+    {
+      "route": "/calendar",
+      "elapsed": 7246,
+      "errs": [
+        "Error fetching prayer times: GeolocationPositionError"
+      ],
+      "url": "/calendar",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 653,
+      "mainHead": "التقويم الإسلامي Islamic Calendar ٠٥:٣١ الخميس، ٢٤ ديسمبر ٢٠٢٦ الرياض، السعودية 15 رجب ١٤٤٨ الخميس التاريخ الهجري محسوب حسابيًا وقد يختلف عن",
+      "bodyTextLen": 1618,
+      "h1": [
+        "التقويم الإسلامي"
+      ],
+      "buttons": 53,
+      "canvases": 1,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/digital-tasbih",
+      "elapsed": 6989,
+      "errs": [],
+      "url": "/digital-tasbih",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 1617,
+      "mainHead": "مسبحة النور اذكر الله… تطمئن القلوب مسبحة رقمية تحفظ عدّك وذكرك على هذا الجهاز، مع أهداف جلسة تختارها أنت، وحبّات نور تتقدّم مع كل تسبيح. لا",
+      "bodyTextLen": 2582,
+      "h1": [
+        "اذكر الله… تطمئن القلوب"
+      ],
+      "buttons": 30,
+      "canvases": 1,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/qibla-compass",
+      "elapsed": 5439,
+      "errs": [],
+      "url": "/qibla-compass",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 1402,
+      "mainHead": "مرصد القبلة أينما كنت، إلى البيت الحرام زاوية القبلة محسوبة هندسيًا من إحداثيات موقعك على الكرة الأرضية. شغّل بوصلة الجهاز لمحاذاة الاتجاه، ",
+      "bodyTextLen": 2367,
+      "h1": [
+        "أينما كنت، إلى البيت الحرام"
+      ],
+      "buttons": 22,
+      "canvases": 1,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/library",
+      "elapsed": 5474,
+      "errs": [],
+      "url": "/library",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 1848,
+      "mainHead": "المكتبة الإسلامية الرقمية THE ISLAMIC DIGITAL LIBRARY القرآن وعلومه +٩٥ عمل التفسير +٢٥١ عمل الحديث وعلومه +١٬٥٥٣ عمل السيرة النبوية +٩٥ عمل",
+      "bodyTextLen": 3157,
+      "h1": [
+        "المكتبة الإسلامية الرقمية",
+        "المكتبة الكبرى"
+      ],
+      "buttons": 79,
+      "canvases": 2,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/sunnah",
+      "elapsed": 5184,
+      "errs": [],
+      "url": "/sunnah?sample=bukhari-1&collection=bukhari",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 42926,
+      "mainHead": "دار الحديث النبوي الحديث الشريف Hadith Wisdom Hall دراسة الحديث النبوي الشريف · رواية · توثيق · فهم · تطبيق Study of the Prophetic Hadith · ",
+      "bodyTextLen": 43894,
+      "h1": [
+        "الحديث الشريف"
+      ],
+      "buttons": 462,
+      "canvases": 1,
+      "imgs": 12,
+      "loading": false
+    },
+    {
+      "route": "/atlas",
+      "elapsed": 4921,
+      "errs": [],
+      "url": "/atlas",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 4699,
+      "mainHead": "الأطلس التاريخي الإسلامي الأطلس التفاعلي INTERACTIVE ATLAS OF THE SEERAH خرائط تفاعلية للبلاد والطرق والمواقع في السيرة النبوية Interactive ",
+      "bodyTextLen": 5669,
+      "h1": [
+        "الأطلس التفاعلي"
+      ],
+      "buttons": 83,
+      "canvases": 1,
+      "imgs": 23,
+      "loading": false
+    },
+    {
+      "route": "/kids/seerah-kids",
+      "elapsed": 4847,
+      "errs": [],
+      "url": "/kids/seerah-kids",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 187,
+      "mainHead": "بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة معك، ول",
+      "bodyTextLen": 213,
+      "h1": [
+        "ضلّت القافلة الطريق"
+      ],
+      "buttons": 1,
+      "canvases": 0,
+      "imgs": 0,
+      "loading": false
+    },
+    {
+      "route": "/seerah-kids",
+      "elapsed": 4796,
+      "errs": [],
+      "url": "/seerah-kids",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 68,
+      "mainHead": "↩ المخطوطة المضيئة 🌴 0 تلاوة وأذكار رحلة في الأماكن والأحداث ﷺ ادخل",
+      "bodyTextLen": 1008,
+      "h1": [
+        "المخطوطة المضيئة"
+      ],
+      "buttons": 19,
+      "canvases": 1,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/prophets-kids",
+      "elapsed": 4876,
+      "errs": [],
+      "url": "/prophets-kids",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 231,
+      "mainHead": "↩ خزانة الحكايات 🌴 0 تلاوة وأذكار افتح درجًا واسمع قصة لَقَد كانَ فى قَصَصِهِم عِبرَةٌ لِأُولِى الأَلبٰبِ ما كانَ حَديثًا يُفتَرىٰ وَلٰكِن ",
+      "bodyTextLen": 1171,
+      "h1": [
+        "خزانة الحكايات"
+      ],
+      "buttons": 19,
+      "canvases": 1,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/creative-kids",
+      "elapsed": 4896,
+      "errs": [],
+      "url": "/creative-kids",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 89,
+      "mainHead": "↩ ورشة الزخرفة 🌴 0 تلاوة وأذكار ارسم وابنِ وزخرف بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ ادخل",
+      "bodyTextLen": 1029,
+      "h1": [
+        "ورشة الزخرفة"
+      ],
+      "buttons": 19,
+      "canvases": 1,
+      "imgs": 2,
+      "loading": false
+    },
+    {
+      "route": "/rewards-kids",
+      "elapsed": 4818,
+      "errs": [],
+      "url": "/rewards-kids",
+      "title": "يا رسول الله ﷺ",
+      "mainTextLen": 387,
+      "mainHead": "↩ درب الإنجاز 🌴 0 تلاوة وأذكار شاهد ما أنجزته حبّات التمر: ٠ إنجازات: ٠ أيام مسجّلة: ٠ واحة الحروف لم تصل بعد خزانة الحكايات لم تصل بعد الم",
+      "bodyTextLen": 1327,
+      "h1": [
+        "درب الإنجاز"
+      ],
+      "buttons": 18,
+      "canvases": 1,
+      "imgs": 2,
+      "loading": false
+    }
+  ],
+  "sidebar": {
+    "1366x768": {
+      "vp": [
+        1366,
+        768
+      ],
+      "aside": {
+        "top": 0,
+        "bottom": 768,
+        "h": 768,
+        "scrollH": 768,
+        "clientH": 768,
+        "overflowY": "auto"
+      },
+      "linkCount": 15,
+      "lastLink": {
+        "text": "رحلتك نحو النور Your Journey to Light",
+        "bottom": 754,
+        "visible": true
+      },
+      "clippedLinks": []
+    },
+    "1280x720": {
+      "vp": [
+        1280,
+        720
+      ],
+      "aside": {
+        "top": 0,
+        "bottom": 720,
+        "h": 720,
+        "scrollH": 720,
+        "clientH": 720,
+        "overflowY": "auto"
+      },
+      "linkCount": 15,
+      "lastLink": {
+        "text": "رحلتك نحو النور Your Journey to Light",
+        "bottom": 706,
+        "visible": true
+      },
+      "clippedLinks": [
+        {
+          "t": "خزانة المصادر Sources Vault",
+          "bottom": 736
+        }
+      ]
+    }
+  },
+  "splashReplay": {
+    "afterAdult": {
+      "portal": "1",
+      "session": "1",
+      "splash": false,
+      "path": "/"
+    },
+    "afterKidsNav": {
+      "path": "/kids",
+      "kidsSplash": true,
+      "kidsText": "يا رسول الله ﷺ تخطَّ",
+      "session": "1",
+      "portal": "1"
+    },
+    "backHome": {
+      "path": "/",
+      "adultSplash": false,
+      "kidsSplash": false,
+      "session": "1",
+      "portal": "1"
+    }
+  }
+}

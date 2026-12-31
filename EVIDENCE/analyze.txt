@@ -1,0 +1,33 @@
+TOTAL 6 capturedAt 2026-12-24T01:04:14.609Z
+
+=== ROUTES WITH ERRORS (desktop) ===
+
+=== ROUTES WITH ERRORS (mobile) ===
+
+=== METRICS TABLE ===
+desktop	/quran	http=200	text=22617	main=21665	tiny=769	imgs=5	broken=0	h=1324	ms=8959
+desktop	/seerah	http=200	text=4660	main=3695	tiny=137	imgs=14	broken=0	h=937	ms=4836
+desktop	/quran-kids	http=200	text=1032	main=92	tiny=36	imgs=2	broken=0	h=938	ms=4856
+mobile	/quran	http=200	text=21872	main=21634	tiny=744	imgs=5	broken=0	h=844	ms=5315
+mobile	/seerah	http=200	text=2970	main=2732	tiny=87	imgs=14	broken=0	h=844	ms=4466
+mobile	/quran-kids	http=200	text=317	main=79	tiny=15	imgs=2	broken=0	h=844	ms=4650
+
+=== BROKEN IMAGES ===
+
+=== TINY SAMPLES ===
+/quran 769 ["8.3px:THE LIVING SEERAH","9.6px:أجنحة المؤسسة","8.0px:WINGS","9.0px:Gateway of Light","9.0px:Mihrab of Light","9.0px:Library"]
+/seerah 137 ["8.3px:THE LIVING SEERAH","9.6px:أجنحة المؤسسة","8.0px:WINGS","9.0px:Gateway of Light","9.0px:Mihrab of Light","9.0px:Library"]
+/quran-kids 36 ["8.3px:THE LIVING SEERAH","9.6px:أجنحة المؤسسة","8.0px:WINGS","9.0px:Gateway of Light","9.0px:Mihrab of Light","9.0px:Library"]
+
+=== LINKS (desktop) BY PAGE ===
+/quran [23 links, 0 external, 399 buttons] ["/","/mihrab","/library","/seerah","/hadith","/quran","/atlas","/kids","/daily","/audio","/mihrab/fortress","/noor","/basirah","/sources","/access","/tafsir","/quran-audio","/about","/privacy","/terms","/contact"]
+/seerah [28 links, 0 external, 47 buttons] ["/","/mihrab","/library","/seerah","/hadith","/quran","/atlas","/kids","/daily","/audio","/mihrab/fortress","/noor","/basirah","/sources","/access","/seerah/database","/seerah/world?stop=makkah-before-islam","/seerah/world?stop=hijrah-night","/atlas?place=node-0-11","/seerah/database?event=hijra-start","/seerah/world","/relationships","/seerah/aws","/about","/privacy","/terms","/contact"]
+/quran-kids [20 links, 0 external, 17 buttons] ["/","/mihrab","/library","/seerah","/hadith","/quran","/atlas","/kids","/daily","/audio","/mihrab/fortress","/noor","/basirah","/sources","/access","/about","/privacy","/terms","/contact"]
+
+=== HEADINGS (desktop) ===
+/quran | H1:القرآن الكريم | H2:سورة الفاتحة | TITLE: يا رسول الله ﷺ | lang/dir: ar rtl | main: true sidebar: true
+/seerah | H1:السيرة النبوية | H2:مسار الرحلة | H2:الهجرة إلى المدينة | H2:أبواب أخرى من السيرة | TITLE: يا رسول الله ﷺ | lang/dir: ar rtl | main: true sidebar: true
+/quran-kids | H1:واحة الحروف | TITLE: يا رسول الله ﷺ | lang/dir: ar rtl | main: true sidebar: true
+
+=== KIDS PAGE LINKS ===
+/quran-kids total= 20 outside= ["/","/mihrab","/library","/seerah","/hadith","/quran","/atlas","/daily","/audio","/mihrab/fortress","/noor","/basirah","/sources","/access","/about","/privacy","/terms","/contact"]

@@ -1,0 +1,98 @@
+[
+  {
+    "viewport": "mobile",
+    "route": "/",
+    "file": "artifacts\\mihrab\\shell-unified\\mobile-.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/mihrab",
+    "file": "artifacts\\mihrab\\shell-unified\\mobile-mihrab.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/mihrab/fortress",
+    "file": "artifacts\\mihrab\\shell-unified\\mobile-mihrab-fortress.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/mihrab/hifz/river",
+    "file": "artifacts\\mihrab\\shell-unified\\mobile-mihrab-hifz-river.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "tablet",
+    "route": "/",
+    "file": "artifacts\\mihrab\\shell-unified\\tablet-.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "tablet",
+    "route": "/mihrab",
+    "file": "artifacts\\mihrab\\shell-unified\\tablet-mihrab.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "tablet",
+    "route": "/mihrab/fortress",
+    "file": "artifacts\\mihrab\\shell-unified\\tablet-mihrab-fortress.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "tablet",
+    "route": "/mihrab/hifz/river",
+    "file": "artifacts\\mihrab\\shell-unified\\tablet-mihrab-hifz-river.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/",
+    "file": "artifacts\\mihrab\\shell-unified\\desktop-.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/mihrab",
+    "file": "artifacts\\mihrab\\shell-unified\\desktop-mihrab.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/mihrab/fortress",
+    "file": "artifacts\\mihrab\\shell-unified\\desktop-mihrab-fortress.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "desktop",
+    "route": "/mihrab/hifz/river",
+    "file": "artifacts\\mihrab\\shell-unified\\desktop-mihrab-hifz-river.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "landscape",
+    "route": "/",
+    "file": "artifacts\\mihrab\\shell-unified\\landscape-.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "landscape",
+    "route": "/mihrab",
+    "file": "artifacts\\mihrab\\shell-unified\\landscape-mihrab.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "landscape",
+    "route": "/mihrab/fortress",
+    "file": "artifacts\\mihrab\\shell-unified\\landscape-mihrab-fortress.png",
+    "title": "يا رسول الله ﷺ"
+  },
+  {
+    "viewport": "landscape",
+    "route": "/mihrab/hifz/river",
+    "file": "artifacts\\mihrab\\shell-unified\\landscape-mihrab-hifz-river.png",
+    "title": "يا رسول الله ﷺ"
+  }
+]

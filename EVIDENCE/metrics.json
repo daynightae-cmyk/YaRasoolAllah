@@ -1,0 +1,4548 @@
+{
+  "generatedAt": "2026-12-24T01:31:16.804Z",
+  "repoHead": "d81219abd76385674f22c25d839a86dae1c2b36b",
+  "routes": {
+    "appRouteCount": 69,
+    "canonicalCount": 55,
+    "canonicalPrefixes": [
+      "/library/work/",
+      "/who-is-muhammad/"
+    ],
+    "appLayout": [
+      "/dashboard",
+      "/bab-alsamaa-settings"
+    ],
+    "publicEntry": [
+      "/access"
+    ],
+    "appRoutes": [
+      {
+        "path": "/access",
+        "kind": "page",
+        "to": null,
+        "component": "AccessPage",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/login",
+        "kind": "redirect",
+        "to": "/access",
+        "component": null,
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/who-is-muhammad",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/who-is-muhammad/:chapter",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/sunnah",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/hadith",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/sources",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/character",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/prophetic-day",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/24-hours",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/library/work/:workId",
+        "kind": "page",
+        "to": null,
+        "component": "LibraryWorkRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/library",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/daily",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/home",
+        "kind": "redirect",
+        "to": "/",
+        "component": null,
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/quran",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/tafsir",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/quran-audio",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/audio",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/mihrab/audio",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/mihrab",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/mihrab/hifz",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/mihrab/fortress",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/mihrab/hifz/river",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/daily-verse",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/bab-alsamaa-settings",
+        "kind": "page",
+        "to": null,
+        "component": "BabAlsamaaSettingsPage",
+        "canonical": false,
+        "intentionalAppLayout": true
+      },
+      {
+        "path": "/islamic-ai-management",
+        "kind": "redirect",
+        "to": "/basirah",
+        "component": null,
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/al-mufti-al-mubeen",
+        "kind": "redirect",
+        "to": "/basirah",
+        "component": null,
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/basirah",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/digital-library",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/books",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/seerah/database",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/seerah/terrain",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/seerah/universe",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/seerah/world",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/seerah/aws",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/seerah",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/relationships",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/atlas",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/prayer-guide",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/daily-reminders",
+        "kind": "redirect",
+        "to": "/daily",
+        "component": null,
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/islamic-knowledge",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/five-pillars",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/women-in-islam",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/kids/library",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/kids",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/quran-kids",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/prophets-kids",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/seerah-kids",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/games-kids",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/creative-kids",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/values-kids",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/sounds-kids",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/rewards-kids",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/children-tv",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/noor",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/media-theater",
+        "kind": "redirect",
+        "to": "/noor",
+        "component": null,
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/media-review",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/ai-assistant",
+        "kind": "redirect",
+        "to": "/basirah",
+        "component": null,
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/calendar",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/digital-tasbih",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/qibla-compass",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/about",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/privacy",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/terms",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/contact",
+        "kind": "page",
+        "to": null,
+        "component": "VisualRoute",
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/dashboard",
+        "kind": "page",
+        "to": null,
+        "component": "DashboardPage",
+        "canonical": false,
+        "intentionalAppLayout": true
+      },
+      {
+        "path": "/content-management",
+        "kind": "page",
+        "to": null,
+        "component": "ContentManagementPage",
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "(pathless:NotFound)",
+        "kind": "notfound",
+        "to": null,
+        "component": "NotFound",
+        "canonical": false,
+        "intentionalAppLayout": false
+      }
+    ],
+    "missingFromCanonical": [
+      "/login",
+      "/home",
+      "/mihrab/fortress",
+      "/mihrab/hifz/river",
+      "/islamic-ai-management",
+      "/daily-reminders",
+      "/media-theater",
+      "/content-management"
+    ],
+    "canonicalMissingPages": [
+      "/mihrab/fortress",
+      "/mihrab/hifz/river"
+    ],
+    "canonicalNotInApp": [],
+    "canonicalRedirectOnly": [
+      "/al-mufti-al-mubeen -> /basirah",
+      "/ai-assistant -> /basirah"
+    ],
+    "redirects": [
+      {
+        "path": "/login",
+        "kind": "redirect",
+        "to": "/access",
+        "component": null,
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/home",
+        "kind": "redirect",
+        "to": "/",
+        "component": null,
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/islamic-ai-management",
+        "kind": "redirect",
+        "to": "/basirah",
+        "component": null,
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/al-mufti-al-mubeen",
+        "kind": "redirect",
+        "to": "/basirah",
+        "component": null,
+        "canonical": true,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/daily-reminders",
+        "kind": "redirect",
+        "to": "/daily",
+        "component": null,
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/media-theater",
+        "kind": "redirect",
+        "to": "/noor",
+        "component": null,
+        "canonical": false,
+        "intentionalAppLayout": false
+      },
+      {
+        "path": "/ai-assistant",
+        "kind": "redirect",
+        "to": "/basirah",
+        "component": null,
+        "canonical": true,
+        "intentionalAppLayout": false
+      }
+    ],
+    "appNotCanonicalButHandled": [
+      "/login",
+      "/home",
+      "/mihrab/fortress",
+      "/mihrab/hifz/river",
+      "/islamic-ai-management",
+      "/daily-reminders",
+      "/media-theater",
+      "/content-management"
+    ]
+  },
+  "crawl": {
+    "capturedAt": "2026-12-24T01:27:58.861Z",
+    "total": 100,
+    "routeRows": [
+      {
+        "route": "/",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/",
+        "mobileFinalUrl": "/",
+        "desktopMain": 2045,
+        "mobileMain": 390,
+        "desktopText": 2985,
+        "mobileText": 628,
+        "desktopTiny": 120,
+        "mobileTiny": 37,
+        "desktopImgs": 16,
+        "mobileImgs": 16,
+        "desktopCanvases": 1,
+        "desktopButtons": 19,
+        "desktopLinks": 56,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:يا رسول الله ﷺ",
+        "mobileH1": "H1:يا رسول الله ﷺ",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/mihrab",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/mihrab",
+        "mobileFinalUrl": "/mihrab",
+        "desktopMain": 10596,
+        "mobileMain": 10596,
+        "desktopText": 11559,
+        "mobileText": 10834,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 24,
+        "desktopLinks": 42,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:محراب النور",
+        "mobileH1": "H1:محراب النور",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/mihrab/hifz",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/mihrab/hifz",
+        "mobileFinalUrl": "/mihrab/hifz",
+        "desktopMain": 1850,
+        "mobileMain": 1850,
+        "desktopText": 2813,
+        "mobileText": 2088,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 16,
+        "desktopLinks": 24,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:محراب الحفظ",
+        "mobileH1": "H1:محراب الحفظ",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/mihrab/fortress",
+        "appPath": true,
+        "canonical": false,
+        "desktopFinalUrl": "/mihrab/fortress",
+        "mobileFinalUrl": "/mihrab/fortress",
+        "desktopMain": 15,
+        "mobileMain": 2091,
+        "desktopText": 955,
+        "mobileText": 2329,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 15,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:قلاع السور",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/mihrab/hifz/river",
+        "appPath": true,
+        "canonical": false,
+        "desktopFinalUrl": "/mihrab/hifz/river",
+        "mobileFinalUrl": "/mihrab/hifz/river",
+        "desktopMain": 1265,
+        "mobileMain": 1265,
+        "desktopText": 2205,
+        "mobileText": 1503,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 18,
+        "desktopLinks": 22,
+        "desktopErrs": 1,
+        "mobileErrs": 1,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:نهر التكرار",
+        "mobileH1": "H1:نهر التكرار",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/mihrab/audio",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/mihrab/audio",
+        "mobileFinalUrl": "/mihrab/audio",
+        "desktopMain": 9816,
+        "mobileMain": 1681,
+        "desktopText": 10781,
+        "mobileText": 1919,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 21,
+        "desktopLinks": 23,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:المكتبة الصوتية",
+        "mobileH1": "H1:المكتبة الصوتية",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/quran",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/quran",
+        "mobileFinalUrl": "/quran?surah=1&ayah=1",
+        "desktopMain": 15,
+        "mobileMain": 21634,
+        "desktopText": 967,
+        "mobileText": 21872,
+        "desktopTiny": 36,
+        "mobileTiny": 744,
+        "desktopImgs": 2,
+        "mobileImgs": 5,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:القرآن الكريم",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/tafsir",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/tafsir",
+        "mobileFinalUrl": "/tafsir",
+        "desktopMain": 15,
+        "mobileMain": 5359,
+        "desktopText": 967,
+        "mobileText": 5597,
+        "desktopTiny": 36,
+        "mobileTiny": 24,
+        "desktopImgs": 2,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:التفسير والتدبر",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/quran-audio",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/quran-audio",
+        "mobileFinalUrl": "/quran-audio",
+        "desktopMain": 15,
+        "mobileMain": 13933,
+        "desktopText": 980,
+        "mobileText": 14171,
+        "desktopTiny": 36,
+        "mobileTiny": 370,
+        "desktopImgs": 2,
+        "mobileImgs": 4,
+        "desktopCanvases": 0,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:عالم من التلاوة والصوت",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/audio",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/audio",
+        "mobileFinalUrl": "/audio",
+        "desktopMain": 15,
+        "mobileMain": 13933,
+        "desktopText": 980,
+        "mobileText": 14171,
+        "desktopTiny": 36,
+        "mobileTiny": 370,
+        "desktopImgs": 2,
+        "mobileImgs": 4,
+        "desktopCanvases": 0,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:عالم من التلاوة والصوت",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/seerah",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/seerah?chapter=hijra-to-madinah&event=hijra-start",
+        "mobileFinalUrl": "/seerah?chapter=hijra-to-madinah&event=hijra-start",
+        "desktopMain": 3695,
+        "mobileMain": 2732,
+        "desktopText": 4660,
+        "mobileText": 2970,
+        "desktopTiny": 137,
+        "mobileTiny": 87,
+        "desktopImgs": 14,
+        "mobileImgs": 14,
+        "desktopCanvases": 1,
+        "desktopButtons": 47,
+        "desktopLinks": 40,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:السيرة النبوية",
+        "mobileH1": "H1:السيرة النبوية",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/seerah/database",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/seerah/database",
+        "mobileFinalUrl": "/seerah/database",
+        "desktopMain": 8928,
+        "mobileMain": 8928,
+        "desktopText": 9893,
+        "mobileText": 9166,
+        "desktopTiny": 378,
+        "mobileTiny": 357,
+        "desktopImgs": 105,
+        "mobileImgs": 105,
+        "desktopCanvases": 1,
+        "desktopButtons": 133,
+        "desktopLinks": 27,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:قاعدة السيرة الزمنية",
+        "mobileH1": "H1:قاعدة السيرة الزمنية",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/seerah/terrain",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/seerah/terrain",
+        "mobileFinalUrl": "/seerah/terrain",
+        "desktopMain": 690,
+        "mobileMain": 561,
+        "desktopText": 1655,
+        "mobileText": 799,
+        "desktopTiny": 55,
+        "mobileTiny": 33,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 2,
+        "desktopButtons": 21,
+        "desktopLinks": 32,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:غزوة أحد",
+        "mobileH1": "H1:غزوة أحد",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/seerah/universe",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/seerah/world",
+        "mobileFinalUrl": "/seerah/universe",
+        "desktopMain": 0,
+        "mobileMain": 15,
+        "desktopText": 1519,
+        "mobileText": 253,
+        "desktopTiny": 42,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 2,
+        "desktopButtons": 33,
+        "desktopLinks": 25,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "",
+        "coldSms": true,
+        "redirected": true
+      },
+      {
+        "route": "/seerah/world",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/seerah/world",
+        "mobileFinalUrl": "/seerah/world",
+        "desktopMain": 0,
+        "mobileMain": 0,
+        "desktopText": 1564,
+        "mobileText": 1042,
+        "desktopTiny": 42,
+        "mobileTiny": 38,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 2,
+        "desktopButtons": 33,
+        "desktopLinks": 25,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "",
+        "coldSms": true,
+        "redirected": false
+      },
+      {
+        "route": "/seerah/aws",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/seerah/aws",
+        "mobileFinalUrl": "/seerah/aws",
+        "desktopMain": 15,
+        "mobileMain": 4699,
+        "desktopText": 955,
+        "mobileText": 4937,
+        "desktopTiny": 36,
+        "mobileTiny": 25,
+        "desktopImgs": 2,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:قبيلة الأوس",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/sunnah",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/sunnah",
+        "mobileFinalUrl": "/sunnah?sample=bukhari-1&collection=bukhari",
+        "desktopMain": 15,
+        "mobileMain": 6385,
+        "desktopText": 983,
+        "mobileText": 6623,
+        "desktopTiny": 36,
+        "mobileTiny": 250,
+        "desktopImgs": 2,
+        "mobileImgs": 12,
+        "desktopCanvases": 0,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:الحديث الشريف",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/library",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/library",
+        "mobileFinalUrl": "/library",
+        "desktopMain": 15,
+        "mobileMain": 499,
+        "desktopText": 967,
+        "mobileText": 737,
+        "desktopTiny": 36,
+        "mobileTiny": 32,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:المكتبة الإسلامية الرقمية",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/atlas",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/atlas",
+        "mobileFinalUrl": "/atlas",
+        "desktopMain": 15,
+        "mobileMain": 4437,
+        "desktopText": 985,
+        "mobileText": 4675,
+        "desktopTiny": 36,
+        "mobileTiny": 97,
+        "desktopImgs": 2,
+        "mobileImgs": 23,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:الأطلس التفاعلي",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/daily",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/daily",
+        "mobileFinalUrl": "/daily",
+        "desktopMain": 3112,
+        "mobileMain": 3244,
+        "desktopText": 4086,
+        "mobileText": 3482,
+        "desktopTiny": 100,
+        "mobileTiny": 93,
+        "desktopImgs": 3,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 35,
+        "desktopLinks": 42,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:الهداية اليومية والعبادة",
+        "mobileH1": "H1:الهداية اليومية والعبادة",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/daily-verse",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/daily-verse",
+        "mobileFinalUrl": "/daily-verse",
+        "desktopMain": 1109,
+        "mobileMain": 1107,
+        "desktopText": 2083,
+        "mobileText": 1345,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 3,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 26,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:الآية اليومية العالمية",
+        "mobileH1": "H1:الآية اليومية العالمية",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/prayer-guide",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/prayer-guide",
+        "mobileFinalUrl": "/prayer-guide",
+        "desktopMain": 1896,
+        "mobileMain": 1896,
+        "desktopText": 2861,
+        "mobileText": 2134,
+        "desktopTiny": 85,
+        "mobileTiny": 64,
+        "desktopImgs": 3,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 33,
+        "desktopLinks": 26,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:خريطة عملية لخطوات الصلاة",
+        "mobileH1": "H1:خريطة عملية لخطوات الصلاة",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/islamic-knowledge",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/islamic-knowledge",
+        "mobileFinalUrl": "/islamic-knowledge",
+        "desktopMain": 2425,
+        "mobileMain": 2425,
+        "desktopText": 3386,
+        "mobileText": 2663,
+        "desktopTiny": 124,
+        "mobileTiny": 103,
+        "desktopImgs": 3,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 24,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:المعرفة الإسلامية الشاملة",
+        "mobileH1": "H1:المعرفة الإسلامية الشاملة",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/five-pillars",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/five-pillars",
+        "mobileFinalUrl": "/five-pillars",
+        "desktopMain": 777,
+        "mobileMain": 777,
+        "desktopText": 1738,
+        "mobileText": 1015,
+        "desktopTiny": 41,
+        "mobileTiny": 20,
+        "desktopImgs": 3,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:الأركان الخمسة",
+        "mobileH1": "H1:الأركان الخمسة",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/women-in-islam",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/women-in-islam",
+        "mobileFinalUrl": "/women-in-islam",
+        "desktopMain": 1146,
+        "mobileMain": 1146,
+        "desktopText": 2107,
+        "mobileText": 1384,
+        "desktopTiny": 66,
+        "mobileTiny": 45,
+        "desktopImgs": 3,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 21,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:حقوق، أدوار، ومشاركة",
+        "mobileH1": "H1:حقوق، أدوار، ومشاركة",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/calendar",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/calendar",
+        "mobileFinalUrl": "/calendar",
+        "desktopMain": 15,
+        "mobileMain": 653,
+        "desktopText": 980,
+        "mobileText": 891,
+        "desktopTiny": 36,
+        "mobileTiny": 16,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 1,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:التقويم الإسلامي",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/digital-tasbih",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/digital-tasbih",
+        "mobileFinalUrl": "/digital-tasbih",
+        "desktopMain": 15,
+        "mobileMain": 1617,
+        "desktopText": 980,
+        "mobileText": 1855,
+        "desktopTiny": 36,
+        "mobileTiny": 46,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:اذكر الله… تطمئن القلوب",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/qibla-compass",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/qibla-compass",
+        "mobileFinalUrl": "/qibla-compass",
+        "desktopMain": 15,
+        "mobileMain": 1402,
+        "desktopText": 980,
+        "mobileText": 1640,
+        "desktopTiny": 36,
+        "mobileTiny": 36,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:أينما كنت، إلى البيت الحرام",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/prophetic-day",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/prophetic-day",
+        "mobileFinalUrl": "/prophetic-day",
+        "desktopMain": 1416,
+        "mobileMain": 1416,
+        "desktopText": 2390,
+        "mobileText": 1654,
+        "desktopTiny": 43,
+        "mobileTiny": 22,
+        "desktopImgs": 3,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 23,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:يوم النبي ﷺ",
+        "mobileH1": "H1:يوم النبي ﷺ",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/who-is-muhammad",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/who-is-muhammad",
+        "mobileFinalUrl": "/who-is-muhammad",
+        "desktopMain": 4126,
+        "mobileMain": 4126,
+        "desktopText": 5091,
+        "mobileText": 4364,
+        "desktopTiny": 68,
+        "mobileTiny": 47,
+        "desktopImgs": 3,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 18,
+        "desktopLinks": 47,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:من هو محمد بن عبد الله ﷺ؟",
+        "mobileH1": "H1:من هو محمد بن عبد الله ﷺ؟",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/relationships",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/relationships",
+        "mobileFinalUrl": "/relationships",
+        "desktopMain": 835,
+        "mobileMain": 975,
+        "desktopText": 1800,
+        "mobileText": 1213,
+        "desktopTiny": 37,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 36,
+        "desktopLinks": 24,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:الشخصيات والعلاقات",
+        "mobileH1": "H1:الشخصيات والعلاقات",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/kids",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/kids",
+        "mobileFinalUrl": "/kids",
+        "desktopMain": 705,
+        "mobileMain": 605,
+        "desktopText": 1664,
+        "mobileText": 836,
+        "desktopTiny": 61,
+        "mobileTiny": 47,
+        "desktopImgs": 69,
+        "mobileImgs": 69,
+        "desktopCanvases": 0,
+        "desktopButtons": 27,
+        "desktopLinks": 36,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+        "mobileH1": "H1:عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/kids/library",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/kids/library",
+        "mobileFinalUrl": "/kids/library",
+        "desktopMain": 5094,
+        "mobileMain": 4600,
+        "desktopText": 6060,
+        "mobileText": 4838,
+        "desktopTiny": 132,
+        "mobileTiny": 96,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 2,
+        "desktopButtons": 81,
+        "desktopLinks": 23,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:اثنتا عشرة بوابة حول شجرة واحدة",
+        "mobileH1": "H1:اثنتا عشرة بوابة حول شجرة واحدة",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/quran-kids",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/quran-kids",
+        "mobileFinalUrl": "/quran-kids",
+        "desktopMain": 92,
+        "mobileMain": 79,
+        "desktopText": 1032,
+        "mobileText": 317,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 17,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:واحة الحروف",
+        "mobileH1": "H1:واحة الحروف",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/prophets-kids",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/prophets-kids",
+        "mobileFinalUrl": "/prophets-kids",
+        "desktopMain": 15,
+        "mobileMain": 218,
+        "desktopText": 955,
+        "mobileText": 456,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:خزانة الحكايات",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/seerah-kids",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/seerah-kids",
+        "mobileFinalUrl": "/seerah-kids",
+        "desktopMain": 15,
+        "mobileMain": 55,
+        "desktopText": 955,
+        "mobileText": 293,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:المخطوطة المضيئة",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/games-kids",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/games-kids",
+        "mobileFinalUrl": "/games-kids",
+        "desktopMain": 94,
+        "mobileMain": 81,
+        "desktopText": 1034,
+        "mobileText": 319,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 17,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:سوق القافلة",
+        "mobileH1": "H1:سوق القافلة",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/creative-kids",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/creative-kids",
+        "mobileFinalUrl": "/creative-kids",
+        "desktopMain": 15,
+        "mobileMain": 76,
+        "desktopText": 955,
+        "mobileText": 314,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:ورشة الزخرفة",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/values-kids",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/values-kids",
+        "mobileFinalUrl": "/values-kids",
+        "desktopMain": 99,
+        "mobileMain": 86,
+        "desktopText": 1039,
+        "mobileText": 324,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 17,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:بستان الأخلاق",
+        "mobileH1": "H1:بستان الأخلاق",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/sounds-kids",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/sounds-kids",
+        "mobileFinalUrl": "/sounds-kids",
+        "desktopMain": 115,
+        "mobileMain": 102,
+        "desktopText": 1055,
+        "mobileText": 340,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 17,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:سماء الأذكار",
+        "mobileH1": "H1:سماء الأذكار",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/rewards-kids",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/rewards-kids",
+        "mobileFinalUrl": "/rewards-kids",
+        "desktopMain": 15,
+        "mobileMain": 374,
+        "desktopText": 955,
+        "mobileText": 612,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:درب الإنجاز",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/basirah",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/basirah",
+        "mobileFinalUrl": "/basirah",
+        "desktopMain": 15,
+        "mobileMain": 24928,
+        "desktopText": 977,
+        "mobileText": 25166,
+        "desktopTiny": 36,
+        "mobileTiny": 523,
+        "desktopImgs": 2,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:بَصِيرَة",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/sources",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/sources",
+        "mobileFinalUrl": "/sources",
+        "desktopMain": 3498,
+        "mobileMain": 3498,
+        "desktopText": 4459,
+        "mobileText": 3736,
+        "desktopTiny": 115,
+        "mobileTiny": 90,
+        "desktopImgs": 3,
+        "mobileImgs": 3,
+        "desktopCanvases": 1,
+        "desktopButtons": 65,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:خزانة المصادر والتحقيق",
+        "mobileH1": "H1:خزانة المصادر والتحقيق",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/access",
+        "appPath": true,
+        "canonical": false,
+        "desktopFinalUrl": "/access",
+        "mobileFinalUrl": "/access",
+        "desktopMain": 601,
+        "mobileMain": 587,
+        "desktopText": 627,
+        "mobileText": 613,
+        "desktopTiny": 11,
+        "mobileTiny": 11,
+        "desktopImgs": 1,
+        "mobileImgs": 1,
+        "desktopCanvases": 0,
+        "desktopButtons": 6,
+        "desktopLinks": 3,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:مرحبًا بك فيبيتِ العلم والنور",
+        "mobileH1": "H1:مرحبًا بك فيبيتِ العلم والنور",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/about",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/about",
+        "mobileFinalUrl": "/about",
+        "desktopMain": 15,
+        "mobileMain": 1764,
+        "desktopText": 976,
+        "mobileText": 2002,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:عن الصرح",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/privacy",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/privacy",
+        "mobileFinalUrl": "/privacy",
+        "desktopMain": 15,
+        "mobileMain": 2307,
+        "desktopText": 976,
+        "mobileText": 2545,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "H1:سياسة الخصوصية",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/terms",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/terms",
+        "mobileFinalUrl": "/terms",
+        "desktopMain": 1763,
+        "mobileMain": 1763,
+        "desktopText": 2724,
+        "mobileText": 2001,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 26,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:شروط الاستخدام",
+        "mobileH1": "H1:شروط الاستخدام",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/contact",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/contact",
+        "mobileFinalUrl": "/contact",
+        "desktopMain": 1062,
+        "mobileMain": 1062,
+        "desktopText": 2023,
+        "mobileText": 1300,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 28,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "H1:تواصل معنا",
+        "mobileH1": "H1:تواصل معنا",
+        "coldSms": false,
+        "redirected": false
+      },
+      {
+        "route": "/noor",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/noor",
+        "mobileFinalUrl": "/noor",
+        "desktopMain": 15,
+        "mobileMain": 15,
+        "desktopText": 983,
+        "mobileText": 253,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "",
+        "coldSms": true,
+        "redirected": false
+      },
+      {
+        "route": "/media-review",
+        "appPath": true,
+        "canonical": true,
+        "desktopFinalUrl": "/media-review",
+        "mobileFinalUrl": "/media-review",
+        "desktopMain": 15,
+        "mobileMain": 15,
+        "desktopText": 981,
+        "mobileText": 253,
+        "desktopTiny": 36,
+        "mobileTiny": 15,
+        "desktopImgs": 2,
+        "mobileImgs": 2,
+        "desktopCanvases": 1,
+        "desktopButtons": 14,
+        "desktopLinks": 22,
+        "desktopErrs": 0,
+        "mobileErrs": 0,
+        "desktopOvf": 0,
+        "mobileOvf": 0,
+        "desktopH1": "",
+        "mobileH1": "",
+        "coldSms": true,
+        "redirected": false
+      }
+    ]
+  },
+  "links": {
+    "internalCount": 314,
+    "externalCount": 6,
+    "unknownInternal": [
+      {
+        "href": "/mihrab/hifz/castles",
+        "clean": "/mihrab/hifz/castles",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/hifz/atlas",
+        "clean": "/mihrab/hifz/atlas",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/hifz/tajweed",
+        "clean": "/mihrab/hifz/tajweed",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/hifz/meaning",
+        "clean": "/mihrab/hifz/meaning",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/hifz/khatma",
+        "clean": "/mihrab/hifz/khatma",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/hifz/circle",
+        "clean": "/mihrab/hifz/circle",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/fortress/shield",
+        "clean": "/mihrab/fortress/shield",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/fortress/ruqyah",
+        "clean": "/mihrab/fortress/ruqyah",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/fortress/night",
+        "clean": "/mihrab/fortress/night",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/service/times",
+        "clean": "/mihrab/service/times",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/service/prayer",
+        "clean": "/mihrab/service/prayer",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/service/calendar",
+        "clean": "/mihrab/service/calendar",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/service/zakat",
+        "clean": "/mihrab/service/zakat",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/service/library",
+        "clean": "/mihrab/service/library",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/service/accessibility",
+        "clean": "/mihrab/service/accessibility",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/service/begin",
+        "clean": "/mihrab/service/begin",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      },
+      {
+        "href": "/mihrab/service/cards",
+        "clean": "/mihrab/service/cards",
+        "known": false,
+        "isApi": false,
+        "sourceCount": 2,
+        "sources": [
+          "desktop:/mihrab",
+          "mobile:/mihrab"
+        ]
+      }
+    ],
+    "externalLinks": [
+      {
+        "href": "https://www.mp3quran.net/ar/privacy",
+        "count": 6
+      },
+      {
+        "href": "https://api-docs.quran.com/",
+        "count": 2
+      },
+      {
+        "href": "https://quranicaudio.com/",
+        "count": 2
+      },
+      {
+        "href": "https://everyayah.com/data/",
+        "count": 2
+      },
+      {
+        "href": "https://www.mp3quran.net/ar/api/2",
+        "count": 2
+      },
+      {
+        "href": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0310Tabari/0310Tabari.JamicBayan/0310Tabari.JamicBayan.JK000164-ara1",
+        "count": 1
+      }
+    ],
+    "internalInteresting": [
+      {
+        "href": "/data/hadith/index.json",
+        "clean": "/data/hadith/index.json",
+        "known": false,
+        "isApi": true,
+        "sourceCount": 1,
+        "sources": [
+          "mobile:/sunnah"
+        ]
+      }
+    ]
+  },
+  "a11y": [
+    {
+      "route": "/",
+      "url": "/",
+      "mainTextLen": 2063,
+      "h1": [
+        "يا رسول الله ﷺ"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 6
+      },
+      "imgs": 16,
+      "imgsInMain": 14,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 16,
+      "imgsBroken": 0,
+      "buttons": 25,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 1,
+      "inputsUnlabelled": 0,
+      "leafTexts": 91,
+      "tiny": 84,
+      "ultra": 62,
+      "smallest": 7.52,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/mihrab",
+      "url": "/mihrab",
+      "mainTextLen": 10603,
+      "h1": [
+        "محراب النور"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 3
+      },
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 26,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 4,
+      "selectsUnlabelled": 0,
+      "inputs": 2,
+      "inputsUnlabelled": 0,
+      "leafTexts": 62,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 14,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/mihrab/hifz",
+      "url": "/mihrab/hifz",
+      "mainTextLen": 1857,
+      "h1": [
+        "محراب الحفظ"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 2
+      },
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 18,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 1,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 30,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 14,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/mihrab/hifz/river",
+      "url": "/mihrab/hifz/river",
+      "mainTextLen": 1267,
+      "h1": [
+        "نهر التكرار"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H3": 2
+      },
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 20,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 2,
+      "selectsUnlabelled": 1,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 36,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 14,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/daily",
+      "url": "/daily",
+      "mainTextLen": 3271,
+      "h1": [
+        "الهداية اليومية والعبادة"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H3": 6,
+        "H4": 1,
+        "H2": 2
+      },
+      "imgs": 3,
+      "imgsInMain": 1,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 3,
+      "imgsBroken": 0,
+      "buttons": 43,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 1,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 122,
+      "tiny": 92,
+      "ultra": 57,
+      "smallest": 8.64,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/daily-verse",
+      "url": "/daily-verse",
+      "mainTextLen": 1125,
+      "h1": [
+        "الآية اليومية العالمية"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 1,
+        "H4": 3
+      },
+      "imgs": 3,
+      "imgsInMain": 1,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 28,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 35,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 12,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/seerah",
+      "url": "/seerah?chapter=hijra-to-madinah&event=hijra-start",
+      "mainTextLen": 3716,
+      "h1": [
+        "السيرة النبوية"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 3,
+        "H3": 5,
+        "H4": 1
+      },
+      "imgs": 14,
+      "imgsInMain": 12,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 14,
+      "imgsBroken": 0,
+      "buttons": 49,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 137,
+      "tiny": 114,
+      "ultra": 65,
+      "smallest": 7.92,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/seerah/database",
+      "url": "/seerah/database",
+      "mainTextLen": 15,
+      "h1": [],
+      "headingCounts": {},
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 16,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 1,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 15,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/seerah/world",
+      "url": "/seerah/world",
+      "mainTextLen": 15,
+      "h1": [],
+      "headingCounts": {},
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 16,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 1,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 15,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/kids",
+      "url": "/kids",
+      "mainTextLen": 705,
+      "h1": [
+        "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم"
+      ],
+      "headingCounts": {
+        "H1": 1
+      },
+      "imgs": 69,
+      "imgsInMain": 67,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 69,
+      "imgsBroken": 0,
+      "buttons": 119,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 1,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 40,
+      "tiny": 27,
+      "ultra": 15,
+      "smallest": 8.928,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/kids/library",
+      "url": "/kids/library",
+      "mainTextLen": 5136,
+      "h1": [
+        "اثنتا عشرة بوابة حول شجرة واحدة"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H2": 4,
+        "H3": 12
+      },
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 83,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 170,
+      "tiny": 96,
+      "ultra": 58,
+      "smallest": 9.6,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/games-kids",
+      "url": "/games-kids",
+      "mainTextLen": 15,
+      "h1": [],
+      "headingCounts": {},
+      "imgs": 2,
+      "imgsInMain": 0,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 2,
+      "imgsBroken": 0,
+      "buttons": 16,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 0,
+      "selectsUnlabelled": 0,
+      "inputs": 0,
+      "inputsUnlabelled": 0,
+      "leafTexts": 1,
+      "tiny": 0,
+      "ultra": 0,
+      "smallest": 15,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    {
+      "route": "/quran",
+      "url": "/quran?surah=1&ayah=1",
+      "mainTextLen": 21675,
+      "h1": [
+        "القرآن الكريم"
+      ],
+      "headingCounts": {
+        "H1": 1,
+        "H3": 4,
+        "H2": 1
+      },
+      "imgs": 5,
+      "imgsInMain": 3,
+      "imgsNoAltAttr": 0,
+      "imgsEmptyAlt": 5,
+      "imgsBroken": 0,
+      "buttons": 628,
+      "buttonsNoName": 0,
+      "linksNoName": 0,
+      "selects": 7,
+      "selectsUnlabelled": 0,
+      "inputs": 5,
+      "inputsUnlabelled": 0,
+      "leafTexts": 1095,
+      "tiny": 734,
+      "ultra": 576,
+      "smallest": 8.32,
+      "scrollW": 1440,
+      "clientW": 1440
+    }
+  ],
+  "splash": {
+    "capturedAt": "2026-12-24T01:02:26.377Z",
+    "runs": [
+      {
+        "name": "desktop-first",
+        "navAt": 2177,
+        "shots": [
+          {
+            "at": 300,
+            "elapsed": 2177,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-00300ms.png"
+          },
+          {
+            "at": 900,
+            "elapsed": 5146,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-00900ms.png"
+          },
+          {
+            "at": 1800,
+            "elapsed": 7151,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-01800ms.png"
+          },
+          {
+            "at": 3000,
+            "elapsed": 8319,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-03000ms.png"
+          },
+          {
+            "at": 4600,
+            "elapsed": 9161,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-04600ms.png"
+          },
+          {
+            "at": 5900,
+            "elapsed": 9897,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-05900ms.png"
+          },
+          {
+            "at": 7700,
+            "elapsed": 10400,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-07700ms.png"
+          },
+          {
+            "at": 9500,
+            "elapsed": 10926,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-09500ms.png"
+          },
+          {
+            "at": 12100,
+            "elapsed": 12110,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-12100ms.png"
+          },
+          {
+            "at": 13000,
+            "elapsed": 13001,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-13000ms.png"
+          },
+          {
+            "at": 14000,
+            "elapsed": 14005,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-14000ms.png"
+          }
+        ],
+        "states": [
+          {
+            "at": 300,
+            "elapsed": 2177,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "lamp",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 900,
+            "elapsed": 5146,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "arch",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 1800,
+            "elapsed": 7151,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "name",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 3000,
+            "elapsed": 8319,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "name",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 4600,
+            "elapsed": 9161,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "verse",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 5900,
+            "elapsed": 9897,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "verse",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 7700,
+            "elapsed": 10400,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "verse",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 9500,
+            "elapsed": 10926,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "salat",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 12100,
+            "elapsed": 12110,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "salat",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 13000,
+            "elapsed": 13001,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "salat",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 14000,
+            "elapsed": 14005,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "salat",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          }
+        ],
+        "goneAt": 15513,
+        "logs": [],
+        "finalState": {
+          "url": "/?ceremony=1",
+          "bodyText": "تخطَّ إلى المحتوى الرئيسي يا رسول الله ﷺ THE LIVING SEERAH أجنحة المؤسسة WINGS بوابة النور Gateway of Light محراب النور Mihrab of Light المكتبة Library السيرة النبوية Prophetic Biography دار الحديث Ha",
+          "splash": false,
+          "theme": "dark",
+          "dir": "rtl",
+          "loaderVisible": false
+        }
+      },
+      {
+        "name": "mobile-first",
+        "navAt": 722,
+        "shots": [
+          {
+            "at": 300,
+            "elapsed": 722,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-00300ms.png"
+          },
+          {
+            "at": 900,
+            "elapsed": 2272,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-00900ms.png"
+          },
+          {
+            "at": 1800,
+            "elapsed": 2509,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-01800ms.png"
+          },
+          {
+            "at": 3000,
+            "elapsed": 3011,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-03000ms.png"
+          },
+          {
+            "at": 4600,
+            "elapsed": 4623,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-04600ms.png"
+          },
+          {
+            "at": 5900,
+            "elapsed": 5955,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-05900ms.png"
+          },
+          {
+            "at": 7700,
+            "elapsed": 7734,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-07700ms.png"
+          },
+          {
+            "at": 9500,
+            "elapsed": 9503,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-09500ms.png"
+          },
+          {
+            "at": 12100,
+            "elapsed": 12103,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-12100ms.png"
+          },
+          {
+            "at": 13000,
+            "elapsed": 13038,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-13000ms.png"
+          },
+          {
+            "at": 14000,
+            "elapsed": 14029,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-14000ms.png"
+          }
+        ],
+        "states": [
+          {
+            "at": 300,
+            "elapsed": 722,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "night",
+              "visit": "first",
+              "ready": "false",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": {
+              "cls": "_loader_tw4vz_3 ",
+              "text": "محراب النور اكتمل النور 100٪"
+            },
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 900,
+            "elapsed": 2272,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "lamp",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 1800,
+            "elapsed": 2509,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "arch",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 3000,
+            "elapsed": 3011,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "arch",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 4600,
+            "elapsed": 4623,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "arch",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 5900,
+            "elapsed": 5955,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "mercy",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 7700,
+            "elapsed": 7734,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "name",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 9500,
+            "elapsed": 9503,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "verse",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 12100,
+            "elapsed": 12103,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "salat",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 13000,
+            "elapsed": 13038,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "salat",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 14000,
+            "elapsed": 14029,
+            "url": "/?ceremony=1",
+            "splash": null,
+            "dialogs": [],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          }
+        ],
+        "goneAt": 15292,
+        "logs": [],
+        "finalState": {
+          "url": "/?ceremony=1",
+          "bodyText": "تخطَّ إلى المحتوى الرئيسي ابحث في الأبواب، الكتب، الموضوعات... عربي | EN تبديل اللغة إلى الإنجليزية الدار الأجنحة اليوم سجلّي إضاءة الفجر الموسوعة الحية للسيرة النبوية يا رسول الله ﷺ YA RASOUL ALLAH ﷺ",
+          "splash": false,
+          "theme": "dark",
+          "dir": "rtl",
+          "loaderVisible": false
+        }
+      },
+      {
+        "name": "desktop-returning",
+        "navAt": 1148,
+        "shots": [
+          {
+            "at": 300,
+            "elapsed": 1148,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-00300ms.png"
+          },
+          {
+            "at": 800,
+            "elapsed": 4071,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-00800ms.png"
+          },
+          {
+            "at": 1600,
+            "elapsed": 6185,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-01600ms.png"
+          },
+          {
+            "at": 2100,
+            "elapsed": 7479,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-02100ms.png"
+          },
+          {
+            "at": 2600,
+            "elapsed": 8351,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-02600ms.png"
+          },
+          {
+            "at": 3400,
+            "elapsed": 10381,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-03400ms.png"
+          },
+          {
+            "at": 4200,
+            "elapsed": 12505,
+            "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-04200ms.png"
+          }
+        ],
+        "states": [
+          {
+            "at": 300,
+            "elapsed": 1148,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "night",
+              "visit": "return",
+              "ready": "false",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": {
+              "cls": "_loader_tw4vz_3 _opening_tw4vz_17",
+              "text": "محراب النور اكتمل النور 100٪"
+            },
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 800,
+            "elapsed": 4071,
+            "url": "/?ceremony=1",
+            "splash": {
+              "phase": "name",
+              "visit": "return",
+              "ready": "true",
+              "rect": {
+                "w": 1440,
+                "h": 900
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 1600,
+            "elapsed": 6185,
+            "url": "/?ceremony=1",
+            "splash": null,
+            "dialogs": [],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 2100,
+            "elapsed": 7479,
+            "url": "/?ceremony=1",
+            "splash": null,
+            "dialogs": [],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 2600,
+            "elapsed": 8351,
+            "url": "/?ceremony=1",
+            "splash": null,
+            "dialogs": [],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 3400,
+            "elapsed": 10381,
+            "url": "/?ceremony=1",
+            "splash": null,
+            "dialogs": [],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 4200,
+            "elapsed": 12505,
+            "url": "/?ceremony=1",
+            "splash": null,
+            "dialogs": [],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          }
+        ],
+        "goneAt": 14463,
+        "logs": [],
+        "finalState": {
+          "url": "/?ceremony=1",
+          "bodyText": "تخطَّ إلى المحتوى الرئيسي يا رسول الله ﷺ THE LIVING SEERAH أجنحة المؤسسة WINGS بوابة النور Gateway of Light محراب النور Mihrab of Light المكتبة Library السيرة النبوية Prophetic Biography دار الحديث Ha",
+          "splash": false,
+          "theme": "dark",
+          "dir": "rtl",
+          "loaderVisible": false
+        }
+      },
+      {
+        "name": "mobile-clean-first",
+        "navAt": 2781,
+        "shots": [
+          {
+            "at": 300,
+            "elapsed": 2781,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-00300ms.png"
+          },
+          {
+            "at": 1200,
+            "elapsed": 3109,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-01200ms.png"
+          },
+          {
+            "at": 3000,
+            "elapsed": 3455,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-03000ms.png"
+          },
+          {
+            "at": 6000,
+            "elapsed": 6045,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-06000ms.png"
+          },
+          {
+            "at": 9000,
+            "elapsed": 9011,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-09000ms.png"
+          },
+          {
+            "at": 12500,
+            "elapsed": 12677,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-12500ms.png"
+          },
+          {
+            "at": 14000,
+            "elapsed": 14026,
+            "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-14000ms.png"
+          }
+        ],
+        "states": [
+          {
+            "at": 300,
+            "elapsed": 2781,
+            "url": "/",
+            "splash": {
+              "phase": "lamp",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 1200,
+            "elapsed": 3109,
+            "url": "/",
+            "splash": {
+              "phase": "lamp",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 3000,
+            "elapsed": 3455,
+            "url": "/",
+            "splash": {
+              "phase": "arch",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 6000,
+            "elapsed": 6045,
+            "url": "/",
+            "splash": {
+              "phase": "mercy",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 9000,
+            "elapsed": 9011,
+            "url": "/",
+            "splash": {
+              "phase": "name",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 12500,
+            "elapsed": 12677,
+            "url": "/",
+            "splash": {
+              "phase": "salat",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          },
+          {
+            "at": 14000,
+            "elapsed": 14026,
+            "url": "/",
+            "splash": {
+              "phase": "salat",
+              "visit": "first",
+              "ready": "true",
+              "rect": {
+                "w": 390,
+                "h": 844
+              },
+              "zIndex": "400",
+              "display": "grid",
+              "opacity": "1",
+              "clipPath": "none",
+              "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+            },
+            "dialogs": [
+              {
+                "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+                "cls": "_splash_1am92_6",
+                "visible": true
+              }
+            ],
+            "loaderLike": null,
+            "htmlOverflow": "clip visible",
+            "bodyOverflow": "hidden auto",
+            "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+          }
+        ],
+        "goneAt": 16409,
+        "logs": [],
+        "finalState": {
+          "url": "/",
+          "bodyText": "تخطَّ إلى المحتوى الرئيسي ابحث في الأبواب، الكتب، الموضوعات... عربي | EN تبديل اللغة إلى الإنجليزية الدار الأجنحة اليوم سجلّي إضاءة الفجر الموسوعة الحية للسيرة النبوية يا رسول الله ﷺ YA RASOUL ALLAH ﷺ",
+          "splash": false,
+          "theme": "dark",
+          "dir": "rtl",
+          "loaderVisible": false
+        }
+      }
+    ]
+  },
+  "ev4": {
+    "at": "2026-12-24T01:21:29.203Z",
+    "home": {
+      "exists": true,
+      "text": "آية اليوم VERSE OF THE DAY تدوير يومي هٰأَنتُم هٰؤُلاءِ حٰجَجتُم فيما لَكُم بِهِ عِلمٌ فَلِمَ تُحاجّونَ فيما لَيسَ لَكُم بِهِ عِلمٌ وَاللَّهُ يَعلَمُ وَأَنتُم لا تَعلَمونَ سورة آل عمران · الآية 66 التفسير تلاوة السورة المصحف",
+      "errs": []
+    },
+    "a11y": [
+      {
+        "route": "/",
+        "url": "/",
+        "mainTextLen": 2063,
+        "h1": [
+          "يا رسول الله ﷺ"
+        ],
+        "headingCounts": {
+          "H1": 1,
+          "H2": 6
+        },
+        "imgs": 16,
+        "imgsInMain": 14,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 16,
+        "imgsBroken": 0,
+        "buttons": 25,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 0,
+        "selectsUnlabelled": 0,
+        "inputs": 1,
+        "inputsUnlabelled": 0,
+        "leafTexts": 91,
+        "tiny": 84,
+        "ultra": 62,
+        "smallest": 7.52,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/mihrab",
+        "url": "/mihrab",
+        "mainTextLen": 10603,
+        "h1": [
+          "محراب النور"
+        ],
+        "headingCounts": {
+          "H1": 1,
+          "H2": 3
+        },
+        "imgs": 2,
+        "imgsInMain": 0,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 2,
+        "imgsBroken": 0,
+        "buttons": 26,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 4,
+        "selectsUnlabelled": 0,
+        "inputs": 2,
+        "inputsUnlabelled": 0,
+        "leafTexts": 62,
+        "tiny": 0,
+        "ultra": 0,
+        "smallest": 14,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/mihrab/hifz",
+        "url": "/mihrab/hifz",
+        "mainTextLen": 1857,
+        "h1": [
+          "محراب الحفظ"
+        ],
+        "headingCounts": {
+          "H1": 1,
+          "H2": 2
+        },
+        "imgs": 2,
+        "imgsInMain": 0,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 2,
+        "imgsBroken": 0,
+        "buttons": 18,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 1,
+        "selectsUnlabelled": 0,
+        "inputs": 0,
+        "inputsUnlabelled": 0,
+        "leafTexts": 30,
+        "tiny": 0,
+        "ultra": 0,
+        "smallest": 14,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/mihrab/hifz/river",
+        "url": "/mihrab/hifz/river",
+        "mainTextLen": 1267,
+        "h1": [
+          "نهر التكرار"
+        ],
+        "headingCounts": {
+          "H1": 1,
+          "H3": 2
+        },
+        "imgs": 2,
+        "imgsInMain": 0,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 2,
+        "imgsBroken": 0,
+        "buttons": 20,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 2,
+        "selectsUnlabelled": 1,
+        "inputs": 0,
+        "inputsUnlabelled": 0,
+        "leafTexts": 36,
+        "tiny": 0,
+        "ultra": 0,
+        "smallest": 14,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/daily",
+        "url": "/daily",
+        "mainTextLen": 3271,
+        "h1": [
+          "الهداية اليومية والعبادة"
+        ],
+        "headingCounts": {
+          "H1": 1,
+          "H3": 6,
+          "H4": 1,
+          "H2": 2
+        },
+        "imgs": 3,
+        "imgsInMain": 1,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 3,
+        "imgsBroken": 0,
+        "buttons": 43,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 1,
+        "selectsUnlabelled": 0,
+        "inputs": 0,
+        "inputsUnlabelled": 0,
+        "leafTexts": 122,
+        "tiny": 92,
+        "ultra": 57,
+        "smallest": 8.64,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/daily-verse",
+        "url": "/daily-verse",
+        "mainTextLen": 1125,
+        "h1": [
+          "الآية اليومية العالمية"
+        ],
+        "headingCounts": {
+          "H1": 1,
+          "H2": 1,
+          "H4": 3
+        },
+        "imgs": 3,
+        "imgsInMain": 1,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 2,
+        "imgsBroken": 0,
+        "buttons": 28,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 0,
+        "selectsUnlabelled": 0,
+        "inputs": 0,
+        "inputsUnlabelled": 0,
+        "leafTexts": 35,
+        "tiny": 0,
+        "ultra": 0,
+        "smallest": 12,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/seerah",
+        "url": "/seerah?chapter=hijra-to-madinah&event=hijra-start",
+        "mainTextLen": 3716,
+        "h1": [
+          "السيرة النبوية"
+        ],
+        "headingCounts": {
+          "H1": 1,
+          "H2": 3,
+          "H3": 5,
+          "H4": 1
+        },
+        "imgs": 14,
+        "imgsInMain": 12,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 14,
+        "imgsBroken": 0,
+        "buttons": 49,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 0,
+        "selectsUnlabelled": 0,
+        "inputs": 0,
+        "inputsUnlabelled": 0,
+        "leafTexts": 137,
+        "tiny": 114,
+        "ultra": 65,
+        "smallest": 7.92,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/seerah/database",
+        "url": "/seerah/database",
+        "mainTextLen": 15,
+        "h1": [],
+        "headingCounts": {},
+        "imgs": 2,
+        "imgsInMain": 0,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 2,
+        "imgsBroken": 0,
+        "buttons": 16,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 0,
+        "selectsUnlabelled": 0,
+        "inputs": 0,
+        "inputsUnlabelled": 0,
+        "leafTexts": 1,
+        "tiny": 0,
+        "ultra": 0,
+        "smallest": 15,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/seerah/world",
+        "url": "/seerah/world",
+        "mainTextLen": 15,
+        "h1": [],
+        "headingCounts": {},
+        "imgs": 2,
+        "imgsInMain": 0,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 2,
+        "imgsBroken": 0,
+        "buttons": 16,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 0,
+        "selectsUnlabelled": 0,
+        "inputs": 0,
+        "inputsUnlabelled": 0,
+        "leafTexts": 1,
+        "tiny": 0,
+        "ultra": 0,
+        "smallest": 15,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/kids",
+        "url": "/kids",
+        "mainTextLen": 705,
+        "h1": [
+          "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم"
+        ],
+        "headingCounts": {
+          "H1": 1
+        },
+        "imgs": 69,
+        "imgsInMain": 67,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 69,
+        "imgsBroken": 0,
+        "buttons": 119,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 1,
+        "selectsUnlabelled": 0,
+        "inputs": 0,
+        "inputsUnlabelled": 0,
+        "leafTexts": 40,
+        "tiny": 27,
+        "ultra": 15,
+        "smallest": 8.928,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/kids/library",
+        "url": "/kids/library",
+        "mainTextLen": 5136,
+        "h1": [
+          "اثنتا عشرة بوابة حول شجرة واحدة"
+        ],
+        "headingCounts": {
+          "H1": 1,
+          "H2": 4,
+          "H3": 12
+        },
+        "imgs": 2,
+        "imgsInMain": 0,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 2,
+        "imgsBroken": 0,
+        "buttons": 83,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 0,
+        "selectsUnlabelled": 0,
+        "inputs": 0,
+        "inputsUnlabelled": 0,
+        "leafTexts": 170,
+        "tiny": 96,
+        "ultra": 58,
+        "smallest": 9.6,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/games-kids",
+        "url": "/games-kids",
+        "mainTextLen": 15,
+        "h1": [],
+        "headingCounts": {},
+        "imgs": 2,
+        "imgsInMain": 0,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 2,
+        "imgsBroken": 0,
+        "buttons": 16,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 0,
+        "selectsUnlabelled": 0,
+        "inputs": 0,
+        "inputsUnlabelled": 0,
+        "leafTexts": 1,
+        "tiny": 0,
+        "ultra": 0,
+        "smallest": 15,
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      {
+        "route": "/quran",
+        "url": "/quran?surah=1&ayah=1",
+        "mainTextLen": 21675,
+        "h1": [
+          "القرآن الكريم"
+        ],
+        "headingCounts": {
+          "H1": 1,
+          "H3": 4,
+          "H2": 1
+        },
+        "imgs": 5,
+        "imgsInMain": 3,
+        "imgsNoAltAttr": 0,
+        "imgsEmptyAlt": 5,
+        "imgsBroken": 0,
+        "buttons": 628,
+        "buttonsNoName": 0,
+        "linksNoName": 0,
+        "selects": 7,
+        "selectsUnlabelled": 0,
+        "inputs": 5,
+        "inputsUnlabelled": 0,
+        "leafTexts": 1095,
+        "tiny": 734,
+        "ultra": 576,
+        "smallest": 8.32,
+        "scrollW": 1440,
+        "clientW": 1440
+      }
+    ],
+    "sidebar": {
+      "aside": {
+        "w": 256,
+        "h": 900,
+        "scrollH": 900,
+        "clientH": 900
+      },
+      "linkCount": 15,
+      "linkLabels": [
+        "بوابة النور Gateway of Light",
+        "محراب النور Mihrab of Light",
+        "المكتبة Library",
+        "السيرة النبوية Prophetic Biogr",
+        "دار الحديث Hadith Hall",
+        "القرآن الكريم Al-Qur'an",
+        "الأطلس التاريخي Historical Atl",
+        "الأطفال والعائلة Children and ",
+        "اليوم النبوي والعبادات Daily G",
+        "الصوت والتلاوات Audio and Reci",
+        "قلاع السور Fortress of Surahs",
+        "مسرح النور Noor Media Theatre",
+        "بصيرة البحث Basirah Research",
+        "خزانة المصادر Sources Vault",
+        "رحلتك نحو النور Your Journey t"
+      ],
+      "lastLink": {
+        "text": "رحلتك نحو النور Your Journey to Light",
+        "bottom": 886
+      },
+      "journey": null,
+      "linksOverlappingJourney": [],
+      "tinyUnder10": 23,
+      "tinySamples": [
+        "8.32px:THE LIVING SEERAH",
+        "9.6px:أجنحة المؤسسة",
+        "8px:WINGS",
+        "8.96px:Gateway of Light",
+        "8.96px:Mihrab of Light",
+        "8.96px:Library",
+        "8.96px:Prophetic Biography",
+        "8.96px:Hadith Hall"
+      ]
+    },
+    "mobileNav": {
+      "fixed": [
+        {
+          "tag": "DIV",
+          "cls": "_backdrop_1jh6v_7",
+          "text": "",
+          "rect": [
+            0,
+            0,
+            390,
+            844
+          ],
+          "z": "0"
+        },
+        {
+          "tag": "DIV",
+          "cls": "_spotlight_6a5p2_5",
+          "text": "",
+          "rect": [
+            0,
+            0,
+            390,
+            844
+          ],
+          "z": "4"
+        },
+        {
+          "tag": "DIV",
+          "cls": "_ambient_8r6xh_1963",
+          "text": "",
+          "rect": [
+            0,
+            0,
+            390,
+            844
+          ],
+          "z": "6"
+        },
+        {
+          "tag": "DIV",
+          "cls": "_overlay_8r6xh_1931 ",
+          "text": "",
+          "rect": [
+            0,
+            0,
+            390,
+            844
+          ],
+          "z": "90"
+        },
+        {
+          "tag": "HEADER",
+          "cls": "_header_8r6xh_1183",
+          "text": "ابحث في الأبواب، الكتب، الموضوعات... عربي | EN",
+          "rect": [
+            0,
+            0,
+            390,
+            69
+          ],
+          "z": "40"
+        },
+        {
+          "tag": "DIV",
+          "cls": "_preferenceMenu_8r6xh_1537",
+          "text": "",
+          "rect": [
+            201,
+            120,
+            23,
+            434
+          ],
+          "z": "160"
+        },
+        {
+          "tag": "NAV",
+          "cls": "_mobileNav_8r6xh_2179",
+          "text": "الردهة المحراب المكتبة القرآن السيرة الأطفال ا",
+          "rect": [
+            0,
+            780,
+            390,
+            64
+          ],
+          "z": "80"
+        },
+        {
+          "tag": "OL",
+          "cls": "fixed top-0 z-[100] flex max-h-screen w-full flex-",
+          "text": "",
+          "rect": [
+            0,
+            0,
+            390,
+            32
+          ],
+          "z": "100"
+        }
+      ],
+      "visibleNavs": [
+        "الدار الأجنحة اليوم سجلّي",
+        "عن الصرح سياسة الخصوصية شروط الاستخدام تواصل معنا خزانة المصادر",
+        "الردهة المحراب المكتبة القرآن السيرة الأطفال المرصد"
+      ],
+      "launcher": {
+        "label": "اسأل أنيس",
+        "rect": {
+          "x": 264.5199890136719,
+          "y": 471.29998779296875,
+          "width": 58.08001708984375,
+          "height": 58.08001708984375,
+          "top": 471.29998779296875,
+          "right": 322.6000061035156,
+          "bottom": 529.3800048828125,
+          "left": 264.5199890136719
+        }
+      },
+      "launcherOverlapsNav": []
+    },
+    "splash": [
+      {
+        "test": "adult-then-kids",
+        "sawAdult": true,
+        "skipClicked": false,
+        "gone": true,
+        "adultElapsed": 16727,
+        "storageAfterAdult": {
+          "session": "1",
+          "portal": "1"
+        },
+        "clickedKids": "aside-link",
+        "kidsSplashAfter": {
+          "hasKidsSplash": true,
+          "path": "/kids",
+          "text": "يا رسول الله ﷺ تخطَّ"
+        },
+        "errs": []
+      },
+      {
+        "test": "kids-then-adult",
+        "kidsSplashFirst": {
+          "hasKidsSplash": true,
+          "session": null
+        },
+        "kidsSplashGone": true,
+        "clickedHome": "aside-link",
+        "adultAfter": {
+          "hasAdultSplash": true,
+          "path": "/",
+          "session": "1"
+        }
+      }
+    ],
+    "kids": [
+      {
+        "route": "/games-kids",
+        "gate": {
+          "label": "gate",
+          "textLen": 96,
+          "head": "↩ سوق القافلة 🌴 0 تلاوة وأذكار العب واجمع حبّات التمر بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ ادخل",
+          "buttons": [
+            "↩",
+            "تلاوة وأذكار",
+            "ادخل"
+          ],
+          "gameCards": []
+        },
+        "market": {
+          "label": "market",
+          "textLen": 145,
+          "head": "↩ سوق القافلة 🌴 0 تلاوة وأذكار العب واجمع حبّات التمر ذاكرة السوق ألغاز القافلة حروف السوق سلة التمر الكشك السري ✦ مشت القافلة عبر ٠ من ٤ أكشاك",
+          "buttons": [
+            "↩",
+            "تلاوة وأذكار",
+            "ذاكرة السوق",
+            "ألغاز القافلة",
+            "حروف السوق",
+            "سلة التمر",
+            "الكشك السري ✦"
+          ],
+          "gameCards": []
+        },
+        "stallClicked": "ذاكرة السوق",
+        "game": {
+          "label": "game-open",
+          "textLen": 247,
+          "head": "↩ سوق القافلة 🌴 0 تلاوة وأذكار العب واجمع حبّات التمر ذاكرة السوق ألغاز القافلة حروف السوق سلة التمر الكشك السري ✦ مشت القافلة عبر ٠ من ٤ أكشاك ذاكرة السوق اقلب بطاقتين وابحث عن ا",
+          "buttons": [
+            "↩",
+            "تلاوة وأذكار",
+            "ذاكرة السوق",
+            "ألغاز القافلة",
+            "حروف السوق",
+            "سلة التمر",
+            "الكشك السري ✦",
+            "✦",
+            "✦",
+            "✦",
+            "✦",
+            "✦",
+            "✦",
+            "✦",
+            "✦",
+            "✦",
+            "✦",
+            "✦",
+            "✦",
+            "أغلق الكشك"
+          ],
+          "gameCards": [
+            {
+              "id": "memory",
+              "text": "ذاكرة السوق اقلب بطاقتين وابحث عن المتشابهتين. ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ طابقتَ 0 أزواج أغلق الكشك",
+              "buttons": 13
+            }
+          ]
+        }
+      },
+      {
+        "route": "/quran-kids",
+        "clicked": true,
+        "after": {
+          "textLen": 229,
+          "head": "↩ واحة الحروف 🌴 0 تلاوة وأذكار اقرأ وانمُ مع كل آية الفاتحة ٧ آيات العصر ٣ آيات الكوثر ٣ آيات الإخلاص ٤ آيات الفلق ٥ آيات الناس ٦ آيات خريطة تخطيطية للقراءة فق",
+          "buttons": [
+            "↩",
+            "تلاوة وأذكار"
+          ],
+          "canvas": 1
+        }
+      },
+      {
+        "route": "/values-kids",
+        "clicked": true,
+        "after": {
+          "textLen": 277,
+          "head": "↩ بستان الأخلاق 🌴 0 تلاوة وأذكار ازرع خلقًا جميلًا الصدق أقول الحق ولو كان صعبًا. الرحمة أرفق بالصغير والكبير. الشكر أشكر من أعطاني. الصبر أنتظر وأحاول من جديد",
+          "buttons": [
+            "↩",
+            "تلاوة وأذكار",
+            "الصدق أقول الحق ولو كان صع",
+            "الرحمة أرفق بالصغير والكبي",
+            "الشكر أشكر من أعطاني.",
+            "الصبر أنتظر وأحاول من جديد",
+            "الإحسان أتقن العمل وأجمّله",
+            "الأمانة أحفظ ما استؤمنت عل",
+            "بر الوالدين أرفق بأمي وأبي"
+          ],
+          "canvas": 1
+        }
+      },
+      {
+        "route": "/sounds-kids",
+        "clicked": true,
+        "after": {
+          "textLen": 68,
+          "head": "↩ سماء الأذكار 🌴 0 تلاوة وأذكار رتّل وأضئ النجوم أضاءت ٠ من ٣ نجوم",
+          "buttons": [
+            "↩",
+            "تلاوة وأذكار",
+            "نجمة ذكر — اضغط لتقرأه",
+            "نجمة ذكر — اضغط لتقرأه",
+            "نجمة ذكر — اضغط لتقرأه"
+          ],
+          "canvas": 1
+        }
+      },
+      {
+        "route": "/creative-kids",
+        "clicked": false,
+        "after": {
+          "textLen": 91,
+          "head": "↩ ورشة الزخرفة 🌴 0 تلاوة وأذكار ارسم وابنِ وزخرف بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ ادخل",
+          "buttons": [
+            "↩",
+            "تلاوة وأذكار",
+            "ادخل"
+          ],
+          "canvas": 1
+        }
+      },
+      {
+        "route": "/seerah-kids",
+        "clicked": false,
+        "after": {
+          "textLen": 70,
+          "head": "↩ المخطوطة المضيئة 🌴 0 تلاوة وأذكار رحلة في الأماكن والأحداث ﷺ ادخل",
+          "buttons": [
+            "↩",
+            "تلاوة وأذكار",
+            "ادخل"
+          ],
+          "canvas": 1
+        }
+      }
+    ],
+    "world": {
+      "mainTextLen": 15,
+      "bodyTextLen": 982,
+      "canvases": [],
+      "buttons": 0,
+      "links": [],
+      "scrollH": 900,
+      "errs": []
+    }
+  }
+}

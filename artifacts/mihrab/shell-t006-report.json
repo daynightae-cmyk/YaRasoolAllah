@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-24T11:41:19.282Z",
+  "viewports": [
+    {
+      "viewport": "1200",
+      "info": {
+        "platform": "desktop",
+        "railVisible": true,
+        "dockVisible": false,
+        "sidebarVisible": false,
+        "railItems": 18,
+        "dockItems": 7,
+        "docOverflow": false
+      },
+      "railNav": {
+        "path": "/mihrab",
+        "activeLabel": "محراب النور",
+        "wing": "mihrab"
+      },
+      "errors": []
+    },
+    {
+      "viewport": "1440",
+      "info": {
+        "platform": "touch",
+        "railVisible": false,
+        "dockVisible": false,
+        "sidebarVisible": true,
+        "railItems": 0,
+        "dockItems": 7,
+        "docOverflow": false
+      },
+      "railNav": null,
+      "errors": []
+    },
+    {
+      "viewport": "390",
+      "info": {
+        "platform": "touch",
+        "railVisible": false,
+        "dockVisible": true,
+        "sidebarVisible": false,
+        "railItems": 0,
+        "dockItems": 7,
+        "docOverflow": false
+      },
+      "railNav": null,
+      "errors": []
+    }
+  ]
+}

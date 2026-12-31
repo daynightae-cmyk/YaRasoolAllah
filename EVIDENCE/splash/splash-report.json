@@ -1,0 +1,1229 @@
+{
+  "capturedAt": "2026-12-24T01:02:26.377Z",
+  "runs": [
+    {
+      "name": "desktop-first",
+      "navAt": 2177,
+      "shots": [
+        {
+          "at": 300,
+          "elapsed": 2177,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-00300ms.png"
+        },
+        {
+          "at": 900,
+          "elapsed": 5146,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-00900ms.png"
+        },
+        {
+          "at": 1800,
+          "elapsed": 7151,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-01800ms.png"
+        },
+        {
+          "at": 3000,
+          "elapsed": 8319,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-03000ms.png"
+        },
+        {
+          "at": 4600,
+          "elapsed": 9161,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-04600ms.png"
+        },
+        {
+          "at": 5900,
+          "elapsed": 9897,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-05900ms.png"
+        },
+        {
+          "at": 7700,
+          "elapsed": 10400,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-07700ms.png"
+        },
+        {
+          "at": 9500,
+          "elapsed": 10926,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-09500ms.png"
+        },
+        {
+          "at": 12100,
+          "elapsed": 12110,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-12100ms.png"
+        },
+        {
+          "at": 13000,
+          "elapsed": 13001,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-13000ms.png"
+        },
+        {
+          "at": 14000,
+          "elapsed": 14005,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-first-14000ms.png"
+        }
+      ],
+      "states": [
+        {
+          "at": 300,
+          "elapsed": 2177,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "lamp",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 900,
+          "elapsed": 5146,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "arch",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 1800,
+          "elapsed": 7151,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "name",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 3000,
+          "elapsed": 8319,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "name",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 4600,
+          "elapsed": 9161,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "verse",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 5900,
+          "elapsed": 9897,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "verse",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 7700,
+          "elapsed": 10400,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "verse",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 9500,
+          "elapsed": 10926,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "salat",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 12100,
+          "elapsed": 12110,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "salat",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 13000,
+          "elapsed": 13001,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "salat",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 14000,
+          "elapsed": 14005,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "salat",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        }
+      ],
+      "goneAt": 15513,
+      "logs": [],
+      "finalState": {
+        "url": "/?ceremony=1",
+        "bodyText": "تخطَّ إلى المحتوى الرئيسي يا رسول الله ﷺ THE LIVING SEERAH أجنحة المؤسسة WINGS بوابة النور Gateway of Light محراب النور Mihrab of Light المكتبة Library السيرة النبوية Prophetic Biography دار الحديث Ha",
+        "splash": false,
+        "theme": "dark",
+        "dir": "rtl",
+        "loaderVisible": false
+      }
+    },
+    {
+      "name": "mobile-first",
+      "navAt": 722,
+      "shots": [
+        {
+          "at": 300,
+          "elapsed": 722,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-00300ms.png"
+        },
+        {
+          "at": 900,
+          "elapsed": 2272,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-00900ms.png"
+        },
+        {
+          "at": 1800,
+          "elapsed": 2509,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-01800ms.png"
+        },
+        {
+          "at": 3000,
+          "elapsed": 3011,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-03000ms.png"
+        },
+        {
+          "at": 4600,
+          "elapsed": 4623,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-04600ms.png"
+        },
+        {
+          "at": 5900,
+          "elapsed": 5955,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-05900ms.png"
+        },
+        {
+          "at": 7700,
+          "elapsed": 7734,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-07700ms.png"
+        },
+        {
+          "at": 9500,
+          "elapsed": 9503,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-09500ms.png"
+        },
+        {
+          "at": 12100,
+          "elapsed": 12103,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-12100ms.png"
+        },
+        {
+          "at": 13000,
+          "elapsed": 13038,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-13000ms.png"
+        },
+        {
+          "at": 14000,
+          "elapsed": 14029,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-first-14000ms.png"
+        }
+      ],
+      "states": [
+        {
+          "at": 300,
+          "elapsed": 722,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "night",
+            "visit": "first",
+            "ready": "false",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": {
+            "cls": "_loader_tw4vz_3 ",
+            "text": "محراب النور اكتمل النور 100٪"
+          },
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 900,
+          "elapsed": 2272,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "lamp",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 1800,
+          "elapsed": 2509,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "arch",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 3000,
+          "elapsed": 3011,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "arch",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 4600,
+          "elapsed": 4623,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "arch",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 5900,
+          "elapsed": 5955,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "mercy",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 7700,
+          "elapsed": 7734,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "name",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 9500,
+          "elapsed": 9503,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "verse",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 12100,
+          "elapsed": 12103,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "salat",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 13000,
+          "elapsed": 13038,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "salat",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 14000,
+          "elapsed": 14029,
+          "url": "/?ceremony=1",
+          "splash": null,
+          "dialogs": [],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        }
+      ],
+      "goneAt": 15292,
+      "logs": [],
+      "finalState": {
+        "url": "/?ceremony=1",
+        "bodyText": "تخطَّ إلى المحتوى الرئيسي ابحث في الأبواب، الكتب، الموضوعات... عربي | EN تبديل اللغة إلى الإنجليزية الدار الأجنحة اليوم سجلّي إضاءة الفجر الموسوعة الحية للسيرة النبوية يا رسول الله ﷺ YA RASOUL ALLAH ﷺ",
+        "splash": false,
+        "theme": "dark",
+        "dir": "rtl",
+        "loaderVisible": false
+      }
+    },
+    {
+      "name": "desktop-returning",
+      "navAt": 1148,
+      "shots": [
+        {
+          "at": 300,
+          "elapsed": 1148,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-00300ms.png"
+        },
+        {
+          "at": 800,
+          "elapsed": 4071,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-00800ms.png"
+        },
+        {
+          "at": 1600,
+          "elapsed": 6185,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-01600ms.png"
+        },
+        {
+          "at": 2100,
+          "elapsed": 7479,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-02100ms.png"
+        },
+        {
+          "at": 2600,
+          "elapsed": 8351,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-02600ms.png"
+        },
+        {
+          "at": 3400,
+          "elapsed": 10381,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-03400ms.png"
+        },
+        {
+          "at": 4200,
+          "elapsed": 12505,
+          "file": "D:/Temp/opencode/yra-audit/splash/desktop-returning-04200ms.png"
+        }
+      ],
+      "states": [
+        {
+          "at": 300,
+          "elapsed": 1148,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "night",
+            "visit": "return",
+            "ready": "false",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": {
+            "cls": "_loader_tw4vz_3 _opening_tw4vz_17",
+            "text": "محراب النور اكتمل النور 100٪"
+          },
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 800,
+          "elapsed": 4071,
+          "url": "/?ceremony=1",
+          "splash": {
+            "phase": "name",
+            "visit": "return",
+            "ready": "true",
+            "rect": {
+              "w": 1440,
+              "h": 900
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 1600,
+          "elapsed": 6185,
+          "url": "/?ceremony=1",
+          "splash": null,
+          "dialogs": [],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 2100,
+          "elapsed": 7479,
+          "url": "/?ceremony=1",
+          "splash": null,
+          "dialogs": [],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 2600,
+          "elapsed": 8351,
+          "url": "/?ceremony=1",
+          "splash": null,
+          "dialogs": [],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 3400,
+          "elapsed": 10381,
+          "url": "/?ceremony=1",
+          "splash": null,
+          "dialogs": [],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 4200,
+          "elapsed": 12505,
+          "url": "/?ceremony=1",
+          "splash": null,
+          "dialogs": [],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        }
+      ],
+      "goneAt": 14463,
+      "logs": [],
+      "finalState": {
+        "url": "/?ceremony=1",
+        "bodyText": "تخطَّ إلى المحتوى الرئيسي يا رسول الله ﷺ THE LIVING SEERAH أجنحة المؤسسة WINGS بوابة النور Gateway of Light محراب النور Mihrab of Light المكتبة Library السيرة النبوية Prophetic Biography دار الحديث Ha",
+        "splash": false,
+        "theme": "dark",
+        "dir": "rtl",
+        "loaderVisible": false
+      }
+    },
+    {
+      "name": "mobile-clean-first",
+      "navAt": 2781,
+      "shots": [
+        {
+          "at": 300,
+          "elapsed": 2781,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-00300ms.png"
+        },
+        {
+          "at": 1200,
+          "elapsed": 3109,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-01200ms.png"
+        },
+        {
+          "at": 3000,
+          "elapsed": 3455,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-03000ms.png"
+        },
+        {
+          "at": 6000,
+          "elapsed": 6045,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-06000ms.png"
+        },
+        {
+          "at": 9000,
+          "elapsed": 9011,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-09000ms.png"
+        },
+        {
+          "at": 12500,
+          "elapsed": 12677,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-12500ms.png"
+        },
+        {
+          "at": 14000,
+          "elapsed": 14026,
+          "file": "D:/Temp/opencode/yra-audit/splash/mobile-clean-first-14000ms.png"
+        }
+      ],
+      "states": [
+        {
+          "at": 300,
+          "elapsed": 2781,
+          "url": "/",
+          "splash": {
+            "phase": "lamp",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 1200,
+          "elapsed": 3109,
+          "url": "/",
+          "splash": {
+            "phase": "lamp",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 3000,
+          "elapsed": 3455,
+          "url": "/",
+          "splash": {
+            "phase": "arch",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 6000,
+          "elapsed": 6045,
+          "url": "/",
+          "splash": {
+            "phase": "mercy",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 9000,
+          "elapsed": 9011,
+          "url": "/",
+          "splash": {
+            "phase": "name",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 12500,
+          "elapsed": 12677,
+          "url": "/",
+          "splash": {
+            "phase": "salat",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        },
+        {
+          "at": 14000,
+          "elapsed": 14026,
+          "url": "/",
+          "splash": {
+            "phase": "salat",
+            "visit": "first",
+            "ready": "true",
+            "rect": {
+              "w": 390,
+              "h": 844
+            },
+            "zIndex": "400",
+            "display": "grid",
+            "opacity": "1",
+            "clipPath": "none",
+            "bodyText": "مُحمَّدٌ رسولُ الله ﷺ ﴿ وَما أَرسَلنٰكَ إِلّا رَحمَةً لِلعٰلَمينَ ﴾ سورة الأنبياء، الآية ١٠٧ اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَيْهِ تخطَّ"
+          },
+          "dialogs": [
+            {
+              "label": "افتتاحية يا رسول الله صلى الله عليه وسلم",
+              "cls": "_splash_1am92_6",
+              "visible": true
+            }
+          ],
+          "loaderLike": null,
+          "htmlOverflow": "clip visible",
+          "bodyOverflow": "hidden auto",
+          "activeEl": "BODY:تخطَّ إلى المحتوى الرئيسييا رس"
+        }
+      ],
+      "goneAt": 16409,
+      "logs": [],
+      "finalState": {
+        "url": "/",
+        "bodyText": "تخطَّ إلى المحتوى الرئيسي ابحث في الأبواب، الكتب، الموضوعات... عربي | EN تبديل اللغة إلى الإنجليزية الدار الأجنحة اليوم سجلّي إضاءة الفجر الموسوعة الحية للسيرة النبوية يا رسول الله ﷺ YA RASOUL ALLAH ﷺ",
+        "splash": false,
+        "theme": "dark",
+        "dir": "rtl",
+        "loaderVisible": false
+      }
+    }
+  ]
+}

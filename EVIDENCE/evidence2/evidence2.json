@@ -1,0 +1,640 @@
+{
+  "at": "2026-12-24T01:11:28.905Z",
+  "probes": [
+    {
+      "test": "fortress-desktop",
+      "loaded": true,
+      "elapsed": 1274,
+      "h1": "قلاع السور",
+      "textLen": 2093,
+      "textHead": "قلاع السور اختر سورة لتبدأ رحلتك في حفظها 1 الفاتحة 7 آيات 2 البقرة 286 آيات 3 آل عمران 200 آيات 4 النساء 176 آيات 5 المائدة 120 آيات 6 الأنعام 165 آيات 7 الأعراف 206 آيات 8 الأنفال 75 آيات 9 التوبة 129 آيات 10 يونس 109 آيات 11 هود 123 آيات 12 يوسف 111 آيات 13 الرعد 43 آيات 14 إبراهيم 52 آيات 15 الح",
+      "buttons": 3,
+      "links": [],
+      "scrollH": 4124,
+      "errs": []
+    },
+    {
+      "test": "mobile",
+      "route": "/",
+      "url": "/",
+      "textLen": 397,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTapTargets": 9
+    },
+    {
+      "test": "mobile",
+      "route": "/mihrab",
+      "url": "/mihrab",
+      "textLen": 10603,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTapTargets": 9
+    },
+    {
+      "test": "mobile",
+      "route": "/mihrab/hifz",
+      "url": "/mihrab/hifz",
+      "textLen": 1857,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTapTargets": 8
+    },
+    {
+      "test": "mobile",
+      "route": "/mihrab/fortress",
+      "url": "/mihrab/fortress",
+      "textLen": 2093,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTapTargets": 7
+    },
+    {
+      "test": "mobile",
+      "route": "/daily",
+      "url": "/daily",
+      "textLen": 3271,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTapTargets": 16
+    },
+    {
+      "test": "mobile",
+      "route": "/kids",
+      "url": "/kids",
+      "textLen": 605,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTapTargets": 12
+    },
+    {
+      "test": "mobile",
+      "route": "/games-kids",
+      "url": "/games-kids",
+      "textLen": 83,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTapTargets": 7
+    },
+    {
+      "test": "mobile",
+      "route": "/seerah-kids",
+      "url": "/seerah-kids",
+      "textLen": 57,
+      "scrollW": 390,
+      "clientW": 390,
+      "smallTapTargets": 7
+    },
+    {
+      "test": "seerah-default-url",
+      "url": "http://127.0.0.1:3039/seerah?chapter=hijra-to-madinah&event=hijra-start",
+      "headings": [
+        "السيرة النبوية",
+        "مسار الرحلة",
+        "الهجرة إلى المدينة",
+        "أبواب أخرى من السيرة"
+      ]
+    }
+  ],
+  "missingLinks": [
+    {
+      "path": "/mihrab/hifz/castles",
+      "url": "/mihrab/hifz/castles",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/hifz/atlas",
+      "url": "/mihrab/hifz/atlas",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/hifz/tajweed",
+      "url": "/mihrab/hifz/tajweed",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/hifz/meaning",
+      "url": "/mihrab/hifz/meaning",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/hifz/khatma",
+      "url": "/mihrab/hifz/khatma",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/hifz/circle",
+      "url": "/mihrab/hifz/circle",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/fortress/shield",
+      "url": "/mihrab/fortress/shield",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/fortress/ruqyah",
+      "url": "/mihrab/fortress/ruqyah",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/fortress/night",
+      "url": "/mihrab/fortress/night",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/service/times",
+      "url": "/mihrab/service/times",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/service/prayer",
+      "url": "/mihrab/service/prayer",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/service/calendar",
+      "url": "/mihrab/service/calendar",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/service/zakat",
+      "url": "/mihrab/service/zakat",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/service/library",
+      "url": "/mihrab/service/library",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/service/accessibility",
+      "url": "/mihrab/service/accessibility",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/service/begin",
+      "url": "/mihrab/service/begin",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    },
+    {
+      "path": "/mihrab/service/cards",
+      "url": "/mihrab/service/cards",
+      "h1": "ضلّت القافلة الطريق",
+      "text": "تخطَّ إلى المحتوى الرئيسي بوابة النور ضلّت القافلة الطريق المسار الذي سلكته لا يقود إلى باب من أبواب الصرح. ربما تغيّر الدرب أو كُتب العنوان بغير قصد؛ البوصلة م",
+      "hasMain": true
+    }
+  ],
+  "fullshots": [
+    {
+      "route": "/",
+      "url": "/",
+      "h1": "يا رسول الله ﷺ",
+      "textLen": 2084,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 900,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-home.png",
+      "errs": []
+    },
+    {
+      "route": "/mihrab",
+      "url": "/mihrab",
+      "h1": "محراب النور",
+      "textLen": 10603,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 2757,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-mihrab.png",
+      "errs": []
+    },
+    {
+      "route": "/mihrab/hifz",
+      "url": "/mihrab/hifz",
+      "h1": "محراب الحفظ",
+      "textLen": 1857,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 1396,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-mihrab_hifz.png",
+      "errs": []
+    },
+    {
+      "route": "/mihrab/hifz/river",
+      "url": "/mihrab/hifz/river",
+      "h1": "نهر التكرار",
+      "textLen": 1267,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 1942,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-mihrab_hifz_river.png",
+      "errs": [
+        "Warning: You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set either `onChange` or `readOnly`.%s \n    at select\n    "
+      ]
+    },
+    {
+      "route": "/daily",
+      "url": "/daily",
+      "h1": "الهداية اليومية والعبادة",
+      "textLen": 3271,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 1281,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-daily.png",
+      "errs": []
+    },
+    {
+      "route": "/seerah",
+      "url": "/seerah?chapter=hijra-to-madinah&event=hijra-start",
+      "h1": "السيرة النبوية",
+      "textLen": 3716,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 937,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-seerah.png",
+      "errs": []
+    },
+    {
+      "route": "/seerah/database",
+      "url": "/seerah/database",
+      "h1": "قاعدة السيرة الزمنية",
+      "textLen": 8965,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 2173,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-seerah_database.png",
+      "errs": []
+    },
+    {
+      "route": "/seerah/world",
+      "url": "/seerah/world",
+      "h1": "",
+      "textLen": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 1006,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-seerah_world.png",
+      "errs": [
+        "SHOT TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting f"
+      ]
+    },
+    {
+      "route": "/seerah/universe",
+      "url": "/seerah/world",
+      "h1": "",
+      "textLen": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 1006,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-seerah_universe.png",
+      "errs": []
+    },
+    {
+      "route": "/seerah/terrain",
+      "url": "/seerah/terrain",
+      "h1": "غزوة أحد",
+      "textLen": 697,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 1006,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-seerah_terrain.png",
+      "errs": []
+    },
+    {
+      "route": "/kids",
+      "url": "/kids",
+      "h1": "عالم الأطفال الإسلامي - واحة تعلّم القرآن والسيرة والقيم",
+      "textLen": 705,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 937,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-kids.png",
+      "errs": []
+    },
+    {
+      "route": "/kids/library",
+      "url": "/kids/library",
+      "h1": "اثنتا عشرة بوابة حول شجرة واحدة",
+      "textLen": 5136,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 3283,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-kids_library.png",
+      "errs": []
+    },
+    {
+      "route": "/quran-kids",
+      "url": "/quran-kids",
+      "h1": "واحة الحروف",
+      "textLen": 94,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 938,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-quran-kids.png",
+      "errs": []
+    },
+    {
+      "route": "/prophets-kids",
+      "url": "/prophets-kids",
+      "h1": "خزانة الحكايات",
+      "textLen": 233,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 938,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-prophets-kids.png",
+      "errs": []
+    },
+    {
+      "route": "/seerah-kids",
+      "url": "/seerah-kids",
+      "h1": "المخطوطة المضيئة",
+      "textLen": 70,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 938,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-seerah-kids.png",
+      "errs": []
+    },
+    {
+      "route": "/games-kids",
+      "url": "/games-kids",
+      "h1": "سوق القافلة",
+      "textLen": 96,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 938,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-games-kids.png",
+      "errs": []
+    },
+    {
+      "route": "/creative-kids",
+      "url": "/creative-kids",
+      "h1": "ورشة الزخرفة",
+      "textLen": 91,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 938,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-creative-kids.png",
+      "errs": []
+    },
+    {
+      "route": "/values-kids",
+      "url": "/values-kids",
+      "h1": "",
+      "textLen": 15,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 900,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-values-kids.png",
+      "errs": []
+    },
+    {
+      "route": "/sounds-kids",
+      "url": "/sounds-kids",
+      "h1": "",
+      "textLen": 15,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 900,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-sounds-kids.png",
+      "errs": []
+    },
+    {
+      "route": "/rewards-kids",
+      "url": "/rewards-kids",
+      "h1": "درب الإنجاز",
+      "textLen": 405,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 1367,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-rewards-kids.png",
+      "errs": []
+    },
+    {
+      "route": "/quran",
+      "url": "/quran",
+      "h1": "",
+      "textLen": 15,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 900,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-quran.png",
+      "errs": []
+    },
+    {
+      "route": "/quran-audio",
+      "url": "/quran-audio",
+      "h1": "عالم من التلاوة والصوت",
+      "textLen": 13949,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 2502,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-quran-audio.png",
+      "errs": []
+    },
+    {
+      "route": "/sunnah",
+      "url": "/sunnah",
+      "h1": "",
+      "textLen": 15,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 900,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-sunnah.png",
+      "errs": []
+    },
+    {
+      "route": "/library",
+      "url": "/library",
+      "h1": "",
+      "textLen": 15,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 900,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-library.png",
+      "errs": []
+    },
+    {
+      "route": "/atlas",
+      "url": "/atlas",
+      "h1": "",
+      "textLen": 15,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 900,
+      "sidebarScrollH": {
+        "sh": 900,
+        "ch": 900,
+        "overflowY": "auto"
+      },
+      "file": "D:/Temp/opencode/yra-audit/evidence2/full-atlas.png",
+      "errs": []
+    }
+  ],
+  "console": [
+    {
+      "route": "/mihrab/hifz/river",
+      "errs": [
+        "Warning: You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set either `onChange` or `readOnly`.%s \n    at select\n    "
+      ]
+    },
+    {
+      "route": "/seerah/world",
+      "errs": [
+        "SHOT TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting f"
+      ]
+    }
+  ]
+}

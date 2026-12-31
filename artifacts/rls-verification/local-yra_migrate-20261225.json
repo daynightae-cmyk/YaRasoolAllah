@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-25T02:11:06.448Z",
+  "host": "127.0.0.1",
+  "database": "yra_migrate",
+  "status": "failed",
+  "checks": [
+    {
+      "name": "all public tables have RLS enabled",
+      "ok": true,
+      "detail": "27/27"
+    },
+    {
+      "name": "no permissive policies exist (explicit deny-all)",
+      "ok": false,
+      "detail": "policies=8"
+    },
+    {
+      "name": "anon/authenticated cannot read identity or personal state",
+      "ok": true,
+      "detail": "{\"anon_users_select\":false,\"anon_users_insert\":false,\"anon_users_update\":false,\"anon_users_delete\":false,\"auth_users_select\":false,\"auth_progress_select\":false,\"anon_reviews_select\":false,\"anon_migrations_select\":false}"
+    },
+    {
+      "name": "anon cannot write identity rows",
+      "ok": true,
+      "detail": "insert=false update=false delete=false"
+    },
+    {
+      "name": "anon cannot write public content",
+      "ok": true,
+      "detail": "5/5"
+    },
+    {
+      "name": "owner connection reads the seeded content",
+      "ok": true,
+      "detail": "role=yra_test surahs=0"
+    },
+    {
+      "name": "SET ROLE anon cannot read users",
+      "ok": true,
+      "detail": "42501"
+    },
+    {
+      "name": "SET ROLE anon cannot insert users",
+      "ok": true,
+      "detail": "42501"
+    }
+  ]
+}

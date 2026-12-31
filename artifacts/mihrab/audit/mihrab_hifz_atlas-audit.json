@@ -1,0 +1,114 @@
+{
+  "at": "2026-12-25T05:12:19.573Z",
+  "base": "http://127.0.0.1:3039",
+  "route": "/mihrab/hifz/atlas",
+  "branch": "mihrab_hifz_atlas",
+  "viewports": [
+    {
+      "viewport": "1672",
+      "pass": true,
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941
+        },
+        "horizontalOverflow": false,
+        "smallTargets": 0,
+        "smallTargetsSample": [],
+        "tinyTextCount": 0,
+        "tinyTextSample": [],
+        "h1": [
+          "أطلس المتشابهات"
+        ],
+        "pageTitle": "يا رسول الله ﷺ",
+        "documentDirection": "rtl"
+      },
+      "errors": []
+    },
+    {
+      "viewport": "1280",
+      "pass": true,
+      "metrics": {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "horizontalOverflow": false,
+        "smallTargets": 0,
+        "smallTargetsSample": [],
+        "tinyTextCount": 0,
+        "tinyTextSample": [],
+        "h1": [
+          "أطلس المتشابهات"
+        ],
+        "pageTitle": "يا رسول الله ﷺ",
+        "documentDirection": "rtl"
+      },
+      "errors": []
+    },
+    {
+      "viewport": "1200",
+      "pass": true,
+      "metrics": {
+        "viewport": {
+          "width": 1200,
+          "height": 800
+        },
+        "horizontalOverflow": false,
+        "smallTargets": 0,
+        "smallTargetsSample": [],
+        "tinyTextCount": 0,
+        "tinyTextSample": [],
+        "h1": [
+          "أطلس المتشابهات"
+        ],
+        "pageTitle": "يا رسول الله ﷺ",
+        "documentDirection": "rtl"
+      },
+      "errors": []
+    },
+    {
+      "viewport": "768",
+      "pass": true,
+      "metrics": {
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "horizontalOverflow": false,
+        "smallTargets": 0,
+        "smallTargetsSample": [],
+        "tinyTextCount": 0,
+        "tinyTextSample": [],
+        "h1": [
+          "أطلس المتشابهات"
+        ],
+        "pageTitle": "يا رسول الله ﷺ",
+        "documentDirection": "rtl"
+      },
+      "errors": []
+    },
+    {
+      "viewport": "390",
+      "pass": true,
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false,
+        "smallTargets": 0,
+        "smallTargetsSample": [],
+        "tinyTextCount": 0,
+        "tinyTextSample": [],
+        "h1": [
+          "أطلس المتشابهات"
+        ],
+        "pageTitle": "يا رسول الله ﷺ",
+        "documentDirection": "rtl"
+      },
+      "errors": []
+    }
+  ],
+  "ok": true
+}
