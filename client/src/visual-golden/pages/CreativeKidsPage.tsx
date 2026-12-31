@@ -51,7 +51,7 @@ export default function CreativeKidsPage() {
               world="creative"
               interactive
               onPick={(id) => {
-                if (id === "tile") setColoringOpen(true);
+                if (id === "tile-colored") award("creative", "creation.saved", "tile:colored");
               }}
             />
           </div>

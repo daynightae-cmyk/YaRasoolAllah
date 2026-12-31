@@ -87,7 +87,9 @@ export function KidsWorld3D({ world, className, interactive = false, onPick }: K
       if (rect.width === 0 || rect.height === 0) return;
       const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
-      const hit = handle.pick(nx, ny);
+      // A tap runs the in-scene mini-game action (colour a ring / collect a
+      // date) and hands the page the id it should react to.
+      const hit = handle.click(nx, ny);
       if (hit) onPickRef.current?.(hit);
     };
 

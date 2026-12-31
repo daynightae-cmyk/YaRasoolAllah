@@ -93,8 +93,10 @@ function starShape(outer: number, inner: number): THREE.ShapeGeometry {
 
 export interface KidsWorldHandle extends ThreeSceneHandle {
   setPointer(x: number, y: number): void;
-  /** Raycast a station at NDC coordinates; returns its id or null. */
+  /** Pure raycast (hover): the station under NDC coordinates, no side effects. */
   pick(x: number, y: number): string | null;
+  /** Tap/click: runs the in-scene mini-game action and returns the page id. */
+  click(x: number, y: number): string | null;
   /** Highlight (hover) one station by id. */
   setHover(id: string | null): void;
 }
@@ -146,6 +148,9 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
     pickables.push({ id, object, baseScale: object.scale.x || 1, hover: 0 });
     return object;
   };
+  // Optional in-scene mini-game click handler: receives the clicked station id
+  // and returns the id the page should receive (or null to swallow the click).
+  let clickHandler: ((id: string) => string | null) | null = null;
 
   /** A soft radial glow sprite (canvas texture, no external asset). */
   function glowSprite(color: number, scale: number, opacity = 0.9): THREE.Sprite {
@@ -489,6 +494,49 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
       world3d.add(stall);
       addPickable(stallIds[i], stall);
     }
+
+    // Deep 3D mini-game: five glowing date seeds hover over the plaza. Tapping
+    // them collects each one; collecting all five opens the date-counting stall.
+    const dateSpots: Array<[number, number, number]> = [
+      [-2.1, 1.1, 1.6],
+      [0.2, 1.45, 2.05],
+      [2.3, 1.05, 1.4],
+      [-1.2, 1.9, 0.6],
+      [1.4, 1.85, 0.8],
+    ];
+    const dateMat = track(
+      new THREE.MeshStandardMaterial({
+        color: 0xffb347,
+        emissive: 0xff8a3c,
+        emissiveIntensity: 0.9,
+        roughness: 0.35,
+      }),
+    );
+    dateSpots.forEach((pos, i) => {
+      const dateGroup = new THREE.Group();
+      const seed = new THREE.Mesh(track(new THREE.SphereGeometry(0.17, 16, 12)), dateMat);
+      dateGroup.add(seed);
+      const halo = glowSprite(0xffc46b, 0.95, 0.6);
+      dateGroup.add(halo);
+      dateGroup.position.set(pos[0], pos[1], pos[2]);
+      world3d.add(dateGroup);
+      addPickable(`date-${i + 1}`, dateGroup);
+      animate.push((t) => {
+        dateGroup.position.y = pos[1] + Math.sin(t * 1.6 + i) * 0.1;
+      });
+    });
+    let collectedDates = 0;
+    clickHandler = (id) => {
+      if (!id.startsWith("date-")) return id;
+      const index = pickables.findIndex((p) => p.id === id);
+      if (index < 0) return null;
+      const [picked] = pickables.splice(index, 1);
+      picked.object.visible = false;
+      collectedDates += 1;
+      if (collectedDates >= 5) return "dates";
+      return null;
+    };
+
     const dust = particles(50, 59, 0xffe2a8, 0.045, [11, 4, 9]);
     dust.position.y = 0.5;
     world3d.add(dust);
@@ -506,30 +554,55 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
     table.position.y = 0.09;
     world3d.add(table);
     const tile = new THREE.Group();
-    const outer = new THREE.Mesh(
-      track(starShape(1.25, 1.25 * 0.765)),
-      track(new THREE.MeshStandardMaterial({ color: 0x6b49c0, roughness: 0.4, metalness: 0.25, side: THREE.DoubleSide })),
+    const outerMat = track(
+      new THREE.MeshStandardMaterial({ color: 0x6b49c0, roughness: 0.4, metalness: 0.25, side: THREE.DoubleSide }),
     );
-    outer.rotation.x = -Math.PI / 2;
+    const outer = new THREE.Mesh(track(starShape(0.95, 0.95 * 0.765)), outerMat);
+    outer.rotation.x = -0.5;
+    outer.position.set(-1.55, 0, 0);
     tile.add(outer);
-    const inner = new THREE.Mesh(
-      track(starShape(0.78, 0.78 * 0.765)),
-      track(new THREE.MeshStandardMaterial({ color: 0xf2c14e, roughness: 0.35, metalness: 0.55, side: THREE.DoubleSide })),
+    const innerMat = track(
+      new THREE.MeshStandardMaterial({ color: 0xf2c14e, roughness: 0.35, metalness: 0.55, side: THREE.DoubleSide }),
     );
-    inner.rotation.x = -Math.PI / 2;
-    inner.position.y = 0.03;
+    const inner = new THREE.Mesh(track(starShape(0.8, 0.8 * 0.765)), innerMat);
+    inner.rotation.x = -0.5;
+    inner.position.set(0, 0.08, 0.06);
     tile.add(inner);
-    const jewel = new THREE.Mesh(
-      track(starShape(0.38, 0.38 * 0.765)),
-      track(new THREE.MeshStandardMaterial({ color: 0x2f8f83, roughness: 0.35, metalness: 0.45, side: THREE.DoubleSide })),
+    const jewelMat = track(
+      new THREE.MeshStandardMaterial({ color: 0x2f8f83, roughness: 0.35, metalness: 0.45, side: THREE.DoubleSide }),
     );
-    jewel.rotation.x = -Math.PI / 2;
-    jewel.position.y = 0.06;
+    const jewel = new THREE.Mesh(track(starShape(0.68, 0.68 * 0.765)), jewelMat);
+    jewel.rotation.x = -0.5;
+    jewel.position.set(1.55, 0.16, 0.12);
     tile.add(jewel);
-    tile.position.y = 0.35;
+    // Three separate ornamental tiles float in a row in front of the child.
+    tile.position.set(0, 1.3, 1.5);
     world3d.add(tile);
-    // Clicking the girih tile opens the colouring studio.
-    addPickable("tile", tile);
+
+    // Direct colouring on the 3D tile: tap a ring to cycle its colour; once
+    // all three rings are coloured the studio celebrates (id "tile-colored").
+    const ringPalette = [0x6b49c0, 0xf2c14e, 0x2f8f83, 0xe86a8a, 0x8a5fc0, 0x4fb3d9, 0xff9f43];
+    const ringIds = ["ring-outer", "ring-inner", "ring-core"];
+    const ringMats = [outerMat, innerMat, jewelMat];
+    const ringIdx = [0, 0, 0];
+    const coloured = new Set<number>();
+    let tileAnnounced = false;
+    addPickable("ring-outer", outer);
+    addPickable("ring-inner", inner);
+    addPickable("ring-core", jewel);
+    clickHandler = (id) => {
+      const ring = ringIds.indexOf(id);
+      if (ring < 0) return id;
+      ringIdx[ring] = (ringIdx[ring] + 1) % ringPalette.length;
+      ringMats[ring].color.setHex(ringPalette[ringIdx[ring]]);
+      coloured.add(ring);
+      context.host.dataset.kidsColoured = String(coloured.size);
+      if (coloured.size === 3 && !tileAnnounced) {
+        tileAnnounced = true;
+        return "tile-colored";
+      }
+      return null;
+    };
     // A floating ring of small ornaments (children's colour tiles).
     const colors = [0xf2c14e, 0x2f8f83, 0xd8ccf2, 0x6b49c0, 0xe86a8a];
     for (let i = 0; i < 12; i += 1) {
@@ -546,7 +619,14 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
     sparkle.position.y = 0.4;
     world3d.add(sparkle);
     animate.push((t) => {
-      tile.rotation.y = t * 0.35;
+      // Each tile sways on its own axis (the row itself stays put so every
+      // tile is an easy, steady target for a child's tap).
+      outer.rotation.y = Math.sin(t * 0.8) * 0.3;
+      inner.rotation.y = Math.sin(t * 0.8 + 1.2) * 0.3;
+      jewel.rotation.y = Math.sin(t * 0.8 + 2.4) * 0.3;
+      outer.position.y = Math.sin(t * 1.3) * 0.06;
+      inner.position.y = 0.08 + Math.sin(t * 1.3 + 1) * 0.06;
+      jewel.position.y = 0.16 + Math.sin(t * 1.3 + 2) * 0.06;
       sparkle.rotation.y = -t * 0.05;
     });
   }
@@ -753,10 +833,21 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
     if (hits.length === 0) return null;
     let node: THREE.Object3D | null = hits[0].object;
     while (node) {
-      if (typeof node.userData.kidsPick === "string") return node.userData.kidsPick as string;
+      if (typeof node.userData.kidsPick === "string") {
+        return node.userData.kidsPick as string;
+      }
       node = node.parent;
     }
     return null;
+  };
+
+  // A tap/click runs the in-scene mini-game action (colour a ring, collect a
+  // date) and returns the id the page should react to (or null to swallow it).
+  const click = (x: number, y: number): string | null => {
+    const id = pick(x, y);
+    if (!id) return null;
+    context.host.dataset.kidsLastPick = id;
+    return clickHandler ? clickHandler(id) : id;
   };
 
   const frame = (delta: number, t: number) => {
@@ -796,6 +887,7 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
     resize,
     dispose,
     pick,
+    click,
     setHover(id: string | null) {
       hoveredId = id;
     },
