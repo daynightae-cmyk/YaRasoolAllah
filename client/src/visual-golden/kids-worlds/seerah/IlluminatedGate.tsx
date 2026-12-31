@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 import { useReducedMotion } from "../core/useReducedMotion";
 import { useKidsText } from "../core/i18n";
 import { getSalawatText } from "./seerah-kids.data";
+import { KidsWorld3D } from "../three/KidsWorld3D";
 
 const WORD_MS = 700;
 
@@ -47,6 +48,7 @@ export function IlluminatedGate({ onEnter }: IlluminatedGateProps) {
       aria-label={t("seerah.gateAria")}
       data-kids-seerah-gate="true"
     >
+      <KidsWorld3D world="seerah" />
       <MuqarnasFrame />
       <div className="kw-seerah-gate-inner">
         <p className="kw-seerah-gate-phrase" dir="rtl" lang="ar">

@@ -8,6 +8,7 @@
 import { useKidsText } from "../core/i18n";
 import { getGatePhrase } from "./sounds-kids.data";
 import styles from "./sounds.module.css";
+import { KidsWorld3D } from "../three/KidsWorld3D";
 
 export interface DomeGateProps {
   onEnter: () => void;
@@ -22,6 +23,7 @@ export function DomeGate({ onEnter }: DomeGateProps) {
       aria-label={t("sounds.gateAria")}
       data-kids-sounds-gate="true"
     >
+      <KidsWorld3D world="sounds" />
       <div className={styles["kw-sounds-gate-sky"]} aria-hidden="true">
         <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMax meet" focusable="false">
           {Array.from({ length: 26 }, (_, i) => (

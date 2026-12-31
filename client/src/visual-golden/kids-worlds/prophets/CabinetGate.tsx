@@ -11,6 +11,7 @@
 import { useKidsText } from "../core/i18n";
 import { getGatePhrase } from "./prophets-kids.data";
 import styles from "./prophets.module.css";
+import { KidsWorld3D } from "../three/KidsWorld3D";
 
 export interface CabinetGateProps {
   onEnter: () => void;
@@ -26,6 +27,7 @@ export function CabinetGate({ onEnter }: CabinetGateProps) {
       aria-label={t("prophets.gateAria")}
       data-kids-prophets-gate="true"
     >
+      <KidsWorld3D world="prophets" />
       <CabinetDoors />
       <div className={styles["kw-prophets-gate-inner"]}>
         {phrase ? (

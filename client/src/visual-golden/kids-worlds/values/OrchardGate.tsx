@@ -9,6 +9,7 @@ import { useKidsText } from "../core/i18n";
 import { getGatePhrase } from "./values-kids.data";
 import styles from "./values.module.css";
 import { OrchardSun } from "./Orchard";
+import { KidsWorld3D } from "../three/KidsWorld3D";
 
 export interface OrchardGateProps {
   onEnter: () => void;
@@ -23,6 +24,7 @@ export function OrchardGate({ onEnter }: OrchardGateProps) {
       aria-label={t("values.gateAria")}
       data-kids-values-gate="true"
     >
+      <KidsWorld3D world="values" />
       <div className={styles["kw-values-gate-scene"]} aria-hidden="true">
         <OrchardSun />
         <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMax meet" focusable="false">

@@ -62,3 +62,37 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- Genuine 3D world stage (KidsWorld3D) ------------------------------ */
+[data-kids-quran-gate],
+[data-kids-prophets-gate],
+[data-kids-seerah-gate],
+[data-kids-games-gate],
+[data-kids-creative-gate],
+[data-kids-values-gate],
+[data-kids-sounds-gate],
+[data-kids-world-stage] {
+  position: relative;
+  isolation: isolate;
+}
+
+.kw-kids-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.kw-kids-3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+[data-kids-world-stage] > :not(.kw-kids-3d) {
+  position: relative;
+  z-index: 1;
+}
+

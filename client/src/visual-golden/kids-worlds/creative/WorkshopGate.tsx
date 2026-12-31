@@ -7,6 +7,7 @@
 import { useKidsText } from "../core/i18n";
 import { UTHMANI_VERSES } from "@/data/quranCorpus";
 import styles from "./creative.module.css";
+import { KidsWorld3D } from "../three/KidsWorld3D";
 
 export interface WorkshopGateProps {
   onEnter: () => void;
@@ -21,6 +22,7 @@ export function WorkshopGate({ onEnter }: WorkshopGateProps) {
       aria-label={t("creative.gateAria")}
       data-kids-creative-gate="true"
     >
+      <KidsWorld3D world="creative" />
       <div className={styles["kw-creative-gate-stars"]} aria-hidden="true">
         <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMax meet" focusable="false">
           <path d="M60 300 L60 120 M540 300 L540 120" stroke="var(--w-ink, #2A1F4A)" strokeWidth="8" strokeLinecap="round" />

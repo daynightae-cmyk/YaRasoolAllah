@@ -15,6 +15,7 @@
  */
 import { useEffect } from "react";
 import { WorldShell } from "@/visual-golden/kids-worlds/core";
+import { KidsWorld3D } from "@/visual-golden/kids-worlds/three/KidsWorld3D";
 import {
   progressStore,
   useKidsProgress,
@@ -44,7 +45,8 @@ export default function RewardsKidsPage() {
 
   return (
     <WorldShell id="rewards" subtitle={pick(world.tagline, world.taglineEn)}>
-      <section aria-label={t("rewards.trailAria")} data-visual="rewards-kids-trail">
+      <section aria-label={t("rewards.trailAria")} data-visual="rewards-kids-trail" data-kids-world-stage="rewards">
+        <KidsWorld3D world="rewards" />
         <TrailPath trail={trail} now={now} />
         <div className={styles["kw-rewards-badges"]} data-kids-rewards-badges="true">
           <h2 className={styles["kw-rewards-badges-title"]}>{t("rewards.badgesTitle")}</h2>

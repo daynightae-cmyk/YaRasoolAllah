@@ -13,6 +13,7 @@
 import { useKidsText } from "../core/i18n";
 import { getGatePhrase } from "./quran-kids.data";
 import styles from "./quran.module.css";
+import { KidsWorld3D } from "../three/KidsWorld3D";
 
 export interface GardenGateProps {
   onEnter: () => void;
@@ -28,6 +29,7 @@ export function GardenGate({ onEnter }: GardenGateProps) {
       aria-label={t("quran.gateAria")}
       data-kids-quran-gate="true"
     >
+      <KidsWorld3D world="quran" />
       <GardenArch />
       <div className={styles["kw-quran-gate-inner"]}>
         {phrase ? (

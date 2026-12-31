@@ -1,0 +1,730 @@
+/**
+ * kids-worlds/three/world-scene — genuine Three.js worlds for the eight
+ * children's worlds (owner directive 2026-12-30: every kids section must be a
+ * real 3D world, not a flat gate).
+ *
+ * One engine, one mood per world, all built on the project's bounded runtime
+ * (`ThreeRuntime`). Each world has its own palette (worlds.config theme) and
+ * its own sculpted scene:
+ *
+ *   quran     oasis pond · palms · lily flowers · fireflies
+ *   prophets  story cabinet · glowing drawers · scrolls · lantern
+ *   seerah    illuminated manuscript · glowing stations · hanging lanterns
+ *   games     caravan market · striped canopies · date baskets
+ *   creative  ornament workshop · rotating eight-point girih tile · tiles
+ *   values    orchard · trees · glowing fruit lanterns
+ *   sounds    night sky of remembrance · crescent · hanging lanterns · dome
+ *   rewards   trail of milestones climbing to the golden star
+ *
+ * Rules: no human figure, no text painted into a texture, no audio. Reduced
+ * motion renders one calm settled frame. Every resource is tracked through
+ * `context.registerDisposable`.
+ */
+import * as THREE from "three";
+import type {
+  ThreeRuntimeContext,
+  ThreeSceneHandle,
+} from "@/visual-golden/components/three/three-runtime";
+
+export type KidsWorldId =
+  | "quran"
+  | "prophets"
+  | "seerah"
+  | "games"
+  | "creative"
+  | "values"
+  | "sounds"
+  | "rewards";
+
+interface WorldPalette {
+  bg: number;
+  bg2: number;
+  ink: number;
+  accent: number;
+  ground: number;
+  /** Dark worlds (seerah/sounds) get luminescent stars and a darker ground. */
+  dark: boolean;
+}
+
+const PALETTE: Record<KidsWorldId, WorldPalette> = {
+  quran: { bg: 0xeaf6e4, bg2: 0xcfe9c6, ink: 0x1d3a22, accent: 0x2f7d3a, ground: 0x9fd39a, dark: false },
+  prophets: { bg: 0xf3e4c6, bg2: 0xe3c99a, ink: 0x3b2410, accent: 0x9a5b1f, ground: 0xd9b97f, dark: false },
+  seerah: { bg: 0x0e1a33, bg2: 0x142547, ink: 0xf6eedc, accent: 0xc9a24b, ground: 0x0a1226, dark: true },
+  games: { bg: 0xffe9c7, bg2: 0xffd08a, ink: 0x4a2b10, accent: 0xf08a3c, ground: 0xe8b96f, dark: false },
+  creative: { bg: 0xede6fa, bg2: 0xd8ccf2, ink: 0x2a1f4a, accent: 0x6b49c0, ground: 0xc4b3e8, dark: false },
+  values: { bg: 0xe6f4ec, bg2: 0xc9e7d5, ink: 0x123b30, accent: 0x0f5b4a, ground: 0x93d1ae, dark: false },
+  sounds: { bg: 0x0b1330, bg2: 0x1b2a5c, ink: 0xeaf0ff, accent: 0x9fb7ff, ground: 0x0a1230, dark: true },
+  rewards: { bg: 0xfff3d6, bg2: 0xf5d98f, ink: 0x4a3910, accent: 0x24739b, ground: 0xe8cf8a, dark: false },
+};
+
+function mulberry(seed: number) {
+  let value = seed >>> 0;
+  return () => {
+    value = (value + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(value ^ (value >>> 15), value | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function starLoopPoints(outer: number, inner: number, z = 0): number[] {
+  const pts: number[] = [];
+  for (let i = 0; i <= 16; i += 1) {
+    const angle = (i * Math.PI) / 8 - Math.PI / 2;
+    const radius = i % 2 === 0 ? outer : inner;
+    pts.push(Math.cos(angle) * radius, Math.sin(angle) * radius, z);
+  }
+  return pts;
+}
+
+function starShape(outer: number, inner: number): THREE.ShapeGeometry {
+  const shape = new THREE.Shape();
+  for (let i = 0; i < 16; i += 1) {
+    const angle = (i * Math.PI) / 8 - Math.PI / 2;
+    const radius = i % 2 === 0 ? outer : inner;
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+    if (i === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
+  }
+  shape.closePath();
+  return new THREE.ShapeGeometry(shape);
+}
+
+export interface KidsWorldHandle extends ThreeSceneHandle {
+  setPointer(x: number, y: number): void;
+}
+
+export interface KidsWorldControls {
+  setPointer(x: number, y: number): void;
+}
+
+function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorldHandle {
+  const palette = PALETTE[world];
+  const reduced = context.motion === "reduced";
+  const { renderer } = context;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(palette.bg);
+  scene.fog = new THREE.FogExp2(palette.bg, palette.dark ? 0.028 : 0.018);
+
+  const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 80);
+  camera.position.set(0, 1.9, 6.4);
+  camera.lookAt(0, 1.35, 0);
+
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = palette.dark ? 1.15 : 1.05;
+
+  scene.add(new THREE.AmbientLight(palette.dark ? 0x3a4a8a : 0xffffff, palette.dark ? 1.0 : 0.9));
+  const hemi = new THREE.HemisphereLight(palette.bg, palette.ground, palette.dark ? 0.6 : 0.75);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(palette.dark ? 0xbfd0ff : 0xfff2d8, palette.dark ? 0.7 : 1.5);
+  sun.position.set(3.5, 6, 4);
+  scene.add(sun);
+  const glow = new THREE.PointLight(palette.accent, palette.dark ? 2.2 : 0.8, 16, 2);
+  glow.position.set(0, 2.2, 1.2);
+  scene.add(glow);
+
+  const tracked: Array<{ dispose(): void }> = [];
+  const track = <T extends { dispose(): void }>(item: T): T => {
+    tracked.push(item);
+    return item;
+  };
+
+  /** A soft radial glow sprite (canvas texture, no external asset). */
+  function glowSprite(color: number, scale: number, opacity = 0.9): THREE.Sprite {
+    const canvas = document.createElement("canvas");
+    canvas.width = 128;
+    canvas.height = 128;
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      const c = new THREE.Color(color);
+      const rgb = `${Math.round(c.r * 255)},${Math.round(c.g * 255)},${Math.round(c.b * 255)}`;
+      const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+      grad.addColorStop(0, `rgba(${rgb},1)`);
+      grad.addColorStop(0.4, `rgba(${rgb},0.35)`);
+      grad.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 128, 128);
+    }
+    const tex = track(new THREE.CanvasTexture(canvas));
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = track(
+      new THREE.SpriteMaterial({ map: tex, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending }),
+    );
+    const sprite = new THREE.Sprite(mat);
+    sprite.scale.setScalar(scale);
+    return sprite;
+  }
+
+  /** Faceted star field / fireflies. */
+  function particles(count: number, seed: number, color: number, size: number, box: [number, number, number]): THREE.Points {
+    const rng = mulberry(seed);
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i += 1) {
+      pos[i * 3] = (rng() - 0.5) * box[0];
+      pos[i * 3 + 1] = rng() * box[1];
+      pos[i * 3 + 2] = (rng() - 0.5) * box[2] - 1;
+    }
+    const geo = track(new THREE.BufferGeometry());
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const mat = track(
+      new THREE.PointsMaterial({
+        color,
+        size,
+        transparent: true,
+        opacity: 0.85,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        sizeAttenuation: true,
+      }),
+    );
+    return new THREE.Points(geo, mat);
+  }
+
+  const world3d = new THREE.Group();
+  scene.add(world3d);
+
+  /* -------------------------------------------------- ground */
+  const ground = new THREE.Mesh(
+    track(new THREE.CircleGeometry(14, 48)),
+    track(new THREE.MeshStandardMaterial({ color: palette.ground, roughness: 0.95, metalness: 0.02 })),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = 0;
+  world3d.add(ground);
+
+  /* -------------------------------------------------- per-world bodies */
+  const animate: Array<(t: number) => void> = [];
+
+  if (world === "quran") {
+    // Oasis pond + palms + lily flowers + fireflies.
+    const pond = new THREE.Mesh(
+      track(new THREE.CircleGeometry(2.4, 40)),
+      track(new THREE.MeshStandardMaterial({ color: 0x6fc7d6, roughness: 0.15, metalness: 0.35, transparent: true, opacity: 0.92 })),
+    );
+    pond.rotation.x = -Math.PI / 2;
+    pond.position.set(0, 0.02, 0.3);
+    world3d.add(pond);
+    const ring = new THREE.Mesh(
+      track(new THREE.RingGeometry(2.4, 2.62, 40)),
+      track(new THREE.MeshStandardMaterial({ color: 0x9fd39a, roughness: 0.9 })),
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(0, 0.015, 0.3);
+    world3d.add(ring);
+
+    const rng = mulberry(7);
+    // Palms stand at the sides and the back of the oasis — never in front of
+    // the gate text (the camera looks from +Z toward the pond).
+    const palmAngles = [0.0, Math.PI, Math.PI + 0.55, Math.PI + 1.05, 2 * Math.PI - 1.05, 2 * Math.PI - 0.55];
+    for (let i = 0; i < 6; i += 1) {
+      const angle = palmAngles[i];
+      const r = 3.6 + rng() * 0.7;
+      const palm = new THREE.Group();
+      const trunk = new THREE.Mesh(
+        track(new THREE.CylinderGeometry(0.11, 0.17, 2.3, 8)),
+        track(new THREE.MeshStandardMaterial({ color: 0x8a6238, roughness: 0.9 })),
+      );
+      trunk.position.y = 1.15;
+      palm.add(trunk);
+      for (let f = 0; f < 6; f += 1) {
+        const frond = new THREE.Mesh(
+          track(new THREE.ConeGeometry(0.14, 1.5, 4)),
+          track(new THREE.MeshStandardMaterial({ color: 0x2f7d3a, roughness: 0.8 })),
+        );
+        frond.position.set(Math.cos((f / 6) * Math.PI * 2) * 0.42, 2.5, Math.sin((f / 6) * Math.PI * 2) * 0.42);
+        frond.rotation.z = Math.cos((f / 6) * Math.PI * 2) * -0.9;
+        frond.rotation.x = Math.sin((f / 6) * Math.PI * 2) * 0.9;
+        palm.add(frond);
+      }
+      palm.position.set(Math.cos(angle) * r, 0, Math.sin(angle) * r);
+      palm.rotation.y = rng() * Math.PI;
+      world3d.add(palm);
+    }
+    for (let i = 0; i < 8; i += 1) {
+      const angle = (i / 8) * Math.PI * 2;
+      const flower = new THREE.Mesh(
+        track(starShape(0.22, 0.22 * 0.765)),
+        track(new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xffd76a : 0xff9fb8, side: THREE.DoubleSide })),
+      );
+      flower.rotation.x = -Math.PI / 2;
+      flower.position.set(Math.cos(angle) * 1.4, 0.66, Math.sin(angle) * 1.4 + 0.3);
+      world3d.add(flower);
+    }
+    const flies = particles(70, 11, 0xfff2a8, 0.05, [9, 3.2, 7]);
+    flies.position.y = 0.4;
+    world3d.add(flies);
+    animate.push((t) => {
+      flies.rotation.y = t * 0.05;
+      pond.scale.setScalar(1 + Math.sin(t * 0.9) * 0.008);
+    });
+  }
+
+  if (world === "prophets") {
+    // Story cabinet: a wooden cabinet with lit drawers, scrolls and a lantern.
+    const wood = track(new THREE.MeshStandardMaterial({ color: 0x8a5a24, roughness: 0.72 }));
+    const woodLight = track(new THREE.MeshStandardMaterial({ color: 0xb7823c, roughness: 0.65 }));
+    const cabinet = new THREE.Mesh(track(new THREE.BoxGeometry(3.2, 3.3, 0.9)), wood);
+    cabinet.position.set(0, 1.75, -0.6);
+    world3d.add(cabinet);
+    const rng = mulberry(23);
+    for (let row = 0; row < 5; row += 1) {
+      for (let col = 0; col < 3; col += 1) {
+        const drawer = new THREE.Mesh(
+          track(new THREE.BoxGeometry(0.86, 0.46, 0.12)),
+          woodLight,
+        );
+        const pulled = row === 2 && col === 1;
+        drawer.position.set(-1.02 + col * 1.02 + (pulled ? 0 : 0), 0.48 + row * 0.6, pulled ? 0.15 : 0.5);
+        if (pulled) drawer.position.x = -1.02 + col * 1.02;
+        world3d.add(drawer);
+        const knob = new THREE.Mesh(
+          track(new THREE.SphereGeometry(0.06, 12, 10)),
+          track(new THREE.MeshStandardMaterial({ color: 0xf2c14e, metalness: 0.7, roughness: 0.3 })),
+        );
+        knob.position.copy(drawer.position).add(new THREE.Vector3(0, 0, 0.09));
+        world3d.add(knob);
+        if (pulled) {
+          const light = glowSprite(0xffd27a, 1.4, 0.8);
+          light.position.copy(drawer.position).add(new THREE.Vector3(0, 0.05, 0.2));
+          world3d.add(light);
+        }
+      }
+    }
+    // A rolled scroll resting by the cabinet.
+    const scroll = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(0.13, 0.13, 1.3, 16)),
+      track(new THREE.MeshStandardMaterial({ color: 0xf2e6c8, roughness: 0.85 })),
+    );
+    scroll.rotation.z = Math.PI / 2;
+    scroll.rotation.y = 0.4;
+    scroll.position.set(1.6, 0.14, 0.6);
+    world3d.add(scroll);
+    // A hanging lantern.
+    const lantern = new THREE.Mesh(
+      track(new THREE.SphereGeometry(0.16, 18, 14)),
+      track(new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffb347, emissiveIntensity: 1.3 })),
+    );
+    lantern.position.set(-1.5, 2.9, 0.6);
+    world3d.add(lantern);
+    const lanternHalo = glowSprite(0xffc46b, 1.6, 0.75);
+    lanternHalo.position.copy(lantern.position);
+    world3d.add(lanternHalo);
+    const dust = particles(40, 31, 0xffe8b8, 0.04, [8, 3.6, 6]);
+    world3d.add(dust);
+    animate.push((t) => {
+      lantern.position.y = 2.9 + Math.sin(t * 0.8) * 0.05;
+      dust.rotation.y = t * 0.03;
+    });
+  }
+
+  if (world === "seerah") {
+    // The illuminated manuscript: a parchment scroll with glowing stations.
+    const parchment = track(new THREE.MeshStandardMaterial({ color: 0xe9d8b0, roughness: 0.85, side: THREE.DoubleSide }));
+    const geo = track(new THREE.PlaneGeometry(5.4, 2.5, 36, 10));
+    const pos = geo.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i += 1) {
+      const x = pos.getX(i);
+      const y = pos.getY(i);
+      pos.setZ(i, Math.sin((x + 2.7) * 1.5) * 0.12 + (y > 0 ? Math.pow(y / 1.25, 2) * 0.25 : 0));
+    }
+    pos.needsUpdate = true;
+    geo.computeVertexNormals();
+    const scrollMesh = new THREE.Mesh(geo, parchment);
+    scrollMesh.rotation.x = -0.35;
+    scrollMesh.position.set(0, 2.05, -0.4);
+    world3d.add(scrollMesh);
+
+    // Gold rails at the scroll's ends (the rolled dowels).
+    for (const x of [-2.8, 2.8]) {
+      const dowel = new THREE.Mesh(
+        track(new THREE.CylinderGeometry(0.12, 0.12, 2.7, 16)),
+        track(new THREE.MeshStandardMaterial({ color: 0xc9a24b, metalness: 0.7, roughness: 0.35 })),
+      );
+      dowel.rotation.x = Math.PI / 2 - 0.35;
+      dowel.position.set(x, 2.05, -0.4);
+      world3d.add(dowel);
+    }
+    // Glowing manuscript stations across the scroll.
+    const rng = mulberry(41);
+    for (let i = 0; i < 9; i += 1) {
+      const x = -2.1 + i * 0.53;
+      const star = new THREE.Mesh(
+        track(starShape(0.13, 0.13 * 0.765)),
+        track(new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0xffe8a8 : 0xc9a24b, side: THREE.DoubleSide })),
+      );
+      star.position.set(x, 2.2 + Math.sin(i) * 0.16 + rng() * 0.05, -0.25);
+      star.rotation.x = -0.35;
+      world3d.add(star);
+    }
+    // Hanging lanterns above the manuscript.
+    for (let i = 0; i < 5; i += 1) {
+      const lx = -2.4 + i * 1.2;
+      const lantern = new THREE.Mesh(
+        track(new THREE.SphereGeometry(0.1, 14, 12)),
+        track(new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffb347, emissiveIntensity: 1.4 })),
+      );
+      lantern.position.set(lx, 3.6 + (i % 2) * 0.3, 0.4);
+      world3d.add(lantern);
+      const halo = glowSprite(0xffc46b, 0.9, 0.7);
+      halo.position.copy(lantern.position);
+      world3d.add(halo);
+    }
+    const stars = particles(160, 47, 0xfff0c8, 0.045, [22, 11, 16]);
+    stars.position.y = 1.5;
+    world3d.add(stars);
+    animate.push((t) => {
+      stars.rotation.y = t * 0.012;
+    });
+  }
+
+  if (world === "games") {
+    // Caravan market: striped canopy stalls and date baskets.
+    const paletteStall = [0xf08a3c, 0x2f8f83, 0xc9523a, 0x8a5fc0];
+    const rng = mulberry(53);
+    for (let i = 0; i < 4; i += 1) {
+      const angle = -0.9 + i * 0.6;
+      const stall = new THREE.Group();
+      const color = paletteStall[i % paletteStall.length];
+      for (const px of [-0.7, 0.7]) {
+        for (const pz of [-0.45, 0.45]) {
+          const pole = new THREE.Mesh(
+            track(new THREE.CylinderGeometry(0.045, 0.045, 1.7, 8)),
+            track(new THREE.MeshStandardMaterial({ color: 0x6b4a24, roughness: 0.8 })),
+          );
+          pole.position.set(px, 0.85, pz);
+          stall.add(pole);
+        }
+      }
+      const canopy = new THREE.Mesh(
+        track(new THREE.ConeGeometry(1.5, 0.85, 4)),
+        track(new THREE.MeshStandardMaterial({ color, roughness: 0.6, side: THREE.DoubleSide })),
+      );
+      canopy.rotation.y = Math.PI / 4;
+      canopy.position.y = 2.12;
+      stall.add(canopy);
+      const counter = new THREE.Mesh(
+        track(new THREE.BoxGeometry(1.5, 0.5, 0.9)),
+        track(new THREE.MeshStandardMaterial({ color: 0xb7823c, roughness: 0.75 })),
+      );
+      counter.position.y = 0.25;
+      stall.add(counter);
+      for (let b = 0; b < 3; b += 1) {
+        const basket = new THREE.Mesh(
+          track(new THREE.CylinderGeometry(0.17, 0.13, 0.22, 14)),
+          track(new THREE.MeshStandardMaterial({ color: 0xc49a5a, roughness: 0.85 })),
+        );
+        basket.position.set(-0.45 + b * 0.45, 0.6, rng() * 0.2 - 0.1);
+        stall.add(basket);
+        for (let d = 0; d < 4; d += 1) {
+          const date = new THREE.Mesh(
+            track(new THREE.SphereGeometry(0.055, 10, 8)),
+            track(new THREE.MeshStandardMaterial({ color: 0x7a3b18, roughness: 0.5 })),
+          );
+          date.position.set(-0.45 + b * 0.45 + (rng() - 0.5) * 0.16, 0.74, (rng() - 0.5) * 0.16);
+          stall.add(date);
+        }
+      }
+      stall.position.set(Math.sin(angle) * 3.4, 0, Math.cos(angle) * 2.4 - 2.2);
+      stall.rotation.y = -angle;
+      stall.scale.setScalar(0.85 + rng() * 0.2);
+      world3d.add(stall);
+    }
+    const dust = particles(50, 59, 0xffe2a8, 0.045, [11, 4, 9]);
+    dust.position.y = 0.5;
+    world3d.add(dust);
+    animate.push((t) => {
+      dust.rotation.y = t * 0.04;
+    });
+  }
+
+  if (world === "creative") {
+    // Ornament workshop: a rotating eight-point girih tile with loose tiles.
+    const table = new THREE.Mesh(
+      track(new THREE.CylinderGeometry(2.6, 2.6, 0.18, 40)),
+      track(new THREE.MeshStandardMaterial({ color: 0x4a3a8a, roughness: 0.7 })),
+    );
+    table.position.y = 0.09;
+    world3d.add(table);
+    const tile = new THREE.Group();
+    const outer = new THREE.Mesh(
+      track(starShape(1.25, 1.25 * 0.765)),
+      track(new THREE.MeshStandardMaterial({ color: 0x6b49c0, roughness: 0.4, metalness: 0.25, side: THREE.DoubleSide })),
+    );
+    outer.rotation.x = -Math.PI / 2;
+    tile.add(outer);
+    const inner = new THREE.Mesh(
+      track(starShape(0.78, 0.78 * 0.765)),
+      track(new THREE.MeshStandardMaterial({ color: 0xf2c14e, roughness: 0.35, metalness: 0.55, side: THREE.DoubleSide })),
+    );
+    inner.rotation.x = -Math.PI / 2;
+    inner.position.y = 0.03;
+    tile.add(inner);
+    const jewel = new THREE.Mesh(
+      track(starShape(0.38, 0.38 * 0.765)),
+      track(new THREE.MeshStandardMaterial({ color: 0x2f8f83, roughness: 0.35, metalness: 0.45, side: THREE.DoubleSide })),
+    );
+    jewel.rotation.x = -Math.PI / 2;
+    jewel.position.y = 0.06;
+    tile.add(jewel);
+    tile.position.y = 0.35;
+    world3d.add(tile);
+    // A floating ring of small ornaments (children's colour tiles).
+    const colors = [0xf2c14e, 0x2f8f83, 0xd8ccf2, 0x6b49c0, 0xe86a8a];
+    for (let i = 0; i < 12; i += 1) {
+      const angle = (i / 12) * Math.PI * 2;
+      const chip = new THREE.Mesh(
+        track(starShape(0.16, 0.16 * 0.765)),
+        track(new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.4, metalness: 0.3, side: THREE.DoubleSide })),
+      );
+      chip.rotation.x = -Math.PI / 2;
+      chip.position.set(Math.cos(angle) * 2.05, 0.55 + Math.sin(i * 1.3) * 0.12, Math.sin(angle) * 2.05);
+      world3d.add(chip);
+    }
+    const sparkle = particles(60, 61, 0xfff2c8, 0.05, [8, 3.6, 8]);
+    sparkle.position.y = 0.4;
+    world3d.add(sparkle);
+    animate.push((t) => {
+      tile.rotation.y = t * 0.35;
+      sparkle.rotation.y = -t * 0.05;
+    });
+  }
+
+  if (world === "values") {
+    // Orchard: trees whose fruit lanterns glow with each value.
+    const rng = mulberry(67);
+    const fruitColors = [0xffb347, 0xff7a7a, 0xf2c14e, 0x7ad3a2, 0x9fb7ff, 0xf5a6c8];
+    // Trees stand at the sides and the back of the orchard, leaving the gate
+    // text and button clear in the middle of the frame.
+    const treeAngles = [0.0, Math.PI, Math.PI + 0.5, Math.PI + 1.05, 2 * Math.PI - 1.05, 2 * Math.PI - 0.5];
+    for (let i = 0; i < 6; i += 1) {
+      const angle = treeAngles[i];
+      const r = 2.8 + (i % 2) * 1.2;
+      const tree = new THREE.Group();
+      const trunk = new THREE.Mesh(
+        track(new THREE.CylinderGeometry(0.12, 0.2, 1.8, 8)),
+        track(new THREE.MeshStandardMaterial({ color: 0x7a5a3a, roughness: 0.9 })),
+      );
+      trunk.position.y = 0.9;
+      tree.add(trunk);
+      const crown = new THREE.Mesh(
+        track(new THREE.SphereGeometry(1.05, 18, 14)),
+        track(new THREE.MeshStandardMaterial({ color: 0x2f8f5a, roughness: 0.85 })),
+      );
+      crown.position.y = 2.45;
+      crown.scale.set(1, 0.85, 1);
+      tree.add(crown);
+      for (let f = 0; f < 4; f += 1) {
+        const fruit = new THREE.Mesh(
+          track(new THREE.SphereGeometry(0.11, 14, 10)),
+          track(
+            new THREE.MeshStandardMaterial({
+              color: fruitColors[(i + f) % fruitColors.length],
+              emissive: fruitColors[(i + f) % fruitColors.length],
+              emissiveIntensity: 0.55,
+              roughness: 0.35,
+            }),
+          ),
+        );
+        fruit.position.set((rng() - 0.5) * 1.5, 2.1 + rng() * 0.8, (rng() - 0.5) * 1.5);
+        tree.add(fruit);
+      }
+      tree.position.set(Math.cos(angle) * r, 0, Math.sin(angle) * r - 0.4);
+      tree.scale.setScalar(0.82 + (i % 3) * 0.12);
+      world3d.add(tree);
+    }
+    const flies = particles(55, 71, 0xfff2b8, 0.045, [9, 3.2, 8]);
+    flies.position.y = 0.5;
+    world3d.add(flies);
+    animate.push((t) => {
+      flies.rotation.y = t * 0.04;
+    });
+  }
+
+  if (world === "sounds") {
+    // Sky of remembrance: stars, a crescent, hanging lanterns and a dome.
+    const stars = particles(190, 73, 0xeaf0ff, 0.05, [24, 12, 16]);
+    stars.position.y = 1.2;
+    world3d.add(stars);
+    // Crescent from two overlapping discs (a golden crescent moon).
+    const moon = new THREE.Group();
+    const disc = new THREE.Mesh(
+      track(new THREE.CircleGeometry(1.15, 48)),
+      track(new THREE.MeshBasicMaterial({ color: 0xffe9a8 })),
+    );
+    moon.add(disc);
+    const cut = new THREE.Mesh(
+      track(new THREE.CircleGeometry(0.98, 48)),
+      track(new THREE.MeshBasicMaterial({ color: palette.bg, fog: false })),
+    );
+    cut.position.set(0.42, 0.18, 0.01);
+    moon.add(cut);
+    moon.position.set(2.6, 4.3, -3.4);
+    world3d.add(moon);
+    const moonHalo = glowSprite(0xffe9a8, 3.2, 0.35);
+    moonHalo.position.copy(moon.position);
+    world3d.add(moonHalo);
+    // Hanging lanterns of remembrance.
+    for (let i = 0; i < 7; i += 1) {
+      const lx = -3.2 + i * 1.07;
+      const ly = 3.1 + Math.sin(i * 1.7) * 0.45;
+      const lantern = new THREE.Mesh(
+        track(new THREE.SphereGeometry(0.13, 16, 12)),
+        track(new THREE.MeshStandardMaterial({ color: 0xffe7b0, emissive: 0xffb347, emissiveIntensity: 1.6 })),
+      );
+      lantern.position.set(lx, ly, 0.2 + Math.cos(i) * 0.4);
+      world3d.add(lantern);
+      const halo = glowSprite(0xffc46b, 1.2, 0.7);
+      halo.position.copy(lantern.position);
+      world3d.add(halo);
+      const chain = new THREE.Mesh(
+        track(new THREE.CylinderGeometry(0.006, 0.006, 1.2, 5)),
+        track(new THREE.MeshBasicMaterial({ color: 0x8a7a55 })),
+      );
+      chain.position.set(lx, ly + 0.6, lantern.position.z);
+      world3d.add(chain);
+    }
+    // The dome of the sky: a faint wireframe hemisphere above the garden.
+    const dome = new THREE.Mesh(
+      track(new THREE.SphereGeometry(7.5, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2)),
+      track(new THREE.MeshBasicMaterial({ color: 0x9fb7ff, wireframe: true, transparent: true, opacity: 0.09 })),
+    );
+    dome.position.y = 0.2;
+    world3d.add(dome);
+    animate.push((t) => {
+      stars.rotation.y = t * 0.02;
+      dome.rotation.y = -t * 0.01;
+    });
+  }
+
+  if (world === "rewards") {
+    // Trail of achievement: stepping-stone path climbing to the golden star.
+    const rng = mulberry(79);
+    const path = new THREE.Group();
+    for (let i = 0; i < 9; i += 1) {
+      const t = i / 8;
+      const stone = new THREE.Mesh(
+        track(new THREE.CylinderGeometry(0.42 - t * 0.1, 0.48 - t * 0.1, 0.12, 8)),
+        track(new THREE.MeshStandardMaterial({ color: i === 8 ? 0xf2c14e : 0xd7b978, roughness: 0.55, metalness: i === 8 ? 0.5 : 0.1 })),
+      );
+      stone.position.set(Math.sin(t * Math.PI * 1.35) * 1.9, 0.1 + t * 2.2, 2.4 - t * 4.8);
+      stone.rotation.y = rng() * Math.PI;
+      path.add(stone);
+      if (i > 0) {
+        const lantern = new THREE.Mesh(
+          track(new THREE.SphereGeometry(0.08, 12, 10)),
+          track(new THREE.MeshStandardMaterial({ color: 0xffe7b0, emissive: 0xffb347, emissiveIntensity: 1.2 })),
+        );
+        lantern.position.copy(stone.position).add(new THREE.Vector3(0.42, 0.16, 0));
+        path.add(lantern);
+      }
+    }
+    const star = new THREE.Mesh(
+      track(new THREE.ExtrudeGeometry(
+        (() => {
+          const shape = new THREE.Shape();
+          for (let i = 0; i < 16; i += 1) {
+            const angle = (i * Math.PI) / 8 - Math.PI / 2;
+            const r = i % 2 === 0 ? 0.62 : 0.62 * 0.765;
+            const x = Math.cos(angle) * r;
+            const y = Math.sin(angle) * r;
+            if (i === 0) shape.moveTo(x, y);
+            else shape.lineTo(x, y);
+          }
+          shape.closePath();
+          return shape;
+        })(),
+        { depth: 0.16, bevelEnabled: false },
+      )),
+      track(new THREE.MeshStandardMaterial({ color: 0xf2c14e, metalness: 0.6, roughness: 0.3, emissive: 0x8a6a1a, emissiveIntensity: 0.55 })),
+    );
+    star.position.set(Math.sin(1.35 * Math.PI) * 1.9, 2.75, 2.4 - 4.8);
+    path.add(star);
+    const starHalo = glowSprite(0xffe08a, 2.4, 0.6);
+    starHalo.position.copy(star.position);
+    path.add(starHalo);
+    world3d.add(path);
+    const dust = particles(55, 83, 0xfff0b8, 0.045, [11, 4, 10]);
+    dust.position.y = 0.4;
+    world3d.add(dust);
+    animate.push((t) => {
+      star.rotation.y = t * 0.5;
+      dust.rotation.y = t * 0.03;
+    });
+  }
+
+  context.registerDisposable(() => {
+    for (const item of tracked) item.dispose();
+  });
+
+  /* -------------------------------------------------- pointer + camera */
+  const pointer = { x: 0, y: 0 };
+  let elapsed = 0;
+
+  const frame = (delta: number, t: number) => {
+    elapsed = t;
+    if (!reduced) {
+      for (const fn of animate) fn(t);
+      // Gentle camera breath + pointer lean.
+      camera.position.x += (pointer.x * 0.55 + Math.sin(t * 0.25) * 0.18 - camera.position.x) * Math.min(1, delta * 2.5);
+      camera.position.y += (1.9 + pointer.y * -0.2 + Math.sin(t * 0.35) * 0.08 - camera.position.y) * Math.min(1, delta * 2.5);
+      camera.lookAt(0, 1.35, 0);
+    }
+    // Intro settle: the world rises into place once.
+    const settle = reduced ? 1 : Math.min(1, elapsed / 1.1);
+    const eased = 1 - Math.pow(1 - settle, 3);
+    world3d.scale.setScalar(0.86 + eased * 0.14);
+    world3d.position.y = (1 - eased) * -0.25;
+    renderer.render(scene, camera);
+  };
+
+  const resize = (width: number, height: number) => {
+    camera.aspect = width / Math.max(1, height);
+    camera.updateProjectionMatrix();
+  };
+
+  const dispose = () => {
+    for (const item of tracked) item.dispose();
+  };
+
+  return {
+    frame,
+    resize,
+    dispose,
+    setPointer(x: number, y: number) {
+      pointer.x = Math.max(-1, Math.min(1, x));
+      pointer.y = Math.max(-1, Math.min(1, y));
+    },
+  };
+}
+
+export function kidsWorldAdapter(world: KidsWorldId) {
+  return {
+    build(context: ThreeRuntimeContext): ThreeSceneHandle {
+      return buildWorld(world, context);
+    },
+  };
+}
+
+export function kidsWorldPalette(world: KidsWorldId): { bg: string; accent: string } {
+  const p = PALETTE[world];
+  return {
+    bg: `#${p.bg.toString(16).padStart(6, "0")}`,
+    accent: `#${p.accent.toString(16).padStart(6, "0")}`,
+  };
+}
+
+export const KIDS_WORLD_IDS: KidsWorldId[] = [
+  "quran",
+  "prophets",
+  "seerah",
+  "games",
+  "creative",
+  "values",
+  "sounds",
+  "rewards",
+];
+
+/** Keep the star helpers referenced for future scene extensions. */
+export const __sceneHelpers = { starLoopPoints };

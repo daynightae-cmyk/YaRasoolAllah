@@ -9,6 +9,7 @@ import { useKidsText } from "../core/i18n";
 import { UTHMANI_VERSES } from "@/data/quranCorpus";
 import styles from "./games.module.css";
 import { Caravan } from "./Motifs";
+import { KidsWorld3D } from "../three/KidsWorld3D";
 
 export interface CaravanGateProps {
   onEnter: () => void;
@@ -23,6 +24,7 @@ export function CaravanGate({ onEnter }: CaravanGateProps) {
       aria-label={t("games.gateAria")}
       data-kids-games-gate="true"
     >
+      <KidsWorld3D world="games" />
       <div className={styles["kw-games-gate-arch"]} aria-hidden="true">
         <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMax meet" focusable="false">
           <path d="M40 320 L40 140 Q40 40 300 40 Q560 40 560 140 L560 320" fill="none" stroke="var(--w-accent, #F08A3C)" strokeWidth="18" opacity="0.85" />
