@@ -673,6 +673,9 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
 
   if (world === "rewards") {
     // Trail of achievement: stepping-stone path climbing to the golden star.
+    // The first seven stones are the real trail stations (one per world) —
+    // tapping a stone walks the child to that world.
+    const trailIds = ["quran", "prophets", "seerah", "games", "creative", "values", "sounds"];
     const rng = mulberry(79);
     const path = new THREE.Group();
     for (let i = 0; i < 9; i += 1) {
@@ -684,6 +687,7 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
       stone.position.set(Math.sin(t * Math.PI * 1.35) * 1.9, 0.1 + t * 2.2, 2.4 - t * 4.8);
       stone.rotation.y = rng() * Math.PI;
       path.add(stone);
+      if (i < trailIds.length) addPickable(trailIds[i], stone);
       if (i > 0) {
         const lantern = new THREE.Mesh(
           track(new THREE.SphereGeometry(0.08, 12, 10)),
