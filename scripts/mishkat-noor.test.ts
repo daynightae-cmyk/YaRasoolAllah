@@ -30,7 +30,10 @@ describe("mishkat al-noor", () => {
 
   it("walks the twelve governed chapters with real links", () => {
     assert.match(component, /WHO_IS_MUHAMMAD_CHAPTERS|chapters\.map/);
-    assert.match(component, /\/who-is-muhammad\/\$\{chapter\.id\}/);
+    // Each window is a real route: the door landing's "enter chapter" link and
+    // the active niche's "read in full" link both resolve to the chapter route.
+    assert.match(component, /\/who-is-muhammad\/\$\{doorChapterId\}/);
+    assert.match(component, /\/who-is-muhammad\/\$\{activeChapter\.id\}/);
     assert.match(component, /aria-current/);
   });
 
