@@ -765,15 +765,16 @@ describe("Witness Eye single-engine law (T-AN-07 / T-AU-09)", () => {
     assert.match(world, /subscribeRecitationYield\(audio/);
   });
 
-  it("keeps the audited asset ledger coherent (35 shipped static assets: rights attested 2026-12-17 + sanitized GLB-005 derivative 2026-12-18; GLB-048 never shipped)", () => {
+  it("keeps the audited asset ledger coherent (49 shipped static assets: rights attested 2026-12-17 + sanitized GLB-005 derivative 2026-12-18 + owner-supplied optimized batch 2027-01-01; GLB-048 never shipped)", () => {
     const manifest = JSON.parse(read("client/public/assets/3d/living-world/manifest.json")) as { assets: Array<{ id: string; file: string; static: boolean; animations: number; skins: number; scenes: string[] }> };
     // 2026-12-17: owner provenance attestation (models are free, publicly
     // distributed) unlocked batches 2 and 3. 15 → 32 → 34 static assets, all
     // animation/skin-free; the religious/historical screen is unchanged and
     // the technically broken GLB-048 stays out of the build. 2026-12-18 adds
     // the single religiously sanitized GLB-005 derivative (`kaaba-sanctuary`)
-    // scoped to makkah-fath only → 35.
-    assert.equal(manifest.assets.length, 35);
+    // scoped to makkah-fath only → 35. 2027-01-01 adds the owner-supplied
+    // optimized batch (14 GLBs: animals/vegetation/market/tent) → 49.
+    assert.equal(manifest.assets.length, 49);
     const kaaba = manifest.assets.find((a) => a.id === "kaaba-sanctuary");
     assert.ok(kaaba, "sanitized kaaba-sanctuary derivative ships");
     assert.deepEqual(kaaba!.scenes, ["makkah-fath"], "kaaba-sanctuary is scoped to makkah-fath only");
