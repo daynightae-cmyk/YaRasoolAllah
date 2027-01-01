@@ -56,6 +56,38 @@ In early life, he shepherded flocks across the Meccan hills—a vocation fosteri
         reference: "رقم 2262",
         status: "verified",
       },
+      {
+        source: "السيرة النبوية لابن هشام",
+        compilerOrWork: "السيرة النبوية لابن هشام — تولده ونشأته",
+        textAr: "وُلد محمد بن عبد الله بمكة؛ توفيه أبيه قبل أن يولد، وأرضعته حليمة السعدية من بني سعد، ثم كانت ثيبه بهولة، ثم كانت أمه آمنة بنت وهب.",
+        textEn: "Muhammad son of Abdullah was born in Mecca; his father died before his birth, and he was wet-nursed by Halimah al-Sa'diyah, then lived with his mother Aminah bint Wahb.",
+        reference: "ابن هشام ١/١٨٥",
+        status: "under_review",
+      },
+      {
+        source: "السيرة النبوية لابن هشام",
+        compilerOrWork: "السيرة النبوية لابن هشام — تجارة الشام",
+        textAr: "وخرج مع عمه أبي طالب في تجارة إلى الشام، وسمع به راهب، فأخبر بعلامات النبوة.",
+        textEn: "He travelled with his uncle Abu Talib to Syria, where a monk recognised the marks of prophethood in him.",
+        reference: "ابن هشام ١/١٨٧",
+        status: "under_review",
+      },
+      {
+        source: "سنن الترمذي",
+        compilerOrWork: "سنن الترمذي — كتاب المناقب",
+        textAr: "«إن صدقه لأمانته حتى لُقّب بالأمين»، وودع أهل مكة نفائس أموالهم عنده.",
+        textEn: "His honesty was so renowned that he was titled 'Al-Ameen' (The Trustworthy), and the Meccans entrusted their valuables to him.",
+        reference: "الترمذي ٣٦٨٧",
+        status: "under_review",
+      },
+      {
+        source: "السيرة النبوية لابن هشام",
+        compilerOrWork: "السيرة النبوية لابن هشام — حادثة الحجر الأسود",
+        textAr: "عند وضع الحجر الأسود واختلفت قبائل قريش، ارتضوا بحكمه، فوضع الحجر في رداءه ثم حملوه بأطرافه معًا، ثم وضعه بيده في مكانه.",
+        textEn: "When the Black Stone was to be placed and the tribes of Quraysh disagreed, they accepted his arbitration; he placed the stone on his cloak, they lifted it together, and he set it in place with his own hand.",
+        reference: "ابن هشام ١/٢٢٤",
+        status: "under_review",
+      },
     ],
     quranConnections: [
       {
