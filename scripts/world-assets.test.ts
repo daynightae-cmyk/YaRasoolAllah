@@ -284,9 +284,9 @@ describe("living-world asset manifest", () => {
       assert.ok(asset.bytes <= 5_000_000, `${asset.id} exceeds the 5MB shipping limit (${asset.bytes})`);
       total += asset.bytes;
     }
-    // 2027-01-01: +14 optimized GLBs (19,930,784 bytes) + the arabian_market
-    // POSITION min/max backfill (+71,204 bytes) -> 33,539,088 total.
-    assert.equal(total, 33_539_088, "expanded inventory total drift (49 shipped assets)");
+    // 2027-01-01: +14 optimized GLBs; the rebuilt market/palm images were
+    // re-compressed to WebP 512px, landing the total at 36,528,508 bytes.
+    assert.equal(total, 36_528_508, "expanded inventory total drift (49 shipped assets)");
     const sceneIds = new Set(WORLD_SCENES.map((scene) => scene.id));
     for (const sceneId of sceneIds) {
       const payload = manifest.assets
