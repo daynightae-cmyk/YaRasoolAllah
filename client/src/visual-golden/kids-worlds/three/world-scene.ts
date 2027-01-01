@@ -218,6 +218,23 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
   /* -------------------------------------------------- per-world bodies */
   const animate: Array<(t: number) => void> = [];
 
+  // Dynamic ambient glow: a pulsing point light near the center adds life to
+  // every world without new assets.
+  const pulseGlow = new THREE.PointLight(palette.accent, 0.6, 12, 2);
+  pulseGlow.position.set(0, 2.5, 2);
+  scene.add(pulseGlow);
+  animate.push((t) => {
+    pulseGlow.intensity = 0.5 + Math.sin(t * 0.7) * 0.25;
+  });
+
+  // Subtle sparkle dust floating throughout the scene (more visible in dark worlds).
+  const sparkle = particles(35, 97, palette.accent, 0.035, [12, 4.5, 10]);
+  sparkle.position.y = 1;
+  world3d.add(sparkle);
+  animate.push((t) => {
+    sparkle.rotation.y = t * 0.03;
+  });
+
   if (world === "quran") {
     // Oasis pond + palms + lily flowers + fireflies.
     const pond = new THREE.Mesh(
@@ -288,6 +305,63 @@ function buildWorld(world: KidsWorldId, context: ThreeRuntimeContext): KidsWorld
     const flies = particles(70, 11, 0xfff2a8, 0.05, [9, 3.2, 7]);
     flies.position.y = 0.4;
     world3d.add(flies);
+
+    // Mini-game: seven golden dhikr leaves float over the oasis. Tapping each
+    // collects it; collecting all seven opens a special morning-azkar card.
+    const leafPositions: Array<[number, number, number]> = [
+      [-1.8, 1.1, 1.4],
+      [1.6, 1.35, 1.9],
+      [-0.9, 0.95, 2.1],
+      [0.5, 1.5, 1.2],
+      [2.1, 1.2, 0.8],
+      [-2.2, 1.4, 0.5],
+      [0, 1.6, 0.9],
+    ];
+    const leafMat = track(
+      new THREE.MeshStandardMaterial({
+        color: 0xffd76a,
+        emissive: 0xffc125,
+        emissiveIntensity: 0.55,
+        roughness: 0.4,
+        metalness: 0.3,
+        side: THREE.DoubleSide,
+      }),
+    );
+    const leafShape = new THREE.Shape();
+    leafShape.moveTo(0, 0);
+    leafShape.quadraticCurveTo(0.18, 0.32, 0, 0.55);
+    leafShape.quadraticCurveTo(-0.18, 0.32, 0, 0);
+    const leafGeo = track(new THREE.ShapeGeometry(leafShape));
+    const leaves: THREE.Group[] = [];
+    leafPositions.forEach((pos, i) => {
+      const leafGroup = new THREE.Group();
+      const leaf = new THREE.Mesh(leafGeo, leafMat);
+      leaf.scale.set(1.8, 1.8, 1);
+      leafGroup.add(leaf);
+      const halo = glowSprite(0xffd76a, 1.1, 0.6);
+      leafGroup.add(halo);
+      leafGroup.position.set(pos[0], pos[1], pos[2]);
+      leafGroup.rotation.set(0.3 + i * 0.15, i * 0.7, 0.2);
+      world3d.add(leafGroup);
+      addPickable(`dhikr-leaf-${i + 1}`, leafGroup);
+      leaves.push(leafGroup);
+      animate.push((t) => {
+        leafGroup.position.y = pos[1] + Math.sin(t * 1.3 + i * 1.7) * 0.12;
+        leafGroup.rotation.y += 0.003;
+      });
+    });
+    let collectedLeaves = 0;
+    clickHandler = (id) => {
+      if (!id.startsWith("dhikr-leaf-")) return id; // passa surah ids through
+      const index = pickables.findIndex((p) => p.id === id);
+      if (index < 0) return null;
+      const [picked] = pickables.splice(index, 1);
+      picked.object.visible = false;
+      collectedLeaves += 1;
+      if (collectedLeaves >= 7) return "dhikr-collected";
+      return null;
+    };
+
     animate.push((t) => {
       flies.rotation.y = t * 0.05;
       pond.scale.setScalar(1 + Math.sin(t * 0.9) * 0.008);

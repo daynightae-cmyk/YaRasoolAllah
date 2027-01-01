@@ -76,7 +76,18 @@ export default function QuranKidsPage() {
         <section aria-label={t("quran.mapAria")} data-visual="quran-kids-oasis">
           <div className="kw-kids-worldstage">
             <GardenMap completed={completedSurahs} onOpen={openSurah} />
-            <KidsWorld3D world="quran" interactive onPick={(id) => openSurah(Number(id))} />
+            <KidsWorld3D
+              world="quran"
+              interactive
+              onPick={(id) => {
+                if (id === "dhikr-collected") {
+                  // TODO: open a special morning-azkar card or modal.
+                  logEvent(progressStore, "quran", "dhikr.collected", "leaves:7");
+                } else {
+                  openSurah(Number(id));
+                }
+              }}
+            />
           </div>
           <p className={quranStyles["kw-quran-progress"]} dir="rtl" lang="ar" data-kids-quran-progress="true">
             {t("quran.progress", {
