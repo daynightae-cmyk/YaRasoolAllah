@@ -271,3 +271,49 @@
     animation: none;
   }
 }
+
+/* «باب المشكاة»: a window that opens as a door. The alcove becomes a button
+   with a door glyph; stepping through it lands on the chapter's place. */
+
+.alcoveDoor {
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+}
+
+.alcoveDoor .alcoveState {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(232, 197, 84, 0.9);
+}
+
+.doorLanding {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.doorContinue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid #e8c547;
+  background: linear-gradient(145deg, rgba(232, 197, 71, 0.22), rgba(232, 197, 71, 0.06));
+  color: #fefdf8;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.doorContinue:hover,
+.doorContinue:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232, 197, 71, 0.3);
+}

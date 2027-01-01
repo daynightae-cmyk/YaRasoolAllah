@@ -18,8 +18,10 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
-import { BookOpen, MoonStar, ShieldCheck } from "lucide-react";
+import { BookOpen, DoorOpen, MoonStar, ShieldCheck } from "lucide-react";
 import type { HumanityChapter } from "@/data/whoIsMuhammadData";
+import { getSeerahScene } from "@/visual-golden/services/seerah-scene";
+import { ChapterGateway } from "@/visual-golden/components/seerah/ChapterGateway";
 import styles from "./MishkatNoor.module.css";
 
 const EVIDENCE_LABELS: Record<HumanityChapter["coreEvidence"][number]["status"], string> = {
@@ -30,6 +32,11 @@ const EVIDENCE_LABELS: Record<HumanityChapter["coreEvidence"][number]["status"],
 };
 
 const REFLECTION_SECONDS = 20;
+
+/** Look up a chapter by id from the governed set. */
+function chapterFor(chapters: HumanityChapter[], id: string): HumanityChapter | undefined {
+  return chapters.find((chapter) => chapter.id === id);
+}
 
 export function MishkatNoor({
   chapters,
@@ -43,6 +50,10 @@ export function MishkatNoor({
   const [reflecting, setReflecting] = useState(false);
   const [reflectionRemaining, setReflectionRemaining] = useState(REFLECTION_SECONDS);
   const reflectionTimer = useRef<number | null>(null);
+  // «باب المشكاة»: opening a window steps through its ChapterGateway door into
+  // the place it maps onto (worldChapterId/worldSceneId), instead of a plain
+  // navigation. The door is skipped for the chapter already open.
+  const [doorChapterId, setDoorChapterId] = useState<string | null>(null);
 
   const evidence = activeChapter.coreEvidence[0];
   const ayah = activeChapter.quranConnections?.[0];
@@ -92,21 +103,58 @@ export function MishkatNoor({
             {chapters.map((chapter) => {
               const read = readChapters.includes(chapter.id);
               const active = chapter.id === activeChapter.id;
+              // Opening the window steps through its door into the place it
+              // maps onto; the chapter already open needs no door.
+              if (active) {
+                return (
+                  <li key={chapter.id} className={styles.alcoveItem}>
+                    <span
+                      className={`${styles.alcove} ${styles.alcoveActive}`}
+                      aria-current="true"
+                    >
+                      <span className={styles.alcoveNumber} aria-hidden>{chapter.order}</span>
+                      <span className={styles.alcoveTitle}>{chapter.titleAr}</span>
+                      <span className={styles.alcoveState}>المشكاة الحالية</span>
+                    </span>
+                  </li>
+                );
+              }
+              const scene = getSeerahScene(chapter.worldChapterId);
               return (
                 <li key={chapter.id} className={styles.alcoveItem}>
-                  <Link
-                    href={`/who-is-muhammad/${chapter.id}`}
-                    className={`${styles.alcove} ${active ? styles.alcoveActive : ""} ${read ? styles.alcoveRead : ""}`}
-                    aria-current={active ? "true" : undefined}
+                  <button
+                    type="button"
+                    className={`${styles.alcove} ${styles.alcoveDoor} ${read ? styles.alcoveRead : ""}`}
+                    data-mishkat-door={chapter.id}
+                    onClick={() => setDoorChapterId(chapter.id)}
+                    aria-label={`افتح باب ${chapter.titleAr}`}
                   >
                     <span className={styles.alcoveNumber} aria-hidden>{chapter.order}</span>
                     <span className={styles.alcoveTitle}>{chapter.titleAr}</span>
-                    <span className={styles.alcoveState}>{read ? "قُرئ" : active ? "المشكاة الحالية" : ""}</span>
-                  </Link>
+                    <span className={styles.alcoveState}>
+                      {read ? "قُرئ" : <DoorOpen size={13} aria-hidden />}
+                    </span>
+                  </button>
                 </li>
               );
             })}
           </ol>
+
+          {/* The door: stepping through a window opens its ChapterGateway into
+              the mapped place, then lands on that chapter. */}
+          {doorChapterId ? (
+            <ChapterGateway
+              chapterId={doorChapterId}
+              scene={getSeerahScene(chapterFor(chapters, doorChapterId)?.worldChapterId ?? "")}
+              use3D
+            >
+              <div className={styles.doorLanding}>
+                <Link className={styles.doorContinue} href={`/who-is-muhammad/${doorChapterId}`}>
+                  <BookOpen size={16} aria-hidden /> ادخل الفصل
+                </Link>
+              </div>
+            </ChapterGateway>
+          ) : null}
 
           <article className={styles.activeNiche} aria-label={`الفصل ${activeChapter.order}: ${activeChapter.titleAr}`}>
             <div className={styles.nicheGlow} aria-hidden />
