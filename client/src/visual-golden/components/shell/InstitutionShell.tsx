@@ -16,6 +16,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { DawnThreadSplash } from "@/visual-golden/kids-worlds/splash/DawnThreadSplash";
 import { AmbientSound } from "@/visual-golden/audio/AmbientSound";
 import { WorldBackdrop } from "./WorldBackdrop";
+import { WingArrival } from "./WingArrival";
 import { BodyPortal } from "@/visual-golden/components/shared/BodyPortal";
 import { useInstitution } from "@/visual-golden/lib/institution/store";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
@@ -237,6 +238,12 @@ export function InstitutionShell({ children }: { children: ReactNode }) {
         <InstitutionFooter />
       </div>
       <MobileNav />
+      {/* «وصول الجناح»: crossing into a wing reads as arriving at a place — the
+          wing's facade, its name, one door. Never over the home hall (the home
+          route IS the arrival surface) and never over a ceremony. */}
+      {!ceremonyActive && !kidsCeremonyActive && workspace.wing.id !== "home" ? (
+        <WingArrival key={workspace.wing.id} wing={workspace.wing} />
+      ) : null}
       <DiscoveryPalette open={discover} onClose={() => setDiscover(false)} />
       <ShellDrawer />
       {/* The companion never overlaps an entrance ceremony: the splash must
