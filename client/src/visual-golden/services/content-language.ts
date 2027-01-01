@@ -610,9 +610,9 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
     "Each chapter's Arabic narrative is accompanied by an English title and summary that the page renders, plus English excerpts of the cited evidence.",
     ["client/src/data/whoIsMuhammadData.ts", "client/src/pages/WhoIsMuhammadPage.tsx"],
     [
-      { language: "en", field: "titleEn", at: "client/src/data/whoIsMuhammadData.ts:45" },
-      { language: "en", field: "summaryEn", at: "client/src/data/whoIsMuhammadData.ts:49" },
-        { language: "en", field: "textEn", at: "client/src/data/whoIsMuhammadData.ts:66" },
+      { language: "en", field: "titleEn", at: "client/src/data/whoIsMuhammadData.ts:53" },
+      { language: "en", field: "summaryEn", at: "client/src/data/whoIsMuhammadData.ts:57" },
+        { language: "en", field: "textEn", at: "client/src/data/whoIsMuhammadData.ts:74" },
       ],
       "The English is a chapter title, a summary and an excerpt of the cited evidence written for this platform; the full narrative itself is Arabic only.",
     ),
@@ -627,8 +627,8 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
       "The English is a chapter title, a summary and an excerpt of the cited evidence written for this platform; the full narrative itself is Arabic only.",
     verifiedIn: ["client/src/App.tsx", "client/src/pages/WhoIsMuhammadPage.tsx"],
     servesContent: [
-      { language: "en", field: "titleEn", at: "client/src/data/whoIsMuhammadData.ts:45" },
-      { language: "en", field: "summaryEn", at: "client/src/data/whoIsMuhammadData.ts:49" },
+      { language: "en", field: "titleEn", at: "client/src/data/whoIsMuhammadData.ts:53" },
+      { language: "en", field: "summaryEn", at: "client/src/data/whoIsMuhammadData.ts:57" },
     ],
     translations: [ARABIC_ORIGINAL],
   },  {
@@ -641,8 +641,8 @@ export const ROUTE_CONTENT_DECLARATIONS: readonly RouteContentDeclaration[] = [
         "The English is a chapter title, a summary and an excerpt of the cited evidence written for this platform; the full narrative itself is Arabic only.",
     verifiedIn: ["client/src/App.tsx", "client/src/pages/WhoIsMuhammadPage.tsx"],
     servesContent: [
-      { language: "en", field: "titleEn", at: "client/src/data/whoIsMuhammadData.ts:45" },
-      { language: "en", field: "summaryEn", at: "client/src/data/whoIsMuhammadData.ts:49" },
+      { language: "en", field: "titleEn", at: "client/src/data/whoIsMuhammadData.ts:53" },
+      { language: "en", field: "summaryEn", at: "client/src/data/whoIsMuhammadData.ts:57" },
     ],
     translations: [ARABIC_ORIGINAL],
   },
