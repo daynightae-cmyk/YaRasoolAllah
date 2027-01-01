@@ -20,6 +20,7 @@ import { SectionHead } from "@/visual-golden/components/shared/SectionHead";
 import { WHO_IS_MUHAMMAD_CHAPTERS, type HumanityChapter } from "@/data/whoIsMuhammadData";
 import { searchBasirah, buildLocalIndex, type BasirahRecord } from "@/visual-golden/services/basirah";
 import { MishkatNoor } from "@/visual-golden/components/who-is-muhammad/MishkatNoor";
+import { IsnadThread } from "@/visual-golden/components/who-is-muhammad/IsnadThread";
 import styles from "./WhoIsMuhammadPage.module.css";
 
 export function WhoIsMuhammadPage({ defaultChapterId }: { defaultChapterId?: string } = {}) {
@@ -195,6 +196,10 @@ export function WhoIsMuhammadPage({ defaultChapterId }: { defaultChapterId?: str
                 </ul>
               </section>
             )}
+
+            {/* «خيط السند» — the golden thread: every reported sentence traced
+                to its book, its location, its grade, and a way into the treasury. */}
+            <IsnadThread chapter={activeChapter} />
 
             {/* Sources & Evidence */}
             <section className={styles.sourcesSection} aria-labelledby="sources-title">

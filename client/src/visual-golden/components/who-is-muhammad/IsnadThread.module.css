@@ -1,0 +1,231 @@
+/* «خيط السند» — the golden thread of narration.
+   Light as the metaphor: a warm gold line, no figure, no depiction. */
+
+.thread {
+  margin: 1.4rem 0 0;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid rgba(212, 160, 23, 0.28);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(212, 160, 23, 0.1), transparent 55%),
+    var(--bg-glass);
+}
+
+.threadHead { margin: 0 0 0.9rem; }
+
+.threadTitle {
+  margin: 0 0 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--text-gold);
+}
+
+.threadLead {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.threads {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+  position: relative;
+}
+
+/* The golden thread spine running down the right edge (RTL). */
+.threads::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(212, 160, 23, 0.5), rgba(212, 160, 23, 0.12));
+  border-radius: 2px;
+}
+
+.threadItem { position: relative; }
+
+.threadButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem 0.6rem 2.2rem;
+  border: 1px solid var(--border-panel);
+  border-radius: 12px;
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.threadButton:hover,
+.threadButton:focus-visible {
+  border-color: rgba(212, 160, 23, 0.5);
+  background: rgba(212, 160, 23, 0.06);
+}
+
+/* The knot on the spine. */
+.threadKnot {
+  position: absolute;
+  inset-inline-start: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f2d675, #b8860b);
+  box-shadow: 0 0 10px rgba(232, 197, 71, 0.55);
+}
+
+.threadItemOpen .threadKnot {
+  box-shadow: 0 0 16px rgba(232, 197, 71, 0.85);
+}
+
+.threadSource {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.threadStatus {
+  flex: none;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.statusVerified {
+  color: #7ee2a8;
+  border-color: rgba(126, 226, 168, 0.4);
+  background: rgba(126, 226, 168, 0.08);
+}
+
+.statusMultiple {
+  color: #8fd0ff;
+  border-color: rgba(143, 208, 255, 0.4);
+  background: rgba(143, 208, 255, 0.08);
+}
+
+.statusApproximate {
+  color: #e8c547;
+  border-color: rgba(232, 197, 71, 0.4);
+  background: rgba(232, 197, 71, 0.08);
+}
+
+.statusReview {
+  color: #f0b45c;
+  border-color: rgba(240, 180, 92, 0.45);
+  background: rgba(240, 180, 92, 0.1);
+}
+
+.threadCue {
+  flex: none;
+  font-size: 0.66rem;
+  color: var(--text-gold);
+  opacity: 0.85;
+}
+
+/* The opened record card. */
+.threadRecord {
+  margin: 0.4rem 0 0.2rem 1.4rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: 14px;
+  background: rgba(4, 12, 9, 0.6);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.recordRow {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-size: 0.78rem;
+}
+
+.recordLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--text-gold);
+  font-weight: 700;
+  font-size: 0.7rem;
+}
+
+.recordValue { color: var(--text-secondary); line-height: 1.6; }
+
+.recordText { display: grid; gap: 0.35rem; margin-top: 0.2rem; }
+
+.recordArabic {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--text-primary);
+}
+
+.recordEnglish {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.recordActions { margin-top: 0.3rem; }
+
+.takeToBook {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold);
+  background: linear-gradient(145deg, rgba(212, 160, 23, 0.2), rgba(212, 160, 23, 0.06));
+  color: var(--text-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.takeToBook:hover,
+.takeToBook:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(212, 160, 23, 0.25);
+}
+
+.takeToBookPending {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(240, 180, 92, 0.4);
+  color: #f0b45c;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .threadButton, .takeToBook { transition: none; }
+}
