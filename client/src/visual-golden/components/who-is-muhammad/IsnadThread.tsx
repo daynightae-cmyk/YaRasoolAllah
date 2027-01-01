@@ -47,7 +47,7 @@ export function IsnadThread({ chapter }: { chapter: HumanityChapter }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className={styles.thread} data-visual="isnad-thread" aria-label="خيط السند">
+    <section id="isnad-thread" className={styles.thread} data-visual="isnad-thread" aria-label="خيط السند">
       <header className={styles.threadHead}>
         <h3 className={styles.threadTitle}>
           <Link2 size={16} aria-hidden /> خيط السند

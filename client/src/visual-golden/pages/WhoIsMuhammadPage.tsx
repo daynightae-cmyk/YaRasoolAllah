@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Compass,
   Heart,
+  Link2,
   Scale,
   ShieldCheck,
   Sparkles,
@@ -183,11 +184,32 @@ export function WhoIsMuhammadPage({ defaultChapterId }: { defaultChapterId?: str
               <p className={styles.summaryEn} dir="ltr" lang="en">{activeChapter.summaryEn}</p>
             </div>
 
-            {/* Full narrative */}
+            {/* Full narrative — each paragraph that an evidence record supports
+                carries a «خيط السند» marker that opens the golden thread to
+                that record. A paragraph with no evidence carries no marker. */}
             <div className={styles.narrative} data-visual="chapter-narrative">
-              {activeChapter.fullNarrativeAr.split("\n\n").map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
+              {activeChapter.fullNarrativeAr.split("\n\n").map((para, i) => {
+                const threadEvidence = activeChapter.coreEvidence
+                  .map((evidence, evidenceIndex) => ({ evidence, evidenceIndex }))
+                  .filter(({ evidence }) => evidence.narrativeParagraph === i);
+                return (
+                  <p key={i} data-narrative-paragraph={i}>
+                    {para}
+                    {threadEvidence.length > 0 ? (
+                      <span className={styles.narrativeThread} data-narrative-thread={i}>
+                        <Link2 size={13} aria-hidden />
+                        <a
+                          href="#isnad-thread"
+                          className={styles.narrativeThreadLink}
+                          aria-label={`خيط السند: ${threadEvidence.length} من الأدلة تدعم هذه الفقرة`}
+                        >
+                          خيط السند ({threadEvidence.length})
+                        </a>
+                      </span>
+                    ) : null}
+                  </p>
+                );
+              })}
             </div>
 
             {/* Historical context */}

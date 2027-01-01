@@ -26,6 +26,14 @@ export interface HumanityChapter {
     textEn: string;
     reference: string;
     status: "verified" | "multiple_sourced" | "historically_approximate" | "under_review";
+    /**
+     * The narrative paragraph index (0-based) this evidence supports. Optional
+     * and only set where the link is honest: a paragraph carries the thread
+     * marker «خيط السند» and opens the golden thread to this record. A
+     * paragraph with no evidence carries no marker — silence is the honest
+     * default.
+     */
+    narrativeParagraph?: number;
   }[];
   quranConnections?: {
     surahNameAr: string;
@@ -66,6 +74,7 @@ In early life, he shepherded flocks across the Meccan hills—a vocation fosteri
         textEn: "Allah did not send any prophet who did not graze sheep. His companions asked, 'And you?' He replied, 'Yes, I used to graze them for modest wages for the people of Mecca.'",
         reference: "رقم 2262",
         status: "verified",
+        narrativeParagraph: 1,
       },
       {
         source: "السيرة النبوية لابن هشام",
@@ -74,6 +83,7 @@ In early life, he shepherded flocks across the Meccan hills—a vocation fosteri
         textEn: "Muhammad son of Abdullah was born in Mecca; his father died before his birth, and he was wet-nursed by Halimah al-Sa'diyah, then lived with his mother Aminah bint Wahb.",
         reference: "ابن هشام ١/١٨٥",
         status: "under_review",
+        narrativeParagraph: 0,
       },
       {
         source: "السيرة النبوية لابن هشام",
@@ -82,6 +92,7 @@ In early life, he shepherded flocks across the Meccan hills—a vocation fosteri
         textEn: "He travelled with his uncle Abu Talib to Syria, where a monk recognised the marks of prophethood in him.",
         reference: "ابن هشام ١/١٨٧",
         status: "under_review",
+        narrativeParagraph: 1,
       },
       {
         source: "سنن الترمذي",
@@ -90,6 +101,7 @@ In early life, he shepherded flocks across the Meccan hills—a vocation fosteri
         textEn: "His honesty was so renowned that he was titled 'Al-Ameen' (The Trustworthy), and the Meccans entrusted their valuables to him.",
         reference: "الترمذي ٣٦٨٧",
         status: "under_review",
+        narrativeParagraph: 1,
       },
       {
         source: "السيرة النبوية لابن هشام",
@@ -98,6 +110,7 @@ In early life, he shepherded flocks across the Meccan hills—a vocation fosteri
         textEn: "When the Black Stone was to be placed and the tribes of Quraysh disagreed, they accepted his arbitration; he placed the stone on his cloak, they lifted it together, and he set it in place with his own hand.",
         reference: "ابن هشام ١/٢٢٤",
         status: "under_review",
+        narrativeParagraph: 2,
       },
     ],
     quranConnections: [
