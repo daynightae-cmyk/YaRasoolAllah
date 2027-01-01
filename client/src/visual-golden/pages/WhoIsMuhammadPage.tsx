@@ -203,7 +203,16 @@ export function WhoIsMuhammadPage({ defaultChapterId }: { defaultChapterId?: str
                 {activeChapter.coreEvidence.map((src, i) => (
                   <li key={i}>
                     <span className={styles.sourceType}>{src.source}</span>
-                    <span className={styles.sourceRef}>{src.compilerOrWork} — {src.reference} ({src.status})</span>
+                    <span className={styles.sourceRef}>
+                      {src.compilerOrWork} — {src.reference}{" "}
+                      ({src.status === "verified"
+                        ? "موثّق"
+                        : src.status === "multiple_sourced"
+                          ? "متعدد المصادر"
+                          : src.status === "historically_approximate"
+                            ? "تقريبي تاريخيًا"
+                            : "قيد المراجعة"})
+                    </span>
                   </li>
                 ))}
               </ul>

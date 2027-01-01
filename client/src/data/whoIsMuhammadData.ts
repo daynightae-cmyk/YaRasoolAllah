@@ -16,7 +16,7 @@ export interface HumanityChapter {
     textAr: string;
     textEn: string;
     reference: string;
-    status: "verified" | "multiple_sourced" | "historically_approximate";
+    status: "verified" | "multiple_sourced" | "historically_approximate" | "under_review";
   }[];
   quranConnections?: {
     surahNameAr: string;
@@ -89,7 +89,7 @@ In early life, he shepherded flocks across the Meccan hills—a vocation fosteri
         textAr: "«لو دُعيتُ به في الإسلام لأجبتُ، تحالفوا أن ترد الفضول على أهلها وألا يعز ظالم مظلوماً».",
         textEn: "If I were called to it in Islam, I would respond. They covenanted to return rights to their owners and ensure no oppressor prevailed over the wronged.",
         reference: "إسناد حسن مخرج في السنن الكبرى",
-        status: "verified",
+        status: "under_review",
       },
     ],
     valuesHighlighted: ["العدالة الإنسانية", "نصرة الضعيف", "مقاومة الظلم"],
@@ -190,7 +190,7 @@ Socially, it dismantled hereditary privilege:
         textAr: "«يا أيها الناس، إن ربكم واحد وإن أباكم واحد، ألا لا فضل لعربي على أعجمي ولا لعجمي على عربي ولا لأحمر على أسود ولا لأسود على أحمر إلا بالتقوى».",
         textEn: "O people! Your Lord is One and your father is one. An Arab has no superiority over a non-Arab, nor a non-Arab over an Arab; nor does a white person have superiority over a black person, nor a black person over a white person, except by piety.",
         reference: "إسناد صحيح",
-        status: "verified",
+        status: "under_review",
       },
     ],
     quranConnections: [
@@ -263,7 +263,7 @@ Upon arrival, he executed three foundational acts:
         textAr: "«وإن يهود بني عوف أمة مع المؤمنين، لليهود دينهم وللمسلمين دينهم، مواليهم وأنفسهم، إلا من ظلم وأثم فإنه لا يوتغ إلا نفسه وأهل بيته».",
         textEn: "And the Jews of Banu Awf are one community with the believers; the Jews have their religion and the Muslims have their religion, their allies and their persons, except whoever acts unjustly or sinfully, for he destroys none but himself and his household.",
         reference: "وثيقة معتمدة في كتب السير",
-        status: "verified",
+        status: "under_review",
       },
     ],
     valuesHighlighted: ["المواطنة المتساوية", "حرية المعتقد", "التضامن المجتمعي", "سيادة العقد الدستوري"],
@@ -333,7 +333,7 @@ His crowning moment occurred at the Conquest of Mecca (630 CE). Entering his hom
         textAr: "«ما ترون أني فاعل بكم؟ قالوا: خيراً، أخ كريم وابن أخ كريم، فقال: أقول كما قال يوسف لإخوته: لا تثريب عليكم اليوم، اذهبوا فأنتم الطلقاء».",
         textEn: "What do you think I will do to you? They replied: 'Good, a noble brother and son of a noble brother.' He said: 'I say as Joseph said to his brothers: No blame upon you today. Go, for you are free.'",
         reference: "إسناد حسن معتمد عند المحققين",
-        status: "verified",
+        status: "under_review",
       },
     ],
     valuesHighlighted: ["العفو عند المقدرة", "أخلاقيات الحرب", "الوفاء بالعهود", "حقن الدماء"],

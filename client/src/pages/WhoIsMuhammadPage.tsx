@@ -236,7 +236,7 @@ export default function WhoIsMuhammadPage({ defaultChapterId }: { defaultChapter
                               referenceNumber: ev.reference,
                               originalText: ev.textAr,
                               translationExcerpt: ev.textEn,
-                              status: ev.status,
+                              status: ev.status === "under_review" ? "editorial_review_pending" : ev.status,
                               provenanceDataset: "سجل الروايات الصحيحة المعتمدة",
                             })
                           }

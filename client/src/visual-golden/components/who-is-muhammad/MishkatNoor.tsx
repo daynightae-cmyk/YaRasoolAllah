@@ -26,6 +26,7 @@ const EVIDENCE_LABELS: Record<HumanityChapter["coreEvidence"][number]["status"],
   verified: "دليل من مصدر واحد موثق",
   multiple_sourced: "دليل متعدد المصادر",
   historically_approximate: "تقريبي تاريخيًا — تفصيل مُقدَّر",
+  under_review: "قيد المراجعة — بانتظار توثيق كتابي برقم محدد",
 };
 
 const REFLECTION_SECONDS = 20;

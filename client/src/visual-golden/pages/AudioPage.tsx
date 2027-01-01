@@ -661,7 +661,7 @@ export function AudioPage() {
             </div>
             <div>
               <dt>قراءات مباشرة</dt>
-              <dd>{reciters.state === "ready" ? reciters.items.length : 0}</dd>
+              <dd>{reciters.state === "ready" ? readings.length : 0}</dd>
             </div>
             <div>
               <dt>استوديو ثلاثي الأبعاد</dt>
@@ -976,11 +976,11 @@ export function AudioPage() {
           {AUDIO_PROVIDERS.map((provider) => (
             <article key={provider.providerId} className={styles.reciter}>
               <div style={{ padding: "0.7rem", textAlign: "start" }}>
-                <strong style={{ display: "block", fontSize: "0.92rem" }}>{provider.provider}</strong>
+                <strong style={{ display: "block", fontSize: "0.92rem" }}>{provider.providerAr}</strong>
                 <span style={{ fontSize: "0.75rem", display: "flex", gap: 4, alignItems: "center" }}>
                   <ShieldCheck size={12} /> {rightsLabel(provider.rightsState)}
                 </span>
-                <span style={{ fontSize: "0.72rem", opacity: 0.85 }}>{provider.productionUse}</span>
+                <span style={{ fontSize: "0.72rem", opacity: 0.85 }}>{provider.productionUseAr}</span>
                 <a href={provider.canonicalUrl} target="_blank" rel="noreferrer" className={styles.providerLink} style={{ fontSize: "0.72rem", color: "var(--gold-300)", marginTop: 6 }}>
                   التوثيق فقط <ExternalLink size={12} />
                 </a>

@@ -645,7 +645,7 @@ export default function SourcesPage() {
           <header><BarChart3 size={16} aria-hidden /> إحصاءات خزانة المصادر</header>
           <div className={styles.statsGrid}>
             <div>
-              <strong>{sourceRegistry.length.toLocaleString("ar-EG")}</strong>
+              <strong>{reviewRing.verified.toLocaleString("ar-EG")}</strong>
               <span>مصدرًا موثقًا</span>
             </div>
             <div>

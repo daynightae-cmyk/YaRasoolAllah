@@ -248,7 +248,9 @@
   background: var(--bg-card);
   box-shadow: var(--shadow-card);
   min-height: 0;
-  overflow: hidden;
+  /* The panel grows with its wrapped lead/note; clipping was cutting the
+     "سجل الإسناد والتوثيق" sentence under the row below. */
+  overflow: visible;
 }
 .statsPanel::before {
   content: "";
@@ -304,19 +306,21 @@
   margin: 0;
   color: var(--text-secondary);
   font-size: .64rem;
-  line-height: 1.45;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.5;
+  /* The lead is a full sentence, not a truncated label: let it wrap inside the
+     panel instead of clipping under the next row. */
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 .statsNote {
   margin: 0;
   color: var(--text-muted);
   font-size: .56rem;
-  line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.45;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 .statsAction {
   display: inline-flex;

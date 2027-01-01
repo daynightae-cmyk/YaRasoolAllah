@@ -217,7 +217,9 @@
 }
 
 .surahName {
-  font: 600 1rem / 1.5 var(--mi-font-heading);
+  /* Reading text, not a ceremonial title: the surah name is read, not displayed.
+     Switched from the ornamental heading face to the legible UI face. */
+  font: 600 1.0625rem / 1.7 var(--mi-font-ui);
   color: #ffe9b5;
 }
 
