@@ -100,6 +100,22 @@ const EXPECTED_TRIANGLES: Record<string, number> = {
   // 2026-12-18: output of scripts/witness-eye/build-kaaba-derivative.mjs
   // (recorded in docs/evidence/witness-eye-20261218/kaaba/kaaba-derivative-build.json).
   "kaaba-sanctuary": 4030,
+  // 2027-01-01: owner-supplied optimized batch (quarantine-optimized, integrated
+  // after the W1 contract path). Measured on the shipped files.
+  "market-optimized": 92360,
+  "horse-rearing-optimized": 6669,
+  "grass-optimized": 182,
+  "tree-optimized": 7253,
+  "palm-coconut-optimized": 6267,
+  "camel-golden-lowpoly-optimized": 18903,
+  "palm-optimized": 4138,
+  "palm-large-optimized": 4218,
+  "plants-optimized": 1060,
+  "pottery-optimized": 709,
+  "stones-optimized": 452,
+  "tent-optimized": 48165,
+  "tree-lowpoly-optimized": 1629,
+  "palm-tropical-optimized": 11781,
 };
 
 interface GlbHeader {
@@ -161,9 +177,10 @@ describe("living-world asset manifest", () => {
     // under the 2026-12-17 owner provenance attestation, then 32 -> 34 when
     // the two owner-attested mud houses were wired in, then 34 -> 35 with the
     // religiously sanitized GLB-005 Kaaba derivative (`kaaba-sanctuary`,
-    // makkah-fath only).
-    assert.equal(manifest.assets.length, 35);
-    assert.equal(new Set(manifest.assets.map((asset) => asset.id)).size, 35, "asset ids must be unique");
+    // makkah-fath only). 2027-01-01: +14 owner-supplied optimized GLBs
+    // (quarantine-optimized batch) -> 49.
+    assert.equal(manifest.assets.length, 49);
+    assert.equal(new Set(manifest.assets.map((asset) => asset.id)).size, 49, "asset ids must be unique");
     const kaaba = manifest.assets.find((asset) => asset.id === "kaaba-sanctuary");
     assert.ok(kaaba, "the sanitized kaaba-sanctuary derivative must ship");
     assert.deepEqual(kaaba!.scenes, ["makkah-fath"]);
@@ -267,7 +284,9 @@ describe("living-world asset manifest", () => {
       assert.ok(asset.bytes <= 5_000_000, `${asset.id} exceeds the 5MB shipping limit (${asset.bytes})`);
       total += asset.bytes;
     }
-    assert.equal(total, 13_537_100, "expanded inventory total drift (35 shipped assets)");
+    // 2027-01-01: +14 optimized GLBs (19,930,784 bytes) + the arabian_market
+    // POSITION min/max backfill (+71,204 bytes) -> 33,539,088 total.
+    assert.equal(total, 33_539_088, "expanded inventory total drift (49 shipped assets)");
     const sceneIds = new Set(WORLD_SCENES.map((scene) => scene.id));
     for (const sceneId of sceneIds) {
       const payload = manifest.assets

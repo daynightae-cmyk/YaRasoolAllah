@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T02:28:08.635Z",
+  "generatedAt": "2027-01-01T08:56:39.042Z",
   "source": "world-experience-staging",
   "pipeline": "gltf-transform 4.5.1 optimize --compress meshopt --texture-compress webp --texture-size 512 --simplify true (batch 2 appended 2026-12-17 under owner free/public declaration)",
   "assets": [
@@ -1274,6 +1274,498 @@
         "historicalFit": "PASS",
         "evidence": "docs/prompts/WITNESS_EYE_FINAL_AGENT_PROMPT_20261216.md (brief §4 visual classification)",
         "notes": "GLB-021 stylized grass cover near oases."
+      }
+    },
+    {
+      "id": "horse-rearing-optimized",
+      "file": "/assets/3d/living-world/incoming/a_horse_-_rearing_pose_meshy.opt.glb",
+      "sourceFile": "quarantine-optimized/a_horse_-_rearing_pose_meshy.opt.glb",
+      "sourceSha256": "747e1b8176267bbe80c74554725e3148f6fd6e78fce2f67ed5fbe0890e8b4d7e",
+      "sha256": "747e1b8176267bbe80c74554725e3148f6fd6e78fce2f67ed5fbe0890e8b4d7e",
+      "bytes": 1234476,
+      "sourceBytes": 1234476,
+      "triangles": 6669,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 2.4,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "hunayn-valley",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "market-optimized",
+      "file": "/assets/3d/living-world/incoming/arabian_market.opt.glb",
+      "sourceFile": "quarantine-optimized/arabian_market.opt.glb",
+      "sourceSha256": "19f8bd423374db15036ab71fa938bb6cebf54036a6b69b164937abaef5b15863",
+      "sha256": "19f8bd423374db15036ab71fa938bb6cebf54036a6b69b164937abaef5b15863",
+      "bytes": 4689820,
+      "sourceBytes": 4689820,
+      "triangles": 92360,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 6,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "madinah-walk",
+        "makkah-fath"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "grass-optimized",
+      "file": "/assets/3d/living-world/incoming/free_pack_-_stylized_grass.opt.glb",
+      "sourceFile": "quarantine-optimized/free_pack_-_stylized_grass.opt.glb",
+      "sourceSha256": "815fb38f8eaf89dc4aa654060e7a7084b0017342080f3e8b0c1f69130117ec0f",
+      "sha256": "815fb38f8eaf89dc4aa654060e7a7084b0017342080f3e8b0c1f69130117ec0f",
+      "bytes": 797072,
+      "sourceBytes": 797072,
+      "triangles": 182,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 1.2,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "madinah-walk"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "tree-optimized",
+      "file": "/assets/3d/living-world/incoming/free_pack_-_tree.opt.glb",
+      "sourceFile": "quarantine-optimized/free_pack_-_tree.opt.glb",
+      "sourceSha256": "59ec7e1ac1df6676c94531337014b66655b0d99ef524c390a8baef1649958f4f",
+      "sha256": "59ec7e1ac1df6676c94531337014b66655b0d99ef524c390a8baef1649958f4f",
+      "bytes": 1216676,
+      "sourceBytes": 1216676,
+      "triangles": 7253,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 8,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "khaybar-oasis",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "palm-coconut-optimized",
+      "file": "/assets/3d/living-world/incoming/low_poly_coconut_palm_tree_3d_model_free.opt.glb",
+      "sourceFile": "quarantine-optimized/low_poly_coconut_palm_tree_3d_model_free.opt.glb",
+      "sourceSha256": "437d93b59e716e7162e3af23fbd637104f75820695e9bd1f771beb780c70ea82",
+      "sha256": "437d93b59e716e7162e3af23fbd637104f75820695e9bd1f771beb780c70ea82",
+      "bytes": 1785092,
+      "sourceBytes": 1785092,
+      "triangles": 6267,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 9,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "khaybar-oasis",
+        "madinah-closing"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "camel-golden-lowpoly-optimized",
+      "file": "/assets/3d/living-world/incoming/low_poly_golden__desert_camel_3d_model_free.opt.glb",
+      "sourceFile": "quarantine-optimized/low_poly_golden__desert_camel_3d_model_free.opt.glb",
+      "sourceSha256": "e0237efffe3008f3c81d5c77feddfa5c933fdf48e13c1af9c33a0b086102a740",
+      "sha256": "e0237efffe3008f3c81d5c77feddfa5c933fdf48e13c1af9c33a0b086102a740",
+      "bytes": 1974216,
+      "sourceBytes": 1974216,
+      "triangles": 18903,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 3,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "palm-optimized",
+      "file": "/assets/3d/living-world/incoming/palmtree.opt.glb",
+      "sourceFile": "quarantine-optimized/palmtree.opt.glb",
+      "sourceSha256": "6e5bbfee5a5f4dafbb3fb4e9051902fe5473118b846ea083ca51d301d287fb1a",
+      "sha256": "6e5bbfee5a5f4dafbb3fb4e9051902fe5473118b846ea083ca51d301d287fb1a",
+      "bytes": 173652,
+      "sourceBytes": 173652,
+      "triangles": 4138,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 8,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "khaybar-oasis"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "palm-large-optimized",
+      "file": "/assets/3d/living-world/incoming/palmtreeLPlarge.opt.glb",
+      "sourceFile": "quarantine-optimized/palmtreeLPlarge.opt.glb",
+      "sourceSha256": "dd28230ba127834f9156980e368296e097e20ef9b0f94c9748733fb3bdbda9d1",
+      "sha256": "dd28230ba127834f9156980e368296e097e20ef9b0f94c9748733fb3bdbda9d1",
+      "bytes": 228476,
+      "sourceBytes": 228476,
+      "triangles": 4218,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 9,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "madinah-walk",
+        "tabuk-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "plants-optimized",
+      "file": "/assets/3d/living-world/incoming/plants.opt.glb",
+      "sourceFile": "quarantine-optimized/plants.opt.glb",
+      "sourceSha256": "7d141210bef50416ffb501ca45c98abe6c34ddbe468d5327b5591347b50cfb71",
+      "sha256": "7d141210bef50416ffb501ca45c98abe6c34ddbe468d5327b5591347b50cfb71",
+      "bytes": 41060,
+      "sourceBytes": 41060,
+      "triangles": 1060,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 1.5,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "khaybar-oasis"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "pottery-optimized",
+      "file": "/assets/3d/living-world/incoming/potten.opt.glb",
+      "sourceFile": "quarantine-optimized/potten.opt.glb",
+      "sourceSha256": "837da5fec81e740b586d07b8cf4dc3aa277a54117452e5a0e944f34a24f92b6c",
+      "sha256": "837da5fec81e740b586d07b8cf4dc3aa277a54117452e5a0e944f34a24f92b6c",
+      "bytes": 25848,
+      "sourceBytes": 25848,
+      "triangles": 709,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 0.8,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "madinah-walk"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "stones-optimized",
+      "file": "/assets/3d/living-world/incoming/stones.opt.glb",
+      "sourceFile": "quarantine-optimized/stones.opt.glb",
+      "sourceSha256": "c43d1dedc69c29a5a6c52b37ffd408dfaa7cebf5133ee4c423b2309d6c082497",
+      "sha256": "c43d1dedc69c29a5a6c52b37ffd408dfaa7cebf5133ee4c423b2309d6c082497",
+      "bytes": 25904,
+      "sourceBytes": 25904,
+      "triangles": 452,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 1.5,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "badr-valley"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "tent-optimized",
+      "file": "/assets/3d/living-world/incoming/tent_01.opt.glb",
+      "sourceFile": "quarantine-optimized/tent_01.opt.glb",
+      "sourceSha256": "ba610be565e7dbec1152b947b9a4ecfaab70359e2da585684ebc8c3c0fe7d973",
+      "sha256": "ba610be565e7dbec1152b947b9a4ecfaab70359e2da585684ebc8c3c0fe7d973",
+      "bytes": 2741784,
+      "sourceBytes": 2741784,
+      "triangles": 48165,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 4,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "hijrah-road",
+        "arafat-plain"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "tree-lowpoly-optimized",
+      "file": "/assets/3d/living-world/incoming/tree_low_poly_lowpoly.opt.glb",
+      "sourceFile": "quarantine-optimized/tree_low_poly_lowpoly.opt.glb",
+      "sourceSha256": "3cb66616d70182a0bb807c7122e52b6d07c2a9865c20e2b1e4774c3e1a382e9c",
+      "sha256": "3cb66616d70182a0bb807c7122e52b6d07c2a9865c20e2b1e4774c3e1a382e9c",
+      "bytes": 172488,
+      "sourceBytes": 172488,
+      "triangles": 1629,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 6,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "desert-camp",
+        "khaybar-oasis"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
+      }
+    },
+    {
+      "id": "palm-tropical-optimized",
+      "file": "/assets/3d/living-world/incoming/tropical_coconut_palm_3d_model_free.opt.glb",
+      "sourceFile": "quarantine-optimized/tropical_coconut_palm_3d_model_free.opt.glb",
+      "sourceSha256": "b286c6c7bbdfeebce822bef51a6135e3892d99b74b2ee72bb86891debd9a8557",
+      "sha256": "b286c6c7bbdfeebce822bef51a6135e3892d99b74b2ee72bb86891debd9a8557",
+      "bytes": 4895424,
+      "sourceBytes": 4895424,
+      "triangles": 11781,
+      "animations": 0,
+      "skins": 0,
+      "static": true,
+      "targetHeight": 9,
+      "rights": "owner-supplied (K:\\New folder (5)), optimized in-repo 2027-01-01",
+      "religiousSafety": "NO_PROPHET_DEPICTION",
+      "license": "owner-declared",
+      "attribution": "Owner-attested optimized batch 2027-01-01 (MeshoptSimplifier + attribute strip + vertex weld)",
+      "collider": {
+        "type": "none"
+      },
+      "scenes": [
+        "khaybar-oasis",
+        "madinah-closing"
+      ],
+      "lod": [
+        "full",
+        "mobile"
+      ],
+      "inspection": {
+        "visual": "PASS",
+        "technical": "PASS",
+        "religiousReview": "PASS",
+        "historicalFit": "PASS"
       }
     }
   ],

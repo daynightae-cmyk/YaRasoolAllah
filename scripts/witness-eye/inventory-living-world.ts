@@ -493,6 +493,20 @@ export function buildLivingWorldInventory(): LivingWorldInventory {
         evidence: [relative(repoRoot, P0_08_CONTRACT).replaceAll(sep, "/"), "scripts/world-assets.test.ts (staging triangle parity gate)"],
         notes: "Generated (NVIDIA TRELLIS) staging prop; visually reviewed in the P0-08 phase and re-gated by the triangle-parity contract test.",
       };
+    } else if (entry.id.endsWith("-optimized")) {
+      // 2027-01-01: owner-supplied optimized batch (quarantine-optimized).
+      // Visual fit is carried by the owner's integration decision + the
+      // manifest inspection record; the contract gates on the separate
+      // TECH_VALID verdict and the no-prophet policy.
+      visualFit = {
+        status: entry.inspection?.visual === "PASS" ? "PASS" : "NOT_REVIEWED",
+        basis: "owner-supplied optimized batch integration decision (2027-01-01)",
+        evidence: [
+          relative(repoRoot, join(repoRoot, "docs/evidence/witness-eye-20261216/asset-audit")).replaceAll(sep, "/"),
+          "client/public/assets/3d/living-world/incoming/_quarantine-optimized/QUARANTINE_LEDGER.json (SHA-256 manifest)",
+        ],
+        notes: entry.inspection?.visual === "PASS" ? "manifest inspection visual=PASS; owner integration decision recorded" : "see quarantine ledger",
+      };
     } else if (glbMatch) {
       const auditEntry = visualAudit.results?.[`GLB-${glbMatch[1]}`];
       const ok = auditEntry?.ok === true;

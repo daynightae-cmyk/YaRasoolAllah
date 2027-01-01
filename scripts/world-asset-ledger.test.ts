@@ -43,16 +43,19 @@ describe("P04 asset ledger", () => {
     // 2026-12-17: rights attestation unlocked batches 2 and 3 (15 → 32 → 34
     // static assets); 2026-12-18: +1 religiously sanitized GLB-005 Kaaba
     // derivative (`kaaba-sanctuary`, makkah-fath only) → 35.
-    assert.equal(parsed.ledger!.assets.length, 35);
+    // 2027-01-01: +14 owner-supplied optimized GLBs (quarantine-optimized
+    // batch) → 49.
+    assert.equal(parsed.ledger!.assets.length, 49);
   });
 
   it("validates every shipped asset against disk, the runtime manifest and the scene registry", () => {
     const result = validateAssetLedger(ledgerRaw, options);
     assert.deepEqual(result.errors, [], `unexpected validation errors:\n${result.errors.join("\n")}`);
-    assert.equal(result.recordCount, 35);
+    assert.equal(result.recordCount, 49);
     // W1 (2026-12-20): every ledger asset is placed by a scene, so its
     // lifecycle is accepted (it was candidate while placement was unrecorded).
-    assert.deepEqual(result.byLifecycle, { accepted: 35 });
+    // 2027-01-01: +14 optimized GLBs, all accepted and placed.
+    assert.deepEqual(result.byLifecycle, { accepted: 49 });
     assert.deepEqual(result.blocked, []);
   });
 

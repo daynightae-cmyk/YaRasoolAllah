@@ -33,9 +33,9 @@ describe("W1 living-world inventory contract", () => {
     assert.deepEqual(inventory.anomalies.ledgerDrift, [], "ledger and manifest must not drift");
   });
 
-  it("covers all 35 shipped assets with separate TECH_VALID and VISUAL_FIT verdicts", () => {
-    assert.equal(inventory.assets.length, 35);
-    assert.equal(inventory.totals.shippedAssets, 35);
+  it("covers all 49 shipped assets with separate TECH_VALID and VISUAL_FIT verdicts", () => {
+    assert.equal(inventory.assets.length, 49);
+    assert.equal(inventory.totals.shippedAssets, 49);
     for (const asset of inventory.assets) {
       // W2 (2026-12-20): the horse-trot header defect is repaired, so every
       // shipped asset must now be TECH_VALID and none is quarantined.
@@ -69,7 +69,9 @@ describe("W1 living-world inventory contract", () => {
       "incoming/_sanitized/mud-house-square.glb",
     ]);
     assert.deepEqual(inventory.anomalies.unknownFiles, [], "no unexplained GLB may sit in the asset tree");
-    assert.equal(inventory.totals.glbFilesOnDisk, 37, "35 shipped + 2 staging copies");
+    // 2027-01-01: 49 shipped + 2 staging copies (the owner-supplied optimized
+    // batch added 14 shipped GLBs).
+    assert.equal(inventory.totals.glbFilesOnDisk, 51, "49 shipped + 2 staging copies");
   });
 
   it("excludes GLB-048 from the shipped inventory by hash, filename and path", () => {
@@ -129,7 +131,11 @@ describe("W1 living-world inventory contract", () => {
     // hira rock details, 2026-12-20), 4 documented skips (Uhud mountains,
     // hira-cave mud house, badr-valley mountain-terrain) and 0 quarantined;
     // zero awaiting.
-    assert.equal(inventory.totals.placementsRegistered, 157, "the W4-W11 placement baseline is 126 + 31");
+    // 2027-01-01: the owner-supplied optimized batch added 22 placements
+    // (14 new GLB kinds across desert-camp, madinah-walk, khaybar-oasis,
+    // hunayn-valley, tabuk-plain, makkah-fath, arafat-plain, madinah-closing)
+    // on top of the 157 W4-W11 baseline.
+    assert.equal(inventory.totals.placementsRegistered, 179, "the 2027-01-01 optimized-batch placement baseline is 157 + 22");
   });
 
   it("keeps the sanitized Kaaba derivative scoped to makkah-fath in the matrix", () => {

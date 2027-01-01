@@ -325,7 +325,38 @@ export type LivingPropKind =
   // 2026-12-18: religiously sanitized derivative of owner-supplied GLB-005
   // (makkah-fath only). Static architecture; no calligraphy/signature/Black
   // Stone ornament/figure; self-authored textures + plain gold band.
-  | "kaaba-sanctuary";
+  | "kaaba-sanctuary"
+  // 2027-01-01: owner-supplied optimized batch (K:\New folder (5), quarantined
+  // 2026-12-31, integrated after the W1 contract path). Animals, vegetation,
+  // terrain and market architecture only - never a person, never a prophet.
+  | "camel-optimized"
+  | "camel-golden-optimized"
+  | "camel-golden-lowpoly-optimized"
+  | "horse-optimized"
+  | "horse-black-optimized"
+  | "horse-chestnut-optimized"
+  | "horse-crimson-optimized"
+  | "horse-rearing-optimized"
+  | "horse-trot-optimized"
+  | "horse-roping-optimized"
+  | "market-optimized"
+  | "trading-post-optimized"
+  | "tent-optimized"
+  | "palm-optimized"
+  | "palm-large-optimized"
+  | "palm-coconut-optimized"
+  | "palm-tropical-optimized"
+  | "tree-optimized"
+  | "tree-lowpoly-optimized"
+  | "oak-tree-optimized"
+  | "grass-optimized"
+  | "plants-optimized"
+  | "pottery-optimized"
+  | "stones-optimized"
+  | "rock-cliff-optimized"
+  | "rock-desert-optimized"
+  | "mountain-optimized"
+  | "mountain-rugged-optimized";
 
 export interface WorldLivingPropConfig {
   id: string;

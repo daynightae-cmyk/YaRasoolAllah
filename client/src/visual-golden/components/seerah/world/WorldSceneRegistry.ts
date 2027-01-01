@@ -146,6 +146,16 @@ export const SCENE_DESERT_CAMP: WorldSceneConfig = {
     // W4+ (2026-12-19): the remaining manifest-declared pack camel joins the
     // camp caravan east of the tents. QA: scripts/witness-eye/w4-w11-placement-qa.ts.
     { id: "lp-camp-camel-single", kind: "camel-single", position: new THREE.Vector3(36, 2, 32), yaw: 2.2 },
+    // 2027-01-01: owner-supplied optimized batch (quarantine-optimized).
+    { id: "lp-camp-market-opt", kind: "market-optimized", position: new THREE.Vector3(-30, 2, 30), yaw: 0.4 },
+    { id: "lp-camp-grass-opt", kind: "grass-optimized", position: new THREE.Vector3(-18, 2, -14), yaw: 0 },
+    { id: "lp-camp-palm-opt", kind: "palm-optimized", position: new THREE.Vector3(28, 2, -18), yaw: 1.2 },
+    { id: "lp-camp-plants-opt", kind: "plants-optimized", position: new THREE.Vector3(-24, 2, 18), yaw: 0.6 },
+    { id: "lp-camp-pottery-opt", kind: "pottery-optimized", position: new THREE.Vector3(-36, 2, 2), yaw: -1.4 },
+    { id: "lp-camp-stones-opt", kind: "stones-optimized", position: new THREE.Vector3(12, 2, 38), yaw: 0.5 },
+    { id: "lp-camp-tent-opt", kind: "tent-optimized", position: new THREE.Vector3(-14, 2, 28), yaw: 0.8 },
+    { id: "lp-camp-tree-lowpoly-opt", kind: "tree-lowpoly-optimized", position: new THREE.Vector3(34, 2, -26), yaw: 2.1 },
+    { id: "lp-camp-camel-golden-lowpoly-opt", kind: "camel-golden-lowpoly-optimized", position: new THREE.Vector3(-38, 2, 14), yaw: -1.1 },
   ],
   exits: [
     createInteraction(
@@ -1052,6 +1062,10 @@ export const SCENE_MADINAH_WALK: WorldSceneConfig = {
     // scripts/witness-eye/w4-w11-placement-qa.ts (0 violations).
     { id: "lp-madinah-house-arab", kind: "mud-house-arab", position: new THREE.Vector3(-14, 2, -63), yaw: 0.2 },
     { id: "lp-madinah-house-square", kind: "mud-house-square", position: new THREE.Vector3(35, 2, -65), yaw: -0.2 },
+    // 2027-01-01: owner-supplied optimized batch (quarantine-optimized).
+    { id: "lp-madinah-market-opt", kind: "market-optimized", position: new THREE.Vector3(20, 2, 20), yaw: 1.2 },
+    { id: "lp-madinah-grass-opt", kind: "grass-optimized", position: new THREE.Vector3(-20, 2, 24), yaw: 0 },
+    { id: "lp-madinah-palm-large-opt", kind: "palm-large-optimized", position: new THREE.Vector3(24, 2, -36), yaw: 1.8 },
   ],
   exits: [
     createInteraction(
@@ -1774,6 +1788,10 @@ export const SCENE_KHAYBAR_OASIS = buildGhazawatWorld({
     { id: "lp-khaybar-palm-coconut", kind: "palm-coconut", position: new THREE.Vector3(-16, 2, -34), yaw: 2.61 },
     { id: "lp-khaybar-pottery", kind: "pottery-jars", position: new THREE.Vector3(-52, 2, 16), yaw: -2.36 },
     { id: "lp-khaybar-grass", kind: "stylized-grass", position: new THREE.Vector3(-12, 2, 40), yaw: 0 },
+    // 2027-01-01: owner-supplied optimized batch (quarantine-optimized).
+    { id: "lp-khaybar-tree-opt", kind: "tree-optimized", position: new THREE.Vector3(-30, 2, 8), yaw: 1.4 },
+    { id: "lp-khaybar-palm-coconut-opt", kind: "palm-coconut-optimized", position: new THREE.Vector3(-20, 2, -28), yaw: 2.2 },
+    { id: "lp-khaybar-palm-tropical-opt", kind: "palm-tropical-optimized", position: new THREE.Vector3(-42, 2, -30), yaw: -1.6 },
   ],
   life: [
     { id: "khaybar-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -1803,6 +1821,8 @@ export const SCENE_HUNAYN_VALLEY = buildGhazawatWorld({
     { id: "lp-hunayn-rock-singular", kind: "rock-singular", position: new THREE.Vector3(44, 2, 30), yaw: 1.18 },
     { id: "lp-hunayn-rugged-mountain", kind: "rugged-mountain", position: new THREE.Vector3(58, 2, -52), yaw: 2.3 },
     { id: "lp-hunayn-stone-piles", kind: "stone-piles", position: new THREE.Vector3(-14, 2, -30), yaw: -1.97 },
+    // 2027-01-01: owner-supplied optimized batch (quarantine-optimized).
+    { id: "lp-hunayn-horse-rearing-opt", kind: "horse-rearing-optimized", position: new THREE.Vector3(-52, 2, -36), yaw: -1.8 },
   ],
 });
 
@@ -1825,6 +1845,9 @@ export const SCENE_TABUK_PLAIN = buildGhazawatWorld({
     { id: "lp-tabuk-horse-chestnut", kind: "horse-chestnut", position: new THREE.Vector3(40, 2, 36), yaw: 1.28 },
     // W2 (2026-12-20): repaired horse-trot container, placed again.
     { id: "lp-tabuk-horse-trot", kind: "horse-trot", position: new THREE.Vector3(45, 2, 32), yaw: 2.1 },
+    // 2027-01-01: owner-supplied optimized batch (quarantine-optimized).
+    { id: "lp-tabuk-tree-opt", kind: "tree-optimized", position: new THREE.Vector3(-36, 2, -30), yaw: 1.6 },
+    { id: "lp-tabuk-palm-large-opt", kind: "palm-large-optimized", position: new THREE.Vector3(38, 2, -26), yaw: 2.4 },
   ],
 });
 
@@ -1881,6 +1904,8 @@ export const SCENE_MAKKAH_FATH = buildGhazawatWorld({
     { id: "lp-fath-trading-post", kind: "oasis-trading-post", position: new THREE.Vector3(44, 2, -28), yaw: 1.2 },
     // W1 (2026-12-19): manifest-declared inventory assets wired to real placements.
     { id: "lp-fath-pottery", kind: "pottery-jars", position: new THREE.Vector3(-20, 2, 24), yaw: -1.3 },
+    // 2027-01-01: owner-supplied optimized batch (quarantine-optimized).
+    { id: "lp-fath-market-opt", kind: "market-optimized", position: new THREE.Vector3(-24, 2, 20), yaw: 0.9 },
   ],
   life: [
     { id: "fath-palm-1", animationType: "sway", animationSpeed: 0.26, cullDistance: 100 },
@@ -2037,6 +2062,8 @@ export const SCENE_ARAFAT_PLAIN = buildChapterWorld({
     { id: "lp-arafat-horse-chestnut", kind: "horse-chestnut", position: new THREE.Vector3(48, 2, -44), yaw: 2.21 },
     { id: "lp-arafat-mountain-terrain", kind: "mountain-terrain", position: new THREE.Vector3(-62, 2, -62), yaw: -2.37 },
     { id: "lp-arafat-rugged-mountain", kind: "rugged-mountain", position: new THREE.Vector3(60, 2, -60), yaw: 2.33 },
+    // 2027-01-01: owner-supplied optimized batch (quarantine-optimized).
+    { id: "lp-arafat-tent-opt", kind: "tent-optimized", position: new THREE.Vector3(-20, 2, 26), yaw: 0.6 },
   ],
 });
 
@@ -2069,6 +2096,9 @@ export const SCENE_MADINAH_CLOSING = buildChapterWorld({
     // W6 (2026-12-19): the last manifest-declared mud house anchors the new
     // residential lane. QA: scripts/witness-eye/w4-w11-placement-qa.ts.
     { id: "lp-closing-house-square", kind: "mud-house-square", position: new THREE.Vector3(18, 2, 39), yaw: 0.4 },
+    // 2027-01-01: owner-supplied optimized batch (quarantine-optimized).
+    { id: "lp-closing-palm-coconut-opt", kind: "palm-coconut-optimized", position: new THREE.Vector3(40, 2, 34), yaw: 1.1 },
+    { id: "lp-closing-palm-tropical-opt", kind: "palm-tropical-optimized", position: new THREE.Vector3(-42, 2, -30), yaw: -1.9 },
   ],
   life: [
     { id: "closing-palm-1", animationType: "sway", animationSpeed: 0.24, cullDistance: 100 },
