@@ -21,6 +21,7 @@ import { WHO_IS_MUHAMMAD_CHAPTERS, type HumanityChapter } from "@/data/whoIsMuha
 import { searchBasirah, buildLocalIndex, type BasirahRecord } from "@/visual-golden/services/basirah";
 import { MishkatNoor } from "@/visual-golden/components/who-is-muhammad/MishkatNoor";
 import { IsnadThread } from "@/visual-golden/components/who-is-muhammad/IsnadThread";
+import { ThresholdArrival } from "@/visual-golden/components/who-is-muhammad/ThresholdArrival";
 import styles from "./WhoIsMuhammadPage.module.css";
 
 export function WhoIsMuhammadPage({ defaultChapterId }: { defaultChapterId?: string } = {}) {
@@ -30,6 +31,17 @@ export function WhoIsMuhammadPage({ defaultChapterId }: { defaultChapterId?: str
   const [readChapters, setReadChapters] = useState<string[]>(() => {
     try { const raw = localStorage.getItem("who-is-muhammad-read-v1"); return raw ? JSON.parse(raw) : []; } catch { return []; }
   });
+  // «المدخل»: the threshold arrival shows once per session on the landing
+  // route (no :chapter param); a deep link lands straight in the journey.
+  const [arrivalOpen, setArrivalOpen] = useState<boolean>(() => {
+    if (params?.chapter || defaultChapterId) return false;
+    try { return sessionStorage.getItem("who-is-muhammad-arrival-v1") !== "1"; } catch { return true; }
+  });
+
+  const closeArrival = () => {
+    setArrivalOpen(false);
+    try { sessionStorage.setItem("who-is-muhammad-arrival-v1", "1"); } catch { /* private mode */ }
+  };
 
   const activeChapterId = params?.chapter || defaultChapterId || WHO_IS_MUHAMMAD_CHAPTERS[0].id;
   const activeChapterIndex = WHO_IS_MUHAMMAD_CHAPTERS.findIndex((c) => c.id === activeChapterId);
@@ -63,6 +75,10 @@ export function WhoIsMuhammadPage({ defaultChapterId }: { defaultChapterId?: str
 
   return (
     <div className={styles.page} data-visual="who-is-muhammad">
+      {/* «المدخل»: the silent-night threshold. An overlay on the governed page —
+          it never replaces the chapters, and «تخطَّ» is available from the start. */}
+      {arrivalOpen ? <ThresholdArrival onEnter={closeArrival} /> : null}
+
       <header className={styles.hero}>
         <div className={styles.heroCopy}>
           {unknownChapterId && (

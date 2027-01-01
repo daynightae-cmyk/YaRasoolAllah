@@ -1,0 +1,200 @@
+/* «المدخل» — the threshold arrival for /who-is-muhammad.
+   A silent night over the Meccan hills that brightens into dawn on first
+   movement. Landscape only: stars, horizon, no figure, no halo. */
+
+.arrival {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 50% 110%, rgba(6, 26, 20, 0.9), transparent 60%),
+    linear-gradient(180deg, #020608 0%, #04121c 46%, #061a14 100%);
+  transition: opacity 700ms ease, visibility 700ms ease;
+  overflow: hidden;
+}
+
+.arrival.entered {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The sky: a deep night that warms into dawn. */
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(2, 6, 10, 0.9) 0%, rgba(4, 18, 28, 0.75) 55%, rgba(6, 26, 20, 0.55) 100%);
+  transition: background 2200ms ease;
+}
+
+.dawn .sky {
+  background:
+    radial-gradient(90% 60% at 50% 108%, rgba(232, 150, 60, 0.32), transparent 62%),
+    linear-gradient(180deg, rgba(10, 22, 34, 0.55) 0%, rgba(24, 34, 40, 0.4) 52%, rgba(46, 34, 22, 0.42) 100%);
+}
+
+/* Stars: small points of light that fade as dawn rises. */
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fdf6e3;
+  box-shadow: 0 0 8px rgba(253, 246, 227, 0.8);
+  animation: twinkle 3.4s ease-in-out infinite;
+  transition: opacity 1800ms ease;
+}
+
+.dawn .star { opacity: 0; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* The horizon glow: the dawn itself, rising from below the hills. */
+.horizonGlow {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -30%;
+  height: 60%;
+  background: radial-gradient(60% 100% at 50% 100%, rgba(240, 170, 80, 0.5), rgba(240, 170, 80, 0.12) 55%, transparent 75%);
+  opacity: 0;
+  transform: translateY(40%);
+  transition: opacity 2400ms ease, transform 2400ms ease;
+}
+
+.dawn .horizonGlow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.center {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  padding: 2rem 1.25rem;
+  max-width: 640px;
+  text-align: center;
+}
+
+/* The single line of the night. */
+.nightLine {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.5vw, 3rem);
+  line-height: 1.5;
+  color: #f5edd8;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+  animation: lineIn 1600ms ease both;
+}
+
+@keyframes lineIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dawnHint {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: rgba(245, 237, 216, 0.6);
+  transition: opacity 900ms ease;
+}
+
+.dawn .dawnHint { color: var(--text-gold); }
+
+/* The four roads. */
+.roads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 560px) {
+  .roads { grid-template-columns: 1fr; }
+}
+
+.road {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 1rem 0.9rem;
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-radius: 16px;
+  background: rgba(4, 14, 11, 0.72);
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease, opacity 600ms ease;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.dawn .road {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dawn .road:nth-child(1) { transition-delay: 250ms; }
+.dawn .road:nth-child(2) { transition-delay: 400ms; }
+.dawn .road:nth-child(3) { transition-delay: 550ms; }
+.dawn .road:nth-child(4) { transition-delay: 700ms; }
+
+.road:hover:not(:disabled),
+.road:focus-visible:not(:disabled) {
+  border-color: rgba(232, 197, 71, 0.7);
+  background: rgba(212, 160, 23, 0.1);
+  transform: translateY(-2px);
+}
+
+.road:disabled { cursor: default; }
+
+.road svg { color: var(--text-gold); }
+
+.roadLabel {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #f5edd8;
+}
+
+.roadHint {
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Skip: always available from the first moment. */
+.skip {
+  margin-top: 0.6rem;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid rgba(245, 237, 216, 0.25);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(245, 237, 216, 0.7);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.skip:hover,
+.skip:focus-visible {
+  border-color: rgba(232, 197, 71, 0.6);
+  color: var(--text-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival, .sky, .star, .horizonGlow, .nightLine, .road, .dawnHint {
+    transition: none;
+    animation: none;
+  }
+  .road { opacity: 1; transform: none; }
+}
