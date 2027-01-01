@@ -216,7 +216,10 @@
   display: flex;
   flex-direction: column;
   z-index: 100;
-  overflow-y: auto;
+  /* The sidebar itself never scrolls: the wings list (.nav) owns the only
+     internal scroll, so the personal shelf and journey card stay pinned and
+     the backdrop below never shows through a scrolling column. */
+  overflow: hidden;
   transform: translateX(-100%);
   transition-property: transform;
   transition-duration: 280ms;
