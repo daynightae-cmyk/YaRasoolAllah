@@ -10,6 +10,15 @@ export interface HumanityChapter {
   fullNarrativeAr: string;
   fullNarrativeEn: string;
   historicalContextAr: string;
+  /**
+   * The living-city mapping (vision §3): which Seerah chapter and which
+   * LivingSeerahWorld scene this window opens onto. Each who-is-muhammad
+   * window is a door into a real place — these two ids are the place engine's
+   * keys (`getSeerahScene(chapterId)` / `getWorldScene(worldSceneId)`). They
+   * never invent a place: every value is an existing governed scene.
+   */
+  worldChapterId: string;
+  worldSceneId: string;
   coreEvidence: {
     source: string;
     compilerOrWork: string;
@@ -47,6 +56,8 @@ export const WHO_IS_MUHAMMAD_CHAPTERS: HumanityChapter[] = [
 
 In early life, he shepherded flocks across the Meccan hills—a vocation fostering patience, contemplation, and gentleness—before entering commerce. His commercial integrity earned him the title 'Al-Ameen' (The Trustworthy). Meccans entrusted their valuables to him for safekeeping. When tribal rivalry over repositioning the Black Stone nearly sparked civil war, his mediation united all clan leaders, demonstrating early conflict resolution.`,
     historicalContextAr: "شبه الجزيرة العربية في القرن السادس الميلادي، مكة المكرمة كمركز تجاري ووثني تحكمه الأعراف العشائرية.",
+    worldChapterId: "birth-and-upbringing",
+    worldSceneId: "desert-camp",
     coreEvidence: [
       {
         source: "صحيح البخاري",
@@ -114,6 +125,8 @@ In early life, he shepherded flocks across the Meccan hills—a vocation fosteri
 في شبابه الباكر، شهد حدثاً إنسانياً فاصلاً هو «حلف الفضول»، حيث تعاهدت بطون من قريش في دار عبد الله بن جدعان على ألا يجدوا بمكة مظلوماً من أهلها أو ممن دخلها من غيرهم إلا قاموا معه وكانوا على من ظلمه حتى تُردّ إليه مظلمته. وقد قال النبي ﷺ عن هذا الحلف بعد بعثته بسنوات طويلة: «لقد شهدتُ في دار عبد الله بن جدعان حِلفاً ما أُحِبُّ أنَّ لي به حُمْرَ النَّعَم، ولو أُدْعَى به في الإسلام لأجَبْت»، مما يؤكد أن نصرة المظلوم قيمة إنسانية جامعة تعلو فوق كل عصبية.`,
     fullNarrativeEn: `Muhammad's lineage traced back to Ishmael, son of Abraham. Despite his respected ancestry in the Banu Hashim clan, he inherited no great wealth. In his twenties, he participated in the historic 'Hilf al-Fudul' (The League of the Virtuous). Clan leaders pledged that no stranger or resident would suffer injustice in Mecca without collective defense. Years after receiving his prophetic mission, Muhammad affirmed: 'I witnessed in the house of Ibn Jud'an an oath more beloved to me than red camels; had I been invited to it in Islam, I would have answered.'`,
     historicalContextAr: "حلف الفضول في مكة بعد حرب الفجار، كرد فعل على سلب تاجر يمني حقه.",
+    worldChapterId: "birth-and-upbringing",
+    worldSceneId: "makkah-dwellings",
     coreEvidence: [
       {
         source: "دلائل النبوة للبيهقي والسيرة النبوية لابن هشام",
@@ -142,6 +155,8 @@ In early life, he shepherded flocks across the Meccan hills—a vocation fosteri
 
 For twenty-five years until her passing, Muhammad married no other. Their union produced six children. When the overwhelming weight of the first divine revelation caused him to tremble, Khadijah was his refuge, uttering her timeless testament: 'Never! By Allah, God will never disgrace you. You uphold family ties, bear the burdens of the weary, provide for the destitute, honor guests, and support every righteous cause.'`,
     historicalContextAr: "مكة المكرمة بين 595م و 610م.",
+    worldChapterId: "birth-and-upbringing",
+    worldSceneId: "makkah-lanes",
     coreEvidence: [
       {
         source: "صحيح البخاري ومسلم",
@@ -170,6 +185,8 @@ For twenty-five years until her passing, Muhammad married no other. Their union 
 
 One night during Ramadan, the Angel Gabriel appeared, commanding: 'Read!' Shaken, Muhammad replied: 'I am not a reader.' Gabriel embraced him firmly until he reached his limit, releasing him with the repeating imperative, culminating in: 'Read in the name of your Lord who created—created humankind from a clinging clot. Read! And your Lord is the Most Generous—Who taught by the pen, taught humanity what they did not know.' Trembling, Muhammad hurried home to Khadijah.`,
     historicalContextAr: "غار حراء بجبل النور، مكة المكرمة، سنة 610 ميلادية.",
+    worldChapterId: "prophethood-beginning",
+    worldSceneId: "hira-cave",
     coreEvidence: [
       {
         source: "صحيح البخاري",
@@ -215,6 +232,8 @@ Socially, it dismantled hereditary privilege:
 3. Eradication of female infanticide and establishment of female legal, financial, and marital rights.
 4. Universal justice even toward opponents ('Do not let hatred of a people prevent you from being just; be just, that is nearer to righteousness').`,
     historicalContextAr: "الدعوة الجهرية في مكة المكرمة في مواجهة ملأ قريش وأشرافها.",
+    worldChapterId: "prophethood-beginning",
+    worldSceneId: "desert-camp",
     coreEvidence: [
       {
         source: "مسند الإمام أحمد",
@@ -254,6 +273,8 @@ Socially, it dismantled hereditary privilege:
 
 Quraysh then imposed a devastating three-year economic blockade in the valley of Abu Talib, starving families until they ate tree leaves. Shortly after the embargo collapsed, Muhammad lost both his protective uncle Abu Talib and his beloved wife Khadijah in what became known as the 'Year of Grief.' Through all this brutality, Muhammad maintained a strictly non-violent posture, forbidding retaliatory vigilantism.`,
     historicalContextAr: "مكة المكرمة بين 610م و 622م، شِعب أبي طالب، والهجرة الأولى إلى الحبشة.",
+    worldChapterId: "secret-public-dawah",
+    worldSceneId: "makkah-dwellings",
     coreEvidence: [
       {
         source: "صحيح البخاري ومسلم",
@@ -288,6 +309,8 @@ Upon arrival, he executed three foundational acts:
 2. Fraternization (Mu'akhat): Medina's residents (Ansar) embraced Meccan refugees (Muhajirun), sharing homes, livelihoods, and dignity.
 3. The Constitution of Medina: A revolutionary legal document instituting equal civic status. It explicitly declared: 'The Jews of Banu Awf are a community alongside the believers; the Jews have their religion and the Muslims have their religion.' It enshrined freedom of faith, collective security, and due process.`,
     historicalContextAr: "المدينة المنورة، 1 هجرية (622م)، صياغة دستور المدينة ومسجد قباء والمسجد النبوي.",
+    worldChapterId: "hijra-to-madinah",
+    worldSceneId: "hijrah-road",
     coreEvidence: [
       {
         source: "سيرة ابن هشام ومصنف ابن أبي شيبة",
@@ -320,6 +343,8 @@ His affection for children was legendary. He greeted children on the streets, ca
 
 His young attendant, Anas ibn Malik, recounted: 'I served the Prophet for ten years, and he never once said to me 'Uff' (an expression of exasperation), nor did he ever question why I did or did not do something.' Aisha noted: 'The Messenger of Allah never struck anything with his hand—neither a woman nor a servant.'`,
     historicalContextAr: "بيوت النبي ﷺ المتواضعة المجاورة للمسجد النبوي الشريف.",
+    worldChapterId: "establishing-state",
+    worldSceneId: "madinah-walk",
     coreEvidence: [
       {
         source: "صحيح مسلم",
@@ -358,6 +383,8 @@ At the Treaty of Hudaybiyyah, he accepted seemingly disadvantageous terms to sec
 
 His crowning moment occurred at the Conquest of Mecca (630 CE). Entering his hometown at the head of ten thousand men, he rode with his head bowed so low in humility that his beard nearly touched the saddle. Before him stood the oligarchs who had boycotted his family, assassinated his companions, and driven him into exile. When asked what they anticipated, they pleaded for mercy. Muhammad echoed Joseph's words: 'No reproach upon you today. May God forgive you. Go, for you are free.'`,
     historicalContextAr: "الحديبية (6 هـ) وفتح مكة (8 هـ) وحنين والطائف.",
+    worldChapterId: "battles-conquests",
+    worldSceneId: "madinah-walk",
     coreEvidence: [
       {
         source: "السنن الكبرى للبيهقي ومصنف عبد الرزاق",
@@ -396,6 +423,8 @@ Key proclamations of the Farewell Sermon:
 4. Prohibition of usury and exploitative financial contracts, beginning with the debts owed to his own family.
 5. Raising his finger heavenward, he concluded: 'Have I conveyed the message? O God, bear witness!'`,
     historicalContextAr: "صعيد عرفات، مكة المكرمة، 9 ذو الحجة 10 هـ (632م).",
+    worldChapterId: "farewell-hajj",
+    worldSceneId: "arafat-plain",
     coreEvidence: [
       {
         source: "صحيح مسلم",
@@ -428,6 +457,8 @@ His dying breaths whispered concern for spiritual discipline and societal vulner
 
 Grief overwhelmed the community. Abu Bakr restored composure with his immortal statement, establishing that Islam is not a personality cult: 'Whoever worshipped Muhammad, know that Muhammad has died. But whoever worships God, God is Living and never dies.' He then recited: 'Muhammad is no more than a messenger; other messengers have passed away before him. If he dies or is killed, will you turn back on your heels?'`,
     historicalContextAr: "حجرة عائشة رضي الله عنها، المسجد النبوي، المدينة المنورة، 12 ربيع الأول 11 هـ.",
+    worldChapterId: "prophet-death",
+    worldSceneId: "madinah-closing",
     coreEvidence: [
       {
         source: "صحيح البخاري",
@@ -475,6 +506,8 @@ His true legacy comprises:
 
 We invite you—Muslim or non-Muslim, believer, skeptic, or student of history—to explore our Source Registry, examine the authenticated narrations, and witness for yourself the authentic life of Muhammad ibn Abdullah ﷺ.`,
     historicalContextAr: "العالم الإسلامي والإنساني من القرن السابع الميلادي حتى عصرنا الحاضر.",
+    worldChapterId: "establishing-state",
+    worldSceneId: "madinah-walk",
     coreEvidence: [
       {
         source: "صحيح البخاري",
