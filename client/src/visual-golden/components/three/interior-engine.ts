@@ -647,12 +647,21 @@ export function buildInteriorRoom(
       if (context.motion === "full") {
         const flicker = 1 + Math.sin(elapsed * 2.3 + flickerPhase) * 0.035;
         lampLight.intensity = 2.4 * (0.12 + lampLevel * 0.88) * flicker;
+        // A second, slower breath on the warm key light so the room reads as
+        // living rather than switched on — still a barely-there motion.
+        const breathe = 1 + Math.sin(elapsed * 0.6 + flickerPhase * 0.5) * 0.02;
+        lampLight.intensity *= breathe;
+        bounce.intensity = 0.85 * (0.12 + lampLevel * 0.88) * (1 + Math.sin(elapsed * 0.9 + flickerPhase) * 0.03);
         if (moteCount > 0) {
           const pos = moteGeo.attributes.position as THREE.BufferAttribute;
           for (let i = 0; i < moteCount; i += 1) {
             let y = pos.getY(i) + moteSpeeds[i] * delta;
             if (y > 4.9) y = 0.4;
             pos.setY(i, y);
+            // A slow lateral drift so the dust wanders through the light shafts
+            // instead of only rising.
+            const x = pos.getX(i) + Math.sin(elapsed * 0.4 + i) * 0.004 * delta * 60;
+            pos.setX(i, x);
           }
           pos.needsUpdate = true;
         }
