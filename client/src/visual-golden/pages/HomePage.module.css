@@ -1455,6 +1455,38 @@
   pointer-events: none;
 }
 
+/* The steps from a house door down to the street. */
+.citySteps {
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  width: 44%;
+  height: 6px;
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--wing-accent) 55%, transparent) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, color-mix(in srgb, var(--wing-accent) 35%, transparent) 0 2px, transparent 2px 4px);
+  background-size: 100% 100%;
+  box-shadow: 0 1px 8px color-mix(in srgb, var(--wing-accent) 30%, transparent);
+  pointer-events: none;
+}
+
+/* The street: one continuous path through the square, each house step meets it. */
+.cityStreet {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 27px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(232, 197, 71, 0.5) 12%, rgba(232, 197, 71, 0.5) 88%, transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .cityStreet { bottom: 25px; }
+}
+
 .cityCaption {
   position: relative;
   z-index: 3;

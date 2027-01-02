@@ -44,6 +44,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "operational",
     stateLabelAr: "المؤسسة متاحة",
     stateLabelEn: "Institution available",
+    descriptionAr: "بوابة النور — الردهة الرئيسية للمؤسسة: منها تبدأ الرحلة وإليها تعود.",
+    descriptionEn: "Gateway of Light — the institution's main hall: the journey starts here and returns here.",
   },
   library: {
     id: "library",
@@ -56,6 +58,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "operational",
     stateLabelAr: "كتالوج ومحتوى متاح حسب الحقوق",
     stateLabelEn: "Catalog and rights-cleared content available",
+    descriptionAr: "المكتبة — رفوف الكتب: قاعة قراءة ثلاثية الأبعاد بأربع محطات للمشي بين الأرفف.",
+    descriptionEn: "Library — book shelves: a walkable 3D reading hall with four observer stations.",
   },
   seerah: {
     id: "seerah",
@@ -68,6 +72,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "review",
     stateLabelAr: "أحداث مرتبطة بمصادر ومراجعة تحريرية",
     stateLabelEn: "Source-linked events under editorial review",
+    descriptionAr: "السيرة النبوية — الخط الزمني: أحداث مرتبطة بمصادرها، مع العالم الحي والمشاهد القابلة للمشي.",
+    descriptionEn: "Prophetic Biography — the timeline: source-linked events with the living world and walkable scenes.",
   },
   hadith: {
     id: "hadith",
@@ -80,6 +86,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "review",
     stateLabelAr: "سجلات محلية قيد المراجعة وليست مدونة كاملة",
     stateLabelEn: "Local records under review, not a complete corpus",
+    descriptionAr: "دار الحديث — رفوف المجموعات: قاعة ثلاثية الأبعاد بأربع محطات، وسجلات محلية قيد المراجعة وليست مدونة كاملة.",
+    descriptionEn: "Hadith Hall — collection shelves: a 3D hall with four stations, and local records under review, not a complete corpus.",
   },
   quran: {
     id: "quran",
@@ -92,6 +100,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "operational",
     stateLabelAr: "النص العربي المحلي متاح",
     stateLabelEn: "Local Arabic text available",
+    descriptionAr: "القرآن الكريم — المصحف الرقمي: النص العربي المحلي الموثق بالخط العثماني.",
+    descriptionEn: "Al-Qur'an — the digital mushaf: the verified local Arabic text in Uthmani script.",
   },
   atlas: {
     id: "atlas",
@@ -104,6 +114,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "catalog",
     stateLabelAr: "مواضع ومسارات تعليمية موثقة بحدود معلنة",
     stateLabelEn: "Documented educational places and routes with stated limits",
+    descriptionAr: "الأطلس التاريخي — الخريطة التعليمية: مواضع ومسارات موثقة بحدود معلنة، ومشاهد تضاريس ثلاثية الأبعاد للمراقبة.",
+    descriptionEn: "Historical Atlas — the educational map: documented places and routes with stated limits, and 3D terrain observer scenes.",
   },
   kids: {
     id: "kids",
@@ -116,6 +128,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "review",
     stateLabelAr: "فيديوهات خارجية تُعرض باسم قنواتها",
     stateLabelEn: "External videos shown with channel attribution",
+    descriptionAr: "الأطفال والعائلة — واحة الأسرة: عوالم الأطفال الثلاثية الأبعاد ومحطاتها التفاعلية.",
+    descriptionEn: "Children and Family — the family oasis: the 3D children's worlds and their interactive stations.",
   },
   daily: {
     id: "daily",
@@ -128,6 +142,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "operational",
     stateLabelAr: "المواقيت مرتبطة بموقع محدد ومصدر وقت",
     stateLabelEn: "Prayer times tied to a location and time source",
+    descriptionAr: "اليوم النبوي والعبادات — مرصد الصلاة: مواقيت مرتبطة بموقعك ومصدر وقت معلن، مع الأذكار والتقويم.",
+    descriptionEn: "Daily Guidance and Worship — the prayer observatory: times tied to your location and a stated time source, with adhkar and calendar.",
   },
   audio: {
     id: "audio",
@@ -140,6 +156,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "review",
     stateLabelAr: "يتاح التشغيل حيث تسمح حقوق المزوّد",
     stateLabelEn: "Playback appears only where provider rights allow",
+    descriptionAr: "الصوت والتلاوات — غرفة التلاوة: استوديو استماع ثلاثي الأبعاد بأربع محطات، والتشغيل حيث تسمح حقوق المزوّد.",
+    descriptionEn: "Audio and Recitations — the recitation room: a 3D listening studio with four stations, playback where provider rights allow.",
   },
   mihrab: {
     id: "mihrab",
@@ -152,6 +170,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "operational",
     stateLabelAr: "الحفظ والأذكار والخدمات في مكان واحد",
     stateLabelEn: "Hifz, adhkar and services in one place",
+    descriptionAr: "محراب النور — قاعة المحراب: الحفظ والأذكار والخدمات في مكان واحد.",
+    descriptionEn: "Mihrab of Light — the mihrab hall: hifz, adhkar and services in one place.",
   },
   fortress: {
     id: "fortress",
@@ -179,6 +199,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "review",
     stateLabelAr: "التشغيل بعد اكتمال بوابات الحقوق والمراجعة",
     stateLabelEn: "Playback follows rights and editorial clearance",
+    descriptionAr: "مسرح النور — قاعة المعرفة المرئية: عرض وثائقي للأماكن والخرائط والمخطوطات، بلا تمثيل.",
+    descriptionEn: "Noor Media Theatre — the visual knowledge hall: a documentary hall for places, maps and manuscripts, with no dramatisation.",
   },
   basirah: {
     id: "basirah",
@@ -191,6 +213,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "operational",
     stateLabelAr: "النتائج مربوطة بمعرفات ومصادر موثقة",
     stateLabelEn: "Results linked to documented identifiers and sources",
+    descriptionAr: "بصيرة البحث — مكتب البحث: نتائج مربوطة بمعرفات ومصادر موثقة، وإن لم يوجد دليل قيل ذلك صراحة.",
+    descriptionEn: "Basirah Research — the research desk: results linked to documented identifiers and sources, and an explicit statement when no evidence exists.",
   },
   sources: {
     id: "sources",
@@ -203,6 +227,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "operational",
     stateLabelAr: "الحقوق ودرجة الثقة معلنة لكل سجل",
     stateLabelEn: "Rights and confidence declared per record",
+    descriptionAr: "خزانة المصادر — سجل المصادر: خزانة ثلاثية الأبعاد بأربع محطات، والحقوق ودرجة الثقة معلنة لكل سجل.",
+    descriptionEn: "Sources Vault — the source registry: a 3D treasury with four stations, rights and confidence declared per record.",
   },
   practice: {
     id: "practice",
@@ -215,6 +241,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "operational",
     stateLabelAr: "أدوات عملية بمواصفات وقدرات معلنة",
     stateLabelEn: "Practical tools with declared capabilities",
+    descriptionAr: "العبادات العملية — أدوات العبادة: أدوات عملية بمواصفات وقدرات معلنة.",
+    descriptionEn: "Practice — prayer tools: practical tools with declared capabilities.",
   },
   reference: {
     id: "reference",
@@ -227,6 +255,8 @@ export const INSTITUTION_WINGS: Record<InstitutionWingId, InstitutionWingDefinit
     state: "catalog",
     stateLabelAr: "محتوى مرجعي حسب حالة المراجعة",
     stateLabelEn: "Reference content according to review state",
+    descriptionAr: "المراجع المؤسسية — المواد المرجعية: محتوى مرجعي حسب حالة المراجعة.",
+    descriptionEn: "Institutional Reference — reference materials: reference content according to review state.",
   },
 };
 

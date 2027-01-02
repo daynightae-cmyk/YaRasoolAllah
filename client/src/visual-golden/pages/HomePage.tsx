@@ -209,7 +209,9 @@ function homeLightAt(hour: number): HomeLight {
 }
 
 export function HomePage() {
-  const [mode, setMode] = useState<ViewMode>("cards");
+  // «ساحة المدينة» is the default wings view: the city square where each wing
+  // is a house seen from afar. Cards / panorama / path stay one tap away.
+  const [mode, setMode] = useState<ViewMode>("city");
   const [deck, setDeck] = useState<DeckView>("home");
   const [, navigate] = useLocation();
   const [heroQ, setHeroQ] = useState("");
@@ -737,6 +739,8 @@ export function HomePage() {
                             <span className={styles.cityWindows} aria-hidden />
                             <span className={styles.cityArch} aria-hidden />
                           </span>
+                          {/* The steps from this house door to the square's street. */}
+                          <span className={styles.citySteps} aria-hidden />
                           <span className={styles.cityName}>{lang === "ar" ? g.title : g.en}</span>
                           <span className={styles.cityHaze} style={{ opacity: haze }} aria-hidden />
                         </Link>
@@ -744,6 +748,9 @@ export function HomePage() {
                     );
                   })}
                 </ol>
+                {/* The street: one continuous path through the square that each
+                    house's steps meet — the visual thread between the wings. */}
+                <span className={styles.cityStreet} aria-hidden />
                 <p className={styles.cityCaption}>
                   {lang === "ar"
                     ? "المس أي بناء لتدخله — كل جناح بيت في هذه المدينة"
