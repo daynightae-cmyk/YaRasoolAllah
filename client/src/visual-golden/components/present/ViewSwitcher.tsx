@@ -1,12 +1,13 @@
-import { LayoutGrid, Route } from "lucide-react";
+import { LayoutGrid, Route, Landmark } from "lucide-react";
 import styles from "./present.module.css";
 
-export type ViewMode = "cards" | "panorama" | "path";
+export type ViewMode = "cards" | "panorama" | "path" | "city";
 
 const modes: { id: ViewMode; label: string; en: string; icon: typeof LayoutGrid }[] = [
   { id: "cards", label: "بطاقات", en: "Wings", icon: LayoutGrid },
   { id: "panorama", label: "بانوراما", en: "Panorama", icon: LayoutGrid },
   { id: "path", label: "مسار", en: "Path", icon: Route },
+  { id: "city", label: "ساحة", en: "City", icon: Landmark },
 ];
 
 interface Props {

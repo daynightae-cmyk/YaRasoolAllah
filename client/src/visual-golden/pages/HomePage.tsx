@@ -704,6 +704,53 @@ export function HomePage() {
                 ))}
               </ol>
             ) : null}
+
+            {/* «ساحة المدينة» — the city square: the wings are buildings seen
+                from afar, with distance depth, window-light and a real way in.
+                Every value comes from the governed wing registry. */}
+            {mode === "city" ? (
+              <div className={styles.citySquare} data-visual="home-city-square">
+                <div className={styles.citySky} aria-hidden>
+                  <span className={styles.cityStar} style={{ top: "14%", left: "18%" }} />
+                  <span className={styles.cityStar} style={{ top: "9%", left: "52%" }} />
+                  <span className={styles.cityStar} style={{ top: "20%", left: "78%" }} />
+                  <span className={styles.cityHorizon} />
+                </div>
+                <ol className={styles.cityBuildings} aria-label={lang === "ar" ? "أجنحة المدينة" : "City wings"}>
+                  {gateways.map((g, i) => {
+                    // Distance depth: the first wings are nearer (larger, sharper),
+                    // the last ones are across the square (smaller, hazier).
+                    const depth = i / (gateways.length - 1);
+                    const height = 100 - depth * 34;
+                    const haze = depth * 0.36;
+                    return (
+                      <li key={g.to} className={styles.cityBuilding} style={{ "--city-height": `calc(var(--city-h) * ${height / 100})` } as CSSProperties}>
+                        <Link
+                          href={g.to}
+                          className={styles.cityDoor}
+                          data-accent={g.color}
+                          data-depth={depth.toFixed(2)}
+                          aria-label={lang === "ar" ? g.title : g.en}
+                        >
+                          <span className={styles.cityDome} aria-hidden />
+                          <span className={styles.cityFacade} aria-hidden>
+                            <span className={styles.cityWindows} aria-hidden />
+                            <span className={styles.cityArch} aria-hidden />
+                          </span>
+                          <span className={styles.cityName}>{lang === "ar" ? g.title : g.en}</span>
+                          <span className={styles.cityHaze} style={{ opacity: haze }} aria-hidden />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p className={styles.cityCaption}>
+                  {lang === "ar"
+                    ? "المس أي بناء لتدخله — كل جناح بيت في هذه المدينة"
+                    : "Tap any building to enter — every wing is a house in this city"}
+                </p>
+              </div>
+            ) : null}
           </div>
         </section>
 
