@@ -24,6 +24,8 @@ import {
   type DomainGateway,
 } from "@/visual-golden/components/library/LibraryDomainShelves";
 import { SectionEntry3D } from "@/visual-golden/components/entry/SectionEntry3D";
+import { InteriorScene3D } from "@/visual-golden/components/three/InteriorScene3D";
+import { getInteriorScene } from "@/visual-golden/services/interior-scenes";
 import { useEffectiveMotion } from "@/visual-golden/lib/institution/effective-motion";
 import {
   isLowCapacityDevice,
@@ -125,6 +127,9 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
   const [lowCapacity] = useState(() =>
     isLowCapacityDevice(readDeviceCapacitySignals()),
   );
+  // «قاعة المكتبة» — the walkable hall opened from the library's own door.
+  const [hallOpen, setHallOpen] = useState(false);
+  const libraryHallScene = useMemo(() => getInteriorScene("library-hall"), []);
   const [query, setQuery] = useState("");
   // `?view=shelves` lets the immersive hall hand the reader back to the shelves
   // instead of trapping them in the arcade after they leave the 3D view.
@@ -612,6 +617,17 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
           )}
 
           <nav className={styles.panelTriggers} aria-label="أقسام المكتبة">
+            <button
+              type="button"
+              data-visual="library-hall-door"
+              onClick={() => libraryHallScene && setHallOpen(true)}
+              disabled={!libraryHallScene}
+              aria-pressed={hallOpen}
+            >
+              <Boxes size={15} aria-hidden="true" />
+              <strong>ادخل قاعة المكتبة</strong>
+              <small>مكان للمشي بين المحطات</small>
+            </button>
             <button type="button" onClick={() => setDeepPanel("hall")} aria-pressed={deepPanel === "hall"}>
               <Boxes size={15} aria-hidden="true" />
               <strong>قاعة المكتبة</strong>
@@ -628,6 +644,24 @@ export function LibraryPage({ initialWorkId }: { initialWorkId?: string }) {
               <small>المصادر المصوّرة</small>
             </button>
           </nav>
+
+          {/* «قاعة المكتبة»: the library's own door into its walkable hall —
+              observer stations, a travel rail, and the governed disclosure.
+              The DOM shelves and catalog stay the honest fallback underneath. */}
+          {hallOpen && libraryHallScene ? (
+            <div className={styles.hallStage} data-visual="library-hall-stage">
+              <InteriorScene3D
+                scene={libraryHallScene}
+                lampOn
+                visualId="library-hall"
+                ariaLabelAr="قاعة المكتبة — بيئة للمشي بين محطات القراءة"
+                badgeAr="قاعة المكتبة"
+                exitLabelAr="الخروج إلى المكتبة"
+                onExit={() => setHallOpen(false)}
+                onUnavailable={() => setHallOpen(false)}
+              />
+            </div>
+          ) : null}
 
           {deepPanel === "hall" ? (
             <div className={styles.deepPanel} role="dialog" aria-label="قاعة المكتبة">
